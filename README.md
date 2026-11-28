@@ -22,6 +22,7 @@ are padded for the CPU address space.
 
 ```bash
 pip install -r requirements.txt          # openc166, pinned
+make clang                               # C166 clang, pinned (Linux x86-64; else set C166_CLANG)
 make                                     # -> build/out/opengk01.bin + .a2l + .hex
 ```
 
@@ -43,7 +44,8 @@ make                                     # -> build/out/opengk01.bin + .a2l + .h
 
 `.github/workflows/build.yml` builds on pushes to `main`, branches matching
 `test-*[0-9][0-9]-u[0-9]*` (for example `test-oct26-u1`), and every pull
-request: it installs the pinned openc166 from `requirements.txt`, runs `make`,
+request: it installs the pinned openc166 from `requirements.txt` and the C166
+clang (`tools/fetch_clang.sh`), runs `make`,
 builds the seed & key DLLs, verifies the checksums, validates the A2L with a2ltool
 and uploads `opengk01-<commit>.bin` / `.a2l`, `opengk01-<commit>_8mbit.bin` / `.hex`,
 `opengk_seedkey.dll` / `opengk_seedkey_x86.dll` plus `SHA256SUMS` as a workflow
@@ -103,6 +105,7 @@ tools/
   reloc_scan.py                finds numeric references into movable code
   layout_shuffle.py            scrambled layout for relocation tests
   cc.py                        compiles the C modules for the asw link
+  fetch_clang.sh               fetches the pinned C166 clang (make clang)
   gen_c_headers.py             zone_syms.h / cal.h from the .inc files
   difftest.py                  differential tests in the simulator (tests/diff/)
   gen_a2l.py                   A2L generator (reads the ;@a2l annotations)
@@ -336,7 +339,8 @@ under `firmware/asw/` or `firmware/custom/` is compiled with openc166's C166
 clang (`C166_CLANG=/path/to/clang`) and linked like an `.a66` module: it is
 listed in `layout.txt` by its `.c` path, and its code section is named after
 the file (`boost_estimate.c` -> `BOOST_ESTIMATE_PR`), so file names must be
-unique. Without `.c` files the build doesn't need clang.
+unique. `make clang` fetches the pinned compiler into `build/tools/c166-clang/`;
+`C166_CLANG` points the build at another one.
 
 ```c
 #include "zone_syms.h"   /* RAM variables by name, typed from their ;@a2l annotation */

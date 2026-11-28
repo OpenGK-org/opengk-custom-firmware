@@ -1,6 +1,6 @@
 PYTHON ?= python3
 
-.PHONY: all build check reloc difftest headers tools seedkey clean
+.PHONY: all build check reloc difftest headers tools clang seedkey clean
 
 all: build
 
@@ -25,6 +25,10 @@ headers:
 
 tools:
 	tools/fetch_a2ltool.sh
+
+# the C166 clang for the C modules (pinned + hash-checked, into build/tools/c166-clang)
+clang:
+	tools/fetch_clang.sh
 
 # CCP seed & key DLLs (x64 + x86) for the A2L; needs MinGW-w64
 seedkey:

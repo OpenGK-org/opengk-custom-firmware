@@ -30,6 +30,9 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq gcc-mingw-w64-x86-64 gcc-mingw-w64-i686
 
+      - name: C166 clang (pinned + hash-checked)
+        run: tools/fetch_clang.sh
+
       - name: Build image + A2L
         run: make
 

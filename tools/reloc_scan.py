@@ -51,10 +51,16 @@ def movable(a):
 
 def link():
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import cc
     import layout
     files = sorted(glob.glob(os.path.join(FW, "asw", "**", "*.a66"), recursive=True))
     files += sorted(glob.glob(os.path.join(FW, "custom", "**", "*.a66"), recursive=True))
-    r, addr, _ = layout.link(files, INC, os.path.join(FW, "layout.txt"), FW)
+    try:
+        c_mods = cc.compile_all(INC)      # C modules link as their generated assembly
+    except cc.CError as e:
+        sys.exit("C FAILED:\n%s" % e)
+    names = {path: name for name, path in c_mods}
+    r, addr, _ = layout.link(files + list(names), INC, os.path.join(FW, "layout.txt"), FW, names=names)
     if not r.ok or addr is None:
         sys.exit("asw link failed")
     return r

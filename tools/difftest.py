@@ -217,8 +217,13 @@ def build_ref(ref):
     for f in ("build.py", "layout.py", "cc.py", "gen_c_headers.py"):
         if os.path.exists(os.path.join(HERE, f)):
             open(os.path.join(tools, f), "wb").write(open(os.path.join(HERE, f), "rb").read())
+    # the reference's tree has no build/tools: give it this checkout's C166 clang
+    import cc
+    env = dict(os.environ)
+    if cc.clang():
+        env["C166_CLANG"] = cc.clang()
     r = subprocess.run([sys.executable, os.path.join(tools, "build.py"), "--no-a2l"], cwd=out,
-                       capture_output=True, text=True)
+                       capture_output=True, text=True, env=env)
     if r.returncode != 0:
         raise SystemExit("reference build of %s failed:\n%s%s" % (commit, r.stdout[-2000:], r.stderr[-2000:]))
     return img
