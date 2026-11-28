@@ -69,6 +69,9 @@ called far (`CALLS SEG name, SOF name`) in the small model, including the
 runtime's `___udivsi3`. A166 accepts it, but the type is wrong and would
 matter for a generic `CALL` or a type check.
 
+Variables get the wrong type too: `EXTRN LV_MAF_ERR : WORD` for an
+`unsigned char`, where A166 has `BYTE`.
+
 **State:** open, cosmetic so far.
 
 ## 4. Bit tests on fixed addresses load the word first
@@ -120,3 +123,40 @@ same write takes 1.5 ms; snapshots still restore the original contents.
 
 **State:** fixed upstream, needs an openc166 release (then drop the note in
 `tools/difftest.py` and pin the release).
+
+## 7. Carry and borrow checks become a 0/1 value first
+
+**Component:** clang back end (code size). Seen in `custom/boost_estimate.c`.
+
+```c
+sum = flow + ofs;
+if (sum < flow) return;              /* unsigned overflow */
+```
+
+compiles to
+
+```
+ADD  R1, R3
+MOV  R2, #1
+CMP  R1, R3
+JMP  cc_ULT, L1
+MOV  R2, #0
+L1: JB R2.0, exit
+```
+
+where `ADD R1, R3` / `JMP cc_C, exit` does it. The same happens to
+saturating subtraction, `d = a > b ? a - b : 0`: a `SUB`, a materialised
+compare, `CMP R5, #0` and a conditional move, instead of `SUB` / `JMP cc_NC` /
+`MOV Rd, #0`. Both patterns are all over the firmware (saturating math is
+what `asw/rt/rt_sat` is). Also seen: `MOV R2, #0` / `ADDC R3, R2` for
+`ADDC R3, #0`.
+
+**State:** open.
+
+## Phase 1 measurements: `custom/boost_estimate`
+
+- Assembly 184 bytes, C 178. The assembly saved and restored R4-R6, PSW and
+  the MD registers (26 bytes) where the TASKING convention doesn't need it;
+  without that, the C is about 20 bytes larger, from issues 4 and 7.
+- Differential test: 5000 random runs, identical RAM; 1 % fewer instructions.
+- `_divu32()` gives the `DIVLU` the assembly used.

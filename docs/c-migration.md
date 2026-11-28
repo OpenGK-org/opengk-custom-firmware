@@ -41,12 +41,21 @@ The bootloader goes **last**, not first:
   function and the C version from the same random RAM, calibration and register
   state, compare what each wrote to memory and returned.
 
-### Phase 1: `custom/boost_estimate.a66`
+### Phase 1: `custom/boost_estimate.a66` (done)
 
 86 lines, our own code, one call site (`asw/map.a66`). Small, but it touches
-RAM variables, bit tests, a 32/16 `DIVLU`, and a call site that expects every
-register preserved (a C function clobbers R4, R5, R10-R15 and MDH/MDL/MDC, so
-the call site has to save them).
+RAM variables, bit tests and a 32/16 `DIVLU`.
+
+Done: `custom/boost_estimate.c`, checked by `tests/diff/test_boost_estimate.py`
+(5000 random runs against the assembly). The assembly preserved every register
+it used; the C follows the TASKING convention instead, which the call site
+allows (`Calc_AirCharge_Model` returns right after it, and its caller's next
+function sets R4 before reading it). Sizes and compiler findings are in
+[compiler-issues.md](compiler-issues.md).
+
+Learned: the generated headers declare RAM variables as `extern`s (bound to
+their addresses by a generated module of PUBLIC EQUs), not macros, which
+would clash with local names such as `map`.
 
 ### Phase 2: `asw/rt/`
 

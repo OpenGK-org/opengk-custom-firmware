@@ -127,8 +127,9 @@ try:
     c_mods = cc.compile_all(INC)
 except cc.CError as e:
     sys.exit("C FAILED:\n" + "\n".join("  " + ln for ln in str(e).split("\n")))
+n_c = sum(1 for name, _ in c_mods if name.endswith(".c"))
 if c_mods:
-    print("c     %d module(s), %s" % (len(c_mods), cc.version(cc.clang())))
+    print("c     %d module(s), %s" % (n_c, cc.version(cc.clang())))
 c_names = {path: name for name, path in c_mods}
 try:
     r, addr, usage = layout.link(asw + custom + list(c_names), INC, LAYOUT, FW_DIR,
@@ -152,7 +153,7 @@ if r is not None:
     else:
         fail = True
     print("asw   %d modules + %d custom + %d C %6d bytes%s%s" % (
-        len(asw), len(custom), len(c_mods), n, "" if r.ok and addr is not None else "  FAILED",
+        len(asw), len(custom), n_c, n, "" if r.ok and addr is not None else "  FAILED",
         ("   (%s)" % ", ".join("%s x%d" % kv for kv in sorted(w.items()))) if w else ""))
     if usage:
         print("      " + "  ".join("%s %d%%" % (nm, 100 * (u - s0) // (e - s0)) for nm, s0, u, e in usage)

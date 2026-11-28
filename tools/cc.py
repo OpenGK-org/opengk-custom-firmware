@@ -31,7 +31,7 @@ OUT = os.path.join(REPO, "build", "c")
 
 CFLAGS = [
     "--target=c166", "-mabi=small", "-Os", "-std=c99",
-    "-ffreestanding", "-nostdlibinc",
+    "-ffreestanding", "-fno-builtin", "-nostdlibinc",
     "-Wall", "-Wextra", "-Werror",
     "-fno-ident",
 ]
@@ -41,14 +41,24 @@ class CError(Exception):
     pass
 
 
+def has_c166(cc):
+    try:
+        r = subprocess.run([cc, "-print-targets"], capture_output=True, text=True)
+    except OSError:
+        return False
+    return any(line.split()[:1] == ["c166"] for line in r.stdout.splitlines())
+
+
 def clang():
+    """the C166 clang, or None. One on PATH counts only if it has the C166 target."""
     c = os.environ.get("C166_CLANG")
     if c:
         return c
     fetched = os.path.join(REPO, "build", "tools", "c166-clang", "bin", "clang")
     if os.path.exists(fetched):
         return fetched
-    return shutil.which("clang")
+    c = shutil.which("clang")
+    return c if c and has_c166(c) else None
 
 
 def sources():
@@ -86,7 +96,8 @@ def check(rel, asm):
 
 
 def compile_all(include_dirs):
-    """compile every C module; returns [(layout name, generated .a66 path)]."""
+    """compile every C module; returns [(layout name, generated .a66 path)], with the
+    generated zone_syms_pub.a66 (no code: not placed) when there is any."""
     srcs = sources()
     if not srcs:
         return []
@@ -111,4 +122,5 @@ def compile_all(include_dirs):
         out.append((rel, dst))
     if errs:
         raise CError("\n".join(errs))
-    return out
+    pub = gen_c_headers.public_module(GEN_INC)
+    return out + [("gen/zone_syms_pub.a66", pub)]

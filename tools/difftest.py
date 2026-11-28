@@ -164,8 +164,7 @@ class Image:
 
 
 def random_ram(rng):
-    ram = bytearray(rng.getrandbits(8) for _ in range(RAM[1] - RAM[0]))
-    return ram
+    return rng.randbytes(RAM[1] - RAM[0])
 
 
 def compare(case, ref, new, rng, verbose=False):
@@ -186,10 +185,11 @@ def compare(case, ref, new, rng, verbose=False):
         for r in CALLEE_SAVED + tuple(case.preserves):
             if a1[r] != b1[r]:
                 diffs.append("%s not preserved: %04X -> %04X" % (r, b1[r], a1[r]))
-        for off in range(len(m0)):
-            a = RAM[0] + off
-            if m0[off] != m1[off] and not any(lo <= a < hi for lo, hi in masks):
-                diffs.append("RAM %04X: ref %02X new %02X" % (a, m0[off], m1[off]))
+        if m0 != m1:
+            for off in range(len(m0)):
+                a = RAM[0] + off
+                if m0[off] != m1[off] and not any(lo <= a < hi for lo, hi in masks):
+                    diffs.append("RAM %04X: ref %02X new %02X" % (a, m0[off], m1[off]))
         if diffs:
             failures.append((run, inputs, diffs))
             if len(failures) >= 5:
@@ -262,8 +262,10 @@ def main():
                 bad += 1
                 print("FAIL  %s" % name)
                 for run, inputs, diffs in fails:
-                    print("      run %d, inputs %s" % (run, {k: (hex(v) if isinstance(v, int) else v)
-                                                          for k, v in inputs.items()}))
+                    shown = {("%04X" % k if isinstance(k, int) else k):
+                             ("%04X" % v if isinstance(v, int) else v.hex() if isinstance(v, (bytes, bytearray)) else v)
+                             for k, v in inputs.items()}
+                    print("      run %d, inputs %s" % (run, shown))
                     for d in diffs[:8]:
                         print("        " + d)
             else:

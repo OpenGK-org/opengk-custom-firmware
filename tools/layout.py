@@ -36,8 +36,11 @@ class LayoutError(Exception):
 
 
 def section_of(src):
-    """(section name, fixed address or None) of a module's single code section."""
+    """(section name, fixed address or None) of a module's single code section;
+    (None, None) for a module without code (only symbols), which isn't placed."""
     found = SECTION_RE.findall(src)
+    if not found:
+        return None, None
     if len(found) != 1:
         raise LayoutError("expected exactly one SECTION CODE, found %d" % len(found))
     head, name, at, addr = found[0]
@@ -128,8 +131,10 @@ def link(files, include_dirs, layout_path, fw_dir, cache=None, names=None):
             sec[f], at = section_of(s)
         except LayoutError as e:
             raise LayoutError("%s: %s" % (rel[f], e))
-        if at is not None:
+        if at is not None or sec[f] is None:
             fixed.add(rel[f])
+        if sec[f] is None:
+            continue
         # A166 combines sections of the same name across modules, which would
         # place two modules as one (names are case-insensitive)
         other = by_sec.setdefault(sec[f].upper(), rel[f])
