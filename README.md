@@ -30,6 +30,7 @@ make                                     # -> build/out/opengk01.bin + .a2l + .h
 | `make` / `make build` | assemble and link everything, fix checksums, write the image |
 | `make check` | `build`, then validate the A2L with a2ltool (see below) |
 | `make reloc` | list numeric references into movable code (should say `open: none`) |
+| `make difftest` | `build`, then compare rewritten functions with their reference in the simulator |
 | `make seedkey` | build the CCP seed & key DLLs (needs MinGW-w64) |
 | `make clean` | remove `build/out/` |
 | `python3 tools/build.py -v` | build, printing every assembler warning |
@@ -101,6 +102,9 @@ tools/
   layout.py                    module placement (layout.txt) + near-reference check
   reloc_scan.py                finds numeric references into movable code
   layout_shuffle.py            scrambled layout for relocation tests
+  cc.py                        compiles the C modules for the asw link
+  gen_c_headers.py             zone_syms.h / cal.h from the .inc files
+  difftest.py                  differential tests in the simulator (tests/diff/)
   gen_a2l.py                   A2L generator (reads the ;@a2l annotations)
 build/                         outputs (not committed)
 ```
@@ -323,6 +327,38 @@ My_Feature:
 S_MY_FEATURE ENDS
         END
 ```
+
+### C modules
+
+The firmware is moving to C, one module at a time ([plan](docs/c-migration.md),
+[compiler issues found so far](docs/compiler-issues.md)). A `.c` file anywhere
+under `firmware/asw/` or `firmware/custom/` is compiled with openc166's C166
+clang (`C166_CLANG=/path/to/clang`) and linked like an `.a66` module: it is
+listed in `layout.txt` by its `.c` path, and its code section is named after
+the file (`boost_estimate.c` -> `BOOST_ESTIMATE_PR`), so file names must be
+unique. Without `.c` files the build doesn't need clang.
+
+```c
+#include "zone_syms.h"   /* RAM variables by name, typed from their ;@a2l annotation */
+#include "cal.h"         /* calibration labels: CAL_U8(c_x), CAL_POF/CAL_PAG(ip_x) */
+
+/* assembly names are upper case in the link (A166 without $CASE) */
+extern int Sat_Add_S16(int a, int b) __asm__("SAT_ADD_S16");
+
+void My_Feature(void) __asm__("MY_FEATURE");
+void My_Feature(void)
+{
+    boost_est = (unsigned int)Sat_Add_S16((int)maf_kgh_mes, 0x10);
+}
+```
+
+For now a C module may hold code only (no variables or constants of its own),
+may not call the C runtime (`___udivsi3` ...; use `_divu32()` and friends
+from `<c166.h>`) and has no interrupt functions; `tools/cc.py` checks this.
+
+`tools/difftest.py` checks a rewrite by calling the old and new function in
+the simulator from the same random state and comparing registers and RAM;
+tests live in `tests/diff/`.
 
 ### Module layout
 

@@ -33,6 +33,7 @@ import openc166
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import cc  # noqa: E402
 import checksum  # noqa: E402
 import ids  # noqa: E402
 import intel_hex  # noqa: E402
@@ -123,8 +124,16 @@ asw = sorted(glob.glob(os.path.join(FW_DIR, "asw", "**", "*.a66"), recursive=Tru
 custom = sorted(glob.glob(os.path.join(FW_DIR, "custom", "**", "*.a66"), recursive=True))
 asw_symbols = {}
 try:
-    r, addr, usage = layout.link(asw + custom, INC, LAYOUT, FW_DIR,
-                                 cache=os.path.join(REPO, "build", "cache", "sizes.json"))
+    c_mods = cc.compile_all(INC)
+except cc.CError as e:
+    sys.exit("C FAILED:\n" + "\n".join("  " + ln for ln in str(e).split("\n")))
+if c_mods:
+    print("c     %d module(s), %s" % (len(c_mods), cc.version(cc.clang())))
+c_names = {path: name for name, path in c_mods}
+try:
+    r, addr, usage = layout.link(asw + custom + list(c_names), INC, LAYOUT, FW_DIR,
+                                 cache=os.path.join(REPO, "build", "cache", "sizes.json"),
+                                 names=c_names)
 except layout.LayoutError as e:
     print("  layout: %s" % e)
     r, addr, usage, fail = None, None, None, True
@@ -142,8 +151,8 @@ if r is not None:
             fail = True
     else:
         fail = True
-    print("asw   %d modules + %d custom    %6d bytes%s%s" % (
-        len(asw), len(custom), n, "" if r.ok and addr is not None else "  FAILED",
+    print("asw   %d modules + %d custom + %d C %6d bytes%s%s" % (
+        len(asw), len(custom), len(c_mods), n, "" if r.ok and addr is not None else "  FAILED",
         ("   (%s)" % ", ".join("%s x%d" % kv for kv in sorted(w.items()))) if w else ""))
     if usage:
         print("      " + "  ".join("%s %d%%" % (nm, 100 * (u - s0) // (e - s0)) for nm, s0, u, e in usage)
@@ -153,6 +162,11 @@ if r is not None:
             if not m.startswith("asw/"):
                 print("      %-36s at 0x%05X" % (m, addr[m]))
         os.makedirs(os.path.dirname(os.path.abspath(args.output)), exist_ok=True)
+        # PUBLIC labels and their addresses, for tools that call functions (tools/difftest.py)
+        import json
+        public = {sym.name: sym.value for sym in r.all_symbols if sym.kind == "label" and sym.exported}
+        with open(output_base + ".syms.json", "w") as sf:
+            json.dump(dict(sorted(public.items())), sf, indent=0)
         with open(output_base + ".map", "w") as mf:
             mf.write("# module placement (firmware/layout.txt), address order\n")
             for m, a in sorted(addr.items(), key=lambda kv: kv[1]):

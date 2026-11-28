@@ -1,6 +1,6 @@
 PYTHON ?= python3
 
-.PHONY: all build check reloc tools seedkey clean
+.PHONY: all build check reloc difftest headers tools seedkey clean
 
 all: build
 
@@ -14,6 +14,14 @@ check: build tools
 # numeric references into movable code (should report 'open: none')
 reloc:
 	$(PYTHON) tools/reloc_scan.py
+
+# differential tests of rewritten functions in the simulator (tests/diff/)
+difftest: build
+	$(PYTHON) tools/difftest.py
+
+# C headers from zone_syms.inc / cal.inc (build/gen/include; the build does this itself)
+headers:
+	$(PYTHON) tools/gen_c_headers.py
 
 tools:
 	tools/fetch_a2ltool.sh

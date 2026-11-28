@@ -1,0 +1,122 @@
+# Compiler issues found by the C migration
+
+Issues in openc166 and its C compiler (openc166-llvm) that the move to C runs
+into; see [c-migration.md](c-migration.md). Each entry: what happens, a minimal
+repro, what the firmware does meanwhile, and its state. Checked with
+openc166 0.6.0 and openc166-llvm at `465c5af` (clang 23.1.6).
+
+## 1. Near data assumes DPPn = n (blocker for C data)
+
+**Component:** clang back end (small model).
+
+The small model writes near data as `SOF name` and relies on DPPn = n, so a
+16-bit address reaches the first 64 KB as it is. The application runs with
+DPP0 = 24h, DPP1 = 28h, DPP2 = 25h, DPP3 = 3. Only page 3 (RAM, 0C000H-0FFFFH)
+comes out right; a constant the compiler places in flash (`X_NC`, class
+`CNEARROM`) or a variable outside page 3 is read from the wrong page, silently.
+
+```c
+static const unsigned char tab[4] = {1, 2, 3, 4};
+unsigned char get(unsigned i) { return tab[i & 3]; }
+/* MOVB RL1, [R1+#SOF _tab]: SOF of a flash address in segment 0BH goes
+   through DPP0 = 24h, i.e. into the calibration */
+```
+
+Wanted: the DPP assignment as a compiler option (TASKING's locator knows it),
+so near objects are addressed through the DPP that maps their page (A166's
+`DPPn:name` / `POF`), and placement that keeps each near object in a mapped
+page.
+
+**Meanwhile:** C modules define no data (`tools/cc.py` refuses any data
+section). RAM variables are the fixed ones from `zone_syms.h`, calibration
+reads go through `cal.h`, which computes the 16-bit address for the
+application's DPPs (or uses `_huge` where no DPP maps the page).
+
+**State:** open.
+
+## 2. Case of names between C and assembly modules
+
+**Component:** openc166 (linker), C interop.
+
+C output is `$CASE`; the firmware's assembly is not, so its PUBLIC names are
+upper case in the link (as in Keil L166). A C reference to `Sat_Add_S16` does
+not find the assembly's `Sat_Add_S16`:
+
+```
+error OC15 unresolved external 'Sat_Add_S16': no other module makes it PUBLIC or GLOBAL
+```
+
+The C side has to spell assembly names in upper case
+(`__asm__("SAT_ADD_S16")`), and a C function called from assembly must be
+exported in upper case too. This is Keil's rule, but the message doesn't say
+why the name isn't found.
+
+Wanted: OC15 naming the case-insensitive match ("... a module without $CASE
+defines SAT_ADD_S16"). Possibly an option to match names from non-`$CASE`
+modules without regard to case.
+
+**Meanwhile:** declarations of assembly functions carry an upper-case
+`__asm__` name.
+
+**State:** open.
+
+## 3. `EXTRN f : NEAR` for functions called with `CALLS`
+
+**Component:** clang back end.
+
+Every external function is declared `EXTRN name : NEAR`, also when it is
+called far (`CALLS SEG name, SOF name`) in the small model, including the
+runtime's `___udivsi3`. A166 accepts it, but the type is wrong and would
+matter for a generic `CALL` or a type check.
+
+**State:** open, cosmetic so far.
+
+## 4. Bit tests on fixed addresses load the word first
+
+**Component:** clang back end (code size).
+
+```c
+#define flags (*(volatile unsigned char *)0xFD7AU)
+if (flags & 0x04) ...        /* MOVBZ R4, 0FD7AH ; JNB R4.2, ... */
+flags &= ~0x01;              /* MOV R4, #0FEH ; ANDB 0FD7AH, RL4 */
+```
+
+0FD00H-0FDFFH (and the bit-addressable SFRs) can be tested and changed in
+place: `JNB 0FD7AH.2, ...`, `BCLR 0FD7AH.0`. The word version of the same
+`&= ~1u` does give `BCLR`, the byte one doesn't. `_getbit()` on such an
+address is worse: its inline assembly prints the address as a negative
+number (`BMOV R4.0, -752.2` for 0FD10H) and then compares.
+
+The assembly this replaces uses `JB`/`BSET`/`BCLR` everywhere, so this costs
+size in every module. A read-modify-write of a non-volatile flag word compiles
+to `MOV`, `OR`, `MOV` and is not atomic with respect to interrupts: the
+generated headers make the bit-addressable RAM volatile for that reason.
+
+**State:** open.
+
+## 5. 32/16 division
+
+Not a compiler bug: `(unsigned)(x / y)` with a 32-bit `x` calls `___udivsi3`
+(32/32), since `DIVLU` traps nothing but gives an undefined result when the
+quotient overflows 16 bits, and the compiler can't prove it doesn't. Use the
+`_divu32()` intrinsic, which is `DIVLU`, where the code has checked the range
+(as the assembly does).
+
+## 6. Simulator memory writes clear the decode cache per byte
+
+**Component:** openc166 simulator (`oc166_sim_write`).
+
+`Simulator.write()` pokes byte by byte, and every poke cleared the whole decode
+cache; a poke into a ROM image also copied the whole image. Seeding the 15.5 KB
+of RAM for one differential test call took 8.3 s.
+
+**Fix (openc166 `11cd757`, after 0.6.0):**
+`Machine::poke()` writes a block and clears the cache once; `Rom::poke8` copies
+the image only while a snapshot still shares it, as `Flash` already did. The
+same write takes 1.5 ms; snapshots still restore the original contents.
+
+**Meanwhile:** `tools/difftest.py` works with the released 0.6.0, slowly;
+`OPENC166_LIBRARY=<openc166>/build/src/libopenc166.so` uses a fixed build.
+
+**State:** fixed upstream, needs an openc166 release (then drop the note in
+`tools/difftest.py` and pin the release).

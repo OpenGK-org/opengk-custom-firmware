@@ -1,0 +1,114 @@
+"""C modules: compile firmware/**/*.c to A166 modules for the asw link.
+
+openc166's C compiler (Clang with a C166 back end, openc166-llvm) writes A166
+assembly; the build feeds it into the same link as the .a66 modules, so
+layout.txt, the near-reference check, the checksums and the A2L treat a C
+module like any other.
+
+Toolchain:
+  C166_CLANG         the C166 clang (default: build/tools/c166-clang/bin/clang,
+                     then `clang` on PATH)
+  OPENC166_RUNTIME   openc166's runtime/ (default: next to clang,
+                     <prefix>/share/openc166/runtime); only its headers are used
+
+What a C module may contain is limited until the compiler issues in
+docs/compiler-issues.md are fixed (checked after compiling, see check()):
+  - code only: no variables or constants of its own (RAM variables are the
+    fixed-address ones in zone_syms.h, calibration is in cal.h);
+  - no calls into the C runtime (___udivsi3 ...): it isn't linked yet;
+  - no interrupt functions.
+"""
+import os
+import re
+import shutil
+import subprocess
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(HERE)
+FW = os.path.join(REPO, "firmware")
+GEN_INC = os.path.join(REPO, "build", "gen", "include")
+OUT = os.path.join(REPO, "build", "c")
+
+CFLAGS = [
+    "--target=c166", "-mabi=small", "-Os", "-std=c99",
+    "-ffreestanding", "-nostdlibinc",
+    "-Wall", "-Wextra", "-Werror",
+    "-fno-ident",
+]
+
+
+class CError(Exception):
+    pass
+
+
+def clang():
+    c = os.environ.get("C166_CLANG")
+    if c:
+        return c
+    fetched = os.path.join(REPO, "build", "tools", "c166-clang", "bin", "clang")
+    if os.path.exists(fetched):
+        return fetched
+    return shutil.which("clang")
+
+
+def sources():
+    out = []
+    for top in ("asw", "custom"):
+        for d, _, files in os.walk(os.path.join(FW, top)):
+            out += [os.path.join(d, f) for f in files if f.endswith(".c")]
+    return sorted(out)
+
+
+def version(cc):
+    r = subprocess.run([cc, "--version"], capture_output=True, text=True)
+    return r.stdout.split("\n", 1)[0]
+
+
+SECTION_RE = re.compile(r"^([\w?]+)\tSECTION\t(.*)$", re.M)
+EXTRN_RE = re.compile(r"^\tEXTRN\t([\w?]+)\s*:", re.M)
+
+
+def check(rel, asm):
+    """the limits in the module docstring; returns [error message]."""
+    errs = []
+    code = [n for n, attrs in SECTION_RE.findall(asm) if attrs.startswith("CODE")]
+    data = [n for n, attrs in SECTION_RE.findall(asm) if not attrs.startswith("CODE")]
+    if len(code) != 1:
+        errs.append("%s: %d code sections (interrupt vectors?), expected 1" % (rel, len(code)))
+    if data:
+        errs.append("%s: defines data (%s); C modules can't have variables or constants of "
+                    "their own yet, see docs/compiler-issues.md" % (rel, ", ".join(data)))
+    for name in EXTRN_RE.findall(asm):
+        if name.startswith("___"):
+            errs.append("%s: needs the C runtime's %s, which isn't linked yet "
+                        "(docs/compiler-issues.md)" % (rel, name))
+    return errs
+
+
+def compile_all(include_dirs):
+    """compile every C module; returns [(layout name, generated .a66 path)]."""
+    srcs = sources()
+    if not srcs:
+        return []
+    cc = clang()
+    if not cc:
+        raise CError("firmware has C modules but no C166 clang: set C166_CLANG "
+                     "(see docs/c-migration.md)")
+    import gen_c_headers
+    gen_c_headers.generate(GEN_INC)
+    incs = ["-I" + GEN_INC] + ["-I" + d for d in include_dirs]
+    out, errs = [], []
+    for src in srcs:
+        rel = os.path.relpath(src, FW).replace(os.sep, "/")
+        dst = os.path.join(OUT, rel[:-2] + ".a66")
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        r = subprocess.run([cc] + CFLAGS + incs + ["-S", src, "-o", dst],
+                           capture_output=True, text=True)
+        if r.returncode != 0:
+            errs.append(r.stderr.strip() or "%s: clang failed" % rel)
+            continue
+        errs += check(rel, open(dst, encoding="utf-8").read())
+        out.append((rel, dst))
+    if errs:
+        raise CError("\n".join(errs))
+    return out

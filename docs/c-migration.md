@@ -1,0 +1,99 @@
+# Rewriting the firmware in C
+
+Plan for moving OPENGK01 from C166 assembly to C, compiled with openc166's C
+compiler (Clang with a C166 back end, [openc166-llvm](https://github.com/Dante383/openc166-llvm)).
+This is the compiler's first large user, so finding and fixing compiler issues
+is part of the work, not a side effect.
+
+## Approach: one module at a time
+
+The asw build links every module separately and places it from
+`firmware/layout.txt`, so a `.c` file can replace one `.a66` file and every step
+still produces a flashable image. The asw code already follows the TASKING
+Classic convention the compiler targets: R0 is the user stack, arguments are in
+R12-R15, results in R4 (R4:R5), R6-R9 are callee-saved.
+
+The bootloader goes **last**, not first:
+
+- it is about 12,500 lines and 200 functions (KWP2000, CAN, flash programming,
+  cstart);
+- other code jumps to fixed addresses inside it: the reset vector,
+  `custom/kwp_program_rx.a66` and `custom/kwp_compression.a66` use hardcoded
+  entry points such as `JMPS 8,0E10CH`. A rewrite moves all of them;
+- it is the recovery path. A bug there turns a bad flash into bench/BSL
+  recovery instead of a reflash over K-line.
+
+## Phases
+
+### Phase 0: toolchain and build (image stays byte-identical)
+
+- Pin the openc166-llvm clang release and openc166 >= 0.6.0 (the C runtime came
+  in 0.6.0) locally and in CI.
+- `tools/build.py` compiles `firmware/**/*.c` to A166 text and feeds it into
+  the same asw link as the `.a66` modules, so `layout.txt`, the near-reference
+  check, `make reloc`, the checksums and the A2L keep working. `layout.txt`
+  accepts `.c` entries.
+- C headers generated from `firmware/inc/zone_syms.inc` and
+  `firmware/cal/cal.inc`, so C uses the same names: RAM variables, `DEFA`
+  bitwords, calibration labels. A `/*@a2l ...*/` comment form lets C define
+  annotated objects for `tools/gen_a2l.py`.
+- A differential test harness on openc166's simulator: run the original asm
+  function and the C version from the same random RAM, calibration and register
+  state, compare what each wrote to memory and returned.
+
+### Phase 1: `custom/boost_estimate.a66`
+
+86 lines, our own code, one call site (`asw/map.a66`). Small, but it touches
+RAM variables, bit tests, a 32/16 `DIVLU`, and a call site that expects every
+register preserved (a C function clobbers R4, R5, R10-R15 and MDH/MDL/MDC, so
+the call site has to save them).
+
+### Phase 2: `asw/rt/`
+
+Pure functions (saturating math, interpolation, `Get_IP_*`): hot, and easy to
+test exhaustively. The RT region (0xFE200, about 7.5 KB) has almost no room left,
+so code size is critical here.
+
+### Phase 3: the rest of asw, bottom of the call graph up
+
+Plausibility and diagnostics first, then the engine functions, `comm/` later,
+`sys/` (interrupts, OS, drivers) last. The OEM code was most likely built with
+TASKING, so per-function size comparisons measure the compiler's code quality.
+Budget: about 103 KB of free flash.
+
+### Phase 4: the bootloader
+
+First make its entry points symbolic across link units (export the bsw symbol
+table to the asw link, remove the hardcoded `JMPS 8,...`), then rewrite it. The
+reset code, register self-test and RAM march tests stay in assembly. Test a full
+KWP flashing session in the simulator, then on the bench with BSL recovery at
+hand. The remaining `custom/kwp_*` modules move with it.
+
+### Stays in assembly
+
+The vector table, the page-28h trampolines, the checksum and ID tables, the
+cstart self-tests.
+
+## Expected compiler issues (to check early)
+
+1. **DPP mapping.** The firmware runs with DPP0 = 24h (calibration),
+   DPP1 = 28h, DPP2 = 25h, DPP3 = 3. The compiler's small model assumes
+   DPPn = n, so near data in C would get the wrong pages, silently. Using the
+   medium/large model instead costs an `EXTS` per access; the likely fix is a
+   DPP-map option in the compiler.
+2. Whether 32/16 division lowers to `DIVLU` or calls `__udivsi3`.
+3. Asm helpers whose callers test flags after the call, which C cannot return.
+4. `char` results returned only in RL4 at the asm boundary.
+5. Jump tables (the design notes say `JMPI` jump tables are off).
+6. `_at` on fixed bitwords (0FD00H...) and calibration constants.
+7. Interrupt register banks colliding with the firmware's banks (0FC2EH up).
+
+Each issue gets a minimal repro, a fix in openc166-llvm with a lit test, and a
+bump of the pinned compiler. Work around in the firmware only when blocked, with
+a comment pointing at the issue. Issues found so far are listed in
+[compiler-issues.md](compiler-issues.md).
+
+## Done, per module
+
+It builds, `make reloc` says `open: none`, the A2L is unchanged, the
+differential tests pass, the size change is recorded and `make check` passes.

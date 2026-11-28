@@ -1,0 +1,277 @@
+#!/usr/bin/env python3
+"""Differential tests: run a function in two firmware images and compare what it did.
+
+A rewrite (assembly to C, say) is checked by calling the old and the new version
+of a function in openc166's simulator from the same state, many times with
+random inputs, and comparing the results: return registers, callee-saved
+registers, and every byte of RAM. The reference is normally the image built from
+the commit before the rewrite (built once into build/ref/<commit>/).
+
+Each image is booted on the simulated 5WY19 board until the boot code has set
+up the bus (XPERCON, chip selects, DPPs, stack registers); that state is kept as
+a snapshot. A call then:
+
+  - restores the snapshot, disables interrupts, freezes the watchdog;
+  - sets the application's DPPs (DPP0 = 24h, DPP1 = 28h, DPP2 = 25h, DPP3 = 3),
+    the register bank (CP = 0F206H), the system stack (SP = 0F2C4H) and the user
+    stack (R0 = 0F376H);
+  - fills the compared RAM with the same random bytes in both images, then
+    applies the test's own inputs (memory and registers);
+  - pushes a return address that points at a breakpoint and jumps to the
+    function (a far call: it must end with RETS);
+  - runs until the breakpoint, or fails after `max_instructions`.
+
+Compared afterwards: the registers the test names in `returns`, R0 and R6-R9
+(TASKING's callee-saved), any registers in `preserves`, and RAM 0C000H-0FDFFH
+except the stacks (0F200H-0F37FH) and the register bank. Calibration and code
+stay as each image has them (`cal` inputs write into both).
+
+Test files are Python modules in tests/diff/, each defining:
+
+  REF = "f7748aa"                      reference commit (or an image path)
+  TESTS = [Case(...), ...]             see Case below
+
+Usage:
+  tools/difftest.py                    every test file in tests/diff/
+  tools/difftest.py tests/diff/x.py    one file
+  tools/difftest.py --runs 100         fewer random runs
+  tools/difftest.py --new IMG          compare against another image than build/out
+"""
+import argparse
+import dataclasses
+import glob
+import importlib.util
+import json
+import os
+import random
+import subprocess
+import sys
+import tarfile
+import io
+from typing import Callable, Dict, List, Optional, Tuple
+
+import openc166
+from openc166 import sim
+
+# Writing memory into the simulator cleared its decode cache for every byte
+# before openc166 0.6.1 (docs/compiler-issues.md, issue 6): seeding RAM then takes
+# seconds per call. Point OPENC166_LIBRARY at a fixed libopenc166.so meanwhile.
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(HERE)
+BOOT_INSTRUCTIONS = 1_000_000      # well past the bus setup of the boot code
+
+RAM = (0xC000, 0xFE00)            # XRAM2, XRAM1, IRAM, bit-addressable RAM
+STACKS = (0xF200, 0xF380)          # register bank 0F206H, system stack, user stack
+CP, SP, USP = 0xF206, 0xF2C4, 0xF376
+ASW_DPP = (0x24, 0x28, 0x25, 0x03)
+CALLEE_SAVED = ("R0", "R6", "R7", "R8", "R9")
+
+
+@dataclasses.dataclass
+class Case:
+    """One function to compare.
+
+    func        name of the function in the reference image (PUBLIC label)
+    new_func    its name in the new image, if different
+    inputs      inputs(rng) -> {"R12": v, ..., 0xC24B: bytes or int (a word), ...,
+                "cal": {0x90C31: bytes, ...}}; int keys are 16-bit data
+                addresses (written through the DPPs) or linear ones (>= 10000H)
+    returns     registers compared after the call ("R4", "R5", "PSW", "MDL", ...)
+    preserves   registers that must be the same after the call as before it
+    runs        random runs
+    ram_mask    [(start, end)] RAM ranges left out of the comparison
+    """
+    func: str
+    inputs: Callable[[random.Random], Dict] = lambda rng: {}
+    new_func: Optional[str] = None
+    returns: Tuple[str, ...] = ("R4",)
+    preserves: Tuple[str, ...] = ()
+    runs: int = 1000
+    ram_mask: List[Tuple[int, int]] = dataclasses.field(default_factory=list)
+    max_instructions: int = 200_000
+
+
+class Image:
+    def __init__(self, path, syms_path=None):
+        self.path = path
+        syms_path = syms_path or os.path.splitext(path)[0] + ".syms.json"
+        if not os.path.exists(syms_path):
+            raise SystemExit("%s: no symbol table (%s); rebuild with tools/build.py" % (path, syms_path))
+        self.syms = {k.upper(): v for k, v in json.load(open(syms_path)).items()}
+        self.s = sim.Simulator.from_file(path, board="5wy19")
+        self.s.set_adc(1, 0x2A0)
+        self.s.run(BOOT_INSTRUCTIONS)
+        self.sentinel = self._find_sentinel()
+        self.bp = self.s.break_at(self.sentinel)
+        self.boot = self.s.save()
+
+    def _find_sentinel(self):
+        # a breakpoint address nothing executes: an erased word at the end of calibration
+        for a in range(0x9F000, 0x9FF00, 2):
+            if self.s.read(a, 2) == b"\xff\xff":
+                return a
+        raise RuntimeError("%s: no erased word for the return breakpoint" % self.path)
+
+    def addr(self, name):
+        try:
+            return self.syms[name.upper()]
+        except KeyError:
+            raise SystemExit("%s: no PUBLIC label %s" % (self.path, name))
+
+    def call(self, func, ram, inputs, max_instructions):
+        s = self.s
+        s.load(self.boot)
+        s.watchdog_frozen = True
+        s.sfr["PSW"] = 0
+        for n, p in enumerate(ASW_DPP):
+            s.sfr["DPP%d" % n] = p
+        s.sfr["CP"] = CP
+        s.write(RAM[0], ram)
+        regs = {"R0": USP}
+        for k, v in inputs.items():
+            if k == "cal":
+                for a, data in v.items():
+                    s.write(a, data)
+            elif isinstance(k, str):
+                regs[k.upper()] = v
+            else:
+                a = s.data_address(k) if k < 0x10000 else k
+                s.write(a, v if isinstance(v, (bytes, bytearray)) else (v & 0xFFFF).to_bytes(2, "little"))
+        for k, v in regs.items():
+            if k.startswith("R") and k[1:].isdigit():
+                s.r[int(k[1:])] = v
+            else:
+                s.sfr[k] = v
+        # far return address: RETS pops IP, then CSP
+        sp = SP - 4
+        s.sfr["SP"] = sp
+        s.write(sp, (self.sentinel & 0xFFFF).to_bytes(2, "little") + (self.sentinel >> 16).to_bytes(2, "little"))
+        before = self.regs()
+        s.pc = self.addr(func)
+        start = s.instructions
+        st = s.run(max_instructions)
+        if s.pc != self.sentinel:
+            raise RuntimeError("%s did not return within %d instructions (stopped at %s: %s)"
+                               % (func, max_instructions, s.where(), st))
+        return before, self.regs(), s.read(RAM[0], RAM[1] - RAM[0]), s.instructions - start
+
+    def regs(self):
+        out = {"R%d" % i: self.s.r[i] for i in range(16)}
+        for n in ("PSW", "MDL", "MDH", "MDC", "SP"):
+            out[n] = self.s.sfr[n]
+        return out
+
+
+def random_ram(rng):
+    ram = bytearray(rng.getrandbits(8) for _ in range(RAM[1] - RAM[0]))
+    return ram
+
+
+def compare(case, ref, new, rng, verbose=False):
+    failures, steps = [], [0, 0]
+    masks = [STACKS] + list(case.ram_mask)
+    for run in range(case.runs):
+        ram = random_ram(rng)
+        inputs = case.inputs(rng)
+        # the register bank lives in the compared RAM: R1..R15 start random unless given
+        b0, a0, m0, n0 = ref.call(case.func, ram, inputs, case.max_instructions)
+        b1, a1, m1, n1 = new.call(case.new_func or case.func, ram, inputs, case.max_instructions)
+        steps[0] += n0
+        steps[1] += n1
+        diffs = []
+        for r in case.returns:
+            if a0[r] != a1[r]:
+                diffs.append("%s: ref %04X new %04X" % (r, a0[r], a1[r]))
+        for r in CALLEE_SAVED + tuple(case.preserves):
+            if a1[r] != b1[r]:
+                diffs.append("%s not preserved: %04X -> %04X" % (r, b1[r], a1[r]))
+        for off in range(len(m0)):
+            a = RAM[0] + off
+            if m0[off] != m1[off] and not any(lo <= a < hi for lo, hi in masks):
+                diffs.append("RAM %04X: ref %02X new %02X" % (a, m0[off], m1[off]))
+        if diffs:
+            failures.append((run, inputs, diffs))
+            if len(failures) >= 5:
+                break
+    return failures, steps
+
+
+def build_ref(ref):
+    """the image for a reference: a path, or a commit built into build/ref/<commit>."""
+    if os.path.exists(ref):
+        return ref
+    commit = subprocess.run(["git", "rev-parse", "--short=12", ref], cwd=REPO,
+                            capture_output=True, text=True, check=True).stdout.strip()
+    out = os.path.join(REPO, "build", "ref", commit)
+    img = os.path.join(out, "build", "out", "opengk01.bin")
+    if os.path.exists(img) and os.path.exists(os.path.splitext(img)[0] + ".syms.json"):
+        return img
+    print("ref   building %s into %s" % (commit, os.path.relpath(out, REPO)))
+    tar = subprocess.run(["git", "archive", commit], cwd=REPO, capture_output=True, check=True).stdout
+    os.makedirs(out, exist_ok=True)
+    tarfile.open(fileobj=io.BytesIO(tar)).extractall(out, filter="data")
+    # the reference's own build script, with this checkout's tools for the symbol table
+    # (old commits don't write one): tools/build.py from here, firmware/ from there
+    tools = os.path.join(out, "tools")
+    for f in ("build.py", "layout.py", "cc.py", "gen_c_headers.py"):
+        if os.path.exists(os.path.join(HERE, f)):
+            open(os.path.join(tools, f), "wb").write(open(os.path.join(HERE, f), "rb").read())
+    r = subprocess.run([sys.executable, os.path.join(tools, "build.py"), "--no-a2l"], cwd=out,
+                       capture_output=True, text=True)
+    if r.returncode != 0:
+        raise SystemExit("reference build of %s failed:\n%s%s" % (commit, r.stdout[-2000:], r.stderr[-2000:]))
+    return img
+
+
+def load_tests(path):
+    spec = importlib.util.spec_from_file_location(os.path.basename(path)[:-3], path)
+    m = importlib.util.module_from_spec(spec)
+    sys.path.insert(0, HERE)
+    spec.loader.exec_module(m)
+    return m
+
+
+def main():
+    ver = tuple(int(x) for x in getattr(openc166, "__version__", "0.6.0").split(".")[:3] if x.isdigit())
+    if ver <= (0, 6, 0) and not os.environ.get("OPENC166_LIBRARY"):
+        print("note  openc166 %s writes simulator memory slowly (docs/compiler-issues.md, issue 6); "
+              "set OPENC166_LIBRARY to a fixed build" % getattr(openc166, "__version__", "?"))
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("files", nargs="*")
+    ap.add_argument("--new", default=os.path.join(REPO, "build", "out", "opengk01.bin"))
+    ap.add_argument("--runs", type=int, default=None, help="random runs per case (default: the case's)")
+    ap.add_argument("--seed", type=int, default=1)
+    a = ap.parse_args()
+    files = a.files or sorted(glob.glob(os.path.join(REPO, "tests", "diff", "test_*.py")))
+    new = Image(a.new)
+    images, bad = {}, 0
+    for f in files:
+        m = load_tests(f)
+        refp = build_ref(m.REF)
+        if refp not in images:
+            images[refp] = Image(refp)
+        ref = images[refp]
+        for case in m.TESTS:
+            if a.runs:
+                case = dataclasses.replace(case, runs=a.runs)
+            rng = random.Random("%d/%s/%s" % (a.seed, os.path.basename(f), case.func))
+            fails, steps = compare(case, ref, new, rng)
+            name = "%s: %s" % (os.path.relpath(f, REPO), case.func)
+            if fails:
+                bad += 1
+                print("FAIL  %s" % name)
+                for run, inputs, diffs in fails:
+                    print("      run %d, inputs %s" % (run, {k: (hex(v) if isinstance(v, int) else v)
+                                                          for k, v in inputs.items()}))
+                    for d in diffs[:8]:
+                        print("        " + d)
+            else:
+                print("ok    %-50s %5d runs   instructions ref %d  new %d (%+.0f%%)" % (
+                    name, case.runs, steps[0], steps[1],
+                    100.0 * (steps[1] - steps[0]) / steps[0] if steps[0] else 0))
+    sys.exit(1 if bad else 0)
+
+
+if __name__ == "__main__":
+    main()

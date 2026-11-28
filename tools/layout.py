@@ -106,7 +106,7 @@ def place(regions, sizes, fixed):
     return addr, usage
 
 
-def link(files, include_dirs, layout_path, fw_dir, cache=None):
+def link(files, include_dirs, layout_path, fw_dir, cache=None, names=None):
     """link the application per layout.txt.
 
     Module sizes come from assembling each module on its own (instruction sizes
@@ -115,10 +115,14 @@ def link(files, include_dirs, layout_path, fw_dir, cache=None):
     section at its layout address.  If a linked size differs from the one used,
     the placement is redone.  Returns (openc166 result, {module: address},
     region usage); address map and usage are None when the link failed.
+
+    names: {file: layout name} for files that aren't the module's source (a C
+    module's generated assembly is listed in layout.txt by its .c path).
     """
+    names = names or {}
     srcs = [(f, open(f, "rb").read()) for f in files]
-    rel = {f: os.path.relpath(f, fw_dir).replace(os.sep, "/") for f, _ in srcs}
-    sec, fixed = {}, set()
+    rel = {f: names.get(f) or os.path.relpath(f, fw_dir).replace(os.sep, "/") for f, _ in srcs}
+    sec, fixed, by_sec = {}, set(), {}
     for f, s in srcs:
         try:
             sec[f], at = section_of(s)
@@ -126,6 +130,12 @@ def link(files, include_dirs, layout_path, fw_dir, cache=None):
             raise LayoutError("%s: %s" % (rel[f], e))
         if at is not None:
             fixed.add(rel[f])
+        # A166 combines sections of the same name across modules, which would
+        # place two modules as one (names are case-insensitive)
+        other = by_sec.setdefault(sec[f].upper(), rel[f])
+        if other != rel[f]:
+            raise LayoutError("%s and %s both have code section %s; rename one (a C module's "
+                              "is named after its file)" % (other, rel[f], sec[f]))
 
     inc = hashlib.sha256(getattr(openc166, "__version__", "").encode())
     for d in include_dirs:
