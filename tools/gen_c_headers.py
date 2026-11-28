@@ -44,11 +44,13 @@ import argparse
 import os
 import re
 
+import layout
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 FW = os.path.join(REPO, "firmware")
 
-ASW_DPP = {0: 0x24, 1: 0x28, 2: 0x25, 3: 0x03}
+ASW_DPP = dict(enumerate(layout.ASW_DPP))
 
 CTYPE = {
     "UBYTE": "unsigned char", "SBYTE": "signed char",
@@ -137,10 +139,13 @@ def gen_zone(src, dst):
 #define ZS_U32(n) (*(unsigned long *)n##__addr)
 #define ZS_S32(n) (*(signed long *)n##__addr)
 
-/* A flag: a variable whose annotation has mask= (one bit of a byte or word). */
-#define ZS_TEST(n) (((n) & n##__mask) != 0)
-#define ZS_SET(n)  ((n) |= n##__mask)
-#define ZS_CLR(n)  ((n) &= (__typeof__(n))~n##__mask)
+/* A flag: a variable whose annotation has mask= (one bit of a byte or word).
+   Through its fixed address, so in the bit-addressable RAM the compiler can
+   test and change the bit in place (JB, BSET, BCLR), as the assembly does. */
+#define ZS_FLAG(n) (*(volatile __typeof__(n) *)n##__addr)
+#define ZS_TEST(n) ((ZS_FLAG(n) & n##__mask) != 0)
+#define ZS_SET(n)  (ZS_FLAG(n) |= n##__mask)
+#define ZS_CLR(n)  (ZS_FLAG(n) &= (__typeof__(n))~n##__mask)
 
 """)
         f.write("\n".join(lines))

@@ -53,9 +53,7 @@ from typing import Callable, Dict, List, Optional, Tuple
 import openc166
 from openc166 import sim
 
-# Writing memory into the simulator cleared its decode cache for every byte
-# before openc166 0.6.1 (docs/compiler-issues.md, issue 6): seeding RAM then takes
-# seconds per call. Point OPENC166_LIBRARY at a fixed libopenc166.so meanwhile.
+from layout import ASW_DPP
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
@@ -64,7 +62,6 @@ BOOT_INSTRUCTIONS = 1_000_000      # well past the bus setup of the boot code
 RAM = (0xC000, 0xFE00)            # XRAM2, XRAM1, IRAM, bit-addressable RAM
 STACKS = (0xF200, 0xF380)          # register bank 0F206H, system stack, user stack
 CP, SP, USP = 0xF206, 0xF2C4, 0xF376
-ASW_DPP = (0x24, 0x28, 0x25, 0x03)
 CALLEE_SAVED = ("R0", "R6", "R7", "R8", "R9")
 
 
@@ -238,10 +235,6 @@ def load_tests(path):
 
 
 def main():
-    ver = tuple(int(x) for x in getattr(openc166, "__version__", "0.6.0").split(".")[:3] if x.isdigit())
-    if ver <= (0, 6, 0) and not os.environ.get("OPENC166_LIBRARY"):
-        print("note  openc166 %s writes simulator memory slowly (docs/compiler-issues.md, issue 6); "
-              "set OPENC166_LIBRARY to a fixed build" % getattr(openc166, "__version__", "?"))
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("files", nargs="*")
     ap.add_argument("--new", default=os.path.join(REPO, "build", "out", "opengk01.bin"))

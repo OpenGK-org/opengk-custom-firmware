@@ -27,6 +27,10 @@ import re
 
 import openc166
 
+# The data pages DPP0..DPP3 hold while the application runs (cstart sets them):
+# near data in C (NOF) is addressed through them.
+ASW_DPP = (0x24, 0x28, 0x25, 0x03)
+
 SECTION_RE = re.compile(rb"^([ \t]*([\w?]+)[ \t]+SECTION[ \t]+CODE)([ \t]+AT[ \t]+0*([0-9A-F]+)H)?",
                         re.I | re.M)
 
@@ -173,7 +177,7 @@ def link(files, include_dirs, layout_path, fw_dir, cache=None, names=None):
     regions = read(layout_path)
     for _ in range(3):
         addr, usage = place(regions, sizes, fixed)
-        r = openc166.assemble_many(srcs, include_dirs=include_dirs, origin=0,
+        r = openc166.assemble_many(srcs, include_dirs=include_dirs, origin=0, dpps=ASW_DPP,
                                    sections={sec[f]: addr[rel[f]] for f, _ in srcs if rel[f] in addr})
         if not r.ok:
             return r, None, None

@@ -28,7 +28,7 @@ The bootloader goes **last**, not first:
 ### Phase 0: toolchain and build (image stays byte-identical)
 
 - Pin the openc166-llvm clang release and openc166 >= 0.6.0 (the C runtime came
-  in 0.6.0) locally and in CI.
+  in 0.6.0) locally and in CI. Now openc166-llvm 0.2.0 and openc166 0.7.0.
 - `tools/build.py` compiles `firmware/**/*.c` to A166 text and feeds it into
   the same asw link as the `.a66` modules, so `layout.txt`, the near-reference
   check, `make reloc`, the checksums and the A2L keep working. `layout.txt`
@@ -89,7 +89,7 @@ cstart self-tests.
    DPP1 = 28h, DPP2 = 25h, DPP3 = 3. The compiler's small model assumes
    DPPn = n, so near data in C would get the wrong pages, silently. Using the
    medium/large model instead costs an `EXTS` per access; the likely fix is a
-   DPP-map option in the compiler.
+   DPP-map option in the compiler. Fixed: `NOF` and `--dpp` (openc166 0.7.0).
 2. Whether 32/16 division lowers to `DIVLU` or calls `__udivsi3`.
 3. Asm helpers whose callers test flags after the call, which C cannot return.
 4. `char` results returned only in RL4 at the asm boundary.

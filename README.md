@@ -362,7 +362,7 @@ from `<c166.h>`) and has no interrupt functions; `tools/cc.py` checks this.
 
 `tools/difftest.py` checks a rewrite by calling the old and new function in
 the simulator from the same random state and comparing registers and RAM;
-tests live in `tests/diff/`.
+tests live in `tests/diff/`, and CI runs them.
 
 ### Module layout
 

@@ -2,8 +2,19 @@
 
 Issues in openc166 and its C compiler (openc166-llvm) that the move to C runs
 into; see [c-migration.md](c-migration.md). Each entry: what happens, a minimal
-repro, what the firmware does meanwhile, and its state. Checked with
-openc166 0.6.0 and openc166-llvm at `465c5af` (clang 23.1.6).
+repro, what the firmware does meanwhile, and its state. Found with
+openc166 0.6.0 and openc166-llvm at `465c5af` (clang 23.1.6); the states are
+checked against openc166 0.7.0 and openc166-llvm 0.2.0, which the build pins.
+
+| # | Issue | State |
+|---|-------|-------|
+| 1 | Near data assumes DPPn = n | fixed (0.7.0 / 0.2.0) |
+| 2 | Case of names between C and assembly | fixed (0.7.0): OC15 explains |
+| 3 | `EXTRN` types | functions fixed (0.2.0); `char` variables still `WORD` |
+| 4 | Bit tests on fixed addresses | fixed (0.2.0) |
+| 5 | 32/16 division | not a bug: `_divu32()` |
+| 6 | Simulator writes clear the decode cache per byte | fixed (0.6.1) |
+| 7 | Carry and borrow checks become a 0/1 value | **open** |
 
 ## 1. Near data assumes DPPn = n (blocker for C data)
 
@@ -27,12 +38,18 @@ so near objects are addressed through the DPP that maps their page (A166's
 `DPPn:name` / `POF`), and placement that keeps each near object in a mapped
 page.
 
-**Meanwhile:** C modules define no data (`tools/cc.py` refuses any data
-section). RAM variables are the fixed ones from `zone_syms.h`, calibration
-reads go through `cal.h`, which computes the 16-bit address for the
-application's DPPs (or uses `_huge` where no DPP maps the page).
+**Fix (openc166-llvm 0.2.0, openc166 0.7.0):** the compiler writes near data
+as `NOF name`, and the linker turns that into the address through the DPP
+that holds the page (`--dpp`, Python `dpps=`, clang `-mdpp=`); near sections
+are placed only in pages a DPP holds. The asw link passes the application's
+DPPs (`layout.ASW_DPP`). The repro now gives `MOVB RL4, [R12+#NOF _tab]`.
 
-**State:** open.
+**Firmware:** C modules still define no data (`tools/cc.py` refuses data
+sections), for reasons outside the compiler now: nothing initialises C RAM
+(the startup is the OEM's), and the flash page that DPP1 holds (28h) is full.
+`cal.h` keeps computing calibration addresses itself.
+
+**State:** fixed.
 
 ## 2. Case of names between C and assembly modules
 
@@ -55,10 +72,16 @@ Wanted: OC15 naming the case-insensitive match ("... a module without $CASE
 defines SAT_ADD_S16"). Possibly an option to match names from non-`$CASE`
 modules without regard to case.
 
-**Meanwhile:** declarations of assembly functions carry an upper-case
-`__asm__` name.
+**Fix (openc166 0.7.0):**
 
-**State:** open.
+```
+error OC15 unresolved external 'Foo': b.a66 makes 'FOO' public: a module without
+$CASE gives the linker its names in upper case, so spell it 'FOO' here
+```
+
+The firmware keeps the upper-case `__asm__` names; that is Keil's rule.
+
+**State:** fixed.
 
 ## 3. `EXTRN f : NEAR` for functions called with `CALLS`
 
@@ -72,7 +95,10 @@ matter for a generic `CALL` or a type check.
 Variables get the wrong type too: `EXTRN LV_MAF_ERR : WORD` for an
 `unsigned char`, where A166 has `BYTE`.
 
-**State:** open, cosmetic so far.
+**Fix (openc166-llvm 0.2.0):** functions are `EXTRN name : FAR`. A `char`
+variable is still `EXTRN name : WORD`.
+
+**State:** functions fixed; the `char` variable type is open, cosmetic.
 
 ## 4. Bit tests on fixed addresses load the word first
 
@@ -95,7 +121,15 @@ size in every module. A read-modify-write of a non-volatile flag word compiles
 to `MOV`, `OR`, `MOV` and is not atomic with respect to interrupts: the
 generated headers make the bit-addressable RAM volatile for that reason.
 
-**State:** open.
+**Fix (openc166-llvm 0.2.0):** `JNB 0FD7AH.2`, `BCLR 0FD7AH.0`,
+`BSET 0FD7AH.7`, including the odd byte of a word (`JB 0FD42H.11` for bit 3 of
+0FD43H). `_getbit()` gives `MOV`, `SHR`, `AND` (a `BMOV` would be shorter).
+
+The compiler sees this only where it knows the address: `ZS_TEST`, `ZS_SET`
+and `ZS_CLR` in `zone_syms.h` go through `name__addr` instead of the
+`extern`, whose address only the linker knows.
+
+**State:** fixed.
 
 ## 5. 32/16 division
 
@@ -118,11 +152,8 @@ of RAM for one differential test call took 8.3 s.
 the image only while a snapshot still shares it, as `Flash` already did. The
 same write takes 1.5 ms; snapshots still restore the original contents.
 
-**Meanwhile:** `tools/difftest.py` works with the released 0.6.0, slowly;
-`OPENC166_LIBRARY=<openc166>/build/src/libopenc166.so` uses a fixed build.
-
-**State:** fixed upstream, needs an openc166 release (then drop the note in
-`tools/difftest.py` and pin the release).
+**State:** fixed in openc166 0.6.1. The differential tests (`make difftest`)
+take about 2 minutes.
 
 ## 7. Carry and borrow checks become a 0/1 value first
 
@@ -151,6 +182,8 @@ compare, `CMP R5, #0` and a conditional move, instead of `SUB` / `JMP cc_NC` /
 what `asw/rt/rt_sat` is). Also seen: `MOV R2, #0` / `ADDC R3, R2` for
 `ADDC R3, #0`.
 
+Still the same with openc166-llvm 0.2.0.
+
 **State:** open.
 
 ## Phase 1 measurements: `custom/boost_estimate`
@@ -160,3 +193,6 @@ what `asw/rt/rt_sat` is). Also seen: `MOV R2, #0` / `ADDC R3, R2` for
   without that, the C is about 20 bytes larger, from issues 4 and 7.
 - Differential test: 5000 random runs, identical RAM; 1 % fewer instructions.
 - `_divu32()` gives the `DIVLU` the assembly used.
+- With openc166-llvm 0.2.0 (issue 4 fixed, flags through their addresses):
+  162 bytes, 12 % fewer instructions than the assembly. The rest of the gap
+  is issue 7.

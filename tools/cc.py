@@ -11,10 +11,12 @@ Toolchain:
   OPENC166_RUNTIME   openc166's runtime/ (default: next to clang,
                      <prefix>/share/openc166/runtime); only its headers are used
 
-What a C module may contain is limited until the compiler issues in
-docs/compiler-issues.md are fixed (checked after compiling, see check()):
+What a C module may contain is limited (checked after compiling, see check()):
   - code only: no variables or constants of its own (RAM variables are the
-    fixed-address ones in zone_syms.h, calibration is in cal.h);
+    fixed-address ones in zone_syms.h, calibration is in cal.h). The compiler
+    addresses near data through the application's DPPs (NOF, layout.ASW_DPP),
+    but nothing initialises C RAM (the startup is the OEM's) and no flash
+    page that a DPP holds has room for near constants;
   - no calls into the C runtime (___udivsi3 ...): it isn't linked yet;
   - no interrupt functions.
 """
@@ -87,7 +89,7 @@ def check(rel, asm):
         errs.append("%s: %d code sections (interrupt vectors?), expected 1" % (rel, len(code)))
     if data:
         errs.append("%s: defines data (%s); C modules can't have variables or constants of "
-                    "their own yet, see docs/compiler-issues.md" % (rel, ", ".join(data)))
+                    "their own yet (see the docstring of tools/cc.py)" % (rel, ", ".join(data)))
     for name in EXTRN_RE.findall(asm):
         if name.startswith("___"):
             errs.append("%s: needs the C runtime's %s, which isn't linked yet "
