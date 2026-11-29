@@ -25,6 +25,7 @@ checked against openc166 0.7.4 and openc166-llvm 0.2.5, which the build pins.
 | 15 | A search loop keeps two induction variables | fixed (0.2.5); see 16 |
 | 16 | A search loop copies its position to reuse it after the loop | **open** |
 | 17 | A byte compare leaves a dead zero-extension in the loop | **open** |
+| 18 | Rounding a product to its high word is a 32-bit add | **open** |
 
 ## 1. Near data assumes DPPn = n (blocker for C data)
 
@@ -520,6 +521,31 @@ have byte halves (R0-R7) when they're compared as bytes.
 
 **State:** open.
 
+## 18. Rounding a product to its high word is a 32-bit add
+
+**Component:** clang back end (code size, speed). Seen in `asw/rt/rt_ip2d.c`
+and `asw/rt/rt_ip3d.c` (openc166-llvm 0.2.5), in every interpolation step.
+
+```c
+unsigned rnd(unsigned y, unsigned a, unsigned b)
+{
+    return y + (unsigned)(((unsigned long)a * b + 0x8000U) >> 16);
+}
+```
+
+```
+MULU R14, R13 / MOV R5, MDL / MOV R4, MDH / ADD R5, #32768 / ADDC R4, #0 / ADD R4, R12
+```
+
+Adding 8000H and keeping the high word is the high word plus bit 15 of the
+low one. The assembly gets bit 15 into the carry by adding MDL to itself and
+adds it with the high word in one go: `ADD MDL, MDL / ADDC R12, MDH` (the
+lookups do `ADD MDL, 0FE0EH / ADDC R4, MDH_FE0C`), 2 instructions where the C
+has 4, and no registers. Wanted: that, or `MOV R5, MDL / ADD R5, R5 / ADDC
+R12, MDH`. A 2D lookup has one such step, a 3D lookup up to three.
+
+**State:** open.
+
 ## Phase 1 measurements: `custom/boost_estimate`
 
 - Assembly 184 bytes, C 178. The assembly saved and restored R4-R6, PSW and
@@ -583,9 +609,32 @@ The assembly reads the axis through DPP0 (switched to the axis page for the
 search) and the table with `EXTP`; the C reads both with `EXTP` through
 `_mkfp` (issues 12, 13), so DPP0 stays 24h. What's left: the search step is 6
 instructions with a register copy (issue 16), the byte-axis variants zero-
-extend and compare bytes as words (issue 17), and the assembly compares with
+extend and compare bytes as words (issue 17), the rounding takes 4
+instructions where the assembly needs 2 (issue 18), and the assembly compares with
 memory operands and uses `[Rw+]`. The module stays in region F (RT has about
 230 bytes left).
+
+## Phase 2 measurements: `asw/rt/rt_ip3d` (the 3D table lookups)
+
+openc166-llvm 0.2.5. 7 functions, 3000 differential runs each (random maps in
+RAM, and the firmware's own calibration maps), identical results.
+
+| Function | asm | C | Instructions |
+|----------|----:|--:|-------------:|
+| Get_IP_Word_3D_Table_DWord_XWord_YWord | 280 | 390 | +61 % |
+| Get_IP_Byte_3D_Table_DWord_XWord_YByte | 296 | 430 | +67 % |
+| Get_IP_Word_3D_Table_DWord_XWord_YByte | 286 | 404 | +70 % |
+| Get_IP_Byte_3D_Table_DWord_XByte_YByte | 292 | 474 | +88 % |
+| Get_IP_Word_3D_Table_DWord_XByte_YWord | 290 | 414 | +69 % |
+| Get_IP_Word_3D_Table_DWord_XByte_YByte | 296 | 424 | +70 % |
+| Get_IP_Byte_3D_Table_DWord_XByte_YWord | 292 | 434 | +75 % |
+| **Total** | **2032** | **2970** | |
+
+Two searches (issues 16, 17) and up to three interpolation steps (issue 18)
+per lookup; the assembly searches with memory compares through DPP0, which
+the C leaves alone. Interpolating out of line (`noinline`) makes the module
+2368 bytes and costs 87-104 % more instructions than the assembly, so the
+steps stay inline. In region F with the 2D lookups.
 
 ## Phase 3 measurements
 

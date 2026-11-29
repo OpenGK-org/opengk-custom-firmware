@@ -237,11 +237,17 @@ def check_near(r, lines=None):
     Returns [(module, line, message, module of the target)].
     """
     lines = lines or listing_lines(r)
-    val, owner = {}, {}
+    # a label resolves to its own module's first, then to a PUBLIC one: modules
+    # may have local labels of the same name (C modules: ?LBB1_11 and so on)
+    local, public = {}, {}
     for s in r.all_symbols:
         if s.kind == "label":
-            val[s.name.upper()] = s.value
-            owner[s.name.upper()] = s.module
+            local[(s.module, s.name.upper())] = s
+            if s.exported:
+                public[s.name.upper()] = s
+
+    def find(mod, t):
+        return local.get((mod, t)) or public.get(t)
     bad = []
     table = None
     for mod, line, addr, src in lines:
@@ -251,11 +257,12 @@ def check_near(r, lines=None):
             table = m.group(1).upper()
             continue
         if re.match(r"\s*DW\s+SOF\s+[\w?]+\s*(;|$)", src, re.I):
-            t = SOF_RE.search(code).group(1).upper()
-            ref = val.get(table) if table else addr
-            if t in val and ref is not None and val[t] >> 16 != ref >> 16:
+            t = find(mod, SOF_RE.search(code).group(1).upper())
+            d = find(mod, table) if table else None
+            ref = (d.value if d else None) if table else addr
+            if t and ref is not None and t.value >> 16 != ref >> 16:
                 bad.append((mod, line, "jump-table entry %s (0x%05X) not in the segment of %s (0x%05X)"
-                            % (t, val[t], table or "the table", ref), owner.get(t)))
+                            % (t.name.upper(), t.value, table or "the table", ref), t.module))
             continue
         if code.strip() and not code.strip().startswith(("DW", "DB")) \
                 and not re.fullmatch(r"[\w?]+:", code.strip()):
@@ -264,15 +271,15 @@ def check_near(r, lines=None):
             continue
         m = NEAR_RE.match(code)
         if m:
-            t = (m.group(2) or m.group(4)).upper()
-            if t in val and val[t] >> 16 != addr >> 16:
+            t = find(mod, (m.group(2) or m.group(4)).upper())
+            if t and t.value >> 16 != addr >> 16:
                 bad.append((mod, line, "%s %s: target 0x%05X is in another segment"
-                            % ((m.group(1) or m.group(3)).upper(), t, val[t]), owner.get(t)))
+                            % ((m.group(1) or m.group(3)).upper(), t.name.upper(), t.value), t.module))
             continue
         m = SOF_RE.search(code)
         if m and not re.search(r"\bSEG\b", code, re.I) and not code.strip().upper().startswith("DW"):
-            t = m.group(1).upper()
-            if t in val and val[t] >> 16 != addr >> 16:
+            t = find(mod, m.group(1).upper())
+            if t and t.value >> 16 != addr >> 16:
                 bad.append((mod, line, "SOF %s: offset-only pointer to 0x%05X in another segment"
-                            % (t, val[t]), owner.get(t)))
+                            % (t.name.upper(), t.value), t.module))
     return bad

@@ -84,8 +84,25 @@ DPP0 to the axis page during the search; the C reads both with `EXTP`
 pointing at a table. Callers of the byte variants read RL4 only, and no
 caller reads flags or MDL/MDH after a lookup. With openc166-llvm 0.2.5 the C
 is 27 % larger and runs 43-65 % more instructions (compiler issues 16, 17;
-it was 58 % and about twice with 0.2.3), so it sits in region F for now. The
-3D lookups (`rt_x*`) are the same search twice and come next.
+it was 58 % and about twice with 0.2.3), so it sits in region F for now.
+
+`rt/rt_ip3d.c` (done; the seven 3D table lookups, `rt_x*`,
+`tests/diff/test_rt_ip3d.py`). The same search on each axis, then up to three
+interpolation steps; the two modules share `rt/ip.h`. R13 goes with the
+descriptor's first axis and R14 with the second, so the OEM's X is the
+second axis and Y the first (`..._XByte_YWord`: R14 on bytes, R13 on words).
+In the byte-table variants the assembly lets the high byte of a byte-axis
+input into one interpolation operand; the C does the same. For R13 no caller
+gives it a high byte, but ti_cast passes `vo`, a word, in R14 to
+`..._XByte_YByte`. As with the 2D lookups the callers read RL4 only from the
+byte variants, nothing after a lookup reads flags (one caller pushes R5 and
+pops it into a register it overwrites), and DPP0 stays 24H. The C is 46 %
+larger (2970 bytes, against 2032) and runs 61-88 % more instructions:
+the search steps (compiler issue 16) and the memory compares and `[Rw+]` of
+the assembly, and the rounding (issue 18). Interpolating out of line would
+save 600 bytes and cost about 25 % more instructions, so it stays inline.
+The module is in region F with the 2D lookups. Still assembly in `rt/`:
+`rt_axis` and `rt_ip`.
 
 ### Phase 3: the rest of asw, bottom of the call graph up
 

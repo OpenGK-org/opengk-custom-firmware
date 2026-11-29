@@ -22,7 +22,7 @@
  * below 4000H (pages 24H-26H, the calibration), where both read the same
  * bytes.
  */
-#include <c166.h>
+#include "ip.h"
 
 struct ip2d {
     unsigned data, data_pag;
@@ -38,34 +38,10 @@ unsigned char Get_IP_Byte_2D_Table_DWord_YByte(const struct ip2d *t, unsigned x)
 unsigned Get_IP_Word_2D_Table_DWord_YByte(const struct ip2d *t, unsigned x)
     __asm__("GET_IP_WORD_2D_TABLE_DWORD_YBYTE");
 
-static inline __attribute__((always_inline))
-unsigned rd(unsigned pag, unsigned off, int byte)
-{
-    if (byte)
-        return *(const unsigned char _far *)_mkfp(off, pag);
-    return *(const unsigned _far *)_mkfp(off, pag);
-}
-
-/* y0 moved towards y1 by |y1 - y0| * frac / 10000H, rounded half up */
-static inline __attribute__((always_inline))
-unsigned lerp(unsigned y0, unsigned y1, unsigned frac)
-{
-    unsigned long p;
-    if (y1 >= y0) {
-        p = (unsigned long)(y1 - y0) * frac;
-        return y0 + (unsigned)((p + 0x8000U) >> 16);
-    }
-    p = (unsigned long)(y0 - y1) * frac;
-    return y0 - (unsigned)((p + 0x8000U) >> 16);
-}
-
-/* the table offset of the breakpoint at axis offset i (i is a multiple of xs) */
-#define IDX(i)  (xs == ys ? (i) : xs < ys ? (i) * 2 : (i) / 2)
-
 /* xb, yb: axis and table of bytes (else words). A byte axis compares the low
-   byte of x only. */
-static inline __attribute__((always_inline))
-unsigned ip2d(const struct ip2d *t, unsigned x, int xb, int yb)
+   byte of x only. The search is ip_find's, with the early returns of the
+   assembly (faster here than ip_find's single exit). */
+IP_INLINE unsigned ip2d(const struct ip2d *t, unsigned x, int xb, int yb)
 {
     const unsigned xs = xb ? 1 : 2, ys = yb ? 1 : 2;
     const unsigned apag = t->axis_pag, dpag = t->data_pag;
@@ -74,24 +50,24 @@ unsigned ip2d(const struct ip2d *t, unsigned x, int xb, int yb)
 
     if (xb)
         x &= 0xFF;
-    p = first + xs * rd(apag, first, xb);       /* the last breakpoint */
+    p = first + xs * ip_rd(apag, first, xb);       /* the last breakpoint */
     first += xs;
-    a = rd(apag, p, xb);
+    a = ip_rd(apag, p, xb);
     if (x < a) {
-        if (x <= rd(apag, first, xb))
-            return rd(dpag, d, yb);
+        if (x <= ip_rd(apag, first, xb))
+            return ip_rd(dpag, d, yb);
         do {
             p -= xs;
-            a = rd(apag, p, xb);
+            a = ip_rd(apag, p, xb);
         } while (x < a);
         if (x != a) {
             unsigned frac = _divu32((unsigned long)(x - a) << 16,
-                                    rd(apag, p + xs, xb) - a);
-            d += IDX(p - first);
-            return lerp(rd(dpag, d, yb), rd(dpag, d + ys, yb), frac);
+                                    ip_rd(apag, p + xs, xb) - a);
+            d += IP_SCALE(p - first, xs, ys);
+            return ip_lerp(ip_rd(dpag, d, yb), ip_rd(dpag, d + ys, yb), frac);
         }
     }
-    return rd(dpag, d + IDX(p - first), yb);
+    return ip_rd(dpag, d + IP_SCALE(p - first, xs, ys), yb);
 }
 
 unsigned Get_IP_Word_2D_Table_DWord_YWord(const struct ip2d *t, unsigned x)
