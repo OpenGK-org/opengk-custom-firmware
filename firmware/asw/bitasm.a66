@@ -373,7 +373,7 @@ L_E3548:                 ; 0xe3548
         SHL R12,#02H
         ADD R12,#DATA16 01237H
         MOV R13,#DATA16 00020H
-        MOV R14,#0FH
+        MOV R14,#0FH        ;@reloc-ok limit for multipied_r12_r13_UGT_r14_rets_r4, not a segment
         CALLS SEG multipied_r12_r13_UGT_r14_rets_r4, SOF multipied_r12_r13_UGT_r14_rets_r4
         MOV kwp_m_knk_lvl,R4
         MOVBZ R12,iga_av_0

@@ -19,6 +19,10 @@ checked against openc166 0.7.3 and openc166-llvm 0.2.3, which the build pins.
 | 9 | 32-bit signed overflow doesn't use V | fixed (0.2.2) |
 | 10 | Compares with a memory operand load it first | fixed (0.2.3) |
 | 11 | Compares the flags already hold | fixed (0.2.3) |
+| 12 | `_huge` reads don't use `[Rw+#data16]` | **open** |
+| 13 | `_far` is linear: page/offset conversion and 32-bit arithmetic | **open** |
+| 14 | Bytes zero-extended twice, compared as words | **open** |
+| 15 | A search loop keeps two induction variables | **open** |
 
 ## 1. Near data assumes DPPn = n (blocker for C data)
 
@@ -321,6 +325,129 @@ compare is gone (`JMP cc_ULE, L2 / ... L2: JMP cc_NE, L4`).
 
 **State:** fixed.
 
+## 12. Reads through `_huge` pointers don't use `[Rw+#data16]`
+
+**Component:** clang back end (code size, speed). Seen in `asw/rt/rt_ip2d.c`
+(openc166-llvm 0.2.3).
+
+```c
+unsigned disp(const unsigned _huge *p) { return p[1] + p[3]; }
+unsigned near_disp(const unsigned *p) { return p[1] + p[3]; }
+```
+
+The near version uses the displacement (`MOV R5, [R12+#2] / MOV R4,
+[R12+#6]`); the `_huge` one copies the pointer, adds to both words and
+extends each read on its own:
+
+```
+MOV R4, R12 / MOV R5, R13 / ADD R4, #2 / ADDC R5, #0 / EXTS R5, #1 / MOV R5, [R4]
+ADD R12, #6 / ADDC R13, #0 / EXTS R13, #1 / MOV R4, [R12]
+```
+
+`EXTS` overrides the segment of the long and indirect accesses in the next 1-4
+instructions, `[Rw+#data16]` included, and the assembly uses that
+(`EXTP R12, #2 / MOV R5, [R1+] / MOV R2, [R1]`). Wanted:
+`EXTS R13, #2 / MOV R5, [R12+#2] / MOV R4, [R12+#6]`. The carry into the
+segment is the one thing that differs from near code; see issue 13 for
+objects that don't cross a segment, where there is none.
+
+**State:** open.
+
+## 13. `_far` is a linear address: every page/offset pair is converted, and its arithmetic is 32-bit
+
+**Component:** clang back end (design; code size, speed). Seen in
+`asw/rt/rt_ip2d.c`.
+
+The firmware's table descriptors hold page offset and page, TASKING's `_far`
+layout; the assembly reads through `EXTP Rpag, #n` with the offset as it is.
+Here `_far` has the `_huge` layout (the guide explains why), so building one
+from the pair costs a conversion each time:
+
+```c
+unsigned far_rd(unsigned off, unsigned pag) { return *(const unsigned _far *)_mkfp(off, pag); }
+/* MOV R4, R13 / SHR R4, #2 / SHL R13, #14 / AND R12, #16383 / OR R12, R13
+   EXTS R4, #1 / MOV R4, [R12]          where EXTP R13, #1 / MOV R4, [R12] does it */
+```
+
+and stepping through a table is 32-bit, a carry into the segment on every
+step:
+
+```c
+do p--; while (x < *p);                 /* const unsigned _huge *p */
+/* ADD R12, #65534 / ADDC R13, #65535 / EXTS R13, #1 / MOV R4, [R12] / CMP / JMP */
+```
+
+`rt_ip2d.c` avoids the 32-bit arithmetic by keeping 16-bit offsets and
+building a pointer for each read (`_mkhp(sof, seg)`, the segment fixed), but
+not the conversion: two per call, about 28 bytes of each 2D lookup.
+
+Wanted, either:
+
+- `_far` as in TASKING: page offset and page, read with `EXTP`, arithmetic on
+  the 14-bit offset only (a `_far` object lies within one page). Code that
+  passes `_far` pointers to TASKING-built modules would then get the same bits
+  too.
+- or `_shuge` as in TASKING: an object within one segment, so arithmetic on
+  the 16-bit offset only, read with `EXTS`. (Today `_shuge` is `_huge`.)
+
+Either removes the `ADDC`s of issue 12 as well.
+
+**State:** open.
+
+## 14. Bytes are zero-extended twice, and compared as words
+
+**Component:** clang back end (code size). Seen in `asw/rt/rt_ip2d.c`.
+
+Two table bytes read through a `_huge` pointer, then passed on as `unsigned`:
+
+```
+MOVB RL4, [R4] / MOVBZ R4, RL4 / MOVBZ R2, RL4      ; the second MOVBZ copies R4
+MOVB RL5, [R3] / MOVBZ R5, RL5 / MOVBZ R5, RL5      ; the same instruction twice
+```
+
+`MOV R2, R4` would do for the first (or nothing, using R4); the repeated
+`MOVBZ R5, RL5` is a no-op. Also, two bytes are compared as words after
+zero-extending both (`MOVBZ R5, RL5 / MOVBZ R4, RL4 / CMP R4, R5`), where
+`CMPB RL4, RL5` needs neither; issue 10's fix does this for memory operands,
+not for two registers:
+
+```c
+unsigned bytes(const unsigned char _huge *p, unsigned x)
+{ unsigned char a = p[0], b = p[1]; x &= 0xFF; return x < a ? a : b - a; }
+```
+
+**State:** open.
+
+## 15. A search loop keeps two induction variables
+
+**Component:** LLVM loop strength reduction for C166 (code size, speed). Seen
+in `asw/rt/rt_ip2d.c`.
+
+The breakpoint search walks down an axis and afterwards uses the position as
+an index into the table (`d += p - first`):
+
+```c
+do { p -= 2; a = rd(seg, p); } while (x < a);   /* unsigned p, 16-bit offsets */
+```
+
+The loop alone is fine (`SUB R4, #2 / EXTS / MOV R5, [R4] / CMP / JMP`), but
+with the index used after it, the loop counts two registers down and adds
+them for every read:
+
+```
+SUB R13, #1 / MOV R12, R13 / ADD R12, R3 / EXTS R4, #1 / MOVB RL6, [R12]
+SUB R2, #1 / ... CMP / JMP cc_ULT
+```
+
+and the exits rebuild the index with `CPL R1 / ADD R10, R1 / ADD R10, R12`.
+One register (`p`) is enough: the index is `p - first` after the loop.
+The step is 9 instructions, 3 of them for the second induction variable
+(`MOV R12, R13 / ADD R12, R3 / SUB R2, #1`); the assembly does it in 3
+(`SUB R1, #2 / CMP R13, [R1] / JMPR cc_C`), with DPP0 and a memory
+compare.
+
+**State:** open.
+
 ## Phase 1 measurements: `custom/boost_estimate`
 
 - Assembly 184 bytes, C 178. The assembly saved and restored R4-R6, PSW and
@@ -365,6 +492,25 @@ branches each keeping their own copy of the tail. `Sat_Add_S8` tests bits 8
 and 7 with `BCMP` since 0.2.3 (26 bytes, 2 less than the assembly). Computing the step once instead
 of in both branches makes `Interp_U16` 18 bytes smaller but 35 % slower, so
 the module keeps the branches.
+
+## Phase 2 measurements: `asw/rt/rt_ip2d` (the 2D table lookups)
+
+openc166-llvm 0.2.3. 4 functions, 3000 differential runs each (random tables
+in RAM, and the firmware's own calibration curves), identical results.
+
+| Function | asm | C | Instructions |
+|----------|----:|--:|-------------:|
+| Get_IP_Word_2D_Table_DWord_YWord | 130 | 204 | +112 % |
+| Get_IP_Byte_2D_Table_DWord_YWord | 138 | 206 | +96 % |
+| Get_IP_Byte_2D_Table_DWord_YByte | 138 | 220 | +126 % |
+| Get_IP_Word_2D_Table_DWord_YByte | 140 | 232 | +132 % |
+| **Total** | **546** | **862** | |
+
+Issues 12-15. The assembly reads the axis through DPP0 (switched to the
+axis page for the search) and the table with `EXTP`, using
+`[Rw+]`/`[Rw+#d16]` and comparing with memory operands; the C reads both
+through `_huge` pointers, so DPP0 stays 24h, and pays for each issue on every
+breakpoint. The module is in region F (RT had about 230 bytes left).
 
 ## Phase 3 measurements
 

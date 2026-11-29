@@ -72,8 +72,20 @@ properly extended bytes. Some OEM names don't describe the function
 (`Sat_Add_S16_v2` is unsigned + signed clamped to 0..FFFFh; `Sat_Add_U16`
 compares signed); the names stay, the C comments say what each one does.
 Compiler issues 8 and 9 (multiplies, 32-bit overflow) are fixed in
-openc166-llvm 0.2.2, so the rest of `rt/` (`rt_ip`, `rt_x*`, `rt_y*`, mostly
-multiplies) can follow.
+openc166-llvm 0.2.2, so the rest of `rt/` can follow.
+
+`rt/rt_ip2d.c` (done; the four 2D table lookups, `rt_y*`,
+`tests/diff/test_rt_ip2d.py`). A descriptor gives the table and the axis as
+page offset and page; every descriptor the firmware passes (86 calls here,
+173 with the 3D lookups) has offsets below 4000H in the calibration pages
+24H-26H. The assembly switched
+DPP0 to the axis page during the search; the C reads through `_huge`
+pointers and leaves DPP0 alone, so an interrupt can no longer run with DPP0
+pointing at a table. Callers of the byte variants read RL4 only, and no
+caller reads flags or MDL/MDH after a lookup. The C is 58 % larger and runs
+about twice the instructions (compiler issues 12-15), so it sits in region F
+for now; the 3D lookups (`rt_x*`) are the same search twice and wait for
+those issues.
 
 ### Phase 3: the rest of asw, bottom of the call graph up
 

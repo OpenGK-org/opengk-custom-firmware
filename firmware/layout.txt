@@ -325,6 +325,7 @@ region E 0xE0000 0xF0000
     *                           # new modules (firmware/custom/, unlisted asw files)
 
 region F 0xF0000 0xFE200
+    asw/rt/rt_ip2d.c
 
 region RT 0xFE200 0x100000                 # runtime library (interpolation, fixed-point math)
     asw/rt/rt_sat.c
@@ -336,15 +337,11 @@ region RT 0xFE200 0x100000                 # runtime library (interpolation, fix
     asw/sys/sys_far.a66
     asw/rt/rt_xword.a66
     asw/rt/rt_xbyte.a66
-    asw/rt/rt_ybyte.a66
     asw/rt/rt_xword_2.a66
     asw/rt/rt_xword_3.a66
     asw/rt/rt_xbyte_2.a66
-    asw/rt/rt_yword.a66
     asw/rt/rt_xbyte_3.a66
     asw/rt/rt_xbyte_4.a66
-    asw/rt/rt_ybyte_2.a66
-    asw/rt/rt_yword_2.a66
     asw/sys/sys_dword.a66
     asw/sys/sys_xbyte.a66
     asw/sys/sys_xbyte_2.a66
