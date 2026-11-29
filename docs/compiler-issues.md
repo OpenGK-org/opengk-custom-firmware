@@ -4,7 +4,7 @@ Issues in openc166 and its C compiler (openc166-llvm) that the move to C runs
 into; see [c-migration.md](c-migration.md). Each entry: what happens, a minimal
 repro, what the firmware does meanwhile, and its state. Found with
 openc166 0.6.0 and openc166-llvm at `465c5af` (clang 23.1.6); the states are
-checked against openc166 0.7.0 and openc166-llvm 0.2.0, which the build pins.
+checked against openc166 0.7.1 and openc166-llvm 0.2.1, which the build pins.
 
 | # | Issue | State |
 |---|-------|-------|
@@ -14,7 +14,7 @@ checked against openc166 0.7.0 and openc166-llvm 0.2.0, which the build pins.
 | 4 | Bit tests on fixed addresses | fixed (0.2.0) |
 | 5 | 32/16 division | not a bug: `_divu32()` |
 | 6 | Simulator writes clear the decode cache per byte | fixed (0.6.1) |
-| 7 | Carry and borrow checks become a 0/1 value | **open** |
+| 7 | Carry and borrow checks become a 0/1 value | fixed (0.2.1) |
 
 ## 1. Near data assumes DPPn = n (blocker for C data)
 
@@ -182,9 +182,19 @@ compare, `CMP R5, #0` and a conditional move, instead of `SUB` / `JMP cc_NC` /
 what `asw/rt/rt_sat` is). Also seen: `MOV R2, #0` / `ADDC R3, R2` for
 `ADDC R3, #0`.
 
-Still the same with openc166-llvm 0.2.0.
+**Fix (openc166-llvm 0.2.1):** carry and overflow tests branch on the flags,
+and the saturating operations are lowered directly:
 
-**State:** open.
+```
+s = a + b; if (s < a) ...       ADD R4, R13 / JMP cc_NC, L / MOV R4, #65535
+a > b ? a - b : 0               SUB R4, R13 / JMP cc_NC, L / MOV R4, #0
+a + (unsigned long)b            ADD R4, R14 / ADDC R5, #0
+__builtin_add_overflow (int)    ADD R12, R13 / MOV R4, #32767 / JMP cc_V, L
+```
+
+The 8-bit and 32-bit forms come out the same way.
+
+**State:** fixed.
 
 ## Phase 1 measurements: `custom/boost_estimate`
 
@@ -194,5 +204,7 @@ Still the same with openc166-llvm 0.2.0.
 - Differential test: 5000 random runs, identical RAM; 1 % fewer instructions.
 - `_divu32()` gives the `DIVLU` the assembly used.
 - With openc166-llvm 0.2.0 (issue 4 fixed, flags through their addresses):
-  162 bytes, 12 % fewer instructions than the assembly. The rest of the gap
-  is issue 7.
+  162 bytes, 12 % fewer instructions than the assembly.
+- With openc166-llvm 0.2.1 (issue 7 fixed): 138 bytes, 26 % fewer
+  instructions. That is about 20 bytes less than the assembly without its
+  register saves.
