@@ -4,21 +4,21 @@ Issues in openc166 and its C compiler (openc166-llvm) that the move to C runs
 into; see [c-migration.md](c-migration.md). Each entry: what happens, a minimal
 repro, what the firmware does meanwhile, and its state. Found with
 openc166 0.6.0 and openc166-llvm at `465c5af` (clang 23.1.6); the states are
-checked against openc166 0.7.2 and openc166-llvm 0.2.2, which the build pins.
+checked against openc166 0.7.3 and openc166-llvm 0.2.3, which the build pins.
 
 | # | Issue | State |
 |---|-------|-------|
 | 1 | Near data assumes DPPn = n | fixed (0.7.0 / 0.2.0) |
 | 2 | Case of names between C and assembly | fixed (0.7.0): OC15 explains |
-| 3 | `EXTRN` types | functions fixed (0.2.0); `char` variables still `WORD` |
+| 3 | `EXTRN` types | fixed (functions 0.2.0, `char` variables 0.2.3) |
 | 4 | Bit tests on fixed addresses | fixed (0.2.0) |
 | 5 | 32/16 division | not a bug: `_divu32()` |
 | 6 | Simulator writes clear the decode cache per byte | fixed (0.6.1) |
 | 7 | Carry and borrow checks become a 0/1 value | fixed (0.2.1) |
 | 8 | 16x16->32 multiply is MUL and MULU | fixed (0.2.2) |
 | 9 | 32-bit signed overflow doesn't use V | fixed (0.2.2) |
-| 10 | Compares with a memory operand load it first | **open** (still in 0.2.2) |
-| 11 | Compares the flags already hold | **open** |
+| 10 | Compares with a memory operand load it first | fixed (0.2.3) |
+| 11 | Compares the flags already hold | fixed (0.2.3) |
 
 ## 1. Near data assumes DPPn = n (blocker for C data)
 
@@ -282,7 +282,11 @@ Wanted: `CMP Rn, mem` and `CMPB RLn, mem` folded into the compare-and-branch
 (and select) pseudos, and byte compares done as `CMPB` when both sides are
 zero- or sign-extended bytes.
 
-**State:** open. Not changed in 0.2.2 (`evap_ratio` compiles the same).
+**Fix (openc166-llvm 0.2.3):** `CMP R4, 6C8H` for words, `CMPB RL4, 364H`
+for bytes. `Calc_Evap_RBM_Cond` is now 88 bytes and runs exactly as many
+instructions as the assembly (it was 104 bytes, 26 % more instructions).
+
+**State:** fixed.
 
 ## 11. Compares whose result the flags already hold
 
@@ -312,7 +316,10 @@ for `==`/`!=` and signed `<`/`>=` against 0); and a compare with the same
 operands as one whose flags are still live (nothing in between writes PSW)
 reused instead of repeated.
 
-**State:** open.
+**Fix (openc166-llvm 0.2.3):** `MOV R5, MDH / JMP cc_EQ`, and the second
+compare is gone (`JMP cc_ULE, L2 / ... L2: JMP cc_NE, L4`).
+
+**State:** fixed.
 
 ## Phase 1 measurements: `custom/boost_estimate`
 
@@ -329,14 +336,14 @@ reused instead of repeated.
 
 ## Phase 2 measurements: `asw/rt/rt_sat`
 
-openc166-llvm 0.2.2 (0.2.1 in brackets where it differed). 14 functions,
+openc166-llvm 0.2.3 (0.2.1 in brackets where it differed). 14 functions,
 3000 differential runs each, identical results.
 
 | Function | asm | C | Note |
 |----------|----:|--:|------|
 | Sat_Add_S32 | 32 | 24 (42) | issue 9, fixed |
 | Sat_Add_S16 | 16 | 14 | |
-| Sat_Add_S8 | 28 | 36 | bit 8 vs bit 7: SHR/XOR instead of BCMP |
+| Sat_Add_S8 | 28 | 26 (36) | BCMP since 0.2.3 |
 | Sat_Add_S16_v2 | 20 | 26 | |
 | Add_Clamp_U8 | 22 | 22 | |
 | Sat_Add3_U16 | 18 | 20 | |
@@ -344,28 +351,29 @@ openc166-llvm 0.2.2 (0.2.1 in brackets where it differed). 14 functions,
 | Add_r12_r13_Return_r4 | 14 | 12 | |
 | Sat_Add_U32 | 20 | 20 | |
 | Sat_Add_U16 | 16 | 14 | |
-| Interp_U16 | 56 | 76 (88) | issue 8 fixed; issue 11 |
-| Interp_S16 | 56 | 76 (88) | issue 8 fixed; issue 11 |
-| Interp_Lin_U32 | 42 | 56 (60) | issue 8 fixed; issue 11 |
-| Interp_Lin_S32 | 42 | 56 (60) | issue 8 fixed; issue 11 |
-| **Total** | **398** | **466** (516) | |
+| Interp_U16 | 56 | 72 (88) | issues 8, 11 fixed |
+| Interp_S16 | 56 | 72 (88) | issues 8, 11 fixed |
+| Interp_Lin_U32 | 42 | 54 (60) | issues 8, 11 fixed |
+| Interp_Lin_S32 | 42 | 54 (60) | issues 8, 11 fixed |
+| **Total** | **398** | **444** (516) | |
 
 The saturating adds are within a few bytes of the assembly (smaller for the
 unsigned ones). With 0.2.1 the interpolation steps were 30-60 % larger and
-ran about 75 % (16-bit) and 37 % (32-bit) more instructions; with 0.2.2 they
-are 33-36 % larger and run 42 % and 27 % more. Most of what is left is the
-two branches each keeping their own copy of the tail, and issue 11. Computing the step once instead
+ran about 75 % (16-bit) and 37 % (32-bit) more instructions; with 0.2.3 they
+are 29 % larger and run 33 % and 21 % more. Most of what is left is the two
+branches each keeping their own copy of the tail. `Sat_Add_S8` tests bits 8
+and 7 with `BCMP` since 0.2.3 (26 bytes, 2 less than the assembly). Computing the step once instead
 of in both branches makes `Interp_U16` 18 bytes smaller but 35 % slower, so
 the module keeps the branches.
 
 ## Phase 3 measurements
 
-openc166-llvm 0.2.1; the same sizes with 0.2.2.
+openc166-llvm 0.2.3 (0.2.1 in brackets where it differed).
 
 | Module | asm | C | Differential runs |
 |--------|----:|--:|-------------------|
 | `ar/ar_amp` | 130 | 134 | 5 functions x 300 |
-| `evap/evap_ratio` | 116 | 134 | 3000 + 300; the difference is issue 10 |
+| `evap/evap_ratio` | 116 | 118 (134) | 3000 + 300; `Calc_Evap_RBM_Cond` equal to the assembly since issue 10 |
 | `scc/scc_eff_2` | 148 | 126 | 3000 + 300 |
 
 Bit-addressable flags compile to single `JB`, `BSET` and `BCLR`
