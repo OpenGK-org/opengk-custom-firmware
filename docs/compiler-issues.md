@@ -4,7 +4,7 @@ Issues in openc166 and its C compiler (openc166-llvm) that the move to C runs
 into; see [c-migration.md](c-migration.md). Each entry: what happens, a minimal
 repro, what the firmware does meanwhile, and its state. Found with
 openc166 0.6.0 and openc166-llvm at `465c5af` (clang 23.1.6); the states are
-checked against openc166 0.7.3 and openc166-llvm 0.2.3, which the build pins.
+checked against openc166 0.7.4 and openc166-llvm 0.2.5, which the build pins.
 
 | # | Issue | State |
 |---|-------|-------|
@@ -19,10 +19,12 @@ checked against openc166 0.7.3 and openc166-llvm 0.2.3, which the build pins.
 | 9 | 32-bit signed overflow doesn't use V | fixed (0.2.2) |
 | 10 | Compares with a memory operand load it first | fixed (0.2.3) |
 | 11 | Compares the flags already hold | fixed (0.2.3) |
-| 12 | `_huge` reads don't use `[Rw+#data16]` | **open** |
-| 13 | `_far` is linear: page/offset conversion and 32-bit arithmetic | **open** |
-| 14 | Bytes zero-extended twice, compared as words | **open** |
-| 15 | A search loop keeps two induction variables | **open** |
+| 12 | `_huge` reads don't use `[Rw+#data16]` | fixed (0.2.5) for 16-bit offsets (`_shuge`, `_mkhp`, `_mkfp`) |
+| 13 | `_far` is linear: page/offset conversion and 32-bit arithmetic | fixed (0.2.5): `EXTP` for `_mkfp`, `_shuge` |
+| 14 | Bytes zero-extended twice, compared as words | fixed (0.2.5); see 17 |
+| 15 | A search loop keeps two induction variables | fixed (0.2.5); see 16 |
+| 16 | A search loop copies its position to reuse it after the loop | **open** |
+| 17 | A byte compare leaves a dead zero-extension in the loop | **open** |
 
 ## 1. Near data assumes DPPn = n (blocker for C data)
 
@@ -351,7 +353,12 @@ instructions, `[Rw+#data16]` included, and the assembly uses that
 segment is the one thing that differs from near code; see issue 13 for
 objects that don't cross a segment, where there is none.
 
-**State:** open.
+**State:** fixed in openc166-llvm 0.2.5 for addresses whose offset is 16-bit:
+`_shuge` pointers (`EXTS R13, #2 / MOV R5, [R12+#2] / MOV R4, [R12+#6]`),
+and reads through `_mkhp(sof + k, seg)` and `_mkfp(pof + k, pag)`, which use
+the displacement and share one `EXTS`/`EXTP`. A `_huge` or `_far` pointer
+still adds into both words (`ADD / ADDC`), because the object may cross a
+segment; that's what `_huge` means.
 
 ## 13. `_far` is a linear address: every page/offset pair is converted, and its arithmetic is 32-bit
 
@@ -392,7 +399,11 @@ Wanted, either:
 
 Either removes the `ADDC`s of issue 12 as well.
 
-**State:** open.
+**State:** fixed in openc166-llvm 0.2.5: a read through `_mkfp(pof, pag)` is
+`EXTP Rpag, #n` with the offset as it is (`EXTP R13, #1 / MOV R4, [R12]`),
+and `_shuge` is an object within one segment, with 16-bit arithmetic.
+`_far` pointers themselves keep the linear layout. `rt_ip2d.c` now reads the
+descriptors' page/offset pairs with `_mkfp`: no conversion is left.
 
 ## 14. Bytes are zero-extended twice, and compared as words
 
@@ -416,7 +427,8 @@ unsigned bytes(const unsigned char _huge *p, unsigned x)
 { unsigned char a = p[0], b = p[1]; x &= 0xFF; return x < a ? a : b - a; }
 ```
 
-**State:** open.
+**State:** fixed in openc166-llvm 0.2.5: one `MOVBZ` per byte, and
+`CMPB RL4, RL5` for the repro. What's left in a loop is issue 17.
 
 ## 15. A search loop keeps two induction variables
 
@@ -446,6 +458,66 @@ The step is 9 instructions, 3 of them for the second induction variable
 (`SUB R1, #2 / CMP R13, [R1] / JMPR cc_C`), with DPP0 and a memory
 compare.
 
+**State:** fixed in openc166-llvm 0.2.5: the loop counts one register and the
+index is rebuilt after it. One extra instruction per step is left, issue 16.
+
+## 16. A search loop copies its position to reuse it after the loop
+
+**Component:** LLVM loop strength reduction for C166 (speed). Seen in
+`asw/rt/rt_ip2d.c` (openc166-llvm 0.2.5).
+
+The search reads the breakpoint after the one it stops at (`p + 2`) once,
+after the loop. LSR keeps the position before each step in a second register
+for it, a `MOV` on every step, where one `ADD` (or a displacement) after the
+loop would do:
+
+```c
+unsigned next(unsigned pag, unsigned p, unsigned x)
+{
+    unsigned a;
+    do { p -= 2; a = *(const unsigned _far *)_mkfp(p, pag); } while (x < a);
+    return *(const unsigned _far *)_mkfp(p + 2, pag) - a;
+}
+```
+
+```
+?LBB0_1: MOV R4, R13 / SUB R13, #2 / EXTP R12, #1 / MOV R5, [R4+#65534]
+         CMP R14, R5 / JMP cc_ULT, ?LBB0_1
+         EXTP R12, #1 / MOV R4, [R4]
+```
+
+Wanted: `SUB R13, #2 / EXTP R12, #1 / MOV R5, [R13] / CMP / JMP` in the loop
+and `MOV R4, [R13+#2]` after it: 5 instructions a step, not 6. The four 2D
+lookups have this loop.
+
+**State:** open.
+
+## 17. A byte compare leaves a dead zero-extension in the loop
+
+**Component:** clang back end (code size, speed). Seen in
+`asw/rt/rt_ip2d.c` (openc166-llvm 0.2.5).
+
+```c
+unsigned bsearch8(unsigned pag, unsigned p, unsigned x, unsigned y, unsigned z)
+{
+    unsigned a;
+    x &= 0xFF;
+    do { p -= 1; a = *(const unsigned char _far *)_mkfp(p, pag); } while (x < a);
+    return p + y + z + x;
+}
+```
+
+```
+?LBB1_1: EXTP R12, #1 / MOVB RL1, [R13+#65535] / MOVBZ R1, RL1
+         SUB R13, #1 / CMPB RL1, RL4 / JMP cc_UGT, ?LBB1_1
+```
+
+The compare is `CMPB`, so the `MOVBZ R1, RL1` is dead. In the byte-axis 2D
+lookups, where more registers are live, `x` lands in R10, which has no byte
+half: the compare stays `MOVBZ R6, RL6 / CMP R10, R6`, and R6 has to be saved
+and restored for it. Wanted: no `MOVBZ`, and the bytes in registers that
+have byte halves (R0-R7) when they're compared as bytes.
+
 **State:** open.
 
 ## Phase 1 measurements: `custom/boost_estimate`
@@ -463,7 +535,7 @@ compare.
 
 ## Phase 2 measurements: `asw/rt/rt_sat`
 
-openc166-llvm 0.2.3 (0.2.1 in brackets where it differed). 14 functions,
+openc166-llvm 0.2.5, unchanged from 0.2.3 (0.2.1 in brackets where it differed). 14 functions,
 3000 differential runs each, identical results.
 
 | Function | asm | C | Note |
@@ -495,26 +567,29 @@ the module keeps the branches.
 
 ## Phase 2 measurements: `asw/rt/rt_ip2d` (the 2D table lookups)
 
-openc166-llvm 0.2.3. 4 functions, 3000 differential runs each (random tables
-in RAM, and the firmware's own calibration curves), identical results.
+openc166-llvm 0.2.5 (0.2.3 in brackets). 4 functions, 3000 differential runs
+each (random tables in RAM, and the firmware's own calibration curves),
+identical results.
 
 | Function | asm | C | Instructions |
 |----------|----:|--:|-------------:|
-| Get_IP_Word_2D_Table_DWord_YWord | 130 | 204 | +112 % |
-| Get_IP_Byte_2D_Table_DWord_YWord | 138 | 206 | +96 % |
-| Get_IP_Byte_2D_Table_DWord_YByte | 138 | 220 | +126 % |
-| Get_IP_Word_2D_Table_DWord_YByte | 140 | 232 | +132 % |
-| **Total** | **546** | **862** | |
+| Get_IP_Word_2D_Table_DWord_YWord | 130 | 164 (204) | +45 % (+112 %) |
+| Get_IP_Byte_2D_Table_DWord_YWord | 138 | 172 (206) | +43 % (+96 %) |
+| Get_IP_Byte_2D_Table_DWord_YByte | 138 | 180 (220) | +65 % (+126 %) |
+| Get_IP_Word_2D_Table_DWord_YByte | 140 | 180 (232) | +61 % (+132 %) |
+| **Total** | **546** | **696** (862) | |
 
-Issues 12-15. The assembly reads the axis through DPP0 (switched to the
-axis page for the search) and the table with `EXTP`, using
-`[Rw+]`/`[Rw+#d16]` and comparing with memory operands; the C reads both
-through `_huge` pointers, so DPP0 stays 24h, and pays for each issue on every
-breakpoint. The module is in region F (RT had about 230 bytes left).
+The assembly reads the axis through DPP0 (switched to the axis page for the
+search) and the table with `EXTP`; the C reads both with `EXTP` through
+`_mkfp` (issues 12, 13), so DPP0 stays 24h. What's left: the search step is 6
+instructions with a register copy (issue 16), the byte-axis variants zero-
+extend and compare bytes as words (issue 17), and the assembly compares with
+memory operands and uses `[Rw+]`. The module stays in region F (RT has about
+230 bytes left).
 
 ## Phase 3 measurements
 
-openc166-llvm 0.2.3 (0.2.1 in brackets where it differed).
+openc166-llvm 0.2.5, unchanged from 0.2.3 (0.2.1 in brackets where it differed).
 
 | Module | asm | C | Differential runs |
 |--------|----:|--:|-------------------|

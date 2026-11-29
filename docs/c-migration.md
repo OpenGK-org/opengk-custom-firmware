@@ -28,7 +28,7 @@ The bootloader goes **last**, not first:
 ### Phase 0: toolchain and build (image stays byte-identical)
 
 - Pin the openc166-llvm clang release and openc166 >= 0.6.0 (the C runtime came
-  in 0.6.0) locally and in CI. Now openc166-llvm 0.2.3 and openc166 0.7.3.
+  in 0.6.0) locally and in CI. Now openc166-llvm 0.2.5 and openc166 0.7.4.
 - `tools/build.py` compiles `firmware/**/*.c` to A166 text and feeds it into
   the same asw link as the `.a66` modules, so `layout.txt`, the near-reference
   check, `make reloc`, the checksums and the A2L keep working. `layout.txt`
@@ -79,13 +79,13 @@ openc166-llvm 0.2.2, so the rest of `rt/` can follow.
 page offset and page; every descriptor the firmware passes (86 calls here,
 173 with the 3D lookups) has offsets below 4000H in the calibration pages
 24H-26H. The assembly switched
-DPP0 to the axis page during the search; the C reads through `_huge`
-pointers and leaves DPP0 alone, so an interrupt can no longer run with DPP0
+DPP0 to the axis page during the search; the C reads both with `EXTP`
+(`_mkfp`) and leaves DPP0 alone, so an interrupt can no longer run with DPP0
 pointing at a table. Callers of the byte variants read RL4 only, and no
-caller reads flags or MDL/MDH after a lookup. The C is 58 % larger and runs
-about twice the instructions (compiler issues 12-15), so it sits in region F
-for now; the 3D lookups (`rt_x*`) are the same search twice and wait for
-those issues.
+caller reads flags or MDL/MDH after a lookup. With openc166-llvm 0.2.5 the C
+is 27 % larger and runs 43-65 % more instructions (compiler issues 16, 17;
+it was 58 % and about twice with 0.2.3), so it sits in region F for now. The
+3D lookups (`rt_x*`) are the same search twice and come next.
 
 ### Phase 3: the rest of asw, bottom of the call graph up
 
