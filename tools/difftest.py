@@ -74,7 +74,7 @@ class Case:
     inputs      inputs(rng) -> {"R12": v, ..., 0xC24B: bytes or int (a word), ...,
                 "cal": {0x90C31: bytes, ...}}; int keys are 16-bit data
                 addresses (written through the DPPs) or linear ones (>= 10000H)
-    returns     registers compared after the call ("R4", "R5", "PSW", "MDL", ...)
+    returns     registers compared after the call ("R4", "R5", "RL4", "PSW", "MDL", ...)
     preserves   registers that must be the same after the call as before it
     runs        random runs
     ram_mask    [(start, end)] RAM ranges left out of the comparison
@@ -157,6 +157,9 @@ class Image:
         out = {"R%d" % i: self.s.r[i] for i in range(16)}
         for n in ("PSW", "MDL", "MDH", "MDC", "SP"):
             out[n] = self.s.sfr[n]
+        for i in range(8):            # byte registers, for functions that return a byte in RL4
+            out["RL%d" % i] = out["R%d" % i] & 0xFF
+            out["RH%d" % i] = out["R%d" % i] >> 8
         return out
 
 

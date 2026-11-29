@@ -15,6 +15,8 @@ checked against openc166 0.7.1 and openc166-llvm 0.2.1, which the build pins.
 | 5 | 32/16 division | not a bug: `_divu32()` |
 | 6 | Simulator writes clear the decode cache per byte | fixed (0.6.1) |
 | 7 | Carry and borrow checks become a 0/1 value | fixed (0.2.1) |
+| 8 | 16x16->32 multiply is MUL and MULU | **open** |
+| 9 | 32-bit signed overflow doesn't use V | **open** |
 
 ## 1. Near data assumes DPPn = n (blocker for C data)
 
@@ -196,6 +198,50 @@ The 8-bit and 32-bit forms come out the same way.
 
 **State:** fixed.
 
+## 8. A 16x16->32 multiply is two multiplies
+
+**Component:** clang back end (code size, speed). Seen in `asw/rt/rt_sat.c`.
+
+```c
+unsigned long mul(unsigned a, unsigned b) { return (unsigned long)a * b; }
+```
+
+compiles to
+
+```
+MUL  R13, R12 / MOV R4, MDL / MULU R13, R12 / MOV R5, MDH
+```
+
+where one `MULU R13, R12` gives both halves in MDL and MDH. The low half
+comes from a 16-bit `mul` and the high half from `mulhu` (UMUL_LOHI and
+SMUL_LOHI are Expand), so the two are never combined. Wanted: UMUL_LOHI and
+SMUL_LOHI lowered to one MULU or MUL that reads both MD registers.
+
+Related: `p == 0` on the product ORs the two halves (`MOV R1, MDL / OR R1, R5 /
+CMP R1, #0`), where MULU has already set Z for the 32-bit result; the
+assembly branches on it (`MULU R13, R14 / JMPR cc_EQ`). Every interpolation
+step in the runtime does this.
+
+**State:** open.
+
+## 9. 32-bit signed overflow is computed, not taken from V
+
+**Component:** clang back end (code size). Seen in `asw/rt/rt_sat.c`
+(`Sat_Add_S32`).
+
+```c
+long r; if (__builtin_add_overflow(a, b, &r)) ...   /* long a, b */
+```
+
+compiles to `ADD / ADDC`, then `XOR / XOR / CPL / AND` and a `JB R13.15` on
+the result: the sign rule for overflow, worked out by hand. After `ADDC` the
+V flag is the overflow of the 32-bit add, so `ADD R12, R14 / ADDC R13, R15 /
+JMPR cc_V` does it, as the assembly does. The 16-bit form uses V since 0.2.1;
+this is the 32-bit (ADD32 pseudo) form. Also seen: `JB R13.15` twice on the
+same bit, for the two halves of the result.
+
+**State:** open.
+
 ## Phase 1 measurements: `custom/boost_estimate`
 
 - Assembly 184 bytes, C 178. The assembly saved and restored R4-R6, PSW and
@@ -208,3 +254,33 @@ The 8-bit and 32-bit forms come out the same way.
 - With openc166-llvm 0.2.1 (issue 7 fixed): 138 bytes, 26 % fewer
   instructions. That is about 20 bytes less than the assembly without its
   register saves.
+
+## Phase 2 measurements: `asw/rt/rt_sat`
+
+openc166-llvm 0.2.1. 14 functions, 3000 differential runs each, identical
+results.
+
+| Function | asm | C | Note |
+|----------|----:|--:|------|
+| Sat_Add_S32 | 32 | 42 | issue 9 |
+| Sat_Add_S16 | 16 | 14 | |
+| Sat_Add_S8 | 28 | 36 | bit 8 vs bit 7: SHR/XOR instead of BCMP |
+| Sat_Add_S16_v2 | 20 | 26 | |
+| Add_Clamp_U8 | 22 | 22 | |
+| Sat_Add3_U16 | 18 | 20 | |
+| Sat_Add_U8 | 16 | 14 | |
+| Add_r12_r13_Return_r4 | 14 | 12 | |
+| Sat_Add_U32 | 20 | 20 | |
+| Sat_Add_U16 | 16 | 14 | |
+| Interp_U16 | 56 | 88 | issue 8, twice |
+| Interp_S16 | 56 | 88 | issue 8, twice |
+| Interp_Lin_U32 | 42 | 60 | issue 8 |
+| Interp_Lin_S32 | 42 | 60 | issue 8 |
+| **Total** | **398** | **516** | |
+
+The saturating adds are within a few bytes of the assembly (smaller for the
+unsigned ones). The interpolation steps are 30-60 % larger and run about 75 %
+(16-bit) and 37 % (32-bit) more instructions. Computing the step once instead
+of in both branches makes `Interp_U16` 18 bytes smaller but 35 % slower, so
+the module keeps the branches.
+

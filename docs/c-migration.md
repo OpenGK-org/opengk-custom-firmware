@@ -63,6 +63,18 @@ Pure functions (saturating math, interpolation, `Get_IP_*`): hot, and easy to
 test exhaustively. The RT region (0xFE200, about 7.5 KB) has almost no room left,
 so code size is critical here.
 
+Progress: `rt/rt_sat.c` (done; 14 functions, `tests/diff/test_rt_sat.py`).
+Callers were checked first: all about 440 call sites use `CALLS`, read only
+R4/R5 (RL4 for the byte functions) and callee-saved registers afterwards, and
+none tests flags after the call. The C takes word arguments and repeats the
+assembly's word arithmetic, so it matches for any input, not only for
+properly extended bytes. Some OEM names don't describe the function
+(`Sat_Add_S16_v2` is unsigned + signed clamped to 0..FFFFh; `Sat_Add_U16`
+compares signed); the names stay, the C comments say what each one does.
+The interpolation steps are held back by compiler issues 8 and 9; the rest
+of `rt/` (`rt_ip`, `rt_x*`, `rt_y*`) is mostly multiplies, so it waits for
+issue 8.
+
 ### Phase 3: the rest of asw, bottom of the call graph up
 
 Plausibility and diagnostics first, then the engine functions, `comm/` later,
