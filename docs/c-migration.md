@@ -82,6 +82,17 @@ Plausibility and diagnostics first, then the engine functions, `comm/` later,
 TASKING, so per-function size comparisons measure the compiler's code quality.
 Budget: about 103 KB of free flash.
 
+Progress: `ar/ar_amp.c`, `evap/evap_ratio.c`, `scc/scc_eff_2.c` (small
+modules whose callers read no registers after the call). C callers of the
+runtime include `inc/rt.h`.
+
+Learned: the differential tests must not fill the ESFR area
+(0F000H-0F1FFH) with random bytes. Until 2026-11-29 they did, so XPERCON was
+random and XRAM1/XRAM2 were switched off in many runs; RAM there then read
+as flash and writes to it were lost in both images, unseen. The harness now
+fills and compares only XRAM2, XRAM1 and the IRAM, and refuses to run if
+XRAM is off; all tests were re-run.
+
 ### Phase 4: the bootloader
 
 First make its entry points symbolic across link units (export the bsw symbol

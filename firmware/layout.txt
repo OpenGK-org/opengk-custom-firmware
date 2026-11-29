@@ -181,7 +181,7 @@ region C 0xC0000 0xD0000
     asw/aj/aj_anti.a66
     asw/conv.a66
     asw/scc/scc_eff.a66
-    asw/scc/scc_eff_2.a66
+    asw/scc/scc_eff_2.c
     asw/tooth/tooth_ac.a66
     asw/tooth/tooth_ac_2.a66
     asw/accin/accin_ac.a66
@@ -238,7 +238,7 @@ region D 0xD0000 0xE0000
     asw/diag/diag_s5ce.a66
     asw/plaus/plaus_tps.a66
     asw/diagcp/diagcp_nok.a66
-    asw/evap/evap_ratio.a66
+    asw/evap/evap_ratio.c
     asw/noise.a66
     asw/mecha.a66
     asw/leak.a66

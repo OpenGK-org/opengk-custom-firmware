@@ -23,7 +23,8 @@ a snapshot. A call then:
 
 Compared afterwards: the registers the test names in `returns`, R0 and R6-R9
 (TASKING's callee-saved), any registers in `preserves`, and RAM 0C000H-0FDFFH
-except the stacks (0F200H-0F37FH) and the register bank. Calibration and code
+except the stacks (0F200H-0F37FH) and the register bank; of that range, only
+the RAM (0C000H-0D7FFH, 0E000H-0E7FFH, 0F200H-0FDFFH), not the ESFRs between. Calibration and code
 stay as each image has them (`cal` inputs write into both).
 
 Test files are Python modules in tests/diff/, each defining:
@@ -59,7 +60,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 BOOT_INSTRUCTIONS = 1_000_000      # well past the bus setup of the boot code
 
-RAM = (0xC000, 0xFE00)            # XRAM2, XRAM1, IRAM, bit-addressable RAM
+# The RAM the application uses (C167CS on the 5WY19 board): XRAM2, XRAM1, and the
+# IRAM with the bit-addressable RAM. Not the gaps between them: 0F000H-0F1FFH holds
+# the ESFRs, and random bytes there switch XRAM1/XRAM2 off (XPERCON, 0F024H).
+RAM = ((0xC000, 0xD800), (0xE000, 0xE800), (0xF200, 0xFE00))
+RAM_SIZE = sum(hi - lo for lo, hi in RAM)
+RAM_ADDR = [a for lo, hi in RAM for a in range(lo, hi)]     # offset in the RAM bytes -> address
 STACKS = (0xF200, 0xF380)          # register bank 0F206H, system stack, user stack
 CP, SP, USP = 0xF206, 0xF2C4, 0xF376
 CALLEE_SAVED = ("R0", "R6", "R7", "R8", "R9")
@@ -124,7 +130,10 @@ class Image:
         for n, p in enumerate(ASW_DPP):
             s.sfr["DPP%d" % n] = p
         s.sfr["CP"] = CP
-        s.write(RAM[0], ram)
+        off = 0
+        for lo, hi in RAM:
+            s.write(lo, ram[off:off + hi - lo])
+            off += hi - lo
         regs = {"R0": USP}
         for k, v in inputs.items():
             if k == "cal":
@@ -144,6 +153,10 @@ class Image:
         sp = SP - 4
         s.sfr["SP"] = sp
         s.write(sp, (self.sentinel & 0xFFFF).to_bytes(2, "little") + (self.sentinel >> 16).to_bytes(2, "little"))
+        for lo, _ in RAM[:2]:
+            if not s.describe(lo).startswith("XRAM"):
+                raise RuntimeError("%04XH is %s, not XRAM (XPERCON %04X): the call would not "
+                                   "see the RAM there" % (lo, s.describe(lo), s.sfr["XPERCON"]))
         before = self.regs()
         s.pc = self.addr(func)
         start = s.instructions
@@ -151,7 +164,7 @@ class Image:
         if s.pc != self.sentinel:
             raise RuntimeError("%s did not return within %d instructions (stopped at %s: %s)"
                                % (func, max_instructions, s.where(), st))
-        return before, self.regs(), s.read(RAM[0], RAM[1] - RAM[0]), s.instructions - start
+        return before, self.regs(), b"".join(s.read(lo, hi - lo) for lo, hi in RAM), s.instructions - start
 
     def regs(self):
         out = {"R%d" % i: self.s.r[i] for i in range(16)}
@@ -164,7 +177,7 @@ class Image:
 
 
 def random_ram(rng):
-    return rng.randbytes(RAM[1] - RAM[0])
+    return rng.randbytes(RAM_SIZE)
 
 
 def compare(case, ref, new, rng, verbose=False):
@@ -187,7 +200,7 @@ def compare(case, ref, new, rng, verbose=False):
                 diffs.append("%s not preserved: %04X -> %04X" % (r, b1[r], a1[r]))
         if m0 != m1:
             for off in range(len(m0)):
-                a = RAM[0] + off
+                a = RAM_ADDR[off]
                 if m0[off] != m1[off] and not any(lo <= a < hi for lo, hi in masks):
                     diffs.append("RAM %04X: ref %02X new %02X" % (a, m0[off], m1[off]))
         if diffs:

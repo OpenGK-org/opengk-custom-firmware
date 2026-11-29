@@ -9,10 +9,9 @@
  * the low byte of their result counts (callers read RL4).
  */
 
-#define FN(name, sym) name __asm__(sym)
+#include "rt.h"
 
 /* signed 32-bit add, saturated to 7FFFFFFFh / 80000000h */
-long FN(Sat_Add_S32(long a, long b), "SAT_ADD_S32");
 long Sat_Add_S32(long a, long b)
 {
     long r;
@@ -22,7 +21,6 @@ long Sat_Add_S32(long a, long b)
 }
 
 /* signed 16-bit add, saturated to 7FFFh / 8000h */
-int FN(Sat_Add_S16(int a, int b), "SAT_ADD_S16");
 int Sat_Add_S16(int a, int b)
 {
     int r;
@@ -33,7 +31,6 @@ int Sat_Add_S16(int a, int b)
 
 /* sign-extended bytes: the word sum, saturated to 7Fh / 80h when bits 8 and 7
    of it differ (signed 8-bit overflow) */
-unsigned FN(Sat_Add_S8(unsigned a, unsigned b), "SAT_ADD_S8");
 unsigned Sat_Add_S8(unsigned a, unsigned b)
 {
     unsigned s = a + b;
@@ -44,7 +41,6 @@ unsigned Sat_Add_S8(unsigned a, unsigned b)
 
 /* unsigned word a plus signed word b, clamped to 0..FFFFh. (The OEM name
    says S16; the assembly tests the carry against the sign of b.) */
-unsigned FN(Sat_Add_S16_v2(unsigned a, int b), "SAT_ADD_S16_V2");
 unsigned Sat_Add_S16_v2(unsigned a, int b)
 {
     unsigned r;
@@ -55,7 +51,6 @@ unsigned Sat_Add_S16_v2(unsigned a, int b)
 
 /* the word sum clamped to 0..FFh: 0 when negative, FFh when bit 8 is set
    (only bit 8: 200h gives 00h) */
-unsigned FN(Add_Clamp_U8(unsigned a, unsigned b), "ADD_CLAMP_U8");
 unsigned Add_Clamp_U8(unsigned a, unsigned b)
 {
     unsigned s = a + b;
@@ -67,7 +62,6 @@ unsigned Add_Clamp_U8(unsigned a, unsigned b)
 }
 
 /* unsigned 16-bit a + b + c, FFFFh on a carry from either add */
-unsigned FN(Sat_Add3_U16(unsigned a, unsigned b, unsigned c), "SAT_ADD3_U16");
 unsigned Sat_Add3_U16(unsigned a, unsigned b, unsigned c)
 {
     unsigned r;
@@ -77,7 +71,6 @@ unsigned Sat_Add3_U16(unsigned a, unsigned b, unsigned c)
 }
 
 /* zero-extended bytes: the word sum, FFh when bit 8 is set */
-unsigned FN(Sat_Add_U8(unsigned a, unsigned b), "SAT_ADD_U8");
 unsigned Sat_Add_U8(unsigned a, unsigned b)
 {
     unsigned s = a + b;
@@ -85,7 +78,6 @@ unsigned Sat_Add_U8(unsigned a, unsigned b)
 }
 
 /* unsigned 16-bit add, saturated to FFFFh */
-unsigned FN(Add_r12_r13_Return_r4(unsigned a, unsigned b), "ADD_R12_R13_RETURN_R4");
 unsigned Add_r12_r13_Return_r4(unsigned a, unsigned b)
 {
     unsigned r;
@@ -93,7 +85,6 @@ unsigned Add_r12_r13_Return_r4(unsigned a, unsigned b)
 }
 
 /* unsigned 32-bit add, saturated to FFFFFFFFh */
-unsigned long FN(Sat_Add_U32(unsigned long a, unsigned long b), "SAT_ADD_U32");
 unsigned long Sat_Add_U32(unsigned long a, unsigned long b)
 {
     unsigned long r;
@@ -102,7 +93,6 @@ unsigned long Sat_Add_U32(unsigned long a, unsigned long b)
 
 /* the word sum, or 7FFFh when it is less than b, compared signed (as the
    assembly does: CMP, JMPR cc_SLT) */
-unsigned FN(Sat_Add_U16(unsigned a, unsigned b), "SAT_ADD_U16");
 unsigned Sat_Add_U16(unsigned a, unsigned b)
 {
     unsigned s = a + b;
@@ -123,7 +113,6 @@ static unsigned step(unsigned d, unsigned frac)
 }
 
 /* unsigned interpolation between x0 and x1 */
-unsigned FN(Interp_U16(unsigned x0, unsigned x1, unsigned frac), "INTERP_U16");
 unsigned Interp_U16(unsigned x0, unsigned x1, unsigned frac)
 {
     if (x1 >= x0)
@@ -132,7 +121,6 @@ unsigned Interp_U16(unsigned x0, unsigned x1, unsigned frac)
 }
 
 /* signed interpolation between x0 and x1 */
-int FN(Interp_S16(int x0, int x1, unsigned frac), "INTERP_S16");
 int Interp_S16(int x0, int x1, unsigned frac)
 {
     if (x1 >= x0)
@@ -142,8 +130,6 @@ int Interp_S16(int x0, int x1, unsigned frac)
 
 /* base moved towards y1:0000h by |y1 - high word of base| * frac (not
    rounded); with y1 equal to the high word, the low word becomes 8000h */
-unsigned long FN(Interp_Lin_U32(unsigned long base, unsigned y1, unsigned frac),
-                 "INTERP_LIN_U32");
 unsigned long Interp_Lin_U32(unsigned long base, unsigned y1, unsigned frac)
 {
     unsigned hi = (unsigned)(base >> 16);
@@ -155,8 +141,6 @@ unsigned long Interp_Lin_U32(unsigned long base, unsigned y1, unsigned frac)
 }
 
 /* the same with y1 and the high word of base compared signed */
-unsigned long FN(Interp_Lin_S32(unsigned long base, int y1, unsigned frac),
-                 "INTERP_LIN_S32");
 unsigned long Interp_Lin_S32(unsigned long base, int y1, unsigned frac)
 {
     int hi = (int)(base >> 16);

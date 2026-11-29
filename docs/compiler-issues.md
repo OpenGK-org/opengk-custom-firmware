@@ -15,8 +15,9 @@ checked against openc166 0.7.1 and openc166-llvm 0.2.1, which the build pins.
 | 5 | 32/16 division | not a bug: `_divu32()` |
 | 6 | Simulator writes clear the decode cache per byte | fixed (0.6.1) |
 | 7 | Carry and borrow checks become a 0/1 value | fixed (0.2.1) |
-| 8 | 16x16->32 multiply is MUL and MULU | **open** |
-| 9 | 32-bit signed overflow doesn't use V | **open** |
+| 8 | 16x16->32 multiply is MUL and MULU | **open** (fixed in `91844fe`, not released) |
+| 9 | 32-bit signed overflow doesn't use V | **open** (fixed in `91844fe`, not released) |
+| 10 | Compares with a memory operand load it first | **open** |
 
 ## 1. Near data assumes DPPn = n (blocker for C data)
 
@@ -242,6 +243,36 @@ same bit, for the two halves of the result.
 
 **State:** open.
 
+## 10. Compares with a memory operand load it into a register first
+
+**Component:** clang back end (code size). Seen in `asw/evap/evap_ratio.c`.
+
+```c
+if (tam < c_tam_min_evap_rbm) return;          /* unsigned char, both */
+if (t_ast_evap_rbm >= c_t_ast_evap_rbm) ...    /* unsigned int, both */
+```
+
+compiles to
+
+```
+MOVBZ R4, NOF TAM / MOVBZ R5, 364H / CMP R4, R5 / JMP cc_ULT, ...
+MOV   R4, NOF T_AST_EVAP_RBM / MOV R5, 6C8H / CMP R4, R5 / JMP cc_UGE, ...
+```
+
+C166 compares a register with memory directly: `CMP R4, 6C8H` for words,
+and `CMPB RL4, 364H` for bytes (the assembly uses
+`MOVB RL4, tam / CMPB RL4, DPP0:c_tam_min_evap_rbm`). That saves 2 bytes per
+word compare and 4 per byte compare (no `MOVBZ`, no zero extension of either
+side). Also after a call returning a byte: `MOVBZ R4, RL4` before the
+compare, where `CMPB RL4, mem` needs nothing. Comparisons against
+calibration values are everywhere in the firmware.
+
+Wanted: `CMP Rn, mem` and `CMPB RLn, mem` folded into the compare-and-branch
+(and select) pseudos, and byte compares done as `CMPB` when both sides are
+zero- or sign-extended bytes.
+
+**State:** open.
+
 ## Phase 1 measurements: `custom/boost_estimate`
 
 - Assembly 184 bytes, C 178. The assembly saved and restored R4-R6, PSW and
@@ -283,4 +314,18 @@ unsigned ones). The interpolation steps are 30-60 % larger and run about 75 %
 (16-bit) and 37 % (32-bit) more instructions. Computing the step once instead
 of in both branches makes `Interp_U16` 18 bytes smaller but 35 % slower, so
 the module keeps the branches.
+
+## Phase 3 measurements
+
+openc166-llvm 0.2.1.
+
+| Module | asm | C | Differential runs |
+|--------|----:|--:|-------------------|
+| `ar/ar_amp` | 130 | 134 | 5 functions x 300 |
+| `evap/evap_ratio` | 116 | 134 | 3000 + 300; the difference is issue 10 |
+| `scc/scc_eff_2` | 148 | 126 | 3000 + 300 |
+
+Bit-addressable flags compile to single `JB`, `BSET` and `BCLR`
+instructions, as in the assembly, so no flag update can be split by an
+interrupt.
 
