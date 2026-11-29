@@ -4,7 +4,7 @@ Issues in openc166 and its C compiler (openc166-llvm) that the move to C runs
 into; see [c-migration.md](c-migration.md). Each entry: what happens, a minimal
 repro, what the firmware does meanwhile, and its state. Found with
 openc166 0.6.0 and openc166-llvm at `465c5af` (clang 23.1.6); the states are
-checked against openc166 0.7.1 and openc166-llvm 0.2.1, which the build pins.
+checked against openc166 0.7.2 and openc166-llvm 0.2.2, which the build pins.
 
 | # | Issue | State |
 |---|-------|-------|
@@ -15,9 +15,10 @@ checked against openc166 0.7.1 and openc166-llvm 0.2.1, which the build pins.
 | 5 | 32/16 division | not a bug: `_divu32()` |
 | 6 | Simulator writes clear the decode cache per byte | fixed (0.6.1) |
 | 7 | Carry and borrow checks become a 0/1 value | fixed (0.2.1) |
-| 8 | 16x16->32 multiply is MUL and MULU | **open** (fixed in `91844fe`, not released) |
-| 9 | 32-bit signed overflow doesn't use V | **open** (fixed in `91844fe`, not released) |
-| 10 | Compares with a memory operand load it first | **open** |
+| 8 | 16x16->32 multiply is MUL and MULU | fixed (0.2.2) |
+| 9 | 32-bit signed overflow doesn't use V | fixed (0.2.2) |
+| 10 | Compares with a memory operand load it first | **open** (still in 0.2.2) |
+| 11 | Compares the flags already hold | **open** |
 
 ## 1. Near data assumes DPPn = n (blocker for C data)
 
@@ -223,7 +224,14 @@ CMP R1, #0`), where MULU has already set Z for the 32-bit result; the
 assembly branches on it (`MULU R13, R14 / JMPR cc_EQ`). Every interpolation
 step in the runtime does this.
 
-**State:** open.
+**Fix (openc166-llvm 0.2.2):** one `MULU` (or `MUL`) gives both halves, and a
+test of the product for 0 branches on its Z flag:
+
+```
+MULU R14, R4 / JMP cc_EQ, L / MOV R4, MDL / MOV R5, MDH
+```
+
+**State:** fixed.
 
 ## 9. 32-bit signed overflow is computed, not taken from V
 
@@ -241,7 +249,10 @@ JMPR cc_V` does it, as the assembly does. The 16-bit form uses V since 0.2.1;
 this is the 32-bit (ADD32 pseudo) form. Also seen: `JB R13.15` twice on the
 same bit, for the two halves of the result.
 
-**State:** open.
+**Fix (openc166-llvm 0.2.2):** `ADD / ADDC / JMP cc_V`. `Sat_Add_S32` is now
+24 bytes, 8 less than the assembly.
+
+**State:** fixed.
 
 ## 10. Compares with a memory operand load it into a register first
 
@@ -271,6 +282,36 @@ Wanted: `CMP Rn, mem` and `CMPB RLn, mem` folded into the compare-and-branch
 (and select) pseudos, and byte compares done as `CMPB` when both sides are
 zero- or sign-extended bytes.
 
+**State:** open. Not changed in 0.2.2 (`evap_ratio` compiles the same).
+
+## 11. Compares whose result the flags already hold
+
+**Component:** clang back end (code size, speed). Seen in `asw/rt/rt_sat.c`
+with 0.2.2.
+
+A `MOV` sets N and Z for the value it moves, and a conditional jump leaves
+the flags alone, but the back end compares again in both cases:
+
+```
+MOV R5, MDH / CMP R5, #0 / JMP cc_EQ, L      ; Interp_U16, Interp_S16
+CMP R14, R13 / JMP cc_ULE, L2 / ...          ; Interp_Lin_U32, Interp_Lin_S32
+L2: CMP R14, R13 / JMP cc_NE, L4             ;   the same compare again
+```
+
+`MOV R5, MDH / JMP cc_EQ` does the first (the `hi == 0` test of the
+interpolation step, from `unsigned hi = p >> 16; if (hi == 0)`). In the
+second, the first compare's flags give the `==` case too: `JMP cc_UGT` to the
+add, `JMP cc_EQ` to the equal case, fall through to the subtract. 2 bytes per
+`CMP Rn, #0` after a `MOV` (each interpolation step has two), 2 bytes per
+repeated compare. Comparisons with 0 after a load are common in the firmware
+(`MOV R4, x / JMPR cc_Z`).
+
+Wanted: `CMP Rn, #0` dropped when the instruction that defined Rn already set
+N/Z for it (MOV, and the ALU instructions, which also set C/V: those are fine
+for `==`/`!=` and signed `<`/`>=` against 0); and a compare with the same
+operands as one whose flags are still live (nothing in between writes PSW)
+reused instead of repeated.
+
 **State:** open.
 
 ## Phase 1 measurements: `custom/boost_estimate`
@@ -288,12 +329,12 @@ zero- or sign-extended bytes.
 
 ## Phase 2 measurements: `asw/rt/rt_sat`
 
-openc166-llvm 0.2.1. 14 functions, 3000 differential runs each, identical
-results.
+openc166-llvm 0.2.2 (0.2.1 in brackets where it differed). 14 functions,
+3000 differential runs each, identical results.
 
 | Function | asm | C | Note |
 |----------|----:|--:|------|
-| Sat_Add_S32 | 32 | 42 | issue 9 |
+| Sat_Add_S32 | 32 | 24 (42) | issue 9, fixed |
 | Sat_Add_S16 | 16 | 14 | |
 | Sat_Add_S8 | 28 | 36 | bit 8 vs bit 7: SHR/XOR instead of BCMP |
 | Sat_Add_S16_v2 | 20 | 26 | |
@@ -303,21 +344,23 @@ results.
 | Add_r12_r13_Return_r4 | 14 | 12 | |
 | Sat_Add_U32 | 20 | 20 | |
 | Sat_Add_U16 | 16 | 14 | |
-| Interp_U16 | 56 | 88 | issue 8, twice |
-| Interp_S16 | 56 | 88 | issue 8, twice |
-| Interp_Lin_U32 | 42 | 60 | issue 8 |
-| Interp_Lin_S32 | 42 | 60 | issue 8 |
-| **Total** | **398** | **516** | |
+| Interp_U16 | 56 | 76 (88) | issue 8 fixed; issue 11 |
+| Interp_S16 | 56 | 76 (88) | issue 8 fixed; issue 11 |
+| Interp_Lin_U32 | 42 | 56 (60) | issue 8 fixed; issue 11 |
+| Interp_Lin_S32 | 42 | 56 (60) | issue 8 fixed; issue 11 |
+| **Total** | **398** | **466** (516) | |
 
 The saturating adds are within a few bytes of the assembly (smaller for the
-unsigned ones). The interpolation steps are 30-60 % larger and run about 75 %
-(16-bit) and 37 % (32-bit) more instructions. Computing the step once instead
+unsigned ones). With 0.2.1 the interpolation steps were 30-60 % larger and
+ran about 75 % (16-bit) and 37 % (32-bit) more instructions; with 0.2.2 they
+are 33-36 % larger and run 42 % and 27 % more. Most of what is left is the
+two branches each keeping their own copy of the tail, and issue 11. Computing the step once instead
 of in both branches makes `Interp_U16` 18 bytes smaller but 35 % slower, so
 the module keeps the branches.
 
 ## Phase 3 measurements
 
-openc166-llvm 0.2.1.
+openc166-llvm 0.2.1; the same sizes with 0.2.2.
 
 | Module | asm | C | Differential runs |
 |--------|----:|--:|-------------------|

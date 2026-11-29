@@ -28,7 +28,7 @@ The bootloader goes **last**, not first:
 ### Phase 0: toolchain and build (image stays byte-identical)
 
 - Pin the openc166-llvm clang release and openc166 >= 0.6.0 (the C runtime came
-  in 0.6.0) locally and in CI. Now openc166-llvm 0.2.1 and openc166 0.7.1.
+  in 0.6.0) locally and in CI. Now openc166-llvm 0.2.2 and openc166 0.7.2.
 - `tools/build.py` compiles `firmware/**/*.c` to A166 text and feeds it into
   the same asw link as the `.a66` modules, so `layout.txt`, the near-reference
   check, `make reloc`, the checksums and the A2L keep working. `layout.txt`
@@ -71,9 +71,9 @@ assembly's word arithmetic, so it matches for any input, not only for
 properly extended bytes. Some OEM names don't describe the function
 (`Sat_Add_S16_v2` is unsigned + signed clamped to 0..FFFFh; `Sat_Add_U16`
 compares signed); the names stay, the C comments say what each one does.
-The interpolation steps are held back by compiler issues 8 and 9; the rest
-of `rt/` (`rt_ip`, `rt_x*`, `rt_y*`) is mostly multiplies, so it waits for
-issue 8.
+Compiler issues 8 and 9 (multiplies, 32-bit overflow) are fixed in
+openc166-llvm 0.2.2, so the rest of `rt/` (`rt_ip`, `rt_x*`, `rt_y*`, mostly
+multiplies) can follow.
 
 ### Phase 3: the rest of asw, bottom of the call graph up
 
