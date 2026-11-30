@@ -28,7 +28,7 @@ The bootloader goes **last**, not first:
 ### Phase 0: toolchain and build (image stays byte-identical)
 
 - Pin the openc166-llvm clang release and openc166 >= 0.6.0 (the C runtime came
-  in 0.6.0) locally and in CI. Now openc166-llvm 0.2.5 and openc166 0.7.6.
+  in 0.6.0) locally and in CI. Now openc166-llvm 0.2.6 and openc166 0.7.6.
 - `tools/build.py` compiles `firmware/**/*.c` to A166 text and feeds it into
   the same asw link as the `.a66` modules, so `layout.txt`, the near-reference
   check, `make reloc`, the checksums and the A2L keep working. `layout.txt`
@@ -82,9 +82,10 @@ page offset and page; every descriptor the firmware passes (86 calls here,
 DPP0 to the axis page during the search; the C reads both with `EXTP`
 (`_mkfp`) and leaves DPP0 alone, so an interrupt can no longer run with DPP0
 pointing at a table. Callers of the byte variants read RL4 only, and no
-caller reads flags or MDL/MDH after a lookup. With openc166-llvm 0.2.5 the C
-is 27 % larger and runs 43-65 % more instructions (compiler issues 16, 17;
-it was 58 % and about twice with 0.2.3), so it sits in region F for now.
+caller reads flags or MDL/MDH after a lookup. With openc166-llvm 0.2.6 the C
+is 14 % larger and runs 32-51 % more instructions (27 % and 43-65 % with
+0.2.5, before compiler issues 16-18 were fixed; 58 % and about twice with
+0.2.3), so it sits in region F for now.
 
 `rt/rt_ip3d.c` (done; the seven 3D table lookups, `rt_x*`,
 `tests/diff/test_rt_ip3d.py`). The same search on each axis, then up to three
@@ -96,11 +97,12 @@ input into one interpolation operand; the C does the same. For R13 no caller
 gives it a high byte, but ti_cast passes `vo`, a word, in R14 to
 `..._XByte_YByte`. As with the 2D lookups the callers read RL4 only from the
 byte variants, nothing after a lookup reads flags (one caller pushes R5 and
-pops it into a register it overwrites), and DPP0 stays 24H. The C is 46 %
-larger (2970 bytes, against 2032) and runs 61-88 % more instructions:
-the search steps (compiler issue 16) and the memory compares and `[Rw+]` of
-the assembly, and the rounding (issue 18). Interpolating out of line would
-save 600 bytes and cost about 25 % more instructions, so it stays inline.
+pops it into a register it overwrites), and DPP0 stays 24H. With openc166-llvm 0.2.6
+the C is 24 % larger (2516 bytes, against 2032) and runs 46-59 % more
+instructions (46 % and 61-88 % with 0.2.5, before compiler issues 16-18 were
+fixed); what's left is mostly the assembly's memory compares and `[Rw+]`.
+With 0.2.5, interpolating out of line would have saved 600 bytes and cost
+about 25 % more instructions, so it stays inline.
 The module is in region F with the 2D lookups. Still assembly in `rt/`:
 `rt_axis` and `rt_ip`.
 

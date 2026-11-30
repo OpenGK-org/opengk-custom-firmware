@@ -4,7 +4,7 @@ Issues in openc166 and its C compiler (openc166-llvm) that the move to C runs
 into; see [c-migration.md](c-migration.md). Each entry: what happens, a minimal
 repro, what the firmware does meanwhile, and its state. Found with
 openc166 0.6.0 and openc166-llvm at `465c5af` (clang 23.1.6); the states are
-checked against openc166 0.7.6 and openc166-llvm 0.2.5, which the build pins.
+checked against openc166 0.7.6 and openc166-llvm 0.2.6, which the build pins.
 
 | # | Issue | State |
 |---|-------|-------|
@@ -23,9 +23,9 @@ checked against openc166 0.7.6 and openc166-llvm 0.2.5, which the build pins.
 | 13 | `_far` is linear: page/offset conversion and 32-bit arithmetic | fixed (0.2.5): `EXTP` for `_mkfp`, `_shuge` |
 | 14 | Bytes zero-extended twice, compared as words | fixed (0.2.5); see 17 |
 | 15 | A search loop keeps two induction variables | fixed (0.2.5); see 16 |
-| 16 | A search loop copies its position to reuse it after the loop | **open** |
-| 17 | A byte compare leaves a dead zero-extension in the loop | **open** |
-| 18 | Rounding a product to its high word is a 32-bit add | **open** |
+| 16 | A search loop copies its position to reuse it after the loop | fixed (0.2.6) |
+| 17 | A byte compare leaves a dead zero-extension in the loop | fixed (0.2.6) |
+| 18 | Rounding a product to its high word is a 32-bit add | fixed (0.2.6) |
 
 ## 1. Near data assumes DPPn = n (blocker for C data)
 
@@ -491,7 +491,11 @@ Wanted: `SUB R13, #2 / EXTP R12, #1 / MOV R5, [R13] / CMP / JMP` in the loop
 and `MOV R4, [R13+#2]` after it: 5 instructions a step, not 6. The four 2D
 lookups have this loop.
 
-**State:** open. openc166 0.7.6 adds compiler tests for it, but the build's clang (openc166-llvm 0.2.5, the latest release) does not have the change yet: the code is unchanged.
+**State:** fixed in openc166-llvm 0.2.6. Uses of the position after the
+loop are rewritten from the stepped value (`p + 2` becomes the stepped `p`
+plus 2), and a constant folds into `[Rw+#data16]` only when every user is a
+far access, so the loop is `SUB R13, #2 / EXTP / MOV R5, [R13] / CMP / JMP`
+and the read after it `MOV R4, [R13+#2]`.
 
 ## 17. A byte compare leaves a dead zero-extension in the loop
 
@@ -519,7 +523,9 @@ half: the compare stays `MOVBZ R6, RL6 / CMP R10, R6`, and R6 has to be saved
 and restored for it. Wanted: no `MOVBZ`, and the bytes in registers that
 have byte halves (R0-R7) when they're compared as bytes.
 
-**State:** open. openc166 0.7.6 adds compiler tests for it, but the build's clang (openc166-llvm 0.2.5, the latest release) does not have the change yet: the code is unchanged.
+**State:** fixed in openc166-llvm 0.2.6. A far byte compared with `CMPB` is
+loaded with `MOVB` alone; other users get the extension, which moves out of
+the loop. `x &= 0xFF` compares as the byte of `x`.
 
 ## 18. Rounding a product to its high word is a 32-bit add
 
@@ -544,7 +550,9 @@ lookups do `ADD MDL, 0FE0EH / ADDC R4, MDH_FE0C`), 2 instructions where the C
 has 4, and no registers. Wanted: that, or `MOV R5, MDL / ADD R5, R5 / ADDC
 R12, MDH`. A 2D lookup has one such step, a 3D lookup up to three.
 
-**State:** open. openc166 0.7.6 adds compiler tests for it, but the build's clang (openc166-llvm 0.2.5, the latest release) does not have the change yet: the code is unchanged.
+**State:** fixed in openc166-llvm 0.2.6. `y + ((a * b + 8000H) >> 16)` (and
+`y -`, signed, and without `y`) is `MUL(U) / ADD MDL, 0FE0EH / ADDC y, MDH`,
+as in the assembly.
 
 ## Phase 1 measurements: `custom/boost_estimate`
 
@@ -561,7 +569,7 @@ R12, MDH`. A 2D lookup has one such step, a 3D lookup up to three.
 
 ## Phase 2 measurements: `asw/rt/rt_sat`
 
-openc166-llvm 0.2.5, unchanged from 0.2.3 (0.2.1 in brackets where it differed). 14 functions,
+openc166-llvm 0.2.6, unchanged from 0.2.3 (0.2.1 in brackets where it differed). 14 functions,
 3000 differential runs each, identical results.
 
 | Function | asm | C | Note |
@@ -593,52 +601,52 @@ the module keeps the branches.
 
 ## Phase 2 measurements: `asw/rt/rt_ip2d` (the 2D table lookups)
 
-openc166-llvm 0.2.5 (0.2.3 in brackets). 4 functions, 3000 differential runs
-each (random tables in RAM, and the firmware's own calibration curves),
-identical results.
+openc166-llvm 0.2.6 (0.2.5, then 0.2.3, in brackets). 4 functions, 3000
+differential runs each (random tables in RAM, and the firmware's own
+calibration curves), identical results.
 
 | Function | asm | C | Instructions |
 |----------|----:|--:|-------------:|
-| Get_IP_Word_2D_Table_DWord_YWord | 130 | 164 (204) | +45 % (+112 %) |
-| Get_IP_Byte_2D_Table_DWord_YWord | 138 | 172 (206) | +43 % (+96 %) |
-| Get_IP_Byte_2D_Table_DWord_YByte | 138 | 180 (220) | +65 % (+126 %) |
-| Get_IP_Word_2D_Table_DWord_YByte | 140 | 180 (232) | +61 % (+132 %) |
-| **Total** | **546** | **696** (862) | |
+| Get_IP_Word_2D_Table_DWord_YWord | 130 | 144 (164, 204) | +32 % (+45 %, +112 %) |
+| Get_IP_Byte_2D_Table_DWord_YWord | 138 | 154 (172, 206) | +33 % (+43 %, +96 %) |
+| Get_IP_Byte_2D_Table_DWord_YByte | 138 | 164 (180, 220) | +51 % (+65 %, +126 %) |
+| Get_IP_Word_2D_Table_DWord_YByte | 140 | 162 (180, 232) | +46 % (+61 %, +132 %) |
+| **Total** | **546** | **624** (696, 862) | |
 
 The assembly reads the axis through DPP0 (switched to the axis page for the
 search) and the table with `EXTP`; the C reads both with `EXTP` through
-`_mkfp` (issues 12, 13), so DPP0 stays 24h. What's left: the search step is 6
-instructions with a register copy (issue 16), the byte-axis variants zero-
-extend and compare bytes as words (issue 17), the rounding takes 4
-instructions where the assembly needs 2 (issue 18), and the assembly compares with
-memory operands and uses `[Rw+]`. The module stays in region F (RT has about
+`_mkfp` (issues 12, 13), so DPP0 stays 24h. Since 0.2.6 the search step is
+5 instructions (issue 16), the byte axes compare with `CMPB` (issue 17) and
+the rounding is the assembly's 2 instructions (issue 18). What's left: the
+assembly compares with memory operands and uses `[Rw+]`. The module stays in region F (RT has about
 230 bytes left).
 
 ## Phase 2 measurements: `asw/rt/rt_ip3d` (the 3D table lookups)
 
-openc166-llvm 0.2.5. 7 functions, 3000 differential runs each (random maps in
-RAM, and the firmware's own calibration maps), identical results.
+openc166-llvm 0.2.6 (0.2.5 in brackets). 7 functions, 3000 differential runs
+each (random maps in RAM, and the firmware's own calibration maps), identical
+results.
 
 | Function | asm | C | Instructions |
 |----------|----:|--:|-------------:|
-| Get_IP_Word_3D_Table_DWord_XWord_YWord | 280 | 390 | +61 % |
-| Get_IP_Byte_3D_Table_DWord_XWord_YByte | 296 | 430 | +67 % |
-| Get_IP_Word_3D_Table_DWord_XWord_YByte | 286 | 404 | +70 % |
-| Get_IP_Byte_3D_Table_DWord_XByte_YByte | 292 | 474 | +88 % |
-| Get_IP_Word_3D_Table_DWord_XByte_YWord | 290 | 414 | +69 % |
-| Get_IP_Word_3D_Table_DWord_XByte_YByte | 296 | 424 | +70 % |
-| Get_IP_Byte_3D_Table_DWord_XByte_YWord | 292 | 434 | +75 % |
-| **Total** | **2032** | **2970** | |
+| Get_IP_Word_3D_Table_DWord_XWord_YWord | 280 | 328 (390) | +46 % (+61 %) |
+| Get_IP_Byte_3D_Table_DWord_XWord_YByte | 296 | 368 (430) | +53 % (+67 %) |
+| Get_IP_Word_3D_Table_DWord_XWord_YByte | 286 | 340 (404) | +49 % (+70 %) |
+| Get_IP_Byte_3D_Table_DWord_XByte_YByte | 292 | 394 (474) | +59 % (+88 %) |
+| Get_IP_Word_3D_Table_DWord_XByte_YWord | 290 | 350 (414) | +51 % (+69 %) |
+| Get_IP_Word_3D_Table_DWord_XByte_YByte | 296 | 362 (424) | +51 % (+70 %) |
+| Get_IP_Byte_3D_Table_DWord_XByte_YWord | 292 | 374 (434) | +56 % (+75 %) |
+| **Total** | **2032** | **2516** (2970) | |
 
-Two searches (issues 16, 17) and up to three interpolation steps (issue 18)
-per lookup; the assembly searches with memory compares through DPP0, which
+Two searches and up to three interpolation steps per lookup (issues 16-18,
+fixed in 0.2.6); the assembly searches with memory compares through DPP0, which
 the C leaves alone. Interpolating out of line (`noinline`) makes the module
 2368 bytes and costs 87-104 % more instructions than the assembly, so the
 steps stay inline. In region F with the 2D lookups.
 
 ## Phase 3 measurements
 
-openc166-llvm 0.2.5, unchanged from 0.2.3 (0.2.1 in brackets where it differed).
+openc166-llvm 0.2.6, unchanged from 0.2.3 (0.2.1 in brackets where it differed).
 
 | Module | asm | C | Differential runs |
 |--------|----:|--:|-------------------|
