@@ -184,7 +184,28 @@ bump of the pinned compiler. Work around in the firmware only when blocked, with
 a comment pointing at the issue. Issues found so far are listed in
 [compiler-issues.md](compiler-issues.md).
 
+## Checking the callers
+
+`tools/callers.py` does the caller check for a whole module at once: a
+liveness analysis over every asm module, the generated C and the
+bootloader, which says for each call site what is read after the call
+before being written (registers by byte half, flags, MDL/MDH) and where,
+following values through returns into the callers' callers. Register saves
+in a prologue and restores before a return don't count, a move counts only
+if its destination is read, R6-R9 are left out (the C preserves them), and
+calls through `rt_callfar_via_r5r4` are followed when the pointer comes
+from a DW table or the bootloader's page 0.
+
+    tools/callers.py --module asw/sys/sys_mul.a66 --expect R4
+    tools/callers.py --entry Read_MD_Signed      # and what it reads on entry
+
+It reproduces what was found by hand for `rt/` (the byte lookups' callers
+read RL4 only; the one `ti_cast` caller that pushes R5). What it can't
+see: indirect calls other than those, and a value pushed in one register
+and popped into another (it counts the push as a read).
+
 ## Done, per module
 
-It builds, `make reloc` says `open: none`, the A2L is unchanged, the
-differential tests pass, the size change is recorded and `make check` passes.
+Its callers are checked (`tools/callers.py`), it builds, `make reloc` says
+`open: none`, the A2L is unchanged, the differential tests pass, the size
+change is recorded and `make check` passes.
