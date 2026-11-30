@@ -35,6 +35,11 @@ checked against openc166 0.7.12 and openc166-llvm 0.2.9, which the build pins.
 | 25 | A conditional `+1` becomes a 0/1 value added | fixed (0.2.9); negated, still a value |
 | 26 | `__builtin_add_overflow` with a constant compares instead of using C | **open** in `Div_Ratio_U8_Sat` (repro fixed in 0.2.9) |
 | 27 | An `\|\|` of an overflow check and compares becomes a 0/1 value | fixed (0.2.9) |
+| 28 | A 32-bit compare becomes a 0/1 value built from two word compares | **open** |
+| 29 | `if (c) x = sel1; else x = sel2;` computes both selects | **open** |
+| 30 | Unsigned `\|a - b\|` becomes two saturating subtracts ORed | **open** |
+| 31 | `abs` is branch-free (`ASHR`/`XOR`/`SUB`) where `NEG` on N is shorter | **open** |
+| 32 | Bits 8-23 of a product are shifted out of MDL/MDH, not moved as bytes | **open** |
 
 ## 1. Near data assumes DPPn = n (blocker for C data)
 
@@ -778,7 +783,8 @@ Still in `MulDiv_U16` (`asw/sys/sys_div.c`), where `s = _prior(d)` is
 known to be 1..15 only because `d` is nonzero with bit 15 clear: `p >> (16
 - s)` is `MOV R2, #16 / SUB R2, R10 / JNB R2.4` and both sides of the
 branch, 56 instructions for the function against 51 with the shift written
-in words, which the firmware keeps.
+in words, which the firmware keeps. (`x >> (s & 15)` in `Lsr_U32` needs
+no test.)
 
 ## 25. A conditional `+1` becomes a 0/1 value added
 
@@ -886,6 +892,163 @@ The firmware uses the two `if`s.
 JMP cc_NE / CMP / JMP cc_ULE`, as the assembly. (The back end's own pass
 for selects on an overflow bit made the `||` a value.)
 
+## 28. A 32-bit compare becomes a 0/1 value built from two word compares
+
+**Component:** clang back end (code size, speed). Seen in `asw/sys/sys_mul.c`
+(`Mul_Q15_Sat`, `Mul_S16_Q23`, `Mul_Q14_Sat_S16`, `Mul_S16_Sat16`;
+openc166-llvm 0.2.8).
+
+```c
+typedef unsigned long ul;
+unsigned q15(unsigned a, unsigned b)
+{ ul p = (ul)a * b; if (p & 0x80000000UL) return 0xFFFF; return (unsigned)(p >> 15); }
+int q23(int a, int b)
+{ long p = (long)a * b, s = p >> 23; if (s == 0 || s == -1) return (int)(p >> 8);
+  return p < 0 ? (int)0x8000 : 0x7FFF; }
+```
+
+```
+q15:  MULU R13, R12 / MOV R5, MDL / MOV R1, MDH
+      MOV R3, #0 / MOV R2, #1 / MOV R4, R2
+      CMP R1, #65534 / JMP cc_SGE, ?LBB0_7 / CMP R5, #2 / JMP cc_UGE, ?LBB0_8
+?LBB0_2: CMP R1, #65534 / JMP cc_EQ, ?LBB0_4
+?LBB0_3: MOV R2, R4
+?LBB0_4: MOV R4, #65535 / CMP R2, #0 / JMP cc_NE, ...      (and two more blocks)
+q23:  ... ADD R11, #1 / ADDC R2, #0 / MOV R3, #0 / MOV R10, #1
+      CMP R11, #2 / JMP cc_UGE / CMP R2, #0 / JMP cc_NE / CMP R10, #0 / ...
+```
+
+The test is rewritten into a 32-bit compare against a constant (`q15`: the
+bit-31 test combined with the shift into `(p >> 15) >= 0x10000`-like;
+`q23`: `s + 1 < 2` on 32 bits), which is lowered as the high-word compare,
+the low-word compare, and a 0/1 value joining them that is tested again:
+about 20 instructions where the assembly has 2 or 3 (`JMPR cc_N` after
+the `MOV R4, MDH`; `ASHR R5, #7 / JMPR cc_EQ / ADD R5, #1 / JMPR cc_NE`).
+`q > 7FFFh || q < -8000h` on a long and `p > 7FFFh` on an unsigned long
+did the same in context (standalone, `p > 7FFFh` gives a smaller but
+still doubled compare). Wanted: a 32-bit compare as a branch on the high
+word and then the low word (or a bit test, `JB Rn.15`, for a sign or
+bit-31 test), no 0/1 value.
+
+The firmware tests the high word in 16 bits: `(unsigned)(p >> 16) & 0x8000`,
+`(int)(p >> 16) >> 7`, `(long)(int)q != q`, `(unsigned)(p >> 16) ? ...`.
+A sign test of a word left is still `CMP R1, #65535 / JMP cc_SLT` where
+`JB R1.15` is one instruction.
+
+**State:** fixed in openc166-llvm 0.2.10. A compare that the high word
+decides (through `+ K`, shifts and the value's known range, a 16 x 16
+product's included) compares the high word alone: `q15` is
+`MULU / MOV R5, MDL / MOV R1, MDH / JB R1.15`, `q23` is
+`ADD hi, #128 / CMP hi, #256 / JMP cc_ULT`, and fitting 16 bits signed
+(`q > 7FFFh || q < -8000h`) is `ASHR lo, #15 / CMP hi, lo`. Other 32-bit
+compares under a branch or select (or added as 0/1) branch on the high
+words, their inequality, then the low words; `p > 7FFFh` is
+`CMP hi, #0 / JMP cc_NE / JB lo.15`.
+
+## 29. `if (c) x = sel1; else x = sel2;` computes both selects
+
+**Component:** clang back end (code size, speed). Seen in
+`Clamp_S16_SignedLimit` and `Ramp_Down_U16` (`asw/sys/sys_mul.c`,
+openc166-llvm 0.2.8).
+
+```c
+int lim(int a, int l) { if (l < 0) return a >= l ? a : l; return a > l ? l : a; }
+```
+
+```
+        MOV R4, R12 / CMP R12, R13 / JMP cc_SLE, ?LBB3_4 / JMP cc_SGE, ?LBB3_5
+?LBB3_2: JNB R13.15, ?LBB3_6
+?LBB3_3: RETS
+?LBB3_4: MOV R4, R13 / CMP R12, R13 / JMP cc_SLT, ?LBB3_2
+?LBB3_5: MOV R12, R13 / JB R13.15, ?LBB3_3
+?LBB3_6: MOV R4, R12 / RETS
+```
+
+Both the max and the min are formed (with the compare done twice), then
+the sign of `l` picks one. The assembly tests the sign first and does one
+compare: `CMP R12, R13 / JB R13.15, neg / JMPR cc_SGT, lim / MOV R4, R12`
+(5 instructions on either path, the C 7-9, +68 % in the test).
+Wanted: branches in the order of the source, one compare per path.
+
+**State:** fixed in openc166-llvm 0.2.10: a select whose sides are min,
+max or other selects is a branch with each side on its own path:
+`MOV R4, R12 / JB R13.15 / CMP R4, R13 / JMP cc_SLT / MOV R4, R13 / RETS`,
+one compare on each path (the negative path ends in an extra jump).
+
+## 30. Unsigned `|a - b|` becomes two saturating subtracts ORed
+
+**Component:** clang back end (lowering). Seen in `Abs_Diff_U16`
+(`asw/sys/sys_mul.c`, openc166-llvm 0.2.8).
+
+```c
+unsigned abdu(unsigned a, unsigned b) { return a < b ? b - a : a - b; }
+```
+
+```
+        MOV R4, R13 / SUB R4, R12 / JMP cc_NC, ?Ltmp0 / MOV R4, #0
+?Ltmp0: SUB R12, R13 / JMP cc_NC, ?Ltmp1 / MOV R12, #0
+?Ltmp1: OR R4, R12 / RETS
+```
+
+The middle end turns it into `usub.sat(b, a) | usub.sat(a, b)` and the back
+end expands each. The assembly: `SUB R12, R13 / JMPR cc_NC, done / NEG R12`
+(3). Wanted: `abdu` (and `abds`, `a > b ? a - b : b - a` signed) lowered as
+a subtract and a `NEG` on the borrow (or on V/N for signed).
+
+The firmware writes `r = a - b; if (a < b) r = 0U - r;`, which gives the
+assembly's code.
+
+**State:** fixed in openc166-llvm 0.2.10: `abdu` is
+`MOV R4, R12 / SUB R4, R13 / JMP cc_NC / NEG R4`, `abds` the same with
+`cc_SGE`, and `abs` is `JNB R4.15 / NEG R4`.
+
+## 31. `abs` is branch-free (`ASHR`/`XOR`/`SUB`) where `NEG` on N is shorter
+
+**Component:** clang back end (code size, speed). Seen in `Abs_S16`,
+`subtract_r12_r13_negate_if_not_rets_r4` and every magnitude in
+`asw/sys/sys_mul.c` (openc166-llvm 0.2.9).
+
+```c
+unsigned abs16(int a) { return a < 0 ? 0U - (unsigned)a : (unsigned)a; }
+```
+
+```
+        MOV R4, R12 / MOV R5, R4 / ASHR R5, #15 / XOR R4, R5 / SUB R4, R5 / RETS
+```
+
+The assembly: `MOV R4, R12 / JMPR cc_NN, done / NEG R4` (a `MOV` sets N;
+3 instructions, 2 on the way for a positive value). `Abs_S16` runs 76 %
+more instructions than the assembly, `subtract_..._negate_if_not` 59 %.
+Wanted: `abs` (and `a - b` negated when negative) as a branch on N and a
+`NEG`, at least when optimising for size.
+
+**State:** open.
+
+## 32. Bits 8-23 of a product are shifted out of MDL/MDH, not moved as bytes
+
+**Component:** clang back end (code size, speed). Seen in
+`Read_MulDiv_MD`, `Read_MD_Signed`, `Mul_Frac_U16_Sat`, `Mul_Frac_Sat_x2`,
+`SignByBit7_fe0f`, `Ret_Const_fe0f`, `Mul_U16_SatByte`
+(`asw/sys/sys_mul.c`, openc166-llvm 0.2.9).
+
+```c
+unsigned mid(unsigned a, unsigned b) { return (unsigned)((unsigned long)a * b >> 8); }
+```
+
+```
+        MULU R13, R12 / MOV R4, MDL / MOV R5, MDH / SHL R5, #8 / SHR R4, #8 / OR R4, R5
+```
+
+The assembly takes the two bytes from the MD registers' halves:
+`MULU R12, R13 / MOVB RH4, MDH / MOVB RL4, 0FE0FH` (the high byte of MDL,
+which the OEM symbols call `ign_cc_stat`); `Read_MulDiv_MD` runs 75 % more
+instructions in C. Wanted: a 16-bit field of a 32-bit value at a byte
+boundary (`>> 8`, `>> 24` and the like) as `MOVB` of the bytes, from
+registers (`RH4`, `RL5`) or from MDL/MDH and other byte-addressable
+memory.
+
+**State:** open.
+
 ## Phase 1 measurements: `custom/boost_estimate`
 
 - Assembly 184 bytes, C 178. The assembly saved and restored R4-R6, PSW and
@@ -907,8 +1070,10 @@ openc166-llvm 0.2.8 and 0.2.9, unchanged from 0.2.3 (0.2.1 in brackets where it 
 
 | Function | asm | C | Note |
 |----------|----:|--:|------|
-| Sat_Add_S32 | Sat_Add_S16 | 16 | 14 | |
-| Sat_Add_S8 | Sat_Add_S16_v2 | 20 | 26 | |
+| Sat_Add_S32 | 32 | 24 (42) | issue 9, fixed |
+| Sat_Add_S16 | 16 | 14 | |
+| Sat_Add_S8 | 28 | 26 (36) | BCMP since 0.2.3 |
+| Sat_Add_S16_v2 | 20 | 26 | |
 | Add_Clamp_U8 | 22 | 22 | |
 | Sat_Add3_U16 | 18 | 20 | |
 | Sat_Add_U8 | 16 | 14 | |
@@ -1018,7 +1183,8 @@ runs each, identical R4 (RL4 for `Div_Ratio_U8_Sat`).
 | Div_Frac_U16_Q16 | 36 | 36 (46) | +16 % (+64 %) |
 | multipied_r12_r13_UGT_r14_rets_r4 | 38 | 52 (58) | +40 % (+58 %) |
 | Div_S16_Round_Sat | 72 | 80 (92) | +18 % (+50 %) |
-| Div_Ratio_U8_Sat | Div_U32_U16_Round | 40 | 42 (48) | +16 % (+35 %) |
+| Div_Ratio_U8_Sat | 30 | 38 (38) | +31 % (+31 %) |
+| Div_U32_U16_Round | 40 | 42 (48) | +16 % (+35 %) |
 | **Total** | **516** | **564** (622) | |
 
 The instruction counts include the runs that saturate early (a quotient
@@ -1033,6 +1199,102 @@ dividing with `_div32` and testing DIVL's overflow before (a 32-bit
 multiply and compare) ran 143 points more with 0.2.8 (+304 %).
 `MulDiv_U16` keeps its shift written in words (issue 24); with 0.2.8 its
 correction step had to be two `if`s (issue 27).
+
+## Phase 2 measurements: `asw/sys/sys_mul`
+
+openc166-llvm 0.2.9. 70 functions, 1500 differential runs each (3000 for
+the divisions and the 32-bit multiplies), identical R4 (R4:R5 for the
+long ones, RL4 where the callers read only that). Four functions are
+aliases of others in C (no bytes of their own). With 0.2.8 the module was
+2430 bytes; 0.2.9's inline 32-bit shifts (issue 24) let the shift helpers
+be plain C and made them smaller.
+
+| Function | asm | C | Instructions |
+|----------|----:|--:|-------------:|
+| MulDiv_S16_c | 110 | 118 | +77 % |
+| MulDiv_Round_S16 | 92 | 130 | +45 % |
+| Div_U32_U16_Round32 | 52 | 80 | +57 % |
+| Clamp_S16_SignedLimit | 18 | 30 | +68 % |
+| Min_U16 | 12 | 10 | +15 % |
+| Clamp_S16 | 20 | 22 | +44 % |
+| Ramp_Down_U16 | 20 | 28 | +60 % |
+| Ramp_Toward_S16 | 36 | 38 | +5 % |
+| Clamp_U16 | 20 | 22 | +29 % |
+| Max_U16 | 12 | 10 | +15 % |
+| Min_S16 | 12 | 10 | +15 % |
+| Clamp_S16_3arg | 20 | = Clamp_S16 | +46 % |
+| Clamp_U16_v2 | 20 | = Clamp_U16 | +27 % |
+| Ramp_Toward_U16 | 36 | 38 | +5 % |
+| Max_S16 | 12 | 10 | +15 % |
+| Mul_S16_Q9_Sat | 64 | 62 | +0 % |
+| Ramp_S16_Q5 | 52 | 52 | +9 % |
+| SignByBit7_fe0f | 24 | 44 | +84 % |
+| Mul_Q14_Sat_S16 | 34 | 52 | +194 % |
+| MulDiv_S16_Sat | 48 | 86 | +55 % |
+| Mul_Q15_Sat_Signed | 60 | 62 | +12 % |
+| Mul_S16_Q7_Sat | 18 | 20 | +0 % |
+| Read_MulDiv_MD | 12 | 18 | +75 % |
+| Mul_S16_S32 | 38 | 38 | +0 % |
+| Mul_U16_Hi | 8 | 8 | +0 % |
+| Mul_S16_Sat16 | 56 | 76 | +50 % |
+| Mul_Q15_Sat | 26 | 30 | +56 % |
+| Mul_U16_SatByte | 16 | 24 | +86 % |
+| Mul_S16_Q15_Round | 52 | 60 | +46 % |
+| Mul_Shift_U16_Sat32 | 34 | 34 | +14 % |
+| Mul_S16_Hi | 24 | 24 | +0 % |
+| Mul_S16_Q23 | 32 | 38 | +36 % |
+| Mul_U16_Sat16 | 16 | 22 | +88 % |
+| MulDiv_S16_PSW | 78 | 94 | +71 % |
+| Mul_S8_Q7_Sat | 48 | 48 | +18 % |
+| Ret_Const_fe0f | 8 | 10 | +33 % |
+| MulDiv_S16_Sat_v2 | 30 | 100 | +411 % |
+| Mul_Frac_U16_Sat | 24 | 30 | +25 % |
+| Mul_S16_Hi_EAA0 | 24 | = Mul_S16_Hi | +0 % |
+| Mul_Frac_Sat_x2 | 26 | 32 | +21 % |
+| Read_MD_Signed | 34 | 44 | +38 % |
+| MulAdd_U32_Sat | 36 | 54 | +87 % |
+| Shl3_Sat_S16 | 30 | 28 | +53 % |
+| ArgMax_U16_Arr | 28 | 36 | +52 % |
+| Mul_Shift_U16_Sat | 38 | = Mul_Shift_U16_Sat32 | +12 % |
+| Max0_S16 | 12 | 10 | +48 % |
+| Lsr_U32 | 22 | 20 | +6 % |
+| Mul_Shift_S16 | 84 | 86 | +15 % |
+| Sat_Sel_S16 | 20 | 20 | +13 % |
+| Sat_U16_IfOvf | 14 | 14 | +36 % |
+| Abs_S16 | 10 | 12 | +76 % |
+| Sel_Ovf_U16 | 14 | 12 | +22 % |
+| Sat_S8 | 22 | 26 | +5 % |
+| Lsr_U32_Ovf | 38 | 26 | -9 % |
+| Shl6_Sat_S16 | 22 | 26 | +0 % |
+| Sat_HiByte_ff | 14 | 14 | +0 % |
+| Asr_S32 | 22 | 20 | +6 % |
+| SatNeg_To_7fff | 14 | 14 | +47 % |
+| Abs_S16_Safe | 12 | 22 | +0 % |
+| Sat_Sub_S16_v2 | 28 | 36 | +116 % |
+| Sub_Floor0_S16 | 28 | 32 | +50 % |
+| Sat_Sub_S16 | 16 | 14 | +0 % |
+| Abs_Diff_S16 | 10 | 10 | +0 % |
+| sub_r12_13_ret_r4 | 12 | 10 | +10 % |
+| Abs_Diff_U16 | 10 | 10 | +0 % |
+| sub_r12_r13_rets_r4 | 12 | 10 | +10 % |
+| Sat_Sub_S8 | 28 | 26 | +47 % |
+| subtract_r12_r13_negate_if_not_rets_r4 | 10 | 14 | +59 % |
+| Sat_Sub_S32 | 32 | 24 | +13 % |
+| Sat_Sub_S16_Min | 16 | 16 | +22 % |
+| **Total** | **2032** | **2296** | |
+
+The simple compares, clamps and saturating subtracts are within a few
+instructions of the assembly; several are smaller. The rest, by cause:
+the overflow tests before dividing (the assembly's V after `DIVL`/`DIVLU`:
+`MulDiv_S16_Sat_v2` divides signed with `DIVL` and tests the result, the C
+has to take magnitudes first, +411 %), 32-bit compares (issue 28:
+`Mul_Q14_Sat_S16`, `Mul_S16_Sat16`, `MulDiv_S16_PSW`, `MulAdd_U32_Sat`, even
+with the workarounds), the magnitudes (issue 31), the bytes of a product
+(issue 32: `Read_MulDiv_MD`, `Mul_U16_SatByte`, `SignByBit7_fe0f`), both
+arms of an `if` computed (issue 29: `Clamp_S16_SignedLimit`,
+`Ramp_Down_U16`) and MULU's V, which the C tests as `MDH != 0`
+(`Mul_U16_Sat16`, +88 %). One path per sign (`BY_SIGN`, as the assembly)
+was 8 % faster than negating at the end in `Mul_S16_Q9_Sat`, and smaller.
 
 ## Phase 3 measurements
 

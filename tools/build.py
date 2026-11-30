@@ -166,6 +166,10 @@ if r is not None:
         # PUBLIC labels and their addresses, for tools that call functions (tools/difftest.py)
         import json
         public = {sym.name: sym.value for sym in r.all_symbols if sym.kind == "label" and sym.exported}
+        # and the aliases of those labels (a C alias is 'NAME EQU LABEL')
+        code = set(public.values())
+        public.update({sym.name: sym.value for sym in r.all_symbols
+                       if sym.kind == "equ" and sym.exported and sym.value in code})
         with open(output_base + ".syms.json", "w") as sf:
             json.dump(dict(sorted(public.items())), sf, indent=0)
         with open(output_base + ".map", "w") as mf:

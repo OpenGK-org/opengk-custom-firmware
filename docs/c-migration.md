@@ -136,7 +136,8 @@ in region RT, in the assembly's place; with them `rt/` is all C.
 
 The rest of region RT is runtime too, still in assembly under `sys/`:
 `sys_div`, `sys_mul`, `sys_axis`, `sys_far`, `sys_dword`, `sys_xbyte`,
-`sys_xbyte_2`, `sys_xword` (about 4.8 KB). They go next, in that order.
+`sys_xbyte_2`, `sys_xword` (about 4.8 KB). They go next, in that order;
+the last six (about 2.3 KB, table reads) are left.
 
 `sys/sys_div.c` (done; the eight rounding and saturating divisions,
 `tests/diff/test_sys_div.py`, 3000 runs each with quotients at the 16-, 15-
@@ -155,6 +156,29 @@ is 564 bytes (622 with 0.2.8, 516 in assembly) and runs as many
 instructions as the assembly (`MulDiv_U16`) to 16-42 % more, 142 %
 (`Div_S32_S16_Round`, magnitudes and an overflow test where the assembly
 has DIVL's V). In region RT, in the assembly's place.
+
+`sys/sys_mul.c` (done; the 70 multiply, clamp, ramp, shift and saturating
+subtract helpers, `tests/diff/test_sys_mul.py`, 1500-3000 runs each with
+products at each saturation threshold, quotients at the limits, rounding
+ties, shift counts past 15). Every caller reads R4 (R4:R5 from the long
+ones, RL4 from twelve) and no flags or MD. Many OEM names say little
+(`MulDiv_S16_PSW` is a saturating 32x16 multiply, `Read_MulDiv_MD` reads no
+MD, `Sat_Sub_S16_v2` compares unsigned); the C comments say what each
+computes, quirks included (`Mul_S16_Q9_Sat` keeps 16 bits of the product
+and saturates on bit 15 alone, `Mul_S16_Q7_Sat` never looks at the high
+word). Three functions were copies of others (`Clamp_S16_3arg`,
+`Clamp_U16_v2`, `Mul_S16_Hi_EAA0`) and `Mul_Shift_U16_Sat` computes the
+same as `Mul_Shift_U16_Sat32`: they are aliases now (`NAME EQU LABEL`,
+which `tools/build.py` adds to the symbol table). Two things the C can't
+copy, checked at the callers: `Lsr_U32_Ovf` with a shift of 0 also read the
+caller's R3 (its one caller only shifts by 0 with a nonzero high word, where
+R3 doesn't matter), and `MulDiv_S16_PSW` left the sign in PSW.USR0 (no
+caller reads it). The signed helpers keep the assembly's one path per sign
+(`BY_SIGN`). With openc166-llvm 0.2.9 it is 2296 bytes against 2032
+(2430 with 0.2.8), region RT 67 % full; most functions run 0-60 % more
+instructions than the assembly, a few far more where the assembly used
+V after a division (`MulDiv_S16_Sat_v2`, +411 %). Writing it found
+compiler issues 28-32.
 
 ### Phase 3: the rest of asw, bottom of the call graph up
 
@@ -218,7 +242,7 @@ if its destination is read, R6-R9 are left out (the C preserves them), and
 calls through `rt_callfar_via_r5r4` are followed when the pointer comes
 from a DW table or the bootloader's page 0.
 
-    tools/callers.py --module asw/sys/sys_mul.a66 --expect R4
+    tools/callers.py --module asw/sys/sys_axis.a66 --expect R4
     tools/callers.py --entry Read_MD_Signed      # and what it reads on entry
 
 It reproduces what was found by hand for `rt/` (the byte lookups' callers
