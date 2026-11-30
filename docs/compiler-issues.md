@@ -4,7 +4,7 @@ Issues in openc166 and its C compiler (openc166-llvm) that the move to C runs
 into; see [c-migration.md](c-migration.md). Each entry: what happens, a minimal
 repro, what the firmware does meanwhile, and its state. Found with
 openc166 0.6.0 and openc166-llvm at `465c5af` (clang 23.1.6); the states are
-checked against openc166 0.7.4 and openc166-llvm 0.2.5, which the build pins.
+checked against openc166 0.7.6 and openc166-llvm 0.2.5, which the build pins.
 
 | # | Issue | State |
 |---|-------|-------|
@@ -491,7 +491,7 @@ Wanted: `SUB R13, #2 / EXTP R12, #1 / MOV R5, [R13] / CMP / JMP` in the loop
 and `MOV R4, [R13+#2]` after it: 5 instructions a step, not 6. The four 2D
 lookups have this loop.
 
-**State:** open.
+**State:** open. openc166 0.7.6 adds compiler tests for it, but the build's clang (openc166-llvm 0.2.5, the latest release) does not have the change yet: the code is unchanged.
 
 ## 17. A byte compare leaves a dead zero-extension in the loop
 
@@ -519,7 +519,7 @@ half: the compare stays `MOVBZ R6, RL6 / CMP R10, R6`, and R6 has to be saved
 and restored for it. Wanted: no `MOVBZ`, and the bytes in registers that
 have byte halves (R0-R7) when they're compared as bytes.
 
-**State:** open.
+**State:** open. openc166 0.7.6 adds compiler tests for it, but the build's clang (openc166-llvm 0.2.5, the latest release) does not have the change yet: the code is unchanged.
 
 ## 18. Rounding a product to its high word is a 32-bit add
 
@@ -544,7 +544,7 @@ lookups do `ADD MDL, 0FE0EH / ADDC R4, MDH_FE0C`), 2 instructions where the C
 has 4, and no registers. Wanted: that, or `MOV R5, MDL / ADD R5, R5 / ADDC
 R12, MDH`. A 2D lookup has one such step, a 3D lookup up to three.
 
-**State:** open.
+**State:** open. openc166 0.7.6 adds compiler tests for it, but the build's clang (openc166-llvm 0.2.5, the latest release) does not have the change yet: the code is unchanged.
 
 ## Phase 1 measurements: `custom/boost_estimate`
 
