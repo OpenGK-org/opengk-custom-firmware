@@ -30,6 +30,11 @@ checked against openc166 0.7.7 and openc166-llvm 0.2.8, which the build pins.
 | 20 | A word value holds a byte register; the byte loads take R6 | **open** (`MOV MDL, ZEROS` fixed in 0.2.8) |
 | 21 | `y1 >= y0 ? y1 - y0 : y0 - y1` compares before it subtracts | **open** |
 | 22 | Memory operands tie up R1-R3: a long-lived pointer can be spilled | **open** |
+| 23 | No quotient and remainder from one division; MD reloaded | **open** |
+| 24 | A variable 32-bit shift calls `___lshrsi3` | **open** (blocker: not linked) |
+| 25 | A conditional `+1` becomes a 0/1 value added | **open** |
+| 26 | `__builtin_add_overflow` with a constant compares instead of using C | **open** |
+| 27 | An `\|\|` of an overflow check and compares becomes a 0/1 value | **open** |
 
 ## 1. Near data assumes DPPn = n (blocker for C data)
 
@@ -684,6 +689,161 @@ loops for pointers that live past their block made most lookups slower
 
 **State:** open.
 
+## 23. No quotient and remainder from one division; MD reloaded
+
+**Component:** clang back end and `c166.h` (code size, speed). Seen in every
+rounding division of `asw/sys/sys_div.c` (openc166-llvm 0.2.8).
+
+```c
+#include <c166.h>
+unsigned dm(unsigned long n, unsigned d) { return _divu32(n, d) + _modu32(n, d); }
+unsigned dm16(unsigned m, unsigned d) { return m / d + m % d; }
+unsigned mdiv(unsigned a, unsigned b, unsigned c) { return _divu32((unsigned long)a * b, c); }
+```
+
+```
+dm:    MOV MDL, R12 / MOV MDH, R13 / DIVLU R14 / MOV R5, MDL
+       MOV MDL, R12 / MOV MDH, R13 / DIVLU R14 / MOV R4, MDH / ADD R4, R5
+dm16:  MOV MDL, R12 / DIVU R13 / MOV R4, MDL / MUL R4, R13 / MOV R5, MDL / SUB R12, R5 ...
+mdiv:  MULU R13, R12 / MOV R5, MDL / MOV R1, MDH / MOV MDL, R5 / MOV MDH, R1 / DIVLU R14
+```
+
+The division leaves the remainder in MDH, but `_divu32`, `_modu32`
+(`_div32`, `_mod32`) are inline assembly, so a quotient and a remainder of
+the same division are two `DIVLU`s, and a 16-bit `/` with `%` recomputes
+the remainder with a `MUL` and a `SUB`. A product from `MULU` is copied out
+of MDL/MDH and back before a `DIVLU` of it. The assembly rounds with the
+remainder straight from MDH (`SUB R13, MDH / CMP R13, MDH`, 2 instructions)
+and divides the product where `MULU` left it.
+
+`sys_div.c` takes the remainder from the quotient (`(unsigned)n - q * d`:
+`MUL`, `MOV`, `SUB`, and a `MUL`'s cycles), 3-4 instructions more per
+division, most of what its functions run beyond the assembly. Wanted: the
+division intrinsics as builtins lowered to one `DIVLU`/`DIVL` node with both
+results (as LLVM's `UDIVREM`, so `DivRemPairs` and CSE join them), `/` and
+`%` of one 16-bit division sharing a `DIVU`, a value already in MDL/MDH
+used there (and as a memory operand, `ADD R3, MDL`), not copied.
+
+**State:** open.
+
+## 24. A variable 32-bit shift calls `___lshrsi3`
+
+**Component:** clang back end (lowering). Seen in `MulDiv_U16`
+(`asw/sys/sys_div.c`, openc166-llvm 0.2.8).
+
+```c
+#include <c166.h>
+unsigned long shr32(unsigned long p, unsigned s) { return p >> s; }
+unsigned long shr32k(unsigned long p, unsigned d) { return p >> (16 - _prior(d)); }
+```
+
+```
+shr32:  CALLS SEG ___lshrsi3, SOF ___lshrsi3 / RETS
+shr32k: PRIOR R4, R14 / MOV R14, #16 / SUB R14, R4 / CALLS SEG ___lshrsi3, SOF ___lshrsi3
+```
+
+The C runtime isn't linked into the firmware, so the module doesn't build
+(`tools/cc.py` refuses it). The assembly shifts the two words itself
+(`SHL R3, R2 / NEG R2 / SHR R4, R2 / SHR R5, R2 / OR R4, R3`), knowing the
+count is 1..15. Wanted: 32-bit shifts by a variable count expanded inline
+(for a count known to be below 16, as above: four or five instructions;
+otherwise a test of bit 4 first), at least without a library call. Also
+`16 - s` as a shift count is `NEG s`: `SHL`/`SHR` use the low 4 bits of
+the count.
+
+The firmware shifts the words in C: `hi >> (16 - s) : (hi << s | lo >> (16 - s))`.
+
+**State:** open. Blocks C that shifts a long by a variable count.
+
+## 25. A conditional `+1` becomes a 0/1 value added
+
+**Component:** clang back end (code size, speed). Seen in the rounding of
+every division in `asw/sys/sys_div.c` (openc166-llvm 0.2.8).
+
+```c
+unsigned inc(unsigned q, unsigned d, unsigned r) { if (d - r <= r) q++; return q; }
+```
+
+```
+        MOV R4, R12 / SUB R13, R14
+        MOV R5, #1 / CMP R13, R14 / JMP cc_ULE, ?LBB0_2 / MOV R5, #0
+?LBB0_2: ADD R4, R5 / RETS
+```
+
+`q + (d - r <= r)` and `if (d - r > r) return q; return q + 1;` give the
+same. Wanted: `CMP R13, R14 / JMP cc_UGT, skip / ADD R4, #1` (3
+instructions, not 5), as in the assembly; or, branch-free, the carry of
+the compare in `ADDC R4, #0` / `SUBC`, where the condition is one.
+
+**State:** open.
+
+## 26. `__builtin_add_overflow` with a constant compares instead of using C
+
+**Component:** clang back end. Seen in `Div_Ratio_U8_Sat`
+(`asw/sys/sys_div.c`, openc166-llvm 0.2.8).
+
+```c
+unsigned r8(unsigned q) { if (__builtin_add_overflow(q, 0x80U, &q)) return 0xFF; return q >> 8; }
+unsigned inc(unsigned q) { unsigned r; if (__builtin_add_overflow(q, 1U, &r)) return 0xFFFF; return r; }
+```
+
+```
+r8:   MOV R5, R12 / ADD R5, #128 / MOV R4, #255 / CMP R5, R12 / JMP cc_ULT, ...
+inc:  MOV R4, R12 / MOV R5, #1 / ADD R4, R5 / JMP cc_NC, ... / MOV R4, #65535
+```
+
+With 80h the overflow is found by comparing the sum with the operand (a
+copy and a `CMP` more than `ADD R5, #128 / JMP cc_C`); with 1 the carry is
+used, but the constant goes through a register. In `Div_Ratio_U8_Sat` it
+was worse: the compare twice, and a dead `MOV R2, #0 / MOV R2, #1` between
+(the function as first written: `q = _divu32((unsigned long)a << 16, b);
+if (__builtin_add_overflow(q, 0x80U, &q)) return 0xFF; return q >> 8;`).
+Wanted: `ADD Rn, #const` and a branch on C for any constant.
+
+The firmware tests `q >= 0xFF80U` before adding instead (`CMP`, `JMP`).
+
+**State:** open.
+
+## 27. An `||` of an overflow check and compares becomes a 0/1 value
+
+**Component:** clang back end (code size, speed). Seen in `MulDiv_U16`
+(`asw/sys/sys_div.c`, openc166-llvm 0.2.8).
+
+```c
+#include <c166.h>
+unsigned md(unsigned a, unsigned b, unsigned c, unsigned d)
+{
+    unsigned long p = (unsigned long)a * b, qc;
+    unsigned hi = (unsigned)(p >> 16), lo = (unsigned)p, q, t;
+    q = _divu32(p >> 1, d | 0x8000U);
+    qc = (unsigned long)q * c;
+    if (__builtin_add_overflow(q * d, (unsigned)(qc >> 16), &t) || t > hi ||
+        (t == hi && (unsigned)qc > lo))
+        q--;
+    return q;
+}
+```
+
+```
+        ADD R3, R11
+        MOV R10, #1 / JMP cc_C, ?LBB3_3
+        MOV R10, #1 / CMP R3, R1 / JMP cc_UGT, ?LBB3_3 / MOV R10, #0
+?LBB3_3: JB R10.0, ?LBB3_6
+        CMP R3, R1 / JMP cc_NE, ?LBB3_7 / CMP R2, R5 / JMP cc_ULE, ?LBB3_7
+?LBB3_6: SUB R4, #1
+```
+
+The first two conditions are joined in R10 and tested again, and `t` is
+compared with `hi` twice. With the overflow in its own `if` (returning
+`q - 1`) the code is the assembly's: `JMP cc_C / CMP / JMP cc_UGT /
+JMP cc_NE / CMP / JMP cc_ULE`. Smaller functions with the same `||` (the
+operands as arguments) branch directly, so it depends on the surroundings.
+Wanted: branches for the `||` here too.
+
+The firmware uses the two `if`s.
+
+**State:** open.
+
 ## Phase 1 measurements: `custom/boost_estimate`
 
 - Assembly 184 bytes, C 178. The assembly saved and restored R4-R6, PSW and
@@ -804,6 +964,33 @@ in memory after an `EXTP` (4; 5 with 0.2.6, which loaded it first). Since
 R6 save in `Get_IP_Byte_X_Axis` is still there (issue 20); issue 21 is in each interpolation step of the
 table lookups, issue 20 again in `Get_IP_Byte_3D_Table`. Both modules are in
 region RT, in the assembly's place.
+
+## Phase 2 measurements: `asw/sys/sys_div`
+
+openc166-llvm 0.2.8. 8 functions, 3000 differential runs each, identical
+R4 (RL4 for `Div_Ratio_U8_Sat`).
+
+| Function | asm | C | Instructions |
+|----------|----:|--:|-------------:|
+| MulDiv_U16 | 142 | 130 | -0 % |
+| Div_Q16_Round | 84 | 110 | +56 % |
+| Div_S32_S16_Round | 74 | 100 | +161 % |
+| Div_Frac_U16_Q16 | 36 | 46 | +64 % |
+| multipied_r12_r13_UGT_r14_rets_r4 | 38 | 58 | +58 % |
+| Div_S16_Round_Sat | 72 | 92 | +50 % |
+| Div_Ratio_U8_Sat | 30 | 38 | +31 % |
+| Div_U32_U16_Round | 40 | 48 | +35 % |
+| **Total** | **516** | **622** | |
+
+The instruction counts include the runs that saturate early (a quotient
+that doesn't fit is a short path in both), so the full divisions are
+further apart than this. Per rounding division the C has 3-4 instructions
+more for the remainder (issue 23) and 2 for the rounding step (issue 25).
+`Div_S32_S16_Round` also takes both magnitudes (5 more instructions for the
+32-bit one) and tests the signs again at the end; dividing with `_div32`
+and testing DIVL's overflow before (a 32-bit multiply and compare) ran 143
+points more (+304 %). `MulDiv_U16` matches the assembly once its
+correction step is two `if`s (issue 27; +11 % as one `||`).
 
 ## Phase 3 measurements
 

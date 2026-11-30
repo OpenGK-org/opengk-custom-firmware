@@ -134,6 +134,27 @@ instructions: issue 21 (a compare before each interpolation's subtraction)
 and, in `Get_IP_Byte_3D_Table`, issue 20 again (R6 saved). Both modules stay
 in region RT, in the assembly's place; with them `rt/` is all C.
 
+The rest of region RT is runtime too, still in assembly under `sys/`:
+`sys_div`, `sys_mul`, `sys_axis`, `sys_far`, `sys_dword`, `sys_xbyte`,
+`sys_xbyte_2`, `sys_xword` (about 4.8 KB). They go next, in that order.
+
+`sys/sys_div.c` (done; the eight rounding and saturating divisions,
+`tests/diff/test_sys_div.py`, 3000 runs each with quotients at the 16-, 15-
+and 8-bit limits and remainders at the rounding tie). All 187 call sites read
+R4 only (RL4 from `Div_Ratio_U8_Sat`), not the flags or MDL/MDH. C has
+neither DIVLU's V nor its remainder: the overflow is tested before
+dividing (high word below the divisor), the remainder comes from the
+quotient (compiler issue 23), `Div_S32_S16_Round` divides the magnitudes
+with `DIVLU` instead of `DIVL`, whose overflow is harder to test first.
+`Div_Q16_Round` and `Div_S16_Round_Sat` keep the assembly's one path per
+sign: 42 and 30 bytes more than negating at the end, 47 and 48 points
+fewer instructions. With openc166-llvm 0.2.8 the module is 622 bytes (516
+in assembly) and runs as many instructions as the assembly
+(`MulDiv_U16`) to 161 % more (`Div_S32_S16_Round`); issues 23 and 25 are
+most of it. Writing it found issues 23-27; 24 (a variable 32-bit shift
+calls `___lshrsi3`) blocked the first build. In region RT, in the
+assembly's place.
+
 ### Phase 3: the rest of asw, bottom of the call graph up
 
 Plausibility and diagnostics first, then the engine functions, `comm/` later,

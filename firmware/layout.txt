@@ -330,7 +330,7 @@ region F 0xF0000 0xFE200
 
 region RT 0xFE200 0x100000                 # runtime library (interpolation, fixed-point math)
     asw/rt/rt_sat.c
-    asw/sys/sys_div.a66
+    asw/sys/sys_div.c
     asw/sys/sys_mul.a66
     asw/rt/rt_axis.c
     asw/rt/rt_ip.c
