@@ -28,7 +28,7 @@ The bootloader goes **last**, not first:
 ### Phase 0: toolchain and build (image stays byte-identical)
 
 - Pin the openc166-llvm clang release and openc166 >= 0.6.0 (the C runtime came
-  in 0.6.0) locally and in CI. Now openc166-llvm 0.2.6 and openc166 0.7.6.
+  in 0.6.0) locally and in CI. Now openc166-llvm 0.2.8 and openc166 0.7.7.
 - `tools/build.py` compiles `firmware/**/*.c` to A166 text and feeds it into
   the same asw link as the `.a66` modules, so `layout.txt`, the near-reference
   check, `make reloc`, the checksums and the A2L keep working. `layout.txt`
@@ -82,9 +82,9 @@ page offset and page; every descriptor the firmware passes (86 calls here,
 DPP0 to the axis page during the search; the C reads both with `EXTP`
 (`_mkfp`) and leaves DPP0 alone, so an interrupt can no longer run with DPP0
 pointing at a table. Callers of the byte variants read RL4 only, and no
-caller reads flags or MDL/MDH after a lookup. With openc166-llvm 0.2.6 the C
-is 14 % larger and runs 32-51 % more instructions (27 % and 43-65 % with
-0.2.5, before compiler issues 16-18 were fixed; 58 % and about twice with
+caller reads flags or MDL/MDH after a lookup. With openc166-llvm 0.2.8 the C
+is 13 % larger and runs 21-42 % more instructions (14 % and 32-51 % with
+0.2.6, before loads became memory operands; 27 % and 43-65 % with 0.2.5, before compiler issues 16-18 were fixed; 58 % and about twice with
 0.2.3), so it sits in region F for now.
 
 `rt/rt_ip3d.c` (done; the seven 3D table lookups, `rt_x*`,
@@ -97,10 +97,12 @@ input into one interpolation operand; the C does the same. For R13 no caller
 gives it a high byte, but ti_cast passes `vo`, a word, in R14 to
 `..._XByte_YByte`. As with the 2D lookups the callers read RL4 only from the
 byte variants, nothing after a lookup reads flags (one caller pushes R5 and
-pops it into a register it overwrites), and DPP0 stays 24H. With openc166-llvm 0.2.6
-the C is 24 % larger (2516 bytes, against 2032) and runs 46-59 % more
-instructions (46 % and 61-88 % with 0.2.5, before compiler issues 16-18 were
-fixed); what's left is mostly the assembly's memory compares and `[Rw+]`.
+pops it into a register it overwrites), and DPP0 stays 24H. With openc166-llvm 0.2.8
+the C is 21 % larger (2460 bytes, against 2032) and runs 35-51 % more
+instructions (2516 bytes and 46-59 % with 0.2.6, before loads became memory
+operands; 46 % and 61-88 % with 0.2.5, before compiler issues 16-18 were
+fixed); what's left is mostly the `EXTP` before each read (the assembly
+switches DPP0) and the interpolation steps (issue 21).
 With 0.2.5, interpolating out of line would have saved 600 bytes and cost
 about 25 % more instructions, so it stays inline.
 The module is in region F with the 2D lookups.
@@ -113,10 +115,12 @@ fraction and (X only) breakpoint count left in RAM for the table lookups of
 X; `rt/ip.h` names them). All 405 call sites pass a calibration axis as
 POF/PAG, so the offset is below 4000H and the C reads with `EXTP` instead of
 switching DPP0. No caller reads a register or the flags afterwards. With
-openc166-llvm 0.2.6 the C is 372 bytes (358 in assembly) and runs 34-52 %
-more instructions; one store block at the end (not the assembly's two exits)
-was faster here than ip_find with stores after it (42-56 %). Compiler issues
-19 and 20 cost the byte variants a compare and a saved register.
+openc166-llvm 0.2.8 the C is 356 bytes (358 in assembly) and runs 25-37 %
+more instructions (372 bytes and 34-52 % with 0.2.6); one store block at the
+end (not the assembly's two exits) was faster here than ip_find with stores
+after it (42-56 % with 0.2.6). Each search step is the assembly's 3
+instructions plus an `EXTP`; compiler issue 20 still costs
+`Get_IP_Byte_X_Axis` a saved register.
 
 `rt/rt_ip.c` (done; `Get_IP_Word_2D_Table`, `Get_IP_Byte_2D_Table`,
 `Get_IP_Word_3D_Table`, `Get_IP_Byte_3D_Table`, `tests/diff/test_rt_ip.py`).
@@ -125,7 +129,7 @@ the row, then between the rows, rounded half up with `ip_lerp` as in the
 other lookups. Callers pass the table as page offset and page (mostly
 POF/PAG; a few from descriptors in ROM) and read RL4 only from the byte
 tables; nothing reads flags, MDL/MDH or other registers afterwards. With
-0.2.6 the C is 462 bytes (496 in assembly) and runs 19-39 % more
+0.2.6 and 0.2.8 the C is 462 bytes (496 in assembly) and runs 19-39 % more
 instructions: issue 21 (a compare before each interpolation's subtraction)
 and, in `Get_IP_Byte_3D_Table`, issue 20 again (R6 saved). Both modules stay
 in region RT, in the assembly's place; with them `rt/` is all C.
