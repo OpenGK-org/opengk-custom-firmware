@@ -4,7 +4,7 @@ Issues in openc166 and its C compiler (openc166-llvm) that the move to C runs
 into; see [c-migration.md](c-migration.md). Each entry: what happens, a minimal
 repro, what the firmware does meanwhile, and its state. Found with
 openc166 0.6.0 and openc166-llvm at `465c5af` (clang 23.1.6); the states are
-checked against openc166 0.7.7 and openc166-llvm 0.2.8, which the build pins.
+checked against openc166 0.7.12 and openc166-llvm 0.2.9, which the build pins.
 
 | # | Issue | State |
 |---|-------|-------|
@@ -30,11 +30,11 @@ checked against openc166 0.7.7 and openc166-llvm 0.2.8, which the build pins.
 | 20 | A word value holds a byte register; the byte loads take R6 | **open** (`MOV MDL, ZEROS` fixed in 0.2.8) |
 | 21 | `y1 >= y0 ? y1 - y0 : y0 - y1` compares before it subtracts | **open** |
 | 22 | Memory operands tie up R1-R3: a long-lived pointer can be spilled | **open** |
-| 23 | No quotient and remainder from one division; MD reloaded | **open** |
-| 24 | A variable 32-bit shift calls `___lshrsi3` | **open** (blocker: not linked) |
-| 25 | A conditional `+1` becomes a 0/1 value added | **open** |
-| 26 | `__builtin_add_overflow` with a constant compares instead of using C | **open** |
-| 27 | An `\|\|` of an overflow check and compares becomes a 0/1 value | **open** |
+| 23 | No quotient and remainder from one division; MD reloaded | fixed (0.2.9); MD as an operand open |
+| 24 | A variable 32-bit shift calls `___lshrsi3` | fixed (0.2.9); a count known below 16 still tests bit 4 |
+| 25 | A conditional `+1` becomes a 0/1 value added | fixed (0.2.9); negated, still a value |
+| 26 | `__builtin_add_overflow` with a constant compares instead of using C | **open** in `Div_Ratio_U8_Sat` (repro fixed in 0.2.9) |
+| 27 | An `\|\|` of an overflow check and compares becomes a 0/1 value | fixed (0.2.9) |
 
 ## 1. Near data assumes DPPn = n (blocker for C data)
 
@@ -669,7 +669,9 @@ down, where the C has 3 and 4 (the compare, and on the way down a copy to
 keep `y0`). Wanted: `y1 - y0`, a branch on its carry, and `NEG` for the
 other way.
 
-**State:** open.
+**State:** fixed in openc166-llvm 0.2.10: one `SUB`, the branch on its
+carry (no `CMP`), `NEG` the other way (`MOV R5, R13 / SUB R5, R4 /
+JMP cc_UGE / NEG R5`), the `MOV` keeping `y0`.
 
 ## 22. Memory operands tie up R1-R3: a long-lived pointer can be spilled
 
@@ -724,7 +726,19 @@ results (as LLVM's `UDIVREM`, so `DivRemPairs` and CSE join them), `/` and
 `%` of one 16-bit division sharing a `DIVU`, a value already in MDL/MDH
 used there (and as a memory operand, `ADD R3, MDL`), not copied.
 
-**State:** open.
+**State:** fixed in openc166-llvm 0.2.9. `_divu32`, `_modu32`, `_div32` and
+`_mod32` are plain division in `c166.h` with the quotient assumed to fit,
+and the back end makes one `DIVLU`/`DIVL` of them: quotient and remainder
+of the same operands share it (`dm`: `DIVLU R14 / MOV R4, MDL /
+MOV R5, MDH / ADD R4, R5`), `x << 16` is `MOV MDL, ZEROS`, and a product
+is divided where `MULU` left it (`mdiv`: `MULU R13, R12 / DIVLU R14 /
+MOV R4, MDL`). A division whose quotient is known to fit without the
+assumption (`(p >> 1) / (d | 8000H)`) is one too. 16-bit `/` and `%`
+share a `DIVU`. So `(unsigned)n - q * d` can go back to `_modu32`. Since
+0.2.10 MDL/MDH is the operand of the instruction that uses it when that
+comes straight after and is its only reader (`DIVLU R14 / MOV R4, MDL /
+ADD R4, MDH`, printed `0FE0CH`); a value read twice (the rounding's
+`SUB` and `CMP`) is still copied out first.
 
 ## 24. A variable 32-bit shift calls `___lshrsi3`
 
@@ -753,7 +767,18 @@ the count.
 
 The firmware shifts the words in C: `hi >> (16 - s) : (hi << s | lo >> (16 - s))`.
 
-**State:** open. Blocks C that shifts a long by a variable count.
+**State:** fixed in openc166-llvm 0.2.9: inline at every optimisation
+level, a branch on bit 4 of the count (`JNB Rn.4`) and 16-bit shifts on
+each side, no AND #15, `16 - n` as `NEG n`. For `16 - _prior(d)`
+(`_prior` is known to be below 16) the crossing bits shift by `_prior`'s
+result itself: `SHR lo, n / SHL t, p / OR / SHR hi, n`, plus two register
+copies.
+
+Still in `MulDiv_U16` (`asw/sys/sys_div.c`), where `s = _prior(d)` is
+known to be 1..15 only because `d` is nonzero with bit 15 clear: `p >> (16
+- s)` is `MOV R2, #16 / SUB R2, R10 / JNB R2.4` and both sides of the
+branch, 56 instructions for the function against 51 with the shift written
+in words, which the firmware keeps.
 
 ## 25. A conditional `+1` becomes a 0/1 value added
 
@@ -775,7 +800,14 @@ same. Wanted: `CMP R13, R14 / JMP cc_UGT, skip / ADD R4, #1` (3
 instructions, not 5), as in the assembly; or, branch-free, the carry of
 the compare in `ADDC R4, #0` / `SUBC`, where the condition is one.
 
-**State:** open.
+**State:** fixed in openc166-llvm 0.2.9, branch-free: an unsigned compare
+added to or subtracted from a value is `CMP` and `ADDC`/`SUBC` of its
+carry (`MOV R4, R12 / SUB R13, R14 / CMP R14, R13 / SUBC R4, #0FFFFH`).
+
+Still: negated, `0U - (q + (d - r <= r))` (`Div_Q16_Round`'s negative path
+in `asw/sys/sys_div.c`), is `MOV R4, #65535 / CMP R13, R1 / JMP cc_ULE /
+MOV R4, #0 / SUB R4, R5`, where `CMP` and `SUBC` into `0 - q` would do.
+The positive path leaves a dead `MOV R4, #0` before the `SUBC`.
 
 ## 26. `__builtin_add_overflow` with a constant compares instead of using C
 
@@ -802,7 +834,15 @@ Wanted: `ADD Rn, #const` and a branch on C for any constant.
 
 The firmware tests `q >= 0xFF80U` before adding instead (`CMP`, `JMP`).
 
-**State:** open.
+**State:** fixed in openc166-llvm 0.2.9: `ADD R5, #128` then `JMP cc_C`
+(past MOVs), and saturating adds of a constant take it as `#n`
+(`ADD R4, #1 / JMP cc_NC`).
+
+Not in `Div_Ratio_U8_Sat` as first written (the function quoted above,
+after a `_divu32`): `MOV R5, R1 / ADD R5, #128 / JMP cc_C, ?LBB6_3 /
+MOV R2, #0 / MOV R2, #1 / ?LBB6_3: CMP R5, R1 / JMP cc_ULT`, the dead `MOV`s
+and the compare are still there with 0.2.9. The firmware keeps
+`q >= 0FF80H`.
 
 ## 27. An `||` of an overflow check and compares becomes a 0/1 value
 
@@ -842,7 +882,9 @@ Wanted: branches for the `||` here too.
 
 The firmware uses the two `if`s.
 
-**State:** open.
+**State:** fixed in openc166-llvm 0.2.9: `JMP cc_C / CMP / JMP cc_UGT /
+JMP cc_NE / CMP / JMP cc_ULE`, as the assembly. (The back end's own pass
+for selects on an overflow bit made the `||` a value.)
 
 ## Phase 1 measurements: `custom/boost_estimate`
 
@@ -856,19 +898,17 @@ The firmware uses the two `if`s.
 - With openc166-llvm 0.2.1 (issue 7 fixed): 138 bytes, 26 % fewer
   instructions. That is about 20 bytes less than the assembly without its
   register saves.
-- With openc166-llvm 0.2.8: 136 bytes, 28 % fewer instructions.
+- With openc166-llvm 0.2.8 and 0.2.9: 136 bytes, 28 % fewer instructions.
 
 ## Phase 2 measurements: `asw/rt/rt_sat`
 
-openc166-llvm 0.2.8, unchanged from 0.2.3 (0.2.1 in brackets where it differed). 14 functions,
+openc166-llvm 0.2.8 and 0.2.9, unchanged from 0.2.3 (0.2.1 in brackets where it differed). 14 functions,
 3000 differential runs each, identical results.
 
 | Function | asm | C | Note |
 |----------|----:|--:|------|
-| Sat_Add_S32 | 32 | 24 (42) | issue 9, fixed |
-| Sat_Add_S16 | 16 | 14 | |
-| Sat_Add_S8 | 28 | 26 (36) | BCMP since 0.2.3 |
-| Sat_Add_S16_v2 | 20 | 26 | |
+| Sat_Add_S32 | Sat_Add_S16 | 16 | 14 | |
+| Sat_Add_S8 | Sat_Add_S16_v2 | 20 | 26 | |
 | Add_Clamp_U8 | 22 | 22 | |
 | Sat_Add3_U16 | 18 | 20 | |
 | Sat_Add_U8 | 16 | 14 | |
@@ -892,7 +932,7 @@ the module keeps the branches.
 
 ## Phase 2 measurements: `asw/rt/rt_ip2d` (the 2D table lookups)
 
-openc166-llvm 0.2.8 (0.2.6, 0.2.5, then 0.2.3, in brackets). 4 functions, 3000
+openc166-llvm 0.2.8, the same with 0.2.9 (0.2.6, 0.2.5, then 0.2.3, in brackets). 4 functions, 3000
 differential runs each (random tables in RAM, and the firmware's own
 calibration curves), identical results.
 
@@ -916,7 +956,7 @@ out (issue 19). `Get_IP_Word_2D_Table_DWord_YWord` lost a point to a spill
 
 ## Phase 2 measurements: `asw/rt/rt_ip3d` (the 3D table lookups)
 
-openc166-llvm 0.2.8 (0.2.6, then 0.2.5, in brackets). 7 functions, 3000 differential runs
+openc166-llvm 0.2.8, the same with 0.2.9 (0.2.6, then 0.2.5, in brackets). 7 functions, 3000 differential runs
 each (random maps in RAM, and the firmware's own calibration maps), identical
 results.
 
@@ -940,7 +980,7 @@ steps stay inline. In region F with the 2D lookups.
 
 ## Phase 2 measurements: `asw/rt/rt_axis` and `asw/rt/rt_ip` (split lookups)
 
-openc166-llvm 0.2.8 (0.2.6 in brackets). 8 functions, 3000 differential runs each (random axes
+openc166-llvm 0.2.8, the same with 0.2.9 (0.2.6 in brackets). 8 functions, 3000 differential runs each (random axes
 and tables in RAM, and the calibration axes and tables the callers pass),
 identical results in RAM and R4 (RL4 for the byte tables).
 `Get_IP_Word_Y_Axis` was in `rt_ip.a66` and is in `rt_axis.c` now.
@@ -967,34 +1007,36 @@ region RT, in the assembly's place.
 
 ## Phase 2 measurements: `asw/sys/sys_div`
 
-openc166-llvm 0.2.8. 8 functions, 3000 differential runs each, identical
-R4 (RL4 for `Div_Ratio_U8_Sat`).
+openc166-llvm 0.2.9 (0.2.8 in brackets). 8 functions, 3000 differential
+runs each, identical R4 (RL4 for `Div_Ratio_U8_Sat`).
 
 | Function | asm | C | Instructions |
 |----------|----:|--:|-------------:|
-| MulDiv_U16 | 142 | 130 | -0 % |
-| Div_Q16_Round | 84 | 110 | +56 % |
-| Div_S32_S16_Round | 74 | 100 | +161 % |
-| Div_Frac_U16_Q16 | 36 | 46 | +64 % |
-| multipied_r12_r13_UGT_r14_rets_r4 | 38 | 58 | +58 % |
-| Div_S16_Round_Sat | 72 | 92 | +50 % |
-| Div_Ratio_U8_Sat | 30 | 38 | +31 % |
-| Div_U32_U16_Round | 40 | 48 | +35 % |
-| **Total** | **516** | **622** | |
+| MulDiv_U16 | 142 | 128 (130) | -0 % (-0 %) |
+| Div_Q16_Round | 84 | 96 (110) | +30 % (+56 %) |
+| Div_S32_S16_Round | 74 | 92 (100) | +142 % (+161 %) |
+| Div_Frac_U16_Q16 | 36 | 36 (46) | +16 % (+64 %) |
+| multipied_r12_r13_UGT_r14_rets_r4 | 38 | 52 (58) | +40 % (+58 %) |
+| Div_S16_Round_Sat | 72 | 80 (92) | +18 % (+50 %) |
+| Div_Ratio_U8_Sat | Div_U32_U16_Round | 40 | 42 (48) | +16 % (+35 %) |
+| **Total** | **516** | **564** (622) | |
 
 The instruction counts include the runs that saturate early (a quotient
-that doesn't fit is a short path in both), so the full divisions are
-further apart than this. Per rounding division the C has 3-4 instructions
-more for the remainder (issue 23) and 2 for the rounding step (issue 25).
-`Div_S32_S16_Round` also takes both magnitudes (5 more instructions for the
-32-bit one) and tests the signs again at the end; dividing with `_div32`
-and testing DIVL's overflow before (a 32-bit multiply and compare) ran 143
-points more (+304 %). `MulDiv_U16` matches the assembly once its
-correction step is two `if`s (issue 27; +11 % as one `||`).
+that doesn't fit is a short path in both). Since 0.2.9 the remainder comes
+from MDH and the rounding is `CMP` / `SUBC`, as in the assembly (issues 23,
+25); what is left is the overflow test before each division (the
+assembly's V), a dead `MOV` and the negated rounding (issue 25) and, in
+`multipied_...` and `Div_U32_U16_Round`, the copy of the product out of
+MDL/MDH and back. `Div_S32_S16_Round` takes both magnitudes (5 more
+instructions for the 32-bit one) and tests the signs again at the end;
+dividing with `_div32` and testing DIVL's overflow before (a 32-bit
+multiply and compare) ran 143 points more with 0.2.8 (+304 %).
+`MulDiv_U16` keeps its shift written in words (issue 24); with 0.2.8 its
+correction step had to be two `if`s (issue 27).
 
 ## Phase 3 measurements
 
-openc166-llvm 0.2.8 (0.2.6, then 0.2.1, in brackets where they differed).
+openc166-llvm 0.2.8, the same with 0.2.9 (0.2.6, then 0.2.1, in brackets where they differed).
 
 | Module | asm | C | Differential runs |
 |--------|----:|--:|-------------------|

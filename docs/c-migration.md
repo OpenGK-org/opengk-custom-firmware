@@ -28,7 +28,7 @@ The bootloader goes **last**, not first:
 ### Phase 0: toolchain and build (image stays byte-identical)
 
 - Pin the openc166-llvm clang release and openc166 >= 0.6.0 (the C runtime came
-  in 0.6.0) locally and in CI. Now openc166-llvm 0.2.8 and openc166 0.7.7.
+  in 0.6.0) locally and in CI. Now openc166-llvm 0.2.9 and openc166 0.7.12.
 - `tools/build.py` compiles `firmware/**/*.c` to A166 text and feeds it into
   the same asw link as the `.a66` modules, so `layout.txt`, the near-reference
   check, `make reloc`, the checksums and the A2L keep working. `layout.txt`
@@ -148,12 +148,13 @@ quotient (compiler issue 23), `Div_S32_S16_Round` divides the magnitudes
 with `DIVLU` instead of `DIVL`, whose overflow is harder to test first.
 `Div_Q16_Round` and `Div_S16_Round_Sat` keep the assembly's one path per
 sign: 42 and 30 bytes more than negating at the end, 47 and 48 points
-fewer instructions. With openc166-llvm 0.2.8 the module is 622 bytes (516
-in assembly) and runs as many instructions as the assembly
-(`MulDiv_U16`) to 161 % more (`Div_S32_S16_Round`); issues 23 and 25 are
-most of it. Writing it found issues 23-27; 24 (a variable 32-bit shift
-calls `___lshrsi3`) blocked the first build. In region RT, in the
-assembly's place.
+fewer instructions (with 0.2.8). Writing it found issues 23-27; 24 (a
+variable 32-bit shift calls `___lshrsi3`) blocked the first build. With
+openc166-llvm 0.2.9, which fixed 23, 25 and 27 and most of 24, the module
+is 564 bytes (622 with 0.2.8, 516 in assembly) and runs as many
+instructions as the assembly (`MulDiv_U16`) to 16-42 % more, 142 %
+(`Div_S32_S16_Round`, magnitudes and an overflow test where the assembly
+has DIVL's V). In region RT, in the assembly's place.
 
 ### Phase 3: the rest of asw, bottom of the call graph up
 

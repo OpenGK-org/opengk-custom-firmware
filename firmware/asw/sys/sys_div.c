@@ -6,10 +6,10 @@
  * callers read R4 only (RL4 from Div_Ratio_U8_Sat), not the flags or MDL/MDH
  * (tools/callers.py).
  *
- * The assembly divides with DIVL/DIVLU and takes the overflow from V and the
- * remainder from MDH. C has neither: the overflow is tested before dividing
- * (a 32/16 unsigned quotient fits in 16 bits when the high word is below the
- * divisor), and the remainder comes from the quotient (compiler issue 23).
+ * The assembly divides with DIVL/DIVLU and takes the overflow from V. C has
+ * no V: the overflow is tested before dividing (a 32/16 unsigned quotient
+ * fits in 16 bits when the high word is below the divisor); the quotient and
+ * remainder (_divu32, _modu32) come from one DIVLU.
  */
 
 #include <c166.h>
@@ -21,12 +21,6 @@
 RT_INLINE int round_up(unsigned d, unsigned r)
 {
     return d - r <= r;
-}
-
-/* the 16-bit remainder of n / d, given the quotient q */
-RT_INLINE unsigned rem(unsigned long n, unsigned d, unsigned q)
-{
-    return (unsigned)n - q * d;
 }
 
 /* a * b / (d:c), truncated, with the assembly's one correction step: a 32/32
@@ -51,19 +45,17 @@ unsigned MulDiv_U16(unsigned a, unsigned b, unsigned c, unsigned d)
         n = hi;
         dv = d;
     } else {
-        /* s is 1..15. p >> (16 - s) in words: a 32-bit shift by a variable
-           count calls ___lshrsi3 (compiler issue 24) */
+        /* s is 1..15. p >> (16 - s) in words: the compiler doesn't know the
+           count is below 16 (compiler issue 24) */
         s = _prior(d);
         n = (unsigned long)(hi >> (16 - s)) << 16 | (hi << s | lo >> (16 - s));
         dv = d << s | c >> (16 - s);
     }
     q = _divu32(n, dv);
     qc = (unsigned long)q * c;
-    /* two ifs: as one || the conditions become a 0/1 value (issue 27) */
-    if (__builtin_add_overflow(q * d, (unsigned)(qc >> 16), &t))
-        return q - 1;
-    if (t > hi || (t == hi && (unsigned)qc > lo))
-        return q - 1;
+    if (__builtin_add_overflow(q * d, (unsigned)(qc >> 16), &t) || t > hi ||
+        (t == hi && (unsigned)qc > lo))
+        q--;
     return q;
 }
 
@@ -79,7 +71,7 @@ RT_INLINE unsigned q16_round(unsigned m, unsigned b, unsigned sat)
     t = _divu32(n, b);
     if (t & 0x8000U)
         return sat;
-    return t + round_up(b, rem(n, b, t));
+    return t + round_up(b, _modu32(n, b));
 }
 
 /* a * 10000H / b for signed a and unsigned b, rounded half away from zero;
@@ -108,7 +100,7 @@ int Div_S32_S16_Round(long x, int d)
     if (ud > (unsigned)(ux >> 16)) {
         t = _divu32(ux, ud);
         if (t < q)
-            q = t + round_up(ud, rem(ux, ud, t));
+            q = t + round_up(ud, _modu32(ux, ud));
     }
     return (int)(neg ? 0U - q : q);
 }
@@ -123,7 +115,7 @@ unsigned Div_Frac_U16_Q16(unsigned a, unsigned b)
     if (a >= b)
         return 0xFFFF;
     q = _divu32(n, b);
-    return q + round_up(b, rem(n, b, q));
+    return q + round_up(b, _modu32(n, b));
 }
 
 /* a * b / c, rounded half up; FFFFh when it doesn't fit in 16 bits */
@@ -135,7 +127,7 @@ unsigned multipied_r12_r13_UGT_r14_rets_r4(unsigned a, unsigned b, unsigned c)
     if (c <= (unsigned)(p >> 16))
         return 0xFFFF;
     q = _divu32(p, c);
-    if (round_up(c, rem(p, c, q)) && __builtin_add_overflow(q, 1U, &q))
+    if (round_up(c, _modu32(p, c)) && __builtin_add_overflow(q, 1U, &q))
         return 0xFFFF;
     return q;
 }
@@ -184,7 +176,7 @@ unsigned Div_U32_U16_Round(unsigned long n, unsigned d)
     if (d <= (unsigned)(n >> 16))
         return 0xFFFF;
     q = _divu32(n, d);
-    if (round_up(d, rem(n, d, q)) && __builtin_add_overflow(q, 1U, &q))
+    if (round_up(d, _modu32(n, d)) && __builtin_add_overflow(q, 1U, &q))
         return 0xFFFF;
     return q;
 }
