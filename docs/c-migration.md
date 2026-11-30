@@ -103,8 +103,21 @@ instructions (46 % and 61-88 % with 0.2.5, before compiler issues 16-18 were
 fixed); what's left is mostly the assembly's memory compares and `[Rw+]`.
 With 0.2.5, interpolating out of line would have saved 600 bytes and cost
 about 25 % more instructions, so it stays inline.
-The module is in region F with the 2D lookups. Still assembly in `rt/`:
-`rt_axis` and `rt_ip`.
+The module is in region F with the 2D lookups.
+
+`rt/rt_axis.c` (done; `Get_IP_Byte_X_Axis`, `Get_IP_Byte_Y_Axis`,
+`Get_IP_Word_X_Axis`, `tests/diff/test_rt_axis.py`). The first half of a
+split lookup: the search on one axis, with the index, fraction and (X only)
+breakpoint count left in RAM for `rt_ip`'s table lookups (`ip_idx`/`ip_frac`
+for Y, `knk_idx_base`/`g_f518`/`g_f8c0` for X). All 313 call sites pass a
+calibration axis as POF/PAG, so the offset is below 4000H and the C reads
+with `EXTP` instead of switching DPP0. No caller reads a register or the
+flags afterwards. With openc166-llvm 0.2.6 the C is 288 bytes (274 in
+assembly) and runs 34-52 % more instructions; one store block at the end
+(not the assembly's two exits) was faster here than ip_find with stores
+after it (42-56 %). Compiler issues 19 and 20 cost the byte variants a
+compare and a saved register. It stays in region RT, in the assembly's
+place. Still assembly in `rt/`: `rt_ip`.
 
 ### Phase 3: the rest of asw, bottom of the call graph up
 

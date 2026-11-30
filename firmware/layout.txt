@@ -332,7 +332,7 @@ region RT 0xFE200 0x100000                 # runtime library (interpolation, fix
     asw/rt/rt_sat.c
     asw/sys/sys_div.a66
     asw/sys/sys_mul.a66
-    asw/rt/rt_axis.a66
+    asw/rt/rt_axis.c
     asw/rt/rt_ip.a66
     asw/sys/sys_axis.a66
     asw/sys/sys_far.a66

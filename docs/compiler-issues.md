@@ -26,6 +26,8 @@ checked against openc166 0.7.6 and openc166-llvm 0.2.6, which the build pins.
 | 16 | A search loop copies its position to reuse it after the loop | fixed (0.2.6) |
 | 17 | A byte compare leaves a dead zero-extension in the loop | fixed (0.2.6) |
 | 18 | Rounding a product to its high word is a 32-bit add | fixed (0.2.6) |
+| 19 | Equality after a byte search loop is compared again | **open** |
+| 20 | A word value holds a byte register; the byte loads take R6 | **open** |
 
 ## 1. Near data assumes DPPn = n (blocker for C data)
 
@@ -554,6 +556,72 @@ R12, MDH`. A 2D lookup has one such step, a 3D lookup up to three.
 `y -`, signed, and without `y`) is `MUL(U) / ADD MDL, 0FE0EH / ADDC y, MDH`,
 as in the assembly.
 
+## 19. Equality after a byte search loop is compared again
+
+**Component:** clang back end (code size, speed). Seen in
+`asw/rt/rt_axis.c` (openc166-llvm 0.2.6).
+
+```c
+#define RD8(pag, o) (*(const unsigned char _far *)_mkfp((o), (pag)))
+unsigned eq8(unsigned pag, unsigned p, unsigned x)
+{
+    unsigned a;
+    x &= 0xFF;
+    do { p -= 1; a = RD8(pag, p); } while (x < a);
+    return x == a ? 0 : p;
+}
+```
+
+```
+?LBB0_1: SUB R13, #1 / EXTP R12, #1 / MOVB RL4, [R13]
+         CMPB RL5, RL4 / JMP cc_ULT, ?LBB0_1
+         MOVBZ R1, RL4 / MOV R4, #0 / CMP R5, R1 / JMP cc_EQ, ?LBB0_4
+```
+
+The loop leaves on the `CMPB`, whose Z flag already says whether `x == a`.
+The word version branches on it (`JMP cc_ULT` then `JMP cc_NE`); the byte
+version zero-extends `a` and compares again as words. Wanted: `JMP cc_EQ`
+straight after the loop, as the assembly does (`JMPR cc_C` / `JMPR cc_EQ`),
+with the `MOV R4, #0` after the branch (MOV sets Z).
+
+**State:** open.
+
+## 20. A word value holds a byte register; the byte loads take R6
+
+**Component:** clang back end (register allocation). Seen in
+`asw/rt/rt_axis.c`, `Get_IP_Byte_X_Axis` (openc166-llvm 0.2.6).
+
+```c
+#define RD8(pag, o) (*(const unsigned char _far *)_mkfp((o), (pag)))
+void bx(unsigned off, unsigned pag, unsigned x)
+{
+    unsigned n = RD8(pag, off), first = off + 1, p = off + n, a, f = 0;
+    x &= 0xFF;
+    a = RD8(pag, p);
+    if (x < a) {
+        if (x <= RD8(pag, first)) { p = first; goto out; }
+        do { p -= 1; a = RD8(pag, p); } while (x < a);
+        if (x != a)
+            f = _divu32((unsigned long)(x - a) << 16, RD8(pag, p + 1) - a);
+    }
+out:
+    *(unsigned char *)0xF517 = p - first;
+    *(unsigned char *)0xF518 = n;
+    *(unsigned *)0xF8C0 = f;
+}
+```
+
+`n` is used only at the end, but it stays in R4 the whole time. With
+R1-R5 taken, the byte loads in the loop (`MOVB RL6, [R5]`) go to R6, which
+has to be saved and restored (`MOV [-R0], R6` ... `MOV R6, [R0+]`), while
+R10-R12 are free (R12, `off`, is dead after the copy into R5). Wanted:
+values not compared or stored as bytes in R10-R12, so that the byte values
+get R1-R5 and no callee-saved register is needed. The same function also sets
+MDL with `MOV R10, #0 / MOV MDL, R10` where `MOV MDL, ZEROS` is one
+instruction.
+
+**State:** open.
+
 ## Phase 1 measurements: `custom/boost_estimate`
 
 - Assembly 184 bytes, C 178. The assembly saved and restored R4-R6, PSW and
@@ -643,6 +711,23 @@ fixed in 0.2.6); the assembly searches with memory compares through DPP0, which
 the C leaves alone. Interpolating out of line (`noinline`) makes the module
 2368 bytes and costs 87-104 % more instructions than the assembly, so the
 steps stay inline. In region F with the 2D lookups.
+
+## Phase 2 measurements: `asw/rt/rt_axis` (the axis lookups)
+
+openc166-llvm 0.2.6. 3 functions, 3000 differential runs each (random axes in
+RAM, and the calibration axes the callers pass), identical results in RAM.
+
+| Function | asm | C | Instructions |
+|----------|----:|--:|-------------:|
+| Get_IP_Byte_X_Axis | 94 | 104 | +52 % |
+| Get_IP_Byte_Y_Axis | 86 | 94 | +43 % |
+| Get_IP_Word_X_Axis | 94 | 90 | +34 % |
+| **Total** | **274** | **288** | |
+
+The rest is the search loop: the assembly compares the axis in memory
+through DPP0 (3 instructions a step), the C loads it with `EXTP` (5).
+Issues 19 and 20 are the byte variants' extra compare and the R6 save in
+`Get_IP_Byte_X_Axis`. In region RT, in the assembly's place.
 
 ## Phase 3 measurements
 
