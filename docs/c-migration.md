@@ -106,18 +106,29 @@ about 25 % more instructions, so it stays inline.
 The module is in region F with the 2D lookups.
 
 `rt/rt_axis.c` (done; `Get_IP_Byte_X_Axis`, `Get_IP_Byte_Y_Axis`,
-`Get_IP_Word_X_Axis`, `tests/diff/test_rt_axis.py`). The first half of a
-split lookup: the search on one axis, with the index, fraction and (X only)
-breakpoint count left in RAM for `rt_ip`'s table lookups (`ip_idx`/`ip_frac`
-for Y, `knk_idx_base`/`g_f518`/`g_f8c0` for X). All 313 call sites pass a
-calibration axis as POF/PAG, so the offset is below 4000H and the C reads
-with `EXTP` instead of switching DPP0. No caller reads a register or the
-flags afterwards. With openc166-llvm 0.2.6 the C is 288 bytes (274 in
-assembly) and runs 34-52 % more instructions; one store block at the end
-(not the assembly's two exits) was faster here than ip_find with stores
-after it (42-56 %). Compiler issues 19 and 20 cost the byte variants a
-compare and a saved register. It stays in region RT, in the assembly's
-place. Still assembly in `rt/`: `rt_ip`.
+`Get_IP_Word_X_Axis`, `Get_IP_Word_Y_Axis`, `tests/diff/test_rt_axis.py`).
+The first half of a split lookup: the search on one axis, with the index,
+fraction and (X only) breakpoint count left in RAM for the table lookups of
+`rt_ip.c` (`ip_idx`/`ip_frac` for Y, `knk_idx_base`/`g_f518`/`g_f8c0` for
+X; `rt/ip.h` names them). All 405 call sites pass a calibration axis as
+POF/PAG, so the offset is below 4000H and the C reads with `EXTP` instead of
+switching DPP0. No caller reads a register or the flags afterwards. With
+openc166-llvm 0.2.6 the C is 372 bytes (358 in assembly) and runs 34-52 %
+more instructions; one store block at the end (not the assembly's two exits)
+was faster here than ip_find with stores after it (42-56 %). Compiler issues
+19 and 20 cost the byte variants a compare and a saved register.
+
+`rt/rt_ip.c` (done; `Get_IP_Word_2D_Table`, `Get_IP_Byte_2D_Table`,
+`Get_IP_Word_3D_Table`, `Get_IP_Byte_3D_Table`, `tests/diff/test_rt_ip.py`).
+The second half: the table read at the indices in RAM, interpolated along
+the row, then between the rows, rounded half up with `ip_lerp` as in the
+other lookups. Callers pass the table as page offset and page (mostly
+POF/PAG; a few from descriptors in ROM) and read RL4 only from the byte
+tables; nothing reads flags, MDL/MDH or other registers afterwards. With
+0.2.6 the C is 462 bytes (496 in assembly) and runs 19-39 % more
+instructions: issue 21 (a compare before each interpolation's subtraction)
+and, in `Get_IP_Byte_3D_Table`, issue 20 again (R6 saved). Both modules stay
+in region RT, in the assembly's place; with them `rt/` is all C.
 
 ### Phase 3: the rest of asw, bottom of the call graph up
 

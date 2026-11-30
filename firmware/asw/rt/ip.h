@@ -65,4 +65,14 @@ IP_INLINE unsigned ip_find(unsigned pag, unsigned off, unsigned x, int byte,
     return p - first;
 }
 
+/* The split lookups (rt_axis.c, rt_ip.c): an axis lookup leaves where its
+   input lies in RAM, a table lookup reads it there. X is the axis along a
+   row (with the row length, its breakpoint count), Y the one across rows
+   and the axis of the 2D tables. Needs zone_syms.h. */
+#define x_idx  ZS_U8(knk_idx_base)
+#define x_n    ZS_U8(g_f518)
+#define x_frac ZS_U16(g_f8c0)
+#define y_idx  ZS_U8(ip_idx)
+#define y_frac ZS_U16(ip_frac)
+
 #endif

@@ -1,4 +1,5 @@
-"""asw/rt/rt_axis.c against the assembly it replaced (rt_axis.a66).
+"""asw/rt/rt_axis.c against the assembly it replaced (rt_axis.a66, and
+Get_IP_Word_Y_Axis of rt_ip.a66).
 
 The functions leave their results in RAM (ip_idx, ip_frac, knk_idx_base,
 g_f518, g_f8c0), which the RAM comparison covers.
@@ -27,7 +28,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 AX = 0xC200         # page 3
 
-FUNCS = {"Get_IP_Byte_X_Axis": 1, "Get_IP_Byte_Y_Axis": 1, "Get_IP_Word_X_Axis": 0}
+FUNCS = {"Get_IP_Byte_X_Axis": 1, "Get_IP_Byte_Y_Axis": 1, "Get_IP_Word_X_Axis": 0,
+         "Get_IP_Word_Y_Axis": 0}
 
 
 def cal_syms():

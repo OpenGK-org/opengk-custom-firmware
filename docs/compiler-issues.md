@@ -28,6 +28,7 @@ checked against openc166 0.7.6 and openc166-llvm 0.2.6, which the build pins.
 | 18 | Rounding a product to its high word is a 32-bit add | fixed (0.2.6) |
 | 19 | Equality after a byte search loop is compared again | **open** |
 | 20 | A word value holds a byte register; the byte loads take R6 | **open** |
+| 21 | `y1 >= y0 ? y1 - y0 : y0 - y1` compares before it subtracts | **open** |
 
 ## 1. Near data assumes DPPn = n (blocker for C data)
 
@@ -620,6 +621,41 @@ get R1-R5 and no callee-saved register is needed. The same function also sets
 MDL with `MOV R10, #0 / MOV MDL, R10` where `MOV MDL, ZEROS` is one
 instruction.
 
+`Get_IP_Byte_3D_Table` (`asw/rt/rt_ip.c`) has the same: the fraction stays
+in R5 for the whole lookup, and the byte loads take R6.
+
+**State:** open.
+
+## 21. `y1 >= y0 ? y1 - y0 : y0 - y1` compares before it subtracts
+
+**Component:** clang back end (code size, speed). Seen in `ip_lerp`
+(`asw/rt/ip.h`), so in every table lookup (openc166-llvm 0.2.6).
+
+```c
+unsigned lerp(unsigned y0, unsigned y1, unsigned f)
+{
+    unsigned long p;
+    if (y1 >= y0) {
+        p = (unsigned long)(y1 - y0) * f;
+        return y0 + (unsigned)((p + 0x8000U) >> 16);
+    }
+    p = (unsigned long)(y0 - y1) * f;
+    return y0 - (unsigned)((p + 0x8000U) >> 16);
+}
+```
+
+```
+        MOV R4, R12 / CMP R13, R4 / JMP cc_UGE, ?LBB0_2
+        MOV R5, R4 / SUB R5, R13 / MULU R5, R14 / ADD MDL, 0FE0EH / SUBC R4, MDH / RETS
+?LBB0_2: SUB R13, R4 / MULU R13, R14 / ADD MDL, 0FE0EH / ADDC R4, MDH / RETS
+```
+
+The assembly subtracts once and lets the borrow choose:
+`SUB R2, R4 / JMPR cc_NC, up / NEG R2`, 2 instructions on the way up and 3
+down, where the C has 3 and 4 (the compare, and on the way down a copy to
+keep `y0`). Wanted: `y1 - y0`, a branch on its carry, and `NEG` for the
+other way.
+
 **State:** open.
 
 ## Phase 1 measurements: `custom/boost_estimate`
@@ -712,22 +748,31 @@ the C leaves alone. Interpolating out of line (`noinline`) makes the module
 2368 bytes and costs 87-104 % more instructions than the assembly, so the
 steps stay inline. In region F with the 2D lookups.
 
-## Phase 2 measurements: `asw/rt/rt_axis` (the axis lookups)
+## Phase 2 measurements: `asw/rt/rt_axis` and `asw/rt/rt_ip` (split lookups)
 
-openc166-llvm 0.2.6. 3 functions, 3000 differential runs each (random axes in
-RAM, and the calibration axes the callers pass), identical results in RAM.
+openc166-llvm 0.2.6. 8 functions, 3000 differential runs each (random axes
+and tables in RAM, and the calibration axes and tables the callers pass),
+identical results in RAM and R4 (RL4 for the byte tables).
+`Get_IP_Word_Y_Axis` was in `rt_ip.a66` and is in `rt_axis.c` now.
 
 | Function | asm | C | Instructions |
 |----------|----:|--:|-------------:|
 | Get_IP_Byte_X_Axis | 94 | 104 | +52 % |
 | Get_IP_Byte_Y_Axis | 86 | 94 | +43 % |
 | Get_IP_Word_X_Axis | 94 | 90 | +34 % |
-| **Total** | **274** | **288** | |
+| Get_IP_Word_Y_Axis | 84 | 84 | +37 % |
+| Get_IP_Word_2D_Table | 56 | 60 | +19 % |
+| Get_IP_Byte_2D_Table | 56 | 62 | +25 % |
+| Get_IP_Word_3D_Table | 194 | 166 | +22 % |
+| Get_IP_Byte_3D_Table | 190 | 174 | +39 % |
+| **Total** | **854** | **834** | |
 
-The rest is the search loop: the assembly compares the axis in memory
-through DPP0 (3 instructions a step), the C loads it with `EXTP` (5).
-Issues 19 and 20 are the byte variants' extra compare and the R6 save in
-`Get_IP_Byte_X_Axis`. In region RT, in the assembly's place.
+In the axis lookups most of it is the search loop: the assembly compares
+the axis in memory through DPP0 (3 instructions a step), the C loads it with
+`EXTP` (5). Issues 19 and 20 are the byte axes' extra compare and the R6
+save in `Get_IP_Byte_X_Axis`; issue 21 is in each interpolation step of the
+table lookups, issue 20 again in `Get_IP_Byte_3D_Table`. Both modules are in
+region RT, in the assembly's place.
 
 ## Phase 3 measurements
 
