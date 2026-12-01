@@ -380,7 +380,7 @@ L_DE3B2:                 ; 0xde3b2
         MOV R12,R4
         MOV R13,R5
         MOV R14,#DATA16 0F56AH
-        MOV R15,#0AH
+        MOV R15,#0AH                    ;@reloc-ok a count (R14 = F56AH is RAM), not a segment
         CALLS SEG Elevated_Write_Routine_prg_zone_wrapper, SOF Elevated_Write_Routine_prg_zone_wrapper
         MOV R4,R8
         MOV R5,R9
