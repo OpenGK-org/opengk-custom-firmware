@@ -198,7 +198,7 @@ region C 0xC0000 0xD0000
     asw/plaus/plaus_tia.c
     asw/tia.a66
     asw/sub.a66
-    asw/tps/tps_sam.a66
+    asw/tps/tps_sam.c
     asw/tps/tps_mmv.c
     asw/tps/tps_vs.a66
     asw/diag/diag_s3da.a66
