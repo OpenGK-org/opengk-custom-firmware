@@ -88,7 +88,7 @@ region B 0xB0000 0xC0000
     asw/vls/vls_down.a66
     asw/lo/lo_lsh.c
     asw/lsh/lsh_di.a66
-    asw/lo/lo_lsh_2.a66
+    asw/lo/lo_lsh_2.c
     asw/lsh/lsh_dur.a66
     asw/lo/lo_f0b6b24.c
     asw/cur.a66
