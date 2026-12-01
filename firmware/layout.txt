@@ -174,7 +174,7 @@ region C 0xC0000 0xD0000
     asw/ti/ti_cast.a66
     asw/tpspwm.c
     asw/tq/tq_gs.c
-    asw/tqi/tqi_msr.a66
+    asw/tqi/tqi_msr.c
     asw/stnd.a66
     asw/acc.c
     asw/aj/aj_anti.a66
