@@ -241,7 +241,7 @@ Left in assembly for now, with the reason:
   hardware), and `sys/`, `comm/` generally (drivers, interrupts) until
   Phase 4 work starts.
 
-2026-12-01, day: 19 more modules (`git log --grep 'phase 3'`). Notes:
+2026-12-01, day: 51 more modules (`git log --grep 'phase 3'`). Notes:
 
 - A function returning `_Bool` returns it in USR0, as TASKING does, so
   `Sort3_Bytes` (sf), `Set_IVVT_Trip_Avl` (ivvt_short) and
@@ -259,6 +259,13 @@ Left in assembly for now, with the reason:
   flash page stops it. The elevated write only records its arguments
   (bl_exec_*): the bytes are copied later, so a test sees the arguments,
   not the data.
+
+The flag-bit scan (`MOVB? 0FDxxH, R...`) flags one expected line:
+`dtc_adaptive.c` stores the whole word dtc_status_work (`MOV 0FD78H, R4`),
+as the assembly does; it isn't a read-modify-write of a bit. callers.py
+reports "reads RH4" where C tests a byte with a word `AND` followed by
+`MOVBZ` (`conf_ad_rst != 0 && != 2`); the MOVBZ drops RH4 again, so those
+are false finds.
 
 More test-input notes from the same day: the random RAM now keeps the
 freeze-frame list (0C3DBH) below 60h itself (tools/difftest.py), so tests
