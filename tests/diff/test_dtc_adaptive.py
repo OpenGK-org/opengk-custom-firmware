@@ -2,8 +2,10 @@
 
 Count_DTC_By_Status_2 gets codes from the image's DTC table (5230H in
 page 28H, 66h entries of 22 bytes: +0/+2/+4) or random ones;
-DTC_Status_Tick a record in RAM; Read_FreezeFrame_1 a random index (the
-list at 0C3DBH, bounded by the harness, and the records at 0D0D0H random).
+DTC_Status_Tick a record in RAM; Read_FreezeFrame_1 an index 0-4 into the
+freeze-frame list at 0C3DBH (as its callers, below fmy_f_anz; past the
+list the bytes are random RAM and index past the DTC table, into data with
+pointers to code that moves), with the records at 0D0D0H random.
 Reset_Adaptive_LearnedValues runs every entry's reset handler on random
 RAM, with can_fd58 0, the cp ring index 0-15, the freeze-frame count 0-5
 and crc_status 0 (see test_sw_pump_2, test_hi_req).
@@ -29,12 +31,18 @@ def inputs(rng):
             ram("fmy_f_anz"): bytes([rng.randrange(6)]), ram("crc_status"): 0}
 
 
+def ff(rng):
+    v = inputs(rng)
+    v["R12"] = rng.randrange(5) | rng.getrandbits(8) << 8
+    return v
+
+
 def tick(rng):
     return {REC: bytes([rng.getrandbits(8), rng.getrandbits(8)]), "R12": REC}
 
 
 TESTS = [Case("Count_DTC_By_Status_2", inputs, returns=("RL4",), runs=2000),
          Case("DTC_Status_Tick", tick, returns=(), runs=500),
-         Case("Read_FreezeFrame_1", inputs, returns=("R4",), runs=2000),
+         Case("Read_FreezeFrame_1", ff, returns=("R4",), runs=2000),
          Case("Reset_Adaptive_LearnedValues", inputs, returns=("RL4",), runs=200,
               max_instructions=2_000_000)]
