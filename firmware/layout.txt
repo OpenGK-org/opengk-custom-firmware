@@ -101,7 +101,7 @@ region B 0xB0000 0xC0000
     asw/vls/vls_down_2.a66
     asw/rbm/rbm_swt.c
     asw/comm/comm_lsh.a66
-    asw/mwss/mwss_sample.a66
+    asw/mwss/mwss_sample.c
     asw/th/th_thermostat.a66
     asw/th/th_det.c
     asw/opg.c
