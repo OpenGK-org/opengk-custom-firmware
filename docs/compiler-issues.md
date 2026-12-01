@@ -44,6 +44,7 @@ checked against openc166 0.7.14 and openc166-llvm 0.2.10, which the build pins.
 | 34 | No way to return a flag in PSW.USR0 | **open** (feature) |
 | 35 | A `_Bool` result decided by an early return is built as 0/1 values and the conditions tested again | **open** |
 | 36 | A constant used before and after a call is kept in a callee-saved register (saved and restored) instead of loaded again | **open** |
+| 37 | `__builtin_clz` is a 30-instruction bit sequence, not `PRIOR` | **open** |
 
 ## 1. Near data assumes DPPn = n (blocker for C data)
 
@@ -1300,6 +1301,28 @@ assembly's. An empty `__asm__ volatile("" : "+r"(x))` around each constant
 doesn't stop it (the input constant is still shared). Workaround: none
 needed (correct code); the differential test leaves the recorded address
 out.
+
+## 37. `__builtin_clz` is a 30-instruction bit sequence, not `PRIOR`
+
+**Component:** clang back end (code size, speed). Seen in
+`Calc_Seg_Timing` (`asw/crank.c`, segment interrupt time), openc166-llvm
+0.2.10 and the local build at ffa63dec5a7f (after 0.2.25).
+
+```c
+unsigned f(unsigned x) { return __builtin_clz(x); }
+```
+
+is the generic expansion: the bits ORed down (`SHR/OR` four times), `CPL`,
+then a population count (`AND #5555h / SUB / AND #3333h / ... / AND #0F0Fh`),
+about 30 instructions, and a branch for 0. `PRIOR Rw1, Rw2` gives the
+number of left shifts that normalize Rw2 (its leading zeros; 0 for 0), so
+`__builtin_clz(x)` for `x != 0` is one `PRIOR R4, R12`. The assembly used
+it (`PRIOR R4, R5` / `MOV R9, #16` / `SUB R9, R4`).
+
+Wanted: `ctlz` (and `ctlz_zero_undef`) of an i16 lowered to `PRIOR`; for
+`ctlz` with a defined result at 0 that is 16, a test for 0 around it (or
+`PRIOR` and a `CMP`/select, since PRIOR gives 0 there). Workaround: none
+(correct code).
 
 ## Phase 1 measurements: `custom/boost_estimate`
 
