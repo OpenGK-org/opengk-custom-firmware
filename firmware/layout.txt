@@ -255,7 +255,7 @@ region D 0xD0000 0xE0000
     asw/plaus/plaus_vls.c
     asw/frq.c
     asw/comm/comm_lsh_2.a66
-    asw/seg/seg_er.a66
+    asw/seg/seg_er.c
     asw/seg/seg_er_2.a66
     asw/diag/diag_dur.a66
     asw/hi/hi_iga.a66
