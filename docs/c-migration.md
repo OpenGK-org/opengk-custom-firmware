@@ -217,6 +217,12 @@ Left in assembly for now, with the reason:
 - `bank/bank_o2.a66` (and the other OBD PID handlers): jump-table arms that
   take the buffer in R9, return the length in RL7 and jump into a shared
   tail.
+- `conf/conf_m01.a66`: more OBD PID arms (as bank_o2).
+- `cp/cp_deac.a66`, `di.a66`, `rel.a66`: jump-table dispatchers (`JMPI`)
+  and near targets that jump into the shared tails of the purge state
+  machine (L_B1FEE, L_B2692), which pop what the dispatcher pushed.
+- `diag/diag_output.a66`: interrupt-time helpers in a section fixed at
+  0A3750H, writing the ESFRs (`EXTR`) and leaving USR0.
 - `misc/misc_div.a66`: a 32-bit division runtime with its own convention
   (divisor in R10/R11, the sign word on the stack).
 - `mode.a66`: Normalize_S32 and KWP_CommObj_SetPending are in the table at
@@ -249,6 +255,18 @@ Left in assembly for now, with the reason:
   flash page stops it. The elevated write only records its arguments
   (bl_exec_*): the bytes are copied later, so a test sees the arguments,
   not the data.
+
+More test-input notes from the same day: the random RAM now keeps the
+freeze-frame list (0C3DBH) below 60h itself (tools/difftest.py), so tests
+no longer set it. idx_cp_prs_ring (0-15) and fmy_f_anz (0-5) must stay in
+their ranges when a test reaches DiagCP_Acq_Dtp or Calc_Fmy_Count, which
+loop over them; crc_status bits 11/12 run the bootloader's checksum. A
+function that only calls others in a fixed order (Set_Out_FuelReq_3) can
+be checked by comparing its calls with the assembly's in order, where
+random RAM can't run it. A word on the user stack whose address the
+elevated write records sits deeper in C (compiler issue 36); the tests
+leave bl_exec_src_ptr out there. `_divu32` keeps a bare DIVLU's overflow
+and division-by-zero results (maf_thr).
 
 Learned: the differential tests must not fill the ESFR area
 (0F000H-0F1FFH) with random bytes. Until 2026-11-29 they did, so XPERCON was
