@@ -36,7 +36,7 @@ region A 0xA3F1A 0xB0000
     asw/sys/sys_call.a66
     asw/comm/comm_pwm3.a66
     @0xAD900
-    asw/iga/iga_er.a66
+    asw/iga/iga_er.c
     asw/lamb/lamb_er.c
     asw/mpl.c
     asw/tq/tq_dif.a66
