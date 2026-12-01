@@ -132,7 +132,7 @@ region B 0xB0000 0xC0000
     asw/imob/imob_cipher.a66
     asw/mis/mis_counters.a66
     asw/mis/mis_b4.a66
-    asw/mwss/mwss_vdif.a66
+    asw/mwss/mwss_vdif.c
     asw/comm/comm_ret.a66
     asw/comm/comm_s63a.a66
     asw/ch.c
