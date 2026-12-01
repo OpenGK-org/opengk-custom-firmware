@@ -205,8 +205,18 @@ class Image:
         return out
 
 
+# The freeze-frame list (5 bytes at 0C3DBH) indexes the "DTC table" at 5230H
+# (page 28H), which is code from entry 60h on: code that moves between the
+# images. Random RAM keeps the list below 60h (no random numbers drawn, so
+# a test's other inputs stay the same); a test can still set it.
+FF_LIST = [RAM_ADDR.index(a) for a in range(0xC3DB, 0xC3DB + 5)]
+
+
 def random_ram(rng):
-    return rng.randbytes(RAM_SIZE)
+    ram = bytearray(rng.randbytes(RAM_SIZE))
+    for off in FF_LIST:
+        ram[off] %= 0x60
+    return bytes(ram)
 
 
 def compare(case, ref, new, rng, verbose=False):
