@@ -334,9 +334,7 @@ region RT 0xFE200 0x100000                 # runtime library (interpolation, fix
     asw/sys/sys_mul.c
     asw/rt/rt_axis.c
     asw/rt/rt_ip.c
-    asw/sys/sys_axis.a66
-    asw/sys/sys_far.a66
-    asw/sys/sys_dword.a66
-    asw/sys/sys_xbyte.a66
-    asw/sys/sys_xbyte_2.a66
-    asw/sys/sys_xword.a66
+    asw/sys/sys_axis.c
+    asw/sys/sys_far.c
+    asw/sys/sys_dword.c
+    asw/sys/sys_tab3d.c

@@ -65,6 +65,26 @@ IP_INLINE unsigned ip_find(unsigned pag, unsigned off, unsigned x, int byte,
     return p - first;
 }
 
+/* ip_find without the fraction (sys_axis.c, sys_far.c): the offset of the
+   breakpoint at or below x from the first one; the first when x is below
+   it, the last from it on. A byte axis compares the low byte of x only. */
+IP_INLINE unsigned ip_seek(unsigned pag, unsigned off, unsigned x, int byte)
+{
+    const unsigned s = byte ? 1 : 2;
+    unsigned first = off + s, p = off + s * ip_rd(pag, off, byte);
+
+    if (byte)
+        x &= 0xFF;
+    if (x < ip_rd(pag, p, byte)) {
+        if (x <= ip_rd(pag, first, byte))
+            return 0;
+        do
+            p -= s;
+        while (x < ip_rd(pag, p, byte));
+    }
+    return p - first;
+}
+
 /* The split lookups (rt_axis.c, rt_ip.c): an axis lookup leaves where its
    input lies in RAM, a table lookup reads it there. X is the axis along a
    row (with the row length, its breakpoint count), Y the one across rows

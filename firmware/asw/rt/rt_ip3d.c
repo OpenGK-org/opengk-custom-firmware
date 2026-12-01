@@ -2,7 +2,8 @@
  * Runtime: 3D table lookups (a map over two axes), linearly interpolated.
  *
  * Replaces rt_xword.a66, rt_xword_2.a66, rt_xword_3.a66, rt_xbyte.a66,
- * rt_xbyte_2.a66, rt_xbyte_3.a66 and rt_xbyte_4.a66. Callers pass a
+ * rt_xbyte_2.a66, rt_xbyte_3.a66 and rt_xbyte_4.a66, and the eighth variant
+ * (byte table, word axes) that was in sys/sys_dword.a66. Callers pass a
  * descriptor in R12 and the inputs in R13 and R14. The descriptor gives the
  * table and the two axes as page offset and page:
  *
@@ -53,6 +54,8 @@ unsigned Get_IP_Word_3D_Table_DWord_XByte_YByte(const struct ip3d *t, unsigned x
     __asm__("GET_IP_WORD_3D_TABLE_DWORD_XBYTE_YBYTE");
 unsigned char Get_IP_Byte_3D_Table_DWord_XByte_YWord(const struct ip3d *t, unsigned x, unsigned y)
     __asm__("GET_IP_BYTE_3D_TABLE_DWORD_XBYTE_YWORD");
+unsigned char Get_IP_Byte_3D_Table_DWord_XWord_YWord(const struct ip3d *t, unsigned x, unsigned y)
+    __asm__("GET_IP_BYTE_3D_TABLE_DWORD_XWORD_YWORD");
 
 /* b1, b2: axis 1 and 2 of bytes; bd: table of bytes (else words) */
 IP_INLINE unsigned ip3d(const struct ip3d *t, unsigned x, unsigned y,
@@ -118,4 +121,9 @@ unsigned Get_IP_Word_3D_Table_DWord_XByte_YByte(const struct ip3d *t, unsigned x
 unsigned char Get_IP_Byte_3D_Table_DWord_XByte_YWord(const struct ip3d *t, unsigned x, unsigned y)
 {
     return ip3d(t, x, y, 0, 1, 1);
+}
+
+unsigned char Get_IP_Byte_3D_Table_DWord_XWord_YWord(const struct ip3d *t, unsigned x, unsigned y)
+{
+    return ip3d(t, x, y, 0, 0, 1);
 }

@@ -32,6 +32,73 @@ int Div_S16_Round_Sat(int a, unsigned b) __asm__("DIV_S16_ROUND_SAT");
 unsigned Div_Ratio_U8_Sat(unsigned a, unsigned b) __asm__("DIV_RATIO_U8_SAT");
 unsigned Div_U32_U16_Round(unsigned long n, unsigned d) __asm__("DIV_U32_U16_ROUND");
 
+/* rt_ip2d.c: the interpolating 2D lookups. The descriptor is in page 28H
+   (a constant offset such as 49CEH, through DPP1): (data offset, data
+   page, axis offset, axis page). The byte-table ones return a byte. */
+struct ip2d;
+#define IP2D(addr) ((const struct ip2d *)(addr))
+unsigned Get_IP_Word_2D_Table_DWord_YWord(const struct ip2d *t, unsigned x)
+    __asm__("GET_IP_WORD_2D_TABLE_DWORD_YWORD");
+unsigned char Get_IP_Byte_2D_Table_DWord_YWord(const struct ip2d *t, unsigned x)
+    __asm__("GET_IP_BYTE_2D_TABLE_DWORD_YWORD");
+unsigned char Get_IP_Byte_2D_Table_DWord_YByte(const struct ip2d *t, unsigned x)
+    __asm__("GET_IP_BYTE_2D_TABLE_DWORD_YBYTE");
+unsigned Get_IP_Word_2D_Table_DWord_YByte(const struct ip2d *t, unsigned x)
+    __asm__("GET_IP_WORD_2D_TABLE_DWORD_YBYTE");
+
+/* rt_ip3d.c: the interpolating 3D lookups, descriptor (data, page, axis 1,
+   page, axis 2, page) in page 28H; R13 (x) goes with axis 1, R14 (y) with
+   axis 2. The byte-table ones return a byte. */
+struct ip3d;
+#define IP3D(addr) ((const struct ip3d *)(addr))
+unsigned Get_IP_Word_3D_Table_DWord_XWord_YWord(const struct ip3d *t, unsigned x, unsigned y)
+    __asm__("GET_IP_WORD_3D_TABLE_DWORD_XWORD_YWORD");
+unsigned char Get_IP_Byte_3D_Table_DWord_XWord_YByte(const struct ip3d *t, unsigned x, unsigned y)
+    __asm__("GET_IP_BYTE_3D_TABLE_DWORD_XWORD_YBYTE");
+unsigned Get_IP_Word_3D_Table_DWord_XWord_YByte(const struct ip3d *t, unsigned x, unsigned y)
+    __asm__("GET_IP_WORD_3D_TABLE_DWORD_XWORD_YBYTE");
+unsigned char Get_IP_Byte_3D_Table_DWord_XByte_YByte(const struct ip3d *t, unsigned x, unsigned y)
+    __asm__("GET_IP_BYTE_3D_TABLE_DWORD_XBYTE_YBYTE");
+unsigned Get_IP_Word_3D_Table_DWord_XByte_YWord(const struct ip3d *t, unsigned x, unsigned y)
+    __asm__("GET_IP_WORD_3D_TABLE_DWORD_XBYTE_YWORD");
+unsigned Get_IP_Word_3D_Table_DWord_XByte_YByte(const struct ip3d *t, unsigned x, unsigned y)
+    __asm__("GET_IP_WORD_3D_TABLE_DWORD_XBYTE_YBYTE");
+unsigned char Get_IP_Byte_3D_Table_DWord_XByte_YWord(const struct ip3d *t, unsigned x, unsigned y)
+    __asm__("GET_IP_BYTE_3D_TABLE_DWORD_XBYTE_YWORD");
+unsigned char Get_IP_Byte_3D_Table_DWord_XWord_YWord(const struct ip3d *t, unsigned x, unsigned y)
+    __asm__("GET_IP_BYTE_3D_TABLE_DWORD_XWORD_YWORD");
+
+/* rt_axis.c, rt_ip.c: the split lookups. An axis search (axis as page
+   offset and page, CAL_POF/CAL_PAG of its label) leaves the index and
+   fraction in RAM; a table read (the same) interpolates there. The byte
+   tables return a byte. */
+void Get_IP_Byte_X_Axis(unsigned off, unsigned pag, unsigned x) __asm__("GET_IP_BYTE_X_AXIS");
+void Get_IP_Byte_Y_Axis(unsigned off, unsigned pag, unsigned x) __asm__("GET_IP_BYTE_Y_AXIS");
+void Get_IP_Word_X_Axis(unsigned off, unsigned pag, unsigned x) __asm__("GET_IP_WORD_X_AXIS");
+void Get_IP_Word_Y_Axis(unsigned off, unsigned pag, unsigned x) __asm__("GET_IP_WORD_Y_AXIS");
+unsigned Get_IP_Word_2D_Table(unsigned off, unsigned pag) __asm__("GET_IP_WORD_2D_TABLE");
+unsigned char Get_IP_Byte_2D_Table(unsigned off, unsigned pag) __asm__("GET_IP_BYTE_2D_TABLE");
+unsigned Get_IP_Word_3D_Table(unsigned off, unsigned pag) __asm__("GET_IP_WORD_3D_TABLE");
+unsigned char Get_IP_Byte_3D_Table(unsigned off, unsigned pag) __asm__("GET_IP_BYTE_3D_TABLE");
+#define CAL_AT(n) CAL_POF(n), CAL_PAG(n)    /* the two arguments for a label */
+
+/* sys_dword.c, sys_tab3d.c: the table reads at a breakpoint (not
+   interpolated), descriptors as for rt_ip2d.c and rt_ip3d.c */
+unsigned Get_Word_2D_Table_DWord_YWord(const struct ip2d *t, unsigned x)
+    __asm__("GET_WORD_2D_TABLE_DWORD_YWORD");
+unsigned Get_Byte_2D_Table_DWord_YWord(const struct ip2d *t, unsigned x)
+    __asm__("GET_BYTE_2D_TABLE_DWORD_YWORD");
+unsigned Get_Word_2D_Table_DWord_YByte(const struct ip2d *t, unsigned x)
+    __asm__("GET_WORD_2D_TABLE_DWORD_YBYTE");
+unsigned Get_Byte_2D_Table_DWord_YByte(const struct ip2d *t, unsigned x)
+    __asm__("GET_BYTE_2D_TABLE_DWORD_YBYTE");
+unsigned Get_Byte_3D_Table_DWord_XByte_YByte(const struct ip3d *t, unsigned x, unsigned y)
+    __asm__("GET_BYTE_3D_TABLE_DWORD_XBYTE_YBYTE");
+unsigned Get_Word_3D_Table_DWord_XByte_YByte(const struct ip3d *t, unsigned x, unsigned y)
+    __asm__("GET_WORD_3D_TABLE_DWORD_XBYTE_YBYTE");
+unsigned Get_Byte_3D_Table_DWord_XWord_YWord(const struct ip3d *t, unsigned x, unsigned y)
+    __asm__("GET_BYTE_3D_TABLE_DWORD_XWORD_YWORD");
+
 /* sys_mul.c */
 int MulDiv_S16_c(int a, unsigned b, int c) __asm__("MULDIV_S16_C");
 int MulDiv_Round_S16(unsigned a, int b, unsigned c) __asm__("MULDIV_ROUND_S16");
