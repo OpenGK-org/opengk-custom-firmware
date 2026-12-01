@@ -199,7 +199,7 @@ region C 0xC0000 0xD0000
     asw/tia.a66
     asw/sub.a66
     asw/tps/tps_sam.a66
-    asw/tps/tps_mmv.a66
+    asw/tps/tps_mmv.c
     asw/tps/tps_vs.a66
     asw/diag/diag_s3da.a66
     asw/backup.a66
