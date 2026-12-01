@@ -105,7 +105,7 @@ region B 0xB0000 0xC0000
     asw/th/th_thermostat.a66
     asw/th/th_det.c
     asw/opg.c
-    asw/tam.a66
+    asw/tam.c
     asw/is/is_ti.c
     asw/co.c
     asw/tipr/tipr_rest.c
