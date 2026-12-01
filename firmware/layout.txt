@@ -56,7 +56,7 @@ region B 0xB0000 0xC0000
     asw/driv.c
     asw/tqi/tqi_tqe.a66
     asw/tqi/tqi_tq.a66
-    asw/tqfr.a66
+    asw/tqfr.c
     asw/tq/tq_fcut.a66
     asw/fuel/fuel_flow.a66
     asw/tq/tq_req.c
