@@ -786,6 +786,28 @@ it called `___divsi3` before. Likewise a product tested against 16 bits
 `MulAdd_U32_Sat`). The sign-magnitude forms in `sys_mul.c`/`sys_div.c`
 (`MulDiv_S16_Sat_v2`, `Div_S32_S16_Round`) could be written that way.
 
+Since openc166-llvm 0.2.16 the guarded form needs no `_divu32` either:
+`if (c > (unsigned)(p >> 16)) q = (unsigned)(p / c);` is one `DIVLU` (the
+guard bounds the quotient), and a `DIVL`/`DIVLU` straight after the `MULU`
+that made the dividend (a compare between) no longer reloads MDL/MDH.
+Also in 0.2.14-0.2.15: `max(x, 0)`, `x < 0 ? 7FFFh : x` jump on the sign bit
+without a CMP; a max and an argmax beside it share one compare; `a && b`
+(`||`) in a select or branch is a jump per condition (`JNB x.12` / `CMP` /
+`JMP`), not two 0/1 values ANDed.
+
+In 0.2.17-0.2.20 (no issue numbers): a `DIVL` loads only the MD half not
+already there (`DIVU`'s remainder in MDH as the next `DIVLU`'s high word);
+moves between an `OR`/`ADD`/... and a branch on its result go onto the edge
+that needs them, so the branch takes its flags; bits 15-30 of a product
+(`p >> 15`, Q15) are `SHL hi, #1 / BMOV hi.0, lo.15`; a bit as 0/1 is
+`MOV r, #0 / BMOV r.0, x.n`; and one `EXTP Rpag, #n` covers two table reads
+with register-only instructions between (`EXTP R11, #3 / MOV R10, [R1] /
+SUB R13, R10 / MOV R11, [R1+#2]`). In 0.2.21-0.2.23: a load's flags serve
+a branch on the loaded value (`MOVBZ R5, var / JMP cc_NE`); an unsigned
+compare as 0/1 is the carry (`MOV r, #0 / CMP / ADDC r, #0`); a bit test
+folds its word read into `JB 0FD28H.15` past ordinary loads. Firmware C
+modules, instructions in all functions: 10119 with 0.2.10, 9916 with 0.2.23.
+
 
 ## 24. A variable 32-bit shift calls `___lshrsi3`
 
