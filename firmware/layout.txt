@@ -216,7 +216,7 @@ region C 0xC0000 0xD0000
     asw/comm/comm_flash_7.a66
     asw/comm/comm_flash_8.a66
     asw/comm/comm_daq.a66
-    asw/cp/cp_crc16.a66
+    asw/cp/cp_crc16.c
     asw/sys/sys_index.a66
     asw/cp/cp_purge_3.a66
     asw/sys/sys_inhibit.a66
