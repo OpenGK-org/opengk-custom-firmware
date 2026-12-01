@@ -96,7 +96,7 @@ region B 0xB0000 0xC0000
     asw/sys/sys_mtv.a66
     asw/crank.a66
     asw/cat/cat_eff.a66
-    asw/cat/cat_rbm.a66
+    asw/cat/cat_rbm.c
     asw/fsd.a66
     asw/tco.a66
     asw/vls/vls_down_2.a66
