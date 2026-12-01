@@ -39,12 +39,12 @@ checked against openc166 0.7.14 and openc166-llvm 0.2.10, which the build pins.
 | 29 | `if (c) x = sel1; else x = sel2;` computes both selects | fixed (0.2.10) |
 | 30 | Unsigned `\|a - b\|` becomes two saturating subtracts ORed | fixed (0.2.10) |
 | 31 | `abs` is branch-free (`ASHR`/`XOR`/`SUB`) where `NEG` on N is shorter | fixed (0.2.10) |
-| 32 | Bits 8-23 of a product are shifted out of MDL/MDH, not moved as bytes | **open** |
-| 33 | Setting or clearing a flag bit by a condition is a read-modify-write of the word (not atomic) | **open** (interrupt safety) |
-| 34 | No way to return a flag in PSW.USR0 | **open** (feature) |
-| 35 | A `_Bool` result decided by an early return is built as 0/1 values and the conditions tested again | **open** |
-| 36 | A constant used before and after a call is kept in a callee-saved register (saved and restored) instead of loaded again | **open** |
-| 37 | `__builtin_clz` is a 30-instruction bit sequence, not `PRIOR` | **open** |
+| 32 | Bits 8-23 of a product are shifted out of MDL/MDH, not moved as bytes | fixed (0.2.11) |
+| 33 | Setting or clearing a flag bit by a condition is a read-modify-write of the word (not atomic) | fixed (0.2.11) |
+| 34 | No way to return a flag in PSW.USR0 | available (0.2.11, improved 0.2.12) |
+| 35 | A `_Bool` result decided by an early return is built as 0/1 values and the conditions tested again | fixed (0.2.26) |
+| 36 | A constant used before and after a call is kept in a callee-saved register (saved and restored) instead of loaded again | fixed (0.2.26) |
+| 37 | `__builtin_clz` is a 30-instruction bit sequence, not `PRIOR` | fixed (0.2.26) |
 
 ## 1. Near data assumes DPPn = n (blocker for C data)
 
@@ -812,7 +812,9 @@ folds its word read into `JB 0FD28H.15` past ordinary loads; 0.2.24: a
 `_Bool` result that is an unsigned compare is `CMP / BMOV USR0, C`; 0.2.25:
 `a < b` after `r = a - b` takes the SUB's borrow across a `JB r.15` and moves
 (`Sat_Sub_S16_v2`: no CMP). Firmware C modules, instructions in all
-functions: 10119 with 0.2.10, 9914 with 0.2.25.
+functions: 10119 with 0.2.10, 9914 with 0.2.25. 0.2.26 fixes issues 35-37
+(and, measured on the larger C of then: 15992 instructions with 0.2.10,
+15516 with 0.2.26).
 
 
 ## 24. A variable 32-bit shift calls `___lshrsi3`
@@ -1263,6 +1265,14 @@ value computed from the branch conditions. 22 instructions where the
 assembly has 8 on the path; the differential test counts 114 % more
 instructions (accin_aj, 0.2.10). Workaround: none needed (correct code).
 
+**State:** fixed in openc166-llvm 0.2.26: a returned `_Bool` that a
+dominating branch on it decides on every edge into the return block is the
+constant of each edge, returned on its own path: the example is
+`CMP R12, #0 / JMP cc_EQ, L / MOV R4, _t / CMP R12, R4 / JMP cc_ULT, L /
+... / BSET USR0 / RETS`, `L: BCLR USR0 / RETS` (10 instructions);
+`AccInDelay_SetIfLonger` 30 to 22. A result known on only some edges is
+left as it was.
+
 ## 36. A constant used before and after a call is kept in a callee-saved register
 
 **Component:** clang back end (code size, speed; stack layout). Seen in
@@ -1302,6 +1312,14 @@ doesn't stop it (the input constant is still shared). Workaround: none
 needed (correct code); the differential test leaves the recorded address
 out.
 
+**State:** fixed in openc166-llvm 0.2.26: a constant's `MOV Rn, #data16` is
+repeated after each call before a use (in its block, or at the top of a
+later block), so nothing keeps it across a call: the example is
+`MOV R12, #420 / MOV R13, #1 / CALLS _w / MOV R12, #420 / MOV R13, #2 /
+CALLS _s / ...`, no save or restore, and the locals of `NVM_Save_s1a4` are
+where the assembly has them. 59 firmware functions shorter (194
+instructions), none longer.
+
 ## 37. `__builtin_clz` is a 30-instruction bit sequence, not `PRIOR`
 
 **Component:** clang back end (code size, speed). Seen in
@@ -1323,6 +1341,12 @@ Wanted: `ctlz` (and `ctlz_zero_undef`) of an i16 lowered to `PRIOR`; for
 `ctlz` with a defined result at 0 that is 16, a test for 0 around it (or
 `PRIOR` and a `CMP`/select, since PRIOR gives 0 there). Workaround: none
 (correct code).
+
+**State:** fixed in openc166-llvm 0.2.26: `__builtin_clz(x)` is
+`PRIOR R4, R12`, after a `CMP R12, #0 / JMP cc_EQ` to the 16 for 0 (which
+clang defines for c166); `x ? 16 - __builtin_clz(x) : 0` is that test and
+`PRIOR / MOV #16 / SUB`, `__builtin_clzl` a `PRIOR` of the high word or
+16 plus the low word's, and `__builtin_ctz(x)` is `15 - PRIOR(x & -x)`.
 
 ## Phase 1 measurements: `custom/boost_estimate`
 
