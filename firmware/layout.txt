@@ -249,7 +249,7 @@ region D 0xD0000 0xE0000
     asw/diagcp/diagcp_st7.a66
     asw/vap.a66
     asw/diagcp/diagcp_cp_2.a66
-    asw/evac.a66
+    asw/evac.c
     asw/dtp/dtp_cp.a66
     asw/cycnr.a66
     asw/comm/comm_obd2.a66
