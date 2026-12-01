@@ -102,7 +102,7 @@ region B 0xB0000 0xC0000
     asw/rbm/rbm_swt.c
     asw/comm/comm_lsh.a66
     asw/mwss/mwss_sample.c
-    asw/th/th_thermostat.a66
+    asw/th/th_thermostat.c
     asw/th/th_det.c
     asw/opg.c
     asw/tam.c
