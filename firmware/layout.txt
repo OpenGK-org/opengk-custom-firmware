@@ -140,7 +140,7 @@ region B 0xB0000 0xC0000
     asw/gr.a66
     asw/iga/iga_ext.a66
     asw/iga/iga_mpl.a66
-    asw/slv/slv_sid35.a66
+    asw/slv/slv_sid35.c
 
 region C 0xC0000 0xD0000
     asw/iga/iga_av.a66
