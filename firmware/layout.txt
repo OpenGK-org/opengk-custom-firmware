@@ -169,7 +169,7 @@ region C 0xC0000 0xD0000
     asw/ex.a66
     asw/diag/diag_s4aa.a66
     asw/is/is_cat.a66
-    asw/teg/teg_cold.a66
+    asw/teg/teg_cold.c
     asw/aj/aj_cyl.a66
     asw/ti/ti_cast.a66
     asw/tpspwm.c
