@@ -203,7 +203,7 @@ region C 0xC0000 0xD0000
     asw/tps/tps_vs.a66
     asw/diag/diag_s3da.a66
     asw/backup.a66
-    asw/diag/diag_by.a66
+    asw/diag/diag_by.c
     asw/cp/cp_hb.c
     asw/comm/comm_cmd01.a66
     asw/comm/comm_flash.a66
