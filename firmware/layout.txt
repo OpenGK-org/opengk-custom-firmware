@@ -194,7 +194,7 @@ region C 0xC0000 0xD0000
     asw/vs/vs_seq.a66
     asw/vs/vs_max.a66
     asw/diag/diag_s62eb.a66
-    asw/stuck/stuck_tco.a66
+    asw/stuck/stuck_tco.c
     asw/rng.c
     asw/plaus/plaus_tia.c
     asw/tia.a66
