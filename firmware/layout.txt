@@ -50,7 +50,7 @@ region A 0xA3F1A 0xB0000
 region B 0xB0000 0xC0000
     asw/ivvt/ivvt_ocv.a66
     asw/ivvt/ivvt_freq.a66
-    asw/lamb/lamb_afl.a66
+    asw/lamb/lamb_afl.c
     asw/fcut.a66
     asw/tipr/tipr_ti.a66
     asw/ivs.a66
