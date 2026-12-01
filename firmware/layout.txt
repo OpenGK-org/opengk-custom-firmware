@@ -220,7 +220,7 @@ region C 0xC0000 0xD0000
     asw/sys/sys_index.a66
     asw/cp/cp_purge_3.a66
     asw/sys/sys_inhibit.a66
-    asw/rbm/rbm_states.a66
+    asw/rbm/rbm_states.c
     asw/isapwm.a66
     asw/lam/lam_close.a66
     asw/vls/vls_struct.a66
