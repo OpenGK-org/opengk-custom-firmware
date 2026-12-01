@@ -144,7 +144,7 @@ region B 0xB0000 0xC0000
 
 region C 0xC0000 0xD0000
     asw/iga/iga_av.a66
-    asw/teg/teg_min.a66
+    asw/teg/teg_min.c
     asw/igc.a66
     asw/pwl.a66
     asw/sys/sys_isa.a66
