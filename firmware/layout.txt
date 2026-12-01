@@ -60,7 +60,7 @@ region B 0xB0000 0xC0000
     asw/tq/tq_fcut.a66
     asw/fuel/fuel_flow.a66
     asw/tq/tq_req.c
-    asw/acp.a66
+    asw/acp.c
     asw/cp/cp_deac.a66
     asw/cp/cp_purge.a66
     asw/di.a66
