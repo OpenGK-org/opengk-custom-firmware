@@ -191,6 +191,37 @@ Progress: `ar/ar_amp.c`, `evap/evap_ratio.c`, `scc/scc_eff_2.c` (small
 modules whose callers read no registers after the call). C callers of the
 runtime include `inc/rt.h`.
 
+2026-12-01 (one night, unattended): about 75 more modules, one commit each,
+each with its differential test (`git log --grep 'phase 3'`). Notes from
+them:
+
+- Byte arguments: the compiler assumes a `char` parameter arrives extended;
+  the assembly only looked at the low byte. Take words and narrow inside
+  (comm_record).
+- `MOV Rn, 0FE0EH` after a multiply is MDL (the low word), not MDH.
+- Flag bits (0FD00H-0FDFFH) always with `_putbit` (compiler issue 33); after
+  each build: `grep -rnE 'MOVB?\s+0FD[0-9A-F]{2}H, *R|ORB?\s+0FD|ANDB?\s+0FD' build/c/`.
+- Functions called with CALLA are `_near`, tested with `Case(near=True)`.
+- Pointer-table targets (L_AFFFE, L_AE6B2) are ordinary C functions.
+- Test buffers must not overlap the variables the function writes, and
+  random structure pointers must not point into the stacks.
+- The "DTC table" at 5230H (page 28H) is code (sys_output): read past 60h
+  entries the two images differ, because code moved.
+- Region A is nearly full: iga_ref links in region E (removed from the
+  region-A list), which needed one `@reloc-ok` in comm_magic.a66.
+
+Left in assembly for now, with the reason:
+
+- `sf.a66`: Sort3_Bytes returns its result in PSW.USR0 (compiler issue 34);
+  so does ivvt_short (Set_IVVT_Trip_Avl).
+- `cp/cp_purge_2.a66`, `fuel/fuel_flow.a66`: jump-table targets that end
+  in a shared tail popping R8/R9 their dispatcher pushed.
+- `cps.a66`: CanPurgeSol_Adapt stores the caller's R9 on some paths.
+- `seg/seg_er_2.a66`: Mul_Div_S16 relies on DIVL's result on overflow.
+- `sys/sys_sub32.a66` (ADDRSEL2, interrupt-time write), `can1.a66` (CAN
+  hardware), and `sys/`, `comm/` generally (drivers, interrupts) until
+  Phase 4 work starts.
+
 Learned: the differential tests must not fill the ESFR area
 (0F000H-0F1FFH) with random bytes. Until 2026-11-29 they did, so XPERCON was
 random and XRAM1/XRAM2 were switched off in many runs; RAM there then read

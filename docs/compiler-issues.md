@@ -40,6 +40,8 @@ checked against openc166 0.7.14 and openc166-llvm 0.2.10, which the build pins.
 | 30 | Unsigned `\|a - b\|` becomes two saturating subtracts ORed | fixed (0.2.10) |
 | 31 | `abs` is branch-free (`ASHR`/`XOR`/`SUB`) where `NEG` on N is shorter | fixed (0.2.10) |
 | 32 | Bits 8-23 of a product are shifted out of MDL/MDH, not moved as bytes | **open** |
+| 33 | Setting or clearing a flag bit by a condition is a read-modify-write of the word (not atomic) | **open** (interrupt safety) |
+| 34 | No way to return a flag in PSW.USR0 | **open** (feature) |
 
 ## 1. Near data assumes DPPn = n (blocker for C data)
 
@@ -603,6 +605,10 @@ read once after the loop where it is used. All the axis lookups have this
 shape. Still open for the repro above, where the select's `MOV R4, #0` comes
 between the loop and the compare and destroys Z, so the `EXTP` / `CMPB` is
 done again (without the `MOVBZ` and word compare of 0.2.6).
+Fixed for the repro in openc166-llvm 0.2.11: the select's `MOV R4, #0`
+goes onto the edge that needs it (`JMP cc_ULT` / `JMP cc_NE` / `MOV R4, #0`
+/ `RETS`), and two selects on the same condition share one branch, so the
+loop's `CMPB` serves.
 
 ## 20. A word value holds a byte register; the byte loads take R6
 
@@ -642,7 +648,10 @@ the dividend as `ZEROS` or `#n`).
 `Get_IP_Byte_3D_Table` (`asw/rt/rt_ip.c`) has the same: the fraction stays
 in R5 for the whole lookup, and the byte loads take R6.
 
-**State:** open.
+**State:** fixed in openc166-llvm 0.2.11: R6 and R7 cost a use in the
+register allocator, so the long-lived value moves to R10-R15 and the byte
+loads take R1-R5; the repro saves no register (`Get_IP_Byte_X_Axis` and
+`Get_IP_Byte_3D_Table` 2 instructions shorter each).
 
 ## 21. `y1 >= y0 ? y1 - y0 : y0 - y1` compares before it subtracts
 
@@ -694,7 +703,29 @@ function runs 33 % more instructions than the assembly, against 32 % with
 loops for pointers that live past their block made most lookups slower
 (+5-7 points), so the fold should weigh the register pressure instead.
 
-**State:** open.
+A clearer case: the 2D table reads of `asw/sys/sys_dword.c`
+(openc166-llvm 0.2.10), a descriptor `t` and a search like the one above:
+
+```c
+struct ip2d { unsigned data, data_pag, axis, axis_pag; };
+unsigned rd(const struct ip2d *t, unsigned x)    /* ip_seek: rt/ip.h */
+{ return ip_rd(t->data_pag, t->data + ip_seek(t->axis_pag, t->axis, x, 0), 0); }
+```
+
+The search needs the axis start and the search pointer in R1-R3 (both
+are memory operands, `CMP R13, [R1]`), and `t` has to live across it: `t`
+is spilled (`MOV [R0], R1` / `MOV R1, [R0]`, 33 instructions; the
+assembly has 18). Reading `t`'s fields first, they go to R4 and R5 and the
+axis start and the search pointer are spilled instead (35), while R10,
+R11, R14 and R15 are free the whole time. Wanted: values that are not
+memory operands (`data`, `data_pag`, `t`) in R10-R15, leaving R1-R3 for
+the pointers.
+
+**State:** fixed in openc166-llvm 0.2.11: R10-R15 come before R1-R3 in the
+allocation order, so values that are not pointers of memory operands (the
+pages, `data`, `t`) leave R1-R3 to those that are. The `rd` repro spills
+nothing; `Get_IP_Word_2D_Table_DWord_YWord` 60 -> 56 instructions, and the
+other 2D and 3D lookups 2-6 shorter (two of the 3D ones 2 longer).
 
 ## 23. No quotient and remainder from one division; MD reloaded
 
@@ -744,6 +775,17 @@ share a `DIVU`. So `(unsigned)n - q * d` can go back to `_modu32`. Since
 comes straight after and is its only reader (`DIVLU R14 / MOV R4, MDL /
 ADD R4, MDH`, printed `0FE0CH`); a value read twice (the rounding's
 `SUB` and `CMP`) is still copied out first.
+
+Since openc166-llvm 0.2.13 a 32 / 16-bit division whose quotient is used
+only where it fits 16 bits needs no `_div32`: `long q = (long)a * b / c;
+if ((int)q != q) return sat; return (int)q;` (or `q > 32767 || q < -32768`,
+unsigned `q > 0xFFFF`, `q > 0xFFFF ? 0xFFFF : q`) is `MUL a, b / DIVL c /
+JMP cc_V` as the assembly (`Mul_Q14_Sat_S16` 24 -> 10 instructions), where
+it called `___divsi3` before. Likewise a product tested against 16 bits
+(`p > 0xFFFF`, `p >> 16`) jumps on MULU's V (`Mul_U16_Sat16`,
+`MulAdd_U32_Sat`). The sign-magnitude forms in `sys_mul.c`/`sys_div.c`
+(`MulDiv_S16_Sat_v2`, `Div_S32_S16_Round`) could be written that way.
+
 
 ## 24. A variable 32-bit shift calls `___lshrsi3`
 
@@ -1049,7 +1091,105 @@ boundary (`>> 8`, `>> 24` and the like) as `MOVB` of the bytes, from
 registers (`RH4`, `RL5`) or from MDL/MDH and other byte-addressable
 memory.
 
-**State:** open.
+**State:** fixed in openc166-llvm 0.2.11: bits 8-23 straight after the
+multiply are `MOVB RL4, 0FE0FH / MOVB RH4, 0FE0CH`, between byte registers
+`MOVB RL4, RH4 / MOVB RH4, RL5`, and the high byte of a 16-bit product
+(`Ret_Const_fe0f`) `MOVBZ R4, 0FE0FH`. `Read_MulDiv_MD` 7 -> 4 instructions,
+`Read_MD_Signed` and `SignByBit7_fe0f` 17 -> 11. Not done: a 32-bit
+variable in memory (`MOVB RL4, x+1 / MOVB RH4, x+2`).
+
+## 33. Setting or clearing a flag bit by a condition is a read-modify-write of the word
+
+**Component:** clang back end (correctness under interrupts). Seen in
+`CanPurge_SetAct_2` (`asw/cp/cp_crc16.c`, openc166-llvm 0.2.10).
+
+```c
+#define flags (*(volatile unsigned int *)0xFD3AU)
+void setbit(unsigned char f) { if (f) flags |= 1U << 2; else flags &= ~(1U << 2); }
+```
+
+```
+        MOV R4, #65531 / AND R4, 0FD3AH / MOV R5, #0
+        CMP R12, #0 / JMP cc_EQ, ... / MOV R5, #4
+        OR R4, R5 / MOV 0FD3AH, R4 / RETS
+```
+
+The two branches are merged into one read of the word, the bit computed,
+and one write. That is a legal reading of the volatile accesses (one read
+and one write either way), but the firmware's flag words (0FD00H-0FDFFH,
+bit-addressable) are shared with interrupts: an interrupt that changes
+another bit of the word between the `AND` and the `MOV` loses its change.
+The assembly uses `BMOV flags.2, ...` (or `BSET`/`BCLR`), one instruction.
+Either branch alone (`if (f) flags |= 4;`) is a `BSET`, as it should be.
+Wanted: a single-bit set or clear of a volatile bit-addressable word kept
+as `BSET`/`BCLR` (or `BMOV` from a bit), never merged into a
+read-modify-write; for a value from a condition, `BMOV`/`BMOVN` from the
+flag (PSW.Z after the test).
+
+Worse, two `|=` of the same bit on different flag words at the ends of two
+paths are tail-merged into one read-modify-write through a pointer
+(`Calc_DiagCP_Evac_Slop`, `asw/evac.c`):
+
+```c
+#define a (*(volatile unsigned int *)0xFD46U)
+#define b (*(volatile unsigned int *)0xFD48U)
+void f(int x, int y) { if (x) { a |= 32; return; } if (y) b |= 32; }
+```
+
+```
+        MOV R5, #64838 / JMP cc_UC, ?LBB0_8   ; (or MOV R5, #64840)
+?LBB0_8: MOV R4, [R5] / OR R4, #32 / MOV [R5], R4
+```
+
+Wanted as well: no merging of volatile single-bit updates of different
+addresses into an indirect access. A third form (`CatHeat_Coord`,
+`asw/ch.c`): with `w &= ~b; ...; return;` in one branch and `w |= b; ...`
+in the other, the word's read is hoisted above the branch and each branch
+writes the whole word back (`MOV R5, 0FD2CH / ... / OR R5, #32768 /
+MOV 0FD2CH, R5`), so the window covers the branch too.
+
+The firmware writes `_putbit(cond, word, bit)` (`c166.h`: `BSET`/`BCLR`)
+for these. To check in every module: an if/else of `|=` and `&=` on the
+same flag word, and the same bit set on two flag words.
+
+**State:** fixed in openc166-llvm 0.2.11: a volatile store whose value is
+read from the same address (an update) goes back onto each path, a select in
+it becoming a branch and a PHI (the update sunk into a join) having it
+repeated in each predecessor. Both repros and an if/else-if chain on one
+word are a `BSET`/`BCLR` on each path; `_putbit` is no longer needed for
+this. Not done: `BMOV`/`BMOVN` from the condition's flag (it is a branch).
+
+## 34. No way to return a flag in PSW.USR0
+
+**Component:** C language extension (feature request). Seen in
+`Set_IVVT_Trip_Avl` (`asw/ivvt/ivvt_short.a66`, which stays in assembly).
+
+Some OEM functions return a flag in PSW.USR0 (bit 6, the user flag) and
+their callers test it right after the call:
+
+```
+Set_IVVT_Trip_Avl:  ... / BMOV PSW.06H, lv_diag_trip_avl_ivvt.0AH / RETS
+ivvt_meas.a66:      CALLS SEG Set_IVVT_Trip_Avl ... / MOVB RL4, #00H / BMOV R4.00H, PSW.06H
+```
+
+C can't set USR0 so that it survives to the caller (inline assembly
+before the return relies on the epilogue not touching PSW). Others
+(`MulDiv_S16_PSW`, `CanPurge_SetAct_2`, `Acq_Cam_Raw`) set USR0 too, but
+no caller reads it, so their C doesn't. Wanted: an attribute or intrinsic
+that sets USR0 from a value as the function's last act (`BMOV PSW.6, ...`
+after any epilogue code, before `RETS`), or the caller changed to read the
+flag where it comes from (here `lv_diag_trip_avl_ivvt` bit 10).
+
+**State:** available, improved in openc166-llvm 0.2.12. A function returning
+`_Bool` (or `_bit`) returns it in USR0, as TASKING does: `BMOV USR0, ...`
+right before `RETS` (nothing in an epilogue changes USR0), and a caller
+declared `extern _Bool f(void);` reads USR0 after the call. Since 0.2.12 a
+result that is one bit of a word is `BMOV USR0, R12.6` (`BMOVN` for its
+complement), of a bit-addressable word in memory `BMOV USR0, 0FD50H.10`
+(so `_Bool Set_IVVT_Trip_Avl(void) { ...; return (lv_diag_trip_avl_ivvt >> 10)
+& 1; }` ends as the assembly does), and a branch on a result just returned
+is `JB`/`JNB USR0`. Not done: a function that returns both a value in R4
+and a flag in USR0.
 
 ## Phase 1 measurements: `custom/boost_estimate`
 
