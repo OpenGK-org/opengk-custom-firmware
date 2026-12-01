@@ -105,7 +105,7 @@ region B 0xB0000 0xC0000
     asw/mwss/mwss_sample.a66
     asw/th/th_thermostat.a66
     asw/th/th_det.a66
-    asw/opg.a66
+    asw/opg.c
     asw/tam.a66
     asw/is/is_ti.a66
     asw/co.a66
