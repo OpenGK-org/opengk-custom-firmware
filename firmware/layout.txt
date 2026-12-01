@@ -272,7 +272,7 @@ region D 0xD0000 0xE0000
     asw/fmy.a66
     asw/dtc/dtc_adaptive.a66
     asw/comm/comm_record.c
-    asw/hi/hi_req.a66
+    asw/hi/hi_req.c
     asw/diag/diag_trt.a66
     asw/diag/diag_nvm.a66
     asw/comm/comm_readiness.a66
