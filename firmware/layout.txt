@@ -53,7 +53,7 @@ region B 0xB0000 0xC0000
     asw/fcut.a66
     asw/tipr/tipr_ti.c
     asw/ivs.a66
-    asw/driv.a66
+    asw/driv.c
     asw/tqi/tqi_tqe.a66
     asw/tqi/tqi_tq.a66
     asw/tqfr.a66
