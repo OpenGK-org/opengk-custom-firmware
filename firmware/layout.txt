@@ -108,7 +108,7 @@ region B 0xB0000 0xC0000
     asw/tam.a66
     asw/is/is_ti.c
     asw/co.c
-    asw/tipr/tipr_rest.a66
+    asw/tipr/tipr_rest.c
     asw/toil/toil_s62e.c
     asw/toil/toil_fca.a66
     asw/stuck/stuck_toil.c
