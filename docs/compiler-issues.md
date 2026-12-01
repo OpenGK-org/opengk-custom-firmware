@@ -4,7 +4,7 @@ Issues in openc166 and its C compiler (openc166-llvm) that the move to C runs
 into; see [c-migration.md](c-migration.md). Each entry: what happens, a minimal
 repro, what the firmware does meanwhile, and its state. Found with
 openc166 0.6.0 and openc166-llvm at `465c5af` (clang 23.1.6); the states are
-checked against openc166 0.7.12 and openc166-llvm 0.2.9, which the build pins.
+checked against openc166 0.7.14 and openc166-llvm 0.2.10, which the build pins.
 
 | # | Issue | State |
 |---|-------|-------|
@@ -28,17 +28,17 @@ checked against openc166 0.7.12 and openc166-llvm 0.2.9, which the build pins.
 | 18 | Rounding a product to its high word is a 32-bit add | fixed (0.2.6) |
 | 19 | Equality after a byte search loop is compared again | fixed (0.2.8) where the branch follows the loop |
 | 20 | A word value holds a byte register; the byte loads take R6 | **open** (`MOV MDL, ZEROS` fixed in 0.2.8) |
-| 21 | `y1 >= y0 ? y1 - y0 : y0 - y1` compares before it subtracts | **open** |
+| 21 | `y1 >= y0 ? y1 - y0 : y0 - y1` compares before it subtracts | fixed (0.2.10) |
 | 22 | Memory operands tie up R1-R3: a long-lived pointer can be spilled | **open** |
-| 23 | No quotient and remainder from one division; MD reloaded | fixed (0.2.9); MD as an operand open |
+| 23 | No quotient and remainder from one division; MD reloaded | fixed (0.2.9); MD as an operand when read once (0.2.10) |
 | 24 | A variable 32-bit shift calls `___lshrsi3` | fixed (0.2.9); a count known below 16 still tests bit 4 |
 | 25 | A conditional `+1` becomes a 0/1 value added | fixed (0.2.9); negated, still a value |
 | 26 | `__builtin_add_overflow` with a constant compares instead of using C | **open** in `Div_Ratio_U8_Sat` (repro fixed in 0.2.9) |
 | 27 | An `\|\|` of an overflow check and compares becomes a 0/1 value | fixed (0.2.9) |
-| 28 | A 32-bit compare becomes a 0/1 value built from two word compares | **open** |
-| 29 | `if (c) x = sel1; else x = sel2;` computes both selects | **open** |
-| 30 | Unsigned `\|a - b\|` becomes two saturating subtracts ORed | **open** |
-| 31 | `abs` is branch-free (`ASHR`/`XOR`/`SUB`) where `NEG` on N is shorter | **open** |
+| 28 | A 32-bit compare becomes a 0/1 value built from two word compares | fixed (0.2.10) |
+| 29 | `if (c) x = sel1; else x = sel2;` computes both selects | fixed (0.2.10) |
+| 30 | Unsigned `\|a - b\|` becomes two saturating subtracts ORed | fixed (0.2.10) |
+| 31 | `abs` is branch-free (`ASHR`/`XOR`/`SUB`) where `NEG` on N is shorter | fixed (0.2.10) |
 | 32 | Bits 8-23 of a product are shifted out of MDL/MDH, not moved as bytes | **open** |
 
 ## 1. Near data assumes DPPn = n (blocker for C data)
@@ -1022,7 +1022,9 @@ more instructions than the assembly, `subtract_..._negate_if_not` 59 %.
 Wanted: `abs` (and `a - b` negated when negative) as a branch on N and a
 `NEG`, at least when optimising for size.
 
-**State:** open.
+**State:** fixed in openc166-llvm 0.2.10 (with issue 30):
+`MOV R4, R12 / JNB R4.15 / NEG R4`. `Abs_S16` now runs as many
+instructions as the assembly.
 
 ## 32. Bits 8-23 of a product are shifted out of MDL/MDH, not moved as bytes
 
@@ -1061,11 +1063,11 @@ memory.
 - With openc166-llvm 0.2.1 (issue 7 fixed): 138 bytes, 26 % fewer
   instructions. That is about 20 bytes less than the assembly without its
   register saves.
-- With openc166-llvm 0.2.8 and 0.2.9: 136 bytes, 28 % fewer instructions.
+- With openc166-llvm 0.2.8 to 0.2.10: 136 bytes, 28 % fewer instructions.
 
 ## Phase 2 measurements: `asw/rt/rt_sat`
 
-openc166-llvm 0.2.8 and 0.2.9, unchanged from 0.2.3 (0.2.1 in brackets where it differed). 14 functions,
+openc166-llvm 0.2.10, unchanged from 0.2.3 but for `Interp_U16` (earlier versions in brackets where they differed). 14 functions,
 3000 differential runs each, identical results.
 
 | Function | asm | C | Note |
@@ -1080,11 +1082,11 @@ openc166-llvm 0.2.8 and 0.2.9, unchanged from 0.2.3 (0.2.1 in brackets where it 
 | Add_r12_r13_Return_r4 | 14 | 12 | |
 | Sat_Add_U32 | 20 | 20 | |
 | Sat_Add_U16 | 16 | 14 | |
-| Interp_U16 | 56 | 72 (88) | issues 8, 11 fixed |
+| Interp_U16 | 56 | 70 (72, 88) | issues 8, 11 fixed |
 | Interp_S16 | 56 | 72 (88) | issues 8, 11 fixed |
 | Interp_Lin_U32 | 42 | 54 (60) | issues 8, 11 fixed |
 | Interp_Lin_S32 | 42 | 54 (60) | issues 8, 11 fixed |
-| **Total** | **398** | **444** (516) | |
+| **Total** | **398** | **442** (444, 516) | |
 
 The saturating adds are within a few bytes of the assembly (smaller for the
 unsigned ones). With 0.2.1 the interpolation steps were 30-60 % larger and
@@ -1097,17 +1099,17 @@ the module keeps the branches.
 
 ## Phase 2 measurements: `asw/rt/rt_ip2d` (the 2D table lookups)
 
-openc166-llvm 0.2.8, the same with 0.2.9 (0.2.6, 0.2.5, then 0.2.3, in brackets). 4 functions, 3000
+openc166-llvm 0.2.10 (0.2.8 and 0.2.9, 0.2.6, 0.2.5, then 0.2.3, in brackets). 4 functions, 3000
 differential runs each (random tables in RAM, and the firmware's own
 calibration curves), identical results.
 
 | Function | asm | C | Instructions |
 |----------|----:|--:|-------------:|
-| Get_IP_Word_2D_Table_DWord_YWord | 130 | 148 (144, 164, 204) | +33 % (+32 %, +45 %, +112 %) |
+| Get_IP_Word_2D_Table_DWord_YWord | 130 | 146 (148, 144, 164, 204) | +33 % (+32 %, +45 %, +112 %) |
 | Get_IP_Byte_2D_Table_DWord_YWord | 138 | 150 (154, 172, 206) | +21 % (+33 %, +43 %, +96 %) |
 | Get_IP_Byte_2D_Table_DWord_YByte | 138 | 162 (164, 180, 220) | +42 % (+51 %, +65 %, +126 %) |
-| Get_IP_Word_2D_Table_DWord_YByte | 140 | 156 (162, 180, 232) | +32 % (+46 %, +61 %, +132 %) |
-| **Total** | **546** | **616** (624, 696, 862) | |
+| Get_IP_Word_2D_Table_DWord_YByte | 140 | 154 (156, 162, 180, 232) | +32 % (+46 %, +61 %, +132 %) |
+| **Total** | **546** | **612** (616, 624, 696, 862) | |
 
 The assembly reads the axis through DPP0 (switched to the axis page for the
 search) and the table with `EXTP`; the C reads both with `EXTP` through
@@ -1121,20 +1123,20 @@ out (issue 19). `Get_IP_Word_2D_Table_DWord_YWord` lost a point to a spill
 
 ## Phase 2 measurements: `asw/rt/rt_ip3d` (the 3D table lookups)
 
-openc166-llvm 0.2.8, the same with 0.2.9 (0.2.6, then 0.2.5, in brackets). 7 functions, 3000 differential runs
+openc166-llvm 0.2.10 (0.2.8 and 0.2.9, 0.2.6, then 0.2.5, in brackets). 7 functions, 3000 differential runs
 each (random maps in RAM, and the firmware's own calibration maps), identical
 results.
 
 | Function | asm | C | Instructions |
 |----------|----:|--:|-------------:|
-| Get_IP_Word_3D_Table_DWord_XWord_YWord | 280 | 320 (328, 390) | +35 % (+46 %, +61 %) |
-| Get_IP_Byte_3D_Table_DWord_XWord_YByte | 296 | 358 (368, 430) | +42 % (+53 %, +67 %) |
-| Get_IP_Word_3D_Table_DWord_XWord_YByte | 286 | 330 (340, 404) | +37 % (+49 %, +70 %) |
-| Get_IP_Byte_3D_Table_DWord_XByte_YByte | 292 | 396 (394, 474) | +51 % (+59 %, +88 %) |
-| Get_IP_Word_3D_Table_DWord_XByte_YWord | 290 | 342 (350, 414) | +43 % (+51 %, +69 %) |
-| Get_IP_Word_3D_Table_DWord_XByte_YByte | 296 | 348 (362, 424) | +39 % (+51 %, +70 %) |
-| Get_IP_Byte_3D_Table_DWord_XByte_YWord | 292 | 366 (374, 434) | +48 % (+56 %, +75 %) |
-| **Total** | **2032** | **2460** (2516, 2970) | |
+| Get_IP_Word_3D_Table_DWord_XWord_YWord | 280 | 312 (320, 328, 390) | +35 % (+46 %, +61 %) |
+| Get_IP_Byte_3D_Table_DWord_XWord_YByte | 296 | 352 (358, 368, 430) | +42 % (+53 %, +67 %) |
+| Get_IP_Word_3D_Table_DWord_XWord_YByte | 286 | 322 (330, 340, 404) | +37 % (+49 %, +70 %) |
+| Get_IP_Byte_3D_Table_DWord_XByte_YByte | 292 | 384 (396, 394, 474) | +52 % (+51 %, +59 %, +88 %) |
+| Get_IP_Word_3D_Table_DWord_XByte_YWord | 290 | 334 (342, 350, 414) | +43 % (+51 %, +69 %) |
+| Get_IP_Word_3D_Table_DWord_XByte_YByte | 296 | 340 (348, 362, 424) | +39 % (+51 %, +70 %) |
+| Get_IP_Byte_3D_Table_DWord_XByte_YWord | 292 | 358 (366, 374, 434) | +49 % (+48 %, +56 %, +75 %) |
+| **Total** | **2032** | **2402** (2460, 2516, 2970) | |
 
 Two searches and up to three interpolation steps per lookup (issues 16-18,
 fixed in 0.2.6); the assembly searches with memory compares through DPP0, which
@@ -1145,7 +1147,7 @@ steps stay inline. In region F with the 2D lookups.
 
 ## Phase 2 measurements: `asw/rt/rt_axis` and `asw/rt/rt_ip` (split lookups)
 
-openc166-llvm 0.2.8, the same with 0.2.9 (0.2.6 in brackets). 8 functions, 3000 differential runs each (random axes
+openc166-llvm 0.2.10 (0.2.8 and 0.2.9, then 0.2.6, in brackets). 8 functions, 3000 differential runs each (random axes
 and tables in RAM, and the calibration axes and tables the callers pass),
 identical results in RAM and R4 (RL4 for the byte tables).
 `Get_IP_Word_Y_Axis` was in `rt_ip.a66` and is in `rt_axis.c` now.
@@ -1156,11 +1158,11 @@ identical results in RAM and R4 (RL4 for the byte tables).
 | Get_IP_Byte_Y_Axis | 86 | 88 (94) | +27 % (+43 %) |
 | Get_IP_Word_X_Axis | 94 | 88 (90) | +25 % (+34 %) |
 | Get_IP_Word_Y_Axis | 84 | 82 (84) | +28 % (+37 %) |
-| Get_IP_Word_2D_Table | 56 | 60 | +19 % |
+| Get_IP_Word_2D_Table | 56 | 58 (60) | +19 % |
 | Get_IP_Byte_2D_Table | 56 | 62 | +25 % |
-| Get_IP_Word_3D_Table | 194 | 166 | +22 % |
-| Get_IP_Byte_3D_Table | 190 | 174 | +39 % |
-| **Total** | **854** | **818** (834) | |
+| Get_IP_Word_3D_Table | 194 | 158 (166) | +22 % |
+| Get_IP_Byte_3D_Table | 190 | 170 (174) | +40 % (+39 %) |
+| **Total** | **854** | **804** (818, 834) | |
 
 In the axis lookups most of it is the search loop: the assembly compares
 the axis in memory through DPP0 (3 instructions a step), the C compares it
@@ -1172,20 +1174,20 @@ region RT, in the assembly's place.
 
 ## Phase 2 measurements: `asw/sys/sys_div`
 
-openc166-llvm 0.2.9 (0.2.8 in brackets). 8 functions, 3000 differential
+openc166-llvm 0.2.10 (0.2.9, then 0.2.8, in brackets). 8 functions, 3000 differential
 runs each, identical R4 (RL4 for `Div_Ratio_U8_Sat`).
 
 | Function | asm | C | Instructions |
 |----------|----:|--:|-------------:|
 | MulDiv_U16 | 142 | 128 (130) | -0 % (-0 %) |
 | Div_Q16_Round | 84 | 96 (110) | +30 % (+56 %) |
-| Div_S32_S16_Round | 74 | 92 (100) | +142 % (+161 %) |
+| Div_S32_S16_Round | 74 | 90 (92, 100) | +124 % (+142 %, +161 %) |
 | Div_Frac_U16_Q16 | 36 | 36 (46) | +16 % (+64 %) |
 | multipied_r12_r13_UGT_r14_rets_r4 | 38 | 52 (58) | +40 % (+58 %) |
 | Div_S16_Round_Sat | 72 | 80 (92) | +18 % (+50 %) |
 | Div_Ratio_U8_Sat | 30 | 38 (38) | +31 % (+31 %) |
 | Div_U32_U16_Round | 40 | 42 (48) | +16 % (+35 %) |
-| **Total** | **516** | **564** (622) | |
+| **Total** | **516** | **562** (564, 622) | |
 
 The instruction counts include the runs that saturate early (a quotient
 that doesn't fit is a short path in both). Since 0.2.9 the remainder comes
@@ -1202,7 +1204,7 @@ correction step had to be two `if`s (issue 27).
 
 ## Phase 2 measurements: `asw/sys/sys_mul`
 
-openc166-llvm 0.2.9. 70 functions, 1500 differential runs each (3000 for
+openc166-llvm 0.2.10 (0.2.9 in brackets). 70 functions, 1500 differential runs each (3000 for
 the divisions and the 32-bit multiplies), identical R4 (R4:R5 for the
 long ones, RL4 where the callers read only that). Four functions are
 aliases of others in C (no bytes of their own). With 0.2.8 the module was
@@ -1211,15 +1213,15 @@ be plain C and made them smaller.
 
 | Function | asm | C | Instructions |
 |----------|----:|--:|-------------:|
-| MulDiv_S16_c | 110 | 118 | +77 % |
+| MulDiv_S16_c | 110 | 114 (118) | +47 % (+77 %) |
 | MulDiv_Round_S16 | 92 | 130 | +45 % |
-| Div_U32_U16_Round32 | 52 | 80 | +57 % |
-| Clamp_S16_SignedLimit | 18 | 30 | +68 % |
+| Div_U32_U16_Round32 | 52 | 74 (80) | +71 % (+57 %) |
+| Clamp_S16_SignedLimit | 18 | 20 (30) | +14 % (+68 %) |
 | Min_U16 | 12 | 10 | +15 % |
-| Clamp_S16 | 20 | 22 | +44 % |
+| Clamp_S16 | 20 | 16 (22) | +15 % (+44 %) |
 | Ramp_Down_U16 | 20 | 28 | +60 % |
 | Ramp_Toward_S16 | 36 | 38 | +5 % |
-| Clamp_U16 | 20 | 22 | +29 % |
+| Clamp_U16 | 20 | 16 (22) | +17 % (+29 %) |
 | Max_U16 | 12 | 10 | +15 % |
 | Min_S16 | 12 | 10 | +15 % |
 | Clamp_S16_3arg | 20 | = Clamp_S16 | +46 % |
@@ -1229,7 +1231,7 @@ be plain C and made them smaller.
 | Mul_S16_Q9_Sat | 64 | 62 | +0 % |
 | Ramp_S16_Q5 | 52 | 52 | +9 % |
 | SignByBit7_fe0f | 24 | 44 | +84 % |
-| Mul_Q14_Sat_S16 | 34 | 52 | +194 % |
+| Mul_Q14_Sat_S16 | 34 | 54 (52) | +224 % (+194 %) |
 | MulDiv_S16_Sat | 48 | 86 | +55 % |
 | Mul_Q15_Sat_Signed | 60 | 62 | +12 % |
 | Mul_S16_Q7_Sat | 18 | 20 | +0 % |
@@ -1237,23 +1239,23 @@ be plain C and made them smaller.
 | Mul_S16_S32 | 38 | 38 | +0 % |
 | Mul_U16_Hi | 8 | 8 | +0 % |
 | Mul_S16_Sat16 | 56 | 76 | +50 % |
-| Mul_Q15_Sat | 26 | 30 | +56 % |
+| Mul_Q15_Sat | 26 | 28 (30) | +42 % (+56 %) |
 | Mul_U16_SatByte | 16 | 24 | +86 % |
-| Mul_S16_Q15_Round | 52 | 60 | +46 % |
+| Mul_S16_Q15_Round | 52 | 52 (60) | +23 % (+46 %) |
 | Mul_Shift_U16_Sat32 | 34 | 34 | +14 % |
 | Mul_S16_Hi | 24 | 24 | +0 % |
-| Mul_S16_Q23 | 32 | 38 | +36 % |
+| Mul_S16_Q23 | 32 | 38 | +21 % (+36 %) |
 | Mul_U16_Sat16 | 16 | 22 | +88 % |
 | MulDiv_S16_PSW | 78 | 94 | +71 % |
 | Mul_S8_Q7_Sat | 48 | 48 | +18 % |
 | Ret_Const_fe0f | 8 | 10 | +33 % |
-| MulDiv_S16_Sat_v2 | 30 | 100 | +411 % |
+| MulDiv_S16_Sat_v2 | 30 | 98 (100) | +368 % (+411 %) |
 | Mul_Frac_U16_Sat | 24 | 30 | +25 % |
 | Mul_S16_Hi_EAA0 | 24 | = Mul_S16_Hi | +0 % |
 | Mul_Frac_Sat_x2 | 26 | 32 | +21 % |
 | Read_MD_Signed | 34 | 44 | +38 % |
-| MulAdd_U32_Sat | 36 | 54 | +87 % |
-| Shl3_Sat_S16 | 30 | 28 | +53 % |
+| MulAdd_U32_Sat | 36 | 56 (54) | +87 % |
+| Shl3_Sat_S16 | 30 | 26 (28) | +21 % (+53 %) |
 | ArgMax_U16_Arr | 28 | 36 | +52 % |
 | Mul_Shift_U16_Sat | 38 | = Mul_Shift_U16_Sat32 | +12 % |
 | Max0_S16 | 12 | 10 | +48 % |
@@ -1261,44 +1263,50 @@ be plain C and made them smaller.
 | Mul_Shift_S16 | 84 | 86 | +15 % |
 | Sat_Sel_S16 | 20 | 20 | +13 % |
 | Sat_U16_IfOvf | 14 | 14 | +36 % |
-| Abs_S16 | 10 | 12 | +76 % |
+| Abs_S16 | 10 | 10 (12) | +0 % (+76 %) |
 | Sel_Ovf_U16 | 14 | 12 | +22 % |
-| Sat_S8 | 22 | 26 | +5 % |
+| Sat_S8 | 22 | 24 (26) | -24 % (+5 %) |
 | Lsr_U32_Ovf | 38 | 26 | -9 % |
 | Shl6_Sat_S16 | 22 | 26 | +0 % |
 | Sat_HiByte_ff | 14 | 14 | +0 % |
 | Asr_S32 | 22 | 20 | +6 % |
 | SatNeg_To_7fff | 14 | 14 | +47 % |
 | Abs_S16_Safe | 12 | 22 | +0 % |
-| Sat_Sub_S16_v2 | 28 | 36 | +116 % |
-| Sub_Floor0_S16 | 28 | 32 | +50 % |
+| Sat_Sub_S16_v2 | 28 | 32 (36) | +57 % (+116 %) |
+| Sub_Floor0_S16 | 28 | 28 (32) | +12 % (+50 %) |
 | Sat_Sub_S16 | 16 | 14 | +0 % |
 | Abs_Diff_S16 | 10 | 10 | +0 % |
 | sub_r12_13_ret_r4 | 12 | 10 | +10 % |
 | Abs_Diff_U16 | 10 | 10 | +0 % |
 | sub_r12_r13_rets_r4 | 12 | 10 | +10 % |
-| Sat_Sub_S8 | 28 | 26 | +47 % |
-| subtract_r12_r13_negate_if_not_rets_r4 | 10 | 14 | +59 % |
+| Sat_Sub_S8 | 28 | 26 | +3 % (+47 %) |
+| subtract_r12_r13_negate_if_not_rets_r4 | 10 | 12 (14) | +0 % (+59 %) |
 | Sat_Sub_S32 | 32 | 24 | +13 % |
 | Sat_Sub_S16_Min | 16 | 16 | +22 % |
-| **Total** | **2032** | **2296** | |
+| **Total** | **2032** | **2240** (2296) | |
 
 The simple compares, clamps and saturating subtracts are within a few
-instructions of the assembly; several are smaller. The rest, by cause:
-the overflow tests before dividing (the assembly's V after `DIVL`/`DIVLU`:
+instructions of the assembly; several are smaller. With 0.2.10 (issues
+28-31 fixed) most of the rest got closer: the clamps from +29-68 % to
++14-17 %, `Abs_S16` and the negated difference to the assembly's count,
+`Sat_Sub_S16_v2` from +116 % to +57 %. What is left, by cause: the
+overflow tests before dividing (the assembly's V after `DIVL`/`DIVLU`:
 `MulDiv_S16_Sat_v2` divides signed with `DIVL` and tests the result, the C
-has to take magnitudes first, +411 %), 32-bit compares (issue 28:
-`Mul_Q14_Sat_S16`, `Mul_S16_Sat16`, `MulDiv_S16_PSW`, `MulAdd_U32_Sat`, even
-with the workarounds), the magnitudes (issue 31), the bytes of a product
-(issue 32: `Read_MulDiv_MD`, `Mul_U16_SatByte`, `SignByBit7_fe0f`), both
-arms of an `if` computed (issue 29: `Clamp_S16_SignedLimit`,
-`Ramp_Down_U16`) and MULU's V, which the C tests as `MDH != 0`
-(`Mul_U16_Sat16`, +88 %). One path per sign (`BY_SIGN`, as the assembly)
-was 8 % faster than negating at the end in `Mul_S16_Q9_Sat`, and smaller.
+has to take magnitudes first, +368 %), the bytes of a product (issue 32:
+`Read_MulDiv_MD`, `Mul_U16_SatByte`, `SignByBit7_fe0f`) and MULU's V,
+which the C tests as `MDH != 0` (`Mul_U16_Sat16`, +88 %). Two got slower
+with 0.2.10: `Mul_Q14_Sat_S16` (+224 %, the long division by 4000H as
+shifts and the range test) and `Div_U32_U16_Round32` (+71 %; its 32-bit
+increment written in words, the 0.2.9 workaround for issue 28, was 6
+bytes larger and faster). One path per sign (`BY_SIGN`, as the assembly)
+was 8 % faster than negating at the end in `Mul_S16_Q9_Sat` with 0.2.8;
+with 0.2.10 negating at the end would make the six functions that use it
+40 instructions (about 80 bytes) smaller and about 3 instructions a call
+slower.
 
 ## Phase 3 measurements
 
-openc166-llvm 0.2.8, the same with 0.2.9 (0.2.6, then 0.2.1, in brackets where they differed).
+openc166-llvm 0.2.8 to 0.2.10 (0.2.6, then 0.2.1, in brackets where they differed).
 
 | Module | asm | C | Differential runs |
 |--------|----:|--:|-------------------|

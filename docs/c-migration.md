@@ -28,7 +28,7 @@ The bootloader goes **last**, not first:
 ### Phase 0: toolchain and build (image stays byte-identical)
 
 - Pin the openc166-llvm clang release and openc166 >= 0.6.0 (the C runtime came
-  in 0.6.0) locally and in CI. Now openc166-llvm 0.2.9 and openc166 0.7.12.
+  in 0.6.0) locally and in CI. Now openc166-llvm 0.2.10 and openc166 0.7.14.
 - `tools/build.py` compiles `firmware/**/*.c` to A166 text and feeds it into
   the same asw link as the `.a66` modules, so `layout.txt`, the near-reference
   check, `make reloc`, the checksums and the A2L keep working. `layout.txt`
@@ -151,9 +151,9 @@ with `DIVLU` instead of `DIVL`, whose overflow is harder to test first.
 sign: 42 and 30 bytes more than negating at the end, 47 and 48 points
 fewer instructions (with 0.2.8). Writing it found issues 23-27; 24 (a
 variable 32-bit shift calls `___lshrsi3`) blocked the first build. With
-openc166-llvm 0.2.9, which fixed 23, 25 and 27 and most of 24, the module
-is 564 bytes (622 with 0.2.8, 516 in assembly) and runs as many
-instructions as the assembly (`MulDiv_U16`) to 16-42 % more, 142 %
+openc166-llvm 0.2.10 (0.2.9 fixed 23, 25 and 27 and most of 24) the module
+is 562 bytes (622 with 0.2.8, 516 in assembly) and runs as many
+instructions as the assembly (`MulDiv_U16`) to 16-40 % more, 124 %
 (`Div_S32_S16_Round`, magnitudes and an overflow test where the assembly
 has DIVL's V). In region RT, in the assembly's place.
 
@@ -174,11 +174,11 @@ copy, checked at the callers: `Lsr_U32_Ovf` with a shift of 0 also read the
 caller's R3 (its one caller only shifts by 0 with a nonzero high word, where
 R3 doesn't matter), and `MulDiv_S16_PSW` left the sign in PSW.USR0 (no
 caller reads it). The signed helpers keep the assembly's one path per sign
-(`BY_SIGN`). With openc166-llvm 0.2.9 it is 2296 bytes against 2032
-(2430 with 0.2.8), region RT 67 % full; most functions run 0-60 % more
-instructions than the assembly, a few far more where the assembly used
-V after a division (`MulDiv_S16_Sat_v2`, +411 %). Writing it found
-compiler issues 28-32.
+(`BY_SIGN`). With openc166-llvm 0.2.10 it is 2240 bytes against 2032
+(2296 with 0.2.9, 2430 with 0.2.8), region RT 67 % full; most functions
+run 0-60 % more instructions than the assembly, a few far more where the
+assembly used V after a division (`MulDiv_S16_Sat_v2`, +368 %). Writing it
+found compiler issues 28-32; 0.2.10 fixed 28-31.
 
 ### Phase 3: the rest of asw, bottom of the call graph up
 

@@ -99,13 +99,15 @@ unsigned long Div_U32_U16_Round32(unsigned long n, unsigned d)
 
     if (d == 0)
         return 0xFFFFFFFFUL;
+    ul q;
+
     qh = hi / d;
     n = (ul)(hi % d) << 16 | lo;
     ql = _divu32(n, d);
-    /* incremented in words: compiler issue 28 */
-    if (round_up(d, _modu32(n, d)) && ++ql == 0 && ++qh == 0)
+    q = (ul)qh << 16 | ql;
+    if (round_up(d, _modu32(n, d)) && ++q == 0)
         return 0xFFFFFFFFUL;
-    return (ul)qh << 16 | ql;
+    return q;
 }
 
 /* a limited on one side by lim: at most lim when lim >= 0, at least lim
@@ -233,7 +235,6 @@ int Mul_Q14_Sat_S16(int a, int b)
 {
     long q = (long)a * b / 0x4000L;
 
-    /* not q > 7FFFh || q < -8000h: compiler issue 28 */
     if ((long)(int)q != q)
         return (a < 0) != (b < 0) ? (int)0x8000 : 0x7FFF;
     return (int)q;
@@ -294,8 +295,7 @@ unsigned Mul_U16_Hi(unsigned a, unsigned b)
 
 /* signed a times unsigned b; 7FFFh / 8000h (by the sign of a) when the
    magnitude doesn't fit in 15 bits */
-/* the product as 15 bits: 8000h (bit 15 set) when it doesn't fit. (Not
-   p > 7FFFh: compiler issue 28.) */
+/* the product as 15 bits: 8000h (bit 15 set) when it doesn't fit */
 RT_INLINE unsigned mul15(unsigned m, unsigned b)
 {
     ul p = (ul)m * b;
@@ -316,8 +316,7 @@ unsigned Mul_Q15_Sat(unsigned a, unsigned b)
 {
     ul p = (ul)a * b;
 
-    /* bit 31 tested in the high word: compiler issue 28 */
-    if ((unsigned)(p >> 16) & 0x8000U)
+    if (p & 0x80000000UL)
         return 0xFFFF;
     return (unsigned)(p >> 15);
 }
@@ -371,8 +370,7 @@ int Mul_S16_Hi(int a, unsigned b) __attribute__((alias("mul_s16_hi")));
    fit in 24 bits */
 int Mul_S16_Q23(int a, int b)
 {
-    long p = (long)a * b;
-    int s = (int)(p >> 16) >> 7;    /* in 16 bits: compiler issue 28 */
+    long p = (long)a * b, s = p >> 23;
 
     if (s == 0 || s == -1)
         return (int)(p >> 8);
@@ -671,14 +669,10 @@ unsigned sub_r12_13_ret_r4(unsigned a, unsigned b)
     return a < b ? 0 : a - b;
 }
 
-/* |a - b|, unsigned. (Not a < b ? b - a : a - b: compiler issue 30.) */
+/* |a - b|, unsigned */
 unsigned Abs_Diff_U16(unsigned a, unsigned b)
 {
-    unsigned r = a - b;
-
-    if (a < b)
-        r = 0U - r;
-    return r;
+    return a < b ? b - a : a - b;
 }
 
 /* a - b, 0 when b > a */
