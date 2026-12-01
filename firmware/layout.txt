@@ -149,7 +149,7 @@ region C 0xC0000 0xD0000
     asw/sys/sys_isa.a66
     asw/is/is_s5b2.a66
     asw/slv/slv_mec.a66
-    asw/ivvt/ivvt_inci.a66
+    asw/ivvt/ivvt_inci.c
     asw/ivvt/ivvt_short.c
     asw/cam/cam_dif.c
     asw/ivvt/ivvt_raw.c
