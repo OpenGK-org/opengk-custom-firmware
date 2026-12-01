@@ -99,6 +99,16 @@ unsigned Get_Word_3D_Table_DWord_XByte_YByte(const struct ip3d *t, unsigned x, u
 unsigned Get_Byte_3D_Table_DWord_XWord_YWord(const struct ip3d *t, unsigned x, unsigned y)
     __asm__("GET_BYTE_3D_TABLE_DWORD_XWORD_YWORD");
 
+/* sys_axis.c, sys_far.c: the axis searches without a fraction (index to
+   RAM) and the table reads at those indices */
+void Get_Word_Y_Axis(unsigned off, unsigned pag, unsigned x) __asm__("GET_WORD_Y_AXIS");
+void Get_Byte_X_Axis(unsigned off, unsigned pag, unsigned x) __asm__("GET_BYTE_X_AXIS");
+void Get_Byte_Y_Axis(unsigned off, unsigned pag, unsigned x) __asm__("GET_BYTE_Y_AXIS");
+unsigned Read_Table_Indexed(unsigned off, unsigned pag) __asm__("READ_TABLE_INDEXED");
+unsigned Read_Byte_Far(unsigned off, unsigned pag) __asm__("READ_BYTE_FAR");
+unsigned Read_Byte_Far_Scaled(unsigned off, unsigned pag) __asm__("READ_BYTE_FAR_SCALED");
+unsigned Read_Word_Far(unsigned off, unsigned pag) __asm__("READ_WORD_FAR");
+
 /* sys_mul.c */
 int MulDiv_S16_c(int a, unsigned b, int c) __asm__("MULDIV_S16_C");
 int MulDiv_Round_S16(unsigned a, int b, unsigned c) __asm__("MULDIV_ROUND_S16");
