@@ -253,7 +253,7 @@ region D 0xD0000 0xE0000
     asw/dtp/dtp_cp.a66
     asw/cycnr.a66
     asw/comm/comm_obd2.a66
-    asw/plaus/plaus_vls.a66
+    asw/plaus/plaus_vls.c
     asw/frq.a66
     asw/comm/comm_lsh_2.a66
     asw/seg/seg_er.a66
