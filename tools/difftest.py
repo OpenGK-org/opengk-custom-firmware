@@ -45,6 +45,7 @@ import importlib.util
 import json
 import os
 import random
+import re
 import subprocess
 import sys
 import tarfile
@@ -80,7 +81,8 @@ class Case:
     inputs      inputs(rng) -> {"R12": v, ..., 0xC24B: bytes or int (a word), ...,
                 "cal": {0x90C31: bytes, ...}}; int keys are 16-bit data
                 addresses (written through the DPPs) or linear ones (>= 10000H)
-    returns     registers compared after the call ("R4", "R5", "RL4", "PSW", "MDL", ...)
+    returns     registers compared after the call ("R4", "R5", "RL4", "PSW", "MDL", ...),
+                and any other SFR by its name ("PW2"): RAM is compared, SFRs aren't
     preserves   registers that must be the same after the call as before it
     runs        random runs
     ram_mask    [(start, end)] RAM ranges left out of the comparison
@@ -122,7 +124,7 @@ class Image:
         except KeyError:
             raise SystemExit("%s: no PUBLIC label %s" % (self.path, name))
 
-    def call(self, func, ram, inputs, max_instructions):
+    def call(self, func, ram, inputs, max_instructions, sfrs=()):
         s = self.s
         s.load(self.boot)
         s.watchdog_frozen = True
@@ -157,18 +159,18 @@ class Image:
             if not s.describe(lo).startswith("XRAM"):
                 raise RuntimeError("%04XH is %s, not XRAM (XPERCON %04X): the call would not "
                                    "see the RAM there" % (lo, s.describe(lo), s.sfr["XPERCON"]))
-        before = self.regs()
+        before = self.regs(sfrs)
         s.pc = self.addr(func)
         start = s.instructions
         st = s.run(max_instructions)
         if s.pc != self.sentinel:
             raise RuntimeError("%s did not return within %d instructions (stopped at %s: %s)"
                                % (func, max_instructions, s.where(), st))
-        return before, self.regs(), b"".join(s.read(lo, hi - lo) for lo, hi in RAM), s.instructions - start
+        return before, self.regs(sfrs), b"".join(s.read(lo, hi - lo) for lo, hi in RAM), s.instructions - start
 
-    def regs(self):
+    def regs(self, sfrs=()):
         out = {"R%d" % i: self.s.r[i] for i in range(16)}
-        for n in ("PSW", "MDL", "MDH", "MDC", "SP"):
+        for n in ("PSW", "MDL", "MDH", "MDC", "SP") + tuple(sfrs):
             out[n] = self.s.sfr[n]
         for i in range(8):            # byte registers, for functions that return a byte in RL4
             out["RL%d" % i] = out["R%d" % i] & 0xFF
@@ -187,8 +189,9 @@ def compare(case, ref, new, rng, verbose=False):
         ram = random_ram(rng)
         inputs = case.inputs(rng)
         # the register bank lives in the compared RAM: R1..R15 start random unless given
-        b0, a0, m0, n0 = ref.call(case.func, ram, inputs, case.max_instructions)
-        b1, a1, m1, n1 = new.call(case.new_func or case.func, ram, inputs, case.max_instructions)
+        sfrs = [r for r in case.returns if not re.fullmatch(r"R[LH]?\d+", r)]
+        b0, a0, m0, n0 = ref.call(case.func, ram, inputs, case.max_instructions, sfrs)
+        b1, a1, m1, n1 = new.call(case.new_func or case.func, ram, inputs, case.max_instructions, sfrs)
         steps[0] += n0
         steps[1] += n1
         diffs = []

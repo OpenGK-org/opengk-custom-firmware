@@ -338,6 +338,7 @@ class Module:
         self.public = set()
         self.dw_refs = set()       # names referenced from DW tables / #SOF
         self.far_ptrs = {}         # address -> NAME, from 'DW SOF x, SEG x ; 0xA0424' 
+        self.aliases = {}          # NAME -> LABEL, from 'NAME EQU LABEL' (C aliases)
 
 
 def parse(name, path):
@@ -366,6 +367,9 @@ def parse(name, path):
             if not s[0].isspace():
                 # 'NAME EQU ...', 'NAME SECTION ...', 'NAME?F PROC FAR'
                 parts = s.split(None, 2)
+                if len(parts) > 2 and parts[1].upper() == "EQU" and \
+                        re.fullmatch(r"[A-Za-z_?][\w?]*", parts[2].strip()):
+                    m.aliases[parts[0].upper()] = parts[2].strip().upper()   # a C alias
                 if len(parts) > 1 and parts[1].upper() in DIRECTIVES:
                     continue
             parts = s.strip().split(None, 1)
@@ -388,6 +392,10 @@ def parse(name, path):
                 m.label_at[idx].append(lab)
             pending = []
             m.insns.append(ins)
+    for a, target in m.aliases.items():
+        if target in m.labels and a not in m.labels:
+            m.labels[a] = m.labels[target]
+            m.label_at[m.labels[target]].append(a)
     return m
 
 
