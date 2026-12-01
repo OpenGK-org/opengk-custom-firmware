@@ -186,7 +186,7 @@ region C 0xC0000 0xD0000
     asw/accin/accin_ac.c
     asw/accin/accin_aj.c
     asw/crk.a66
-    asw/crc.a66
+    asw/crc.c
     asw/vin.c
     asw/cam/cam_edge.a66
     asw/iga/iga_window.c
@@ -337,3 +337,4 @@ region RT 0xFE200 0x100000                 # runtime library (interpolation, fix
     asw/sys/sys_far.c
     asw/sys/sys_dword.c
     asw/sys/sys_tab3d.c
+    asw/rt/rt_icall.a66

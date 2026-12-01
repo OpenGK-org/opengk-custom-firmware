@@ -17,7 +17,9 @@ What a C module may contain is limited (checked after compiling, see check()):
     addresses near data through the application's DPPs (NOF, layout.ASW_DPP),
     but nothing initialises C RAM (the startup is the OEM's) and no flash
     page that a DPP holds has room for near constants;
-  - no calls into the C runtime (___udivsi3 ...): it isn't linked yet;
+  - no calls into the C runtime (___udivsi3 ...): it isn't linked yet, but
+    for the helpers the firmware itself has (FIRMWARE_RT: ___c166_icall in
+    asw/rt/rt_icall.a66);
   - no interrupt functions.
 """
 import os
@@ -76,6 +78,9 @@ def version(cc):
     return r.stdout.split("\n", 1)[0]
 
 
+# C runtime helpers the firmware defines itself (an indirect call: far to R5:R4)
+FIRMWARE_RT = {"___c166_icall"}
+
 SECTION_RE = re.compile(r"^([\w?]+)\tSECTION\t(.*)$", re.M)
 EXTRN_RE = re.compile(r"^\tEXTRN\t([\w?]+)\s*:", re.M)
 
@@ -91,7 +96,7 @@ def check(rel, asm):
         errs.append("%s: defines data (%s); C modules can't have variables or constants of "
                     "their own yet (see the docstring of tools/cc.py)" % (rel, ", ".join(data)))
     for name in EXTRN_RE.findall(asm):
-        if name.startswith("___"):
+        if name.startswith("___") and name not in FIRMWARE_RT:
             errs.append("%s: needs the C runtime's %s, which isn't linked yet "
                         "(docs/compiler-issues.md)" % (rel, name))
     return errs

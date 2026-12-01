@@ -1,0 +1,20 @@
+; asw/rt/rt_icall.a66
+; The C runtime's indirect call, for C modules: a far call to R5:R4 (C
+; calls through a function pointer with CALLS ___c166_icall). R12-R15 reach
+; the callee as they are. The same as Push_To_System_Stack (sys_stack.a66),
+; which can't carry the name: the C modules are $CASE, the assembly isn't.
+$MOD167
+$SEGMENTED
+$CASE
+
+PUBLIC  ___c166_icall
+
+S_RT_ICALL SECTION CODE
+
+___c166_icall:
+        PUSH R5
+        PUSH R4
+        RETS
+
+S_RT_ICALL ENDS
+        END
