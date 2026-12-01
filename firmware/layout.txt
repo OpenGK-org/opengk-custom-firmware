@@ -183,7 +183,7 @@ region C 0xC0000 0xD0000
     asw/scc/scc_eff_2.c
     asw/tooth/tooth_ac.a66
     asw/tooth/tooth_ac_2.a66
-    asw/accin/accin_ac.a66
+    asw/accin/accin_ac.c
     asw/accin/accin_aj.c
     asw/crk.a66
     asw/crc.a66
