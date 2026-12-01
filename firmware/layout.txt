@@ -173,7 +173,7 @@ region C 0xC0000 0xD0000
     asw/aj/aj_cyl.a66
     asw/ti/ti_cast.a66
     asw/tpspwm.c
-    asw/tq/tq_gs.a66
+    asw/tq/tq_gs.c
     asw/tqi/tqi_msr.a66
     asw/stnd.a66
     asw/acc.a66
