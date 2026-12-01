@@ -71,7 +71,7 @@ region B 0xB0000 0xC0000
     asw/diag/diag_s5c6.a66
     asw/rbm/rbm_soft.a66
     asw/rbm/rbm_tmp.a66
-    asw/vo.a66
+    asw/vo.c
     asw/cyl.a66
     asw/tq/tq_isc.a66
     asw/ivvt/ivvt_ram.c
