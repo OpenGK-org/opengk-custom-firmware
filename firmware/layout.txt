@@ -234,7 +234,7 @@ region D 0xD0000 0xE0000
     asw/ar/ar_kgh.a66
     asw/diag/diag_s1a8.a66
     asw/maf/maf_tps.a66
-    asw/diag/diag_s5ce.a66
+    asw/diag/diag_s5ce.c
     asw/plaus/plaus_tps.a66
     asw/diagcp/diagcp_nok.a66
     asw/evap/evap_ratio.c
