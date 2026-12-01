@@ -38,7 +38,7 @@ region A 0xA3F1A 0xB0000
     @0xAD900
     asw/iga/iga_er.a66
     asw/lamb/lamb_er.c
-    asw/mpl.a66
+    asw/mpl.c
     asw/tq/tq_dif.a66
     asw/ivvt/ivvt_transition.a66
     asw/ivvt/ivvt_clc.a66
