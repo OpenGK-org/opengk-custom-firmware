@@ -231,7 +231,7 @@ region C 0xC0000 0xD0000
 region D 0xD0000 0xE0000
     asw/lam/lam_ls.a66
     asw/vol.a66
-    asw/ar/ar_kgh.a66
+    asw/ar/ar_kgh.c
     asw/diag/diag_s1a8.c
     asw/maf/maf_tps.a66
     asw/diag/diag_s5ce.c
