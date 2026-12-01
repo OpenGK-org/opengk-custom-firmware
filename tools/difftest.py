@@ -86,6 +86,7 @@ class Case:
     preserves   registers that must be the same after the call as before it
     runs        random runs
     ram_mask    [(start, end)] RAM ranges left out of the comparison
+    near        a near function (RET): it returns to an erased word in its own segment
     """
     func: str
     inputs: Callable[[random.Random], Dict] = lambda rng: {}
@@ -95,6 +96,7 @@ class Case:
     runs: int = 1000
     ram_mask: List[Tuple[int, int]] = dataclasses.field(default_factory=list)
     max_instructions: int = 200_000
+    near: bool = False          # a near function (RET, called with CALLA/CALLR)
 
 
 class Image:
@@ -109,7 +111,23 @@ class Image:
         self.s.run(BOOT_INSTRUCTIONS)
         self.sentinel = self._find_sentinel()
         self.bp = self.s.break_at(self.sentinel)
+        # for near functions (RET): an address in each code segment that the
+        # calls don't execute: an erased word, else the segment's last word
+        # (a breakpoint stops before it, whatever is there)
+        self.near_sentinel = {}
+        for seg in range(0xA, 0x10):
+            a = self._find_erased(seg << 16, (seg + 1) << 16)
+            if a is None:
+                a = ((seg + 1) << 16) - 2
+            self.near_sentinel[seg] = a
+            self.s.break_at(a)
         self.boot = self.s.save()
+
+    def _find_erased(self, lo, hi):
+        """the last erased word (FFFFh) of lo..hi, below a run of them"""
+        data = self.s.read(lo, hi - lo)
+        i = data.rfind(b"\xff" * 8)
+        return lo + (i & ~1) if i >= 0 else None
 
     def _find_sentinel(self):
         # a breakpoint address nothing executes: an erased word at the end of calibration
@@ -124,7 +142,7 @@ class Image:
         except KeyError:
             raise SystemExit("%s: no PUBLIC label %s" % (self.path, name))
 
-    def call(self, func, ram, inputs, max_instructions, sfrs=()):
+    def call(self, func, ram, inputs, max_instructions, sfrs=(), near=False):
         s = self.s
         s.load(self.boot)
         s.watchdog_frozen = True
@@ -151,10 +169,18 @@ class Image:
                 s.r[int(k[1:])] = v
             else:
                 s.sfr[k] = v
-        # far return address: RETS pops IP, then CSP
-        sp = SP - 4
-        s.sfr["SP"] = sp
-        s.write(sp, (self.sentinel & 0xFFFF).to_bytes(2, "little") + (self.sentinel >> 16).to_bytes(2, "little"))
+        if near:
+            # near return address: RET pops IP; CSP stays the function's segment
+            sentinel = self.near_sentinel[self.addr(func) >> 16]
+            sp = SP - 2
+            s.sfr["SP"] = sp
+            s.write(sp, (sentinel & 0xFFFF).to_bytes(2, "little"))
+        else:
+            # far return address: RETS pops IP, then CSP
+            sentinel = self.sentinel
+            sp = SP - 4
+            s.sfr["SP"] = sp
+            s.write(sp, (sentinel & 0xFFFF).to_bytes(2, "little") + (sentinel >> 16).to_bytes(2, "little"))
         for lo, _ in RAM[:2]:
             if not s.describe(lo).startswith("XRAM"):
                 raise RuntimeError("%04XH is %s, not XRAM (XPERCON %04X): the call would not "
@@ -163,7 +189,7 @@ class Image:
         s.pc = self.addr(func)
         start = s.instructions
         st = s.run(max_instructions)
-        if s.pc != self.sentinel:
+        if s.pc != sentinel:
             raise RuntimeError("%s did not return within %d instructions (stopped at %s: %s)"
                                % (func, max_instructions, s.where(), st))
         return before, self.regs(sfrs), b"".join(s.read(lo, hi - lo) for lo, hi in RAM), s.instructions - start
@@ -190,8 +216,9 @@ def compare(case, ref, new, rng, verbose=False):
         inputs = case.inputs(rng)
         # the register bank lives in the compared RAM: R1..R15 start random unless given
         sfrs = [r for r in case.returns if not re.fullmatch(r"R[LH]?\d+", r)]
-        b0, a0, m0, n0 = ref.call(case.func, ram, inputs, case.max_instructions, sfrs)
-        b1, a1, m1, n1 = new.call(case.new_func or case.func, ram, inputs, case.max_instructions, sfrs)
+        b0, a0, m0, n0 = ref.call(case.func, ram, inputs, case.max_instructions, sfrs, case.near)
+        b1, a1, m1, n1 = new.call(case.new_func or case.func, ram, inputs, case.max_instructions, sfrs,
+                                  case.near)
         steps[0] += n0
         steps[1] += n1
         diffs = []
