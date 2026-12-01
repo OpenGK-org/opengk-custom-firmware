@@ -191,7 +191,7 @@ region C 0xC0000 0xD0000
     asw/cam/cam_edge.a66
     asw/iga/iga_window.c
     asw/vs/vs_seq.a66
-    asw/vs/vs_max.a66
+    asw/vs/vs_max.c
     asw/diag/diag_s62eb.c
     asw/stuck/stuck_tco.c
     asw/rng.c
