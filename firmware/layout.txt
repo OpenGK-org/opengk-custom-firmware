@@ -176,7 +176,7 @@ region C 0xC0000 0xD0000
     asw/tq/tq_gs.c
     asw/tqi/tqi_msr.a66
     asw/stnd.a66
-    asw/acc.a66
+    asw/acc.c
     asw/aj/aj_anti.a66
     asw/conv.a66
     asw/scc/scc_eff.a66
