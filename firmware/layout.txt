@@ -91,7 +91,7 @@ region B 0xB0000 0xC0000
     asw/lsh/lsh_dur.a66
     asw/lo/lo_f0b6b24.c
     asw/cur.a66
-    asw/avl.a66
+    asw/avl.c
     asw/sys/sys_mtv.a66
     asw/crank.a66
     asw/cat/cat_eff.a66
