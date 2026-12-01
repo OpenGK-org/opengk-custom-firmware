@@ -82,7 +82,8 @@ class Case:
                 "cal": {0x90C31: bytes, ...}}; int keys are 16-bit data
                 addresses (written through the DPPs) or linear ones (>= 10000H)
     returns     registers compared after the call ("R4", "R5", "RL4", "PSW", "MDL", ...),
-                and any other SFR by its name ("PW2"): RAM is compared, SFRs aren't
+                and any other SFR by its name ("PW2"): RAM is compared, SFRs aren't;
+                "USR0" compares PSW bit 6 alone (a _Bool result)
     preserves   registers that must be the same after the call as before it
     runs        random runs
     ram_mask    [(start, end)] RAM ranges left out of the comparison
@@ -215,13 +216,17 @@ def compare(case, ref, new, rng, verbose=False):
         ram = random_ram(rng)
         inputs = case.inputs(rng)
         # the register bank lives in the compared RAM: R1..R15 start random unless given
-        sfrs = [r for r in case.returns if not re.fullmatch(r"R[LH]?\d+", r)]
+        sfrs = sorted({"PSW" if r == "USR0" else r for r in case.returns
+                       if not re.fullmatch(r"R[LH]?\d+", r)})
         b0, a0, m0, n0 = ref.call(case.func, ram, inputs, case.max_instructions, sfrs, case.near)
         b1, a1, m1, n1 = new.call(case.new_func or case.func, ram, inputs, case.max_instructions, sfrs,
                                   case.near)
         steps[0] += n0
         steps[1] += n1
         diffs = []
+        for a in (a0, a1):
+            if "USR0" in case.returns:
+                a["USR0"] = a["PSW"] >> 6 & 1
         for r in case.returns:
             if a0[r] != a1[r]:
                 diffs.append("%s: ref %04X new %04X" % (r, a0[r], a1[r]))
