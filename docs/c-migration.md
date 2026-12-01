@@ -205,8 +205,11 @@ them:
 - Pointer-table targets (L_AFFFE, L_AE6B2) are ordinary C functions.
 - Test buffers must not overlap the variables the function writes, and
   random structure pointers must not point into the stacks.
-- The "DTC table" at 5230H (page 28H) is code (sys_output): read past 60h
-  entries the two images differ, because code moved.
+- The DTC table at 5230H (page 28H, 0A1230H) has 66h entries of 22 bytes:
+  the codes at +0/+2/+4 and a far pointer to the entry's reset handler at
+  +14/+16 (which differs between images, as the code moves). Indexes past
+  the table read other data; the tests keep them below 60h. (Corrected
+  2026-12-01: an earlier note here called the table code.)
 - Region A is nearly full: iga_ref links in region E (removed from the
   region-A list), which needed one `@reloc-ok` in comm_magic.a66.
 
@@ -221,6 +224,8 @@ Left in assembly for now, with the reason:
 - `cp/cp_deac.a66`, `di.a66`, `rel.a66`: jump-table dispatchers (`JMPI`)
   and near targets that jump into the shared tails of the purge state
   machine (L_B1FEE, L_B2692), which pop what the dispatcher pushed.
+- `ivvt/ivvt_ocv.a66`: IVVT_OCV_Meas_1 tests RL6 without setting it when
+  p_ivvt_cam_s isn't 0CBCAH (the caller's R6).
 - `diag/diag_output.a66`: interrupt-time helpers in a section fixed at
   0A3750H, writing the ESFRs (`EXTR`) and leaving USR0.
 - `misc/misc_div.a66`: a 32-bit division runtime with its own convention
@@ -249,8 +254,7 @@ Left in assembly for now, with the reason:
   target in R5:R4; `asw/rt/rt_icall.a66` supplies it (a `$CASE` module:
   the assembly's names reach the linker in upper case).
 - Test inputs: Diag_DTC_* and the freeze frames read the list at 0C3DBH as
-  indexes into the "DTC table" at 5230H, which is code past 60h entries:
-  bound the list below 60h. can_fd58 bit 14 starts EEPROM writes through
+  indexes into the DTC table at 5230H: bound the list below 60h. can_fd58 bit 14 starts EEPROM writes through
   the bootloader, which the simulator doesn't finish; a read from a random
   flash page stops it. The elevated write only records its arguments
   (bl_exec_*): the bytes are copied later, so a test sees the arguments,

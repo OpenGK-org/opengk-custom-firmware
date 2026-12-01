@@ -205,10 +205,11 @@ class Image:
         return out
 
 
-# The freeze-frame list (5 bytes at 0C3DBH) indexes the "DTC table" at 5230H
-# (page 28H), which is code from entry 60h on: code that moves between the
-# images. Random RAM keeps the list below 60h (no random numbers drawn, so
-# a test's other inputs stay the same); a test can still set it.
+# The freeze-frame list (5 bytes at 0C3DBH) indexes the DTC table at 5230H
+# (page 28H, 0A1230H: 66h entries of 22 bytes); past its end, reads hit
+# other data, including far pointers to code that moves between the images.
+# Random RAM keeps the list below 60h (no random numbers drawn, so a test's
+# other inputs stay the same); a test can still set it.
 FF_LIST = [RAM_ADDR.index(a) for a in range(0xC3DB, 0xC3DB + 5)]
 
 
