@@ -42,6 +42,7 @@ checked against openc166 0.7.14 and openc166-llvm 0.2.10, which the build pins.
 | 32 | Bits 8-23 of a product are shifted out of MDL/MDH, not moved as bytes | **open** |
 | 33 | Setting or clearing a flag bit by a condition is a read-modify-write of the word (not atomic) | **open** (interrupt safety) |
 | 34 | No way to return a flag in PSW.USR0 | **open** (feature) |
+| 35 | A `_Bool` result decided by an early return is built as 0/1 values and the conditions tested again | **open** |
 
 ## 1. Near data assumes DPPn = n (blocker for C data)
 
@@ -1215,6 +1216,50 @@ complement), of a bit-addressable word in memory `BMOV USR0, 0FD50H.10`
 & 1; }` ends as the assembly does), and a branch on a result just returned
 is `JB`/`JNB USR0`. Not done: a function that returns both a value in R4
 and a flag in USR0.
+
+## 35. A `_Bool` result decided by an early return is built as 0/1 values and the conditions tested again
+
+**Component:** clang back end (code size, speed). Seen in
+`AccInDelay_SetIfLonger` (`asw/accin/accin_aj.c`), openc166-llvm 0.2.10
+and the local build at ffa63dec5a7f (after 0.2.25).
+
+```c
+extern unsigned t, g;
+_Bool set_if_longer(unsigned v)
+{
+    if (v < t || v == 0)
+        return 0;
+    t = v;
+    g = 1;
+    return 1;
+}
+```
+
+The result is merged into one 0/1 value up front (the compare's borrow,
+a select on `v != 0`, `AND`), and then both conditions are compared and
+branched on again for the body:
+
+```
+MOV R5, _t / MOV R11, #0 / MOV R10, R11 / CMP R12, R5 / SUBC R10, #65535
+MOV R4, #1 / CMP R12, #0 / JMP cc_NE, L2 / MOV R4, R11
+L2: AND R4, R10 / CMP R12, #0 / JMP cc_EQ, L5 / CMP R12, R5 / JMP cc_ULT, L5
+MOV _t, R12 / MOV R5, #1 / MOV _g, R5
+L5: AND R4, #1 / BMOV USR0, R4.0 / RETS
+```
+
+The assembly sets USR0 on each path, the constant each return gives:
+
+```
+CMP R12, t / JMPR cc_C, L0 / CMP R12, #0 / JMPR cc_ULE, L0
+... / BSET PSW.06H / RETS
+L0: BCLR PSW.06H / RETS
+```
+
+Wanted: a constant `_Bool` return is `BSET`/`BCLR USR0` on its path (or
+the paths keep the constant and the `BMOV` is done per path), not one
+value computed from the branch conditions. 22 instructions where the
+assembly has 8 on the path; the differential test counts 114 % more
+instructions (accin_aj, 0.2.10). Workaround: none needed (correct code).
 
 ## Phase 1 measurements: `custom/boost_estimate`
 
