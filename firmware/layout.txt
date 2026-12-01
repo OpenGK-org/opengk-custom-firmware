@@ -224,7 +224,7 @@ region C 0xC0000 0xD0000
     asw/lam/lam_close.a66
     asw/vls/vls_struct.a66
     asw/dtc/dtc_fsd.a66
-    asw/lam/lam_close_2.a66
+    asw/lam/lam_close_2.c
     asw/bank/bank_s1b4.a66
     asw/sys/sys_stack.a66
 
