@@ -212,8 +212,16 @@ them:
 
 Left in assembly for now, with the reason:
 
-- `sf.a66`: Sort3_Bytes returns its result in PSW.USR0 (compiler issue 34);
-  so does ivvt_short (Set_IVVT_Trip_Avl).
+- `tq/tq_fcut.a66`: Calc_FuelFlow_Add_CP is the jump-table dispatcher of
+  fuel_flow (pushes R8/R9, `JMPI`).
+- `bank/bank_o2.a66` (and the other OBD PID handlers): jump-table arms that
+  take the buffer in R9, return the length in RL7 and jump into a shared
+  tail.
+- `misc/misc_div.a66`: a 32-bit division runtime with its own convention
+  (divisor in R10/R11, the sign word on the stack).
+- `mode.a66`: Normalize_S32 and KWP_CommObj_SetPending are in the table at
+  0A0418H that the bootloader calls through; the caller check can't see
+  what the bootloader reads (Phase 4).
 - `cp/cp_purge_2.a66`, `fuel/fuel_flow.a66`: jump-table targets that end
   in a shared tail popping R8/R9 their dispatcher pushed.
 - `cps.a66`: CanPurgeSol_Adapt stores the caller's R9 on some paths.
@@ -221,6 +229,26 @@ Left in assembly for now, with the reason:
 - `sys/sys_sub32.a66` (ADDRSEL2, interrupt-time write), `can1.a66` (CAN
   hardware), and `sys/`, `comm/` generally (drivers, interrupts) until
   Phase 4 work starts.
+
+2026-12-01, day: 19 more modules (`git log --grep 'phase 3'`). Notes:
+
+- A function returning `_Bool` returns it in USR0, as TASKING does, so
+  `Sort3_Bytes` (sf), `Set_IVVT_Trip_Avl` (ivvt_short) and
+  `AccInDelay_SetIfLonger` (accin_aj) are C; the differential tests compare
+  it with `returns=("USR0",)`.
+- `inc/nvm.h`: the NVM adaptation block (diag_f890/f892) for C: reads
+  through `_mkfp` (EXTP), the elevated write and the xor_routine sum by the
+  assembly's linear address.
+- A call through a far function pointer is `CALLS ___c166_icall` with the
+  target in R5:R4; `asw/rt/rt_icall.a66` supplies it (a `$CASE` module:
+  the assembly's names reach the linker in upper case).
+- Test inputs: Diag_DTC_* and the freeze frames read the list at 0C3DBH as
+  indexes into the "DTC table" at 5230H, which is code past 60h entries:
+  bound the list below 60h. can_fd58 bit 14 starts EEPROM writes through
+  the bootloader, which the simulator doesn't finish; a read from a random
+  flash page stops it. The elevated write only records its arguments
+  (bl_exec_*): the bytes are copied later, so a test sees the arguments,
+  not the data.
 
 Learned: the differential tests must not fill the ESFR area
 (0F000H-0F1FFH) with random bytes. Until 2026-11-29 they did, so XPERCON was
