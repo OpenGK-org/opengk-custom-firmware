@@ -179,7 +179,7 @@ region C 0xC0000 0xD0000
     asw/acc.c
     asw/aj/aj_anti.a66
     asw/conv.c
-    asw/scc/scc_eff.a66
+    asw/scc/scc_eff.c
     asw/scc/scc_eff_2.c
     asw/tooth/tooth_ac.a66
     asw/tooth/tooth_ac_2.a66
