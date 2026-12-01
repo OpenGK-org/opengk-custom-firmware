@@ -51,7 +51,7 @@ region B 0xB0000 0xC0000
     asw/ivvt/ivvt_freq.a66
     asw/lamb/lamb_afl.c
     asw/fcut.a66
-    asw/tipr/tipr_ti.a66
+    asw/tipr/tipr_ti.c
     asw/ivs.a66
     asw/driv.a66
     asw/tqi/tqi_tqe.a66
