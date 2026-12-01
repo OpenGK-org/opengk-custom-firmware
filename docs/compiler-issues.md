@@ -805,7 +805,8 @@ with register-only instructions between (`EXTP R11, #3 / MOV R10, [R1] /
 SUB R13, R10 / MOV R11, [R1+#2]`). In 0.2.21-0.2.23: a load's flags serve
 a branch on the loaded value (`MOVBZ R5, var / JMP cc_NE`); an unsigned
 compare as 0/1 is the carry (`MOV r, #0 / CMP / ADDC r, #0`); a bit test
-folds its word read into `JB 0FD28H.15` past ordinary loads. Firmware C
+folds its word read into `JB 0FD28H.15` past ordinary loads; 0.2.24: a
+`_Bool` result that is an unsigned compare is `CMP / BMOV USR0, C`. Firmware C
 modules, instructions in all functions: 10119 with 0.2.10, 9916 with 0.2.23.
 
 
