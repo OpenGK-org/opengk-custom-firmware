@@ -43,6 +43,7 @@ checked against openc166 0.7.14 and openc166-llvm 0.2.10, which the build pins.
 | 33 | Setting or clearing a flag bit by a condition is a read-modify-write of the word (not atomic) | **open** (interrupt safety) |
 | 34 | No way to return a flag in PSW.USR0 | **open** (feature) |
 | 35 | A `_Bool` result decided by an early return is built as 0/1 values and the conditions tested again | **open** |
+| 36 | A constant used before and after a call is kept in a callee-saved register (saved and restored) instead of loaded again | **open** |
 
 ## 1. Near data assumes DPPn = n (blocker for C data)
 
@@ -1260,6 +1261,45 @@ the paths keep the constant and the `BMOV` is done per path), not one
 value computed from the branch conditions. 22 instructions where the
 assembly has 8 on the path; the differential test counts 114 % more
 instructions (accin_aj, 0.2.10). Workaround: none needed (correct code).
+
+## 36. A constant used before and after a call is kept in a callee-saved register
+
+**Component:** clang back end (code size, speed; stack layout). Seen in
+`NVM_Save_s1a4` (`asw/diag/diag_s1a4.c`), openc166-llvm 0.2.10 and the
+local build at ffa63dec5a7f (after 0.2.25).
+
+```c
+extern void w(unsigned k, unsigned n);
+extern unsigned s(unsigned k, unsigned n);
+extern unsigned r;
+void save(void)
+{
+    w(0x1A4, 1);
+    r = s(0x1A4, 2);
+    w(0x1A6, 2);
+}
+```
+
+```
+MOV [-R0], R7 / MOV [-R0], R6
+MOV R6, #420 / MOV R13, #1 / MOV R12, R6 / CALLS _w
+MOV R7, #2 / MOV R12, R6 / MOV R13, R7 / CALLS _s
+MOV _r, R4 / MOV R12, #422 / MOV R13, R7 / CALLS _w
+MOV R6, [R0+] / MOV R7, [R0+] / RETS
+```
+
+`MOV Rn, #data16` is one instruction (4 bytes), as is `MOV R12, R6`; keeping
+the constant costs the save and restore (4 instructions, 8 bytes, and 4
+bytes of stack) and a move per use. Wanted: constants rematerialized at
+each use (`MOV R12, #420` / `MOV R13, #2`) and no callee-saved register for
+them: here no `MOV [-R0]`/`MOV [R0+]` at all.
+
+It also moves locals: in `NVM_Save_s1a4` a word on the stack whose address
+goes to the bootloader (which reads it later) sits 4 bytes deeper than the
+assembly's. An empty `__asm__ volatile("" : "+r"(x))` around each constant
+doesn't stop it (the input constant is still shared). Workaround: none
+needed (correct code); the differential test leaves the recorded address
+out.
 
 ## Phase 1 measurements: `custom/boost_estimate`
 
