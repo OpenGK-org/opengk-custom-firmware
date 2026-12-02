@@ -233,7 +233,7 @@ region D 0xD0000 0xE0000
     asw/vol.c
     asw/ar/ar_kgh.c
     asw/diag/diag_s1a8.c
-    asw/maf/maf_tps.a66
+    asw/maf/maf_tps.c
     asw/diag/diag_s5ce.c
     asw/plaus/plaus_tps.c
     asw/diagcp/diagcp_nok.c
