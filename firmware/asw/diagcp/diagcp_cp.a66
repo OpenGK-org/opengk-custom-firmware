@@ -20,7 +20,7 @@ c_dtp_slop_max                       EQU  09087EH
 PUBLIC  DiagCP_St0_Precond, DiagCP_St1, DiagCP_St2, DiagCP_St3
 EXTERN  Abs_S16_Simple:NEAR, DiagCP_Calc_DtpDyw:NEAR, DiagCP_Noise_Abort:NEAR, DiagCP_SetFaultState:NEAR
 EXTERN  Div_S16_Round_Sat:NEAR, Div_S32_S16_Round:NEAR, L_D3586:NEAR, Sat_Sub_S16:NEAR
-EXTERN  sub_r12_r13_rets_r4:NEAR
+EXTERN  Sat_Sub_U16:NEAR
 
 S_DIAGCP_CP SECTION CODE
 
@@ -178,7 +178,7 @@ L_D2144:                 ; 0xd2144
         JMPR cc_ULE,L_D215E
         MOV R12,R4
         MOV R13,DPP0:c_maf_cps_sp_close_diagcp
-        CALLS SEG sub_r12_r13_rets_r4, SOF sub_r12_r13_rets_r4
+        CALLS SEG Sat_Sub_U16, SOF Sat_Sub_U16
         MOV flow_sp_cps_ext,R4
         JMPA cc_UC,L_D3586
 L_D215E:                 ; 0xd215e

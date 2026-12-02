@@ -99,20 +99,20 @@ static void envelopes(unsigned bank)
     W(HYS) = Read_MulDiv_MD(Abs_Diff_U16(W(MAX), W(MIN)), c_fac_vls_down_mmv_hys);
     W(HYS) = Clamp_U16(W(HYS), c_vls_down_mmv_hys_min, 0x3333);
 
-    d = sub_r12_r13_rets_r4(W(MAX), W(MIN));
+    d = Sat_Sub_U16(W(MAX), W(MIN));
     if (d <= W(HYS) << 1) {
         unsigned mid;
 
         _putbit(1, diag_fd68, 1);
-        mid = Add_r12_r13_Return_r4(W(MAX), W(MIN)) >> 7;
+        mid = Sat_Add_U16_FFFF(W(MAX), W(MIN)) >> 7;
         W(TOL) = mid;
         W(BOL) = mid;
-        W(MAX) = Add_r12_r13_Return_r4(W(BOL) << 6, W(HYS));
-        W(MIN) = sub_r12_r13_rets_r4(W(TOL) << 6, W(HYS));
+        W(MAX) = Sat_Add_U16_FFFF(W(BOL) << 6, W(HYS));
+        W(MIN) = Sat_Sub_U16(W(TOL) << 6, W(HYS));
     } else {
         _putbit(0, diag_fd68, 1);
-        W(BOL) = sub_r12_r13_rets_r4(W(MAX), W(HYS)) >> 6;
-        W(TOL) = Add_r12_r13_Return_r4(W(MIN), W(HYS)) >> 6;
+        W(BOL) = Sat_Sub_U16(W(MAX), W(HYS)) >> 6;
+        W(TOL) = Sat_Add_U16_FFFF(W(MIN), W(HYS)) >> 6;
     }
 }
 

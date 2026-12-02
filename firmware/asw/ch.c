@@ -92,7 +92,7 @@ void Calc_MAF_Int_CH(void)
 {
     if ((lv_ch & BIT(5)) || (lv_cdn_diag_maf_dif_ch_int & BIT(11)) || (lv_pl & BIT(4)))
         return;
-    maf_int_ch = Add_r12_r13_Return_r4(maf_int_ch, maf_kgh >> 4);
+    maf_int_ch = Sat_Add_U16_FFFF(maf_int_ch, maf_kgh >> 4);
     if (maf_int_ch > c_maf_int_ch_max)
         lv_ch |= BIT(5);
 }

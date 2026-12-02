@@ -40,7 +40,7 @@ void Learn_TPS_AdMmv_IS(void)
     lim = ad_old;
     ad = Interp_U16(ad, (unsigned)ZS_U8(tps_mes_diag) << 8, (unsigned)c_tps_ad_crlc << 8);
     if (vs == 0 || TST(lv_cam_err, 7) || TST(lv_cam_err, 8))
-        lim = Add_r12_r13_Return_r4(lim, (unsigned)c_tps_add << 8);
+        lim = Sat_Add_U16_FFFF(lim, (unsigned)c_tps_add << 8);
     if (lim < ad)
         ad = lim;
     if (ad_hi >= c_tps_max_is)

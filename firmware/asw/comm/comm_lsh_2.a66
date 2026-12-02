@@ -21,8 +21,8 @@ ldp_maf_kgh__fac_maf_lsh_up                  EQU  09135CH
 ip_fac_maf_lsh_up                    EQU  09567BH
 
 PUBLIC  Calc_LSH_Up_OBD2_Temp, Calc_RBM_LSH_Up_OBD2, ClrBits_state_rbm_lsh_up_obd2_86e, Reset_state_rbm_lsh_up_obd2_864, Reset_temp_dif_lsh_up_obd2_66c
-EXTERN  Add_r12_r13_Return_r4:NEAR, Diag_DTC_dd266:NEAR, Div_U32_U16_Round32:NEAR, Get_IP_Byte_2D_Table:NEAR
-EXTERN  Get_IP_Word_Y_Axis:NEAR, Mul_Frac_U16_Sat:NEAR, sub_r12_r13_rets_r4:NEAR
+EXTERN  Sat_Add_U16_FFFF:NEAR, Diag_DTC_dd266:NEAR, Div_U32_U16_Round32:NEAR, Get_IP_Byte_2D_Table:NEAR
+EXTERN  Get_IP_Word_Y_Axis:NEAR, Mul_Frac_U16_Sat:NEAR, Sat_Sub_U16:NEAR
 
 S_COMM_LSH_2 SECTION CODE
 
@@ -137,7 +137,7 @@ L_D4796:                 ; 0xd4796
         MOV [R8+#01A8H],R4
         MOV R12,DPP0:c_temp_set_lsh_up_obd2
         MOV R13,teg_dyn
-        CALLS SEG sub_r12_r13_rets_r4, SOF sub_r12_r13_rets_r4
+        CALLS SEG Sat_Sub_U16, SOF Sat_Sub_U16
         SHR R4,#04H
         MOV temp_dif_lsh_up_obd2,R4
         MOV R12,#DATA16 POF ldp_maf_kgh__fac_maf_lsh_up
@@ -153,7 +153,7 @@ L_D4796:                 ; 0xd4796
         CALLS SEG Mul_Frac_U16_Sat, SOF Mul_Frac_U16_Sat
         MOV R13,R4
         MOV R12,[R8+#01A0H]
-        CALLS SEG Add_r12_r13_Return_r4, SOF Add_r12_r13_Return_r4
+        CALLS SEG Sat_Add_U16_FFFF, SOF Sat_Add_U16_FFFF
         MOV [R8+#01A0H],R4
         JMPR cc_UC,L_D485E
 L_D47E6:                 ; 0xd47e6

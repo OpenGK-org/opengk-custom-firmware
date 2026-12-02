@@ -89,7 +89,7 @@ EXTERN  Abs_S16_Simple:NEAR, Add_Clamp_U8:NEAR, Diag_Knks_Cond:NEAR, Get_Byte_X_
 EXTERN  Get_Byte_Y_Axis:NEAR, Get_IP_Byte_3D_Table:NEAR, Get_IP_Byte_X_Axis:NEAR, Get_IP_Byte_Y_Axis:NEAR
 EXTERN  Get_IP_Word_2D_Table:NEAR, Interp_U16:NEAR, Mul_Frac_U16_Sat:NEAR, Read_Byte_Far:NEAR
 EXTERN  Read_Byte_Far_Scaled:NEAR, Read_MulDiv_MD:NEAR, Sat_Sub_S16_v2:NEAR, SignByBit7_fe0f:NEAR
-EXTERN  sub_r12_r13_rets_r4:NEAR, xor_routine:NEAR
+EXTERN  Sat_Sub_U16:NEAR, xor_routine:NEAR
 
 S_KNK_IGA SECTION CODE
 
@@ -1005,7 +1005,7 @@ L_C2A54:                 ; 0xc2a54
         MOV R12,R5
         MOVBZ R13,DPP0:c_iga_ad1_lgrd_knk
         SHL R13,#06H
-        CALLS SEG sub_r12_r13_rets_r4, SOF sub_r12_r13_rets_r4
+        CALLS SEG Sat_Sub_U16, SOF Sat_Sub_U16
         MOV [R0],R4
         CMP R4,R8
         JMPA cc_NC,L_C2B8A

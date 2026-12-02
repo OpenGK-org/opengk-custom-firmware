@@ -13,7 +13,7 @@ c_ctr_cam_req_ad_ext                 EQU  090175H
 c_cam_ref_cor_ivvt_in_1              EQU  0904CAH
 
 PUBLIC  Calc_Cam_Dif, Calc_Cam_Ref_Edges, Restore_Cam_Ad_NVM, Set_lv_cam_ad_avl_nvmy_ivvt
-EXTERN  Add_r12_r13_Return_r4:NEAR, IVVT_Save_CamDif:NEAR, Sat_Sub_S16:NEAR, subtract_r12_r13_negate_if_not_rets_r4:NEAR
+EXTERN  Sat_Add_U16_FFFF:NEAR, IVVT_Save_CamDif:NEAR, Sat_Sub_S16:NEAR, subtract_r12_r13_negate_if_not_rets_r4:NEAR
 EXTERN  xor_routine:NEAR
 
 S_CAM_NVMY SECTION CODE
@@ -225,7 +225,7 @@ L_C1A26:                 ; 0xc1a26
         MOVBS R4,RL4
         MOV R13,#DATA16 000A0H
         SUB R13,R4
-        CALLS SEG Add_r12_r13_Return_r4, SOF Add_r12_r13_Return_r4
+        CALLS SEG Sat_Add_U16_FFFF, SOF Sat_Add_U16_FFFF
         MOV R7,R4
         MOV R12,R7
         MOV R13,DPP0:c_cam_ref_cor_ivvt_in_1
@@ -246,7 +246,7 @@ L_C1AC4:                 ; 0xc1ac4
 L_C1ACA:                 ; 0xc1aca
         MOVBZ R12,g_f6d1
         MOV R13,#DATA16 00460H
-        CALLS SEG Add_r12_r13_Return_r4, SOF Add_r12_r13_Return_r4
+        CALLS SEG Sat_Add_U16_FFFF, SOF Sat_Add_U16_FFFF
         MOV [R0+#0CH],R4
         MOV R12,R4
         MOV R13,DPP0:c_cam_ref_cor_ivvt_in_1

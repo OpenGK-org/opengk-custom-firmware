@@ -93,7 +93,7 @@ static void monitor(unsigned bank)
         _putbit(0, cat, 10);
         _putbit(0, cat, 11);
         t = c_t_sum_max_max_fsd > c_t_sum_min_max_fsd ? c_t_sum_max_max_fsd : c_t_sum_min_max_fsd;
-        if (B16(T_OK) >= Add_r12_r13_Return_r4(t, 0x9C4)) {
+        if (B16(T_OK) >= Sat_Add_U16_FFFF(t, 0x9C4)) {
             /* long enough in the window without a fault: passed */
             _putbit(0, inh, 4);
             _putbit(0, inh, 5);

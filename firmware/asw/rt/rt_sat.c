@@ -78,7 +78,7 @@ unsigned Sat_Add_U8(unsigned a, unsigned b)
 }
 
 /* unsigned 16-bit add, saturated to FFFFh */
-unsigned Add_r12_r13_Return_r4(unsigned a, unsigned b)
+unsigned Sat_Add_U16_FFFF(unsigned a, unsigned b)
 {
     unsigned r;
     return __builtin_add_overflow(a, b, &r) ? 0xFFFF : r;

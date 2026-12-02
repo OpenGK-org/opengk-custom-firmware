@@ -15,7 +15,7 @@ PUBLIC  OBD_M01_PID06_STFT_B1, OBD_M01_PID07_LTFT_B1, OBD_M01_PID0B_IntakeMAP_Un
 PUBLIC  OBD_M01_PID0F_IntakeAirTemp, OBD_M01_PID10_MAF, OBD_M01_PID11_ThrottlePos
 EXTERN  L_E0940:NEAR, OBD_Scale_FuelSys:NEAR, OBD_Scale_FuelTrim:NEAR, OBD_Scale_RPM:NEAR
 EXTERN  OBD_Scale_Temp:NEAR, Read_MulDiv_MD:NEAR, RetC_fe_936:NEAR, RetC_ff_93c:NEAR
-EXTERN  Ret_Const_fe0f:NEAR, Tail_Div_Ratio_U8_Sat_89e:NEAR, sub_r12_r13_rets_r4:NEAR
+EXTERN  Ret_Const_fe0f:NEAR, Tail_Div_Ratio_U8_Sat_89e:NEAR, Sat_Sub_U16:NEAR
 
 S_COMM_M01 SECTION CODE
 
@@ -509,7 +509,7 @@ L_E03F0:                 ; 0xe03f0
         CALLS SEG Ret_Const_fe0f, SOF Ret_Const_fe0f
         MOVBZ R13,RL4
         MOV R12,#DATA16 00110H
-        CALLS SEG sub_r12_r13_rets_r4, SOF sub_r12_r13_rets_r4
+        CALLS SEG Sat_Sub_U16, SOF Sat_Sub_U16
         MOVB [R9],RL4
         MOVB RL7,#01H
         JMPA cc_UC,L_E0940

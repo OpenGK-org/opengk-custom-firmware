@@ -83,12 +83,12 @@ void Calc_Eff_SCC_Pattern(void)
         e = eff_iga_min_teg;
     } else {
         cdb4 = Ramp_Down_U16(eff_iga_min_teg, cdb4, c_min_dec_eff_iga_min_teg_1);
-        e = sub_r12_r13_rets_r4(cdb4, eff_iga_min_teg) < c_hys_eff_iga_min_teg ? cdb4 : eff_iga_min_teg;
+        e = Sat_Sub_U16(cdb4, eff_iga_min_teg) < c_hys_eff_iga_min_teg ? cdb4 : eff_iga_min_teg;
     }
     cdb2 = Ramp_Down_U16(e, cdb2, c_min_dec_eff_iga_min_teg_2);
     cdb0 = eff_iga_min_teg;
-    e = Mul_Q15_Sat(sub_r12_r13_rets_r4(ONE, fac_iga_min_teg_iga_bas), cdb2);
-    eff_iga_min_scc = Add_r12_r13_Return_r4(Mul_Q15_Sat(eff_iga_bas_cor, fac_iga_min_teg_iga_bas), e);
+    e = Mul_Q15_Sat(Sat_Sub_U16(ONE, fac_iga_min_teg_iga_bas), cdb2);
+    eff_iga_min_scc = Sat_Add_U16_FFFF(Mul_Q15_Sat(eff_iga_bas_cor, fac_iga_min_teg_iga_bas), e);
     tqi_ref_iga_min_scc = Mul_Q15_Sat_Signed(
         tqi_ref, Mul_Q15_Sat(eff_lamb_bas_cor, Mul_Q15_Sat(eff_egr_hom, eff_iga_min_scc)));
 
@@ -99,7 +99,7 @@ void Calc_Eff_SCC_Pattern(void)
     else
         eff_scc_sp = ONE;
 
-    if (sub_r12_r13_rets_r4(eff_scc_sp, eff_scc_sp_hys) > c_eff_scc_sp_hys ||
+    if (Sat_Sub_U16(eff_scc_sp, eff_scc_sp_hys) > c_eff_scc_sp_hys ||
         ONE - c_eff_scc_sp_hys <= eff_scc_sp || eff_scc_sp < eff_scc_sp_hys)
         eff_scc_sp_hys = eff_scc_sp;
     nr_pat_scc = (unsigned char)Get_Byte_2D_Table_DWord_YWord(IP2D(0x4C36), eff_scc_sp_hys);

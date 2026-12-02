@@ -166,7 +166,7 @@ void Calc_EFF_IGA_SP(void)
     } else if (thd > c_eff_iga_thd_1) {
         thd = c_eff_iga_thd_1;
     }
-    if (sub_r12_r13_rets_r4(eff_iga_bas_cor, thd) > eff_iga_sp)
+    if (Sat_Sub_U16(eff_iga_bas_cor, thd) > eff_iga_sp)
         _putbit(1, tk, 5);
     else if (eff_iga_sp >= eff_iga_bas_cor)
         _putbit(0, tk, 5);

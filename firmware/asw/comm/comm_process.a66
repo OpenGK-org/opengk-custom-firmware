@@ -11,7 +11,7 @@ PUBLIC  KWP_SIDBA_MfgReadDTC
 EXTERN  Get_DTC_Record_2:NEAR, KWP_App_Read_DataBlock_By_RecordId:NEAR, KWP_ClearLearnedValues:NEAR, KWP_GetDTCRecordByStatus:NEAR
 EXTERN  KWP_OBD_Svc01_ReadPID:NEAR, KWP_OBD_Svc09_VehicleInfo:NEAR, KWP_ReadRecord_Fmt2:NEAR, KWP_ReadRecord_Single:NEAR
 EXTERN  OBD_Scale_FuelSys:NEAR, OBD_Scale_FuelTrim:NEAR, OBD_Scale_RPM:NEAR, OBD_Scale_Temp:NEAR
-EXTERN  Read_MulDiv_MD:NEAR, Ret_Const_fe0f:NEAR, sub_r12_r13_rets_r4:NEAR
+EXTERN  Read_MulDiv_MD:NEAR, Ret_Const_fe0f:NEAR, Sat_Sub_U16:NEAR
 
 S_A2DDA SECTION CODE AT 0A2DDAH
 
@@ -673,7 +673,7 @@ L_A33B8:                 ; 0xa33b8
         CALLS SEG Ret_Const_fe0f, SOF Ret_Const_fe0f
         MOVBZ R13,RL4
         MOV R12,#DATA16 00110H
-        CALLS SEG sub_r12_r13_rets_r4, SOF sub_r12_r13_rets_r4
+        CALLS SEG Sat_Sub_U16, SOF Sat_Sub_U16
         MOV R5,R8
         ADD R8,#01H
         MOVB [R5],RL4

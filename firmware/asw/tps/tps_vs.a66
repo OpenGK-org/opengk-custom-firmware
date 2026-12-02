@@ -52,7 +52,7 @@ EXTERN  DTC_Update_Immediate:NEAR, Div_U32_U16_Round:NEAR, Div_U32_U16_Round32:N
 EXTERN  Get_IP_Byte_3D_Table:NEAR, Get_IP_Byte_Y_Axis:NEAR, Get_IP_Word_2D_Table:NEAR, Get_IP_Word_X_Axis:NEAR
 EXTERN  Get_IP_Word_Y_Axis:NEAR, Mul_U16_Hi:NEAR, Mul_U16_Sat16:NEAR, Reset_CC13IC_27e:NEAR
 EXTERN  Reset_CC30IC_24e:NEAR, Reset_ODP2_262:NEAR, Reset_ODP7_230:NEAR, Sat_Sub_S16_v2:NEAR
-EXTERN  multipied_r12_r13_UGT_r14_rets_r4:NEAR, sub_r12_r13_rets_r4:NEAR, subtract_r12_r13_negate_if_not_rets_r4:NEAR
+EXTERN  multipied_r12_r13_UGT_r14_rets_r4:NEAR, Sat_Sub_U16:NEAR, subtract_r12_r13_negate_if_not_rets_r4:NEAR
 
 S_TPS_VS SECTION CODE
 
@@ -257,7 +257,7 @@ L_CA2BA:                 ; 0xca2ba
         CALLS SEG Mul_U16_Hi, SOF Mul_U16_Hi
         MOV R13,R4
         MOV R12,maf_kgh
-        CALLS SEG sub_r12_r13_rets_r4, SOF sub_r12_r13_rets_r4
+        CALLS SEG Sat_Sub_U16, SOF Sat_Sub_U16
         MOV maf_tps_diag,R4
         JB lv_amp_ad_rst.0BH,L_CA324
         MOV R12,#DATA16 POF ldp_n_32__tps_sub_diag
@@ -537,7 +537,7 @@ L_CA5E6:                 ; 0xca5e6
         JMPR cc_ULE,L_CA6B0
         MOV R12,n_max_thd
         MOV R13,DPP0:c_n_vs_max_hys_diag
-        CALLS SEG sub_r12_r13_rets_r4, SOF sub_r12_r13_rets_r4
+        CALLS SEG Sat_Sub_U16, SOF Sat_Sub_U16
         CMP R4,n_C93C
         JMPR cc_ULE,L_CA6B0
         JNB lv_conf_mis.0AH,L_CA61E

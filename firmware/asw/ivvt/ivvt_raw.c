@@ -32,9 +32,9 @@ void Acq_Cam_Raw(void)
     p = ZS_U16(cam_1_psn_av);
     if (p > 0x3C0)
         p -= 0x3C0;
-    p = Add_r12_r13_Return_r4(p, c_cam_ref_cor_ivvt_in_1);
+    p = Sat_Add_U16_FFFF(p, c_cam_ref_cor_ivvt_in_1);
     p = Sat_Add_S16_v2(p, (int)cor);
-    ivvt_in_1_struct_raw_ivvt_cam_raw = (unsigned char)Sat_HiByte_ff(sub_r12_r13_rets_r4(p, 0x809F));
+    ivvt_in_1_struct_raw_ivvt_cam_raw = (unsigned char)Sat_HiByte_ff(Sat_Sub_U16(p, 0x809F));
     _putbit((lv_cam_err & BIT(6)) != 0, lv_diag_trip_avl_ivvt, 15);
 }
 
@@ -55,7 +55,7 @@ void Snapshot_MAF_IVVT(void)
         m = Get_IP_Byte_2D_Table(CAL_AT(ip_maf_ivvt_2__n_32));
     else
         m = Get_IP_Byte_3D_Table(CAL_AT(ip_maf_ivvt_1__n_32__tps));
-    ZS_U16(maf_sub_ivvt) = Div_Frac_U16_Q16(Add_r12_r13_Return_r4(m, ZS_U8(maf_add_isa)) << 7,
+    ZS_U16(maf_sub_ivvt) = Div_Frac_U16_Q16(Sat_Add_U16_FFFF(m, ZS_U8(maf_add_isa)) << 7,
                                            (unsigned)ZS_U8(lv_cyl_f393) << 8);
     maf_ivvt = Interp_U16(maf_ivvt, ZS_U16(maf_sub_ivvt), (unsigned)c_crlc_maf_ivvt << 8);
 }

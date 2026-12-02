@@ -35,9 +35,9 @@ void Calc_AirPath_Sp(void)
 
     maf_kgh_sp = multipied_r12_r13_UGT_r14_rets_r4(maf_sp, n_C93C << 2, 0xC000);
     amp_mdl_ivs = Sat_Add_S16_v2(amp, amp_mdl_dif_i_mmv);
-    prs_up_thr_ivs = sub_r12_r13_rets_r4(amp_mdl_ivs,
+    prs_up_thr_ivs = Sat_Sub_U16(amp_mdl_ivs,
                                          Get_IP_Word_2D_Table_DWord_YWord(IP_PRS_DROP, maf_kgh_sp));
-    m = Add_r12_r13_Return_r4(
+    m = Sat_Add_U16_FFFF(
         Div_U32_U16_Round(((unsigned long)maf_kgh_sp + eff_vol_ofs) << 11, eff_vol_slop), map_egr);
     if (m >= prs_up_thr_ivs)
         m = prs_up_thr_ivs - 1;
@@ -45,13 +45,13 @@ void Calc_AirPath_Sp(void)
     pq_sp = Div_Frac_U16_Q16(m, prs_up_thr_ivs);
     Get_Word_Y_Axis(CAL_AT(ldpm_pq_estim_id_maf_fac_ofs), pq_sp);
     t = Mul_U16_Hi(Read_Word_Far(CAL_AT(id_maf_fac_slop)), pq_sp);
-    psi_sp = sub_r12_r13_rets_r4(Read_Word_Far(CAL_AT(id_maf_fac_ofs)), t);
+    psi_sp = Sat_Sub_U16(Read_Word_Far(CAL_AT(id_maf_fac_ofs)), t);
     t = Mul_U16_Hi(Mul_U16_Hi(prs_up_thr_ivs, psi_sp), maf_mdl_con_1);
     ar_red_sp_1 = multipied_r12_r13_UGT_r14_rets_r4(maf_kgh_sp, 0x40, t);
     ar_red_sp = Div_Frac_U16_Q16(Sub_Floor0_S16(ar_red_sp_1, (unsigned)ar_red_ad_add) >> 1,
                                  (unsigned)(ar_red_ad_fac_cor >> 1) + (unsigned)(ar_red_dif_i_rel_mmv >> 1) +
                                      0x8000U);
-    ar_red_sp_isa = sub_r12_r13_rets_r4(ar_red_sp, ar_red_bas_thr_ivs);
+    ar_red_sp_isa = Sat_Sub_U16(ar_red_sp, ar_red_bas_thr_ivs);
     opg_sp_mdl_bas_isa = Get_IP_Word_3D_Table_DWord_XWord_YWord(IP_OPG_BAS_ISA, n_C93C, ar_red_sp_isa);
     maf_ratio_isa = Div_Frac_U16_Q16(maf_min_cor, maf_max_cor);
     ZS_U8(g_c21a) = Get_IP_Byte_2D_Table_DWord_YWord(IP_OPG_CRLC, maf_ratio_isa);

@@ -71,7 +71,7 @@ void Calc_N_PRED_MAX_LIM(void)
         n_pred_max_lim = n_C93C;
 
     _putbit(TST(act, 3), act, 6);
-    if (Add_r12_r13_Return_r4(n_max_thd, c_add_n_max_fcut) < n_C93C)
+    if (Sat_Add_U16_FFFF(n_max_thd, c_add_n_max_fcut) < n_C93C)
         _putbit(1, act, 3);
     else if (n_C93C <= n_max_thd)
         _putbit(0, act, 3);

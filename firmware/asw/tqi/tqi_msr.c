@@ -120,7 +120,7 @@ void Calc_TQI_ASR_FAST(void)
     if (TST(lv_pl, 0) && !TST(lv_asr_req, 10) && !TST(lv_dur_igc_0_err, 0) &&
         !TST(lv_dur_igc_0_err, 1) && !TST(lv_dur_igc_0_err, 2) && !TST(lv_dur_igc_0_err, 3) &&
         !TST(lv_cam_err, 2) && !TST(lv_cam_err, 3) && !TST(lv_cps_err, 5) &&
-        Add_r12_r13_Return_r4(n_sp_is, c_n_add_asr) < n_C93C && tqi_tcs_can < 0xFF &&
+        Sat_Add_U16_FFFF(n_sp_is, c_n_add_asr) < n_C93C && tqi_tcs_can < 0xFF &&
         TST(lv_asr_req, 4)) {
         _putbit(1, asr, 7);
         tqi_asr_fast = tqi_asr_req;
@@ -145,7 +145,7 @@ void Calc_TQI_MSR(void)
             vs > c_vs_min_msr && !TST(lv_dur_igc_0_err, 13) && !TST(lv_dur_igc_0_err, 14),
             asr, 8);
     if (TST(lv_asr_req, 7) && TST(asr, 8) &&
-        Add_r12_r13_Return_r4(tqi_tcs_can, tqi_msr_can) == 0xFF) {
+        Sat_Add_U16_FFFF(tqi_tcs_can, tqi_msr_can) == 0xFF) {
         _putbit(1, asr, 9);
         tqi_msr = tqi_msr_req;
     } else {
@@ -166,7 +166,7 @@ void Calc_TQI_MSR(void)
     if (!TST(lv_asr_req, 7))
         t_msr = 0;
     else
-        t_msr = Add_r12_r13_Return_r4(t_msr, 1);
+        t_msr = Sat_Add_U16_FFFF(t_msr, 1);
     if (t_msr == 0)
         _putbit(0, asr, 11);
     else if (t_msr >= c_t_max_msr)

@@ -64,7 +64,7 @@ void Calc_Lamb_ER_Adapt(void)
         }
     } else {
         cor = 0;
-        ctr = sub_r12_r13_rets_r4(ctr, c_lamb_er_ad_cor_dec);
+        ctr = Sat_Sub_U16(ctr, c_lamb_er_ad_cor_dec);
     }
     v = Mul_Q15_Sat_Signed(clc, (unsigned)fac);
     if ((v <= c_lamb_er_ad_bol && cor < 0) || (v >= c_lamb_er_ad_tol && cor > 0)) {

@@ -55,7 +55,7 @@ static unsigned per_hour(unsigned x)
 /* the flow from the volumetric efficiency line at the predicted pressure */
 static unsigned eff_vol(void)
 {
-    return sub_r12_r13_rets_r4(Mul_Shift_U16_Sat(eff_vol_slop, map_fg_pred, 11), eff_vol_ofs);
+    return Sat_Sub_U16(Mul_Shift_U16_Sat(eff_vol_slop, map_fg_pred, 11), eff_vol_ofs);
 }
 
 /* maf_word from the manifold model, or ramped by c_maf_mes_fil_cssm_lgrd
@@ -76,14 +76,14 @@ static void from_model(void)
     } else if (TST(lv_maf_puls, 2)) {
         maf_word = maf_mes_fil;
     } else if (maf_word > maf_mes_fil) {
-        if (sub_r12_r13_rets_r4(maf_word, maf_mes_fil) > lgrd) {
-            maf_word = sub_r12_r13_rets_r4(maf_word, lgrd);
+        if (Sat_Sub_U16(maf_word, maf_mes_fil) > lgrd) {
+            maf_word = Sat_Sub_U16(maf_word, lgrd);
         } else {
             maf_word = maf_mes_fil;
             _putbit(1, lv_maf_puls, 2);
         }
-    } else if (sub_r12_r13_rets_r4(maf_mes_fil, maf_word) > lgrd) {
-        maf_word = Add_r12_r13_Return_r4(maf_word, lgrd);
+    } else if (Sat_Sub_U16(maf_mes_fil, maf_word) > lgrd) {
+        maf_word = Sat_Add_U16_FFFF(maf_word, lgrd);
     } else {
         maf_word = maf_mes_fil;
         _putbit(1, lv_maf_puls, 2);

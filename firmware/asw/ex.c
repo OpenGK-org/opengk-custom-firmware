@@ -33,7 +33,7 @@ void Calc_prs_ex_c47b(void)
     v = Mul_Frac_Sat_x2(Get_IP_Word_2D_Table(CAL_AT(ip_fac_load)), f);
     v = Mul_Shift_U16_Sat32(maf_thr, v, 9);
     v = Mul_Shift_U16_Sat32(maf_thr, v, 13);
-    v = Add_r12_r13_Return_r4(amp, v);
+    v = Sat_Add_U16_FFFF(amp, v);
     v = Sat_Sub_S16_v2(v, prs_ex);
     prs_ex = Sat_Add_S16_v2(prs_ex, Mul_S16_Hi((int)v, c_fac_prs_ex));
 }

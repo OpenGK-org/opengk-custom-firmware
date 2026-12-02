@@ -16,7 +16,7 @@ void Reset_uVar1_89c(void) __asm__("RESET_UVAR1_89C");
    speed), rounded */
 static unsigned maf_of(unsigned p)
 {
-    return multipied_r12_r13_UGT_r14_rets_r4(sub_r12_r13_rets_r4(p, eff_vol_ofs), 0xC000, n_C93C << 2);
+    return multipied_r12_r13_UGT_r14_rets_r4(Sat_Sub_U16(p, eff_vol_ofs), 0xC000, n_C93C << 2);
 }
 
 /* the same for r * x >> 16 */
@@ -38,7 +38,7 @@ void Calc_AR_Red_Avl(void)
     f = Sat_Add_S16_v2(0x8000, ar_red_ad_fac_cor >> 1);
     f = Sat_Add_S16_v2(f, ar_red_dif_i_rel_mmv >> 1);
     ar_red_min_avl = Sat_Add_S16_v2(Mul_Q15_Sat(ar_red_bas_thr_ivs, f), ar_red_ad_add);
-    ar_red_max_avl = Sat_Add_S16_v2(Mul_Q15_Sat(Add_r12_r13_Return_r4(ar_red_bas_thr_ivs, ar_red_max_avl_isa), f),
+    ar_red_max_avl = Sat_Add_S16_v2(Mul_Q15_Sat(Sat_Add_U16_FFFF(ar_red_bas_thr_ivs, ar_red_max_avl_isa), f),
                                     ar_red_ad_add);
     fac_1_pq_min = MulDiv_U16(maf_mdl_con_1, ar_red_min_avl, (unsigned)slop7, (unsigned)(slop7 >> 16));
     fac_1_pq_max = MulDiv_U16(maf_mdl_con_1, ar_red_max_avl, (unsigned)slop7, (unsigned)(slop7 >> 16));

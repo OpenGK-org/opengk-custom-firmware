@@ -67,7 +67,7 @@ void Calc_ISA_PWL(void)
     if (st == 0)
         return;
     if (!TST(knk, 8)) {
-        v = sub_r12_r13_rets_r4(opg_sp_pwl_isa, c_lgrd_isa_pwl);
+        v = Sat_Sub_U16(opg_sp_pwl_isa, c_lgrd_isa_pwl);
         opg_sp_pwl_isa = v;
         if (v != 0)
             return;
@@ -77,7 +77,7 @@ void Calc_ISA_PWL(void)
         }
         uncount();
     } else {
-        v = Add_r12_r13_Return_r4(opg_sp_pwl_isa, c_lgrd_isa_pwl);
+        v = Sat_Add_U16_FFFF(opg_sp_pwl_isa, c_lgrd_isa_pwl);
         opg_sp_pwl_isa = v;
         if (v != 0xFFFF)
             return;

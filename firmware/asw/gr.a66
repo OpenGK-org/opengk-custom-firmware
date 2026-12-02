@@ -38,7 +38,7 @@ c_n_grd_min_dt                       EQU  090970H
 c_n_grd_min_dt_puc                   EQU  090971H
 
 PUBLIC  DriveTrain_Engaged, GearRatio_Detect, Init_GearRatio
-EXTERN  Abs_S16:NEAR, Abs_S16_Simple:NEAR, Add_r12_r13_Return_r4:NEAR, Div_Frac_U16_Q16:NEAR
+EXTERN  Abs_S16:NEAR, Abs_S16_Simple:NEAR, Sat_Add_U16_FFFF:NEAR, Div_Frac_U16_Q16:NEAR
 EXTERN  Get_Byte_2D_Table_DWord_YWord:NEAR, Get_IP_Word_2D_Table_DWord_YByte:NEAR, Get_IP_Word_3D_Table_DWord_XByte_YByte:NEAR, Get_IP_Word_3D_Table_DWord_XByte_YWord:NEAR
 EXTERN  Get_Word_3D_Table_DWord_XByte_YByte:NEAR, Interp_U16:NEAR, Sat_Sub_S16:NEAR
 
@@ -111,7 +111,7 @@ L_BF48A:                 ; 0xbf48a
         CALLS SEG Get_IP_Word_3D_Table_DWord_XByte_YWord, SOF Get_IP_Word_3D_Table_DWord_XByte_YWord
         MOV R13,R4
         MOV R12,n_gear_shift_beg
-        CALLS SEG Add_r12_r13_Return_r4, SOF Add_r12_r13_Return_r4
+        CALLS SEG Sat_Add_U16_FFFF, SOF Sat_Add_U16_FFFF
         CMP R4,n_C93C
         JMPR cc_NC,L_BF4B6
         MOVB RL4,t_n_rise_gear_shift

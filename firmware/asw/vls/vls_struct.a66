@@ -52,7 +52,7 @@ PUBLIC  Check_CatStruct_Stub, Check_fd66_Stub, Diag_DTC_dd1da, Diag_DTC_dd1dab, 
 PUBLIC  Diag_DTC_dd212, Diag_DTC_dd220, Diag_DTC_dd22e, Set_lv_cps_err
 EXTERN  Check_N_Window:NEAR, DTC_Status_Proc_3:NEAR, DTC_Update_Debounced:NEAR, DTC_Update_Debounced_OBD:NEAR
 EXTERN  DTC_Update_Immediate:NEAR, Div_U32_U16_Round:NEAR, Eval_DTC_Status:NEAR, Sat_Add_S16:NEAR
-EXTERN  sub_r12_r13_rets_r4:NEAR
+EXTERN  Sat_Sub_U16:NEAR
 
 S_VLS_STRUCT SECTION CODE
 
@@ -902,7 +902,7 @@ L_CF020:                 ; 0xcf020
 L_CF030:                 ; 0xcf030
         MOV R12,[R9+#076H]
         MOV R13,[R9+#078H]
-        CALLS SEG sub_r12_r13_rets_r4, SOF sub_r12_r13_rets_r4
+        CALLS SEG Sat_Sub_U16, SOF Sat_Sub_U16
         CMP R4,DPP0:c_vls_dif_bol_tol_min
         JMPR cc_NC,L_CF0AA
         MOVB RL4,#08H

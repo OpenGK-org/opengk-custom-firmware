@@ -46,7 +46,7 @@ EXTERN  Lookup_Dc204_Tco:NEAR, Lookup_Lamb_ER_Ad_Fac:NEAR, NVM_Restore_s5aa:NEAR
 EXTERN  RBM_Inc_IgnCyc_Ctr:NEAR, Sat_Add_S8:NEAR, Sat_Add_U8:NEAR, Set_Conf_ACP:NEAR
 EXTERN  Set_Conf_Ad_Rst:NEAR, Set_Conf_MIL_FMY:NEAR, Set_Conf_MTV:NEAR, Set_Conf_VIN_Diag:NEAR
 EXTERN  Set_PL_Flags:NEAR, Set_lv_conf_mis:NEAR, Set_lv_maf_trim_e2d7:NEAR, Set_lv_maf_trim_e31a:NEAR
-EXTERN  Set_lv_pl:NEAR, sub_r12_13_ret_r4:NEAR, sub_r12_r13_rets_r4:NEAR
+EXTERN  Set_lv_pl:NEAR, sub_r12_13_ret_r4:NEAR, Sat_Sub_U16:NEAR
 
 S_COP SECTION CODE
 
@@ -264,7 +264,7 @@ L_D66FE:                 ; 0xd66fe
 L_D6704:                 ; 0xd6704
         MOV R12,ti_cop
         MOV R13,DPP0:c_ti_cop_inc
-        CALLS SEG sub_r12_r13_rets_r4, SOF sub_r12_r13_rets_r4
+        CALLS SEG Sat_Sub_U16, SOF Sat_Sub_U16
         MOV ti_cop,R4
         CMP R4,#00H
         JMPR cc_NE,L_D671C

@@ -24,7 +24,7 @@ c_dtp_max_diagcp                     EQU  090872H
 c_dtp_min_diagcp                     EQU  090874H
 
 PUBLIC  DiagCP_CDN_Check, DiagCP_IntrState, DiagCP_State_Dispatch, Log_Event_f97a
-EXTERN  DiagCP_SetFaultState:NEAR, L_D3586:NEAR, sub_r12_r13_rets_r4:NEAR
+EXTERN  DiagCP_SetFaultState:NEAR, L_D3586:NEAR, Sat_Sub_U16:NEAR
 
 S_DIAGCP_INTR SECTION CODE
 
@@ -459,7 +459,7 @@ L_D1EFE:                 ; 0xd1efe
         JMPR cc_ULE,L_D1F1A
         MOV R12,R4
         MOV R13,DPP0:c_maf_cps_sp_dec_diagcp
-        CALLS SEG sub_r12_r13_rets_r4, SOF sub_r12_r13_rets_r4
+        CALLS SEG Sat_Sub_U16, SOF Sat_Sub_U16
         MOV flow_sp_cps_ext,R4
         JMPA cc_UC,L_D3586
 L_D1F1A:                 ; 0xd1f1a

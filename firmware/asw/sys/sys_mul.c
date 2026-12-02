@@ -676,7 +676,7 @@ unsigned Abs_Diff_U16(unsigned a, unsigned b)
 }
 
 /* a - b, 0 when b > a */
-unsigned sub_r12_r13_rets_r4(unsigned a, unsigned b)
+unsigned Sat_Sub_U16(unsigned a, unsigned b)
 {
     return a < b ? 0 : a - b;
 }

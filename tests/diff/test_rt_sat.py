@@ -101,7 +101,7 @@ TESTS = [
     Case("Add_Clamp_U8", clamp_args, returns=B, runs=N),
     Case("Sat_Add3_U16", three_words, returns=W, runs=N),
     Case("Sat_Add_U8", two_bytes(False), returns=B, runs=N),
-    Case("Add_r12_r13_Return_r4", two_words, returns=W, runs=N),
+    Case("Add_r12_r13_Return_r4", two_words, returns=W, runs=N, new_func="Sat_Add_U16_FFFF"),
     Case("Sat_Add_U32", dwords, returns=D, runs=N),
     Case("Sat_Add_U16", two_words, returns=W, runs=N),
     Case("Interp_U16", interp16, returns=W, runs=N),

@@ -69,10 +69,10 @@ void Calc_MAF_TQI_Ref(void)
             _putbit(maf_tqi_ref > maf_ref, amp, 9);
             _putbit(1, amp, 10);
         }
-        if (TST(amp, 9) ? sub_r12_r13_rets_r4(maf_tqi_ref, maf_ref) > c_maf_tqi_ref_lgrd
-                        : sub_r12_r13_rets_r4(maf_ref, maf_tqi_ref) > c_maf_tqi_ref_lgrd) {
-            maf_tqi_ref = TST(amp, 9) ? sub_r12_r13_rets_r4(maf_tqi_ref, c_maf_tqi_ref_lgrd)
-                                      : Add_r12_r13_Return_r4(maf_tqi_ref, c_maf_tqi_ref_lgrd);
+        if (TST(amp, 9) ? Sat_Sub_U16(maf_tqi_ref, maf_ref) > c_maf_tqi_ref_lgrd
+                        : Sat_Sub_U16(maf_ref, maf_tqi_ref) > c_maf_tqi_ref_lgrd) {
+            maf_tqi_ref = TST(amp, 9) ? Sat_Sub_U16(maf_tqi_ref, c_maf_tqi_ref_lgrd)
+                                      : Sat_Add_U16_FFFF(maf_tqi_ref, c_maf_tqi_ref_lgrd);
         } else {
             maf_tqi_ref = maf_ref;
             _putbit(0, amp, 10);

@@ -40,7 +40,7 @@ void Reset_ar_red_bas_thr_530(void)
 {
     ar_red_bas_thr = Get_IP_Word_3D_Table_DWord_XWord_YWord(IP_AR_RED_THR, tps_seg, n_C93C);
     ar_red_bas_isa = Get_IP_Word_3D_Table_DWord_XWord_YWord(IP_AR_RED_ISA, opg_av_isa, n_C93C);
-    ar_red_bas = Add_r12_r13_Return_r4(ar_red_bas_thr, ar_red_bas_isa);
+    ar_red_bas = Sat_Add_U16_FFFF(ar_red_bas_thr, ar_red_bas_isa);
 }
 
 void Calc_AR_Red_Bas_Thr(void)
@@ -87,7 +87,7 @@ void Detect_MAF_Puls(void)
     }
     Get_IP_Byte_Y_Axis(CAL_AT(ldpm_n_32_ar_red), n_32);
     if (TST(lv_maf_puls, 0)) {
-        if (sub_r12_r13_rets_r4(Get_IP_Word_2D_Table(CAL_AT(ip_maf_puls_max__n)), c_maf_puls_hys) <=
+        if (Sat_Sub_U16(Get_IP_Word_2D_Table(CAL_AT(ip_maf_puls_max__n)), c_maf_puls_hys) <=
             maf_puls) {
             ctr = 0;
         } else if (ctr >= c_ctr_maf_puls) {

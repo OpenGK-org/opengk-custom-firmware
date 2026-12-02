@@ -28,9 +28,9 @@ ip_t_afl_lock__n_32__maf             EQU  096174H
 
 PUBLIC  Acq_LS_Up_Voltage, Calc_LS_Up_Amplitude, Calc_LS_Up_Carrier, Calc_LS_Up_Switching, CanPurge_Set_Close_4, Init_LS_Up_Struct
 PUBLIC  Log_Event_d03c8, Reset_Dfd6a_070
-EXTERN  Abs_Diff_U16:NEAR, Abs_S16_Simple:NEAR, Add_r12_r13_Return_r4:NEAR, Clamp_U16:NEAR
+EXTERN  Abs_Diff_U16:NEAR, Abs_S16_Simple:NEAR, Sat_Add_U16_FFFF:NEAR, Clamp_U16:NEAR
 EXTERN  Get_IP_Byte_3D_Table:NEAR, Get_IP_Byte_X_Axis:NEAR, Get_IP_Byte_Y_Axis:NEAR, Get_IP_Word_2D_Table_DWord_YByte:NEAR
-EXTERN  Interp_U16:NEAR, Read_MulDiv_MD:NEAR, Sat_Sub_S16_v2:NEAR, sub_r12_r13_rets_r4:NEAR
+EXTERN  Interp_U16:NEAR, Read_MulDiv_MD:NEAR, Sat_Sub_S16_v2:NEAR, Sat_Sub_U16:NEAR
 
 S_LAM_LS SECTION CODE
 
@@ -276,7 +276,7 @@ L_D0218:                 ; 0xd0218
         MOV [R7+#07AH],R4
         MOV R12,[R7+#076H]
         MOV R13,[R7+#078H]
-        CALLS SEG sub_r12_r13_rets_r4, SOF sub_r12_r13_rets_r4
+        CALLS SEG Sat_Sub_U16, SOF Sat_Sub_U16
         MOV R8,R4
         MOV R4,[R7+#07AH]
         SHL R4,#01H
@@ -285,7 +285,7 @@ L_D0218:                 ; 0xd0218
         BSET state_lam_ctl2.0CH
         MOV R12,[R7+#076H]
         MOV R13,[R7+#078H]
-        CALLS SEG Add_r12_r13_Return_r4, SOF Add_r12_r13_Return_r4
+        CALLS SEG Sat_Add_U16_FFFF, SOF Sat_Add_U16_FFFF
         MOV R8,R4
         SHR R4,#01H
         SHR R4,#06H
@@ -294,24 +294,24 @@ L_D0218:                 ; 0xd0218
         MOV R12,[R7+#074H]
         SHL R12,#06H
         MOV R13,[R7+#07AH]
-        CALLS SEG Add_r12_r13_Return_r4, SOF Add_r12_r13_Return_r4
+        CALLS SEG Sat_Add_U16_FFFF, SOF Sat_Add_U16_FFFF
         MOV [R7+#076H],R4
         MOV R12,[R7+#072H]
         SHL R12,#06H
         MOV R13,[R7+#07AH]
-        CALLS SEG sub_r12_r13_rets_r4, SOF sub_r12_r13_rets_r4
+        CALLS SEG Sat_Sub_U16, SOF Sat_Sub_U16
         MOV [R7+#078H],R4
         JMPR cc_UC,L_D02E2
 L_D02B4:                 ; 0xd02b4
         BCLR state_lam_ctl2.0CH
         MOV R12,[R7+#076H]
         MOV R13,[R7+#07AH]
-        CALLS SEG sub_r12_r13_rets_r4, SOF sub_r12_r13_rets_r4
+        CALLS SEG Sat_Sub_U16, SOF Sat_Sub_U16
         SHR R4,#06H
         MOV [R7+#074H],R4
         MOV R12,[R7+#078H]
         MOV R13,[R7+#07AH]
-        CALLS SEG Add_r12_r13_Return_r4, SOF Add_r12_r13_Return_r4
+        CALLS SEG Sat_Add_U16_FFFF, SOF Sat_Add_U16_FFFF
         SHR R4,#06H
         MOV [R7+#072H],R4
         JMPR cc_UC,L_D02E2

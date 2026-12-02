@@ -29,7 +29,7 @@ ip_dtp__v_dtp                        EQU  09246EH
 
 PUBLIC  Acq_DiagCP_Pressure, Delay_Dc397, DiagCP_Acq_Dtp, DiagCP_SetDTC_d300
 EXTERN  DTC_Update_Debounced:NEAR, DTC_Update_Immediate:NEAR, Div_S32_Signed:NEAR, Get_IP_Word_2D_Table:NEAR
-EXTERN  Get_IP_Word_Y_Axis:NEAR, Sat_Add_U8:NEAR, Sat_Sub_S16:NEAR, sub_r12_r13_rets_r4:NEAR
+EXTERN  Get_IP_Word_Y_Axis:NEAR, Sat_Add_U8:NEAR, Sat_Sub_S16:NEAR, Sat_Sub_U16:NEAR
 
 S_DTP_CP SECTION CODE
 
@@ -230,7 +230,7 @@ L_D3C0C:                 ; 0xd3c0c
 L_D3C1A:                 ; 0xd3c1a
         MOV R12,v_dtp_max_diag
         MOV R13,v_dtp_min_diag
-        CALLS SEG sub_r12_r13_rets_r4, SOF sub_r12_r13_rets_r4
+        CALLS SEG Sat_Sub_U16, SOF Sat_Sub_U16
         MOV v_dtp_dif_diag,R4
         MOVB RL4,vs
         CMPB RL4,vs_dtp_max_diag
@@ -250,7 +250,7 @@ L_D3C48:                 ; 0xd3c48
 L_D3C56:                 ; 0xd3c56
         MOV R12,maf_cps_max_diag
         MOV R13,maf_cps_min_diag
-        CALLS SEG sub_r12_r13_rets_r4, SOF sub_r12_r13_rets_r4
+        CALLS SEG Sat_Sub_U16, SOF Sat_Sub_U16
         MOV maf_cps_dif_diag,R4
         JB lv_cps_err.07H,L_D3CF8
         JB lv_cps_err.09H,L_D3CF8

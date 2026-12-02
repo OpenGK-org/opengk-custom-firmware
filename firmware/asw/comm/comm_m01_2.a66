@@ -64,7 +64,7 @@ EXTERN  Calc_CtrlModule_Voltage:NEAR, Div_Ratio_U8_Sat:NEAR, Div_S32_Signed:NEAR
 EXTERN  Get_DTC_Record_2:NEAR, L_E2868:NEAR, OBD_Scale_FuelSys:NEAR, OBD_Scale_FuelTrim:NEAR
 EXTERN  OBD_Scale_RPM:NEAR, OBD_Scale_Temp:NEAR, Read_FreezeFrame_1:NEAR, Read_FreezeFrame_2:NEAR
 EXTERN  Read_MulDiv_MD:NEAR, Reset_Adaptive_LearnedValues:NEAR, RetC_fe_85e:NEAR, RetC_ff_864:NEAR
-EXTERN  Ret_Const_fe0f:NEAR, Sat_HiByte_ff:NEAR, Sel_Ovf_U16:NEAR, sub_r12_r13_rets_r4:NEAR
+EXTERN  Ret_Const_fe0f:NEAR, Sat_HiByte_ff:NEAR, Sel_Ovf_U16:NEAR, Sat_Sub_U16:NEAR
 
 S_COMM_M01_2 SECTION CODE
 
@@ -778,7 +778,7 @@ L_E0BD8:                 ; 0xe0bd8
         CALLS SEG Ret_Const_fe0f, SOF Ret_Const_fe0f
         MOVBZ R13,RL4
         MOV R12,#DATA16 00110H
-        CALLS SEG sub_r12_r13_rets_r4, SOF sub_r12_r13_rets_r4
+        CALLS SEG Sat_Sub_U16, SOF Sat_Sub_U16
         MOVB [R9],RL4
         MOVB RL6,#02H
         JMPA cc_UC,L_E0E1A

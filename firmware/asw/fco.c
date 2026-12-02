@@ -80,7 +80,7 @@ void Calc_FCO(void)
 
 void Calc_TI_RFU(void)
 {
-    unsigned d = sub_r12_r13_rets_r4(ZS_U16(amp), ZS_U16(map_fg_pred));
+    unsigned d = Sat_Sub_U16(ZS_U16(amp), ZS_U16(map_fg_pred));
 
     ZS_U16(amp_map_dif) = d;
     Get_IP_Word_Y_Axis(CAL_AT(ldp_amp_map_dif_ip_ti_rfu), d);

@@ -54,7 +54,7 @@ void _near Calc_Lam_Dly_PI(unsigned char *b)
     long *li = (long *)(b + 0x52);
 
     if (!(TST(ctl2, 2) ? W(b, 0x4C) > c_maf_int_min_dly_puc : W(b, 0x4C) > c_maf_int_min_dly)) {
-        W(b, 0x4C) = Add_r12_r13_Return_r4(W(b, 0x4C), Mul_U16_Hi(maf_kgh, 0x7FF));
+        W(b, 0x4C) = Sat_Add_U16_FFFF(W(b, 0x4C), Mul_U16_Hi(maf_kgh, 0x7FF));
         return;
     }
     _putbit(1, ctl2, 0);
@@ -126,7 +126,7 @@ void Calc_DynWatch_DYW(void)
     }
     if (maf_int_dyw > c_maf_int_min_dyw || t_dly_n_maf_dyw > c_t_dly_n_maf_dyw)
         return;
-    maf_int_dyw = Add_r12_r13_Return_r4(maf_int_dyw, Mul_U16_Hi(maf_kgh, 0x800));
+    maf_int_dyw = Sat_Add_U16_FFFF(maf_int_dyw, Mul_U16_Hi(maf_kgh, 0x800));
     if (t_dly_n_maf_dyw < 0xFF)
         t_dly_n_maf_dyw++;
     _putbit(0, di_ivvt, 8);

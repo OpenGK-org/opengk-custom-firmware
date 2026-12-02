@@ -19,12 +19,12 @@ ldpm_dly_ivvt_1_ivvt              EQU  0981B7H
 ip_t_dly_add_ivvt_in                 EQU  099527H
 
 PUBLIC  Calc_IVVT_HPWM_Base, Ctl_IVVT_OCV_PWM, IVVT_MesStep_c, Set_IVVT_PWM_State
-EXTERN  Add_r12_r13_Return_r4:NEAR, Clamp_S16:NEAR, Div_Frac_U16_Q16:NEAR, Div_S32_Signed:NEAR
+EXTERN  Sat_Add_U16_FFFF:NEAR, Clamp_S16:NEAR, Div_Frac_U16_Q16:NEAR, Div_S32_Signed:NEAR
 EXTERN  Div_U32_U16_Round:NEAR, Get_IP_Byte_2D_Table:NEAR, Get_IP_Byte_3D_Table:NEAR, Get_IP_Byte_X_Axis:NEAR
 EXTERN  Get_IP_Byte_Y_Axis:NEAR, Get_IP_Word_3D_Table:NEAR, MulDiv_S16_Sat:NEAR, Mul_U16_Sat16:NEAR
 EXTERN  Read_T1_Extended:NEAR, Sat_Add_S16:NEAR, Sat_Add_U8:NEAR, Sat_Sub_S16:NEAR
 EXTERN  Sat_Sub_S16_Min:NEAR, Sat_Sub_S16_v2:NEAR, Sub_Floor0_S16:NEAR, sub_r12_13_ret_r4:NEAR
-EXTERN  sub_r12_r13_rets_r4:NEAR
+EXTERN  Sat_Sub_U16:NEAR
 
 S_IVVT_PWM SECTION CODE
 
@@ -282,7 +282,7 @@ L_AF496:                 ; 0xaf496
         CALLS SEG Div_U32_U16_Round, SOF Div_U32_U16_Round
         MOV R13,R4
         MOV R12,[R7+#04CH]
-        CALLS SEG sub_r12_r13_rets_r4, SOF sub_r12_r13_rets_r4
+        CALLS SEG Sat_Sub_U16, SOF Sat_Sub_U16
         NEG R4
         MOV [R7+#04AH],R4
         MOV R4,#00H
@@ -422,7 +422,7 @@ L_AF62A:                 ; 0xaf62a
         CALLS SEG Div_Frac_U16_Q16, SOF Div_Frac_U16_Q16
         MOV R13,R4
         MOV R12,[R7+#05EH]
-        CALLS SEG Add_r12_r13_Return_r4, SOF Add_r12_r13_Return_r4
+        CALLS SEG Sat_Add_U16_FFFF, SOF Sat_Add_U16_FFFF
         MOV [R7+#05EH],R4
         MOVB RL4,[R7+#05FH]
         MOVB RL5,[R7+#06DH]
@@ -442,7 +442,7 @@ L_AF676:                 ; 0xaf676
         CALLS SEG Div_Frac_U16_Q16, SOF Div_Frac_U16_Q16
         MOV R13,R4
         MOV R12,[R7+#05EH]
-        CALLS SEG sub_r12_r13_rets_r4, SOF sub_r12_r13_rets_r4
+        CALLS SEG Sat_Sub_U16, SOF Sat_Sub_U16
         MOV [R7+#05EH],R4
         MOVB RL4,[R7+#05FH]
         MOVB RL5,[R7+#06DH]
@@ -479,14 +479,14 @@ L_AF6DA:                 ; 0xaf6da
         JMPR cc_SLE,L_AF6FE
         MOV R12,[R7+#048H]
         MOV R13,R9
-        CALLS SEG sub_r12_r13_rets_r4, SOF sub_r12_r13_rets_r4
+        CALLS SEG Sat_Sub_U16, SOF Sat_Sub_U16
         MOV [R7+#046H],R4
         JMPR cc_UC,L_AF718
 L_AF6FE:                 ; 0xaf6fe
         MOV R12,[R7+#048H]
         NEG R12
         MOV R13,R9
-        CALLS SEG sub_r12_r13_rets_r4, SOF sub_r12_r13_rets_r4
+        CALLS SEG Sat_Sub_U16, SOF Sat_Sub_U16
         NEG R4
         MOV [R7+#046H],R4
         JMPR cc_UC,L_AF718
@@ -880,7 +880,7 @@ L_AFAEE:                 ; 0xafaee
 L_AFB2C:                 ; 0xafb2c
         MOV R12,[R7+#050H]
 L_AFB30:                 ; 0xafb30
-        CALLS SEG sub_r12_r13_rets_r4, SOF sub_r12_r13_rets_r4
+        CALLS SEG Sat_Sub_U16, SOF Sat_Sub_U16
         MOV [R7+#05AH],R4
 L_AFB38:                 ; 0xafb38
         MOV R12,#DATA16 POF ldpm_n_32_1_ivvt
@@ -1091,7 +1091,7 @@ L_AFD64:                 ; 0xafd64
         MOV R12,[R7+#03CH]
 L_AFD68:                 ; 0xafd68
         MOV R13,[R7+#056H]
-        CALLS SEG sub_r12_r13_rets_r4, SOF sub_r12_r13_rets_r4
+        CALLS SEG Sat_Sub_U16, SOF Sat_Sub_U16
         MOV R9,R4
         MOV R4,[R6]
         MOVB RL5,[R4]
@@ -1120,7 +1120,7 @@ L_AFD68:                 ; 0xafd68
         CALLS SEG Get_IP_Byte_3D_Table, SOF Get_IP_Byte_3D_Table
         MOVBZ R13,RL4
         MOV R12,R9
-        CALLS SEG Add_r12_r13_Return_r4, SOF Add_r12_r13_Return_r4
+        CALLS SEG Sat_Add_U16_FFFF, SOF Sat_Add_U16_FFFF
         MOV R12,R4
         MOV R13,#DATA16 00075H
         CALLS SEG Mul_U16_Sat16, SOF Mul_U16_Sat16

@@ -37,7 +37,7 @@ void Calc_ISA_Opening_Start(void)
                                                n_C93C, tco);
     f_amp = Get_IP_Byte_3D_Table_DWord_XWord_YWord(IP_FAC_AMP, n_C93C, amp);
     f_tia = Get_IP_Byte_2D_Table_DWord_YByte(IP_FAC_TIA, tia);
-    o = Add_r12_r13_Return_r4(o, Get_IP_Word_2D_Table_DWord_YByte(IP_OPG_PV, pv_av));
+    o = Sat_Add_U16_FFFF(o, Get_IP_Word_2D_Table_DWord_YByte(IP_OPG_PV, pv_av));
     opg_rel_st = Mul_Frac_Sat_x2(Mul_Frac_Sat_x2(o, f_tia), f_amp);
     opg_sp_st_isa = Get_IP_Word_3D_Table_DWord_XWord_YWord(IP_OPG_SP_ST, n_C93C, opg_rel_st);
 }

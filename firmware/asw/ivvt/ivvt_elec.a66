@@ -13,7 +13,7 @@ c_vb_diag_ivvt                       EQU  090402H
 c_cam_dif_int_max_diag_ivvt          EQU  0904C8H
 
 PUBLIC  Diag_DTC_dd610, Diag_IVVT_Elec_SetDTC, IVVT_CamMeas_Dispatch, Set_cam_dif_int_save_ivvt_in_1_07e
-EXTERN  Abs_S16:NEAR, Add_r12_r13_Return_r4:NEAR, DTC_Update_Immediate:NEAR, Diag_DTC_dd5f4:NEAR
+EXTERN  Abs_S16:NEAR, Sat_Add_U16_FFFF:NEAR, DTC_Update_Immediate:NEAR, Diag_DTC_dd5f4:NEAR
 EXTERN  Diag_IVVT_SetDTC_d602:NEAR, Diag_IVVT_SetDTC_d61e:NEAR, Get_IP_Word_3D_Table_DWord_XByte_YByte:NEAR, IVVT_CamMeas_Trip:NEAR
 EXTERN  L_B54CE:NEAR, Max0_S16:NEAR, MulDiv_S16_Sat:NEAR, Mul_Shift_U16_Sat32:NEAR
 EXTERN  Sat_Add_U8:NEAR, sub_r12_13_ret_r4:NEAR, subtract_r12_r13_negate_if_not_rets_r4:NEAR
@@ -275,7 +275,7 @@ L_B52F6:                 ; 0xb52f6
         CALLS SEG Abs_S16, SOF Abs_S16
         MOV R13,R4
         MOV R12,[R8+#0D8H]
-        CALLS SEG Add_r12_r13_Return_r4, SOF Add_r12_r13_Return_r4
+        CALLS SEG Sat_Add_U16_FFFF, SOF Sat_Add_U16_FFFF
         MOV [R8+#0D8H],R4
         JMPR cc_UC,L_B533E
 L_B531C:                 ; 0xb531c
@@ -287,7 +287,7 @@ L_B531C:                 ; 0xb531c
         CALLS SEG Mul_Shift_U16_Sat32, SOF Mul_Shift_U16_Sat32
         MOV R13,R4
         MOV R12,[R8+#0DAH]
-        CALLS SEG Add_r12_r13_Return_r4, SOF Add_r12_r13_Return_r4
+        CALLS SEG Sat_Add_U16_FFFF, SOF Sat_Add_U16_FFFF
         MOV [R8+#0DAH],R4
 L_B533E:                 ; 0xb533e
         MOV R4,[R8+#0D8H]

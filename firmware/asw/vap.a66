@@ -29,9 +29,9 @@ c_lam_max_vap_chk                    EQU  0908C0H
 c_lam_min_vap_chk                    EQU  0908CAH
 
 PUBLIC  DiagCP_Calc_DtpDyw, DiagCP_Noise_Abort, DiagCP_SetFaultState, DiagCP_VapCheck, DiagCP_VapCheck_Fault, L_D3586
-EXTERN  Abs_S16:NEAR, Add_r12_r13_Return_r4:NEAR, DTC_Update_Immediate:NEAR, Div_Frac_U16_Q16:NEAR
+EXTERN  Abs_S16:NEAR, Sat_Add_U16_FFFF:NEAR, DTC_Update_Immediate:NEAR, Div_Frac_U16_Q16:NEAR
 EXTERN  Div_Q16_Round:NEAR, Get_IP_Word_2D_Table_DWord_YByte:NEAR, Get_IP_Word_3D_Table_DWord_XByte_YByte:NEAR, Interp_U16:NEAR
-EXTERN  Mul_S16_Hi:NEAR, Sat_Add_U16:NEAR, Sat_Sub_S16:NEAR, sub_r12_r13_rets_r4:NEAR
+EXTERN  Mul_S16_Hi:NEAR, Sat_Add_U16:NEAR, Sat_Sub_S16:NEAR, Sat_Sub_U16:NEAR
 
 S_VAP SECTION CODE
 
@@ -140,7 +140,7 @@ L_D324C:                 ; 0xd324c
 L_D3272:                 ; 0xd3272
         MOV R12,flow_sp_cps_vap_chk
         MOV R13,DPP0:c_maf_cps_sp_dec_vap_chk
-        CALLS SEG sub_r12_r13_rets_r4, SOF sub_r12_r13_rets_r4
+        CALLS SEG Sat_Sub_U16, SOF Sat_Sub_U16
         MOV flow_sp_cps_vap_chk,R4
         JMPA cc_UC,L_D3552
 L_D3286:                 ; 0xd3286
@@ -154,7 +154,7 @@ L_D3286:                 ; 0xd3286
 L_D329A:                 ; 0xd329a
         MOV R12,flow_sp_cps_vap_chk
         MOV R13,DPP0:c_maf_cps_sp_dec_vap_chk
-        CALLS SEG sub_r12_r13_rets_r4, SOF sub_r12_r13_rets_r4
+        CALLS SEG Sat_Sub_U16, SOF Sat_Sub_U16
         MOV flow_sp_cps_vap_chk,R4
         JMPR cc_UC,L_D32DA
 L_D32AC:                 ; 0xd32ac
@@ -170,7 +170,7 @@ L_D32AC:                 ; 0xd32ac
 L_D32CA:                 ; 0xd32ca
         MOV R12,flow_sp_cps_vap_chk
         MOV R13,DPP0:c_maf_cps_sp_inc_vap_chk
-        CALLS SEG Add_r12_r13_Return_r4, SOF Add_r12_r13_Return_r4
+        CALLS SEG Sat_Add_U16_FFFF, SOF Sat_Add_U16_FFFF
         MOV flow_sp_cps_vap_chk,R4
 L_D32DA:                 ; 0xd32da
         MOV R12,lam_0_cp_vap_chk
@@ -240,11 +240,11 @@ L_D336C:                 ; 0xd336c
         JMPR cc_NE,L_D33C6
         MOV R12,cl_vap_chk
         MOV R13,cl_vap_chk_tmp
-        CALLS SEG sub_r12_r13_rets_r4, SOF sub_r12_r13_rets_r4
+        CALLS SEG Sat_Sub_U16, SOF Sat_Sub_U16
         MOV cl_mmv_vap_chk_grd,R4
         MOV R12,cl_mmv_vap_chk_grd_sum
         MOV R13,R4
-        CALLS SEG Add_r12_r13_Return_r4, SOF Add_r12_r13_Return_r4
+        CALLS SEG Sat_Add_U16_FFFF, SOF Sat_Add_U16_FFFF
         MOV cl_mmv_vap_chk_grd_sum,R4
         MOV R5,cl_vap_chk
         MOV cl_vap_chk_tmp,R5
@@ -377,7 +377,7 @@ L_D3528:                 ; 0xd3528
 L_D3542:                 ; 0xd3542
         MOV R12,flow_sp_cps_vap_chk
         MOV R13,DPP0:c_maf_cps_sp_dec_vap_chk
-        CALLS SEG sub_r12_r13_rets_r4, SOF sub_r12_r13_rets_r4
+        CALLS SEG Sat_Sub_U16, SOF Sat_Sub_U16
         MOV flow_sp_cps_vap_chk,R4
 L_D3552:                 ; 0xd3552
         MOV R4,flow_sp_cps_vap_chk

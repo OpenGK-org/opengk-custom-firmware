@@ -38,11 +38,11 @@ c_dtp_slop_min                       EQU  090880H
 c_lam_min_diagcp                     EQU  0908C4H
 
 PUBLIC  DiagCP_St7_EvacLeakMeas, DiagCP_St8, DiagCP_St9_ModelEval
-EXTERN  Abs_Diff_U16:NEAR, Abs_S16_Safe:NEAR, Add_r12_r13_Return_r4:NEAR, Calc_DiagCP_Dtp:NEAR
+EXTERN  Abs_Diff_U16:NEAR, Abs_S16_Safe:NEAR, Sat_Add_U16_FFFF:NEAR, Calc_DiagCP_Dtp:NEAR
 EXTERN  Calc_DiagCP_Evac_Slop:NEAR, Calc_DiagCP_Scale:NEAR, DTC_Update_Immediate:NEAR, DiagCP_Calc_DtpDyw:NEAR
 EXTERN  DiagCP_Calc_Vol:NEAR, DiagCP_SetFaultState:NEAR, Div_S16_Round_Sat:NEAR, Div_S32_S16_Round:NEAR
 EXTERN  Get_IP_Byte_2D_Table_DWord_YWord:NEAR, Interp_U16:NEAR, L_D3586:NEAR, Lookup_DiagCP_Vol:NEAR
-EXTERN  Mul_S16_Q7_Sat:NEAR, Reset_uVar1_9b0:NEAR, Sat_Sub_S16:NEAR, sub_r12_r13_rets_r4:NEAR
+EXTERN  Mul_S16_Q7_Sat:NEAR, Reset_uVar1_9b0:NEAR, Sat_Sub_S16:NEAR, Sat_Sub_U16:NEAR
 
 S_DIAGCP_ST7 SECTION CODE
 
@@ -476,7 +476,7 @@ L_D2980:                 ; 0xd2980
         JB lv_err_maf_tps_ratio_2.0BH,L_D29B4
         MOV R12,flow_sp_cps_ext
         MOV R13,DPP0:c_maf_cps_sp_inc_diagcp
-        CALLS SEG Add_r12_r13_Return_r4, SOF Add_r12_r13_Return_r4
+        CALLS SEG Sat_Add_U16_FFFF, SOF Sat_Add_U16_FFFF
         MOV R9,R4
         CMP R9,DPP0:c_maf_cps_sp_diagcp
         JMPR cc_NC,L_D29A8
@@ -854,7 +854,7 @@ L_D2E0E:                 ; 0xd2e0e
         MOV diagcp_mdl_diag,R4
         MOV R12,R4
         MOV R13,diagcp_mdl_estim
-        CALLS SEG sub_r12_r13_rets_r4, SOF sub_r12_r13_rets_r4
+        CALLS SEG Sat_Sub_U16, SOF Sat_Sub_U16
         MOV diagcp_mdl_end,R4
         MOV R12,R4
         CALLA cc_UC,DiagCP_Calc_Vol

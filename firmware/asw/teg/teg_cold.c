@@ -123,7 +123,7 @@ static void cold_start(void)
         fac_int_teg_maf_sa = ZS_U8(lv_teg_coldst) == 0 ? c_fac_int_teg_maf_sa : 0x40;
         m = (unsigned)Get_IP_Byte_3D_Table_DWord_XWord_YWord(IP_INT_TEG, eff_iga_av, maf_kgh) *
             fac_int_teg_maf_sa;
-        int_teg_maf = Add_r12_r13_Return_r4(int_teg_maf, Mul_Shift_U16_Sat32(m, maf_kgh, 14));
+        int_teg_maf = Sat_Add_U16_FFFF(int_teg_maf, Mul_Shift_U16_Sat32(m, maf_kgh, 14));
     }
     fac_tmp = (unsigned char)Get_Byte_2D_Table_DWord_YByte(IP_FAC_COLD, ctr_cold_st);
     if (!TST(puls, 13) &&
@@ -181,9 +181,9 @@ void Calc_TEG_Model(void)
     if (teg_subt_st == 0) {
         t = teg_stat_1;
     } else {
-        teg_subt_st = sub_r12_r13_rets_r4(teg_subt_st,
+        teg_subt_st = Sat_Sub_U16(teg_subt_st,
                                           Get_IP_Word_2D_Table_DWord_YWord(IP_SUBT_DEC, maf_kgh));
-        t = sub_r12_r13_rets_r4(teg_stat_1, teg_subt_st);
+        t = Sat_Sub_U16(teg_stat_1, teg_subt_st);
     }
     teg_cat_up_mdl_1 = Interp_U16(teg_cat_up_mdl_1, t, c);
 
@@ -204,9 +204,9 @@ void Calc_TEG_Model(void)
         t = teg_cat_down_stat_1;
     } else {
         if (TST(puls, 14))
-            teg_down_subt_st = sub_r12_r13_rets_r4(
+            teg_down_subt_st = Sat_Sub_U16(
                 teg_down_subt_st, Get_IP_Word_2D_Table_DWord_YWord(IP_DOWN_SUBT_DEC, maf_kgh));
-        t = sub_r12_r13_rets_r4(teg_cat_down_stat_1, teg_down_subt_st);
+        t = Sat_Sub_U16(teg_cat_down_stat_1, teg_down_subt_st);
     }
     t = Interp_U16(teg_cat_down_mdl_1, t, c);
     teg_cat_down_mdl_1 = t;
@@ -214,7 +214,7 @@ void Calc_TEG_Model(void)
     if (!TST(puls, 15)) {
         if (t > c_temp_cat_puc_inh_thd)
             _putbit(1, puls, 15);
-    } else if (t < sub_r12_r13_rets_r4(c_temp_cat_puc_inh_thd, c_temp_cat_puc_inh_hys)) {
+    } else if (t < Sat_Sub_U16(c_temp_cat_puc_inh_thd, c_temp_cat_puc_inh_hys)) {
         _putbit(0, puls, 15);
     }
 

@@ -66,9 +66,9 @@ static void fac_pv(void)
     fac_tq_req_driv_act = Get_IP_Word_3D_Table_DWord_XWord_YWord(IP_FAC_DRIV_ACT,
                                                                  n_C93C, pv_av_h);
     if (vs < c_vs_thd_min)
-        fac_slop_driv = sub_r12_r13_rets_r4(fac_slop_driv, c_fac_slop_driv_dec);
+        fac_slop_driv = Sat_Sub_U16(fac_slop_driv, c_fac_slop_driv_dec);
     else if (vs > c_vs_thd_max)
-        fac_slop_driv = Add_r12_r13_Return_r4(fac_slop_driv, c_fac_slop_driv_inc);
+        fac_slop_driv = Sat_Add_U16_FFFF(fac_slop_driv, c_fac_slop_driv_inc);
     fac_tq_req_pv = Interp_U16(fac_tq_req_driv_act, fac_tq_req_driv_pas, fac_slop_driv);
 }
 

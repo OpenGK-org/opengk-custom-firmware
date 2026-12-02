@@ -87,18 +87,18 @@ void _near Calc_AirCharge_Model(void)
     unsigned t, f;
     int e;
 
-    maf_cyl = sub_r12_r13_rets_r4(Mul_Shift_U16_Sat(map, eff_vol_slop, 11), eff_vol_ofs);
+    maf_cyl = Sat_Sub_U16(Mul_Shift_U16_Sat(map, eff_vol_slop, 11), eff_vol_ofs);
     maf_cyl_stk = per_stroke(maf_cyl);
-    t = sub_r12_r13_rets_r4(maf_fac_ofs_egr, Mul_U16_Hi(maf_fac_slop_egr, pq_egr));
+    t = Sat_Sub_U16(maf_fac_ofs_egr, Mul_U16_Hi(maf_fac_slop_egr, pq_egr));
     maf_egr = Mul_Shift_U16_Sat(Mul_Shift_U16_Sat(egr_con, t, 11), prs_ex, 11);
     egr_ratio = Div_Frac_U16_Q16(maf_egr, maf_cyl);
     drv1_z = map_drv1;
     if (pq <= c_pq_thd) {
-        t = sub_r12_r13_rets_r4(maf_fac_ofs, Mul_U16_Hi(maf_fac_slop, pq));
+        t = Sat_Sub_U16(maf_fac_ofs, Mul_U16_Hi(maf_fac_slop, pq));
         maf_thr = Mul_Shift_U16_Sat(Mul_Shift_U16_Sat(thr_con, t, 11), prs_up_thr, 11);
         map_drv1 = Mul_Shift_S16((int)(maf_thr - maf_cyl + maf_egr), maf_mdl_con_0, 14);
     } else {
-        maf_thr = sub_r12_r13_rets_r4(maf_cyl, maf_egr);
+        maf_thr = Sat_Sub_U16(maf_cyl, maf_egr);
         map_drv1 = 0;
     }
     t = Mul_U16_Hi(eff_vol_slop, seg_con) + 0x800;
@@ -109,7 +109,7 @@ void _near Calc_AirCharge_Model(void)
                        maf_mdl_con_0 << 1);
     else
         e = 0;
-    maf_fg_cyl = sub_r12_r13_rets_r4(Mul_Shift_U16_Sat32(eff_vol_slop, map_fg, 11), eff_vol_ofs);
+    maf_fg_cyl = Sat_Sub_U16(Mul_Shift_U16_Sat32(eff_vol_slop, map_fg, 11), eff_vol_ofs);
     maf_fg_cyl_stk = per_stroke(maf_fg_cyl);
     f = Mul_Frac_U16_Sat(t_seg_av, (unsigned)ZS_U8(g_c322) << 5);
     map_egr_pred = (unsigned)Mul_S16_Hi((int)((unsigned)map_egr_drv1 + (unsigned)e), f) + map_egr;

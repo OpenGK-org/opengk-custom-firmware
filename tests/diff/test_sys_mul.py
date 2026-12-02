@@ -276,7 +276,7 @@ TESTS = [
     Case("Abs_Diff_S16", two, returns=W, runs=N),
     Case("sub_r12_13_ret_r4", two, returns=B, runs=N),
     Case("Abs_Diff_U16", two, returns=W, runs=N),
-    Case("sub_r12_r13_rets_r4", two, returns=W, runs=N),
+    Case("sub_r12_r13_rets_r4", two, returns=W, runs=N, new_func="Sat_Sub_U16"),
     Case("Sat_Sub_S8", bytes_sub, returns=B, runs=N),
     Case("subtract_r12_r13_negate_if_not_rets_r4", two, returns=W, runs=N),
     Case("Sat_Sub_S32", two_dwords, returns=D, runs=N),

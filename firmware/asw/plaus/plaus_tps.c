@@ -57,7 +57,7 @@ void Diag_MAF_TPS_Plaus_1(void)
 {
     if (TST(amp, 15) && TST(state_lam_ctl, 0)) {
         if (sum_maf_tps_plaus_1 < c_sum_maf_tps_plaus_max)
-            sum_maf_tps_plaus_1 = Add_r12_r13_Return_r4(sum_maf_tps_plaus_1, c_inc_maf_tps_plaus_1);
+            sum_maf_tps_plaus_1 = Sat_Add_U16_FFFF(sum_maf_tps_plaus_1, c_inc_maf_tps_plaus_1);
         if (sum_maf_tps_plaus_diag_1 < c_sum_maf_tps_plaus_max_diag_1) {
             sum_maf_tps_plaus_diag_1++;
             if (lam_bank_1_lam_up_ti_lam >= c_lam_max_ratio || lam_bank_1_lam_up_ti_lam <= c_lam_min_ratio)
@@ -101,7 +101,7 @@ void Diag_MAF_TPS_Plaus_2(void)
 {
     if (TST(err2, 0) && TST(state_lam_ctl, 0)) {
         if (sum_maf_tps_plaus_2 < c_sum_maf_tps_plaus_max)
-            sum_maf_tps_plaus_2 = Add_r12_r13_Return_r4(sum_maf_tps_plaus_2, c_inc_maf_tps_plaus_2);
+            sum_maf_tps_plaus_2 = Sat_Add_U16_FFFF(sum_maf_tps_plaus_2, c_inc_maf_tps_plaus_2);
         if (sum_maf_tps_plaus_diag_2 < c_sum_maf_tps_plaus_max_diag_2) {
             sum_maf_tps_plaus_diag_2++;
             /* the lambda correction against the MAF model's difference */

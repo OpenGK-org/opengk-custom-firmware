@@ -76,7 +76,7 @@ void Diag_Thermostat(void)
         vs_min_perc_th_diag = (unsigned char)Div_Ratio_U8_Sat(t_vs_min_th_diag, t_act_th_diag);
         vs_max_perc_th_diag = (unsigned char)Div_Ratio_U8_Sat(t_vs_max_th_diag, t_act_th_diag);
         tia_de_th_diag = (unsigned char)Sat_HiByte_ff(
-            sub_r12_r13_rets_r4((unsigned)tia_min_th_diag + 0x40, tia_st));
+            Sat_Sub_U16((unsigned)tia_min_th_diag + 0x40, tia_st));
         if (tco_mes >= c_tco_wup_min_th_diag)
             judge_vs_min();
         else if (puc_perc_th_diag > c_puc_perc_max_th_diag ||
@@ -104,10 +104,10 @@ void Diag_Thermostat(void)
             t_tco_de_th_diag = c_t_tco_de_th_diag;
             tco_de_ini_th_diag = tco_mes;
             tco_de_th_diag = (unsigned char)Sat_HiByte_ff(
-                sub_r12_r13_rets_r4((unsigned)tco_mes + 0x40, tco_de_ini_th_diag));
+                Sat_Sub_U16((unsigned)tco_mes + 0x40, tco_de_ini_th_diag));
         } else if (t_tco_de_th_diag != 0) {
             tco_de_th_diag = (unsigned char)Sat_HiByte_ff(
-                sub_r12_r13_rets_r4((unsigned)tco_mes + 0x40, tco_de_ini_th_diag));
+                Sat_Sub_U16((unsigned)tco_mes + 0x40, tco_de_ini_th_diag));
             t_tco_de_th_diag--;
         }
         if (tco_de_th_diag < c_tco_de_max_th_diag)

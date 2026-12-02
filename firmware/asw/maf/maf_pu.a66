@@ -61,7 +61,7 @@ EXTERN  Reset_state_rbm_tia_plaus_16e:NEAR, Reset_state_rbm_toil_stuck_374:NEAR,
 EXTERN  Reset_state_rbm_vls_up_plaus_50e:NEAR, Reset_toil_mes_max_diag_fca:NEAR, Set_Df97e_702:NEAR, Set_RBM_Cat_Diag_State:NEAR
 EXTERN  Set_state_rbm_cps_mecha_34c:NEAR, Set_state_rbm_dtp_noise_2c2:NEAR, Set_state_rbm_leak_large_46e:NEAR, Set_state_rbm_leak_small_3d0:NEAR
 EXTERN  Set_state_rbm_maf_dif_ch_204:NEAR, Set_ti_er_ad_f5c:NEAR, Tail_Calc_N_SP_Add_Cat_b92:NEAR, UpdBits_lv_iga_tra_knk_ce6:NEAR
-EXTERN  exhaust_gas_sub:NEAR, sub_r12_r13_rets_r4:NEAR
+EXTERN  exhaust_gas_sub:NEAR, Sat_Sub_U16:NEAR
 
 S_MAF_PU SECTION CODE
 
@@ -222,7 +222,7 @@ L_D85C2:                 ; 0xd85c2
 L_D85E0:                 ; 0xd85e0
         MOV R12,maf_mmv
         MOV R13,maf_word
-        CALLS SEG sub_r12_r13_rets_r4, SOF sub_r12_r13_rets_r4
+        CALLS SEG Sat_Sub_U16, SOF Sat_Sub_U16
         MOV maf_mmv_dif,R4
         MOV R12,#DATA16 POF sst_n_kf_lm_gmw_s
         MOV R13,#DATA16 PAG sst_n_kf_lm_gmw_s

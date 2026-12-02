@@ -60,7 +60,7 @@ void Calc_FacTqReqClu_Hys(void)
     m = Get_IP_Word_2D_Table(CAL_AT(ip_fac_tq_req_clu_is__n_32));
     if (m <= fac_tq_req_clu)
         _putbit(0, ct, 0);
-    else if (sub_r12_r13_rets_r4(m, c_fac_tq_req_clu_is_hys) >= fac_tq_req_clu)
+    else if (Sat_Sub_U16(m, c_fac_tq_req_clu_is_hys) >= fac_tq_req_clu)
         _putbit(1, ct, 0);
 }
 
@@ -106,7 +106,7 @@ void Calc_IGA_ER_Adapt(void)
         }
     } else {
         iga_er_ad_cor = 0;
-        iga_er_ad_cor_dly_ctr = sub_r12_r13_rets_r4(iga_er_ad_cor_dly_ctr, c_iga_er_ad_cor_dec);
+        iga_er_ad_cor_dly_ctr = Sat_Sub_U16(iga_er_ad_cor_dly_ctr, c_iga_er_ad_cor_dec);
     }
     a = mul_q7(iga_er_ad_clc, tco_fac);
     Get_IP_Word_Y_Axis(CAL_AT(ldpm_maf_iga_er_ad), maf_word);
@@ -208,7 +208,7 @@ void Calc_ER_Std(void)
     if (n3 > drv1_er_seg_dly_ctr)
         drv1_er_seg_dly_ctr = n3;
     else
-        drv1_er_seg_dly_ctr = sub_r12_r13_rets_r4(drv1_er_seg_dly_ctr, c_drv1_er_seg_dly_dec);
+        drv1_er_seg_dly_ctr = Sat_Sub_U16(drv1_er_seg_dly_ctr, c_drv1_er_seg_dly_dec);
     _putbit(drv1_er_seg_dly_ctr > 0, ct, 5);
     if (TST(ct, 5) || TST(lv_act_diagcps, 15)) {
         _putbit(1, ct, 4);

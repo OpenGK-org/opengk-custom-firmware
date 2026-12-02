@@ -68,8 +68,8 @@ void Calc_Seg_Timing(void)
     n_32 = n_C93C < 0x1FE0 ? (unsigned char)(n_C93C >> 5) : 0xFF;
 
     ZS_U8(g_c24d) = (unsigned char)n_grd;
-    t_sum = Add_r12_r13_Return_r4(t, SEG_T[ZS_U8(g_c250)]);
-    t_sum2 = Add_r12_r13_Return_r4(SEG_T[ZS_U8(g_c250)], SEG_T[ZS_U8(ctr_cyl_knk)]);
+    t_sum = Sat_Add_U16_FFFF(t, SEG_T[ZS_U8(g_c250)]);
+    t_sum2 = Sat_Add_U16_FFFF(SEG_T[ZS_U8(g_c250)], SEG_T[ZS_U8(ctr_cyl_knk)]);
     half = (t_sum >> 1) + (t_sum2 >> 1);
     d = (int)Sat_Sub_S16_v2(t_sum2, t_sum);
     n_grd = (signed char)Clamp_S16(

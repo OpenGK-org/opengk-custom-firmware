@@ -1405,7 +1405,7 @@ openc166-llvm 0.2.10, unchanged from 0.2.3 but for `Interp_U16` (earlier version
 | Add_Clamp_U8 | 22 | 22 | |
 | Sat_Add3_U16 | 18 | 20 | |
 | Sat_Add_U8 | 16 | 14 | |
-| Add_r12_r13_Return_r4 | 14 | 12 | |
+| Sat_Add_U16_FFFF | 14 | 12 | |
 | Sat_Add_U32 | 20 | 20 | |
 | Sat_Add_U16 | 16 | 14 | |
 | Interp_U16 | 56 | 70 (72, 88) | issues 8, 11 fixed |
@@ -1604,7 +1604,7 @@ be plain C and made them smaller.
 | Abs_Diff_S16 | 10 | 10 | +0 % |
 | sub_r12_13_ret_r4 | 12 | 10 | +10 % |
 | Abs_Diff_U16 | 10 | 10 | +0 % |
-| sub_r12_r13_rets_r4 | 12 | 10 | +10 % |
+| Sat_Sub_U16 | 12 | 10 | +10 % |
 | Sat_Sub_S8 | 28 | 26 | +3 % (+47 %) |
 | subtract_r12_r13_negate_if_not_rets_r4 | 10 | 12 (14) | +0 % (+59 %) |
 | Sat_Sub_S32 | 32 | 24 | +13 % |

@@ -55,7 +55,7 @@ EXTERN  Div_Q16_Round:NEAR, Div_U32_U16_Round:NEAR, MulDiv_Round_S16:NEAR, Mul_S
 EXTERN  Mul_Shift_S16:NEAR, Mul_Shift_U16_Sat:NEAR, Mul_U16_Sat16:NEAR, Mul_U16_SatByte:NEAR
 EXTERN  Ret_Const_fe0f:NEAR, SatNeg_To_7fff:NEAR, Sat_Add_U8:NEAR, Sat_HiByte_ff:NEAR
 EXTERN  Sat_S8:NEAR, Sat_Sub_S8:NEAR, Tail_Div_Ratio_U8_Sat_89e:NEAR, multipied_r12_r13_UGT_r14_rets_r4:NEAR
-EXTERN  sub_r12_r13_rets_r4:NEAR
+EXTERN  Sat_Sub_U16:NEAR
 
 S_BITASM SECTION CODE
 
@@ -313,7 +313,7 @@ L_E3548:                 ; 0xe3548
         MUL R13,R4
         MOV R13,0FE0EH
         SHR R13,#08H
-        CALLS SEG sub_r12_r13_rets_r4, SOF sub_r12_r13_rets_r4
+        CALLS SEG Sat_Sub_U16, SOF Sat_Sub_U16
         MOV R5,#00H
         MOV R12,R4
         MOV R13,R5
@@ -328,7 +328,7 @@ L_E3548:                 ; 0xe3548
         MUL R13,R4
         MOV R13,0FE0EH
         SHR R13,#08H
-        CALLS SEG sub_r12_r13_rets_r4, SOF sub_r12_r13_rets_r4
+        CALLS SEG Sat_Sub_U16, SOF Sat_Sub_U16
         MOV R5,#00H
         MOV R12,R4
         MOV R13,R5

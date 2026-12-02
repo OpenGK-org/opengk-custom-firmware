@@ -312,8 +312,11 @@ isapwm). Notes:
 - A `/ 6` of a signed word compiles to a multiply by 2AABH with the sign
   correction, truncating as `DIV` does (vls_down; a mutation to unsigned
   division fails the test).
-- Add_r12_r13_Return_r4 and sub_r12_r13_rets_r4 saturate (at FFFFh and
-  0); they are not `+` and `-`.
+- Sat_Add_U16_FFFF and Sat_Sub_U16 (Add_r12_r13_Return_r4 and
+  sub_r12_r13_rets_r4 until 2026-12-03) saturate at FFFFh and 0; they are
+  not `+` and `-`. Sat_Add_U16 is another function: 7FFFh when the sum,
+  compared signed, is below b. Tests of the renamed functions name the old
+  label for the reference image (`Case(new_func=...)`).
 - The harness: each simulator write costs about 0.4 ms whatever its size
   (compiler issue 38), so tools/difftest.py now writes each RAM block once
   with the inputs folded in and the calibration patches as one write; a

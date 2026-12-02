@@ -39,7 +39,7 @@ static unsigned char measured(void)
 /* the raw value over the adaptation, 10 bits << 4 */
 static unsigned raw(void)
 {
-    return sub_r12_r13_rets_r4((ZS_U16(lv_tps_fa7e) & 0x03FF) << 4, ad >> 2);
+    return Sat_Sub_U16((ZS_U16(lv_tps_fa7e) & 0x03FF) << 4, ad >> 2);
 }
 
 void Calc_TPS_ErrSubst(void)
@@ -85,12 +85,12 @@ void Calc_TPS_Av(void)
         tps_av_raw = 0;
     else
         tps_av_raw = (unsigned)tps_sub_diag << 6;
-    r = sub_r12_r13_rets_r4(tps_av_raw, c_tps_av_hys_pos);
+    r = Sat_Sub_U16(tps_av_raw, c_tps_av_hys_pos);
     if (r > tps_av) {
         tps_av = r;
         return;
     }
-    r = Add_r12_r13_Return_r4(tps_av_raw, c_tps_av_hys_neg);
+    r = Sat_Add_U16_FFFF(tps_av_raw, c_tps_av_hys_neg);
     if (r < tps_av)
         tps_av = r;
 }

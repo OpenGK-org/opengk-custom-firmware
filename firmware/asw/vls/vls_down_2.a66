@@ -27,7 +27,7 @@ ldp_maf_kgh__vls_down_max_cycnr     EQU  091A12H
 ip_vls_down_max_cycnr__maf_kgh       EQU  096B7CH
 
 PUBLIC  Calc_LS_Down_OBD2_PUC, Diag_Cat_Eff_VlsDown, Diag_DTC_dd23c, Diag_FSD_CP_VlsDown
-EXTERN  Add_r12_r13_Return_r4:NEAR, DTC_Update_Imm_V2:NEAR, DTC_Update_Immediate:NEAR, Diag_CP_FSD_SetDTC:NEAR
+EXTERN  Sat_Add_U16_FFFF:NEAR, DTC_Update_Imm_V2:NEAR, DTC_Update_Immediate:NEAR, Diag_CP_FSD_SetDTC:NEAR
 EXTERN  Diag_Cat_Eff_Ena:NEAR, Diag_Cat_Eff_SetDTC:NEAR, Div_Frac_U16_Q16:NEAR, Div_Ratio_U8_Sat:NEAR
 EXTERN  Get_IP_Byte_2D_Table:NEAR, Get_IP_Word_Y_Axis:NEAR, Mul_U16_Hi:NEAR, Read_MulDiv_MD:NEAR
 
@@ -94,7 +94,7 @@ L_B8A80:                 ; 0xb8a80
 L_B8A8A:                 ; 0xb8a8a
         MOV R12,[R9+#0184H]
         MOV R13,DPP0:c_vls_down_hys
-        CALLS SEG Add_r12_r13_Return_r4, SOF Add_r12_r13_Return_r4
+        CALLS SEG Sat_Add_U16_FFFF, SOF Sat_Add_U16_FFFF
         MOV R5,[R9+#096H]
         CMP R5,R4
         JMPR cc_UGT,L_B8AE2
@@ -152,7 +152,7 @@ L_B8B10:                 ; 0xb8b10
         MOV [R9+#0188H],R4
         MOV R12,[R9+#018CH]
         MOV R13,[R9+#0188H]
-        CALLS SEG Add_r12_r13_Return_r4, SOF Add_r12_r13_Return_r4
+        CALLS SEG Sat_Add_U16_FFFF, SOF Sat_Add_U16_FFFF
         MOV [R9+#018CH],R4
         MOV R12,[R9+#018CH]
         MOVB RL4,[R9+#018AH]
@@ -334,7 +334,7 @@ L_B8CEC:                 ; 0xb8cec
         CALLS SEG Mul_U16_Hi, SOF Mul_U16_Hi
         MOV R13,R4
         MOV R12,maf_int_pue
-        CALLS SEG Add_r12_r13_Return_r4, SOF Add_r12_r13_Return_r4
+        CALLS SEG Sat_Add_U16_FFFF, SOF Sat_Add_U16_FFFF
         MOV maf_int_pue,R4
 L_B8D14:                 ; 0xb8d14
         MOV R4,[R9+#0198H]

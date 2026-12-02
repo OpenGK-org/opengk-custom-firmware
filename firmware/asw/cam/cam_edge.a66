@@ -19,7 +19,7 @@ c_n_cam_lih_diag                     EQU  09062AH
 c_n_grd_cam_lih_diag                 EQU  09096BH
 
 PUBLIC  Calc_Crank_Tooth_Pattern, Diag_DTC_dd124, Set_Out_FuelReq, Snapshot_Cam_Edge_Ctr
-EXTERN  Abs_S16_Simple:NEAR, Add_r12_r13_Return_r4:NEAR, DTC_Update_Immediate:NEAR, Sat_Add_U8:NEAR
+EXTERN  Abs_S16_Simple:NEAR, Sat_Add_U16_FFFF:NEAR, DTC_Update_Immediate:NEAR, Sat_Add_U8:NEAR
 EXTERN  Sat_Sub_S16:NEAR, sub_r12_13_ret_r4:NEAR
 
 S_CAM_EDGE SECTION CODE
@@ -102,7 +102,7 @@ L_C8008:                 ; 0xc8008
         MOVBS R5,RL5
         MOV R13,#DATA16 000A0H
         SUB R13,R5
-        CALLS SEG Add_r12_r13_Return_r4, SOF Add_r12_r13_Return_r4
+        CALLS SEG Sat_Add_U16_FFFF, SOF Sat_Add_U16_FFFF
         MOV R7,R4
         MOV R12,R7
         MOV R13,DPP0:c_cam_ref_cor_ivvt_in_1
@@ -185,7 +185,7 @@ L_C80FE:                 ; 0xc80fe
         MOVB RL4,[R5+#01H]
         MOVBZ R12,RL4
         MOV R13,#DATA16 00460H
-        CALLS SEG Add_r12_r13_Return_r4, SOF Add_r12_r13_Return_r4
+        CALLS SEG Sat_Add_U16_FFFF, SOF Sat_Add_U16_FFFF
         MOV [R0+#08H],R4
         MOV R12,R4
         MOV R13,DPP0:c_cam_ref_cor_ivvt_in_1
@@ -261,7 +261,7 @@ L_C81E2:                 ; 0xc81e2
         JMPA cc_NE,L_C82DA
         MOV R12,DPP0:c_n_cam_lih_diag
         MOV R13,n_sp_is_max
-        CALLS SEG Add_r12_r13_Return_r4, SOF Add_r12_r13_Return_r4
+        CALLS SEG Sat_Add_U16_FFFF, SOF Sat_Add_U16_FFFF
         CMP R4,n_C93C
         JMPR cc_NC,L_C82DA
         MOVBS R12,n_grd

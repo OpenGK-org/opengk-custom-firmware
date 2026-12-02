@@ -14,8 +14,8 @@ c_opg_sp_es_isa                      EQU  09066CH
 c_opg_ofs_isa_man                    EQU  0908E8H
 
 PUBLIC  Calc_ISA_Opening_Sp, Reset_ISA, UpdBits_lv_iga_tra_knk_ce6
-EXTERN  Abs_Diff_U16:NEAR, Add_r12_r13_Return_r4:NEAR, Get_IP_Word_2D_Table_DWord_YWord:NEAR, Get_IP_Word_3D_Table_DWord_XByte_YWord:NEAR
-EXTERN  Interp_U16:NEAR, Sat_Add_S16_v2:NEAR, sub_r12_r13_rets_r4:NEAR
+EXTERN  Abs_Diff_U16:NEAR, Sat_Add_U16_FFFF:NEAR, Get_IP_Word_2D_Table_DWord_YWord:NEAR, Get_IP_Word_3D_Table_DWord_XByte_YWord:NEAR
+EXTERN  Interp_U16:NEAR, Sat_Add_S16_v2:NEAR, Sat_Sub_U16:NEAR
 
 S_SYS_ISA SECTION CODE
 
@@ -107,14 +107,14 @@ L_C0D56:                 ; 0xc0d56
         JMPR cc_ULE,L_C0D70
         MOV R12,R4
         MOV R13,R9
-        CALLS SEG sub_r12_r13_rets_r4, SOF sub_r12_r13_rets_r4
+        CALLS SEG Sat_Sub_U16, SOF Sat_Sub_U16
         MOV opg_sp_tra_st_mdl_isa,R4
         BSET lv_iga_tra_knk.0BH
         JMPR cc_UC,L_C0D80
 L_C0D70:                 ; 0xc0d70
         MOV R12,opg_sp_tra_st_mdl_isa
         MOV R13,R9
-        CALLS SEG Add_r12_r13_Return_r4, SOF Add_r12_r13_Return_r4
+        CALLS SEG Sat_Add_U16_FFFF, SOF Sat_Add_U16_FFFF
         MOV opg_sp_tra_st_mdl_isa,R4
         BSET lv_iga_tra_knk.0AH
 L_C0D80:                 ; 0xc0d80

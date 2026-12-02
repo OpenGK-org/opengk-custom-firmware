@@ -42,7 +42,7 @@ ip_ti_crlc_pos_slow_wf__tco          EQU  096814H
 ip_ti_tco_st_fac_wf__tco_st          EQU  0969A2H
 
 PUBLIC  Calc_TI_ADD_WF, Calc_WallFilm_Seg, Calc_WallFilm_Seg_2, Init_WF_SegCtr, Reset_WallFilm_TI
-EXTERN  Add_r12_r13_Return_r4:NEAR, Calc_TIB:NEAR, Get_IP_Byte_2D_Table:NEAR, Get_IP_Byte_X_Axis:NEAR
+EXTERN  Sat_Add_U16_FFFF:NEAR, Calc_TIB:NEAR, Get_IP_Byte_2D_Table:NEAR, Get_IP_Byte_X_Axis:NEAR
 EXTERN  Get_IP_Byte_Y_Axis:NEAR, Get_IP_Word_2D_Table:NEAR, Get_IP_Word_3D_Table:NEAR, Get_IP_Word_X_Axis:NEAR
 EXTERN  Get_IP_Word_Y_Axis:NEAR, MulDiv_S16_PSW:NEAR, MulDiv_S16_Sat:NEAR, Mul_Q15_Sat_Signed:NEAR
 EXTERN  Read_MD_Signed:NEAR, Sat_Add_S16:NEAR, Sat_Add_S32:NEAR, Sat_Sub_S16:NEAR
@@ -159,7 +159,7 @@ L_BB29A:                 ; 0xbb29a
         CALLS SEG Get_IP_Word_2D_Table, SOF Get_IP_Word_2D_Table
         MOV R13,R4
         MOV R12,tib_prev_wf
-        CALLS SEG Add_r12_r13_Return_r4, SOF Add_r12_r13_Return_r4
+        CALLS SEG Sat_Add_U16_FFFF, SOF Sat_Add_U16_FFFF
         CMP R4,tib
         JMPR cc_UGT,L_BB2D2
         BSET lv_carb_err.03H
@@ -171,7 +171,7 @@ L_BB2D2:                 ; 0xbb2d2
         CALLS SEG Get_IP_Word_2D_Table, SOF Get_IP_Word_2D_Table
         MOV R13,R4
         MOV R12,tib
-        CALLS SEG Add_r12_r13_Return_r4, SOF Add_r12_r13_Return_r4
+        CALLS SEG Sat_Add_U16_FFFF, SOF Sat_Add_U16_FFFF
         CMP R4,tib_prev_wf
         JMPR cc_UGT,L_BB352
         BCLR lv_carb_err.03H

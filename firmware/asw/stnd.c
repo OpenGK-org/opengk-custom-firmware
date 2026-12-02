@@ -51,7 +51,7 @@ void Calc_Ratio_TQI_Bas_Stnd(void)
         maf_hb < c_maf_max_ratio_tqi_bas_max_stnd)
         r2 = Interp_U16(r2, r2_inter << 8, c_crlc_ratio_tqi_bas_max_stnd);
     if (tia > c_tia_ratio_tqi_bas_max_stnd)
-        r3 = ratio((unsigned)c_tia_ratio_tqi_bas_max_stnd + 300, Add_r12_r13_Return_r4(tia, 300));
+        r3 = ratio((unsigned)c_tia_ratio_tqi_bas_max_stnd + 300, Sat_Add_U16_FFFF(tia, 300));
     else
         r3 = 0x80;
     ratio_tqi_bas_max_stnd = (unsigned char)Clamp_U16_v2(
