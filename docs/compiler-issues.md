@@ -27,13 +27,13 @@ checked against openc166 0.7.14 and openc166-llvm 0.2.10, which the build pins.
 | 17 | A byte compare leaves a dead zero-extension in the loop | fixed (0.2.6) |
 | 18 | Rounding a product to its high word is a 32-bit add | fixed (0.2.6) |
 | 19 | Equality after a byte search loop is compared again | fixed (0.2.8) where the branch follows the loop |
-| 20 | A word value holds a byte register; the byte loads take R6 | **open** (`MOV MDL, ZEROS` fixed in 0.2.8) |
+| 20 | A word value holds a byte register; the byte loads take R6 | fixed (0.2.11; `MOV MDL, ZEROS` in 0.2.8) |
 | 21 | `y1 >= y0 ? y1 - y0 : y0 - y1` compares before it subtracts | fixed (0.2.10) |
-| 22 | Memory operands tie up R1-R3: a long-lived pointer can be spilled | **open** |
+| 22 | Memory operands tie up R1-R3: a long-lived pointer can be spilled | fixed (0.2.11) |
 | 23 | No quotient and remainder from one division; MD reloaded | fixed (0.2.9); MD as an operand when read once (0.2.10) |
 | 24 | A variable 32-bit shift calls `___lshrsi3` | fixed (0.2.9); a count known below 16 still tests bit 4 |
 | 25 | A conditional `+1` becomes a 0/1 value added | fixed (0.2.9); negated, still a value |
-| 26 | `__builtin_add_overflow` with a constant compares instead of using C | **open** in `Div_Ratio_U8_Sat` (repro fixed in 0.2.9) |
+| 26 | `__builtin_add_overflow` with a constant compares instead of using C | fixed (repro 0.2.9, `Div_Ratio_U8_Sat` 0.2.27) |
 | 27 | An `\|\|` of an overflow check and compares becomes a 0/1 value | fixed (0.2.9) |
 | 28 | A 32-bit compare becomes a 0/1 value built from two word compares | fixed (0.2.10) |
 | 29 | `if (c) x = sel1; else x = sel2;` computes both selects | fixed (0.2.10) |
@@ -45,6 +45,7 @@ checked against openc166 0.7.14 and openc166-llvm 0.2.10, which the build pins.
 | 35 | A `_Bool` result decided by an early return is built as 0/1 values and the conditions tested again | fixed (0.2.26) |
 | 36 | A constant used before and after a call is kept in a callee-saved register (saved and restored) instead of loaded again | fixed (0.2.26) |
 | 37 | `__builtin_clz` is a 30-instruction bit sequence, not `PRIOR` | fixed (0.2.26) |
+| 38 | Every simulator `write` and snapshot `load` costs about 0.4 ms, whatever its size | fixed (openc166 0.7.35) |
 
 ## 1. Near data assumes DPPn = n (blocker for C data)
 
@@ -922,6 +923,12 @@ MOV R2, #0 / MOV R2, #1 / ?LBB6_3: CMP R5, R1 / JMP cc_ULT`, the dead `MOV`s
 and the compare are still there with 0.2.9. The firmware keeps
 `q >= 0FF80H`.
 
+Fixed in openc166-llvm 0.2.27: `x + k < x` (the overflow of
+`__builtin_add_overflow(q, k, &q)`, or written out) is compared as
+`x + k < k`, so `q` is dead after the `ADD` and the compare is the `ADD`'s
+carry: the function as first written is `CALLS __divu32 / ADD R4, #128 /
+MOV R5, #255 / JMP cc_C` (no copies of `q`, no `CMP`).
+
 ## 27. An `||` of an overflow check and compares becomes a 0/1 value
 
 **Component:** clang back end (code size, speed). Seen in `MulDiv_U16`
@@ -1380,6 +1387,16 @@ five fixed costs a call are left (load, three RAM blocks, calibration),
 and `test_isapwm` at 1000 runs went from 62 s to 30 s with the same
 results. The first two RAM blocks are now one write with the flash between
 them rewritten as it was (four fixed costs a call, about 10 % faster).
+
+**State:** fixed in openc166 0.7.35: each cached instruction carries the
+generation it was decoded in, and dropping them all (`poke`, `load`,
+`reset`, a chip select changed) is one increment, not a pass over the
+65536 entries (also for `poke`, rather than the overlapped entries only,
+so that an address the same memory answers at too is covered). Measured
+from Python: a 2-byte write 0.003 ms, 6 KB 0.05 ms, `load` 0.010 ms.
+`test_isapwm --runs 1000` 57.8 s with the old library and 7.1 s with the
+new one, the same instruction counts; the whole differential suite (666
+cases, 400 runs) and the build 6.7 minutes.
 
 ## Phase 1 measurements: `custom/boost_estimate`
 
