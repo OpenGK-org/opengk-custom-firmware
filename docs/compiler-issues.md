@@ -1363,19 +1363,23 @@ s.read(0xC000, 0x1800)            # 0.08 ms
 ```
 
 A 2-byte write costs as much as a 6 KB one, so the time is a fixed cost
-per call (perhaps a decode or translation cache flushed whole on every
-write and load), not the copy. The harness wrote each input separately,
+per call, not the copy: `Machine::poke` (src/sim/machine.cpp) ends in
+`invalidate_code()`, which `std::fill`s the whole 65536-entry decode cache,
+and `Machine::load` fills it too. The next call then decodes every
+instruction again. Writes by the program (`write8`/`write16`) already
+invalidate only the entries at the written address. The harness wrote each input separately,
 about 36 writes a call, and spent 93 % of its time in `write` (146 of 156
 s for 5 x 1000 runs of `test_isapwm`).
 
-Wanted: a write that costs about what it copies (invalidating only the
-cached code it overlaps, or nothing for RAM outside code), and a `load`
-to match. Workaround (in `tools/difftest.py` since 2026-12-03): the inputs
+Wanted: `poke` invalidating only the entries it overlaps, as `write8`
+does, and `load` (and `invalidate_code`) bumping a generation number that
+each cached entry is checked against, instead of the fill. Workaround (in `tools/difftest.py` since 2026-12-03): the inputs
 in RAM go into the RAM bytes, each of the three RAM blocks is written
 once, and the calibration patches are one write of the span they cover;
 five fixed costs a call are left (load, three RAM blocks, calibration),
 and `test_isapwm` at 1000 runs went from 62 s to 30 s with the same
-results.
+results. The first two RAM blocks are now one write with the flash between
+them rewritten as it was (four fixed costs a call, about 10 % faster).
 
 ## Phase 1 measurements: `custom/boost_estimate`
 

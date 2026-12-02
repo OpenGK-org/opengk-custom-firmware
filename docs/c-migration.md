@@ -320,8 +320,12 @@ isapwm). Notes:
 - The harness: each simulator write costs about 0.4 ms whatever its size
   (compiler issue 38), so tools/difftest.py now writes each RAM block once
   with the inputs folded in and the calibration patches as one write; a
-  test file runs about twice as fast with the same results. The suite runs
-  4 test files at a time under `nice -n 19`, as the machine is shared.
+  test file runs about twice as fast with the same results.
+  `tools/difftest.py -j N` runs N test files at a time (`make difftest`:
+  4, CI: one per core); the suite, one file after another, had outgrown
+  GitHub's 6-hour job limit (the run for th_thermostat on 2026-12-01 was
+  cancelled in the differential tests and never released). Locally it
+  runs under `nice -n 19` at about 4 jobs, as the machine is shared.
 
 ### Phase 4: the bootloader
 

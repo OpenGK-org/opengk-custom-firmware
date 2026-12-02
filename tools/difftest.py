@@ -37,6 +37,12 @@ Usage:
   tools/difftest.py tests/diff/x.py    one file
   tools/difftest.py --runs 100         fewer random runs
   tools/difftest.py --new IMG          compare against another image than build/out
+  tools/difftest.py -j 4               four test files at a time (one process each),
+                                       the files with the most runs first
+
+A file's report is printed when the file is done, so with -j the files come
+in the order they finish. The results don't depend on -j: each case's random
+inputs come from the seed, the file name and the function name.
 """
 import argparse
 import dataclasses
@@ -126,6 +132,9 @@ class Image:
             self.s.break_at(a)
         self.boot = self.s.save()
         self.cal = self.s.read(CAL_LO, CAL_HI - CAL_LO)
+        # the flash between the first two RAM blocks, as it is after boot:
+        # the two blocks go in one write with it in between
+        self.gap = self.s.read(RAM[0][1], RAM[1][0] - RAM[0][1])
 
     def _find_erased(self, lo, hi):
         """the last erased word (FFFFh) of lo..hi, below a run of them"""
@@ -175,8 +184,10 @@ class Image:
                         break
                 else:
                     rest.append((a, data))
-        for lo, hi, off in RAM_OFF:
-            s.write(lo, ram[off:off + hi - lo])
+        # (each write also empties the simulator's decode cache: two writes)
+        n0, n1 = RAM[0][1] - RAM[0][0], RAM[1][1] - RAM[1][0]
+        s.write(RAM[0][0], ram[:n0] + self.gap + ram[n0:n0 + n1])
+        s.write(RAM[2][0], ram[n0 + n1:])
         # the calibration patches: one write of the span they cover, over the
         # page as it is after boot (a snapshot load restores flash too)
         cal = [(a, data) for a, data in rest if CAL_LO <= a and a + len(data) <= CAL_HI]
@@ -327,37 +338,74 @@ def main():
     ap.add_argument("--new", default=os.path.join(REPO, "build", "out", "opengk01.bin"))
     ap.add_argument("--runs", type=int, default=None, help="random runs per case (default: the case's)")
     ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument("--jobs", "-j", type=int, default=1,
+                    help="test files run at once, each in its own process (default 1)")
     a = ap.parse_args()
     files = a.files or sorted(glob.glob(os.path.join(REPO, "tests", "diff", "test_*.py")))
-    new = Image(a.new)
-    images, bad = {}, 0
+    # the references are built here, before any test runs (each once, --jobs
+    # at a time: a build is a subprocess)
+    weight, refs = {}, set()
     for f in files:
         m = load_tests(f)
-        refp = build_ref(m.REF)
-        if refp not in images:
-            images[refp] = Image(refp)
-        ref = images[refp]
-        for case in m.TESTS:
-            if a.runs:
-                case = dataclasses.replace(case, runs=a.runs)
-            rng = random.Random("%d/%s/%s" % (a.seed, os.path.basename(f), case.func))
-            fails, steps = compare(case, ref, new, rng)
-            name = "%s: %s" % (os.path.relpath(f, REPO), case.func)
-            if fails:
-                bad += 1
-                print("FAIL  %s" % name)
-                for run, inputs, diffs in fails:
-                    shown = {("%04X" % k if isinstance(k, int) else k):
-                             ("%04X" % v if isinstance(v, int) else v.hex() if isinstance(v, (bytes, bytearray)) else v)
-                             for k, v in inputs.items()}
-                    print("      run %d, inputs %s" % (run, shown))
-                    for d in diffs[:8]:
-                        print("        " + d)
-            else:
-                print("ok    %-50s %5d runs   instructions ref %d  new %d (%+.0f%%)" % (
-                    name, case.runs, steps[0], steps[1],
-                    100.0 * (steps[1] - steps[0]) / steps[0] if steps[0] else 0))
+        refs.add(m.REF)
+        weight[f] = sum(a.runs or c.runs for c in m.TESTS)
+    import concurrent.futures
+    with concurrent.futures.ThreadPoolExecutor(max(a.jobs, 1)) as pool:
+        list(pool.map(build_ref, sorted(refs)))
+    bad = 0
+    if a.jobs <= 1:
+        for f in files:
+            out, n = run_file(f, a.new, a.runs, a.seed)
+            print(out, end="", flush=True)
+            bad += n
+    else:
+        # the files with the most runs first, so no long one starts last
+        import multiprocessing
+        order = sorted(files, key=lambda f: -weight[f])
+        with concurrent.futures.ProcessPoolExecutor(
+                a.jobs, mp_context=multiprocessing.get_context("spawn")) as pool:
+            futures = [pool.submit(run_file, f, a.new, a.runs, a.seed) for f in order]
+            for fut in concurrent.futures.as_completed(futures):
+                out, n = fut.result()
+                print(out, end="", flush=True)
+                bad += n
     sys.exit(1 if bad else 0)
+
+
+_images = {}        # per process: path -> Image
+
+
+def _image(path):
+    if path not in _images:
+        _images[path] = Image(path)
+    return _images[path]
+
+
+def run_file(f, new_path, runs, seed):
+    """Runs one test file's cases; returns its report and how many failed."""
+    m = load_tests(f)
+    ref, new = _image(build_ref(m.REF)), _image(new_path)
+    out, bad = [], 0
+    for case in m.TESTS:
+        if runs:
+            case = dataclasses.replace(case, runs=runs)
+        rng = random.Random("%d/%s/%s" % (seed, os.path.basename(f), case.func))
+        fails, steps = compare(case, ref, new, rng)
+        name = "%s: %s" % (os.path.relpath(f, REPO), case.func)
+        if fails:
+            bad += 1
+            out.append("FAIL  %s" % name)
+            for run, inputs, diffs in fails:
+                shown = {("%04X" % k if isinstance(k, int) else k):
+                         ("%04X" % v if isinstance(v, int) else v.hex() if isinstance(v, (bytes, bytearray)) else v)
+                         for k, v in inputs.items()}
+                out.append("      run %d, inputs %s" % (run, shown))
+                out.extend("        " + d for d in diffs[:8])
+        else:
+            out.append("ok    %-50s %5d runs   instructions ref %d  new %d (%+.0f%%)" % (
+                name, case.runs, steps[0], steps[1],
+                100.0 * (steps[1] - steps[0]) / steps[0] if steps[0] else 0))
+    return "".join(line + "\n" for line in out), bad
 
 
 if __name__ == "__main__":

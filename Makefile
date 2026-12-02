@@ -16,8 +16,10 @@ reloc:
 	$(PYTHON) tools/reloc_scan.py
 
 # differential tests of rewritten functions in the simulator (tests/diff/)
+# JOBS test files at a time (one process each)
+JOBS ?= 4
 difftest: build
-	$(PYTHON) tools/difftest.py
+	$(PYTHON) tools/difftest.py --jobs $(JOBS)
 
 # C headers from zone_syms.inc / cal.inc (build/gen/include; the build does this itself)
 headers:

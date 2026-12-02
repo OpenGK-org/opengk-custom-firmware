@@ -48,7 +48,9 @@ jobs:
         run: make reloc
 
       - name: Differential tests (C against the assembly it replaced, in the simulator)
-        run: python3 tools/difftest.py
+        # one test file per runner core; alone, the suite outgrew the 6 h job limit
+        timeout-minutes: 240
+        run: python3 tools/difftest.py --jobs "$(nproc)"
 
       - name: Validate A2L (a2ltool, pinned + hash-checked)
         run: |
