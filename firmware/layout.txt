@@ -126,7 +126,7 @@ region B 0xB0000 0xC0000
     asw/imob/imob_fmy.a66
     asw/imob/imob_smartra_2.a66
     asw/imob/imob_smartra_3.a66
-    asw/imob/imob_warn.a66
+    asw/imob/imob_warn.c
     asw/imob/imob_smartra_4.c
     asw/imob/imob_smartra_5.a66
     asw/imob/imob_cipher.a66
