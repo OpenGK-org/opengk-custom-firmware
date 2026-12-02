@@ -67,6 +67,8 @@ BOOT_INSTRUCTIONS = 1_000_000      # well past the bus setup of the boot code
 RAM = ((0xC000, 0xD800), (0xE000, 0xE800), (0xF200, 0xFE00))
 RAM_SIZE = sum(hi - lo for lo, hi in RAM)
 RAM_ADDR = [a for lo, hi in RAM for a in range(lo, hi)]     # offset in the RAM bytes -> address
+RAM_OFF = [(lo, hi, sum(h - l for l, h in RAM[:i])) for i, (lo, hi) in enumerate(RAM)]
+CAL_LO, CAL_HI = 0x90000, 0xA0000                  # the calibration page
 STACKS = (0xF200, 0xF380)          # register bank 0F206H, system stack, user stack
 CP, SP, USP = 0xF206, 0xF2C4, 0xF376
 CALLEE_SAVED = ("R0", "R6", "R7", "R8", "R9")
@@ -123,6 +125,7 @@ class Image:
             self.near_sentinel[seg] = a
             self.s.break_at(a)
         self.boot = self.s.save()
+        self.cal = self.s.read(CAL_LO, CAL_HI - CAL_LO)
 
     def _find_erased(self, lo, hi):
         """the last erased word (FFFFh) of lo..hi, below a run of them"""
@@ -151,20 +154,42 @@ class Image:
         for n, p in enumerate(ASW_DPP):
             s.sfr["DPP%d" % n] = p
         s.sfr["CP"] = CP
-        off = 0
-        for lo, hi in RAM:
-            s.write(lo, ram[off:off + hi - lo])
-            off += hi - lo
+        # Each simulator write costs the same (about 0.4 ms) whatever its
+        # size, so the inputs that fall in the compared RAM go into the RAM
+        # bytes here and each RAM block is written once; the rest (the
+        # calibration, other memory) is written after, in the inputs' order.
+        ram = bytearray(ram)
         regs = {"R0": USP}
+        rest = []
         for k, v in inputs.items():
             if k == "cal":
-                for a, data in v.items():
-                    s.write(a, data)
+                rest.extend(v.items())
             elif isinstance(k, str):
                 regs[k.upper()] = v
             else:
                 a = s.data_address(k) if k < 0x10000 else k
-                s.write(a, v if isinstance(v, (bytes, bytearray)) else (v & 0xFFFF).to_bytes(2, "little"))
+                data = v if isinstance(v, (bytes, bytearray)) else (v & 0xFFFF).to_bytes(2, "little")
+                for lo, hi, off in RAM_OFF:
+                    if lo <= a and a + len(data) <= hi:
+                        ram[off + a - lo:off + a - lo + len(data)] = data
+                        break
+                else:
+                    rest.append((a, data))
+        for lo, hi, off in RAM_OFF:
+            s.write(lo, ram[off:off + hi - lo])
+        # the calibration patches: one write of the span they cover, over the
+        # page as it is after boot (a snapshot load restores flash too)
+        cal = [(a, data) for a, data in rest if CAL_LO <= a and a + len(data) <= CAL_HI]
+        if cal:
+            lo = min(a for a, _ in cal)
+            hi = max(a + len(data) for a, data in cal)
+            span = bytearray(self.cal[lo - CAL_LO:hi - CAL_LO])
+            for a, data in cal:
+                span[a - lo:a - lo + len(data)] = data
+            s.write(lo, span)
+        for a, data in rest:
+            if not (CAL_LO <= a and a + len(data) <= CAL_HI):
+                s.write(a, data)
         for k, v in regs.items():
             if k.startswith("R") and k[1:].isdigit():
                 s.r[int(k[1:])] = v

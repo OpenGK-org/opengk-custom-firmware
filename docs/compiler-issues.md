@@ -1348,6 +1348,35 @@ clang defines for c166); `x ? 16 - __builtin_clz(x) : 0` is that test and
 `PRIOR / MOV #16 / SUB`, `__builtin_clzl` a `PRIOR` of the high word or
 16 plus the low word's, and `__builtin_ctz(x)` is `15 - PRIOR(x & -x)`.
 
+## 38. Every simulator `write` and snapshot `load` costs about 0.4 ms, whatever its size
+
+**Component:** openc166 simulator (`openc166.sim`, 0.7.14; test speed, not
+code). Seen by profiling `tools/difftest.py`, which before each call loads
+the boot snapshot and writes the random RAM and the test's inputs.
+
+```python
+s.write(0xC100, b"\0\0")          # 0.40 ms
+s.write(0xC000, bytes(0x1800))    # 0.44 ms
+s.write(0x90000, bytes(0x10000))  # 0.96 ms
+s.load(snapshot)                  # 0.41 ms
+s.read(0xC000, 0x1800)            # 0.08 ms
+```
+
+A 2-byte write costs as much as a 6 KB one, so the time is a fixed cost
+per call (perhaps a decode or translation cache flushed whole on every
+write and load), not the copy. The harness wrote each input separately,
+about 36 writes a call, and spent 93 % of its time in `write` (146 of 156
+s for 5 x 1000 runs of `test_isapwm`).
+
+Wanted: a write that costs about what it copies (invalidating only the
+cached code it overlaps, or nothing for RAM outside code), and a `load`
+to match. Workaround (in `tools/difftest.py` since 2026-12-03): the inputs
+in RAM go into the RAM bytes, each of the three RAM blocks is written
+once, and the calibration patches are one write of the span they cover;
+five fixed costs a call are left (load, three RAM blocks, calibration),
+and `test_isapwm` at 1000 runs went from 62 s to 30 s with the same
+results.
+
 ## Phase 1 measurements: `custom/boost_estimate`
 
 - Assembly 184 bytes, C 178. The assembly saved and restored R4-R6, PSW and
