@@ -247,7 +247,7 @@ region D 0xD0000 0xE0000
     asw/dtp/dtp_st6.a66
     asw/diagcp/diagcp_st7.a66
     asw/vap.a66
-    asw/diagcp/diagcp_cp_2.a66
+    asw/diagcp/diagcp_cp_2.c
     asw/evac.c
     asw/dtp/dtp_cp.a66
     asw/cycnr.a66
