@@ -163,7 +163,7 @@ region C 0xC0000 0xD0000
     asw/maf/maf_thr.c
     asw/alti.c
     asw/diag/diag_s1a4.c
-    asw/maf/maf_variables.a66
+    asw/maf/maf_variables.c
     asw/map.c
     asw/ar/ar_amp_2.a66
     asw/ex.c
