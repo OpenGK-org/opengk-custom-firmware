@@ -286,6 +286,40 @@ as flash and writes to it were lost in both images, unseen. The harness now
 fills and compares only XRAM2, XRAM1 and the IRAM, and refuses to run if
 XRAM is off; all tests were re-run.
 
+2026-12-02/03: 12 more modules (tcu_s5aa, ivvt_cam_3, diag_s5c6, ti_vo,
+plaus_tps, diagcp_cp_2, maf_tps, diag_trt, fsd, maf_variables, vls_down,
+isapwm). Notes:
+
+- Left in assembly, besides the list above: `diag/diag_s3da.a66` (its
+  function reads R12/R13 on entry that its callers don't set for it),
+  `imob/imob_comms.a66` (KWP arms sharing a tail that keeps R9),
+  `comm/exec.a66` (the bootloader's interface, Phase 4) and, tentatively,
+  `imob/imob_smartra_3.a66` (L_BD656, a label inside a function that
+  another module jumps to). An exported label that is a whole function
+  (an empty `RETS`, like L_CD90C in isapwm) is fine: C defines it as an
+  empty function.
+- Test RAM ends at 0D7FFH; 0D800H-0DFFFH is flash (`s.describe`). A
+  structure a test places through a pointer (p_lam_bank1) must sit below
+  0D800H, or writes to it are lost: fsd's first test put it at 0D800H and
+  the two images then took different branches on a stale counter. fsd,
+  vls_down use 0CE00H.
+- ivvt_cam_3: p_ivvt_cam_m and p_ivvt_cam_s must point at the intake cam
+  structures (0CADAH, 0CBCAH) as the firmware keeps them; random pointers
+  let Calc_Cam_Dif read code that moves between the images.
+- A function that starts the bootloader (Calc_TRT_Word: BL_Arm_Exec_Magic,
+  then every module's NVM restore) is checked by its calls, their
+  arguments and its stores against the assembly, as Set_Out_FuelReq_3.
+- A `/ 6` of a signed word compiles to a multiply by 2AABH with the sign
+  correction, truncating as `DIV` does (vls_down; a mutation to unsigned
+  division fails the test).
+- Add_r12_r13_Return_r4 and sub_r12_r13_rets_r4 saturate (at FFFFh and
+  0); they are not `+` and `-`.
+- The harness: each simulator write costs about 0.4 ms whatever its size
+  (compiler issue 38), so tools/difftest.py now writes each RAM block once
+  with the inputs folded in and the calibration patches as one write; a
+  test file runs about twice as fast with the same results. The suite runs
+  4 test files at a time under `nice -n 19`, as the machine is shared.
+
 ### Phase 4: the bootloader
 
 First make its entry points symbolic across link units (export the bsw symbol
