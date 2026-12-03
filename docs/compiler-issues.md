@@ -47,6 +47,7 @@ checked against openc166 0.7.39 and openc166-llvm 0.2.29, which the build pins
 | 36 | A constant used before and after a call is kept in a callee-saved register (saved and restored) instead of loaded again | fixed (0.2.26) |
 | 37 | `__builtin_clz` is a 30-instruction bit sequence, not `PRIOR` | fixed (0.2.26) |
 | 38 | Every simulator `write` and snapshot `load` costs about 0.4 ms, whatever its size | fixed (openc166 0.7.35) |
+| 39 | The same constant stored to one of two variables becomes a store through a selected address | open |
 
 ## 1. Near data assumes DPPn = n (blocker for C data)
 
@@ -1414,6 +1415,43 @@ from Python: a 2-byte write 0.003 ms, 6 KB 0.05 ms, `load` 0.010 ms.
 `test_isapwm --runs 1000` 57.8 s with the old library and 7.1 s with the
 new one, the same instruction counts; the whole differential suite (666
 cases, 400 runs) and the build 6.7 minutes.
+
+## 39. The same constant stored to one of two variables becomes a store through a selected address
+
+**Component:** clang back end (code size, speed). Seen in
+`Diag_IGC_Misfire` (`asw/igc.c`), openc166-llvm 0.2.29.
+
+```c
+extern unsigned char a __asm__("A"), b __asm__("B");
+#define flags (*(volatile unsigned int *)0xFD8EU)
+void f(void) { if (flags & 4) a = 0; else b = 0; }
+```
+
+is
+
+```
+	MOV	R4, #NOF B
+	JNB	0FD8EH.2, ?LBB0_2
+	MOV	R4, #NOF A
+?LBB0_2:
+	MOV	R5, #0
+	MOVB	[R4], RL5
+	RETS
+```
+
+(6 instructions, an indirect store and two registers), where two direct
+stores are `JB 0FD8EH.2, L / MOVB NOF B, ZEROS / RETS / L: MOVB NOF A,
+ZEROS / RETS` (the assembly's 3 on each path). With different values
+(`a = 0; else b = 1;`) the two stores stay direct. It looks like the
+generic store sinking (SimplifyCFG/InstCombine merging the two stores into
+one store of a select of addresses), which is a loss on C166 where a store
+to a constant near address takes no register and ZEROS is free.
+
+Wanted: keep (or split back) the two stores when both addresses are
+constant near addresses. Workaround: none needed (correct code);
+`Diag_IGC_Misfire` runs 5 instructions where the assembly ran 3.
+
+**State:** open.
 
 ## Phase 1 measurements: `custom/boost_estimate`
 
