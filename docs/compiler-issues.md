@@ -1574,7 +1574,30 @@ naming the result register(s), honoured by calls and definitions alike
 beyond the result). Meanwhile those modules stay in assembly
 ([c-migration.md](c-migration.md)).
 
-**State:** open.
+**State:** fixed in openc166-llvm 0.2.36 (openc166 0.7.46):
+
+- `__attribute__((c166_regparam("Rn")))` on a parameter, of a declaration
+  or a definition: that argument is passed (received) in Rn, a long in
+  Rn:Rn+1 (low word in Rn). It takes no place in R12-R15 or on the stack:
+  the other arguments are placed as if it weren't there
+  (`f(unsigned a REG("R9"), unsigned b)` passes b in R12). A received byte
+  parameter's upper byte is not trusted (the C clears it where it needs to).
+- `__attribute__((c166_return("Rn")))` on a function: the result comes back
+  in Rn (a long in Rn:Rn+1) instead of R4/R4:R5; a C definition with it
+  leaves R4 alone, and a saved register (R6-R9) it returns in is neither
+  saved nor restored.
+- At a call, a saved register (R6-R9) an argument goes in or the result
+  comes back in counts as used by the call: the caller keeps its own value
+  of it elsewhere, so the assembly routine may use it up.
+- One result register (word or long) per function; several results (the
+  session.a66 helpers that leave values in R13-R15 and RL6) are not
+  covered. A misspelt register (`"R16"`) is a warning and the attribute is
+  ignored.
+
+`Div_S32_Signed(long n REG("R4"), long d REG("R10"))` from C loads R4:R5
+and R10:R11 and calls it; the Find_Fmy_Slot definition reads R8 on entry.
+Tests: `clang/test/CodeGen/C166/regparam.c`, openc166's `RegParamTest`
+(assembly taking R9 and returning in R8 / R6:R7, and C called that way).
 
 ## Phase 1 measurements: `custom/boost_estimate`
 
