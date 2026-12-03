@@ -115,6 +115,22 @@ class Case:
 
 
 class Image:
+    # EXTP/EXTS/EXTR... and ATOMIC act on up to the next four instructions; a
+    # boot snapshot taken inside such a sequence carries it into every call
+    # (an EXTP #0 sent the calls' first stores to flash)
+    EXT = ("EXTP", "EXTS", "EXTR", "EXTPR", "EXTSR", "ATOMIC")
+
+    def _leave_ext_sequence(self):
+        """step on until the last four instructions held no EXT*/ATOMIC"""
+        recent = []
+        for _ in range(1000):
+            if len(recent) >= 4 and not any(m in self.EXT for m in recent[-4:]):
+                return
+            ins = sim.disassemble(self.s.read(self.s.pc, 4), self.s.pc)[0]
+            recent.append(str(ins.text).split()[0].upper())
+            self.s.step()
+        raise RuntimeError("the boot stays in EXT sequences")
+
     def __init__(self, path, syms_path=None):
         self.path = path
         syms_path = syms_path or os.path.splitext(path)[0] + ".syms.json"
@@ -124,6 +140,7 @@ class Image:
         self.s = sim.Simulator.from_file(path, board="5wy19")
         self.s.set_adc(1, 0x2A0)
         self.s.run(BOOT_INSTRUCTIONS)
+        self._leave_ext_sequence()
         self.sentinel = self._find_sentinel()
         self.bp = self.s.break_at(self.sentinel)
         # for near functions (RET): an address in each code segment that the
