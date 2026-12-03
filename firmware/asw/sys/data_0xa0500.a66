@@ -1400,7 +1400,7 @@ T_A11F8:
         DB      07DH,002H
         DB      012H,000H,032H,000H,031H,000H,032H,000H,04BH,0C2H,02BH,0CCH,0F6H,0F4H,0F7H,0F4H  ; 0031H/0032H are parameters, not a page pointer ;@reloc-ok
         DW      SOF Nop_da69e, SEG Nop_da69e          ; 0xA1490
-        DB      05EH,002H,012H,000H,038H,000H,037H,000H,038H,000H,04BH,0C2H
+        DB      05EH,002H,012H,000H,038H,000H,037H,000H,038H,000H,04BH,0C2H  ; 0037H/0038H are parameters, not a page pointer ;@reloc-ok
         DB      02BH,0CCH,0F8H,0F4H,0F9H,0F4H
         DW      SOF Nop_da69e, SEG Nop_da69e          ; 0xA14A6
         DB      05BH,002H,011H,000H,030H,000H
