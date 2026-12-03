@@ -5,7 +5,13 @@ pointer at 27EH in page 0) runs as it is, called through ___c166_icall in
 the C. The freeze-frame list (0C3DBH) stays below 60h entries of the DTC
 table (see comm_record). Left out: the handler's checksums over flash
 (cks_crc_ecu, cks_crc_boot, cks_crc_cal at 0C17AH-0C17FH) and the copy
-of cks_crc_cal in diag_cdc0, since the two images' flash differs.
+of cks_crc_cal in diag_cdc0, since the two images' flash differs. The
+handler's program-flash check walks the block table in the image header
+(0A0010H: expected sum, block count, start/end addresses; 0A0496H: where
+the start value is), which differs between images as the code moves: the
+test points it at one block of calibration (90000H-900FFH), the same in
+both, so the handler steps the same way and Diag_CRC16 sees the same
+results.
 """
 import os
 import sys
@@ -21,8 +27,12 @@ def inputs(rng):
     s = rng.getrandbits(16)
     if rng.random() < 0.5:
         s &= rng.choice((0x2000, 0x0100, 0x0008, 0x6400, 0x0320, 0x0019, 0x18C6)) | rng.getrandbits(16)
+    lin = lambda a: (a & 0xFFFF).to_bytes(2, "little") + (a >> 16).to_bytes(2, "little")  # noqa: E731
+    table = (rng.getrandbits(16).to_bytes(2, "little") + (1).to_bytes(2, "little") +
+             lin(0x90000) + lin(0x90100))
     return {ram("crc_status"): s.to_bytes(2, "little"),
-            0xC3DB: bytes(rng.randrange(0, 0x60) for _ in range(5))}
+            0xC3DB: bytes(rng.randrange(0, 0x60) for _ in range(5)),
+            "cal": {0xA0010: table, 0xA0496: lin(0x90100)}}
 
 
 CKS = [(0xC17A, 0xC180), (0xCDC0, 0xCDC2)]
