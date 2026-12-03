@@ -165,7 +165,7 @@ region C 0xC0000 0xD0000
     asw/diag/diag_s1a4.c
     asw/maf/maf_variables.c
     asw/map.c
-    asw/ar/ar_amp_2.a66
+    asw/ar/ar_amp_2.c
     asw/ex.c
     asw/diag/diag_s4aa.c
     asw/is/is_cat.c
