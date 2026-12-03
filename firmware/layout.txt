@@ -312,6 +312,7 @@ region D 0xD0000 0xE0000
     asw/mode.a66
     asw/comm/comm_permission.a66
     asw/sys/sys_sub32.a66
+    asw/session_math.c
     asw/session.a66
     asw/misc/misc_div.a66
 

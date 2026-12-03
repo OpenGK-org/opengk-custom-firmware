@@ -1,11 +1,12 @@
 ; asw/session.a66
-; RSW call (external memory on CS2), timer delta and arithmetic helpers.
+; RSW call (external memory on CS2), timer delta and Add32_Carry (the other helpers are
+; session_math.c).
 $MOD167
 $SEGMENTED
 $INCLUDE (REG167.INC)
 $INCLUDE (zone_syms.inc)
 
-PUBLIC  Abs_S16_Simple, Add32_Carry, Calc_Timer_Delta, Read_DPP_Reg, call_to_RSW_from_prog_zone, mul32
+PUBLIC  Add32_Carry, Calc_Timer_Delta, call_to_RSW_from_prog_zone
 EXTERN  FuelPump_Out_Init:NEAR
 
 S_SESSION SECTION CODE
@@ -148,21 +149,6 @@ L_DFE8E:                 ; 0xdfe8e
         MOV R9,[R0+]
         RETS
 
-; ======== Abs_S16_Simple  (@0xdfe98) ========
-        ; ------------------------------------------------------------
-        ; OEM (verified): Simple signed absolute value (no -0x8000 guard).
-        ; ------------------------------------------------------------
-Abs_S16_Simple:
-        CMP R12,#00H
-        JMPR cc_SGE,L_DFEA2
-        MOV R4,R12
-        NEG R4
-        JMPR cc_UC,L_DFEA4
-L_DFEA2:                 ; 0xdfea2
-        MOV R4,R12
-L_DFEA4:                 ; 0xdfea4
-        RETS
-
 ; ======== Add32_Carry  (@0xdfea6) ========
         ; ------------------------------------------------------------
         ; Named by caller-context + body analysis (push to 100pct).
@@ -174,39 +160,6 @@ Add32_Carry:
         ADDC R5,#00H
         EXTS R5, #01H
         MOV R11,[R4]
-        RETS
-
-; ======== Read_DPP_Reg  (@0xdfeb4) ========
-        ; ------------------------------------------------------------
-        ; Named by caller-context + body analysis (push to 100pct).
-        ; ------------------------------------------------------------
-Read_DPP_Reg:
-        MOV R5,R4
-        AND R4,#DATA16 03FFFH
-        SHR R5,#0EH
-        SHL R5,#01H
-        MOV R5,[R5+#0FE00H]
-        RETS
-
-; ======== mul32  (@0xdfec4) ========
-        ; ------------------------------------------------------------
-        ; Compiler 32-bit multiply helper (r4:r5 * r10:r11 -> 32-bit). Used by SMARTRA_gen_challenge_lcg for
-        ; the LCG step.
-        ; ------------------------------------------------------------
-mul32:
-        OR R5,R5
-        JMPR cc_EQ,L_DFECE
-        MULU R5,R10
-        MOV R5,0FE0EH
-L_DFECE:                 ; 0xdfece
-        OR R11,R11
-        JMPR cc_EQ,L_DFED8
-        MULU R11,R4
-        ADD R5,0FE0EH
-L_DFED8:                 ; 0xdfed8
-        MULU R4,R10
-        ADD R5,MDH_FE0C
-        MOV R4,0FE0EH
         RETS
 
 S_SESSION ENDS
