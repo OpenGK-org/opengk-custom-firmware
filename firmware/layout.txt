@@ -69,7 +69,7 @@ region B 0xB0000 0xC0000
     asw/cps.a66
     asw/mem/mem_cppwm.c
     asw/diag/diag_s5c6.c
-    asw/rbm/rbm_soft.a66
+    asw/rbm/rbm_soft.c
     asw/rbm/rbm_tmp.c
     asw/vo.c
     asw/cyl.c
