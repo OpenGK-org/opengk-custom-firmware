@@ -279,7 +279,7 @@ region D 0xD0000 0xE0000
     asw/cod.c
     asw/work/work_readiness.a66
     asw/work/work_proc.a66
-    asw/diag/diag_s4c2.a66
+    asw/diag/diag_s4c2.c
     asw/diag/diag_s56e.c
     asw/diag/diag_s56e_2.c
     asw/sf.c
