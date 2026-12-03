@@ -73,7 +73,7 @@ region B 0xB0000 0xC0000
     asw/rbm/rbm_tmp.c
     asw/vo.c
     asw/cyl.c
-    asw/tq/tq_isc.a66
+    asw/tq/tq_isc.c
     asw/ivvt/ivvt_ram.c
     asw/ivvt/ivvt_ptrs.c
     asw/ivvt/ivvt_cam.a66
