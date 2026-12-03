@@ -307,7 +307,9 @@ isapwm). Notes:
   R8/R9 and returns for it), `imob/imob_fail.a66` (its own `JMPI` tables
   into labels inside imob_smartra), `imob/imob_sdr.a66` (KWP arms reading
   R9), `session.a66` (helpers whose callers read R13-R15 or RL6 after
-  them).
+  them), `imob/imob_smartra_2.a66` (state arms that end in imob_smartra's
+  L_BD656, the shared tail that pops the dispatcher's R6 and returns for
+  it).
 - More callers.py false finds of the same kind as the AND/MOVBZ one: a
   word `ADD R7, R6` of two loaded bytes of which only the low byte is kept
   (Clamp_IGA_Knk_Maps, seen as "reads RH6 RH7" by Store_IGA_Knk_Ad_NVM),
