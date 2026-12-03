@@ -142,7 +142,7 @@ region B 0xB0000 0xC0000
     asw/slv/slv_sid35.c
 
 region C 0xC0000 0xD0000
-    asw/iga/iga_av.a66
+    asw/iga/iga_av.c
     asw/teg/teg_min.c
     asw/igc.c
     asw/pwl.c
