@@ -114,7 +114,7 @@ region B 0xB0000 0xC0000
     asw/stuck/stuck_toil.c
     asw/tra.a66
     asw/red.c
-    asw/wf.a66
+    asw/wf.c
     asw/ti/ti_vo.c
     asw/osc.c
     asw/mem/mem_s57c.c
