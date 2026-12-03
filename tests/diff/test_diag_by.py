@@ -27,8 +27,10 @@ def state(rng):
     n = rng.randint(0, 10)
     idx = [rng.randrange(0, 0x60) for _ in range(n)] + [0xFF] * (11 - n)
     pairs = bytes(b for i in idx for b in (i, rng.getrandbits(8)))
-    return idx, n, {LIST: pairs, RECS: bytes(rng.getrandbits(8) for _ in range(14 * 11)),
-                    STORED: bytes([rng.getrandbits(8)])}
+    recs = bytes(rng.getrandbits(8) for _ in range(14 * 11))
+    # the records (0CE00H..0CE99H) overlap the list (0CE8DH): the list goes
+    # in last, so the indices the function reads are the ones drawn above
+    return idx, n, {RECS: recs, LIST: pairs, STORED: bytes([rng.getrandbits(8)])}
 
 
 def find(rng):
