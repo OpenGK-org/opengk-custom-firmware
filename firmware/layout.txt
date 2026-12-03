@@ -308,7 +308,7 @@ region E 0xE0000 0xF0000
     asw/comm/comm_scale.a66
     asw/diag/diag_s1ce.c
     asw/comm/comm_obd.a66
-    asw/bitasm.a66
+    asw/bitasm.c
     asw/int.a66
     asw/ti/ti_maf.c
     asw/comm/comm_function.a66
