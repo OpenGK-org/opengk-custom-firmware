@@ -130,7 +130,7 @@ region B 0xB0000 0xC0000
     asw/imob/imob_smartra_4.c
     asw/imob/imob_smartra_5.a66
     asw/imob/imob_cipher.c
-    asw/mis/mis_counters.a66
+    asw/mis/mis_counters.c
     asw/mis/mis_b4.c
     asw/mwss/mwss_vdif.c
     asw/comm/comm_ret.a66
