@@ -66,7 +66,7 @@ region B 0xB0000 0xC0000
     asw/di.a66
     asw/rel.a66
     asw/cp/cp_purge_2.a66
-    asw/cps.a66
+    asw/cps.c
     asw/mem/mem_cppwm.c
     asw/diag/diag_s5c6.c
     asw/rbm/rbm_soft.c
