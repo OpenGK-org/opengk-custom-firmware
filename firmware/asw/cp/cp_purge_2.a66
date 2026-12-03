@@ -1,6 +1,6 @@
 ; asw/cp/cp_purge_2.a66
-; Canister purge: relative flow, lambda disturbance, fuel vapour flow, ramp open; per-
-; cylinder MAF delay.
+; Canister purge: relative flow, lambda disturbance and ramp open (the per-cylinder MAF delay
+; and fuel vapour flow are cp_flow.c).
 $MOD167
 $SEGMENTED
 $INCLUDE (REG167.INC)
@@ -8,35 +8,22 @@ $INCLUDE (zone_syms.inc)
 
 ; calibration labels used here (documented in cal/cal.inc)
 c_lam_p_ctr_max_cp                   EQU  09021FH
-c_cl_max_cp                          EQU  0904D2H
-c_fuel_fac_cp                        EQU  090560H
-c_maf_cyl_dly_crlc                   EQU  0905BCH
 c_t_wait_ramp_open                   EQU  090750H
 c_lam_cor_max_cp                     EQU  0908ACH
 c_lam_cor_min_cp                     EQU  0908B0H
 c_lam_dif_max_cp                     EQU  0908B4H
-c_prs_max_3_cps                      EQU  0908F0H
-ldpm_n_32_ip_rel_flow_min_cps     EQU  090ACDH
-ldpm_maf_ip_rel_flow_min_cps      EQU  090AD6H
 ldpm_maf_cyl_ip_rel_flow_inc_cp                     EQU  0914B4H
 ldp_cl_mmv_ip_rel_flow_fac_cp         EQU  09170CH
 ldp_maf_dly_mmv_ti_lam_cp_crlc     EQU  09189CH
-ip_cl_crlc__n_32__maf                EQU  092162H
-ip_cl_crlc_ramp_open__n_32__maf      EQU  0921E2H
 ip_rel_flow_dec_cp__maf_cyl          EQU  0936D2H
 ip_rel_flow_fac_cp__cl_mmv           EQU  0936DEH
 ip_rel_flow_inc_cp__maf_cyl          EQU  0936EAH
-ip_t_dly_cp__maf_cyl                 EQU  09380AH
 ip_ti_lam_cp_crlc__maf_dly_mmv       EQU  094384H
 
-PUBLIC  Calc_MAF_Cyl_Delay, CanPurge_Calc_Flow, CanPurge_Calc_FuelFlow, CanPurge_Calc_LamDif, CanPurge_Calc_LamDif_2, CanPurge_Ramp_Open
-PUBLIC  L_B2692, Set_cp_state_68c
-EXTERN  Sat_Add_U16_FFFF:NEAR, Div_Frac_U16_Q16:NEAR, Div_Q16_Round:NEAR, Get_IP_Byte_X_Axis:NEAR
-EXTERN  Get_IP_Byte_Y_Axis:NEAR, Get_IP_Word_2D_Table:NEAR, Get_IP_Word_3D_Table:NEAR, Get_IP_Word_Y_Axis:NEAR
-EXTERN  Interp_S16:NEAR, Interp_U16:NEAR, Mul_Q14_Sat_S16:NEAR, Mul_Q15_Sat:NEAR
-EXTERN  Mul_S16_Hi:NEAR, Mul_U16_Hi:NEAR, Sat_Add_S16:NEAR, Sat_Add_S16_v2:NEAR
-EXTERN  Sat_Add_U16:NEAR, Sat_Sub_S16:NEAR, Sat_Sub_S16_v2:NEAR, multipied_r12_r13_UGT_r14_rets_r4:NEAR
-EXTERN  Sat_Sub_U16:NEAR
+PUBLIC  CanPurge_Calc_Flow, CanPurge_Calc_LamDif, CanPurge_Calc_LamDif_2, CanPurge_Ramp_Open, L_B2692, Set_cp_state_68c
+EXTERN  Sat_Add_U16_FFFF:NEAR, Get_IP_Word_2D_Table:NEAR, Get_IP_Word_Y_Axis:NEAR, Interp_S16:NEAR
+EXTERN  Mul_Q15_Sat:NEAR, Mul_U16_Hi:NEAR, Sat_Sub_S16:NEAR, multipied_r12_r13_UGT_r14_rets_r4:NEAR
+EXTERN  Sat_Sub_U16:NEAR, Calc_MAF_Cyl_Delay:NEAR, CanPurge_Calc_FuelFlow:NEAR
 
 S_CP_PURGE_2 SECTION CODE
 
@@ -323,176 +310,6 @@ Set_cp_state_68c:
         MOV cp_state,R4
 L_B2692:                 ; 0xb2692
         MOV R8,[R0+]
-        MOV R9,[R0+]
-        RET
-
-; ======== Calc_MAF_Cyl_Delay  (@0xb2698) ========
-        ; ------------------------------------------------------------
-        ; OEM-chain (verified by dominant output signals): Per-cylinder MAF transport-delay filter:
-        ; maf_cyl_dly / maf_cyl_old chain.
-        ; ------------------------------------------------------------
-Calc_MAF_Cyl_Delay:
-        MOV [-R0],R9
-        MOV [-R0],R8
-        MOV R12,#DATA16 POF ldpm_maf_cyl_ip_rel_flow_inc_cp
-        MOV R13,#DATA16 PAG ldpm_maf_cyl_ip_rel_flow_inc_cp
-        MOV R14,maf_cyl
-        CALLS SEG Get_IP_Word_Y_Axis, SOF Get_IP_Word_Y_Axis
-        MOV R12,#DATA16 POF ip_t_dly_cp__maf_cyl
-        MOV R13,#DATA16 PAG ip_t_dly_cp__maf_cyl
-        CALLS SEG Get_IP_Word_2D_Table, SOF Get_IP_Word_2D_Table
-        MOV lv_maf_c6c2,R4
-        MOV R12,R4
-        SHR R12,#01H
-        MOV R13,R4
-        SHR R13,#01H
-        MOV R14,#DATA16 0C000H
-        CALLS SEG multipied_r12_r13_UGT_r14_rets_r4, SOF multipied_r12_r13_UGT_r14_rets_r4
-        MOV lv_maf_c6c4,R4
-        MOV R12,lv_maf_c6c2
-        SHR R12,#06H
-        ADD R12,#DATA16 00010H
-        MOV R13,R4
-        CALLS SEG Sat_Add_U16_FFFF, SOF Sat_Add_U16_FFFF
-        MOV lv_maf_c6c6,R4
-        MOV R12,#DATA16 00010H
-        MOV R13,lv_maf_c6c2
-        SHR R13,#06H
-        CALLS SEG Sat_Sub_S16_v2, SOF Sat_Sub_S16_v2
-        MOV R13,R4
-        MOV R12,lv_maf_c6c4
-        CALLS SEG Sat_Add_S16_v2, SOF Sat_Add_S16_v2
-        MOV R12,R4
-        MOV R13,lv_maf_c6c6
-        CALLS SEG Div_Frac_U16_Q16, SOF Div_Frac_U16_Q16
-        MOV [-R0],R4
-        MOV R12,maf_cyl
-        MOV R13,maf_cyl_dly_old
-        CALLS SEG Sat_Sub_S16_v2, SOF Sat_Sub_S16_v2
-        MOV R12,R4
-        MOV R13,[R0+]
-        CALLS SEG Mul_S16_Hi, SOF Mul_S16_Hi
-        MOV R8,R4
-        MOV R12,#DATA16 00010H
-        MOV R13,lv_maf_c6c4
-        CALLS SEG Sat_Sub_S16_v2, SOF Sat_Sub_S16_v2
-        MOV R12,R4
-        MOV R13,lv_maf_c6c6
-        SHL R13,#01H
-        CALLS SEG Div_Q16_Round, SOF Div_Q16_Round
-        MOV [-R0],R4
-        MOV R12,maf_cyl_old
-        MOV R13,maf_cyl_dly
-        CALLS SEG Sat_Sub_S16_v2, SOF Sat_Sub_S16_v2
-        MOV R12,R4
-        MOV R13,[R0+]
-        CALLS SEG Mul_Q14_Sat_S16, SOF Mul_Q14_Sat_S16
-        MOV R9,R4
-        MOV R4,maf_cyl_dly
-        MOV maf_cyl_dly_old,R4
-        MOV R12,R8
-        MOV R13,R9
-        CALLS SEG Sat_Add_S16, SOF Sat_Add_S16
-        MOV R13,R4
-        MOV R12,maf_cyl_old2
-        CALLS SEG Sat_Add_S16_v2, SOF Sat_Add_S16_v2
-        MOV maf_cyl_dly,R4
-        MOV R5,maf_cyl_old
-        MOV maf_cyl_old2,R5
-        MOV R2,maf_cyl
-        MOV maf_cyl_old,R2
-        MOV R12,maf_dly_mmv
-        MOV R13,R4
-        MOV R14,DPP0:c_maf_cyl_dly_crlc
-        CALLS SEG Interp_U16, SOF Interp_U16
-        MOV maf_dly_mmv,R4
-        MOV R8,[R0+]
-        MOV R9,[R0+]
-        RET
-
-; ======== CanPurge_Calc_FuelFlow  (@0xb2794) ========
-        ; ------------------------------------------------------------
-        ; OEM-chain (verified by cp/evap/dtp/diagcp output signals + DTC): Fuel-vapor flow from canister
-        ; purge: fuel_flow_cp.
-        ; ------------------------------------------------------------
-CanPurge_Calc_FuelFlow:
-        MOV [-R0],R9
-        MOV R12,lam_dif_cp
-        MOV R13,maf_dly_mmv
-        CALLS SEG Mul_S16_Hi, SOF Mul_S16_Hi
-        MOV R12,R4
-        MOV R13,DPP0:c_fuel_fac_cp
-        CALLS SEG Div_Q16_Round, SOF Div_Q16_Round
-        MOV R13,R4
-        ASHR R13,#01H
-        MOV R12,fuel_flow_add_ad_dly
-        SHR R12,#01H
-        CALLS SEG Sat_Add_U16, SOF Sat_Add_U16
-        MOV fuel_flow_cp,R4
-        MOVB RL4,lam_sum_cp
-        JMPR cc_EQ,L_B27CC
-        SUBB RL4,#01H
-        MOVB lam_sum_cp,RL4
-        JMPR cc_UC,L_B2870
-L_B27CC:                 ; 0xb27cc
-        MOV R4,fuel_flow_cp
-        CMP R4,#00H
-        JMPR cc_SLT,L_B27DA
-        MOV R5,maf_cps_dly_2_mmv
-        JMPR cc_NE,L_B27E0
-L_B27DA:                 ; 0xb27da
-        MOV cl,ZEROS
-        JMPR cc_UC,L_B2802
-L_B27E0:                 ; 0xb27e0
-        MOV R12,fuel_flow_cp
-        ASHR R12,#02H
-        MOV R13,maf_cps_dly_2_mmv
-        CALLS SEG Div_Frac_U16_Q16, SOF Div_Frac_U16_Q16
-        MOV R9,R4
-        CMP R9,DPP0:c_cl_max_cp
-        JMPR cc_NC,L_B27FA
-        MOV R4,R9
-        JMPR cc_UC,L_B27FE
-L_B27FA:                 ; 0xb27fa
-        MOV R4,DPP0:c_cl_max_cp
-L_B27FE:                 ; 0xb27fe
-        MOV cl,R4
-L_B2802:                 ; 0xb2802
-        JNB lv_cam_ad_di_ivvt.08H,L_B2870
-        MOV R4,prs_cps
-        CMP R4,DPP0:c_prs_max_3_cps
-        JMPR cc_SLE,L_B2870
-        MOV R5,lv_cp_cf10
-        CMP R5,#00H
-        JMPR cc_SLE,L_B2870
-        MOV R12,#DATA16 POF ldpm_n_32_ip_rel_flow_min_cps
-        MOV R13,#DATA16 PAG ldpm_n_32_ip_rel_flow_min_cps
-        MOVBZ R14,n_32
-        CALLS SEG Get_IP_Byte_Y_Axis, SOF Get_IP_Byte_Y_Axis
-        MOV R12,#DATA16 POF ldpm_maf_ip_rel_flow_min_cps
-        MOV R13,#DATA16 PAG ldpm_maf_ip_rel_flow_min_cps
-        MOVBZ R14,lv_iga_cc2b
-        CALLS SEG Get_IP_Byte_X_Axis, SOF Get_IP_Byte_X_Axis
-        MOV R4,cp_state
-        CMP R4,#03H
-        JMPR cc_NE,L_B2850
-        MOV R12,#DATA16 POF ip_cl_crlc_ramp_open__n_32__maf
-        MOV R13,#DATA16 PAG ip_cl_crlc_ramp_open__n_32__maf
-        CALLS SEG Get_IP_Word_3D_Table, SOF Get_IP_Word_3D_Table
-        MOV R9,R4
-        JMPR cc_UC,L_B285E
-L_B2850:                 ; 0xb2850
-        MOV R12,#DATA16 POF ip_cl_crlc__n_32__maf
-        MOV R13,#DATA16 PAG ip_cl_crlc__n_32__maf
-        CALLS SEG Get_IP_Word_3D_Table, SOF Get_IP_Word_3D_Table
-        MOV R9,R4
-L_B285E:                 ; 0xb285e
-        MOV R12,cl_mmv
-        MOV R13,cl
-        MOV R14,R9
-        CALLS SEG Interp_U16, SOF Interp_U16
-        MOV cl_mmv,R4
-L_B2870:                 ; 0xb2870
         MOV R9,[R0+]
         RET
 

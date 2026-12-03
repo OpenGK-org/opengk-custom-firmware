@@ -1,5 +1,5 @@
 ; asw/cp/cp_deac.a66
-; Canister purge: deactivation state machine and transitions.
+; Canister purge state lookup and transitions (the task entry and resets are cp_entry.c).
 $MOD167
 $SEGMENTED
 $INCLUDE (REG167.INC)
@@ -8,56 +8,10 @@ $INCLUDE (zone_syms.inc)
 ; calibration labels used here (documented in cal/cal.inc)
 c_t_wait_ramp_open                   EQU  090750H
 
-PUBLIC  CanPurge_Ctl_Entry, CanPurge_Deac_State, CanPurge_Lookup_State, CanPurge_Reset_Gated, CanPurge_Trans_Act, CanPurge_Trans_Deac
-PUBLIC  Reset_cp_norm_deac_state_d74
-EXTERN  CanPurge_Calc_RelFlow:NEAR, CanPurge_Control_SM:NEAR, CanPurge_Reset:NEAR, CanPurge_SetAct_3:NEAR
-EXTERN  L_B1FEE:NEAR, Set_cp_state_fe8:NEAR
+PUBLIC  CanPurge_Lookup_State, CanPurge_Trans_Act, CanPurge_Trans_Deac
+EXTERN  CanPurge_Reset:NEAR, L_B1FEE:NEAR, Set_cp_state_fe8:NEAR
 
 S_CP_DEAC SECTION CODE
-
-; ======== CanPurge_Deac_State  (@0xb1d1a) ========
-        ; ------------------------------------------------------------
-        ; OEM-chain (verified by output signals): Canister-purge normal-deactivation state:
-        ; cp_state/cp_tra_state/cp_norm_deac_state.
-        ; ------------------------------------------------------------
-CanPurge_Deac_State:
-        MOVB RL4,conf_cp
-        JMPR cc_EQ,L_B1D30
-        MOV cp_state,ZEROS
-        MOV cp_tra_state,ZEROS
-        MOV cp_norm_deac_state,ZEROS
-        MOV state_cp_ctl,ZEROS
-L_B1D30:                 ; 0xb1d30
-        RETS
-
-; ======== CanPurge_Reset_Gated  (@0xb1d32) ========
-        ; ------------------------------------------------------------
-        ; Named by caller-context + body analysis (push to 100pct).
-        ; ------------------------------------------------------------
-CanPurge_Reset_Gated:
-        MOVB RL4,conf_cp
-        JMPR cc_EQ,L_B1D3C
-        CALLA cc_UC,CanPurge_Reset
-L_B1D3C:                 ; 0xb1d3c
-        RETS
-
-; ======== CanPurge_Ctl_Entry  (@0xb1d3e) ========
-        ; ------------------------------------------------------------
-        ; Named by caller-context + body analysis (push to 100pct).
-        ; ------------------------------------------------------------
-CanPurge_Ctl_Entry:
-        MOVB RL4,conf_cp
-        JMPR cc_EQ,L_B1D5E
-        CALLS SEG CanPurge_SetAct_3, SOF CanPurge_SetAct_3
-        CALLA cc_UC,CanPurge_Lookup_State
-        JNB lv_cp_act.05H,L_B1D5A
-        CALLA cc_UC,CanPurge_Control_SM
-        CALLA cc_UC,CanPurge_Calc_RelFlow
-        RETS
-L_B1D5A:                 ; 0xb1d5a
-        CALLA cc_UC,CanPurge_Reset
-L_B1D5E:                 ; 0xb1d5e
-        RETS
 
 ; ======== CanPurge_Lookup_State  (@0xb1d60) ========
         ; ------------------------------------------------------------
@@ -71,13 +25,6 @@ CanPurge_Lookup_State:
         ADD R4,#DATA16 046A6H
         MOV R4,[R4]
         JMPI cc_UC,[R4]
-
-; ======== Reset_cp_norm_deac_state_d74  (@0xb1d74) ========
-Reset_cp_norm_deac_state_d74:
-        MOV cp_norm_deac_state,ZEROS
-        MOV state_cp_ctl,ZEROS
-        MOV cp_tra_state,ZEROS
-        RET
 
 ; ======== CanPurge_Trans_Deac  (@0xb1d82) ========
         ; ------------------------------------------------------------
