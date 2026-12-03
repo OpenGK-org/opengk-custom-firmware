@@ -4,7 +4,7 @@ Issues in openc166 and its C compiler (openc166-llvm) that the move to C runs
 into; see [c-migration.md](c-migration.md). Each entry: what happens, a minimal
 repro, what the firmware does meanwhile, and its state. Found with
 openc166 0.6.0 and openc166-llvm at `465c5af` (clang 23.1.6); the states are
-checked against openc166 0.7.44 and openc166-llvm 0.2.34, which the build pins
+checked against openc166 0.7.44 and openc166-llvm 0.2.35, which the build pins
 (a state's version is the release that fixed it).
 
 | # | Issue | State |
@@ -855,6 +855,11 @@ R for 0 needs (no CMP after storing a counter).
 0.2.34: --t != 0 with t stored back is ADD t, ONES / MOV R4, t / JMP (the
 register read again after the update in memory, its MOV setting the flags),
 as the assembly (AcComp_AccIn_Tick).
+
+0.2.35: x + k stored back after a join whose paths read x (GVN keeps that
+value in a register across the calls between) reads x again at the update,
+so it is the update in memory (Task_TqConverter's B(g_f4c9)++: SUBB 0F4C9H,
+ONES, as the assembly).
 
 
 ## 24. A variable 32-bit shift calls `___lshrsi3`
