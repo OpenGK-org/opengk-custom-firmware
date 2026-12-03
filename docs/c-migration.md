@@ -309,7 +309,9 @@ isapwm). Notes:
   R9), `session.a66` (helpers whose callers read R13-R15 or RL6 after
   them), `imob/imob_smartra_2.a66` (state arms that end in imob_smartra's
   L_BD656, the shared tail that pops the dispatcher's R6 and returns for
-  it).
+  it, `cat/cat_ls.a66` (LS_Diag_Group_2 hands
+  p_lam_bank1 in R9 to Calc_LSH_Up_OBD2_Temp, which keeps it when
+  lv_cam_ad_di_ivvt bit 9 is set).
 - More callers.py false finds of the same kind as the AND/MOVBZ one: a
   word `ADD R7, R6` of two loaded bytes of which only the low byte is kept
   (Clamp_IGA_Knk_Maps, seen as "reads RH6 RH7" by Store_IGA_Knk_Ad_NVM),
