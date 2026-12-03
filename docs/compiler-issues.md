@@ -1564,7 +1564,9 @@ stay in assembly:
   exceed 16 bits, and C's own 32-bit division is a call of ___udivsi3,
   which isn't linked. With the attributes a C caller could call it:
   `long Div_S32_Signed(long n __attribute__((c166_regparam("R4"))),
-  long d __attribute__((c166_regparam("R10"))))`.
+  long d __attribute__((c166_regparam("R10"))))`. `ivvt/ivvt_hold.a66` likewise
+  calls Calc_CtrlModule_Voltage (misc_div.a66), the unsigned 32/32
+  division in the same registers.
 
 Wanted: a parameter attribute naming its register and a function attribute
 naming the result register(s), honoured by calls and definitions alike
