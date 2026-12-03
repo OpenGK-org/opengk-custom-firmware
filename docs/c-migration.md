@@ -332,7 +332,16 @@ isapwm). Notes:
   (address & 3FFFH) in the image (offset 20000H in opengk01.bin).
   The hold PWM's write to PW3 (an SFR) isn't compared by the harness.
 - `diagcp/diagcp_st7.a66` stays in assembly too (its state arms end in
-  vap.a66's L_D3586, as diagcp_cp's).
+  vap.a66's L_D3586, as diagcp_cp's), and so does `vs/vs_seq.a66`
+  (Diag_TPS_Det's `JMPI` table at 4C7EH reaches Sched_TempDiag_Task and
+  CylSeq_Cyl1-4, near arms ending in its tail L_C8C74, which pops the R9
+  it pushed).
+- A C definition with `c166_regparam` on R6-R9 still saves and restores
+  the register for its caller (checked with 0.2.40), so an assembly
+  caller that reads it afterwards keeps its value.
+- diag_dur: the condition words' bits are consumed one `_putbit` each,
+  as the assembly's `BCLR`s, not by a word `AND` an interrupt setting
+  another bit could race.
 - tps_vs: the speed divisions normalise a 32-bit divisor with `PRIOR`
   (`__builtin_clz` on a 16-bit int); a 16-bit `SHR` by 16 shifts by 0 on
   the C166 (the count is taken modulo 16), which C writes as `>> (r & 15)`.
