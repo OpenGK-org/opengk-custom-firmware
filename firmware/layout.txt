@@ -196,6 +196,7 @@ region C 0xC0000 0xD0000
     asw/stuck/stuck_tco.c
     asw/rng.c
     asw/plaus/plaus_tia.c
+    asw/tia_mes.c
     asw/tia.a66
     asw/sub.a66
     asw/tps/tps_sam.c
