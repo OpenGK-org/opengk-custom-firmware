@@ -311,7 +311,9 @@ isapwm). Notes:
   L_BD656, the shared tail that pops the dispatcher's R6 and returns for
   it, `cat/cat_ls.a66` (LS_Diag_Group_2 hands
   p_lam_bank1 in R9 to Calc_LSH_Up_OBD2_Temp, which keeps it when
-  lv_cam_ad_di_ivvt bit 9 is set).
+  lv_cam_ad_di_ivvt bit 9 is set), `can2.a66` (PUBLIC labels inside its
+  functions that the CCP code jumps to), `fmy.a66` (Find_Fmy_Slot's slot,
+  when the code isn't listed, is the R8 its caller arrives with).
 - More callers.py false finds of the same kind as the AND/MOVBZ one: a
   word `ADD R7, R6` of two loaded bytes of which only the low byte is kept
   (Clamp_IGA_Knk_Maps, seen as "reads RH6 RH7" by Store_IGA_Knk_Ad_NVM),
