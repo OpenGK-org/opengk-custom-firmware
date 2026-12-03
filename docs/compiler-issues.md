@@ -817,7 +817,8 @@ functions: 10119 with 0.2.10, 9914 with 0.2.25. 0.2.26 fixes issues 35-37
 (and, measured on the larger C of then: 15992 instructions with 0.2.10,
 15516 with 0.2.26).
 
-0.2.28 (no issue numbers; firmware C sources unchanged): words at constant
+0.2.29 (0.2.28 was tagged, not released; no issue numbers, firmware C
+sources unchanged): words at constant
 near addresses whose page offsets differ are known apart, so a store to
 0F694H no longer makes the next read of 0F890H a load again (NVM restores
 read the block's offset and page once); at -Os a call is inlined only where
