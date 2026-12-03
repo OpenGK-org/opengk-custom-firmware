@@ -4,7 +4,7 @@ Issues in openc166 and its C compiler (openc166-llvm) that the move to C runs
 into; see [c-migration.md](c-migration.md). Each entry: what happens, a minimal
 repro, what the firmware does meanwhile, and its state. Found with
 openc166 0.6.0 and openc166-llvm at `465c5af` (clang 23.1.6); the states are
-checked against openc166 0.7.43 and openc166-llvm 0.2.31, which the build pins
+checked against openc166 0.7.43 and openc166-llvm 0.2.32, which the build pins
 (a state's version is the release that fixed it).
 
 | # | Issue | State |
@@ -840,6 +840,12 @@ register into itself goes where nothing reads its high byte; a select of a
 value and a constant puts the constant on the conditional side, so the value
 is made in the result register (MULU / MOV R4, MDL / JMP cc_NV / MOV R4,
 #0FFFFH, as the assembly has it).
+
+0.2.32: x + 1 or x - 1 stored back to x after x was read (and tested) is
+SUB x, ONES / ADD x, ONES (SUBB/ADDB for a byte), as the assembly counts
+(the diagnosis timers of th_thermostat, cfa, imob_warn: 41 instructions);
+_putbit of a _Bool just returned in USR0 is BMOV w.n, USR0 (BMOVN for its
+complement), as BMOV lv.0BH, PSW.06H after the call (Calc_ER_Adapt_Mem).
 
 
 ## 24. A variable 32-bit shift calls `___lshrsi3`
