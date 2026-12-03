@@ -405,6 +405,27 @@ isapwm). Notes:
   pop its R6/R8/R9; Acq_TIA_Mes alone would port). `maf/maf_s632.a66`
   waits: its output test drives P6, PW0, PW1, PW3 and ADDRSEL2, which the
   harness doesn't compare.
+- 2026-12-03, evening: `lam/lam_close` and `bitasm` in C. lam_close's
+  LamCtl_Regulation adds R7 to ti_lam with lv_cam_ad_di_ivvt bit 9 set,
+  and R7 is the caller's unless a delay or step path set it (cat_ls ->
+  Calc_Lam_Ctl_Limits passes it through); Calc_TI_AD_ADD_MMV's correction
+  step is the caller's R6 unless an evaluation set it. Both take the
+  value as `c166_regparam`, as cur.c does. bitasm's status bytes still go
+  through kwp_bitasm_scratch/kwp_bitasm_byte so those words end as before;
+  its callers all zero-extend the local identifier (`MOVBZ R12`), which
+  the C's `unsigned char` parameter relies on, so its test doesn't give
+  R12 a high byte.
+- Also left in assembly: `imob/imob_smartra_5.a66`
+  (SMARTRA_runtime_auth_sm pushes R6 and dispatches through the table at
+  493AH into arms that pop it, as imob_fmy) and `diagcp/diagcp_intr.a66`
+  (DiagCP_State_Dispatch's `JMPI` arms end in vap.a66's L_D3586, as
+  diagcp_cp's), `int.a66` (KWP_io_adaptive_values_adjustment pushes R12
+  and R6 and dispatches through the table at 610CH into the reset arms,
+  whose shared tail L_E463C pops them) and `ivvt/ivvt_cam.a66`
+  (Calc_IVVT_CamAd_Pos's `JMPI` table at 477EH reaches IVVT_CamAd_Arm_1-3,
+  which read its R8 and end in the tail that pops its R6-R9). With these, every asw module outside
+  `sys/` and `comm/` is either C or recorded here; `tq/tq_t1.a66` (the CCP
+  main task and the halt code) waits for Phase 4.
 
 ### Phase 4: the bootloader
 
