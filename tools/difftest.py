@@ -58,8 +58,11 @@ import tarfile
 import io
 from typing import Callable, Dict, List, Optional, Tuple
 
+import ctypes
+
 import openc166
 from openc166 import sim
+from openc166.sim import _lib
 
 from layout import ASW_DPP
 
@@ -78,6 +81,27 @@ CAL_LO, CAL_HI = 0x90000, 0xA0000                  # the calibration page
 STACKS = (0xF200, 0xF380)          # register bank 0F206H, system stack, user stack
 CP, SP, USP = 0xF206, 0xF2C4, 0xF376
 CALLEE_SAVED = ("R0", "R6", "R7", "R8", "R9")
+
+# The simulator's wrappers are the cost of a call (the simulation itself is
+# a few percent of the suite): read() turns its buffer into a list, and each
+# register or named SFR is its own native call with a name lookup. These go
+# to the library directly, once per span.
+SFR = {}
+
+
+def sfr_addr(name):
+    if name not in SFR:
+        a = sim.sfr_address(name)
+        if a is None:
+            raise KeyError("unknown SFR %r" % name)
+        SFR[name] = a
+    return SFR[name]
+
+
+def read(s, a, n):
+    buf = (ctypes.c_uint8 * n)()
+    _lib.oc166_sim_read(s._h, a, buf, n)
+    return bytes(buf)
 
 
 @dataclasses.dataclass
@@ -154,6 +178,7 @@ class Image:
             self.near_sentinel[seg] = a
             self.s.break_at(a)
         self.boot = self.s.save()
+        self._dataddr = {}
         self.cal = self.s.read(CAL_LO, CAL_HI - CAL_LO)
         # the flash between the first two RAM blocks, as it is after boot:
         # the two blocks go in one write with it in between
@@ -171,6 +196,12 @@ class Image:
             if self.s.read(a, 2) == b"\xff\xff":
                 return a
         raise RuntimeError("%s: no erased word for the return breakpoint" % self.path)
+
+    def _data_address(self, a):
+        # the DPPs are ASW_DPP at every call: one simulator lookup per address
+        if a not in self._dataddr:
+            self._dataddr[a] = self.s.data_address(a)
+        return self._dataddr[a]
 
     def addr(self, name):
         try:
@@ -202,10 +233,11 @@ class Image:
         s = self.s
         s.load(self.boot)
         s.watchdog_frozen = True
-        s.sfr["PSW"] = 0
+        h = s._h
+        _lib.oc166_sim_set_sfr(h, sfr_addr("PSW"), 0)
         for n, p in enumerate(ASW_DPP):
-            s.sfr["DPP%d" % n] = p
-        s.sfr["CP"] = CP
+            _lib.oc166_sim_set_sfr(h, sfr_addr("DPP%d" % n), p)
+        _lib.oc166_sim_set_sfr(h, sfr_addr("CP"), CP)
         # Each simulator write costs the same (about 0.4 ms) whatever its
         # size, so the inputs that fall in the compared RAM go into the RAM
         # bytes here and each RAM block is written once; the rest (the
@@ -219,7 +251,7 @@ class Image:
             elif isinstance(k, str):
                 regs[k.upper()] = v
             else:
-                a = s.data_address(k) if k < 0x10000 else k
+                a = self._data_address(k) if k < 0x10000 else k
                 data = v if isinstance(v, (bytes, bytearray)) else (v & 0xFFFF).to_bytes(2, "little")
                 for lo, hi, off in RAM_OFF:
                     if lo <= a and a + len(data) <= hi:
@@ -227,6 +259,19 @@ class Image:
                         break
                 else:
                     rest.append((a, data))
+        # the return address on the system stack, in the RAM bytes: RET pops
+        # IP and the near sentinel is in the function's segment; RETS pops IP
+        # then CSP
+        if near:
+            sentinel = self.near_sentinel[self.addr(func) >> 16]
+            sp = SP - 2
+            ret = (sentinel & 0xFFFF).to_bytes(2, "little")
+        else:
+            sentinel = self.sentinel
+            sp = SP - 4
+            ret = (sentinel & 0xFFFF).to_bytes(2, "little") + (sentinel >> 16).to_bytes(2, "little")
+        lo2, hi2, off2 = RAM_OFF[2]
+        ram[off2 + sp - lo2:off2 + sp - lo2 + len(ret)] = ret
         # (each write also empties the simulator's decode cache: two writes)
         n0, n1 = RAM[0][1] - RAM[0][0], RAM[1][1] - RAM[1][0]
         s.write(RAM[0][0], ram[:n0] + self.gap + ram[n0:n0 + n1])
@@ -249,18 +294,7 @@ class Image:
                 s.r[int(k[1:])] = v
             else:
                 s.sfr[k] = v
-        if near:
-            # near return address: RET pops IP; CSP stays the function's segment
-            sentinel = self.near_sentinel[self.addr(func) >> 16]
-            sp = SP - 2
-            s.sfr["SP"] = sp
-            s.write(sp, (sentinel & 0xFFFF).to_bytes(2, "little"))
-        else:
-            # far return address: RETS pops IP, then CSP
-            sentinel = self.sentinel
-            sp = SP - 4
-            s.sfr["SP"] = sp
-            s.write(sp, (sentinel & 0xFFFF).to_bytes(2, "little") + (sentinel >> 16).to_bytes(2, "little"))
+        _lib.oc166_sim_set_sfr(h, sfr_addr("SP"), sp)
         for lo, _ in RAM[:2]:
             if not s.describe(lo).startswith("XRAM"):
                 raise RuntimeError("%04XH is %s, not XRAM (XPERCON %04X): the call would not "
@@ -277,12 +311,18 @@ class Image:
         if s.pc != sentinel:
             raise RuntimeError("%s did not return within %d instructions (stopped at %s: %s)"
                                % (func, max_instructions, s.where(), st))
-        return before, self.regs(sfrs), b"".join(s.read(lo, hi - lo) for lo, hi in RAM), s.instructions - start
+        low = read(s, RAM[0][0], RAM[1][1] - RAM[0][0])
+        mem = low[:n0] + low[RAM[1][0] - RAM[0][0]:] + read(s, RAM[2][0], RAM[2][1] - RAM[2][0])
+        return before, self.regs(sfrs), mem, s.instructions - start
 
     def regs(self, sfrs=()):
-        out = {"R%d" % i: self.s.r[i] for i in range(16)}
+        # the register bank in one read at CP (where the GPRs are)
+        s = self.s
+        h = s._h
+        bank = read(s, _lib.oc166_sim_sfr(h, sfr_addr("CP")), 32)
+        out = {"R%d" % i: bank[2 * i] | bank[2 * i + 1] << 8 for i in range(16)}
         for n in ("PSW", "MDL", "MDH", "MDC", "SP") + tuple(sfrs):
-            out[n] = self.s.sfr[n]
+            out[n] = _lib.oc166_sim_sfr(h, sfr_addr(n))
         for i in range(8):            # byte registers, for functions that return a byte in RL4
             out["RL%d" % i] = out["R%d" % i] & 0xFF
             out["RH%d" % i] = out["R%d" % i] >> 8
@@ -304,9 +344,25 @@ def random_ram(rng):
     return bytes(ram)
 
 
+def compared_spans(masks):
+    """the RAM-byte offset ranges outside the masked address ranges"""
+    spans, start = [], None
+    for off, a in enumerate(RAM_ADDR):
+        free = not any(lo <= a < hi for lo, hi in masks)
+        if free and start is None:
+            start = off
+        elif not free and start is not None:
+            spans.append((start, off))
+            start = None
+    if start is not None:
+        spans.append((start, len(RAM_ADDR)))
+    return spans
+
+
 def compare(case, ref, new, rng, verbose=False):
     failures, steps = [], [0, 0]
     masks = [STACKS] + list(case.ram_mask)
+    spans = compared_spans(masks)
     for run in range(case.runs):
         ram = random_ram(rng)
         inputs = case.inputs(rng)
@@ -335,11 +391,11 @@ def compare(case, ref, new, rng, verbose=False):
                     break
             if len(ref.calls) != len(new.calls):
                 diffs.append("calls: ref %d new %d" % (len(ref.calls), len(new.calls)))
-        if m0 != m1:
-            for off in range(len(m0)):
-                a = RAM_ADDR[off]
-                if m0[off] != m1[off] and not any(lo <= a < hi for lo, hi in masks):
-                    diffs.append("RAM %04X: ref %02X new %02X" % (a, m0[off], m1[off]))
+        for s0, s1 in spans:
+            if m0[s0:s1] != m1[s0:s1]:
+                for off in range(s0, s1):
+                    if m0[off] != m1[off]:
+                        diffs.append("RAM %04X: ref %02X new %02X" % (RAM_ADDR[off], m0[off], m1[off]))
         if diffs:
             failures.append((run, inputs, diffs))
             if len(failures) >= 5:
