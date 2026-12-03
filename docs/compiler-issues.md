@@ -4,7 +4,8 @@ Issues in openc166 and its C compiler (openc166-llvm) that the move to C runs
 into; see [c-migration.md](c-migration.md). Each entry: what happens, a minimal
 repro, what the firmware does meanwhile, and its state. Found with
 openc166 0.6.0 and openc166-llvm at `465c5af` (clang 23.1.6); the states are
-checked against openc166 0.7.35 and openc166-llvm 0.2.10, which the build pins.
+checked against openc166 0.7.39 and openc166-llvm 0.2.29, which the build pins
+(a state's version is the release that fixed it).
 
 | # | Issue | State |
 |---|-------|-------|
