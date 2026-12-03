@@ -47,7 +47,7 @@ checked against openc166 0.7.43 and openc166-llvm 0.2.31, which the build pins
 | 36 | A constant used before and after a call is kept in a callee-saved register (saved and restored) instead of loaded again | fixed (0.2.26) |
 | 37 | `__builtin_clz` is a 30-instruction bit sequence, not `PRIOR` | fixed (0.2.26) |
 | 38 | Every simulator `write` and snapshot `load` costs about 0.4 ms, whatever its size | fixed (openc166 0.7.35) |
-| 39 | The same constant stored to one of two variables becomes a store through a selected address | open |
+| 39 | The same constant stored to one of two variables becomes a store through a selected address | fixed (0.2.31) |
 
 ## 1. Near data assumes DPPn = n (blocker for C data)
 
