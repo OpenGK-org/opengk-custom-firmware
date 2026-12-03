@@ -1558,6 +1558,14 @@ stay in assembly:
   the call, i.e. results in other registers than R4:
   `unsigned f(void) __attribute__((c166_return("R13")))`, or several.
 
+- `ivvt/ivvt_freq.a66`: the PWM divider is Div_S32_Signed(0x016E3600 or
+  0x0005B8D8, frequency) - 1, a 32/32 division (misc_div.a66) taking its
+  operands in R4:R5 and R10:R11 and returning R4:R5; its quotient can
+  exceed 16 bits, and C's own 32-bit division is a call of ___udivsi3,
+  which isn't linked. With the attributes a C caller could call it:
+  `long Div_S32_Signed(long n __attribute__((c166_regparam("R4"))),
+  long d __attribute__((c166_regparam("R10"))))`.
+
 Wanted: a parameter attribute naming its register and a function attribute
 naming the result register(s), honoured by calls and definitions alike
 (the register then neither an argument register nor clobbered by the call
