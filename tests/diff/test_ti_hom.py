@@ -10,12 +10,9 @@ The routines called on the way, and EngOut_Scheduler (trap 67H), run as
 they are on random RAM; the scheduler's inj_ic_cyl0..3 are even 0-18, as
 the firmware keeps them (byte offsets into its ten-word jump tables at
 0A2526H; anything else jumps off into data). The scheduler reads timers
-T0 and T1, which count the instructions the call took to get to the trap:
-T0 is stopped (T01CON 0) at a random value; T1 keeps counting in the
-simulator all the same (compiler issue 40), so the scheduler's register
-bank (0FC16H..0FC35H), where its T1 readings and the times it derives
-from them land, is left out. What the C hands it (soi, eoi, ti_hom_bas_1,
-...) is compared as RAM.
+T0 and T1, which count the instructions the call took to get to the trap,
+so both are stopped (T01CON 0) at random values (each image's boot
+leaves them at its own).
 """
 import os
 import sys
@@ -63,6 +60,7 @@ def inputs(rng):
                  cal("c_soi_cam_diag"): b(rng.getrandbits(8)), cal("c_cam_ini_in"): b(rng.getrandbits(8))}}
     v[0xFF50] = w(0)                            # T01CON, through the bus
     v["T0"] = rng.getrandbits(16)
+    v["T1"] = rng.getrandbits(16)
     for n in ("inj_ic_cyl0", "inj_ic_cyl1", "inj_ic_cyl2", "inj_ic_cyl3"):
         v[ram(n)] = b(2 * rng.randrange(10))
     for n in ("tib", "wf_sync_fac0", "wf_sync_fac1", "ti_ch", "ti_er_ad", "ti_fac_mis", "ti_co_is", "n_C93C",
@@ -78,7 +76,7 @@ def inputs(rng):
     return v
 
 
-TESTS = [Case("Calc_TI_Inj_SOI_EOI", inputs, returns=(), runs=8000, ram_mask=[(0xFC16, 0xFC36)]),
+TESTS = [Case("Calc_TI_Inj_SOI_EOI", inputs, returns=(), runs=8000),
          Case("Calc_TI_Hom_Base", inputs, returns=(), runs=300),
          Case("Calc_AST_Enrich", inputs, returns=(), runs=1000),
          Case("Calc_TI_Pos_WallFilm", inputs, returns=(), runs=1000),
