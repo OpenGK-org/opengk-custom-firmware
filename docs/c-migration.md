@@ -309,11 +309,31 @@ isapwm). Notes:
   R9), `session.a66` (helpers whose callers read R13-R15 or RL6 after
   them), `imob/imob_smartra_2.a66` (state arms that end in imob_smartra's
   L_BD656, the shared tail that pops the dispatcher's R6 and returns for
-  it, `cat/cat_ls.a66` (LS_Diag_Group_2 hands
-  p_lam_bank1 in R9 to Calc_LSH_Up_OBD2_Temp, which keeps it when
-  lv_cam_ad_di_ivvt bit 9 is set), `can2.a66` (PUBLIC labels inside its
-  functions that the CCP code jumps to), `fmy.a66` (Find_Fmy_Slot's slot,
-  when the code isn't listed, is the R8 its caller arrives with).
+  it, `cat/cat_ls.a66` (LS_Diag_Group_1/2, entries of the task table at
+  0A2260H, call routines that read registers neither group sets:
+  Diag_LS_Down/Up_Response R8/R9 when lv_cam_ad_di_ivvt bit 9 is set,
+  Calc_Lam_Ctl_Limits R7, Calc_TI_AD_ADD_MMV an R6 an earlier callee
+  leaves; compiler issue 41 would cover single parameters, not this chain),
+  `can2.a66` (PUBLIC labels inside its functions that the CCP code jumps
+  to).
+- Compiler issue 41 (`c166_regparam`/`c166_return`, openc166-llvm 0.2.36)
+  made these C: `ivvt_freq`, `ivvt_hold` and `dtp_cp` call the 32-bit
+  divisions of misc_div.a66 (Div_S32_Signed, Calc_CtrlModule_Voltage)
+  with their operands in R4:R5 and R10:R11; `fmy.c`'s Find_Fmy_Slot takes
+  its fallback slot in R8.
+- Also left in assembly (2026-12-03, morning): `lsh/lsh_di.a66` and
+  `sub.a66` (arms reached through page-28H jump tables that read the
+  dispatcher's R9 and jump into its shared tail), `ivvt/ivvt_elec.a66`
+  (dispatches into ivvt_cam's arms), and `ivvt/ivvt_pwm.a66` for now
+  (ESFR writes with `EXTR`).
+- Test inputs: the DTC group table at 5AF2H (page 28H, 0A1AF2H) maps the
+  misfire DTCs 47h-4Ah to groups 0-3 and 24h/17h to 4/5; no other
+  descriptor has group bits. A near address in 4000H-7FFFH is 0A0000H +
+  (address & 3FFFH) in the image (offset 20000H in opengk01.bin).
+  The hold PWM's write to PW3 (an SFR) isn't compared by the harness.
+- The compiler may keep a non-volatile RAM value in a register across a
+  loop; where the assembly rereads an interrupt-fed variable in a loop
+  (adc_cp_prs in Acq_DiagCP_Pressure), the C reads it volatile.
 - More callers.py false finds of the same kind as the AND/MOVBZ one: a
   word `ADD R7, R6` of two loaded bytes of which only the low byte is kept
   (Clamp_IGA_Knk_Maps, seen as "reads RH6 RH7" by Store_IGA_Knk_Ad_NVM),
