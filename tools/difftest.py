@@ -58,11 +58,8 @@ import tarfile
 import io
 from typing import Callable, Dict, List, Optional, Tuple
 
-import ctypes
-
 import openc166
 from openc166 import sim
-from openc166.sim import _lib
 
 from layout import ASW_DPP
 
@@ -82,26 +79,9 @@ STACKS = (0xF200, 0xF380)          # register bank 0F206H, system stack, user st
 CP, SP, USP = 0xF206, 0xF2C4, 0xF376
 CALLEE_SAVED = ("R0", "R6", "R7", "R8", "R9")
 
-# The simulator's wrappers are the cost of a call (the simulation itself is
-# a few percent of the suite): read() turns its buffer into a list, and each
-# register or named SFR is its own native call with a name lookup. These go
-# to the library directly, once per span.
-SFR = {}
-
-
-def sfr_addr(name):
-    if name not in SFR:
-        a = sim.sfr_address(name)
-        if a is None:
-            raise KeyError("unknown SFR %r" % name)
-        SFR[name] = a
-    return SFR[name]
-
-
-def read(s, a, n):
-    buf = (ctypes.c_uint8 * n)()
-    _lib.oc166_sim_read(s._h, a, buf, n)
-    return bytes(buf)
+# The harness around a call costs more than the simulation (a few percent of
+# the suite): RAM in two reads, the registers and SFRs in one call each
+# (openc166 0.7.67).
 
 
 @dataclasses.dataclass
@@ -233,11 +213,10 @@ class Image:
         s = self.s
         s.load(self.boot)
         s.watchdog_frozen = True
-        h = s._h
-        _lib.oc166_sim_set_sfr(h, sfr_addr("PSW"), 0)
+        s.sfr["PSW"] = 0
         for n, p in enumerate(ASW_DPP):
-            _lib.oc166_sim_set_sfr(h, sfr_addr("DPP%d" % n), p)
-        _lib.oc166_sim_set_sfr(h, sfr_addr("CP"), CP)
+            s.sfr["DPP%d" % n] = p
+        s.sfr["CP"] = CP
         # Each simulator write costs the same (about 0.4 ms) whatever its
         # size, so the inputs that fall in the compared RAM go into the RAM
         # bytes here and each RAM block is written once; the rest (the
@@ -294,7 +273,7 @@ class Image:
                 s.r[int(k[1:])] = v
             else:
                 s.sfr[k] = v
-        _lib.oc166_sim_set_sfr(h, sfr_addr("SP"), sp)
+        s.sfr["SP"] = sp
         for lo, _ in RAM[:2]:
             if not s.describe(lo).startswith("XRAM"):
                 raise RuntimeError("%04XH is %s, not XRAM (XPERCON %04X): the call would not "
@@ -311,18 +290,15 @@ class Image:
         if s.pc != sentinel:
             raise RuntimeError("%s did not return within %d instructions (stopped at %s: %s)"
                                % (func, max_instructions, s.where(), st))
-        low = read(s, RAM[0][0], RAM[1][1] - RAM[0][0])
-        mem = low[:n0] + low[RAM[1][0] - RAM[0][0]:] + read(s, RAM[2][0], RAM[2][1] - RAM[2][0])
+        low = s.read(RAM[0][0], RAM[1][1] - RAM[0][0])
+        mem = low[:n0] + low[RAM[1][0] - RAM[0][0]:] + s.read(RAM[2][0], RAM[2][1] - RAM[2][0])
         return before, self.regs(sfrs), mem, s.instructions - start
 
     def regs(self, sfrs=()):
-        # the register bank in one read at CP (where the GPRs are)
         s = self.s
-        h = s._h
-        bank = read(s, _lib.oc166_sim_sfr(h, sfr_addr("CP")), 32)
-        out = {"R%d" % i: bank[2 * i] | bank[2 * i + 1] << 8 for i in range(16)}
-        for n in ("PSW", "MDL", "MDH", "MDC", "SP") + tuple(sfrs):
-            out[n] = _lib.oc166_sim_sfr(h, sfr_addr(n))
+        out = {"R%d" % i: v for i, v in enumerate(s.r.all())}
+        names = ("PSW", "MDL", "MDH", "MDC", "SP") + tuple(sfrs)
+        out.update(zip(names, s.sfr.many(names)))
         for i in range(8):            # byte registers, for functions that return a byte in RL4
             out["RL%d" % i] = out["R%d" % i] & 0xFF
             out["RH%d" % i] = out["R%d" % i] >> 8
