@@ -63,6 +63,7 @@ region B 0xB0000 0xC0000
     asw/acp.c
     asw/cp/cp_deac.a66
     asw/cp/cp_purge.c
+    asw/cp/cp_ctl.c
     asw/di.a66
     asw/rel.a66
     asw/cp/cp_purge_2.a66
@@ -120,6 +121,7 @@ region B 0xB0000 0xC0000
     asw/mem/mem_s57c.c
     asw/sys/sys_er.a66
     asw/imob/imob_bw.a66
+    asw/imob/imob_ctl.c
     asw/imob/imob_fail.a66
     asw/imob/imob_smartra.a66
     asw/imob/imob_dd506bbbbbbb.c
