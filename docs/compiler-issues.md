@@ -48,6 +48,7 @@ checked against openc166 0.7.43 and openc166-llvm 0.2.32, which the build pins
 | 37 | `__builtin_clz` is a 30-instruction bit sequence, not `PRIOR` | fixed (0.2.26) |
 | 38 | Every simulator `write` and snapshot `load` costs about 0.4 ms, whatever its size | fixed (openc166 0.7.35) |
 | 39 | The same constant stored to one of two variables becomes a store through a selected address | fixed (0.2.31) |
+| 40 | Timer T1 keeps counting with T01CON = 0, and `sfr["T1"]` reads 0 | open |
 
 ## 1. Near data assumes DPPn = n (blocker for C data)
 
@@ -1469,6 +1470,39 @@ each path, a direct store on each, when the select's condition is made in
 the store's block with no call between (otherwise the condition would have
 to be kept and tested again). The example is `JB 0FD8EH.2, L / MOVB NOF B,
 ZEROS / RETS / L: MOVB NOF A, ZEROS / RETS`; `Diag_IGC_Misfire` the same.
+
+## 40. Timer T1 keeps counting with T01CON = 0, and `sfr["T1"]` reads 0
+
+**Component:** openc166 simulator (`openc166.sim`, 0.7.43; test results,
+not code). Seen in `tests/diff/test_ti_hom.py`: `Calc_TI_Inj_SOI_EOI` ends
+with `TRAP #67H` (EngOut_Scheduler), which reads T1 (FE52H) to program the
+injection compares. The C reaches the trap after a different number of
+instructions than the assembly, so the scheduler reads a different T1 and
+its register bank (0FC16H, R0/R1) differs by 1-2 counts.
+
+Stopping the timers does not help: with T01CON = 0 (T0R and T1R clear),
+written either as `s.sfr["T01CON"] = 0` or through the bus
+(`s.write(0xFF50, b"\0\0")`), an instruction reading T0 sees it stopped,
+but one reading T1 sees it still counting, while `s.sfr["T1"]` reads 0
+throughout:
+
+```python
+s.load(boot); s.sfr["T01CON"] = 0
+s.pc = ...; s.run(n)              # any code, n instructions
+s.pc = 0xA9956; s.step()          # MOV R0,T1 (F2 F0 52 FE)
+# n = 0: R0 = 3E35H, n = 300: 3E3CH, n = 3000: 3E79H; s.sfr["T1"] == 0
+```
+
+(After boot T01CON = 440AH: both timers running, T1REL = 0.) Wanted: T1
+held while T1R is clear, as T0 is, and `sfr["T1"]` / `read(0xFE52)`
+returning what an instruction reads.
+
+Meanwhile `test_ti_hom` stops the timers (T0 at a random value) and masks
+the scheduler's register bank (0FC16H..0FC35H: R0/R1 take the T1 readings,
+R4..R7 times derived from them); the variables the C hands the scheduler
+are compared as RAM.
+
+**State:** open.
 
 ## Phase 1 measurements: `custom/boost_estimate`
 
