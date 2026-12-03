@@ -49,6 +49,7 @@ checked against openc166 0.7.44 and openc166-llvm 0.2.35, which the build pins
 | 38 | Every simulator `write` and snapshot `load` costs about 0.4 ms, whatever its size | fixed (openc166 0.7.35) |
 | 39 | The same constant stored to one of two variables becomes a store through a selected address | fixed (0.2.31) |
 | 40 | Timer T1 keeps counting with T01CON = 0, and `sfr["T1"]` reads 0 | fixed (openc166 0.7.44) |
+| 41 | No way to pass a parameter or take a result in a register other than R12-R15 / R4 | open |
 
 ## 1. Near data assumes DPPn = n (blocker for C data)
 
@@ -1522,6 +1523,48 @@ set that way start and stop T0, T1, T7 and T8, and their counts read that
 way are the ones an instruction reads. With `T01CON = 0` from the boot
 snapshot, T1 stays at 3E36H, `MOV R0, T1` and `sfr["T1"]` both give 3E36H
 (0.7.43: 3E3CH, 3E79H, ... against 0).
+
+## 41. No way to pass a parameter or take a result in a register other than R12-R15 / R4
+
+**Component:** clang front and back end (feature request). Some assembly
+interfaces pass values in other registers, so the modules on either side
+stay in assembly:
+
+- `cat/cat_ls.a66`: LS_Diag_Group_2 loads `R9 = p_lam_bank1` and calls
+  Calc_LSH_Up_OBD2_Temp (comm_lsh_2.a66), which uses the R9 it arrives
+  with as its structure pointer when lv_cam_ad_di_ivvt bit 9 is set. A C
+  caller needs to say "this argument goes in R9":
+
+  ```c
+  void Calc_LSH_Up_OBD2_Temp(unsigned bank __attribute__((c166_regparam("R9"))))
+      __asm__("CALC_LSH_UP_OBD2_TEMP");
+  Calc_LSH_Up_OBD2_Temp(ZS_U16(p_lam_bank1));   /* MOV R9, p_lam_bank1 */
+  ```
+
+- `fmy.a66`: Find_Fmy_Slot(code) keeps a slot index in R8 and, when the
+  code isn't in the list, uses the R8 it arrived with (its caller, vin.c,
+  is C and leaves R8 alone). A C definition needs to read R8 on entry as a
+  parameter:
+
+  ```c
+  void Find_Fmy_Slot(unsigned code, unsigned char slot __attribute__((c166_regparam("R8"))))
+      __asm__("FIND_FMY_SLOT");
+  ```
+
+  (vin.c keeps declaring it with `code` only, so R8 stays whatever it
+  holds, as now.)
+
+- `session.a66` (possibly): helpers whose callers read R13-R15 or RL6 after
+  the call, i.e. results in other registers than R4:
+  `unsigned f(void) __attribute__((c166_return("R13")))`, or several.
+
+Wanted: a parameter attribute naming its register and a function attribute
+naming the result register(s), honoured by calls and definitions alike
+(the register then neither an argument register nor clobbered by the call
+beyond the result). Meanwhile those modules stay in assembly
+([c-migration.md](c-migration.md)).
+
+**State:** open.
 
 ## Phase 1 measurements: `custom/boost_estimate`
 
