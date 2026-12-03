@@ -43,5 +43,5 @@ def inputs(rng):
 
 
 TESTS = [Case("Calc_N_SP_IS_MAX", inputs, returns=(), runs=3000),
-         Case("NVM_Save_s5b2", inputs, returns=(), runs=300, ram_mask=[(0xE7A4, 0xE7A6)]),
+         Case("NVM_Save_s5b2", inputs, returns=(), runs=300, ram_mask=[(0xE7A4, 0xE7A6)], watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15"),)),
          Case("Restore_TQ_Dif_IS_Ad", inputs, returns=(), runs=3000)]

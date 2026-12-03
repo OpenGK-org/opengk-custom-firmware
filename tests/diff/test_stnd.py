@@ -59,5 +59,5 @@ def inputs(rng):
 TESTS = [Case("Calc_Ratio_TQI_Bas_Stnd", inputs, returns=(), runs=6000),
          Case("Calc_Ratio_TQI_Max_Stnd", inputs, returns=(), runs=3000),
          Case("Set_ratio_tqi_bas_max_stnd_2_750", inputs, returns=(), runs=20),
-         Case("NVM_Save_s5d8", inputs, returns=(), runs=300, ram_mask=[(0xE7A4, 0xE7A6)]),
+         Case("NVM_Save_s5d8", inputs, returns=(), runs=300, ram_mask=[(0xE7A4, 0xE7A6)], watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15"),)),
          Case("Set_tqi_av_ems_7dc", inputs, returns=(), runs=20)]

@@ -30,4 +30,4 @@ def inputs(rng):
 
 TESTS = [Case("Calc_Fac_IGA_Max_Knk", inputs, returns=(), runs=2000),
          Case("Clamp_IGA_Knk_Maps", inputs, returns=(), runs=500),
-         Case("Store_Knks_Gain_NVM", inputs, returns=(), runs=300, ram_mask=[(0xE7A4, 0xE7A6)])]
+         Case("Store_Knks_Gain_NVM", inputs, returns=(), runs=300, ram_mask=[(0xE7A4, 0xE7A6)], watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15"),))]

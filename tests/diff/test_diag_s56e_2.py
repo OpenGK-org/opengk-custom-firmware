@@ -19,5 +19,5 @@ def inputs(rng):
             ram("can_fd58"): 0}
 
 
-TESTS = [Case("NVM_Save_s56e", inputs, returns=(), runs=1000),
-         Case("NVM_Save_s574", inputs, returns=(), runs=1000)]
+TESTS = [Case("NVM_Save_s56e", inputs, returns=(), runs=1000, watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15"),)),
+         Case("NVM_Save_s574", inputs, returns=(), runs=1000, watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15"),))]

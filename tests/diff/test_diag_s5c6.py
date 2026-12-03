@@ -38,8 +38,8 @@ def inputs(rng):
 
 
 M = [(0xE7A4, 0xE7A6)]
-TESTS = [Case("NVM_Save_s1fa", inputs, returns=(), runs=300, ram_mask=M),
+TESTS = [Case("NVM_Save_s1fa", inputs, returns=(), runs=300, ram_mask=M, watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15"),)),
          Case("Calc_Fcut_State", inputs, returns=(), runs=5000),
          Case("NVM_Restore_s5c6", inputs, returns=(), runs=2000),
-         Case("NVM_Save_s5c6", inputs, returns=(), runs=300, ram_mask=M),
+         Case("NVM_Save_s5c6", inputs, returns=(), runs=300, ram_mask=M, watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15"),)),
          Case("Reset__ctr_km_mil_on_166", inputs, returns=(), runs=50)]

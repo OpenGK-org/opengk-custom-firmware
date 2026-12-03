@@ -58,7 +58,7 @@ def inputs(rng):
 
 
 TESTS = [Case("Set_lv_conf_mis", inputs, returns=(), runs=500),
-         Case("NVM_Save_s640", inputs, returns=(), runs=200),
+         Case("NVM_Save_s640", inputs, returns=(), runs=200, watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15"),)),
          Case("AcComp_AccIn_Ctl", inputs, returns=(), runs=8000),
          Case("AcComp_AccIn_Alt", inputs, returns=(), runs=3000),
          Case("AcComp_AccIn_VS", inputs, returns=(), runs=3000),

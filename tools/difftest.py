@@ -96,6 +96,11 @@ class Case:
     runs        random runs
     ram_mask    [(start, end)] RAM ranges left out of the comparison
     near        a near function (RET): it returns to an erased word in its own segment
+    watch       calls to compare, in order: function names, or (name, ptr, len) to
+                also compare the len bytes at ptr (register names: ("NAME", "R14",
+                "R15")); R12-R15 are recorded at each entry. A ptr into the stacks
+                (a word on the user stack, compiler issue 36) is recorded as
+                "stack" and its bytes left out.
     """
     func: str
     inputs: Callable[[random.Random], Dict] = lambda rng: {}
@@ -106,6 +111,7 @@ class Case:
     ram_mask: List[Tuple[int, int]] = dataclasses.field(default_factory=list)
     max_instructions: int = 200_000
     near: bool = False          # a near function (RET, called with CALLA/CALLR)
+    watch: Tuple = ()           # calls compared, see above
 
 
 class Image:
@@ -155,7 +161,27 @@ class Image:
         except KeyError:
             raise SystemExit("%s: no PUBLIC label %s" % (self.path, name))
 
-    def call(self, func, ram, inputs, max_instructions, sfrs=(), near=False):
+    def _watch(self, watch):
+        """breakpoints that record each call in self.calls and never stop"""
+        self.calls, ids = [], []
+        for w in watch:
+            name, ptr, ln = (w, None, None) if isinstance(w, str) else w
+
+            def record(s, name=name, ptr=ptr, ln=ln):
+                regs = tuple(s.r[i] for i in range(12, 16))
+                data = None
+                if ptr:
+                    p = s.r[int(ptr[1:])]
+                    if STACKS[0] <= p < STACKS[1]:
+                        regs, data = tuple("stack" if s.r[i] == p else s.r[i] for i in range(12, 16)), "stack"
+                    else:
+                        data = bytes(s.read(s.data_address(p), s.r[int(ln[1:])]))
+                self.calls.append((name, regs, data))
+                return False
+            ids.append(self.s.break_at(self.addr(name), record))
+        return ids
+
+    def call(self, func, ram, inputs, max_instructions, sfrs=(), near=False, watch=()):
         s = self.s
         s.load(self.boot)
         s.watchdog_frozen = True
@@ -225,7 +251,12 @@ class Image:
         before = self.regs(sfrs)
         s.pc = self.addr(func)
         start = s.instructions
-        st = s.run(max_instructions)
+        ids = self._watch(watch)
+        try:
+            st = s.run(max_instructions)
+        finally:
+            for i in ids:
+                s.delete(i)
         if s.pc != sentinel:
             raise RuntimeError("%s did not return within %d instructions (stopped at %s: %s)"
                                % (func, max_instructions, s.where(), st))
@@ -265,9 +296,9 @@ def compare(case, ref, new, rng, verbose=False):
         # the register bank lives in the compared RAM: R1..R15 start random unless given
         sfrs = sorted({"PSW" if r == "USR0" else r for r in case.returns
                        if not re.fullmatch(r"R[LH]?\d+", r)})
-        b0, a0, m0, n0 = ref.call(case.func, ram, inputs, case.max_instructions, sfrs, case.near)
+        b0, a0, m0, n0 = ref.call(case.func, ram, inputs, case.max_instructions, sfrs, case.near, case.watch)
         b1, a1, m1, n1 = new.call(case.new_func or case.func, ram, inputs, case.max_instructions, sfrs,
-                                  case.near)
+                                  case.near, case.watch)
         steps[0] += n0
         steps[1] += n1
         diffs = []
@@ -280,6 +311,13 @@ def compare(case, ref, new, rng, verbose=False):
         for r in CALLEE_SAVED + tuple(case.preserves):
             if a1[r] != b1[r]:
                 diffs.append("%s not preserved: %04X -> %04X" % (r, b1[r], a1[r]))
+        if case.watch and ref.calls != new.calls:
+            for i, (c0, c1) in enumerate(zip(ref.calls, new.calls)):
+                if c0 != c1:
+                    diffs.append("call %d: ref %s new %s" % (i, c0, c1))
+                    break
+            if len(ref.calls) != len(new.calls):
+                diffs.append("calls: ref %d new %d" % (len(ref.calls), len(new.calls)))
         if m0 != m1:
             for off in range(len(m0)):
                 a = RAM_ADDR[off]

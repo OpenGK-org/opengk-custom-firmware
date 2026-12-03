@@ -35,4 +35,4 @@ def inputs(rng):
 
 TESTS = [Case(f, inputs, returns=(), runs=r) for f, r in
          (("NVM_Restore_s1a4", 3000), ("Set_maf_fac_alti_mmv_7a6", 50), )] + \
-        [Case("NVM_Save_s1a4", inputs, returns=(), runs=1000, ram_mask=[(0xE7A4, 0xE7A6)])]
+        [Case("NVM_Save_s1a4", inputs, returns=(), runs=1000, ram_mask=[(0xE7A4, 0xE7A6)], watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15"),))]

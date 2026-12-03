@@ -48,5 +48,5 @@ M = [(0xE7A4, 0xE7A6)]
 TESTS = [Case("LamAdapt_TI_NVM_Restore", inputs, returns=(), runs=5000),
          Case("Reset_ctr_cold_st_b96", inputs, returns=(), runs=100),
          Case("Lam_Adapt_Init_NVM", inputs, returns=(), runs=1000),
-         Case("NVM_Save_s1b4", inputs, returns=(), runs=1000, ram_mask=M),
+         Case("NVM_Save_s1b4", inputs, returns=(), runs=1000, ram_mask=M, watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15"),)),
          Case("Calc_Conf_CatEff", inputs, returns=(), runs=500)]

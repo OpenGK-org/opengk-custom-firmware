@@ -22,4 +22,4 @@ def inputs(rng):
 
 
 TESTS = [Case("SMARTRA_disable", inputs, returns=(), runs=200),
-         Case("SMARTRA_Save_data_to_EEPROM", inputs, returns=(), runs=1000)]
+         Case("SMARTRA_Save_data_to_EEPROM", inputs, returns=(), runs=1000, watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15"),))]

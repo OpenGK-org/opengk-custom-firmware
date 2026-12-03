@@ -47,10 +47,10 @@ def inputs(rng):
 
 
 M = [(0xE7A4, 0xE7A6)]
-TESTS = [Case("NVM_Save_s00c", inputs, returns=(), runs=500, ram_mask=M),
-         Case("Store_TRT_NVM", inputs, returns=(), runs=500),
-         Case("Inc_Ctr_f896_NVM", inputs, returns=(), runs=500),
-         Case("NVM_Save_s56a", inputs, returns=(), runs=500, ram_mask=M),
+TESTS = [Case("NVM_Save_s00c", inputs, returns=(), runs=500, ram_mask=M, watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15"),)),
+         Case("Store_TRT_NVM", inputs, returns=(), runs=500, watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15"),)),
+         Case("Inc_Ctr_f896_NVM", inputs, returns=(), runs=500, watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15"),)),
+         Case("NVM_Save_s56a", inputs, returns=(), runs=500, ram_mask=M, watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15"),)),
          Case("Set_PL_Flags", inputs, returns=(), runs=200),
          Case("Set_Conf_Ad_Rst", inputs, returns=(), runs=100),
          Case("Parse_Serial_Nibbles", inputs, returns=("R4",), runs=300, near=True)]

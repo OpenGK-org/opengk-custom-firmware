@@ -51,4 +51,4 @@ def inputs(rng):
 TESTS = [Case("Learn_TPS_AdMmv_IS", inputs, returns=(), runs=5000),
          Case("Restore_TPS_AdMmv_IS", inputs, returns=(), runs=4000),
          Case("Calc_TPS_AD_MMV_IS", inputs, returns=(), runs=3000),
-         Case("NVM_Save_s1b0", inputs, returns=(), runs=300, ram_mask=[(0xE7A4, 0xE7A6)])]
+         Case("NVM_Save_s1b0", inputs, returns=(), runs=300, ram_mask=[(0xE7A4, 0xE7A6)], watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15"),))]

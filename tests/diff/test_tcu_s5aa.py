@@ -38,9 +38,9 @@ def inputs(rng):
 
 M = [(0xE7A4, 0xE7A6)]
 TESTS = [Case("NVM_Restore_s5aa", inputs, returns=(), runs=2000),
-         Case("NVM_Save_s5aa", inputs, returns=(), runs=300, ram_mask=M),
+         Case("NVM_Save_s5aa", inputs, returns=(), runs=300, ram_mask=M, watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15"),)),
          Case("Reset_lv_conf_mis_59c", inputs, returns=(), runs=50),
          Case("NVM_Restore_s5ae", inputs, returns=(), runs=2000),
-         Case("NVM_Save_s5ae", inputs, returns=(), runs=300, ram_mask=M),
+         Case("NVM_Save_s5ae", inputs, returns=(), runs=300, ram_mask=M, watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15"),)),
          Case("Reset_lv_conf_mis_69a", inputs, returns=(), runs=50),
          Case("Reset_CAN_AsrAbs", inputs, returns=(), runs=50)]

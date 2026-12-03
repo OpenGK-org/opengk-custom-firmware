@@ -33,4 +33,4 @@ def inputs(rng):
 
 TESTS = [Case("NVM_Restore_s1a8", inputs, returns=(), runs=3000),
          Case("Tail_f0c400c_918", inputs, returns=(), runs=100),
-         Case("NVM_Save_s1a8", inputs, returns=(), runs=500, ram_mask=[(0xE7A4, 0xE7A6)])]
+         Case("NVM_Save_s1a8", inputs, returns=(), runs=500, ram_mask=[(0xE7A4, 0xE7A6)], watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15"),))]
