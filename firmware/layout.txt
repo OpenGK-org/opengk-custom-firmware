@@ -116,7 +116,7 @@ region B 0xB0000 0xC0000
     asw/red.c
     asw/wf.a66
     asw/ti/ti_vo.c
-    asw/osc.a66
+    asw/osc.c
     asw/mem/mem_s57c.c
     asw/sys/sys_er.a66
     asw/imob/imob_bw.a66
