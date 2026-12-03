@@ -384,6 +384,27 @@ isapwm). Notes:
   GitHub's 6-hour job limit (the run for th_thermostat on 2026-12-01 was
   cancelled in the differential tests and never released). Locally it
   runs under `nice -n 19` at about 4 jobs, as the machine is shared.
+- 2026-12-03, afternoon: `cur` and `knk/knk_iga` in C. cur's two response
+  diagnoses (front and rear O2 sensor) are one body inlined per side
+  with its field offsets, bits and calibration as constants of the side;
+  `_putbit` takes the folded bit numbers. Diag_LS_Up/Down_Response take
+  R8/R9 as `c166_regparam`: with lv_cam_ad_di_ivvt bit 9 set the
+  assembly used the caller's (cat_ls) registers as the current-on/-off
+  voltages. knk_iga's knock function needed targeted test modes (speed
+  and load 0 put the adaptation map index at 0; constant limit maps give
+  a step of 8000h) before its mutants died; random inputs rarely reach
+  the adaptation.
+- Also left in assembly (2026-12-03, afternoon): `imob/imob_bw.a66`
+  (Imob_SecuritySpeedCheck, Imob_BW_Update, Imob_SetFmy and
+  Imob_BW_Update_2 are arms of Imob_Init's `JMPI` table at 48F8H, ending
+  in its tail that drops its frame and pops R6-R9), `imob/imob_fmy.a66`
+  (SMARTRA_auth_protocol_sm pushes R6 and dispatches through the table at
+  4928H into arms that pop it; the rest of the module would need a split)
+  and `tia.a66` (Acq_TCO_Mes leaves R8/R9 set and jumps into
+  Diag_TCO_Sub, Reset_TCO_Diag and the `JMPI` table at 4C88H, whose arms
+  pop its R6/R8/R9; Acq_TIA_Mes alone would port). `maf/maf_s632.a66`
+  waits: its output test drives P6, PW0, PW1, PW3 and ADDRSEL2, which the
+  harness doesn't compare.
 
 ### Phase 4: the bootloader
 
