@@ -244,6 +244,7 @@ region D 0xD0000 0xE0000
     asw/mecha.c
     asw/leak.c
     asw/evap/evap_s200.c
+    asw/diagcp/diagcp_cdn.c
     asw/diagcp/diagcp_intr.a66
     asw/diagcp/diagcp_cp.a66
     asw/dtp/dtp_st6.a66
