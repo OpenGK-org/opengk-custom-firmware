@@ -38,6 +38,8 @@ CFLAGS = [
     "-ffreestanding", "-fno-builtin", "-nostdlibinc",
     "-Wall", "-Wextra", "-Werror",
     "-fno-ident",
+    # no switch lookup tables: they are constants of the module's own
+    "-fno-jump-tables",
 ]
 
 
