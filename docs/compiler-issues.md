@@ -817,6 +817,21 @@ functions: 10119 with 0.2.10, 9914 with 0.2.25. 0.2.26 fixes issues 35-37
 (and, measured on the larger C of then: 15992 instructions with 0.2.10,
 15516 with 0.2.26).
 
+0.2.28 (no issue numbers; firmware C sources unchanged): words at constant
+near addresses whose page offsets differ are known apart, so a store to
+0F694H no longer makes the next read of 0F890H a load again (NVM restores
+read the block's offset and page once); at -Os a call is inlined only where
+that costs no code (a helper with two callers stays a near CALL;
+always_inline and the one call of a static function still inline), less
+code but a CALL/RET where a copy was; c166.h's _putbit is one instruction
+(BMOV x.n, w.m from a bit, CMP / BMOV x.n, C or Z from a compare, BSET/BCLR
+on the paths of an ||; it orders memory accesses as the inline assembly
+did); min(*p + c, 80H) on bytes compares with CMPB; _mkfp(lin & 3FFFH,
+lin >> 14) of a linear address is EXTS hi, [lo] (Calc_IGA_Ad2_Knk's loop);
+a far byte stored or tested for 0 needs no MOVBZ/CMP. Against the assembly,
+722 converted functions: code 10.4 % smaller (6.6 % with 0.2.10);
+instructions run in the 737 differential cases 8.4 % fewer.
+
 
 ## 24. A variable 32-bit shift calls `___lshrsi3`
 
