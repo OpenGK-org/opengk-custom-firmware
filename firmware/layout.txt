@@ -283,7 +283,7 @@ region D 0xD0000 0xE0000
     asw/diag/diag_s56e.c
     asw/diag/diag_s56e_2.c
     asw/sf.c
-    asw/ti/ti_hom.a66
+    asw/ti/ti_hom.c
     asw/fco.c
     asw/maf/maf_s632.a66
     asw/comm/comm_magic.a66
