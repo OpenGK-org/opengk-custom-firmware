@@ -331,6 +331,11 @@ isapwm). Notes:
   descriptor has group bits. A near address in 4000H-7FFFH is 0A0000H +
   (address & 3FFFH) in the image (offset 20000H in opengk01.bin).
   The hold PWM's write to PW3 (an SFR) isn't compared by the harness.
+- `diagcp/diagcp_st7.a66` stays in assembly too (its state arms end in
+  vap.a66's L_D3586, as diagcp_cp's).
+- tps_vs: the speed divisions normalise a 32-bit divisor with `PRIOR`
+  (`__builtin_clz` on a 16-bit int); a 16-bit `SHR` by 16 shifts by 0 on
+  the C166 (the count is taken modulo 16), which C writes as `>> (r & 15)`.
 - The compiler may keep a non-volatile RAM value in a register across a
   loop; where the assembly rereads an interrupt-fed variable in a loop
   (adc_cp_prs in Acq_DiagCP_Pressure), the C reads it volatile.
