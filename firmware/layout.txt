@@ -214,7 +214,7 @@ region C 0xC0000 0xD0000
     asw/tps/tps_sam.c
     asw/tps/tps_mmv.c
     asw/tps/tps_vs.c
-    asw/diag/diag_s3da.a66
+    asw/diag/diag_s3da.c
     asw/backup.c
     asw/diag/diag_by.c
     asw/cp/cp_hb.c
