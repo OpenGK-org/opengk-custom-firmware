@@ -47,7 +47,7 @@ region A 0xA3F1A 0xB0000
     asw/cle.c
 
 region B 0xB0000 0xC0000
-    asw/ivvt/ivvt_ocv.a66
+    asw/ivvt/ivvt_ocv.c
     asw/ivvt/ivvt_freq.c
     asw/lamb/lamb_afl.c
     asw/fcut.c
