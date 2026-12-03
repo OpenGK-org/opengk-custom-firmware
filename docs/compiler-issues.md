@@ -4,7 +4,7 @@ Issues in openc166 and its C compiler (openc166-llvm) that the move to C runs
 into; see [c-migration.md](c-migration.md). Each entry: what happens, a minimal
 repro, what the firmware does meanwhile, and its state. Found with
 openc166 0.6.0 and openc166-llvm at `465c5af` (clang 23.1.6); the states are
-checked against openc166 0.7.39 and openc166-llvm 0.2.29, which the build pins
+checked against openc166 0.7.43 and openc166-llvm 0.2.31, which the build pins
 (a state's version is the release that fixed it).
 
 | # | Issue | State |
@@ -835,6 +835,12 @@ a far byte stored or tested for 0 needs no MOVBZ/CMP. Against the assembly,
 722 converted functions: code 10.4 % smaller (6.6 % with 0.2.10);
 instructions run in the 737 differential cases 8.4 % fewer.
 
+0.2.31 (0.2.30 was tagged, not released): issue 39; a MOVBZ/MOVBS of a
+register into itself goes where nothing reads its high byte; a select of a
+value and a constant puts the constant on the conditional side, so the value
+is made in the result register (MULU / MOV R4, MDL / JMP cc_NV / MOV R4,
+#0FFFFH, as the assembly has it).
+
 
 ## 24. A variable 32-bit shift calls `___lshrsi3`
 
@@ -1451,7 +1457,12 @@ Wanted: keep (or split back) the two stores when both addresses are
 constant near addresses. Workaround: none needed (correct code);
 `Diag_IGC_Misfire` runs 5 instructions where the assembly ran 3.
 
-**State:** open.
+**State:** fixed in openc166-llvm 0.2.31: a store through a select (or a
+PHI in its block) of near globals or constant near addresses goes back onto
+each path, a direct store on each, when the select's condition is made in
+the store's block with no call between (otherwise the condition would have
+to be kept and tested again). The example is `JB 0FD8EH.2, L / MOVB NOF B,
+ZEROS / RETS / L: MOVB NOF A, ZEROS / RETS`; `Diag_IGC_Misfire` the same.
 
 ## Phase 1 measurements: `custom/boost_estimate`
 
