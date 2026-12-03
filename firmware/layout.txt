@@ -221,7 +221,7 @@ region C 0xC0000 0xD0000
     asw/sys/sys_inhibit.a66
     asw/rbm/rbm_states.c
     asw/isapwm.c
-    asw/lam/lam_close.a66
+    asw/lam/lam_close.c
     asw/vls/vls_struct.c
     asw/dtc/dtc_fsd.c
     asw/lam/lam_close_2.c
