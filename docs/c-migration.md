@@ -225,7 +225,8 @@ Left in assembly for now, with the reason:
   and near targets that jump into the shared tails of the purge state
   machine (L_B1FEE, L_B2692), which pop what the dispatcher pushed.
 - `ivvt/ivvt_ocv.a66`: IVVT_OCV_Meas_1 tests RL6 without setting it when
-  p_ivvt_cam_s isn't 0CBCAH (the caller's R6).
+  p_ivvt_cam_s isn't 0CBCAH (the caller's R6). C since 2026-12-03 (R6 as a
+  `c166_regparam`, see below).
 - `diag/diag_output.a66`: interrupt-time helpers in a section fixed at
   0A3750H, writing the ESFRs (`EXTR`) and leaving USR0.
 - `misc/misc_div.a66`: a 32-bit division runtime with its own convention
@@ -235,7 +236,8 @@ Left in assembly for now, with the reason:
   what the bootloader reads (Phase 4).
 - `cp/cp_purge_2.a66`, `fuel/fuel_flow.a66`: jump-table targets that end
   in a shared tail popping R8/R9 their dispatcher pushed.
-- `cps.a66`: CanPurgeSol_Adapt stores the caller's R9 on some paths.
+- `cps.a66`: CanPurgeSol_Adapt stores the caller's R9 on some paths. C
+  since 2026-12-03 (R9 as a `c166_regparam`).
 - `seg/seg_er_2.a66`: Mul_Div_S16 relies on DIVL's result on overflow.
 - `sys/sys_sub32.a66` (ADDRSEL2, interrupt-time write), `can1.a66` (CAN
   hardware), and `sys/`, `comm/` generally (drivers, interrupts) until
@@ -335,7 +337,7 @@ isapwm). Notes:
   vap.a66's L_D3586, as diagcp_cp's), and so does `vs/vs_seq.a66`
   (Diag_TPS_Det's `JMPI` table at 4C7EH reaches Sched_TempDiag_Task and
   CylSeq_Cyl1-4, near arms ending in its tail L_C8C74, which pops the R9
-  it pushed).
+  it pushed; the rest is split off, see 2026-12-03, night).
 - A C definition with `c166_regparam` on R6-R9 still saves and restores
   the register for its caller (checked with 0.2.40), so an assembly
   caller that reads it afterwards keeps its value.
@@ -399,10 +401,11 @@ isapwm). Notes:
   Imob_BW_Update_2 are arms of Imob_Init's `JMPI` table at 48F8H, ending
   in its tail that drops its frame and pops R6-R9), `imob/imob_fmy.a66`
   (SMARTRA_auth_protocol_sm pushes R6 and dispatches through the table at
-  4928H into arms that pop it; the rest of the module would need a split)
+  4928H into arms that pop it; the rest of the module is split off below)
   and `tia.a66` (Acq_TCO_Mes leaves R8/R9 set and jumps into
   Diag_TCO_Sub, Reset_TCO_Diag and the `JMPI` table at 4C88H, whose arms
-  pop its R6/R8/R9; Acq_TIA_Mes alone would port). `maf/maf_s632.a66`
+  pop its R6/R8/R9; Acq_TIA_Mes alone would port, and does since the
+  split below). `maf/maf_s632.a66`
   waits: its output test drives P6, PW0, PW1, PW3 and ADDRSEL2, which the
   harness doesn't compare.
 - 2026-12-03, evening: `lam/lam_close` and `bitasm` in C. lam_close's
@@ -419,13 +422,37 @@ isapwm). Notes:
   (SMARTRA_runtime_auth_sm pushes R6 and dispatches through the table at
   493AH into arms that pop it, as imob_fmy) and `diagcp/diagcp_intr.a66`
   (DiagCP_State_Dispatch's `JMPI` arms end in vap.a66's L_D3586, as
-  diagcp_cp's), `int.a66` (KWP_io_adaptive_values_adjustment pushes R12
+  diagcp_cp's; its other functions are split off below), `int.a66` (KWP_io_adaptive_values_adjustment pushes R12
   and R6 and dispatches through the table at 610CH into the reset arms,
   whose shared tail L_E463C pops them) and `ivvt/ivvt_cam.a66`
   (Calc_IVVT_CamAd_Pos's `JMPI` table at 477EH reaches IVVT_CamAd_Arm_1-3,
-  which read its R8 and end in the tail that pops its R6-R9). With these, every asw module outside
-  `sys/` and `comm/` is either C or recorded here; `tq/tq_t1.a66` (the CCP
-  main task and the halt code) waits for Phase 4.
+  which read its R8 and end in the tail that pops its R6-R9). With these,
+  every asw module outside `sys/` and `comm/` is either C or recorded
+  here; `tq/tq_t1.a66` (the CCP main task and the halt code) waits for
+  Phase 4.
+- 2026-12-03, night: mixed modules split. The functions that port move to
+  a new C module listed right before the assembly one in the layout (same
+  segment, so near calls and `JMPA` into them still reach), and the
+  assembly keeps what can't port, with its unused labels and externs
+  dropped:
+  - `tia_mes.c` (Acq_TIA_Mes, near) from `tia.a66` (Acq_TCO_Mes stays);
+  - `imob/imob_fmy_dtc.c` (Imob_CommErr_DTC, Reset_lv_fmy_imob_f86,
+    Imob_DTC_Fmy) from `imob/imob_fmy.a66` (SMARTRA_auth_protocol_sm
+    stays). L_BCF10 and L_BCF16, labels inside Imob_CommErr_DTC that
+    imob_smartra.a66 jumps to (`JMPA`), the table at 0A0918H holds and
+    imob_dd506bbbbbbb.c calls, pass nothing and become functions;
+  - `diagcp/diagcp_cdn.c` (Log_Event_f97a, DiagCP_IntrState and
+    DiagCP_CDN_Check, the last two near) from `diagcp/diagcp_intr.a66`
+    (DiagCP_State_Dispatch stays and calls DiagCP_IntrState);
+  - `vs/vs_speed.c` (EngSpeedLimit_Coord, Calc_VS_RR, Acq_TIA_TCO_Inputs,
+    Calc_TIA_TCO_Plaus and two small ones) from `vs/vs_seq.a66`
+    (Diag_TPS_Det and its arms stay). `SUBB sum_rr,ONES` is an increment.
+  Whole modules that the register-parameter attributes now cover: `cps`
+  (CanPurgeSol_Adapt, a scheduler task, keeps the R9 it found) and
+  `ivvt/ivvt_ocv` (IVVT_OCV_Meas_1's RL6 from its C caller). callers.py
+  reports a high byte read on entry where C copies a whole register after
+  a byte load (`MOV R2,R1` before a `CMPB RL2`) or shifts the byte out
+  (`SHL R4,#8`); those are false finds.
 
 ### Phase 4: the bootloader
 
