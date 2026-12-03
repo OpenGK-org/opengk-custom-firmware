@@ -229,7 +229,7 @@ region C 0xC0000 0xD0000
     asw/sys/sys_stack.a66
 
 region D 0xD0000 0xE0000
-    asw/lam/lam_ls.a66
+    asw/lam/lam_ls.c
     asw/vol.c
     asw/ar/ar_kgh.c
     asw/diag/diag_s1a8.c
