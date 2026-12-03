@@ -123,6 +123,7 @@ region B 0xB0000 0xC0000
     asw/imob/imob_fail.a66
     asw/imob/imob_smartra.a66
     asw/imob/imob_dd506bbbbbbb.c
+    asw/imob/imob_fmy_dtc.c
     asw/imob/imob_fmy.a66
     asw/imob/imob_smartra_2.a66
     asw/imob/imob_smartra_3.a66
