@@ -222,7 +222,7 @@ region C 0xC0000 0xD0000
     asw/rbm/rbm_states.c
     asw/isapwm.c
     asw/lam/lam_close.a66
-    asw/vls/vls_struct.a66
+    asw/vls/vls_struct.c
     asw/dtc/dtc_fsd.c
     asw/lam/lam_close_2.c
     asw/bank/bank_s1b4.c
