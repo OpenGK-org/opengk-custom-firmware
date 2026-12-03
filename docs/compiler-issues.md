@@ -4,7 +4,7 @@ Issues in openc166 and its C compiler (openc166-llvm) that the move to C runs
 into; see [c-migration.md](c-migration.md). Each entry: what happens, a minimal
 repro, what the firmware does meanwhile, and its state. Found with
 openc166 0.6.0 and openc166-llvm at `465c5af` (clang 23.1.6); the states are
-checked against openc166 0.7.43 and openc166-llvm 0.2.32, which the build pins
+checked against openc166 0.7.44 and openc166-llvm 0.2.33, which the build pins
 (a state's version is the release that fixed it).
 
 | # | Issue | State |
@@ -48,7 +48,7 @@ checked against openc166 0.7.43 and openc166-llvm 0.2.32, which the build pins
 | 37 | `__builtin_clz` is a 30-instruction bit sequence, not `PRIOR` | fixed (0.2.26) |
 | 38 | Every simulator `write` and snapshot `load` costs about 0.4 ms, whatever its size | fixed (openc166 0.7.35) |
 | 39 | The same constant stored to one of two variables becomes a store through a selected address | fixed (0.2.31) |
-| 40 | Timer T1 keeps counting with T01CON = 0, and `sfr["T1"]` reads 0 | open |
+| 40 | Timer T1 keeps counting with T01CON = 0, and `sfr["T1"]` reads 0 | fixed (openc166 0.7.44) |
 
 ## 1. Near data assumes DPPn = n (blocker for C data)
 
@@ -848,6 +848,10 @@ SUB x, ONES / ADD x, ONES (SUBB/ADDB for a byte), as the assembly counts
 _putbit of a _Bool just returned in USR0 is BMOV w.n, USR0 (BMOVN for its
 complement), as BMOV lv.0BH, PSW.06H after the call (Calc_ER_Adapt_Mem).
 
+0.2.33 (with openc166 0.7.44, issue 40): x + 1 / x - 1 straight in memory
+is SUB/ADD x, ONES (no MOV R, #1 first); MOV mem, R sets the flags a test of
+R for 0 needs (no CMP after storing a counter).
+
 
 ## 24. A variable 32-bit shift calls `___lshrsi3`
 
@@ -1502,7 +1506,13 @@ the scheduler's register bank (0FC16H..0FC35H: R0/R1 take the T1 readings,
 R4..R7 times derived from them); the variables the C hands the scheduler
 are compared as RAM.
 
-**State:** open.
+**State:** fixed in openc166 0.7.44: an SFR read or written from the
+debugger (`sfr[...]`, `read`/`write`) goes through the peripheral, as a CPU
+access does, without a CPU access's other side effects. `T01CON`/`T78CON`
+set that way start and stop T0, T1, T7 and T8, and their counts read that
+way are the ones an instruction reads. With `T01CON = 0` from the boot
+snapshot, T1 stays at 3E36H, `MOV R0, T1` and `sfr["T1"]` both give 3E36H
+(0.7.43: 3E3CH, 3E79H, ... against 0).
 
 ## Phase 1 measurements: `custom/boost_estimate`
 
