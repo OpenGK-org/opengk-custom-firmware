@@ -156,7 +156,7 @@ region C 0xC0000 0xD0000
     asw/cam/cam_nvmy.c
     asw/diag/diag_s582.c
     asw/ivvt/ivvt_cam_3.c
-    asw/knk/knk_iga.a66
+    asw/knk/knk_iga.c
     asw/knk/knk_maps.c
     asw/knks.c
     asw/knk/knk_iga_2.c
