@@ -1,5 +1,5 @@
 ; asw/fuel/fuel_flow.a66
-; Canister-purge fuel flow additive adaptation.
+; Canister-purge fuel flow additive adaptation (its rate limit is fuel_lgrd.c).
 $MOD167
 $SEGMENTED
 $INCLUDE (REG167.INC)
@@ -7,14 +7,9 @@ $INCLUDE (zone_syms.inc)
 
 ; calibration labels used here (documented in cal/cal.inc)
 c_iv_cp                              EQU  090588H
-ldpm_maf_cyl_ip_rel_flow_inc_cp                     EQU  0914B4H
-ip_fuel_flow_lgrd_neg_cp__maf_cyl    EQU  0929DCH
-ip_fuel_flow_lgrd_pos_cp__maf_cyl    EQU  0929E8H
 
-PUBLIC  Calc_FuelFlow_Add_CP_3, Calc_FuelFlow_Add_CP_v2, Calc_FuelFlow_Lgrd, L_B19C6, Reset_fuel_flow_add_ad_cp_9be, Reset_fuel_flow_add_ad_cp_9e0
-PUBLIC  Reset_uVar1_980
-EXTERN  Sat_Add_U16_FFFF:NEAR, Get_IP_Word_2D_Table:NEAR, Get_IP_Word_Y_Axis:NEAR, Mul_Shift_U16_Sat32:NEAR
-EXTERN  Mul_U16_Hi:NEAR, multipied_r12_r13_UGT_r14_rets_r4:NEAR, Sat_Sub_U16:NEAR
+PUBLIC  Calc_FuelFlow_Add_CP_3, Calc_FuelFlow_Add_CP_v2, L_B19C6, Reset_fuel_flow_add_ad_cp_9be, Reset_fuel_flow_add_ad_cp_9e0, Reset_uVar1_980
+EXTERN  Mul_Shift_U16_Sat32:NEAR, Mul_U16_Hi:NEAR, multipied_r12_r13_UGT_r14_rets_r4:NEAR, Calc_FuelFlow_Lgrd:NEAR
 
 S_FUEL_FLOW SECTION CODE
 
@@ -150,58 +145,6 @@ L_B19EC:                 ; 0xb19ec
         MOV R8,[R0+]
         MOV R9,[R0+]
         RETS
-
-; ======== Calc_FuelFlow_Lgrd  (@0xb19f2) ========
-        ; ------------------------------------------------------------
-        ; Named by caller-context + body analysis (push to 100pct).
-        ; ------------------------------------------------------------
-Calc_FuelFlow_Lgrd:
-        MOV [-R0],R9
-        MOV [-R0],R8
-        MOV [-R0],R7
-        MOV R7,R12
-        MOV R8,R13
-        MOV R12,#DATA16 POF ldpm_maf_cyl_ip_rel_flow_inc_cp
-        MOV R13,#DATA16 PAG ldpm_maf_cyl_ip_rel_flow_inc_cp
-        MOV R14,maf_cyl
-        CALLS SEG Get_IP_Word_Y_Axis, SOF Get_IP_Word_Y_Axis
-        MOV R12,#DATA16 POF ip_fuel_flow_lgrd_pos_cp__maf_cyl
-        MOV R13,#DATA16 PAG ip_fuel_flow_lgrd_pos_cp__maf_cyl
-        CALLS SEG Get_IP_Word_2D_Table, SOF Get_IP_Word_2D_Table
-        MOV R9,R4
-        MOV R12,R7
-        MOV R13,R8
-        CALLS SEG Sat_Sub_U16, SOF Sat_Sub_U16
-        CMP R4,R9
-        JMPR cc_ULE,L_B1A32
-        MOV R12,R8
-        MOV R13,R9
-        CALLS SEG Sat_Add_U16_FFFF, SOF Sat_Add_U16_FFFF
-        MOV R9,R4
-        JMPR cc_UC,L_B1A5A
-L_B1A32:                 ; 0xb1a32
-        MOV R12,#DATA16 POF ip_fuel_flow_lgrd_neg_cp__maf_cyl
-        MOV R13,#DATA16 PAG ip_fuel_flow_lgrd_neg_cp__maf_cyl
-        CALLS SEG Get_IP_Word_2D_Table, SOF Get_IP_Word_2D_Table
-        MOV R9,R4
-        MOV R12,R8
-        MOV R13,R7
-        CALLS SEG Sat_Sub_U16, SOF Sat_Sub_U16
-        CMP R4,R9
-        JMPR cc_ULE,L_B1A58
-        MOV R12,R8
-        MOV R13,R9
-        CALLS SEG Sat_Sub_U16, SOF Sat_Sub_U16
-        MOV R9,R4
-        JMPR cc_UC,L_B1A5A
-L_B1A58:                 ; 0xb1a58
-        MOV R9,R7
-L_B1A5A:                 ; 0xb1a5a
-        MOV R4,R9
-        MOV R7,[R0+]
-        MOV R8,[R0+]
-        MOV R9,[R0+]
-        RET
 
 S_FUEL_FLOW ENDS
         END

@@ -1,0 +1,41 @@
+"""asw/diagcp/diagcp_fault.c against the assembly it was split from (vap.a66).
+
+The result (R12) 0, 1, 2 or a random byte (every caller loads a word
+constant 0-2), conf_diagcp 2 or not, eol_state 1 or not, the purge values
+on the part-load time's limits, the flag words and state random.
+"""
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(__file__))
+from _syms import ram, cal                                     # noqa: E402
+from difftest import Case                                      # noqa: E402
+
+REF = "749cee5"     # last commit with this in vap.a66
+
+
+def w(x):
+    return (x & 0xFFFF).to_bytes(2, "little")
+
+
+def b(x):
+    return bytes([x & 0xFF])
+
+
+def inputs(rng):
+    cl, rf = rng.getrandbits(16), rng.getrandbits(16)
+    v = {"R12": rng.choice((0, 1, 2, 2, 3, rng.getrandbits(8))),   # every caller: MOV R12,#0-2
+         ram("conf_diagcp"): b(rng.choice((2, 1, rng.getrandbits(8)))),
+         ram("eol_state_diagcp"): b(rng.choice((1, 0, 2, rng.getrandbits(8)))),
+         ram("cl_mmv"): w(cl), ram("rel_flow_cps"): w(rf),
+         ram("state_diagcp"): b(rng.getrandbits(8)),
+         ram("intr_state_diagcp"): w(rng.getrandbits(16)),
+         ram("maf_pwm_base"): w(rng.getrandbits(16)),
+         "cal": {cal("c_cl_mmv_pl_diagcp"): w(rng.choice((cl, cl + 1, rng.getrandbits(16)))),
+                 cal("c_rel_flow_min_cp_diagcp"): w(rng.choice((rf, rf - 1, rng.getrandbits(16))))}}
+    for k in ("state_out_req", "lv_err_maf_tps_ratio_2", "lv_act_diagcps", "lv_diagcp_cdn_nok"):
+        v[ram(k)] = w(rng.getrandbits(16))
+    return v
+
+
+TESTS = [Case("DiagCP_SetFaultState", inputs, returns=(), near=True, runs=3000)]

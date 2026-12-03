@@ -1,182 +1,20 @@
 ; asw/ivvt/ivvt_elec.a66
-; IVVT oil-control valve electrical DTCs and cam-phaser response measurement.
+; IVVT cam-phaser response measurement dispatcher (the valve's DTCs are ivvt_dtc.c).
 $MOD167
 $SEGMENTED
 $INCLUDE (REG167.INC)
 $INCLUDE (zone_syms.inc)
 
 ; calibration labels used here (documented in cal/cal.inc)
-c_cam_hys_diag_mec_ivvt              EQU  090126H
 c_cam_hys_int_rst_diag_ivvt          EQU  090128H
-c_cam_hys_ref_ivvt                   EQU  090129H
-c_vb_diag_ivvt                       EQU  090402H
 c_cam_dif_int_max_diag_ivvt          EQU  0904C8H
 
-PUBLIC  Diag_DTC_dd610, Diag_IVVT_Elec_SetDTC, IVVT_CamMeas_Dispatch, Set_cam_dif_int_save_ivvt_in_1_07e
-EXTERN  Abs_S16:NEAR, Sat_Add_U16_FFFF:NEAR, DTC_Update_Immediate:NEAR, Diag_DTC_dd5f4:NEAR
-EXTERN  Diag_IVVT_SetDTC_d602:NEAR, Diag_IVVT_SetDTC_d61e:NEAR, Get_IP_Word_3D_Table_DWord_XByte_YByte:NEAR, IVVT_CamMeas_Trip:NEAR
-EXTERN  L_B54CE:NEAR, Max0_S16:NEAR, MulDiv_S16_Sat:NEAR, Mul_Shift_U16_Sat32:NEAR
-EXTERN  Sat_Add_U8:NEAR, sub_r12_13_ret_r4:NEAR, subtract_r12_r13_negate_if_not_rets_r4:NEAR
+PUBLIC  IVVT_CamMeas_Dispatch
+EXTERN  Abs_S16:NEAR, Sat_Add_U16_FFFF:NEAR, Diag_IVVT_SetDTC_d61e:NEAR, Get_IP_Word_3D_Table_DWord_XByte_YByte:NEAR
+EXTERN  IVVT_CamMeas_Trip:NEAR, L_B54CE:NEAR, MulDiv_S16_Sat:NEAR, Mul_Shift_U16_Sat32:NEAR
+EXTERN  Sat_Add_U8:NEAR, sub_r12_13_ret_r4:NEAR
 
 S_IVVT_ELEC SECTION CODE
-
-; ======== Set_cam_dif_int_save_ivvt_in_1_07e  (@0xb507e) ========
-Set_cam_dif_int_save_ivvt_in_1_07e:
-        MOV cam_dif_int_save_ivvt_in_1,ZEROS
-        RETS
-
-; ======== Diag_IVVT_Elec_SetDTC  (@0xb5084) ========
-        ; ------------------------------------------------------------
-        ; OEM-chain (verified by ivvt/cam output signals + DTC): IVVT electrical (OCV) DTC update, P-code
-        ; 0xd610.
-        ; ------------------------------------------------------------
-Diag_IVVT_Elec_SetDTC:
-        MOV [-R0],R9
-        MOV [-R0],R6
-        MOV R9,p_ivvt_cam_m
-        MOVB RL4,vb
-        CMPB RL4,DPP0:c_vb_diag_ivvt
-        JMPR cc_C,L_B50CA
-        JB lv_diag_trip_avl_ivvt.01H,L_B50CA
-        JB lv_cam_ad_di_ivvt.04H,L_B50CA
-        MOVB RL6,#DATA16 00010H
-        MOVB RL5,[R9+#021H]
-        JMPR cc_EQ,L_B50CA
-        MOV R4,[R9+#0AH]
-        MOV R5,[R4]
-        MOV R2,[R9+#08H]
-        CMP R5,[R2]
-        JMPR cc_EQ,L_B50BA
-        MOVB RL6,#DATA16 00011H
-L_B50BA:                 ; 0xb50ba
-        MOVBZ R12,RL6
-        CALLS SEG Diag_IVVT_SetDTC_d602, SOF Diag_IVVT_SetDTC_d602
-        MOVB RL4,#00H
-        BMOV R4.00H,PSW.06H
-        MOVB [R9+#0E7H],RL4
-L_B50CA:                 ; 0xb50ca
-        MOVB RL4,[R9+#0E7H]
-        JMPR cc_EQ,L_B50F8
-        MOVB RL4,#08H
-        MOVB dtc_test_result,RL4
-        MOV R12,#DATA16 0D610H
-        MOV R13,#DATA16 05A6EH
-        CALLS SEG DTC_Update_Immediate, SOF DTC_Update_Immediate
-        BMOV lv_acp_err.00H,dtc_status_work.06H
-        MOVBZ R4,g_d61a
-        AND R4,#DATA16 00020H
-        JMPR cc_EQ,L_B50F8
-        MOV R4,#DATA16 0FFFEH
-        AND diag_f86e,R4
-L_B50F8:                 ; 0xb50f8
-        MOV R6,[R0+]
-        MOV R9,[R0+]
-        RETS
-
-; ======== Diag_DTC_dd610  (@0xb50fe) ========
-        ; ------------------------------------------------------------
-        ; Per-fault DTC setter: sets dtc_test_result and updates the DTC at status-address 0xd610. Name = DTC
-        ; status RAM address (unique per fault).
-        ; ------------------------------------------------------------
-Diag_DTC_dd610:
-        MOV [-R0],R9
-        MOV [-R0],R8
-        MOV [-R0],R6
-        MOV R8,R12
-        MOV R9,p_ivvt_cam_m
-        MOVB RL6,#00H
-        MOVB RL4,vb
-        CMPB RL4,DPP0:c_vb_diag_ivvt
-        JMPR cc_C,L_B5188
-        JB lv_diag_trip_avl_ivvt.01H,L_B5188
-        JB lv_cam_ad_di_ivvt.04H,L_B5188
-        MOVB RL6,#DATA16 00010H
-        MOV R4,state_ivvt
-        CMP R4,#01H
-        JMPR cc_EQ,L_B512E
-        CMP R4,#04H
-        JMPR cc_NE,L_B5144
-L_B512E:                 ; 0xb512e
-        MOVB RL4,[R9+#017H]
-        MOVBZ R12,RL4
-        MOV R4,[R8]
-        MOVB RL5,[R4]
-        MOVBZ R13,RL5
-        CALLS SEG subtract_r12_r13_negate_if_not_rets_r4, SOF subtract_r12_r13_negate_if_not_rets_r4
-        CMPB RL4,DPP0:c_cam_hys_ref_ivvt
-        JMPR cc_UGT,L_B5184
-L_B5144:                 ; 0xb5144
-        MOV R4,state_ivvt
-        CMP R4,#02H
-        JMPR cc_NE,L_B5188
-        MOV R2,[R8+#02H]
-        MOVB RL4,[R2]
-        MOVBZ R4,RL4
-        MOV R5,[R8]
-        MOVB RL3,[R5]
-        MOVBZ R12,RL3
-        SUB R12,R4
-        MOVBZ R4,DPP0:c_cam_hys_diag_mec_ivvt
-        SUB R12,R4
-        CALLS SEG Max0_S16, SOF Max0_S16
-        MOVB RL5,[R9+#014H]
-        CMPB RL5,RL4
-        JMPR cc_C,L_B5184
-        MOV R4,[R8]
-        MOVB RL5,[R4]
-        MOVBZ R12,RL5
-        MOVBZ R13,DPP0:c_cam_hys_diag_mec_ivvt
-        CALLS SEG Sat_Add_U8, SOF Sat_Add_U8
-        MOVB RL5,[R9+#014H]
-        CMPB RL5,RL4
-        JMPR cc_ULE,L_B5188
-L_B5184:                 ; 0xb5184
-        MOVB RL6,#DATA16 00011H
-L_B5188:                 ; 0xb5188
-        MOVBZ R12,RL6
-        CALLS SEG Diag_DTC_dd5f4, SOF Diag_DTC_dd5f4
-        MOVB RL4,#00H
-        BMOV R4.00H,PSW.06H
-        MOVB [R9+#0E2H],RL4
-        MOVB RL4,[R9+#0E2H]
-        JMPR cc_EQ,L_B51C6
-        MOVB RL4,#08H
-        MOVB dtc_test_result,RL4
-        MOV R12,#DATA16 0D610H
-        MOV R13,#DATA16 05A6EH
-        CALLS SEG DTC_Update_Immediate, SOF DTC_Update_Immediate
-        BMOV lv_acp_err.00H,dtc_status_work.06H
-        MOVBZ R4,g_d61a
-        AND R4,#DATA16 00020H
-        JMPR cc_EQ,L_B51C6
-        MOV R4,#DATA16 0FFFEH
-        AND diag_f86e,R4
-L_B51C6:                 ; 0xb51c6
-        MOV R4,dtc_st_grp_can
-        AND R4,#DATA16 04000H
-        JMPR cc_NE,L_B520C
-        MOVB RL4,[R9+#0E2H]
-        JMPR cc_NE,L_B520C
-        MOV R4,dtc_st_grp_can
-        AND R4,#DATA16 08000H
-        JMPR cc_NE,L_B520C
-        MOVB RL4,[R9+#0E7H]
-        JMPR cc_NE,L_B520C
-        MOVB dtc_test_result,ZEROS
-        MOV R12,#DATA16 0D610H
-        MOV R13,#DATA16 05A6EH
-        CALLS SEG DTC_Update_Immediate, SOF DTC_Update_Immediate
-        BMOV lv_acp_err.00H,dtc_status_work.06H
-        MOVBZ R4,g_d61a
-        AND R4,#DATA16 00020H
-        JMPR cc_EQ,L_B520C
-        MOV R4,#DATA16 0FFFEH
-        AND diag_f86e,R4
-L_B520C:                 ; 0xb520c
-        MOV R6,[R0+]
-        MOV R8,[R0+]
-        MOV R9,[R0+]
-        RETS
 
 ; ======== IVVT_CamMeas_Dispatch  (@0xb5214) ========
         ; ------------------------------------------------------------

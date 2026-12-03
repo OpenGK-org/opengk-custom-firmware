@@ -59,6 +59,7 @@ region B 0xB0000 0xC0000
     asw/tqfr.c
     asw/tq/tq_st.c
     asw/tq/tq_fcut.a66
+    asw/fuel/fuel_lgrd.c
     asw/fuel/fuel_flow.a66
     asw/tq/tq_req.c
     asw/acp.c
@@ -80,7 +81,9 @@ region B 0xB0000 0xC0000
     asw/tq/tq_isc.c
     asw/ivvt/ivvt_ram.c
     asw/ivvt/ivvt_ptrs.c
+    asw/ivvt/ivvt_set.c
     asw/ivvt/ivvt_cam.a66
+    asw/ivvt/ivvt_dtc.c
     asw/ivvt/ivvt_elec.a66
     asw/ivvt/ivvt_meas.a66
     asw/ivvt/ivvt_cam_2.c
@@ -131,9 +134,11 @@ region B 0xB0000 0xC0000
     asw/imob/imob_fmy_dtc.c
     asw/imob/imob_fmy.a66
     asw/imob/imob_smartra_2.a66
+    asw/imob/imob_log.c
     asw/imob/imob_smartra_3.a66
     asw/imob/imob_warn.c
     asw/imob/imob_smartra_4.c
+    asw/imob/imob_lcg.c
     asw/imob/imob_smartra_5.a66
     asw/imob/imob_cipher.c
     asw/mis/mis_counters.c
@@ -255,6 +260,7 @@ region D 0xD0000 0xE0000
     asw/diagcp/diagcp_cp.a66
     asw/dtp/dtp_st6.a66
     asw/diagcp/diagcp_st7.a66
+    asw/diagcp/diagcp_fault.c
     asw/vap.a66
     asw/diagcp/diagcp_cp_2.c
     asw/evac.c

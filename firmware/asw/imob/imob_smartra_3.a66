@@ -1,11 +1,12 @@
 ; asw/imob/imob_smartra_3.a66
-; SMARTRA protocol steps (key write), cipher step and comms error DTC.
+; SMARTRA protocol steps (key write), cipher step and comms error DTC (the event log entry
+; is imob_log.c).
 $MOD167
 $SEGMENTED
 $INCLUDE (REG167.INC)
 $INCLUDE (zone_syms.inc)
 
-PUBLIC  Imob_CommErr_DTC_V2, L_BD656, Log_Event_f93c_Imob, SMARTRA_Cipher_Step, SMARTRA_auth_step7_WriteKey_arm, SMARTRA_proto_step_arm
+PUBLIC  Imob_CommErr_DTC_V2, L_BD656, SMARTRA_Cipher_Step, SMARTRA_auth_step7_WriteKey_arm, SMARTRA_proto_step_arm
 EXTERN  DTC_Update_Immediate:NEAR, SMARTRA_cipher_clock_bit:NEAR, SMARTRA_disable:NEAR
 
 S_IMOB_SMARTRA_3 SECTION CODE
@@ -242,34 +243,6 @@ L_BD656:                 ; 0xbd656
         MOVB ans_err_com_imob,RL5
 L_BD662:                 ; 0xbd662
         MOV R6,[R0+]
-        RETS
-
-; ======== Log_Event_f93c_Imob  (@0xbd666) ========
-        ; ------------------------------------------------------------
-        ; Named by caller-context + body analysis (push to 100pct).
-        ; ------------------------------------------------------------
-Log_Event_f93c_Imob:
-        MOVB RL4,smartra_send_req
-        CMPB RL4,#DATA16 0000BH
-        JMPR cc_UGT,L_BD6AA
-        MOV R4,#01H
-        MOV t_oneshot_sched,R4
-        MOVB RL4,#DATA16 0003BH
-        MOVBZ R5,tq_mid_wr
-        MOVB [R5+#0F64EH],RL4
-        MOVB RL4,tq_mid_wr
-        ADDB RL4,#01H
-        ANDB RL4,#DATA16 0001FH
-        MOVB tq_mid_wr,RL4
-        MOVB RL4,tq_mid_wr
-        CMPB RL4,tq_mid_rd
-        JMPR cc_NE,L_BD6AA
-        BSET sched_flags.02H
-        MOVB RL4,tq_mid_rd
-        ADDB RL4,#01H
-        ANDB RL4,#DATA16 0001FH
-        MOVB tq_mid_rd,RL4
-L_BD6AA:                 ; 0xbd6aa
         RETS
 
 ; ======== SMARTRA_Cipher_Step  (@0xbd6ac) ========

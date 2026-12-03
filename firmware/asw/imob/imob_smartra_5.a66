@@ -1,14 +1,14 @@
 ; asw/imob/imob_smartra_5.a66
-; SMARTRA run-time authentication: frame handling, key signature / validation, challenge
-; generator.
+; SMARTRA run-time authentication: frame handling, key signature / validation (the
+; challenge generator is imob_lcg.c).
 $MOD167
 $SEGMENTED
 $INCLUDE (REG167.INC)
 $INCLUDE (zone_syms.inc)
 
-PUBLIC  Imob_CheckKeySignature, Imob_Handle_FrameR, Imob_ValidateKey, SMARTRA_Send_Frame, SMARTRA_gen_challenge_lcg, SMARTRA_rt_SetCmdFail
-PUBLIC  SMARTRA_rt_VerifyResp, SMARTRA_runtime_auth_sm
-EXTERN  SMARTRA_flush_RX_buffers:NEAR, SMARTRA_load_response_compare:NEAR, mul32:NEAR
+PUBLIC  Imob_CheckKeySignature, Imob_Handle_FrameR, Imob_ValidateKey, SMARTRA_Send_Frame, SMARTRA_rt_SetCmdFail, SMARTRA_rt_VerifyResp
+PUBLIC  SMARTRA_runtime_auth_sm
+EXTERN  SMARTRA_flush_RX_buffers:NEAR, SMARTRA_load_response_compare:NEAR, SMARTRA_gen_challenge_lcg:NEAR
 
 S_IMOB_SMARTRA_5 SECTION CODE
 
@@ -392,29 +392,6 @@ SMARTRA_rt_SetCmdFail:
         MOVB smartra_cmd,RL4
 L_BDEE0:                 ; 0xbdee0
         MOV R6,[R0+]
-        RETS
-
-; ======== SMARTRA_gen_challenge_lcg  (@0xbdee4) ========
-        ; SMARTRA challenge/seed generator. 32-bit LCG: folds DAT_00f88e into the running seed @ca36/ca38
-        ; (with carry), then seed = FUN_0dfec4()(rand core) + 0x499602d3. Result lands in ca4a/ca4c and
-        ; becomes the challenge sent in the [0A 41] frame and the basis for the expected response compare.
-SMARTRA_gen_challenge_lcg:
-        MOV R4,ctr_wdt_service
-        MOV R5,#00H
-        ADD smartra_lcg_seed,R4
-        ADDC smartra_lcg_const,R5
-        MOV R4,smartra_lcg_seed
-        MOV R5,smartra_lcg_const
-        MOVBZ R10,tco
-        MOV R11,#00H
-        CALLS SEG mul32, SOF mul32
-        MOV R10,#DATA16 04E6DH
-        MOV R11,#00H
-        CALLS SEG mul32, SOF mul32
-        ADD R4,#DATA16 002D3H
-        ADDC R5,#DATA16 04996H
-        MOV smartra_lcg_seed,R4
-        MOV smartra_lcg_const,R5
         RETS
 
 S_IMOB_SMARTRA_5 ENDS
