@@ -4,8 +4,8 @@
 # The download is verified against a SHA-256 pinned here; bump both together.
 set -euo pipefail
 
-VERSION=0.2.34
-SHA256=8423916b04c377fe46e29fb5a65fd407135583dca3fcb91a4e12f388b9ea6cca  # openc166-llvm-$VERSION-linux-x86_64.tar.xz
+VERSION=0.2.35
+SHA256=ae8c10e87d8c8ac94e156a66e2c82f6cd8a2e3028bd7364c3358249bd1c631fe  # openc166-llvm-$VERSION-linux-x86_64.tar.xz
 NAME="openc166-llvm-$VERSION-linux-x86_64"
 URL="https://github.com/Dante383/openc166-llvm/releases/download/v$VERSION/$NAME.tar.xz"
 
