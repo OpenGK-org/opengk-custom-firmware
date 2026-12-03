@@ -185,7 +185,7 @@ region C 0xC0000 0xD0000
     asw/tooth/tooth_ac_2.c
     asw/accin/accin_ac.c
     asw/accin/accin_aj.c
-    asw/crk.a66
+    asw/crk.c
     asw/crc.c
     asw/vin.c
     asw/cam/cam_edge.a66
