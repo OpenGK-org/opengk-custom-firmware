@@ -136,7 +136,7 @@ region B 0xB0000 0xC0000
     asw/comm/comm_ret.a66
     asw/comm/comm_s63a.a66
     asw/ch.c
-    asw/gr.a66
+    asw/gr.c
     asw/iga/iga_ext.c
     asw/iga/iga_mpl.c
     asw/slv/slv_sid35.c

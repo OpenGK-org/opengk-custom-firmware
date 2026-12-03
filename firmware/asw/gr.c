@@ -1,0 +1,307 @@
+/*
+ * The gear and the drive train (manual gearbox; with an automatic, the
+ * TCU's gear): the speed/vehicle-speed ratio (n_vs_ratio, filtered by
+ * speed and gear), the gear it gives (gr_sub) accepted as gr_mt after
+ * c_gear_dly_n calls of the same answer (sooner from neutral: t_plaus_gr,
+ * t_not_plaus_gr; the last answer in g_c2c3, the last gear in g_c2c4),
+ * held while the speed gradient changes direction (lv_ch bits 12-14);
+ * and whether the drive train is engaged (lv_ch bit 6: the clutch switch,
+ * or the speed rise after a shift (bits 10/11), the throttle, the speed
+ * difference to the reference and its change, power-up cut; bit 8 the
+ * last power-up cut flag). Replaces gr.a66. Callers read no registers
+ * afterwards (tools/callers.py).
+ */
+#include <c166.h>
+#include "zone_syms.h"
+#include "cal.h"
+#include "rt.h"
+
+void DriveTrain_Engaged(void) __asm__("DRIVETRAIN_ENGAGED");
+void Init_GearRatio(void) __asm__("INIT_GEARRATIO");
+void GearRatio_Detect(void) __asm__("GEARRATIO_DETECT");
+
+unsigned Abs_S16_Simple(int a) __asm__("ABS_S16_SIMPLE");
+
+#define TST(w, n) (((w) & (1U << (n))) != 0)
+#define cdn lv_cdn_diag_maf_dif_ch_int
+#define B(n) ZS_U8(n)
+#define W(n) ZS_U16(n)
+
+/* drive train engaged; the timers that lead there cleared */
+static void engaged(void)
+{
+    _putbit(1, lv_ch, 6);
+    t_dt_is_shift = 0;
+    t_pv_av_gr_sub = 0;
+}
+
+void DriveTrain_Engaged(void)
+{
+    unsigned r;
+    int d;
+
+    if (TST(cdn, 11)) {
+        _putbit(0, lv_ch, 6);
+        return;
+    }
+    if (TST(abs_def, 4)) {                      /* automatic */
+        _putbit(TST(abs_def, 2) && vs >= c_vs_min_dt, lv_ch, 6);
+        return;
+    }
+    if (lc_dt_cs_use != 0) {                    /* the clutch switch */
+        if (!TST(lv_ch, 7) && TST(lv_ch, 6))
+            _putbit(0, lv_ch, 6);
+        else if (gr_mt == 0 && vs < c_vs_min_dt)
+            _putbit(0, lv_ch, 6);
+        else if (TST(lv_ch, 6))
+            ;
+        else if (vs > c_vs_min_dt && gr_mt == 0)
+            _putbit(0, lv_ch, 6);
+        else if (n_grd > c_n_grd_min_dt)
+            _putbit(1, lv_ch, 6);
+        _putbit(TST(lv_ch, 6), lv_ch, 7);
+        return;
+    }
+
+    /* the speed rising after a shift (bit 10), from its start (bit 11) */
+    if (pv_av == 0 && vs > c_vs_n_rise_gear_shift && n_C93C > c_n_rise_gear_shift && TST(lv_ch, 6)) {
+        if (TST(lv_ch, 11)) {
+            n_gear_shift_beg = n_C93C;
+            _putbit(0, lv_ch, 11);
+            t_n_rise_gear_shift = c_t_n_rise_gear_shift;
+        }
+        if (Sat_Add_U16_FFFF(n_gear_shift_beg,
+                             Get_IP_Word_3D_Table_DWord_XByte_YWord(IP3D(0x495A), maf_word, gear)) < n_C93C &&
+            t_n_rise_gear_shift != 0) {
+            _putbit(1, lv_ch, 10);
+            _putbit(1, lv_ch, 11);
+        } else {
+            _putbit(0, lv_ch, 10);
+        }
+        if (t_n_rise_gear_shift != 0)
+            t_n_rise_gear_shift--;
+    } else {
+        _putbit(0, lv_ch, 10);
+        _putbit(1, lv_ch, 11);
+    }
+
+    if (vs < c_vs_min_dt) {
+        _putbit(0, lv_ch, 6);
+        t_dt_trans = 0;
+    } else if (TST(cdn, 14) && lc_clu_swi_hw != 0) {
+        if (TST(lv_lam_fd2c, 10)) {
+            _putbit(0, lv_ch, 6);
+        } else {
+            _putbit(1, lv_ch, 6);
+            t_dt_trans = 0;
+        }
+    } else if (TST(lv_ch, 6)) {                 /* engaged: open on a shift */
+        int open = B(g_c2ba) != 0 && gr_mt != B(g_c2ba) &&
+                   (((unsigned)c_n_32_gr_max << 5) < n_C93C || tqi_req_driv < c_tqi_req_driv_gr_min);
+
+        if (!open && pv_av < c_pv_av_dt_close_max) {
+            r = Abs_S16(n_dif_ref_lpf_aj);
+            open = r > Get_IP_Word_3D_Table_DWord_XByte_YByte(IP3D(0x4946), gear, toil);
+        }
+        if (open || TST(lv_ch, 10))
+            _putbit(0, lv_ch, 6);
+        t_dt_trans = 0;
+    } else {
+        if (TST(lv_pl, 2)) {                    /* power-up cut */
+            if (n_grd > c_n_grd_min_dt_puc) {
+                if (!TST(lv_ch, 8))
+                    t_dt_trans = 0;
+                if (t_dt_trans >= c_t_dt_trans_puc)
+                    engaged();
+                else if (gr_sub == 0)
+                    t_dt_trans = 0;
+                else
+                    t_dt_trans++;
+            } else {
+                t_dt_trans = 0;
+            }
+        } else {
+            r = Get_IP_Word_2D_Table_DWord_YByte(IP2D(0x4952), vs);
+            if (pv_av > c_pv_av_dt_open_min && n_vs_ratio_fil < c_n_vs_ratio_fil_min &&
+                Abs_S16(n_dif_ref_lpf_aj) < r) {
+                if (TST(lv_ch, 8))
+                    t_dt_trans = 0;
+                if (t_dt_trans >= c_t_dt_trans_max)
+                    engaged();
+                else
+                    t_dt_trans++;
+            } else {
+                d = Sat_Sub_S16(n_dif_ref_lpf_aj, ZS_S16(g_ca92));
+                if (pv_av > c_pv_av_dt_open_2_min &&
+                    (((int)r < n_dif_ref_lpf_aj && d < c_n_dif_ref_lpf_aj_grd_max) ||
+                     ((int)(0U - r) > n_dif_ref_lpf_aj && d > c_n_dif_ref_lpf_aj_grd_min)))
+                    engaged();
+                t_dt_trans = 0;
+                if (gr_sub != 0 && TST(cdn, 14)) {
+                    if (TST(lv_ch, 8))
+                        t_dt_is_shift = 0;
+                    if (t_dt_is_shift > c_t_dt_is_shift)
+                        engaged();
+                    else
+                        t_dt_is_shift++;
+                } else {
+                    t_dt_is_shift = 0;
+                }
+            }
+            if (pv_av > c_pv_av_gr_sub && gr_sub != 0) {
+                if (TST(lv_ch, 8))
+                    t_pv_av_gr_sub = 0;
+                if (t_pv_av_gr_sub > c_t_pv_av_gr_sub) {
+                    engaged();
+                    t_dt_trans = 0;
+                } else {
+                    t_pv_av_gr_sub++;
+                }
+            } else {
+                t_pv_av_gr_sub = 0;
+            }
+        }
+        _putbit(TST(lv_pl, 2), lv_ch, 8);
+    }
+    W(g_ca92) = n_dif_ref_lpf_aj;
+    B(g_c2ba) = gr_mt;
+}
+
+void Init_GearRatio(void)
+{
+    B(g_c2c3) = 0;
+    _putbit(0, lv_ch, 14);
+    _putbit(0, lv_ch, 13);
+    t_not_plaus_gr = 0;
+    t_plaus_gr = 0;
+    t_gr_chg_lim = 0;
+    gr_at = 0;
+    gr_sub = 0;
+    gear = 0;
+    n_vs_ratio = 0;
+    B(g_c2c4) = 0;
+    gr_mt = 0;
+    _putbit(1, lv_ch, 12);
+}
+
+/* gr_sub accepted as the gear after dly calls of the same answer (from
+   neutral, only with a delay of 0), neutral after dly0 calls without one */
+static void accept(unsigned char dly, unsigned char dly0, int last_gear)
+{
+    if (gr_sub != 0) {
+        if (B(g_c2c3) == 0) {
+            t_not_plaus_gr = 0;
+            t_plaus_gr++;
+            if (dly != 0)
+                return;
+        } else if (t_plaus_gr < dly) {
+            t_plaus_gr++;
+            return;
+        }
+        if (last_gear)
+            B(g_c2c4) = gr_sub;
+        gr_mt = gr_sub;
+        t_plaus_gr = 0;
+    } else {
+        if (B(g_c2c3) != 0) {
+            t_plaus_gr = 0;
+            t_not_plaus_gr++;
+            if (dly0 != 0)
+                return;
+        } else if (t_not_plaus_gr < dly0) {
+            t_not_plaus_gr++;
+            return;
+        }
+        gr_mt = 0;
+        t_not_plaus_gr = 0;
+    }
+}
+
+void GearRatio_Detect(void)
+{
+    unsigned a;
+
+    if (TST(cdn, 11) || TST(lv_pl, 4)) {
+        gr_at = 0;
+        gr_mt = 0;
+        n_vs_ratio_fil = 0;
+        B(g_c2c3) = 0;
+        B(g_c2c4) = 5;
+        return;
+    }
+    if (TST(abs_def, 4)) {                      /* automatic: the TCU's gear */
+        gr_mt = 0;
+        B(g_c2c4) = 5;
+        n_vs_ratio_fil = 0;
+        gr_at = B(can_gear_tcu);
+        gear = B(can_gear_tcu);
+        return;
+    }
+    if (TST(lv_cam_err, 7) || vs_word == 0) {
+        if (vs_word == 0)
+            B(g_c2c4) = 0;
+        n_vs_ratio = 0xFFFF;
+        n_vs_ratio_fil = 0xFFFF;
+        gr_mt = 0;
+        B(g_c2c3) = 0;
+        gr_sub = 0;
+    } else if ((n_vs_ratio = Div_Frac_U16_Q16(n_C93C >> 1, vs_word)) == 0xFFFF) {
+        n_vs_ratio_fil = 0xFFFF;
+        gr_mt = 0;
+        B(g_c2c3) = 0;
+        gr_sub = 0;
+    } else {
+        if (lc_gr_mt_cs_use != 0) {             /* with the clutch switch: open, no gear */
+            if (TST(lv_ch, 6)) {
+                gr_mt = 0;
+            } else {
+                gr_sub = Get_Byte_2D_Table_DWord_YWord(IP2D(0x4966), n_vs_ratio);
+                accept(c_gear_dly_1, c_gear_dly_2, 0);
+            }
+        } else {
+            n_vs_ratio_fil = Interp_U16(n_vs_ratio_fil, n_vs_ratio,
+                                        Get_Word_3D_Table_DWord_XByte_YByte(IP3D(0x497E), n_32, gr_mt));
+            if (gr_mt == 0) {
+                t_gr_chg_lim = 0;
+                _putbit(1, lv_ch, 12);
+            } else if (TST(lv_pl, 0)) {
+                _putbit(1, lv_ch, 12);
+                t_gr_chg_lim = 0;
+            } else {
+                /* a steady speed gradient for c_gear_dly_5 calls allows a
+                   change; its direction reversing restarts it */
+                a = Abs_S16_Simple(n_grd);
+                if ((int)a > (int)c_n_grd_gear_max) {
+                    t_gr_chg_lim = 0;
+                } else {
+                    if (t_gr_chg_lim < c_gear_dly_5)
+                        t_gr_chg_lim++;
+                    if ((int)Abs_S16_Simple(n_grd) > (int)c_n_grd_gear_min && TST(lv_ch, 12)) {
+                        _putbit(n_grd >= 0, lv_ch, 13);
+                        if (TST(lv_ch, 13) != TST(lv_ch, 14)) {
+                            t_gr_chg_lim = 0;
+                            _putbit(TST(lv_ch, 13), lv_ch, 14);
+                        }
+                    }
+                }
+                _putbit(t_gr_chg_lim < c_gear_dly_5, lv_ch, 12);
+            }
+            if (!TST(lv_ch, 6) && lc_dt_cs_use == 0 && pv_av <= c_pv_av_gear_min) {
+                gr_mt = 0;
+                gr_sub = Get_Byte_2D_Table_DWord_YWord(IP2D(0x496E), n_vs_ratio_fil);
+            } else {
+                if (TST(lv_ch, 12)) {
+                    gr_sub = Get_Byte_2D_Table_DWord_YWord(IP2D(0x496E), n_vs_ratio_fil);
+                    if (gr_sub == B(g_c2c4) && gr_mt == 0)
+                        gr_sub = Get_Byte_2D_Table_DWord_YWord(IP2D(0x4976), n_vs_ratio_fil);
+                } else {
+                    gr_sub = Get_Byte_2D_Table_DWord_YWord(IP2D(0x4976), n_vs_ratio_fil);
+                }
+                accept(c_gear_dly_3, c_gear_dly_4, 1);
+            }
+        }
+        B(g_c2c3) = gr_sub;
+    }
+    gr_at = 0;
+    gear = gr_mt;
+}
