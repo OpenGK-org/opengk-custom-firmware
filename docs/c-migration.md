@@ -297,7 +297,25 @@ isapwm). Notes:
   `imob/imob_smartra_3.a66` (L_BD656, a label inside a function that
   another module jumps to). An exported label that is a whole function
   (an empty `RETS`, like L_CD90C in isapwm) is fine: C defines it as an
-  empty function.
+  empty function; so is a near jump-table arm that returns with its own
+  `RET` (cp_purge.c: cp_deac.a66's table reaches it with `JMPI`, and
+  L_B1FEE, the bare `RET` it jumps to, is an empty `_near` function).
+- Also left in assembly (2026-12-03): `ivvt/ivvt_meas.a66`,
+  `lsh/lsh_dur.a66` (arms that read the dispatcher's R6-R9 or RL6/R9 and
+  pop what it pushed), `dtp/dtp_st6.a66`, `diagcp/diagcp_cp.a66` (DiagCP
+  state arms ending in vap.a66's L_D3586, which pops the dispatcher's
+  R8/R9 and returns for it), `imob/imob_fail.a66` (its own `JMPI` tables
+  into labels inside imob_smartra), `imob/imob_sdr.a66` (KWP arms reading
+  R9), `session.a66` (helpers whose callers read R13-R15 or RL6 after
+  them).
+- More callers.py false finds of the same kind as the AND/MOVBZ one: a
+  word `ADD R7, R6` of two loaded bytes of which only the low byte is kept
+  (Clamp_IGA_Knk_Maps, seen as "reads RH6 RH7" by Store_IGA_Knk_Ad_NVM),
+  and a word `XOR R4, #80h` before `MOVB` of RL4 (Env_IGA_Adj_Knk).
+- test_diag_by wrote its random records (0CE00H..0CE99H) after the DTC
+  list they overlap (0CE8DH), so the indices were random and could reach
+  past the DTC table; the compiler session found it when a smaller image
+  moved code. Inputs that overlap are applied in the order given.
 - Test RAM ends at 0D7FFH; 0D800H-0DFFFH is flash (`s.describe`). A
   structure a test places through a pointer (p_lam_bank1) must sit below
   0D800H, or writes to it are lost: fsd's first test put it at 0D800H and
