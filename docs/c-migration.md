@@ -447,6 +447,26 @@ isapwm). Notes:
   - `vs/vs_speed.c` (EngSpeedLimit_Coord, Calc_VS_RR, Acq_TIA_TCO_Inputs,
     Calc_TIA_TCO_Plaus and two small ones) from `vs/vs_seq.a66`
     (Diag_TPS_Det and its arms stay). `SUBB sum_rr,ONES` is an increment.
+  - `imob/imob_ctl.c` (Imob_Ctl_Data, Imob_State_Tick, Log_Event_f948)
+    from `imob/imob_fail.a66`; `cp/cp_ctl.c` (CanPurge_Control_SM) from
+    `di.a66`; `tq/tq_st.c` (Calc_Fcut_Fast, Calc_TQ_St) from
+    `tq/tq_fcut.a66`; `cp/cp_entry.c` (the purge task entry and resets)
+    from `cp/cp_deac.a66`; `cp/cp_flow.c` (Calc_MAF_Cyl_Delay,
+    CanPurge_Calc_FuelFlow) from `cp/cp_purge_2.a66`;
+    `diagcp/diagcp_fault.c` (DiagCP_SetFaultState) from `vap.a66`;
+    `fuel/fuel_lgrd.c` (Calc_FuelFlow_Lgrd) from `fuel/fuel_flow.a66`;
+    `ivvt/ivvt_dtc.c` (the valve's electrical DTC) from
+    `ivvt/ivvt_elec.a66`; `imob/imob_lcg.c` (the challenge generator)
+    from `imob/imob_smartra_5.a66`; `ivvt/ivvt_set.c` from
+    `ivvt/ivvt_cam.a66`; `imob/imob_log.c` from `imob/imob_smartra_3.a66`.
+  What stays in those assembly modules is dispatchers and arms (`JMPI`
+  tables, shared tails popping the dispatcher's registers), plus
+  DiagCP_Calc_DtpDyw (diagcp_st7.a66 reads the RH5 it leaves much later,
+  on a path the caller check can't rule out) and SMARTRA_Cipher_Step
+  (reads RH2, RH3 and RH6 its caller leaves). The stock calibration hides
+  some inputs: the start torque map's n_dif_st axis has two equal
+  breakpoints, and the IVVT tooth-offset DTC's debounce increment is 0,
+  so their tests set those to exercise the code.
   Whole modules that the register-parameter attributes now cover: `cps`
   (CanPurgeSol_Adapt, a scheduler task, keeps the R9 it found) and
   `ivvt/ivvt_ocv` (IVVT_OCV_Meas_1's RL6 from its C caller). callers.py
