@@ -267,7 +267,7 @@ region D 0xD0000 0xE0000
     asw/cfa.c
     asw/maf/maf_dif.c
     asw/maf/maf_pu.c
-    asw/dtc/dtc_debounced.a66
+    asw/dtc/dtc_debounced.c
     asw/dtc/dtc_activation.c
     asw/fmy.c
     asw/dtc/dtc_adaptive.c
