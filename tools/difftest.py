@@ -78,6 +78,7 @@ CAL_LO, CAL_HI = 0x90000, 0xA0000                  # the calibration page
 STACKS = (0xF200, 0xF380)          # register bank 0F206H, system stack, user stack
 CP, SP, USP = 0xF206, 0xF2C4, 0xF376
 CALLEE_SAVED = ("R0", "R6", "R7", "R8", "R9")
+REG = re.compile(r"R([LH]?)(\d+)")
 
 # The harness around a call costs more than the simulation (a few percent of
 # the suite): RAM in two reads, the registers and SFRs in one call each
@@ -157,8 +158,13 @@ class Image:
                 a = ((seg + 1) << 16) - 2
             self.near_sentinel[seg] = a
             self.s.break_at(a)
+        # the call state every call starts from: PSW, the application's
+        # DPPs and the register bank, in the snapshot
+        self.s.sfr["PSW"] = 0
+        for n, p in enumerate(ASW_DPP):
+            self.s.sfr["DPP%d" % n] = p
+        self.s.sfr["CP"] = CP
         self.boot = self.s.save()
-        self._dataddr = {}
         self.cal = self.s.read(CAL_LO, CAL_HI - CAL_LO)
         # the flash between the first two RAM blocks, as it is after boot:
         # the two blocks go in one write with it in between
@@ -178,10 +184,9 @@ class Image:
         raise RuntimeError("%s: no erased word for the return breakpoint" % self.path)
 
     def _data_address(self, a):
-        # the DPPs are ASW_DPP at every call: one simulator lookup per address
-        if a not in self._dataddr:
-            self._dataddr[a] = self.s.data_address(a)
-        return self._dataddr[a]
+        # through the application's DPPs (set at every call), not the
+        # simulator's current ones (a call may leave others)
+        return ASW_DPP[a >> 14] << 14 | (a & 0x3FFF)
 
     def addr(self, name):
         try:
@@ -209,35 +214,53 @@ class Image:
             ids.append(self.s.break_at(self.addr(name), record))
         return ids
 
-    def call(self, func, ram, inputs, max_instructions, sfrs=(), near=False, watch=()):
-        s = self.s
-        s.load(self.boot)
-        s.watchdog_frozen = True
-        s.sfr["PSW"] = 0
-        for n, p in enumerate(ASW_DPP):
-            s.sfr["DPP%d" % n] = p
-        s.sfr["CP"] = CP
-        # Each simulator write costs the same (about 0.4 ms) whatever its
-        # size, so the inputs that fall in the compared RAM go into the RAM
-        # bytes here and each RAM block is written once; the rest (the
-        # calibration, other memory) is written after, in the inputs' order.
+    def prepare(self, ram, inputs):
+        """a run's inputs, once for both images (their DPPs are the same):
+        the RAM bytes with the inputs that fall in the compared RAM, the
+        calibration patch as one span over the page after boot, the other
+        writes in the inputs' order, and the registers"""
         ram = bytearray(ram)
-        regs = {"R0": USP}
+        regs = [("R", 0, USP)]
         rest = []
         for k, v in inputs.items():
             if k == "cal":
                 rest.extend(v.items())
             elif isinstance(k, str):
-                regs[k.upper()] = v
+                k = k.upper()
+                if k[0] == "R" and k[1:].isdigit():
+                    regs.append(("R", int(k[1:]), v))
+                else:
+                    regs.append(("S", k, v))
             else:
                 a = self._data_address(k) if k < 0x10000 else k
                 data = v if isinstance(v, (bytes, bytearray)) else (v & 0xFFFF).to_bytes(2, "little")
+                n = len(data)
                 for lo, hi, off in RAM_OFF:
-                    if lo <= a and a + len(data) <= hi:
-                        ram[off + a - lo:off + a - lo + len(data)] = data
+                    if lo <= a and a + n <= hi:
+                        ram[off + a - lo:off + a - lo + n] = data
                         break
                 else:
                     rest.append((a, data))
+        cal = [(a, data) for a, data in rest if CAL_LO <= a and a + len(data) <= CAL_HI]
+        span = None
+        if cal:
+            lo = min(a for a, _ in cal)
+            hi = max(a + len(data) for a, data in cal)
+            buf = bytearray(self.cal[lo - CAL_LO:hi - CAL_LO])
+            for a, data in cal:
+                buf[a - lo:a - lo + len(data)] = data
+            span = (lo, bytes(buf))
+        other = [(a, data) for a, data in rest if not (CAL_LO <= a and a + len(data) <= CAL_HI)]
+        return bytes(ram), span, other, regs
+
+    def call(self, func, prep, max_instructions, near=False, watch=(), after=(), before=()):
+        """runs func on prepared inputs; the registers named in 'after' and
+        'before' (R, RL, RH or SFR names) read after and before the call"""
+        s = self.s
+        s.load(self.boot)
+        s.watchdog_frozen = True
+        ram_in, span, other, regs = prep
+        ram = bytearray(ram_in)
         # the return address on the system stack, in the RAM bytes: RET pops
         # IP and the near sentinel is in the function's segment; RETS pops IP
         # then CSP
@@ -251,26 +274,16 @@ class Image:
             ret = (sentinel & 0xFFFF).to_bytes(2, "little") + (sentinel >> 16).to_bytes(2, "little")
         lo2, hi2, off2 = RAM_OFF[2]
         ram[off2 + sp - lo2:off2 + sp - lo2 + len(ret)] = ret
-        # (each write also empties the simulator's decode cache: two writes)
         n0, n1 = RAM[0][1] - RAM[0][0], RAM[1][1] - RAM[1][0]
         s.write(RAM[0][0], ram[:n0] + self.gap + ram[n0:n0 + n1])
         s.write(RAM[2][0], ram[n0 + n1:])
-        # the calibration patches: one write of the span they cover, over the
-        # page as it is after boot (a snapshot load restores flash too)
-        cal = [(a, data) for a, data in rest if CAL_LO <= a and a + len(data) <= CAL_HI]
-        if cal:
-            lo = min(a for a, _ in cal)
-            hi = max(a + len(data) for a, data in cal)
-            span = bytearray(self.cal[lo - CAL_LO:hi - CAL_LO])
-            for a, data in cal:
-                span[a - lo:a - lo + len(data)] = data
-            s.write(lo, span)
-        for a, data in rest:
-            if not (CAL_LO <= a and a + len(data) <= CAL_HI):
-                s.write(a, data)
-        for k, v in regs.items():
-            if k.startswith("R") and k[1:].isdigit():
-                s.r[int(k[1:])] = v
+        if span:
+            s.write(*span)
+        for a, data in other:
+            s.write(a, data)
+        for kind, k, v in regs:
+            if kind == "R":
+                s.r[k] = v
             else:
                 s.sfr[k] = v
         s.sfr["SP"] = sp
@@ -278,7 +291,7 @@ class Image:
             if not s.describe(lo).startswith("XRAM"):
                 raise RuntimeError("%04XH is %s, not XRAM (XPERCON %04X): the call would not "
                                    "see the RAM there" % (lo, s.describe(lo), s.sfr["XPERCON"]))
-        before = self.regs(sfrs)
+        b = self.regs(before) if before else {}
         s.pc = self.addr(func)
         start = s.instructions
         ids = self._watch(watch)
@@ -292,16 +305,22 @@ class Image:
                                % (func, max_instructions, s.where(), st))
         low = s.read(RAM[0][0], RAM[1][1] - RAM[0][0])
         mem = low[:n0] + low[RAM[1][0] - RAM[0][0]:] + s.read(RAM[2][0], RAM[2][1] - RAM[2][0])
-        return before, self.regs(sfrs), mem, s.instructions - start
+        return b, self.regs(after), mem, s.instructions - start
 
-    def regs(self, sfrs=()):
+    def regs(self, names):
+        """the named registers: Rn, RLn/RHn (its byte), else an SFR"""
         s = self.s
-        out = {"R%d" % i: v for i, v in enumerate(s.r.all())}
-        names = ("PSW", "MDL", "MDH", "MDC", "SP") + tuple(sfrs)
-        out.update(zip(names, s.sfr.many(names)))
-        for i in range(8):            # byte registers, for functions that return a byte in RL4
-            out["RL%d" % i] = out["R%d" % i] & 0xFF
-            out["RH%d" % i] = out["R%d" % i] >> 8
+        r = s.r.all()
+        out, sfrs = {}, []
+        for n in names:
+            m = REG.fullmatch(n)
+            if m:
+                v = r[int(m.group(2))]
+                out[n] = v & 0xFF if m.group(1) == "L" else v >> 8 if m.group(1) == "H" else v
+            else:
+                sfrs.append(n)
+        if sfrs:
+            out.update(zip(sfrs, s.sfr.many(sfrs)))
         return out
 
 
@@ -339,15 +358,18 @@ def compare(case, ref, new, rng, verbose=False):
     failures, steps = [], [0, 0]
     masks = [STACKS] + list(case.ram_mask)
     spans = compared_spans(masks)
+    # the registers compared: the results (USR0 is PSW bit 6) after the call,
+    # the saved ones before and after (the new image's)
+    saved = tuple(dict.fromkeys(CALLEE_SAVED + tuple(case.preserves)))
+    after = tuple(dict.fromkeys(tuple("PSW" if r == "USR0" else r for r in case.returns) + saved))
     for run in range(case.runs):
         ram = random_ram(rng)
         inputs = case.inputs(rng)
         # the register bank lives in the compared RAM: R1..R15 start random unless given
-        sfrs = sorted({"PSW" if r == "USR0" else r for r in case.returns
-                       if not re.fullmatch(r"R[LH]?\d+", r)})
-        b0, a0, m0, n0 = ref.call(case.func, ram, inputs, case.max_instructions, sfrs, case.near, case.watch)
-        b1, a1, m1, n1 = new.call(case.new_func or case.func, ram, inputs, case.max_instructions, sfrs,
-                                  case.near, case.watch)
+        prep = ref.prepare(ram, inputs)
+        _, a0, m0, n0 = ref.call(case.func, prep, case.max_instructions, case.near, case.watch, after)
+        b1, a1, m1, n1 = new.call(case.new_func or case.func, prep, case.max_instructions, case.near,
+                                  case.watch, after, saved)
         steps[0] += n0
         steps[1] += n1
         diffs = []
