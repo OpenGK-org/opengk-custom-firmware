@@ -4,8 +4,8 @@
  * speed difference and coolant temperature, rising at once, falling
  * through a filter).
  *
- * Split from tq_fcut.a66, which keeps Calc_FuelFlow_Add_CP (the `JMPI`
- * dispatcher of fuel_flow.a66's arms). Callers read nothing afterwards
+ * Split from tq_fcut.a66 (its other function, Calc_FuelFlow_Add_CP, is
+ * now in fuel/fuel_flow.c). Callers read nothing afterwards
  * (tools/callers.py).
  */
 #include <c166.h>

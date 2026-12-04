@@ -58,9 +58,8 @@ region B 0xB0000 0xC0000
     asw/tqi/tqi_tq.c
     asw/tqfr.c
     asw/tq/tq_st.c
-    asw/tq/tq_fcut.a66
     asw/fuel/fuel_lgrd.c
-    asw/fuel/fuel_flow.a66
+    asw/fuel/fuel_flow.c
     asw/tq/tq_req.c
     asw/acp.c
     asw/cp/cp_entry.c
