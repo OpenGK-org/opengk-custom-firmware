@@ -11,7 +11,11 @@ handler's program-flash check walks the block table in the image header
 the start value is), which differs between images as the code moves: the
 test points it at one block of calibration (90000H-900FFH), the same in
 both, so the handler steps the same way and Diag_CRC16 sees the same
-results.
+results. The handler also calls the hooks at 0A0462H and 0A0466H (the
+asw's Nop_dec94 and L_DEC96, bare RETS) around its RAM routine, which then
+sees their address in R4:R5; that moves with the layout (a different
+outcome from 2026-12-04's diagcp_intr.c on), so both images get the
+bootloader's own bare RETS at 889ECH (L_89EC) there.
 """
 import os
 import sys
@@ -32,7 +36,7 @@ def inputs(rng):
              lin(0x90000) + lin(0x90100))
     return {ram("crc_status"): s.to_bytes(2, "little"),
             0xC3DB: bytes(rng.randrange(0, 0x60) for _ in range(5)),
-            "cal": {0xA0010: table, 0xA0496: lin(0x90100)}}
+            "cal": {0xA0010: table, 0xA0496: lin(0x90100), 0xA0462: lin(0x889EC), 0xA0466: lin(0x889EC)}}
 
 
 CKS = [(0xC17A, 0xC180), (0xCDC0, 0xCDC2)]
