@@ -530,7 +530,11 @@ isapwm). Notes:
   near function as step 9's table entry), and `imob/imob_fail` (with
   `imob/imob_smartra.a66`: two `JMPI` dispatches into labels of the
   other module and a third into the command arms, no registers pushed;
-  the arms and tails already C are called as far functions). The
+  the arms and tails already C are called as far functions), and
+  `ivvt/ivvt_cam` (Calc_IVVT_CamAd_Pos: the arms read the cam records in
+  R8/R9 and the R12 record it pushed; now parameters. The first cam's
+  record at 0CADAH holds the inhibit byte at +0 and the adaptation
+  counter at +1FH, so its test writes those into the record). The
   calls cost some instructions where
   the assembly jumped (CanPurge_Lookup_State +27% in its test), nothing
   elsewhere. The earlier notes that leave vs_seq, imob_bw and the purge

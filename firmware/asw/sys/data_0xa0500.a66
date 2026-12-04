@@ -699,7 +699,7 @@ T_A06B4:
         DW      POF ldpm_toil_2_ivvt, PAG ldpm_toil_2_ivvt          ; 0xA0774
         DB      02EH,001H,031H,001H,0D5H,003H
 
-; jump table of Calc_IVVT_CamAd_Pos (asw/ivvt/ivvt_cam.a66): entries are offsets in its 64 KB segment
+; jump table of Calc_IVVT_CamAd_Pos (asw/ivvt/ivvt_cam.c, a switch now): entries are offsets in its 64 KB segment
 ;@jumptable Calc_IVVT_CamAd_Pos
 T_A077E:
         DW      SOF IVVT_CamAd_Arm_3          ; 0xA077E

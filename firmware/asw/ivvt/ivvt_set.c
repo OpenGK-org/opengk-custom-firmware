@@ -3,8 +3,8 @@
  * to the bank's cam position (0F6D6H, set only for the bank's own record
  * at 0CADAH).
  *
- * Split from ivvt_cam.a66, which keeps Calc_IVVT_CamAd_Pos and its `JMPI`
- * arms (they read its R8 and end in the tail that pops its R6-R9).
+ * Split from ivvt_cam.a66 (Calc_IVVT_CamAd_Pos and its arms are ivvt_cam.c
+ * since 2026-12-04).
  * Callers read nothing afterwards (tools/callers.py).
  */
 #include <c166.h>
