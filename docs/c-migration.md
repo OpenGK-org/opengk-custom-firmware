@@ -511,7 +511,10 @@ isapwm). Notes:
   `fuel/fuel_flow` (with `tq/tq_fcut.a66`'s Calc_FuelFlow_Add_CP),
   `cp/cp_deac` (CanPurge_Lookup_State, whose other arms were already C)
   and `di` (CanPurge_Calc_RelFlow with `rel.a66`'s and
-  `cp/cp_purge_2.a66`'s arms). The calls cost some instructions where
+  `cp/cp_purge_2.a66`'s arms), and `ivvt/ivvt_meas` (with
+  `ivvt/ivvt_elec.a66`'s IVVT_CamMeas_Dispatch: the arms took the
+  dispatcher's R7-R9 and RL6, now parameters and a return value). The
+  calls cost some instructions where
   the assembly jumped (CanPurge_Lookup_State +27% in its test), nothing
   elsewhere. The earlier notes that leave vs_seq, imob_bw and the purge
   dispatchers in assembly describe the state before this.

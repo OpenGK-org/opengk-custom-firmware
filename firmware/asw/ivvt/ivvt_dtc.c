@@ -6,8 +6,8 @@
  * its target band in state 2), with the battery voltage high enough.
  * Passed once neither check nor the CAN group bits flag it.
  *
- * Split from ivvt_elec.a66, which keeps IVVT_CamMeas_Dispatch (a `JMPI`
- * dispatcher into ivvt_meas.a66's arms). Diag_DTC_dd610's parameter (R12)
+ * Split from ivvt_elec.a66 (its dispatcher IVVT_CamMeas_Dispatch is now
+ * ivvt_meas.c). Diag_DTC_dd610's parameter (R12)
  * is a record of two pointers to the cam position bytes; state_ivvt is
  * read as a word, as the assembly does. Callers read nothing afterwards
  * (tools/callers.py).
