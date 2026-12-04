@@ -258,7 +258,7 @@ region D 0xD0000 0xE0000
     asw/comm/comm_obd2.c
     asw/plaus/plaus_vls.c
     asw/frq.c
-    asw/comm/comm_lsh_2.a66
+    asw/comm/comm_lsh_2.c
     asw/seg/seg_er.c
     asw/seg/seg_er_2.c
     asw/diag/diag_dur.c

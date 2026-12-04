@@ -503,7 +503,10 @@ isapwm). Notes:
   the bootloader's interface or a driver, port as the rest of Phase 3:
   `comm/comm_nrc` (service 14h: its adaptive reset reaches
   DiagCP_Acq_Dtp and Calc_Fmy_Count, so the test keeps their ring
-  indexes in range) and `comm/comm_obd2`. comm_seed (CAN message
+  indexes in range), `comm/comm_obd2` and `comm/comm_lsh_2`
+  (Calc_LSH_Up_OBD2_Temp reads the heater record in R9 when
+  lv_cam_ad_di_ivvt bit 9 is set: a `c166_regparam("R9")`; cat_ls.c's
+  call leaves p_lam_bank1 there). comm_seed (CAN message
   objects, ESFRs) and comm_permission (the bootloader's table at
   0A0410H) wait.
 - Dispatchers as switches (2026-12-04): a `JMPI` dispatcher whose arms
