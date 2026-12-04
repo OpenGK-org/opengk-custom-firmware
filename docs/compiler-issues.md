@@ -50,7 +50,7 @@ checked against openc166 0.7.44 and openc166-llvm 0.2.35, which the build pins
 | 39 | The same constant stored to one of two variables becomes a store through a selected address | fixed (0.2.31) |
 | 40 | Timer T1 keeps counting with T01CON = 0, and `sfr["T1"]` reads 0 | fixed (openc166 0.7.44) |
 | 41 | No way to pass a parameter or take a result in a register other than R12-R15 / R4 | open |
-| 42 | A `_huge` access at an address + 2 stays in the segment (no carry into it) | open |
+| 42 | A `_huge` access at an address + 2 stays in the segment (no carry into it) | fixed (0.2.42) |
 | 43 | `_divu32` by a zero-extended byte calls `___udivsi3` instead of one `DIVLU` | open |
 
 ## 1. Near data assumes DPPn = n (blocker for C data)
@@ -1637,7 +1637,11 @@ reads the second word with its own EXTS.
 **Firmware meanwhile:** Add32_Carry stays in session.a66 (its callers in
 tq_t1.a66 read R10/R11 after it, which `c166_return` now covers).
 
-**State:** open.
+**State:** fixed in openc166-llvm 0.2.42: a `_huge` access at offset + 2
+adds with `ADD`/`ADDC` into the segment and uses its own `EXTS` (`_far`
+and `_shuge` stay one `EXTS`, no carry). Add32_Carry compiles to
+`EXTS R5,#1 / MOV R10,[R4] / ADD R4,#2 / ADDC R5,#0 / EXTS R5,#1 /
+MOV R11,[R4]`, as the assembly; it can move to C.
 
 ## Phase 1 measurements: `custom/boost_estimate`
 
