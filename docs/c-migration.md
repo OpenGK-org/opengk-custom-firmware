@@ -506,7 +506,9 @@ isapwm). Notes:
   indexes in range), `comm/comm_obd2` and `comm/comm_lsh_2`
   (Calc_LSH_Up_OBD2_Temp reads the heater record in R9 when
   lv_cam_ad_di_ivvt bit 9 is set: a `c166_regparam("R9")`; cat_ls.c's
-  call leaves p_lam_bank1 there). comm_seed (CAN message
+  call leaves p_lam_bank1 there), and its twin `comm/comm_lsh` for the
+  downstream sensor (with Diag_Cat_Eff_Ena, near, its result in RL4).
+  comm_seed (CAN message
   objects, ESFRs) and comm_permission (the bootloader's table at
   0A0410H) wait.
 - Dispatchers as switches (2026-12-04): a `JMPI` dispatcher whose arms
