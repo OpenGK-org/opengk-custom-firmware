@@ -482,6 +482,13 @@ isapwm). Notes:
     R6-R9, so the groups take them as parameters and pass them on. Where
     a test can't reach a hand-off inside the group, the generated code is
     checked to leave the register alone between entry and the call.
+  - `imob/imob_step.c` (SMARTRA_Cipher_Step) from `imob/imob_smartra_3.a66`;
+    DiagCP_Calc_DtpDyw joins `diagcp/diagcp_fault.c`: it leaves its R12
+    argument in R5, which diagcp_st7.a66 reads later, so the C returns a
+    long with that argument in R5 and its result in R4. Add32_Carry stays
+    in session.a66: `c166_return("R10")` covers its result, but the
+    second word's address doesn't carry into the segment in C (compiler
+    issue 42).
   - A copy that can overwrite its own index: diag_s3da's record copy
     computes its destination before copying, as the assembly does (slot
     0AH puts the record over the slot table).

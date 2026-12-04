@@ -50,6 +50,7 @@ checked against openc166 0.7.44 and openc166-llvm 0.2.35, which the build pins
 | 39 | The same constant stored to one of two variables becomes a store through a selected address | fixed (0.2.31) |
 | 40 | Timer T1 keeps counting with T01CON = 0, and `sfr["T1"]` reads 0 | fixed (openc166 0.7.44) |
 | 41 | No way to pass a parameter or take a result in a register other than R12-R15 / R4 | open |
+| 42 | A `_huge` access at an address + 2 stays in the segment (no carry into it) | open |
 
 ## 1. Near data assumes DPPn = n (blocker for C data)
 
@@ -1598,6 +1599,44 @@ beyond the result). Meanwhile those modules stay in assembly
 and R10:R11 and calls it; the Find_Fmy_Slot definition reads R8 on entry.
 Tests: `clang/test/CodeGen/C166/regparam.c`, openc166's `RegParamTest`
 (assembly taking R9 and returning in R8 / R6:R7, and C called that way).
+
+## 42. A `_huge` access at an address + 2 stays in the segment (no carry into it)
+
+**Component:** clang back end (address arithmetic on `_huge` pointers).
+
+A `_huge` object may cross a 64 KB segment boundary, so the address of its
+next word needs the carry from the offset into the segment. The compiler
+folds it into the same segment instead. With openc166-llvm 0.2.40 at -O2:
+
+```c
+unsigned long Add32_Carry(unsigned long a __attribute__((c166_regparam("R4"))))
+    __attribute__((c166_return("R10")));
+
+unsigned long Add32_Carry(unsigned long a __attribute__((c166_regparam("R4"))))
+{
+    unsigned lo = *(const unsigned _huge *)a;
+
+    return lo | (unsigned long)*(const unsigned _huge *)(a + 2) << 16;
+}
+```
+
+compiles to
+
+```
+        EXTS    R5, #2
+        MOV     R10, [R4]
+        MOV     R11, [R4+#2]
+```
+
+With a = 0x0003FFFE the second word is read at 0x030000, not 0x040000.
+The same happens with `p[1]` on a `const unsigned _huge *p`. The assembly
+it replaces (session.a66's Add32_Carry) adds 2 to R4 with ADDC into R5 and
+reads the second word with its own EXTS.
+
+**Firmware meanwhile:** Add32_Carry stays in session.a66 (its callers in
+tq_t1.a66 read R10/R11 after it, which `c166_return` now covers).
+
+**State:** open.
 
 ## Phase 1 measurements: `custom/boost_estimate`
 
