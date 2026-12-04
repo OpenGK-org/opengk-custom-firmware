@@ -736,7 +736,7 @@ T_A07BE:
         DW      SOF L_B6500          ; 0xA07C4
         DW      SOF Set_lv_cam_ad_di_ivvt_b64b          ; 0xA07C6
 
-; jump table of Calc_LSH_Up_Loop (asw/lsh/lsh_dur.a66): entries are offsets in its 64 KB segment
+; jump table of Calc_LSH_Up_Loop (asw/lsh/lsh_dur.c, a switch now): entries are offsets in its 64 KB segment
 ;@jumptable Calc_LSH_Up_Loop
 T_A07C8:
         DW      SOF L_B68E2          ; 0xA07C8
@@ -745,7 +745,7 @@ T_A07C8:
         DW      SOF L_B6956          ; 0xA07CE
         DW      SOF IGC_Dur_Arm_0          ; 0xA07D0
 
-; jump table of IGC_Dur_Arm_2 (asw/lsh/lsh_dur.a66): entries are offsets in its 64 KB segment
+; jump table of IGC_Dur_Arm_2 (asw/lsh/lsh_dur.c, a switch now): entries are offsets in its 64 KB segment
 ;@jumptable IGC_Dur_Arm_2
 T_A07D2:
         DW      SOF IGC_Dur_Arm_4          ; 0xA07D2

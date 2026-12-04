@@ -519,7 +519,8 @@ isapwm). Notes:
   `diagcp/diagcp_st7.a66` and `vap.a66`, which all ended in vap.a66's
   L_D3586; that is an empty near function now, as the table's entry for
   states 11-13). The arms can't be called alone in the assembly, so its
-  test goes through the dispatcher. The
+  test goes through the dispatcher), and `lsh/lsh_dur` (the upstream
+  heater: two dispatches in a loop over one record, R9). The
   calls cost some instructions where
   the assembly jumped (CanPurge_Lookup_State +27% in its test), nothing
   elsewhere. The earlier notes that leave vs_seq, imob_bw and the purge
