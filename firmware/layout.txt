@@ -89,7 +89,7 @@ region B 0xB0000 0xC0000
     asw/ivvt/ivvt_cam_2.c
     asw/lam/lam_dly.c
     asw/dyw.c
-    asw/cat/cat_ls.a66
+    asw/cat/cat_ls.c
     asw/conf/conf_ls.c
     asw/vls/vls_down.c
     asw/lo/lo_lsh.c
