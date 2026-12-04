@@ -527,7 +527,10 @@ isapwm). Notes:
   model's step in R9: now a parameter), and `imob/imob_fmy` (the SMARTRA
   teach/learn protocol with `imob/imob_smartra_2.a66`'s and
   `imob/imob_smartra_3.a66`'s arms and their tail L_BD656, now an empty
-  near function as step 9's table entry). The
+  near function as step 9's table entry), and `imob/imob_fail` (with
+  `imob/imob_smartra.a66`: two `JMPI` dispatches into labels of the
+  other module and a third into the command arms, no registers pushed;
+  the arms and tails already C are called as far functions). The
   calls cost some instructions where
   the assembly jumped (CanPurge_Lookup_State +27% in its test), nothing
   elsewhere. The earlier notes that leave vs_seq, imob_bw and the purge

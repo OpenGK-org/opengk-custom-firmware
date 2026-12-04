@@ -1,0 +1,341 @@
+/*
+ * Immobilizer: the command failure and limp-home handling by the RAM
+ * state (0 the reset, 1 the limp-home code entry, 2 the learn result, 3/4
+ * the run-time check, others the family DTC). In state 1 with an error
+ * (lv_ecu_err bit 15, imob_bw bit 11, lv_fmy_imob bit 11) and limp-home
+ * not yet active, one step of the code entry by diag_c283: 0 its start,
+ * 1 the pedal's first press, 2 a digit, 3 a press counted, 4 the pause
+ * after a digit, 5 the code checked (lv_fmy_imob bit 1 the limp-home
+ * active, three wrong codes lock it). Then the warning lamp, the end of
+ * limp-home, the security wait's start and the security speed; then the
+ * run-time command state machine (smartra_cmd 0-7) with its retries.
+ *
+ * The assembly was imob_fail.a66's two `JMPI` dispatches (the tables at
+ * 4902H and 490CH, data_0xa0500.a66) into labels inside imob_smartra.a66,
+ * and imob_smartra.a66's own (4918H) into arms that end in imob_fmy_dtc.c's
+ * tails; that kept both in assembly. Here the dispatches are switches over
+ * near functions and calls of the far arms and tails; the tables still
+ * hold the offsets (nothing jumps through them now), so this stays at
+ * imob_fail.a66's place in the layout. Called from the task table (far);
+ * nothing reads registers afterwards. Replaces imob_fail.a66 and
+ * imob_smartra.a66.
+ */
+#include <c166.h>
+#include "zone_syms.h"
+#include "cal.h"
+
+void Imob_CmdFail_WarnLamp(void) __asm__("IMOB_CMDFAIL_WARNLAMP");
+void _near Diag_DTC_dd506(void) __asm__("DIAG_DTC_DD506");
+void _near Diag_DTC_dd506b(void) __asm__("DIAG_DTC_DD506B");
+void _near Diag_DTC_dd506bb(void) __asm__("DIAG_DTC_DD506BB");
+void _near Diag_DTC_dd506bbb(void) __asm__("DIAG_DTC_DD506BBB");
+void _near Diag_DTC_dd506bbbb(void) __asm__("DIAG_DTC_DD506BBBB");
+void _near Diag_DTC_dd506bbbbb(void) __asm__("DIAG_DTC_DD506BBBBB");
+void _near Diag_DTC_dd506bbbbbb(void) __asm__("DIAG_DTC_DD506BBBBBB");
+void _near Imob_LockState(void) __asm__("IMOB_LOCKSTATE");
+void _near L_BCB50(void) __asm__("L_BCB50");
+void _near L_BCC10(void) __asm__("L_BCC10");
+void _near SMARTRA_runtime_cmd_sm(void) __asm__("SMARTRA_RUNTIME_CMD_SM");
+void _near SMARTRA_cmd_Init(void) __asm__("SMARTRA_CMD_INIT");
+void _near SMARTRA_eval_comms_result(void) __asm__("SMARTRA_EVAL_COMMS_RESULT");
+void _near SMARTRA_cmd_RuntimeAuth(void) __asm__("SMARTRA_CMD_RUNTIMEAUTH");
+
+void Reset_lv_fmy_imob_f86(void) __asm__("RESET_LV_FMY_IMOB_F86");
+void Imob_DTC_Fmy(void) __asm__("IMOB_DTC_FMY");
+void Imob_Update_WarnLamp(unsigned code) __asm__("IMOB_UPDATE_WARNLAMP");
+void L_BCF10(void) __asm__("L_BCF10");
+void L_BCF16(void) __asm__("L_BCF16");
+void Diag_DTC_dd506bbbbbbb(void) __asm__("DIAG_DTC_DD506BBBBBBB");
+void SMARTRA_cmd_Arm(void) __asm__("SMARTRA_CMD_ARM");
+void SMARTRA_cmd_Arm_2(void) __asm__("SMARTRA_CMD_ARM_2");
+void Diag_DTC_dd522(void) __asm__("DIAG_DTC_DD522");
+void Imob_CommErr_DTC(void) __asm__("IMOB_COMMERR_DTC");
+void SMARTRA_clear_comms_timeout_flags(void) __asm__("SMARTRA_CLEAR_COMMS_TIMEOUT_FLAGS");
+void SMARTRA_flush_RX_buffers(void) __asm__("SMARTRA_FLUSH_RX_BUFFERS");
+void SMARTRA_runtime_auth_sm(void) __asm__("SMARTRA_RUNTIME_AUTH_SM");
+
+#define TST(w, n) (((w) & (1U << (n))) != 0)
+#define U8(n)  ZS_U8(n)
+#define U16(n) ZS_U16(n)
+#define FMY  lv_fmy_imob
+#define BW   imob_bw
+#define CARB lv_er_carb_b4
+#define STEP U8(diag_c283)
+#define CMD  U8(smartra_cmd)
+
+/* the limp-home timer (in 5ths) and its start */
+static void lih_timer(unsigned char t)
+{
+    U16(imob_ca44) = (unsigned)t / 5;
+    U16(g_f974) = 1;
+}
+
+/* step 0: the entry starts (the pedal released) */
+void _near Diag_DTC_dd506b(void)
+{
+    if (!TST(can_fd58, 9))
+        return;
+    U16(diag_ca48) = 0;
+    U8(diag_c293) = 0;
+    U8(diag_c294) = 0;
+    _putbit(0, FMY, 15);
+    _putbit(0, CARB, 0);
+    U8(imob_c295) = 0;
+    _putbit(1, FMY, 6);
+    lih_timer(c_dly_lih_5_imob);
+    STEP = 1;
+}
+
+/* step 1: the first press, long enough */
+void _near Diag_DTC_dd506bb(void)
+{
+    if (!TST(FMY, 15) || U8(imob_sdr_ctr) != 1)
+        return;
+    if (U8(imob_c297) > c_dly_lih_min_1_imob) {
+        STEP = 4;
+        _putbit(0, FMY, 15);
+    } else {
+        STEP = 0;
+    }
+}
+
+/* step 4: the pause after a press: a digit's end, or the next press */
+void _near Diag_DTC_dd506bbb(void)
+{
+    if (!TST(CARB, 0))
+        return;
+    if (U8(imob_c296) <= c_dly_lih_min_4_imob) {
+        STEP = 0;
+    } else if (U8(imob_c296) < c_dly_lih_max_4_imob) {
+        STEP = 3;
+        _putbit(0, FMY, 6);
+        lih_timer(c_dly_lih_max_3_imob);
+        _putbit(0, CARB, 0);
+    } else {
+        STEP = U8(diag_c293) != 0 ? 2 : 0;
+    }
+}
+
+/* step 2: a digit (the presses counted) into the code; four digits end it */
+void _near Diag_DTC_dd506bbbb(void)
+{
+    if (!TST(CARB, 0))
+        return;
+    U8(diag_c294)++;
+    U16(diag_ca48) = U16(diag_ca48) << 4 | U8(diag_c293);
+    U8(diag_c293) = 0;
+    if (U8(diag_c294) > 3) {
+        STEP = 5;
+    } else if (U8(imob_c296) > c_dly_lih_min_2_imob && U8(imob_c296) < c_dly_lih_max_2_imob) {
+        STEP = 3;
+        _putbit(0, CARB, 0);
+        _putbit(0, FMY, 6);
+        lih_timer(c_dly_lih_max_3_imob);
+    } else {
+        STEP = 0;
+    }
+}
+
+/* step 3: a press counted (up to nine), the lamp's answer */
+void _near Diag_DTC_dd506bbbbb(void)
+{
+    if (!TST(FMY, 15))
+        return;
+    if (U8(imob_c297) > c_dly_lih_min_3_imob && U8(imob_c297) < c_dly_lih_max_3_imob) {
+        U8(diag_c293)++;
+        if (U8(diag_c293) < 10) {
+            STEP = 4;
+            Imob_Update_WarnLamp(c_dly_lih_max_4_imob / 10U + 2);
+        } else {
+            U8(diag_c293) = 0;
+            STEP = 2;
+            Imob_Update_WarnLamp(c_dly_lih_max_2_imob / 10U + 2);
+        }
+        _putbit(0, FMY, 15);
+    } else {
+        STEP = 0;
+    }
+    /* the lamp's PWM base scaled by 0 (the OEM's MULU by #0) */
+    if (!TST(state_out_req, 10))
+        U16(imob_f9de) = 0;
+    _putbit(0, FMY, 8);
+}
+
+/* step 5: the code against the stored one; three wrong ones lock */
+void _near Imob_LockState(void)
+{
+    _putbit(0, FMY, 15);
+    _putbit(0, CARB, 0);
+    if (U8(ctr_imob_nvm_2) < 3 && U16(diag_ca48) == U16(imob_sdr_b5)) {
+        _putbit(1, FMY, 1);
+        _putbit(0, FMY, 2);
+        _putbit(0, FMY, 7);
+        U16(imob_ca42) = c_dly_lih_imob;
+        Imob_Update_WarnLamp(c_dly_lih_imob / 5U + 2);
+        U8(ctr_imob_nvm_2) = 0;
+    } else {
+        _putbit(0, FMY, 1);
+        if (U8(ctr_imob_nvm_2) >= 2) {
+            imob_data_ram_state_imob = 4;
+            U8(lv_crank_c289) = U8(imob_sdr_ctr);
+            U8(imob_sdr_ctr) = 4;
+            Imob_Update_WarnLamp(c_dly_lock_imob * 60U + 2);
+            U16(imob_ca40) = c_dly_lock_imob * 60U;
+        }
+        if (U8(ctr_imob_nvm_2) < 0xFF)
+            U8(ctr_imob_nvm_2)++;
+    }
+    STEP = 0;
+}
+
+void _near SMARTRA_eval_comms_result(void)
+{
+    SMARTRA_flush_RX_buffers();
+    CMD = 2;
+    U8(smartra_send_state) = 1;
+    L_BCF16();
+}
+
+/* command 1: the presence query */
+void _near SMARTRA_cmd_Init(void)
+{
+    _putbit(0, FMY, 0);
+    if (!TST(smartra_comms_status, 12)) {
+        L_BCF16();
+        return;
+    }
+    U8(smartra_frame_buf) = 2;
+    U8(smartra_tx_cmd) = 6;
+    SMARTRA_eval_comms_result();
+}
+
+/* command 2: the run-time authentication */
+void _near SMARTRA_cmd_RuntimeAuth(void)
+{
+    SMARTRA_runtime_auth_sm();
+    L_BCF16();
+}
+
+/* the run-time command state machine: a retry after a communication
+   error, stopped with the ignition off */
+void _near L_BCC10(void)
+{
+    if (imob_data_ram_state_imob == 1 && TST(FMY, 1))
+        CMD = 5;
+    if (U8(smartra_send_state) == 1 && U8(imob_c28f) > 1 &&
+        (TST(smartra_comms_status, 13) || TST(smartra_comms_status, 14) || TST(smartra_comms_status, 15) ||
+         TST(lv_err_com_resp_imob, 0))) {
+        U8(imob_c28f)--;
+        SMARTRA_clear_comms_timeout_flags();
+        CMD = 1;
+    }
+    if (!TST(can_fd58, 9) && CMD != 0) {
+        CMD = 0;
+        if (!TST(BW, 2))
+            _putbit(1, BW, 8);
+    }
+    switch (CMD) {
+    case 0: L_BCF16(); break;
+    case 1: SMARTRA_cmd_Init(); break;
+    case 2: SMARTRA_cmd_RuntimeAuth(); break;
+    case 3: Diag_DTC_dd506bbbbbbb(); break;
+    case 4: SMARTRA_cmd_Arm(); break;
+    case 5: SMARTRA_cmd_Arm_2(); break;
+    case 6: Diag_DTC_dd522(); break;
+    case 7: Imob_CommErr_DTC(); break;
+    default: L_BCF10(); break;
+    }
+}
+
+/* the warning lamp in limp-home, its end, the security wait and speed */
+void _near L_BCB50(void)
+{
+    if (TST(FMY, 1) && !TST(lv_cdn_diag_maf_dif_ch_int, 11))
+        _putbit(1, FMY, 7);
+    if (TST(FMY, 7) && TST(lv_cdn_diag_maf_dif_ch_int, 11)) {
+        _putbit(0, FMY, 7);
+        U16(imob_ca42) = c_dly_lih_imob;
+        Imob_Update_WarnLamp(c_dly_lih_imob / 5U + 2);
+    }
+    if (TST(FMY, 1) && !TST(FMY, 7) && U16(imob_ca42) == 0 && !TST(FMY, 12) && !TST(BW, 2)) {
+        _putbit(0, FMY, 2);
+        _putbit(0, FMY, 1);
+        _putbit(0, BW, 1);
+        _putbit(1, BW, 8);
+    }
+    if (TST(FMY, 13) && n_32 != 0 && U8(imob_e7c6) == 0 && CMD == 0) {
+        U8(imob_c298) = c_dly_secu_a_imob;
+        _putbit(0, FMY, 13);
+        U8(imob_resp_ready) = c_max_dly_act_imob;
+        CMD = 1;
+    }
+    if (TST(BW, 9) && !TST(FMY, 1)) {
+        if (U8(imob_data_ctl_vs_imob) > c_vs_secu_b_imob || TST(BW, 0)) {
+            if (U8(imob_data_ctl_n_32_imob) <= c_n_secu_b_imob)
+                _putbit(1, BW, 8);
+        } else {
+            _putbit(1, BW, 8);
+        }
+    }
+    L_BCC10();
+}
+
+/* state 2: the learn result */
+void _near Diag_DTC_dd506bbbbbb(void)
+{
+    _putbit(0, FMY, 2);
+    _putbit(0, FMY, 1);
+    if (TST(BW, 4)) {
+        _putbit(0, BW, 8);
+        _putbit(1, BW, 1);
+    } else {
+        _putbit(1, BW, 8);
+        _putbit(0, BW, 1);
+    }
+    L_BCC10();
+}
+
+/* states 3 and 4: the run-time check */
+void _near SMARTRA_runtime_cmd_sm(void)
+{
+    _putbit(0, FMY, 2);
+    _putbit(0, FMY, 1);
+    _putbit(0, BW, 1);
+    _putbit(1, BW, 8);
+    L_BCC10();
+}
+
+/* states 1-4 */
+void _near Diag_DTC_dd506(void)
+{
+    switch (imob_data_ram_state_imob) {
+    case 1:
+        if ((TST(lv_ecu_err, 15) || TST(BW, 11) || TST(FMY, 11)) && !TST(FMY, 1)) {
+            switch (STEP) {
+            case 0: Diag_DTC_dd506b(); break;
+            case 1: Diag_DTC_dd506bb(); break;
+            case 2: Diag_DTC_dd506bbbb(); break;
+            case 3: Diag_DTC_dd506bbbbb(); break;
+            case 4: Diag_DTC_dd506bbb(); break;
+            case 5: Imob_LockState(); break;
+            default: break;
+            }
+        }
+        L_BCB50();
+        break;
+    case 2: Diag_DTC_dd506bbbbbb(); break;
+    case 3:
+    case 4: SMARTRA_runtime_cmd_sm(); break;
+    default: L_BCC10(); break;
+    }
+}
+
+void Imob_CmdFail_WarnLamp(void)
+{
+    if (imob_data_ram_state_imob > 4)
+        Imob_DTC_Fmy();
+    else if (imob_data_ram_state_imob == 0)
+        Reset_lv_fmy_imob_f86();
+    else
+        Diag_DTC_dd506();
+}

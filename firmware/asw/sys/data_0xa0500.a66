@@ -826,7 +826,7 @@ T_A08F8:
         DW      SOF Imob_BW_Update          ; 0xA08FE
         DW      SOF Imob_BW_Update          ; 0xA0900
 
-; jump table of Imob_CmdFail_WarnLamp (asw/imob/imob_fail.a66): entries are offsets in its 64 KB segment
+; jump table of Imob_CmdFail_WarnLamp (asw/imob/imob_fail.c, a switch now): entries are offsets in its 64 KB segment
 ;@jumptable Imob_CmdFail_WarnLamp
 T_A0902:
         DW      SOF Reset_lv_fmy_imob_f86          ; 0xA0902
@@ -835,7 +835,7 @@ T_A0902:
         DW      SOF Diag_DTC_dd506          ; 0xA0908
         DW      SOF Diag_DTC_dd506          ; 0xA090A
 
-; jump table of Diag_DTC_dd506 (asw/imob/imob_fail.a66): entries are offsets in its 64 KB segment
+; jump table of Diag_DTC_dd506 (asw/imob/imob_fail.c, a switch now): entries are offsets in its 64 KB segment
 ;@jumptable Diag_DTC_dd506
 T_A090C:
         DW      SOF Diag_DTC_dd506b          ; 0xA090C
@@ -845,7 +845,7 @@ T_A090C:
         DW      SOF Diag_DTC_dd506bbb          ; 0xA0914
         DW      SOF Imob_LockState          ; 0xA0916
 
-; jump table of SMARTRA_runtime_cmd_sm (asw/imob/imob_smartra.a66): entries are offsets in its 64 KB segment
+; jump table of SMARTRA_runtime_cmd_sm (asw/imob/imob_fail.c, a switch now): entries are offsets in its 64 KB segment
 ;@jumptable SMARTRA_runtime_cmd_sm
 T_A0918:
         DW      SOF L_BCF16          ; 0xA0918

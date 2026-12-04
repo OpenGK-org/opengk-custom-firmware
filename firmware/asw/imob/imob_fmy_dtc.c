@@ -5,7 +5,7 @@
  *
  * Split from imob_fmy.a66 (SMARTRA_auth_protocol_sm is imob_fmy.c since
  * 2026-12-04). L_BCF10 and L_BCF16 were labels
- * inside Imob_CommErr_DTC: imob_smartra.a66 jumps to them (`JMPA`), the
+ * inside Imob_CommErr_DTC: imob_smartra.a66 jumped to them (`JMPA`; imob_fail.c calls them), the
  * table at 0A0918H holds L_BCF16's offset and imob_dd506bbbbbbb.c calls it;
  * none of them passes anything, so they are functions here. They stay in
  * segment B with imob_smartra (the layout keeps this module there).

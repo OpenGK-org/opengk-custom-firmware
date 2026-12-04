@@ -3,8 +3,8 @@
  * their checksum, the timers), the RAM state's tick (the activation delay,
  * the security delay, the learn timeout) and the event log entries.
  *
- * Split from imob_fail.a66, which keeps Imob_CmdFail_WarnLamp and
- * Diag_DTC_dd506 (`JMPI` tables into imob_smartra's labels). Callers read
+ * Split from imob_fail.a66 (Imob_CmdFail_WarnLamp and Diag_DTC_dd506 are
+ * imob_fail.c since 2026-12-04). Callers read
  * nothing afterwards (tools/callers.py).
  */
 #include <c166.h>
