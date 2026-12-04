@@ -293,7 +293,8 @@ plaus_tps, diagcp_cp_2, maf_tps, diag_trt, fsd, maf_variables, vls_down,
 isapwm). Notes:
 
 - Left in assembly, besides the list above: `diag/diag_s3da.a66` (its
-  function reads R12/R13 on entry that its callers don't set for it),
+  function reads R12/R13 on entry that its callers don't set for it; C
+  since 2026-12-04),
   `imob/imob_comms.a66` (KWP arms sharing a tail that keeps R9),
   `comm/exec.a66` (the bootloader's interface, Phase 4) and, tentatively,
   `imob/imob_smartra_3.a66` (L_BD656, a label inside a function that
@@ -315,7 +316,8 @@ isapwm). Notes:
   0A2260H, call routines that read registers neither group sets:
   Diag_LS_Down/Up_Response R8/R9 when lv_cam_ad_di_ivvt bit 9 is set,
   Calc_Lam_Ctl_Limits R7, Calc_TI_AD_ADD_MMV an R6 an earlier callee
-  leaves; compiler issue 41 would cover single parameters, not this chain),
+  leaves; compiler issue 41 would cover single parameters, not this chain;
+  C since 2026-12-04, see the splits below),
   `can2.a66` (PUBLIC labels inside its functions that the CCP code jumps
   to).
 - Compiler issue 41 (`c166_regparam`/`c166_return`, openc166-llvm 0.2.36)
@@ -467,6 +469,22 @@ isapwm). Notes:
   some inputs: the start torque map's n_dif_st axis has two equal
   breakpoints, and the IVVT tooth-offset DTC's debounce increment is 0,
   so their tests set those to exercise the code.
+  - `session_math.c` (Abs_S16_Simple, Read_DPP_Reg with its two results
+    as a long in R4:R5, mul32 with its operands as `c166_regparam`) from
+    `session.a66`, which keeps call_to_RSW_from_prog_zone (Phase 4),
+    Calc_Timer_Delta (its caller reads R13-R15 afterwards) and
+    Add32_Carry (its result in R10/R11).
+  - `diag/diag_s3da` and `cat/cat_ls` port whole now. diag_s3da's
+    Diag_VS_Plaus reads R12/R13 on entry but sets them before use in each
+    pass, so the caller's values never matter. cat_ls's groups hand R6-R9
+    on to the response diagnoses, Calc_Lam_Ctl_Limits and
+    Calc_TI_AD_ADD_MMV (all `c166_regparam` now); every callee keeps
+    R6-R9, so the groups take them as parameters and pass them on. Where
+    a test can't reach a hand-off inside the group, the generated code is
+    checked to leave the register alone between entry and the call.
+  - A copy that can overwrite its own index: diag_s3da's record copy
+    computes its destination before copying, as the assembly does (slot
+    0AH puts the record over the slot table).
   Whole modules that the register-parameter attributes now cover: `cps`
   (CanPurgeSol_Adapt, a scheduler task, keeps the R9 it found) and
   `ivvt/ivvt_ocv` (IVVT_OCV_Meas_1's RL6 from its C caller). callers.py
