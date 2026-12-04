@@ -1933,3 +1933,15 @@ or rewritten before the DIVLU pattern sees `udiv i32 x, zext i16 y`. Seen in
 the workaround is an empty `__asm__("" : "+r"(c))` on the word copy of the
 count, which hides its range. Expected: one `DIVLU` for any divisor that
 fits 16 bits.
+
+The same with a constant divisor that isn't a power of two: `_div32` of
+a product by 3 calls `___divsi3` (by 4 it is shifts with the rounding
+fix-up, which gives DIVL's result while the quotient fits):
+
+```c
+int a, b;
+int by3(void) { return _div32(_mul32(a, b), 3); }   /* JMPS ___divsi3 */
+```
+
+Seen in seg_er_2.c, where Mul_Div_S16 (MUL, DIVL) is inlined into its
+caller with the divisor 4; a mutant with 3 didn't link.

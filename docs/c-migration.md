@@ -238,7 +238,8 @@ Left in assembly for now, with the reason:
   in a shared tail popping R8/R9 their dispatcher pushed.
 - `cps.a66`: CanPurgeSol_Adapt stores the caller's R9 on some paths. C
   since 2026-12-03 (R9 as a `c166_regparam`).
-- `seg/seg_er_2.a66`: Mul_Div_S16 relies on DIVL's result on overflow.
+- `seg/seg_er_2.a66`: Mul_Div_S16 relies on DIVL's result on overflow. C
+  since 2026-12-04 (`_div32(_mul32(a, b), c)`: MUL and one DIVL).
 - `sys/sys_sub32.a66` (ADDRSEL2, interrupt-time write), `can1.a66` (CAN
   hardware), and `sys/`, `comm/` generally (drivers, interrupts) until
   Phase 4 work starts.
