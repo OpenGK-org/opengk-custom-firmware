@@ -498,6 +498,23 @@ isapwm). Notes:
   reports a high byte read on entry where C copies a whole register after
   a byte load (`MOV R2,R1` before a `CMPB RL2`) or shifts the byte out
   (`SHL R4,#8`); those are false finds.
+- Dispatchers as switches (2026-12-04): a `JMPI` dispatcher whose arms
+  all sit in modules that can move to C ports with them. The dispatcher
+  becomes a `switch` calling each arm as a `_near` function, and each arm
+  restores what it saves itself, so the shared tail popping the
+  dispatcher's registers goes away. The tables in data_0xa0500.a66 still
+  hold the arms' offsets (`SOF`) but nothing jumps through them, so the
+  arms stay in the dispatcher's segment. Ported this way: `int` (the KWP
+  adaptation resets), `vs/vs_seq` (Diag_TPS_Det and the cylinder
+  sequence), `imob/imob_bw` (Imob_Init's state dispatch),
+  `imob/imob_smartra_5` (the SMARTRA run-time authentication),
+  `fuel/fuel_flow` (with `tq/tq_fcut.a66`'s Calc_FuelFlow_Add_CP),
+  `cp/cp_deac` (CanPurge_Lookup_State, whose other arms were already C)
+  and `di` (CanPurge_Calc_RelFlow with `rel.a66`'s and
+  `cp/cp_purge_2.a66`'s arms). The calls cost some instructions where
+  the assembly jumped (CanPurge_Lookup_State +27% in its test), nothing
+  elsewhere. The earlier notes that leave vs_seq, imob_bw and the purge
+  dispatchers in assembly describe the state before this.
 
 ### Phase 4: the bootloader
 

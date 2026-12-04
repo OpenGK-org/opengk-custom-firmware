@@ -5,10 +5,9 @@
  * purge's lambda share cl (filtered by speed and air mass when the
  * pressure allows).
  *
- * Split from cp_purge_2.a66, which keeps the `JMPI` arms ending in the
- * shared tail L_B2692. Both are near (called with CALLA in the segment),
- * so this sits next to cp_purge_2.a66 in the layout. Callers read nothing
- * afterwards (tools/callers.py).
+ * Split from cp_purge_2.a66 (its arms are now di.c). Both are near
+ * (called with CALLA in the segment), so this sits next to di.c in the
+ * layout. Callers read nothing afterwards (tools/callers.py).
  */
 #include <c166.h>
 #include "zone_syms.h"

@@ -4,10 +4,9 @@
  * time; back at 0 it restores them and resumes at state 3 or 4 if the
  * interruption was short enough, else ramps open again).
  *
- * Split from di.a66, which keeps CanPurge_Calc_RelFlow (a `JMPI`
- * dispatcher into cp_purge_2.a66's arms). Near: cp_deac.a66 calls it with
- * CALLA, so it sits next to di.a66 in the layout. Callers read nothing
- * afterwards (tools/callers.py).
+ * Split from di.a66 (its dispatcher CanPurge_Calc_RelFlow is now di.c).
+ * Near: called with CALLA in this segment, so it sits next to di.c in the
+ * layout. Callers read nothing afterwards (tools/callers.py).
  */
 #include <c166.h>
 #include "zone_syms.h"
