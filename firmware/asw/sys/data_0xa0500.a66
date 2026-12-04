@@ -1095,7 +1095,7 @@ T_A0C7E:
         DW      SOF CylSeq_Cyl3          ; 0xA0C84
         DW      SOF CylSeq_Cyl4          ; 0xA0C86
 
-; jump table of Acq_TCO_Mes (asw/tia.a66): entries are offsets in its 64 KB segment
+; jump table of Acq_TCO_Mes (asw/tia.c, a switch now): entries are offsets in its 64 KB segment
 ;@jumptable Acq_TCO_Mes
 T_A0C88:
         DW      SOF tco_sub_St0_Idle          ; 0xA0C88

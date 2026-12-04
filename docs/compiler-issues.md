@@ -51,6 +51,7 @@ checked against openc166 0.7.44 and openc166-llvm 0.2.35, which the build pins
 | 40 | Timer T1 keeps counting with T01CON = 0, and `sfr["T1"]` reads 0 | fixed (openc166 0.7.44) |
 | 41 | No way to pass a parameter or take a result in a register other than R12-R15 / R4 | open |
 | 42 | A `_huge` access at an address + 2 stays in the segment (no carry into it) | open |
+| 43 | `_divu32` by a zero-extended byte calls `___udivsi3` instead of one `DIVLU` | open |
 
 ## 1. Near data assumes DPPn = n (blocker for C data)
 
@@ -1909,3 +1910,22 @@ Bit-addressable flags compile to single `JB`, `BSET` and `BCLR`
 instructions, as in the assembly, so no flag update can be split by an
 interrupt.
 
+## 43. `_divu32` by a zero-extended byte calls `___udivsi3` instead of one `DIVLU`
+
+**Component:** back end (openc166-llvm 0.2.40, `-Os`). With a word divisor
+`_divu32` is one `DIVLU`; with an `unsigned char` divisor it becomes a far
+jump to the 32-bit runtime division, which isn't linked (the build stops):
+
+```c
+#include <c166.h>
+unsigned s; unsigned char n; unsigned w;
+unsigned byte_div(void) { return _divu32((unsigned long)s << 6, n); }  /* JMPS ___udivsi3 */
+unsigned word_div(void) { return _divu32((unsigned long)s << 6, w); }  /* DIVLU R10 */
+```
+
+The divisor's known range (0-255) probably lets the division be narrowed
+or rewritten before the DIVLU pattern sees `udiv i32 x, zext i16 y`. Seen in
+`tia.c` (Acq_TCO_Mes: the coolant ADC sum by its sample count, a byte);
+the workaround is an empty `__asm__("" : "+r"(c))` on the word copy of the
+count, which hides its range. Expected: one `DIVLU` for any divisor that
+fits 16 bits.

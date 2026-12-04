@@ -5,10 +5,8 @@
  * temperature after a cold soak (the spread of tia since start against a
  * minimum while driving slowly).
  *
- * Split from tia.a66, which keeps Acq_TCO_Mes: that one leaves R8/R9 set
- * and jumps into sub.a66's arms that pop its registers. A near function
- * (vs_seq.a66 calls it with CALLA), so it sits next to tia.a66 in the
- * layout. Its caller reads nothing afterwards (tools/callers.py).
+ * Split from tia.a66 (Acq_TCO_Mes is tia.c since 2026-12-04). A near
+ * function (vs_seq.c calls it), so it sits next to tia.c in the layout. Its caller reads nothing afterwards (tools/callers.py).
  */
 #include <c166.h>
 #include "zone_syms.h"

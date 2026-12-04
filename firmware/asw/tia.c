@@ -1,0 +1,353 @@
+/*
+ * Coolant temperature: the measured value from the ADC sum (v_tco_fil,
+ * tco_mes), its range DTC (too high, or too low against the intake air),
+ * the value taken over (tco) unless a fault or too big a step holds it,
+ * its gradient DTC, and the substitute model (tco_sub_word): integrated by
+ * the air mass's warm-up step in a state machine of intermittent faults
+ * (0 idle, 1 and 2 debouncing, 3 confirmed, 4 waiting at a part-load cut,
+ * 5 cooling towards the start temperature), its rationality DTCs (the
+ * spread of the measurement against the model's), and with a fault the
+ * substitute in tco. At standstill (eng_state below 2) the start values.
+ *
+ * The assembly was tia.a66's Acq_TCO_Mes, jumping through the table at
+ * 4C88H (data_0xa0500.a66) into sub.a66's state arms with the step in R9,
+ * all ending in sub.a66's tail popping the R6/R8/R9 it pushed; that kept
+ * both in assembly. Here the dispatch is a switch over near arms taking
+ * the step; the table still holds their offsets (nothing jumps through it
+ * now), so this stays at tia.a66's place in the layout. Near: vs_seq.c
+ * calls it. Replaces tia.a66 and sub.a66.
+ */
+#include <c166.h>
+#include "zone_syms.h"
+#include "cal.h"
+#include "rt.h"
+
+void _near Acq_TCO_Mes(void) __asm__("ACQ_TCO_MES");
+void _near tco_sub_St0_Idle(unsigned k) __asm__("TCO_SUB_ST0_IDLE");
+void _near tco_sub_St1_IS1_Deb(unsigned k) __asm__("TCO_SUB_ST1_IS1_DEB");
+void _near tco_sub_St2_IS2_Deb(unsigned k) __asm__("TCO_SUB_ST2_IS2_DEB");
+void _near tco_sub_St3_Hold(unsigned k) __asm__("TCO_SUB_ST3_HOLD");
+void _near tco_sub_St4_PUC_Wait(unsigned k) __asm__("TCO_SUB_ST4_PUC_WAIT");
+void _near tco_sub_St5_PUC_Subst(unsigned k) __asm__("TCO_SUB_ST5_PUC_SUBST");
+
+unsigned Read_MulDiv_MD(unsigned a, unsigned b) __asm__("READ_MULDIV_MD");
+void DTC_Update_Debounced(unsigned rec, unsigned dtc, unsigned inc, unsigned max) __asm__("DTC_UPDATE_DEBOUNCED");
+void DTC_Update_Imm_V2(unsigned rec, unsigned dtc) __asm__("DTC_UPDATE_IMM_V2");
+void DTC_Update_Immediate(unsigned rec, unsigned dtc) __asm__("DTC_UPDATE_IMMEDIATE");
+
+#define TST(w, n) (((w) & (1U << (n))) != 0)
+#define CAM   lv_cam_err
+#define ISA   lv_n_max_isa_err
+#define LAM   lv_lam_lim_1_err
+#define MAF   lv_cdn_diag_maf_dif_ch_int
+#define STATE ZS_U8(tco_sub_state)
+#define DEB   ZS_U16(tco_sub_deb_ctr)
+#define WORD  tco_sub_word
+#define GRP   ZS_U16(dtc_grp_maf_dif)
+
+/* the coolant range DTC (record 0D178H) */
+static void range_dtc(void)
+{
+    DTC_Update_Debounced(0xD178, 0x5336, c_abc_inc_tco, c_abc_max_tco);
+    _putbit(TST(dtc_status_work, 6), CAM, 12);
+    if (ZS_U8(dtc_done_tco) & 0x20)
+        GRP &= 0xEFFF;
+}
+
+/* the rationality DTC (record 0D1A2H) */
+static void rat_dtc(void)
+{
+    DTC_Update_Immediate(0xD1A2, 0x5378);
+    _putbit(TST(dtc_status_work, 6), CAM, 15);
+    if (ZS_U8(dtc_done_tco_rat) & 0x20)
+        GRP &= 0x7FFF;
+}
+
+/* a fault that makes the substitute the coolant temperature */
+static _Bool sub_fault(void)
+{
+    return TST(CAM, 12) || TST(LAM, 0) || (TST(CAM, 13) && TST(ISA, 9)) || (TST(CAM, 14) && TST(ISA, 13)) ||
+           (TST(LAM, 1) && TST(lv_inh_fsd_cp, 9));
+}
+
+/* the model's warm-up step for the air mass: the close-start map while
+   the intake air's start temperature is near the coolant's */
+static unsigned step(void)
+{
+    unsigned a;
+
+    if (((unsigned)tia_st << 8) > c_tco_st_tco_sub_min &&
+        Abs_Diff_U16((unsigned)tco_st << 8, (unsigned)tia_st << 8) < c_tia_tco_dif_min_tco_sub) {
+        a = Get_IP_Word_2D_Table_DWord_YWord(IP2D(0x4C46), maf_kgh);
+        return Read_MulDiv_MD(a, Get_IP_Byte_3D_Table_DWord_XWord_YWord(IP3D(0x4C56), WORD, maf_kgh));
+    }
+    a = Get_IP_Word_2D_Table_DWord_YWord(IP2D(0x4C4E), maf_kgh);
+    return Read_MulDiv_MD(a, Get_IP_Byte_3D_Table_DWord_XWord_YWord(IP3D(0x4C62), WORD, maf_kgh));
+}
+
+static _Bool pl_cut(void)
+{
+    return TST(lv_pl, 2) || !TST(can_fd58, 9);
+}
+
+static void add(unsigned k)
+{
+    WORD = Sat_Add_U16_FFFF(WORD, k);
+}
+
+/* cooling towards the start temperature */
+static void cool(unsigned k)
+{
+    WORD = Sat_Sub_U16(WORD, k);
+    if (WORD < (unsigned)tco_st << 8)
+        WORD = (unsigned)tco_st << 8;
+}
+
+static void to_puc(void)
+{
+    DEB = c_t_tco_sub_puc;
+    STATE = 4;
+}
+
+/* integrating; the fault starts the first debounce, else idle */
+static void restart(unsigned k)
+{
+    add(k);
+    if (TST(MAF, 14)) {
+        DEB = c_t_tco_sub_is_1;
+        STATE = 1;
+    } else {
+        STATE = 0;
+    }
+}
+
+void _near tco_sub_St0_Idle(unsigned k)
+{
+    if (pl_cut()) {
+        to_puc();
+        return;
+    }
+    add(k);
+    if (TST(MAF, 14)) {
+        DEB = c_t_tco_sub_is_1;
+        STATE = 1;
+    }
+}
+
+void _near tco_sub_St1_IS1_Deb(unsigned k)
+{
+    if (pl_cut()) {
+        to_puc();
+    } else if (TST(MAF, 14)) {
+        if (--DEB != 0) {
+            add(k);
+        } else {
+            DEB = c_t_tco_sub_is_2;
+            STATE = 2;
+        }
+    } else {
+        add(k);
+        STATE = 0;
+    }
+}
+
+void _near tco_sub_St2_IS2_Deb(unsigned k)
+{
+    if (pl_cut()) {
+        to_puc();
+    } else if (TST(MAF, 14)) {
+        if (--DEB == 0) {
+            add(k);
+            STATE = 3;
+        }
+    } else {
+        add(k);
+        STATE = 0;
+    }
+}
+
+void _near tco_sub_St3_Hold(unsigned k)
+{
+    if (pl_cut()) {
+        to_puc();
+        return;
+    }
+    add(k);
+    if (!TST(MAF, 14))
+        STATE = 0;
+}
+
+void _near tco_sub_St4_PUC_Wait(unsigned k)
+{
+    if (!pl_cut()) {
+        restart(k);
+    } else if (--DEB == 0) {
+        cool(k);
+        STATE = 5;
+    }
+}
+
+void _near tco_sub_St5_PUC_Subst(unsigned k)
+{
+    if (!pl_cut())
+        restart(k);
+    else
+        cool(k);
+}
+
+/* the spreads of the measurement and of the model since the start, and
+   the rationality DTCs when the model moved but the measurement didn't */
+static void rationality(void)
+{
+    if (!TST(can_fd58, 9) || !TST(sched_flags2, 14) || TST(ISA, 9))
+        return;
+    if (TST(CAM, 12) || TST(CAM, 14) || TST(LAM, 1) || TST(LAM, 0)) {
+        ZS_U16(dtc_grp_tco) &= 0xDFFF;
+        return;
+    }
+    if (tco_mes < tco_mes_min_diag)
+        tco_mes_min_diag = tco_mes;
+    else if (tco_mes > tco_mes_max_diag)
+        tco_mes_max_diag = tco_mes;
+    tco_mes_dif_diag = tco_mes_max_diag - tco_mes_min_diag;
+    if (WORD < tco_sub_min_diag)
+        tco_sub_min_diag = WORD;
+    else if (WORD > tco_sub_max_diag)
+        tco_sub_max_diag = WORD;
+    tco_sub_dif_diag = tco_sub_max_diag - tco_sub_min_diag;
+    Get_IP_Byte_Y_Axis(CAL_AT(ldpm_tco_st__ip_tco_dif_diag), tco_st);
+    if (Get_IP_Word_2D_Table(CAL_AT(ip_tco_sub_dif_min_diag__tco_st)) >= tco_sub_dif_diag)
+        return;
+    if (Get_IP_Byte_2D_Table(CAL_AT(ip_tco_mes_dif_min_diag__tco_st)) > tco_mes_dif_diag)
+        ZS_U8(dtc_test_result) = 2;
+    DTC_Update_Imm_V2(0xD186, 0x534C);
+    _putbit(TST(dtc_status_work, 6), CAM, 13);
+    if (ZS_U8(dtc_done_tco_sub) & 0x20)
+        GRP &= 0xDFFF;
+    if (TST(CAM, 13)) {
+        ZS_U8(dtc_test_result) = 2;
+        rat_dtc();
+    }
+    _putbit(1, ISA, 9);
+}
+
+/* with a fault the substitute, at most the tolerance, is the coolant
+   temperature */
+static void substitute(void)
+{
+    unsigned char t;
+
+    if (!sub_fault())
+        return;
+    t = tco;
+    if (t >= c_tco_sub_tol_diag) {
+        tco = c_tco_sub_tol_diag;
+        WORD = (unsigned)c_tco_sub_tol_diag << 8;
+        return;
+    }
+    tco_sub_byte_1_ = t;
+    add(step());
+    if (tco_sub_byte_1_ >= c_tco_sub_tol_diag)
+        WORD = (unsigned)c_tco_sub_tol_diag << 8;
+    tco = tco_sub_byte_1_;
+}
+
+/* the measurement taken over unless a fault or too big a step holds it */
+static void take_over(void)
+{
+    unsigned char d;
+
+    if (sub_fault()) {
+        _putbit(1, ISA, 6);
+        return;
+    }
+    d = tco_mes >= tco ? tco_mes - tco : tco - tco_mes;
+    if (!TST(ISA, 6) && d > c_tco_grd_max_diag) {
+        _putbit(1, ISA, 6);
+        return;
+    }
+    tco = tco_mes;
+    _putbit(0, ISA, 6);
+}
+
+void _near Acq_TCO_Mes(void)
+{
+    unsigned q, c;
+    unsigned char g;
+
+    c = ZS_U8(tco_adc_cnt);
+    __asm__("" : "+r"(c));      /* a word divisor to the compiler: one DIVLU */
+    q = _divu32((unsigned long)ZS_U16(tco_adc_sum) << 6, c);
+    v_tco_fil = q;
+    ZS_U16(tco_adc_sum) = 0;
+    ZS_U8(tco_adc_cnt) = 0;
+    Get_IP_Word_Y_Axis(CAL_AT(sst_utkw_kf_tkw), q);
+    tco_mes = Get_IP_Byte_2D_Table(CAL_AT(ip_tco__vtco));
+    if (tco_mes > c_tco_max_diag) {
+        if (TST(sched_flags2, 14)) {
+            ZS_U8(dtc_test_result) = 2;
+            range_dtc();
+        }
+    } else if (tco_mes < c_tco_min_diag) {
+        /* too low unless the intake air is too cold to tell (or its own
+           sensor faulty), the cold start check aside */
+        if (TST(sched_flags2, 14) &&
+            (!(tia < c_tia_tco_diag || TST(CAM, 10) || TST(CAM, 11)) || TST(ISA, 4))) {
+            ZS_U8(dtc_test_result) = 1;
+            range_dtc();
+        }
+    } else {
+        if (TST(sched_flags2, 14))
+            range_dtc();
+        take_over();
+    }
+    _putbit(ZS_U8(tco_diag_ena) != 0, ISA, 14);
+    if (TST(can_fd58, 9) && TST(sched_flags2, 14)) {
+        g = tco_mes > ZS_U8(tco_mes_z) ? tco_mes - ZS_U8(tco_mes_z) : ZS_U8(tco_mes_z) - tco_mes;
+        ZS_U8(tco_mes_grd) = g;
+        ZS_U8(tco_mes_z) = tco_mes;
+        if (ZS_U8(tco_mes_grd) > c_tco_mes_grd_max_diag)
+            ZS_U8(dtc_test_result) = 2;
+        DTC_Update_Debounced(0xD1B0, 0x538E, c_abc_inc_tco_grd_diag, c_abc_max_tco_grd_diag);
+        _putbit(TST(dtc_status_work, 6), LAM, 0);
+        if (ZS_U8(dtc_done_tco_grd) & 0x20)
+            ZS_U16(diag_f864) &= 0xFFFE;
+    }
+    if (eng_state < 2) {
+        /* the start values */
+        if (TST(lv_pl, 4) && TST(lv_pl, 8)) {
+            tco_st = tco;
+            tco_mes_max_diag = tco;
+            tco_mes_min_diag = tco;
+            WORD = (unsigned)tco_st << 8;
+            tco_sub_max_diag = WORD;
+            tco_sub_min_diag = WORD;
+        } else if (TST(MAF, 11)) {
+            tco_st = tco;
+        }
+    } else {
+        if (!TST(CAM, 12)) {
+            if (t_dly_tco_sub != 0) {
+                t_dly_tco_sub--;
+            } else {
+                unsigned k = step();
+
+                switch (STATE) {
+                case 0: tco_sub_St0_Idle(k); break;
+                case 1: tco_sub_St1_IS1_Deb(k); break;
+                case 2: tco_sub_St2_IS2_Deb(k); break;
+                case 3: tco_sub_St3_Hold(k); break;
+                case 4: tco_sub_St4_PUC_Wait(k); break;
+                case 5: tco_sub_St5_PUC_Subst(k); break;
+                default: STATE = 0; break;
+                }
+            }
+            if (WORD > 0xFE00)
+                WORD = 0xFE00;
+        }
+        rationality();
+        substitute();
+    }
+    if (!(GRP & 0x2000) && !TST(CAM, 13) && !(GRP & 0x4000) && !TST(CAM, 14))
+        rat_dtc();
+}

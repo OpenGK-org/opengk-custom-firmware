@@ -522,7 +522,9 @@ isapwm). Notes:
   test goes through the dispatcher), and `lsh/lsh_dur` (the upstream
   heater: two dispatches in a loop over one record, R9) and `lsh/lsh_di`
   (the downstream heater, every other call; its USR0 test of the
-  factor's saturation bit is a plain bit read and clear). The
+  factor's saturation bit is a plain bit read and clear), and `tia`
+  (Acq_TCO_Mes with `sub.a66`'s coolant-substitute arms, which took the
+  model's step in R9: now a parameter). The
   calls cost some instructions where
   the assembly jumped (CanPurge_Lookup_State +27% in its test), nothing
   elsewhere. The earlier notes that leave vs_seq, imob_bw and the purge
