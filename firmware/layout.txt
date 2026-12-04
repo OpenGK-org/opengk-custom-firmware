@@ -63,7 +63,7 @@ region B 0xB0000 0xC0000
     asw/tq/tq_req.c
     asw/acp.c
     asw/cp/cp_entry.c
-    asw/cp/cp_deac.a66
+    asw/cp/cp_deac.c
     asw/cp/cp_purge.c
     asw/cp/cp_ctl.c
     asw/di.a66

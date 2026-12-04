@@ -1,0 +1,108 @@
+/*
+ * Canister purge: the state lookup (cp_state 0-6 to its step, out of range
+ * back to 1) and the transitions out of deactivation and into the ramp
+ * (by lv_cp_act: bit 9 a lean step, 7 or 8 a stop, 10 a lean request, 12
+ * an interruption).
+ *
+ * The assembly dispatched through the table at 46A6H (data_0xa0500.a66)
+ * into arms in this module, cp_entry.c and cp_purge.c, returning with
+ * their own RET. Here the dispatcher is a switch calling the near arms;
+ * the table still holds their offsets (nothing jumps through it now), so
+ * the module stays at cp_deac.a66's place in the layout. Near: cp_entry.c
+ * calls it. Callers read nothing afterwards (tools/callers.py). Replaces
+ * cp_deac.a66.
+ */
+#include <c166.h>
+#include "zone_syms.h"
+#include "cal.h"
+
+void _near CanPurge_Lookup_State(void) __asm__("CANPURGE_LOOKUP_STATE");
+void _near CanPurge_Trans_Deac(void) __asm__("CANPURGE_TRANS_DEAC");
+void _near CanPurge_Trans_Act(void) __asm__("CANPURGE_TRANS_ACT");
+void _near Reset_cp_norm_deac_state_d74(void) __asm__("RESET_CP_NORM_DEAC_STATE_D74");
+void _near CanPurge_Calc_LamSum(void) __asm__("CANPURGE_CALC_LAMSUM");
+void _near CanPurge_Calc_Flow_2(void) __asm__("CANPURGE_CALC_FLOW_2");
+void _near CanPurge_State_Upd(void) __asm__("CANPURGE_STATE_UPD");
+void _near CanPurge_State_Upd_2(void) __asm__("CANPURGE_STATE_UPD_2");
+void _near Set_cp_state_fe8(void) __asm__("SET_CP_STATE_FE8");
+void _near CanPurge_Reset(void) __asm__("CANPURGE_RESET");
+
+#define TST(w, n) (((w) & (1U << (n))) != 0)
+#define act lv_cp_act
+
+/* a lean step (bit 9) leaves it to the caller; a stop (bit 7) clears the
+   interruption state */
+static void stop(void)
+{
+    cp_tra_state = 0;
+    if (TST(act, 7)) {
+        ZS_U16(state_cp_ctl) = 0;
+        cp_norm_deac_state = 0;
+    }
+}
+
+/* an interruption (bit 12) or the end of a short one: 1 if handled */
+static int interrupted(void)
+{
+    if (TST(act, 12) || cp_norm_deac_state == 1) {
+        cp_norm_deac_state = 0;
+        return 1;
+    }
+    return 0;
+}
+
+void _near CanPurge_Trans_Deac(void)
+{
+    if (TST(act, 9) || TST(act, 7) || TST(act, 8)) {
+        if (!TST(act, 9))
+            stop();
+        return;
+    }
+    if (TST(act, 10)) {
+        cp_state = 2;
+        cp_tra_state = 1;
+        return;
+    }
+    if (interrupted())
+        return;
+    CanPurge_Reset();
+    cp_state = 3;
+    cp_tra_state = 0;
+}
+
+void _near CanPurge_Trans_Act(void)
+{
+    if (TST(act, 10))
+        return;
+    if (TST(act, 9) || TST(act, 7) || TST(act, 8)) {
+        cp_state = 1;
+        if (TST(act, 9))
+            cp_tra_state = 2;
+        else
+            stop();
+        return;
+    }
+    if (interrupted())
+        return;
+    if (c_t_wait_ramp_open == 0) {
+        cp_state = 3;
+        cp_tra_state = 0;
+    } else {
+        cp_state = 6;
+        cp_tra_state = 11;
+    }
+}
+
+void _near CanPurge_Lookup_State(void)
+{
+    switch ((unsigned)cp_state) {
+    case 0: Reset_cp_norm_deac_state_d74(); break;
+    case 1: CanPurge_Trans_Deac(); break;
+    case 2: CanPurge_Trans_Act(); break;
+    case 3: CanPurge_Calc_LamSum(); break;
+    case 4: CanPurge_Calc_Flow_2(); break;
+    case 5: CanPurge_State_Upd(); break;
+    case 6: CanPurge_State_Upd_2(); break;
+    default: Set_cp_state_fe8(); break;
+    }
+}

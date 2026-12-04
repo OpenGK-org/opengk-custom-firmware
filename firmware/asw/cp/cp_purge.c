@@ -1,10 +1,10 @@
 /*
  * Canister purge state machine arms: the lambda disturbance sums and the
  * transitions into and out of purging (cp_state, cp_tra_state,
- * cp_norm_deac_state, lv_fcut_fast bits 6-12). All are near: cp_deac.a66
- * reaches them through its jump table (JMPI) and returns to its caller
- * with their RET; L_B1FEE, the shared return it jumps to, is an empty near
- * function as it was in the assembly (a bare RET). Replaces cp_purge.a66.
+ * cp_norm_deac_state, lv_fcut_fast bits 6-12). All are near: cp_deac.c's
+ * switch calls them (its assembly reached them through a jump table);
+ * L_B1FEE, the shared return it jumped to, is an empty near function as it
+ * was in the assembly (a bare RET). Replaces cp_purge.a66.
  * Callers read no registers afterwards (tools/callers.py).
  */
 #include <c166.h>
