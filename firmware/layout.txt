@@ -126,7 +126,7 @@ region B 0xB0000 0xC0000
     asw/osc.c
     asw/mem/mem_s57c.c
     asw/sys/sys_er.a66
-    asw/imob/imob_bw.a66
+    asw/imob/imob_bw.c
     asw/imob/imob_ctl.c
     asw/imob/imob_fail.a66
     asw/imob/imob_smartra.a66
