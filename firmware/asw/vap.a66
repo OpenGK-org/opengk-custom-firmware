@@ -1,6 +1,6 @@
 ; asw/vap.a66
-; EVAP diagnosis: vapour generation check, noise abort and tank-pressure dynamics (the
-; fault state is diagcp/diagcp_fault.c).
+; EVAP diagnosis: vapour generation check, noise abort (the fault state and the
+; tank-pressure dynamics are diagcp/diagcp_fault.c).
 $MOD167
 $SEGMENTED
 $INCLUDE (REG167.INC)
@@ -23,11 +23,11 @@ c_lam_cor_min_vap_chk                EQU  0908B2H
 c_lam_max_vap_chk                    EQU  0908C0H
 c_lam_min_vap_chk                    EQU  0908CAH
 
-PUBLIC  DiagCP_Calc_DtpDyw, DiagCP_Noise_Abort, DiagCP_VapCheck, DiagCP_VapCheck_Fault, L_D3586
-EXTERN  Abs_S16:NEAR, Sat_Add_U16_FFFF:NEAR, DTC_Update_Immediate:NEAR, Div_Frac_U16_Q16:NEAR
+PUBLIC  DiagCP_Noise_Abort, DiagCP_VapCheck, DiagCP_VapCheck_Fault, L_D3586
+EXTERN  Sat_Add_U16_FFFF:NEAR, DTC_Update_Immediate:NEAR, Div_Frac_U16_Q16:NEAR
 EXTERN  Div_Q16_Round:NEAR, Get_IP_Word_2D_Table_DWord_YByte:NEAR, Get_IP_Word_3D_Table_DWord_XByte_YByte:NEAR, Interp_U16:NEAR
 EXTERN  Mul_S16_Hi:NEAR, Sat_Add_U16:NEAR, Sat_Sub_S16:NEAR, Sat_Sub_U16:NEAR
-EXTERN  DiagCP_SetFaultState:NEAR
+EXTERN  DiagCP_SetFaultState:NEAR, DiagCP_Calc_DtpDyw:NEAR
 
 S_VAP SECTION CODE
 
@@ -404,38 +404,6 @@ L_D3586:                 ; 0xd3586
         MOV R8,[R0+]
         MOV R9,[R0+]
         RETS
-
-; ======== DiagCP_Calc_DtpDyw  (@0xd358c) ========
-        ; ------------------------------------------------------------
-        ; OEM-chain (verified by cp/evap/dtp/diagcp output signals + DTC): Tank-pressure dynamic watch:
-        ; dtp_mv_dyw / dtp_dif_dyw.
-        ; ------------------------------------------------------------
-DiagCP_Calc_DtpDyw:
-        MOV [-R0],R12
-        MOV R4,dtp_sword
-        ASHR R4,#01H
-        MOV R5,g_cfba
-        ASHR R5,#01H
-        ADD R4,R5
-        MOV dtp_mv_dyw,R4
-        MOV R12,R4
-        MOV R13,dtp_sword
-        CALLS SEG Sat_Sub_S16, SOF Sat_Sub_S16
-        MOV dtp_dif_dyw,R4
-        MOV R12,R4
-        CALLS SEG Abs_S16, SOF Abs_S16
-        MOV R5,[R0]
-        CMP R4,R5
-        JMPR cc_C,L_D35C0
-        BCLR lv_err_maf_tps_ratio_2.0FH
-        MOVB RL4,#00H
-        JMPR cc_UC,L_D35C4
-L_D35C0:                 ; 0xd35c0
-        BSET lv_err_maf_tps_ratio_2.0FH
-        MOVB RL4,#01H
-L_D35C4:                 ; 0xd35c4
-        ADD R0,#02H
-        RET
 
 S_VAP ENDS
         END

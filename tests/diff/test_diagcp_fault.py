@@ -3,6 +3,9 @@
 The result (R12) 0, 1, 2 or a random byte (every caller loads a word
 constant 0-2), conf_diagcp 2 or not, eol_state 1 or not, the purge values
 on the part-load time's limits, the flag words and state random.
+DiagCP_Calc_DtpDyw: the tank pressure and its last value, the limit (R12)
+around their step; RL4 and R5 (the limit, which a caller reads later)
+compared.
 """
 import os
 import sys
@@ -38,4 +41,16 @@ def inputs(rng):
     return v
 
 
-TESTS = [Case("DiagCP_SetFaultState", inputs, returns=(), near=True, runs=3000)]
+def dyw(rng):
+    """the pressure and its last value random or near each other, the limit
+    (R12) around their step"""
+    p = rng.randint(-0x8000, 0x7FFF)
+    q = rng.choice((p + rng.randint(-40, 40), rng.randint(-0x8000, 0x7FFF)))
+    step = abs(((q >> 1) + (p >> 1)) - p)
+    return {ram("dtp_sword"): w(p), ram("g_cfba"): w(q),
+            "R12": rng.choice((step, step + 1, step - 1, rng.getrandbits(16))) & 0xFFFF,
+            ram("lv_err_maf_tps_ratio_2"): w(rng.getrandbits(16))}
+
+
+TESTS = [Case("DiagCP_SetFaultState", inputs, returns=(), near=True, runs=3000),
+         Case("DiagCP_Calc_DtpDyw", dyw, returns=("RL4", "R5"), near=True, runs=3000)]
