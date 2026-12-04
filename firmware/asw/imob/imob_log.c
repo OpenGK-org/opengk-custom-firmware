@@ -2,9 +2,8 @@
  * Immobilizer (SMARTRA): the event log entry 3Bh with the one-shot
  * scheduler request, while the send request is at most 0Bh.
  *
- * Split from imob_smartra_3.a66, which keeps the protocol arms ending in
- * imob_smartra's tail L_BD656 and SMARTRA_Cipher_Step (it reads RH2, RH3
- * and RH6 its caller leaves). Callers read nothing afterwards
+ * Split from imob_smartra_3.a66 (its protocol arms are imob_fmy.c since
+ * 2026-12-04). Callers read nothing afterwards
  * (tools/callers.py).
  */
 #include <c166.h>

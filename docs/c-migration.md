@@ -524,7 +524,10 @@ isapwm). Notes:
   (the downstream heater, every other call; its USR0 test of the
   factor's saturation bit is a plain bit read and clear), and `tia`
   (Acq_TCO_Mes with `sub.a66`'s coolant-substitute arms, which took the
-  model's step in R9: now a parameter). The
+  model's step in R9: now a parameter), and `imob/imob_fmy` (the SMARTRA
+  teach/learn protocol with `imob/imob_smartra_2.a66`'s and
+  `imob/imob_smartra_3.a66`'s arms and their tail L_BD656, now an empty
+  near function as step 9's table entry). The
   calls cost some instructions where
   the assembly jumped (CanPurge_Lookup_State +27% in its test), nothing
   elsewhere. The earlier notes that leave vs_seq, imob_bw and the purge

@@ -4,8 +4,8 @@
  * range) is shifted into the frame byte at 0C298H + the request, which
  * then counts on.
  *
- * Split from imob_smartra_3.a66 (the protocol arms ending in imob_smartra's
- * tail L_BD656 stay). The cipher clock (imob_cipher.c) reads no registers
+ * Split from imob_smartra_3.a66 (its protocol arms are imob_fmy.c since
+ * 2026-12-04). The cipher clock (imob_cipher.c) reads no registers
  * on entry: callers.py's RH2/RH3/RH6 there are byte values combined with
  * word XOR/AND and only their low byte used. Callers read nothing
  * afterwards (tools/callers.py).

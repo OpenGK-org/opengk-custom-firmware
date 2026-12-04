@@ -3,8 +3,8 @@
  * follows an exchange (L_BCF16: retry while the response is pending, else
  * fail with lv_fmy_imob bit 11), the fault memory's reset and DTC update.
  *
- * Split from imob_fmy.a66, which keeps SMARTRA_auth_protocol_sm (it pushes
- * R6 and dispatches into arms that pop it). L_BCF10 and L_BCF16 were labels
+ * Split from imob_fmy.a66 (SMARTRA_auth_protocol_sm is imob_fmy.c since
+ * 2026-12-04). L_BCF10 and L_BCF16 were labels
  * inside Imob_CommErr_DTC: imob_smartra.a66 jumps to them (`JMPA`), the
  * table at 0A0918H holds L_BCF16's offset and imob_dd506bbbbbbb.c calls it;
  * none of them passes anything, so they are functions here. They stay in

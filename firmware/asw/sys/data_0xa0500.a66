@@ -857,7 +857,7 @@ T_A0918:
         DW      SOF Diag_DTC_dd522          ; 0xA0924
         DW      SOF Imob_CommErr_DTC          ; 0xA0926
 
-; jump table of SMARTRA_auth_protocol_sm (asw/imob/imob_fmy.a66): entries are offsets in its 64 KB segment
+; jump table of SMARTRA_auth_protocol_sm (asw/imob/imob_fmy.c, a switch now): entries are offsets in its 64 KB segment
 ;@jumptable SMARTRA_auth_protocol_sm
 T_A0928:
         DW      SOF SMARTRA_auth_step1_Init_arm          ; 0xA0928
