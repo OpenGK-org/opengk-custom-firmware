@@ -727,7 +727,7 @@ T_A079E:
         DW      POF id_pv_av_fl_ivvt, PAG id_pv_av_fl_ivvt          ; 0xA07B6
         DW      POF ldpm_n_1_ivvt, PAG ldpm_n_1_ivvt          ; 0xA07BA
 
-; jump table of Set_lv_cam_ad_di_ivvt_6464 (asw/lsh/lsh_di.a66): entries are offsets in its 64 KB segment
+; jump table of Set_lv_cam_ad_di_ivvt_6464 (asw/lsh/lsh_di.c, a switch now): entries are offsets in its 64 KB segment
 ;@jumptable Set_lv_cam_ad_di_ivvt_6464
 T_A07BE:
         DW      SOF Set_lv_cam_ad_di_ivvt_b64a          ; 0xA07BE

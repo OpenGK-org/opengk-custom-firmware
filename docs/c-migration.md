@@ -520,7 +520,9 @@ isapwm). Notes:
   L_D3586; that is an empty near function now, as the table's entry for
   states 11-13). The arms can't be called alone in the assembly, so its
   test goes through the dispatcher), and `lsh/lsh_dur` (the upstream
-  heater: two dispatches in a loop over one record, R9). The
+  heater: two dispatches in a loop over one record, R9) and `lsh/lsh_di`
+  (the downstream heater, every other call; its USR0 test of the
+  factor's saturation bit is a plain bit read and clear). The
   calls cost some instructions where
   the assembly jumped (CanPurge_Lookup_State +27% in its test), nothing
   elsewhere. The earlier notes that leave vs_seq, imob_bw and the purge
