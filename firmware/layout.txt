@@ -255,7 +255,7 @@ region D 0xD0000 0xE0000
     asw/evac.c
     asw/dtp/dtp_cp.c
     asw/cycnr.c
-    asw/comm/comm_obd2.a66
+    asw/comm/comm_obd2.c
     asw/plaus/plaus_vls.c
     asw/frq.c
     asw/comm/comm_lsh_2.a66
