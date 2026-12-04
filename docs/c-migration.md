@@ -513,7 +513,13 @@ isapwm). Notes:
   and `di` (CanPurge_Calc_RelFlow with `rel.a66`'s and
   `cp/cp_purge_2.a66`'s arms), and `ivvt/ivvt_meas` (with
   `ivvt/ivvt_elec.a66`'s IVVT_CamMeas_Dispatch: the arms took the
-  dispatcher's R7-R9 and RL6, now parameters and a return value). The
+  dispatcher's R7-R9 and RL6, now parameters and a return value), and
+  `diagcp/diagcp_intr` (the EVAP leak diagnosis: DiagCP_State_Dispatch
+  with the arms of `diagcp/diagcp_cp.a66`, `dtp/dtp_st6.a66`,
+  `diagcp/diagcp_st7.a66` and `vap.a66`, which all ended in vap.a66's
+  L_D3586; that is an empty near function now, as the table's entry for
+  states 11-13). The arms can't be called alone in the assembly, so its
+  test goes through the dispatcher. The
   calls cost some instructions where
   the assembly jumped (CanPurge_Lookup_State +27% in its test), nothing
   elsewhere. The earlier notes that leave vs_seq, imob_bw and the purge

@@ -3,11 +3,11 @@
  * (whether a fault, the driving state or the tank's conditions stop or
  * hold the diagnosis) and the condition check that starts it.
  *
- * Split from diagcp_intr.a66, which keeps DiagCP_State_Dispatch: its
- * `JMPI` arms end in vap.a66's L_D3586, which pops the dispatcher's R8/R9.
+ * Split from diagcp_intr.a66 (DiagCP_State_Dispatch, C since 2026-12-04 as
+ * diagcp_intr.c).
  * DiagCP_IntrState and DiagCP_CDN_Check are near (the dispatcher and
  * plaus_tps.c call them with CALLA), so this module sits next to
- * diagcp_intr.a66 in the layout. DiagCP_IntrState's result is read in RL4.
+ * diagcp_intr.c in the layout. DiagCP_IntrState's result is read in RL4.
  */
 #include <c166.h>
 #include "zone_syms.h"

@@ -1,7 +1,7 @@
 /*
  * EVAP diagnosis: the tank-pressure evacuation slope. Replaces evac.a66.
- * Both functions are near (RET): diagcp/diagcp_st7.a66, in the same
- * segment, calls them with CALLA. Callers read no registers afterwards
+ * Both functions are near (RET): diagcp/diagcp_intr.c's evacuation arm,
+ * in the same segment, calls them. Callers read no registers afterwards
  * (tools/callers.py).
  */
 #include <c166.h>

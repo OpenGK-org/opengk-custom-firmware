@@ -1227,7 +1227,7 @@ T_A0FA8:
         DW      POF ldp_n_32_ip_cl_crlc_ramp_open, PAG ldp_n_32_ip_cl_crlc_ramp_open          ; 0xA1056
         DW      POF ldp_maf_ip_cl_crlc_ramp_open, PAG ldp_maf_ip_cl_crlc_ramp_open          ; 0xA105A
 
-; jump table of DiagCP_State_Dispatch (asw/diagcp/diagcp_intr.a66): entries are offsets in its 64 KB segment
+; jump table of DiagCP_State_Dispatch (asw/diagcp/diagcp_intr.c, a switch now): entries are offsets in its 64 KB segment
 ;@jumptable DiagCP_State_Dispatch
 T_A105E:
         DW      SOF DiagCP_St0_Precond          ; 0xA105E

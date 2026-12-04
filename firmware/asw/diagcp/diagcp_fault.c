@@ -7,13 +7,14 @@
  * And the tank pressure's dynamic watch (DiagCP_Calc_DtpDyw: the mean of
  * the pressure and its last value, the step to it, and whether that is
  * below the limit in R12, the result in RL4). It leaves the limit in R5,
- * which diagcp_st7.a66 reads (RH5) much later on a path the caller check
- * can't rule out, so the C returns a long: the limit in R5, the result in
- * R4.
+ * which diagcp_st7.a66 read (RH5) much later on a path the caller check
+ * couldn't rule out, so the C returns a long: the limit in R5, the result
+ * in R4. Its callers are all C now (diagcp_intr.c, which reads the result
+ * alone).
  *
- * Split from vap.a66, which keeps the state arms ending in its shared tail
- * L_D3586. Near: the state arms call these with CALLA, so this sits next
- * to vap.a66 in the layout. Callers read nothing else afterwards
+ * Split from vap.a66 (its state arms are diagcp_intr.c since 2026-12-04).
+ * Near: the state arms call these, so this sits next to diagcp_intr.c in
+ * the layout. Callers read nothing else afterwards
  * (tools/callers.py).
  */
 #include <c166.h>
