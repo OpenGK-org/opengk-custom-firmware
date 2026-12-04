@@ -1,13 +1,13 @@
 ; asw/imob/imob_smartra_3.a66
-; SMARTRA protocol steps (key write), cipher step and comms error DTC (the event log entry
-; is imob_log.c).
+; SMARTRA protocol steps (key write) and comms error DTC (the event log entry is
+; imob_log.c, the cipher step imob_step.c).
 $MOD167
 $SEGMENTED
 $INCLUDE (REG167.INC)
 $INCLUDE (zone_syms.inc)
 
-PUBLIC  Imob_CommErr_DTC_V2, L_BD656, SMARTRA_Cipher_Step, SMARTRA_auth_step7_WriteKey_arm, SMARTRA_proto_step_arm
-EXTERN  DTC_Update_Immediate:NEAR, SMARTRA_cipher_clock_bit:NEAR, SMARTRA_disable:NEAR
+PUBLIC  Imob_CommErr_DTC_V2, L_BD656, SMARTRA_auth_step7_WriteKey_arm, SMARTRA_proto_step_arm
+EXTERN  DTC_Update_Immediate:NEAR, SMARTRA_disable:NEAR
 
 S_IMOB_SMARTRA_3 SECTION CODE
 
@@ -242,67 +242,6 @@ L_BD656:                 ; 0xbd656
         MOVB RL5,#02H
         MOVB ans_err_com_imob,RL5
 L_BD662:                 ; 0xbd662
-        MOV R6,[R0+]
-        RETS
-
-; ======== SMARTRA_Cipher_Step  (@0xbd6ac) ========
-        ; ------------------------------------------------------------
-        ; OEM (verified by imob/smartra output signals): SMARTRA cipher clock step (crypto):
-        ; SMARTRA_cipher_clock_bit.
-        ; ------------------------------------------------------------
-SMARTRA_Cipher_Step:
-        MOV [-R0],R6
-        MOVB RL6,#00H
-L_BD6B0:                 ; 0xbd6b0
-        CALLS SEG SMARTRA_cipher_clock_bit, SOF SMARTRA_cipher_clock_bit
-        MOVB RL4,smartra_send_req
-        CMPB RL4,#03H
-        JMPR cc_ULE,L_BD6EC
-        CMPB RL4,#DATA16 00008H
-        JMPR cc_NC,L_BD6EC
-        MOV R4,#DATA16 0C298H
-        MOVBZ R5,smartra_send_req
-        ADD R4,R5
-        MOVB RL5,[R4]
-        MOVBZ R5,RL5
-        SHL R5,#01H
-        MOVB [R4],RL5
-        MOVB RL4,imob_c2a6
-        CMPB RL4,#01H
-        JMPR cc_EQ,L_BD6EC
-        MOV R4,#DATA16 0C298H
-        MOVBZ R5,smartra_send_req
-        ADD R4,R5
-        MOVB RL5,[R4]
-        ORB RL5,#01H
-        MOVB [R4],RL5
-L_BD6EC:                 ; 0xbd6ec
-        MOVB RL4,smartra_send_req
-        CMPB RL4,#07H
-        JMPR cc_ULE,L_BD724
-        CMPB RL4,#DATA16 0000CH
-        JMPR cc_NC,L_BD724
-        MOV R4,#DATA16 0C298H
-        MOVBZ R5,smartra_send_req
-        ADD R4,R5
-        MOVB RL5,[R4]
-        MOVBZ R5,RL5
-        SHL R5,#01H
-        MOVB [R4],RL5
-        MOVB RL4,imob_c2a6
-        CMPB RL4,#01H
-        JMPR cc_NE,L_BD724
-        MOV R4,#DATA16 0C298H
-        MOVBZ R5,smartra_send_req
-        ADD R4,R5
-        MOVB RL5,[R4]
-        ORB RL5,#01H
-        MOVB [R4],RL5
-L_BD724:                 ; 0xbd724
-        ADDB RL6,#01H
-        CMPB RL6,#07H
-        JMPR cc_ULE,L_BD6B0
-        SUBB smartra_send_req,ONES
         MOV R6,[R0+]
         RETS
 
