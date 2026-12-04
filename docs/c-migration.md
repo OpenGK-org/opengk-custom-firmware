@@ -499,6 +499,13 @@ isapwm). Notes:
   reports a high byte read on entry where C copies a whole register after
   a byte load (`MOV R2,R1` before a `CMPB RL2`) or shifts the byte out
   (`SHL R4,#8`); those are false finds.
+- comm/ modules (2026-12-04): the ones that are application logic, not
+  the bootloader's interface or a driver, port as the rest of Phase 3:
+  `comm/comm_nrc` (service 14h: its adaptive reset reaches
+  DiagCP_Acq_Dtp and Calc_Fmy_Count, so the test keeps their ring
+  indexes in range) and `comm/comm_obd2`. comm_seed (CAN message
+  objects, ESFRs) and comm_permission (the bootloader's table at
+  0A0410H) wait.
 - Dispatchers as switches (2026-12-04): a `JMPI` dispatcher whose arms
   all sit in modules that can move to C ports with them. The dispatcher
   becomes a `switch` calling each arm as a `_near` function, and each arm
