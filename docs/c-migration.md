@@ -603,6 +603,16 @@ isapwm). Notes:
   in data_0xa0500.a66 don't match). PID 01 counts the catalyst and O2
   groups only when their descriptors (0A181CH/0A1832H) have bit 4
   clear, which the calibration's don't; the test clears it in some runs.
+  OBD mode 09 and the scalings, `comm/comm_scale` (with the mode 09
+  dispatcher and types from comm_m01_2, which keeps only the KWP record
+  services): as mode 01, the types near functions returning the length
+  (RL6 there). OBD_Scale_FuelSys compares only RL13, as the assembly
+  (its assembly callers zero-extend; a C `unsigned char` parameter would
+  trust the caller to). The calibration's VIN bytes are at 207H, 210H-217H
+  and 208H-20FH, copied in those runs (a table of pointers would be data
+  of the module's own, which C modules can't have yet). The VIN from
+  page 0 (lv_maf_trim bit 0, 3E1DH) reads erased flash in the simulator,
+  and OBD_Mode09_CountItems always returns 0: two mutants there survive.
 - Dispatchers as switches (2026-12-04): a `JMPI` dispatcher whose arms
   all sit in modules that can move to C ports with them. The dispatcher
   becomes a `switch` calling each arm as a `_near` function, and each arm
