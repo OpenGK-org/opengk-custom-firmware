@@ -743,6 +743,9 @@ isapwm). Notes:
   bits, BCLR/BSET 0FFD4H.2/.4 in sequence; comm_ret's and maf_trim's
   P6.6), but a `volatile` view of the SFR symbols would make that a
   guarantee rather than the compiler's choice.
+- `sys/sys_sub32` split (2026-12-05): Is_BL_Prog_Session and Sub32_8 are
+  C in `sys/sys_session_chk.c`; Interp_Scale_Buffer (ADDRSEL2, the flash
+  write) stays.
 - Dispatchers as switches (2026-12-04): a `JMPI` dispatcher whose arms
   all sit in modules that can move to C ports with them. The dispatcher
   becomes a `switch` calling each arm as a `_near` function, and each arm

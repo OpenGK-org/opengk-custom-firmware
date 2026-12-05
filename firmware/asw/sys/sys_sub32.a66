@@ -1,48 +1,14 @@
 ; asw/sys/sys_sub32.a66
-; Bootloader programming-session check and buffer scaling helpers.
+; The buffer scaling (flash write) helper. The programming-session checks are C since 2026-12-05
+; (sys_session_chk.c).
 $MOD167
 $SEGMENTED
 $INCLUDE (REG167.INC)
 $INCLUDE (zone_syms.inc)
 
-PUBLIC  Interp_Scale_Buffer, Is_BL_Prog_Session, Sub32_8
+PUBLIC  Interp_Scale_Buffer
 
 S_SYS_SUB32 SECTION CODE
-
-; ======== Is_BL_Prog_Session  (@0xdfcd4) ========
-        ; ------------------------------------------------------------
-        ; Named by caller-context + body analysis (push to 100pct).
-        ; ------------------------------------------------------------
-Is_BL_Prog_Session:
-        MOV [-R0],R6
-        MOVB RL6,#00H
-        MOVB RL4,bl_prog_session_state
-        JMPR cc_EQ,L_DFCE4
-        CMPB RL4,#05H
-        JMPR cc_EQ,L_DFCE4
-        MOVB RL6,#01H
-L_DFCE4:                 ; 0xdfce4
-        MOVB RL4,RL6
-        MOV R6,[R0+]
-        RETS
-
-; ======== Sub32_8  (@0xdfcea) ========
-        ; ------------------------------------------------------------
-        ; Named by caller-context + body analysis (push to 100pct).
-        ; ------------------------------------------------------------
-Sub32_8:
-        MOV [-R0],R6
-        MOVB RL6,#01H
-        MOV R4,R12
-        MOV R5,R13
-        SUB R4,#DATA16 02000H
-        SUBC R5,#DATA16 00008H
-        JMPR cc_NE,L_DFCFE
-        MOVB RL6,#00H
-L_DFCFE:                 ; 0xdfcfe
-        MOVB RL4,RL6
-        MOV R6,[R0+]
-        RETS
 
 ; ======== Interp_Scale_Buffer  (@0xdfd04) ========
         ; ------------------------------------------------------------
