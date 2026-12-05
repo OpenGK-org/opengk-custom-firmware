@@ -1952,3 +1952,26 @@ caller with the divisor 4; a mutant with 3 didn't link.
 divisor the quotient's bound on the dividend counts, `by3` is `MUL /
 DIVL R10`; a remainder by a constant is read from MDH. tia.c's
 workaround is gone: Acq_TCO_Mes is one `DIVLU` without it.
+
+## 44. A call through a constant function address goes through `___c166_icall`
+
+**Component:** back end (openc166-llvm 0.2.43, `-Os`). A call to a fixed
+address, written as a function pointer made from a constant (the
+bootloader's routines, which no module makes PUBLIC), loads the address
+into R4:R5 and jumps to the runtime's indirect-call helper, where one
+`CALLS seg, sof` (or `JMPS` for a tail call) would do:
+
+```c
+typedef void (*tp_fn)(unsigned char obj);
+#define TX ((tp_fn)0x8B0F6UL)
+void f(void) { TX(0); }   /* MOV R12,#0 / MOV R4,#0B0F6H / MOV R5,#8 / JMPS ___c166_icall */
+```
+
+Seen in comm_build.c (L_A6632, L_A663A, L_A6642: the CAN layer's
+callbacks into the bootloader's transport layer at 08B0F6H/08A8A6H).
+Correct, a few instructions slower. Expected: `CALLS 08H, 0B0F6H`
+(`JMPS` in tail position) when the pointer is a constant. A way to
+declare a function at a fixed address (an attribute, or an `__asm__`
+name resolved by an EQU) would serve as well.
+
+**State:** open.

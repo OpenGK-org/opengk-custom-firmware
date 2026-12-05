@@ -556,6 +556,13 @@ isapwm). Notes:
   The four key-learning services (1BH-1EH) are one function with their
   differences (key 1's state check and SMARTRA reset, key 4's missing
   flag sets).
+  `comm/comm_build` (the CCP DTO builder, the CAN objects' reset, the
+  negative response and the CAN layer's callbacks, which the tables at
+  0A22B0H-0A2408H list as far entries). Three callbacks call the
+  bootloader's transport layer at fixed addresses (no module makes them
+  PUBLIC): a function pointer from the constant, which goes through
+  ___c166_icall (compiler issue 44); they aren't run by the test, the
+  bootloader loops on random RAM in both images.
 - Dispatchers as switches (2026-12-04): a `JMPI` dispatcher whose arms
   all sit in modules that can move to C ports with them. The dispatcher
   becomes a `switch` calling each arm as a `_near` function, and each arm
