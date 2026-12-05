@@ -508,6 +508,10 @@ isapwm). Notes:
   lv_cam_ad_di_ivvt bit 9 is set: a `c166_regparam("R9")`; cat_ls.c's
   call leaves p_lam_bank1 there), and its twin `comm/comm_lsh` for the
   downstream sensor (with Diag_Cat_Eff_Ena, near, its result in RL4).
+  `comm/comm_readiness` (the freeze frame and the DTC fault slots;
+  Get_DTC_StatusBits's high byte in R4 was whatever the path left, its C
+  callers declare an unsigned char; the test patches DTC 1FH's descriptor
+  in the code flash to reach group 6, which no calibrated DTC does).
   comm_seed (CAN message
   objects, ESFRs) and comm_permission (the bootloader's table at
   0A0410H) wait.

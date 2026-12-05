@@ -279,7 +279,7 @@ region D 0xD0000 0xE0000
     asw/hi/hi_req.c
     asw/diag/diag_trt.c
     asw/diag/diag_nvm.c
-    asw/comm/comm_readiness.a66
+    asw/comm/comm_readiness.c
     asw/cod.c
     asw/work/work_readiness.c
     asw/work/work_proc.c
