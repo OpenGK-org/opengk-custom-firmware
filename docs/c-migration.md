@@ -715,6 +715,9 @@ isapwm). Notes:
 - `comm/comm_magic` split (2026-12-05): xor_routine, the CRC-16 behind
   the NVM blocks' checksums (42 call sites, which read only R4), is C in
   `comm/comm_crc.c`; the bootloader exec magic and block scans stay.
+- `ivvt/ivvt_pwm` split (2026-12-05): IVVT_MesStep_c and
+  Calc_IVVT_HPWM_Base are C in `ivvt/ivvt_hpwm.c`; the rest writes ESFRs
+  (compiler issue 45). The full suite at a2328fd: 1210 ok.
 - Dispatchers as switches (2026-12-04): a `JMPI` dispatcher whose arms
   all sit in modules that can move to C ports with them. The dispatcher
   becomes a `switch` calling each arm as a `_near` function, and each arm

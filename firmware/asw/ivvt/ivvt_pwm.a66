@@ -1,5 +1,6 @@
 ; asw/ivvt/ivvt_pwm.a66
-; IVVT oil-control valve PWM duty control and hold-PWM base.
+; IVVT oil-control valve PWM duty control. The hold-PWM base and measurement step c are C since
+; 2026-12-05 (ivvt_hpwm.c).
 $MOD167
 $SEGMENTED
 $INCLUDE (REG167.INC)
@@ -18,7 +19,7 @@ ldpm_tmag_ivvt_2_ivvt             EQU  0981B2H
 ldpm_dly_ivvt_1_ivvt              EQU  0981B7H
 ip_t_dly_add_ivvt_in                 EQU  099527H
 
-PUBLIC  Calc_IVVT_HPWM_Base, Ctl_IVVT_OCV_PWM, IVVT_MesStep_c, Set_IVVT_PWM_State
+PUBLIC  Ctl_IVVT_OCV_PWM, Set_IVVT_PWM_State
 EXTERN  Sat_Add_U16_FFFF:NEAR, Clamp_S16:NEAR, Div_Frac_U16_Q16:NEAR, Div_S32_Signed:NEAR
 EXTERN  Div_U32_U16_Round:NEAR, Get_IP_Byte_2D_Table:NEAR, Get_IP_Byte_3D_Table:NEAR, Get_IP_Byte_X_Axis:NEAR
 EXTERN  Get_IP_Byte_Y_Axis:NEAR, Get_IP_Word_3D_Table:NEAR, MulDiv_S16_Sat:NEAR, Mul_U16_Sat16:NEAR
@@ -27,30 +28,6 @@ EXTERN  Sat_Sub_S16_Min:NEAR, Sat_Sub_S16_v2:NEAR, Sub_Floor0_S16:NEAR, sub_r12_
 EXTERN  Sat_Sub_U16:NEAR
 
 S_IVVT_PWM SECTION CODE
-
-; ======== IVVT_MesStep_c  (@0xaf1fe) ========
-        ; ------------------------------------------------------------
-        ; Named by caller-context + body analysis (push to 100pct).
-        ; ------------------------------------------------------------
-IVVT_MesStep_c:
-        MOV [-R0],R9
-        MOV [-R0],R8
-        MOV R8,p_ivvt_cam_m
-        MOV R9,p_ivvt_cam_s
-        CMP R9,#DATA16 0CBCAH
-        JMPR cc_NE,L_AF216
-        MOV R4,#01H
-        MOV [R8+#036H],R4
-L_AF216:                 ; 0xaf216
-        MOVB RL4,#00H
-        MOVB [R8+#068H],RL4
-        CMP R8,#DATA16 0CADAH
-        JMPR cc_NE,L_AF226
-        CALLS SEG Calc_IVVT_HPWM_Base, SOF Calc_IVVT_HPWM_Base
-L_AF226:                 ; 0xaf226
-        MOV R8,[R0+]
-        MOV R9,[R0+]
-        RETS
 
 ; ======== Set_IVVT_PWM_State  (@0xaf22c) ========
         ; ------------------------------------------------------------
@@ -1228,24 +1205,6 @@ L_AFEE0:                 ; 0xafee0
         MOV R7,[R0+]
         MOV R8,[R0+]
         MOV R9,[R0+]
-        RETS
-
-; ======== Calc_IVVT_HPWM_Base  (@0xafefa) ========
-        ; ------------------------------------------------------------
-        ; Named by caller-context + body analysis (push to 100pct).
-        ; ------------------------------------------------------------
-Calc_IVVT_HPWM_Base:
-        MOV R12,#DATA16 POF ldpm_toil_1_ivvt
-        MOV R13,#DATA16 PAG ldpm_toil_1_ivvt
-        MOVBZ R14,toil
-        CALLS SEG Get_IP_Byte_Y_Axis, SOF Get_IP_Byte_Y_Axis
-        MOVB RL4,ivvt_in_1_struct_ivvt_lv_inh_ivvt
-        JMPR cc_NE,L_AFF20
-        MOV R12,#DATA16 POF ip_t_dly_add_ivvt_in
-        MOV R13,#DATA16 PAG ip_t_dly_add_ivvt_in
-        CALLS SEG Get_IP_Byte_2D_Table, SOF Get_IP_Byte_2D_Table
-        MOVB lv_ivvt_cbd8,RL4
-L_AFF20:                 ; 0xaff20
         RETS
 
 S_IVVT_PWM ENDS
