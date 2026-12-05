@@ -569,6 +569,13 @@ isapwm). Notes:
   service passes it the 0 the assembly had there, as a
   `c166_regparam("R6")`; the callers that drop the result use a second
   declaration without it.
+  `comm/comm_ccp_3` (the CCP's command state machines). The DAQ
+  callbacks were called through Push_To_System_Stack (PUSH R5, PUSH R4,
+  RETS: a far call to R5:R4); C calls the table's far pointer. The 26
+  bytes at 0A6498H after CCP_Set_EngineFlags have no label and nothing
+  reaches them; they are left out. The test calls only DAQ lists 0 and
+  4-6: lists 1 and 2 call the bootloader's transport layer and list 3's
+  pointer is 0.
 - Dispatchers as switches (2026-12-04): a `JMPI` dispatcher whose arms
   all sit in modules that can move to C ports with them. The dispatcher
   becomes a `switch` calling each arm as a `_near` function, and each arm
