@@ -531,6 +531,11 @@ isapwm). Notes:
   through the DPP holding its page, read as an array at 0FE00H as in
   session_math.c, and a word pair at segment and offset: `_mkhp` gives
   `[R12]`/`[R12+#2]` under one EXTS, no carry, as the assembly).
+  `comm/comm_daq` (the CCP DAQ scheduler and its tasks, the ODT fill and
+  the block copy; CCP_DAQ_BuildDTO reads bytes through each ODT's seven
+  addresses, so the test keeps them in RAM below 0D800H and the ODT
+  indices within the lists: random ones reach the stacks and the code
+  flash, which differ between the images).
 - Dispatchers as switches (2026-12-04): a `JMPI` dispatcher whose arms
   all sit in modules that can move to C ports with them. The dispatcher
   becomes a `switch` calling each arm as a `_near` function, and each arm

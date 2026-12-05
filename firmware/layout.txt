@@ -220,7 +220,7 @@ region C 0xC0000 0xD0000
     asw/comm/comm_flash_6.a66
     asw/comm/comm_flash_7.a66
     asw/comm/comm_flash_8.a66
-    asw/comm/comm_daq.a66
+    asw/comm/comm_daq.c
     asw/cp/cp_crc16.c
     asw/sys/sys_index.c
     asw/cp/cp_purge_3.c
