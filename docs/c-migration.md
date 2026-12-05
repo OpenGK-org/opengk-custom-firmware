@@ -515,6 +515,11 @@ isapwm). Notes:
   comm_seed (CAN message
   objects, ESFRs) and comm_permission (the bootloader's table at
   0A0410H) wait.
+- 2026-12-05: `sys/sys_er` (the roughness adaptation's preconditions
+  and state check, `_Bool`s in USR0 for osc.c, and the misfire coding)
+  is application logic despite its directory. `session.a66` stays: it is
+  the program zone's entry (ADDRSEL2, the RSW window's signature, a far
+  call into it), Phase 4.
 - Dispatchers as switches (2026-12-04): a `JMPI` dispatcher whose arms
   all sit in modules that can move to C ports with them. The dispatcher
   becomes a `switch` calling each arm as a `_near` function, and each arm
