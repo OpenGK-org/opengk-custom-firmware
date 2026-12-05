@@ -625,6 +625,14 @@ isapwm). Notes:
   test, zeros while its monitor is available and not done) finishes
   the module; its Div_S32_Signed calls use misc_div.a66's convention
   (R4:R5 by R10:R11) through `c166_regparam`.
+  `comm/comm_status` (KWP service 17H), skipped before for its
+  registers: KWP_CountDTCByStatus uses the index its caller left in RL6
+  and the record in R9 when kwp_c360 is neither 0 nor 1, and
+  Get_DTC_Record_1 then returns the R13 it got (the mask). They are
+  `c166_regparam` parameters now, and KWP_SID17_ReadStatusOfDTC, a SID
+  table entry, takes its own incoming R6 the same way and passes it on.
+  The "mask" is a DTC code the counting routines look up in the table:
+  the test draws it from the calibration's codes.
 - Dispatchers as switches (2026-12-04): a `JMPI` dispatcher whose arms
   all sit in modules that can move to C ports with them. The dispatcher
   becomes a `switch` calling each arm as a `_near` function, and each arm
