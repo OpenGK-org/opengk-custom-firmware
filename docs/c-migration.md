@@ -703,6 +703,15 @@ isapwm). Notes:
   Diag_IGA_Dif_Max_ER (the reset after a reprogramming: watchdog loops on
   T1, `SRST`) and Push_To_System_Stack stay. callers.py lists RH4 after
   Calc_Conf_CP in cop.c; the code there reads nothing (the next call).
+- `sys/sys_output` split (2026-12-05): the functions without ESFR writes
+  (Reset_CC13IC_27e, Init_CC5_Output, Diag_Output_Stage, Nop_a535e,
+  Compare_Buffers_Eq) are C in `sys/sys_outc.c`, the rest wait for
+  compiler issue 45. Compare_Buffers_Eq returns its `_Bool` in USR0
+  (tq_t1 reads it); Diag_Output_Stage no longer leaves sched_flags2 bit 8
+  in USR0 on its first path (its caller, Diag_IV_Combustion, ignores it).
+  `_bfld` emits a BFLDH with an empty mask after each BFLDL (a no-op).
+  The unlabeled byte variants after Compare_Buffers_Eq (unreachable) are
+  gone.
 - Dispatchers as switches (2026-12-04): a `JMPI` dispatcher whose arms
   all sit in modules that can move to C ports with them. The dispatcher
   becomes a `switch` calling each arm as a `_near` function, and each arm
