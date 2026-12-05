@@ -651,6 +651,14 @@ isapwm). Notes:
   symbols (`BSET`/`BCLR 0FFCCH.6`, one `MOV` to 0FE1AH), the test reading
   both back. The two coolant minimum tables are equal as calibrated: the
   test draws them apart.
+- Fixed 2026-12-05: two words in data_0xa0500.a66, at 0A0CE2H and
+  0A28FCH, were made `SOF L_C0028, SEG L_C0028` by the symbolic-pointer
+  pass (e5b8bb3), since 0C0028H happened to be a code address; they are
+  data, page 28H and a count (0CH). Once iga_av.c moved L_C0028 (v0.1.30)
+  they built 2AH, so the bootloader's range check for KWP 2CH by memory
+  read its region table at 0AA882H (code) instead of 0A2882H. Literal
+  bytes again; the images match the original there. Found by the
+  comm_local port's mutants (the range check never passed).
 - Dispatchers as switches (2026-12-04): a `JMPI` dispatcher whose arms
   all sit in modules that can move to C ports with them. The dispatcher
   becomes a `switch` calling each arm as a `_near` function, and each arm

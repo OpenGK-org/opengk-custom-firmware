@@ -8,8 +8,9 @@
  * (lv_ch bit 15), the start angle and its ramp (lv_iga_c2d1) instead.
  * Calc_EFF_IGA runs the angle chain and turns the angle differences into
  * efficiencies through the table at 498AH. Replaces iga_av.a66; L_C0028 is
- * the pointer-table entry into Calc_IGA_Av's tail. Callers read no
- * registers afterwards (tools/callers.py).
+ * Calc_IGA_Av's tail (the two table words that once named it, at 0A0CE2H
+ * and 0A28FCH, are data: page 28H and a count). Callers read no registers
+ * afterwards (tools/callers.py).
  */
 #include <c166.h>
 #include "zone_syms.h"
