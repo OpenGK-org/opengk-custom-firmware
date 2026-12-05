@@ -95,7 +95,7 @@ region B 0xB0000 0xC0000
     asw/lo/lo_f0b6b24.c
     asw/cur.c
     asw/avl.c
-    asw/sys/sys_mtv.a66
+    asw/sys/sys_mtv.c
     asw/crank.c
     asw/cat/cat_eff.c
     asw/cat/cat_rbm.c

@@ -681,6 +681,11 @@ isapwm). Notes:
   stays in maf_s632.a66 (Phase 4). The end-of-line trim reads page 0
   (3F28H-3F2DH): difftest takes `("linear", a)` input keys for linear
   addresses below 10000H.
+- `sys/sys_mtv` (the manifold tuning valve) in C: its port bits (P3.1,
+  P6.5 read, P8.2/P8.4 driven with their images in imob_fda0) through
+  zone symbols and 0FFD4H, P8 compared by the test. The `BCMP`/`BMOVN
+  PSW.6, PSW.0` pair is an equality of two bits; the USR0 it left isn't
+  read (Calc_Fac_MTV is a task of the table at 0A22A4H).
 - Dispatchers as switches (2026-12-04): a `JMPI` dispatcher whose arms
   all sit in modules that can move to C ports with them. The dispatcher
   becomes a `switch` calling each arm as a `_near` function, and each arm
