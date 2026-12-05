@@ -725,6 +725,10 @@ isapwm). Notes:
   0FAFFH marker, overwritten by 0E7FFH after the copy, isn't visible in
   RAM, so the pointer is `volatile` to keep the store (checked in the
   generated code).
+- `exec` split (2026-12-05): CCP_Validate_Program (the CCP RAM page's
+  flash-back from 088000H, `_huge` reads) is C in `asw/exec_ccp.c`; the
+  bootloader exec magic and parameters stay (Phase 4). Its test patches
+  the image at 088000H (the bootloader's flash in the image).
 - Dispatchers as switches (2026-12-04): a `JMPI` dispatcher whose arms
   all sit in modules that can move to C ports with them. The dispatcher
   becomes a `switch` calling each arm as a `_near` function, and each arm
