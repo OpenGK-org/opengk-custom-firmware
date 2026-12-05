@@ -51,7 +51,9 @@ checked against openc166 0.7.44 and openc166-llvm 0.2.35, which the build pins
 | 40 | Timer T1 keeps counting with T01CON = 0, and `sfr["T1"]` reads 0 | fixed (openc166 0.7.44) |
 | 41 | No way to pass a parameter or take a result in a register other than R12-R15 / R4 | open |
 | 42 | A `_huge` access at an address + 2 stays in the segment (no carry into it) | fixed (0.2.42) |
-| 43 | `_divu32` by a zero-extended byte calls `___udivsi3` instead of one `DIVLU` | open |
+| 43 | `_divu32` by a zero-extended byte calls `___udivsi3` instead of one `DIVLU` | fixed (0.2.43) |
+| 44 | A call through a constant function address goes through `___c166_icall` | open |
+| 45 | `_putbit` on an `_esfr` emits no `EXTR` | open |
 
 ## 1. Near data assumes DPPn = n (blocker for C data)
 
@@ -1973,5 +1975,34 @@ Correct, a few instructions slower. Expected: `CALLS 08H, 0B0F6H`
 (`JMPS` in tail position) when the pointer is a constant. A way to
 declare a function at a fixed address (an attribute, or an `__asm__`
 name resolved by an EQU) would serve as well.
+
+**State:** open.
+
+## 45. `_putbit` on an `_esfr` emits no `EXTR`
+
+**Component:** back end (openc166-llvm 0.2.43, `-Os`). A bit set or clear
+on an extended SFR (reg167.h's `_esfr`, 0F000H-0F1FFH) is emitted as a
+plain `BSET`/`BCLR` with the ESFR's bit address. Without the `EXTR #1`
+prefix the C167 decodes that bit address in the SFR space (0FF00H on),
+so the instruction changes the SFR at the same short address instead;
+the assembler warns (A111, access to extended SFR outside an 'extended'
+sequence):
+
+```c
+#include <c166.h>
+#include <reg167.h>
+void f(void) { _putbit(0, XP1IC, 6); _putbit(1, XP1IC, 6); }
+/* BCLR XP1IC.6 / BSET XP1IC.6 (6EC7 / 6FC7): clears and sets CC15IC.6 at
+   0FF8EH, not XP1IC.6 at 0F18EH */
+```
+
+Expected: `EXTR #1` before each (or one `EXTR #n` over a run of them,
+up to 4 instructions), as the assembly does (`EXTR #01H / BCLR XP1IC.06H`,
+D180 6EC7). Likely the same for `_getbit`, `_bfld` and a `JB`/`JNB` on an
+`_esfr` bit, and for reads and writes of an `_esfr` word by its short
+`reg` address.
+
+Blocks: comm_ccp_2, comm_objects, comm_seed (the CCP DAQ services mask
+the CAN interrupt with XP1IC.6), ivvt_pwm, diag_output.
 
 **State:** open.
