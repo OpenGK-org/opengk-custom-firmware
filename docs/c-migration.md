@@ -520,6 +520,9 @@ isapwm). Notes:
   is application logic despite its directory. `session.a66` stays: it is
   the program zone's entry (ADDRSEL2, the RSW window's signature, a far
   call into it), Phase 4.
+  `comm/comm_s63a` (the NVM block's request byte and retry count at
+  63AH, as toil_s62e; the save's test also watches xor_routine, since the
+  sum it writes is on the stack and recorded only as "stack").
 - Dispatchers as switches (2026-12-04): a `JMPI` dispatcher whose arms
   all sit in modules that can move to C ports with them. The dispatcher
   becomes a `switch` calling each arm as a `_near` function, and each arm
