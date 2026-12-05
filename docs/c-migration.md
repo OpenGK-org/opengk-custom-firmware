@@ -527,6 +527,10 @@ isapwm). Notes:
   step against the code flash's constants at 0A2433H/0A2434H, read
   through DPP1; the CCP parser only looks at its message when ccp_d750 is
   0 or 20H, so the test sets it).
+  `sys/sys_index` (the flash services' command index, a far address
+  through the DPP holding its page, read as an array at 0FE00H as in
+  session_math.c, and a word pair at segment and offset: `_mkhp` gives
+  `[R12]`/`[R12+#2]` under one EXTS, no carry, as the assembly).
 - Dispatchers as switches (2026-12-04): a `JMPI` dispatcher whose arms
   all sit in modules that can move to C ports with them. The dispatcher
   becomes a `switch` calling each arm as a `_near` function, and each arm
