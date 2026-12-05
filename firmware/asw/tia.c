@@ -276,7 +276,6 @@ void _near Acq_TCO_Mes(void)
     unsigned char g;
 
     c = ZS_U8(tco_adc_cnt);
-    __asm__("" : "+r"(c));      /* a word divisor to the compiler: one DIVLU */
     q = _divu32((unsigned long)ZS_U16(tco_adc_sum) << 6, c);
     v_tco_fil = q;
     ZS_U16(tco_adc_sum) = 0;

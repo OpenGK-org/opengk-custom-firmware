@@ -1945,3 +1945,10 @@ int by3(void) { return _div32(_mul32(a, b), 3); }   /* JMPS ___divsi3 */
 
 Seen in seg_er_2.c, where Mul_Div_S16 (MUL, DIVL) is inlined into its
 caller with the divisor 4; a mutant with 3 didn't link.
+
+**State:** fixed in openc166-llvm 0.2.43: a divisor known to fit 16 bits
+(a zero- or sign-extended byte, a masked value) goes through
+`DIVLU`/`DIVL`, `byte_div` is `MOVBZ R10,n / DIVLU R10`; with a constant
+divisor the quotient's bound on the dividend counts, `by3` is `MUL /
+DIVL R10`; a remainder by a constant is read from MDH. tia.c's
+workaround is gone: Acq_TCO_Mes is one `DIVLU` without it.
