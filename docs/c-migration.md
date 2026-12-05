@@ -613,6 +613,14 @@ isapwm). Notes:
   of the module's own, which C modules can't have yet). The VIN from
   page 0 (lv_maf_trim bit 0, 3E1DH) reads erased flash in the simulator,
   and OBD_Mode09_CountItems always returns 0: two mutants there survive.
+  The record services of modes 02-04, `comm/comm_records` (a new file;
+  comm_m01_2.a66 keeps only KWP_App_Read_DataBlock_By_RecordId).
+  KWP_ReadRecord_Fmt2's DTC comes from Get_DTC_Record_2, which returns
+  its caller's R13 when kwp_c360 is neither 0 nor 1: Fmt2 takes R13 as
+  its second parameter and passes it on. The test keeps the DTC ids of
+  both fault memories within the table; so does test_sched now
+  (fmy_f_anz bounded), whose OBD_Readiness_DTC read the code tables
+  past it with a random count.
 - Dispatchers as switches (2026-12-04): a `JMPI` dispatcher whose arms
   all sit in modules that can move to C ports with them. The dispatcher
   becomes a `switch` calling each arm as a `_near` function, and each arm
