@@ -1,11 +1,12 @@
 ; asw/comm/comm_ccp_2.a66
-; CCP DAQ list setup / start-stop, connect and security state handler, programming state.
+; CCP DAQ list setup / start-stop, connect and security state handler. The DAQ/security set-up
+; and the programming state's reset are C since 2026-12-05 (comm_ccp_6.c).
 $MOD167
 $SEGMENTED
 $INCLUDE (REG167.INC)
 $INCLUDE (zone_syms.inc)
 
-PUBLIC  CCP_DAQ_Security, CCP_Daq_Prepare_0x0a, CCP_Daq_SetPtr_0x0b, CCP_Daq_StartStop_0x0c, CCP_Lookup_DaqObject_Idx, CCP_Prog_State
+PUBLIC  CCP_Daq_Prepare_0x0a, CCP_Daq_SetPtr_0x0b, CCP_Daq_StartStop_0x0c, CCP_Lookup_DaqObject_Idx
 PUBLIC  CCP_Svc_Conn_Security
 EXTERN  CAN_wipe_recurring_msg_obj_from_buffer_:NEAR, CCP_Connect_ArmCanObjects:NEAR, CCP_GetCalPageStatus_0x1c:NEAR, CCP_GetSeed_0x12:NEAR
 EXTERN  CCP_Rebuild_CanDaqObjects:NEAR, CCP_Resp_Dispatch:NEAR, CCP_Svc_Prog_DAQ:NEAR, CCP_Unlock_0x13:NEAR
@@ -370,62 +371,6 @@ L_A5E9E:                 ; 0xa5e9e
         MOV R7,[R0+]
         MOV R8,[R0+]
         MOV R9,[R0+]
-        RETS
-
-; ======== CCP_DAQ_Security  (@0xa5eaa) ========
-        ; ------------------------------------------------------------
-        ; OEM (verified by ccp_/bl_/cpu output signals): CCP data-acquisition + security: ccp_daq_active_mask
-        ; / ccp_security_state.
-        ; ------------------------------------------------------------
-CCP_DAQ_Security:
-        MOV R12,#00H
-L_A5EAC:                 ; 0xa5eac
-        MOV R4,#00H
-        MOV R5,R12
-        SHL R5,#01H
-        MOV [R5+#0E16CH],R4
-        ADD R12,#01H
-        CMP R12,#DATA16 0000FH
-        JMPR cc_C,L_A5EAC
-        MOV R14,#DATA16 06378H
-        MOV R15,#00H
-        MOV R12,#00H
-L_A5EC6:                 ; 0xa5ec6
-        MOV R13,[R14+#04H]
-        MOV R2,#DATA16 0EE10H
-        SUB R13,R2
-        AND R13,#DATA16 000F0H
-        SHR R13,#04H
-        MOV R4,R13
-        SHL R4,#01H
-        MOV [R4+#0E18AH],R14
-        ADD R14,#DATA16 0000AH
-        MOV R4,#01H
-        SHL R4,R13
-        OR R15,R4
-        ADD R12,#01H
-        CMP R12,#DATA16 00008H
-        JMPR cc_C,L_A5EC6
-        MOV ccp_daq_active_mask,R15
-        MOV ccp_security_state,ZEROS
-        RETS
-
-; ======== CCP_Prog_State  (@0xa5efa) ========
-        ; ------------------------------------------------------------
-        ; OEM (verified by ccp_/bl_/cpu output signals): CCP programming state machine ccp_prog_state.
-        ; ------------------------------------------------------------
-CCP_Prog_State:
-        MOV [-R0],R6
-        MOVB RL6,#00H
-L_A5EFE:                 ; 0xa5efe
-        MOVB RL4,#00H
-        MOVBZ R5,RL6
-        MOVB [R5+#0C512H],RL4
-        ADDB RL6,#01H
-        CMPB RL6,#DATA16 00008H
-        JMPR cc_C,L_A5EFE
-        MOV ccp_prog_state_D798,ZEROS
-        MOV R6,[R0+]
         RETS
 
 S_COMM_CCP_2 ENDS

@@ -1,42 +1,14 @@
 ; asw/comm/comm_seed.a66
-; CCP GET_SEED (0x12) and UNLOCK (0x13).
+; CCP UNLOCK (0x13). GET_SEED (0x12) is C since 2026-12-05 (comm_ccp_6.c).
 $MOD167
 $SEGMENTED
 $INCLUDE (REG167.INC)
 $INCLUDE (zone_syms.inc)
 
-PUBLIC  CCP_GetSeed_0x12, CCP_Unlock_0x13
+PUBLIC  CCP_Unlock_0x13
 EXTERN  Move_xFF_items__from_PTR_R12_to_PTR_R13:NEAR
 
 S_COMM_SEED SECTION CODE
-
-; ======== CCP_GetSeed_0x12  (@0xa5822) ========
-        ; CCP GET_SEED (0x12) handler. Dispatched from CCP_Svc_Conn_Security when connected
-        ; (ccp_security_state==0x20). Grabs the response CAN tx message object (ptr @ cmdBuf[2]->+4), frames a
-        ; DTO (ctrl word 0xFAFF -> fill -> 0xE7FF) and copies 8 bytes of the CRO payload (cmdBuf[5..12]) into
-        ; the DTO data area (obj+7); returns status 0xE700. NB: NO seed is generated/randomised and nothing is
-        ; stored as an expected value - the 8 "seed" bytes are taken straight out of the request buffer. See
-        ; CCP_Unlock_0x13.
-CCP_GetSeed_0x12:
-        MOV [-R0],R9
-        MOV [-R0],R8
-        MOV R8,R12
-        MOV R4,[R8+#02H]
-        MOV R9,[R4+#04H]
-        MOV R4,#DATA16 0FAFFH
-        MOV [R9],R4
-        MOV R12,R9
-        ADD R12,#07H
-        MOV R13,R8
-        ADD R13,#05H
-        MOV R14,#08H
-        CALLS SEG Move_xFF_items__from_PTR_R12_to_PTR_R13, SOF Move_xFF_items__from_PTR_R12_to_PTR_R13
-        MOV R4,#DATA16 0E7FFH
-        MOV [R9],R4
-        MOVB RL4,#00H
-        MOV R8,[R0+]
-        MOV R9,[R0+]
-        RETS
 
 ; ======== CCP_Unlock_0x13  (@0xa5852) ========
         ; CCP UNLOCK / SEND_KEY (0x13) handler. Dispatched from CCP_Svc_Conn_Security when connected. Masks
