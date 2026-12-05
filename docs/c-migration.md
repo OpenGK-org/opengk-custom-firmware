@@ -593,6 +593,16 @@ isapwm). Notes:
   simulator returns the open bus. Downloads are compared in RAM only at
   0CED4H-0CED7H, the one RAM region of the write table at 4CF2H;
   Interp_Scale_Buffer's flash writes are recorded as calls.
+  OBD mode 01 as one file, `comm/comm_m01` (replacing comm_m01,
+  bank/bank_o2, conf/conf_m01 and the PIDs 30H-4EH of comm_m01_2, whose
+  KWP record and mode 09 services stay in assembly): the dispatcher
+  becomes a switch, the PIDs near functions (the table at 0A1AFEH lists
+  their offsets) taking the answer's pointer and returning its length,
+  as R9 and RL7 were. Their asm names must be upper case (a `#name`
+  stringified in a macro keeps the C case, which the assembler's EXTERNs
+  in data_0xa0500.a66 don't match). PID 01 counts the catalyst and O2
+  groups only when their descriptors (0A181CH/0A1832H) have bit 4
+  clear, which the calibration's don't; the test clears it in some runs.
 - Dispatchers as switches (2026-12-04): a `JMPI` dispatcher whose arms
   all sit in modules that can move to C ports with them. The dispatcher
   becomes a `switch` calling each arm as a `_near` function, and each arm
