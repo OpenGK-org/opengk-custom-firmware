@@ -621,6 +621,10 @@ isapwm). Notes:
   both fault memories within the table; so does test_sched now
   (fmy_f_anz bounded), whose OBD_Readiness_DTC read the code tables
   past it with a random count.
+  `comm/comm_m01_2` (OBD mode 06, the test results: one 9-byte entry a
+  test, zeros while its monitor is available and not done) finishes
+  the module; its Div_S32_Signed calls use misc_div.a66's convention
+  (R4:R5 by R10:R11) through `c166_regparam`.
 - Dispatchers as switches (2026-12-04): a `JMPI` dispatcher whose arms
   all sit in modules that can move to C ports with them. The dispatcher
   becomes a `switch` calling each arm as a `_near` function, and each arm
