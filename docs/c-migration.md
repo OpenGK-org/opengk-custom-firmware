@@ -731,8 +731,13 @@ isapwm). Notes:
   the image at 088000H (the bootloader's flash in the image).
 - `comm/comm_can1` split (2026-12-05): Calc_TI_AS and CAN1_Init are C in
   `comm/comm_can1_init.c`; CAN1_Periodic_Task (about 1050 lines, the
-  TCU/TCS/ABS frames and the engine's, C1MCR/C1AR/C1MCFG accesses) stays
-  for now. difftest's `Case.memory=[(lo, hi)]` compares other memory by
+  TCU/TCS/ABS frames and the engine's, C1MCR/C1AR/C1MCFG accesses) is C
+  too, in `comm/comm_can1.c` (the same day). Its points: `BCMP` then
+  `BMOV x, PSW.2` is the OR of the two bits (V); the ambient pressure's
+  `DIV` is signed; kwp_bitasm_scratch composes the frames' bit fields
+  and ends with the value of the last frame built, as before; the
+  ≥ 32H TCS-timeout branch clears abs_def bit 10 as the "implausible"
+  one does. difftest's `Case.memory=[(lo, hi)]` compares other memory by
   linear address (the simulator keeps CAN1 at 0EF00H as memory); CAN1_Init's
   test compares 0EF00H-0EFFFH. The controller's registers are written
   through `volatile` (C1CSR's INIT write, 0741H, is overwritten in the
