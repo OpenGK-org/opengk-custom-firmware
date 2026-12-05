@@ -151,7 +151,7 @@ region C 0xC0000 0xD0000
     asw/teg/teg_min.c
     asw/igc.c
     asw/pwl.c
-    asw/sys/sys_isa.a66
+    asw/sys/sys_isa.c
     asw/is/is_s5b2.c
     asw/slv/slv_mec.c
     asw/ivvt/ivvt_inci.c

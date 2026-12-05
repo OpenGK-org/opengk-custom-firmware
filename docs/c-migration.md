@@ -576,6 +576,10 @@ isapwm). Notes:
   reaches them; they are left out. The test calls only DAQ lists 0 and
   4-6: lists 1 and 2 call the bootloader's transport layer and list 3's
   pointer is 0.
+  `sys/sys_isa` (the idle speed actuator's opening and its PWM duty):
+  it writes PW0/PW1, which the harness doesn't compare in RAM; the test
+  names them in `returns` (difftest reads SFRs after the call), as
+  test_tpspwm does for PW2, so the ESFR periods PP0/PP1 matter too.
 - Dispatchers as switches (2026-12-04): a `JMPI` dispatcher whose arms
   all sit in modules that can move to C ports with them. The dispatcher
   becomes a `switch` calling each arm as a `_near` function, and each arm
