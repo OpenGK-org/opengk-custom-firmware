@@ -659,6 +659,13 @@ isapwm). Notes:
   read its region table at 0AA882H (code) instead of 0A2882H. Literal
   bytes again; the images match the original there. Found by the
   comm_local port's mutants (the range check never passed).
+- `comm/comm_local` (KWP 21H, 2CH, 3BH) in C: 2CH by memory reaches the
+  bootloader's range check through Push_To_System_Stack (its far address
+  at 20AH in R4:R5, a `c166_regparam`), with the parameter block at
+  0E7C8H and a 5-byte frame on the stack by page 3 and offset. The frame
+  is a word array: the bootloader reads its far pointer with `MOV`, and a
+  `char` array at an odd stack address made it trap (a reset in the
+  simulator). 3BH reads KWP_SID3B_WriteBlock90's USR0 as a `_Bool`.
 - Dispatchers as switches (2026-12-04): a `JMPI` dispatcher whose arms
   all sit in modules that can move to C ports with them. The dispatcher
   becomes a `switch` calling each arm as a `_near` function, and each arm
