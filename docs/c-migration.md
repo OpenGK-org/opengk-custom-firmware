@@ -666,6 +666,17 @@ isapwm). Notes:
   is a word array: the bootloader reads its far pointer with `MOV`, and a
   `char` array at an odd stack address made it trap (a reset in the
   simulator). 3BH reads KWP_SID3B_WriteBlock90's USR0 as a `_Bool`.
+  The other far pointers the symbolic-pointer pass aimed at `L_` labels
+  were checked: each is reached by code or is an entry of the
+  bootloader's table at 0A0466H-0A0492H.
+- `maf/maf_s632` split (2026-12-05): the MAF trim, its NVM record and the
+  output test (Calc_MAF_Trim_State: P6.6, PW0, PW1, PW3, the ignition
+  stages through Ctl/Set_Ign_Output_CC6) are C in `maf/maf_trim.c`, which
+  the harness now compares (SFRs by name, the stage calls watched);
+  BL_Exit_ProgSession, an entry of the bootloader's table at 0A0440H,
+  stays in maf_s632.a66 (Phase 4). The end-of-line trim reads page 0
+  (3F28H-3F2DH): difftest takes `("linear", a)` input keys for linear
+  addresses below 10000H.
 - Dispatchers as switches (2026-12-04): a `JMPI` dispatcher whose arms
   all sit in modules that can move to C ports with them. The dispatcher
   becomes a `switch` calling each arm as a `_near` function, and each arm

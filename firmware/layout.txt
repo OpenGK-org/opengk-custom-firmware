@@ -281,6 +281,7 @@ region D 0xD0000 0xE0000
     asw/sf.c
     asw/ti/ti_hom.c
     asw/fco.c
+    asw/maf/maf_trim.c
     asw/maf/maf_s632.a66
     asw/comm/comm_magic.a66
     asw/comm/comm_scan.a66

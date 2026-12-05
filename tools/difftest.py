@@ -93,7 +93,8 @@ class Case:
     new_func    its name in the new image, if different
     inputs      inputs(rng) -> {"R12": v, ..., 0xC24B: bytes or int (a word), ...,
                 "cal": {0x90C31: bytes, ...}}; int keys are 16-bit data
-                addresses (written through the DPPs) or linear ones (>= 10000H)
+                addresses (written through the DPPs) or linear ones (>= 10000H);
+                ("linear", a) a linear address below 10000H (page 0)
     returns     registers compared after the call ("R4", "R5", "RL4", "PSW", "MDL", ...),
                 and any other SFR by its name ("PW2"): RAM is compared, SFRs aren't;
                 "USR0" compares PSW bit 6 alone (a _Bool result)
@@ -232,7 +233,10 @@ class Image:
                 else:
                     regs.append(("S", k, v))
             else:
-                a = self._data_address(k) if k < 0x10000 else k
+                if isinstance(k, tuple):                # ("linear", a): below 10000H too
+                    a = k[1]
+                else:
+                    a = self._data_address(k) if k < 0x10000 else k
                 data = v if isinstance(v, (bytes, bytearray)) else (v & 0xFFFF).to_bytes(2, "little")
                 n = len(data)
                 for lo, hi, off in RAM_OFF:
