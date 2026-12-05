@@ -1,6 +1,6 @@
 ; asw/sys/sys_stack.a66
-; Lambda / canister-purge variant coding, roughness ignition-difference diagnosis and system
-; stack push.
+; The reset after a reprogramming (Diag_IGA_Dif_Max_ER) and the system stack push. The lambda /
+; canister purge variant coding is C since 2026-12-05 (sys_conf.c).
 $MOD167
 $SEGMENTED
 $INCLUDE (REG167.INC)
@@ -20,10 +20,8 @@ c_clr_ad_tco_stop                    EQU  090142H
 c_clr_ad_toil_stop                   EQU  090143H
 c_clr_ad_tps                         EQU  090144H
 c_clr_fmy                            EQU  090145H
-c_conf_cp                            EQU  09014BH
-c_conf_lam                           EQU  090151H
 
-PUBLIC  Calc_Conf_CP, Calc_Conf_Lam, Diag_IGA_Dif_Max_ER, Push_To_System_Stack
+PUBLIC  Diag_IGA_Dif_Max_ER, Push_To_System_Stack
 EXTERN  BL_Set_ExecMagic_NVM:NEAR, CCP_Arm_BL_Exec:NEAR, Calc_Cam_Ref_Edges:NEAR, Calc_ER_Thd_Adapt:NEAR
 EXTERN  Calc_TPS_AD_MMV_IS:NEAR, FuelPump_Out_Init:NEAR, Init_IGA_Knk_Adapt:NEAR, OBD_Readiness_Grp4:NEAR
 EXTERN  Reset_Adaptive_LearnedValues:NEAR, Reset_CC10IC_514:NEAR, Reset_CC26IC_f1a:NEAR, Reset_TQ_Dif_IS_Ad:NEAR
@@ -31,83 +29,6 @@ EXTERN  Reset_cppwm_ad_mem_ee0:NEAR, Reset_ctr_cold_st_b96:NEAR, Reset_iga_er_ad
 EXTERN  Set_maf_fac_alti_mmv_7a6:NEAR, Tail_f0c400c_918:NEAR
 
 S_SYS_STACK SECTION CODE
-
-; ======== Calc_Conf_Lam  (@0xcfdc8) ========
-Calc_Conf_Lam:
-        MOVB RL4,DPP0:c_conf_lam
-        JMPR cc_EQ,L_CFDD8
-        CMPB RL4,#01H
-        JMPR cc_EQ,L_CFDE0
-        CMPB RL4,#02H
-        JMPR cc_EQ,L_CFDEA
-        JMPR cc_UC,L_CFDF4
-L_CFDD8:                 ; 0xcfdd8
-        BCLR lv_conf_mis.00H
-        MOVB conf_lam,ZEROS
-        RETS
-L_CFDE0:                 ; 0xcfde0
-        BSET lv_conf_mis.00H
-        MOVB RL4,#01H
-        MOVB conf_lam,RL4
-        RETS
-L_CFDEA:                 ; 0xcfdea
-        BSET lv_conf_mis.00H
-        MOVB RL4,#01H
-        MOVB conf_lam,RL4
-        RETS
-L_CFDF4:                 ; 0xcfdf4
-        BCLR lv_conf_mis.00H
-        MOVB conf_lam,ZEROS
-        RETS
-
-; ======== Calc_Conf_CP  (@0xcfdfc) ========
-        ; ------------------------------------------------------------
-        ; OEM-MATCH (Funktionsrahmen, verified): Variant and Version Coding (conf_cp vs conf_lam)
-        ; ------------------------------------------------------------
-Calc_Conf_CP:
-        MOVB RL4,DPP0:c_conf_cp
-        CMPB RL4,#01H
-        JMPR cc_EQ,L_CFE0E
-        CMPB RL4,#02H
-        JMPR cc_EQ,L_CFE16
-        CMPB RL4,#03H
-        JMPR cc_EQ,L_CFE2C
-        JMPR cc_UC,L_CFE54
-L_CFE0E:                 ; 0xcfe0e
-        MOVB RL4,#01H
-        MOVB conf_cp,RL4
-        RETS
-L_CFE16:                 ; 0xcfe16
-        MOVB RL4,conf_lam
-        JMPR cc_NE,L_CFE24
-        MOVB RL5,#01H
-        MOVB conf_cp,RL5
-        RETS
-L_CFE24:                 ; 0xcfe24
-        MOVB RL4,#02H
-        MOVB conf_cp,RL4
-        RETS
-L_CFE2C:                 ; 0xcfe2c
-        MOVB RL4,conf_lam
-        CMPB RL4,#02H
-        JMPR cc_NE,L_CFE3C
-        MOVB RL5,#03H
-        MOVB conf_cp,RL5
-        RETS
-L_CFE3C:                 ; 0xcfe3c
-        MOVB RL4,conf_lam
-        CMPB RL4,#01H
-        JMPR cc_NE,L_CFE4C
-        MOVB RL5,#02H
-        MOVB conf_cp,RL5
-        RETS
-L_CFE4C:                 ; 0xcfe4c
-        MOVB RL4,#01H
-        MOVB conf_cp,RL4
-        RETS
-L_CFE54:                 ; 0xcfe54
-        MOVB conf_cp,ZEROS
-        RETS
 
 ; ======== Diag_IGA_Dif_Max_ER  (@0xcfe5a) ========
         ; ------------------------------------------------------------

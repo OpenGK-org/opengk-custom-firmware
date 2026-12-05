@@ -226,6 +226,7 @@ region C 0xC0000 0xD0000
     asw/dtc/dtc_fsd.c
     asw/lam/lam_close_2.c
     asw/bank/bank_s1b4.c
+    asw/sys/sys_conf.c
     asw/sys/sys_stack.a66
 
 region D 0xD0000 0xE0000

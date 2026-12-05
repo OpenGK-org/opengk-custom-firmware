@@ -698,6 +698,11 @@ isapwm). Notes:
   the KWP 3BH block write are C in `sys/sys_vin.c` (their `_Bool` results
   in USR0, as before); BL_Set_ExecMagic_Full_2 stays (it disables the
   interrupts and enters the bootloader through its vector at 286H).
+- `sys/sys_stack` split (2026-12-05): the lambda and canister purge
+  variant coding (Calc_Conf_Lam, Calc_Conf_CP) is C in `sys/sys_conf.c`;
+  Diag_IGA_Dif_Max_ER (the reset after a reprogramming: watchdog loops on
+  T1, `SRST`) and Push_To_System_Stack stay. callers.py lists RH4 after
+  Calc_Conf_CP in cop.c; the code there reads nothing (the next call).
 - Dispatchers as switches (2026-12-04): a `JMPI` dispatcher whose arms
   all sit in modules that can move to C ports with them. The dispatcher
   becomes a `switch` calling each arm as a `_near` function, and each arm
