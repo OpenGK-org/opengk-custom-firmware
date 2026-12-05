@@ -1,64 +1,15 @@
 ; asw/sys/sys_programmed.a66
-; VIN programmed check, erased-block check, KWP SID 0x3B block write and bootloader exec
-; magic.
+; The bootloader exec magic for the VIN block's write (it disables the interrupts and enters the
+; bootloader). The VIN checks and the KWP 3BH block write are C since 2026-12-05 (sys_vin.c).
 $MOD167
 $SEGMENTED
 $INCLUDE (REG167.INC)
 $INCLUDE (zone_syms.inc)
 
-PUBLIC  BL_Set_ExecMagic_Full_2, Check_VIN_Programmed, Is_Block_Erased, KWP_SID3B_WriteBlock90
+PUBLIC  BL_Set_ExecMagic_Full_2
 EXTERN  CC26INT_Imob_Reset:NEAR, Push_To_System_Stack:NEAR, Reset_ADCIC_4da:NEAR
 
 S_SYS_PROGRAMMED SECTION CODE
-
-; ======== Check_VIN_Programmed  (@0xa6d32) ========
-        ; ------------------------------------------------------------
-        ; Seg-A helper (verified): Check whether VIN block @0x3e1d is programmed vs erased (Is_Block_Erased);
-        ; fills DAT_00d72e.
-        ; ------------------------------------------------------------
-Check_VIN_Programmed:
-        MOV [-R0],R9
-        MOV R12,#DATA16 03E1DH
-        MOV R13,#DATA16 00000H
-        CALLS SEG Is_Block_Erased, SOF Is_Block_Erased
-        JB PSW.06H,L_A6D4C
-        MOVB RL4,#04H
-        MOVB kwp_lid90_idx,RL4
-        JMPR cc_UC,L_A6D60
-L_A6D4C:                 ; 0xa6d4c
-        MOV R9,#00H
-L_A6D4E:                 ; 0xa6d4e
-        MOVB RL4,#DATA16 000FFH
-        MOVB [R9+#0D72EH],RL4
-        CMPI1 R9,#DATA16 00010H
-        JMPR cc_SLT,L_A6D4E
-        MOVB kwp_lid90_idx,ZEROS
-L_A6D60:                 ; 0xa6d60
-        MOV R9,[R0+]
-        RETS
-
-; ======== KWP_SID3B_WriteBlock90  (@0xa6d64) ========
-KWP_SID3B_WriteBlock90:
-        MOVB RL4,kwp_lid90_idx
-        CMPB RL4,#03H
-        JMPR cc_NC,L_A6D88
-        ADDB RL4,#01H
-        MOVB kwp_lid90_idx,RL4
-        MOV R13,#00H
-L_A6D74:                 ; 0xa6d74
-        MOV R4,R12
-        ADD R4,R13
-        MOVB RL5,[R4]
-        MOVB [R13+#0D72EH],RL5
-        CMPI1 R13,#DATA16 00010H
-        JMPR cc_SLT,L_A6D74
-        BSET PSW.06H
-        RETS
-L_A6D88:                 ; 0xa6d88
-        MOVB RL4,#04H
-        MOVB kwp_lid90_idx,RL4
-        BCLR PSW.06H
-        RETS
 
 ; ======== BL_Set_ExecMagic_Full_2  (@0xa6d92) ========
         ; ------------------------------------------------------------
@@ -99,33 +50,6 @@ BL_Set_ExecMagic_Full_2:
         MOVB bl_exec_magic_b1,ZEROS
         MOVB bl_exec_arm_magic,ZEROS
 L_A6E0C:                 ; 0xa6e0c
-        RETS
-
-; ======== Is_Block_Erased  (@0xa6e0e) ========
-        ; ------------------------------------------------------------
-        ; Seg-A helper (verified): Check if a 17-byte (0x11) block is all-0xFF (erased); returns PSW.Z.
-        ; ------------------------------------------------------------
-Is_Block_Erased:
-        MOV R14,#00H
-        JMPR cc_UC,L_A6E16
-L_A6E12:                 ; 0xa6e12
-        ADD R14,#01H
-        ADD R12,#01H
-L_A6E16:                 ; 0xa6e16
-        CMP R14,#DATA16 00011H
-        JMPR cc_NC,L_A6E26
-        EXTP R13, #01H
-        MOVB RL4,[R12]
-        CMPB RL4,#DATA16 000FFH
-        JMPR cc_EQ,L_A6E12
-L_A6E26:                 ; 0xa6e26
-        CMP R14,#DATA16 00011H
-        JMPR cc_NE,L_A6E30
-        BSET PSW.06H
-        JMPR cc_UC,L_A6E32
-L_A6E30:                 ; 0xa6e30
-        BCLR PSW.06H
-L_A6E32:                 ; 0xa6e32
         RETS
 
 S_SYS_PROGRAMMED ENDS

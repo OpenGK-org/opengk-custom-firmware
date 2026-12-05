@@ -694,6 +694,10 @@ isapwm). Notes:
   reads R13-R15 after them. Its test watches the 28 callees with
   `("NAME",)` (no registers recorded: none takes arguments) and leaves out
   0FBF2H, where a callee stores the code address L_A7370.
+- `sys/sys_programmed` split (2026-12-05): the VIN block's checks and
+  the KWP 3BH block write are C in `sys/sys_vin.c` (their `_Bool` results
+  in USR0, as before); BL_Set_ExecMagic_Full_2 stays (it disables the
+  interrupts and enters the bootloader through its vector at 286H).
 - Dispatchers as switches (2026-12-04): a `JMPI` dispatcher whose arms
   all sit in modules that can move to C ports with them. The dispatcher
   becomes a `switch` calling each arm as a `_near` function, and each arm

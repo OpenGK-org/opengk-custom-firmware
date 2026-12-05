@@ -24,6 +24,7 @@ region A 0xA3F1A 0xB0000
     asw/comm/comm_build.c
     asw/comm/comm_ccp_5.a66
     asw/exec.a66
+    asw/sys/sys_vin.c
     asw/sys/sys_programmed.a66
     asw/sys/sys_s0.a66
     asw/sys/sys_segment.a66
