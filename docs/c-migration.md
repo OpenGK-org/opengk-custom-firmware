@@ -686,6 +686,14 @@ isapwm). Notes:
   zone symbols and 0FFD4H, P8 compared by the test. The `BCMP`/`BMOVN
   PSW.6, PSW.0` pair is an equality of two bits; the USR0 it left isn't
   read (Calc_Fac_MTV is a task of the table at 0A22A4H).
+- `sys/sys_combustion` split (2026-12-05): Diag_IV_Combustion and
+  ProgSession_StateMachine_VbGated are C in `sys/sys_vbsession.c` (listed
+  right before the assembly in region A); the session's `JMPI` table at
+  0A234CH still names its arms, `_near` functions behind a switch.
+  Reset_CC28IC_e22 and Output_CC12_P2_12_Disable stay: FuelPump_Out_Init
+  reads R13-R15 after them. Its test watches the 28 callees with
+  `("NAME",)` (no registers recorded: none takes arguments) and leaves out
+  0FBF2H, where a callee stores the code address L_A7370.
 - Dispatchers as switches (2026-12-04): a `JMPI` dispatcher whose arms
   all sit in modules that can move to C ports with them. The dispatcher
   becomes a `switch` calling each arm as a `_near` function, and each arm

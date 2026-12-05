@@ -104,7 +104,8 @@ class Case:
     near        a near function (RET): it returns to an erased word in its own segment
     watch       calls to compare, in order: function names, or (name, ptr, len) to
                 also compare the len bytes at ptr (register names: ("NAME", "R14",
-                "R15")); R12-R15 are recorded at each entry. A ptr into the stacks
+                "R15")); R12-R15 are recorded at each entry, but for ("NAME",)
+                (a function that takes none). A ptr into the stacks
                 (a word on the user stack, compiler issue 36) is recorded as
                 "stack" and its bytes left out.
     """
@@ -199,10 +200,15 @@ class Image:
         """breakpoints that record each call in self.calls and never stop"""
         self.calls, ids = [], []
         for w in watch:
-            name, ptr, ln = (w, None, None) if isinstance(w, str) else w
+            if isinstance(w, str):
+                name, ptr, ln, args = w, None, None, True
+            elif len(w) == 1:                   # ("NAME",): the call alone, no registers
+                (name,), ptr, ln, args = w, None, None, False
+            else:
+                (name, ptr, ln), args = w, True
 
-            def record(s, name=name, ptr=ptr, ln=ln):
-                regs = tuple(s.r[i] for i in range(12, 16))
+            def record(s, name=name, ptr=ptr, ln=ln, args=args):
+                regs = tuple(s.r[i] for i in range(12, 16)) if args else ()
                 data = None
                 if ptr:
                     p = s.r[int(ptr[1:])]
