@@ -12,7 +12,9 @@ the firmware keeps them (byte offsets into its ten-word jump tables at
 0A2526H; anything else jumps off into data). The scheduler reads timers
 T0 and T1, which count the instructions the call took to get to the trap,
 so both are stopped (T01CON 0) at random values (each image's boot
-leaves them at its own).
+leaves them at its own). The scheduler's register bank (0FC16H-0FC35H,
+its SCXT CP) is left out: it keeps the code addresses its jump tables
+send it to, which move whenever code before it does.
 """
 import os
 import sys
@@ -76,7 +78,7 @@ def inputs(rng):
     return v
 
 
-TESTS = [Case("Calc_TI_Inj_SOI_EOI", inputs, returns=(), runs=8000),
+TESTS = [Case("Calc_TI_Inj_SOI_EOI", inputs, returns=(), runs=8000, ram_mask=[(0xFC16, 0xFC36)]),
          Case("Calc_TI_Hom_Base", inputs, returns=(), runs=300),
          Case("Calc_AST_Enrich", inputs, returns=(), runs=1000),
          Case("Calc_TI_Pos_WallFilm", inputs, returns=(), runs=1000),

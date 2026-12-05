@@ -3,7 +3,7 @@
 Each function (far). Reset_OBD_Readiness_Group and OBD_Readiness_Grp1:
 the RAM random, the callees as they are. Clear_Fault_Slot and
 Get_DTC_StatusBits: the id 0-65H (the calibration's descriptors and
-group table decide the path), 58H, a random byte, or 1FH with its
+group table decide the path) or 58H, or 1FH with its
 descriptor patched to reach group 6 (no calibrated DTC does); R12's
 high byte random in some runs; the freeze frame's id the same in some.
 OBD_Readiness_Grp2: obd_sf bits 4/6 in all combinations, the TCU's
@@ -35,7 +35,9 @@ def near(rng, x, bits=16):
 
 
 def dtc_id(rng):
-    i = rng.choice((rng.randint(0, 0x65), rng.randint(0, 0x65), 0x58, rng.getrandbits(8)))
+    # the descriptors are 66H (522EH-5AF1H): a larger id reads the tables
+    # after them, whose code offsets differ between the images
+    i = rng.choice((rng.randint(0, 0x65), rng.randint(0, 0x65), 0x58, 0))
     return i | (rng.getrandbits(8) << 8 if rng.random() < 0.2 else 0)
 
 
