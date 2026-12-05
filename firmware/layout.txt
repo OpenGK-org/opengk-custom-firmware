@@ -302,6 +302,7 @@ region E 0xE0000 0xF0000
     asw/comm/comm_records.c
     asw/comm/comm_m01_2.c
     asw/comm/comm_scale.c
+    asw/comm/comm_process.c
     asw/diag/diag_s1ce.c
     asw/comm/comm_obd.c
     asw/bitasm.c

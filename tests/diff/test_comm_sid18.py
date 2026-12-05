@@ -35,7 +35,9 @@ def memories(rng):
             ram("diag_c35f"): b(rng.randint(0, 5)),
             0xC3DB: bytes(rng.randint(0, 0x65) for _ in range(8)),
             0xC441: bytes(rng.randint(0, 0x65) for _ in range(8)),
-            0xCE8C: bytes(rng.randint(0, 0x65) if j % 2 == 0 else rng.getrandbits(8) for j in range(0x14)),
+            # the second fault memory's ids (0CE8CH + 2 i) and the index list Get_DTC_Record_1
+            # reads by them (0CE8DH + 2 k), within the calibrated DTCs
+            0xCE8C: bytes(rng.randint(0, 0x65) for _ in range(0xCE)),
             ram("lv_conf_mis"): w(rng.getrandbits(16))}
 
 
@@ -53,7 +55,8 @@ def sid18(rng):
 def record(rng):
     return {**memories(rng),
             "R12": BUF, "R13": rng.choice((0, 3, 5, rng.randint(0, 6), rng.getrandbits(16))),
-            "R14": rng.choice((0xFF, rng.randint(0, 5), rng.randint(0, 5), rng.getrandbits(16))),
+            # the index FFH or within the lists set here, its high byte random
+            "R14": rng.choice((0xFF, rng.randint(0, 5), rng.randint(0, 7))) | rng.choice((0, rng.getrandbits(8))) << 8,
             "R6": rng.randint(0, 0x0F) | rng.getrandbits(8) << 8,
             "R7": rng.randint(0, 0x65) | rng.getrandbits(8) << 8,
             BUF: bytes(rng.getrandbits(8) for _ in range(4))}

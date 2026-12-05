@@ -637,6 +637,15 @@ isapwm). Notes:
   KWP_GetDTCRecordByStatus takes the count in RL6 and the DTC in RL7 when
   kwp_c360 is neither 0 nor 1 (`c166_regparam`); the service passes its
   filter and index there as the assembly did.
+  `comm/comm_process` (KWP services BAH and 12H, the OBD mode handlers,
+  the mode 02 frame), pinned at 0A2DDAH by the original layout but
+  reached only through the far SID and mode tables: it moved to region E.
+  SID BAH passes its incoming R6 on as the count, as above. The mode
+  01/02 handler passes its own R13 to every KWP_ReadRecord_Fmt2 call; the
+  assembly passed what the previous call left (it only matters when
+  kwp_c360 is neither 0 nor 1). Moving it changed the flash beyond the
+  DTC table in page 28H, so the tests keep DTC ids within 65H everywhere
+  (test_comm_sid18's index lists too).
 - Dispatchers as switches (2026-12-04): a `JMPI` dispatcher whose arms
   all sit in modules that can move to C ports with them. The dispatcher
   becomes a `switch` calling each arm as a `_near` function, and each arm
