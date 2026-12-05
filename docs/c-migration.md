@@ -523,6 +523,10 @@ isapwm). Notes:
   `comm/comm_s63a` (the NVM block's request byte and retry count at
   63AH, as toil_s62e; the save's test also watches xor_routine, since the
   sum it writes is on the stack and recorded only as "stack").
+  `comm/comm_ccp_4` (the CCP session's start and end and the counter
+  step against the code flash's constants at 0A2433H/0A2434H, read
+  through DPP1; the CCP parser only looks at its message when ccp_d750 is
+  0 or 20H, so the test sets it).
 - Dispatchers as switches (2026-12-04): a `JMPI` dispatcher whose arms
   all sit in modules that can move to C ports with them. The dispatcher
   becomes a `switch` calling each arm as a `_near` function, and each arm
