@@ -563,6 +563,12 @@ isapwm). Notes:
   PUBLIC): a function pointer from the constant, which goes through
   ___c166_icall (compiler issue 44); they aren't run by the test, the
   bootloader loops on random RAM in both images.
+  `comm/comm_ccp` (the CCP's start, response dispatch and the
+  programming/DAQ service). CCP_Svc_Conn_Security (comm_ccp_2.a66)
+  returns RL6, which it sets on some paths only, else its caller's: the
+  service passes it the 0 the assembly had there, as a
+  `c166_regparam("R6")`; the callers that drop the result use a second
+  declaration without it.
 - Dispatchers as switches (2026-12-04): a `JMPI` dispatcher whose arms
   all sit in modules that can move to C ports with them. The dispatcher
   becomes a `switch` calling each arm as a `_near` function, and each arm
