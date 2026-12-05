@@ -211,15 +211,7 @@ region C 0xC0000 0xD0000
     asw/backup.c
     asw/diag/diag_by.c
     asw/cp/cp_hb.c
-    asw/comm/comm_cmd01.a66
-    asw/comm/comm_flash.a66
-    asw/comm/comm_flash_2.a66
-    asw/comm/comm_flash_3.a66
-    asw/comm/comm_flash_4.a66
-    asw/comm/comm_flash_5.a66
-    asw/comm/comm_flash_6.a66
-    asw/comm/comm_flash_7.a66
-    asw/comm/comm_flash_8.a66
+    asw/comm/comm_cmd01.c
     asw/comm/comm_daq.c
     asw/cp/cp_crc16.c
     asw/sys/sys_index.c

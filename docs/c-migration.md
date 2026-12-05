@@ -580,6 +580,19 @@ isapwm). Notes:
   it writes PW0/PW1, which the harness doesn't compare in RAM; the test
   names them in `returns` (difftest reads SFRs after the call), as
   test_tpspwm does for PW2, so the ESFR periods PP0/PP1 matter too.
+  The KWP flash-reprogramming services as one file, `comm/comm_cmd01`
+  (replacing comm_cmd01 and comm_flash, comm_flash_2 ... comm_flash_8):
+  the dispatcher (a far entry of the SID tables) becomes a switch, the
+  35 commands, still listed by offset in the table at 0A0FA8H, near
+  functions with their own locals where the assembly used the
+  dispatcher's 8-byte frame, and L_CC708 a static tail. The download
+  address is kwp_dl_addr/kwp_dl_count as one linear address, written
+  through `_huge` (EXTS). The test keeps every address where the two
+  images agree (RAM, the bootloader, the calibration): the
+  application's code and tables differ, and outside the memory map the
+  simulator returns the open bus. Downloads are compared in RAM only at
+  0CED4H-0CED7H, the one RAM region of the write table at 4CF2H;
+  Interp_Scale_Buffer's flash writes are recorded as calls.
 - Dispatchers as switches (2026-12-04): a `JMPI` dispatcher whose arms
   all sit in modules that can move to C ports with them. The dispatcher
   becomes a `switch` calling each arm as a `_near` function, and each arm
