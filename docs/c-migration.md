@@ -658,7 +658,11 @@ isapwm). Notes:
   they built 2AH, so the bootloader's range check for KWP 2CH by memory
   read its region table at 0AA882H (code) instead of 0A2882H. Literal
   bytes again; the images match the original there. Found by the
-  comm_local port's mutants (the range check never passed).
+  comm_local port's mutants (the range check never passed). The word at
+  0A0CE2H is the page of a record of the flash services' table that
+  points to the identification text at 0A0068H: with 2AH they answered
+  with code from 0A8068H (test_comm_cmd01 caught it once fixed; it and
+  test_comm_local patch the original bytes into both images).
 - `comm/comm_local` (KWP 21H, 2CH, 3BH) in C: 2CH by memory reaches the
   bootloader's range check through Push_To_System_Stack (its far address
   at 20AH in R4:R5, a `c166_regparam`), with the parameter block at

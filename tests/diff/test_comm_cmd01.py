@@ -15,7 +15,9 @@ random or the values looked for. The callees (the region and CRC
 checks, Interp_Scale_Buffer, the bootloader's session check) as they
 are. KWP_Init_Resp and Log_Event_fd62 (far): their flags random, the
 event queues full or not. Interp_Scale_Buffer's calls are recorded:
-it writes the flash, which isn't compared.
+it writes the flash, which isn't compared. The word at 0A0CE2H (the
+identification record's page) is patched to the original's 28H in both
+images.
 """
 import os
 import sys
@@ -128,6 +130,9 @@ def svc(rng):
         odts = bytearray(odts)
         odts[ODT_BASE[k] + 16 * e - 0xE1BC] = f << 4 | (rng.choice((7 - n, 8 - n, 6 - n, 0)) & 15)
         v[0xE1BC] = bytes(odts)
+    # the identification record's page and count as the original has them (the
+    # reference commit built 2AH there, a word misread as a code pointer)
+    v[0xA0CE2] = bytes((0x28, 0x00, 0x0C, 0x00))
     return v
 
 

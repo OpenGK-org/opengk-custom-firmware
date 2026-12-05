@@ -10,7 +10,8 @@ KWP_SID2C_DynamicallyDefineLocalId: the request at 0E558H + 0-3, F0H
 mostly, the clear (length 3, 04H), records by identifier or by memory
 chained (positions contiguous) mostly, the length a multiple of the
 record's or not, a definition present in some runs; the range check runs
-in the bootloader as it is (its NRC pointer at 0E7D6H to kwp_nrc, the
+in the bootloader as it is (its NRC pointer at 0E7D6H to kwp_nrc, its
+security bits' pointer at 0E7D4H to secacc_unlocked_bits, the
 region table's page at 0A28FCH as the original has it).
 KWP_SID3B_WriteDataByLocalId: identifier 90H or random, can_fd58 random,
 the length 13H mostly; the block write as it is.
@@ -27,8 +28,8 @@ REF = "d4c04d0"
 RX, BUF, DEF = 0xE558, 0xE300, 0xE666
 LIDS = (0x01, 0x02, 0x03, 0x04, 0x05, 0x08, 0x80, 0x90, 0x91)
 # near addresses both images read alike: the calibration (DPP0, DPP2), the
-# pinned page 28H and the RAM
-SAFE = ((0x0000, 0x4000), (0x8000, 0xC000), (0xC000, 0xD800), (0xE000, 0xE540), (0xF200, 0xFD00))
+# pinned page 28H and the RAM (not the stacks, 0F200H-0F37FH)
+SAFE = ((0x0000, 0x4000), (0x8000, 0xC000), (0xC000, 0xD800), (0xE000, 0xE540), (0xF380, 0xFD00))
 
 
 def w(x):
@@ -53,6 +54,8 @@ def common(rng):
     return {ram("kwp_nrc"): b(rng.getrandbits(8)), ram("kwp_lid_len"): b(rng.getrandbits(8)),
             ram("kwp_lid_desc_ptr"): w(rng.getrandbits(16)), ram("kwp_comms_flags"): w(rng.getrandbits(16)),
             ram("kwp_buf_base"): w(BUF), ram("kwp_e7d6"): w(0xE661),
+            # the security bits the range check reads through 0E7D4H: in RAM
+            ram("kwp_e7d4"): w(0xE65D), ram("secacc_unlocked_bits"): b(rng.getrandbits(8)),
             ram("bl_addr_size"): b(rng.choice((1, 2, 3, 4))), ram("kwp_record_fmt"): b(rng.getrandbits(8)),
             # the region table's page and count as the original has them (the reference
             # commit still built 2AH there, from a word misread as a code pointer)
