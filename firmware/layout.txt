@@ -288,7 +288,7 @@ region D 0xD0000 0xE0000
     asw/comm/comm_kline.a66
     asw/comm/comm_nrc.c
     asw/comm/comm_status.c
-    asw/comm/comm_sid18.a66
+    asw/comm/comm_sid18.c
     asw/comm/comm_local.a66
     asw/mode.a66
     asw/comm/comm_permission.a66

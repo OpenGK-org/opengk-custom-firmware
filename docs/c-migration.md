@@ -633,6 +633,10 @@ isapwm). Notes:
   table entry, takes its own incoming R6 the same way and passes it on.
   The "mask" is a DTC code the counting routines look up in the table:
   the test draws it from the calibration's codes.
+  `comm/comm_sid18` (KWP service 18H) the same way:
+  KWP_GetDTCRecordByStatus takes the count in RL6 and the DTC in RL7 when
+  kwp_c360 is neither 0 nor 1 (`c166_regparam`); the service passes its
+  filter and index there as the assembly did.
 - Dispatchers as switches (2026-12-04): a `JMPI` dispatcher whose arms
   all sit in modules that can move to C ports with them. The dispatcher
   becomes a `switch` calling each arm as a `_near` function, and each arm
