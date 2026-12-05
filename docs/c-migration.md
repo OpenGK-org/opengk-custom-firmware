@@ -536,6 +536,12 @@ isapwm). Notes:
   addresses, so the test keeps them in RAM below 0D800H and the ODT
   indices within the lists: random ones reach the stacks and the code
   flash, which differ between the images).
+  `sys/sys_inhibit` (the catalyst and lambda diagnoses' inhibits and the
+  rate-based monitors' NVM restore). Calc_Cat_Diag_Inhibit_2 is TASKING
+  bit code: BMOV sets N to the bit moved, BCMP sets PSW.V to the OR of
+  its two bits, and the results pass through lv_cat_diag_inh_1 bits
+  12/13 and USR0; the C writes those scratch bits in the same order, so
+  they end as the assembly left them.
 - Dispatchers as switches (2026-12-04): a `JMPI` dispatcher whose arms
   all sit in modules that can move to C ports with them. The dispatcher
   becomes a `switch` calling each arm as a `_near` function, and each arm

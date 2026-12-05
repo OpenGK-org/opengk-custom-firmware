@@ -224,7 +224,7 @@ region C 0xC0000 0xD0000
     asw/cp/cp_crc16.c
     asw/sys/sys_index.c
     asw/cp/cp_purge_3.c
-    asw/sys/sys_inhibit.a66
+    asw/sys/sys_inhibit.c
     asw/rbm/rbm_states.c
     asw/isapwm.c
     asw/lam/lam_close.c
