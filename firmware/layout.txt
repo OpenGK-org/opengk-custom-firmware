@@ -138,7 +138,7 @@ region B 0xB0000 0xC0000
     asw/mis/mis_counters.c
     asw/mis/mis_b4.c
     asw/mwss/mwss_vdif.c
-    asw/comm/comm_ret.a66
+    asw/comm/comm_ret.c
     asw/comm/comm_s63a.c
     asw/ch.c
     asw/gr.c

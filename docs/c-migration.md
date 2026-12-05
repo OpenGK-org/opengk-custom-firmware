@@ -646,6 +646,11 @@ isapwm). Notes:
   kwp_c360 is neither 0 nor 1). Moving it changed the flash beyond the
   DTC table in page 28H, so the tests keep DTC ids within 65H everywhere
   (test_comm_sid18's index lists too).
+  `comm/comm_ret` (the main relay's bus-off diagnosis, the lambda limit's,
+  the flash services' helpers): P6.6 and ADDRSEL2 through their zone
+  symbols (`BSET`/`BCLR 0FFCCH.6`, one `MOV` to 0FE1AH), the test reading
+  both back. The two coolant minimum tables are equal as calibrated: the
+  test draws them apart.
 - Dispatchers as switches (2026-12-04): a `JMPI` dispatcher whose arms
   all sit in modules that can move to C ports with them. The dispatcher
   becomes a `switch` calling each arm as a `_near` function, and each arm
