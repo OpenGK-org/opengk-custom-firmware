@@ -1,35 +1,17 @@
 ; asw/comm/comm_magic.a66
-; Bootloader reprogramming request: exec magic in NVM, mode status; XOR checksum routine.
+; Bootloader reprogramming request: exec magic in NVM, mode status. The XOR checksum routine is C
+; since 2026-12-05 (comm_crc.c).
 $MOD167
 $SEGMENTED
 $INCLUDE (REG167.INC)
 $INCLUDE (zone_syms.inc)
 
-PUBLIC  BL_Arm_Exec_Magic, BL_Set_ExecMagic_2, BL_Set_ExecMagic_NVM, BL_Set_Mode_Status, Scan_Block_Bit0_Clear, xor_routine
+PUBLIC  BL_Arm_Exec_Magic, BL_Set_ExecMagic_2, BL_Set_ExecMagic_NVM, BL_Set_Mode_Status, Scan_Block_Bit0_Clear
 EXTERN  BL_Copy_Blocks:NEAR, BL_Validate_Setup:NEAR, Calc_ECU_Diag_SF_2:NEAR, Elevated_Eeprom_Clear__Routine:NEAR
 EXTERN  Elevated_Write_Routine_prg_zone_wrapper:NEAR, Push_To_System_Stack:NEAR, Scan_Block_Bit0_Set:NEAR
+EXTERN  xor_routine:NEAR
 
 S_COMM_MAGIC SECTION CODE
-
-; ======== xor_routine  (@0xde082) ========
-xor_routine:
-        MOV R4,#0FH
-        ADD R14,R12
-        JMPR cc_UC,L_DE09E
-L_DE088:                 ; 0xde088
-        EXTP R13, #01H
-        MOVB RL5,[R12+]
-        XORB RL5,RL4
-        MOVB RH5,#00H
-        SHL R5,#01H
-        EXTP #028H, #01H
-        MOV R5,[R5+#025F6H]
-        SHR R4,#08H
-        XOR R4,R5
-L_DE09E:                 ; 0xde09e
-        CMP R12,R14
-        JMPR cc_C,L_DE088
-        RETS
 
 ; ======== BL_Set_ExecMagic_NVM  (@0xde0a4) ========
         ; ------------------------------------------------------------

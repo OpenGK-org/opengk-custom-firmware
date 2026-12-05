@@ -712,6 +712,9 @@ isapwm). Notes:
   `_bfld` emits a BFLDH with an empty mask after each BFLDL (a no-op).
   The unlabeled byte variants after Compare_Buffers_Eq (unreachable) are
   gone.
+- `comm/comm_magic` split (2026-12-05): xor_routine, the CRC-16 behind
+  the NVM blocks' checksums (42 call sites, which read only R4), is C in
+  `comm/comm_crc.c`; the bootloader exec magic and block scans stay.
 - Dispatchers as switches (2026-12-04): a `JMPI` dispatcher whose arms
   all sit in modules that can move to C ports with them. The dispatcher
   becomes a `switch` calling each arm as a `_near` function, and each arm
