@@ -547,6 +547,15 @@ isapwm). Notes:
   callers.py's "R9L on entry" is OBD_Build_DTC_List's push, and
   NVM_Save_s1c2's "RH4" comes from Parse_Serial_Nibbles, C in
   diag_nvm.c, which doesn't read it).
+  The KWP application services as one file, `comm/comm_function`
+  (replacing comm_function, imob_comms, imob_sdr and comm_kwp): both
+  dispatchers are far entries of the SID tables and become switches;
+  the arms, still listed by offset in the tables at 0A2126H/0A2138H,
+  are near functions taking the request pointer the dispatcher kept in
+  R9, and L_E5A72, the shared tail, a static function the switch calls.
+  The four key-learning services (1BH-1EH) are one function with their
+  differences (key 1's state check and SMARTRA reset, key 4's missing
+  flag sets).
 - Dispatchers as switches (2026-12-04): a `JMPI` dispatcher whose arms
   all sit in modules that can move to C ports with them. The dispatcher
   becomes a `switch` calling each arm as a `_near` function, and each arm

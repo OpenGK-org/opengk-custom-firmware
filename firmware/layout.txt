@@ -316,10 +316,7 @@ region E 0xE0000 0xF0000
     asw/bitasm.c
     asw/int.c
     asw/ti/ti_maf.c
-    asw/comm/comm_function.a66
-    asw/imob/imob_sdr.a66
-    asw/comm/comm_kwp.a66
-    asw/imob/imob_comms.a66
+    asw/comm/comm_function.c
     asw/sw/sw_pump.c
     asw/sw/sw_pump_2.c
     asw/fuel/fuel_lih.c
