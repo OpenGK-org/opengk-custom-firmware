@@ -1,19 +1,12 @@
 ; asw/comm/comm_can1.a66
-; CAN1 init and periodic handler (bus-off recovery); also after-start injection time per
-; cylinder.
+; The CAN1 periodic handler (bus-off recovery, the TCU/TCS/ABS frames, the engine's frames). CAN1_Init
+; and the after-start injection time are C since 2026-12-05 (comm_can1_init.c).
 $MOD167
 $SEGMENTED
 $INCLUDE (REG167.INC)
 $INCLUDE (zone_syms.inc)
 
 ; calibration labels used here (documented in cal/cal.inc)
-c_cppwm_as                           EQU  090092H
-c_inh_iv_as                          EQU  090096H
-c_ti_as_0                            EQU  090098H
-c_ti_as_1                            EQU  090099H
-c_ti_as_2                            EQU  09009AH
-c_ti_as_3                            EQU  09009BH
-c_soi_as                             EQU  09009EH
 c_abc_inc_can_bus_off                EQU  0900A3H
 c_abc_inc_timeout_tcs1               EQU  0900C5H
 c_abc_inc_timeout_tcu1               EQU  0900C6H
@@ -34,91 +27,13 @@ lc_inh_msr                           EQU  090474H
 lc_tqi_msr_req_man                   EQU  09049AH
 c_tqi_msr_req_man                    EQU  0907C6H
 
-PUBLIC  CAN1_Init, CAN1_Periodic_Task, Calc_TI_AS
-EXTERN  Abs_Diff_S16:NEAR, CAN1_Rx_ReadObject:NEAR, CAN1_SetDefault_TcsSignals:NEAR, CAN1_SetDefault_TcuSignals:NEAR
+PUBLIC  CAN1_Periodic_Task
+EXTERN  CAN1_Init:NEAR, Abs_Diff_S16:NEAR, CAN1_Rx_ReadObject:NEAR, CAN1_SetDefault_TcsSignals:NEAR, CAN1_SetDefault_TcuSignals:NEAR
 EXTERN  CAN1_SetDefault_WheelSpeeds:NEAR, CAN1_Tx_SendObject:NEAR, Clamp_U16_v2:NEAR, DTC_Update_Debounced:NEAR
 EXTERN  DTC_Update_Immediate:NEAR, Div_Ratio_U8_Sat:NEAR, OBD_Readiness_Grp2:NEAR, multipied_r12_r13_UGT_r14_rets_r4:NEAR
 EXTERN  sub_r12_13_ret_r4:NEAR
 
 S_COMM_CAN1 SECTION CODE
-
-; ======== Calc_TI_AS  (@0xd6824) ========
-        ; ------------------------------------------------------------
-        ; OEM-chain (verified by output signals): After-start injection time per cylinder: ti_as_0..3.
-        ; ------------------------------------------------------------
-Calc_TI_AS:
-        JB lv_asr_req.03H,L_D687E
-        MOVB RL4,DPP0:c_ti_as_0
-        MOVB ti_as_0_,RL4
-        MOVB RL5,DPP0:c_ti_as_1
-        MOVB ti_as_1_,RL5
-        MOVB RL3,DPP0:c_ti_as_2
-        MOVB ti_as_2_,RL3
-        MOVB RL2,DPP0:c_ti_as_3
-        MOVB ti_as_3_,RL2
-        MOVB RL1,DPP0:c_soi_as
-        MOVB soi_as,RL1
-        JB lv_maf_trim.09H,L_D687E
-        MOVB RL4,DPP0:c_inh_iv_as
-        MOVB inh_iv_as,RL4
-        JB lv_conf_mis.02H,L_D686E
-        ORB RL4,lv_iga_c2ea
-        ORB RL4,imob_c286
-        MOVB msk_inj_cyl_ok,RL4
-        JMPR cc_UC,L_D687E
-L_D686E:                 ; 0xd686e
-        MOVB RL4,inh_iv_as
-        ORB RL4,inh_iv_mis
-        ORB RL4,imob_c286
-        MOVB msk_inj_cyl_ok,RL4
-L_D687E:                 ; 0xd687e
-        JB lv_iga_dif_max_er.0FH,L_D688A
-        MOV R4,DPP0:c_cppwm_as
-        MOV cppwm_as,R4
-L_D688A:                 ; 0xd688a
-        RETS
-
-; ======== CAN1_Init  (@0xd688c) ========
-        ; CAN1_Init: powertrain/vehicle CAN (controller @0xEF00). Programs C1CSR/C1IR, bit timing
-        ; C1BTR=0x3601, global masks=0xFFFF, then loads all 15 message objects (16B each) from ROM template
-        ; @0x50b4 (DPP-windowed to 0x910b4), and defaults the received-signal variables via
-        ; CAN1_SetDefault_TcuSignals/TcsSignals/WheelSpeeds. NOTE: CAN2 @0xEE00 is the separate CCP/DAQ
-        ; controller.
-CAN1_Init:
-        MOV [-R0],R9                            ; HW (schematic + code): C167 TwinCAN part, two on-chip CAN nodes: CAN1=0xEF00 (this, powertrain), CAN2=0xEE00 (CCP/KWP diag). Retail board has ONE transceiver on P4.6=CAN_TxD(pin91)/P4.7=CAN_RxD(pin92); both nodes share it (same bitrate: C1BTR=0x3601 and C2BTR=0x2701 both = 12tq, prescaler/2). This node IS brought live (CAN1_Init clears INIT in C1CSR; called at startup 0xda6a4 + re-armed from CAN1_Periodic_Task). So powertrain + CCP + KWP all ride the single physical bus. Dev ECUs broke CAN2 out to its own connector; retail merges both onto one wire.
-        MOV [-R0],R8
-        MOV [-R0],R7
-        MOV R4,#DATA16 00741H
-        MOV C1CSR,R4
-        MOV R4,#DATA16 00100H
-        MOV C1IR,R4
-        MOV R4,#DATA16 03601H
-        MOV C1BTR,R4
-        MOV C1GMS,ONES
-        MOV C1UGML,ONES
-        MOV C1LGML,ONES
-        MOV C1UMLM,ONES
-        MOV C1LMLM,ONES
-        MOV R8,#DATA16 0EF10H                   ; First CAN msg obj register
-        MOV R7,#DATA16 050B4H
-        MOV R9,#00H
-L_D68C8:                 ; 0xd68c8
-        MOV [R8],[R7]
-        ADD R8,#02H
-        ADD R7,#02H
-        ADD R9,#01H
-        CMP R9,#DATA16 00078H
-        JMPR cc_C,L_D68C8
-        MOVB C1CSR,ZEROS
-        MOVB RL4,DPP0:c_tq_stnd
-        MOVB tq_stnd,RL4
-        CALLS SEG CAN1_SetDefault_TcuSignals, SOF CAN1_SetDefault_TcuSignals
-        CALLS SEG CAN1_SetDefault_TcsSignals, SOF CAN1_SetDefault_TcsSignals
-        CALLS SEG CAN1_SetDefault_WheelSpeeds, SOF CAN1_SetDefault_WheelSpeeds
-        MOV R7,[R0+]
-        MOV R8,[R0+]
-        MOV R9,[R0+]
-        RETS
 
 ; ======== CAN1_Periodic_Task  (@0xd68f6) ========
         ; CAN1_Periodic_Task: periodic powertrain-CAN handler (CAN1 @0xEF00). Bus-off detect/recover

@@ -729,6 +729,20 @@ isapwm). Notes:
   flash-back from 088000H, `_huge` reads) is C in `asw/exec_ccp.c`; the
   bootloader exec magic and parameters stay (Phase 4). Its test patches
   the image at 088000H (the bootloader's flash in the image).
+- `comm/comm_can1` split (2026-12-05): Calc_TI_AS and CAN1_Init are C in
+  `comm/comm_can1_init.c`; CAN1_Periodic_Task (about 1050 lines, the
+  TCU/TCS/ABS frames and the engine's, C1MCR/C1AR/C1MCFG accesses) stays
+  for now. difftest's `Case.memory=[(lo, hi)]` compares other memory by
+  linear address (the simulator keeps CAN1 at 0EF00H as memory); CAN1_Init's
+  test compares 0EF00H-0EFFFH. The controller's registers are written
+  through `volatile` (C1CSR's INIT write, 0741H, is overwritten in the
+  low byte before the return, so only the order of the code keeps it).
+  To check: the other C ports write ports and PWM SFRs (P6, P8, PW0-PW3)
+  through `ZS_U16`, which isn't `volatile`. Each write is its own bit
+  instruction today (checked in the generated code: sys_mtv's motor
+  bits, BCLR/BSET 0FFD4H.2/.4 in sequence; comm_ret's and maf_trim's
+  P6.6), but a `volatile` view of the SFR symbols would make that a
+  guarantee rather than the compiler's choice.
 - Dispatchers as switches (2026-12-04): a `JMPI` dispatcher whose arms
   all sit in modules that can move to C ports with them. The dispatcher
   becomes a `switch` calling each arm as a `_near` function, and each arm

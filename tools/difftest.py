@@ -101,6 +101,8 @@ class Case:
     preserves   registers that must be the same after the call as before it
     runs        random runs
     ram_mask    [(start, end)] RAM ranges left out of the comparison
+    memory      [(start, end)] other memory compared after the call, by linear
+                address (the CAN controllers' objects at 0EE00H/0EF00H)
     near        a near function (RET): it returns to an erased word in its own segment
     watch       calls to compare, in order: function names, or (name, ptr, len) to
                 also compare the len bytes at ptr (register names: ("NAME", "R14",
@@ -116,6 +118,7 @@ class Case:
     preserves: Tuple[str, ...] = ()
     runs: int = 1000
     ram_mask: List[Tuple[int, int]] = dataclasses.field(default_factory=list)
+    memory: List[Tuple[int, int]] = dataclasses.field(default_factory=list)
     max_instructions: int = 200_000
     near: bool = False          # a near function (RET, called with CALLA/CALLR)
     watch: Tuple = ()           # calls compared, see above
@@ -263,7 +266,7 @@ class Image:
         other = [(a, data) for a, data in rest if not (CAL_LO <= a and a + len(data) <= CAL_HI)]
         return bytes(ram), span, other, regs
 
-    def call(self, func, prep, max_instructions, near=False, watch=(), after=(), before=()):
+    def call(self, func, prep, max_instructions, near=False, watch=(), after=(), before=(), memory=()):
         """runs func on prepared inputs; the registers named in 'after' and
         'before' (R, RL, RH or SFR names) read after and before the call"""
         s = self.s
@@ -315,6 +318,7 @@ class Image:
                                % (func, max_instructions, s.where(), st))
         low = s.read(RAM[0][0], RAM[1][1] - RAM[0][0])
         mem = low[:n0] + low[RAM[1][0] - RAM[0][0]:] + s.read(RAM[2][0], RAM[2][1] - RAM[2][0])
+        self.memory = [bytes(s.read(lo, hi - lo)) for lo, hi in memory]
         return b, self.regs(after), mem, s.instructions - start
 
     def regs(self, names):
@@ -377,9 +381,10 @@ def compare(case, ref, new, rng, verbose=False):
         inputs = case.inputs(rng)
         # the register bank lives in the compared RAM: R1..R15 start random unless given
         prep = ref.prepare(ram, inputs)
-        _, a0, m0, n0 = ref.call(case.func, prep, case.max_instructions, case.near, case.watch, after)
+        _, a0, m0, n0 = ref.call(case.func, prep, case.max_instructions, case.near, case.watch, after,
+                                 memory=case.memory)
         b1, a1, m1, n1 = new.call(case.new_func or case.func, prep, case.max_instructions, case.near,
-                                  case.watch, after, saved)
+                                  case.watch, after, saved, memory=case.memory)
         steps[0] += n0
         steps[1] += n1
         diffs = []
@@ -404,6 +409,10 @@ def compare(case, ref, new, rng, verbose=False):
                 for off in range(s0, s1):
                     if m0[off] != m1[off]:
                         diffs.append("RAM %04X: ref %02X new %02X" % (RAM_ADDR[off], m0[off], m1[off]))
+        for (lo, _), x0, x1 in zip(case.memory, ref.memory, new.memory):
+            for off in range(len(x0)):
+                if x0[off] != x1[off]:
+                    diffs.append("MEM %05X: ref %02X new %02X" % (lo + off, x0[off], x1[off]))
         if diffs:
             failures.append((run, inputs, diffs))
             if len(failures) >= 5:

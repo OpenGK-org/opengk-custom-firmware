@@ -263,6 +263,7 @@ region D 0xD0000 0xE0000
     asw/diag/diag_dur.c
     asw/hi/hi_iga.c
     asw/cop.c
+    asw/comm/comm_can1_init.c
     asw/comm/comm_can1.a66
     asw/tcu/tcu_s5aa.c
     asw/can1.a66
