@@ -15,8 +15,8 @@
  * arms, near functions here (L_A500C ... L_A4FC6); the dispatcher is a
  * switch and their shared tail (clearing sched_flags2 bit 15) the end of
  * it. Both far; callers read nothing these leave (tools/callers.py). Split
- * from sys_combustion.a66, which keeps Reset_CC28IC_e22 and
- * Output_CC12_P2_12_Disable (their caller reads R13-R15 after them).
+ * from sys_combustion.a66, whose Reset_CC28IC_e22 and
+ * Output_CC12_P2_12_Disable came later (sys_combustion.c).
  */
 #include <c166.h>
 #include "zone_syms.h"
