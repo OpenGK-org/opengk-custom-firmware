@@ -22,10 +22,14 @@ What a C module may contain is limited (checked after compiling, see check()):
     asw/rt/rt_icall.a66);
   - interrupt functions only as `_interrupt(-1)` (no vector of their own:
     the vectors are the bootloader's and the page-28H trampolines') that
-    use no general register at all: the firmware's handlers keep scratch
+    either use no general register at all or switch to a bank of their own
+    (`_using`) and use no stack there. The firmware's handlers keep scratch
     values in R0 (in register banks that overlap, without a stack), so a
-    handler can't save registers on the interrupted R0, and `_using`
-    copies it (see docs/c-migration.md, interrupt handlers).
+    handler can't save registers on, or copy, the interrupted R0; the
+    compiler copies it into the new bank (`MOV DPP3:<bank>, R0` before
+    `SCXT CP`) exactly when the handler needs a stack (openc166-llvm
+    0.2.47), so that line is refused (see docs/c-migration.md, interrupt
+    handlers).
 """
 import os
 import re
@@ -91,6 +95,8 @@ FIRMWARE_RT = {"___c166_icall"}
 SECTION_RE = re.compile(r"^([\w?]+)\tSECTION\t(.*)$", re.M)
 EXTRN_RE = re.compile(r"^\tEXTRN\t([\w?]+)\s*:", re.M)
 TASK_RE = re.compile(r"^([\w?]+)\?T\tPROC\tTASK$(.*?)^\1\?T\tENDP$", re.M | re.S)
+R0_COPY_RE = re.compile(r"^\tMOV\tDPP3:\w+, R0\s*$")
+SCXT_CP_RE = re.compile(r"^\tSCXT\tCP, #")
 GPR_RE = re.compile(r"\b(?:R(?:1[0-5]|[0-9])|R[LH](?:1[0-5]|[0-9]))\b")
 
 
@@ -105,11 +111,16 @@ def check(rel, asm):
         errs.append("%s: defines data (%s); C modules can't have variables or constants of "
                     "their own yet (see the docstring of tools/cc.py)" % (rel, ", ".join(data)))
     for name, body in TASK_RE.findall(asm):
-        code_lines = [l for l in body.splitlines() if l.strip() and not l.lstrip().startswith(";")]
-        used = sorted({m for l in code_lines for m in GPR_RE.findall(l.split(";")[0])})
-        if used:
-            errs.append("%s: interrupt function %s uses %s: a handler can't touch the general "
-                        "registers (tools/cc.py)" % (rel, name, ", ".join(used)))
+        code = [l.split(";")[0] for l in body.splitlines() if l.strip() and not l.lstrip().startswith(";")]
+        if any(R0_COPY_RE.match(l) for l in code):
+            errs.append("%s: interrupt function %s uses a stack (it copies the interrupted R0 into "
+                        "its bank): a handler may not (tools/cc.py)" % (rel, name))
+        elif not any(SCXT_CP_RE.match(l) for l in code):
+            used = sorted({m for l in code for m in GPR_RE.findall(l)})
+            if used:
+                errs.append("%s: interrupt function %s uses %s without a bank of its own (_using): "
+                            "a handler can't touch the interrupted registers (tools/cc.py)"
+                            % (rel, name, ", ".join(used)))
     for name in EXTRN_RE.findall(asm):
         if name.startswith("___") and name not in FIRMWARE_RT:
             errs.append("%s: needs the C runtime's %s, which isn't linked yet "

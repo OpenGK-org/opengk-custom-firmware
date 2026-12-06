@@ -55,8 +55,8 @@ checked against openc166 0.7.44 and openc166-llvm 0.2.35, which the build pins
 | 44 | A call through a constant function address goes through `___c166_icall` | fixed (0.2.45) |
 | 45 | `_putbit` on an `_esfr` emits no `EXTR` | fixed (0.2.44) |
 | 46 | `_bfld` emits a no-op `BFLDL`/`BFLDH` for the byte its mask leaves alone | fixed (0.2.46) |
-| 47 | `_using(bank)` prints `0xFC56 REGDEF R0-R15`, which the assembler rejects | open |
-| 48 | An interrupt function with inline assembly saves MDC/MDH/MDL it doesn't use | open |
+| 47 | `_using(bank)` prints `0xFC56 REGDEF R0-R15`, which the assembler rejects | fixed (0.2.47) |
+| 48 | An interrupt function with inline assembly saves MDC/MDH/MDL it doesn't use | fixed (0.2.47) |
 
 ## 1. Near data assumes DPPn = n (blocker for C data)
 
@@ -2065,7 +2065,11 @@ instructions is accepted. Expected: A166 notation (`0FC56H`), as
 everywhere else in the output. Blocks C interrupt handlers with a
 register bank of their own (docs/c-migration.md, interrupt handlers).
 
-**State:** open.
+**State:** fixed in openc166-llvm 0.2.47: a bank given as an address is
+printed `0FC56H` and gets no REGDEF. The same release copies the
+interrupted R0 into the bank (`MOV DPP3:0FC56H, R0`) only when the
+handler reaches the user stack (locals, spills, calls, inline asm naming
+R0); a handler without a stack just switches with `SCXT CP`.
 
 ## 48. An interrupt function with inline assembly saves MDC/MDH/MDL it doesn't use
 
@@ -2087,4 +2091,6 @@ when the function (or a callee) uses them, or the inline assembly's
 clobbers name them; `_bfld`'s `asm` only clobbers memory. Seen in
 comm_pwm3_rst.c and sys_call_rst.c (2026-12-06).
 
-**State:** open.
+**State:** fixed in openc166-llvm 0.2.47: inline assembly saves the MD
+registers only if its text names MUL/DIV or an MD register. The two
+handlers lost their six instructions each (28 bytes).

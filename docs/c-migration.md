@@ -863,10 +863,12 @@ handlers work (2026-12-06):
 - a few use no register at all (bit and bit-field operations).
 
 So a C handler can't save registers on the interrupted R0, which may be a
-lower-priority handler's scratch value, and the compiler's `_using(bank)`
-copies that R0 into the new bank as its stack. tools/cc.py therefore
-refuses an interrupt function that names any general register, and the
-handlers ported so far need none. difftest calls a handler with an
+lower-priority handler's scratch value, nor use it as a stack. tools/cc.py
+therefore accepts an interrupt function only if it names no general
+register, or switches to a bank of its own (`_using`) and has no
+`MOV DPP3:<bank>, R0` before the switch: since openc166-llvm 0.2.47 the
+compiler copies the interrupted R0 exactly when the handler needs a stack,
+so that line is a direct readout of "uses a stack". difftest calls a handler with an
 interrupt's frame (`Case(interrupt=True)`: IP, CSP, PSW on the system
 stack, RETI) and its tests check that every register and MDL/MDH/MDC are
 preserved.
@@ -876,14 +878,14 @@ handlers, split from sys_s0.a66), `comm/comm_pwm3_rst.c` (the two overflow
 counters, ign_cc_mode being Read_T1_Extended's high word, and CC28's
 acknowledge, split from comm_pwm3.a66) and `sys/sys_call_rst.c` (the SSC
 transmit handler, split from sys_call.a66). Where a handler's body has
-inline assembly (`_bfld`), the compiler saves and restores MDC/MDH/MDL
-around it on the system stack: correct, six instructions more.
+inline assembly (`_bfld`), the compiler saved and restored MDC/MDH/MDL
+around it on the system stack (compiler issue 48, fixed in 0.2.47).
 
-The banked handlers need a decision first: either their own banks that
-don't overlap (16 words each, RAM to find) with a stack of their own, which
-needs a `_using` that doesn't copy R0, or a way to tell the compiler which
-registers a handler may use. `_using` also prints `0xFC56 REGDEF R0-R15`,
-which the assembler rejects (A6).
+The banked handlers need RAM for banks of their own that don't overlap the
+assembly's (16 words each, or one per interrupt level, since handlers at
+one level don't preempt each other): unnamed RAM isn't necessarily unused
+(0FAB4H-0FAD7H is CC15's PEC buffer, reached through a pointer). Open:
+how to find it.
 
 ### Phase 4: the bootloader
 
