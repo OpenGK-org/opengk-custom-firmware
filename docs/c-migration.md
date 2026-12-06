@@ -812,6 +812,7 @@ isapwm). Notes:
   handlers' (the A111 warnings for them are gone); Arm's trap 60H runs
   Get_Status_Marker_a8350, whose only trace is the code address it
   leaves at 0FBF2H, which the tests mask.
+  `sys/sys_outputs.c` (the injection outputs' start and stop) next.
 - Dispatchers as switches (2026-12-04): a `JMPI` dispatcher whose arms
   all sit in modules that can move to C ports with them. The dispatcher
   becomes a `switch` calling each arm as a `_near` function, and each arm
