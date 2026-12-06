@@ -782,6 +782,10 @@ isapwm). Notes:
   never reaches the stored byte. FuelPump_Out_Init's test lets T1 run:
   the secondary air's diagnosis sets capcom_12 bit 14 and the second wait
   ends on T1.
+  `sys/sys_combustion.c` (Reset_CC28IC_e22, Output_CC12_P2_12_Disable)
+  last: kept in assembly before because FuelPump_Out_Init's caller
+  passes R13-R15 on into the bootloader; neither they nor the C that
+  FuelPump_Out_Init now is touch R13-R15 (their test checks it).
 - Dispatchers as switches (2026-12-04): a `JMPI` dispatcher whose arms
   all sit in modules that can move to C ports with them. The dispatcher
   becomes a `switch` calling each arm as a `_near` function, and each arm
