@@ -804,6 +804,14 @@ isapwm). Notes:
   +66H flag, so the hold request always takes the path that rewrites
   +28H/+2AH: ivvt_pwm_frq_z (0CB04H) and t_stop_ivvt there are
   overwritten in the same call.
+- The page-28H block's output modules (2026-12-07), fixed there by the
+  original layout but reached only by far calls by name, move to region A
+  as diag_output did. `sys/sys_capture.c` first (the crank and cam timing
+  capture's start and stop): its `ATOMIC #01H / BFLDL 0F194H` (and
+  0F196H) had no EXTR, so they cleared CC14IC and CC15IC, the crank
+  handlers' (the A111 warnings for them are gone); Arm's trap 60H runs
+  Get_Status_Marker_a8350, whose only trace is the code address it
+  leaves at 0FBF2H, which the tests mask.
 - Dispatchers as switches (2026-12-04): a `JMPI` dispatcher whose arms
   all sit in modules that can move to C ports with them. The dispatcher
   becomes a `switch` calling each arm as a `_near` function, and each arm
