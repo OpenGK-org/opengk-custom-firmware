@@ -9,8 +9,9 @@
  * in the assembly).
  *
  * All far; their callers read RL4 (GetSeed's 0) or nothing
- * (tools/callers.py). Split from comm_ccp_2.a66 and comm_seed.a66, which
- * mask the CAN interrupt through XP1IC (EXTR, compiler issue 45).
+ * (tools/callers.py). Split from comm_ccp_2.a66 and comm_seed.a66 before
+ * their XP1IC masking (EXTR) could be C (compiler issue 45); the rest is
+ * in comm_ccp_2.c and comm_seed.c.
  */
 #include <c166.h>
 #include "zone_syms.h"

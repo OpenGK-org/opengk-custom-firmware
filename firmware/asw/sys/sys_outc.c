@@ -9,8 +9,8 @@
  *
  * The interrupt control and mode bytes are written with BFLDL as before
  * (_bfld adds a BFLDH with an empty mask). All far. Split from
- * sys_output.a66, which keeps the functions that write ESFRs (EXTR,
- * compiler issue 45).
+ * sys_output.a66 before the functions that write ESFRs (EXTR) could be C
+ * (compiler issue 45); those are in sys_output.c.
  */
 #include <c166.h>
 #include <reg167.h>
