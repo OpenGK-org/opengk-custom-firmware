@@ -872,7 +872,12 @@ stack, RETI) and its tests check that every register and MDL/MDH/MDC are
 preserved.
 
 Ported: `sys/sys_s0_rst.c` (the serial port's three acknowledge-and-pass-on
-handlers, split from sys_s0.a66).
+handlers, split from sys_s0.a66), `comm/comm_pwm3_rst.c` (the two overflow
+counters, ign_cc_mode being Read_T1_Extended's high word, and CC28's
+acknowledge, split from comm_pwm3.a66) and `sys/sys_call_rst.c` (the SSC
+transmit handler, split from sys_call.a66). Where a handler's body has
+inline assembly (`_bfld`), the compiler saves and restores MDC/MDH/MDL
+around it on the system stack: correct, six instructions more.
 
 The banked handlers need a decision first: either their own banks that
 don't overlap (16 words each, RAM to find) with a stack of their own, which

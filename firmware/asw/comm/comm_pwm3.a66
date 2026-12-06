@@ -1,26 +1,16 @@
 ; asw/comm/comm_pwm3.a66
-; Capture/compare (CCx) interrupt handlers.
+; Capture/compare (CCx) interrupt handlers. The counting and acknowledging ones (Inc_Dfbb0_bf2,
+; Inc_Dfbb2_bf8, Reset_CC28IC_f26) are C since 2026-12-06 (comm_pwm3_rst.c).
 $MOD167
 $SEGMENTED
 $INCLUDE (REG167.INC)
 $INCLUDE (zone_syms.inc)
 
 PUBLIC  CAN_push_message_into_buffer, CC11INT_handler, CC12INT_handler, CC13INT_handler, CC19INT_handler, CC21INT_handler
-PUBLIC  CC29INT_handler, CC30INT_handler, CC4INT_handler, CC5INT_handler, Ctl_PWM3_Output, Inc_Dfbb0_bf2
-PUBLIC  Inc_Dfbb2_bf8, Reset_CC28IC_f26
+PUBLIC  CC29INT_handler, CC30INT_handler, CC4INT_handler, CC5INT_handler, Ctl_PWM3_Output
 PUBLIC  L_ABE46, L_ABEA8, L_ABEE2
 
 S_COMM_PWM3 SECTION CODE
-
-; ======== Inc_Dfbb0_bf2  (@0xabbf2) ========
-Inc_Dfbb0_bf2:
-        SUB ign_cc_mode,ONES
-        RETI
-
-; ======== Inc_Dfbb2_bf8  (@0xabbf8) ========
-Inc_Dfbb2_bf8:
-        SUB g_fbb2,ONES
-        RETI
 
 ; ======== CC12INT_handler  (@0xabbfe) ========
 CC12INT_handler:
@@ -346,16 +336,6 @@ L_ABF1E:                 ; 0xabf1e
         JMPR cc_UC,L_ABF22
 L_ABF22:                 ; 0xabf22
         POP CP
-        RETI
-
-; ======== Reset_CC28IC_f26  (@0xabf26) ========
-Reset_CC28IC_f26:
-        EXTR #01H
-        BFLDL 0F178H,#080H,#00H
-        BFLDL 0FF28H,#07H,#00H
-        BSET capcom_12.0DH
-        EXTR #01H
-        BFLDL 0F196H,#0C0H,#0C0H
         RETI
 
 ; ======== CC11INT_handler  (@0xabf3a) ========
