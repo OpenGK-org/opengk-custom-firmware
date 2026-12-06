@@ -766,8 +766,10 @@ isapwm). Notes:
   `comm/comm_ccp_2.c` (CCP_Svc_Conn_Security and the DAQ services) next:
   the lookup's `PRIOR` is `x ? __builtin_clz(x) : 0`; its index 15 (bit
   0) reads one past the 15 DAQ lists, as the assembly did. The service
-  returned the caller's RL6 on most paths; no caller reads it, so it is
-  `void`.
+  returns RL6 as the assembly did: the handler's result where it set RL6,
+  else the caller's R6 (a `c166_regparam`). CCP_Svc_Prog_DAQ reads it
+  (comm_ccp.c passes R6 0); callers.py missed that read, and the full
+  suite's test_comm_ccp caught the first version, which was `void`.
   `sys/sys_output.c` (the CAPCOM outputs' set-up and resets: ODP2/ODP7,
   CC29IC, CC30IC, XP2IC) the same day; Set_Output_CC29's `ATOMIC #4`
   sequence (P7.5 low, CC29 at T8, its mode and the EXTR'd CC29IC) is

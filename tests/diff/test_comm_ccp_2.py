@@ -65,6 +65,7 @@ def ccp(rng):
         v[0xE3C0] = rnd(rng, 16)
     v[0xE300] = bytes(cmd)
     v["R12"] = 0xE300
+    v["R6"] = rng.getrandbits(16)                              # Conn_Security's result where no handler sets it
     v[ram("ccp_security_state")] = w(rng.choice((0, 0x20, 0x30, 0x20, 0x30, rng.getrandbits(16))))
     for n in ("sched_flags2", "can_sched_flags0", "can_sched_flags1", "can_sched_flags2",
               "ccp_daq_active_mask", "ccp_security_err_cnt", "ccp_daq_enable_flag", "ccp_fafc"):
@@ -86,4 +87,4 @@ TESTS = [Case("CCP_Lookup_DaqObject_Idx", look, returns=("RL4", "XP1IC"), runs=5
          case("CCP_Daq_SetPtr_0x0b", 500),
          case("CCP_Daq_Prepare_0x0a", 800),
          case("CCP_Daq_StartStop_0x0c", 500),
-         case("CCP_Svc_Conn_Security", 4000, ret=("XP1IC",))]
+         case("CCP_Svc_Conn_Security", 4000, ret=("RL4", "XP1IC"))]

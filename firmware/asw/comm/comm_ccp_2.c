@@ -17,15 +17,17 @@
  *
  * The flags shared with the CAN interrupt are changed with it masked
  * (XP1IC.6), as in the assembly. All far; callers read the DAQ services'
- * RL4 (0) and the index, nothing after CCP_Svc_Conn_Security (its RL6,
- * left by the assembly, isn't kept; tools/callers.py). Replaces
- * comm_ccp_2.a66.
+ * RL4 (0) and the index; CCP_Svc_Prog_DAQ (comm_ccp.c) reads
+ * CCP_Svc_Conn_Security's, which the assembly returned from RL6: the
+ * handler's result where it set RL6, else the caller's R6 (a
+ * `c166_regparam`). Replaces comm_ccp_2.a66.
  */
 #include <c166.h>
 #include <reg167.h>
 #include "zone_syms.h"
 
-void CCP_Svc_Conn_Security(unsigned char *cmd) __asm__("CCP_SVC_CONN_SECURITY");
+unsigned char CCP_Svc_Conn_Security(unsigned char *cmd, unsigned r6 __attribute__((c166_regparam("R6"))))
+    __asm__("CCP_SVC_CONN_SECURITY");
 unsigned char CCP_Lookup_DaqObject_Idx(unsigned *w) __asm__("CCP_LOOKUP_DAQOBJECT_IDX");
 unsigned char CCP_Daq_SetPtr_0x0b(unsigned char *cmd) __asm__("CCP_DAQ_SETPTR_0X0B");
 unsigned char CCP_Daq_Prepare_0x0a(unsigned char *cmd) __asm__("CCP_DAQ_PREPARE_0X0A");
@@ -130,9 +132,9 @@ unsigned char CCP_Daq_StartStop_0x0c(unsigned char *cmd)
     return 0;
 }
 
-void CCP_Svc_Conn_Security(unsigned char *cmd)
+unsigned char CCP_Svc_Conn_Security(unsigned char *cmd, unsigned r6 __attribute__((c166_regparam("R6"))))
 {
-    unsigned char op = cmd[0], r = op;
+    unsigned char op = cmd[0], r = op, res = (unsigned char)r6;
 
     if (op == 0) {
         if (cmd[2] & 4)
@@ -159,14 +161,14 @@ void CCP_Svc_Conn_Security(unsigned char *cmd)
             U16(ccp_security_state) = 0;
             CAN_wipe_recurring_msg_obj_from_buffer_(cmd);
             break;
-        case 0x12: CCP_GetSeed_0x12(cmd); break;
-        case 0x13: CCP_Unlock_0x13(cmd); break;
-        case 0x1C: CCP_GetCalPageStatus_0x1c(cmd); break;
-        case 0x0B: CCP_Daq_SetPtr_0x0b(cmd); break;
-        case 0x0A: CCP_Daq_Prepare_0x0a(cmd); break;
+        case 0x12: res = CCP_GetSeed_0x12(cmd); break;
+        case 0x13: res = CCP_Unlock_0x13(cmd); break;
+        case 0x1C: res = CCP_GetCalPageStatus_0x1c(cmd); break;
+        case 0x0B: res = CCP_Daq_SetPtr_0x0b(cmd); break;
+        case 0x0A: res = CCP_Daq_Prepare_0x0a(cmd); break;
         case 0x0C:
             U16(ccp_security_state) = 0x30;
-            CCP_Daq_StartStop_0x0c(cmd);
+            res = CCP_Daq_StartStop_0x0c(cmd);
             break;
         case 0x0D:
             MASK();
@@ -185,10 +187,10 @@ void CCP_Svc_Conn_Security(unsigned char *cmd)
             CAN_wipe_recurring_msg_obj_from_buffer_(cmd);
             break;
         case 0x19: CCP_Rebuild_CanDaqObjects(); break;
-        case 0x1C: CCP_GetCalPageStatus_0x1c(cmd); break;
+        case 0x1C: res = CCP_GetCalPageStatus_0x1c(cmd); break;
         case 0x0D:
             U16(ccp_security_state) = 0x20;
-            CCP_Daq_StartStop_0x0c(cmd);
+            res = CCP_Daq_StartStop_0x0c(cmd);
             break;
         case 0x0C:
             MASK();
@@ -209,4 +211,5 @@ void CCP_Svc_Conn_Security(unsigned char *cmd)
             _putbit(1, can_sched_flags1, 12);
         _putbit(TST(can_sched_flags2, 12), can_sched_flags0, 12);
     }
+    return res;
 }
