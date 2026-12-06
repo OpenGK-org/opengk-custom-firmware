@@ -16,7 +16,7 @@ region A 0xA3F1A 0xB0000
     asw/sys/sys_outc.c
     asw/sys/sys_output.a66
     asw/comm/comm_ccp.c
-    asw/comm/comm_objects.a66
+    asw/comm/comm_objects.c
     asw/comm/comm_ccp_6.c
     asw/comm/comm_seed.c
     asw/can2.a66

@@ -759,6 +759,9 @@ isapwm). Notes:
   EXTR makes it the ESFR at 0F18EH. Tests set XP1IC with IR clear: the
   functions set IE, and the simulator takes a pending request (into the
   bootloader's handler, which never returns to the test).
+  `comm/comm_objects.c` (CCP CONNECT's interrupt set-up, XP1IC 9 then
+  IE, and the CAN controller at 0EE00H's DAQ objects) the same day; its
+  test compares 0EE00H-0EEFFH.
 - Dispatchers as switches (2026-12-04): a `JMPI` dispatcher whose arms
   all sit in modules that can move to C ports with them. The dispatcher
   becomes a `switch` calling each arm as a `_near` function, and each arm
