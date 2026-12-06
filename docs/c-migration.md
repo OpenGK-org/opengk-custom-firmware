@@ -846,6 +846,40 @@ isapwm). Notes:
   elsewhere. The earlier notes that leave vs_seq, imob_bw and the purge
   dispatchers in assembly describe the state before this.
 
+### Interrupt handlers
+
+The bootloader's vectors jump to fixed slots in page 28H (bsw/boot_low.a66),
+whose trampolines (misc/misc_spin.a66) `JMPS` to the handlers by name, so a
+C handler only needs the name: `void _interrupt(-1) f(void)` (no vector of
+its own; `_interrupt(n)` would emit one at n x 4). How the assembly's
+handlers work (2026-12-06):
+
+- none calls anything or uses R0 as a stack;
+- the banked ones switch with `SCXT CP, #bank` to banks that overlap (0FC56H,
+  0FC58H, 0FC5AH ... each uses its first few registers), use R0 as scratch,
+  and some leave values there that are state (CC12INT_handler's R0 at
+  0FC56H keeps CC12's last value; 13 handlers' banks start at 0FD06H, in
+  the bit-addressable variables);
+- a few use no register at all (bit and bit-field operations).
+
+So a C handler can't save registers on the interrupted R0, which may be a
+lower-priority handler's scratch value, and the compiler's `_using(bank)`
+copies that R0 into the new bank as its stack. tools/cc.py therefore
+refuses an interrupt function that names any general register, and the
+handlers ported so far need none. difftest calls a handler with an
+interrupt's frame (`Case(interrupt=True)`: IP, CSP, PSW on the system
+stack, RETI) and its tests check that every register and MDL/MDH/MDC are
+preserved.
+
+Ported: `sys/sys_s0_rst.c` (the serial port's three acknowledge-and-pass-on
+handlers, split from sys_s0.a66).
+
+The banked handlers need a decision first: either their own banks that
+don't overlap (16 words each, RAM to find) with a stack of their own, which
+needs a `_using` that doesn't copy R0, or a way to tell the compiler which
+registers a handler may use. `_using` also prints `0xFC56 REGDEF R0-R15`,
+which the assembler rejects (A6).
+
 ### Phase 4: the bootloader
 
 First make its entry points symbolic across link units (export the bsw symbol

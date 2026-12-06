@@ -104,6 +104,8 @@ class Case:
     memory      [(start, end)] other memory compared after the call, by linear
                 address (the CAN controllers' objects at 0EE00H/0EF00H)
     near        a near function (RET): it returns to an erased word in its own segment
+    interrupt   an interrupt handler (RETI): called with an interrupt's frame (IP,
+                CSP, PSW 0) on the system stack
     watch       calls to compare, in order: function names, or (name, ptr, len) to
                 also compare the len bytes at ptr (register names: ("NAME", "R14",
                 "R15")); R12-R15 are recorded at each entry, but for ("NAME",)
@@ -121,6 +123,7 @@ class Case:
     memory: List[Tuple[int, int]] = dataclasses.field(default_factory=list)
     max_instructions: int = 200_000
     near: bool = False          # a near function (RET, called with CALLA/CALLR)
+    interrupt: bool = False     # an interrupt handler (RETI)
     watch: Tuple = ()           # calls compared, see above
 
 
@@ -277,7 +280,13 @@ class Image:
         # the return address on the system stack, in the RAM bytes: RET pops
         # IP and the near sentinel is in the function's segment; RETS pops IP
         # then CSP
-        if near:
+        if near == "reti":
+            # RETI pops IP, CSP, then PSW
+            sentinel = self.sentinel
+            sp = SP - 6
+            ret = ((sentinel & 0xFFFF).to_bytes(2, "little") + (sentinel >> 16).to_bytes(2, "little")
+                   + bytes(2))
+        elif near:
             sentinel = self.near_sentinel[self.addr(func) >> 16]
             sp = SP - 2
             ret = (sentinel & 0xFFFF).to_bytes(2, "little")
@@ -381,9 +390,10 @@ def compare(case, ref, new, rng, verbose=False):
         inputs = case.inputs(rng)
         # the register bank lives in the compared RAM: R1..R15 start random unless given
         prep = ref.prepare(ram, inputs)
-        _, a0, m0, n0 = ref.call(case.func, prep, case.max_instructions, case.near, case.watch, after,
+        kind = "reti" if case.interrupt else case.near
+        _, a0, m0, n0 = ref.call(case.func, prep, case.max_instructions, kind, case.watch, after,
                                  memory=case.memory)
-        b1, a1, m1, n1 = new.call(case.new_func or case.func, prep, case.max_instructions, case.near,
+        b1, a1, m1, n1 = new.call(case.new_func or case.func, prep, case.max_instructions, kind,
                                   case.watch, after, saved, memory=case.memory)
         steps[0] += n0
         steps[1] += n1

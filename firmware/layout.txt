@@ -30,6 +30,7 @@ region A 0xA3F1A 0xB0000
     asw/exec.a66
     asw/sys/sys_vin.c
     asw/sys/sys_programmed.a66
+    asw/sys/sys_s0_rst.c
     asw/sys/sys_s0.a66
     asw/sys/sys_segment.a66
     asw/sys/sys_adcint.a66

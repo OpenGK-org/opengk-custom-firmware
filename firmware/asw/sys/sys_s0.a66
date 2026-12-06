@@ -1,37 +1,16 @@
 ; asw/sys/sys_s0.a66
-; Serial ASC0 interrupt-control resets, CC14 interrupt and CC24 output setup.
+; CC14 interrupt and CC24 output setup. The serial port's interrupt-control resets are C since
+; 2026-12-06 (sys_s0_rst.c).
 $MOD167
 $SEGMENTED
 $INCLUDE (REG167.INC)
 $INCLUDE (zone_syms.inc)
 
 PUBLIC  L_A7370, L_A7A3A
-PUBLIC  CC14INT_handler, CallVia_368, Reset_S0EIC_e4e, Reset_S0TBIC_e40, Reset_S0TIC_e34, Set_Output_CC24
+PUBLIC  CC14INT_handler, CallVia_368, Set_Output_CC24
 PUBLIC  Set_lv_err_com_resp_imob_a800
 
 S_SYS_S0 SECTION CODE
-
-; ======== Reset_S0TIC_e34  (@0xa6e34) ========
-Reset_S0TIC_e34:
-        BCLR S0TIC.07H
-        BOR can_sched_flags1.0AH,can_sched_flags0.0AH
-        BMOV can_sched_flags0.0AH,can_sched_flags2.0AH
-        RETI
-
-; ======== Reset_S0TBIC_e40  (@0xa6e40) ========
-Reset_S0TBIC_e40:
-        EXTR #01H
-        BCLR S0TBIC.07H
-        BOR can_sched_flags1.0BH,can_sched_flags0.0BH
-        BMOV can_sched_flags0.0BH,can_sched_flags2.0BH
-        RETI
-
-; ======== Reset_S0EIC_e4e  (@0xa6e4e) ========
-Reset_S0EIC_e4e:
-        BCLR S0EIC.07H
-        BOR can_sched_flags1.08H,can_sched_flags0.08H
-        BMOV can_sched_flags0.08H,can_sched_flags2.08H
-        RETI
 
 ; ======== CC14INT_handler  (@0xa6e5a) ========
 CC14INT_handler:
