@@ -18,7 +18,7 @@ region A 0xA3F1A 0xB0000
     asw/comm/comm_ccp.c
     asw/comm/comm_objects.a66
     asw/comm/comm_ccp_6.c
-    asw/comm/comm_seed.a66
+    asw/comm/comm_seed.c
     asw/can2.a66
     asw/comm/comm_ccp_2.a66
     asw/comm/comm_ccp_3.c

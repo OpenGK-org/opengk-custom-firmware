@@ -751,6 +751,14 @@ isapwm). Notes:
 - `sys/sys_sub32` split (2026-12-05): Is_BL_Prog_Session and Sub32_8 are
   C in `sys/sys_session_chk.c`; Interp_Scale_Buffer (ADDRSEL2, the flash
   write) stays.
+- Extended SFRs (2026-12-06, openc166-llvm 0.2.44, issue 45 fixed): the
+  modules that mask the CAN interrupt through XP1IC or hold CC16 off
+  through CC16IC (ESFRs, `EXTR`) are C. `comm/comm_seed.c` (CCP UNLOCK)
+  first. The assembly's `EXTR #1 / BSET CC11IC.6` is XP1IC.6 again: the
+  disassembler named the short address C7H by its SFR (CC11IC, 0FF8EH),
+  EXTR makes it the ESFR at 0F18EH. Tests set XP1IC with IR clear: the
+  functions set IE, and the simulator takes a pending request (into the
+  bootloader's handler, which never returns to the test).
 - Dispatchers as switches (2026-12-04): a `JMPI` dispatcher whose arms
   all sit in modules that can move to C ports with them. The dispatcher
   becomes a `switch` calling each arm as a `_near` function, and each arm
