@@ -52,9 +52,9 @@ checked against openc166 0.7.44 and openc166-llvm 0.2.35, which the build pins
 | 41 | No way to pass a parameter or take a result in a register other than R12-R15 / R4 | open |
 | 42 | A `_huge` access at an address + 2 stays in the segment (no carry into it) | fixed (0.2.42) |
 | 43 | `_divu32` by a zero-extended byte calls `___udivsi3` instead of one `DIVLU` | fixed (0.2.43) |
-| 44 | A call through a constant function address goes through `___c166_icall` | open |
+| 44 | A call through a constant function address goes through `___c166_icall` | fixed (0.2.45) |
 | 45 | `_putbit` on an `_esfr` emits no `EXTR` | fixed (0.2.44) |
-| 46 | `_bfld` emits a no-op `BFLDL`/`BFLDH` for the byte its mask leaves alone | open |
+| 46 | `_bfld` emits a no-op `BFLDL`/`BFLDH` for the byte its mask leaves alone | fixed (0.2.46) |
 
 ## 1. Near data assumes DPPn = n (blocker for C data)
 
@@ -1977,7 +1977,9 @@ Correct, a few instructions slower. Expected: `CALLS 08H, 0B0F6H`
 declare a function at a fixed address (an attribute, or an `__asm__`
 name resolved by an EQU) would serve as well.
 
-**State:** open.
+**State:** fixed in openc166-llvm 0.2.45: a call through a constant
+function pointer is one direct `CALLS`/`JMPS` (near code: `CALLA cc_UC`).
+comm_build.c's three transport-layer callbacks are `JMPS 8, ...` now.
 
 ## 45. `_putbit` on an `_esfr` emits no `EXTR`
 
@@ -2039,4 +2041,6 @@ whose mask byte isn't 0, as the assembly has it (`EXTR #01H / BFLDL
 0F18CH, #0FFH, #053H / BFLDH CCM7, #0FH, #0AH`). Workaround: none needed
 (correct, two words longer). Seen in sys_output.c (2026-12-06).
 
-**State:** open.
+**State:** fixed in openc166-llvm 0.2.46: only the halves whose mask
+byte isn't 0 (and their EXTR). The firmware's C dropped 64 instructions
+(sys_output, sys_adjust, sys_outc, sys_combustion).

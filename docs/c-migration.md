@@ -562,7 +562,8 @@ isapwm). Notes:
   0A22B0H-0A2408H list as far entries). Three callbacks call the
   bootloader's transport layer at fixed addresses (no module makes them
   PUBLIC): a function pointer from the constant, which goes through
-  ___c166_icall (compiler issue 44); they aren't run by the test, the
+  ___c166_icall (compiler issue 44; a direct `JMPS` since 0.2.45); they
+  aren't run by the test, the
   bootloader loops on random RAM in both images.
   `comm/comm_ccp` (the CCP's start, response dispatch and the
   programming/DAQ service). CCP_Svc_Conn_Security (comm_ccp_2.a66)
@@ -710,7 +711,8 @@ isapwm). Notes:
   compiler issue 45. Compare_Buffers_Eq returns its `_Bool` in USR0
   (tq_t1 reads it); Diag_Output_Stage no longer leaves sched_flags2 bit 8
   in USR0 on its first path (its caller, Diag_IV_Combustion, ignores it).
-  `_bfld` emits a BFLDH with an empty mask after each BFLDL (a no-op).
+  `_bfld` emitted a BFLDH with an empty mask after each BFLDL (a no-op;
+  compiler issue 46, fixed in 0.2.46).
   The unlabeled byte variants after Compare_Buffers_Eq (unreachable) are
   gone.
 - `comm/comm_magic` split (2026-12-05): xor_routine, the CRC-16 behind
@@ -774,7 +776,7 @@ isapwm). Notes:
   CC29IC, CC30IC, XP2IC) the same day; Set_Output_CC29's `ATOMIC #4`
   sequence (P7.5 low, CC29 at T8, its mode and the EXTR'd CC29IC) is
   inline assembly, so the four protected instructions stay exactly
-  those. `_bfld` adds a no-op half (compiler issue 46).
+  those. `_bfld` added a no-op half (compiler issue 46, fixed in 0.2.46).
   `sys/sys_adjust.c` (the PWM module's and CAPCOM outputs' start-up and
   shut-down, FuelPump_Out_Init, CC26INT_Imob_Reset, Reset_Dfba4_e0a)
   next. Under EXTR the assembly's `MOV SFR_FE38, PP0_F038` (and its
