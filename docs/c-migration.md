@@ -767,6 +767,11 @@ isapwm). Notes:
   0) reads one past the 15 DAQ lists, as the assembly did. The service
   returned the caller's RL6 on most paths; no caller reads it, so it is
   `void`.
+  `sys/sys_output.c` (the CAPCOM outputs' set-up and resets: ODP2/ODP7,
+  CC29IC, CC30IC, XP2IC) the same day; Set_Output_CC29's `ATOMIC #4`
+  sequence (P7.5 low, CC29 at T8, its mode and the EXTR'd CC29IC) is
+  inline assembly, so the four protected instructions stay exactly
+  those. `_bfld` adds a no-op half (compiler issue 46).
 - Dispatchers as switches (2026-12-04): a `JMPI` dispatcher whose arms
   all sit in modules that can move to C ports with them. The dispatcher
   becomes a `switch` calling each arm as a `_near` function, and each arm
