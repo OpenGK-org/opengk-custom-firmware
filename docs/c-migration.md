@@ -794,6 +794,14 @@ isapwm). Notes:
   block, but only far calls by name reach it, so it moves to region A
   (as comm_process did); 0A3750H-0A38EDH is erased flash now. The USR0
   the assembly left on the restart path is read by no caller.
+  `ivvt/ivvt_pwm.c` (Ctl_IVVT_OCV_PWM, the OCV's PWM controller, about
+  1000 lines, and Set_IVVT_PWM_State) last: CC16IC held at 0 around the
+  intake's PWM variables. Its test reaches the model's step by drawing the
+  structure's T1 times around what Read_T1_Extended reads (ign_cc_mode
+  and T1 below 8000H). lv_hld_req (0CB40H) is the intake structure's
+  +66H flag, so the hold request always takes the path that rewrites
+  +28H/+2AH: ivvt_pwm_frq_z (0CB04H) and t_stop_ivvt there are
+  overwritten in the same call.
 - Dispatchers as switches (2026-12-04): a `JMPI` dispatcher whose arms
   all sit in modules that can move to C ports with them. The dispatcher
   becomes a `switch` calling each arm as a `_near` function, and each arm

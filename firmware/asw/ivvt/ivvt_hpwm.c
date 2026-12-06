@@ -8,7 +8,8 @@
  * ip_t_dly_add_ivvt_in).
  *
  * Both far; ivvt_cam_3.c calls them and reads nothing they leave. Split
- * from ivvt_pwm.a66, which writes ESFRs (EXTR, compiler issue 45).
+ * from ivvt_pwm.a66 before its ESFR writes (EXTR) could be C (compiler
+ * issue 45); the rest is in ivvt_pwm.c.
  */
 #include <c166.h>
 #include "zone_syms.h"

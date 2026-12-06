@@ -50,7 +50,7 @@ region A 0xA3F1A 0xB0000
     asw/ivvt/ivvt_clc.c
     asw/ivvt/ivvt_hold.c
     asw/ivvt/ivvt_hpwm.c
-    asw/ivvt/ivvt_pwm.a66
+    asw/ivvt/ivvt_pwm.c
     asw/cle.c
 
 region B 0xB0000 0xC0000
