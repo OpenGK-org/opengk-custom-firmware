@@ -55,6 +55,8 @@ checked against openc166 0.7.44 and openc166-llvm 0.2.35, which the build pins
 | 44 | A call through a constant function address goes through `___c166_icall` | fixed (0.2.45) |
 | 45 | `_putbit` on an `_esfr` emits no `EXTR` | fixed (0.2.44) |
 | 46 | `_bfld` emits a no-op `BFLDL`/`BFLDH` for the byte its mask leaves alone | fixed (0.2.46) |
+| 47 | `_using(bank)` prints `0xFC56 REGDEF R0-R15`, which the assembler rejects | open |
+| 48 | An interrupt function with inline assembly saves MDC/MDH/MDL it doesn't use | open |
 
 ## 1. Near data assumes DPPn = n (blocker for C data)
 
@@ -2044,3 +2046,45 @@ whose mask byte isn't 0, as the assembly has it (`EXTR #01H / BFLDL
 **State:** fixed in openc166-llvm 0.2.46: only the halves whose mask
 byte isn't 0 (and their EXTR). The firmware's C dropped 64 instructions
 (sys_output, sys_adjust, sys_outc, sys_combustion).
+
+## 47. `_using(bank)` prints `0xFC56 REGDEF R0-R15`, which the assembler rejects
+
+**Component:** back end, assembly printer (openc166-llvm 0.2.46). An
+interrupt function with `_using` gets its bank declared with the address
+in C notation, and the switch and R0 copy too:
+
+```c
+extern void f(void);
+void _interrupt(-1) _using(0xFC56) h(void) { f(); }
+/* MOV DPP3:0xFC56, R0 / SCXT CP, #DPP3:0xFC56 ... POP CP / RETI
+   0xFC56 REGDEF R0-R15     <- error A6: syntax error */
+```
+
+The REGDEF line fails to assemble (A6); `0xFC56` in the two
+instructions is accepted. Expected: A166 notation (`0FC56H`), as
+everywhere else in the output. Blocks C interrupt handlers with a
+register bank of their own (docs/c-migration.md, interrupt handlers).
+
+**State:** open.
+
+## 48. An interrupt function with inline assembly saves MDC/MDH/MDL it doesn't use
+
+**Component:** back end (openc166-llvm 0.2.46, `-Os`). When an
+`_interrupt` function's body has inline assembly (`_bfld` is a macro
+around it), the prologue and epilogue save the multiply/divide unit
+even though nothing in the function uses it:
+
+```c
+#include <c166.h>
+#include <reg167.h>
+void _interrupt(-1) h(void) { _bfld(SSCTIC, 0xC0, 0); }
+/* SCXT MDC, #0010H / PUSH MDH / PUSH MDL / BFLDL SSCTIC, #192, #0 /
+   POP MDL / POP MDH / POP MDC / RETI */
+```
+
+Correct, six instructions more. Expected: the MD registers saved only
+when the function (or a callee) uses them, or the inline assembly's
+clobbers name them; `_bfld`'s `asm` only clobbers memory. Seen in
+comm_pwm3_rst.c and sys_call_rst.c (2026-12-06).
+
+**State:** open.
