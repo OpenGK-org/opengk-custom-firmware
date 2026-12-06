@@ -1,0 +1,49 @@
+"""asw/diag/diag_output.c against diag_output.a66.
+
+Each function (far). capcom_12's busy bits (4/12, 5/6/13/14) clear in
+most runs, diag_f583 96H and diag_f580 0A6H in most (the measurement's
+evaluation), sched_flags2 random (bit 5 / bit 12: first pass or not),
+the feedback bytes and words random; XP2IC random (interrupts are off: the
+request stays pending) and compared after; for Diag_Output_SecAir and
+Reset_Dfd62_8ca R13-R15 too (FuelPump_Out_Init calls them, and its caller
+passes R13-R15 on into the bootloader).
+"""
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(__file__))
+from _syms import ram                                          # noqa: E402
+from difftest import Case                                      # noqa: E402
+
+REF = "5333de7"
+
+
+def w(x):
+    return (x & 0xFFFF).to_bytes(2, "little")
+
+
+def b(x):
+    return bytes([x & 0xFF])
+
+
+def inputs(rng):
+    c12 = rng.getrandbits(16)
+    if rng.random() < 0.7:
+        c12 &= ~0x7070
+    v = {ram("capcom_12"): w(c12), ram("sched_flags2"): w(rng.getrandbits(16)),
+         ram("diag_f583"): b(rng.choice((0x96, 0x96, 0x96, 0x69, rng.getrandbits(8)))),
+         ram("diag_f580"): b(rng.choice((0xA6, 0xA6, 0xA6, 0x59, rng.getrandbits(8)))),
+         "XP2IC": rng.getrandbits(16),
+         "R13": rng.getrandbits(16), "R14": rng.getrandbits(16), "R15": rng.getrandbits(16)}
+    for n in ("diag_f581", "diag_f584", "diag_f585", "diag_f586"):
+        v[ram(n)] = b(rng.getrandbits(8))
+    for n in ("diag_fda8", "diag_fba8", "diag_fbaa", "dtc_cond_s1", "dtc_cond_s2", "dtc_cond_s3", "lv_ivvt_fba6",
+              "dtc_rly_cond1", "dtc_rly_cond2", "diag_fbc0", "diag_fbbc", "g_fbbe", "state_out_diag"):
+        v[ram(n)] = w(rng.choice((0, 0xFFFF, rng.getrandbits(16))))
+    return v
+
+
+BL = ("R13", "R14", "R15")
+TESTS = [Case(f, inputs, returns=("XP2IC",), preserves=p, runs=r) for f, p, r in
+         (("Diag_Output_EGR", (), 2000), ("Reset_Dfd62_830", (), 200), ("Diag_Output_SecAir", BL, 2000),
+          ("Reset_Dfd62_8ca", BL, 200))]

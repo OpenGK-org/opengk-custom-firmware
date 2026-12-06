@@ -228,7 +228,8 @@ Left in assembly for now, with the reason:
   p_ivvt_cam_s isn't 0CBCAH (the caller's R6). C since 2026-12-03 (R6 as a
   `c166_regparam`, see below).
 - `diag/diag_output.a66`: interrupt-time helpers in a section fixed at
-  0A3750H, writing the ESFRs (`EXTR`) and leaving USR0.
+  0A3750H, writing the ESFRs (`EXTR`) and leaving USR0. C since
+  2026-12-06 (see below).
 - `misc/misc_div.a66`: a 32-bit division runtime with its own convention
   (divisor in R10/R11, the sign word on the stack).
 - `mode.a66`: Normalize_S32 and KWP_CommObj_SetPending are in the table at
@@ -786,6 +787,11 @@ isapwm). Notes:
   last: kept in assembly before because FuelPump_Out_Init's caller
   passes R13-R15 on into the bootloader; neither they nor the C that
   FuelPump_Out_Init now is touch R13-R15 (their test checks it).
+  `diag/diag_output.c` (the EGR and secondary air output stages'
+  diagnosis and resets): its section was fixed at 0A3750H in the page-28H
+  block, but only far calls by name reach it, so it moves to region A
+  (as comm_process did); 0A3750H-0A38EDH is erased flash now. The USR0
+  the assembly left on the restart path is read by no caller.
 - Dispatchers as switches (2026-12-04): a `JMPI` dispatcher whose arms
   all sit in modules that can move to C ports with them. The dispatcher
   becomes a `switch` calling each arm as a `_near` function, and each arm
