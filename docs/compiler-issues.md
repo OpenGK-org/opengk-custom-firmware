@@ -54,6 +54,7 @@ checked against openc166 0.7.44 and openc166-llvm 0.2.35, which the build pins
 | 43 | `_divu32` by a zero-extended byte calls `___udivsi3` instead of one `DIVLU` | fixed (0.2.43) |
 | 44 | A call through a constant function address goes through `___c166_icall` | open |
 | 45 | `_putbit` on an `_esfr` emits no `EXTR` | fixed (0.2.44) |
+| 46 | `_bfld` emits a no-op `BFLDL`/`BFLDH` for the byte its mask leaves alone | open |
 
 ## 1. Near data assumes DPPn = n (blocker for C data)
 
@@ -2013,3 +2014,29 @@ only as the last. `_bfld`, `_testclear` and `_testset` add it too; a
 two-bit `BMOV` into an extended SFR goes through a register instead. Word
 accesses through a 16-bit `mem` operand need none and get none. The
 firmware builds to the same image as with 0.2.43.
+
+## 46. `_bfld` emits a no-op `BFLDL`/`BFLDH` for the byte its mask leaves alone
+
+**Component:** `c166.h` (openc166-llvm 0.2.44, the `_bfld` macro). The
+macro always emits both halves, `BFLDL` with the mask's low byte and
+`BFLDH` with its high byte, so a mask within one byte gets a second
+instruction with mask 0. For an `_esfr` that is two more words (its
+`EXTR #1` too):
+
+```c
+#include <c166.h>
+#include <reg167.h>
+void f(void) { _bfld(CC30IC, 0xFF, 0x53); _bfld(CCM7, 0x0F00, 0x0A00); }
+/* EXTR #1 / BFLDL CC30IC, #255, #83 / EXTR #1 / BFLDH CC30IC, #0, #0
+   BFLDL CCM7, #0, #0 / BFLDH CCM7, #15, #10 */
+```
+
+The empty half reads and writes its byte back unchanged (a
+read-modify-write of the SFR, harmless for the mode and interrupt
+control registers seen so far, but not nothing for a register whose
+bits hardware sets in between). Expected: only the half (or halves)
+whose mask byte isn't 0, as the assembly has it (`EXTR #01H / BFLDL
+0F18CH, #0FFH, #053H / BFLDH CCM7, #0FH, #0AH`). Workaround: none needed
+(correct, two words longer). Seen in sys_output.c (2026-12-06).
+
+**State:** open.
