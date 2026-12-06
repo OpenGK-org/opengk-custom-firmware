@@ -53,7 +53,7 @@ checked against openc166 0.7.44 and openc166-llvm 0.2.35, which the build pins
 | 42 | A `_huge` access at an address + 2 stays in the segment (no carry into it) | fixed (0.2.42) |
 | 43 | `_divu32` by a zero-extended byte calls `___udivsi3` instead of one `DIVLU` | fixed (0.2.43) |
 | 44 | A call through a constant function address goes through `___c166_icall` | open |
-| 45 | `_putbit` on an `_esfr` emits no `EXTR` | open |
+| 45 | `_putbit` on an `_esfr` emits no `EXTR` | fixed (0.2.44) |
 
 ## 1. Near data assumes DPPn = n (blocker for C data)
 
@@ -2005,4 +2005,11 @@ D180 6EC7). Likely the same for `_getbit`, `_bfld` and a `JB`/`JNB` on an
 Blocks: comm_ccp_2, comm_objects, comm_seed (the CCP DAQ services mask
 the CAN interrupt with XP1IC.6), ivvt_pwm, diag_output.
 
-**State:** open.
+**State:** fixed in openc166-llvm 0.2.44: `_esfr`/`_esfrbit` (and
+reg167.h's extended registers and bits) get `EXTR #n` before every short
+access: `BSET`/`BCLR`/`JB`/`JNB`/`BMOV`, a one-bit `|=`/`&=`, and the
+other `reg`/`bitoff` forms. One `EXTR` covers a run of up to 4, a jump
+only as the last. `_bfld`, `_testclear` and `_testset` add it too; a
+two-bit `BMOV` into an extended SFR goes through a register instead. Word
+accesses through a 16-bit `mem` operand need none and get none. The
+firmware builds to the same image as with 0.2.43.
