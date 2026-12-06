@@ -10,7 +10,7 @@
 
 region A 0xA3F1A 0xB0000
     asw/tq/tq_t1.a66
-    asw/sys/sys_adjust.a66
+    asw/sys/sys_adjust.c
     asw/sys/sys_vbsession.c
     asw/sys/sys_combustion.a66
     asw/sys/sys_outc.c

@@ -772,6 +772,16 @@ isapwm). Notes:
   sequence (P7.5 low, CC29 at T8, its mode and the EXTR'd CC29IC) is
   inline assembly, so the four protected instructions stay exactly
   those. `_bfld` adds a no-op half (compiler issue 46).
+  `sys/sys_adjust.c` (the PWM module's and CAPCOM outputs' start-up and
+  shut-down, FuelPump_Out_Init, CC26INT_Imob_Reset, Reset_Dfba4_e0a)
+  next. Under EXTR the assembly's `MOV SFR_FE38, PP0_F038` (and its
+  PP1-PP3 twins) is PP0 = PP0: the short address 1CH is PP0's in the ESFR
+  space. The duties are (period + 1) x 0 / 10000H as before, so 0.
+  callers.py lists RH1 as read after IVVT_Hold_Adjust: the reader is
+  CCP_Rebuild_CanDaqObjects' `MOVB RL1 / SHL R1, #2`, whose high byte
+  never reaches the stored byte. FuelPump_Out_Init's test lets T1 run:
+  the secondary air's diagnosis sets capcom_12 bit 14 and the second wait
+  ends on T1.
 - Dispatchers as switches (2026-12-04): a `JMPI` dispatcher whose arms
   all sit in modules that can move to C ports with them. The dispatcher
   becomes a `switch` calling each arm as a `_near` function, and each arm
