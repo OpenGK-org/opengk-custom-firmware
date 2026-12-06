@@ -762,6 +762,11 @@ isapwm). Notes:
   `comm/comm_objects.c` (CCP CONNECT's interrupt set-up, XP1IC 9 then
   IE, and the CAN controller at 0EE00H's DAQ objects) the same day; its
   test compares 0EE00H-0EEFFH.
+  `comm/comm_ccp_2.c` (CCP_Svc_Conn_Security and the DAQ services) next:
+  the lookup's `PRIOR` is `x ? __builtin_clz(x) : 0`; its index 15 (bit
+  0) reads one past the 15 DAQ lists, as the assembly did. The service
+  returned the caller's RL6 on most paths; no caller reads it, so it is
+  `void`.
 - Dispatchers as switches (2026-12-04): a `JMPI` dispatcher whose arms
   all sit in modules that can move to C ports with them. The dispatcher
   becomes a `switch` calling each arm as a `_near` function, and each arm
