@@ -27,8 +27,8 @@ void Set_lv_inh_fsd_cp(void) __asm__("SET_LV_INH_FSD_CP");
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define U8 ZS_U8
 #define U16 ZS_U16
-#define P3 U16(P3_FFC4)
-#define P6 U16(P6_FFCC)
+#define P3 ZS_SFR16(P3_FFC4)
+#define P6 ZS_SFR16(P6_FFCC)
 #define P8 (*(volatile unsigned *)0xFFD4U)
 #define SWITCH TST(P3, 1)                               /* the position switch */
 #define HOLD U16(g_c938)

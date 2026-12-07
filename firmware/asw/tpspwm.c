@@ -11,8 +11,8 @@ void Tail_f0c5ec6_f48(void) __asm__("TAIL_F0C5EC6_F48");
 void Calc_TQ_Loss_Trans(void) __asm__("CALC_TQ_LOSS_TRANS");
 
 #define BIT(n) (1U << (n))
-#define PP2 ZS_U16(PP2_F03C)            /* PWM channel 2 period (ESFR) */
-#define PW2 ZS_U16(PW2_FE34)            /* PWM channel 2 pulse width */
+#define PP2 ZS_SFR16(PP2_F03C)            /* PWM channel 2 period (ESFR) */
+#define PW2 ZS_SFR16(PW2_FE34)            /* PWM channel 2 pulse width */
 
 #define IP_TQ_LOSS_TRANS IP3D(0x4B62)   /* over toil_gb_inter, n_32 */
 

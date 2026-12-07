@@ -32,7 +32,7 @@ long Div_S32_Signed(long n __attribute__((c166_regparam("R4"))), long d __attrib
 #define INTAKE_S 0xCBCAU
 #define DIV ZS_U16(ivvt_hpwm_div)
 #define RDY ZS_U8(ivvt_hpwm_rdy)
-#define PW3 (*(volatile unsigned *)PW3_FE36__addr)
+#define PW3 ZS_SFR16(PW3_FE36)
 
 /* the frequencies and the correction factor */
 static void tables(void)

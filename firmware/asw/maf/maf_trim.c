@@ -43,12 +43,12 @@ unsigned long Div_S32_Signed(long n __attribute__((c166_regparam("R4"))),
 #define ACT U16(state_out_act)
 #define DIAG U16(state_out_diag)
 #define FAULT U16(state_out_fault)
-#define P6 U16(P6_FFCC)
-#define PP0 U16(PP0_F038)                               /* PWM periods (ESFRs) */
-#define PP1 U16(PP1_F03A)
-#define PW0 U16(PW0_FE30)
-#define PW1 U16(PW1_FE32)
-#define PW3 U16(PW3_FE36)
+#define P6 ZS_SFR16(P6_FFCC)
+#define PP0 ZS_SFR16(PP0_F038)                               /* PWM periods (ESFRs) */
+#define PP1 ZS_SFR16(PP1_F03A)
+#define PW0 ZS_SFR16(PW0_FE30)
+#define PW1 ZS_SFR16(PW1_FE32)
+#define PW3 ZS_SFR16(PW3_FE36)
 #define PAGE0(a) (*(const unsigned char _far *)_mkfp((a), 0))
 #define TOGGLE(w, n) _putbit(!TST(w, n), w, n)
 

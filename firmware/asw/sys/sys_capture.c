@@ -54,8 +54,8 @@ void EngCrank_ArmTimingCapture(void)
     U8(crank_tim_8) = c_crk_vld_tooth - 1;
     U8(crank_tim_7) = 0;
     _int166(0x60);
-    U16(SRCP7_FCFC) = 0xFE9E;
-    U16(DSTP7_FCFE) = 0xFAB4;
+    ZS_SFR16(SRCP7_FCFC) = 0xFE9E;
+    ZS_SFR16(DSTP7_FCFE) = 0xFAB4;
     PECC7 = 0x0212;
     if (U8(crk_err_lih_req) == 0) {
         _bfld(CCM3, 0xF000, 0xA000);

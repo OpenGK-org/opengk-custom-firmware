@@ -36,7 +36,7 @@ unsigned char Get_IP_Byte_2D_Table(unsigned off, unsigned pag) __asm__("GET_IP_B
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define U8 ZS_U8          /* aliases: ZS_ pastes the name unexpanded */
 #define U16 ZS_U16
-#define P6 ZS_U16(P6_FFCC)
+#define P6 ZS_SFR16(P6_FFCC)
 #define RELAY 6                                         /* P6.6, the main relay */
 #define DELAY U8(can_c2b4)
 #define TEST U8(can_c2b2)
@@ -195,5 +195,5 @@ unsigned RetC_1_156(void)
 
 void Set_ADDRSEL2_15a(void)
 {
-    ZS_U16(ADDRSEL2_FE1A) = 0x0904;
+    ZS_SFR16(ADDRSEL2_FE1A) = 0x0904;
 }

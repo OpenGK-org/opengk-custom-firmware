@@ -26,10 +26,10 @@ void Calc_ISA_Opening_Sp(void) __asm__("CALC_ISA_OPENING_SP");
 #define KNK lv_iga_tra_knk
 #define TRA U16(opg_sp_tra_st_mdl_isa)
 #define MDL U16(opg_sp_mdl_isa)
-#define PP0 ZS_U16(PP0_F038)            /* PWM channel 0 period (ESFR) */
-#define PP1 ZS_U16(PP1_F03A)            /* PWM channel 1 period (ESFR) */
-#define PW0 ZS_U16(PW0_FE30)
-#define PW1 ZS_U16(PW1_FE32)
+#define PP0 ZS_SFR16(PP0_F038)            /* PWM channel 0 period (ESFR) */
+#define PP1 ZS_SFR16(PP1_F03A)            /* PWM channel 1 period (ESFR) */
+#define PW0 ZS_SFR16(PW0_FE30)
+#define PW1 ZS_SFR16(PW1_FE32)
 
 /* the PWM outputs: channel 1 the duty's share of its period, unless
    held; channel 0 off */

@@ -22,6 +22,7 @@ zone_syms.h, for `name EQU addr` (16-bit addresses):
   - `DEFA` words, and every variable in the bit-addressable RAM (0FD00H-0FDFFH):
     volatile, so single-bit changes compile to BSET/BCLR (atomic with respect
     to interrupts), as in the assembly;
+  - SFRs (0F000H-0FFFFH) through ZS_SFR8(name) / ZS_SFR16(name): volatile;
   - `DEFA` words and `DEFR` registers: lvalues (volatile unsigned int) at
     their addresses, as macros.
 
@@ -138,6 +139,14 @@ def gen_zone(src, dst):
 #define ZS_S16(n) (*(signed int *)n##__addr)
 #define ZS_U32(n) (*(unsigned long *)n##__addr)
 #define ZS_S32(n) (*(signed long *)n##__addr)
+
+/* A special function register (0F000H-0FFFFH: the ESFRs, the PEC pointers and
+   the SFRs), volatile: every access in the source is one access on the bus, in
+   order, as the hardware needs; a single-bit change stays one BSET/BCLR. A
+   symbol below 0F000H does not compile. */
+#define ZS_SFR_ADDR(n) (n##__addr + 0 * sizeof(char[n##__addr >= 0xF000U ? 1 : -1]))
+#define ZS_SFR8(n)  (*(volatile unsigned char *)ZS_SFR_ADDR(n))
+#define ZS_SFR16(n) (*(volatile unsigned int *)ZS_SFR_ADDR(n))
 
 /* A flag: a variable whose annotation has mask= (one bit of a byte or word).
    Through its fixed address, so in the bit-addressable RAM the compiler can

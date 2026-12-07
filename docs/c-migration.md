@@ -746,12 +746,17 @@ isapwm). Notes:
   test compares 0EF00H-0EFFFH. The controller's registers are written
   through `volatile` (C1CSR's INIT write, 0741H, is overwritten in the
   low byte before the return, so only the order of the code keeps it).
-  To check: the other C ports write ports and PWM SFRs (P6, P8, PW0-PW3)
-  through `ZS_U16`, which isn't `volatile`. Each write is its own bit
-  instruction today (checked in the generated code: sys_mtv's motor
-  bits, BCLR/BSET 0FFD4H.2/.4 in sequence; comm_ret's and maf_trim's
-  P6.6), but a `volatile` view of the SFR symbols would make that a
-  guarantee rather than the compiler's choice.
+  The other C ports reach the SFRs in zone_syms.inc (ports, PWM, PEC
+  pointers, ADDRSEL2) through `ZS_SFR16(name)` / `ZS_SFR8(name)`
+  (2026-12-07), the `volatile` view gen_c_headers.py writes next to
+  `ZS_U16`; it refuses to compile for a symbol below 0F000H. Users:
+  comm_ret, maf_trim, sys_mtv, sys_isa, sys_capture, tpspwm, ivvt_freq
+  (sys_mtv's P8, not in zone_syms.inc, was already a `volatile` pointer).
+  So each write staying one BSET/BCLR/MOV (sys_mtv's BCLR/BSET
+  0FFD4H.2/.4, comm_ret's and maf_trim's P6.6) is now a guarantee rather
+  than the compiler's choice. The only change in the generated code:
+  `PW0 = (PP0 + 1) * 0 >> 16` in sys_isa and maf_trim now reads PP0
+  (`MOV R4, 0F038H`), as the assembly did; the rest is the same code.
 - `sys/sys_sub32` split (2026-12-05): Is_BL_Prog_Session and Sub32_8 are
   C in `sys/sys_session_chk.c`; Interp_Scale_Buffer (ADDRSEL2, the flash
   write) stays.
