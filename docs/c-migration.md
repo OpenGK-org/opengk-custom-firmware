@@ -820,6 +820,10 @@ isapwm). Notes:
   conversion loop waits on ADCON's busy bit with a T1 timeout; the test
   lets T1 run. The simulator doesn't keep a write to ADDAT (the final
   `ADDAT = 0` isn't seen).
+  `sys/sys_ign.c` (the ignition outputs' start and stop, a coil fired at
+  T1 + R13): the coil functions compared RL12 only, so they take the word
+  and use its low byte. The "T1 already past the compare" check is only
+  reached with R13 0 while T1 stands still in the tests.
 - Dispatchers as switches (2026-12-04): a `JMPI` dispatcher whose arms
   all sit in modules that can move to C ports with them. The dispatcher
   becomes a `switch` calling each arm as a `_near` function, and each arm
