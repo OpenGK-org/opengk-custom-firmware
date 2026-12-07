@@ -828,6 +828,15 @@ isapwm). Notes:
   start through the bootloader's routine at 23EH, the timeout monitor):
   the monitor's `JMPI` table at 0A2158H still lists its arms, `_near`
   functions in the same segment, called from a switch.
+  `sys/sys_spin_2.c` (the ports' power-on set-up, the coding nibble, the
+  input debounce misnamed SpinHalt_a3d48, the SSC shut-down): the ATOMIC
+  groups and the writes to the external output latch at 0A000H (CS3,
+  `EXTP #2,#1`) are inline assembly, as is ODP4's clear (0F1CAH, which
+  reg167.h doesn't name). Not covered by the test: the latch's contents
+  (the simulator doesn't read back what was written) and ODP4; the
+  generated code was checked by hand there. With it, every module of the
+  page-28H block that only far calls reach is C; what stays there is the
+  header, the trampolines and the tables.
 - Dispatchers as switches (2026-12-04): a `JMPI` dispatcher whose arms
   all sit in modules that can move to C ports with them. The dispatcher
   becomes a `switch` calling each arm as a `_near` function, and each arm
