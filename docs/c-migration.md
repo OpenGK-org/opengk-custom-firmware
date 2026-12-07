@@ -813,6 +813,13 @@ isapwm). Notes:
   Get_Status_Marker_a8350, whose only trace is the code address it
   leaves at 0FBF2H, which the tests mask.
   `sys/sys_outputs.c` (the injection outputs' start and stop) next.
+  `sys/sys_adcic.c` (the ADC's set-up and the immobilizer error flag's,
+  port and CC10 resets): under EXTR the assembly's register-form operands
+  are the ESFRs at the same short address, so `EXTR #1 / MOV maf_raw,
+  ADDAT` reads ADDAT2 and `EXTR #1 / BSET DP3.0CH` sets ODP3.12. The ADC
+  conversion loop waits on ADCON's busy bit with a T1 timeout; the test
+  lets T1 run. The simulator doesn't keep a write to ADDAT (the final
+  `ADDAT = 0` isn't seen).
 - Dispatchers as switches (2026-12-04): a `JMPI` dispatcher whose arms
   all sit in modules that can move to C ports with them. The dispatcher
   becomes a `switch` calling each arm as a `_near` function, and each arm
