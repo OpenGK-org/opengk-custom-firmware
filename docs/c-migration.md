@@ -914,11 +914,31 @@ transmit handler, split from sys_call.a66). Where a handler's body has
 inline assembly (`_bfld`), the compiler saved and restored MDC/MDH/MDL
 around it on the system stack (compiler issue 48, fixed in 0.2.47).
 
-The banked handlers need RAM for banks of their own that don't overlap the
-assembly's (16 words each, or one per interrupt level, since handlers at
-one level don't preempt each other): unnamed RAM isn't necessarily unused
-(0FAB4H-0FAD7H is CC15's PEC buffer, reached through a pointer). Open:
-how to find it.
+Decided 2026-12-07: the banked handlers stay in assembly (see "Stays in
+assembly" below). What was measured:
+
+- RAM for banks of their own: every internal-RAM word the code, the
+  bootloader or the symbol tables name, every bank's 32 bytes and the
+  stacks (1117 of 1536 words), plus every word the firmware read or wrote
+  in the simulator after boot, idle with the ignition on and with crank
+  edges on CC14 (528 words, 69 of them reached only through pointers; the
+  crank decoding never synced, so engine-running code wasn't exercised).
+  Of the gaps left, 0F396H-0F484H holds the bootloader's RAM-resident code
+  (the NMI handler at 0F42EH, the flash driver while reprogramming),
+  0FB0CH-0FB47H and 0FB52H-0FB8DH are ring buffers written through an
+  index (`[R0+#0FB08H]`, `[R0+#0FB50H]`), 0FCC2H-0FCF0H runs into the PEC
+  pointers. Only 0F8E4H-0F909H and 0FDC2H-0FDFDH have no known user: two
+  banks at most. The handlers run at all 15 interrupt levels, so even one
+  bank per level needs 15.
+- A register limit for `_using` (the C using only the registers its
+  assembly did, in the same bank) would keep the footprint, but some banks
+  are state between interrupts (CC12INT_handler's R0 at 0FC56H is CC12's
+  last value) or alias variables (the 13 handlers on 0FD06H work on the
+  bit-addressable flags through their registers), which C can't express
+  without hand-written aliasing.
+- These are the timing-critical paths (injection, ignition, crank), where
+  the C's larger code is added interrupt latency that difftest doesn't
+  measure, and where the tests are weakest (no simulated engine).
 
 ### Phase 4: the bootloader
 
@@ -931,7 +951,11 @@ hand. The remaining `custom/kwp_*` modules move with it.
 ### Stays in assembly
 
 The vector table, the page-28h trampolines, the checksum and ID tables, the
-cstart self-tests.
+cstart self-tests, and the interrupt handlers that switch register banks
+(comm_pwm3, sys_adcint, sys_call, sys_cap, sys_ivvt, sys_s0, sys_segment,
+sys_t4, sys_ti, the SMARTRA receive/transmit phases in sys_rx/sys_tx and
+custom/kwp_fast_rx): see "Interrupt handlers" above for why. The handlers
+that need no register are C.
 
 ## Expected compiler issues (to check early)
 
