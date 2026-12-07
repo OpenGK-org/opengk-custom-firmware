@@ -11,7 +11,9 @@ handler's program-flash check walks the block table in the image header
 the start value is), which differs between images as the code moves: the
 test points it at one block of calibration (90000H-900FFH), the same in
 both, so the handler steps the same way and Diag_CRC16 sees the same
-results. The handler also calls the hooks at 0A0462H and 0A0466H (the
+results; the check's block index (crc_ecu_blk, used when crc_status says
+it is under way) is 0, within that one-block table (a random index read
+the page-28H tables past it, whose code addresses differ). The handler also calls the hooks at 0A0462H and 0A0466H (the
 asw's Nop_dec94 and L_DEC96, bare RETS) around its RAM routine, which then
 sees their address in R4:R5; that moves with the layout (a different
 outcome from 2026-12-04's diagcp_intr.c on), so both images get the
@@ -35,6 +37,7 @@ def inputs(rng):
     table = (rng.getrandbits(16).to_bytes(2, "little") + (1).to_bytes(2, "little") +
              lin(0x90000) + lin(0x90100))
     return {ram("crc_status"): s.to_bytes(2, "little"),
+            0xC190: bytes([0]),                                  # crc_ecu_blk (bootloader.a66)
             0xC3DB: bytes(rng.randrange(0, 0x60) for _ in range(5)),
             "cal": {0xA0010: table, 0xA0496: lin(0x90100), 0xA0462: lin(0x889EC), 0xA0466: lin(0x889EC)}}
 
