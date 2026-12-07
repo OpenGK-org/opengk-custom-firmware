@@ -824,6 +824,10 @@ isapwm). Notes:
   T1 + R13): the coil functions compared RL12 only, so they take the word
   and use its low byte. The "T1 already past the compare" check is only
   reached with R13 0 while T1 stands still in the tests.
+  `sys/sys_smartra.c` (the immobilizer's serial link: flush, transmit
+  start through the bootloader's routine at 23EH, the timeout monitor):
+  the monitor's `JMPI` table at 0A2158H still lists its arms, `_near`
+  functions in the same segment, called from a switch.
 - Dispatchers as switches (2026-12-04): a `JMPI` dispatcher whose arms
   all sit in modules that can move to C ports with them. The dispatcher
   becomes a `switch` calling each arm as a `_near` function, and each arm

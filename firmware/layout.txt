@@ -18,6 +18,7 @@ region A 0xA3F1A 0xB0000
     asw/sys/sys_outputs.c
     asw/sys/sys_adcic.c
     asw/sys/sys_ign.c
+    asw/sys/sys_smartra.c
     asw/sys/sys_outc.c
     asw/sys/sys_output.c
     asw/comm/comm_ccp.c

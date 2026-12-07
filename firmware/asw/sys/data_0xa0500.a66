@@ -1889,7 +1889,7 @@ T_A2138:
         DW      SOF KWP_App_SID_20_case          ; 0xA2154
         DW      SOF KWP_App_SID_21_case          ; 0xA2156
 
-; jump table of SMARTRA_comms_timeout_monitor (asw/sys/sys_smartra.a66): entries are offsets in its 64 KB segment
+; jump table of SMARTRA_comms_timeout_monitor (asw/sys/sys_smartra.c): entries are offsets in its 64 KB segment
 ;@jumptable SMARTRA_comms_timeout_monitor
 T_A2158:
         ; SMARTRA immobilizer comms-phase jump table (near 0x6158). Index = DAT_00f5b8 - 1 (phases 1..6), used
