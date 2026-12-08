@@ -1178,6 +1178,23 @@ Ported (each with its difftest and mutation check):
   RETS in RAM: the snapshot's walk (the new image's) finished over the
   reference's own bootloader, and 889ECH is no longer a RETS.
 
+- 2026-12-08: `bsw/boot_kwp_mem.c`, the memory and identification
+  services: 1AH ReadEcuIdentification with its record copy, 23H
+  ReadMemoryByAddress and 3DH WriteMemoryByAddress (each with the `_Loop`
+  entry inside it, which nothing reached on its own), 3DH's exec-arm path
+  (format 80H: interrupts off around the RAM routine's first two steps).
+  The range check (assembly) gets the region table's pointer and count on
+  the C's stack, as page 3 and the offset, as before. The test keeps
+  addresses where both images hold the same bytes: of the 21 bits the
+  check keeps, below 200000H everything but RAM and 090000H-0FFFFFH
+  mirrors the flash (the bootloader too); the security byte's pointer
+  (0E7D4H) at RAM (above 0E800H it read each image's own memory).
+  difftest's `watch` takes a fixed address and count ("NAME", 0E7A0H, 20H:
+  the bytes alone), for the exec words the RAM routine sees. Mutants killed
+  but two equivalent and the interrupt disable (no interrupt source is
+  enabled in the harness; the BCLR/BSET IEN checked by hand). 30422 to
+  30342 bytes.
+
 A bootloader that differs between the images broke assumptions in the
 harness and in tests; changed with this first port:
 

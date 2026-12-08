@@ -116,7 +116,8 @@ class Case:
                 CSP, PSW 0) on the system stack
     watch       calls to compare, in order: function names, or (name, ptr, len) to
                 also compare the len bytes at ptr (register names: ("NAME", "R14",
-                "R15")); R12-R15 are recorded at each entry, but for ("NAME",)
+                "R15"), or a data address and a count: ("NAME", 0xE7BC, 4), the
+                bytes alone); R12-R15 are recorded at each entry, but for ("NAME",)
                 (a function that takes none). A ptr into the stacks
                 (a word on the user stack, compiler issue 36) is recorded as
                 "stack" and its bytes left out.
@@ -256,12 +257,14 @@ class Image:
             elif len(w) == 1:                   # ("NAME",): the call alone, no registers
                 (name,), ptr, ln, args = w, None, None, False
             else:
-                (name, ptr, ln), args = w, True
+                (name, ptr, ln), args = w, not isinstance(w[1], int)
 
             def record(s, name=name, ptr=ptr, ln=ln, args=args):
                 regs = tuple(s.r[i] for i in range(12, 16)) if args else ()
                 data = None
-                if ptr:
+                if isinstance(ptr, int):          # a fixed data address and length
+                    data = bytes(s.read(s.data_address(ptr), ln))
+                elif ptr:
                     p = s.r[int(ptr[1:])]
                     if STACKS[0] <= p < STACKS[1]:
                         regs, data = tuple("stack" if s.r[i] == p else s.r[i] for i in range(12, 16)), "stack"
