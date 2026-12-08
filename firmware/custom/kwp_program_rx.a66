@@ -13,6 +13,7 @@ KWP_TX_CHECKSUM EQU 0E77FH
 KWP_ACTIVE_BAUD_LO EQU 0E772H
 KWP_ACTIVE_BAUD_HI EQU 0E774H
 PUBLIC OGK_KwpProgrammingReceiveEnd
+EXTERN L_D02A:FAR, L_CC80:FAR, L_CC88:FAR
 ; Called only by the boot protocol's state-6 payload receiver. The application
 ; still returns to its scheduler for each request byte. Boot programming has no
 ; engine-control work to perform between data bytes, so wait here for the rest
@@ -83,14 +84,14 @@ ReceiveActivity:
         BSET kwp_comms_flags.09H
         MOV kwp_timing_counter,ZEROS
 ReceiveDone:
-        JMPS 008H,0D02AH
+        JMPS SEG L_D02A,SOF L_D02A
 ReceiveFailed:
 OriginalTimeout:
-        JMPS 008H,0CC80H
+        JMPS SEG L_CC80,SOF L_CC80
 OriginalReceiver:
         CMP R9,#015H
         JMPR cc_UGT,OriginalTimeout
-        JMPS 008H,0CC88H
+        JMPS SEG L_CC88,SOF L_CC88
 OGK_KwpProgrammingReceiveEnd:
 OGK_KWP_PROGRAM ENDS
 END

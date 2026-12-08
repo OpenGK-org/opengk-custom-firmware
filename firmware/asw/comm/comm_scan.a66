@@ -5,6 +5,7 @@ $MOD167
 $SEGMENTED
 $INCLUDE (REG167.INC)
 $INCLUDE (zone_syms.inc)
+$INCLUDE (boot_syms.inc)
 
 PUBLIC  BL_Copy_Blocks, BL_Scan_Validate_Blocks, BL_Validate_Setup, Compare_Array_Bytes, Elevated_Eeprom_Clear__Routine, Elevated_Write_Routine_prg_zone_wrapper
 PUBLIC  KWP_Set_Buffer, Nop_dec94, Reset_kwp_req_ptr_c98, Scan_Block_Bit0_Set, Scan_Block_NotErased, Scan_Block_NotErased_E73A

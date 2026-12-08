@@ -400,34 +400,29 @@ def parse(name, path):
 
 
 def boot_data():
-    """page-0 bytes the boot_low listing gives as '; data @0xADDR' + DB, the
-    bootloader's function addresses ('; ======== NAME  (@0x890b2)'), and the
-    EQU values of zone_syms.inc: enough to follow the far pointers in page 0."""
-    mem, funcs, equ = {}, {}, {}
-    for name in ("boot_low.a66", "bootloader.a66"):
-        addr = None
-        with open(os.path.join(FW, "bsw", name), encoding="latin-1") as f:
-            for raw in f:
-                h = re.match(r"; =+ (\w+)\s+\(@0x([0-9a-fA-F]+)\)", raw)
-                if h:
-                    funcs[int(h[2], 16)] = h[1].upper()
-                d = re.match(r"\s*; data @0x([0-9a-fA-F]+)", raw)
-                if d:
-                    addr = int(d[1], 16)
-                    continue
-                b = re.match(r"\s*DB\s+([0-9A-Fa-fH, ]+?)\s*(;.*)?$", raw)
-                if b and addr is not None:
-                    for v in b[1].split(","):
-                        mem[addr] = num(v)
-                        addr += 1
-                    continue
-                if raw.strip() and not raw.lstrip().startswith(";"):
-                    addr = None
-    with open(os.path.join(FW, "inc", "zone_syms.inc"), encoding="latin-1") as f:
+    """page 0 (0-3FFFH) of the built image, the bootloader's function addresses
+    ('; ======== NAME  (@0x890b2)'), and the EQU values of zone_syms.inc and the
+    generated boot_syms.inc: enough to follow the far pointers in page 0."""
+    funcs, equ = {}, {}
+    with open(os.path.join(FW, "bsw", "bootloader.a66"), encoding="latin-1") as f:
         for raw in f:
-            e = re.match(r"(\w+)\s+EQU\s+([0-9A-Fa-f]+H)\b", raw)
-            if e:
-                equ[e[1].upper()] = num(e[2])
+            h = re.match(r"; =+ (\w+)\s+\(@0x([0-9a-fA-F]+)\)", raw)
+            if h:
+                funcs[int(h[2], 16)] = h[1].upper()
+    img = os.path.join(REPO, "build", "out", "opengk01.bin")
+    if not os.path.exists(img):
+        sys.exit("callers.py: build the image first (make), page 0 is read from %s" % img)
+    with open(img, "rb") as f:
+        mem = dict(enumerate(f.read(0x4000)))
+    for inc in (os.path.join(FW, "inc", "zone_syms.inc"),
+                os.path.join(REPO, "build", "gen", "inc", "boot_syms.inc")):
+        if not os.path.exists(inc):
+            continue
+        with open(inc, encoding="latin-1") as f:
+            for raw in f:
+                e = re.match(r"(\w+)\s+EQU\s+([0-9A-Fa-f]+H)\b", raw)
+                if e:
+                    equ[e[1].upper()] = num(e[2])
     return mem, funcs, equ
 
 

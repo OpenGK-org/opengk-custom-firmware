@@ -36,7 +36,8 @@ import openc166
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FW = os.path.join(REPO, "firmware")
-INC = [os.path.join(FW, "inc"), os.path.join(FW, "cal")]
+INC = [os.path.join(FW, "inc"), os.path.join(FW, "cal"), os.path.join(FW, "custom"),
+       os.path.join(os.path.dirname(FW), "build", "gen", "inc")]   # boot_syms.inc (layout.link_boot)
 PIN_END = 0xA3F1A           # header, trampolines, page-28h constant tables stay put
 ASW_END = 0x100000
 DPP1_PAGE = 0x28            # DPP1 = page 28h (0xA0000) throughout the application
@@ -53,8 +54,10 @@ def link():
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import cc
     import layout
-    files = sorted(glob.glob(os.path.join(FW, "asw", "**", "*.a66"), recursive=True))
-    files += sorted(glob.glob(os.path.join(FW, "custom", "**", "*.a66"), recursive=True))
+    rb, _ = layout.link_boot(FW, INC)     # writes boot_syms.inc, which the application includes
+    if not rb.ok:
+        sys.exit("boot link failed")
+    files = layout.asw_sources(FW)
     try:
         c_mods = cc.compile_all(INC)      # C modules link as their generated assembly
     except cc.CError as e:

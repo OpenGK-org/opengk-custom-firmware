@@ -9,6 +9,7 @@ $MOD167
 $SEGMENTED
 $INCLUDE (REG167.INC)
 $INCLUDE (zone_syms.inc)
+$INCLUDE (boot_syms.inc)
 
 ; calibration labels used here (documented in cal/cal.inc)
 diag_90008                           EQU  090008H
@@ -2019,8 +2020,12 @@ T_A2158:
         DW      SOF Task_TI_Reset, SEG Task_TI_Reset          ; 0xA2328
         DW      SOF Log_Event_fd62, SEG Log_Event_fd62          ; 0xA232C
         DW      SOF L_A53AE, SEG L_A53AE          ; 0xA2330
-        DB      0DEH,095H,008H,000H,0E4H,095H,008H,000H,032H,096H,008H,000H
-        DB      080H,096H,008H,000H,002H,000H,008H,000H,020H,000H,080H,000H
+        ; the bootloader's K-line handlers
+        DW      SOF BL_Kline_OnTxBufIrq, SEG BL_Kline_OnTxBufIrq          ; 0xA2334
+        DW      SOF BL_Kline_TxByte_Handler, SEG BL_Kline_TxByte_Handler          ; 0xA2338
+        DW      SOF BL_Kline_OnRxIrq, SEG BL_Kline_OnRxIrq          ; 0xA233C
+        DW      SOF ?BL_Kline_ChannelOp, SEG ?BL_Kline_ChannelOp          ; 0xA2340
+        DB      002H,000H,008H,000H,020H,000H,080H,000H
 
 ; jump table of g_a4ef8 (asw/sys/sys_combustion.a66): entries are offsets in its 64 KB segment
 ;@jumptable g_a4ef8
@@ -2331,7 +2336,7 @@ T_A25E4:
         DB      000H,000H,001H,001H,000H,000H,006H,000H,010H,000H,001H,000H,000H,000H,000H,000H
         DB      000H,000H
         DW      SOF Tail_rt_callfar_via_r5r4_d36, SEG Tail_rt_callfar_via_r5r4_d36          ; 0xA2812
-        DB      0A4H,0B4H,008H,000H
+        DW      SOF shared_rets_8b4a4, SEG shared_rets_8b4a4          ; 0xA2816
         DW      SOF Tail_rt_callfar_via_r5r4_d22, SEG Tail_rt_callfar_via_r5r4_d22          ; 0xA281A
         DB      000H,000H
         DB      002H,008H,006H,000H,01FH,000H,001H,000H,000H,000H,000H,000H,000H,000H
@@ -2341,8 +2346,7 @@ T_A25E4:
         DB      000H,0FFH,000H,000H,001H,000H
         DB      001H,000H,001H,001H,000H,000H,000H,000H,000H,000H
         DW      SOF KWP_Comms_Tick, SEG KWP_Comms_Tick          ; 0xA284A
-        DB      0A4H,0B4H
-        DB      008H,000H
+        DW      SOF shared_rets_8b4a4, SEG shared_rets_8b4a4          ; 0xA284E
         DW      SOF Tail_rt_callfar_via_r5r4_e06, SEG Tail_rt_callfar_via_r5r4_e06          ; 0xA2852
         DB      006H,002H,000H,000H,0FFH,0FFH,0FFH,0FFH,007H,002H
         DB      001H,000H,0FFH,0FFH,0FFH,0FFH,008H,002H,002H,000H,0FFH,0FFH,0FFH,0FFH,003H,003H

@@ -4,6 +4,7 @@ $MOD167
 $SEGMENTED
 $INCLUDE (REG167.INC)
 $INCLUDE (zone_syms.inc)
+$INCLUDE (boot_syms.inc)
 
 PUBLIC  KWP_Comms_Tick, KWP_Tx_Setup, Reset_kwp_req_ptr_e34, Tail_rt_callfar_via_r5r4_d22, Tail_rt_callfar_via_r5r4_d36, Tail_rt_callfar_via_r5r4_d4c
 PUBLIC  Tail_rt_callfar_via_r5r4_d7a, Tail_rt_callfar_via_r5r4_e06, Tail_rt_callfar_via_r5r4_e1a

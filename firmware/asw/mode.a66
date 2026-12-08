@@ -4,6 +4,7 @@ $MOD167
 $SEGMENTED
 $INCLUDE (REG167.INC)
 $INCLUDE (zone_syms.inc)
+$INCLUDE (boot_syms.inc)
 
 PUBLIC  KWP_CommObj_SetPending, Nop_dfc02, Normalize_S32
 

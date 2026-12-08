@@ -4,6 +4,8 @@
 ;   0x2000-0x2085  runtime helpers
 $MOD167
 $INCLUDE (REG167.INC)
+; the bootloader's entry points (build/gen/inc, written by its link)
+$INCLUDE (boot_syms.inc)
 
 ; --- external call/jump targets (other segments) ---
 SpinHalt_a0214         EQU  00214H
@@ -127,31 +129,26 @@ SpinHalt_a0400         EQU  00400H
 SpinHalt_a0404         EQU  00404H
 SpinHalt_a0408         EQU  00408H
 SpinHalt_a040c         EQU  0040CH
-cstart_reset_selftest_ramtest EQU  08046H
-NMITRAP_handler        EQU  0F42EH
-NMITRAP_handler_F432   EQU  0F432H
-NMITRAP_handler_F436   EQU  0F436H
-NMITRAP_handler_F43A   EQU  0F43AH
 
 BOOTLOW SECTION CODE AT 00000H
 
 ; ======== RESET_VECTOR  (@0x0) ========
-        JMPS 008H,cstart_reset_selftest_ramtest  ; trap 00h
+        JMPS SEG cstart_reset_selftest_ramtest,SOF cstart_reset_selftest_ramtest  ; trap 00h
         ; ------------------------------------------------------------
         ; (unclassified) RAM/paged global @0x4 [low]  W:{-}  R:{XP2INT_handler}
         ; ------------------------------------------------------------
         JMPS 00AH,SpinHalt_a0214                ; trap 01h
 
 ; ======== NMITRAP_handler  (@0x8) ========
-        JMPS 008H,NMITRAP_handler               ; trap 02h
+        JMPS SEG NMITRAP_handler,SOF NMITRAP_handler               ; trap 02h
         JMPS 00AH,SpinHalt_a021c                ; trap 03h
-        JMPS 008H,NMITRAP_handler_F432          ; trap 04h
+        JMPS SEG NMITRAP_handler_F432,SOF NMITRAP_handler_F432          ; trap 04h
         JMPS 00AH,SpinHalt_a0224                ; trap 05h
-        JMPS 008H,NMITRAP_handler_F436          ; trap 06h
+        JMPS SEG NMITRAP_handler_F436,SOF NMITRAP_handler_F436          ; trap 06h
         JMPS 00AH,SpinHalt_a022c                ; trap 07h
         JMPS 00AH,SpinHalt_a0230                ; trap 08h
         JMPS 00AH,SpinHalt_a0234                ; trap 09h
-        JMPS 008H,NMITRAP_handler_F43A          ; trap 0Ah
+        JMPS SEG NMITRAP_handler_F43A,SOF NMITRAP_handler_F43A          ; trap 0Ah
         JMPS 00AH,SpinHalt_a023c                ; trap 0Bh
         JMPS 00AH,SpinHalt_a0240                ; trap 0Ch
         JMPS 00AH,SpinHalt_a0244                ; trap 0Dh
@@ -292,153 +289,149 @@ BOOTLOW SECTION CODE AT 00000H
         ; RAM/paged global @0x200 [low]  W:{-}  R:{KWP_Response_Flush,KWP_Session_Tick}
         ; ------------------------------------------------------------
         ; data @0x200 (10 bytes)
-        DB      00EH,0E3H,042H,0EFH,008H,000H,01AH,0EFH,008H,000H
+        DB      00EH,0E3H
+        DW      SOF KWP_SecAccess_PenaltyTick, SEG KWP_SecAccess_PenaltyTick          ; 0x00202
+        DW      SOF KWP_SecAccess_SetPenaltyDelay, SEG KWP_SecAccess_SetPenaltyDelay          ; 0x00206
 
         ; ------------------------------------------------------------
         ; (likely) RAM/paged global @0x20a [low]  W:{-}  R:{KWP_SID2C_DynamicallyDefineLocalId}
         ; ------------------------------------------------------------
         ; data @0x20a (2 bytes)
-        DB      0EAH,0DBH
+        DW      SOF BL_Check_Address_Range_Access, SEG BL_Check_Address_Range_Access          ; 0x0020A
 
         ; ------------------------------------------------------------
         ; (likely) RAM/paged global @0x20c [low]  W:{-}  R:{KWP_SID2C_DynamicallyDefineLocalId}
         ; ------------------------------------------------------------
         ; data @0x20c (10 bytes)
-        DB      008H,000H,0F6H,0ECH,008H,000H,024H,0EDH,008H,000H
+        DW      SOF KWP_SelectServiceTable, SEG KWP_SelectServiceTable          ; 0x0020E
+        DW      SOF shared_rets_8ed24, SEG shared_rets_8ed24          ; 0x00212
 
         ; ------------------------------------------------------------
         ; (likely) RAM/paged global @0x216 [low]  W:{-}  R:{KWP_ServiceTable_Dispatch}
         ; ------------------------------------------------------------
         ; data @0x216 (2 bytes)
-        DB      0E0H,0EEH
-
-        ; ------------------------------------------------------------
-        ; (likely) RAM/paged global @0x218 [low]  W:{-}  R:{KWP_ServiceTable_Dispatch}
-        ; ------------------------------------------------------------
-        ; data @0x218 (2 bytes)
-        DB      008H,000H
+        DW      SOF KWP_Check_ServicePermission, SEG KWP_Check_ServicePermission          ; 0x00216
 
         ; ------------------------------------------------------------
         ; (likely) RAM/paged global @0x21a [low]  W:{-}  R:{KWP_Session_Setup}
         ; ------------------------------------------------------------
         ; data @0x21a (2 bytes)
-        DB      0B2H,090H
+        DW      SOF BL_EnterProgrammingSession, SEG BL_EnterProgrammingSession          ; 0x0021A
 
         ; ------------------------------------------------------------
         ; (likely) RAM/paged global @0x21c [low]  W:{-}  R:{KWP_Session_Setup}
         ; ------------------------------------------------------------
         ; data @0x21c (18 bytes)
-        DB      008H,000H,0DAH,0BAH,008H,000H,056H,0B8H,008H,000H,02EH,0B9H,008H,000H,0C4H,0B9H
-        DB      008H,000H
+        DW      SOF KWP_Response_Flush, SEG KWP_Response_Flush          ; 0x0021E
+        DW      SOF KWP_Comm_ResetRxChannels, SEG KWP_Comm_ResetRxChannels          ; 0x00222
+        DW      SOF KWP_Enter_StandardSession, SEG KWP_Enter_StandardSession          ; 0x00226
+        DW      SOF KWP_Enter_ProgrammingSession, SEG KWP_Enter_ProgrammingSession          ; 0x0022A
 
         ; ------------------------------------------------------------
         ; (unclassified) RAM/paged global @0x22e [low]  W:{-}  R:{Tail_rt_callfar_via_r5r4_e1a}
         ; ------------------------------------------------------------
         ; data @0x22e (2 bytes)
-        DB      0CCH,0BBH
+        DW      SOF KWP_Process_Request, SEG KWP_Process_Request          ; 0x0022E
 
         ; ------------------------------------------------------------
         ; (unclassified) RAM/paged global @0x230 [low]  W:{-}  R:{Tail_rt_callfar_via_r5r4_e1a}
         ; ------------------------------------------------------------
         ; data @0x230 (18 bytes)
-        DB      008H,000H,080H,0D3H,008H,000H,0EEH,0C7H,008H,000H,00CH,0BEH,008H,000H,048H,0C7H
-        DB      008H,000H
+        DW      SOF KWP_Session_Tick, SEG KWP_Session_Tick          ; 0x00232
+        DW      SOF j_BL_Kline_KwpProtocol_SM, SEG j_BL_Kline_KwpProtocol_SM          ; 0x00236
+        DW      SOF BL_Kline_InitBaud_Default, SEG BL_Kline_InitBaud_Default          ; 0x0023A
+        DW      SOF q_BL_Kline_BaudSelect_w, SEG q_BL_Kline_BaudSelect_w          ; 0x0023E
 
         ; ------------------------------------------------------------
         ; RAM/paged global @0x242 [low]  W:{-}  R:{BL_Kline_KwpProtocol_SM,BL_Kline_SendByte_Blocking}
         ; ------------------------------------------------------------
         ; data @0x242 (2 bytes)
-        DB      05AH,0C7H
-
-        ; ------------------------------------------------------------
-        ; RAM/paged global @0x244 [low]  W:{-}  R:{BL_Kline_KwpProtocol_SM,BL_Kline_SendByte_Blocking}
-        ; ------------------------------------------------------------
-        ; data @0x244 (2 bytes)
-        DB      008H,000H
+        DW      SOF q_BL_Kline_GetChannelStatus, SEG q_BL_Kline_GetChannelStatus          ; 0x00242
 
         ; ------------------------------------------------------------
         ; (likely) RAM/paged global @0x246 [low]  W:{-}
         ; R:{BL_Kline_KwpProtocol_SM,BL_Prog_DeferredResponse_SM}
         ; ------------------------------------------------------------
         ; data @0x246 (2 bytes)
-        DB      066H,0C7H
+        DW      SOF q_BL_Kline_RxByte_ToBuf, SEG q_BL_Kline_RxByte_ToBuf          ; 0x00246
 
         ; ------------------------------------------------------------
         ; (likely) RAM/paged global @0x248 [low]  W:{-}
         ; R:{BL_Kline_KwpProtocol_SM,BL_Prog_DeferredResponse_SM}
         ; ------------------------------------------------------------
         ; data @0x248 (2 bytes)
-        DB      008H,000H
 
         ; ------------------------------------------------------------
         ; RAM/paged global @0x24a [low]  W:{-}
         ; R:{?KWP_SessionTick_Helper3,?KWP_SessionTick_Helper4,BL_KLine_ProtoInit,BL_Kline_InitBaud_Default,BL_Kline_KwpProtocol_SM,BL_Prog_DeferredResponse_SM}
         ; ------------------------------------------------------------
         ; data @0x24a (2 bytes)
-        DB      078H,0C7H
+        DW      SOF BL_Sub_8C778, SEG BL_Sub_8C778          ; 0x0024A
 
         ; ------------------------------------------------------------
         ; RAM/paged global @0x24c [low]  W:{-}
         ; R:{?KWP_SessionTick_Helper3,?KWP_SessionTick_Helper4,BL_KLine_ProtoInit,BL_Kline_InitBaud_Default,BL_Kline_KwpProtocol_SM,BL_Prog_DeferredResponse_SM}
         ; ------------------------------------------------------------
         ; data @0x24c (2 bytes)
-        DB      008H,000H
 
         ; ------------------------------------------------------------
         ; RAM/paged global @0x24e [low]  W:{-}
         ; R:{?KWP_SessionTick_Helper3,BL_KLine_ProtoInit,BL_Kline_InitBaud_Default,BL_Kline_KwpProtocol_SM,BL_Prog_DeferredResponse_SM,KWP_BL_SID_10_StartDiagSession_progB}
         ; ------------------------------------------------------------
         ; data @0x24e (2 bytes)
-        DB      090H,0C7H
+        DW      SOF BL_Kline_SetBaudrate_Wrapper, SEG BL_Kline_SetBaudrate_Wrapper          ; 0x0024E
 
         ; ------------------------------------------------------------
         ; RAM/paged global @0x250 [low]  W:{-}
         ; R:{?KWP_SessionTick_Helper3,BL_KLine_ProtoInit,BL_Kline_InitBaud_Default,BL_Kline_KwpProtocol_SM,BL_Prog_DeferredResponse_SM,KWP_BL_SID_10_StartDiagSession_progB}
         ; ------------------------------------------------------------
         ; data @0x250 (2 bytes)
-        DB      008H,000H
 
         ; ------------------------------------------------------------
         ; RAM/paged global @0x252 [low]  W:{-}
         ; R:{BL_KLine_ProtoInit,BL_Kline_Comm_Rearm,BL_Kline_KwpProtocol_SM,BL_Prog_DeferredResponse_SM}
         ; ------------------------------------------------------------
         ; data @0x252 (2 bytes)
-        DB      0A8H,0C7H
+        DW      SOF BL_Kline_SetRxErrIrqEnables, SEG BL_Kline_SetRxErrIrqEnables          ; 0x00252
 
         ; ------------------------------------------------------------
         ; RAM/paged global @0x254 [low]  W:{-}
         ; R:{BL_KLine_ProtoInit,BL_Kline_Comm_Rearm,BL_Kline_KwpProtocol_SM,BL_Prog_DeferredResponse_SM}
         ; ------------------------------------------------------------
         ; data @0x254 (2 bytes)
-        DB      008H,000H
 
         ; ------------------------------------------------------------
         ; (likely) RAM/paged global @0x256 [low]  W:{-}  R:{BL_Kline_SendByte_Blocking}
         ; ------------------------------------------------------------
         ; data @0x256 (2 bytes)
-        DB      0DCH,0C7H
-
-        ; ------------------------------------------------------------
-        ; (likely) RAM/paged global @0x258 [low]  W:{-}  R:{BL_Kline_SendByte_Blocking}
-        ; ------------------------------------------------------------
-        ; data @0x258 (2 bytes)
-        DB      008H,000H
+        DW      SOF q_BL_Kline_TxByte_FromBuf, SEG q_BL_Kline_TxByte_FromBuf          ; 0x00256
 
         ; ------------------------------------------------------------
         ; (likely) RAM/paged global @0x25a [low]  W:{-}  R:{CCP_Main_Task}
         ; ------------------------------------------------------------
         ; data @0x25a (166 bytes)
-        DB      0A0H,0A3H,008H,000H,04CH,0B3H,008H,000H,0A6H,0A8H,008H,000H,0F6H,0B0H,008H,000H
+        DW      SOF CommObj_Manager_Init, SEG CommObj_Manager_Init          ; 0x0025A
+        DW      SOF CommObj_Tp_Dispatch, SEG CommObj_Tp_Dispatch          ; 0x0025E
+        DW      SOF CommObj_Tp_OnRxFrame, SEG CommObj_Tp_OnRxFrame          ; 0x00262
+        DW      SOF CommObj_Tp_TxStateMachine, SEG CommObj_Tp_TxStateMachine          ; 0x00266
         DB      0DEH,004H,000H,000H,0C2H,004H,000H,000H,040H,004H,000H,000H,064H,004H,000H,000H
-        DB      0F2H,093H,008H,000H,0D0H,086H,008H,000H,04EH,085H,008H,000H,06EH,083H,008H,000H
-        DB      076H,09BH,008H,000H,076H,09BH,008H,000H,076H,09BH,008H,000H,076H,09BH,008H,000H
-        DB      076H,09BH,008H,000H,076H,09BH,008H,000H,076H,09BH,008H,000H,028H,03FH,000H,000H
-        DB      0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,060H,0C1H,000H,000H,0FFH,0FFH,0FFH,0FFH
+        DW      SOF BL_download_service_loop, SEG BL_download_service_loop          ; 0x0027A
+        DW      SOF BL_Crc_Verify_Step, SEG BL_Crc_Verify_Step          ; 0x0027E
+        DW      SOF BL_Flash_RamDriver_CopyExecWipe, SEG BL_Flash_RamDriver_CopyExecWipe          ; 0x00282
+        DW      SOF Elevated_Write_Routine, SEG Elevated_Write_Routine          ; 0x00286
+        DW      SOF shared_rets_89b76, SEG shared_rets_89b76          ; 0x0028A
+        DW      SOF shared_rets_89b76, SEG shared_rets_89b76          ; 0x0028E
+        DW      SOF shared_rets_89b76, SEG shared_rets_89b76          ; 0x00292
+        DW      SOF shared_rets_89b76, SEG shared_rets_89b76          ; 0x00296
+        DW      SOF shared_rets_89b76, SEG shared_rets_89b76          ; 0x0029A
+        DW      SOF shared_rets_89b76, SEG shared_rets_89b76          ; 0x0029E
+        DW      SOF shared_rets_89b76, SEG shared_rets_89b76          ; 0x002A2
+        DB      028H,03FH,000H,000H,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,060H,0C1H,000H,000H
         DB      0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH
         DB      0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH
         DB      0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH
         DB      0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH
-        DB      0FFH,0FFH,0FFH,0FFH,0FFH,0FFH
+        DB      0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH
 
         ; ------------------------------------------------------------
         ; RAM/paged global @0x300 [low]  W:{-}  R:{KWP_Response_Flush,KWP_Session_Tick}
@@ -447,20 +440,30 @@ BOOTLOW SECTION CODE AT 00000H
         DB      000H,000H,00AH,000H,000H,000H,00BH,000H,000H,000H,00CH,000H,000H,000H,00DH,000H
         DB      000H,000H,00EH,000H,000H,000H,00FH,000H,000H,000H,009H,000H,0B6H,097H,03EH,097H
         DB      0C8H,097H,066H,097H,08EH,097H,02AH,097H,052H,097H,07AH,097H,0C8H,097H,0A2H,097H
-        DB      000H,000H,001H,000H,011H,080H,0F0H,000H,000H,000H,000H,000H,0E2H,09AH,008H,000H
-        DB      0E2H,09AH,008H,000H,001H,000H,030H,003H,000H,000H,086H,0B2H,0EAH,0B2H,06EH,0B1H
-        DB      03EH,0B3H,03EH,0B3H,02AH,0B2H,00AH,0B3H,0C8H,0B3H,0C8H,0B3H,0C8H,0B3H,0D8H,0B3H
-        DB      0CCH,0B3H,0D0H,0B3H,0D0H,0B3H,0E0H,0B3H,0E0H,0B3H,0D4H,0B3H,058H,0E5H,004H,001H
-        DB      001H,000H,0AEH,0C1H,007H,000H,000H,000H,001H,001H,000H,000H,006H,000H,010H,000H
-        DB      001H,000H,000H,000H,000H,000H,000H,000H,04AH,0B7H,008H,000H,0A4H,0B4H,008H,000H
-        DB      042H,0B7H,008H,000H,000H,000H,000H,000H,006H,000H,01FH,000H,001H,000H,000H,000H
-        DB      000H,000H,000H,000H,05CH,0B7H,008H,000H,054H,0B7H,008H,000H,06AH,0B7H,008H,000H
+        DB      000H,000H,001H,000H,011H,080H,0F0H,000H,000H,000H,000H,000H
+        DW      SOF BL_Kline_Service_Dispatch, SEG BL_Kline_Service_Dispatch          ; 0x0033C
+        DW      SOF BL_Kline_Service_Dispatch, SEG BL_Kline_Service_Dispatch          ; 0x00340
+        DB      001H,000H,030H,003H,000H,000H,086H,0B2H,0EAH,0B2H,06EH,0B1H,03EH,0B3H,03EH,0B3H
+        DB      02AH,0B2H,00AH,0B3H,0C8H,0B3H,0C8H,0B3H,0C8H,0B3H,0D8H,0B3H,0CCH,0B3H,0D0H,0B3H
+        DB      0D0H,0B3H,0E0H,0B3H,0E0H,0B3H,0D4H,0B3H,058H,0E5H,004H,001H,001H,000H,0AEH,0C1H
+        DB      007H,000H,000H,000H,001H,001H,000H,000H,006H,000H,010H,000H,001H,000H,000H,000H
+        DB      000H,000H,000H,000H
+        DW      SOF KWP_Disp_RespFlush_Ch0, SEG KWP_Disp_RespFlush_Ch0          ; 0x00388
+        DW      SOF shared_rets_8b4a4, SEG shared_rets_8b4a4          ; 0x0038C
+        DW      SOF KWP_Disp_ResetRx_Ch0, SEG KWP_Disp_ResetRx_Ch0          ; 0x00390
+        DB      000H,000H,000H,000H,006H,000H,01FH,000H,001H,000H,000H,000H,000H,000H,000H,000H
+        DW      SOF KWP_Disp_EnterProg_Ch1, SEG KWP_Disp_EnterProg_Ch1          ; 0x003A4
+        DW      SOF KWP_Disp_EnterStd_Ch1, SEG KWP_Disp_EnterStd_Ch1          ; 0x003A8
+        DW      SOF KWP_Disp_ResetRx_Ch1, SEG KWP_Disp_ResetRx_Ch1          ; 0x003AC
         DB      000H,0FFH,000H,000H,001H,000H,001H,000H,001H,001H,000H,000H,000H,000H,000H,000H
-        DB      072H,0B7H,008H,000H,0A4H,0B4H,008H,000H,0E0H,0B7H,008H,000H,001H,000H,000H,000H
-        DB      0FFH,0FFH,0FFH,0FFH,002H,000H,001H,000H,0FFH,0FFH,0FFH,0FFH,003H,000H,002H,000H
-        DB      0FFH,0FFH,0FFH,0FFH,003H,003H,000H,002H,078H,003H,000H,000H,0CCH,003H,000H,000H
-        DB      06CH,003H,000H,000H,0B6H,0C1H,0E6H,0C1H,036H,0B8H,03AH,0B8H,036H,0B8H,03AH,0B8H
-        DB      03AH,0B8H,03EH,0B8H,032H,0B8H,042H,0B8H,04AH,0B8H,046H,0B8H,080H,025H,000H,000H
+        DW      SOF KWP_Dispatch_TesterPresentProg, SEG KWP_Dispatch_TesterPresentProg          ; 0x003C0
+        DW      SOF shared_rets_8b4a4, SEG shared_rets_8b4a4          ; 0x003C4
+        DW      SOF KWP_Disp_ResetRx_Ch2, SEG KWP_Disp_ResetRx_Ch2          ; 0x003C8
+        DB      001H,000H,000H,000H,0FFH,0FFH,0FFH,0FFH,002H,000H,001H,000H,0FFH,0FFH,0FFH,0FFH
+        DB      003H,000H,002H,000H,0FFH,0FFH,0FFH,0FFH,003H,003H,000H,002H,078H,003H,000H,000H
+        DB      0CCH,003H,000H,000H,06CH,003H,000H,000H,0B6H,0C1H,0E6H,0C1H,036H,0B8H,03AH,0B8H
+        DB      036H,0B8H,03AH,0B8H,03AH,0B8H,03EH,0B8H,032H,0B8H,042H,0B8H,04AH,0B8H,046H,0B8H
+        DB      080H,025H,000H,000H
         ; SID 0x10 selector 05: request exact 125000 baud (24 MHz, BRS=0, reload=5).
         DB      000H,04BH,000H,000H,000H,096H,000H,000H,000H,0E1H,000H,000H,048H,0E8H,001H,000H
         DB      068H,0C9H,05EH,0CAH,086H,0CBH,0AEH,0CBH,0E4H,0CBH,026H,0CCH,07AH,0CCH,0CAH,0CCH
@@ -486,30 +489,65 @@ BOOTLOW SECTION CODE AT 00000H
         ; ------------------------------------------------------------
         ; data @0x4d4 (304 bytes)
         DB      000H,0C0H,000H,000H,0FFH,0C1H,000H,000H,002H,000H,0D4H,004H,000H,000H,001H,000H
-        DB      081H,085H,090H,0FFH,0D2H,0B5H,008H,000H,010H,007H,007H,007H,0E0H,0DEH,008H,000H
-        DB      011H,000H,004H,007H,0BCH,0DFH,008H,000H,01AH,007H,007H,007H,08AH,0B6H,008H,000H
+        DB      081H,085H,090H,0FFH
+        DW      SOF KWP_BL_SID_10_StartDiagnosticSession, SEG KWP_BL_SID_10_StartDiagnosticSession          ; 0x004E8
+        DB      010H,007H,007H,007H
+        DW      SOF KWP_BL_SID_11_ECUReset, SEG KWP_BL_SID_11_ECUReset          ; 0x004F0
+        DB      011H,000H,004H,007H
+        DW      SOF KWP_BL_SID_1A_ReadEcuIdentification, SEG KWP_BL_SID_1A_ReadEcuIdentification          ; 0x004F8
+        DB      01AH,007H,007H,007H
+        DW      SOF KWP_BL_SID_20_StopDiagnosticSession, SEG KWP_BL_SID_20_StopDiagnosticSession          ; 0x00500
         ; SID 0x23: route memory reads through ReadGate at 0x08F600 (raw fallback retained).
-        DB      020H,007H,007H,007H,000H,0F6H,008H,000H,023H,007H,007H,007H,066H,0E2H,008H,000H
-        DB      027H,000H,007H,007H,0B4H,0B6H,008H,000H,028H,000H,007H,007H,0B4H,0B6H,008H,000H
+        DB      020H,007H,007H,007H,000H,0F6H,008H,000H,023H,007H,007H,007H
+        DW      SOF KWP_BL_SID_27_SecurityAccess, SEG KWP_BL_SID_27_SecurityAccess          ; 0x00510
+        DB      027H,000H,007H,007H
+        DW      SOF KWP_BL_SID_28_29_CommunicationControl, SEG KWP_BL_SID_28_29_CommunicationControl          ; 0x00518
+        DB      028H,000H,007H,007H
+        DW      SOF KWP_BL_SID_28_29_CommunicationControl, SEG KWP_BL_SID_28_29_CommunicationControl          ; 0x00520
         ; SID 0x34: DownloadGate at 0x08F604 selects compressed or ordinary downloads.
-        DB      029H,000H,007H,007H,038H,0E5H,008H,000H,031H,007H,007H,007H,004H,0F6H,008H,000H
+        DB      029H,000H,007H,007H
+        DW      SOF KWP_BL_SID_31_StartRoutineByAddress, SEG KWP_BL_SID_31_StartRoutineByAddress          ; 0x00528
+        DB      031H,007H,007H,007H,004H,0F6H,008H,000H
         ; SID 0x36: TransferGate at 0x08F608 validates/decodes compressed programming blocks.
-        DB      034H,000H,004H,000H,008H,0F6H,008H,000H,036H,000H,004H,000H,006H,0E9H,008H,000H
-        DB      037H,000H,004H,000H,058H,0E9H,008H,000H,03BH,000H,004H,000H,000H,0EBH,008H,000H
-        DB      03DH,007H,000H,007H,0FEH,0B6H,008H,000H,03EH,007H,007H,007H,081H,085H,082H,086H
-        DB      096H,0BEH,008H,000H,010H,007H,007H,007H,007H,000H,0E0H,0DEH,008H,000H,011H,000H
-        DB      004H,000H,000H,000H,0BCH,0DFH,008H,000H,01AH,007H,007H,000H,000H,000H,07CH,0C2H
+        DB      034H,000H,004H,000H,008H,0F6H,008H,000H,036H,000H,004H,000H
+        DW      SOF KWP_BL_SID_37_RequestTransferExit, SEG KWP_BL_SID_37_RequestTransferExit          ; 0x00540
+        DB      037H,000H,004H,000H
+        DW      SOF KWP_BL_SID_3B_WriteDataByLocalId, SEG KWP_BL_SID_3B_WriteDataByLocalId          ; 0x00548
+        DB      03BH,000H,004H,000H
+        DW      SOF KWP_BL_SID_3D_WriteMemoryByAddress, SEG KWP_BL_SID_3D_WriteMemoryByAddress          ; 0x00550
+        DB      03DH,007H,000H,007H
+        DW      SOF KWP_BL_SID_3E_TesterPresent, SEG KWP_BL_SID_3E_TesterPresent          ; 0x00558
+        DB      03EH,007H,007H,007H,081H,085H,082H,086H
+        DW      SOF KWP_BL_SID_10_StartDiagSession_progB, SEG KWP_BL_SID_10_StartDiagSession_progB          ; 0x00564
+        DB      010H,007H,007H,007H,007H,000H
+        DW      SOF KWP_BL_SID_11_ECUReset, SEG KWP_BL_SID_11_ECUReset          ; 0x0056E
+        DB      011H,000H,004H,000H,000H,000H
+        DW      SOF KWP_BL_SID_1A_ReadEcuIdentification, SEG KWP_BL_SID_1A_ReadEcuIdentification          ; 0x00578
+        DB      01AH,007H,007H,000H,000H,000H
+        DW      SOF KWP_BL_SID_20_StopDiagSession_progB, SEG KWP_BL_SID_20_StopDiagSession_progB          ; 0x00582
         ; Mirror the SID 0x23 ReadGate pointer in the second diagnostic dispatch table.
-        DB      008H,000H,020H,007H,007H,007H,007H,000H,000H,0F6H,008H,000H,023H,007H,007H,007H
-        DB      000H,000H,066H,0E2H,008H,000H,027H,007H,007H,000H,007H,000H,038H,0E5H,008H,000H
+        DB      020H,007H,007H,007H,007H,000H,000H,0F6H,008H,000H,023H,007H,007H,007H,000H,000H
+        DW      SOF KWP_BL_SID_27_SecurityAccess, SEG KWP_BL_SID_27_SecurityAccess          ; 0x00596
+        DB      027H,007H,007H,000H,007H,000H
+        DW      SOF KWP_BL_SID_31_StartRoutineByAddress, SEG KWP_BL_SID_31_StartRoutineByAddress          ; 0x005A0
         ; Mirror SID 0x34 DownloadGate here; the SID 0x36 pointer follows on the next row.
         DB      031H,007H,007H,000H,007H,000H,004H,0F6H,008H,000H,034H,000H,004H,000H,000H,000H
         ; Complete the second table's SID 0x36 TransferGate pointer (0x08F608).
-        DB      008H,0F6H,008H,000H,036H,000H,004H,000H,000H,000H,006H,0E9H,008H,000H,037H,000H
-        DB      004H,000H,000H,000H,058H,0E9H,008H,000H,03BH,000H,004H,000H,000H,000H,000H,0EBH
-        DB      008H,000H,03DH,007H,000H,000H,000H,000H,098H,0C3H,008H,000H,03EH,007H,007H,007H
-        DB      007H,000H,09EH,0C3H,008H,000H,081H,007H,000H,000H,000H,000H,0C4H,0C3H,008H,000H
-        DB      082H,007H,000H,000H,000H,000H,0E0H,0C3H,008H,000H,083H,007H,007H,007H,000H,000H
+        DB      008H,0F6H,008H,000H,036H,000H,004H,000H,000H,000H
+        DW      SOF KWP_BL_SID_37_RequestTransferExit, SEG KWP_BL_SID_37_RequestTransferExit          ; 0x005BE
+        DB      037H,000H,004H,000H,000H,000H
+        DW      SOF KWP_BL_SID_3B_WriteDataByLocalId, SEG KWP_BL_SID_3B_WriteDataByLocalId          ; 0x005C8
+        DB      03BH,000H,004H,000H,000H,000H
+        DW      SOF KWP_BL_SID_3D_WriteMemoryByAddress, SEG KWP_BL_SID_3D_WriteMemoryByAddress          ; 0x005D2
+        DB      03DH,007H,000H,000H,000H,000H
+        DW      SOF KWP_BL_SID_3E_TesterPresent_progB, SEG KWP_BL_SID_3E_TesterPresent_progB          ; 0x005DC
+        DB      03EH,007H,007H,007H,007H,000H
+        DW      SOF KWP_BL_SID_81_StartCommunication, SEG KWP_BL_SID_81_StartCommunication          ; 0x005E6
+        DB      081H,007H,000H,000H,000H,000H
+        DW      SOF KWP_BL_SID_82_StopCommunication, SEG KWP_BL_SID_82_StopCommunication          ; 0x005F0
+        DB      082H,007H,000H,000H,000H,000H
+        DW      SOF KWP_BL_SID_83_AccessTimingParameters, SEG KWP_BL_SID_83_AccessTimingParameters          ; 0x005FA
+        DB      083H,007H,007H,007H,000H,000H
 
         ; ------------------------------------------------------------
         ; (likely) RAM/paged global @0x604 [low]  W:{-}  R:{KWP_BL_SID_10_StartDiagnosticSession}

@@ -4,6 +4,7 @@ $MOD167
 $SEGMENTED
 $INCLUDE (REG167.INC)
 $INCLUDE (zone_syms.inc)
+$INCLUDE (boot_syms.inc)
 
 PUBLIC  KWP_Copy_Resp_Buffer, KWP_Svc_Permission_Gate, Nop_dfc04, Tail_rt_callfar_via_r5r4_c98
 

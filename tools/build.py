@@ -41,7 +41,8 @@ import layout  # noqa: E402
 
 REPO = os.path.dirname(HERE)
 FW_DIR = os.path.join(REPO, "firmware")
-INC = [os.path.join(FW_DIR, "inc"), os.path.join(FW_DIR, "cal"), os.path.join(FW_DIR, "custom")]
+INC = [os.path.join(FW_DIR, "inc"), os.path.join(FW_DIR, "cal"), os.path.join(FW_DIR, "custom"),
+       layout.GEN_ASM_INC]
 FLASH = 0x80000
 CAL_FILE, CAL_AT = os.path.join(FW_DIR, "cal", "opengk01.dat"), 0x10000
 LAYOUT = os.path.join(FW_DIR, "layout.txt")
@@ -102,26 +103,34 @@ def _file(d):
     return f.decode() if isinstance(f, bytes) else f
 
 
-def link(unit, files, origin=0):
-    srcs = [(f, open(f, "rb").read()) for f in files]
-    r = openc166.assemble_many(srcs, include_dirs=INC, origin=origin)
-    warn = report(unit, r)
+def place_unit(unit, r):
     n = 0
     if r.ok:
         for ch in r.chunks:
             place(unit, ch.address, ch.data)
             n += len(ch.data)
-    return r, n, warn
+    return n
 
 
 # ---- bsw ------------------------------------------------------------------------------
+# The bootloader and its boot2 extensions link first: the other units reach its entry
+# points through the build/gen/inc/boot_syms.inc this writes (layout.link_boot).
+r, boot_symbols = layout.link_boot(FW_DIR, INC)
+report("bsw/bootloader.a66", r)
+n = place_unit("bsw/bootloader.a66", r)
+print("bsw   %-28s %6d bytes%s" % ("bootloader.a66 + boot2 ext", n, "" if r.ok else "  FAILED"))
+boot_unit = {os.path.normpath(os.path.join(FW_DIR, f)) for f in layout.BOOT_UNIT}
 for f in sorted(glob.glob(os.path.join(FW_DIR, "bsw", "*.a66"))):
-    r, n, w = link("bsw/" + os.path.basename(f), [f])
+    if os.path.normpath(f) in boot_unit:
+        continue
+    r = openc166.assemble_many([(f, open(f, "rb").read())], include_dirs=INC, origin=0)
+    report("bsw/" + os.path.basename(f), r)
+    n = place_unit("bsw/" + os.path.basename(f), r)
     print("bsw   %-28s %6d bytes%s" % (os.path.basename(f), n, "" if r.ok else "  FAILED"))
 
 # ---- asw (+ custom) --------------------------------------------------------------------
 asw = sorted(glob.glob(os.path.join(FW_DIR, "asw", "**", "*.a66"), recursive=True))
-custom = sorted(glob.glob(os.path.join(FW_DIR, "custom", "**", "*.a66"), recursive=True))
+custom = [f for f in layout.asw_sources(FW_DIR) if f not in asw]
 asw_symbols = {}
 try:
     c_mods = cc.compile_all(INC)
@@ -219,7 +228,7 @@ for z, (first, last) in enumerate(zones):
 
 # ---- checksums ----------------------------------------------------------------------
 # Cover both protected boot2 extensions, without including the coherence trailer.
-boot_end = max(asw_symbols[name] for name in ('OGK_KwpProgrammingReceiveEnd', 'OGK_KwpCompressionEnd'))
+boot_end = max(boot_symbols[name] for name in ('OGK_KwpProgrammingReceiveEnd', 'OGK_KwpCompressionEnd'))
 if boot_end > 0x8FFF0:
     sys.exit('custom KWP code overlaps the boot coherence trailer')
 img[0x3EFC:0x3F00] = (boot_end - 1).to_bytes(4, 'little')

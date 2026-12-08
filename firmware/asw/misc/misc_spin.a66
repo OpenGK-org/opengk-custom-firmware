@@ -5,6 +5,7 @@ $MOD167
 $SEGMENTED
 $INCLUDE (REG167.INC)
 $INCLUDE (zone_syms.inc)
+$INCLUDE (boot_syms.inc)
 
 PUBLIC  ADCINT_handler_02B0, Acq_Crank_Segment_02A8, CAN_push_message_into_buffer_0314, CC0INT_Handler_0250, CC10INT_handler_0278, CC11INT_handler_027C
 PUBLIC  CC13INT_handler_0284, CC14INT_handler_0288, CC15INT_handler_028C, CC16INT_handler_02D0, CC17INT_handler_02D4, CC19INT_handler_02DC

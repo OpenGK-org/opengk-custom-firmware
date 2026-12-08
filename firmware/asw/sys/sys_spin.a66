@@ -5,6 +5,7 @@ $MOD167
 $SEGMENTED
 $INCLUDE (REG167.INC)
 $INCLUDE (zone_syms.inc)
+$INCLUDE (boot_syms.inc)
 
 PUBLIC  SpinHalt_a040c
 EXTERN  BL_Exit_ProgSession:NEAR, BL_Set_Mode_Status:NEAR, CC26INT_Imob_Reset:NEAR, CCP_Main_Task:NEAR
@@ -27,8 +28,13 @@ SpinHalt_a040c:
         DW      SOF KWP_CommObj_SetPending, SEG KWP_CommObj_SetPending          ; 0xA041C
         DW      SOF Nop_dfc02, SEG Nop_dfc02          ; 0xA0420
         DW      SOF Nop_dfc04, SEG Nop_dfc04          ; 0xA0424
-        DB      0BEH,0A4H,008H,000H,0CCH,0A7H,008H,000H
-        DB      0C0H,0A6H,008H,000H,098H,0A5H,008H,000H,04AH,0A8H,008H,000H,0F6H,0A4H,008H,000H
+        ; the bootloader's communication-object entry points
+        DW      SOF CommObj_ReadMailboxStatus, SEG CommObj_ReadMailboxStatus          ; 0xA0428
+        DW      SOF CommObj_SetPendingByHandle, SEG CommObj_SetPendingByHandle          ; 0xA042C
+        DW      SOF CommObj_Tp_SubmitSegment, SEG CommObj_Tp_SubmitSegment          ; 0xA0430
+        DW      SOF CommObj_Tp_Send, SEG CommObj_Tp_Send          ; 0xA0434
+        DW      SOF CommObj_ClearPendingFlagByHandle, SEG CommObj_ClearPendingFlagByHandle          ; 0xA0438
+        DW      SOF CommObj_Tp_SetTxData, SEG CommObj_Tp_SetTxData          ; 0xA043C
         DW      SOF BL_Exit_ProgSession, SEG BL_Exit_ProgSession          ; 0xA0440
         DB      0FAH,028H,028H,000H,00AH,029H,028H,000H
         ; KWP BL ReadEcuId descriptor-table pointer 0

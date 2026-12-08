@@ -15,6 +15,8 @@ LZSS_OUTPUT EQU 0C400H        ; 2 KiB extended XRAM, application already stopped
 bl_prog_state EQU 0E7C1H
 SFR_XPERCON DEFR 0F024H
 PUBLIC OGK_KwpCompressionEnd
+EXTERN KWP_BL_SID_23_ReadMemoryByAddress:FAR, KWP_BL_SID_34_RequestDownload:FAR
+EXTERN KWP_BL_SID_36_TransferData:FAR, BL_Check_Address_Range_Access:FAR
 
 OGK_KWP_LZSS SECTION CODE AT 08F600H
     JMPS SEG ReadGate,SOF ReadGate
@@ -35,7 +37,7 @@ ReadGate:
     MOV R15,#1
     JMPR cc_UC,SaveRegisters
 RawRead:
-    JMPS 8,0E10CH
+    JMPS SEG KWP_BL_SID_23_ReadMemoryByAddress,SOF KWP_BL_SID_23_ReadMemoryByAddress
 DownloadGate:
     MOV R15,#2
     JMPR cc_UC,SaveRegisters
@@ -50,7 +52,7 @@ TransferGate:
     MOV R15,#3
     JMPR cc_UC,SaveRegisters
 RawTransfer:
-    JMPS 8,0E896H
+    JMPS SEG KWP_BL_SID_36_TransferData,SOF KWP_BL_SID_36_TransferData
 
 SaveRegisters:
     PUSH R1
@@ -138,7 +140,7 @@ CheckReadRange:
     ADD R14,#12
     AND R14,#03FFFH
     MOV R15,#3
-    CALLS 8,0DBEAH
+    CALLS SEG BL_Check_Address_Range_Access,SOF BL_Check_Address_Range_Access
     MOVB RL4,kwp_nrc
     JMPA cc_NE,RestoreRegisters
     MOV R8,bl_mem_addr
@@ -234,7 +236,7 @@ StartDownload:
     MOVB RL5,#0
     MOVB [R4+#3],RL5
 OriginalDownload:
-    CALLS 8,0E7D0H
+    CALLS SEG KWP_BL_SID_34_RequestDownload,SOF KWP_BL_SID_34_RequestDownload
     MOVB RL4,kwp_nrc
     JMPA cc_NE,RestoreRegisters
     MOV R4,[R0]
@@ -306,7 +308,7 @@ ProgramDecoded:
     MOV R4,[R0+#2]
     ADD R4,#1
     MOV kwp_msg_len,R4
-    CALLS 8,0E896H
+    CALLS SEG KWP_BL_SID_36_TransferData,SOF KWP_BL_SID_36_TransferData
     MOV R4,[R0]
     MOV kwp_req_ptr,R4
     JMPA cc_UC,RestoreRegisters

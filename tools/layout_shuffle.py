@@ -22,7 +22,8 @@ import layout  # noqa: E402
 
 REPO = os.path.dirname(HERE)
 FW = os.path.join(REPO, "firmware")
-INC = [os.path.join(FW, "inc"), os.path.join(FW, "cal")]
+INC = [os.path.join(FW, "inc"), os.path.join(FW, "cal"), os.path.join(FW, "custom"),
+       os.path.join(os.path.dirname(FW), "build", "gen", "inc")]   # boot_syms.inc (layout.link_boot)
 
 
 def write(path, regions):
@@ -56,8 +57,10 @@ def main():
         r["items"] = keep
     free["items"] = moved
 
-    files = sorted(glob.glob(os.path.join(FW, "asw", "**", "*.a66"), recursive=True))
-    files += sorted(glob.glob(os.path.join(FW, "custom", "**", "*.a66"), recursive=True))
+    rb, _ = layout.link_boot(FW, INC)     # writes boot_syms.inc, which the application includes
+    if not rb.ok:
+        sys.exit("boot link failed")
+    files = layout.asw_sources(FW)
     while True:
         write(a.output, regions)
         r, addr, _ = layout.link(files, INC, a.output, FW,

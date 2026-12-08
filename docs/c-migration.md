@@ -17,9 +17,10 @@ The bootloader goes **last**, not first:
 
 - it is about 12,500 lines and 200 functions (KWP2000, CAN, flash programming,
   cstart);
-- other code jumps to fixed addresses inside it: the reset vector,
-  `custom/kwp_program_rx.a66` and `custom/kwp_compression.a66` use hardcoded
-  entry points such as `JMPS 8,0E10CH`. A rewrite moves all of them;
+- other code jumped to fixed addresses inside it (the reset vector, page 0's
+  KWP tables, `custom/kwp_program_rx.a66` and `custom/kwp_compression.a66` with
+  `JMPS 8,0E10CH`), so a rewrite would have moved all of them. Symbolic since
+  Phase 4a;
 - it is the recovery path. A bug there turns a bad flash into bench/BSL
   recovery instead of a reflash over K-line.
 
@@ -943,7 +944,38 @@ assembly" below). What was measured:
 ### Phase 4: the bootloader
 
 First make its entry points symbolic across link units (export the bsw symbol
-table to the asw link, remove the hardcoded `JMPS 8,...`), then rewrite it. The
+table to the asw link, remove the hardcoded `JMPS 8,...`), then rewrite it.
+
+**4a, symbolic entry points (2026-12-08, image byte-identical).** The
+bootloader is `$SEGMENTED` at 088000H and links first, together with
+`custom/kwp_program_rx.a66` and `custom/kwp_compression.a66` (boot2), as one
+unit (`layout.BOOT_UNIT`, `layout.link_boot`). Its `PUBLIC` labels are written
+to `build/gen/inc/boot_syms.inc` (and `boot_syms.h` for C), which `boot_low`
+and the application modules that call into it include. What changed:
+
+- 67 functions that had only a `; ======== NAME (@addr)` header got a label.
+  The four NMI stubs at 0F42EH-0F43AH are `NMITRAP_handler`(`_F432` ...), the
+  body at 0F43EH `NMITRAP_handler_body`. `L_CC80` (after the `JMPR cc_ULE`) is
+  where kwp_program_rx returns on a timeout.
+- page 0's 73 far pointers into the bootloader (the KWP service, session and
+  K-line tables) are `DW SOF name, SEG name`; so are the ones in the
+  application's tables at 0A0428H, 0A2334H, 0A2816H and 0A284EH, and the
+  vectors' `JMPS`. `zone_syms.inc` no longer has bootloader addresses.
+- `callers.py` reads page 0 from the built image.
+
+Checked by a shift test: with a NOP inserted before cstart, every one of the
+121 words outside the bootloader that changed moved by exactly 2 and nothing else
+changed but the two checksums; every remaining `(offset, 0008H)` word left
+unmoved that matches a bootloader label decodes as an instruction. Still
+numeric, as data rather than entry points: the exec/CCP flash-back addresses
+088000H-088004H (`exec.a66`, `comm_ccp_5.a66`), the Boot checksum range in
+boot_info, and the bootloader's own references into page 0 and the pinned
+tables at 0A0410H on. Inside the bootloader, cstart's RAM tests pass return
+addresses as immediates (`MOV R4,#081F6H`); those stay in assembly. Before C
+moves code inside the bootloader (4b), its other numeric self-references need
+the same scan `make reloc` does for the application.
+
+The
 reset code, register self-test and RAM march tests stay in assembly. Test a full
 KWP flashing session in the simulator, then on the bench with BSL recovery at
 hand. The remaining `custom/kwp_*` modules move with it.

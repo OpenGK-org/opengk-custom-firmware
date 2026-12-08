@@ -19,6 +19,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "boot_syms.h"
 
 void Tail_f0a6818_5b8(void) __asm__("TAIL_F0A6818_5B8");
 void L_A65BE(void) __asm__("L_A65BE");
@@ -34,7 +35,7 @@ void CCP_Check_Checksum(void) __asm__("CCP_CHECK_CHECKSUM");
 
 void CCP_Svc_Prog_DAQ(unsigned char *msg) __asm__("CCP_SVC_PROG_DAQ");
 void CCP_Set_EngineFlags(unsigned char *msg) __asm__("CCP_SET_ENGINEFLAGS");
-/* the bootloader's transport layer, at fixed addresses (bootloader.a66) */
+/* the bootloader's transport layer (bootloader.a66, addresses from its link) */
 typedef void (*tp_fn)(unsigned char obj);
 #define CommObj_Tp_TxStateMachine ((tp_fn)(unsigned long)CommObj_Tp_TxStateMachine__addr)
 #define CommObj_Tp_OnRxFrame ((tp_fn)(unsigned long)CommObj_Tp_OnRxFrame__addr)

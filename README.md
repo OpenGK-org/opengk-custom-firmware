@@ -78,7 +78,10 @@ firmware/
   bsw/
     boot_low.a66      0x00000  interrupt/trap vector table + runtime helpers
     boot_info.a66     0x03E00  IDs, Boot checksum table
-    bootloader.a66    0x88000  seg-8 bootloader
+    bootloader.a66    0x88000  seg-8 bootloader; linked with custom/kwp_program_rx.a66 and
+                               custom/kwp_compression.a66 (boot2), first: its PUBLIC entry
+                               points become build/gen/inc/boot_syms.inc (and boot_syms.h)
+                               for boot_low and the application
   asw/                0xA0000  application, one file per module
     ivvt/ knk/ lam/ maf/ iga/ ...   engine functions, a directory per subsystem
     comm/                           KWP2000, CCP, OBD
@@ -89,7 +92,7 @@ firmware/
   cal/
     opengk01.dat      0x90000  calibration image, 64 KB
     cal.inc                    every calibration label + description + ;@a2l annotation
-  custom/                      new modules (linked with asw)
+  custom/                      new modules (linked with asw, except the two boot2 ones)
   layout.txt                   where each application module goes (the linker script)
   ids.txt                      ECU identification: chassis, calibration, ASW and boot versions
   inc/

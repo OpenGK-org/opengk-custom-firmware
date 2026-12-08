@@ -5,6 +5,7 @@
 ; '#DATA16 n' keeps the 4-byte immediate form where a short form would fit:
 ; it keeps code size, and so every address, unchanged (see README).
 $MOD167
+$SEGMENTED
 $INCLUDE (REG167.INC)
 
 ; --- SFRs not in REG167.INC ---
@@ -191,7 +192,89 @@ g_f200                 EQU  0F200H
 g_f202                 EQU  0F202H
 g_f204                 EQU  0F204H
 
-SEG8    SECTION CODE AT 8000H
+; --- entry points other link units reach (boot_low's vectors and KWP tables, the
+; application, custom/kwp_*); the build exports them as build/gen/inc/boot_syms.inc ---
+PUBLIC ?BL_Kline_ChannelOp
+PUBLIC BL_Check_Address_Range_Access
+PUBLIC BL_Crc_Verify_Step
+PUBLIC BL_download_service_loop
+PUBLIC BL_EnterProgrammingSession
+PUBLIC BL_Flash_RamDriver_CopyExecWipe
+PUBLIC BL_Kline_InitBaud_Default
+PUBLIC BL_Kline_OnRxIrq
+PUBLIC BL_Kline_OnTxBufIrq
+PUBLIC BL_Kline_Service_Dispatch
+PUBLIC BL_Kline_SetBaudrate_Wrapper
+PUBLIC BL_Kline_SetRxErrIrqEnables
+PUBLIC BL_Kline_TxByte_Handler
+PUBLIC BL_Sub_8C778
+PUBLIC CommObj_ClearPendingFlagByHandle
+PUBLIC CommObj_Manager_Init
+PUBLIC CommObj_ReadMailboxStatus
+PUBLIC CommObj_SetPendingByHandle
+PUBLIC CommObj_Tp_Dispatch
+PUBLIC CommObj_Tp_OnRxFrame
+PUBLIC CommObj_Tp_Send
+PUBLIC CommObj_Tp_SetTxData
+PUBLIC CommObj_Tp_SubmitSegment
+PUBLIC CommObj_Tp_TxStateMachine
+PUBLIC cstart_reset_selftest_ramtest
+PUBLIC Elevated_Write_Routine
+PUBLIC j_BL_Kline_KwpProtocol_SM
+PUBLIC KWP_BL_SID_10_StartDiagnosticSession
+PUBLIC KWP_BL_SID_10_StartDiagSession_progB
+PUBLIC KWP_BL_SID_11_ECUReset
+PUBLIC KWP_BL_SID_1A_ReadEcuIdentification
+PUBLIC KWP_BL_SID_20_StopDiagnosticSession
+PUBLIC KWP_BL_SID_20_StopDiagSession_progB
+PUBLIC KWP_BL_SID_23_ReadMemoryByAddress
+PUBLIC KWP_BL_SID_27_SecurityAccess
+PUBLIC KWP_BL_SID_28_29_CommunicationControl
+PUBLIC KWP_BL_SID_31_StartRoutineByAddress
+PUBLIC KWP_BL_SID_34_RequestDownload
+PUBLIC KWP_BL_SID_36_TransferData
+PUBLIC KWP_BL_SID_37_RequestTransferExit
+PUBLIC KWP_BL_SID_3B_WriteDataByLocalId
+PUBLIC KWP_BL_SID_3D_WriteMemoryByAddress
+PUBLIC KWP_BL_SID_3E_TesterPresent
+PUBLIC KWP_BL_SID_3E_TesterPresent_progB
+PUBLIC KWP_BL_SID_81_StartCommunication
+PUBLIC KWP_BL_SID_82_StopCommunication
+PUBLIC KWP_BL_SID_83_AccessTimingParameters
+PUBLIC KWP_Check_ServicePermission
+PUBLIC KWP_Comm_ResetRxChannels
+PUBLIC KWP_Disp_EnterProg_Ch1
+PUBLIC KWP_Disp_EnterStd_Ch1
+PUBLIC KWP_Disp_ResetRx_Ch0
+PUBLIC KWP_Disp_ResetRx_Ch1
+PUBLIC KWP_Disp_ResetRx_Ch2
+PUBLIC KWP_Disp_RespFlush_Ch0
+PUBLIC KWP_Dispatch_TesterPresentProg
+PUBLIC KWP_Enter_ProgrammingSession
+PUBLIC KWP_Enter_StandardSession
+PUBLIC KWP_Process_Request
+PUBLIC KWP_Response_Flush
+PUBLIC KWP_SecAccess_PenaltyTick
+PUBLIC KWP_SecAccess_SetPenaltyDelay
+PUBLIC KWP_SelectServiceTable
+PUBLIC KWP_Session_Tick
+PUBLIC L_CC80
+PUBLIC L_CC88
+PUBLIC L_D02A
+PUBLIC NMITRAP_handler
+PUBLIC NMITRAP_handler_F432
+PUBLIC NMITRAP_handler_F436
+PUBLIC NMITRAP_handler_F43A
+PUBLIC q_BL_Kline_BaudSelect_w
+PUBLIC q_BL_Kline_GetChannelStatus
+PUBLIC q_BL_Kline_RxByte_ToBuf
+PUBLIC q_BL_Kline_TxByte_FromBuf
+PUBLIC shared_rets_89b76
+PUBLIC shared_rets_8b4a4
+PUBLIC shared_rets_8ed24
+EXTERN OGK_KwpProgrammingReceive:FAR
+
+SEG8    SECTION CODE AT 088000H
 
 ; ======== BL_validate_app_launch_or_download  (@0x88000) ========
         ; Bootloader decision routine (entered from cstart tail @0x882fa via jmpa 0x8000).
@@ -243,6 +326,7 @@ L_8030:              ; 0x88030
         ; flags.
         ;   - Copies/validates init data, then tail @0x882fa: jmpa 0x8000 ->
         ; BL_validate_app_launch_or_download.
+cstart_reset_selftest_ramtest:
         MOV CP,#DATA16 0F206H
         NOP
         MOV DPP0,#DATA16 024H
@@ -409,6 +493,7 @@ L_81D4:              ; 0x881d4
         JMPA cc_UC,_BL_Cstart_StackFill
 
 ; ======== BL_Clear_Ram_E000  (@0x881f6) ========
+BL_Clear_Ram_E000:
         MOV R0,#DATA16 0E000H
         MOV R1,#DATA16 0E7DEH
         MOV R2,04456H
@@ -430,6 +515,7 @@ L_81D4:              ; 0x881d4
         JMPR cc_UC,_BL_Cstart_StackFill
 
 ; ======== BL_RamTest_March  (@0x8823a) ========
+BL_RamTest_March:
         MOV ADDRSEL2,#DATA16 0FFF0H
         MOV WDTCON,#DATA16 09201H
         SRVWDT
@@ -523,6 +609,7 @@ L_82D0:              ; 0x882d0
         JMPA cc_UC,BL_validate_app_launch_or_download
 
 ; ======== ?BL_Cstart_StackFill  (@0x882fe) ========
+?BL_Cstart_StackFill:
 _BL_Cstart_StackFill:
         MOV R8,R15
         AND R8,#DATA16 08000H
@@ -2022,10 +2109,12 @@ BL_Flash_Guard_Bank10_Pre_RetOk:
         RETS
 
 ; ======== BL_Flash_GuardStub_RetOk_5  (@0x89118) ========
+BL_Flash_GuardStub_RetOk_5:
         MOVB RL4,#01H
         RETS
 
 ; ======== BL_Flash_GuardStub_RetOk_6  (@0x8911c) ========
+BL_Flash_GuardStub_RetOk_6:
         MOVB RL4,#01H
         RETS
 
@@ -2040,10 +2129,12 @@ BL_Flash_Guard_Bank10_Post_RetOk:
         RETS
 
 ; ======== BL_Flash_GuardStub_RetOk_7  (@0x89128) ========
+BL_Flash_GuardStub_RetOk_7:
         MOVB RL4,#01H
         RETS
 
 ; ======== BL_Flash_GuardStub_RetOk_8  (@0x8912c) ========
+BL_Flash_GuardStub_RetOk_8:
         MOVB RL4,#01H
         RETS
 
@@ -2060,6 +2151,7 @@ BL_Flash_Guard_Bank10_Post_RetOk:
         ; bl_exec_len bytes from bl_exec_src_ptr to bl_exec_addr_lo, servicing WDT. Stored here in flash;
         ; EXECUTED from 0x90000/0xc000.
         ; ------------------------------------------------------------
+BL_FlashDriver_RamCode_Program:
         PUSH R8
         PUSH R7
         PUSH R6
@@ -2217,6 +2309,7 @@ L_9276:              ; 0x89276
         ; 5->target) then polls to completion with a WDT-serviced timeout (DAT_00e7aa/e7ac). EXECUTED from
         ; RAM, not flash.
         ; ------------------------------------------------------------
+BL_FlashDriver_RamCode_Erase:
         PUSH R7
         MOV R7,#00H
         MOV R8,0FE52H
@@ -2487,6 +2580,7 @@ L_9560:              ; 0x89560
         JMPA cc_UC,L_9466
 
 ; ======== shared_ret_near_8956c  (@0x8956c) ========
+shared_ret_near_8956c:
         RET
 
 ; ======== BL_Timer1_Init  (@0x8956e) ========
@@ -2551,6 +2645,7 @@ BL_Kline_OnTxBufIrq:
         RETS
 
 ; ======== BL_Kline_TxByte_Handler  (@0x895e4) ========
+BL_Kline_TxByte_Handler:
         BCLR bl_mode_status_flags.01H
         MOV R4,bl_kline_chan_tbl_ptr
         MOV R5,bl_kline_baud_div_hi
@@ -2610,6 +2705,7 @@ L_967E:              ; 0x8967e
         RETS
 
 ; ======== ?BL_Kline_ChannelOp  (@0x89680) ========
+?BL_Kline_ChannelOp:
         MOV R4,bl_kline_chan_tbl_ptr
         MOV R5,bl_kline_baud_div_hi
         EXTP R5, #03H
@@ -3039,6 +3135,7 @@ BL_Kline_ASC0_Shutdown:
         RETS
 
 ; ======== shared_rets_89a64  (@0x89a64) ========
+shared_rets_89a64:
         RETS
 
 ; ======== BL_Kline_CalcBaudrateReload  (@0x89a66) ========
@@ -3105,6 +3202,7 @@ L_9ADA:              ; 0x89ada
         RETS
 
 ; ======== BL_Kline_Service_Dispatch  (@0x89ae2) ========
+BL_Kline_Service_Dispatch:
         JNB bl_mode_status_flags.05H,L_9AEC
         CALLS 008H,j_BL_Kline_KwpProtocol_SM
         RETS
@@ -3178,6 +3276,7 @@ BL_Kline_TxByte_FromBuf:
         RETS
 
 ; ======== shared_rets_89b76  (@0x89b76) ========
+shared_rets_89b76:
         RETS
 
 ; ======== BL_Routine_VerifyAndRunMTOS  (@0x89b78) ========
@@ -4131,6 +4230,7 @@ L_A444:              ; 0x8a444
         RETS
 
 ; ======== ?CommObj_Helper2  (@0x8a45c) ========
+?CommObj_Helper2:
         MOV R12,#00H
         JMPR cc_UC,L_A462
 L_A460:              ; 0x8a460
@@ -4147,6 +4247,7 @@ L_A462:              ; 0x8a462
         RETS
 
 ; ======== ?CommObj_Helper1  (@0x8a47a) ========
+?CommObj_Helper1:
         MOV [-R0],R9
         MOV R9,#00H
         JMPR cc_UC,L_A482
@@ -4180,6 +4281,7 @@ L_A4A6:              ; 0x8a4a6
         RETS
 
 ; ======== shared_rets_8a4bc  (@0x8a4bc) ========
+shared_rets_8a4bc:
         RETS
 
 ; ======== CommObj_ReadMailboxStatus  (@0x8a4be) ========
@@ -5758,6 +5860,7 @@ L_B482:              ; 0x8b482
         RETS
 
 ; ======== shared_rets_8b4a4  (@0x8b4a4) ========
+shared_rets_8b4a4:
         RETS
 
 ; ======== CommObj_Service_All  (@0x8b4a6) ========
@@ -5889,6 +5992,7 @@ KWP_Rx_Buffers_Reset:
         ; (FUN_0890b2) i.e. ENTER PROGRAMMING SESSION; else -> 5000ms. Stores kwp_session_type_idx,
         ; calls KWP_SecAccess_GrantFromFlashFlags, sets kwp_comms_flags bit 0x2000 (session active).
         ; NRC 0x12 unsupported session, 0x22 conditions.
+KWP_BL_SID_10_StartDiagnosticSession:
         MOV [-R0],R6
         JB kwp_comms_flags.0DH,L_B66C
         MOV R4,kwp_msg_len
@@ -5969,6 +6073,7 @@ L_B686:              ; 0x8b686
         ; default session: sets P3 timeout=0xffee, clears session-type idx, grants flash-flag
         ; access (KWP_SecAccess_GrantFromFlashFlags), sets bit 0x2000, NRC=0. Subsequent call
         ; (flag set) LEAVES: clears session, clears bits 0x3000 of kwp_comms_flags.
+KWP_BL_SID_20_StopDiagnosticSession:
         JB kwp_comms_flags.0DH,L_B6AA
         MOV R4,#DATA16 0FFEEH
         MOV kwp_session_p3_timeout,R4
@@ -5989,6 +6094,7 @@ L_B6AA:              ; 0x8b6aa
         ; sub-fn 0x01 -> ack (len=1, NRC=0). sub-fn 0x02 -> set kwp_comms_flags bit 0x400
         ; (suppress/queue normal comms), NRC=0. Otherwise NRC 0x22. On success, if request format
         ; == 0x28 sets kwp_comms_flags(0xfd04) bit 0x100, else clears it.
+KWP_BL_SID_28_29_CommunicationControl:
         MOVB RL4,#DATA16 022H
         MOVB kwp_nrc,RL4
         MOV R4,kwp_msg_len
@@ -6026,6 +6132,7 @@ L_B6FC:              ; 0x8b6fc
         ; KWP2000 SID 0x3E TesterPresent (bootloader router). 1-byte form -> plain ack. 2-byte
         ; form: sub-fn 0x00 -> responseRequired (len=2); sub-fn 0x80 -> responseNotRequired, set
         ; kwp_comms_flags bit 0x400; else NRC 0x12 (subFunctionNotSupported). Wrong length -> NRC 0x79.
+KWP_BL_SID_3E_TesterPresent:
         MOVB kwp_nrc,ZEROS
         MOV R4,kwp_msg_len
         CMP R4,#02H
@@ -6063,22 +6170,26 @@ L_B740:              ; 0x8b740
         ; KWP_Comm_ResetRxChannels, KWP_Response_Flush, KWP_Enter_StandardSession(arg1),
         ; KWP_Enter_ProgrammingSession(arg1/2), plus a composite TesterPresent/0x80 handler at 0x8b772.
         ; ------------------------------------------------------------
+KWP_Disp_ResetRx_Ch0:
         MOV R12,#00H
         CALLS 008H,KWP_Comm_ResetRxChannels
         RETS
 
 ; ======== KWP_Disp_RespFlush_Ch0  (@0x8b74a) ========
+KWP_Disp_RespFlush_Ch0:
         MOV R12,#00H
         MOV R13,#00H
         CALLS 008H,KWP_Response_Flush
         RETS
 
 ; ======== KWP_Disp_EnterStd_Ch1  (@0x8b754) ========
+KWP_Disp_EnterStd_Ch1:
         MOV R12,#01H
         CALLS 008H,KWP_Enter_StandardSession
         RETS
 
 ; ======== KWP_Disp_EnterProg_Ch1  (@0x8b75c) ========
+KWP_Disp_EnterProg_Ch1:
         MOVB kwp_commobj_handle_tx,ZEROS
         BCLR kwp_prog_flags.07H
         MOV R12,#01H
@@ -6086,11 +6197,13 @@ L_B740:              ; 0x8b740
         RETS
 
 ; ======== KWP_Disp_ResetRx_Ch1  (@0x8b76a) ========
+KWP_Disp_ResetRx_Ch1:
         MOV R12,#01H
         CALLS 008H,KWP_Comm_ResetRxChannels
         RETS
 
 ; ======== KWP_Dispatch_TesterPresentProg  (@0x8b772) ========
+KWP_Dispatch_TesterPresentProg:
         MOV [-R0],R6
         MOVB RL6,#00H
         JB kwp_prog_flags.0EH,L_B782
@@ -6136,6 +6249,7 @@ L_B7DC:              ; 0x8b7dc
         RETS
 
 ; ======== KWP_Disp_ResetRx_Ch2  (@0x8b7e0) ========
+KWP_Disp_ResetRx_Ch2:
         MOV R12,#02H
         CALLS 008H,KWP_Comm_ResetRxChannels
         RETS
@@ -6788,6 +6902,7 @@ L_BE94:              ; 0x8be94
         ; or BL_FlashDriver_Program (FUN_08c778) depending on DAT_00fd0a&0x20; saves/restores the flash
         ; cursor (bl_flash_cur_addr_lo/hi). Session 0x85 -> BL_EnterProgrammingSession. Sub-form req[1]==6
         ; carries a 24-bit driver load address (bounds-checked < 0x0F:B770). NRC 0x31/0x22/0x79.
+KWP_BL_SID_10_StartDiagSession_progB:
         MOV [-R0],R9
         MOV [-R0],R8
         MOV [-R0],R7
@@ -7188,6 +7303,7 @@ L_C270:              ; 0x8c270
         ; invokes the RAM flash driver (Push_To_System_Stack_Program / BL_FlashDriver_Program at 0x28a0)
         ; to tear down, then BL_FlashDriver_Finalize, clears session bits. Else (re)enters default session:
         ; P3=5000, grants flash-flag access, sets session bit, NRC=0.
+KWP_BL_SID_20_StopDiagSession_progB:
         JB kwp_comms_flags.0DH,L_C2BE
         BCLR kwp_comms_flags.0BH
         BCLR bl_prog_comm_flags.0DH
@@ -7305,6 +7421,7 @@ L_C392:              ; 0x8c392
 ; ======== KWP_BL_SID_3E_TesterPresent_progB  (@0x8c398) ========
         ; KWP2000 SID 0x3E TesterPresent - programming-session-B variant. Minimal keep-alive: NRC=0
         ; (positive ack), no side effects.
+KWP_BL_SID_3E_TesterPresent_progB:
         MOVB kwp_nrc,ZEROS
         RETS
 
@@ -7312,6 +7429,7 @@ L_C392:              ; 0x8c392
         ; KWP2000 SID 0x81 StartCommunication (bootloader, init). Sets kwp(0xfd02) comms-active bit,
         ; writes the KWP2000 key bytes 0xEF 0x8F into the response, msg_len=3, NRC=0. This is the
         ; fast-init/StartComms positive response the tester sees when opening a session.
+KWP_BL_SID_81_StartCommunication:
         BCLR bl_prog_comm_flags.03H
         BSET bl_prog_comm_flags.02H
         MOVB RL4,#DATA16 0EFH
@@ -7329,6 +7447,7 @@ L_C392:              ; 0x8c392
         ; KWP2000 SID 0x82 StopCommunication (bootloader). If session active (kwp_comms_flags 0x2000):
         ; clear bl_flash_driver_ready, call FUN_08dafa (teardown) + BL_EnterProgrammingSession, clear
         ; session bit. Else set session bit and ack. Terminates the comms layer.
+KWP_BL_SID_82_StopCommunication:
         JB kwp_comms_flags.0DH,L_C3D0
         BSET kwp_comms_flags.0DH
         MOVB kwp_nrc,ZEROS
@@ -7346,6 +7465,7 @@ L_C3D0:              ; 0x8c3d0
         ; session-type descriptor table at flash 0x614 (page 0x616) indexed by kwp_session_type_idx;
         ; per session type (0x81/0x82/0x85) returns the matching P2min/P2max/P3min/P3max/P4 set.
         ; NRC 0x12 bad sub-fn, 0x79 bad length, 0x22 invalid params on setGiven.
+KWP_BL_SID_83_AccessTimingParameters:
         MOVB RL4,#DATA16 012H
         MOVB kwp_nrc,RL4
         MOV R4,kwp_req_ptr
@@ -8268,8 +8388,9 @@ L_CC6C:              ; 0x8cc6c
         MOVB bl_kline_proto_state,RL4
         JMPA cc_UC,L_D02A
         ; Fast polled receive, with original app/error paths retained in the helper.
-        JMPS 008H,0F500H
+        JMPS SEG OGK_KwpProgrammingReceive,SOF OGK_KwpProgrammingReceive
         JMPR cc_ULE,L_CC88
+L_CC80:              ; 0x8cc80, where custom/kwp_program_rx.a66 returns on a timeout
         CALLS 008H,KWP_Set_TimingCounter_22
         JMPA cc_UC,L_D02A
 L_CC88:              ; 0x8cc88
@@ -9393,6 +9514,7 @@ L_D80A:              ; 0x8d80a
         JMPR cc_UC,L_D836
 
 ; ======== ?KWP_SessionTick_Helper4  (@0x8d816) ========
+?KWP_SessionTick_Helper4:
         JNB bl_mode_status_flags.05H,L_D81E
         MOV R12,#00H
         JMPR cc_UC,L_D820
@@ -9420,6 +9542,7 @@ L_D844:              ; 0x8d844
         JMPR cc_UC,L_D8AA
 
 ; ======== ?KWP_SessionTick_Helper3  (@0x8d84e) ========
+?KWP_SessionTick_Helper3:
         JNB bl_mode_status_flags.05H,L_D868
         JNB bl_mode_status_flags.05H,L_D85A
         MOV R12,#00H
@@ -9576,6 +9699,7 @@ L_D9B6:              ; 0x8d9b6
         JMPA cc_UC,L_DAC0
 
 ; ======== ?KWP_SessionTick_Helper2  (@0x8d9c0) ========
+?KWP_SessionTick_Helper2:
 _KWP_SessionTick_Helper2:
         JB bl_mode_status_flags.05H,L_D9D0
         MOV R4,04420H
@@ -9611,6 +9735,7 @@ L_DA0A:              ; 0x8da0a
         JMPR cc_UC,L_DAC0
 
 ; ======== ?KWP_SessionTick_Helper1  (@0x8da20) ========
+?KWP_SessionTick_Helper1:
 _KWP_SessionTick_Helper1:
         JNB kwp_comms_flags.07H,L_DAC0
         JNB kwp_comms_flags.0CH,L_DA7E
@@ -9755,6 +9880,7 @@ L_DB84:              ; 0x8db84
         RETS
 
 ; ======== ?KWP_Helper_db92  (@0x8db92) ========
+?KWP_Helper_db92:
         MOVB RL4,kwp_session_state
         JMPR cc_NE,L_DB9E
         CALLS 008H,KWP_RxBuf_Reset_ClrFd04
@@ -10109,11 +10235,13 @@ L_DEC8:              ; 0x8dec8
         RETS
 
 ; ======== BL_Set_e661_17  (@0x8ded2) ========
+BL_Set_e661_17:
         MOVB RL4,#DATA16 011H
         MOVB kwp_nrc,RL4
         RETS
 
 ; ======== BL_Set_fd00_bit10  (@0x8dedc) ========
+BL_Set_fd00_bit10:
         BSET kwp_comms_flags.0AH
         RETS
 
@@ -10121,6 +10249,7 @@ L_DEC8:              ; 0x8dec8
         ; KWP2000 SID 0x11 ECUReset (bootloader). sub-fn 0x01 (powerOn/hardReset) -> arms reset
         ; (sets kwp_comms_flags bit 0x2000) and schedules __software_reset on the next cycle. Other
         ; sub-fn -> NRC 0x12 subFunctionNotSupported; bad length -> NRC 0x79.
+KWP_BL_SID_11_ECUReset:
         JB bl_mode_status_flags.05H,L_DEF0
         MOVB RL4,bl_prog_session_state
         JMPR cc_EQ,L_DEF0
@@ -10221,6 +10350,7 @@ L_DFB2:              ; 0x8dfb2
         ; 0x80 -> all records; 0x81 -> dump all ID blocks until terminator 0xFF; else -> match a single
         ; record id. Walks the ID descriptor table (windowed pointers selected by DAT_00fd0a&0x20) and
         ; appends each record via BL_Append_EcuId_Record (FUN_08df3a). NRC 0x12 for unknown id.
+KWP_BL_SID_1A_ReadEcuIdentification:
         MOV [-R0],R9
         MOV [-R0],R8
         MOV [-R0],R7
@@ -10358,6 +10488,7 @@ L_E100:              ; 0x8e100
         ; Validates range via BL_Check_Address_Range_Access; copies memory from bl_mem_addr into the KWP
         ; response buffer. NRC 0x52/0x53 on range/length errors, 0x79 on bad length. (The similar routine
         ; at 0x08e1dc is a secondary/legacy copy loop, not reached from the router tables.)
+KWP_BL_SID_23_ReadMemoryByAddress:
         MOV [-R0],R9
         MOV [-R0],R8
         MOV [-R0],R7
@@ -10432,6 +10563,7 @@ L_E1BE:              ; 0x8e1be
         ; the response buffer @ 0x90000.
         ; On range-check NRC 0x22 (conditionsNotCorrect) it echoes 0x52. Reached via pointer table - not a
         ; defined function; create one at 08e1dc.
+KWP_BL_SID_23_ReadMemory_Loop:
         CALLS 008H,BL_Check_Address_Range_Access
         MOVB RL4,kwp_nrc
         JMPR cc_NE,L_E236
@@ -10517,6 +10649,7 @@ L_E25C:              ; 0x8e25c
         ;
         ; NRCs: 0x37 timeDelayNotExpired/gate, 0x22 conditionsNotCorrect, 0x33 securityAccessDenied,
         ;       0x35 invalidKey, 0x79 internal length/state reject.
+KWP_BL_SID_27_SecurityAccess:
         MOV [-R0],R9
         MOV [-R0],R8
         MOV [-R0],R7
@@ -10817,6 +10950,7 @@ L_E522:              ; 0x8e522
         ;              secacc_unlocked_bits&2 (Siemens level).
         ; Precondition fail -> NRC 0x33 securityAccessDenied; bad id -> NRC 0x12; errors -> NRC 0x22/0x40.
         ; Note: routines 0x04/0x05 are NOT gated on secacc_unlocked_bits, only the session + precondition.
+KWP_BL_SID_31_StartRoutineByAddress:
         SUB R0,#02H
         MOV R4,kwp_msg_len
         CMP R4,#02H
@@ -11065,6 +11199,7 @@ L_E7CC:              ; 0x8e7cc
         ; 3-byte (24-bit) uncompressed size req[4..6] -> bl_op_size_hi:bl_op_size_lo. Calls
         ; BL_Download_Setup (FUN_088d26) and responds with maxBlockLength = kwp_buf_limit-1. Prepares
         ; for the following TransferData (0x36) sequence.
+KWP_BL_SID_34_RequestDownload:
         MOV [-R0],R9
         MOVB RL4,bl_prog_session_state
         JMPR cc_EQ,L_E7DC
@@ -11145,6 +11280,7 @@ L_E892:              ; 0x8e892
         ; BL_Program_TransferBlock (FUN_088d64, ptr+len); decrements the 24-bit remaining counter
         ; (bl_op_size_hi:bl_op_size_lo); tracks block sequence (bl_op_block_seq). NRC 0x42
         ; (programming/transfer failed) on write error. Must follow a RequestDownload (0x34).
+KWP_BL_SID_36_TransferData:
         MOV [-R0],R6
         MOVB RL4,bl_prog_session_state
         JMPR cc_EQ,L_E8A2
@@ -11195,6 +11331,7 @@ L_E902:              ; 0x8e902
         ; KWP2000 SID 0x37 RequestTransferExit (bootloader). Finalizes the download via
         ; BL_Transfer_Finalize (FUN_088e1a); requires the 24-bit remaining counter == 0 (entire block
         ; transferred). Closes the RequestDownload/TransferData sequence.
+KWP_BL_SID_37_RequestTransferExit:
         MOVB RL4,bl_prog_session_state
         JMPR cc_EQ,L_E910
         CMPB RL4,#05H
@@ -11229,6 +11366,7 @@ L_E94E:              ; 0x8e94e
         RETS
 
 ; ======== KWP_BL_SID_3B_WriteDataByLocalId  (@0x8e958) ========
+KWP_BL_SID_3B_WriteDataByLocalId:
         JB bl_mode_status_flags.05H,L_E960
         JMPA cc_UC,L_EAE6
 L_E960:              ; 0x8e960
@@ -11388,6 +11526,7 @@ L_EAEE:              ; 0x8eaee
         ;     if not in programming session.
         ;   else -> plain byte-copy loop writing bl_mem_len bytes from KWP buffer to bl_mem_addr.
         ; Range-denied -> NRC 0x42 (was 0x22).
+KWP_BL_SID_3D_WriteMemoryByAddress:
         MOV [-R0],R9
         MOV [-R0],R8
         MOV [-R0],R6
@@ -11458,6 +11597,7 @@ L_EBA2:              ; 0x8eba2
         ; upload the MTOS
         ; loader into the 0xC000 RAM window. Reached via pointer table - not a defined function; create one at
         ; 08ebb4.
+KWP_BL_SID_3D_WriteMemory_Loop:
         CALLS 008H,BL_Check_Address_Range_Access
         MOVB RL4,kwp_nrc
         JMPA cc_NE,L_ECD0
@@ -11565,6 +11705,7 @@ L_ECEC:              ; 0x8ecec
         RETS
 
 ; ======== KWP_SelectServiceTable  (@0x8ecf6) ========
+KWP_SelectServiceTable:
         MOV R14,#00H
         MOV R15,#00H
         CMP R13,#00H
@@ -11591,9 +11732,11 @@ L_ED1E:              ; 0x8ed1e
         RETS
 
 ; ======== shared_rets_8ed24  (@0x8ed24) ========
+shared_rets_8ed24:
         RETS
 
 ; ======== ?KWP_Helper_ed26  (@0x8ed26) ========
+?KWP_Helper_ed26:
         EXTP #03H, #02H
         MOV R4,027CEH
         MOV R5,027D0H
@@ -11799,6 +11942,7 @@ L_EED2:              ; 0x8eed2
         ; low 3 bits, compares to secacc_unlocked_bits. Sets kwp_nrc = 0x80 (no entry) / 0x33
         ; securityAccessDenied (not unlocked) / 0x00 (allowed).
         ; ------------------------------------------------------------
+KWP_Check_ServicePermission:
         MOV [-R0],R6
         MOVBZ R4,kwp_session_type_idx
         MOV R10,R12
@@ -11875,16 +12019,19 @@ L_EF7C:              ; 0x8ef7c
         RETS
 
 ; ======== BL_Toggle_e79d_bit3  (@0x8ef7e) ========
+BL_Toggle_e79d_bit3:
         MOVB RL4,#08H
         XORB secacc_lockout_flags,RL4
         RETS
 
 ; ======== BL_Set_e79d_bit3  (@0x8ef86) ========
+BL_Set_e79d_bit3:
         MOVB RL4,#08H
         ORB secacc_lockout_flags,RL4
         RETS
 
 ; ======== BL_Read_e79d_flag  (@0x8ef8e) ========
+BL_Read_e79d_flag:
         MOV [-R0],R6
         MOVBZ R4,secacc_lockout_flags
         AND R4,#DATA16 08H
@@ -12414,31 +12561,39 @@ L_F412:              ; 0x8f412
         RET
 
 ; ======== NMITRAP_handler  (@0x8f42e) ========
-        JMPR cc_UC,NMITRAP_handler
+NMITRAP_handler:
+        JMPR cc_UC,NMITRAP_handler_body
 
 ; ======== BL_Unused_IntVector_Reti_0  (@0x8f430) ========
+BL_Unused_IntVector_Reti_0:
         RETI
 
-; ======== NMITRAP_handler  (@0x8f432) ========
-        JMPR cc_UC,NMITRAP_handler
+; ======== NMITRAP_handler_F432  (@0x8f432) ========
+NMITRAP_handler_F432:
+        JMPR cc_UC,NMITRAP_handler_body
 
 ; ======== BL_Unused_IntVector_Reti_1  (@0x8f434) ========
+BL_Unused_IntVector_Reti_1:
         RETI
 
-; ======== NMITRAP_handler  (@0x8f436) ========
-        JMPR cc_UC,NMITRAP_handler
+; ======== NMITRAP_handler_F436  (@0x8f436) ========
+NMITRAP_handler_F436:
+        JMPR cc_UC,NMITRAP_handler_body
 
 ; ======== BL_Unused_IntVector_Reti_2  (@0x8f438) ========
+BL_Unused_IntVector_Reti_2:
         RETI
 
-; ======== NMITRAP_handler  (@0x8f43a) ========
-        JMPR cc_UC,NMITRAP_handler
+; ======== NMITRAP_handler_F43A  (@0x8f43a) ========
+NMITRAP_handler_F43A:
+        JMPR cc_UC,NMITRAP_handler_body
 
 ; ======== BL_Unused_IntVector_Reti_3  (@0x8f43c) ========
+BL_Unused_IntVector_Reti_3:
         RETI
 
-; ======== NMITRAP_handler  (@0x8f43e) ========
-NMITRAP_handler:
+; ======== NMITRAP_handler_body  (@0x8f43e) ========
+NMITRAP_handler_body:
         MOV DPP3,#DATA16 03H
         MOV MDH,0FFACH
         MOV lv_maf_e7fc,MDH
