@@ -7,9 +7,13 @@ random inputs, and comparing the results: return registers, callee-saved
 registers, and every byte of RAM. The reference is normally the image built from
 the commit before the rewrite (built once into build/ref/<commit>/).
 
-Each image is booted on the simulated 5WY19 board until the boot code has set
-up the bus (XPERCON, chip selects, DPPs, stack registers); that state is kept as
-a snapshot. A call then:
+The new image is booted on the simulated 5WY19 board until the boot code has
+set up the bus (XPERCON, chip selects, DPPs, stack registers); that state is
+kept as a snapshot. The reference starts from the same snapshot with its own
+flash written over it: by then the application runs and calls the bootloader,
+and once the bootloader differs between the images (Phase 4) booting each on
+its own leaves the timers, a transfer under way and the interrupt requests
+raised at different points. A call then:
 
   - restores the snapshot, disables interrupts, freezes the watchdog;
   - sets the application's DPPs (DPP0 = 24h, DPP1 = 28h, DPP2 = 25h, DPP3 = 3),
@@ -75,6 +79,7 @@ RAM_SIZE = sum(hi - lo for lo, hi in RAM)
 RAM_ADDR = [a for lo, hi in RAM for a in range(lo, hi)]     # offset in the RAM bytes -> address
 RAM_OFF = [(lo, hi, sum(h - l for l, h in RAM[:i])) for i, (lo, hi) in enumerate(RAM)]
 CAL_LO, CAL_HI = 0x90000, 0xA0000                  # the calibration page
+FLASH_LO = 0x80000                                 # where the 512 KB image starts
 STACKS = (0xF200, 0xF380)          # register bank 0F206H, system stack, user stack
 CP, SP, USP = 0xF206, 0xF2C4, 0xF376
 CALLEE_SAVED = ("R0", "R6", "R7", "R8", "R9")
@@ -144,7 +149,9 @@ class Image:
             self.s.step()
         raise RuntimeError("the boot stays in EXT sequences")
 
-    def __init__(self, path, syms_path=None):
+    def __init__(self, path, syms_path=None, base=None):
+        """base: another Image whose boot snapshot this one starts from, with
+        its own flash written over it (see the module docstring)"""
         self.path = path
         syms_path = syms_path or os.path.splitext(path)[0] + ".syms.json"
         if not os.path.exists(syms_path):
@@ -152,8 +159,13 @@ class Image:
         self.syms = {k.upper(): v for k, v in json.load(open(syms_path)).items()}
         self.s = sim.Simulator.from_file(path, board="5wy19")
         self.s.set_adc(1, 0x2A0)
-        self.s.run(BOOT_INSTRUCTIONS)
-        self._leave_ext_sequence()
+        if base is not None:
+            self.s.load(base.boot)
+            with open(path, "rb") as f:
+                self.s.write(FLASH_LO, f.read())
+        else:
+            self.s.run(BOOT_INSTRUCTIONS)
+            self._leave_ext_sequence()
         self.sentinel = self._find_sentinel()
         self.bp = self.s.break_at(self.sentinel)
         # for near functions (RET): an address in each code segment that the
@@ -172,11 +184,25 @@ class Image:
         for n, p in enumerate(ASW_DPP):
             self.s.sfr["DPP%d" % n] = p
         self.s.sfr["CP"] = CP
+        # no interrupt runs during a call: calls start with IEN off, and some
+        # set it (the application's scheduler, the flash writes' exit); a
+        # request raised by then (a timer, an SSC transfer the boot left under
+        # way) would come at a different point in each image, as their code
+        # differs in length, and its handler would run on the random register
+        # bank. So every source's enable is off in the snapshot.
+        if base is None:
+            for ic in self.ICS:
+                self.s.sfr[ic] &= ~0x40                  # xxIE
         self.boot = self.s.save()
         self.cal = self.s.read(CAL_LO, CAL_HI - CAL_LO)
         # the flash between the first two RAM blocks, as it is after boot:
         # the two blocks go in one write with it in between
         self.gap = self.s.read(RAM[0][1], RAM[1][0] - RAM[0][1])
+
+    # the interrupt control registers (C167CS)
+    ICS = tuple("CC%dIC" % n for n in range(32)) + tuple("T%dIC" % n for n in range(9)) + (
+        "ADCIC", "ADEIC", "CRIC", "PWMIC", "S0EIC", "S0RIC", "S0TBIC", "S0TIC",
+        "SSCEIC", "SSCRIC", "SSCTIC", "XP0IC", "XP1IC", "XP2IC", "XP3IC")
 
     def _find_erased(self, lo, hi):
         """the last erased word (FFFFh) of lo..hi, below a run of them"""
@@ -513,16 +539,18 @@ def main():
 _images = {}        # per process: path -> Image
 
 
-def _image(path):
-    if path not in _images:
-        _images[path] = Image(path)
-    return _images[path]
+def _image(path, base=None):
+    key = (path, base.path if base else None)
+    if key not in _images:
+        _images[key] = Image(path, base=base)
+    return _images[key]
 
 
 def run_file(f, new_path, runs, seed):
     """Runs one test file's cases; returns its report and how many failed."""
     m = load_tests(f)
-    ref, new = _image(build_ref(m.REF)), _image(new_path)
+    new = _image(new_path)
+    ref = _image(build_ref(m.REF), base=new)
     out, bad = [], 0
     for case in m.TESTS:
         if runs:

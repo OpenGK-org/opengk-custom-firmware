@@ -7,12 +7,14 @@ Diag_VS_Plaus: fmy_f_anz 0-5, the fault memory's ids below 60h (the
 harness), the shadow table's slots 0-9 (a permutation in most runs) with
 ids from the fault memory, FFh or random, the records' age words around
 each other; R12/R13 random.
+Reads past 0D7FFH (the bootloader's code mirrored there) see the same random
+bytes in both images (_syms.mirror).
 """
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from _syms import ram, cal                                     # noqa: E402
+from _syms import ram, cal, mirror                                     # noqa: E402
 from difftest import Case                                      # noqa: E402
 from test_mem_cppwm import crc                                 # noqa: E402
 
@@ -30,11 +32,12 @@ def b(x):
 
 
 def inputs(rng):
-    v = {ram("diag_f890"): w((BLK & 0x3FFF) | rng.choice((0, 0x4000, 0xC000))), ram("diag_f892"): w(3),
+    v = mirror(rng)
+    v.update({ram("diag_f890"): w((BLK & 0x3FFF) | rng.choice((0, 0x4000, 0xC000))), ram("diag_f892"): w(3),
          ram("can_fd58"): w(rng.getrandbits(16) & ~(4 if rng.random() < 0.8 else 0)),
          ram("fmy_f_anz"): b(rng.randint(0, 5)),
          "R12": rng.getrandbits(16), "R13": rng.getrandbits(16),
-         "cal": {cal("c_clr_fmy_backup"): b(rng.choice((0, 0, 0, 1)))}}
+         "cal": {cal("c_clr_fmy_backup"): b(rng.choice((0, 0, 0, 1)))}})
     data = bytes(rng.getrandbits(8) for _ in range(0x98))
     v[BLK + 0x3DA] = data
     v[BLK + 0x472] = w(crc(data) if rng.random() < 0.8 else rng.getrandbits(16))

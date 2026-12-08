@@ -19,8 +19,11 @@ points at movable application code/data:
   jmpi    a JMPI dispatch whose jump table isn't symbolic (DW SOF ...), or whose
           table couldn't be identified
   nearimm (--boot) an #immediate below 0C000H (above it is RAM) that is the offset
-          of a line of the bootloader's body, not a bit mask: a near pointer to its
-          own code or data, such as the bounds of the flash driver it copies to RAM
+          of a line of the bootloader's body, not a bit mask, not a [Rn+#disp]
+          displacement (data through the DPPs: the bootloader reads its own segment
+          only with EXTS/EXTP, see ext) and not one of the flash-unlock and
+          RAM-test patterns (NOT_ADDRESSES): a near pointer to its own code or
+          data, such as the bounds of the flash driver it copies to RAM
 
 A finding checked to need no relocation (a constant, a pointer covered elsewhere) is
 acknowledged with ';@reloc-ok' at the end of
@@ -62,6 +65,9 @@ ASW = dict(lo=PIN_END, hi=ASW_END, labels=(0xA0000, ASW_END), segs=range(0xA, 0x
 BOOT = dict(lo=0x88000, hi=0x8F4F8, labels=(0x88000, 0x90000), segs=(0x8,),
             pages=(0x22, 0x23), any_bank=True)
 P = ASW
+# constants that coincide with code offsets as the bootloader moves: the flash's
+# unlock addresses and the RAM tests' patterns
+NOT_ADDRESSES = {0x5554, 0x5555, 0x5556, 0xAAAA}
 
 
 def movable(a):
@@ -214,8 +220,10 @@ def main():
         code = src.split(";", 1)[0]
         u = code.upper()
         if body_lines and addr is not None and P["lo"] <= addr < 0x90000:
-            for m in re.finditer(IMM, u):
+            for m in re.finditer(IMM, re.sub(r"\[R\d+\s*\+\s*#[^\]]*\]", "", u)):
                 v = int(m.group(1), 16)
+                if v in NOT_ADDRESSES:
+                    continue
                 t = 0x80000 | v
                 # not RAM/SFR addresses (0C000H up: near data through DPP3) or bit masks
                 if v < 0xC000 and t in body_lines and \

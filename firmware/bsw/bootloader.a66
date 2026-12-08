@@ -318,6 +318,7 @@ PUBLIC L_CF1C
 PUBLIC L_CF66
 PUBLIC L_CF9A
 EXTERN OGK_KwpProgrammingReceive:FAR
+EXTERN calculate_crc16_checksum:FAR       ; firmware/bsw/boot_crc.c
 
 SEG8    SECTION CODE AT 088000H
 
@@ -1340,33 +1341,7 @@ L_89EC:              ; 0x889ec
         RETS
 
 ; ======== calculate_crc16_checksum  (@0x889ee) ========
-calculate_crc16_checksum:
-        MOV [-R0],R9
-        EXTS R13, #01H
-        MOVB RL4,[R12]
-        MOVBZ R9,RL4
-        MOV R15,#00H
-L_89F8:              ; 0x889f8
-        MOV R4,[R14]
-        XOR R4,R9
-        AND R4,#01H
-        JMPR cc_EQ,L_8A0C
-        MOV R4,[R14]
-        SHR R4,#01H
-        XOR R4,#DATA16 0A001H
-        MOV [R14],R4
-        JMPR cc_UC,L_8A12
-L_8A0C:              ; 0x88a0c
-        MOV R4,[R14]
-        SHR R4,#01H
-        MOV [R14],R4
-L_8A12:              ; 0x88a12
-        ASHR R9,#01H
-        ADD R15,#01H
-        CMP R15,#DATA16 08H
-        JMPR cc_C,L_89F8
-        MOV R9,[R0+]
-        RETS
+        ; C since 2026-12-08: firmware/bsw/boot_crc.c
 
 ; ======== BL_load_verify_redundant_blocks  (@0x88a20) ========
 BL_load_verify_redundant_blocks:
@@ -3395,7 +3370,7 @@ L_9BA8:              ; 0x89ba8
         EXTP #03H, #01H
         MOV R4,012H
         MOV [R0],R4
-        MOV R4,#DATA16 0C004H
+        MOV R4,#DATA16 0C004H  ;@reloc-ok RAM address (0C000H up), for rt_read_dword_far_r5r4
         MOV R5,#DATA16 00H
         CALLS 000H,rt_read_dword_far_r5r4
         MOV DPP0,#DATA16 024H

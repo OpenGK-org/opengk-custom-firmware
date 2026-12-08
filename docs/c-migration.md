@@ -1009,6 +1009,50 @@ numeric) stops answering after the session request. Erase and programming
 aren't covered: the simulated board has no flash behind CS1, through which
 the bootloader programs (compiler-issues.md, 49).
 
+**C in the bootloader.** `firmware/bsw/*.c` compiles separately from the
+application's C (`cc.BOOT_TOPS`) and may not call the application's runtime
+helpers (`___c166_icall`): the application is erased while the bootloader
+programs. `layout.link_boot` places it by `firmware/boot_layout.txt`, behind
+kwp_compression up to the coherence trailer (08FBA0H-08FFF0H, 1104 bytes
+for now; the space the assembly frees, below 08F4F8H, can become a second
+region); the Boot checksum runs to the boot unit's last byte. The code
+after a ported function moves down, so `make reloc` (both scans) and
+`make kwp` against the previous build come with every port.
+
+Ported (each with its difftest and mutation check):
+
+- 2026-12-08: `bsw/boot_crc.c`, calculate_crc16_checksum (the CRC-16 step of
+  the background flash checks and of the MTOS image check; 50 bytes of
+  assembly, 34 of C, 35% fewer instructions per byte). Its test also runs
+  BL_Crc_Verify_Step with the three checks' block tables pointed at
+  calibration. The background checks reach the same verdicts at run time.
+
+A bootloader that differs between the images broke assumptions in the
+harness and in tests; changed with this first port:
+
+- difftest's snapshot: the new image boots, and the reference starts from
+  the same snapshot with its own flash written over it. By the 1M
+  instructions the snapshot is taken at, the application runs and calls the
+  bootloader, so booting each image on its own left the timers, an SSC
+  transfer and the interrupt requests at different points. Every
+  interrupt source's enable is off in the snapshot: a call that sets IEN
+  (the scheduler, the flash writes' exit) took whichever request had come
+  by then, on the random register bank.
+- syms.json has the bootloader's labels; one the application also has
+  (case-insensitively: KWP_Build_NegResponse) is `bsw.NAME`.
+- 0D800H-0DFFFH through DPP3 is the bootloader's code mirrored (from
+  08D800H), not RAM. Fault-memory and shadow-table records past XRAM2, and
+  those of empty (FFh) slots and ids, are read from there, in the ECU too
+  (Diag_VS_Plaus reads the age of slot FFh at 0DDFAH). Tests that read there
+  give both images the same random bytes in the window first
+  (`_syms.mirror`: test_backup, test_diag_s3da, test_comm_ccp);
+  test_comm_cmd01's "addresses the images agree on" leave the bootloader
+  out; test_ex keeps seg_nr a segment number (a random one stored over the
+  freeze-frame list).
+- `reloc_scan.py --boot`'s `nearimm` skips `[Rn+#disp]` displacements and
+  the flash-unlock/RAM-test patterns, which coincide with code offsets as
+  the code moves.
+
 The
 reset code, register self-test and RAM march tests stay in assembly. Test a full
 KWP flashing session in the simulator, then on the bench with BSL recovery at

@@ -8,12 +8,14 @@ the service's state 0, 10H, 20H or random; the message's code 17H, 18H,
 request whose +6 is a list descriptor in RAM (its list 0-5, its address
 0, one word of it 0, or random); the lists' states 0 or not. CCP_Init and L_A53AE: the RAM
 random.
+Reads past 0D7FFH (the bootloader's code mirrored there) see the same random
+bytes in both images (_syms.mirror).
 """
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from _syms import ram                                          # noqa: E402
+from _syms import ram, mirror                                          # noqa: E402
 from difftest import Case                                      # noqa: E402
 
 REF = "ef1541c"
@@ -48,7 +50,7 @@ def prog(rng):
     addr = rng.choice((0, 0, rng.getrandbits(16), rng.getrandbits(16) << 16, rng.getrandbits(32)))
     d = bytes([k]) + bytes(rng.getrandbits(8) for _ in range(3)) + addr.to_bytes(4, "little")
     st = bytes(rng.choice((0, 0, 1, 2, 4, rng.getrandbits(8))) for _ in range(6))
-    return {"R12": MSG, MSG: bytes(m), OBJ: bytes(obj), REQ + 6: w(DESC), DESC: d, 0xC512: st,
+    return {**mirror(rng), "R12": MSG, MSG: bytes(m), OBJ: bytes(obj), REQ + 6: w(DESC), DESC: d, 0xC512: st,
             ram("ccp_prog_state_D798"): w(rng.choice((0, 0x20, 0x20, 0x20, 0x10, rng.getrandbits(16))))}
 
 

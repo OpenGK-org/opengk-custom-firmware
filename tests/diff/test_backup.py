@@ -6,13 +6,16 @@ its xor_routine sum at 4A2H (see test_mem_cppwm), the knock gains' flags
 at 5D2H 0 or not, the reset request random. The adaptations and their
 backups random or on their initial values (0, 80H, the calibrated ones);
 the DTC shadow table's index bytes 0-9 or random. The saves compare every
-elevated write (watch; the sums' stack words left out, compiler issue 36).
+elevated write (watch; the sums' stack words left out, compiler issue 36). The block
+runs past 0D7FFH, into the bootloader's code mirrored there: that window
+gets the same random bytes in both images first (_syms.mirror), then the
+block's inputs.
 """
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from _syms import ram, cal                                     # noqa: E402
+from _syms import ram, cal, mirror                                     # noqa: E402
 from difftest import Case                                      # noqa: E402
 from test_mem_cppwm import crc                                 # noqa: E402
 
@@ -40,7 +43,7 @@ def inputs(rng):
     data = bytes(rng.getrandbits(8) for _ in range(0x2E))
     s = crc(data) if rng.random() < 0.8 else rng.getrandbits(16)
     crk, amp = rng.getrandbits(12), rng.getrandbits(16)
-    v = {ram("diag_f890"): w((BLK & 0x3FFF) | rng.choice((0, 0x4000, 0xC000))), ram("diag_f892"): w(3),
+    v = {**mirror(rng), ram("diag_f890"): w((BLK & 0x3FFF) | rng.choice((0, 0x4000, 0xC000))), ram("diag_f892"): w(3),
          BLK + 0x474: data + w(s),
          BLK + 0x5D2: bytes(rng.choice((0, 0, rng.getrandbits(8))) for _ in range(4)),
          BLK + 0x3DA: bytes(rng.getrandbits(8) for _ in range(0x98)),

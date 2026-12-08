@@ -185,8 +185,11 @@ if r is not None:
         # PUBLIC labels and their addresses, for tools that call functions (tools/difftest.py)
         import json
         public = {sym.name: sym.value for sym in r.all_symbols if sym.kind == "label" and sym.exported}
-        for name, v in boot_labels.items():     # the bootloader's, where the application has no such name
-            public.setdefault(name, v)
+        # the bootloader's labels; names are compared without case (difftest), and
+        # one the application also has (KWP_Build_NegResponse ...) is 'bsw.NAME'
+        taken = {n.upper() for n in public}
+        for name, v in boot_labels.items():
+            public["bsw." + name if name.upper() in taken else name] = v
         # and the aliases of those labels (a C alias is 'NAME EQU LABEL')
         code = set(public.values())
         public.update({sym.name: sym.value for sym in r.all_symbols

@@ -8,8 +8,8 @@ each command's; the request bytes (dl_buf, data1-data5 at 0D782H) small,
 (kwp_dl_addr/kwp_dl_count, a linear address) in the regions of the code
 flash's tables at 4CF2H/4D1AH, in RAM where the writes are compared
 (0CED4H-0CED7H for a download; any of the RAM ranges for an upload) or
-the calibration, or anywhere the images agree (the bootloader, the
-calibration, RAM); the region mask's bits, lv_cp_act's, the DAQ
+the calibration, or anywhere the images agree (the calibration, RAM; not
+the bootloader since it is being rewritten, Phase 4); the region mask's bits, lv_cp_act's, the DAQ
 lists' states and their ODTs, the CCP calls' state (kwp_c369, kwp_c368)
 random or the values looked for. The callees (the region and CRC
 checks, Interp_Scale_Buffer, the bootloader's session check) as they
@@ -48,10 +48,11 @@ def b(x):
 
 
 def mapped(rng):
-    # an address the two images agree on: the bootloader, the calibration or
-    # RAM (the application's code and tables differ; outside the memory map
-    # the simulator reads the open bus, whatever each image fetched last)
-    return rng.choice((rng.randrange(0x80000, 0xA0000), rng.randrange(0xC000, 0xD800), rng.randrange(0xE000, 0xE800)))
+    # an address the two images agree on: the calibration or RAM (the
+    # application's code and tables differ, and the bootloader's since its
+    # rewrite started; outside the memory map the simulator reads the open
+    # bus, whatever each image fetched last)
+    return rng.choice((rng.randrange(0x90000, 0xA0000), rng.randrange(0xC000, 0xD800), rng.randrange(0xE000, 0xE800)))
 
 
 def queues(rng):
