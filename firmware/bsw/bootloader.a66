@@ -207,9 +207,7 @@ PUBLIC BL_Kline_SetBaudrate_Wrapper
 PUBLIC BL_Kline_SetRxErrIrqEnables
 PUBLIC BL_Kline_TxByte_Handler
 PUBLIC BL_Sub_8C778
-PUBLIC CommObj_ClearPendingFlagByHandle
 PUBLIC CommObj_Manager_Init
-PUBLIC CommObj_ReadMailboxStatus
 PUBLIC CommObj_SetPendingByHandle
 PUBLIC CommObj_Tp_Dispatch
 PUBLIC CommObj_Tp_OnRxFrame
@@ -309,6 +307,12 @@ PUBLIC L_CF1C
 PUBLIC L_CF66
 PUBLIC L_CF9A
 EXTERN OGK_KwpProgrammingReceive:FAR
+EXTERN CommObj_ClearPendingFlagByHandle:FAR       ; firmware/bsw/boot_can.c
+EXTERN CommObj_ReadMailboxStatus:FAR       ; firmware/bsw/boot_can.c
+EXTERN BL_CAN2_LoadMailboxCfg_EE00:FAR       ; firmware/bsw/boot_can.c
+EXTERN BL_CAN2_LoadMailboxCfg_EF00:FAR       ; firmware/bsw/boot_can.c
+EXTERN BL_CAN2_Init_CommObjects_0xEE00:FAR       ; firmware/bsw/boot_can.c
+EXTERN BL_CAN2_ReloadMailboxCfg_EF00:FAR       ; firmware/bsw/boot_can.c
 EXTERN KWP_BL_SID_11_ECUReset:FAR       ; firmware/bsw/boot_kwp_svc.c
 EXTERN KWP_BL_SID_28_29_CommunicationControl:FAR       ; firmware/bsw/boot_kwp_svc.c
 EXTERN KWP_BL_SID_3E_TesterPresent:FAR       ; firmware/bsw/boot_kwp_svc.c
@@ -3980,27 +3984,8 @@ L_A4A6:              ; 0x8a4a6
 shared_rets_8a4bc:
         RETS
 
-; ======== CommObj_ReadMailboxStatus  (@0x8a4be) ========
-CommObj_ReadMailboxStatus:
-        MOV R4,R12
-        MOVBZ R4,RL4
-        SHL R4,#04H
-        MOV R14,_commobj_mailbox_base
-        ADD R14,R4
-        MOVB RL4,[R14+#0CH]
-        MOVB [R13+#02H],RL4
-        MOV R4,[R14+#0EH]
-        AND R4,#01H
-        MOVB [R13],RL4
-        MOV R4,[R14+#0EH]
-        SHR R4,#01H
-        AND R4,#01H
-        MOVB [R13+#01H],RL4
-        MOVB RL4,[R14+#07H]
-        MOVB [R13+#03H],RL4
-        MOVB RL4,#00H
-        MOVB [R14+#0CH],RL4
-        RETS
+; ---- CommObj_ReadMailboxStatus (@0x8a4be): C since 2026-12-08, firmware/bsw/boot_can.c
+
 
 ; ======== CommObj_Tp_SetTxData  (@0x8a4f6) ========
 CommObj_Tp_SetTxData:
@@ -4373,52 +4358,8 @@ L_A844:              ; 0x8a844
         MOV R6,[R0+]
         RETS
 
-; ======== CommObj_ClearPendingFlagByHandle  (@0x8a84a) ========
-        ; ?CommObj_ClearPendingFlagByHandle(handle): resolves a logical comm-object handle (param_1 low byte)
-        ; through two RAM descriptor tables -- base ptr @DAT_00c1a6+4, 0x1c(28)-byte records (+9 = sub-index),
-        ; then 0xc(12)-byte control blocks based @DAT_00c1ac -- to a control block. If block+0xb bit 0x2
-        ; ('pending') is set AND block+6 (stored tag) == handle, it clears bit 0x2 (acknowledge/release) and
-        ; writes back. Returns {flag_state, block_ptr/handle}. Used e.g. by FUN_08b596 which resets the KWP RX
-        ; buffer (kwp_req_ptr=0xe559) then releases handles 0,1,2 (the 3 CAN comm mailboxes). Name uncertain
-        ; (?): bit 0x2 semantics (pending vs busy) not fully confirmed.
-CommObj_ClearPendingFlagByHandle:
-        MOV R4,_commobj_mgr_ctrl
-        MOV R5,g_c1a8
-        EXTP R5, #03H
-        MOV R14,[R4+#04H]
-        MOV R15,[R4+#06H]
-        NOP
-        MOV R4,R12
-        MOVBZ R4,RL4
-        MOV R2,R4
-        SHL R2,#03H
-        SUB R2,R4
-        SHL R2,#02H
-        ADD R14,R2
-        EXTP R15, #02H
-        MOVB RL4,[R14+#09H]
-        NOP
-        MOVBZ R4,RL4
-        MOV R2,R4
-        SHL R2,#02H
-        SUB R2,R4
-        SHL R2,#02H
-        MOV R13,_commobj_ctrlblk_base
-        ADD R13,R2
-        MOVB RL4,[R13+#0BH]
-        ANDB RL4,#02H
-        JMPR cc_EQ,L_A8A4
-        MOVB RL4,[R13+#06H]
-        MOV R5,R12
-        CMPB RL4,RL5
-        JMPR cc_NE,L_A8A4
-        MOV R4,R13
-        ADD R4,#DATA16 0BH
-        MOVB RL5,[R4]
-        ANDB RL5,#DATA16 0FDH
-        MOVB [R4],RL5
-L_A8A4:              ; 0x8a8a4
-        RETS
+; ---- CommObj_ClearPendingFlagByHandle (@0x8a84a): C since 2026-12-08, firmware/bsw/boot_can.c
+
 
 ; ======== CommObj_Tp_OnRxFrame  (@0x8a8a6) ========
 CommObj_Tp_OnRxFrame:
@@ -11652,75 +11593,11 @@ L_F208:              ; 0x8f208
 ; ---- BL_RamMirror_Copy8 (@0x8f20e): C since 2026-12-08, firmware/bsw/boot_session.c
 
 
-; ======== BL_CAN2_ReloadMailboxCfg_EF00  (@0x8f22e) ========
-BL_CAN2_ReloadMailboxCfg_EF00:
-        MOV [-R0],R9
-        MOV R14,#DATA16 061CH
-        MOV R15,#DATA16 00H
-        MOV R12,#DATA16 0EF00H
-        MOV R13,#00H
-L_F23E:              ; 0x8f23e
-        EXTP R15, #01H
-        MOVB RL4,[R14]
-        MOVB [R12],RL4
-        ADD R14,#01H
-        ADD R12,#01H
-        CMPI1 R13,#0FH
-        JMPR cc_SLT,L_F23E
-        MOV R14,#DATA16 062CH
-        MOV R15,#DATA16 00H
-        MOV R12,#DATA16 0EF10H
-        MOV R13,#00H
-L_F25A:              ; 0x8f25a
-        EXTP R15, #01H
-        MOVB RL4,[R14]
-        MOVB [R12],RL4
-        ADD R14,#01H
-        ADD R12,#01H
-        CMPI1 R13,#DATA16 0EFH
-        JMPR cc_SLT,L_F25A
-        MOV R9,#DATA16 0EF00H
-        MOV R4,#00H
-        MOV [R9],R4
-        MOV R9,[R0+]
-        RET
+; ---- BL_CAN2_ReloadMailboxCfg_EF00 (@0x8f22e): C since 2026-12-08, firmware/bsw/boot_can.c
 
-; ======== BL_CAN2_Init_CommObjects_0xEE00  (@0x8f276) ========
-        ; Bootloader CAN2 (0xEE00) bring-up. Copies 0x10 control bytes from flash template @0x61c into
-        ; C2CSR/C2BTR/global-masks, then 0xF0 bytes from template @0x71c into the 15 message objects
-        ; (0xEE10..0xEEFF) - these define the KWP-over-CAN / flashing diagnostic IDs. 0xEE00 (CAN2) is the
-        ; diagnostic/comms controller shared with CCP; 0xEF00 (CAN1) is the separate powertrain bus.
-BL_CAN2_Init_CommObjects_0xEE00:
-        MOV [-R0],R9
-        MOV R14,#DATA16 061CH
-        MOV R15,#DATA16 00H
-        MOV R12,#DATA16 0EE00H
-        MOV R13,#00H
-L_F286:              ; 0x8f286
-        EXTP R15, #01H
-        MOVB RL4,[R14]
-        MOVB [R12],RL4
-        ADD R14,#01H
-        ADD R12,#01H
-        CMPI1 R13,#0FH
-        JMPR cc_SLT,L_F286
-        MOV R14,#DATA16 071CH
-        MOV R15,#DATA16 00H
-        MOV R12,#DATA16 0EE10H
-        MOV R13,#00H
-L_F2A2:              ; 0x8f2a2
-        EXTP R15, #01H
-        MOVB RL4,[R14]
-        MOVB [R12],RL4
-        ADD R14,#01H
-        ADD R12,#01H
-        CMPI1 R13,#DATA16 0EFH
-        JMPR cc_SLT,L_F2A2
-        MOV R9,#DATA16 0EE00H
-        MOV R4,#00H
-        MOV [R9],R4
-        MOV R9,[R0+]
-        RET
+
+; ---- BL_CAN2_Init_CommObjects_0xEE00 (@0x8f276): C since 2026-12-08, firmware/bsw/boot_can.c
+
 
 ; ======== BL_CAN_Init_Mailboxes  (@0x8f2be) ========
 BL_CAN_Init_Mailboxes:
@@ -11814,71 +11691,11 @@ L_F390:              ; 0x8f390
         ADD R0,#02H
         RETS
 
-; ======== BL_CAN2_LoadMailboxCfg_EF00  (@0x8f39e) ========
-BL_CAN2_LoadMailboxCfg_EF00:
-        MOV [-R0],R9
-        MOV R14,#DATA16 061CH
-        MOV R15,#DATA16 00H
-        MOV R12,#DATA16 0EF00H
-        MOV R13,#00H
-L_F3AE:              ; 0x8f3ae
-        EXTP R15, #01H
-        MOVB RL4,[R14]
-        MOVB [R12],RL4
-        ADD R14,#01H
-        ADD R12,#01H
-        CMPI1 R13,#0FH
-        JMPR cc_SLT,L_F3AE
-        MOV R14,#DATA16 062CH
-        MOV R15,#DATA16 00H
-        MOV R12,#DATA16 0EF10H
-        MOV R13,#00H
-L_F3CA:              ; 0x8f3ca
-        EXTP R15, #01H
-        MOVB RL4,[R14]
-        MOVB [R12],RL4
-        ADD R14,#01H
-        ADD R12,#01H
-        CMPI1 R13,#DATA16 0EFH
-        JMPR cc_SLT,L_F3CA
-        MOV R9,#DATA16 0EF00H
-        MOV R4,#00H
-        MOV [R9],R4
-        MOV R9,[R0+]
-        RET
+; ---- BL_CAN2_LoadMailboxCfg_EF00 (@0x8f39e): C since 2026-12-08, firmware/bsw/boot_can.c
 
-; ======== BL_CAN2_LoadMailboxCfg_EE00  (@0x8f3e6) ========
-BL_CAN2_LoadMailboxCfg_EE00:
-        MOV [-R0],R9
-        MOV R14,#DATA16 061CH
-        MOV R15,#DATA16 00H
-        MOV R12,#DATA16 0EE00H
-        MOV R13,#00H
-L_F3F6:              ; 0x8f3f6
-        EXTP R15, #01H
-        MOVB RL4,[R14]
-        MOVB [R12],RL4
-        ADD R14,#01H
-        ADD R12,#01H
-        CMPI1 R13,#0FH
-        JMPR cc_SLT,L_F3F6
-        MOV R14,#DATA16 071CH
-        MOV R15,#DATA16 00H
-        MOV R12,#DATA16 0EE10H
-        MOV R13,#00H
-L_F412:              ; 0x8f412
-        EXTP R15, #01H
-        MOVB RL4,[R14]
-        MOVB [R12],RL4
-        ADD R14,#01H
-        ADD R12,#01H
-        CMPI1 R13,#DATA16 0EFH
-        JMPR cc_SLT,L_F412
-        MOV R9,#DATA16 0EE00H
-        MOV R4,#00H
-        MOV [R9],R4
-        MOV R9,[R0+]
-        RET
+
+; ---- BL_CAN2_LoadMailboxCfg_EE00 (@0x8f3e6): C since 2026-12-08, firmware/bsw/boot_can.c
+
 
 ; ======== NMITRAP_handler  (@0x8f42e) ========
 NMITRAP_handler:

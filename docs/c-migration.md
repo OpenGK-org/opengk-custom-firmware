@@ -1036,7 +1036,7 @@ function has to decide.
 application's C (`cc.BOOT_TOPS`) and may not call the application's runtime
 helpers (`___c166_icall`): the application is erased while the bootloader
 programs. `layout.link_boot` places it by `firmware/boot_layout.txt`: first behind
-the assembly, below the boot2 extension (from 08F1A0H; the start can move
+the assembly, below the boot2 extension (from 08EBB0H; the start moves
 down as the assembly shrinks), then behind kwp_compression up to the
 coherence trailer (08FBA0H-08FFF0H); the Boot checksum runs to the boot
 unit's last byte. The code
@@ -1102,6 +1102,14 @@ Ported (each with its difftest and mutation check):
   inline assembly; the difftest can't follow it there, so the KWP
   sessions now end with 11 01 and check that cstart ran again). All
   mutants killed.
+
+- 2026-12-08: `bsw/boot_can.c`: the CAN controllers' set-up from page 0's
+  templates (four loaders, two pairs of the same code under two names,
+  byte by byte through a volatile pointer; about twice the assembly's
+  instructions, once at start-up), a mailbox's status, a handle's pending
+  flag (EXTP page:offset reads, offsets wrapping in their page as the
+  assembly's do). The lower C region starts at 08EBB0H now. All mutants
+  killed but one equivalent.
 
 A bootloader that differs between the images broke assumptions in the
 harness and in tests; changed with this first port:
