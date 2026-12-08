@@ -1,8 +1,14 @@
 # Placement of the bootloader's C modules (tools/layout.py link_boot), as layout.txt
 # does for the application.  bootloader.a66 (088000H) and the boot2 extensions
 # (custom/kwp_program_rx.a66 at 08F4F8H, whose 'OGKKWP06' marker GKFlasher reads
-# there, and custom/kwp_compression.a66 at 08F600H) keep their fixed AT.  C goes
-# behind kwp_compression, up to the coherence trailer at 08FFF0H; the Boot checksum
-# covers up to the end of the last module.  A region that overflows is a build error.
-region BOOT 0x8FBA0 0x8FFF0
+# there, and custom/kwp_compression.a66 at 08F600H) keep their fixed AT.  The
+# Boot checksum covers up to the end of the last module.  A region that overflows,
+# or one that overlaps the assembly (the assembler's OC1), is a build error.
+
+# below the boot2 extension, behind the assembly; its start can move down as the
+# assembly shrinks (it ended at 08F188H on 2026-12-08)
+region BOOT_LO 0x8F1A0 0x8F4F8
     *
+
+# behind kwp_compression, up to the coherence trailer at 08FFF0H
+region BOOT_HI 0x8FBA0 0x8FFF0

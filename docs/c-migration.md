@@ -1023,10 +1023,11 @@ or the harness. Both images give the same session.
 **C in the bootloader.** `firmware/bsw/*.c` compiles separately from the
 application's C (`cc.BOOT_TOPS`) and may not call the application's runtime
 helpers (`___c166_icall`): the application is erased while the bootloader
-programs. `layout.link_boot` places it by `firmware/boot_layout.txt`, behind
-kwp_compression up to the coherence trailer (08FBA0H-08FFF0H, 1104 bytes
-for now; the space the assembly frees, below 08F4F8H, can become a second
-region); the Boot checksum runs to the boot unit's last byte. The code
+programs. `layout.link_boot` places it by `firmware/boot_layout.txt`: first behind
+the assembly, below the boot2 extension (from 08F1A0H; the start can move
+down as the assembly shrinks), then behind kwp_compression up to the
+coherence trailer (08FBA0H-08FFF0H); the Boot checksum runs to the boot
+unit's last byte. The code
 after a ported function moves down, so `make reloc` (both scans) and
 `make kwp` against the previous build come with every port.
 
