@@ -439,16 +439,9 @@ BOOTLOW SECTION CODE AT 00000H
         ; data @0x300 (454 bytes)
         DB      000H,000H,00AH,000H,000H,000H,00BH,000H,000H,000H,00CH,000H,000H,000H,00DH,000H
         DB      000H,000H,00EH,000H,000H,000H,00FH,000H,000H,000H,009H,000H
-        DW      SOF L_97B6          ; 0x0031C
-        DW      SOF L_973E          ; 0x0031E
-        DW      SOF L_97C8          ; 0x00320
-        DW      SOF L_9766          ; 0x00322
-        DW      SOF L_978E          ; 0x00324
-        DW      SOF L_972A          ; 0x00326
-        DW      SOF L_9752          ; 0x00328
-        DW      SOF L_977A          ; 0x0032A
-        DW      SOF L_97C8          ; 0x0032C
-        DW      SOF L_97A2          ; 0x0032E
+        ; 0x0031C-0x0032F: q_BL_Kline_BaudSelect's mode table (ten arms); its C
+        ; (bsw/boot_kline_drv.c) has a switch of its own, nothing reads these
+        DW      0, 0, 0, 0, 0, 0, 0, 0, 0, 0          ; 0x0031C
         DB      000H,000H,001H,000H,011H,080H,0F0H,000H,000H,000H,000H,000H
         DW      SOF BL_Kline_Service_Dispatch, SEG BL_Kline_Service_Dispatch          ; 0x0033C
         DW      SOF BL_Kline_Service_Dispatch, SEG BL_Kline_Service_Dispatch          ; 0x00340

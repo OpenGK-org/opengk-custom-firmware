@@ -16,8 +16,12 @@ it is under way) is 0, within that one-block table (a random index read
 the page-28H tables past it, whose code addresses differ). The handler also calls the hooks at 0A0462H and 0A0466H (the
 asw's Nop_dec94 and L_DEC96, bare RETS) around its RAM routine, which then
 sees their address in R4:R5; that moves with the layout (a different
-outcome from 2026-12-04's diagcp_intr.c on), so both images get the
-bootloader's own bare RETS at 889ECH (L_89EC) there.
+outcome from 2026-12-04's diagcp_intr.c on), so both images get a bare RETS
+in RAM at 0C5F0H there (the bootloader's at 889ECH, used before, moved
+with its port to C). The boot check's walk (crc_status 0800H: under way)
+starts at its first zone's first byte (0C184H, crc_boot_blk 0): from the
+snapshot's point, the new image's, the reference finished the walk over
+its own bootloader, and found the CRC wrong.
 """
 import os
 import sys
@@ -27,6 +31,7 @@ from _syms import ram                                          # noqa: E402
 from difftest import Case                                      # noqa: E402
 
 REF = "7e8c67b"     # last commit with the assembly version
+RETS = 0xC5F0       # a bare RETS in RAM for the handler's hooks
 
 
 def inputs(rng):
@@ -38,8 +43,10 @@ def inputs(rng):
              lin(0x90000) + lin(0x90100))
     return {ram("crc_status"): s.to_bytes(2, "little"),
             0xC190: bytes([0]),                                  # crc_ecu_blk (bootloader.a66)
+            0xC184: bytes(4), 0xC18F: bytes([0]),                # the boot walk at its start
             0xC3DB: bytes(rng.randrange(0, 0x60) for _ in range(5)),
-            "cal": {0xA0010: table, 0xA0496: lin(0x90100), 0xA0462: lin(0x889EC), 0xA0466: lin(0x889EC)}}
+            RETS: b"\xdb\x00",
+            "cal": {0xA0010: table, 0xA0496: lin(0x90100), 0xA0462: lin(RETS), 0xA0466: lin(RETS)}}
 
 
 CKS = [(0xC17A, 0xC180), (0xCDC0, 0xCDC2)]

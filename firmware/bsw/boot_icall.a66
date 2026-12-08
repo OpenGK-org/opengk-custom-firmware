@@ -5,14 +5,22 @@
 ; and the application's asw/rt/rt_icall.a66; the bootloader can't use the
 ; latter (the application is erased while it programs). Placed with the
 ; bootloader's C (firmware/boot_layout.txt).
+;
+; BL_UDIV32: page 0's 32/32 unsigned division (q_rt_udiv32 at 2014H:
+; R4:R5 by R10:R11, the quotient in R4:R5), a far code label for the C to
+; call (c166_regparam); C's own division would call the runtime's
+; ___udivsi3, which isn't linked.
 $MOD167
 $SEGMENTED
 $CASE
-PUBLIC  ___c166_icall
+PUBLIC  ___c166_icall, BL_UDIV32
+q_rt_udiv32     EQU     02014H
 S_BOOT_ICALL SECTION CODE
 ___c166_icall:
         PUSH R5
         PUSH R4
         RETS
+BL_UDIV32:
+        JMPS    000H, q_rt_udiv32
 S_BOOT_ICALL ENDS
         END

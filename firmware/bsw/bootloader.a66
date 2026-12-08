@@ -194,16 +194,10 @@ g_f204                 EQU  0F204H
 
 ; --- entry points other link units reach (boot_low's vectors and KWP tables, the
 ; application, custom/kwp_*); the build exports them as build/gen/inc/boot_syms.inc ---
-PUBLIC ?BL_Kline_ChannelOp
 PUBLIC BL_Check_Address_Range_Access
 PUBLIC BL_Crc_Verify_Step
 PUBLIC BL_download_service_loop
 PUBLIC BL_Flash_RamDriver_CopyExecWipe
-PUBLIC BL_Kline_InitBaud_Default
-PUBLIC BL_Kline_OnRxIrq
-PUBLIC BL_Kline_OnTxBufIrq
-PUBLIC BL_Kline_Service_Dispatch
-PUBLIC BL_Kline_TxByte_Handler
 PUBLIC CommObj_Manager_Init
 PUBLIC CommObj_SetPendingByHandle
 PUBLIC CommObj_Tp_Dispatch
@@ -214,7 +208,6 @@ PUBLIC CommObj_Tp_SubmitSegment
 PUBLIC CommObj_Tp_TxStateMachine
 PUBLIC cstart_reset_selftest_ramtest
 PUBLIC Elevated_Write_Routine
-PUBLIC j_BL_Kline_KwpProtocol_SM
 PUBLIC KWP_BL_SID_10_StartDiagnosticSession
 PUBLIC KWP_BL_SID_10_StartDiagSession_progB
 PUBLIC KWP_BL_SID_1A_ReadEcuIdentification
@@ -241,21 +234,10 @@ PUBLIC NMITRAP_handler
 PUBLIC NMITRAP_handler_F432
 PUBLIC NMITRAP_handler_F436
 PUBLIC NMITRAP_handler_F43A
-PUBLIC q_BL_Kline_RxByte_ToBuf
-PUBLIC q_BL_Kline_TxByte_FromBuf
 PUBLIC shared_rets_89b76
 PUBLIC shared_rets_8b4a4
 PUBLIC shared_rets_8ed24
-; the arms of the jump tables in page 0 (boot_low: 031CH, 034AH, 0358H, 03F8H, 0420H)
-PUBLIC L_972A
-PUBLIC L_973E
-PUBLIC L_9752
-PUBLIC L_9766
-PUBLIC L_977A
-PUBLIC L_978E
-PUBLIC L_97A2
-PUBLIC L_97B6
-PUBLIC L_97C8
+; the arms of the jump tables in page 0 (boot_low: 034AH, 0358H, 03F8H, 0420H)
 PUBLIC L_B16E
 PUBLIC L_B22A
 PUBLIC L_B286
@@ -296,12 +278,25 @@ PUBLIC BL_CAN2_Rx_ReadMsgObj
 PUBLIC BL_CAN2_Tx_SetupMsgObj
 PUBLIC BL_CAN2_Poll_Status
 PUBLIC BL_Flash_ClassifyOpAddrRange
-PUBLIC BL_Kline_CalcBaudrateReload
 PUBLIC KWP_Init_ProgrammingSession
-PUBLIC BL_Kline_GetChannelStatus
-PUBLIC q_BL_Kline_BaudSelect
-PUBLIC BL_Kline_GetAchievableBaudrate
+PUBLIC BL_Kline_KwpProtocol_SM
 EXTERN OGK_KwpProgrammingReceive:FAR
+EXTERN BL_Stub_Empty_08c7f4:FAR       ; firmware/bsw/boot_kline_drv.c
+EXTERN j_BL_Kline_KwpProtocol_SM:FAR       ; firmware/bsw/boot_kline_drv.c
+EXTERN q_BL_Kline_TxByte_FromBuf:FAR       ; firmware/bsw/boot_kline_drv.c
+EXTERN q_BL_Kline_RxByte_ToBuf:FAR       ; firmware/bsw/boot_kline_drv.c
+EXTERN BL_Kline_SendByte_Blocking:FAR       ; firmware/bsw/boot_kline_drv.c
+EXTERN BL_Kline_InitBaud_Default:FAR       ; firmware/bsw/boot_kline_drv.c
+EXTERN BL_Kline_Service_Dispatch:FAR       ; firmware/bsw/boot_kline_drv.c
+EXTERN BL_Kline_CalcBaudrateReload:FAR       ; firmware/bsw/boot_kline_drv.c
+EXTERN BL_Kline_ASC0_Shutdown:FAR       ; firmware/bsw/boot_kline_drv.c
+EXTERN BL_Kline_GetChannelStatus:FAR       ; firmware/bsw/boot_kline_drv.c
+EXTERN BL_Kline_GetAchievableBaudrate:FAR       ; firmware/bsw/boot_kline_drv.c
+EXTERN q_BL_Kline_BaudSelect:FAR       ; firmware/bsw/boot_kline_drv.c
+EXTERN ?BL_Kline_ChannelOp:FAR       ; firmware/bsw/boot_kline_drv.c
+EXTERN BL_Kline_OnRxIrq:FAR       ; firmware/bsw/boot_kline_drv.c
+EXTERN BL_Kline_TxByte_Handler:FAR       ; firmware/bsw/boot_kline_drv.c
+EXTERN BL_Kline_OnTxBufIrq:FAR       ; firmware/bsw/boot_kline_drv.c
 EXTERN BL_Kline_Comm_Rearm:FAR       ; firmware/bsw/boot_can_dispatch.c
 EXTERN BL_Kline_SetRxErrIrqEnables:FAR       ; firmware/bsw/boot_can_dispatch.c
 EXTERN BL_CAN2_Rx_Dispatch:FAR       ; firmware/bsw/boot_can_dispatch.c
@@ -2369,261 +2364,20 @@ L_95B6:              ; 0x895b6
 ; ---- BL_Kline_ASC0_Init (@0x895ba): C since 2026-12-08, firmware/bsw/boot_kline_io.c
 
 
-; ======== BL_Kline_OnTxBufIrq  (@0x895de) ========
-BL_Kline_OnTxBufIrq:
-        BSET bl_mode_status_flags.00H
-        BSET bl_mode_status_flags.01H
-        RETS
+; ---- BL_Kline_OnTxBufIrq (@0x895de): C since 2026-12-08, firmware/bsw/boot_kline_drv.c
 
-; ======== BL_Kline_TxByte_Handler  (@0x895e4) ========
-BL_Kline_TxByte_Handler:
-        BCLR bl_mode_status_flags.01H
-        MOV R4,bl_kline_chan_tbl_ptr
-        MOV R5,bl_kline_baud_div_hi
-        EXTP R5, #03H
-        MOV R10,[R4+#02H]
-        MOV R11,[R4+#04H]
-        NOP
-        EXTP R11, #03H
-        MOV R4,[R10+#08H]
-        MOV R5,[R10+#0AH]
-        NOP
-        MOV R2,R4
-        OR R2,R5
-        JMPR cc_EQ,L_9630
-        MOV R4,bl_kline_chan_tbl_ptr
-        MOV R5,bl_kline_baud_div_hi
-        EXTP R5, #03H
-        MOV R10,[R4+#02H]
-        MOV R11,[R4+#04H]
-        NOP
-        EXTP R11, #03H
-        MOV R4,[R10+#08H]
-        MOV R5,[R10+#0AH]
-        NOP
-        CALLS 000H,rt_callfar_via_r5r4
-L_9630:              ; 0x89630
-        RETS
 
-; ======== BL_Kline_OnRxIrq  (@0x89632) ========
-BL_Kline_OnRxIrq:
-        BCLR bl_mode_status_flags.02H
-        MOV R4,bl_kline_chan_tbl_ptr
-        MOV R5,bl_kline_baud_div_hi
-        EXTP R5, #03H
-        MOV R10,[R4+#02H]
-        MOV R11,[R4+#04H]
-        NOP
-        EXTP R11, #03H
-        MOV R4,[R10+#0CH]
-        MOV R5,[R10+#0EH]
-        NOP
-        MOV R2,R4
-        OR R2,R5
-        JMPR cc_EQ,L_967E
-        MOV R4,bl_kline_chan_tbl_ptr
-        MOV R5,bl_kline_baud_div_hi
-        EXTP R5, #03H
-        MOV R10,[R4+#02H]
-        MOV R11,[R4+#04H]
-        NOP
-        EXTP R11, #03H
-        MOV R4,[R10+#0CH]
-        MOV R5,[R10+#0EH]
-        NOP
-        CALLS 000H,rt_callfar_via_r5r4
-L_967E:              ; 0x8967e
-        RETS
+; ---- BL_Kline_TxByte_Handler (@0x895e4): C since 2026-12-08, firmware/bsw/boot_kline_drv.c
 
-; ======== ?BL_Kline_ChannelOp  (@0x89680) ========
-?BL_Kline_ChannelOp:
-        MOV R4,bl_kline_chan_tbl_ptr
-        MOV R5,bl_kline_baud_div_hi
-        EXTP R5, #03H
-        MOV R10,[R4+#02H]
-        MOV R11,[R4+#04H]
-        NOP
-        EXTP R11, #03H
-        MOV R4,[R10+#010H]
-        MOV R5,[R10+#012H]
-        NOP
-        MOV R2,R4
-        OR R2,R5
-        JMPR cc_EQ,L_96CA
-        MOV R4,bl_kline_chan_tbl_ptr
-        MOV R5,bl_kline_baud_div_hi
-        EXTP R5, #03H
-        MOV R10,[R4+#02H]
-        MOV R11,[R4+#04H]
-        NOP
-        EXTP R11, #03H
-        MOV R4,[R10+#010H]
-        MOV R5,[R10+#012H]
-        NOP
-        CALLS 000H,rt_callfar_via_r5r4
-L_96CA:              ; 0x896ca
-        RETS
 
-; ======== q_BL_Kline_BaudSelect  (@0x896cc) ========
-q_BL_Kline_BaudSelect:
-        MOV [-R0],R9
-        MOV [-R0],R8
-        SUB R0,#04H
-        MOV R8,R12
-        MOV R9,R13
-        BSET P3.0AH
-        EXTR #01H
-        BCLR ODP3.0AH
-        BSET DP3.0AH
-        MOV R4,0FEB2H
-        MOV [R0+#02H],R4
-        EXTP R9, #03H
-        MOV R4,[R8+#02H]
-        MOV R5,[R8+#04H]
-        NOP
-        EXTP R5, #02H
-        MOV R2,[R4+#04H]
-        NOP
-        MOV [R0],R2
-        EXTP R9, #03H
-        MOV R4,[R8+#02H]
-        MOV R5,[R8+#04H]
-        NOP
-        EXTP R5, #02H
-        MOVB RL3,[R4+#01H]
-        NOP
-        CMPB RL3,#DATA16 09H
-        JMPR cc_UGT,L_97C8
-        MOVBZ R3,RL3
-        SHL R3,#01H
-        MOV DPP0,#DATA16 00H
-        ADD R3,#DATA16 031CH
-        MOV R3,[R3]
-        MOV DPP0,#DATA16 024H
-        JMPI cc_UC,[R3]
-L_972A:              ; 0x8972a
-        MOV R4,[R0]
-        AND R4,#DATA16 0FFF0H
-        MOV [R0],R4
-        OR R4,#01H
-        MOV [R0],R4
-        OR R4,#DATA16 08H
-        MOV [R0],R4
-        JMPR cc_UC,L_97C8
-L_973E:              ; 0x8973e
-        MOV R4,[R0]
-        AND R4,#DATA16 0FFF0H
-        MOV [R0],R4
-        OR R4,#03H
-        MOV [R0],R4
-        AND R4,#DATA16 0FFF7H
-        MOV [R0],R4
-        JMPR cc_UC,L_97C8
-L_9752:              ; 0x89752
-        MOV R4,[R0]
-        AND R4,#DATA16 0FFF0H
-        MOV [R0],R4
-        OR R4,#03H
-        MOV [R0],R4
-        OR R4,#DATA16 08H
-        MOV [R0],R4
-        JMPR cc_UC,L_97C8
-L_9766:              ; 0x89766
-        MOV R4,[R0]
-        AND R4,#DATA16 0FFF0H
-        MOV [R0],R4
-        OR R4,#04H
-        MOV [R0],R4
-        AND R4,#DATA16 0FFF7H
-        MOV [R0],R4
-        JMPR cc_UC,L_97C8
-L_977A:              ; 0x8977a
-        MOV R4,[R0]
-        AND R4,#DATA16 0FFF0H
-        MOV [R0],R4
-        OR R4,#04H
-        MOV [R0],R4
-        OR R4,#DATA16 08H
-        MOV [R0],R4
-        JMPR cc_UC,L_97C8
-L_978E:              ; 0x8978e
-        MOV R4,[R0]
-        AND R4,#DATA16 0FFF0H
-        MOV [R0],R4
-        OR R4,#07H
-        MOV [R0],R4
-        AND R4,#DATA16 0FFF7H
-        MOV [R0],R4
-        JMPR cc_UC,L_97C8
-L_97A2:              ; 0x897a2
-        MOV R4,[R0]
-        AND R4,#DATA16 0FFF0H
-        MOV [R0],R4
-        OR R4,#07H
-        MOV [R0],R4
-        OR R4,#DATA16 08H
-        MOV [R0],R4
-        JMPR cc_UC,L_97C8
-L_97B6:              ; 0x897b6
-        MOV R4,[R0]
-        AND R4,#DATA16 0FFF0H
-        MOV [R0],R4
-        OR R4,#01H
-        MOV [R0],R4
-        AND R4,#DATA16 0FFF7H
-        MOV [R0],R4
-L_97C8:              ; 0x897c8
-        EXTP R9, #03H
-        MOV R4,[R8+#02H]
-        MOV R5,[R8+#04H]
-        NOP
-        EXTP R5, #02H
-        MOVB RL3,[R4+#02H]
-        NOP
-        CMPB RL3,#02H
-        JMPR cc_NC,L_97EA
-        MOV R4,[R0]
-        AND R4,#DATA16 0FFF7H
-        MOV [R0],R4
-        JMPR cc_UC,L_97F2
-L_97EA:              ; 0x897ea
-        MOV R4,[R0]
-        OR R4,#DATA16 08H
-        MOV [R0],R4
-L_97F2:              ; 0x897f2
-        MOV R4,[R0]
-        OR R4,#DATA16 010H
-        MOV [R0],R4
-        OR R4,#DATA16 08000H
-        MOV [R0],R4
-        MOV 0FFB0H,[R0]
-        EXTR #01H
-        BFLDL 0F19CH,#0FFH,#057H
-        BFLDL 0FF6CH,#0FFH,#055H
-        BFLDL 0FF6EH,#0FFH,#056H
-        BFLDL 0FF70H,#0FFH,#054H
-        EXTP R9, #03H
-        MOV R4,[R8+#02H]
-        MOV R5,[R8+#04H]
-        NOP
-        EXTP R5, #02H
-        MOV R2,[R4+#06H]
-        NOP
-        MOV R3,#00H
-        MOV R12,R2
-        MOV R13,R3
-        CALLS 008H,BL_Kline_CalcBaudrateReload
-        MOV 0FEB4H,R4
-        BSET bl_mode_status_flags.00H
-        BCLR bl_mode_status_flags.01H
-        BSET bl_mode_status_flags.02H
-        BCLR bl_mode_status_flags.03H
-        MOV bl_kline_chan_tbl_ptr,R8
-        MOV bl_kline_baud_div_hi,R9
-        ADD R0,#04H
-        MOV R8,[R0+]
-        MOV R9,[R0+]
-        RETS
+; ---- BL_Kline_OnRxIrq (@0x89632): C since 2026-12-08, firmware/bsw/boot_kline_drv.c
+
+
+; ---- ?BL_Kline_ChannelOp (@0x89680): C since 2026-12-08, firmware/bsw/boot_kline_drv.c
+
+
+; ---- q_BL_Kline_BaudSelect (@0x896cc): C since 2026-12-08, firmware/bsw/boot_kline_drv.c
+
 
 ; ---- BL_Kline_TX_Byte (@0x89850): C since 2026-12-08, firmware/bsw/boot_kline_io.c
 
@@ -2634,248 +2388,27 @@ L_97F2:              ; 0x897f2
 ; ---- BL_Kline_SetBaudrate (@0x89886): C since 2026-12-08, firmware/bsw/boot_kwp_session.c
 
 
-; ======== BL_Kline_GetAchievableBaudrate  (@0x898b2) ========
-BL_Kline_GetAchievableBaudrate:
-        MOV [-R0],R14
-        MOV [-R0],R13
-        MOV [-R0],R12
-        MOV [-R0],R9
-        MOV [-R0],R8
-        MOV [-R0],R6
-        SUB R0,#04H
-        MOV R8,#00H
-        MOV R9,#00H
-        MOV R4,bl_kline_chan_tbl_ptr
-        MOV R5,bl_kline_baud_div_hi
-        EXTP R5, #01H
-        MOVB RL3,[R4]
-        MOVBZ R2,RL3
-        CMP R12,R2
-        JMPR cc_NC,L_9926
-        JNB S0CON.0DH,L_98DE
-        MOVB RL6,#01H
-        JMPR cc_UC,L_98E0
-L_98DE:              ; 0x898de
-        MOVB RL6,#00H
-L_98E0:              ; 0x898e0
-        MOV R4,#DATA16 03600H
-        MOV R5,#DATA16 016EH
-        MOVBZ R2,RL6
-        SHL R2,#04H
-        ADD R2,#DATA16 020H
-        MOV R3,R2
-        ASHR R3,#0FH
-        MOV R10,R2
-        MOV R11,R3
-        CALLS 000H,q_rt_udiv32
-        MOV [R0],R4
-        MOV [R0+#02H],R5
-        MOV [-R0],R4
-        MOV [-R0],R5
-        MOV R12,[R0+#010H]
-        MOV R13,[R0+#012H]
-        CALLS 008H,BL_Kline_CalcBaudrateReload
-        ADD R4,#01H
-        MOV R5,#00H
-        MOV R10,R4
-        MOV R11,R5
-        MOV R5,[R0+]
-        MOV R4,[R0+]
-        CALLS 000H,q_rt_udiv32
-        MOV R8,R4
-        MOV R9,R5
-L_9926:              ; 0x89926
-        MOV R4,R8
-        MOV R5,R9
-        ADD R0,#04H
-        MOV R6,[R0+]
-        MOV R8,[R0+]
-        MOV R9,[R0+]
-        ADD R0,#06H
-        RETS
+; ---- BL_Kline_GetAchievableBaudrate (@0x898b2): C since 2026-12-08, firmware/bsw/boot_kline_drv.c
+
 
 ; ---- BL_Kline_WriteSerialIrqEnables (@0x89936): C since 2026-12-08, firmware/bsw/boot_kline_io.c
 
 
-; ======== BL_Kline_GetChannelStatus  (@0x89980) ========
-BL_Kline_GetChannelStatus:
-        MOV R13,#00H
-        MOV R14,#00H
-        MOV R4,bl_kline_chan_tbl_ptr
-        MOV R5,bl_kline_baud_div_hi
-        EXTP R5, #01H
-        MOVB RL3,[R4]
-        MOVBZ R2,RL3
-        CMP R12,R2
-        JMPR cc_NC,L_9A2A
-        JNB bl_mode_status_flags.00H,L_99A0
-        MOV R13,#01H
-        MOV R14,#00H
-        JMPR cc_UC,L_99A4
-L_99A0:              ; 0x899a0
-        MOV R13,#00H
-        MOV R14,#00H
-L_99A4:              ; 0x899a4
-        JNB bl_mode_status_flags.01H,L_99B2
-        AND R13,#DATA16 0FFFDH
-        AND R14,#DATA16 0FFFFH
-        JMPR cc_UC,L_99B6
-L_99B2:              ; 0x899b2
-        OR R13,#02H
-        OR R14,#00H
-L_99B6:              ; 0x899b6
-        JNB bl_mode_status_flags.02H,L_99C0
-        OR R13,#04H
-        OR R14,#00H
-        JMPR cc_UC,L_99C8
-L_99C0:              ; 0x899c0
-        AND R13,#DATA16 0FFFBH
-        AND R14,#DATA16 0FFFFH
-L_99C8:              ; 0x899c8
-        JNB bl_mode_status_flags.03H,L_99D6
-        AND R13,#DATA16 0FFF7H
-        AND R14,#DATA16 0FFFFH
-        JMPR cc_UC,L_99DC
-L_99D6:              ; 0x899d6
-        OR R13,#DATA16 08H
-        OR R14,#00H
-L_99DC:              ; 0x899dc
-        MOV R4,0FFB0H
-        AND R4,#DATA16 0400H
-        JMPR cc_EQ,L_99EE
-        OR R13,#DATA16 010H
-        OR R14,#00H
-        JMPR cc_UC,L_99F6
-L_99EE:              ; 0x899ee
-        AND R13,#DATA16 0FFEFH
-        AND R14,#DATA16 0FFFFH
-L_99F6:              ; 0x899f6
-        MOV R4,0FFB0H
-        AND R4,#DATA16 0200H
-        JMPR cc_EQ,L_9A08
-        OR R13,#DATA16 020H
-        OR R14,#00H
-        JMPR cc_UC,L_9A10
-L_9A08:              ; 0x89a08
-        AND R13,#DATA16 0FFDFH
-        AND R14,#DATA16 0FFFFH
-L_9A10:              ; 0x89a10
-        MOV R4,0FFB0H
-        AND R4,#DATA16 0100H
-        JMPR cc_NE,L_9A24
-        AND R13,#DATA16 0FFBFH
-        AND R14,#DATA16 0FFFFH
-        JMPR cc_UC,L_9A2A
-L_9A24:              ; 0x89a24
-        OR R13,#DATA16 040H
-        OR R14,#00H
-L_9A2A:              ; 0x89a2a
-        MOV R4,R13
-        MOV R5,R14
-        RETS
+; ---- BL_Kline_GetChannelStatus (@0x89980): C since 2026-12-08, firmware/bsw/boot_kline_drv.c
 
-; ======== BL_Kline_ASC0_Shutdown  (@0x89a30) ========
-BL_Kline_ASC0_Shutdown:
-        BMOVN PSW.06H,bl_mode_status_flags.00H
-        BCMP PSW.06H,bl_mode_status_flags.01H
-        JMPR cc_V,BL_Kline_ASC0_Shutdown
-        MOV S0CON,#DATA16 00H
-        BCLR S0TIC.07H
-        EXTR #01H
-        BCLR S0TBIC.07H
-        BCLR S0RIC.07H
-        BCLR S0EIC.07H
-        BCLR S0TIC.06H
-        EXTR #01H
-        BCLR S0TBIC.06H
-        BCLR S0RIC.06H
-        BCLR S0EIC.06H
-        MOV S0BG,#DATA16 00H
-        MOV S0TBUF,#DATA16 00H
-        BSET bl_mode_status_flags.00H
-        BCLR bl_mode_status_flags.01H
-        BSET bl_mode_status_flags.02H
-        BCLR bl_mode_status_flags.03H
-        RETS
+
+; ---- BL_Kline_ASC0_Shutdown (@0x89a30): C since 2026-12-08, firmware/bsw/boot_kline_drv.c
+
 
 ; ======== shared_rets_89a64  (@0x89a64) ========
 shared_rets_89a64:
         RETS
 
-; ======== BL_Kline_CalcBaudrateReload  (@0x89a66) ========
-BL_Kline_CalcBaudrateReload:
-        MOV [-R0],R9
-        MOV [-R0],R6
-        MOV R9,#00H
-        JNB S0CON.0DH,L_9A74
-        MOVB RL6,#01H
-        JMPR cc_UC,L_9A76
-L_9A74:              ; 0x89a74
-        MOVB RL6,#00H
-L_9A76:              ; 0x89a76
-        MOV R4,R12
-        OR R4,R13
-        JMPR cc_EQ,L_9ADA
-        MOV R4,#DATA16 03600H
-        MOV R5,#DATA16 016EH
-        MOVBZ R2,RL6
-        SHL R2,#04H
-        ADD R2,#DATA16 020H
-        MOV R3,R2
-        ASHR R3,#0FH
-        MOV R10,R2
-        MOV R11,R3
-        CALLS 000H,q_rt_udiv32
-        MOV R14,R4
-        MOV R15,R5
-        CMP R15,R13
-        JMPR cc_NE,L_9AA2
-        CMP R14,R12
-L_9AA2:              ; 0x89aa2
-        JMPR cc_ULE,L_9AD2
-        MOV R4,R12
-        MOV R5,R13
-        SHR R4,#01H
-        BMOV R4.0FH,R5.00H
-        SHR R5,#01H
-        ADD R4,R14
-        ADDC R5,R15
-        MOV R10,R12
-        MOV R11,R13
-        CALLS 000H,q_rt_udiv32
-        MOV R14,R4
-        MOV R15,R5
-        CMP R15,#00H
-        JMPR cc_NE,L_9AC8
-        CMP R14,#DATA16 02000H
-L_9AC8:              ; 0x89ac8
-        JMPR cc_ULE,L_9AD6
-        MOV R14,#DATA16 02000H
-        MOV R15,#00H
-        JMPR cc_UC,L_9AD6
-L_9AD2:              ; 0x89ad2
-        MOV R14,#01H
-        MOV R15,#00H
-L_9AD6:              ; 0x89ad6
-        MOV R9,R14
-        SUB R9,#01H
-L_9ADA:              ; 0x89ada
-        MOV R4,R9
-        MOV R6,[R0+]
-        MOV R9,[R0+]
-        RETS
+; ---- BL_Kline_CalcBaudrateReload (@0x89a66): C since 2026-12-08, firmware/bsw/boot_kline_drv.c
 
-; ======== BL_Kline_Service_Dispatch  (@0x89ae2) ========
-BL_Kline_Service_Dispatch:
-        JNB bl_mode_status_flags.05H,L_9AEC
-        CALLS 008H,j_BL_Kline_KwpProtocol_SM
-        RETS
-L_9AEC:              ; 0x89aec
-        EXTP #00H, #02H
-        MOV R4,kwp_236
-        MOV R5,kwp_238
-        CALLS 000H,rt_callfar_via_r5r4
-        RETS
+
+; ---- BL_Kline_Service_Dispatch (@0x89ae2): C since 2026-12-08, firmware/bsw/boot_kline_drv.c
+
 
 ; ---- BL_Kline_SetRxIrqEnable (@0x89afe): C since 2026-12-08, firmware/bsw/boot_kline_io.c
 
@@ -6256,63 +5789,8 @@ L_BDEA:              ; 0x8bdea
 ; ---- KWP_RxBuf_Reset_ClrFd02 (@0x8bdee): C since 2026-12-08, firmware/bsw/boot_kwp_resp.c
 
 
-; ======== BL_Kline_InitBaud_Default  (@0x8be0c) ========
-BL_Kline_InitBaud_Default:
-        MOV bl_prog_comm_flags,ZEROS
-        MOVB bl_kline_proto_state,ZEROS
-        JNB bl_mode_status_flags.05H,L_BE2E
-        JNB bl_mode_status_flags.05H,L_BE20
-        MOV R12,#00H
-        JMPR cc_UC,L_BE22
-L_BE20:              ; 0x8be20
-        MOV R12,#00H
-L_BE22:              ; 0x8be22
-        MOV R13,#DATA16 0F0H
-        MOV R14,#00H
-        CALLS 008H,BL_Sub_8C778
-        JMPR cc_UC,L_BE4E
-L_BE2E:              ; 0x8be2e
-        JNB bl_mode_status_flags.05H,L_BE36
-        MOV R12,#00H
-        JMPR cc_UC,L_BE38
-L_BE36:              ; 0x8be36
-        MOV R12,#00H
-L_BE38:              ; 0x8be38
-        MOV R13,#DATA16 0F0H
-        MOV R14,#00H
-        EXTP #00H, #02H
-        MOV R4,kwp_24a
-        MOV R5,kwp_24c
-        CALLS 000H,rt_callfar_via_r5r4
-L_BE4E:              ; 0x8be4e
-        MOV bl_kline_baud_reload_lo,R4
-        MOV bl_kline_baud_reload_hi,R5
-        JNB bl_mode_status_flags.05H,L_BE72
-        JNB bl_mode_status_flags.05H,L_BE62
-        MOV R12,#00H
-        JMPR cc_UC,L_BE64
-L_BE62:              ; 0x8be62
-        MOV R12,#00H
-L_BE64:              ; 0x8be64
-        MOV R13,bl_kline_baud_reload_lo
-        MOV R14,bl_kline_baud_reload_hi
-        CALLS 008H,BL_Kline_SetBaudrate_Wrapper
-        JMPR cc_UC,L_BE94
-L_BE72:              ; 0x8be72
-        JNB bl_mode_status_flags.05H,L_BE7A
-        MOV R12,#00H
-        JMPR cc_UC,L_BE7C
-L_BE7A:              ; 0x8be7a
-        MOV R12,#00H
-L_BE7C:              ; 0x8be7c
-        MOV R13,bl_kline_baud_reload_lo
-        MOV R14,bl_kline_baud_reload_hi
-        EXTP #00H, #02H
-        MOV R4,kwp_24e
-        MOV R5,kwp_250
-        CALLS 000H,rt_callfar_via_r5r4
-L_BE94:              ; 0x8be94
-        RETS
+; ---- BL_Kline_InitBaud_Default (@0x8be0c): C since 2026-12-08, firmware/bsw/boot_kline_drv.c
+
 
 ; ======== KWP_BL_SID_10_StartDiagSession_progB  (@0x8be96) ========
         ; KWP2000 SID 0x10 StartDiagnosticSession - programming-session-B variant (comms-layer table B).
@@ -7201,15 +6679,8 @@ L_C746:              ; 0x8c746
 ; ---- q_BL_Kline_GetChannelStatus (@0x8c75a): C since 2026-12-08, firmware/bsw/boot_stubs.c
 
 
-; ======== q_BL_Kline_RxByte_ToBuf  (@0x8c766) ========
-q_BL_Kline_RxByte_ToBuf:
-        MOV [-R0],R13
-        MOV [-R0],R12
-        MOV R12,[R0]
-        MOV R13,[R0+#02H]
-        CALLS 008H,BL_Kline_RxByte_ToBuf
-        ADD R0,#04H
-        RETS
+; ---- q_BL_Kline_RxByte_ToBuf (@0x8c766): C since 2026-12-08, firmware/bsw/boot_kline_drv.c
+
 
 ; ---- BL_Sub_8C778 (@0x8c778): C since 2026-12-08, firmware/bsw/boot_stubs.c
 
@@ -7220,25 +6691,14 @@ q_BL_Kline_RxByte_ToBuf:
 ; ---- BL_Kline_SetRxErrIrqEnables (@0x8c7a8): C since 2026-12-08, firmware/bsw/boot_can_dispatch.c
 
 
-; ======== q_BL_Kline_TxByte_FromBuf  (@0x8c7dc) ========
-q_BL_Kline_TxByte_FromBuf:
-        MOV [-R0],R13
-        MOV [-R0],R12
-        MOV R12,[R0]
-        MOV R13,#02H
-        ADD R13,R0
-        CALLS 008H,BL_Kline_TxByte_FromBuf
-        ADD R0,#04H
-        RETS
+; ---- q_BL_Kline_TxByte_FromBuf (@0x8c7dc): C since 2026-12-08, firmware/bsw/boot_kline_drv.c
 
-; ======== j_BL_Kline_KwpProtocol_SM  (@0x8c7ee) ========
-j_BL_Kline_KwpProtocol_SM:
-        CALLS 008H,BL_Kline_KwpProtocol_SM
-        RETS
 
-; ======== BL_Stub_Empty_08c7f4  (@0x8c7f4) ========
-BL_Stub_Empty_08c7f4:
-        RETS
+; ---- j_BL_Kline_KwpProtocol_SM (@0x8c7ee): C since 2026-12-08, firmware/bsw/boot_kline_drv.c
+
+
+; ---- BL_Stub_Empty_08c7f4 (@0x8c7f4): C since 2026-12-08, firmware/bsw/boot_kline_drv.c
+
 
 ; ---- BL_Flash_ClearDriverReady (@0x8c7f6): C since 2026-12-08, firmware/bsw/boot_stubs.c
 
@@ -7249,78 +6709,8 @@ BL_Stub_Empty_08c7f4:
 ; ---- BL_Kline_Comm_Rearm (@0x8c806): C since 2026-12-08, firmware/bsw/boot_can_dispatch.c
 
 
-; ======== BL_Kline_SendByte_Blocking  (@0x8c848) ========
-BL_Kline_SendByte_Blocking:
-        MOV [-R0],R6
-        MOV R6,R12
-L_C84C:              ; 0x8c84c
-        JNB bl_mode_status_flags.05H,L_C870
-        JNB bl_mode_status_flags.05H,L_C858
-        MOV R12,#00H
-        JMPR cc_UC,L_C85A
-L_C858:              ; 0x8c858
-        MOV R12,#00H
-L_C85A:              ; 0x8c85a
-        CALLS 008H,q_BL_Kline_GetChannelStatus
-        AND R4,#01H
-        AND R5,#00H
-        MOV R2,R4
-        OR R2,R5
-        JMPR cc_NE,L_C86C
-        MOV R4,#01H
-        JMPR cc_UC,L_C86E
-L_C86C:              ; 0x8c86c
-        MOV R4,#00H
-L_C86E:              ; 0x8c86e
-        JMPR cc_UC,L_C89A
-L_C870:              ; 0x8c870
-        JNB bl_mode_status_flags.05H,L_C878
-        MOV R12,#00H
-        JMPR cc_UC,L_C87A
-L_C878:              ; 0x8c878
-        MOV R12,#00H
-L_C87A:              ; 0x8c87a
-        EXTP #00H, #02H
-        MOV R4,kwp_242
-        MOV R5,kwp_244
-        CALLS 000H,rt_callfar_via_r5r4
-        AND R4,#01H
-        AND R5,#00H
-        MOV R2,R4
-        OR R2,R5
-        JMPR cc_NE,L_C898
-        MOV R4,#01H
-        JMPR cc_UC,L_C89A
-L_C898:              ; 0x8c898
-        MOV R4,#00H
-L_C89A:              ; 0x8c89a
-        CMP R4,#00H
-        JMPR cc_NE,L_C84C
-        JNB bl_mode_status_flags.05H,L_C8B4
-        JNB bl_mode_status_flags.05H,L_C8AA
-        MOV R12,#00H
-        JMPR cc_UC,L_C8AC
-L_C8AA:              ; 0x8c8aa
-        MOV R12,#00H
-L_C8AC:              ; 0x8c8ac
-        MOVBZ R13,RL6
-        CALLS 008H,q_BL_Kline_TxByte_FromBuf
-        JMPR cc_UC,L_C8D0
-L_C8B4:              ; 0x8c8b4
-        JNB bl_mode_status_flags.05H,L_C8BC
-        MOV R12,#00H
-        JMPR cc_UC,L_C8BE
-L_C8BC:              ; 0x8c8bc
-        MOV R12,#00H
-L_C8BE:              ; 0x8c8be
-        MOVBZ R13,RL6
-        EXTP #00H, #02H
-        MOV R4,kwp_256
-        MOV R5,kwp_258
-        CALLS 000H,rt_callfar_via_r5r4
-L_C8D0:              ; 0x8c8d0
-        MOV R6,[R0+]
-        RETS
+; ---- BL_Kline_SendByte_Blocking (@0x8c848): C since 2026-12-08, firmware/bsw/boot_kline_drv.c
+
 
 ; ======== BL_Kline_KwpProtocol_SM  (@0x8c8d4) ========
         ; ------------------------------------------------------------

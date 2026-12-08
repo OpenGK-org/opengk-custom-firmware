@@ -1156,6 +1156,28 @@ Ported (each with its difftest and mutation check):
   too (difftest's references): boot-unit files they lack are left out, no
   boot_layout.txt means no C there. All mutants killed.
 
+- 2026-12-08: `bsw/boot_kline_drv.c`, the K-line channel driver: selecting
+  a channel table (S0CON from its record's mode and parity, the four
+  interrupt levels, the baud rate), the reload value and the rate it
+  achieves, the channel's status, the three interrupt hooks that call the
+  record's callbacks (the application reaches them through 0A2334H on),
+  ASC0's shut-down, the default baud rate, a byte sent once the transmitter
+  is free, and the page-0 entries' thunks (16 routines). The mode's
+  dispatch was a jump table in page 0 (031CH, pointing into the function):
+  the C has its own (a `switch`), the page-0 words are 0. The divisions call
+  page 0's q_rt_udiv32 as the assembly did, through a far label in
+  `bsw/boot_icall.a66` (BL_UDIV32, `c166_regparam`): C's own would be the
+  runtime's ___udivsi3. Left over in registers and not the same: the
+  status's copy in R13/R14, BaudSelect's R5 and R12-R15, the reload's
+  R14/R15 (InitBaud_Default's second callee gets the caller's R15); their
+  readers are indirect calls to the K-line routines, which take R12/R13
+  only. 30846 to 30422 bytes. Mutants killed but three equivalent (the
+  interrupt control registers' high byte, `>=` for `>` where the base rate
+  is the baud rate, the shut-down's wait) and two that don't build. test_crc
+  starts the boot CRC walk at its first byte and gives the handler's hooks a
+  RETS in RAM: the snapshot's walk (the new image's) finished over the
+  reference's own bootloader, and 889ECH is no longer a RETS.
+
 A bootloader that differs between the images broke assumptions in the
 harness and in tests; changed with this first port:
 
