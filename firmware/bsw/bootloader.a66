@@ -268,13 +268,13 @@ PUBLIC L_CF1C
 PUBLIC L_CF66
 PUBLIC L_CF9A
 ; called from the bootloader's C (firmware/bsw/*.c)
-PUBLIC BL_CAN2_Rx_ReadMsgObj
-PUBLIC BL_CAN2_Tx_SetupMsgObj
-PUBLIC BL_CAN2_Poll_Status
 PUBLIC BL_Flash_ClassifyOpAddrRange
 PUBLIC KWP_Init_ProgrammingSession
 PUBLIC BL_Kline_KwpProtocol_SM
 EXTERN OGK_KwpProgrammingReceive:FAR
+EXTERN BL_CAN2_Poll_Status:FAR       ; firmware/bsw/boot_can2_obj.c
+EXTERN BL_CAN2_Rx_ReadMsgObj:FAR       ; firmware/bsw/boot_can2_obj.c
+EXTERN BL_CAN2_Tx_SetupMsgObj:FAR       ; firmware/bsw/boot_can2_obj.c
 EXTERN KWP_BL_SID_3B_WriteDataByLocalId:FAR       ; firmware/bsw/boot_kwp_dl.c
 EXTERN KWP_BL_SID_36_TransferData:FAR       ; firmware/bsw/boot_kwp_dl.c
 EXTERN KWP_BL_SID_34_RequestDownload:FAR       ; firmware/bsw/boot_kwp_dl.c
@@ -9507,256 +9507,14 @@ L_EED2:              ; 0x8eed2
 ; ---- KWP_BL_IsCommsUnlocked_e79d_b2 (@0x8efa6): C since 2026-12-08, firmware/bsw/boot_secacc.c
 
 
-; ======== BL_CAN2_Tx_SetupMsgObj  (@0x8efbc) ========
-BL_CAN2_Tx_SetupMsgObj:
-        MOV [-R0],R9
-        MOVB RL4,can_c1a0
-        JMPR cc_NE,L_F04A
-        MOV R4,bl_can2_msgobj_idx
-        CMP R4,#01H
-        JMPR cc_NE,L_F04A
-        MOVB RL4,bl_can2_channel
-        CMPB RL4,#02H
-        JMPR cc_ULE,L_EFDC
-        MOVB RL5,#02H
-        MOVB bl_can2_channel,RL5
-        JMPR cc_UC,L_EFEA
-L_EFDC:              ; 0x8efdc
-        MOVB RL4,bl_can2_channel
-        CMPB RL4,#01H
-        JMPR cc_NC,L_EFEA
-        MOVB RL5,#01H
-        MOVB bl_can2_channel,RL5
-L_EFEA:              ; 0x8efea
-        MOVB RL4,bl_can2_channel
-        CMPB RL4,#01H
-        JMPR cc_NE,L_F000
-        MOV R9,#DATA16 0EF00H
-        MOV R4,bl_can2_msgobj_idx
-        SHL R4,#04H
-        ADD R9,R4
-        JMPR cc_UC,L_F00C
-L_F000:              ; 0x8f000
-        MOV R9,#DATA16 0EE00H
-        MOV R4,bl_can2_msgobj_idx
-        SHL R4,#04H
-        ADD R9,R4
-L_F00C:              ; 0x8f00c
-        MOV R4,#DATA16 05A95H
-        MOV [R9],R4
-        MOV R12,R9
-        ADD R12,#07H
-        MOV R13,bl_can2_rx_msgid
-        CALLA cc_UC,BL_RamMirror_Copy8
-        MOVB RL4,can_c196
-        CMPB RL4,#DATA16 08H
-        JMPR cc_ULE,L_F02E
-        MOVB RL5,#08H
-        MOVB can_c196,RL5
-L_F02E:              ; 0x8f02e
-        MOVBZ R4,can_c196
-        SHL R4,#04H
-        MOV R5,R9
-        ADD R5,#06H
-        MOVB RL3,[R5]
-        ORB RL3,RL4
-        MOVB [R5],RL3
-        MOV R4,#DATA16 06795H
-        MOV [R9],R4
-        MOVB RL4,#01H
-        MOVB can_c19e,RL4
-L_F04A:              ; 0x8f04a
-        MOV R9,[R0+]
-        RETS
+; ---- BL_CAN2_Tx_SetupMsgObj (@0x8efbc): C since 2026-12-08, firmware/bsw/boot_can2_obj.c
 
-; ======== BL_CAN2_Rx_ReadMsgObj  (@0x8f04e) ========
-BL_CAN2_Rx_ReadMsgObj:
-        MOV [-R0],R9
-        MOV [-R0],R8
-        MOVB RL4,can_c1a0
-        JMPR cc_NE,L_F0DE
-        MOV R4,bl_can2_msgobj_idx
-        CMP R4,#02H
-        JMPR cc_EQ,L_F064
-        CMP R4,#03H
-        JMPR cc_NE,L_F0DE
-L_F064:              ; 0x8f064
-        MOVB RL4,bl_can2_channel
-        CMPB RL4,#02H
-        JMPR cc_ULE,L_F074
-        MOVB RL5,#02H
-        MOVB bl_can2_channel,RL5
-        JMPR cc_UC,L_F082
-L_F074:              ; 0x8f074
-        MOVB RL4,bl_can2_channel
-        CMPB RL4,#01H
-        JMPR cc_NC,L_F082
-        MOVB RL5,#01H
-        MOVB bl_can2_channel,RL5
-L_F082:              ; 0x8f082
-        MOVB RL4,bl_can2_channel
-        CMPB RL4,#01H
-        JMPR cc_NE,L_F098
-        MOV R9,#DATA16 0EF00H
-        MOV R4,bl_can2_msgobj_idx
-        SHL R4,#04H
-        ADD R9,R4
-        JMPR cc_UC,L_F0A4
-L_F098:              ; 0x8f098
-        MOV R9,#DATA16 0EE00H
-        MOV R4,bl_can2_msgobj_idx
-        SHL R4,#04H
-        ADD R9,R4
-L_F0A4:              ; 0x8f0a4
-        MOV R4,#DATA16 05595H
-        MOV [R9],R4
-        MOV R4,[R9+#02H]
-        SHL R4,#08H
-        SHR R4,#05H
-        MOV R5,[R9+#02H]
-        SHR R5,#0DH
-        ADD R4,R5
-        MOV R5,#00H
-        MOV bl_can2_rx_dataword0,R4
-        MOV bl_can2_rx_dataword1,R5
-        MOVB RL4,[R9+#06H]
-        MOVBZ R4,RL4
-        SHR R4,#04H
-        MOVB bl_can2_rx_dlc,RL4
-        MOV R12,bl_can2_rx_msgid
-        MOV R13,R9
-        ADD R13,#07H
-        CALLA cc_UC,BL_RamMirror_Copy8
-        JMPR cc_UC,L_F0FA
-L_F0DE:              ; 0x8f0de
-        MOV R8,#00H
-L_F0E0:              ; 0x8f0e0
-        MOVB RL4,#00H
-        MOV R5,bl_can2_rx_msgid
-        ADD R5,R8
-        MOVB [R5],RL4
-        MOV bl_can2_rx_dataword0,ZEROS
-        MOV bl_can2_rx_dataword1,ZEROS
-        MOVB bl_can2_rx_dlc,ZEROS
-        CMPI1 R8,#07H
-        JMPR cc_SLT,L_F0E0
-L_F0FA:              ; 0x8f0fa
-        MOV R8,[R0+]
-        MOV R9,[R0+]
-        RETS
 
-; ======== BL_CAN2_Poll_Status  (@0x8f100) ========
-BL_CAN2_Poll_Status:
-        MOV [-R0],R9
-        MOV [-R0],R8
-        MOVB bl_can2_poll_result,ZEROS
-        MOV R8,#DATA16 0EF00H
-        MOV R4,[R8]
-        AND R4,#DATA16 08000H
-        JMPR cc_EQ,L_F11C
-        MOVB RL4,#01H
-        MOVB can_c1a0,RL4
-        JMPR cc_UC,L_F124
-L_F11C:              ; 0x8f11c
-        MOVB can_c1a0,ZEROS
-        MOVB can_c1a1,ZEROS
-L_F124:              ; 0x8f124
-        MOVB RL4,can_c1a0
-        JMPR cc_NE,L_F1EE
-        MOV R4,bl_can2_msgobj_idx
-        CMP R4,#01H
-        JMPR cc_NE,L_F18C
-        MOVB RL4,bl_can2_channel
-        CMPB RL4,#02H
-        JMPR cc_ULE,L_F142
-        MOVB RL5,#02H
-        MOVB bl_can2_channel,RL5
-        JMPR cc_UC,L_F150
-L_F142:              ; 0x8f142
-        MOVB RL4,bl_can2_channel
-        CMPB RL4,#01H
-        JMPR cc_NC,L_F150
-        MOVB RL5,#01H
-        MOVB bl_can2_channel,RL5
-L_F150:              ; 0x8f150
-        MOVB RL4,bl_can2_channel
-        CMPB RL4,#01H
-        JMPR cc_NE,L_F166
-        MOV R9,#DATA16 0EF00H
-        MOV R4,bl_can2_msgobj_idx
-        SHL R4,#04H
-        ADD R9,R4
-        JMPR cc_UC,L_F172
-L_F166:              ; 0x8f166
-        MOV R9,#DATA16 0EE00H
-        MOV R4,bl_can2_msgobj_idx
-        SHL R4,#04H
-        ADD R9,R4
-L_F172:              ; 0x8f172
-        MOVB RL4,can_c19e
-        JMPR cc_EQ,L_F208
-        MOV R4,[R9]
-        AND R4,#DATA16 01000H
-        JMPR cc_EQ,L_F208
-        MOVB can_c19e,ZEROS
-        MOVB RL4,#01H
-        MOVB bl_can2_poll_result,RL4
-        JMPR cc_UC,L_F208
-L_F18C:              ; 0x8f18c
-        MOV R4,bl_can2_msgobj_idx
-        CMP R4,#02H
-        JMPR cc_EQ,L_F198
-        CMP R4,#03H
-        JMPR cc_NE,L_F208
-L_F198:              ; 0x8f198
-        MOVB RL4,bl_can2_channel
-        CMPB RL4,#02H
-        JMPR cc_ULE,L_F1A8
-        MOVB RL5,#02H
-        MOVB bl_can2_channel,RL5
-        JMPR cc_UC,L_F1B6
-L_F1A8:              ; 0x8f1a8
-        MOVB RL4,bl_can2_channel
-        CMPB RL4,#01H
-        JMPR cc_NC,L_F1B6
-        MOVB RL5,#01H
-        MOVB bl_can2_channel,RL5
-L_F1B6:              ; 0x8f1b6
-        MOVB RL4,bl_can2_channel
-        CMPB RL4,#01H
-        JMPR cc_NE,L_F1CC
-        MOV R9,#DATA16 0EF00H
-        MOV R4,bl_can2_msgobj_idx
-        SHL R4,#04H
-        ADD R9,R4
-        JMPR cc_UC,L_F1D8
-L_F1CC:              ; 0x8f1cc
-        MOV R9,#DATA16 0EE00H
-        MOV R4,bl_can2_msgobj_idx
-        SHL R4,#04H
-        ADD R9,R4
-L_F1D8:              ; 0x8f1d8
-        MOV R4,[R9]
-        AND R4,#DATA16 0200H
-        JMPR cc_EQ,L_F208
-        MOV R4,#DATA16 05595H
-        MOV [R9],R4
-        MOVB RL4,#01H
-        MOVB bl_can2_poll_result,RL4
-        JMPR cc_UC,L_F208
-L_F1EE:              ; 0x8f1ee
-        MOVB RL4,can_c1a1
-        JMPR cc_NE,L_F208
-        MOV R4,#DATA16 041H
-        MOV [R8],R4
-        MOVB RL4,#01H
-        MOVB can_c1a1,RL4
-        CALLA cc_UC,BL_CAN2_ReloadMailboxCfg_EF00
-        CALLA cc_UC,BL_CAN2_Init_CommObjects_0xEE00
-L_F208:              ; 0x8f208
-        MOV R8,[R0+]
-        MOV R9,[R0+]
-        RETS
+; ---- BL_CAN2_Rx_ReadMsgObj (@0x8f04e): C since 2026-12-08, firmware/bsw/boot_can2_obj.c
+
+
+; ---- BL_CAN2_Poll_Status (@0x8f100): C since 2026-12-08, firmware/bsw/boot_can2_obj.c
+
 
 ; ---- BL_RamMirror_Copy8 (@0x8f20e): C since 2026-12-08, firmware/bsw/boot_session.c
 

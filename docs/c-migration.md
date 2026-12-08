@@ -1209,6 +1209,15 @@ Ported (each with its difftest and mutation check):
   but one equivalent and the level flag's re-read after the write (the
   write is stubbed). 30342 to 30116 bytes.
 
+- 2026-12-09: `bsw/boot_can2_obj.c`, the CAN2 channel on the controllers'
+  message objects: a frame sent (object 1), one read (objects 2, 3), the
+  poll (bus-off recovery on 0EF00H, the send's completion, a frame
+  received). The message control registers take bit pairs, written as the
+  assembly writes them. The test makes both controllers' registers and
+  objects random and compares them after (not the TXRQ pairs). Mutants
+  killed but two equivalent (bit pairs the second write sets or resets
+  anyway). 30116 to 29894 bytes.
+
 A bootloader that differs between the images broke assumptions in the
 harness and in tests; changed with this first port:
 
