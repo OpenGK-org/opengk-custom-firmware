@@ -239,8 +239,15 @@ def run(image_path, scenario):
     out.append((b"\x10\x85", t.request(b"\x10\x85")))
     out += t.unlock()
     out += t.unlock_siemens(img)
-    for pdu in COMMON:
+    for pdu in COMMON[:-1]:
         out.append((pdu, t.request(pdu, timeout=5.0)))
+    # last, in the session (COMMON's last, 20 StopDiagnosticSession, ends it), ECUReset: armed by the answer, the next pass resets the CPU (SRST);
+    # cstart's RAM set-up then clears a marker left in XRAM
+    out += t.unlock()       # the refusals above dropped it
+    t.s.write(0xD7F0, b"\xa5\x5a")
+    out.append((b"\x11\x01", t.request(b"\x11\x01")))
+    t.s.run_for(0.5)
+    out.append((b"reset", b"yes" if t.s.read(0xD7F0, 2) != b"\xa5\x5a" else b"no"))
     return out
 
 
