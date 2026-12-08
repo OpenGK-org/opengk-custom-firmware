@@ -58,6 +58,7 @@ checked against openc166 0.7.44 and openc166-llvm 0.2.35, which the build pins
 | 47 | `_using(bank)` prints `0xFC56 REGDEF R0-R15`, which the assembler rejects | fixed (0.2.47) |
 | 48 | An interrupt function with inline assembly saves MDC/MDH/MDL it doesn't use | fixed (0.2.47) |
 | 49 | The 5WY19 board has no flash behind CS1: the bootloader can't erase or program | fixed (openc166 0.7.76) |
+| 50 | A far read with a constant segment loads the segment into a register every iteration (EXTS Rn), and copy loops address base + index | open |
 
 ## 1. Near data assumes DPPn = n (blocker for C data)
 
@@ -2152,4 +2153,41 @@ DQ5 (time limit). The release also fixed reads in the 50 us after a sector
 erase command, which returned the array instead of the status. Datasheet
 timings: 1 s a sector, 12 us a word (the driver gives up after 30 s).
 `tools/kwp_session.py --scenario flash` uses it.
+
+## 50. A far read with a constant segment loads the segment into a register every iteration, and copy loops address base + index
+
+**Component:** back end (openc166-llvm 0.2.47, `-Os`). Performance only.
+
+```c
+#define PAGE0_BYTE(off) (*(const unsigned char _huge *)(unsigned long)(unsigned)(off))
+void c(volatile unsigned char *can, unsigned objects) {
+    unsigned i;
+    for (i = 0; i < 0xF0; i++) can[0x10 + i] = PAGE0_BYTE(objects + i);
+}
+```
+
+The loop is 9 instructions a byte:
+
+    MOV R10, R13 / ADD R10, R4 / MOV R5, #0 / EXTS R5, #1 /
+    MOVB RL1, [R10+#0FFF0H] / MOV R10, R12 / ADD R10, R4 /
+    MOVB [R10], RL1 / CMPI1 R4, #0FFH / JMP cc_NE
+
+Expected about 5: the segment is the constant 0, so `EXTS #0, #1` (the
+immediate form) with no register for it, and the two addresses as pointers
+incremented once each (`MOVB [Rd+], ...` or ADD #1), as the assembly does:
+
+    EXTP R15, #1 / MOVB RL4, [R14] / MOVB [R12], RL4 / ADD R14, #1 /
+    ADD R12, #1 / CMPI1 R13, #0EFH / JMPR cc_SLT
+
+Written with pointers incremented in the loop (`*d++ = PAGE0_BYTE(src); src++;`)
+the compiler produces the same base + index form. With a `_huge` or `_far`
+pointer incremented in the loop it is 11-13 instructions a byte, since each
+increment carries into the segment word (correct for `_huge`, which may
+cross segments).
+
+**Firmware meanwhile:** bsw/boot_can.c reads page 0 as above: the CAN
+loaders take 40% more instructions than the assembly (once, at start-up)
+instead of 96% with an incremented `_huge` pointer.
+
+**State:** open.
 

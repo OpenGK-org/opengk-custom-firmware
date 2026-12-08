@@ -27,19 +27,20 @@ void CommObj_ReadMailboxStatus(unsigned h, unsigned char *out) __asm__("COMMOBJ_
 void CommObj_ClearPendingFlagByHandle(unsigned h) __asm__("COMMOBJ_CLEARPENDINGFLAGBYHANDLE");
 
 #define W(a) (*(unsigned *)(a))
-#define PAGE0(off) ((const unsigned char _huge *)(unsigned long)(off))
+/* a byte of page 0 by its 16-bit offset: zero-extended, so the compiler reads
+   it with EXTS and the offset, without carrying into the segment each time
+   (a _huge or _far pointer that is incremented does: twice the instructions) */
+#define PAGE0_BYTE(off) (*(const unsigned char _huge *)(unsigned long)(unsigned)(off))
 #define FAR(pag, off) ((unsigned char _huge *)((unsigned long)(pag) << 14 | ((off) & 0x3FFFU)))
 
 static void load(volatile unsigned char *can, unsigned objects)
 {
-    const unsigned char _huge *src = PAGE0(0x061C);
     unsigned i;
 
     for (i = 0; i < 0x10; i++)
-        can[i] = src[i];
-    src = PAGE0(objects);
+        can[i] = PAGE0_BYTE(0x061C + i);
     for (i = 0; i < 0xF0; i++)
-        can[0x10 + i] = src[i];
+        can[0x10 + i] = PAGE0_BYTE(objects + i);
     *(volatile unsigned *)can = 0;
 }
 
