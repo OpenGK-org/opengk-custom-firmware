@@ -1065,6 +1065,17 @@ Ported (each with its difftest and mutation check):
   has no caller. 16 of 18 buildable mutants killed, the other two
   equivalent.
 
+- 2026-12-08: `bsw/boot_kwp_resp.c`, small parts of the KWP layer: the
+  receive buffer's resets, the P2 timer's tick, the positive and negative
+  response headers, the service table a session selects (only page 0's
+  table at 20EH points at it, and nothing reads that). The negative
+  response is `BL_KWP_Build_NegResponse`: the application has a
+  KWP_Build_NegResponse, and the bootloader's C names reach application
+  modules through boot_syms.inc. 21 of 22 mutants killed, the other one
+  equivalent. test_cop now gives the 0D800H window the same bytes (its NVM
+  block at 0D400H runs into it); 31 more tests put that block there
+  without it and pass for now, to be changed the same way when one fails.
+
 A bootloader that differs between the images broke assumptions in the
 harness and in tests; changed with this first port:
 

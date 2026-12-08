@@ -10,12 +10,15 @@ Set_Conf_VS's conf_vs (as test_diag_trt); it runs its callees on random
 RAM. Sched_Diag_Tasks isn't run: on random RAM one of its 39 callees runs
 into the bootloader (08835AH). Its calls, in order, and the two
 lv_conf_mis conditions were compared with the assembly's (identical).
+The NVM block runs past 0D7FFH into the bootloader's code mirrored there:
+that window gets the same random bytes in both images first
+(_syms.mirror).
 """
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from _syms import ram, cal                                     # noqa: E402
+from _syms import ram, cal, mirror                                     # noqa: E402
 from difftest import Case                                      # noqa: E402
 
 REF = "3eab2b8"     # last commit with the assembly version
@@ -47,7 +50,7 @@ def inputs(rng):
     if rng.random() < 0.4:
         ident[rng.randrange(6)] ^= 1 << rng.randrange(8)
     near = lambda x: (x + rng.randint(-2, 2)) & 0xFF if rng.random() < 0.6 else rng.getrandbits(8)  # noqa: E731
-    v = {ram("lv_iga_dif_max_er"): flags(rng, (11, 12, 13), 0.5),
+    v = {**mirror(rng), ram("lv_iga_dif_max_er"): flags(rng, (11, 12, 13), 0.5),
          ram("lv_pl"): flags(rng, (0, 2, 4), 0.5),
          ram("lv_cdn_diag_maf_dif_ch_int"): flags(rng, (11,), 0.2),
          ram("abs_def"): w(rng.getrandbits(16)),

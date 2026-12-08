@@ -254,7 +254,6 @@ PUBLIC KWP_Enter_ProgrammingSession
 PUBLIC KWP_Enter_StandardSession
 PUBLIC KWP_Process_Request
 PUBLIC KWP_Response_Flush
-PUBLIC KWP_SelectServiceTable
 PUBLIC KWP_Session_Tick
 PUBLIC L_CC80
 PUBLIC L_CC88
@@ -316,6 +315,12 @@ PUBLIC L_CF1C
 PUBLIC L_CF66
 PUBLIC L_CF9A
 EXTERN OGK_KwpProgrammingReceive:FAR
+EXTERN KWP_SelectServiceTable:FAR       ; firmware/bsw/boot_kwp_resp.c
+EXTERN KWP_Build_PosResponse:FAR       ; firmware/bsw/boot_kwp_resp.c
+EXTERN BL_KWP_Build_NegResponse:FAR       ; firmware/bsw/boot_kwp_resp.c
+EXTERN KWP_P2Timer_Tick:FAR       ; firmware/bsw/boot_kwp_resp.c
+EXTERN KWP_RxBuf_Reset_ClrFd02:FAR       ; firmware/bsw/boot_kwp_resp.c
+EXTERN KWP_RxBuf_Reset_ClrFd04:FAR       ; firmware/bsw/boot_kwp_resp.c
 EXTERN BL_Kline_TxByte_FromBuf:FAR       ; firmware/bsw/boot_kline_io.c
 EXTERN BL_Kline_RxByte_ToBuf:FAR       ; firmware/bsw/boot_kline_io.c
 EXTERN BL_Kline_SetErrIrqEnable:FAR       ; firmware/bsw/boot_kline_io.c
@@ -5671,16 +5676,8 @@ L_B558:              ; 0x8b558
         MOV R9,[R0+]
         RETS
 
-; ======== KWP_RxBuf_Reset_ClrFd04  (@0x8b578) ========
-KWP_RxBuf_Reset_ClrFd04:
-        MOV R4,#DATA16 0E559H
-        MOV kwp_req_ptr,R4
-        MOV R5,#DATA16 0E559H
-        MOV kwp_buf_base,R5
-        MOV R2,#DATA16 0FFH
-        MOV kwp_buf_limit,R2
-        MOV kwp_prog_flags,ZEROS
-        RETS
+; ---- KWP_RxBuf_Reset_ClrFd04 (@0x8b578): C since 2026-12-08, firmware/bsw/boot_kwp_resp.c
+
 
 ; ======== KWP_Rx_Buffers_Reset  (@0x8b596) ========
 KWP_Rx_Buffers_Reset:
@@ -6550,16 +6547,8 @@ L_BDEA:              ; 0x8bdea
         ADD R0,#04H
         RETS
 
-; ======== KWP_RxBuf_Reset_ClrFd02  (@0x8bdee) ========
-KWP_RxBuf_Reset_ClrFd02:
-        MOV R4,#DATA16 0E559H
-        MOV kwp_req_ptr,R4
-        MOV R5,#DATA16 0E559H
-        MOV kwp_buf_base,R5
-        MOV R2,#DATA16 0FFH
-        MOV kwp_buf_limit,R2
-        MOV bl_prog_comm_flags,ZEROS
-        RETS
+; ---- KWP_RxBuf_Reset_ClrFd02 (@0x8bdee): C since 2026-12-08, firmware/bsw/boot_kwp_resp.c
+
 
 ; ======== BL_Kline_InitBaud_Default  (@0x8be0c) ========
 BL_Kline_InitBaud_Default:
@@ -8752,65 +8741,11 @@ L_D2C8:              ; 0x8d2c8
         ADD R0,#02H
         RETS
 
-; ======== KWP_Build_NegResponse  (@0x8d2cc) ========
-KWP_Build_NegResponse:
-        MOVB RL4,#DATA16 07FH
-        MOVB bl_kwp_sid,RL4
-        MOV R4,kwp_buf_base
-        MOVB [R4],kwp_record_fmt
-        MOVB RL4,kwp_nrc
-        MOV R5,kwp_buf_base
-        MOVB [R5+#01H],RL4
-        MOVB RL4,#03H
-        MOVB kwp_resp_phase,RL4
-        MOVBZ R4,kwp_resp_pci_byte
-        AND R4,#DATA16 0C0H
-        JMPR cc_EQ,L_D300
-        MOVB RL4,#DATA16 080H
-        MOVB kwp_resp_pci_byte,RL4
-L_D300:              ; 0x8d300
-        MOVB RL4,kwp_resp_pci_byte
-        ANDB RL4,#DATA16 0C0H
-        ORB RL4,kwp_resp_phase
-        MOVB kwp_resp_pci_byte,RL4
-        BCLR bl_prog_comm_flags.08H
-        MOVB RL4,kwp_resp_state_timer
-        MOVB kwp_resp_state_timer_prev,RL4
-        MOVB RL4,#DATA16 011H
-        MOVB kwp_resp_state_timer,RL4
-        RETS
+; ---- KWP_Build_NegResponse (@0x8d2cc): C since 2026-12-08, firmware/bsw/boot_kwp_resp.c
 
-; ======== KWP_Build_PosResponse  (@0x8d324) ========
-KWP_Build_PosResponse:
-        MOVB RL4,kwp_record_fmt
-        ORB RL4,#DATA16 040H
-        MOVB bl_kwp_sid,RL4
-        MOVBZ R4,kwp_resp_pci_byte
-        AND R4,#DATA16 0C0H
-        JMPR cc_EQ,L_D342
-        MOVB RL4,#DATA16 080H
-        MOVB kwp_resp_pci_byte,RL4
-L_D342:              ; 0x8d342
-        MOVB RL4,kwp_resp_pci_byte
-        ANDB RL4,#DATA16 0C0H
-        MOVB kwp_resp_pci_byte,RL4
-        MOV R4,kwp_msg_len
-        CMP R4,#DATA16 03FH
-        JMPR cc_ULE,L_D364
-        MOVB RL4,kwp_msg_len
-        MOVB kwp_resp_len_ext,RL4
-        BSET bl_prog_comm_flags.08H
-        JMPR cc_UC,L_D36E
-L_D364:              ; 0x8d364
-        MOVB RL4,kwp_msg_len
-        ORB kwp_resp_pci_byte,RL4
-        BCLR bl_prog_comm_flags.08H
-L_D36E:              ; 0x8d36e
-        MOVB RL4,kwp_resp_state_timer
-        MOVB kwp_resp_state_timer_prev,RL4
-        MOVB RL4,#DATA16 011H
-        MOVB kwp_resp_state_timer,RL4
-        RETS
+
+; ---- KWP_Build_PosResponse (@0x8d324): C since 2026-12-08, firmware/bsw/boot_kwp_resp.c
+
 
 ; ======== KWP_Session_Tick  (@0x8d380) ========
 KWP_Session_Tick:
@@ -8941,7 +8876,7 @@ L_D4E0:              ; 0x8d4e0
         JB kwp_comms_flags.0AH,L_D50A
         MOVB RL4,kwp_nrc
         JMPR cc_EQ,L_D4F0
-        CALLS 008H,KWP_Build_NegResponse
+        CALLS 008H,BL_KWP_Build_NegResponse
         JMPR cc_UC,L_D4F4
 L_D4F0:              ; 0x8d4f0
         CALLS 008H,KWP_Build_PosResponse
@@ -9344,7 +9279,7 @@ L_D8D2:              ; 0x8d8d2
         MOV kwp_prog_resp_ptr,R4
         MOVB RL4,kwp_nrc
         JMPR cc_EQ,L_D8EE
-        CALLS 008H,KWP_Build_NegResponse
+        CALLS 008H,BL_KWP_Build_NegResponse
         JMPR cc_UC,L_D8F2
 L_D8EE:              ; 0x8d8ee
         CALLS 008H,KWP_Build_PosResponse
@@ -9546,18 +9481,8 @@ L_DAC0:              ; 0x8dac0
         ADD R0,#04H
         RETS
 
-; ======== KWP_P2Timer_Tick  (@0x8dacc) ========
-KWP_P2Timer_Tick:
-        JNB kwp_comms_flags.09H,L_DAD6
-        MOV kwp_timing_counter,ZEROS
-        BCLR kwp_comms_flags.09H
-L_DAD6:              ; 0x8dad6
-        MOV R4,kwp_timing_counter
-        CMP R4,#DATA16 0FFEEH
-        JMPR cc_NC,L_DAE4
-        SUB kwp_timing_counter,ONES
-L_DAE4:              ; 0x8dae4
-        RETS
+; ---- KWP_P2Timer_Tick (@0x8dacc): C since 2026-12-08, firmware/bsw/boot_kwp_resp.c
+
 
 ; ======== KWP_CheckSessionTimeout  (@0x8dae6) ========
 KWP_CheckSessionTimeout:
@@ -11415,32 +11340,8 @@ L_ECEC:              ; 0x8ecec
         MOV R9,[R0+]
         RETS
 
-; ======== KWP_SelectServiceTable  (@0x8ecf6) ========
-KWP_SelectServiceTable:
-        MOV R14,#00H
-        MOV R15,#00H
-        CMP R13,#00H
-        JMPR cc_NE,L_ED02
-        CMP R12,#02H
-        JMPR cc_EQ,L_ED16
-L_ED02:              ; 0x8ed02
-        CMP R13,#00H
-        JMPR cc_NE,L_ED0A
-        CMP R12,#03H
-        JMPR cc_EQ,L_ED0C
-L_ED0A:              ; 0x8ed0a
-        JMPR cc_UC,L_ED1E
-L_ED0C:              ; 0x8ed0c
-        MOV R14,#DATA16 0610H
-        MOV R15,#DATA16 00H
-        JMPR cc_UC,L_ED1E
-L_ED16:              ; 0x8ed16
-        MOV R14,#DATA16 0604H
-        MOV R15,#DATA16 00H
-L_ED1E:              ; 0x8ed1e
-        MOV R4,R14
-        MOV R5,R15
-        RETS
+; ---- KWP_SelectServiceTable (@0x8ecf6): C since 2026-12-08, firmware/bsw/boot_kwp_resp.c
+
 
 ; ======== shared_rets_8ed24  (@0x8ed24) ========
 shared_rets_8ed24:
