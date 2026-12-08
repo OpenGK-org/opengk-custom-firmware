@@ -203,10 +203,8 @@ PUBLIC BL_Kline_InitBaud_Default
 PUBLIC BL_Kline_OnRxIrq
 PUBLIC BL_Kline_OnTxBufIrq
 PUBLIC BL_Kline_Service_Dispatch
-PUBLIC BL_Kline_SetBaudrate_Wrapper
 PUBLIC BL_Kline_SetRxErrIrqEnables
 PUBLIC BL_Kline_TxByte_Handler
-PUBLIC BL_Sub_8C778
 PUBLIC CommObj_Manager_Init
 PUBLIC CommObj_SetPendingByHandle
 PUBLIC CommObj_Tp_Dispatch
@@ -231,16 +229,9 @@ PUBLIC KWP_BL_SID_36_TransferData
 PUBLIC KWP_BL_SID_37_RequestTransferExit
 PUBLIC KWP_BL_SID_3B_WriteDataByLocalId
 PUBLIC KWP_BL_SID_3D_WriteMemoryByAddress
-PUBLIC KWP_BL_SID_3E_TesterPresent_progB
 PUBLIC KWP_BL_SID_82_StopCommunication
 PUBLIC KWP_BL_SID_83_AccessTimingParameters
 PUBLIC KWP_Comm_ResetRxChannels
-PUBLIC KWP_Disp_EnterProg_Ch1
-PUBLIC KWP_Disp_EnterStd_Ch1
-PUBLIC KWP_Disp_ResetRx_Ch0
-PUBLIC KWP_Disp_ResetRx_Ch1
-PUBLIC KWP_Disp_ResetRx_Ch2
-PUBLIC KWP_Disp_RespFlush_Ch0
 PUBLIC KWP_Dispatch_TesterPresentProg
 PUBLIC KWP_Enter_ProgrammingSession
 PUBLIC KWP_Enter_StandardSession
@@ -254,8 +245,6 @@ PUBLIC NMITRAP_handler
 PUBLIC NMITRAP_handler_F432
 PUBLIC NMITRAP_handler_F436
 PUBLIC NMITRAP_handler_F43A
-PUBLIC q_BL_Kline_BaudSelect_w
-PUBLIC q_BL_Kline_GetChannelStatus
 PUBLIC q_BL_Kline_RxByte_ToBuf
 PUBLIC q_BL_Kline_TxByte_FromBuf
 PUBLIC shared_rets_89b76
@@ -306,7 +295,30 @@ PUBLIC L_CEC8
 PUBLIC L_CF1C
 PUBLIC L_CF66
 PUBLIC L_CF9A
+; called from the bootloader's C (firmware/bsw/*.c)
+PUBLIC KWP_Init_ProgrammingSession
+PUBLIC BL_Kline_GetChannelStatus
+PUBLIC q_BL_Kline_BaudSelect
+PUBLIC BL_Kline_SetBaudrate
+PUBLIC BL_Kline_GetAchievableBaudrate
 EXTERN OGK_KwpProgrammingReceive:FAR
+EXTERN BL_Sub_8C778:FAR       ; firmware/bsw/boot_stubs.c
+EXTERN BL_Kline_SetBaudrate_Wrapper:FAR       ; firmware/bsw/boot_stubs.c
+EXTERN q_BL_Kline_BaudSelect_w:FAR       ; firmware/bsw/boot_stubs.c
+EXTERN q_BL_Kline_GetChannelStatus:FAR       ; firmware/bsw/boot_stubs.c
+EXTERN KWP_CheckSessionTimeout:FAR       ; firmware/bsw/boot_stubs.c
+EXTERN BL_CAN_Init_Mailboxes:FAR       ; firmware/bsw/boot_stubs.c
+EXTERN KWP_Disp_EnterProg_Ch1:FAR       ; firmware/bsw/boot_stubs.c
+EXTERN KWP_Disp_RespFlush_Ch0:FAR       ; firmware/bsw/boot_stubs.c
+EXTERN KWP_Disp_ResetRx_Ch2:FAR       ; firmware/bsw/boot_stubs.c
+EXTERN KWP_Disp_ResetRx_Ch1:FAR       ; firmware/bsw/boot_stubs.c
+EXTERN KWP_Disp_ResetRx_Ch0:FAR       ; firmware/bsw/boot_stubs.c
+EXTERN KWP_Disp_EnterStd_Ch1:FAR       ; firmware/bsw/boot_stubs.c
+EXTERN KWP_BL_SID_3E_TesterPresent_progB:FAR       ; firmware/bsw/boot_stubs.c
+EXTERN BL_Flash_ClearDriverReady:FAR       ; firmware/bsw/boot_stubs.c
+EXTERN KWP_Set_TimingCounter_22:FAR       ; firmware/bsw/boot_stubs.c
+EXTERN BL_Set_e661_17:FAR       ; firmware/bsw/boot_stubs.c
+EXTERN BL_Set_fd00_bit10:FAR       ; firmware/bsw/boot_stubs.c
 EXTERN CommObj_ClearPendingFlagByHandle:FAR       ; firmware/bsw/boot_can.c
 EXTERN CommObj_ReadMailboxStatus:FAR       ; firmware/bsw/boot_can.c
 EXTERN BL_CAN2_LoadMailboxCfg_EE00:FAR       ; firmware/bsw/boot_can.c
@@ -5734,44 +5746,20 @@ L_B6AA:              ; 0x8b6aa
 ; ---- KWP_BL_SID_3E_TesterPresent (@0x8b6fe): C since 2026-12-08, firmware/bsw/boot_kwp_svc.c
 
 
-; ======== KWP_Disp_ResetRx_Ch0  (@0x8b742) ========
-        ; ------------------------------------------------------------
-        ; Orphan KWP sub-dispatch thunk table (0x8b742-0x8b7e6): sequence of tiny {mov r12,#arg; calls
-        ; handler; rets} entries reached via a computed call, NOT attributed to a function. Targets:
-        ; KWP_Comm_ResetRxChannels, KWP_Response_Flush, KWP_Enter_StandardSession(arg1),
-        ; KWP_Enter_ProgrammingSession(arg1/2), plus a composite TesterPresent/0x80 handler at 0x8b772.
-        ; ------------------------------------------------------------
-KWP_Disp_ResetRx_Ch0:
-        MOV R12,#00H
-        CALLS 008H,KWP_Comm_ResetRxChannels
-        RETS
+; ---- KWP_Disp_ResetRx_Ch0 (@0x8b742): C since 2026-12-08, firmware/bsw/boot_stubs.c
 
-; ======== KWP_Disp_RespFlush_Ch0  (@0x8b74a) ========
-KWP_Disp_RespFlush_Ch0:
-        MOV R12,#00H
-        MOV R13,#00H
-        CALLS 008H,KWP_Response_Flush
-        RETS
 
-; ======== KWP_Disp_EnterStd_Ch1  (@0x8b754) ========
-KWP_Disp_EnterStd_Ch1:
-        MOV R12,#01H
-        CALLS 008H,KWP_Enter_StandardSession
-        RETS
+; ---- KWP_Disp_RespFlush_Ch0 (@0x8b74a): C since 2026-12-08, firmware/bsw/boot_stubs.c
 
-; ======== KWP_Disp_EnterProg_Ch1  (@0x8b75c) ========
-KWP_Disp_EnterProg_Ch1:
-        MOVB kwp_commobj_handle_tx,ZEROS
-        BCLR kwp_prog_flags.07H
-        MOV R12,#01H
-        CALLS 008H,KWP_Enter_ProgrammingSession
-        RETS
 
-; ======== KWP_Disp_ResetRx_Ch1  (@0x8b76a) ========
-KWP_Disp_ResetRx_Ch1:
-        MOV R12,#01H
-        CALLS 008H,KWP_Comm_ResetRxChannels
-        RETS
+; ---- KWP_Disp_EnterStd_Ch1 (@0x8b754): C since 2026-12-08, firmware/bsw/boot_stubs.c
+
+
+; ---- KWP_Disp_EnterProg_Ch1 (@0x8b75c): C since 2026-12-08, firmware/bsw/boot_stubs.c
+
+
+; ---- KWP_Disp_ResetRx_Ch1 (@0x8b76a): C since 2026-12-08, firmware/bsw/boot_stubs.c
+
 
 ; ======== KWP_Dispatch_TesterPresentProg  (@0x8b772) ========
 KWP_Dispatch_TesterPresentProg:
@@ -5819,11 +5807,8 @@ L_B7DC:              ; 0x8b7dc
         MOV R6,[R0+]
         RETS
 
-; ======== KWP_Disp_ResetRx_Ch2  (@0x8b7e0) ========
-KWP_Disp_ResetRx_Ch2:
-        MOV R12,#02H
-        CALLS 008H,KWP_Comm_ResetRxChannels
-        RETS
+; ---- KWP_Disp_ResetRx_Ch2 (@0x8b7e0): C since 2026-12-08, firmware/bsw/boot_stubs.c
+
 
 ; ======== KWP_CommObj_GetStatusClass  (@0x8b7e8) ========
 KWP_CommObj_GetStatusClass:
@@ -6987,12 +6972,8 @@ L_C392:              ; 0x8c392
         BCLR kwp_comms_flags.0DH
         RETS
 
-; ======== KWP_BL_SID_3E_TesterPresent_progB  (@0x8c398) ========
-        ; KWP2000 SID 0x3E TesterPresent - programming-session-B variant. Minimal keep-alive: NRC=0
-        ; (positive ack), no side effects.
-KWP_BL_SID_3E_TesterPresent_progB:
-        MOVB kwp_nrc,ZEROS
-        RETS
+; ---- KWP_BL_SID_3E_TesterPresent_progB (@0x8c398): C since 2026-12-08, firmware/bsw/boot_stubs.c
+
 
 ; ---- KWP_BL_SID_81_StartCommunication (@0x8c39e): C since 2026-12-08, firmware/bsw/boot_kwp_svc.c
 
@@ -7362,23 +7343,11 @@ L_C73E:              ; 0x8c73e
 L_C746:              ; 0x8c746
         RETS
 
-; ======== q_BL_Kline_BaudSelect_w  (@0x8c748) ========
-q_BL_Kline_BaudSelect_w:
-        MOV [-R0],R13
-        MOV [-R0],R12
-        MOV R12,[R0]
-        MOV R13,[R0+#02H]
-        CALLS 008H,q_BL_Kline_BaudSelect
-        ADD R0,#04H
-        RETS
+; ---- q_BL_Kline_BaudSelect_w (@0x8c748): C since 2026-12-08, firmware/bsw/boot_stubs.c
 
-; ======== q_BL_Kline_GetChannelStatus  (@0x8c75a) ========
-q_BL_Kline_GetChannelStatus:
-        MOV [-R0],R12
-        MOV R12,[R0]
-        CALLS 008H,BL_Kline_GetChannelStatus
-        ADD R0,#02H
-        RETS
+
+; ---- q_BL_Kline_GetChannelStatus (@0x8c75a): C since 2026-12-08, firmware/bsw/boot_stubs.c
+
 
 ; ======== q_BL_Kline_RxByte_ToBuf  (@0x8c766) ========
 q_BL_Kline_RxByte_ToBuf:
@@ -7390,29 +7359,11 @@ q_BL_Kline_RxByte_ToBuf:
         ADD R0,#04H
         RETS
 
-; ======== BL_Sub_8C778  (@0x8c778) ========
-BL_Sub_8C778:
-        MOV [-R0],R14
-        MOV [-R0],R13
-        MOV [-R0],R12
-        MOV R12,[R0]
-        MOV R13,[R0+#02H]
-        MOV R14,[R0+#04H]
-        CALLS 008H,BL_Kline_GetAchievableBaudrate
-        ADD R0,#06H
-        RETS
+; ---- BL_Sub_8C778 (@0x8c778): C since 2026-12-08, firmware/bsw/boot_stubs.c
 
-; ======== BL_Kline_SetBaudrate_Wrapper  (@0x8c790) ========
-BL_Kline_SetBaudrate_Wrapper:
-        MOV [-R0],R14
-        MOV [-R0],R13
-        MOV [-R0],R12
-        MOV R12,[R0]
-        MOV R13,[R0+#02H]
-        MOV R14,[R0+#04H]
-        CALLS 008H,BL_Kline_SetBaudrate
-        ADD R0,#06H
-        RETS
+
+; ---- BL_Kline_SetBaudrate_Wrapper (@0x8c790): C since 2026-12-08, firmware/bsw/boot_stubs.c
+
 
 ; ======== BL_Kline_SetRxErrIrqEnables  (@0x8c7a8) ========
 BL_Kline_SetRxErrIrqEnables:
@@ -7461,16 +7412,11 @@ j_BL_Kline_KwpProtocol_SM:
 BL_Stub_Empty_08c7f4:
         RETS
 
-; ======== BL_Flash_ClearDriverReady  (@0x8c7f6) ========
-BL_Flash_ClearDriverReady:
-        MOVB bl_flash_driver_ready,ZEROS
-        RETS
+; ---- BL_Flash_ClearDriverReady (@0x8c7f6): C since 2026-12-08, firmware/bsw/boot_stubs.c
 
-; ======== KWP_Set_TimingCounter_22  (@0x8c7fc) ========
-KWP_Set_TimingCounter_22:
-        MOV R4,#DATA16 016H
-        MOV kwp_timing_counter,R4
-        RETS
+
+; ---- KWP_Set_TimingCounter_22 (@0x8c7fc): C since 2026-12-08, firmware/bsw/boot_stubs.c
+
 
 ; ======== BL_Kline_Comm_Rearm  (@0x8c806) ========
 BL_Kline_Comm_Rearm:
@@ -9325,15 +9271,8 @@ L_DAC0:              ; 0x8dac0
 ; ---- KWP_P2Timer_Tick (@0x8dacc): C since 2026-12-08, firmware/bsw/boot_kwp_resp.c
 
 
-; ======== KWP_CheckSessionTimeout  (@0x8dae6) ========
-KWP_CheckSessionTimeout:
-        JNB kwp_comms_flags.08H,L_DAF8
-        MOV R4,kwp_timing_counter
-        CMP R4,kwp_session_p3_timeout
-        JMPR cc_C,L_DAF8
-        CALLS 008H,KWP_Init_ProgrammingSession
-L_DAF8:              ; 0x8daf8
-        RETS
+; ---- KWP_CheckSessionTimeout (@0x8dae6): C since 2026-12-08, firmware/bsw/boot_stubs.c
+
 
 ; ======== KWP_Init_ProgrammingSession  (@0x8dafa) ========
         ; KWP_Init_ProgrammingSession: (re)initializes the KWP2000 programming session. Guard: runs only if
@@ -9711,16 +9650,11 @@ L_DEC8:              ; 0x8dec8
         MOV R9,[R0+]
         RETS
 
-; ======== BL_Set_e661_17  (@0x8ded2) ========
-BL_Set_e661_17:
-        MOVB RL4,#DATA16 011H
-        MOVB kwp_nrc,RL4
-        RETS
+; ---- BL_Set_e661_17 (@0x8ded2): C since 2026-12-08, firmware/bsw/boot_stubs.c
 
-; ======== BL_Set_fd00_bit10  (@0x8dedc) ========
-BL_Set_fd00_bit10:
-        BSET kwp_comms_flags.0AH
-        RETS
+
+; ---- BL_Set_fd00_bit10 (@0x8dedc): C since 2026-12-08, firmware/bsw/boot_stubs.c
+
 
 ; ---- KWP_BL_SID_11_ECUReset (@0x8dee0): C since 2026-12-08, firmware/bsw/boot_kwp_svc.c
 
@@ -11599,12 +11533,8 @@ L_F208:              ; 0x8f208
 ; ---- BL_CAN2_Init_CommObjects_0xEE00 (@0x8f276): C since 2026-12-08, firmware/bsw/boot_can.c
 
 
-; ======== BL_CAN_Init_Mailboxes  (@0x8f2be) ========
-BL_CAN_Init_Mailboxes:
-        CALLA cc_UC,BL_CAN2_LoadMailboxCfg_EF00
-        CALLA cc_UC,BL_CAN2_LoadMailboxCfg_EE00
-        OR DP4,#DATA16 040H
-        RETS
+; ---- BL_CAN_Init_Mailboxes (@0x8f2be): C since 2026-12-08, firmware/bsw/boot_stubs.c
+
 
 ; ======== BL_CAN2_Tx_Dispatch  (@0x8f2cc) ========
 BL_CAN2_Tx_Dispatch:

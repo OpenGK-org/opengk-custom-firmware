@@ -117,6 +117,10 @@ class Case:
                 (a function that takes none). A ptr into the stacks
                 (a word on the user stack, compiler issue 36) is recorded as
                 "stack" and its bytes left out.
+    stubs       far functions (by name, each image's own address) that return at
+                once for the call: a RETS written at their entry. A callee that
+                would run on the random RAM (a session's set-up) is still
+                watched (its entry registers compared) without running.
     """
     func: str
     inputs: Callable[[random.Random], Dict] = lambda rng: {}
@@ -130,6 +134,7 @@ class Case:
     near: bool = False          # a near function (RET, called with CALLA/CALLR)
     interrupt: bool = False     # an interrupt handler (RETI)
     watch: Tuple = ()           # calls compared, see above
+    stubs: Tuple = ()           # far functions that return at once (RETS), see above
 
 
 class Image:
@@ -305,7 +310,8 @@ class Image:
         other = [(a, data) for a, data in rest if not (CAL_LO <= a and a + len(data) <= CAL_HI)]
         return bytes(ram), span, other, regs
 
-    def call(self, func, prep, max_instructions, near=False, watch=(), after=(), before=(), memory=()):
+    def call(self, func, prep, max_instructions, near=False, watch=(), after=(), before=(), memory=(),
+             stubs=()):
         """runs func on prepared inputs; the registers named in 'after' and
         'before' (R, RL, RH or SFR names) read after and before the call"""
         s = self.s
@@ -352,6 +358,8 @@ class Image:
         b = self.regs(before) if before else {}
         s.pc = self.addr(func)
         start = s.instructions
+        for name in stubs:
+            s.write(self.addr(name), b"\xdb\x00")          # RETS
         ids = self._watch(watch)
         try:
             st = s.run(max_instructions)
@@ -428,9 +436,9 @@ def compare(case, ref, new, rng, verbose=False):
         prep = ref.prepare(ram, inputs)
         kind = "reti" if case.interrupt else case.near
         _, a0, m0, n0 = ref.call(case.func, prep, case.max_instructions, kind, case.watch, after,
-                                 memory=case.memory)
+                                 memory=case.memory, stubs=case.stubs)
         b1, a1, m1, n1 = new.call(case.new_func or case.func, prep, case.max_instructions, kind,
-                                  case.watch, after, saved, memory=case.memory)
+                                  case.watch, after, saved, memory=case.memory, stubs=case.stubs)
         steps[0] += n0
         steps[1] += n1
         diffs = []

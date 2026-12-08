@@ -1112,6 +1112,17 @@ Ported (each with its difftest and mutation check):
   assembly's do). The lower C region starts at 08EBB0H now. All mutants
   killed but one equivalent.
 
+- 2026-12-08: `bsw/boot_stubs.c`, 17 small entries: single settings, the
+  dispatch stubs the page-0 tables point at, the K-line wrappers and the
+  session time-out. Their callees read registers the stubs don't set, which
+  the assembly passed through: the C ones compile to a tail `JMPS` that
+  sets only the arguments, and the difftest compares R12-R15 at each
+  callee's entry (watch). difftest's new `Case.stubs` makes a callee return
+  at once (RETS at its entry, each image's own address) where it would run
+  on random RAM. BL_CAN_Init_Mailboxes is far though it calls the near
+  loaders (the test caught a `_near` in the first C). All mutants killed
+  but one that doesn't build.
+
 A bootloader that differs between the images broke assumptions in the
 harness and in tests; changed with this first port:
 
