@@ -1017,13 +1017,20 @@ application (program area 00H), as GKFlasher does: erase (31 00), the
 program in 254-byte TransferData blocks from 0A0010H (1537 of them),
 erase and download the calibration, verify (31 02), power-on reset. It
 needs openc166 0.7.76 (flash behind CS1, compiler-issues.md 49) and takes
-about 3 minutes. Erase and programming work and the flash then holds the
-image; the verify doesn't finish in the simulator, with the assembly
-bootloader too: it answers 78 (response pending) once, then the request
-isn't processed again (kwp_prog_flags bit 9 stays clear), so the
-signature and header it writes stay erased and the reset stays in the
-bootloader. Open; the bench will tell whether it is the simulator's K-line
-or the harness. Both images give the same session.
+about 2 minutes. Like GKFlasher it sends 83 00 / 83 03 after the session,
+which raises P3max to about 63 s: the verify's background checks take
+about 15 s, and at the default 5 s the session ended before 31 02 answered
+(found by the compiler session, 2026-12-08). Now the whole session works:
+erase, download, verify (71 02, signature and header written), and after
+a power-on reset the application runs (sampled over 1 s: it calls the
+bootloader's CRC step, so one PC sample can land there).
+
+Found on the way: the bootloader (as dumped from the retail ca663057 and
+reassembled here) has 45 erased bytes at 08D7D0H-08D7FCH inside the
+K-line session tick, which runs through them as BSET R15.15 and a
+`MUL R5,R0` (the tail of a JNB); dev_fw_export.bin has coherent code
+there. Whether real ECUs carry FFh there is open; the port of that
+function has to decide.
 
 **C in the bootloader.** `firmware/bsw/*.c` compiles separately from the
 application's C (`cc.BOOT_TOPS`) and may not call the application's runtime
@@ -1080,6 +1087,14 @@ Ported (each with its difftest and mutation check):
   equivalent. test_cop now gives the 0D800H window the same bytes (its NVM
   block at 0D400H runs into it); 31 more tests put that block there
   without it and pass for now, to be changed the same way when one fails.
+
+- 2026-12-08: `bsw/boot_session.c`: Timer 1's set-up, entering the
+  programming session, a finished transfer, the routines' session check,
+  a service's permission (also the application's, which calls the service
+  through a pointer next with its R12/R13: kept, and tested), the CAN
+  buffer's 8-byte copy. BL_Adc_Poll_Accumulate stays: it keeps R5 for the
+  `MUL R5,R0` in the erased bytes above. All mutants killed (one didn't
+  build).
 
 A bootloader that differs between the images broke assumptions in the
 harness and in tests; changed with this first port:

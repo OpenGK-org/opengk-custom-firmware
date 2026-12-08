@@ -198,7 +198,6 @@ PUBLIC ?BL_Kline_ChannelOp
 PUBLIC BL_Check_Address_Range_Access
 PUBLIC BL_Crc_Verify_Step
 PUBLIC BL_download_service_loop
-PUBLIC BL_EnterProgrammingSession
 PUBLIC BL_Flash_RamDriver_CopyExecWipe
 PUBLIC BL_Kline_InitBaud_Default
 PUBLIC BL_Kline_OnRxIrq
@@ -241,7 +240,6 @@ PUBLIC KWP_BL_SID_3E_TesterPresent_progB
 PUBLIC KWP_BL_SID_81_StartCommunication
 PUBLIC KWP_BL_SID_82_StopCommunication
 PUBLIC KWP_BL_SID_83_AccessTimingParameters
-PUBLIC KWP_Check_ServicePermission
 PUBLIC KWP_Comm_ResetRxChannels
 PUBLIC KWP_Disp_EnterProg_Ch1
 PUBLIC KWP_Disp_EnterStd_Ch1
@@ -315,6 +313,12 @@ PUBLIC L_CF1C
 PUBLIC L_CF66
 PUBLIC L_CF9A
 EXTERN OGK_KwpProgrammingReceive:FAR
+EXTERN BL_RamMirror_Copy8:FAR       ; firmware/bsw/boot_session.c
+EXTERN KWP_Check_ServicePermission:FAR       ; firmware/bsw/boot_session.c
+EXTERN BL_CheckRoutinePreconditions:FAR       ; firmware/bsw/boot_session.c
+EXTERN BL_Transfer_Finalize:FAR       ; firmware/bsw/boot_session.c
+EXTERN BL_EnterProgrammingSession:FAR       ; firmware/bsw/boot_session.c
+EXTERN BL_Timer1_Init:FAR       ; firmware/bsw/boot_session.c
 EXTERN KWP_SelectServiceTable:FAR       ; firmware/bsw/boot_kwp_resp.c
 EXTERN KWP_Build_PosResponse:FAR       ; firmware/bsw/boot_kwp_resp.c
 EXTERN BL_KWP_Build_NegResponse:FAR       ; firmware/bsw/boot_kwp_resp.c
@@ -1595,17 +1599,8 @@ L_8E00:              ; 0x88e00
         ADD R0,#02H
         RET
 
-; ======== BL_Transfer_Finalize  (@0x88e1a) ========
-BL_Transfer_Finalize:
-        MOVB RL4,bl_prog_state
-        CMPB RL4,#02H
-        JMPR cc_NE,L_8E2A
-        MOVB bl_download_substate,ZEROS
-        MOVB RL4,#05H
-        RET
-L_8E2A:              ; 0x88e2a
-        MOVB RL4,#00H
-        RET
+; ---- BL_Transfer_Finalize (@0x88e1a): C since 2026-12-08, firmware/bsw/boot_session.c
+
 
 ; ======== BL_Routine_ComputeChecksum  (@0x88e2e) ========
 BL_Routine_ComputeChecksum:
@@ -1876,15 +1871,8 @@ L_90AC:              ; 0x890ac
         MOVB RL4,mtos_driver_state
         RET
 
-; ======== BL_EnterProgrammingSession  (@0x890b2) ========
-BL_EnterProgrammingSession:
-        MOVB bl_download_substate,ZEROS
-        MOVB RL4,#01H
-        MOVB bl_prog_state,RL4
-        MOVB mtos_driver_state,ZEROS
-        MOVB RL5,#01H
-        MOVB kwp_e7c3,RL5
-        RETS
+; ---- BL_EnterProgrammingSession (@0x890b2): C since 2026-12-08, firmware/bsw/boot_session.c
+
 
 ; ======== BL_Flash_RunDriverOverAddrTable  (@0x890c8) ========
         ; ------------------------------------------------------------
@@ -2417,13 +2405,8 @@ L_9560:              ; 0x89560
 shared_ret_near_8956c:
         RET
 
-; ======== BL_Timer1_Init  (@0x8956e) ========
-BL_Timer1_Init:
-        MOV T1REL,#DATA16 00H
-        MOV T1IC,#DATA16 00H
-        AND T01CON,#DATA16 0FFH
-        OR T01CON,#DATA16 04400H
-        RET
+; ---- BL_Timer1_Init (@0x8956e): C since 2026-12-08, firmware/bsw/boot_session.c
+
 
 ; ======== BL_Adc_Poll_Accumulate  (@0x89580) ========
 BL_Adc_Poll_Accumulate:
@@ -11423,41 +11406,8 @@ L_EDD8:              ; 0x8edd8
         ADD R0,#02H
         RETS
 
-; ======== BL_CheckRoutinePreconditions  (@0x8eddc) ========
-        ; BL_CheckRoutinePreconditions(idx, p2, p3) - returns 1 (ok) iff the KWP session-state register
-        ; kwp_session_state (0xe660) is in an active-service state AND idx matches the expected slot:
-        ;   (kwp_session_state & 2) -> require idx == p2
-        ;   else (kwp_session_state & 4) -> require idx == p3
-        ;   else -> 0 (fail).
-        ; For SID 0x31 routines 0x04/0x05 it is called as (kwp_session_type_idx,0,0), i.e. requires an
-        ; active default session (kwp_session_type_idx==0, state bit2/bit4 set). kwp_session_state==2 is the
-        ; normal active-session value set by the KWP service loop (FUN_08b9c4); ==1 transiently during
-        ; re-init (FUN_08dafa); ==0 idle.
-BL_CheckRoutinePreconditions:
-        MOV [-R0],R6
-        MOVB RL6,#00H
-        MOVBZ R4,kwp_session_state
-        AND R4,#02H
-        JMPR cc_EQ,L_EDF4
-        MOV R4,R12
-        MOV R5,R13
-        CMPB RL4,RL5
-        JMPR cc_NE,L_EE06
-        MOVB RL6,#01H
-        JMPR cc_UC,L_EE06
-L_EDF4:              ; 0x8edf4
-        MOVBZ R4,kwp_session_state
-        AND R4,#04H
-        JMPR cc_EQ,L_EE06
-        MOV R4,R12
-        MOV R5,R14
-        CMPB RL4,RL5
-        JMPR cc_NE,L_EE06
-        MOVB RL6,#01H
-L_EE06:              ; 0x8ee06
-        MOVB RL4,RL6
-        MOV R6,[R0+]
-        RETS
+; ---- BL_CheckRoutinePreconditions (@0x8eddc): C since 2026-12-08, firmware/bsw/boot_session.c
+
 
 ; ======== KWP_ServiceTable_Dispatch  (@0x8ee0c) ========
 KWP_ServiceTable_Dispatch:
@@ -11548,38 +11498,8 @@ L_EED2:              ; 0x8eed2
         ADD R0,#DATA16 08H
         RETS
 
-; ======== KWP_Check_ServicePermission  (@0x8eee0) ========
-        ; ------------------------------------------------------------
-        ; KWP service-permission check: indexes a per-session permission table[kwp_session_type_idx], masks
-        ; low 3 bits, compares to secacc_unlocked_bits. Sets kwp_nrc = 0x80 (no entry) / 0x33
-        ; securityAccessDenied (not unlocked) / 0x00 (allowed).
-        ; ------------------------------------------------------------
-KWP_Check_ServicePermission:
-        MOV [-R0],R6
-        MOVBZ R4,kwp_session_type_idx
-        MOV R10,R12
-        MOV R11,R13
-        ADD R10,R4
-        EXTP R11, #01H
-        MOVB RL6,[R10]
-        ANDB RL6,#07H
-        JMPR cc_NE,L_EEFE
-        MOVB RL4,#DATA16 080H
-        MOVB kwp_nrc,RL4
-        JMPR cc_UC,L_EF16
-L_EEFE:              ; 0x8eefe
-        MOVBZ R4,secacc_unlocked_bits
-        MOVBZ R5,RL6
-        AND R5,R4
-        JMPR cc_EQ,L_EF0E
-        MOVB kwp_nrc,ZEROS
-        JMPR cc_UC,L_EF16
-L_EF0E:              ; 0x8ef0e
-        MOVB RL4,#DATA16 033H
-        MOVB kwp_nrc,RL4
-L_EF16:              ; 0x8ef16
-        MOV R6,[R0+]
-        RETS
+; ---- KWP_Check_ServicePermission (@0x8eee0): C since 2026-12-08, firmware/bsw/boot_session.c
+
 
 ; ---- KWP_SecAccess_SetPenaltyDelay (@0x8ef1a): C since 2026-12-08, firmware/bsw/boot_secacc.c
 
@@ -11850,24 +11770,8 @@ L_F208:              ; 0x8f208
         MOV R9,[R0+]
         RETS
 
-; ======== BL_RamMirror_Copy8  (@0x8f20e) ========
-BL_RamMirror_Copy8:
-        MOVB [R12+],[R13]
-        ADD R13,#01H
-        MOVB [R12+],[R13]
-        ADD R13,#01H
-        MOVB [R12+],[R13]
-        ADD R13,#01H
-        MOVB [R12+],[R13]
-        ADD R13,#01H
-        MOVB [R12+],[R13]
-        ADD R13,#01H
-        MOVB [R12+],[R13]
-        ADD R13,#01H
-        MOVB [R12+],[R13]
-        ADD R13,#01H
-        MOVB [R12],[R13]
-        RET
+; ---- BL_RamMirror_Copy8 (@0x8f20e): C since 2026-12-08, firmware/bsw/boot_session.c
+
 
 ; ======== BL_CAN2_ReloadMailboxCfg_EF00  (@0x8f22e) ========
 BL_CAN2_ReloadMailboxCfg_EF00:
