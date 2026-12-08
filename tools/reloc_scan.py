@@ -18,12 +18,22 @@ points at movable application code/data:
   codeimm MOV Rn,#number into a register that a JMPI [Rn] jumps through (same bank)
   jmpi    a JMPI dispatch whose jump table isn't symbolic (DW SOF ...), or whose
           table couldn't be identified
+  nearimm (--boot) an #immediate below 0C000H (above it is RAM) that is the offset
+          of a line of the bootloader's body, not a bit mask: a near pointer to its
+          own code or data, such as the bounds of the flash driver it copies to RAM
 
 A finding checked to need no relocation (a constant, a pointer covered elsewhere) is
 acknowledged with ';@reloc-ok' at the end of
 its line.  Exit status 1 while unacknowledged findings remain.
 
-Usage: python3 tools/reloc_scan.py [--all] [--cat CAT] [--file SUBSTR]
+With --boot it scans the bootloader instead (its link unit and boot_low, whose
+page 0 holds its jump tables): the movable code is the bootloader's body
+(088000H up to the fixed boot2 extension at 08F4F8H), its segment 8 and pages
+22h/23h, and its jump tables are read with DPP0 = 0 (page 0).  Inside the
+bootloader a JMPI register's bank isn't tracked (it switches banks only in
+cstart), so a MOV Rn,#number into any register some JMPI jumps through counts.
+
+Usage: python3 tools/reloc_scan.py [--boot] [--all] [--cat CAT] [--file SUBSTR]
 """
 import argparse
 import collections
@@ -46,8 +56,30 @@ NUM = r"0*([0-9A-F]+)H"
 IMM = r"#(?:DATA16\s+)?" + NUM
 
 
+# what moves and how it is addressed: the application (default) or the bootloader (--boot)
+ASW = dict(lo=PIN_END, hi=ASW_END, labels=(0xA0000, ASW_END), segs=range(0xA, 0x10),
+           pages=range(0x29, 0x40), any_bank=False)
+BOOT = dict(lo=0x88000, hi=0x8F4F8, labels=(0x88000, 0x90000), segs=(0x8,),
+            pages=(0x22, 0x23), any_bank=True)
+P = ASW
+
+
 def movable(a):
-    return PIN_END <= a < ASW_END
+    return P["lo"] <= a < P["hi"]
+
+
+def link_bootloader():
+    """the boot unit's link and boot_low's own (page 0, with the jump tables)."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import layout
+    rb, _ = layout.link_boot(FW, INC)
+    if not rb.ok:
+        sys.exit("boot link failed")
+    f = os.path.join(FW, "bsw", "boot_low.a66")
+    rl = openc166.assemble_many([(f, open(f, "rb").read())], include_dirs=INC, origin=0)
+    if not rl.ok:
+        sys.exit("boot_low failed")
+    return rb, rl
 
 
 def link():
@@ -120,15 +152,24 @@ def main():
     ap.add_argument("--all", action="store_true", help="also list acknowledged (;@reloc-ok) findings")
     ap.add_argument("--cat")
     ap.add_argument("--file")
+    ap.add_argument("--boot", action="store_true", help="scan the bootloader instead of the application")
     a = ap.parse_args()
-
-    r = link()
-    lines = listing_lines(r)
+    global P
+    if a.boot:
+        P = BOOT
+        r, rlow = link_bootloader()
+        lines = listing_lines(r)
+        low = listing_lines(rlow)
+        insn = {addr for _, _, addr, src in lines if addr is not None and is_insn(src)}
+        lines += low
+    else:
+        r = link()
+        lines = listing_lines(r)
+        insn = {addr for _, _, addr, src in lines if addr is not None and is_insn(src)}
     labels = collections.defaultdict(list)      # address -> code label names
     for s in r.all_symbols:
-        if s.kind == "label" and 0xA0000 <= s.value < ASW_END:
+        if s.kind == "label" and P["labels"][0] <= s.value < P["labels"][1]:
             labels[s.value].append(s.name)
-    insn = {addr for _, _, addr, src in lines if addr is not None and is_insn(src)}
     sym_rows = {addr for _, _, addr, src in lines            # data rows written with symbols
                 if addr is not None and re.match(r"\s*DW\s+.*\b(SOF|POF)\b", src, re.I)}
 
@@ -153,36 +194,50 @@ def main():
     for i, mod, bank in bank_walk():
         m = re.match(r"\s*JMPI\s+cc_\w+\s*,\s*\[(R\d+)\]", lines[i][3], re.I)
         if m:
-            if bank is not None:
+            if bank is not None or P["any_bank"]:
                 jmpi_regs.add((bank, m.group(1).upper()))
     for i, mod, bank in bank_walk():
         line, addr, src = lines[i][1:]
         m = re.match(r"\s*(?:[\w?]+:)?\s*MOV\s+(R\d+)\s*,\s*" + IMM + r"\s*$", src.split(";", 1)[0], re.I)
-        if m and addr is not None and (bank, m.group(1).upper()) in jmpi_regs:
+        if m and addr is not None and ((bank, m.group(1).upper()) in jmpi_regs or
+                                       (P["any_bank"] and any(rg == m.group(1).upper() for _, rg in jmpi_regs))):
             t = (addr & 0xF0000) | int(m.group(2), 16)
             if movable(t) and t in insn:
                 add("codeimm", mod, line, addr, src, "code pointer 0x%05X for JMPI [%s]" % (t, m.group(1)))
 
+    body_lines = set()
+    if P is BOOT:
+        body_lines = {addr for m, _, addr, src in lines
+                      if addr is not None and movable(addr) and src.split(";", 1)[0].strip()
+                      and " EQU " not in src.upper()}
     for i, (mod, line, addr, src) in enumerate(lines):
         code = src.split(";", 1)[0]
         u = code.upper()
+        if body_lines and addr is not None and P["lo"] <= addr < 0x90000:
+            for m in re.finditer(IMM, u):
+                v = int(m.group(1), 16)
+                t = 0x80000 | v
+                # not RAM/SFR addresses (0C000H up: near data through DPP3) or bit masks
+                if v < 0xC000 and t in body_lines and \
+                        not re.match(r"\s*(?:[\w?]+:)?\s*(EXT[PS]R?|MOV\s+DPP|AND|OR|XOR|BFLD)", u):
+                    add("nearimm", mod, line, addr, src, "-> 0x%05X %s" % (t, labels.get(t, [""])[0]))
         m = re.search(r"\bEXT(P|S)R?\s+#" + NUM, u)
         if m:
             v = int(m.group(2), 16)
-            if (m.group(1) == "P" and 0x29 <= v <= 0x3F) or (m.group(1) == "S" and 0xA <= v <= 0xF):
+            if (m.group(1) == "P" and v in P["pages"]) or (m.group(1) == "S" and v in P["segs"]):
                 add("ext", mod, line, addr, src, "EXT%s %02Xh" % (m.group(1), v))
         for m in re.finditer(r"\bDPP([0-3]):" + NUM, u):
             if movable(int(m.group(2), 16)):
                 add("dpp", mod, line, addr, src, "0x%05X" % int(m.group(2), 16))
         m = re.match(r"\s*(?:[\w?]+:)?\s*MOV\s+DPP[0-3]\s*,\s*" + IMM, u)
-        if m and 0x29 <= int(m.group(1), 16) <= 0x3F:
+        if m and int(m.group(1), 16) in P["pages"]:
             add("dppset", mod, line, addr, src, "page %s" % m.group(1))
 
         # far pointer built in registers: MOV Rn,#seg|page with a MOV Rm,#offset nearby
         m = re.match(r"\s*(?:[\w?]+:)?\s*MOV\s+R\d+\s*,\s*" + IMM + r"\s*$", u)
         if m:
             v = int(m.group(1), 16)
-            if 0xA <= v <= 0xF or 0x29 <= v <= 0x3F:
+            if v in P["segs"] or v in P["pages"]:
                 for k in range(max(0, i - 4), min(len(lines), i + 5)):
                     if k == i or lines[k][0] != mod:
                         continue
@@ -202,11 +257,11 @@ def main():
             w = [obj[j] | obj[j + 1] << 8 for j in range(0, len(obj) - 1, 2)]
             for j in range(len(w) - 1):
                 off, hi = w[j], w[j + 1]
-                if 0xA <= hi <= 0xF and movable(hi << 16 | off) and (hi << 16 | off) in insn:
+                if hi in P["segs"] and movable(hi << 16 | off) and (hi << 16 | off) in insn:
                     t = hi << 16 | off
                     add("data", mod, line, addr + 2 * j, src,
                         "far ptr -> 0x%05X %s" % (t, labels.get(t, [""])[0]))
-                elif 0x29 <= hi <= 0x3F and off < 0x4000 and (hi * 0x4000 + off) in labels:
+                elif hi in P["pages"] and off < 0x4000 and (hi * 0x4000 + off) in labels:
                     add("data", mod, line, addr + 2 * j, src,
                         "page ptr -> %s" % labels[hi * 0x4000 + off][0])
 
@@ -219,7 +274,11 @@ def main():
                     re.search(r"ADD\s+R\d+\s*,\s*" + IMM, p)
                 if mm:
                     tab = int(mm.group(1), 16)
-            if tab is None or not 0x4000 <= tab < 0x8000:
+            if P is BOOT and tab is not None and tab < 0x4000:
+                ta = tab                        # read with DPP0 = 0: page 0 (boot_low)
+                if ta not in sym_rows:
+                    add("jmpi", mod, line, addr, src, "table 0x%05X not symbolic" % ta)
+            elif tab is None or not 0x4000 <= tab < 0x8000:
                 add("jmpi", mod, line, addr, src, "jump table not identified")
             else:
                 ta = DPP1_PAGE * 0x4000 + tab - 0x4000

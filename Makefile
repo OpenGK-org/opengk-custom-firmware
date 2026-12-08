@@ -11,9 +11,11 @@ build:
 check: build tools
 	$(PYTHON) tools/check_a2l.py build/out/opengk01.a2l
 
-# numeric references into movable code (should report 'open: none')
+# numeric references into movable code, the application's and the bootloader's
+# (both should report 'open: none')
 reloc:
 	$(PYTHON) tools/reloc_scan.py
+	$(PYTHON) tools/reloc_scan.py --boot
 
 # differential tests of rewritten functions in the simulator (tests/diff/)
 # JOBS test files at a time (one process each)

@@ -33,7 +33,7 @@ OGK_KwpProgrammingReceive:
         JMPR cc_ULT,OriginalReceiver
         JMPR cc_UGT,FastBaud
         MOV R4,KWP_ACTIVE_BAUD_LO
-        CMP R4,#0A1F8H        ; 107000 baud, low word
+        CMP R4,#0A1F8H        ; 107000 baud, low word  ;@reloc-ok baud constant
         JMPR cc_ULT,OriginalReceiver
 FastBaud:
         JB bl_prog_comm_flags.06H,OriginalReceiver

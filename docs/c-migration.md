@@ -970,10 +970,29 @@ unmoved that matches a bootloader label decodes as an instruction. Still
 numeric, as data rather than entry points: the exec/CCP flash-back addresses
 088000H-088004H (`exec.a66`, `comm_ccp_5.a66`), the Boot checksum range in
 boot_info, and the bootloader's own references into page 0 and the pinned
-tables at 0A0410H on. Inside the bootloader, cstart's RAM tests pass return
-addresses as immediates (`MOV R4,#081F6H`); those stay in assembly. Before C
-moves code inside the bootloader (4b), its other numeric self-references need
-the same scan `make reloc` does for the application.
+tables at 0A0410H on. The shift test only looked for far pointers: it
+missed page 0's five near jump tables (below).
+
+**4b, preparation (2026-12-08, image byte-identical).** `reloc_scan.py --boot`
+(run by `make reloc`) scans the boot unit and boot_low for numeric references
+into the bootloader's body, as the default scan does for the application, plus
+`nearimm`: an immediate below 0C000H that is the offset of one of its lines.
+What it found, now symbolic:
+
+- page 0's jump tables at 031CH, 034AH, 0358H, 03F8H and 0420H (the K-line
+  service, CommObj and KWP protocol state machines' `JMPI` dispatch, read with
+  DPP0 = 0): 53 near offsets, `DW SOF L_xxxx` now, 45 arms labelled and PUBLIC;
+- cstart's RAM tests: the return addresses they pass in R4;
+- the flash driver image that `BL_Flash_RamDriver_CopyExecWipe` and
+  `Elevated_Write_Routine` copy into RAM at 0C000H: its program part
+  (`BL_FlashDriver_RamImage_Program`, 089130H), erase part (`_Erase`, 089290H),
+  the `RETS` copied behind it to 0C160H (`_Rets`) and its end (`_End`). It
+  runs from RAM, so it only uses relative jumps and moves as a block; the RAM
+  side (0C000H, 0C160H and the 160H size check) stays numeric.
+
+44 findings are acknowledged (`;@reloc-ok` with the reason): RAM addresses at
+0C000H and up, masks, magic values, the application signature, a 300000-baud
+constant, the flash limit 0FB770H.
 
 The
 reset code, register self-test and RAM march tests stay in assembly. Test a full

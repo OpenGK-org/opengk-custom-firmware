@@ -272,6 +272,51 @@ PUBLIC q_BL_Kline_TxByte_FromBuf
 PUBLIC shared_rets_89b76
 PUBLIC shared_rets_8b4a4
 PUBLIC shared_rets_8ed24
+; the arms of the jump tables in page 0 (boot_low: 031CH, 034AH, 0358H, 03F8H, 0420H)
+PUBLIC L_972A
+PUBLIC L_973E
+PUBLIC L_9752
+PUBLIC L_9766
+PUBLIC L_977A
+PUBLIC L_978E
+PUBLIC L_97A2
+PUBLIC L_97B6
+PUBLIC L_97C8
+PUBLIC L_B16E
+PUBLIC L_B22A
+PUBLIC L_B286
+PUBLIC L_B2EA
+PUBLIC L_B30A
+PUBLIC L_B33E
+PUBLIC L_B3C8
+PUBLIC L_B3CC
+PUBLIC L_B3D0
+PUBLIC L_B3D4
+PUBLIC L_B3D8
+PUBLIC L_B3E0
+PUBLIC L_B832
+PUBLIC L_B836
+PUBLIC L_B83A
+PUBLIC L_B83E
+PUBLIC L_B842
+PUBLIC L_B846
+PUBLIC L_B84A
+PUBLIC L_C968
+PUBLIC L_CA5E
+PUBLIC L_CB86
+PUBLIC L_CBAE
+PUBLIC L_CBE4
+PUBLIC L_CC26
+PUBLIC L_CC7A
+PUBLIC L_CCCA
+PUBLIC L_CDAA
+PUBLIC L_CDFA
+PUBLIC L_CE3A
+PUBLIC L_CE88
+PUBLIC L_CEC8
+PUBLIC L_CF1C
+PUBLIC L_CF66
+PUBLIC L_CF9A
 EXTERN OGK_KwpProgrammingReceive:FAR
 
 SEG8    SECTION CODE AT 088000H
@@ -454,7 +499,7 @@ L_816E:              ; 0x8816e
         MOV R1,#DATA16 03FF0H
         EXTP #013H, #01H
         MOV R1,[R1]
-        CMP R1,#DATA16 0A55AH
+        CMP R1,#DATA16 0A55AH  ;@reloc-ok app-start magic
         JMPR cc_NE,L_81A8
         MOV R1,#DATA16 03FF0H
         ADD R1,#02H
@@ -470,11 +515,11 @@ L_81A8:              ; 0x881a8
 L_81B0:              ; 0x881b0
         MOV WDTCON,#DATA16 09201H
         SRVWDT
-        MOV R8,#DATA16 081CCH
+        MOV R8,#DATA16 081CCH  ;@reloc-ok stack self-test pattern
         PUSH R8
         MOVB RL4,#02H
         POP R8
-        CMP R8,#DATA16 081CCH
+        CMP R8,#DATA16 081CCH  ;@reloc-ok stack self-test pattern
         JMPR cc_NE,L_81CC
         CALLA cc_UC,Compare_start_of_PRG_zone_to_hardcoded_values_rets_bool_rl4
 L_81CC:              ; 0x881cc
@@ -489,7 +534,7 @@ L_81D4:              ; 0x881d4
         MOV R1,#DATA16 0FDFEH
         MOV R2,bl_4454
         MOV R3,#02H
-        MOV R4,#DATA16 081F6H
+        MOV R4,#DATA16 SOF BL_Clear_Ram_E000
         JMPA cc_UC,_BL_Cstart_StackFill
 
 ; ======== BL_Clear_Ram_E000  (@0x881f6) ========
@@ -498,20 +543,22 @@ BL_Clear_Ram_E000:
         MOV R1,#DATA16 0E7DEH
         MOV R2,04456H
         MOV R3,#04H
-        MOV R4,#DATA16 0820CH
+        MOV R4,#DATA16 SOF L_820C
         JMPA cc_UC,_BL_Cstart_StackFill
+L_820C:              ; 0x8820c
         MOV R0,#DATA16 0C000H
         MOV R1,#DATA16 0D7FEH
         MOV R2,04458H
-        MOV R3,#08H
-        MOV R4,#DATA16 08220H
+        MOV R3,#08H  ;@reloc-ok segment 8 or a count; the 0C000H/0C160H beside it is RAM
+        MOV R4,#DATA16 SOF L_8220
         JMPR cc_UC,_BL_Cstart_StackFill
+L_8220:              ; 0x88220
         MOV ADDRSEL2,#DATA16 0904H
         MOV R0,#DATA16 01000H
         MOV R1,#DATA16 03FFEH
         MOV R2,0FF1EH
         MOV R3,#DATA16 04000H
-        MOV R4,#DATA16 0823AH
+        MOV R4,#DATA16 SOF BL_RamTest_March
         JMPR cc_UC,_BL_Cstart_StackFill
 
 ; ======== BL_RamTest_March  (@0x8823a) ========
@@ -672,7 +719,7 @@ L_8366:              ; 0x88366
         CMP R9,R0
         JMPR cc_UGT,L_8366
 L_836C:              ; 0x8836c
-        JMPI cc_UC,[R4]
+        JMPI cc_UC,[R4]  ;@reloc-ok cstart helper returning through R4: its callers pass SOF labels
 
 ; ======== Elevated_Write_Routine  (@0x8836e) ========
 Elevated_Write_Routine:
@@ -702,10 +749,10 @@ L_839E:              ; 0x8839e
         JMPA cc_NE,L_853E
         MOV R4,bl_exec_len
         JMPA cc_EQ,L_853A
-        MOV R5,#DATA16 09290H
-        MOV R2,#DATA16 09130H
+        MOV R5,#DATA16 SOF BL_FlashDriver_RamImage_Erase
+        MOV R2,#DATA16 SOF BL_FlashDriver_RamImage_Program
         SUB R5,R2
-        MOV R3,#DATA16 0C160H
+        MOV R3,#DATA16 0C160H  ;@reloc-ok RAM address (0C000H up, through DPP3), not code
         MOV R1,#DATA16 0C000H
         SUB R3,R1
         CMP R5,R3
@@ -764,10 +811,10 @@ L_845C:              ; 0x8845c
 L_845E:              ; 0x8845e
         MOV WDTCON,#DATA16 0CD01H
         SRVWDT
-        MOV R6,#DATA16 09130H
-        MOV R7,#DATA16 08H
+        MOV R6,#DATA16 SOF BL_FlashDriver_RamImage_Program
+        MOV R7,#DATA16 08H  ;@reloc-ok segment 8 or a count; the 0C000H/0C160H beside it is RAM
         MOV R8,#DATA16 0C000H
-        MOV R9,#DATA16 09130H
+        MOV R9,#DATA16 SOF BL_FlashDriver_RamImage_Program
         JMPR cc_UC,L_8486
 L_8478:              ; 0x88478
         EXTS R7, #01H
@@ -778,14 +825,14 @@ L_8478:              ; 0x88478
         ADD R8,#01H
         ADD R9,#01H
 L_8486:              ; 0x88486
-        MOV R4,#DATA16 09290H
+        MOV R4,#DATA16 SOF BL_FlashDriver_RamImage_Erase
         CMP R9,R4
         JMPR cc_C,L_8478
         MOV g_e7ac,ONES
-        MOV R6,#DATA16 093F0H
-        MOV R7,#DATA16 08H
+        MOV R6,#DATA16 SOF BL_FlashDriver_RamImage_Rets
+        MOV R7,#DATA16 08H  ;@reloc-ok segment 8 or a count; the 0C000H/0C160H beside it is RAM
         MOV R8,#DATA16 0C160H
-        MOV R9,#DATA16 093F0H
+        MOV R9,#DATA16 SOF BL_FlashDriver_RamImage_Rets
         JMPR cc_UC,L_84B2
 L_84A4:              ; 0x884a4
         EXTS R7, #01H
@@ -796,7 +843,7 @@ L_84A4:              ; 0x884a4
         ADD R8,#01H
         ADD R9,#01H
 L_84B2:              ; 0x884b2
-        MOV R4,#DATA16 093F2H
+        MOV R4,#DATA16 SOF BL_FlashDriver_RamImage_End
         CMP R9,R4
         JMPR cc_C,L_84A4
         JB bl_mode_status_flags.05H,L_84CA
@@ -813,7 +860,7 @@ L_84CA:              ; 0x884ca
         CALLS 000H,rt_callfar_via_r5r4
 L_84E6:              ; 0x884e6
         MOV R8,#DATA16 0C160H
-        MOV R9,#DATA16 093F0H
+        MOV R9,#DATA16 SOF BL_FlashDriver_RamImage_Rets
         JMPR cc_UC,L_84F8
 L_84F0:              ; 0x884f0
         MOVB RL4,#00H
@@ -821,11 +868,11 @@ L_84F0:              ; 0x884f0
         ADD R8,#01H
         ADD R9,#01H
 L_84F8:              ; 0x884f8
-        MOV R4,#DATA16 093F2H
+        MOV R4,#DATA16 SOF BL_FlashDriver_RamImage_End
         CMP R9,R4
         JMPR cc_C,L_84F0
         MOV R8,#DATA16 0C000H
-        MOV R9,#DATA16 09130H
+        MOV R9,#DATA16 SOF BL_FlashDriver_RamImage_Program
         JMPR cc_UC,L_8512
 L_850A:              ; 0x8850a
         MOVB RL4,#00H
@@ -833,7 +880,7 @@ L_850A:              ; 0x8850a
         ADD R8,#01H
         ADD R9,#01H
 L_8512:              ; 0x88512
-        MOV R4,#DATA16 09290H
+        MOV R4,#DATA16 SOF BL_FlashDriver_RamImage_Erase
         CMP R9,R4
         JMPR cc_C,L_850A
         MOVB RL4,[R0]
@@ -899,11 +946,11 @@ L_858A:              ; 0x8858a
         MOVB RL5,bl_exec_magic_b3
         CMPB RL5,#DATA16 035H
         JMPA cc_NE,L_8690
-        MOV R4,#DATA16 093F0H
-        MOV R5,#DATA16 09290H
+        MOV R4,#DATA16 SOF BL_FlashDriver_RamImage_Rets
+        MOV R5,#DATA16 SOF BL_FlashDriver_RamImage_Erase
         SUB R4,R5
         MOV R2,#DATA16 0C160H
-        MOV R3,#DATA16 0C000H
+        MOV R3,#DATA16 0C000H  ;@reloc-ok RAM address (0C000H up, through DPP3), not code
         SUB R2,R3
         CMP R4,R2
         JMPR cc_UGT,L_8690
@@ -918,10 +965,10 @@ L_858A:              ; 0x8858a
 L_85D4:              ; 0x885d4
         MOV WDTCON,#DATA16 0CD01H
         SRVWDT
-        MOV R6,#DATA16 09290H
-        MOV R7,#DATA16 08H
+        MOV R6,#DATA16 SOF BL_FlashDriver_RamImage_Erase
+        MOV R7,#DATA16 08H  ;@reloc-ok segment 8 or a count; the 0C000H/0C160H beside it is RAM
         MOV R8,#DATA16 0C000H
-        MOV R9,#DATA16 09290H
+        MOV R9,#DATA16 SOF BL_FlashDriver_RamImage_Erase
         JMPR cc_UC,L_85FC
 L_85EE:              ; 0x885ee
         EXTS R7, #01H
@@ -932,14 +979,14 @@ L_85EE:              ; 0x885ee
         ADD R8,#01H
         ADD R9,#01H
 L_85FC:              ; 0x885fc
-        MOV R4,#DATA16 093F0H
+        MOV R4,#DATA16 SOF BL_FlashDriver_RamImage_Rets
         CMP R9,R4
         JMPR cc_C,L_85EE
         MOV g_e7ac,ONES
-        MOV R6,#DATA16 093F0H
-        MOV R7,#DATA16 08H
+        MOV R6,#DATA16 SOF BL_FlashDriver_RamImage_Rets
+        MOV R7,#DATA16 08H  ;@reloc-ok segment 8 or a count; the 0C000H/0C160H beside it is RAM
         MOV R8,#DATA16 0C160H
-        MOV R9,#DATA16 093F0H
+        MOV R9,#DATA16 SOF BL_FlashDriver_RamImage_Rets
         JMPR cc_UC,L_8628
 L_861A:              ; 0x8861a
         EXTS R7, #01H
@@ -950,7 +997,7 @@ L_861A:              ; 0x8861a
         ADD R8,#01H
         ADD R9,#01H
 L_8628:              ; 0x88628
-        MOV R4,#DATA16 093F2H
+        MOV R4,#DATA16 SOF BL_FlashDriver_RamImage_End
         CMP R9,R4
         JMPR cc_C,L_861A
         JB bl_mode_status_flags.05H,L_8640
@@ -967,7 +1014,7 @@ L_8640:              ; 0x88640
         CALLS 000H,rt_callfar_via_r5r4
 L_865C:              ; 0x8865c
         MOV R8,#DATA16 0C160H
-        MOV R9,#DATA16 093F0H
+        MOV R9,#DATA16 SOF BL_FlashDriver_RamImage_Rets
         JMPR cc_UC,L_866E
 L_8666:              ; 0x88666
         MOVB RL4,#00H
@@ -975,11 +1022,11 @@ L_8666:              ; 0x88666
         ADD R8,#01H
         ADD R9,#01H
 L_866E:              ; 0x8866e
-        MOV R4,#DATA16 093F2H
+        MOV R4,#DATA16 SOF BL_FlashDriver_RamImage_End
         CMP R9,R4
         JMPR cc_C,L_8666
         MOV R8,#DATA16 0C000H
-        MOV R9,#DATA16 09290H
+        MOV R9,#DATA16 SOF BL_FlashDriver_RamImage_Erase
         JMPR cc_UC,L_8688
 L_8680:              ; 0x88680
         MOVB RL4,#00H
@@ -987,7 +1034,7 @@ L_8680:              ; 0x88680
         ADD R8,#01H
         ADD R9,#01H
 L_8688:              ; 0x88688
-        MOV R4,#DATA16 093F0H
+        MOV R4,#DATA16 SOF BL_FlashDriver_RamImage_Rets
         CMP R9,R4
         JMPR cc_C,L_8680
 L_8690:              ; 0x88690
@@ -1248,7 +1295,7 @@ L_8960:              ; 0x88960
         JMPR cc_EQ,L_89EC
         MOVBZ R4,crc_cal_blk
         SHL R4,#03H
-        MOV R10,[R4+#0BEE8H]
+        MOV R10,[R4+#0BEE8H]  ;@reloc-ok calibration table through DPP2
         MOV R11,[R4+#0BEEAH]
         MOV R4,0C188H
         MOV R5,crc_cal_end
@@ -1270,8 +1317,8 @@ L_899E:              ; 0x8899e
         JMPR cc_NC,L_89C4
         MOVBZ R4,RL4
         SHL R4,#03H
-        MOV R10,[R4+#0BEE4H]
-        MOV R11,[R4+#0BEE6H]
+        MOV R10,[R4+#0BEE4H]  ;@reloc-ok calibration table through DPP2
+        MOV R11,[R4+#0BEE6H]  ;@reloc-ok calibration table through DPP2
         MOV 0C188H,R10
         MOV crc_cal_end,R11
         RETS
@@ -1330,7 +1377,7 @@ BL_load_verify_redundant_blocks:
         MOV R12,#DATA16 03FE8H
         MOV R13,#DATA16 00H
         MOV R14,#DATA16 0C000H
-        MOV R15,#08H
+        MOV R15,#08H  ;@reloc-ok segment 8 or a count; the 0C000H/0C160H beside it is RAM
         CALLA cc_UC,BL_read_triple_redundant_block
         CMPB RL4,#01H
         JMPR cc_EQ,L_8A40
@@ -1374,7 +1421,7 @@ L_8A9E:              ; 0x88a9e
         ANDB RL4,RL6
         JMPR cc_NE,L_8ABA
         MOV R12,#DATA16 0C000H
-        MOV R13,#08H
+        MOV R13,#08H  ;@reloc-ok segment 8 or a count; the 0C000H/0C160H beside it is RAM
         MOV R14,[R0+#02H]
         CALLA cc_UC,BL_compare_block_mirror_masked
         CMPB RL4,#01H
@@ -1482,7 +1529,7 @@ BL_compare_block_mirror_masked:
         MOVB RL6,#01H
         JMPR cc_UC,L_8B88
 L_8B70:              ; 0x88b70
-        MOV R4,#DATA16 08000H
+        MOV R4,#DATA16 08000H  ;@reloc-ok bit mask
         AND R4,R14
         JMPR cc_EQ,L_8B84
         MOVB RL4,[R12+#010H]
@@ -1512,7 +1559,7 @@ BL_check_app_signature_09fff0:
         MOV R13,bl_3ff2
         CMP R12,#DATA16 02442H
         JMPR cc_NE,L_8BB6
-        CMP R13,#DATA16 09048H
+        CMP R13,#DATA16 09048H  ;@reloc-ok application signature value
         JMPR cc_NE,L_8BB6
         MOVB RL4,#01H
         RET
@@ -1801,16 +1848,16 @@ L_8E64:              ; 0x88e64
         CMP R8,#02H
         JMPR cc_NE,L_8EC6
         OR R9,#DATA16 04000H
-        MOV R4,#DATA16 08020H
+        MOV R4,#DATA16 08020H  ;@reloc-ok bit mask
         AND R4,R9
-        CMP R4,#DATA16 08020H
+        CMP R4,#DATA16 08020H  ;@reloc-ok bit mask
         JMPR cc_NE,L_8ECE
         MOVB RL4,#DATA16 0CAH
         MOVB bl_exec_magic_b2,RL4
         MOVB RL5,#DATA16 035H
         MOVB bl_exec_magic_b3,RL5
         MOV R4,#DATA16 02442H
-        MOV R5,#DATA16 09048H
+        MOV R5,#DATA16 09048H  ;@reloc-ok application signature value
         MOV [R0],R4
         MOV [R0+#02H],R5
         MOV R12,R0
@@ -2142,6 +2189,7 @@ BL_Flash_GuardStub_RetOk_8:
         ; (unclassified) on-chip RAM global @0x89130  W:{-}  R:{Elevated_Write_Routine}
         ; ------------------------------------------------------------
         ; data @0x89130 (2 bytes)
+BL_FlashDriver_RamImage_Program: ; 0x89130
         DB      0ECH,0F9H
 
 ; ======== BL_FlashDriver_RamCode_Program  (@0x89132) ========
@@ -2300,6 +2348,7 @@ L_9276:              ; 0x89276
         ; (unclassified) on-chip RAM global @0x89290  W:{-}  R:{BL_Flash_RamDriver_CopyExecWipe}
         ; ------------------------------------------------------------
         ; data @0x89290 (2 bytes)
+BL_FlashDriver_RamImage_Erase: ; 0x89290
         DB      0ECH,0F8H
 
 ; ======== BL_FlashDriver_RamCode_Erase  (@0x89292) ========
@@ -2447,7 +2496,9 @@ L_93EE:              ; 0x893ee
         ; R:{BL_Flash_RamDriver_CopyExecWipe,Elevated_Write_Routine}
         ; ------------------------------------------------------------
         ; data @0x893f0 (2 bytes)
+BL_FlashDriver_RamImage_Rets: ; 0x893f0
         DB      0DBH,000H
+BL_FlashDriver_RamImage_End:  ; 0x893f2, end of the image the RAM driver copies
 
 ; ======== BL_download_service_loop  (@0x893f2) ========
 BL_download_service_loop:
@@ -2770,6 +2821,7 @@ q_BL_Kline_BaudSelect:
         MOV R3,[R3]
         MOV DPP0,#DATA16 024H
         JMPI cc_UC,[R3]
+L_972A:              ; 0x8972a
         MOV R4,[R0]
         AND R4,#DATA16 0FFF0H
         MOV [R0],R4
@@ -2778,6 +2830,7 @@ q_BL_Kline_BaudSelect:
         OR R4,#DATA16 08H
         MOV [R0],R4
         JMPR cc_UC,L_97C8
+L_973E:              ; 0x8973e
         MOV R4,[R0]
         AND R4,#DATA16 0FFF0H
         MOV [R0],R4
@@ -2786,6 +2839,7 @@ q_BL_Kline_BaudSelect:
         AND R4,#DATA16 0FFF7H
         MOV [R0],R4
         JMPR cc_UC,L_97C8
+L_9752:              ; 0x89752
         MOV R4,[R0]
         AND R4,#DATA16 0FFF0H
         MOV [R0],R4
@@ -2794,6 +2848,7 @@ q_BL_Kline_BaudSelect:
         OR R4,#DATA16 08H
         MOV [R0],R4
         JMPR cc_UC,L_97C8
+L_9766:              ; 0x89766
         MOV R4,[R0]
         AND R4,#DATA16 0FFF0H
         MOV [R0],R4
@@ -2802,6 +2857,7 @@ q_BL_Kline_BaudSelect:
         AND R4,#DATA16 0FFF7H
         MOV [R0],R4
         JMPR cc_UC,L_97C8
+L_977A:              ; 0x8977a
         MOV R4,[R0]
         AND R4,#DATA16 0FFF0H
         MOV [R0],R4
@@ -2810,6 +2866,7 @@ q_BL_Kline_BaudSelect:
         OR R4,#DATA16 08H
         MOV [R0],R4
         JMPR cc_UC,L_97C8
+L_978E:              ; 0x8978e
         MOV R4,[R0]
         AND R4,#DATA16 0FFF0H
         MOV [R0],R4
@@ -2818,6 +2875,7 @@ q_BL_Kline_BaudSelect:
         AND R4,#DATA16 0FFF7H
         MOV [R0],R4
         JMPR cc_UC,L_97C8
+L_97A2:              ; 0x897a2
         MOV R4,[R0]
         AND R4,#DATA16 0FFF0H
         MOV [R0],R4
@@ -2826,6 +2884,7 @@ q_BL_Kline_BaudSelect:
         OR R4,#DATA16 08H
         MOV [R0],R4
         JMPR cc_UC,L_97C8
+L_97B6:              ; 0x897b6
         MOV R4,[R0]
         AND R4,#DATA16 0FFF0H
         MOV [R0],R4
@@ -3351,7 +3410,7 @@ L_9BFA:              ; 0x89bfa
         ADD R8,#01H
         ADDC R9,#00H
 L_9C08:              ; 0x89c08
-        MOV R4,#DATA16 0C008H
+        MOV R4,#DATA16 0C008H  ;@reloc-ok RAM address (0C000H up, through DPP3), not code
         MOV R5,#DATA16 00H
         CALLS 000H,rt_read_dword_far_r5r4
         MOV DPP0,#DATA16 024H
@@ -3360,7 +3419,7 @@ L_9C08:              ; 0x89c08
         SUB R4,R10
         SUBC R5,R11
         JMPR cc_ULE,L_9BFA
-        MOV R4,#DATA16 0C000H
+        MOV R4,#DATA16 0C000H  ;@reloc-ok RAM address (0C000H up, through DPP3), not code
         MOV R5,#DATA16 00H
         EXTS R5, #01H
         MOV R2,[R4]
@@ -5544,6 +5603,7 @@ CommObj_Tp_TxStateMachine:
         MOV R4,[R4]
         MOV DPP0,#DATA16 024H
         JMPI cc_UC,[R4]
+L_B16E:              ; 0x8b16e
         EXTP R8, #02H
         MOVB RL4,[R7+#09H]
         NOP
@@ -5615,6 +5675,7 @@ L_B1D6:              ; 0x8b1d6
         NOP
         CALLS 000H,rt_callfar_via_r5r4
         JMPA cc_UC,L_B33E
+L_B22A:              ; 0x8b22a
         EXTP R8, #02H
         MOVB RL4,[R7+#01H]
         NOP
@@ -5648,6 +5709,7 @@ L_B1D6:              ; 0x8b1d6
         MOV R2,[R0+#02H]
         MOV [R2],R4
         JMPR cc_UC,L_B33E
+L_B286:              ; 0x8b286
         EXTP R8, #02H
         MOVB RL4,[R7+#09H]
         NOP
@@ -5684,6 +5746,7 @@ L_B1D6:              ; 0x8b1d6
         NOP
         CALLS 000H,rt_callfar_via_r5r4
         JMPR cc_UC,L_B33E
+L_B2EA:              ; 0x8b2ea
         MOVB RL4,#05H
         MOVB [R9+#04H],RL4
         EXTP R8, #02H
@@ -5696,6 +5759,7 @@ L_B1D6:              ; 0x8b1d6
         BFLDL R5,#08H,#08H
         MOV [R4],R5
         JMPR cc_UC,L_B33E
+L_B30A:              ; 0x8b30a
         EXTP R8, #02H
         MOVB RL4,[R7+#01H]
         NOP
@@ -5772,14 +5836,19 @@ L_B3A4:              ; 0x8b3a4
         MOV R5,[R5]
         MOV DPP0,#DATA16 024H
         JMPI cc_UC,[R5]
+L_B3C8:              ; 0x8b3c8
         MOVB RL6,#01H
         JMPR cc_UC,L_B3E0
+L_B3CC:              ; 0x8b3cc
         MOVB RL6,#03H
         JMPR cc_UC,L_B3E0
+L_B3D0:              ; 0x8b3d0
         MOVB RL6,#02H
         JMPR cc_UC,L_B3E0
+L_B3D4:              ; 0x8b3d4
         MOVB RL6,#04H
         JMPR cc_UC,L_B3E0
+L_B3D8:              ; 0x8b3d8
         MOV R4,R8
         MOVBZ R12,RL4
         CALLS 008H,CommObj_Tp_BuildConsecFrame
@@ -6285,16 +6354,22 @@ L_B812:              ; 0x8b812
         MOV R4,[R4]
         MOV DPP0,#DATA16 024H
         JMPI cc_UC,[R4]
+L_B832:              ; 0x8b832
         MOVB RL6,#01H
         JMPR cc_UC,L_B84C
+L_B836:              ; 0x8b836
         MOVB RL6,#02H
         JMPR cc_UC,L_B84C
+L_B83A:              ; 0x8b83a
         MOVB RL6,#03H
         JMPR cc_UC,L_B84C
+L_B83E:              ; 0x8b83e
         MOVB RL6,#02H
         JMPR cc_UC,L_B84C
+L_B842:              ; 0x8b842
         MOVB RL6,#02H
         JMPR cc_UC,L_B84C
+L_B846:              ; 0x8b846
         MOVB RL6,#02H
         JMPR cc_UC,L_B84C
 L_B84A:              ; 0x8b84a
@@ -7091,7 +7166,7 @@ L_C042:              ; 0x8c042
         OR R9,R11
         CMP R9,#DATA16 0FH
         JMPR cc_NE,L_C07C
-        CMP R8,#DATA16 0B770H
+        CMP R8,#DATA16 0B770H  ;@reloc-ok low word of the flash limit 0FB770H
 L_C07C:              ; 0x8c07c
         JMPR cc_UGT,L_C12E
         JNB bl_mode_status_flags.05H,L_C096
@@ -8096,6 +8171,7 @@ L_C948:              ; 0x8c948
         MOV R4,[R4]
         MOV DPP0,#DATA16 024H
         JMPI cc_UC,[R4]
+L_C968:              ; 0x8c968
         MOVB RL4,kwp_session_state
         JMPA cc_NE,L_D02A
         MOVB RL4,[R0]
@@ -8181,6 +8257,7 @@ L_CA4E:              ; 0x8ca4e
         MOV R12,#02H
         CALLS 008H,CommObj_SetPendingByHandle
         JMPA cc_UC,L_D01A
+L_CA5E:              ; 0x8ca5e
         JNB kwp_comms_flags.0BH,L_CA72
         JB kwp_comms_flags.0BH,L_CA6A
         JMPA cc_UC,L_CB7C
@@ -8304,6 +8381,7 @@ L_CB7C:              ; 0x8cb7c
         BSET kwp_comms_flags.09H
         MOV kwp_timing_counter,ZEROS
         JMPA cc_UC,L_D02A
+L_CB86:              ; 0x8cb86
         CMP R9,#DATA16 015H
         JMPR cc_ULE,L_CB94
         CALLS 008H,KWP_Set_TimingCounter_22
@@ -8317,6 +8395,7 @@ L_CB94:              ; 0x8cb94
         MOVB RL5,#03H
         MOVB bl_kline_proto_state,RL5
         JMPA cc_UC,L_D02A
+L_CBAE:              ; 0x8cbae
         CMP R9,#DATA16 015H
         JMPR cc_ULE,L_CBBC
         CALLS 008H,KWP_Set_TimingCounter_22
@@ -8335,6 +8414,7 @@ L_CBDA:              ; 0x8cbda
         MOVB RL4,#05H
         MOVB bl_kline_proto_state,RL4
         JMPA cc_UC,L_D02A
+L_CBE4:              ; 0x8cbe4
         CMP R9,#DATA16 015H
         JMPR cc_ULE,L_CBF2
         CALLS 008H,KWP_Set_TimingCounter_22
@@ -8356,6 +8436,7 @@ L_CBF2:              ; 0x8cbf2
 L_CC1E:              ; 0x8cc1e
         CALLS 008H,KWP_Set_TimingCounter_22
         JMPA cc_UC,L_D02A
+L_CC26:              ; 0x8cc26
         CMP R9,#DATA16 015H
         JMPR cc_ULE,L_CC34
         CALLS 008H,KWP_Set_TimingCounter_22
@@ -8388,6 +8469,7 @@ L_CC6C:              ; 0x8cc6c
         MOVB bl_kline_proto_state,RL4
         JMPA cc_UC,L_D02A
         ; Fast polled receive, with original app/error paths retained in the helper.
+L_CC7A:              ; 0x8cc7a
         JMPS SEG OGK_KwpProgrammingReceive,SOF OGK_KwpProgrammingReceive
         JMPR cc_ULE,L_CC88
 L_CC80:              ; 0x8cc80, where custom/kwp_program_rx.a66 returns on a timeout
@@ -8417,6 +8499,7 @@ L_CCBC:              ; 0x8ccbc
         MOVB [R4],[R0]
         SUB kwp_req_ptr,ONES
         JMPA cc_UC,L_D02A
+L_CCCA:              ; 0x8ccca
         CMP R9,#DATA16 015H
         JMPR cc_ULE,L_CCD8
         CALLS 008H,KWP_Set_TimingCounter_22
@@ -8434,7 +8517,7 @@ L_CCD8:              ; 0x8ccd8
 L_CCF4:              ; 0x8ccf4
         MOV R12,#00H
 L_CCF6:              ; 0x8ccf6
-        MOV R13,#DATA16 093E0H
+        MOV R13,#DATA16 093E0H  ;@reloc-ok with R14 = 4: 300000 baud
         MOV R14,#04H
         CALLS 008H,BL_Sub_8C778
         JMPR cc_UC,L_CD22
@@ -8445,7 +8528,7 @@ L_CD02:              ; 0x8cd02
 L_CD0A:              ; 0x8cd0a
         MOV R12,#00H
 L_CD0C:              ; 0x8cd0c
-        MOV R13,#DATA16 093E0H
+        MOV R13,#DATA16 093E0H  ;@reloc-ok with R14 = 4: 300000 baud
         MOV R14,#04H
         EXTP #00H, #02H
         MOV R4,kwp_24a
@@ -8472,7 +8555,7 @@ L_CD3A:              ; 0x8cd3a
 L_CD46:              ; 0x8cd46
         MOV R12,#00H
 L_CD48:              ; 0x8cd48
-        MOV R13,#DATA16 093E0H
+        MOV R13,#DATA16 093E0H  ;@reloc-ok with R14 = 4: 300000 baud
         MOV R14,#04H
         CALLS 008H,BL_Sub_8C778
         JMPR cc_UC,L_CD74
@@ -8483,7 +8566,7 @@ L_CD54:              ; 0x8cd54
 L_CD5C:              ; 0x8cd5c
         MOV R12,#00H
 L_CD5E:              ; 0x8cd5e
-        MOV R13,#DATA16 093E0H
+        MOV R13,#DATA16 093E0H  ;@reloc-ok with R14 = 4: 300000 baud
         MOV R14,#04H
         EXTP #00H, #02H
         MOV R4,kwp_24a
@@ -8512,6 +8595,7 @@ L_CD96:              ; 0x8cd96
         MOVB RL4,#08H
         MOVB bl_kline_proto_state,RL4
         JMPA cc_UC,L_D02A
+L_CDAA:              ; 0x8cdaa
         MOV R4,#0FH
         ADD R4,R9
         MOVBZ R5,kwp_timing_thr_a
@@ -8546,6 +8630,7 @@ L_CDEA:              ; 0x8cdea
         BSET kwp_comms_flags.09H
         MOV kwp_timing_counter,ZEROS
         JMPA cc_UC,L_D02A
+L_CDFA:              ; 0x8cdfa
         MOV R4,#DATA16 040H
         AND R4,R8
         JMPR cc_NE,L_CE32
@@ -8566,6 +8651,7 @@ L_CDEA:              ; 0x8cdea
 L_CE32:              ; 0x8ce32
         CALLS 008H,BL_Kline_Comm_Rearm
         JMPA cc_UC,L_D02A
+L_CE3A:              ; 0x8ce3a
         MOV R4,#DATA16 040H
         AND R4,R8
         JMPR cc_NE,L_CE80
@@ -8591,6 +8677,7 @@ L_CE76:              ; 0x8ce76
 L_CE80:              ; 0x8ce80
         CALLS 008H,BL_Kline_Comm_Rearm
         JMPA cc_UC,L_D02A
+L_CE88:              ; 0x8ce88
         MOV R4,#DATA16 040H
         AND R4,R8
         JMPR cc_NE,L_CEC0
@@ -8611,6 +8698,7 @@ L_CE80:              ; 0x8ce80
 L_CEC0:              ; 0x8cec0
         CALLS 008H,BL_Kline_Comm_Rearm
         JMPA cc_UC,L_D02A
+L_CEC8:              ; 0x8cec8
         MOV R4,#DATA16 040H
         AND R4,R8
         JMPR cc_NE,L_CF14
@@ -8638,6 +8726,7 @@ L_CF0A:              ; 0x8cf0a
 L_CF14:              ; 0x8cf14
         CALLS 008H,BL_Kline_Comm_Rearm
         JMPA cc_UC,L_D02A
+L_CF1C:              ; 0x8cf1c
         MOV R4,#DATA16 040H
         AND R4,R8
         JMPR cc_NE,L_CF60
@@ -8664,6 +8753,7 @@ L_CF5A:              ; 0x8cf5a
 L_CF60:              ; 0x8cf60
         CALLS 008H,BL_Kline_Comm_Rearm
         JMPR cc_UC,L_D02A
+L_CF66:              ; 0x8cf66
         MOV R4,#DATA16 040H
         AND R4,R8
         JMPR cc_NE,L_CF94
@@ -8682,6 +8772,7 @@ L_CF60:              ; 0x8cf60
 L_CF94:              ; 0x8cf94
         CALLS 008H,BL_Kline_Comm_Rearm
         JMPR cc_UC,L_D02A
+L_CF9A:              ; 0x8cf9a
         MOV R4,#DATA16 040H
         AND R4,R8
         JMPR cc_NE,L_D002
@@ -8770,7 +8861,7 @@ L_D06C:              ; 0x8d06c
 L_D07C:              ; 0x8d07c
         MOV R12,#00H
 L_D07E:              ; 0x8d07e
-        MOV R13,#DATA16 093E0H
+        MOV R13,#DATA16 093E0H  ;@reloc-ok with R14 = 4: 300000 baud
         MOV R14,#04H
         CALLS 008H,BL_Sub_8C778
         JMPR cc_UC,L_D0AA
@@ -8781,7 +8872,7 @@ L_D08A:              ; 0x8d08a
 L_D092:              ; 0x8d092
         MOV R12,#00H
 L_D094:              ; 0x8d094
-        MOV R13,#DATA16 093E0H
+        MOV R13,#DATA16 093E0H  ;@reloc-ok with R14 = 4: 300000 baud
         MOV R14,#04H
         EXTP #00H, #02H
         MOV R4,kwp_24a
@@ -8808,7 +8899,7 @@ L_D0C2:              ; 0x8d0c2
 L_D0CE:              ; 0x8d0ce
         MOV R12,#00H
 L_D0D0:              ; 0x8d0d0
-        MOV R13,#DATA16 093E0H
+        MOV R13,#DATA16 093E0H  ;@reloc-ok with R14 = 4: 300000 baud
         MOV R14,#04H
         CALLS 008H,BL_Sub_8C778
         JMPR cc_UC,L_D0FC
@@ -8819,7 +8910,7 @@ L_D0DC:              ; 0x8d0dc
 L_D0E4:              ; 0x8d0e4
         MOV R12,#00H
 L_D0E6:              ; 0x8d0e6
-        MOV R13,#DATA16 093E0H
+        MOV R13,#DATA16 093E0H  ;@reloc-ok with R14 = 4: 300000 baud
         MOV R14,#04H
         EXTP #00H, #02H
         MOV R4,kwp_24a
@@ -9508,7 +9599,7 @@ L_D7F0:              ; 0x8d7f0
 L_D808:              ; 0x8d808
         MOV R12,#00H
 L_D80A:              ; 0x8d80a
-        MOV R13,#DATA16 093E0H
+        MOV R13,#DATA16 093E0H  ;@reloc-ok with R14 = 4: 300000 baud
         MOV R14,#04H
         CALLS 008H,BL_Sub_8C778
         JMPR cc_UC,L_D836
@@ -9521,7 +9612,7 @@ L_D80A:              ; 0x8d80a
 L_D81E:              ; 0x8d81e
         MOV R12,#00H
 L_D820:              ; 0x8d820
-        MOV R13,#DATA16 093E0H
+        MOV R13,#DATA16 093E0H  ;@reloc-ok with R14 = 4: 300000 baud
         MOV R14,#04H
         EXTP #00H, #02H
         MOV R4,kwp_24a
@@ -9550,7 +9641,7 @@ L_D844:              ; 0x8d844
 L_D85A:              ; 0x8d85a
         MOV R12,#00H
 L_D85C:              ; 0x8d85c
-        MOV R13,#DATA16 093E0H
+        MOV R13,#DATA16 093E0H  ;@reloc-ok with R14 = 4: 300000 baud
         MOV R14,#04H
         CALLS 008H,BL_Sub_8C778
         JMPR cc_UC,L_D888
@@ -9561,7 +9652,7 @@ L_D868:              ; 0x8d868
 L_D870:              ; 0x8d870
         MOV R12,#00H
 L_D872:              ; 0x8d872
-        MOV R13,#DATA16 093E0H
+        MOV R13,#DATA16 093E0H  ;@reloc-ok with R14 = 4: 300000 baud
         MOV R14,#04H
         EXTP #00H, #02H
         MOV R4,kwp_24a
@@ -9620,7 +9711,7 @@ L_D8F2:              ; 0x8d8f2
 L_D90E:              ; 0x8d90e
         MOV R12,#00H
 L_D910:              ; 0x8d910
-        MOV R13,#DATA16 093E0H
+        MOV R13,#DATA16 093E0H  ;@reloc-ok with R14 = 4: 300000 baud
         MOV R14,#04H
         CALLS 008H,BL_Sub_8C778
         JMPR cc_UC,L_D93C
@@ -9631,7 +9722,7 @@ L_D91C:              ; 0x8d91c
 L_D924:              ; 0x8d924
         MOV R12,#00H
 L_D926:              ; 0x8d926
-        MOV R13,#DATA16 093E0H
+        MOV R13,#DATA16 093E0H  ;@reloc-ok with R14 = 4: 300000 baud
         MOV R14,#04H
         EXTP #00H, #02H
         MOV R4,kwp_24a
@@ -9658,7 +9749,7 @@ L_D954:              ; 0x8d954
 L_D960:              ; 0x8d960
         MOV R12,#00H
 L_D962:              ; 0x8d962
-        MOV R13,#DATA16 093E0H
+        MOV R13,#DATA16 093E0H  ;@reloc-ok with R14 = 4: 300000 baud
         MOV R14,#04H
         CALLS 008H,BL_Sub_8C778
         JMPR cc_UC,L_D98E
@@ -9669,7 +9760,7 @@ L_D96E:              ; 0x8d96e
 L_D976:              ; 0x8d976
         MOV R12,#00H
 L_D978:              ; 0x8d978
-        MOV R13,#DATA16 093E0H
+        MOV R13,#DATA16 093E0H  ;@reloc-ok with R14 = 4: 300000 baud
         MOV R14,#04H
         EXTP #00H, #02H
         MOV R4,kwp_24a

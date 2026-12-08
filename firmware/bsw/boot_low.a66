@@ -438,16 +438,40 @@ BOOTLOW SECTION CODE AT 00000H
         ; ------------------------------------------------------------
         ; data @0x300 (454 bytes)
         DB      000H,000H,00AH,000H,000H,000H,00BH,000H,000H,000H,00CH,000H,000H,000H,00DH,000H
-        DB      000H,000H,00EH,000H,000H,000H,00FH,000H,000H,000H,009H,000H,0B6H,097H,03EH,097H
-        DB      0C8H,097H,066H,097H,08EH,097H,02AH,097H,052H,097H,07AH,097H,0C8H,097H,0A2H,097H
+        DB      000H,000H,00EH,000H,000H,000H,00FH,000H,000H,000H,009H,000H
+        DW      SOF L_97B6          ; 0x0031C
+        DW      SOF L_973E          ; 0x0031E
+        DW      SOF L_97C8          ; 0x00320
+        DW      SOF L_9766          ; 0x00322
+        DW      SOF L_978E          ; 0x00324
+        DW      SOF L_972A          ; 0x00326
+        DW      SOF L_9752          ; 0x00328
+        DW      SOF L_977A          ; 0x0032A
+        DW      SOF L_97C8          ; 0x0032C
+        DW      SOF L_97A2          ; 0x0032E
         DB      000H,000H,001H,000H,011H,080H,0F0H,000H,000H,000H,000H,000H
         DW      SOF BL_Kline_Service_Dispatch, SEG BL_Kline_Service_Dispatch          ; 0x0033C
         DW      SOF BL_Kline_Service_Dispatch, SEG BL_Kline_Service_Dispatch          ; 0x00340
-        DB      001H,000H,030H,003H,000H,000H,086H,0B2H,0EAH,0B2H,06EH,0B1H,03EH,0B3H,03EH,0B3H
-        DB      02AH,0B2H,00AH,0B3H,0C8H,0B3H,0C8H,0B3H,0C8H,0B3H,0D8H,0B3H,0CCH,0B3H,0D0H,0B3H
-        DB      0D0H,0B3H,0E0H,0B3H,0E0H,0B3H,0D4H,0B3H,058H,0E5H,004H,001H,001H,000H,0AEH,0C1H
-        DB      007H,000H,000H,000H,001H,001H,000H,000H,006H,000H,010H,000H,001H,000H,000H,000H
-        DB      000H,000H,000H,000H
+        DB      001H,000H,030H,003H,000H,000H
+        DW      SOF L_B286          ; 0x0034A
+        DW      SOF L_B2EA          ; 0x0034C
+        DW      SOF L_B16E          ; 0x0034E
+        DW      SOF L_B33E          ; 0x00350
+        DW      SOF L_B33E          ; 0x00352
+        DW      SOF L_B22A          ; 0x00354
+        DW      SOF L_B30A          ; 0x00356
+        DW      SOF L_B3C8          ; 0x00358
+        DW      SOF L_B3C8          ; 0x0035A
+        DW      SOF L_B3C8          ; 0x0035C
+        DW      SOF L_B3D8          ; 0x0035E
+        DW      SOF L_B3CC          ; 0x00360
+        DW      SOF L_B3D0          ; 0x00362
+        DW      SOF L_B3D0          ; 0x00364
+        DW      SOF L_B3E0          ; 0x00366
+        DW      SOF L_B3E0          ; 0x00368
+        DW      SOF L_B3D4          ; 0x0036A
+        DB      058H,0E5H,004H,001H,001H,000H,0AEH,0C1H,007H,000H,000H,000H,001H,001H,000H,000H
+        DB      006H,000H,010H,000H,001H,000H,000H,000H,000H,000H,000H,000H
         DW      SOF KWP_Disp_RespFlush_Ch0, SEG KWP_Disp_RespFlush_Ch0          ; 0x00388
         DW      SOF shared_rets_8b4a4, SEG shared_rets_8b4a4          ; 0x0038C
         DW      SOF KWP_Disp_ResetRx_Ch0, SEG KWP_Disp_ResetRx_Ch0          ; 0x00390
@@ -461,13 +485,36 @@ BOOTLOW SECTION CODE AT 00000H
         DW      SOF KWP_Disp_ResetRx_Ch2, SEG KWP_Disp_ResetRx_Ch2          ; 0x003C8
         DB      001H,000H,000H,000H,0FFH,0FFH,0FFH,0FFH,002H,000H,001H,000H,0FFH,0FFH,0FFH,0FFH
         DB      003H,000H,002H,000H,0FFH,0FFH,0FFH,0FFH,003H,003H,000H,002H,078H,003H,000H,000H
-        DB      0CCH,003H,000H,000H,06CH,003H,000H,000H,0B6H,0C1H,0E6H,0C1H,036H,0B8H,03AH,0B8H
-        DB      036H,0B8H,03AH,0B8H,03AH,0B8H,03EH,0B8H,032H,0B8H,042H,0B8H,04AH,0B8H,046H,0B8H
+        DB      0CCH,003H,000H,000H,06CH,003H,000H,000H,0B6H,0C1H,0E6H,0C1H
+        DW      SOF L_B836          ; 0x003F8
+        DW      SOF L_B83A          ; 0x003FA
+        DW      SOF L_B836          ; 0x003FC
+        DW      SOF L_B83A          ; 0x003FE
+        DW      SOF L_B83A          ; 0x00400
+        DW      SOF L_B83E          ; 0x00402
+        DW      SOF L_B832          ; 0x00404
+        DW      SOF L_B842          ; 0x00406
+        DW      SOF L_B84A          ; 0x00408
+        DW      SOF L_B846          ; 0x0040A
         DB      080H,025H,000H,000H
         ; SID 0x10 selector 05: request exact 125000 baud (24 MHz, BRS=0, reload=5).
         DB      000H,04BH,000H,000H,000H,096H,000H,000H,000H,0E1H,000H,000H,048H,0E8H,001H,000H
-        DB      068H,0C9H,05EH,0CAH,086H,0CBH,0AEH,0CBH,0E4H,0CBH,026H,0CCH,07AH,0CCH,0CAH,0CCH
-        DB      0AAH,0CDH,0FAH,0CDH,03AH,0CEH,088H,0CEH,0C8H,0CEH,01CH,0CFH,066H,0CFH,09AH,0CFH
+        DW      SOF L_C968          ; 0x00420
+        DW      SOF L_CA5E          ; 0x00422
+        DW      SOF L_CB86          ; 0x00424
+        DW      SOF L_CBAE          ; 0x00426
+        DW      SOF L_CBE4          ; 0x00428
+        DW      SOF L_CC26          ; 0x0042A
+        DW      SOF L_CC7A          ; 0x0042C
+        DW      SOF L_CCCA          ; 0x0042E
+        DW      SOF L_CDAA          ; 0x00430
+        DW      SOF L_CDFA          ; 0x00432
+        DW      SOF L_CE3A          ; 0x00434
+        DW      SOF L_CE88          ; 0x00436
+        DW      SOF L_CEC8          ; 0x00438
+        DW      SOF L_CF1C          ; 0x0043A
+        DW      SOF L_CF66          ; 0x0043C
+        DW      SOF L_CF9A          ; 0x0043E
         DB      003H,08AH,06AH,003H,08BH,044H,003H,08CH,06CH,003H,08DH,06CH,003H,08EH,06CH,003H
         DB      08FH,068H,004H,090H,06FH,062H,003H,091H,06CH,003H,092H,06CH,003H,098H,06AH,003H
         DB      099H,044H,0FFH,0FFH,0E2H,07FH,009H,000H,0ECH,07FH,009H,000H,0DAH,03FH,000H,000H
