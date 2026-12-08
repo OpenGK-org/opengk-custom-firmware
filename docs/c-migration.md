@@ -1056,6 +1056,15 @@ Ported (each with its difftest and mutation check):
   R10 and R11 only, and the test checks R15. All mutants that change
   anything killed.
 
+- 2026-12-08: `bsw/boot_kline_io.c`, the K-line UART: ASC0's set-up (S0CON
+  bit 13, S0BRS, first; the four control registers' requests, then their
+  enables, S0TBIC through EXTR), a byte out and in for a channel below the
+  channel table's count (EXTP page:offset), the enables and their shadow,
+  the buffer wrappers the protocol layer and page 0 call. Every K-line
+  byte of `make kwp` goes through them. BL_Kline_ASC0_Shutdown stays: it
+  has no caller. 16 of 18 buildable mutants killed, the other two
+  equivalent.
+
 A bootloader that differs between the images broke assumptions in the
 harness and in tests; changed with this first port:
 

@@ -8,7 +8,10 @@
 # below the boot2 extension, behind the assembly; its start can move down as the
 # assembly shrinks (it ended at 08F188H on 2026-12-08)
 region BOOT_LO 0x8F1A0 0x8F4F8
-    *
+    bsw/boot_crc.c
+    bsw/boot_secacc.c
+    bsw/boot_appcheck.c
 
 # behind kwp_compression, up to the coherence trailer at 08FFF0H
 region BOOT_HI 0x8FBA0 0x8FFF0
+    *

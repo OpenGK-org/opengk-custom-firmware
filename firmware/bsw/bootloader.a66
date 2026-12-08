@@ -316,6 +316,14 @@ PUBLIC L_CF1C
 PUBLIC L_CF66
 PUBLIC L_CF9A
 EXTERN OGK_KwpProgrammingReceive:FAR
+EXTERN BL_Kline_TxByte_FromBuf:FAR       ; firmware/bsw/boot_kline_io.c
+EXTERN BL_Kline_RxByte_ToBuf:FAR       ; firmware/bsw/boot_kline_io.c
+EXTERN BL_Kline_SetErrIrqEnable:FAR       ; firmware/bsw/boot_kline_io.c
+EXTERN BL_Kline_SetRxIrqEnable:FAR       ; firmware/bsw/boot_kline_io.c
+EXTERN BL_Kline_WriteSerialIrqEnables:FAR       ; firmware/bsw/boot_kline_io.c
+EXTERN BL_Kline_RX_Byte:FAR       ; firmware/bsw/boot_kline_io.c
+EXTERN BL_Kline_TX_Byte:FAR       ; firmware/bsw/boot_kline_io.c
+EXTERN BL_Kline_ASC0_Init:FAR       ; firmware/bsw/boot_kline_io.c
 EXTERN Compare_start_of_PRG_zone_to_hardcoded_values_rets_bool_rl4:FAR       ; firmware/bsw/boot_appcheck.c
 EXTERN BL_check_app_signature_09fff0:FAR       ; firmware/bsw/boot_appcheck.c
 EXTERN BL_compare_block_mirror_masked:FAR       ; firmware/bsw/boot_appcheck.c
@@ -2435,29 +2443,8 @@ L_95B6:              ; 0x895b6
         POP R5
         RET
 
-; ======== BL_Kline_ASC0_Init  (@0x895ba) ========
-        ; ------------------------------------------------------------
-        ; Bootloader K-line (ASC0) init: S0BG=0xc34, S0CON=0x8011 (8N1 async), and MASKS all ASC0 interrupts
-        ; (S0TIC/S0TBIC/S0RIC/S0EIC enable bits cleared). The BL K-line transport is POLLED, not
-        ; interrupt-driven -- which is why an MTOS payload running with interrupts off can keep doing UART I/O
-        ; on this same line.
-        ; ------------------------------------------------------------
-BL_Kline_ASC0_Init:
-        BCLR S0CON.0DH
-        MOV S0BG,#DATA16 0C34H
-        MOV S0CON,#DATA16 08011H
-        MOV S0TBUF,#DATA16 00H
-        BCLR S0TIC.07H
-        EXTR #01H
-        BCLR S0TBIC.07H
-        BCLR S0RIC.07H
-        BCLR S0EIC.07H
-        BCLR S0TIC.06H
-        EXTR #01H
-        BCLR S0TBIC.06H
-        BCLR S0RIC.06H
-        BCLR S0EIC.06H
-        RETS
+; ---- BL_Kline_ASC0_Init (@0x895ba): C since 2026-12-08, firmware/bsw/boot_kline_io.c
+
 
 ; ======== BL_Kline_OnTxBufIrq  (@0x895de) ========
 BL_Kline_OnTxBufIrq:
@@ -2715,34 +2702,11 @@ L_97F2:              ; 0x897f2
         MOV R9,[R0+]
         RETS
 
-; ======== BL_Kline_TX_Byte  (@0x89850) ========
-BL_Kline_TX_Byte:
-        MOV R4,bl_kline_chan_tbl_ptr
-        MOV R5,bl_kline_baud_div_hi
-        EXTP R5, #01H
-        MOVB RL3,[R4]
-        MOVBZ R2,RL3
-        CMP R12,R2
-        JMPR cc_NC,L_9866
-        MOV 0FEB0H,R13
-L_9866:              ; 0x89866
-        RETS
+; ---- BL_Kline_TX_Byte (@0x89850): C since 2026-12-08, firmware/bsw/boot_kline_io.c
 
-; ======== BL_Kline_RX_Byte  (@0x89868) ========
-BL_Kline_RX_Byte:
-        MOV R13,#00H
-        MOV R4,bl_kline_chan_tbl_ptr
-        MOV R5,bl_kline_baud_div_hi
-        EXTP R5, #01H
-        MOVB RL3,[R4]
-        MOVBZ R2,RL3
-        CMP R12,R2
-        JMPR cc_NC,L_9882
-        MOV R13,0FEB2H
-        BSET bl_mode_status_flags.02H
-L_9882:              ; 0x89882
-        MOV R4,R13
-        RETS
+
+; ---- BL_Kline_RX_Byte (@0x89868): C since 2026-12-08, firmware/bsw/boot_kline_io.c
+
 
 ; ======== BL_Kline_SetBaudrate  (@0x89886) ========
 BL_Kline_SetBaudrate:
@@ -2824,43 +2788,8 @@ L_9926:              ; 0x89926
         ADD R0,#06H
         RETS
 
-; ======== BL_Kline_WriteSerialIrqEnables  (@0x89936) ========
-BL_Kline_WriteSerialIrqEnables:
-        MOV R4,bl_kline_chan_tbl_ptr
-        MOV R5,bl_kline_baud_div_hi
-        EXTP R5, #01H
-        MOVB RL3,[R4]
-        MOVBZ R2,RL3
-        CMP R12,R2
-        JMPR cc_NC,L_997E
-        MOV R4,R13
-        MOVBZ R4,RL4
-        AND R4,#02H
-        JMPR cc_EQ,L_9956
-        OR S0TIC,#DATA16 040H
-        JMPR cc_UC,L_995A
-L_9956:              ; 0x89956
-        AND S0TIC,#DATA16 0FFBFH
-L_995A:              ; 0x8995a
-        MOV R4,R13
-        MOVBZ R4,RL4
-        AND R4,#01H
-        JMPR cc_EQ,L_9968
-        OR S0RIC,#DATA16 040H
-        JMPR cc_UC,L_996C
-L_9968:              ; 0x89968
-        AND S0RIC,#DATA16 0FFBFH
-L_996C:              ; 0x8996c
-        MOV R4,R13
-        MOVBZ R4,RL4
-        AND R4,#04H
-        JMPR cc_NE,L_997A
-        AND S0EIC,#DATA16 0FFBFH
-        RETS
-L_997A:              ; 0x8997a
-        OR S0EIC,#DATA16 040H
-L_997E:              ; 0x8997e
-        RETS
+; ---- BL_Kline_WriteSerialIrqEnables (@0x89936): C since 2026-12-08, firmware/bsw/boot_kline_io.c
+
 
 ; ======== BL_Kline_GetChannelStatus  (@0x89980) ========
 BL_Kline_GetChannelStatus:
@@ -3042,67 +2971,17 @@ L_9AEC:              ; 0x89aec
         CALLS 000H,rt_callfar_via_r5r4
         RETS
 
-; ======== BL_Kline_SetRxIrqEnable  (@0x89afe) ========
-BL_Kline_SetRxIrqEnable:
-        MOV [-R0],R13
-        MOV [-R0],R12
-        MOV R4,R13
-        CMPB RL4,#00H
-        JMPR cc_NE,L_9B12
-        MOVB RL4,#DATA16 0FEH
-        ANDB bl_kline_irq_enable_shadow,RL4
-        JMPR cc_UC,L_9B18
-L_9B12:              ; 0x89b12
-        MOVB RL4,#01H
-        ORB bl_kline_irq_enable_shadow,RL4
-L_9B18:              ; 0x89b18
-        MOV R12,[R0]
-        MOVBZ R13,bl_kline_irq_enable_shadow
-        CALLS 008H,BL_Kline_WriteSerialIrqEnables
-        ADD R0,#04H
-        RETS
+; ---- BL_Kline_SetRxIrqEnable (@0x89afe): C since 2026-12-08, firmware/bsw/boot_kline_io.c
 
-; ======== BL_Kline_SetErrIrqEnable  (@0x89b26) ========
-BL_Kline_SetErrIrqEnable:
-        MOV [-R0],R13
-        MOV [-R0],R12
-        MOV R4,R13
-        CMPB RL4,#00H
-        JMPR cc_NE,L_9B3A
-        MOVB RL4,#DATA16 0FBH
-        ANDB bl_kline_irq_enable_shadow,RL4
-        JMPR cc_UC,L_9B40
-L_9B3A:              ; 0x89b3a
-        MOVB RL4,#04H
-        ORB bl_kline_irq_enable_shadow,RL4
-L_9B40:              ; 0x89b40
-        MOV R12,[R0]
-        MOVBZ R13,bl_kline_irq_enable_shadow
-        CALLS 008H,BL_Kline_WriteSerialIrqEnables
-        ADD R0,#04H
-        RETS
 
-; ======== BL_Kline_RxByte_ToBuf  (@0x89b4e) ========
-BL_Kline_RxByte_ToBuf:
-        MOV [-R0],R13
-        MOV [-R0],R12
-        MOV R12,[R0]
-        CALLS 008H,BL_Kline_RX_Byte
-        MOV R5,[R0+#02H]
-        MOV [R5],R4
-        ADD R0,#04H
-        RETS
+; ---- BL_Kline_SetErrIrqEnable (@0x89b26): C since 2026-12-08, firmware/bsw/boot_kline_io.c
 
-; ======== BL_Kline_TxByte_FromBuf  (@0x89b62) ========
-BL_Kline_TxByte_FromBuf:
-        MOV [-R0],R13
-        MOV [-R0],R12
-        MOV R12,[R0]
-        MOV R4,[R0+#02H]
-        MOV R13,[R4]
-        CALLS 008H,BL_Kline_TX_Byte
-        ADD R0,#04H
-        RETS
+
+; ---- BL_Kline_RxByte_ToBuf (@0x89b4e): C since 2026-12-08, firmware/bsw/boot_kline_io.c
+
+
+; ---- BL_Kline_TxByte_FromBuf (@0x89b62): C since 2026-12-08, firmware/bsw/boot_kline_io.c
+
 
 ; ======== shared_rets_89b76  (@0x89b76) ========
 shared_rets_89b76:
