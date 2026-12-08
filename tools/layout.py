@@ -191,6 +191,8 @@ def link(files, include_dirs, layout_path, fw_dir, cache=None, names=None):
 
     inc = hashlib.sha256(getattr(openc166, "__version__", "").encode())
     for d in include_dirs:
+        if not os.path.isdir(d):        # build/gen/inc before the first boot link
+            continue
         for n in sorted(os.listdir(d)):
             if n.lower().endswith(".inc"):
                 inc.update(n.encode() + open(os.path.join(d, n), "rb").read())
