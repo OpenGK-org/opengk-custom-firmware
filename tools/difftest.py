@@ -106,6 +106,9 @@ class Case:
     preserves   registers that must be the same after the call as before it
     runs        random runs
     ram_mask    [(start, end)] RAM ranges left out of the comparison
+    memory_mask {linear address: bits} of that memory left out of the comparison:
+                state that depends on how long the call took (a CAN object's
+                TXRQ, which the controller clears when its frame is sent)
     memory      [(start, end)] other memory compared after the call, by linear
                 address (the CAN controllers' objects at 0EE00H/0EF00H)
     near        a near function (RET): it returns to an erased word in its own segment
@@ -130,6 +133,7 @@ class Case:
     runs: int = 1000
     ram_mask: List[Tuple[int, int]] = dataclasses.field(default_factory=list)
     memory: List[Tuple[int, int]] = dataclasses.field(default_factory=list)
+    memory_mask: Dict[int, int] = dataclasses.field(default_factory=dict)   # see above
     max_instructions: int = 200_000
     near: bool = False          # a near function (RET, called with CALLA/CALLR)
     interrupt: bool = False     # an interrupt handler (RETI)
@@ -465,7 +469,8 @@ def compare(case, ref, new, rng, verbose=False):
                         diffs.append("RAM %04X: ref %02X new %02X" % (RAM_ADDR[off], m0[off], m1[off]))
         for (lo, _), x0, x1 in zip(case.memory, ref.memory, new.memory):
             for off in range(len(x0)):
-                if x0[off] != x1[off]:
+                keep = ~case.memory_mask.get(lo + off, 0) & 0xFF
+                if x0[off] & keep != x1[off] & keep:
                     diffs.append("MEM %05X: ref %02X new %02X" % (lo + off, x0[off], x1[off]))
         if diffs:
             failures.append((run, inputs, diffs))

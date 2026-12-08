@@ -5,7 +5,9 @@ ignition, the variant bits, the frames' enables lv_asr_req bits 11-15),
 the CAN1 controller's registers and objects (0EF00H-0EFFFH) random, so
 the objects are received or not and their arbitration is the expected
 one in some runs (C1AR1 0E087H, C1AR2 3EH, C1AR3 602AH), and compared
-after (Case.memory); the frames received (0F83CH on) random; the
+after (Case.memory; not the objects' TXRQ pairs, which the simulator
+clears when a frame has gone out, so they depend on the call's length); the
+frames received (0F83CH on) random; the
 counters (timeouts, bus-off delay, the status multiplex) around their
 limits, the torques 0, 1, -1 or random, the engine speed around its
 saturation (3FFFH), the watchdog counter random; the DTC records
@@ -83,4 +85,9 @@ def inputs(rng):
     return v
 
 
-TESTS = [Case("CAN1_Periodic_Task", inputs, returns=(), runs=8000, memory=[(0xEF00, 0xF000)])]
+# each message object's TXRQ pair (MCR bits 13:12, its high byte's bits 5:4):
+# the simulator (openc166 0.7.82) sends a requested frame after a frame's time
+# and then clears it, so after the call it says how long the call took
+TXRQ = {0xEF10 + 0x10 * k + 1: 0x30 for k in range(15)}
+
+TESTS = [Case("CAN1_Periodic_Task", inputs, returns=(), runs=8000, memory=[(0xEF00, 0xF000)], memory_mask=TXRQ)]
