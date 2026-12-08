@@ -1218,6 +1218,19 @@ Ported (each with its difftest and mutation check):
   killed but two equivalent (bit pairs the second write sets or resets
   anyway). 30116 to 29894 bytes.
 
+- 2026-12-09: 27H SecurityAccess (into `bsw/boot_secacc.c`, with its
+  helpers) and 83H AccessTimingParameters (`bsw/boot_kwp_timing.c`).
+  27H: the level from page 0's tables (sub-functions 4D0H, lengths 4D2H,
+  the seeds' addresses 4C8H), the key after the seed; SHL's count is its
+  low 4 bits (the level from RAM: `LEVEL & 15`). The test patches the two
+  levels' seeds and keys in page 0, the same in both images, and keeps the
+  level 0 or 1 (beyond, the tables run into page 0 that differs). 83H:
+  limits, defaults and given sets per session type (81H, 82H, 85H; the
+  descriptor table patched to RAM in the test), as explicit byte writes and
+  compares (no constants of the module's own). Mutants killed but
+  equivalent ones (the seeds below 4000H, SetPenaltyDelay's 0 and 1) and
+  two that don't build. 29894 to 29638 bytes.
+
 A bootloader that differs between the images broke assumptions in the
 harness and in tests; changed with this first port:
 

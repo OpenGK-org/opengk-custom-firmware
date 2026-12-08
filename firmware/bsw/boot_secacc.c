@@ -24,6 +24,7 @@ void BL_Toggle_e79d_bit3(void) __asm__("BL_TOGGLE_E79D_BIT3");
 void BL_Set_e79d_bit3(void) __asm__("BL_SET_E79D_BIT3");
 unsigned char BL_Read_e79d_flag(void) __asm__("BL_READ_E79D_FLAG");
 unsigned char KWP_BL_IsCommsUnlocked_e79d_b2(void) __asm__("KWP_BL_ISCOMMSUNLOCKED_E79D_B2");
+void KWP_BL_SID_27_SecurityAccess(void) __asm__("KWP_BL_SID_27_SECURITYACCESS");
 
 #define UNLOCKED  ZS_U8(secacc_unlocked_bits)
 #define LOCKOUT   (*(unsigned char *)0xE79DU)
@@ -79,4 +80,130 @@ unsigned char BL_Read_e79d_flag(void)
 unsigned char KWP_BL_IsCommsUnlocked_e79d_b2(void)
 {
     return (LOCKOUT & 4) != 0;
+}
+
+/*
+ * 27H SecurityAccess: requestSeed (an odd sub-function, the message 2
+ * bytes) finds the level whose sub-function page 0's table at 4D0H holds
+ * (0 or 1): a level already unlocked answers with a zero seed, else the
+ * seed (its length at 4D2H, its linear address at 4C8H + 4 x level) goes
+ * out. sendKey (even, the message the seed's length + 2, at least 4)
+ * compares the key, stored after the seed, byte by byte: a mismatch counts
+ * (0E7C2H; the second sets the penalty delay), a match unlocks the level
+ * (secacc_unlocked_bits 2 << level). Refused (37H) while the lockout runs.
+ */
+#define B(a)      (*(unsigned char *)(a))
+#define W(a)      (*(unsigned *)(a))
+#define REQ       (*(unsigned char **)kwp_req_ptr__addr)
+#define MSG_LEN   W(kwp_msg_len__addr)
+#define NRC       B(kwp_nrc__addr)
+#define SUBFN     B(0xE766U)
+#define SKLEN     B(0xE767U)
+#define LEVEL     B(0xE768U)
+#define FAILS     B(0xE7C2U)
+#define P0B(a)    (*(const unsigned char _huge *)(unsigned long)(a))
+#define P0W(a)    (*(const unsigned _huge *)(unsigned long)(a))
+
+/* the level's seed: page:offset from its linear address (page 0's table) */
+static unsigned seed_page(void)
+{
+    unsigned a = (unsigned)LEVEL << 2;
+
+    return P0W(0x04CAUL + a) << 2 | P0W(0x04C8UL + a) >> 14;
+}
+
+static unsigned seed_off(void)
+{
+    return P0W(0x04C8UL + ((unsigned)LEVEL << 2)) & 0x3FFF;
+}
+
+static unsigned char pbyte(unsigned page, unsigned off)
+{
+    return *(const unsigned char _huge *)((unsigned long)page << 14 | (off & 0x3FFFU));
+}
+
+void KWP_BL_SID_27_SecurityAccess(void)
+{
+    unsigned i, page, off;
+
+    if (KWP_BL_IsCommsUnlocked_e79d_b2() == 0) {
+        NRC = 0x37;
+        return;
+    }
+    if (*REQ & 1) {                             /* requestSeed */
+        if (MSG_LEN != 2) {
+            SUBFN = 0xFF;
+            NRC = 0x79;
+            return;
+        }
+        SKLEN = 0;
+        SUBFN = 0xFF;
+        NRC = 0x22;
+        LEVEL = 0;
+        do {
+            if (P0B(0x04D0UL + LEVEL) == *REQ) {
+                SUBFN = *REQ;
+                if (UNLOCKED & (2U << (LEVEL & 15))) {
+                    KWP_SecAccess_GrantFromFlashFlags();
+                    UNLOCKED |= (unsigned char)(2U << (LEVEL & 15));
+                    REQ[1] = 0;
+                    REQ[2] = 0;
+                    SUBFN = 0;
+                    MSG_LEN = 4;
+                } else {
+                    SKLEN = P0B(0x04D2UL + LEVEL);
+                    MSG_LEN = SKLEN;
+                    page = seed_page();
+                    off = seed_off();
+                    for (i = 0; i < SKLEN; i++)
+                        REQ[1 + i] = pbyte(page, off + i);
+                    MSG_LEN += 2;
+                }
+                NRC = 0;
+                return;
+            }
+            LEVEL++;
+        } while (LEVEL < 2);
+        return;
+    }
+    if (SKLEN + 2 != MSG_LEN || MSG_LEN < 4) {   /* sendKey */
+        NRC = 0x79;
+        return;
+    }
+    if (SUBFN == 0 || (UNLOCKED & (unsigned char)(2U << (LEVEL & 15)))) {
+        REQ[1] = 0x34;
+        MSG_LEN = 3;
+        NRC = 0;
+        return;
+    }
+    if (SUBFN == 0xFF) {
+        NRC = 0x22;
+        return;
+    }
+    SUBFN++;
+    if (*REQ != SUBFN)
+        NRC = 0x33;
+    else {
+        NRC = 0;
+        page = seed_page();
+        off = seed_off();
+        for (i = 0; i < SKLEN; i++)
+            if (pbyte(page, off + SKLEN + i) != REQ[1 + i]) {
+                if (FAILS >= 1) {
+                    FAILS = 0;
+                    KWP_SecAccess_SetPenaltyDelay(1);
+                } else
+                    FAILS++;
+                NRC = 0x35;
+                break;
+            }
+        if (NRC == 0) {
+            KWP_SecAccess_GrantFromFlashFlags();
+            UNLOCKED |= (unsigned char)(2U << (LEVEL & 15));
+            SUBFN = 0;
+            REQ[1] = 0x34;
+            MSG_LEN = 3;
+        }
+    }
+    SKLEN = 0;
 }
