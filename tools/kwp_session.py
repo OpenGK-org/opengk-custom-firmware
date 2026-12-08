@@ -21,12 +21,10 @@ Two scenarios:
          verify (31 02); the flash must then hold the image from 090000H,
          after a power-on reset the application must answer. Needs openc166
          0.7.76 (flash behind CS1, docs/compiler-issues.md 49). At 10400 baud
-         about 10 minutes of simulated time, 3 of real.
-         Open: 31 02 answers 78 (response pending) once and then nothing, with
-         the assembly bootloader too, so the header and signature it writes
-         (09FFF0H, 0A0000H) stay erased and the reset stays in the bootloader;
-         the request is never processed again (kwp_prog_flags bit 9 isn't set
-         after the 78). Compared between the images all the same.
+         about 10 minutes of simulated time, 3 of real. As GKFlasher does,
+         83 00 and 83 03 after the session raise P3max to about 63 s: the
+         verify's background checks take about 15 s, and at the default 5 s
+         the session would end before 31 02 answers.
 
 Usage:
   tools/kwp_session.py                       build/out/opengk01.bin against itself
@@ -196,14 +194,19 @@ def flash(image_path):
     t.s.run_for(0.5)
     out = [(b"\x81", t.connect())]
     out.append((b"\x10\x85", t.request(b"\x10\x85")))
+    # GKFlasher's negotiate_timing: the limits, then those limits set; this
+    # raises P3max to about 63 s, which the verify's background checks need
+    limits = t.request(b"\x83\x00")
+    out.append((b"\x83\x00", limits))
+    if limits[:2] == b"\xc3\x00":
+        out.append((b"\x83\x03", t.request(b"\x83\x03" + limits[2:])))
     out += t.unlock()
     out.append((b"\x31\x00", t.request(b"\x31\x00", timeout=60.0)))          # erase 0A0000H-0FFFFFH
     out += download(t, 0xA0010, trim(img[0x20010:0x80000]))
     out.append((b"\x31\x01", t.request(b"\x31\x01", timeout=60.0)))          # erase the calibration
     out += download(t, 0x890000, trim(img[0x10000:0x20000 - 16]))              # GKFlasher's +800000H
-    # verify and mark valid: in the simulator it answers 78 (response pending)
-    # once and then nothing, with either bootloader (see the module docstring)
-    out.append((b"\x31\x02", t.request(b"\x31\x02", timeout=60.0)))
+    # verify and mark valid: the background checks run first (about 15 s)
+    out.append((b"\x31\x02", t.request(b"\x31\x02", timeout=120.0)))
     got = t.s.read(FLASH_BASE, 0x80000)
     marks = ((0x1FFF0, 0x20000), (0x20000, 0x20010))   # the signature and header 31 02 writes
     diff = [i for i in range(0x10000, 0x80000) if got[i] != img[i]
@@ -213,8 +216,12 @@ def flash(image_path):
     out.append((b"marks", b"written" if all(got[lo:hi] == img[lo:hi] for lo, hi in marks) else b"not written"))
     t.s.reset()
     t.s.set_adc(1, 0x2A0)
-    t.s.run_for(6.0)
-    out.append((b"reset", b"application" if t.s.pc >= 0xA0000 else b"bootloader"))
+    t.s.run_for(5.0)
+    app = 0                 # the application calls the bootloader's CRC step: sample
+    for _ in range(100):
+        t.s.run_for(0.01)
+        app += t.s.pc >= 0xA0000
+    out.append((b"reset", b"application" if app > 20 else b"bootloader"))
     out.append((b"\x81", t.connect()))
     return out
 

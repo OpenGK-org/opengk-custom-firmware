@@ -166,6 +166,16 @@ class Image:
         else:
             self.s.run(BOOT_INSTRUCTIONS)
             self._leave_ext_sequence()
+            # an SSC transfer the boot left under way ends at a fixed time into
+            # every call, so its busy bit (SSCCON.12) after a call depends on
+            # how long the call took: start with the SSC idle
+            for _ in range(200):
+                if not self.s.sfr["SSCCON"] & 0x1000:
+                    break
+                self.s.run(50)
+                self._leave_ext_sequence()
+            else:
+                raise RuntimeError("the SSC stays busy after the boot")
         self.sentinel = self._find_sentinel()
         self.bp = self.s.break_at(self.sentinel)
         # for near functions (RET): an address in each code segment that the
