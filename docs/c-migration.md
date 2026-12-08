@@ -884,6 +884,11 @@ isapwm). Notes:
   the assembly jumped (CanPurge_Lookup_State +27% in its test), nothing
   elsewhere. The earlier notes that leave vs_seq, imob_bw and the purge
   dispatchers in assembly describe the state before this.
+- Jump tables (2026-12-08): with openc166-llvm 0.2.49 `switch` compiles
+  to a `JMPI` through a table after the function (64 tables in 41 modules,
+  none in the bootloader); asw went from 232284 to 231618 bytes (-666).
+  `tools/reloc_scan.py` checks a named table (`[Ri+#SOF LJTIn]`) by label
+  in its own module: every entry has to be symbolic.
 
 ### Interrupt handlers
 
@@ -1201,7 +1206,11 @@ that need no register are C.
 2. Whether 32/16 division lowers to `DIVLU` or calls `__udivsi3`.
 3. Asm helpers whose callers test flags after the call, which C cannot return.
 4. `char` results returned only in RL4 at the asm boundary.
-5. Jump tables (the design notes say `JMPI` jump tables are off).
+5. Jump tables (the design notes say `JMPI` jump tables are off). On since
+   openc166-llvm 0.2.49 (2026-12-08): each table sits in its function's own
+   section, after it, as `DW SOF` entries read with `EXTS #SEG` /
+   `[Ri+#SOF LJTIn]`, so it moves with the function. Switch lookup tables
+   (constants of the module's own) stay off (`-switch-to-lookup=false`).
 6. `_at` on fixed bitwords (0FD00H...) and calibration constants.
 7. Interrupt register banks colliding with the firmware's banks (0FC2EH up).
 

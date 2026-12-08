@@ -47,8 +47,10 @@ CFLAGS = [
     "-ffreestanding", "-fno-builtin", "-nostdlibinc",
     "-Wall", "-Wextra", "-Werror",
     "-fno-ident",
-    # no switch lookup tables: they are constants of the module's own
-    "-fno-jump-tables",
+    # jump tables for switch (openc166-llvm 0.2.49 puts each in its function's
+    # own section, after it: DW SOF entries, read with EXTS #SEG / [Ri+#SOF]),
+    # but no switch lookup tables: they are constants of the module's own
+    "-mllvm", "-switch-to-lookup=false",
 ]
 
 

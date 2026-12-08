@@ -17,7 +17,9 @@ points at movable application code/data:
           or an (offset, page) pointer to a label, in movable code
   codeimm MOV Rn,#number into a register that a JMPI [Rn] jumps through (same bank)
   jmpi    a JMPI dispatch whose jump table isn't symbolic (DW SOF ...), or whose
-          table couldn't be identified
+          table couldn't be identified; a table the code names (the C
+          compiler's EXTS #SEG LJTIn / [Ri+#SOF LJTIn]) is looked up by that
+          label in its own module
   nearimm (--boot) an #immediate below 0C000H (above it is RAM) that is the offset
           of a line of the bootloader's body, not a bit mask, not a [Rn+#disp]
           displacement (data through the DPPs: the bootloader reads its own segment
@@ -176,6 +178,16 @@ def main():
     for s in r.all_symbols:
         if s.kind == "label" and P["labels"][0] <= s.value < P["labels"][1]:
             labels[s.value].append(s.name)
+    label_at = {}                                # (module, LABEL) -> address of the line after it
+    pending = []
+    for mod_, _, addr_, src_ in lines:
+        m_ = re.match(r"\s*([\w?]+):", src_)
+        if m_:
+            pending.append(m_.group(1).upper())
+        if addr_ is not None and src_.split(";", 1)[0].strip() and not re.fullmatch(r"\s*[\w?]+:\s*", src_.split(";", 1)[0]):
+            for n_ in pending:
+                label_at[(mod_, n_)] = addr_
+            pending = []
     sym_rows = {addr for _, _, addr, src in lines            # data rows written with symbols
                 if addr is not None and re.match(r"\s*DW\s+.*\b(SOF|POF)\b", src, re.I)}
 
@@ -275,6 +287,16 @@ def main():
 
         # JMPI through a jump table: the table must be symbolic
         if addr is not None and re.match(r"\s*JMPI\s+cc_\w+\s*,\s*\[R\d+\]", code, re.I):
+            named = None
+            for k in range(max(0, i - 3), i):
+                mm = re.search(r"\[R\d+\s*\+\s*#SOF\s+([\w?]+)\]", lines[k][3], re.I)
+                if mm and lines[k][0] == mod:
+                    named = mm.group(1)
+            if named:
+                ta = label_at.get((mod, named.upper()))
+                if ta is None or ta not in sym_rows:
+                    add("jmpi", mod, line, addr, src, "table %s not found or not symbolic" % named)
+                continue
             tab = None
             for k in range(max(0, i - 3), i):
                 p = lines[k][3].split(";", 1)[0].upper()
