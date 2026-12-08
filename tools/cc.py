@@ -76,9 +76,15 @@ def clang():
     return c if c and has_c166(c) else None
 
 
-def sources():
+# the C of each link unit: the application's (asw/, custom/) and the bootloader's
+# (bsw/, linked with bootloader.a66 by layout.link_boot)
+ASW_TOPS = ("asw", "custom")
+BOOT_TOPS = ("bsw",)
+
+
+def sources(tops=ASW_TOPS):
     out = []
-    for top in ("asw", "custom"):
+    for top in tops:
         for d, _, files in os.walk(os.path.join(FW, top)):
             out += [os.path.join(d, f) for f in files if f.endswith(".c")]
     return sorted(out)
@@ -100,7 +106,7 @@ SCXT_CP_RE = re.compile(r"^\tSCXT\tCP, #")
 GPR_RE = re.compile(r"\b(?:R(?:1[0-5]|[0-9])|R[LH](?:1[0-5]|[0-9]))\b")
 
 
-def check(rel, asm):
+def check(rel, asm, runtime=FIRMWARE_RT):
     """the limits in the module docstring; returns [error message]."""
     errs = []
     code = [n for n, attrs in SECTION_RE.findall(asm) if attrs.startswith("CODE")]
@@ -122,16 +128,18 @@ def check(rel, asm):
                             "a handler can't touch the interrupted registers (tools/cc.py)"
                             % (rel, name, ", ".join(used)))
     for name in EXTRN_RE.findall(asm):
-        if name.startswith("___") and name not in FIRMWARE_RT:
+        if name.startswith("___") and name not in runtime:
             errs.append("%s: needs the C runtime's %s, which isn't linked yet "
                         "(docs/compiler-issues.md)" % (rel, name))
     return errs
 
 
-def compile_all(include_dirs):
-    """compile every C module; returns [(layout name, generated .a66 path)], with the
-    generated zone_syms_pub.a66 (no code: not placed) when there is any."""
-    srcs = sources()
+def compile_all(include_dirs, tops=ASW_TOPS):
+    """compile every C module of a link unit (ASW_TOPS or BOOT_TOPS); returns
+    [(layout name, generated .a66 path)], with the generated zone_syms_pub.a66
+    (no code: not placed) when there is any.  The bootloader's C may not use the
+    application's runtime helpers: the application is erased while it runs."""
+    srcs = sources(tops)
     if not srcs:
         return []
     cc = clang()
@@ -151,7 +159,8 @@ def compile_all(include_dirs):
         if r.returncode != 0:
             errs.append(r.stderr.strip() or "%s: clang failed" % rel)
             continue
-        errs += check(rel, open(dst, encoding="utf-8").read())
+        errs += check(rel, open(dst, encoding="utf-8").read(),
+                      runtime=FIRMWARE_RT if tops == ASW_TOPS else set())
         out.append((rel, dst))
     if errs:
         raise CError("\n".join(errs))

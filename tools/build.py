@@ -115,10 +115,20 @@ def place_unit(unit, r):
 # ---- bsw ------------------------------------------------------------------------------
 # The bootloader and its boot2 extensions link first: the other units reach its entry
 # points through the build/gen/inc/boot_syms.inc this writes (layout.link_boot).
-r, boot_symbols = layout.link_boot(FW_DIR, INC)
+try:
+    r, boot_symbols = layout.link_boot(FW_DIR, INC)
+except cc.CError as e:
+    sys.exit("C FAILED (bootloader):\n" + "\n".join("  " + ln for ln in str(e).split("\n")))
 report("bsw/bootloader.a66", r)
+if not boot_symbols:
+    fail = True
 n = place_unit("bsw/bootloader.a66", r)
-print("bsw   %-28s %6d bytes%s" % ("bootloader.a66 + boot2 ext", n, "" if r.ok else "  FAILED"))
+n_boot_c = len(cc.sources(cc.BOOT_TOPS))
+print("bsw   %-28s %6d bytes%s" % ("bootloader.a66 + boot2 ext" + (" + %d C" % n_boot_c if n_boot_c else ""),
+                                   n, "" if r.ok and boot_symbols else "  FAILED"))
+boot_end = max((ch.address + len(ch.data) for ch in r.chunks if 0x88000 <= ch.address < 0x90000), default=0)
+# every named label of the boot unit, for tools that call its functions (difftest)
+boot_labels = {s.name: s.value for s in r.all_symbols if s.kind == "label"} if r.ok else {}
 boot_unit = {os.path.normpath(os.path.join(FW_DIR, f)) for f in layout.BOOT_UNIT}
 for f in sorted(glob.glob(os.path.join(FW_DIR, "bsw", "*.a66"))):
     if os.path.normpath(f) in boot_unit:
@@ -175,6 +185,8 @@ if r is not None:
         # PUBLIC labels and their addresses, for tools that call functions (tools/difftest.py)
         import json
         public = {sym.name: sym.value for sym in r.all_symbols if sym.kind == "label" and sym.exported}
+        for name, v in boot_labels.items():     # the bootloader's, where the application has no such name
+            public.setdefault(name, v)
         # and the aliases of those labels (a C alias is 'NAME EQU LABEL')
         code = set(public.values())
         public.update({sym.name: sym.value for sym in r.all_symbols
@@ -227,10 +239,10 @@ for z, (first, last) in enumerate(zones):
     img[p:p + 8] = first.to_bytes(4, "little") + last.to_bytes(4, "little")
 
 # ---- checksums ----------------------------------------------------------------------
-# Cover both protected boot2 extensions, without including the coherence trailer.
-boot_end = max(boot_symbols[name] for name in ('OGK_KwpProgrammingReceiveEnd', 'OGK_KwpCompressionEnd'))
+# Cover the whole boot unit (the boot2 extensions and the bootloader's C behind them),
+# without including the coherence trailer.
 if boot_end > 0x8FFF0:
-    sys.exit('custom KWP code overlaps the boot coherence trailer')
+    sys.exit('the boot unit overlaps the boot coherence trailer')
 img[0x3EFC:0x3F00] = (boot_end - 1).to_bytes(4, 'little')
 if not args.no_checksum:
     for name, stored, comp, zs in checksum.fix(img):
