@@ -1036,8 +1036,8 @@ function has to decide.
 application's C (`cc.BOOT_TOPS`) and may not call the application's runtime
 helpers (`___c166_icall`): the application is erased while the bootloader
 programs. `layout.link_boot` places it by `firmware/boot_layout.txt`: first behind
-the assembly, below the boot2 extension (from 08EBB0H; the start moves
-down as the assembly shrinks), then behind kwp_compression up to the
+the assembly, below the boot2 extension (from `asm_end`, where the
+assembly ends as linked), then behind kwp_compression up to the
 coherence trailer (08FBA0H-08FFF0H); the Boot checksum runs to the boot
 unit's last byte. The code
 after a ported function moves down, so `make reloc` (both scans) and
@@ -1129,6 +1129,16 @@ Ported (each with its difftest and mutation check):
   setting. KWP_BL_SID_20_StopDiagSession_progB stays: in the application it
   calls through page 0's pointers (rt_callfar_via_r5r4), which the
   bootloader's C can't without ___c166_icall. All mutants killed.
+
+- 2026-12-08: `bsw/boot_flash.c`, the flash path's small parts: the eight
+  bank guard stubs (all "allowed"), running the RAM flash driver on an
+  address or a page-0 table of them, the elevated write's parameters, the
+  download's set-up, 37H RequestTransferExit. The driver routines keep to
+  their own stack frames, so the wrappers don't stack their arguments. The
+  flash scenario of `make kwp` runs all of them. Mutants killed but one,
+  probably equivalent: the address classification rewrites the MTOS
+  driver's state the set-up then tests. boot_layout.txt's lower region now
+  starts at `asm_end`, where the assembly ends (link_boot fills it in).
 
 A bootloader that differs between the images broke assumptions in the
 harness and in tests; changed with this first port:

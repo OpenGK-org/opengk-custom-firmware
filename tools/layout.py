@@ -66,7 +66,20 @@ def link_boot(fw_dir, include_dirs):
     c_mods = cc.compile_all(include_dirs, tops=cc.BOOT_TOPS)
     names = {path: name for name, path in c_mods}
     files = [os.path.join(fw_dir, f) for f in BOOT_UNIT] + list(names)
-    r, addr, _ = link(files, include_dirs, os.path.join(fw_dir, "boot_layout.txt"), fw_dir, names=names)
+    # 'asm_end' in boot_layout.txt: where bootloader.a66 ends now (it shrinks as
+    # functions move to C), word aligned
+    with open(os.path.join(fw_dir, "boot_layout.txt"), encoding="utf-8") as f:
+        text = f.read()
+    if "asm_end" in text:
+        bl = os.path.join(fw_dir, BOOT_UNIT[0])
+        ra = openc166.assemble_many([(bl, open(bl, "rb").read())], include_dirs=include_dirs, origin=0)
+        end = max(ch.address + len(ch.data) for ch in ra.chunks)
+        text = text.replace("asm_end", "0x%05X" % ((end + 1) & ~1))
+    os.makedirs(GEN_ASM_INC, exist_ok=True)
+    lay = os.path.join(GEN_ASM_INC, "boot_layout.txt")
+    with open(lay, "w", encoding="utf-8") as f:
+        f.write(text)
+    r, addr, _ = link(files, include_dirs, lay, fw_dir, names=names)
     syms = {}
     if r.ok and addr is not None:
         syms = {s.name: s.value for s in r.all_symbols if s.kind == "label" and s.exported}

@@ -225,7 +225,6 @@ PUBLIC KWP_BL_SID_27_SecurityAccess
 PUBLIC KWP_BL_SID_31_StartRoutineByAddress
 PUBLIC KWP_BL_SID_34_RequestDownload
 PUBLIC KWP_BL_SID_36_TransferData
-PUBLIC KWP_BL_SID_37_RequestTransferExit
 PUBLIC KWP_BL_SID_3B_WriteDataByLocalId
 PUBLIC KWP_BL_SID_3D_WriteMemoryByAddress
 PUBLIC KWP_BL_SID_83_AccessTimingParameters
@@ -294,12 +293,26 @@ PUBLIC L_CF1C
 PUBLIC L_CF66
 PUBLIC L_CF9A
 ; called from the bootloader's C (firmware/bsw/*.c)
+PUBLIC BL_Flash_ClassifyOpAddrRange
 PUBLIC BL_Kline_CalcBaudrateReload
 PUBLIC KWP_Init_ProgrammingSession
 PUBLIC BL_Kline_GetChannelStatus
 PUBLIC q_BL_Kline_BaudSelect
 PUBLIC BL_Kline_GetAchievableBaudrate
 EXTERN OGK_KwpProgrammingReceive:FAR
+EXTERN BL_Flash_GuardStub_RetOk_8:FAR       ; firmware/bsw/boot_flash.c
+EXTERN KWP_BL_SID_37_RequestTransferExit:FAR       ; firmware/bsw/boot_flash.c
+EXTERN BL_Download_Setup:FAR       ; firmware/bsw/boot_flash.c
+EXTERN BL_Flash_RunDriverOverAddrTable:FAR       ; firmware/bsw/boot_flash.c
+EXTERN Elevated_Write_Routine_Wrapper:FAR       ; firmware/bsw/boot_flash.c
+EXTERN BL_Flash_RunDriverAtAddr:FAR       ; firmware/bsw/boot_flash.c
+EXTERN BL_Flash_GuardStub_RetOk_7:FAR       ; firmware/bsw/boot_flash.c
+EXTERN BL_Flash_GuardStub_RetOk_6:FAR       ; firmware/bsw/boot_flash.c
+EXTERN BL_Flash_GuardStub_RetOk_5:FAR       ; firmware/bsw/boot_flash.c
+EXTERN BL_Flash_Guard_Bank10_Post_RetOk:FAR       ; firmware/bsw/boot_flash.c
+EXTERN BL_Flash_Guard_Bank10_Pre_RetOk:FAR       ; firmware/bsw/boot_flash.c
+EXTERN BL_Flash_Guard_Bank9_Post_RetOk:FAR       ; firmware/bsw/boot_flash.c
+EXTERN BL_Flash_Guard_Bank9_Pre_RetOk:FAR       ; firmware/bsw/boot_flash.c
 EXTERN BL_Kline_SetBaudrate:FAR       ; firmware/bsw/boot_kwp_session.c
 EXTERN ?KWP_Helper_db92:FAR       ; firmware/bsw/boot_kwp_session.c
 EXTERN KWP_Rx_Buffers_Reset:FAR       ; firmware/bsw/boot_kwp_session.c
@@ -1091,33 +1104,11 @@ L_8690:              ; 0x88690
         MOV R9,[R0+]
         RETS
 
-; ======== Elevated_Write_Routine_Wrapper  (@0x8869a) ========
-Elevated_Write_Routine_Wrapper:
-        MOV [-R0],R15
-        MOV [-R0],R14
-        MOV [-R0],R13
-        MOV [-R0],R12
-        MOV bl_exec_addr_lo,R13
-        MOV bl_exec_addr_hi,R14
-        MOV bl_exec_src_ptr,R12
-        MOV bl_exec_len,R15
-        CALLS 008H,Elevated_Write_Routine
-        ADD R0,#DATA16 08H
-        RETS
+; ---- Elevated_Write_Routine_Wrapper (@0x8869a): C since 2026-12-08, firmware/bsw/boot_flash.c
 
-; ======== BL_Flash_RunDriverAtAddr  (@0x886bc) ========
-        ; ------------------------------------------------------------
-        ; Stores target flash address bl_exec_addr_lo/hi, then runs the RAM-resident flash driver
-        ; (BL_Flash_RamDriver_CopyExecWipe).
-        ; ------------------------------------------------------------
-BL_Flash_RunDriverAtAddr:
-        MOV [-R0],R13
-        MOV [-R0],R12
-        MOV bl_exec_addr_lo,R12
-        MOV bl_exec_addr_hi,R13
-        CALLS 008H,BL_Flash_RamDriver_CopyExecWipe
-        ADD R0,#04H
-        RETS
+
+; ---- BL_Flash_RunDriverAtAddr (@0x886bc): C since 2026-12-08, firmware/bsw/boot_flash.c
+
 
 ; ======== BL_Crc_Verify_Step  (@0x886d0) ========
 BL_Crc_Verify_Step:
@@ -1519,34 +1510,8 @@ L_8D0C:              ; 0x88d0c
         MOV R7,[R0+]
         RET
 
-; ======== BL_Download_Setup  (@0x88d26) ========
-BL_Download_Setup:
-        MOV [-R0],R6
-        MOVB RL6,#00H
-        MOVB RL4,bl_prog_state
-        CMPB RL4,#02H
-        JMPR cc_NE,L_8D5E
-        JNB bl_mode_status_flags.05H,L_8D5E
-        MOVB RL5,bl_download_substate
-        JMPR cc_NE,L_8D5E
-        CALLA cc_UC,BL_Flash_ClassifyOpAddrRange
-        CMPB RL4,#02H
-        JMPR cc_EQ,L_8D56
-        MOVB RL4,mtos_driver_state
-        CMPB RL4,#01H
-        JMPR cc_NE,L_8D5E
-        MOVB RL5,#02H
-        MOVB bl_download_substate,RL5
-        MOVB RL6,#01H
-        JMPR cc_UC,L_8D5E
-L_8D56:              ; 0x88d56
-        MOVB RL4,#01H
-        MOVB bl_download_substate,RL4
-        MOVB RL6,#01H
-L_8D5E:              ; 0x88d5e
-        MOVB RL4,RL6
-        MOV R6,[R0+]
-        RET
+; ---- BL_Download_Setup (@0x88d26): C since 2026-12-08, firmware/bsw/boot_flash.c
+
 
 ; ======== BL_Program_TransferBlock  (@0x88d64) ========
 BL_Program_TransferBlock:
@@ -1893,87 +1858,31 @@ L_90AC:              ; 0x890ac
 ; ---- BL_EnterProgrammingSession (@0x890b2): C since 2026-12-08, firmware/bsw/boot_session.c
 
 
-; ======== BL_Flash_RunDriverOverAddrTable  (@0x890c8) ========
-        ; ------------------------------------------------------------
-        ; BL flash sector-erase loop: iterates a table of param_3 4-byte {addr_lo,addr_hi} entries at seg-0
-        ; offset param_1 (e.g. 0x318 bank9, 0x300 bank10), calling BL_Flash_RunDriverAtAddr per entry; aborts
-        ; if the BL-mode bit (DAT_00fd0a & 0x100) drops. Returns success bool.
-        ; ------------------------------------------------------------
-BL_Flash_RunDriverOverAddrTable:
-        MOV [-R0],R14
-        MOV [-R0],R13
-        MOV [-R0],R12
-        MOV [-R0],R7
-        MOV [-R0],R6
-        MOVB RL7,#00H
-        MOVB RL6,#01H
-        JMPR cc_UC,L_90FA
-L_90D8:              ; 0x890d8
-        MOVB RL4,RL7
-        ADDB RL7,#01H
-        MOVBZ R4,RL4
-        SHL R4,#02H
-        MOV R10,[R0+#04H]
-        MOV R11,[R0+#06H]
-        ADD R10,R4
-        EXTP R11, #02H
-        MOV R12,[R10+]
-        MOV R13,[R10]
-        CALLS 008H,BL_Flash_RunDriverAtAddr
-        JB bl_mode_status_flags.08H,L_90FA
-        MOVB RL6,#00H
-L_90FA:              ; 0x890fa
-        MOVB RL4,[R0+#08H]
-        CMPB RL7,RL4
-        JMPR cc_NC,L_9106
-        CMPB RL6,#00H
-        JMPR cc_NE,L_90D8
-L_9106:              ; 0x89106
-        MOVB RL4,RL6
-        MOV R6,[R0+]
-        MOV R7,[R0+]
-        ADD R0,#06H
-        RET
+; ---- BL_Flash_RunDriverOverAddrTable (@0x890c8): C since 2026-12-08, firmware/bsw/boot_flash.c
 
-; ======== BL_Flash_Guard_Bank9_Pre_RetOk  (@0x89110) ========
-BL_Flash_Guard_Bank9_Pre_RetOk:
-        MOVB RL4,#01H
-        RETS
 
-; ======== BL_Flash_Guard_Bank10_Pre_RetOk  (@0x89114) ========
-BL_Flash_Guard_Bank10_Pre_RetOk:
-        MOVB RL4,#01H
-        RETS
+; ---- BL_Flash_Guard_Bank9_Pre_RetOk (@0x89110): C since 2026-12-08, firmware/bsw/boot_flash.c
 
-; ======== BL_Flash_GuardStub_RetOk_5  (@0x89118) ========
-BL_Flash_GuardStub_RetOk_5:
-        MOVB RL4,#01H
-        RETS
 
-; ======== BL_Flash_GuardStub_RetOk_6  (@0x8911c) ========
-BL_Flash_GuardStub_RetOk_6:
-        MOVB RL4,#01H
-        RETS
+; ---- BL_Flash_Guard_Bank10_Pre_RetOk (@0x89114): C since 2026-12-08, firmware/bsw/boot_flash.c
 
-; ======== BL_Flash_Guard_Bank9_Post_RetOk  (@0x89120) ========
-BL_Flash_Guard_Bank9_Post_RetOk:
-        MOVB RL4,#01H
-        RETS
 
-; ======== BL_Flash_Guard_Bank10_Post_RetOk  (@0x89124) ========
-BL_Flash_Guard_Bank10_Post_RetOk:
-        MOVB RL4,#01H
-        RETS
+; ---- BL_Flash_GuardStub_RetOk_5 (@0x89118): C since 2026-12-08, firmware/bsw/boot_flash.c
 
-; ======== BL_Flash_GuardStub_RetOk_7  (@0x89128) ========
-BL_Flash_GuardStub_RetOk_7:
-        MOVB RL4,#01H
-        RETS
 
-; ======== BL_Flash_GuardStub_RetOk_8  (@0x8912c) ========
-BL_Flash_GuardStub_RetOk_8:
-        MOVB RL4,#01H
-        RETS
+; ---- BL_Flash_GuardStub_RetOk_6 (@0x8911c): C since 2026-12-08, firmware/bsw/boot_flash.c
+
+
+; ---- BL_Flash_Guard_Bank9_Post_RetOk (@0x89120): C since 2026-12-08, firmware/bsw/boot_flash.c
+
+
+; ---- BL_Flash_Guard_Bank10_Post_RetOk (@0x89124): C since 2026-12-08, firmware/bsw/boot_flash.c
+
+
+; ---- BL_Flash_GuardStub_RetOk_7 (@0x89128): C since 2026-12-08, firmware/bsw/boot_flash.c
+
+
+; ---- BL_Flash_GuardStub_RetOk_8 (@0x8912c): C since 2026-12-08, firmware/bsw/boot_flash.c
 
         ; ------------------------------------------------------------
         ; (unclassified) on-chip RAM global @0x89130  W:{-}  R:{Elevated_Write_Routine}
@@ -10620,43 +10529,8 @@ L_E902:              ; 0x8e902
         MOV R6,[R0+]
         RETS
 
-; ======== KWP_BL_SID_37_RequestTransferExit  (@0x8e906) ========
-        ; KWP2000 SID 0x37 RequestTransferExit (bootloader). Finalizes the download via
-        ; BL_Transfer_Finalize (FUN_088e1a); requires the 24-bit remaining counter == 0 (entire block
-        ; transferred). Closes the RequestDownload/TransferData sequence.
-KWP_BL_SID_37_RequestTransferExit:
-        MOVB RL4,bl_prog_session_state
-        JMPR cc_EQ,L_E910
-        CMPB RL4,#05H
-        JMPR cc_NE,L_E94E
-L_E910:              ; 0x8e910
-        MOV R4,kwp_msg_len
-        CMP R4,#01H
-        JMPR cc_NE,L_E944
-        CALLA cc_UC,BL_Transfer_Finalize
-        CMPB RL4,#05H
-        JMPR cc_NE,L_E93A
-        MOV R4,bl_op_size_lo
-        OR R4,bl_op_size_hi
-        JMPR cc_EQ,L_E934
-        MOVB RL4,#DATA16 022H
-        MOVB kwp_nrc,RL4
-        RETS
-L_E934:              ; 0x8e934
-        MOVB kwp_nrc,ZEROS
-        RETS
-L_E93A:              ; 0x8e93a
-        MOVB RL4,#DATA16 022H
-        MOVB kwp_nrc,RL4
-        RETS
-L_E944:              ; 0x8e944
-        MOVB RL4,#DATA16 079H
-        MOVB kwp_nrc,RL4
-        RETS
-L_E94E:              ; 0x8e94e
-        MOVB RL4,#DATA16 022H
-        MOVB kwp_nrc,RL4
-        RETS
+; ---- KWP_BL_SID_37_RequestTransferExit (@0x8e906): C since 2026-12-08, firmware/bsw/boot_flash.c
+
 
 ; ======== KWP_BL_SID_3B_WriteDataByLocalId  (@0x8e958) ========
 KWP_BL_SID_3B_WriteDataByLocalId:
