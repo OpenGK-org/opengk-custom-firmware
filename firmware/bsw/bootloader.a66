@@ -219,7 +219,6 @@ PUBLIC j_BL_Kline_KwpProtocol_SM
 PUBLIC KWP_BL_SID_10_StartDiagnosticSession
 PUBLIC KWP_BL_SID_10_StartDiagSession_progB
 PUBLIC KWP_BL_SID_1A_ReadEcuIdentification
-PUBLIC KWP_BL_SID_20_StopDiagnosticSession
 PUBLIC KWP_BL_SID_20_StopDiagSession_progB
 PUBLIC KWP_BL_SID_23_ReadMemoryByAddress
 PUBLIC KWP_BL_SID_27_SecurityAccess
@@ -229,7 +228,6 @@ PUBLIC KWP_BL_SID_36_TransferData
 PUBLIC KWP_BL_SID_37_RequestTransferExit
 PUBLIC KWP_BL_SID_3B_WriteDataByLocalId
 PUBLIC KWP_BL_SID_3D_WriteMemoryByAddress
-PUBLIC KWP_BL_SID_82_StopCommunication
 PUBLIC KWP_BL_SID_83_AccessTimingParameters
 PUBLIC KWP_Comm_ResetRxChannels
 PUBLIC KWP_Dispatch_TesterPresentProg
@@ -296,12 +294,17 @@ PUBLIC L_CF1C
 PUBLIC L_CF66
 PUBLIC L_CF9A
 ; called from the bootloader's C (firmware/bsw/*.c)
+PUBLIC BL_Kline_CalcBaudrateReload
 PUBLIC KWP_Init_ProgrammingSession
 PUBLIC BL_Kline_GetChannelStatus
 PUBLIC q_BL_Kline_BaudSelect
-PUBLIC BL_Kline_SetBaudrate
 PUBLIC BL_Kline_GetAchievableBaudrate
 EXTERN OGK_KwpProgrammingReceive:FAR
+EXTERN BL_Kline_SetBaudrate:FAR       ; firmware/bsw/boot_kwp_session.c
+EXTERN ?KWP_Helper_db92:FAR       ; firmware/bsw/boot_kwp_session.c
+EXTERN KWP_Rx_Buffers_Reset:FAR       ; firmware/bsw/boot_kwp_session.c
+EXTERN KWP_BL_SID_20_StopDiagnosticSession:FAR       ; firmware/bsw/boot_kwp_session.c
+EXTERN KWP_BL_SID_82_StopCommunication:FAR       ; firmware/bsw/boot_kwp_session.c
 EXTERN BL_Sub_8C778:FAR       ; firmware/bsw/boot_stubs.c
 EXTERN BL_Kline_SetBaudrate_Wrapper:FAR       ; firmware/bsw/boot_stubs.c
 EXTERN q_BL_Kline_BaudSelect_w:FAR       ; firmware/bsw/boot_stubs.c
@@ -2712,25 +2715,8 @@ L_97F2:              ; 0x897f2
 ; ---- BL_Kline_RX_Byte (@0x89868): C since 2026-12-08, firmware/bsw/boot_kline_io.c
 
 
-; ======== BL_Kline_SetBaudrate  (@0x89886) ========
-BL_Kline_SetBaudrate:
-        MOV [-R0],R14
-        MOV [-R0],R13
-        MOV [-R0],R12
-        MOV R4,bl_kline_chan_tbl_ptr
-        MOV R5,bl_kline_baud_div_hi
-        EXTP R5, #01H
-        MOVB RL3,[R4]
-        MOVBZ R2,RL3
-        CMP R12,R2
-        JMPR cc_NC,L_98AE
-        MOV R12,[R0+#02H]
-        MOV R13,[R0+#04H]
-        CALLS 008H,BL_Kline_CalcBaudrateReload
-        MOV 0FEB4H,R4
-L_98AE:              ; 0x898ae
-        ADD R0,#06H
-        RETS
+; ---- BL_Kline_SetBaudrate (@0x89886): C since 2026-12-08, firmware/bsw/boot_kwp_session.c
+
 
 ; ======== BL_Kline_GetAchievableBaudrate  (@0x898b2) ========
 BL_Kline_GetAchievableBaudrate:
@@ -5615,26 +5601,8 @@ L_B558:              ; 0x8b558
 ; ---- KWP_RxBuf_Reset_ClrFd04 (@0x8b578): C since 2026-12-08, firmware/bsw/boot_kwp_resp.c
 
 
-; ======== KWP_Rx_Buffers_Reset  (@0x8b596) ========
-KWP_Rx_Buffers_Reset:
-        MOV R4,#DATA16 0E559H
-        MOV kwp_req_ptr,R4
-        MOV R5,#DATA16 0E559H
-        MOV kwp_buf_base,R5
-        MOV R2,#DATA16 0FFH
-        MOV kwp_buf_limit,R2
-        MOV R4,#00H
-        MOV R5,#00H
-        MOV kwp_req_arg0,R4
-        MOV kwp_req_arg1,R5
-        MOV kwp_prog_flags,ZEROS
-        MOV R12,#00H
-        CALLS 008H,CommObj_ClearPendingFlagByHandle
-        MOV R12,#01H
-        CALLS 008H,CommObj_ClearPendingFlagByHandle
-        MOV R12,#02H
-        CALLS 008H,CommObj_ClearPendingFlagByHandle
-        RETS
+; ---- KWP_Rx_Buffers_Reset (@0x8b596): C since 2026-12-08, firmware/bsw/boot_kwp_session.c
+
 
 ; ======== KWP_BL_SID_10_StartDiagnosticSession  (@0x8b5d2) ========
         ; KWP2000 SID 0x10 StartDiagnosticSession (bootloader, comms-layer table A). Validates req[0]
@@ -5718,27 +5686,8 @@ L_B686:              ; 0x8b686
         MOV R6,[R0+]
         RETS
 
-; ======== KWP_BL_SID_20_StopDiagnosticSession  (@0x8b68a) ========
-        ; KWP2000 SID 0x20 StopDiagnosticSession (bootloader router). Toggles the diag/programming
-        ; session-active flag (kwp_comms_flags bit 0x2000). First call (flag clear) ENTERS a
-        ; default session: sets P3 timeout=0xffee, clears session-type idx, grants flash-flag
-        ; access (KWP_SecAccess_GrantFromFlashFlags), sets bit 0x2000, NRC=0. Subsequent call
-        ; (flag set) LEAVES: clears session, clears bits 0x3000 of kwp_comms_flags.
-KWP_BL_SID_20_StopDiagnosticSession:
-        JB kwp_comms_flags.0DH,L_B6AA
-        MOV R4,#DATA16 0FFEEH
-        MOV kwp_session_p3_timeout,R4
-        MOVB kwp_timing_thr_b,ZEROS
-        MOVB kwp_session_type_idx,ZEROS
-        CALLS 008H,KWP_SecAccess_GrantFromFlashFlags
-        BSET kwp_comms_flags.0DH
-        MOVB kwp_nrc,ZEROS
-        RETS
-L_B6AA:              ; 0x8b6aa
-        BCLR kwp_comms_flags.0CH
-        MOVB kwp_timing_thr_a,ZEROS
-        BCLR kwp_comms_flags.0DH
-        RETS
+; ---- KWP_BL_SID_20_StopDiagnosticSession (@0x8b68a): C since 2026-12-08, firmware/bsw/boot_kwp_session.c
+
 
 ; ---- KWP_BL_SID_28_29_CommunicationControl (@0x8b6b4): C since 2026-12-08, firmware/bsw/boot_kwp_svc.c
 
@@ -6978,21 +6927,8 @@ L_C392:              ; 0x8c392
 ; ---- KWP_BL_SID_81_StartCommunication (@0x8c39e): C since 2026-12-08, firmware/bsw/boot_kwp_svc.c
 
 
-; ======== KWP_BL_SID_82_StopCommunication  (@0x8c3c4) ========
-        ; KWP2000 SID 0x82 StopCommunication (bootloader). If session active (kwp_comms_flags 0x2000):
-        ; clear bl_flash_driver_ready, call FUN_08dafa (teardown) + BL_EnterProgrammingSession, clear
-        ; session bit. Else set session bit and ack. Terminates the comms layer.
-KWP_BL_SID_82_StopCommunication:
-        JB kwp_comms_flags.0DH,L_C3D0
-        BSET kwp_comms_flags.0DH
-        MOVB kwp_nrc,ZEROS
-        RETS
-L_C3D0:              ; 0x8c3d0
-        MOVB bl_flash_driver_ready,ZEROS
-        CALLS 008H,KWP_Init_ProgrammingSession
-        CALLS 008H,BL_EnterProgrammingSession
-        BCLR kwp_comms_flags.0DH
-        RETS
+; ---- KWP_BL_SID_82_StopCommunication (@0x8c3c4): C since 2026-12-08, firmware/bsw/boot_kwp_session.c
+
 
 ; ======== KWP_BL_SID_83_AccessTimingParameters  (@0x8c3e0) ========
         ; KWP2000 SID 0x83 AccessTimingParameters (bootloader). sub-fn (req[0]): 0x00 readLimits,
@@ -9324,24 +9260,8 @@ L_DB84:              ; 0x8db84
         CALLS 000H,rt_callfar_via_r5r4
         RETS
 
-; ======== ?KWP_Helper_db92  (@0x8db92) ========
-?KWP_Helper_db92:
-        MOVB RL4,kwp_session_state
-        JMPR cc_NE,L_DB9E
-        CALLS 008H,KWP_RxBuf_Reset_ClrFd04
-        RETS
-L_DB9E:              ; 0x8db9e
-        MOVBZ R4,kwp_session_state
-        AND R4,#04H
-        JMPR cc_EQ,L_DBAA
-        CALLS 008H,KWP_RxBuf_Reset_ClrFd02
-L_DBAA:              ; 0x8dbaa
-        MOVBZ R4,kwp_session_state
-        AND R4,#02H
-        JMPR cc_EQ,L_DBB6
-        CALLS 008H,KWP_RxBuf_Reset_ClrFd04
-L_DBB6:              ; 0x8dbb6
-        RETS
+; ---- ?KWP_Helper_db92 (@0x8db92): C since 2026-12-08, firmware/bsw/boot_kwp_session.c
+
 
 ; ---- KWP_SecAccess_GrantFromFlashFlags (@0x8dbb8): C since 2026-12-08, firmware/bsw/boot_secacc.c
 

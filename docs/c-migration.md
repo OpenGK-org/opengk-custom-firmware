@@ -1123,6 +1123,13 @@ Ported (each with its difftest and mutation check):
   loaders (the test caught a `_near` in the first C). All mutants killed
   but one that doesn't build.
 
+- 2026-12-08: `bsw/boot_kwp_session.c`: 82H StopCommunication, 20H
+  StopDiagnosticSession, the receive buffers' reset and the one by session
+  state (?KWP_Helper_db92, KWP_RxBuf_Reset_BySession in C), the K-line baud
+  setting. KWP_BL_SID_20_StopDiagSession_progB stays: in the application it
+  calls through page 0's pointers (rt_callfar_via_r5r4), which the
+  bootloader's C can't without ___c166_icall. All mutants killed.
+
 A bootloader that differs between the images broke assumptions in the
 harness and in tests; changed with this first port:
 

@@ -5,7 +5,8 @@ random: their callee's calls are watched, so R12-R15 at the callee's entry
 (those the stub sets and those it passes on untouched) are compared; the
 session entries return at once (on random RAM they would hang), the
 K-line wrappers' callees run (but the baud selection, which hangs on random
-RAM) and the wrappers' R4:R5 are compared after.
+RAM) and the wrappers' R4:R5 are compared after (not the baud setting's:
+BL_Kline_SetBaudrate returns nothing since its C, and no caller reads them).
 The mailbox set-up: the CAN register space and DP4 (only bits 5 and 6
 varied, the boot has 60H: port 4's other pins carry address lines, a random
 direction breaks the bus). The session time-out:
@@ -59,5 +60,5 @@ TESTS = [Case("BL_Set_fd00_bit10", returns=(), runs=50),
               stubs=("KWP_INIT_PROGRAMMINGSESSION",), runs=500),
          stub("q_BL_Kline_GetChannelStatus", "BL_KLINE_GETCHANNELSTATUS", returns=("R4", "R5"), run=True),
          stub("q_BL_Kline_BaudSelect_w", "Q_BL_KLINE_BAUDSELECT"),
-         stub("BL_Kline_SetBaudrate_Wrapper", "BL_KLINE_SETBAUDRATE", returns=("R4", "R5"), run=True),
+         stub("BL_Kline_SetBaudrate_Wrapper", "BL_KLINE_SETBAUDRATE", run=True),
          stub("BL_Sub_8C778", "BL_KLINE_GETACHIEVABLEBAUDRATE", returns=("R4", "R5"), run=True)]
