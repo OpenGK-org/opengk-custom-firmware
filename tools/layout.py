@@ -43,7 +43,8 @@ class LayoutError(Exception):
 # boot2 (segment 8), paths relative to firmware/.  Its PUBLIC labels are what the
 # other units (boot_low's vectors and KWP tables, the application) reach it by:
 # link_boot() writes them as EQUs to build/gen/inc/boot_syms.inc.
-BOOT_UNIT = ("bsw/bootloader.a66", "custom/kwp_program_rx.a66", "custom/kwp_compression.a66")
+BOOT_UNIT = ("bsw/bootloader.a66", "custom/kwp_program_rx.a66", "custom/kwp_compression.a66",
+             "bsw/boot_icall.a66")
 GEN_ASM_INC = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "build", "gen", "inc")
 
 
@@ -65,11 +66,18 @@ def link_boot(fw_dir, include_dirs):
     import cc
     c_mods = cc.compile_all(include_dirs, tops=cc.BOOT_TOPS)
     names = {path: name for name, path in c_mods}
-    files = [os.path.join(fw_dir, f) for f in BOOT_UNIT] + list(names)
+    # the boot unit's files that the tree has: difftest builds older commits'
+    # firmware/ with these tools (tools/difftest.py build_ref)
+    files = [os.path.join(fw_dir, f) for f in BOOT_UNIT if os.path.exists(os.path.join(fw_dir, f))]
+    files += list(names)
     # 'asm_end' in boot_layout.txt: where bootloader.a66 ends now (it shrinks as
-    # functions move to C), word aligned
-    with open(os.path.join(fw_dir, "boot_layout.txt"), encoding="utf-8") as f:
-        text = f.read()
+    # functions move to C), word aligned; a tree from before the file had no C there
+    lay_src = os.path.join(fw_dir, "boot_layout.txt")
+    if os.path.exists(lay_src):
+        with open(lay_src, encoding="utf-8") as f:
+            text = f.read()
+    else:
+        text = "region BOOT_HI 0x8FBA0 0x8FFF0\n    *\n"
     if "asm_end" in text:
         bl = os.path.join(fw_dir, BOOT_UNIT[0])
         ra = openc166.assemble_many([(bl, open(bl, "rb").read())], include_dirs=include_dirs, origin=0)

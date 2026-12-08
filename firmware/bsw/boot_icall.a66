@@ -1,0 +1,18 @@
+; bsw/boot_icall.a66
+; The bootloader's own C indirect call, for its C modules: a far call to
+; R5:R4 (C calls through a function pointer with CALLS ___c166_icall), R12-R15
+; reaching the callee as they are. The same as rt_callfar_via_r5r4 in page 0
+; and the application's asw/rt/rt_icall.a66; the bootloader can't use the
+; latter (the application is erased while it programs). Placed with the
+; bootloader's C (firmware/boot_layout.txt).
+$MOD167
+$SEGMENTED
+$CASE
+PUBLIC  ___c166_icall
+S_BOOT_ICALL SECTION CODE
+___c166_icall:
+        PUSH R5
+        PUSH R4
+        RETS
+S_BOOT_ICALL ENDS
+        END

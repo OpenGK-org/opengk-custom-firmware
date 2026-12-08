@@ -1140,6 +1140,17 @@ Ported (each with its difftest and mutation check):
   driver's state the set-up then tests. boot_layout.txt's lower region now
   starts at `asm_end`, where the assembly ends (link_boot fills it in).
 
+- 2026-12-08: `bsw/boot_can_dispatch.c`, the CAN2 channel entries (poll,
+  send, receive) and two K-line helpers (both interrupt enables, the
+  re-arm). In the application they call through its pointer table
+  (0A047EH on) or page 0's: the bootloader's C now has its own
+  `___c166_icall` (`bsw/boot_icall.a66`, in the boot unit; the
+  application's is erased while the bootloader programs), so these and
+  the remaining page-0 indirect calls can be C. The entries pass R12-R15 on
+  as they got them (the callees are watched). link_boot builds older trees
+  too (difftest's references): boot-unit files they lack are left out, no
+  boot_layout.txt means no C there. All mutants killed.
+
 A bootloader that differs between the images broke assumptions in the
 harness and in tests; changed with this first port:
 

@@ -137,8 +137,9 @@ def check(rel, asm, runtime=FIRMWARE_RT):
 def compile_all(include_dirs, tops=ASW_TOPS):
     """compile every C module of a link unit (ASW_TOPS or BOOT_TOPS); returns
     [(layout name, generated .a66 path)], with the generated zone_syms_pub.a66
-    (no code: not placed) when there is any.  The bootloader's C may not use the
-    application's runtime helpers: the application is erased while it runs."""
+    (no code: not placed) when there is any.  The bootloader's C links against
+    its own ___c166_icall (bsw/boot_icall.a66), not the application's: the
+    application is erased while the bootloader programs."""
     srcs = sources(tops)
     if not srcs:
         return []
@@ -159,8 +160,7 @@ def compile_all(include_dirs, tops=ASW_TOPS):
         if r.returncode != 0:
             errs.append(r.stderr.strip() or "%s: clang failed" % rel)
             continue
-        errs += check(rel, open(dst, encoding="utf-8").read(),
-                      runtime=FIRMWARE_RT if tops == ASW_TOPS else set())
+        errs += check(rel, open(dst, encoding="utf-8").read(), runtime=FIRMWARE_RT)
         out.append((rel, dst))
     if errs:
         raise CError("\n".join(errs))

@@ -203,7 +203,6 @@ PUBLIC BL_Kline_InitBaud_Default
 PUBLIC BL_Kline_OnRxIrq
 PUBLIC BL_Kline_OnTxBufIrq
 PUBLIC BL_Kline_Service_Dispatch
-PUBLIC BL_Kline_SetRxErrIrqEnables
 PUBLIC BL_Kline_TxByte_Handler
 PUBLIC CommObj_Manager_Init
 PUBLIC CommObj_SetPendingByHandle
@@ -293,6 +292,9 @@ PUBLIC L_CF1C
 PUBLIC L_CF66
 PUBLIC L_CF9A
 ; called from the bootloader's C (firmware/bsw/*.c)
+PUBLIC BL_CAN2_Rx_ReadMsgObj
+PUBLIC BL_CAN2_Tx_SetupMsgObj
+PUBLIC BL_CAN2_Poll_Status
 PUBLIC BL_Flash_ClassifyOpAddrRange
 PUBLIC BL_Kline_CalcBaudrateReload
 PUBLIC KWP_Init_ProgrammingSession
@@ -300,6 +302,11 @@ PUBLIC BL_Kline_GetChannelStatus
 PUBLIC q_BL_Kline_BaudSelect
 PUBLIC BL_Kline_GetAchievableBaudrate
 EXTERN OGK_KwpProgrammingReceive:FAR
+EXTERN BL_Kline_Comm_Rearm:FAR       ; firmware/bsw/boot_can_dispatch.c
+EXTERN BL_Kline_SetRxErrIrqEnables:FAR       ; firmware/bsw/boot_can_dispatch.c
+EXTERN BL_CAN2_Rx_Dispatch:FAR       ; firmware/bsw/boot_can_dispatch.c
+EXTERN BL_CAN2_Tx_Dispatch:FAR       ; firmware/bsw/boot_can_dispatch.c
+EXTERN BL_CAN2_Poll_Dispatch:FAR       ; firmware/bsw/boot_can_dispatch.c
 EXTERN BL_Flash_GuardStub_RetOk_8:FAR       ; firmware/bsw/boot_flash.c
 EXTERN KWP_BL_SID_37_RequestTransferExit:FAR       ; firmware/bsw/boot_flash.c
 EXTERN BL_Download_Setup:FAR       ; firmware/bsw/boot_flash.c
@@ -7210,32 +7217,8 @@ q_BL_Kline_RxByte_ToBuf:
 ; ---- BL_Kline_SetBaudrate_Wrapper (@0x8c790): C since 2026-12-08, firmware/bsw/boot_stubs.c
 
 
-; ======== BL_Kline_SetRxErrIrqEnables  (@0x8c7a8) ========
-BL_Kline_SetRxErrIrqEnables:
-        MOV [-R0],R13
-        MOV [-R0],R9
-        MOV R9,R12
-        MOV R4,R13
-        CMPB RL4,#00H
-        JMPR cc_EQ,L_C7C6
-        MOV R12,R9
-        MOV R13,#01H
-        CALLS 008H,BL_Kline_SetRxIrqEnable
-        MOV R12,R9
-        MOV R13,#01H
-        CALLS 008H,BL_Kline_SetErrIrqEnable
-        JMPR cc_UC,L_C7D6
-L_C7C6:              ; 0x8c7c6
-        MOV R12,R9
-        MOV R13,#00H
-        CALLS 008H,BL_Kline_SetRxIrqEnable
-        MOV R12,R9
-        MOV R13,#00H
-        CALLS 008H,BL_Kline_SetErrIrqEnable
-L_C7D6:              ; 0x8c7d6
-        MOV R9,[R0+]
-        ADD R0,#02H
-        RETS
+; ---- BL_Kline_SetRxErrIrqEnables (@0x8c7a8): C since 2026-12-08, firmware/bsw/boot_can_dispatch.c
+
 
 ; ======== q_BL_Kline_TxByte_FromBuf  (@0x8c7dc) ========
 q_BL_Kline_TxByte_FromBuf:
@@ -7263,38 +7246,8 @@ BL_Stub_Empty_08c7f4:
 ; ---- KWP_Set_TimingCounter_22 (@0x8c7fc): C since 2026-12-08, firmware/bsw/boot_stubs.c
 
 
-; ======== BL_Kline_Comm_Rearm  (@0x8c806) ========
-BL_Kline_Comm_Rearm:
-        JNB bl_mode_status_flags.05H,L_C81C
-        JNB bl_mode_status_flags.05H,L_C812
-        MOV R12,#00H
-        JMPR cc_UC,L_C814
-L_C812:              ; 0x8c812
-        MOV R12,#00H
-L_C814:              ; 0x8c814
-        MOV R13,#00H
-        CALLS 008H,BL_Kline_SetRxErrIrqEnables
-        JMPR cc_UC,L_C838
-L_C81C:              ; 0x8c81c
-        JNB bl_mode_status_flags.05H,L_C824
-        MOV R12,#00H
-        JMPR cc_UC,L_C826
-L_C824:              ; 0x8c824
-        MOV R12,#00H
-L_C826:              ; 0x8c826
-        MOV R13,#00H
-        EXTP #00H, #02H
-        MOV R4,kwp_252
-        MOV R5,kwp_254
-        CALLS 000H,rt_callfar_via_r5r4
-L_C838:              ; 0x8c838
-        BSET bl_prog_comm_flags.05H
-        BSET bl_prog_comm_flags.0BH
-        BSET kwp_comms_flags.09H
-        MOV kwp_timing_counter,ZEROS
-        BSET bl_prog_comm_flags.0FH
-        BCLR kwp_comms_flags.07H
-        RETS
+; ---- BL_Kline_Comm_Rearm (@0x8c806): C since 2026-12-08, firmware/bsw/boot_can_dispatch.c
+
 
 ; ======== BL_Kline_SendByte_Blocking  (@0x8c848) ========
 BL_Kline_SendByte_Blocking:
@@ -11330,90 +11283,14 @@ L_F208:              ; 0x8f208
 ; ---- BL_CAN_Init_Mailboxes (@0x8f2be): C since 2026-12-08, firmware/bsw/boot_stubs.c
 
 
-; ======== BL_CAN2_Tx_Dispatch  (@0x8f2cc) ========
-BL_CAN2_Tx_Dispatch:
-        MOV [-R0],R14
-        MOV [-R0],R13
-        MOV [-R0],R9
-        MOV R9,R12
-        MOV R4,R9
-        SHR R4,#08H
-        MOVB bl_can2_channel,RL4
-        MOV R4,#DATA16 0FFH
-        AND R4,R9
-        MOV bl_can2_msgobj_idx,R4
-        MOV bl_can2_rx_msgid,R14
-        MOV R4,R13
-        MOVB can_c196,RL4
-        JNB bl_mode_status_flags.05H,L_F2FA
-        CALLS 008H,BL_CAN2_Tx_SetupMsgObj
-        JMPR cc_UC,L_F306
-L_F2FA:              ; 0x8f2fa
-        MOV R4,04482H
-        MOV R5,04484H
-        CALLS 000H,rt_callfar_via_r5r4
-L_F306:              ; 0x8f306
-        MOV R9,[R0+]
-        ADD R0,#04H
-        RETS
+; ---- BL_CAN2_Tx_Dispatch (@0x8f2cc): C since 2026-12-08, firmware/bsw/boot_can_dispatch.c
 
-; ======== BL_CAN2_Rx_Dispatch  (@0x8f30c) ========
-BL_CAN2_Rx_Dispatch:
-        MOV [-R0],R15
-        MOV [-R0],R14
-        MOV [-R0],R13
-        MOV [-R0],R9
-        MOV R9,R12
-        MOV R4,R9
-        SHR R4,#08H
-        MOVB bl_can2_channel,RL4
-        MOV R4,#DATA16 0FFH
-        AND R4,R9
-        MOV bl_can2_msgobj_idx,R4
-        MOV bl_can2_rx_msgid,R13
-        JNB bl_mode_status_flags.05H,L_F336
-        CALLS 008H,BL_CAN2_Rx_ReadMsgObj
-        JMPR cc_UC,L_F342
-L_F336:              ; 0x8f336
-        MOV R4,0447EH
-        MOV R5,04480H
-        CALLS 000H,rt_callfar_via_r5r4
-L_F342:              ; 0x8f342
-        MOV R4,bl_can2_rx_dataword0
-        MOV R5,bl_can2_rx_dataword1
-        MOV R2,[R0+#04H]
-        MOV [R2+#02H],R5
-        MOV [R2],R4
-        MOV R4,[R0+#06H]
-        MOVB [R4],bl_can2_rx_dlc
-        MOV R9,[R0+]
-        ADD R0,#06H
-        RETS
 
-; ======== BL_CAN2_Poll_Dispatch  (@0x8f362) ========
-BL_CAN2_Poll_Dispatch:
-        MOV [-R0],R13
-        MOV [-R0],R9
-        MOV R9,R12
-        MOV R4,R9
-        SHR R4,#08H
-        MOVB bl_can2_channel,RL4
-        MOV R4,#DATA16 0FFH
-        AND R4,R9
-        MOV bl_can2_msgobj_idx,R4
-        JNB bl_mode_status_flags.05H,L_F384
-        CALLS 008H,BL_CAN2_Poll_Status
-        JMPR cc_UC,L_F390
-L_F384:              ; 0x8f384
-        MOV R4,04486H
-        MOV R5,04488H
-        CALLS 000H,rt_callfar_via_r5r4
-L_F390:              ; 0x8f390
-        MOV R4,[R0+#02H]
-        MOVB [R4],bl_can2_poll_result
-        MOV R9,[R0+]
-        ADD R0,#02H
-        RETS
+; ---- BL_CAN2_Rx_Dispatch (@0x8f30c): C since 2026-12-08, firmware/bsw/boot_can_dispatch.c
+
+
+; ---- BL_CAN2_Poll_Dispatch (@0x8f362): C since 2026-12-08, firmware/bsw/boot_can_dispatch.c
+
 
 ; ---- BL_CAN2_LoadMailboxCfg_EF00 (@0x8f39e): C since 2026-12-08, firmware/bsw/boot_can.c
 
