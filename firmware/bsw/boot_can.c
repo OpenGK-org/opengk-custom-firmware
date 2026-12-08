@@ -28,19 +28,25 @@ void CommObj_ClearPendingFlagByHandle(unsigned h) __asm__("COMMOBJ_CLEARPENDINGF
 
 #define W(a) (*(unsigned *)(a))
 /* a byte of page 0 by its 16-bit offset: zero-extended, so the compiler reads
-   it with EXTS and the offset, without carrying into the segment each time
-   (a _huge or _far pointer that is incremented does: twice the instructions) */
+   it with EXTS #0 and the offset, without carrying into the segment each time
+   (a _huge or _far pointer that is incremented does: twice the instructions);
+   with openc166-llvm 0.2.48 the copy is 6 instructions a byte, as the
+   assembly's (compiler issue 50) */
 #define PAGE0_BYTE(off) (*(const unsigned char _huge *)(unsigned long)(unsigned)(off))
 #define FAR(pag, off) ((unsigned char _huge *)((unsigned long)(pag) << 14 | ((off) & 0x3FFFU)))
 
+static void copy(volatile unsigned char *d, unsigned src, unsigned n)
+{
+    do {
+        *d++ = PAGE0_BYTE(src);
+        src++;
+    } while (--n);
+}
+
 static void load(volatile unsigned char *can, unsigned objects)
 {
-    unsigned i;
-
-    for (i = 0; i < 0x10; i++)
-        can[i] = PAGE0_BYTE(0x061C + i);
-    for (i = 0; i < 0xF0; i++)
-        can[0x10 + i] = PAGE0_BYTE(objects + i);
+    copy(can, 0x061C, 0x10);
+    copy(can + 0x10, objects, 0xF0);
     *(volatile unsigned *)can = 0;
 }
 

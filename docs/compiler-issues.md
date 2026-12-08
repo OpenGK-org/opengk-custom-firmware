@@ -58,7 +58,7 @@ checked against openc166 0.7.44 and openc166-llvm 0.2.35, which the build pins
 | 47 | `_using(bank)` prints `0xFC56 REGDEF R0-R15`, which the assembler rejects | fixed (0.2.47) |
 | 48 | An interrupt function with inline assembly saves MDC/MDH/MDL it doesn't use | fixed (0.2.47) |
 | 49 | The 5WY19 board has no flash behind CS1: the bootloader can't erase or program | fixed (openc166 0.7.76) |
-| 50 | A far read with a constant segment loads the segment into a register every iteration (EXTS Rn), and copy loops address base + index | open |
+| 50 | A far read with a constant segment loads the segment into a register every iteration (EXTS Rn), and copy loops address base + index | fixed (0.2.48) |
 
 ## 1. Near data assumes DPPn = n (blocker for C data)
 
@@ -2189,5 +2189,11 @@ cross segments).
 loaders take 40% more instructions than the assembly (once, at start-up)
 instead of 96% with an incremented `_huge` pointer.
 
-**State:** open.
+**State:** fixed in openc166-llvm 0.2.48: a far access with a constant
+segment or page uses `EXTS #seg` / `EXTP #pag` with no register, and loop
+strength reduction no longer treats register + register addressing as
+free, so a copy loop steps two pointers: `EXTS #0H, #1 / MOVB RL5, [R13] /
+MOVB [R12], RL5 / ADD R13, #1 / ADD R12, #1 / CMPD1 R4, #1 / JMP`. The
+firmware's C as a whole: 48014 -> 47942 instructions. boot_can.c's copy,
+written with increments, now runs as many instructions as the assembly.
 

@@ -1106,8 +1106,8 @@ Ported (each with its difftest and mutation check):
 - 2026-12-08: `bsw/boot_can.c`: the CAN controllers' set-up from page 0's
   templates (four loaders, two pairs of the same code under two names,
   byte by byte through a volatile pointer; page 0 read through a
-  zero-extended 16-bit offset, 40% more instructions than the assembly,
-  once at start-up, compiler issue 50), a mailbox's status, a handle's pending
+  zero-extended 16-bit offset: as many instructions as the assembly with
+  openc166-llvm 0.2.48, compiler issue 50), a mailbox's status, a handle's pending
   flag (EXTP page:offset reads, offsets wrapping in their page as the
   assembly's do). The lower C region starts at 08EBB0H now. All mutants
   killed but one equivalent.

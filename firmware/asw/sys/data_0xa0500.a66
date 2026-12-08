@@ -1114,7 +1114,7 @@ T_A0C88:
         DB      008H,000H,096H,00CH,028H,000H,002H,000H,000H,000H,000H,000H,000H,000H,000H,000H
         DB      0E4H,000H,008H,000H,010H,000H,0E4H,000H,010H,000H,04EH,000H,028H,000H,008H,000H
         DB      068H,000H
-        DB      028H,000H,00CH,000H                 ; 0xA0CE2: data (page 28H, 0CH), not a code pointer
+        DB      028H,000H,00CH,000H                 ; 0xA0CE2: data (page 28H, 0CH), not a code pointer  ;@reloc-ok page 28H and count 0CH
         DB      0E8H,03FH,000H,000H,008H,000H,000H,000H,000H,000H
         DB      000H,000H,0D4H,0CEH,000H,000H,0D7H,0CEH,000H,000H,003H,000H,000H,000H,009H,000H
         DB      00FH,000H,009H,000H,003H,000H,000H,020H,008H,000H,0FFH,07FH,008H,000H,040H,000H
@@ -1530,16 +1530,16 @@ T_A11F8:
         DB      06EH,002H,012H,000H,000H,003H,000H,003H,000H,003H,0ECH,0F4H,074H,0F5H,0ABH,0F4H
         DB      05AH,0C3H
         DW      SOF Nop_da69e, SEG Nop_da69e          ; 0xA1842
-        DB      064H,002H,030H,000H,001H,003H,001H,003H,001H,003H
+        DB      064H,002H,030H,000H,001H,003H,001H,003H,001H,003H  ;@reloc-ok a misfire record's fields (0264H, 30H)
         DB      0A4H,0F4H,0ABH,0C2H,0A9H,0C2H,0A8H,0C2H
         DW      SOF Init_Misfire_Counters, SEG Init_Misfire_Counters          ; 0xA1858
-        DB      064H,002H,030H,000H
+        DB      064H,002H,030H,000H  ;@reloc-ok a misfire record's fields (0264H, 30H)
         DB      003H,003H,003H,003H,003H,003H,0A4H,0F4H,0ABH,0C2H,0A9H,0C2H,0A8H,0C2H
         DW      SOF Nop_da69e, SEG Nop_da69e          ; 0xA186E
-        DB      064H,002H,030H,000H,004H,003H,004H,003H,004H,003H,0A4H,0F4H,0ABH,0C2H
+        DB      064H,002H,030H,000H,004H,003H,004H,003H,004H,003H,0A4H,0F4H,0ABH,0C2H  ;@reloc-ok a misfire record's fields (0264H, 30H)
         DB      0A9H,0C2H,0A8H,0C2H
         DW      SOF Nop_da69e, SEG Nop_da69e          ; 0xA1884
-        DB      064H,002H,030H,000H,002H,003H,002H,003H
+        DB      064H,002H,030H,000H,002H,003H,002H,003H  ;@reloc-ok a misfire record's fields (0264H, 30H)
         DB      002H,003H,0A4H,0F4H,0ABH,0C2H,0A9H,0C2H,0A8H,0C2H
         DW      SOF Nop_da69e, SEG Nop_da69e          ; 0xA189A
         DB      064H,002H
@@ -2359,7 +2359,7 @@ T_A25E4:
         DB      002H,000H,088H,0F4H,000H,000H,0FFH,0FDH,000H,000H,007H,000H,000H,0FEH,000H,000H
         DB      0FFH,0FFH,008H,000H,002H,000H,000H,000H,009H,000H,00EH,000H,009H,000H,007H,000H
         DB      00FH,000H,009H,000H,0FFH,0FFH,00FH,000H,006H,000H,082H,028H
-        DB      028H,000H,00CH,000H                 ; 0xA28FC: the region table's page (28H) and count (0CH)
+        DB      028H,000H,00CH,000H                 ; 0xA28FC: the region table's page (28H) and count (0CH)  ;@reloc-ok page 28H and count 0CH
         DB      000H,0C0H,000H,000H,0FFH,0C1H,000H,000H,002H,000H,000H,029H,028H,000H,001H,000H
         DB      081H,085H,090H,0FFH
         DW      SOF KWP_App_Process_Records_0a2ffc, SEG KWP_App_Process_Records_0a2ffc          ; 0xA2914
