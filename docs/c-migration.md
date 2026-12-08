@@ -1005,9 +1005,20 @@ application signature at 09FFF0H erased) and the application, which answers
 through the bootloader's KWP layer. Reads of code compare only the
 response's id and length. With the bootloader shifted by a NOP, the current
 tree gives the same session; the 4a tree (jump tables in page 0 still
-numeric) stops answering after the session request. Erase and programming
-aren't covered: the simulated board has no flash behind CS1, through which
-the bootloader programs (compiler-issues.md, 49).
+numeric) stops answering after the session request.
+
+A third scenario, `flash`, programs the image into an ECU without an
+application (program area 00H), as GKFlasher does: erase (31 00), the
+program in 254-byte TransferData blocks from 0A0010H (1537 of them),
+erase and download the calibration, verify (31 02), power-on reset. It
+needs openc166 0.7.76 (flash behind CS1, compiler-issues.md 49) and takes
+about 3 minutes. Erase and programming work and the flash then holds the
+image; the verify doesn't finish in the simulator, with the assembly
+bootloader too: it answers 78 (response pending) once, then the request
+isn't processed again (kwp_prog_flags bit 9 stays clear), so the
+signature and header it writes stay erased and the reset stays in the
+bootloader. Open; the bench will tell whether it is the simulator's K-line
+or the harness. Both images give the same session.
 
 **C in the bootloader.** `firmware/bsw/*.c` compiles separately from the
 application's C (`cc.BOOT_TOPS`) and may not call the application's runtime

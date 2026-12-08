@@ -57,7 +57,7 @@ checked against openc166 0.7.44 and openc166-llvm 0.2.35, which the build pins
 | 46 | `_bfld` emits a no-op `BFLDL`/`BFLDH` for the byte its mask leaves alone | fixed (0.2.46) |
 | 47 | `_using(bank)` prints `0xFC56 REGDEF R0-R15`, which the assembler rejects | fixed (0.2.47) |
 | 48 | An interrupt function with inline assembly saves MDC/MDH/MDL it doesn't use | fixed (0.2.47) |
-| 49 | The 5WY19 board has no flash behind CS1: the bootloader can't erase or program | open |
+| 49 | The 5WY19 board has no flash behind CS1: the bootloader can't erase or program | fixed (openc166 0.7.76) |
 
 ## 1. Near data assumes DPPn = n (blocker for C data)
 
@@ -2142,5 +2142,14 @@ transfer, verify) against the bootloader.
 (fast init, programming session, security access). The flash driver itself
 stays in assembly either way: it runs from RAM and moves as one block.
 
-**State:** open.
+**State:** fixed in openc166 0.7.76: CS1 is the same chip as CS0 (board
+option `"cs1": {"same_as": "cs0"}`), and the flash's `"data_lines"` option
+gives the board's data-line order, which commands, IDs and status bits go
+through (AAH = 2244H, 55H = 8811H, 80H = 0040H, 30H = 0005H, A0H = 0044H,
+F0H = 0055H; DQ7 is polled as bit 6, DQ5 as bit 2). Correction to the
+above: `BCMP/JNB R2.6` is DQ7 data polling, not a DQ6 toggle, and bit 2 is
+DQ5 (time limit). The release also fixed reads in the 50 us after a sector
+erase command, which returned the array instead of the status. Datasheet
+timings: 1 s a sector, 12 us a word (the driver gives up after 30 s).
+`tools/kwp_session.py --scenario flash` uses it.
 

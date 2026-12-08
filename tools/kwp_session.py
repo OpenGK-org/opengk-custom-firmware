@@ -15,8 +15,18 @@ Two scenarios:
   app    the image as built: the application answers, through the
          bootloader's KWP layer (its service tables are in page 0)
 
-Erase and programming aren't covered yet: the simulator has no flash behind
-CS1, which the bootloader programs through (docs/compiler-issues.md, 49).
+  flash  the program area 00H (no application: cstart stays in the bootloader),
+         then GKFlasher's programming: erase (31 00), download and transfer the
+         program from 0A0010H, erase the calibration (31 01) and download it,
+         verify (31 02); the flash must then hold the image from 090000H,
+         after a power-on reset the application must answer. Needs openc166
+         0.7.76 (flash behind CS1, docs/compiler-issues.md 49). At 10400 baud
+         about 10 minutes of simulated time, 3 of real.
+         Open: 31 02 answers 78 (response pending) once and then nothing, with
+         the assembly bootloader too, so the header and signature it writes
+         (09FFF0H, 0A0000H) stay erased and the reset stays in the bootloader;
+         the request is never processed again (kwp_prog_flags bit 9 isn't set
+         after the 78). Compared between the images all the same.
 
 Usage:
   tools/kwp_session.py                       build/out/opengk01.bin against itself
@@ -154,7 +164,64 @@ def same(pdu, r1, r2):
     return r1 == r2
 
 
+def trim(payload):
+    """GKFlasher's dynamic_find_end: the erased tail off, to a multiple of 254"""
+    end = len(payload.rstrip(b"\xff"))
+    return payload[:min(len(payload), -(-end // 254) * 254)]
+
+
+def download(t, address, payload):
+    """RequestDownload, TransferData in 254-byte blocks, RequestTransferExit"""
+    out = [(b"\x34", t.request(b"\x34" + address.to_bytes(3, "big") + b"\x00" +
+                                len(payload).to_bytes(3, "big")))]
+    for o in range(0, len(payload), 254):
+        r = t.request(b"\x36" + payload[o:o + 254])
+        if r[:1] != b"\x76":
+            out.append((b"\x36", r))
+            return out
+    out.append((b"\x36", b"\x76 x%d" % (-(-len(payload) // 254))))
+    out.append((b"\x37", t.request(b"\x37")))
+    return out
+
+
+def flash(image_path):
+    """GKFlasher's programming of the program and calibration areas into an ECU
+    whose program area holds no application (00H: cstart stays in the
+    bootloader), then a power-on reset: the transcript, and whether the flash
+    then holds the image and the application answers."""
+    img = open(image_path, "rb").read()
+    blank = bytearray(img)
+    blank[0x20000:0x80000] = b"\x00" * 0x60000
+    t = Tester(blank)
+    t.s.run_for(0.5)
+    out = [(b"\x81", t.connect())]
+    out.append((b"\x10\x85", t.request(b"\x10\x85")))
+    out += t.unlock()
+    out.append((b"\x31\x00", t.request(b"\x31\x00", timeout=60.0)))          # erase 0A0000H-0FFFFFH
+    out += download(t, 0xA0010, trim(img[0x20010:0x80000]))
+    out.append((b"\x31\x01", t.request(b"\x31\x01", timeout=60.0)))          # erase the calibration
+    out += download(t, 0x890000, trim(img[0x10000:0x20000 - 16]))              # GKFlasher's +800000H
+    # verify and mark valid: in the simulator it answers 78 (response pending)
+    # once and then nothing, with either bootloader (see the module docstring)
+    out.append((b"\x31\x02", t.request(b"\x31\x02", timeout=60.0)))
+    got = t.s.read(FLASH_BASE, 0x80000)
+    marks = ((0x1FFF0, 0x20000), (0x20000, 0x20010))   # the signature and header 31 02 writes
+    diff = [i for i in range(0x10000, 0x80000) if got[i] != img[i]
+            and not any(lo <= i < hi for lo, hi in marks)]
+    out.append((b"flash", ("holds the image" if not diff else
+                           "%d bytes differ, first at %05XH" % (len(diff), FLASH_BASE + diff[0])).encode()))
+    out.append((b"marks", b"written" if all(got[lo:hi] == img[lo:hi] for lo, hi in marks) else b"not written"))
+    t.s.reset()
+    t.s.set_adc(1, 0x2A0)
+    t.s.run_for(6.0)
+    out.append((b"reset", b"application" if t.s.pc >= 0xA0000 else b"bootloader"))
+    out.append((b"\x81", t.connect()))
+    return out
+
+
 def run(image_path, scenario):
+    if scenario == "flash":
+        return flash(image_path)
     img = bytearray(open(image_path, "rb").read())
     if scenario == "boot":
         off = SIGNATURE - FLASH_BASE
@@ -174,11 +241,11 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--ref", default=os.path.join(REPO, "build", "out", "opengk01.bin"))
     ap.add_argument("--new", default=os.path.join(REPO, "build", "out", "opengk01.bin"))
-    ap.add_argument("--scenario", choices=("boot", "app", "both"), default="both")
+    ap.add_argument("--scenario", choices=("boot", "app", "flash", "all"), default="all")
     ap.add_argument("--show", action="store_true")
     a = ap.parse_args()
     bad = 0
-    for sc in (("boot", "app") if a.scenario == "both" else (a.scenario,)):
+    for sc in (("boot", "app", "flash") if a.scenario == "all" else (a.scenario,)):
         bad0 = bad
         ref = run(a.ref, sc)
         new = ref if os.path.abspath(a.new) == os.path.abspath(a.ref) else run(a.new, sc)
@@ -186,7 +253,7 @@ def main():
         for (pdu, r1), (_, r2) in zip(ref, new):
             ok = same(pdu, r1, r2)
             bad += not ok
-            if a.show or not same:
+            if a.show or not ok:
                 print("%-4s %-5s %-24s %s%s" % ("ok" if ok else "DIFF", sc, pdu.hex()[:24],
                                                 r1.hex()[:48], "" if ok else "\n%35s %s" % ("new:", r2.hex()[:48])))
         print("%s %s: %d requests, %d answered" % ("ok  " if bad == bad0 else "FAIL", sc, len(ref), answered))
