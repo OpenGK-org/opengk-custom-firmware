@@ -316,6 +316,11 @@ PUBLIC L_CF1C
 PUBLIC L_CF66
 PUBLIC L_CF9A
 EXTERN OGK_KwpProgrammingReceive:FAR
+EXTERN Compare_start_of_PRG_zone_to_hardcoded_values_rets_bool_rl4:FAR       ; firmware/bsw/boot_appcheck.c
+EXTERN BL_check_app_signature_09fff0:FAR       ; firmware/bsw/boot_appcheck.c
+EXTERN BL_compare_block_mirror_masked:FAR       ; firmware/bsw/boot_appcheck.c
+EXTERN BL_read_triple_redundant_block:FAR       ; firmware/bsw/boot_appcheck.c
+EXTERN BL_load_verify_redundant_blocks:FAR       ; firmware/bsw/boot_appcheck.c
 EXTERN BL_Set_e79d_bit3:FAR       ; firmware/bsw/boot_secacc.c
 EXTERN BL_Toggle_e79d_bit3:FAR       ; firmware/bsw/boot_secacc.c
 EXTERN KWP_BL_IsCommsUnlocked_e79d_b2:FAR       ; firmware/bsw/boot_secacc.c
@@ -1345,237 +1350,22 @@ L_89DE:              ; 0x889de
 L_89EC:              ; 0x889ec
         RETS
 
-; ======== calculate_crc16_checksum  (@0x889ee) ========
-        ; C since 2026-12-08: firmware/bsw/boot_crc.c
+; ---- calculate_crc16_checksum (@0x889ee): C since 2026-12-08, firmware/bsw/boot_crc.c
 
-; ======== BL_load_verify_redundant_blocks  (@0x88a20) ========
-BL_load_verify_redundant_blocks:
-        MOV [-R0],R13
-        MOV [-R0],R12
-        MOV [-R0],R6
-        MOVB RL6,#00H
-        MOV R12,#DATA16 03FE8H
-        MOV R13,#DATA16 00H
-        MOV R14,#DATA16 0C000H
-        MOV R15,#08H  ;@reloc-ok segment 8 or a count; the 0C000H/0C160H beside it is RAM
-        CALLA cc_UC,BL_read_triple_redundant_block
-        CMPB RL4,#01H
-        JMPR cc_EQ,L_8A40
-        MOVB RL6,#01H
-L_8A40:              ; 0x88a40
-        MOV R4,0449AH
-        MOV R5,0449CH
-        SUB R4,#DATA16 0FFFFH
-        SUBC R5,#DATA16 0FFFFH
-        JMPR cc_EQ,L_8A6C
-        MOV R12,0449AH
-        MOV R13,0449CH
-        MOV R14,#DATA16 0C010H
-        MOV R15,#0CH
-        CALLA cc_UC,BL_read_triple_redundant_block
-        CMPB RL4,#01H
-        JMPR cc_EQ,L_8A6E
-        ORB RL6,#02H
-        JMPR cc_UC,L_8A6E
-L_8A6C:              ; 0x88a6c
-        ORB RL6,#02H
-L_8A6E:              ; 0x88a6e
-        MOV R4,044BEH
-        MOV R5,044C0H
-        SUB R4,#DATA16 0FFFFH
-        SUBC R5,#DATA16 0FFFFH
-        JMPR cc_EQ,L_8A9C
-        MOV R12,044BEH
-        MOV R13,044C0H
-        MOV R14,#DATA16 0C020H
-        MOV R15,#DATA16 010H
-        CALLA cc_UC,BL_read_triple_redundant_block
-        CMPB RL4,#01H
-        JMPR cc_EQ,L_8A9E
-        ORB RL6,#04H
-        JMPR cc_UC,L_8A9E
-L_8A9C:              ; 0x88a9c
-        ORB RL6,#04H
-L_8A9E:              ; 0x88a9e
-        MOVB RL4,#03H
-        ANDB RL4,RL6
-        JMPR cc_NE,L_8ABA
-        MOV R12,#DATA16 0C000H
-        MOV R13,#08H  ;@reloc-ok segment 8 or a count; the 0C000H/0C160H beside it is RAM
-        MOV R14,[R0+#02H]
-        CALLA cc_UC,BL_compare_block_mirror_masked
-        CMPB RL4,#01H
-        JMPR cc_EQ,L_8ABA
-        ORB RL6,#DATA16 08H
-L_8ABA:              ; 0x88aba
-        MOVB RL4,#06H
-        ANDB RL4,RL6
-        JMPR cc_NE,L_8AD6
-        MOV R12,#DATA16 0C010H
-        MOV R13,#0CH
-        MOV R14,[R0+#04H]
-        CALLA cc_UC,BL_compare_block_mirror_masked
-        CMPB RL4,#01H
-        JMPR cc_EQ,L_8AD6
-        ORB RL6,#DATA16 010H
-L_8AD6:              ; 0x88ad6
-        CMPB RL6,#00H
-        JMPR cc_NE,L_8ADE
-        MOVB RL6,#DATA16 020H
-L_8ADE:              ; 0x88ade
-        MOVB RL4,RL6
-        MOV R6,[R0+]
-        ADD R0,#04H
-        RET
+; ---- BL_load_verify_redundant_blocks (@0x88a20): C since 2026-12-08, firmware/bsw/boot_appcheck.c
 
-; ======== BL_read_triple_redundant_block  (@0x88ae6) ========
-BL_read_triple_redundant_block:
-        MOV [-R0],R9
-        MOV [-R0],R8
-        MOV [-R0],R7
-        MOV [-R0],R6
-        MOV R8,#00H
-        MOVB RL7,#01H
-        MOV R9,R15
-        MOVB RL6,#00H
-        JMPR cc_UC,L_8B54
-L_8AF8:              ; 0x88af8
-        MOV R4,R9
-        MOVBZ R10,RL4
-        MOV R11,#00H
-        MOV R4,R12
-        MOV R5,R13
-        ADD R4,R10
-        ADDC R5,R11
-        EXTS R5, #01H
-        MOVB RL3,[R4]
-        EXTS R13, #01H
-        MOVB RL4,[R12]
-        CMPB RL4,RL3
-        JMPR cc_NE,L_8B2A
-        EXTS R13, #01H
-        MOVB RL4,[R12]
-        MOVB [R14],RL4
-        ADD R14,#01H
-        ADD R12,#01H
-        ADDC R13,#00H
-        ADDB RL6,#01H
-        MOV R4,R15
-        CMPB RL6,RL4
-        JMPR cc_NE,L_8B54
-        MOV R8,#01H
-        JMPR cc_UC,L_8B54
-L_8B2A:              ; 0x88b2a
-        ADDB RL7,#01H
-        MOVBZ R4,RL6
-        SUB R14,R4
-        MOVBZ R4,RL6
-        MOV R5,#00H
-        SUB R12,R4
-        SUBC R13,R5
-        CMPB RL7,#02H
-        JMPR cc_NE,L_8B46
-        MOV R4,R15
-        MOVBZ R4,RL4
-        SHL R4,#01H
-        MOV R9,R4
-        JMPR cc_UC,L_8B52
-L_8B46:              ; 0x88b46
-        MOV R4,R15
-        MOVBZ R10,RL4
-        MOV R11,#00H
-        ADD R12,R10
-        ADDC R13,R11
-        MOV R9,R15
-L_8B52:              ; 0x88b52
-        MOVB RL6,#00H
-L_8B54:              ; 0x88b54
-        CMPB RL7,#04H
-        JMPR cc_NC,L_8B5E
-        MOV R4,R8
-        CMPB RL4,#01H
-        JMPR cc_NE,L_8AF8
-L_8B5E:              ; 0x88b5e
-        MOV R4,R8
-        MOV R6,[R0+]
-        MOV R7,[R0+]
-        MOV R8,[R0+]
-        MOV R9,[R0+]
-        RET
 
-; ======== BL_compare_block_mirror_masked  (@0x88b6a) ========
-BL_compare_block_mirror_masked:
-        MOV [-R0],R6
-        MOVB RL6,#01H
-        JMPR cc_UC,L_8B88
-L_8B70:              ; 0x88b70
-        MOV R4,#DATA16 08000H  ;@reloc-ok bit mask
-        AND R4,R14
-        JMPR cc_EQ,L_8B84
-        MOVB RL4,[R12+#010H]
-        MOVB RL5,[R12]
-        CMPB RL5,RL4
-        JMPR cc_EQ,L_8B84
-        MOVB RL6,#00H
-L_8B84:              ; 0x88b84
-        SHL R14,#01H
-        ADD R12,#01H
-L_8B88:              ; 0x88b88
-        CMPB RL6,#01H
-        JMPR cc_NE,L_8B94
-        MOV R4,R13
-        SUB R13,#01H
-        CMPB RL4,#00H
-        JMPR cc_NE,L_8B70
-L_8B94:              ; 0x88b94
-        MOVB RL4,RL6
-        MOV R6,[R0+]
-        RET
+; ---- BL_read_triple_redundant_block (@0x88ae6): C since 2026-12-08, firmware/bsw/boot_appcheck.c
 
-; ======== BL_check_app_signature_09fff0  (@0x88b9a) ========
-BL_check_app_signature_09fff0:
-        EXTP #027H, #02H
-        MOV R12,bl_3ff0
-        MOV R13,bl_3ff2
-        CMP R12,#DATA16 02442H
-        JMPR cc_NE,L_8BB6
-        CMP R13,#DATA16 09048H  ;@reloc-ok application signature value
-        JMPR cc_NE,L_8BB6
-        MOVB RL4,#01H
-        RET
-L_8BB6:              ; 0x88bb6
-        CMP R12,#DATA16 0FFFFH
-        JMPR cc_NE,L_8BC6
-        CMP R13,#DATA16 0FFFFH
-        JMPR cc_NE,L_8BC6
-        MOVB RL4,#02H
-        RET
-L_8BC6:              ; 0x88bc6
-        MOVB RL4,#00H
-        RET
 
-; ======== Compare_start_of_PRG_zone_to_hardcoded_values_rets_bool_rl4  (@0x88bca) ========
-Compare_start_of_PRG_zone_to_hardcoded_values_rets_bool_rl4:
-        EXTP #028H, #02H
-        MOV R4,00H
-        MOV R5,02H
-        CMP R4,#DATA16 04890H
-        JMPR cc_NE,L_8BE6
-        CMP R5,#DATA16 04224H
-        JMPR cc_NE,L_8BE6
-        MOVB RL4,#01H
-        JMPR cc_UC,L_8BF8
-L_8BE6:              ; 0x88be6
-        CMP R4,#DATA16 0FFFFH
-        JMPR cc_NE,L_8BF6
-        CMP R5,#DATA16 0FFFFH
-        JMPR cc_NE,L_8BF6
-        MOVB RL4,#02H
-        JMPR cc_UC,L_8BF8
-L_8BF6:              ; 0x88bf6
-        MOVB RL4,#00H
-L_8BF8:              ; 0x88bf8
-        RET
+; ---- BL_compare_block_mirror_masked (@0x88b6a): C since 2026-12-08, firmware/bsw/boot_appcheck.c
+
+
+; ---- BL_check_app_signature_09fff0 (@0x88b9a): C since 2026-12-08, firmware/bsw/boot_appcheck.c
+
+
+; ---- Compare_start_of_PRG_zone_to_hardcoded_values_rets_bool_rl4 (@0x88bca): C since 2026-12-08, firmware/bsw/boot_appcheck.c
+
 
 ; ======== BL_Routine_EraseOrInit  (@0x88bfa) ========
         ; BL_Routine_EraseOrInit - SID 0x31 routine 0x00/0x01 handler. Real flash erase/program-prep,
@@ -6076,7 +5866,7 @@ L_B620:              ; 0x8b620
         MOVB kwp_timing_thr_b,ZEROS
         JMPR cc_UC,L_B64C
 L_B62E:              ; 0x8b62e
-        MOV R4,#DATA16 0EA60H
+        MOV R4,#DATA16 0EA60H  ;@reloc-ok 60000 (ms), a timeout
         MOV kwp_session_p3_timeout,R4
         MOVB kwp_timing_thr_b,ZEROS
         CALLS 008H,BL_EnterProgrammingSession
@@ -9969,8 +9759,7 @@ L_DBAA:              ; 0x8dbaa
 L_DBB6:              ; 0x8dbb6
         RETS
 
-; ======== KWP_SecAccess_GrantFromFlashFlags  (@0x8dbb8) ========
-        ; C since 2026-12-08: firmware/bsw/boot_secacc.c
+; ---- KWP_SecAccess_GrantFromFlashFlags (@0x8dbb8): C since 2026-12-08, firmware/bsw/boot_secacc.c
 
 
 ; ======== BL_Check_Address_Range_Access  (@0x8dbea) ========
@@ -12012,28 +11801,22 @@ L_EF16:              ; 0x8ef16
         MOV R6,[R0+]
         RETS
 
-; ======== KWP_SecAccess_SetPenaltyDelay  (@0x8ef1a) ========
-        ; C since 2026-12-08: firmware/bsw/boot_secacc.c
+; ---- KWP_SecAccess_SetPenaltyDelay (@0x8ef1a): C since 2026-12-08, firmware/bsw/boot_secacc.c
 
 
-; ======== KWP_SecAccess_PenaltyTick  (@0x8ef42) ========
-        ; C since 2026-12-08: firmware/bsw/boot_secacc.c
+; ---- KWP_SecAccess_PenaltyTick (@0x8ef42): C since 2026-12-08, firmware/bsw/boot_secacc.c
 
 
-; ======== BL_Toggle_e79d_bit3  (@0x8ef7e) ========
-        ; C since 2026-12-08: firmware/bsw/boot_secacc.c
+; ---- BL_Toggle_e79d_bit3 (@0x8ef7e): C since 2026-12-08, firmware/bsw/boot_secacc.c
 
 
-; ======== BL_Set_e79d_bit3  (@0x8ef86) ========
-        ; C since 2026-12-08: firmware/bsw/boot_secacc.c
+; ---- BL_Set_e79d_bit3 (@0x8ef86): C since 2026-12-08, firmware/bsw/boot_secacc.c
 
 
-; ======== BL_Read_e79d_flag  (@0x8ef8e) ========
-        ; C since 2026-12-08: firmware/bsw/boot_secacc.c
+; ---- BL_Read_e79d_flag (@0x8ef8e): C since 2026-12-08, firmware/bsw/boot_secacc.c
 
 
-; ======== KWP_BL_IsCommsUnlocked_e79d_b2  (@0x8efa6) ========
-        ; C since 2026-12-08: firmware/bsw/boot_secacc.c
+; ---- KWP_BL_IsCommsUnlocked_e79d_b2 (@0x8efa6): C since 2026-12-08, firmware/bsw/boot_secacc.c
 
 
 ; ======== BL_CAN2_Tx_SetupMsgObj  (@0x8efbc) ========

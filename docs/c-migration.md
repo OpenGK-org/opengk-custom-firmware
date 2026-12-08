@@ -1045,6 +1045,16 @@ Ported (each with its difftest and mutation check):
   compiler would compare all of R12 for a `char` parameter). 15 of 17
   mutants killed, the other two equivalent.
 
+- 2026-12-08: `bsw/boot_appcheck.c`, what decides whether the application
+  starts: the program zone's header (0A0000H) and the signature (09FFF0H),
+  the triple-stored blocks (page 0's at 3FE8H and the two the application
+  points at) copied to RAM at 0C000H, and their masked mirror compare. Near
+  (RET), so in segment 8; difftest calls near functions there now. cstart
+  keeps its self-test result in R15 across the header check, and the erase
+  routine its R15 across both: the C (one helper, inlined) uses R4, R5,
+  R10 and R11 only, and the test checks R15. All mutants that change
+  anything killed.
+
 A bootloader that differs between the images broke assumptions in the
 harness and in tests; changed with this first port:
 

@@ -172,7 +172,7 @@ class Image:
         # calls don't execute: an erased word, else the segment's last word
         # (a breakpoint stops before it, whatever is there)
         self.near_sentinel = {}
-        for seg in range(0xA, 0x10):
+        for seg in (0x8,) + tuple(range(0xA, 0x10)):      # the bootloader's and the application's
             a = self._find_erased(seg << 16, (seg + 1) << 16)
             if a is None:
                 a = ((seg + 1) << 16) - 2
