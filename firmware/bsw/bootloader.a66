@@ -213,9 +213,6 @@ PUBLIC KWP_BL_SID_10_StartDiagSession_progB
 PUBLIC KWP_BL_SID_20_StopDiagSession_progB
 PUBLIC KWP_BL_SID_27_SecurityAccess
 PUBLIC KWP_BL_SID_31_StartRoutineByAddress
-PUBLIC KWP_BL_SID_34_RequestDownload
-PUBLIC KWP_BL_SID_36_TransferData
-PUBLIC KWP_BL_SID_3B_WriteDataByLocalId
 PUBLIC KWP_BL_SID_83_AccessTimingParameters
 PUBLIC KWP_Comm_ResetRxChannels
 PUBLIC KWP_Dispatch_TesterPresentProg
@@ -278,6 +275,10 @@ PUBLIC BL_Flash_ClassifyOpAddrRange
 PUBLIC KWP_Init_ProgrammingSession
 PUBLIC BL_Kline_KwpProtocol_SM
 EXTERN OGK_KwpProgrammingReceive:FAR
+EXTERN KWP_BL_SID_3B_WriteDataByLocalId:FAR       ; firmware/bsw/boot_kwp_dl.c
+EXTERN KWP_BL_SID_36_TransferData:FAR       ; firmware/bsw/boot_kwp_dl.c
+EXTERN KWP_BL_SID_34_RequestDownload:FAR       ; firmware/bsw/boot_kwp_dl.c
+EXTERN BL_Routine_ProgramLevelFlag:FAR       ; firmware/bsw/boot_kwp_dl.c
 EXTERN KWP_BL_SID_3D_WriteMemoryByAddress:FAR       ; firmware/bsw/boot_kwp_mem.c
 EXTERN KWP_BL_SID_23_ReadMemoryByAddress:FAR       ; firmware/bsw/boot_kwp_mem.c
 EXTERN KWP_BL_SID_1A_ReadEcuIdentification:FAR       ; firmware/bsw/boot_kwp_mem.c
@@ -1516,75 +1517,8 @@ L_8D0C:              ; 0x88d0c
 ; ---- BL_Download_Setup (@0x88d26): C since 2026-12-08, firmware/bsw/boot_flash.c
 
 
-; ======== BL_Program_TransferBlock  (@0x88d64) ========
-BL_Program_TransferBlock:
-        MOV [-R0],R12
-        MOV [-R0],R9
-        MOV [-R0],R6
-        MOV R9,R13
-        MOVB RL4,#DATA16 053H
-        MOVB bl_exec_arm_magic,RL4
-        MOVB RL5,bl_prog_state
-        CMPB RL5,#02H
-        JMPR cc_NE,L_8DFE
-        MOVB RL3,#DATA16 0ACH
-        MOVB bl_exec_magic_b1,RL3
-        MOVB RL2,bl_download_substate
-        JMPR cc_NE,L_8D8E
-        MOVB RL6,#04H
-        JMPR cc_UC,L_8E00
-L_8D8E:              ; 0x88d8e
-        MOVB RL6,#03H
-        MOVB RL4,#DATA16 0CAH
-        MOVB bl_exec_magic_b2,RL4
-        CALLA cc_UC,BL_Flash_ClassifyOpAddrRange
-        MOVB RL4,bl_download_substate
-        CMPB RL4,#01H
-        JMPR cc_NE,L_8DB8
-        MOVB RL5,mtos_driver_state
-        CMPB RL5,#02H
-        JMPR cc_NE,L_8DCA
-        MOVB RL3,#DATA16 035H
-        MOVB bl_exec_magic_b3,RL3
-        MOVB RL6,#02H
-        JMPR cc_UC,L_8DCA
-L_8DB8:              ; 0x88db8
-        MOVB RL4,mtos_driver_state
-        CMPB RL4,#01H
-        JMPR cc_NE,L_8DCA
-        MOVB RL5,#DATA16 035H
-        MOVB bl_exec_magic_b3,RL5
-        MOVB RL6,#02H
-L_8DCA:              ; 0x88dca
-        CMPB RL6,#02H
-        JMPR cc_NE,L_8E00
-        MOV R12,[R0+#04H]
-        MOV R13,bl_op_addr_lo
-        MOV R14,bl_op_addr_bank
-        MOV R15,R9
-        CALLS 008H,Elevated_Write_Routine_Wrapper
-        MOV R4,R9
-        MOV R5,#00H
-        ADD bl_op_addr_lo,R4
-        ADDC bl_op_addr_bank,R5
-        MOV R4,R9
-        SUB bl_op_size_lo,R4
-        SUBC bl_op_size_hi,R5
-        JNB bl_mode_status_flags.07H,L_8E00
-        MOVB RL6,#01H
-        JMPR cc_UC,L_8E00
-L_8DFE:              ; 0x88dfe
-        MOVB RL6,#00H
-L_8E00:              ; 0x88e00
-        MOVB bl_exec_arm_magic,ZEROS
-        MOVB bl_exec_magic_b1,ZEROS
-        MOVB bl_exec_magic_b2,ZEROS
-        MOVB bl_exec_magic_b3,ZEROS
-        MOVB RL4,RL6
-        MOV R6,[R0+]
-        MOV R9,[R0+]
-        ADD R0,#02H
-        RET
+; ---- BL_Program_TransferBlock (@0x88d64): C since 2026-12-08, firmware/bsw/boot_kwp_dl.c
+
 
 ; ---- BL_Transfer_Finalize (@0x88e1a): C since 2026-12-08, firmware/bsw/boot_session.c
 
@@ -9095,68 +9029,8 @@ L_E4AA:              ; 0x8e4aa
         MOV R9,[R0+]
         RETS
 
-; ======== BL_Routine_ProgramLevelFlag  (@0x8e4b2) ========
-        ; BL_Routine_ProgramLevelFlag(fuseAddr, page) - SID 0x31 routines 0x04 / 0x05 handler.
-        ; Burns a per-level auto-grant fuse in flash from 0xFF -> 0x00, i.e. REMOVES the SecurityAccess
-        ; bypass for that level so future sessions must authenticate via SID 0x27 (see
-        ; KWP_SecAccess_GrantFromFlashFlags). ONE-WAY (NOR 1->0 program; only an erase of this config
-        ; sector restores 0xFF).
-        ;   routine 0x04 -> fuseAddr=0x3e00 (secacc_hyundai_autogrant_fuse, Hyundai level)
-        ;   routine 0x05 -> fuseAddr=0x3fbe (secacc_siemens_autogrant_fuse, Siemens level)
-        ; Flow: requires BL_CheckRoutinePreconditions(kwp_session_type_idx,0,0) == true (active default
-        ; session) else NRC 0x22. If the fuse is ALREADY 0x00 -> no-op success (returns 0, no write).
-        ; Otherwise arms the flash-write exec magic (bl_exec_arm_magic=0x65, b1=AC b2=CA b3=35), programs
-        ; 0x00 via Elevated_Write_Routine_Wrapper, re-reads; 0x00 -> success, else NRC 0x22.
-        ; NOTE: the 0x31 dispatcher does NOT require secacc_unlocked_bits for 0x04/0x05 (only session gate +
-        ; precondition) - so the lockdown can be applied without first unlocking.
-BL_Routine_ProgramLevelFlag:
-        MOV [-R0],R9
-        MOV [-R0],R8
-        MOV R8,R12
-        MOV R9,R13
-        MOVB RL4,#DATA16 065H
-        MOVB bl_exec_arm_magic,RL4
-        MOVB RL5,#DATA16 0ACH
-        MOVB bl_exec_magic_b1,RL5
-        MOVBZ R12,kwp_session_type_idx
-        MOV R13,#00H
-        MOV R14,#00H
-        CALLS 008H,BL_CheckRoutinePreconditions
-        CMPB RL4,#00H
-        JMPR cc_EQ,L_E51A
-        EXTS R9, #01H
-        MOVB RL4,[R8]
-        JMPR cc_EQ,L_E522
-        MOVB RL4,#00H
-        MOV R5,kwp_req_ptr
-        MOVB [R5+#01H],RL4
-        MOVB RL4,#DATA16 0CAH
-        MOVB bl_exec_magic_b2,RL4
-        MOVB RL5,#DATA16 035H
-        MOVB bl_exec_magic_b3,RL5
-        MOV R12,kwp_req_ptr
-        ADD R12,#01H
-        MOV R13,R8
-        MOV R14,R9
-        MOV R15,#01H
-        CALLS 008H,Elevated_Write_Routine_Wrapper
-        EXTS R9, #01H
-        MOVB RL4,[R8]
-        JMPR cc_EQ,L_E522
-        MOVB RL4,#DATA16 022H
-        MOVB kwp_nrc,RL4
-        JMPR cc_UC,L_E522
-L_E51A:              ; 0x8e51a
-        MOVB RL4,#DATA16 022H
-        MOVB kwp_nrc,RL4
-L_E522:              ; 0x8e522
-        MOVB bl_exec_magic_b3,ZEROS
-        MOVB bl_exec_magic_b2,ZEROS
-        MOVB bl_exec_magic_b1,ZEROS
-        MOVB bl_exec_arm_magic,ZEROS
-        MOV R8,[R0+]
-        MOV R9,[R0+]
-        RETS
+; ---- BL_Routine_ProgramLevelFlag (@0x8e4b2): C since 2026-12-08, firmware/bsw/boot_kwp_dl.c
+
 
 ; ======== KWP_BL_SID_31_StartRoutineByAddress  (@0x8e538) ========
         ; KWP2000 SID 0x31 StartRoutineByLocalId (bootloader flash/MTOS routine controller). Gated by
@@ -9419,293 +9293,17 @@ L_E7CC:              ; 0x8e7cc
         ADD R0,#02H
         RETS
 
-; ======== KWP_BL_SID_34_RequestDownload  (@0x8e7d0) ========
-        ; KWP2000 SID 0x34 RequestDownload (bootloader). Gated by programming session
-        ; (bl_prog_session_state in {0,5}). Parses dataFormatId req[0] ((req[0]&0xe0) must be 0x80 or
-        ; 0x00); bank = req[0]&0x1f -> bl_op_addr_bank; 2-byte address req[1..2] -> bl_op_addr_mid/lo;
-        ; 3-byte (24-bit) uncompressed size req[4..6] -> bl_op_size_hi:bl_op_size_lo. Calls
-        ; BL_Download_Setup (FUN_088d26) and responds with maxBlockLength = kwp_buf_limit-1. Prepares
-        ; for the following TransferData (0x36) sequence.
-KWP_BL_SID_34_RequestDownload:
-        MOV [-R0],R9
-        MOVB RL4,bl_prog_session_state
-        JMPR cc_EQ,L_E7DC
-        CMPB RL4,#05H
-        JMPR cc_NE,L_E88A
-L_E7DC:              ; 0x8e7dc
-        EXTP #03H, #01H
-        MOVBZ R4,027D2H
-        ADD R4,#05H
-        CMP R4,kwp_msg_len
-        JMPR cc_NE,L_E880
-        MOV R9,kwp_req_ptr
-        MOVB RL4,[R9]
-        MOVBZ R4,RL4
-        AND R4,#DATA16 0E0H
-        CMP R4,#DATA16 080H
-        JMPR cc_EQ,L_E808
-        MOVB RL4,[R9]
-        MOVBZ R4,RL4
-        AND R4,#DATA16 0E0H
-        JMPR cc_NE,L_E876
-L_E808:              ; 0x8e808
-        MOVB RL4,[R9+#03H]
-        JMPR cc_NE,L_E86C
-        MOVB bl_op_block_seq,ZEROS
-        MOVB RL4,[R9]
-        ANDB RL4,#DATA16 01FH
-        MOVB bl_op_addr_bank,RL4
-        ADD R9,#01H
-        MOVB bl_op_addr_mid,[R9]
-        ADD R9,#01H
-        MOVB bl_op_addr_lo,[R9]
-        ADD R9,#01H
-        ADD R9,#01H
-        MOVB kwp_e7b5,ZEROS
-        MOVB bl_op_size_hi,[R9]
-        ADD R9,#01H
-        MOVB kwp_e7b3,[R9]
-        ADD R9,#01H
-        MOVB bl_op_size_lo,[R9]
-        CALLA cc_UC,BL_Download_Setup
-        MOVBZ R4,RL4
-        CMP R4,#01H
-        JMPR cc_NE,L_E862
-        MOV R4,kwp_buf_limit
-        SUB R4,#01H
-        MOV R5,kwp_req_ptr
-        MOVB [R5],RL4
-        MOVB kwp_nrc,ZEROS
-        MOV R4,#02H
-        MOV kwp_msg_len,R4
-        JMPR cc_UC,L_E892
-L_E862:              ; 0x8e862
-        MOVB RL4,#DATA16 040H
-        MOVB kwp_nrc,RL4
-        JMPR cc_UC,L_E892
-L_E86C:              ; 0x8e86c
-        MOVB RL4,#DATA16 022H
-        MOVB kwp_nrc,RL4
-        JMPR cc_UC,L_E892
-L_E876:              ; 0x8e876
-        MOVB RL4,#DATA16 041H
-        MOVB kwp_nrc,RL4
-        JMPR cc_UC,L_E892
-L_E880:              ; 0x8e880
-        MOVB RL4,#DATA16 079H
-        MOVB kwp_nrc,RL4
-        JMPR cc_UC,L_E892
-L_E88A:              ; 0x8e88a
-        MOVB RL4,#DATA16 022H
-        MOVB kwp_nrc,RL4
-L_E892:              ; 0x8e892
-        MOV R9,[R0+]
-        RETS
+; ---- KWP_BL_SID_34_RequestDownload (@0x8e7d0): C since 2026-12-08, firmware/bsw/boot_kwp_dl.c
 
-; ======== KWP_BL_SID_36_TransferData  (@0x8e896) ========
-        ; KWP2000 SID 0x36 TransferData (bootloader). Writes the received data block to the target via
-        ; BL_Program_TransferBlock (FUN_088d64, ptr+len); decrements the 24-bit remaining counter
-        ; (bl_op_size_hi:bl_op_size_lo); tracks block sequence (bl_op_block_seq). NRC 0x42
-        ; (programming/transfer failed) on write error. Must follow a RequestDownload (0x34).
-KWP_BL_SID_36_TransferData:
-        MOV [-R0],R6
-        MOVB RL4,bl_prog_session_state
-        JMPR cc_EQ,L_E8A2
-        CMPB RL4,#05H
-        JMPR cc_NE,L_E8FA
-L_E8A2:              ; 0x8e8a2
-        ADD kwp_msg_len,ONES
-        MOV R4,kwp_msg_len
-        MOV R5,#00H
-        SUB R4,bl_op_size_lo
-        SUBC R5,bl_op_size_hi
-        JMPR cc_ULE,L_E8C0
-        MOVB RL4,#DATA16 079H
-        MOVB kwp_nrc,RL4
-        JMPR cc_UC,L_E902
-L_E8C0:              ; 0x8e8c0
-        MOV R12,kwp_req_ptr
-        MOV R13,kwp_msg_len
-        CALLA cc_UC,BL_Program_TransferBlock
-        MOVB RL6,RL4
-        CMPB RL6,#01H
-        JMPR cc_NE,L_E8DE
-        MOV R4,#01H
-        MOV kwp_msg_len,R4
-        MOVB kwp_nrc,ZEROS
-        JMPR cc_UC,L_E902
-L_E8DE:              ; 0x8e8de
-        CMPB RL6,#03H
-        JMPR cc_EQ,L_E8E6
-        CMPB RL6,#02H
-        JMPR cc_NE,L_E8F0
-L_E8E6:              ; 0x8e8e6
-        MOVB RL4,#DATA16 042H
-        MOVB kwp_nrc,RL4
-        JMPR cc_UC,L_E902
-L_E8F0:              ; 0x8e8f0
-        MOVB RL4,#DATA16 022H
-        MOVB kwp_nrc,RL4
-        JMPR cc_UC,L_E902
-L_E8FA:              ; 0x8e8fa
-        MOVB RL4,#DATA16 022H
-        MOVB kwp_nrc,RL4
-L_E902:              ; 0x8e902
-        MOV R6,[R0+]
-        RETS
+
+; ---- KWP_BL_SID_36_TransferData (@0x8e896): C since 2026-12-08, firmware/bsw/boot_kwp_dl.c
+
 
 ; ---- KWP_BL_SID_37_RequestTransferExit (@0x8e906): C since 2026-12-08, firmware/bsw/boot_flash.c
 
 
-; ======== KWP_BL_SID_3B_WriteDataByLocalId  (@0x8e958) ========
-KWP_BL_SID_3B_WriteDataByLocalId:
-        JB bl_mode_status_flags.05H,L_E960
-        JMPA cc_UC,L_EAE6
-L_E960:              ; 0x8e960
-        MOVB RL4,#DATA16 053H
-        MOVB bl_exec_arm_magic,RL4
-        MOVB RL5,#DATA16 0ACH
-        MOVB bl_exec_magic_b1,RL5
-        MOVB RL3,bl_prog_session_state
-        JMPR cc_EQ,L_E97C
-        CMPB RL3,#05H
-        JMPA cc_NE,L_EADC
-L_E97C:              ; 0x8e97c
-        MOVB RL4,#DATA16 0CAH
-        MOVB bl_exec_magic_b2,RL4
-        MOVB RL5,#DATA16 035H
-        MOVB bl_exec_magic_b3,RL5
-        MOV R4,kwp_req_ptr
-        SUB kwp_req_ptr,ONES
-        MOVB RL3,[R4]
-        CMPB RL3,#DATA16 08AH
-        JMPR cc_EQ,L_E9BE
-        CMPB RL3,#DATA16 08BH
-        JMPR cc_EQ,L_E9E6
-        CMPB RL3,#DATA16 090H
-        JMPR cc_EQ,L_EA0C
-        CMPB RL3,#DATA16 098H
-        JMPR cc_EQ,L_EA36
-        CMPB RL3,#DATA16 099H
-        JMPR cc_EQ,L_EA5E
-        CMPB RL3,#DATA16 0FAH
-        JMPR cc_EQ,L_EA84
-        JMPA cc_UC,L_EAAA
-L_E9BE:              ; 0x8e9be
-        MOV R4,kwp_msg_len
-        CMP R4,#DATA16 0CH
-        JMPR cc_NE,L_E9DC
-        MOV R12,kwp_req_ptr
-        MOV R13,#DATA16 07FE2H
-        MOV R14,#DATA16 09H
-        MOV R15,#0AH
-        CALLS 008H,Elevated_Write_Routine_Wrapper
-        JMPR cc_UC,L_EAB2
-L_E9DC:              ; 0x8e9dc
-        MOVB RL4,#DATA16 079H
-        MOVB kwp_nrc,RL4
-        JMPR cc_UC,L_EAB2
-L_E9E6:              ; 0x8e9e6
-        MOV R4,kwp_msg_len
-        CMP R4,#06H
-        JMPR cc_NE,L_EA02
-        MOV R12,kwp_req_ptr
-        MOV R13,#DATA16 07FECH
-        MOV R14,#DATA16 09H
-        MOV R15,#04H
-        CALLS 008H,Elevated_Write_Routine_Wrapper
-        JMPR cc_UC,L_EAB2
-L_EA02:              ; 0x8ea02
-        MOVB RL4,#DATA16 079H
-        MOVB kwp_nrc,RL4
-        JMPR cc_UC,L_EAB2
-L_EA0C:              ; 0x8ea0c
-        MOV R4,kwp_msg_len
-        CMP R4,#DATA16 013H
-        JMPR cc_NE,L_EA2C
-        MOV R12,kwp_req_ptr
-        MOV R13,#DATA16 08CH
-        MOV R14,#DATA16 0AH
-        MOV R15,#DATA16 011H
-        CALLS 008H,Elevated_Write_Routine_Wrapper
-        JMPR cc_UC,L_EAB2
-L_EA2C:              ; 0x8ea2c
-        MOVB RL4,#DATA16 079H
-        MOVB kwp_nrc,RL4
-        JMPR cc_UC,L_EAB2
-L_EA36:              ; 0x8ea36
-        MOV R4,kwp_msg_len
-        CMP R4,#DATA16 0CH
-        JMPR cc_NE,L_EA54
-        MOV R12,kwp_req_ptr
-        MOV R13,#DATA16 0A9H
-        MOV R14,#DATA16 0AH
-        MOV R15,#0AH
-        CALLS 008H,Elevated_Write_Routine_Wrapper
-        JMPR cc_UC,L_EAB2
-L_EA54:              ; 0x8ea54
-        MOVB RL4,#DATA16 079H
-        MOVB kwp_nrc,RL4
-        JMPR cc_UC,L_EAB2
-L_EA5E:              ; 0x8ea5e
-        MOV R4,kwp_msg_len
-        CMP R4,#06H
-        JMPR cc_NE,L_EA7A
-        MOV R12,kwp_req_ptr
-        MOV R13,#DATA16 0B3H
-        MOV R14,#DATA16 0AH
-        MOV R15,#04H
-        CALLS 008H,Elevated_Write_Routine_Wrapper
-        JMPR cc_UC,L_EAB2
-L_EA7A:              ; 0x8ea7a
-        MOVB RL4,#DATA16 079H
-        MOVB kwp_nrc,RL4
-        JMPR cc_UC,L_EAB2
-L_EA84:              ; 0x8ea84
-        MOV R4,kwp_msg_len
-        CMP R4,#06H
-        JMPR cc_NE,L_EAA0
-        MOV R12,kwp_req_ptr
-        MOV R13,#DATA16 03E01H
-        MOV R14,#DATA16 00H
-        MOV R15,#04H
-        CALLS 008H,Elevated_Write_Routine_Wrapper
-        JMPR cc_UC,L_EAB2
-L_EAA0:              ; 0x8eaa0
-        MOVB RL4,#DATA16 079H
-        MOVB kwp_nrc,RL4
-        JMPR cc_UC,L_EAB2
-L_EAAA:              ; 0x8eaaa
-        MOVB RL4,#DATA16 012H
-        MOVB kwp_nrc,RL4
-L_EAB2:              ; 0x8eab2
-        MOVB RL4,kwp_nrc
-        CMPB RL4,#DATA16 012H
-        JMPR cc_EQ,L_EAEE
-        CMPB RL4,#DATA16 079H
-        JMPR cc_EQ,L_EAEE
-        JNB bl_mode_status_flags.07H,L_EAD2
-        MOV R4,#02H
-        MOV kwp_msg_len,R4
-        MOVB kwp_nrc,ZEROS
-        JMPR cc_UC,L_EAEE
-L_EAD2:              ; 0x8ead2
-        MOVB RL4,#DATA16 040H
-        MOVB kwp_nrc,RL4
-        JMPR cc_UC,L_EAEE
-L_EADC:              ; 0x8eadc
-        MOVB RL4,#DATA16 022H
-        MOVB kwp_nrc,RL4
-        JMPR cc_UC,L_EAEE
-L_EAE6:              ; 0x8eae6
-        MOVB RL4,#DATA16 022H
-        MOVB kwp_nrc,RL4
-L_EAEE:              ; 0x8eaee
-        MOVB bl_exec_magic_b3,ZEROS
-        MOVB bl_exec_magic_b2,ZEROS
-        MOVB bl_exec_magic_b1,ZEROS
-        MOVB bl_exec_arm_magic,ZEROS
-        RETS
+; ---- KWP_BL_SID_3B_WriteDataByLocalId (@0x8e958): C since 2026-12-08, firmware/bsw/boot_kwp_dl.c
+
 
 ; ---- KWP_BL_SID_3D_WriteMemoryByAddress (@0x8eb00): C since 2026-12-08, firmware/bsw/boot_kwp_mem.c
 

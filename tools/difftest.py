@@ -249,8 +249,9 @@ class Image:
             raise SystemExit("%s: no PUBLIC label %s" % (self.path, name))
 
     def _watch(self, watch):
-        """breakpoints that record each call in self.calls and never stop"""
-        self.calls, ids = [], []
+        """breakpoints that record each call in self.calls and never stop (one
+        per function: several watches of one function record in their order)"""
+        self.calls, ids, by_name = [], [], {}
         for w in watch:
             if isinstance(w, str):
                 name, ptr, ln, args = w, None, None, True
@@ -272,7 +273,13 @@ class Image:
                         data = bytes(s.read(s.data_address(p), s.r[int(ln[1:])]))
                 self.calls.append((name, regs, data))
                 return False
-            ids.append(self.s.break_at(self.addr(name), record))
+            by_name.setdefault(name, []).append(record)
+        for name, records in by_name.items():
+            def run_all(s, records=records):
+                for r in records:
+                    r(s)
+                return False
+            ids.append(self.s.break_at(self.addr(name), run_all))
         return ids
 
     def prepare(self, ram, inputs):

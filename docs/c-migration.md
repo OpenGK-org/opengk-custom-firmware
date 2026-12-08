@@ -1195,6 +1195,20 @@ Ported (each with its difftest and mutation check):
   enabled in the harness; the BCLR/BSET IEN checked by hand). 30422 to
   30342 bytes.
 
+- 2026-12-08: `bsw/boot_kwp_dl.c`, the download services: 34H
+  RequestDownload, 36H TransferData with its block write
+  (BL_Program_TransferBlock, near), 3BH WriteDataByLocalId (six fixed
+  records), and SID 31H's routines 04H/05H (BL_Routine_ProgramLevelFlag).
+  The flash writes go through Elevated_Write_Routine_Wrapper with the exec
+  magic armed step by step; the test stubs the write and watches its
+  arguments, the bytes and the magic it sees. The target's classification
+  (assembly) compares the bank and the block counter's byte as one word, so
+  a target is valid only while the counter is 0, as 34H leaves it.
+  difftest: several watches of one function share its breakpoint (each
+  recorded, in order; the second used to replace the first). Mutants killed
+  but one equivalent and the level flag's re-read after the write (the
+  write is stubbed). 30342 to 30116 bytes.
+
 A bootloader that differs between the images broke assumptions in the
 harness and in tests; changed with this first port:
 
