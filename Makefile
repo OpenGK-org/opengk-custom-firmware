@@ -1,6 +1,6 @@
 PYTHON ?= python3
 
-.PHONY: all build check reloc difftest headers tools clang seedkey clean
+.PHONY: all build check reloc difftest kwp headers tools clang seedkey clean
 
 all: build
 
@@ -16,6 +16,12 @@ check: build tools
 reloc:
 	$(PYTHON) tools/reloc_scan.py
 	$(PYTHON) tools/reloc_scan.py --boot
+
+# a scripted KWP session (bootloader and application) on the simulated board;
+# KWP_REF=<image> compares against another build (default: the image itself)
+KWP_REF ?= build/out/opengk01.bin
+kwp:
+	$(PYTHON) tools/kwp_session.py --ref $(KWP_REF) --new build/out/opengk01.bin
 
 # differential tests of rewritten functions in the simulator (tests/diff/)
 # JOBS test files at a time (one process each)

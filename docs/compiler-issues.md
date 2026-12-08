@@ -57,6 +57,7 @@ checked against openc166 0.7.44 and openc166-llvm 0.2.35, which the build pins
 | 46 | `_bfld` emits a no-op `BFLDL`/`BFLDH` for the byte its mask leaves alone | fixed (0.2.46) |
 | 47 | `_using(bank)` prints `0xFC56 REGDEF R0-R15`, which the assembler rejects | fixed (0.2.47) |
 | 48 | An interrupt function with inline assembly saves MDC/MDH/MDL it doesn't use | fixed (0.2.47) |
+| 49 | The 5WY19 board has no flash behind CS1: the bootloader can't erase or program | open |
 
 ## 1. Near data assumes DPPn = n (blocker for C data)
 
@@ -2094,3 +2095,52 @@ comm_pwm3_rst.c and sys_call_rst.c (2026-12-06).
 **State:** fixed in openc166-llvm 0.2.47: inline assembly saves the MD
 registers only if its text names MUL/DIV or an MD register. The two
 handlers lost their six instructions each (28 bytes).
+
+## 49. The 5WY19 board has no flash behind CS1: the bootloader can't erase or program
+
+**Component:** openc166 simulator, board `5wy19` (openc166 0.7.70). Needed
+for Phase 4 (the bootloader in C): a whole KWP flashing session in the
+simulator, before the bench.
+
+The bootloader programs the flash through a second window, chip select CS1
+from 100000H (cstart: `ADDRSEL1 = 1008H`), at the flash address + 100000H
+(the 512 KB chip repeats: 1A0000H is the sector the CPU reads at 0A0000H
+through CS0). The board has nothing there ("CS1: none", `unmodelled`), so
+the RAM flash driver polls a status that never changes and the KWP request
+never gets an answer.
+
+What the driver writes (16-bit stores, `BL_FlashDriver_RamCode_Erase` /
+`_Program` in firmware/bsw/bootloader.a66, run from RAM at 0C000H):
+
+    erase:    2244H -> 10AAAAH, 8811H -> 105554H, 0005H -> sector (1A0000H)
+    program:  2244H -> 10AAAAH, 8811H -> 105554H, 0044H -> 10AAAAH,
+              data word -> address + 100000H
+
+then it polls the target through CS1 (`BCMP R2.6,R1.6`: DQ6 toggle, and
+bit 2) and verifies through CS0 (address - 100000H). These are the AMD
+commands (AAH -> 5555H, 55H -> 2AAAH, 30H sector erase, A0H program, word
+addresses) with the board's data lines permuted between the CPU and the
+chip: AAH arrives as 2244H, 55H as 8811H, 30H as 0005H, A0H as 0044H (same
+number of bits each). Data goes through the same lines both ways, so
+programmed data reads back unpermuted; only the command decoder sees the
+permutation. Not all of the bit map follows from these four values (bits 4,
+5 and 7 do: 4 -> 0, 5 -> 2, 7 -> 6).
+
+**Repro:** boot the firmware image with `serial_echo = True`, fast init,
+`81`, `10 85`, `27 01` / `27 02` with GKFlasher's key (0x9360, 0x24 rounds
+of `key*2 ^ seed`), then `31 00` (erase the program area): no answer; the
+CPU loops in RAM at 0C0A2H-0C13AH and `unmodelled` lists the CS1 writes.
+
+**Wanted:** the chip behind CS1 (and CS0's reads of it) as an AMD-style
+NOR flash: the unlock and erase/program commands through the board's
+permutation, sector erase to FFH, programming that only clears bits, the
+status bits while busy (a realistic or short busy time), and the read array
+mode after. Then `tests/` can run a whole flashing session (erase, download,
+transfer, verify) against the bootloader.
+
+**Firmware meanwhile:** the session runs in the simulator up to the erase
+(fast init, programming session, security access). The flash driver itself
+stays in assembly either way: it runs from RAM and moves as one block.
+
+**State:** open.
+

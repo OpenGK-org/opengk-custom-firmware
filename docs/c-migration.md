@@ -994,6 +994,21 @@ What it found, now symbolic:
 0C000H and up, masks, magic values, the application signature, a 300000-baud
 constant, the flash limit 0FB770H.
 
+**KWP sessions in the simulator.** `tools/kwp_session.py` (`make kwp`,
+`KWP_REF=<image>`) runs a scripted tester against two images and compares
+every response: fast init and StartCommunication, the programming session,
+security access at level 1 (GKFlasher's key) and 0FDH (the key in flash at
+3F60H), identification, memory reads (plain and the custom LZSS ones),
+routine status, and the refusals (download before erase, unknown services,
+short requests). Two scenarios: the bootloader's own download loop (the
+application signature at 09FFF0H erased) and the application, which answers
+through the bootloader's KWP layer. Reads of code compare only the
+response's id and length. With the bootloader shifted by a NOP, the current
+tree gives the same session; the 4a tree (jump tables in page 0 still
+numeric) stops answering after the session request. Erase and programming
+aren't covered: the simulated board has no flash behind CS1, through which
+the bootloader programs (compiler-issues.md, 49).
+
 The
 reset code, register self-test and RAM march tests stay in assembly. Test a full
 KWP flashing session in the simulator, then on the bench with BSL recovery at
