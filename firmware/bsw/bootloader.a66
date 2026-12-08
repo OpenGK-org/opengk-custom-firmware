@@ -222,22 +222,18 @@ PUBLIC Elevated_Write_Routine
 PUBLIC j_BL_Kline_KwpProtocol_SM
 PUBLIC KWP_BL_SID_10_StartDiagnosticSession
 PUBLIC KWP_BL_SID_10_StartDiagSession_progB
-PUBLIC KWP_BL_SID_11_ECUReset
 PUBLIC KWP_BL_SID_1A_ReadEcuIdentification
 PUBLIC KWP_BL_SID_20_StopDiagnosticSession
 PUBLIC KWP_BL_SID_20_StopDiagSession_progB
 PUBLIC KWP_BL_SID_23_ReadMemoryByAddress
 PUBLIC KWP_BL_SID_27_SecurityAccess
-PUBLIC KWP_BL_SID_28_29_CommunicationControl
 PUBLIC KWP_BL_SID_31_StartRoutineByAddress
 PUBLIC KWP_BL_SID_34_RequestDownload
 PUBLIC KWP_BL_SID_36_TransferData
 PUBLIC KWP_BL_SID_37_RequestTransferExit
 PUBLIC KWP_BL_SID_3B_WriteDataByLocalId
 PUBLIC KWP_BL_SID_3D_WriteMemoryByAddress
-PUBLIC KWP_BL_SID_3E_TesterPresent
 PUBLIC KWP_BL_SID_3E_TesterPresent_progB
-PUBLIC KWP_BL_SID_81_StartCommunication
 PUBLIC KWP_BL_SID_82_StopCommunication
 PUBLIC KWP_BL_SID_83_AccessTimingParameters
 PUBLIC KWP_Comm_ResetRxChannels
@@ -313,6 +309,10 @@ PUBLIC L_CF1C
 PUBLIC L_CF66
 PUBLIC L_CF9A
 EXTERN OGK_KwpProgrammingReceive:FAR
+EXTERN KWP_BL_SID_11_ECUReset:FAR       ; firmware/bsw/boot_kwp_svc.c
+EXTERN KWP_BL_SID_28_29_CommunicationControl:FAR       ; firmware/bsw/boot_kwp_svc.c
+EXTERN KWP_BL_SID_3E_TesterPresent:FAR       ; firmware/bsw/boot_kwp_svc.c
+EXTERN KWP_BL_SID_81_StartCommunication:FAR       ; firmware/bsw/boot_kwp_svc.c
 EXTERN BL_RamMirror_Copy8:FAR       ; firmware/bsw/boot_session.c
 EXTERN KWP_Check_ServicePermission:FAR       ; firmware/bsw/boot_session.c
 EXTERN BL_CheckRoutinePreconditions:FAR       ; firmware/bsw/boot_session.c
@@ -5787,79 +5787,11 @@ L_B6AA:              ; 0x8b6aa
         BCLR kwp_comms_flags.0DH
         RETS
 
-; ======== KWP_BL_SID_28_29_CommunicationControl  (@0x8b6b4) ========
-        ; KWP2000 SID 0x28/0x29 CommunicationControl (bootloader router). Requires 2-byte request.
-        ; sub-fn 0x01 -> ack (len=1, NRC=0). sub-fn 0x02 -> set kwp_comms_flags bit 0x400
-        ; (suppress/queue normal comms), NRC=0. Otherwise NRC 0x22. On success, if request format
-        ; == 0x28 sets kwp_comms_flags(0xfd04) bit 0x100, else clears it.
-KWP_BL_SID_28_29_CommunicationControl:
-        MOVB RL4,#DATA16 022H
-        MOVB kwp_nrc,RL4
-        MOV R4,kwp_msg_len
-        CMP R4,#02H
-        JMPR cc_NE,L_B6E6
-        MOV R4,kwp_req_ptr
-        MOVB RL5,[R4]
-        CMPB RL5,#01H
-        JMPR cc_EQ,L_B6D4
-        CMPB RL5,#02H
-        JMPR cc_EQ,L_B6E0
-        JMPR cc_UC,L_B6E6
-L_B6D4:              ; 0x8b6d4
-        MOV R4,#01H
-        MOV kwp_msg_len,R4
-        MOVB kwp_nrc,ZEROS
-        JMPR cc_UC,L_B6E6
-L_B6E0:              ; 0x8b6e0
-        MOVB kwp_nrc,ZEROS
-        BSET kwp_comms_flags.0AH
-L_B6E6:              ; 0x8b6e6
-        MOVB RL4,kwp_nrc
-        JMPR cc_NE,L_B6FC
-        MOVB RL5,kwp_record_fmt
-        CMPB RL5,#DATA16 028H
-        JMPR cc_NE,L_B6FA
-        BSET kwp_prog_flags.08H
-        RETS
-L_B6FA:              ; 0x8b6fa
-        BCLR kwp_prog_flags.08H
-L_B6FC:              ; 0x8b6fc
-        RETS
+; ---- KWP_BL_SID_28_29_CommunicationControl (@0x8b6b4): C since 2026-12-08, firmware/bsw/boot_kwp_svc.c
 
-; ======== KWP_BL_SID_3E_TesterPresent  (@0x8b6fe) ========
-        ; KWP2000 SID 0x3E TesterPresent (bootloader router). 1-byte form -> plain ack. 2-byte
-        ; form: sub-fn 0x00 -> responseRequired (len=2); sub-fn 0x80 -> responseNotRequired, set
-        ; kwp_comms_flags bit 0x400; else NRC 0x12 (subFunctionNotSupported). Wrong length -> NRC 0x79.
-KWP_BL_SID_3E_TesterPresent:
-        MOVB kwp_nrc,ZEROS
-        MOV R4,kwp_msg_len
-        CMP R4,#02H
-        JMPR cc_NE,L_B730
-        MOV R4,kwp_req_ptr
-        MOVB RL5,[R4]
-        JMPR cc_EQ,L_B71A
-        CMPB RL5,#DATA16 080H
-        JMPR cc_EQ,L_B722
-        JMPR cc_UC,L_B726
-L_B71A:              ; 0x8b71a
-        MOV R4,#02H
-        MOV kwp_msg_len,R4
-        RETS
-L_B722:              ; 0x8b722
-        BSET kwp_comms_flags.0AH
-        RETS
-L_B726:              ; 0x8b726
-        MOVB RL4,#DATA16 012H
-        MOVB kwp_nrc,RL4
-        RETS
-L_B730:              ; 0x8b730
-        MOV R4,kwp_msg_len
-        CMP R4,#01H
-        JMPR cc_EQ,L_B740
-        MOVB RL4,#DATA16 079H
-        MOVB kwp_nrc,RL4
-L_B740:              ; 0x8b740
-        RETS
+
+; ---- KWP_BL_SID_3E_TesterPresent (@0x8b6fe): C since 2026-12-08, firmware/bsw/boot_kwp_svc.c
+
 
 ; ======== KWP_Disp_ResetRx_Ch0  (@0x8b742) ========
         ; ------------------------------------------------------------
@@ -7121,23 +7053,8 @@ KWP_BL_SID_3E_TesterPresent_progB:
         MOVB kwp_nrc,ZEROS
         RETS
 
-; ======== KWP_BL_SID_81_StartCommunication  (@0x8c39e) ========
-        ; KWP2000 SID 0x81 StartCommunication (bootloader, init). Sets kwp(0xfd02) comms-active bit,
-        ; writes the KWP2000 key bytes 0xEF 0x8F into the response, msg_len=3, NRC=0. This is the
-        ; fast-init/StartComms positive response the tester sees when opening a session.
-KWP_BL_SID_81_StartCommunication:
-        BCLR bl_prog_comm_flags.03H
-        BSET bl_prog_comm_flags.02H
-        MOVB RL4,#DATA16 0EFH
-        MOV R5,kwp_req_ptr
-        MOVB [R5],RL4
-        MOVB RL4,#DATA16 08FH
-        MOV R5,kwp_req_ptr
-        MOVB [R5+#01H],RL4
-        MOV R4,#03H
-        MOV kwp_msg_len,R4
-        MOVB kwp_nrc,ZEROS
-        RETS
+; ---- KWP_BL_SID_81_StartCommunication (@0x8c39e): C since 2026-12-08, firmware/bsw/boot_kwp_svc.c
+
 
 ; ======== KWP_BL_SID_82_StopCommunication  (@0x8c3c4) ========
         ; KWP2000 SID 0x82 StopCommunication (bootloader). If session active (kwp_comms_flags 0x2000):
@@ -9864,46 +9781,8 @@ BL_Set_fd00_bit10:
         BSET kwp_comms_flags.0AH
         RETS
 
-; ======== KWP_BL_SID_11_ECUReset  (@0x8dee0) ========
-        ; KWP2000 SID 0x11 ECUReset (bootloader). sub-fn 0x01 (powerOn/hardReset) -> arms reset
-        ; (sets kwp_comms_flags bit 0x2000) and schedules __software_reset on the next cycle. Other
-        ; sub-fn -> NRC 0x12 subFunctionNotSupported; bad length -> NRC 0x79.
-KWP_BL_SID_11_ECUReset:
-        JB bl_mode_status_flags.05H,L_DEF0
-        MOVB RL4,bl_prog_session_state
-        JMPR cc_EQ,L_DEF0
-        CMPB RL4,#05H
-        JMPA cc_NE,L_DF30
-L_DEF0:              ; 0x8def0
-        JB kwp_comms_flags.0DH,L_DF28
-        MOV R4,kwp_msg_len
-        CMP R4,#02H
-        JMPR cc_NE,L_DF1E
-        MOV R4,kwp_req_ptr
-        MOVB RL5,[R4]
-        CMPB RL5,#01H
-        JMPR cc_NE,L_DF14
-        MOV R5,#01H
-        MOV kwp_msg_len,R5
-        MOVB kwp_nrc,ZEROS
-        BSET kwp_comms_flags.0DH
-        RETS
-L_DF14:              ; 0x8df14
-        MOVB RL4,#DATA16 012H
-        MOVB kwp_nrc,RL4
-        RETS
-L_DF1E:              ; 0x8df1e
-        MOVB RL4,#DATA16 079H
-        MOVB kwp_nrc,RL4
-        RETS
-L_DF28:              ; 0x8df28
-        BCLR kwp_comms_flags.0DH
-        SRST
-        RETS
-L_DF30:              ; 0x8df30
-        MOVB RL4,#DATA16 022H
-        MOVB kwp_nrc,RL4
-        RETS
+; ---- KWP_BL_SID_11_ECUReset (@0x8dee0): C since 2026-12-08, firmware/bsw/boot_kwp_svc.c
+
 
 ; ======== BL_Append_EcuId_Record  (@0x8df3a) ========
 BL_Append_EcuId_Record:

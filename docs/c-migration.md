@@ -1096,6 +1096,13 @@ Ported (each with its difftest and mutation check):
   `MUL R5,R0` in the erased bytes above. All mutants killed (one didn't
   build).
 
+- 2026-12-08: `bsw/boot_kwp_svc.c`, four KWP services the page-0 tables
+  dispatch: 81H StartCommunication, 3EH TesterPresent, 28H/29H
+  CommunicationControl, 11H ECUReset (its second call resets with SRST,
+  inline assembly; the difftest can't follow it there, so the KWP
+  sessions now end with 11 01 and check that cstart ran again). All
+  mutants killed.
+
 A bootloader that differs between the images broke assumptions in the
 harness and in tests; changed with this first port:
 
