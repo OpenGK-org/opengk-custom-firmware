@@ -1038,6 +1038,13 @@ Ported (each with its difftest and mutation check):
   BL_Crc_Verify_Step with the three checks' block tables pointed at
   calibration. The background checks reach the same verdicts at run time.
 
+- 2026-12-08: `bsw/boot_secacc.c`, the SecurityAccess state: the auto-grant
+  fuses (3FBEH, 3E00H) into secacc_unlocked_bits, the penalty delay and its
+  tick (the application calls both through page 0), the lockout byte's
+  bits. SetPenaltyDelay compares only RL12, as the assembly did (the
+  compiler would compare all of R12 for a `char` parameter). 15 of 17
+  mutants killed, the other two equivalent.
+
 A bootloader that differs between the images broke assumptions in the
 harness and in tests; changed with this first port:
 
