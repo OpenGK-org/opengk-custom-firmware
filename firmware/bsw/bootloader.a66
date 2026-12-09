@@ -196,8 +196,6 @@ g_f204                 EQU  0F204H
 ; application, custom/kwp_*); the build exports them as build/gen/inc/boot_syms.inc ---
 PUBLIC BL_download_service_loop
 PUBLIC BL_Flash_RamDriver_CopyExecWipe
-PUBLIC CommObj_Manager_Init
-PUBLIC CommObj_SetPendingByHandle
 PUBLIC CommObj_Tp_Dispatch
 PUBLIC CommObj_Tp_OnRxFrame
 PUBLIC CommObj_Tp_Send
@@ -246,8 +244,13 @@ PUBLIC L_CF1C
 PUBLIC L_CF66
 PUBLIC L_CF9A
 ; called from the bootloader's C (firmware/bsw/*.c)
+PUBLIC CommObj_InitMailboxByHandle
 PUBLIC BL_Kline_KwpProtocol_SM
 EXTERN OGK_KwpProgrammingReceive:FAR
+EXTERN CommObj_SetPendingByHandle:FAR       ; firmware/bsw/boot_commobj.c
+EXTERN ?CommObj_Helper1:FAR       ; firmware/bsw/boot_commobj.c
+EXTERN ?CommObj_Helper2:FAR       ; firmware/bsw/boot_commobj.c
+EXTERN CommObj_Manager_Init:FAR       ; firmware/bsw/boot_commobj.c
 EXTERN BL_Crc_Verify_Step:FAR       ; firmware/bsw/boot_crc.c
 EXTERN KWP_BL_SID_10_StartDiagSession_progB:FAR       ; firmware/bsw/boot_kwp_progb.c
 EXTERN KWP_BL_SID_31_StartRoutineByAddress:FAR       ; firmware/bsw/boot_routines.c
@@ -2476,140 +2479,14 @@ L_A390:              ; 0x8a390
         MOV R9,[R0+]
         RETS
 
-; ======== CommObj_Manager_Init  (@0x8a3a0) ========
-CommObj_Manager_Init:
-        MOV [-R0],R9
-        MOV [-R0],R8
-        MOV [-R0],R7
-        MOV [-R0],R6
-        MOV R6,R12
-        MOV R7,R13
-        MOV _commobj_mgr_ctrl,R6
-        MOV g_c1a8,R7
-        EXTP R7, #02H
-        MOV R4,[R6+#010H]
-        NOP
-        MOV _commobj_mailbox_base,R4
-        EXTP R7, #02H
-        MOV R5,[R6+#012H]
-        NOP
-        MOV _commobj_ctrlblk_base,R5
-        MOV R9,#00H
-        JMPR cc_UC,L_A3DA
-L_A3D0:              ; 0x8a3d0
-        MOV R4,R9
-        MOVBZ R12,RL4
-        CALLS 008H,CommObj_InitMailboxByHandle
-        ADD R9,#01H
-L_A3DA:              ; 0x8a3da
-        EXTP R7, #01H
-        MOVB RL4,[R6]
-        MOVBZ R4,RL4
-        CMP R9,R4
-        JMPR cc_SLT,L_A3D0
-        MOV R9,#00H
-        JMPR cc_UC,L_A444
-L_A3E8:              ; 0x8a3e8
-        MOV R4,R9
-        SHL R4,#02H
-        SUB R4,R9
-        SHL R4,#02H
-        MOV R8,_commobj_ctrlblk_base
-        ADD R8,R4
-        EXTP R7, #03H
-        MOV R4,[R6+#0CH]
-        MOV R5,[R6+#0EH]
-        NOP
-        MOV R2,R9
-        SHL R2,#02H
-        SUB R2,R9
-        SHL R2,#01H
-        ADD R4,R2
-        EXTP R5, #01H
-        MOV R2,[R4]
-        MOV [R8],R2
-        EXTP R7, #03H
-        MOV R4,[R6+#0CH]
-        MOV R5,[R6+#0EH]
-        NOP
-        ADD R4,#02H
-        MOV R2,R9
-        SHL R2,#02H
-        SUB R2,R9
-        SHL R2,#01H
-        ADD R4,R2
-        EXTP R5, #01H
-        MOV R2,[R4]
-        MOV [R8+#02H],R2
-        MOV R4,#00H
-        MOV [R8+#04H],R4
-        MOVB RL4,#00H
-        MOVB [R8+#0AH],RL4
-        MOVB [R8+#0BH],RL4
-        ADD R9,#01H
-L_A444:              ; 0x8a444
-        EXTP R7, #02H
-        MOVB RL4,[R6+#03H]
-        NOP
-        MOVBZ R4,RL4
-        CMP R9,R4
-        JMPR cc_SLT,L_A3E8
-        MOV R6,[R0+]
-        MOV R7,[R0+]
-        MOV R8,[R0+]
-        MOV R9,[R0+]
-        RETS
+; ---- CommObj_Manager_Init (@0x8a3a0): C since 2026-12-09, firmware/bsw/boot_commobj.c
 
-; ======== ?CommObj_Helper2  (@0x8a45c) ========
-?CommObj_Helper2:
-        MOV R12,#00H
-        JMPR cc_UC,L_A462
-L_A460:              ; 0x8a460
-        ADD R12,#01H
-L_A462:              ; 0x8a462
-        MOV R4,_commobj_mgr_ctrl
-        MOV R5,g_c1a8
-        EXTP R5, #02H
-        MOVB RL3,[R4+#01H]
-        NOP
-        MOVBZ R2,RL3
-        CMP R12,R2
-        JMPR cc_SLT,L_A460
-        RETS
 
-; ======== ?CommObj_Helper1  (@0x8a47a) ========
-?CommObj_Helper1:
-        MOV [-R0],R9
-        MOV R9,#00H
-        JMPR cc_UC,L_A482
-L_A480:              ; 0x8a480
-        ADD R9,#01H
-L_A482:              ; 0x8a482
-        MOV R4,_commobj_mgr_ctrl
-        MOV R5,g_c1a8
-        EXTP R5, #02H
-        MOVB RL3,[R4+#01H]
-        NOP
-        MOVBZ R2,RL3
-        CMP R9,R2
-        JMPR cc_SLT,L_A480
-        MOV R9,#00H
-        JMPR cc_UC,L_A4A6
-L_A49C:              ; 0x8a49c
-        MOV R4,R9
-        MOVBZ R12,RL4
-        CALLS 008H,CommObj_InitMailboxByHandle
-        ADD R9,#01H
-L_A4A6:              ; 0x8a4a6
-        MOV R4,_commobj_mgr_ctrl
-        MOV R5,g_c1a8
-        EXTP R5, #01H
-        MOVB RL3,[R4]
-        MOVBZ R2,RL3
-        CMP R9,R2
-        JMPR cc_SLT,L_A49C
-        MOV R9,[R0+]
-        RETS
+; ---- ?CommObj_Helper2 (@0x8a45c): C since 2026-12-09, firmware/bsw/boot_commobj.c
+
+
+; ---- ?CommObj_Helper1 (@0x8a47a): C since 2026-12-09, firmware/bsw/boot_commobj.c
+
 
 ; ======== shared_rets_8a4bc  (@0x8a4bc) ========
 shared_rets_8a4bc:
@@ -2926,68 +2803,8 @@ L_A7BC:              ; 0x8a7bc
         ADD R0,#06H
         RETS
 
-; ======== CommObj_SetPendingByHandle  (@0x8a7cc) ========
-        ; ?CommObj_SetPendingByHandle(handle): comm-object table family (shared tables at DAT_00c1a6 mgr /
-        ; DAT_00c1ac ctrl-blocks). Resolves handle->ctrl block; if block free (+0xb==0) or (bits&3==1 AND
-        ; stored tag+6 == handle), SETS pending bit 0x2 and stores tag=handle. Returns result code (0=ok; 1/2
-        ; chosen by descriptor record[0] type). Acquire/arm counterpart of ?CommObj_ClearPendingFlagByHandle.
-CommObj_SetPendingByHandle:
-        MOV [-R0],R6
-        MOV R4,_commobj_mgr_ctrl
-        MOV R5,g_c1a8
-        EXTP R5, #03H
-        MOV R14,[R4+#04H]
-        MOV R15,[R4+#06H]
-        NOP
-        MOV R4,R12
-        MOVBZ R4,RL4
-        MOV R2,R4
-        SHL R2,#03H
-        SUB R2,R4
-        SHL R2,#02H
-        ADD R14,R2
-        EXTP R15, #02H
-        MOVB RL4,[R14+#09H]
-        NOP
-        MOVBZ R4,RL4
-        MOV R2,R4
-        SHL R2,#02H
-        SUB R2,R4
-        SHL R2,#02H
-        MOV R13,_commobj_ctrlblk_base
-        ADD R13,R2
-        EXTP R15, #01H
-        MOVB RL4,[R14]
-        JMPR cc_NE,L_A812
-        MOVB RL6,#01H
-        JMPR cc_UC,L_A814
-L_A812:              ; 0x8a812
-        MOVB RL6,#02H
-L_A814:              ; 0x8a814
-        MOVB RL4,[R13+#0BH]
-        JMPR cc_EQ,L_A830
-        MOVB RL4,[R13+#0BH]
-        MOVBZ R4,RL4
-        AND R4,#03H
-        CMP R4,#01H
-        JMPR cc_NE,L_A844
-        MOVB RL4,[R13+#06H]
-        MOV R5,R12
-        CMPB RL4,RL5
-        JMPR cc_NE,L_A844
-L_A830:              ; 0x8a830
-        MOV R4,R13
-        ADD R4,#DATA16 0BH
-        MOVB RL5,[R4]
-        ORB RL5,#02H
-        MOVB [R4],RL5
-        MOV R4,R12
-        MOVB [R13+#06H],RL4
-        MOVB RL6,#00H
-L_A844:              ; 0x8a844
-        MOVB RL4,RL6
-        MOV R6,[R0+]
-        RETS
+; ---- CommObj_SetPendingByHandle (@0x8a7cc): C since 2026-12-09, firmware/bsw/boot_commobj.c
+
 
 ; ---- CommObj_ClearPendingFlagByHandle (@0x8a84a): C since 2026-12-08, firmware/bsw/boot_can.c
 

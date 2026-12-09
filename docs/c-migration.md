@@ -1333,6 +1333,17 @@ Ported (each with its difftest and mutation check):
   so a cut can't take a data block that follows the routine (it took
   BL_FlashDriver_RamImage_Program's twice before).
 
+- 2026-12-09: `bsw/boot_commobj.c`, the transport's communication-object
+  manager: its set-up from a descriptor (CommObj_Manager_Init), a handle's
+  pending flag (CommObj_SetPendingByHandle), and ?CommObj_Helper1/2 (no
+  caller). CommObj_InitMailboxByHandle stays in assembly for now. The
+  receive path calls a descriptor's callback right after it with the
+  handle still in R12, which the asm leaves alone; it moves with that
+  path. Mutants all killed. 28200 to 28162 bytes.
+  BL_validate_app_launch_or_download stays: it sits at 088000H, where
+  cstart jumps. So does BL_download_service_loop for now: the main loop
+  never returns, so difftest can't compare it, and only make kwp runs it.
+
 A bootloader that differs between the images broke assumptions in the
 harness and in tests; changed with this first port:
 
