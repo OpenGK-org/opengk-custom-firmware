@@ -4,12 +4,11 @@ The channel table (0E53EH:0E53CH, page:offset): the bootloader's own in page
 0 (0344H, its record at 0330H) or one in RAM at 0C300H, its count 0-2 or
 random, the offset's page bits random; the RAM table's record at 0C320H:
 the mode 0-9 or random, the parity byte, S0CON's base value and the baud
-rate random, each callback none or an application routine (L_A5A5A, at
-the same address in both images), which returns at once and is watched
-(R12-R15 at its entry compared). bl_mode_status_flags random (bit 5: the
+rate random, each callback none or a stub in RAM (0C5A0H) that stores
+R12-R15 at 0C5C0H (compared) and returns. bl_mode_status_flags random (bit 5: the
 bootloader's routines or page 0's pointers; Service_Dispatch's pointer at
-236H patched to L_A5A5A, as the others lead where the bootloader's path
-does), but where the call would wait for the transmitter forever (the
+236H patched to the RAM stub, as the others lead where the bootloader's
+path does), but where the call would wait for the transmitter forever (the
 shut-down's wait is not covered). BaudSelect's channel table (0E53CH) random
 before the call. Baud rates for the reload: 0, around the
 base rates, the K-line's, random. Compared: the ASC0 registers by name,
@@ -19,7 +18,6 @@ callee's R15 there (the reload's leftover), the C the caller's; the
 wrapper and BL_Kline_SetBaudrate (C) don't read it, and what they get in
 R13/R14 shows in S0BG and 0E772H/0E774H.
 """
-import json
 import os
 import sys
 
@@ -28,10 +26,11 @@ from difftest import Case                                      # noqa: E402
 
 REF = "068ab0f"     # last commit with the assembly version
 
-_REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-CB = "L_A5A5A"      # an application routine: the same address in both images
-with open(os.path.join(_REPO, "build", "out", "opengk01.syms.json")) as _f:
-    CB_ADDR = json.load(_f)[CB]
+# the callback: a stub in RAM (the same in both images; an application
+# routine's address can differ, the references being built by an older
+# compiler) that stores R12-R15 at 0C5C0H and returns
+CB_ADDR, CB_REGS = 0xC5A0, 0xC5C0
+CB_CODE = b"".join(bytes([0xF6, 0xFC + k]) + (CB_REGS + 2 * k).to_bytes(2, "little") for k in range(4)) + b"\xdb\x00"
 
 TBL, REC = 0xC300, 0xC320
 ICS = ("S0TIC", "S0RIC", "S0EIC", "S0TBIC")
@@ -53,7 +52,7 @@ def cb(rng):
 
 def table(rng, own=True):
     """the channel table: page 0's own, or one in RAM with a random record"""
-    v = {0xFD0A: w(rng.getrandbits(16)),
+    v = {0xFD0A: w(rng.getrandbits(16)), CB_ADDR: CB_CODE, CB_REGS: bytes(8),
          "S0CON": rng.getrandbits(16)}
     if own and rng.random() < 0.3:
         off, page = 0x0344, 0
@@ -127,9 +126,9 @@ def regs(rng):
 
 
 def dispatch(rng):
-    """page 0's pointer (236H) at the application routine: the two paths differ"""
+    """page 0's pointer (236H) at the RAM stub: the two paths differ"""
     v = regs(rng)
-    v[("linear", 0x236)] = w(CB_ADDR) + w(CB_ADDR >> 16)
+    v.update({("linear", 0x236): w(CB_ADDR) + w(CB_ADDR >> 16), CB_ADDR: CB_CODE, CB_REGS: bytes(8)})
     return v
 
 
@@ -167,15 +166,15 @@ def on(*names):
 
 S0 = ("S0CON", "S0BG") + ICS
 TESTS = [Case("BL_Kline_OnTxBufIrq", flags, returns=(), runs=100),
-         Case("BL_Kline_TxByte_Handler", hook, returns=(), runs=500, **on(CB)),
-         Case("BL_Kline_OnRxIrq", hook, returns=(), runs=500, **on(CB)),
-         Case("?BL_Kline_ChannelOp", hook, returns=(), runs=500, **on(CB)),
+         Case("BL_Kline_TxByte_Handler", hook, returns=(), runs=500),
+         Case("BL_Kline_OnRxIrq", hook, returns=(), runs=500),
+         Case("?BL_Kline_ChannelOp", hook, returns=(), runs=500),
          Case("q_BL_Kline_BaudSelect", select, returns=("R4",) + S0 + ("P3", "DP3", "ODP3"), runs=1000),
          Case("BL_Kline_GetAchievableBaudrate", achievable, returns=("R4", "R5"), runs=1000),
          Case("BL_Kline_GetChannelStatus", status, returns=("R4", "R5"), runs=1000),
          Case("BL_Kline_ASC0_Shutdown", shutdown, returns=S0 + ("S0TBUF",), runs=200),
          Case("BL_Kline_CalcBaudrateReload", reload, returns=("R4",), runs=2000),
-         Case("BL_Kline_Service_Dispatch", dispatch, returns=(), runs=500, **on("j_BL_Kline_KwpProtocol_SM", CB)),
+         Case("BL_Kline_Service_Dispatch", dispatch, returns=(), runs=500, **on("j_BL_Kline_KwpProtocol_SM")),
          Case("j_BL_Kline_KwpProtocol_SM", regs, returns=(), runs=100, **on("BL_Kline_KwpProtocol_SM")),
          Case("BL_Kline_InitBaud_Default", initbaud, returns=("S0BG", "S0CON"), runs=500,
               watch=("BL_Sub_8C778", ("BL_Kline_SetBaudrate_Wrapper",))),

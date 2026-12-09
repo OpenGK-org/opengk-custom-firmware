@@ -59,6 +59,7 @@ checked against openc166 0.7.44 and openc166-llvm 0.2.35, which the build pins
 | 48 | An interrupt function with inline assembly saves MDC/MDH/MDL it doesn't use | fixed (0.2.47) |
 | 49 | The 5WY19 board has no flash behind CS1: the bootloader can't erase or program | fixed (openc166 0.7.76) |
 | 50 | A far read with a constant segment loads the segment into a register every iteration (EXTS Rn), and copy loops address base + index | fixed (0.2.48) |
+| 51 | clang crashes (SIGSEGV) in the branch relaxation pass on the bootloader's 31H handler | fixed (0.2.52) |
 
 ## 1. Near data assumes DPPn = n (blocker for C data)
 
@@ -2196,4 +2197,35 @@ free, so a copy loop steps two pointers: `EXTS #0H, #1 / MOVB RL5, [R13] /
 MOVB [R12], RL5 / ADD R13, #1 / ADD R12, #1 / CMPD1 R4, #1 / JMP`. The
 firmware's C as a whole: 48014 -> 47942 instructions. boot_can.c's copy,
 written with increments, now runs as many instructions as the assembly.
+
+## 51. clang crashes (SIGSEGV) in the branch relaxation pass on the bootloader's 31H handler
+
+openc166-llvm 0.2.49 crashes compiling `KWP_BL_SID_31_StartRoutineByAddress`
+(bsw/boot_routines.c as first written):
+
+    4.	Running pass 'Branch relaxation pass' on function '@"\01KWP_BL_SID_31_STARTROUTINEBYADDRESS"'
+    clang: error: clang frontend command failed due to signal
+
+A reduced file (preprocessed, 57 lines, `-Os`, also with `-O2` and with
+`-fno-jump-tables`) is [repro/issue51_branch_relax.c](repro/issue51_branch_relax.c):
+
+    clang --target=c166 -mabi=small -Os -std=c99 -ffreestanding -fno-builtin \
+          -nostdlibinc -S -o /dev/null docs/repro/issue51_branch_relax.c
+
+The crash needs the switch's 02H case as it is: a call to a near function
+(`BL_Routine_ComputeChecksum`, `.c166.near`) whose result is tested, two
+`__c166_putbit`s on the same volatile bit word, and the other branches of
+the function around it; a hand-written reduction of that case alone
+compiles. Removing the case, or moving it into a function of its own,
+avoids it.
+
+**Firmware meanwhile:** bsw/boot_routines.c had case 02H as a static
+noinline function until the fix.
+
+**State:** fixed in openc166-llvm 0.2.52: C166DeadExtends turned "Jcc far;
+JMP to a return block" into "Jcc far; RETS" before branch relaxation, and
+relaxing the out-of-range bit test on that unanalyzable block crashed; the
+rewrite now waits until after relaxation when a conditional branch comes
+first (lit test CodeGen/C166/branch-relax-return.ll). The case is back in
+the switch.
 

@@ -9,7 +9,7 @@ the handles 0-2 or random, the application's lookup (0A0418H) runs, the
 pending flags' set and clear and the restart are stubbed and watched (the
 handle). The dispatch: a service table in RAM (0C500H: 1-4 records of 8,
 10 or 12 bytes at 0C520H, page 3, each serving a format 0-3, its handler
-the application's Nop_dfc02, watched), kwp_record_fmt 0-3 or random, the
+a stub in RAM at 0C5A0H that sets bit 14 of 0FD0AH), kwp_record_fmt 0-3 or random, the
 argument pair 0 or random (the application's permission gate, stubbed and
 watched); page 0's permission check (216H) runs on the records' data.
 The request's processing: the session state, the message length against
@@ -18,7 +18,6 @@ the buffer's limit, the counter against the P2 minimum, the NRC (0, 11H,
 send, the pending clear and the application's set-pending stubbed and
 watched with their arguments; the response's buffer at 0C601H.
 """
-import json
 import os
 import sys
 
@@ -27,9 +26,9 @@ from difftest import Case                                      # noqa: E402
 
 REF = "443db87"       # last commit with the assembly version
 
-_REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-with open(os.path.join(_REPO, "build", "out", "opengk01.syms.json")) as _f:
-    HANDLER = json.load(_f)["Nop_dfc02"]
+# the handlers: a stub in RAM (the same in both images) that sets bit 14 of
+# 0FD0AH and returns
+HANDLER, HANDLER_CODE = 0xC5A0, b"\xef\x05\xdb\x00"
 DESC, RECS = 0xC500, 0xC520
 
 
@@ -62,7 +61,7 @@ def dispatch(rng):
     desc[1] = n
     desc[2] = size
     desc[8:12] = w(RECS & 0x3FFF) + w(RECS >> 14)
-    v.update({DESC: bytes(desc), RECS: bytes(recs),
+    v.update({DESC: bytes(desc), RECS: bytes(recs), HANDLER: HANDLER_CODE,
               0xE662: bytes([rng.choice((0, 1, 2, 3, rng.getrandbits(8)))]),
               0xE661: bytes([rng.getrandbits(8)]),
               "R12": DESC & 0x3FFF, "R13": DESC >> 14,
@@ -97,7 +96,7 @@ TESTS = [Case("KWP_Init_ProgrammingSession", flags, returns=(), runs=500,
          Case("KWP_Setup_CommChannels", channels, returns=(), runs=1500,
               watch=CH, stubs=tuple(n for n, _ in CH)),
          Case("KWP_ServiceTable_Dispatch", dispatch, returns=(), runs=2000,
-              watch=(("KWP_Svc_Permission_Gate", 2), ("Nop_dfc02", 0)), stubs=("KWP_Svc_Permission_Gate", "Nop_dfc02")),
+              watch=(("KWP_Svc_Permission_Gate", 2),), stubs=("KWP_Svc_Permission_Gate",)),
          Case("KWP_Process_Request", request, returns=(), runs=3000, watch=REQ_CALLEES,
               stubs=tuple(n for n, _ in REQ_CALLEES)),
          Case("?KWP_Helper_ed26", lambda rng: {0xE7CE: bytes(rng.getrandbits(8) for _ in range(4))},

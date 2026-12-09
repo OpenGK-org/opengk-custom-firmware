@@ -82,10 +82,11 @@ def ecuid(rng):
 
 
 def address(rng, write, size):
-    """reads: RAM below 0C800H or the application's flash (090000H-0FFFFFH),
-    with random bits above the 21 the range check keeps (the rest of the
-    space below 200000H mirrors the flash, the bootloader too, or isn't RAM;
-    page 0 and the bootloader differ between the images); a 1-byte address:
+    """reads: RAM below 0C800H or the calibration (090000H-09FDFFH), with
+    random bits above the 21 the range check keeps (the rest of the space
+    below 200000H mirrors the flash, the bootloader too, or isn't RAM; page
+    0 and the bootloader differ between the images, and so can the
+    application's code, the references being built by an older compiler); a 1-byte address:
     page 0 from 2CH to 1FFH (its vectors and pointers differ), a 2-byte one:
     RAM. Writes: RAM below 0C400H, or above 0FFFFFH"""
     if write:
@@ -94,8 +95,7 @@ def address(rng, write, size):
         return rng.randrange(0x2C, 0x100)
     if size == 2:
         return 0xC000 + rng.getrandbits(11)
-    a = rng.choice((0xC000 + rng.getrandbits(11), 0x90000 + rng.getrandbits(16),
-                    0xA0000 + rng.randrange(0x60000)))
+    a = rng.choice((0xC000 + rng.getrandbits(11), 0x90000 + rng.randrange(0xFE00)))
     return a | rng.choice((0, 0, 0x100000, rng.getrandbits(3) << 21))  # 100000H: no region
 
 
