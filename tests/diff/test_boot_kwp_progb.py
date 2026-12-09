@@ -61,7 +61,36 @@ def mtos(rng):
             0xC100: data}
 
 
-TESTS = [Case("KWP_BL_SID_20_StopDiagSession_progB", stop, returns=(), runs=1000,
+def start(rng):
+    """10H (table B): the session list (610H: count, 614H: page:offset)
+    patched to 4 types in RAM at 0C580H, the request's type one of them or
+    not, the message 2, 3 (selector 1-5 or not), 6 (selector 6 and a
+    24-bit rate near a standard one, past 0FB770H, or random) or random"""
+    v = stop(rng)
+    types = bytes(rng.choice((0x81, 0x82, 0x85, 0x86, rng.getrandbits(8))) for _ in range(4))
+    n = rng.choice((2, 3, 6, 2, 3, 6, rng.getrandbits(16)))
+    sel = rng.choice((1, 2, 3, 4, 5, 6, 0, rng.getrandbits(8)))
+    rate = rng.choice((10400, 9600, 19200, 125000, 300000, 300001, 0x0FB770, 0x0FB771, rng.getrandbits(24),
+                       rng.randrange(20000, 65536), rng.randrange(300, 4000), rng.randrange(300, 4000)))
+    # (the deviation, (diff x 1000) mod 10000H over the rate, passes 2% only below about 3100)
+    if rng.random() < 0.3:
+        rate = rate * rng.choice((99, 101, 97, 103)) // 100
+    req = bytes([rng.choice(list(types) + [rng.getrandbits(8)]), 6 if n == 6 and rng.random() < 0.8 else sel])
+    req += (rate & 0xFFFFFF).to_bytes(3, "big") + bytes(rng.getrandbits(8) for _ in range(4))
+    v.update({0xE548: w(n), 0xE550: w(0xC600), 0xE552: w(0xC700), 0xC600: req,
+              0xC700: bytes(rng.getrandbits(8) for _ in range(16)),
+              0xC580: types, ("linear", 0x610): bytes([rng.choice((4, 4, 1, 0))]),
+              ("linear", 0x614): w(0xC580 & 0x3FFF) + w(0xC580 >> 14),
+              0xE776: bytes(rng.getrandbits(8) for _ in range(4)),
+              0xE54C: w(rng.getrandbits(16)),
+              0xE784: bytes([rng.choice((1, 1, 0, rng.getrandbits(8)))])})
+    return v
+
+
+TESTS = [Case("KWP_BL_SID_10_StartDiagSession_progB", start, returns=(), runs=3000,
+              watch=(("BL_Sub_8C778", 3), ("BL_Kline_SetBaudrate_Wrapper", 3), ("BL_EnterProgrammingSession", 0)),
+              stubs=("BL_EnterProgrammingSession",)),
+         Case("KWP_BL_SID_20_StopDiagSession_progB", stop, returns=(), runs=1000,
               watch=(("BL_Sub_8C778", 3), ("BL_Kline_SetBaudrate_Wrapper", 3))),
          Case("BL_Routine_VerifyAndRunMTOS", mtos, returns=("RL4",), runs=1500,
               watch=(("FUELPUMP_OUT_INIT", 0),), stubs=("FUELPUMP_OUT_INIT",))]

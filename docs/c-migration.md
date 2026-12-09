@@ -1309,6 +1309,18 @@ Ported (each with its difftest and mutation check):
   passed. Mutants killed but one equivalent (the interrupt enables' "on"
   is any non-zero byte). 28974 to 28614 bytes.
 
+- 2026-12-09: 10H StartDiagnosticSession of comms table B
+  (KWP_BL_SID_10_StartDiagSession_progB) into `bsw/boot_kwp_progb.c`: the
+  session type with the K-line rate it asks for (the default, page 0's five
+  at 408H, or selector 06H's own 24-bit rate), set after the response went
+  out. Selector 06H is this project's addition. Its 2% check can't reject
+  anything: the deviation is (|rate asked - rate achieved| x 1000) / rate
+  asked. The assembly's MULU keeps only the product's low word (MDL). Below
+  about 30000 baud the reload's rounding keeps the error well under 2%, and
+  above that the truncated product over the rate is at most 2 per mille. So
+  NRC 22H for a rate too far off never comes. The C keeps this (the low
+  word); the two mutants about it survive as equivalent. 28614 to 28204 bytes.
+
 A bootloader that differs between the images broke assumptions in the
 harness and in tests; changed with this first port:
 
