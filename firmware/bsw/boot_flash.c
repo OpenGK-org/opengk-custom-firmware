@@ -21,6 +21,7 @@
  * the application's hooks, bare RETS).
  */
 #include <c166.h>
+#include <reg167.h>
 #include "zone_syms.h"
 
 unsigned char BL_Flash_Guard_Bank9_Pre_RetOk(void) __asm__("BL_FLASH_GUARD_BANK9_PRE_RETOK");
@@ -40,9 +41,10 @@ unsigned char _near BL_Download_Setup(void) __asm__("BL_DOWNLOAD_SETUP");
 void KWP_BL_SID_37_RequestTransferExit(void) __asm__("KWP_BL_SID_37_REQUESTTRANSFEREXIT");
 unsigned char _near BL_Flash_ClassifyOpAddrRange(void) __asm__("BL_FLASH_CLASSIFYOPADDRRANGE");
 
-/* elsewhere in the bootloader */
 void BL_Flash_RamDriver_CopyExecWipe(void) __asm__("BL_FLASH_RAMDRIVER_COPYEXECWIPE");
 void Elevated_Write_Routine(void) __asm__("ELEVATED_WRITE_ROUTINE");
+
+/* elsewhere in the bootloader */
 unsigned char _near BL_Transfer_Finalize(void) __asm__("BL_TRANSFER_FINALIZE");
 
 #define B(a) (*(unsigned char *)(a))
@@ -166,4 +168,127 @@ unsigned char _near BL_Flash_ClassifyOpAddrRange(void)
         st = 0;
     MTOS_DRIVER = st;
     return MTOS_DRIVER;
+}
+
+/* the RAM flash driver: its images in the bootloader (seg 8), the program
+   routine's and the erase routine's run at 0C000H, their common tail at
+   0C160H; around the call the application's hooks (page 0's pointers at
+   0A0462H and 0A0466H, when the application calls: bl_mode_status_flags
+   bit 5 clear) */
+extern const unsigned char _huge IMG_PROGRAM[] __asm__("BL_FLASHDRIVER_RAMIMAGE_PROGRAM");
+extern const unsigned char _huge IMG_ERASE[] __asm__("BL_FLASHDRIVER_RAMIMAGE_ERASE");
+extern const unsigned char _huge IMG_RETS[] __asm__("BL_FLASHDRIVER_RAMIMAGE_RETS");
+extern const unsigned char _huge IMG_END[] __asm__("BL_FLASHDRIVER_RAMIMAGE_END");
+
+typedef void (*fn0)(void);
+#define FN(lin) (*(const unsigned long _huge *)(lin))
+#define ARM_MAGIC   B(0xE7BCU)
+#define MAGIC_B1    B(0xE7BDU)
+#define MAGIC_B2    B(0xE7BEU)
+#define MAGIC_B3    B(0xE7BFU)
+#define DRV_RAM     ((unsigned char *)0xC000U)
+#define TAIL_RAM    ((unsigned char *)0xC160U)
+
+/* armed by the caller: 53H ('S', a write) or 65H ('e', an erase), then
+   0ACH or 96H (an erase that starts the ADC), 0CAH, 35H */
+static int armed(void)
+{
+    return (ARM_MAGIC == 0x53 || ARM_MAGIC == 0x65) && (MAGIC_B1 == 0xAC || MAGIC_B1 == 0x96)
+        && MAGIC_B2 == 0xCA && MAGIC_B3 == 0x35;
+}
+
+/* an image copied to RAM, the tail after it, the driver run, both wiped */
+static void run_driver(const unsigned char _huge *img, unsigned n)
+{
+    unsigned k, t = (unsigned)(IMG_END - IMG_RETS);
+
+    WDTCON = 0xCD01;
+    _srvwdt();
+    for (k = 0; k < n; k++)
+        DRV_RAM[k] = img[k];
+    W(0xE7ACU) = 0xFFFF;
+    for (k = 0; k < t; k++)
+        TAIL_RAM[k] = IMG_RETS[k];
+    if (!_getbit(bl_mode_status_flags, 5))
+        ((fn0)FN(0xA0462UL))();
+    WDTCON = 0xCD01;
+    _srvwdt();
+    /* the erase routine doesn't save R9 (the asm callers saved R6-R9) */
+    __asm__ volatile("CALLS 0, 0C000H" ::: "r1", "r2", "r3", "r4", "r5", "r9", "r10", "r11", "r12", "r13",
+                     "r14", "r15", "memory");
+    if (!_getbit(bl_mode_status_flags, 5))
+        ((fn0)FN(0xA0466UL))();
+    for (k = 0; k < t; k++)
+        TAIL_RAM[k] = 0;
+    for (k = 0; k < n; k++)
+        DRV_RAM[k] = 0;
+}
+
+/* the erase routine run on the target (moved up by 100000H first: the
+   flash's mirror); bit 8 cleared for the driver to set. An erase armed with
+   96H starts the ADC (0C178H, 0C18CH as the ADC's set-up does) */
+void BL_Flash_RamDriver_CopyExecWipe(void)
+{
+    _putbit(0, bl_mode_status_flags, 8);
+    EXEC_HI += 0x10;                    /* the target's mirror: +100000H */
+    if (!armed() || (unsigned)(IMG_RETS - IMG_ERASE) > 0x160)
+        return;
+    if (MAGIC_B1 == 0x96) {
+        W(0xC178U) = 0;
+        B(0xC18CU) = 8;
+        ADCON = 0x81;
+        ADCON |= 0x80;
+    }
+    run_driver(IMG_ERASE, (unsigned)(IMG_RETS - IMG_ERASE));
+}
+
+/* the program routine run on the target: only on blank flash (a write armed
+   with 53H checks the target's bytes up to the first not 0FFH), the length
+   0 otherwise; bit 7 set when there is nothing to write, bit 10 an odd end,
+   bit 9 an odd start (the write starts a byte early, one byte longer, and
+   the length is one shorter after) */
+void Elevated_Write_Routine(void)
+{
+    unsigned char b;
+
+    _putbit(0, bl_mode_status_flags, 7);
+    if (!armed()) {
+        EXEC_LEN = 0;
+        return;
+    }
+    if (EXEC_LEN == 0) {
+        _putbit(1, bl_mode_status_flags, 7);
+        return;
+    }
+    if ((unsigned)(IMG_ERASE - IMG_PROGRAM) > 0x160) {
+        EXEC_LEN = 0;
+        return;
+    }
+    b = 0xFF;
+    if (ARM_MAGIC == 0x53) {
+        unsigned long a = (unsigned long)EXEC_HI << 16 | EXEC_LO;
+        unsigned k = 0;
+
+        do {
+            b = *(const unsigned char _huge *)a++;
+            k++;
+        } while (k < EXEC_LEN && b == 0xFF);
+    }
+    EXEC_HI += 0x10;                    /* the target's mirror: +100000H */
+    if (b != 0xFF) {
+        EXEC_LEN = 0;
+        return;
+    }
+    _putbit((EXEC_LO + EXEC_LEN) & 1, bl_mode_status_flags, 10);
+    if (EXEC_LO & 1) {                  /* odd: no borrow into the high word */
+        _putbit(1, bl_mode_status_flags, 9);
+        EXEC_LEN++;
+        EXEC_SRC--;
+        EXEC_LO--;
+        b = 1;
+    } else
+        _putbit(0, bl_mode_status_flags, 9);
+    run_driver(IMG_PROGRAM, (unsigned)(IMG_ERASE - IMG_PROGRAM));
+    if (b == 1 && EXEC_LEN != 0)
+        EXEC_LEN--;
 }

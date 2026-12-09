@@ -1397,6 +1397,26 @@ Ported (each with its difftest and mutation check):
   callbacks, which the counting stubs can't see (R12 there was a
   leftover on the other paths). 27268 to 26680 bytes.
 
+- 2026-12-09: the RAM flash driver's runners into `bsw/boot_flash.c`:
+  Elevated_Write_Routine (the program routine, on blank flash only when
+  armed with 53H, an odd start a byte early) and
+  BL_Flash_RamDriver_CopyExecWipe (the erase routine). Both copy their
+  image (its labels now PUBLIC) to 0C000H and the common tail to 0C160H,
+  call the application's hooks at 0A0462H/0A0466H when it is the caller,
+  run the driver and wipe it. The erase routine doesn't save R9 (the asm
+  callers saved R6-R9 themselves): the C calls it from inline asm that
+  declares R9 clobbered. The tests run the real drivers on the simulated
+  am29f400bb, in the bootloader's two blank 8 KB sectors (084000H,
+  086000H), patched with random data in both images, and compare them.
+  An erase takes about 6M instructions. Inputs kept to what returns:
+  an erase armed with 96H samples the supply (ADC channel 1, 2A0H in the
+  simulator) and resets the chip above 0C4H, so those target below
+  4000H, which the driver refuses first; an odd erase target traps
+  (ILLOPA: the driver reads a word there); a write armed with 65H over
+  data never completes and waits for the watchdog. Mutants all killed
+  (the odd start's address step is one word: an odd low word never
+  borrows). Bootloader 26680 to 26442 bytes.
+
 A bootloader that differs between the images broke assumptions in the
 harness and in tests; changed with this first port:
 
