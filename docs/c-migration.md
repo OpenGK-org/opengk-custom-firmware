@@ -1303,6 +1303,12 @@ Ported (each with its difftest and mutation check):
   threshold the earlier test decides, two starts the later checks also
   give 0).
 
+- 2026-12-09: BL_Prog_DeferredResponse_SM into `bsw/boot_kwp_tick.c` (only
+  the tick calls it; it shares the tick's rate helpers): the 300000-baud
+  switch for a response, then the response's first byte once P2 has
+  passed. Mutants killed but one equivalent (the interrupt enables' "on"
+  is any non-zero byte). 28974 to 28614 bytes.
+
 A bootloader that differs between the images broke assumptions in the
 harness and in tests; changed with this first port:
 

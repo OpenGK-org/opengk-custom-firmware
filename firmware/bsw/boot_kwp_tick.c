@@ -24,12 +24,17 @@
  * (direct calls, whatever bit 5 says). Kept: bit 15 is set there (nothing
  * reads it, nor R15 or MD after).
  *
- * Far; callers read nothing it leaves.
+ * And the deferred response's state machine (BL_Prog_DeferredResponse_SM),
+ * which only the tick calls: the 300000-baud switch for a response, then
+ * the first byte sent once P2 has passed.
+ *
+ * Far; callers read nothing they leave.
  */
 #include <c166.h>
 #include "zone_syms.h"
 
 void KWP_Session_Tick(unsigned a0, unsigned a1) __asm__("KWP_SESSION_TICK");
+void BL_Prog_DeferredResponse_SM(void) __asm__("BL_PROG_DEFERREDRESPONSE_SM");
 
 /* elsewhere in the bootloader */
 void KWP_Init_ProgrammingSession(void) __asm__("KWP_INIT_PROGRAMMINGSESSION");
@@ -37,11 +42,14 @@ void KWP_ServiceTable_Dispatch(unsigned off, unsigned page, unsigned a0, unsigne
     __asm__("KWP_SERVICETABLE_DISPATCH");
 void BL_KWP_Build_NegResponse(void) __asm__("BL_KWP_BUILD_NEGRESPONSE");
 void KWP_Build_PosResponse(void) __asm__("KWP_BUILD_POSRESPONSE");
-void BL_Prog_DeferredResponse_SM(void) __asm__("BL_PROG_DEFERREDRESPONSE_SM");
 unsigned long BL_Sub_8C778(unsigned, unsigned, unsigned) __asm__("BL_SUB_8C778");
 unsigned long BL_Kline_SetBaudrate_Wrapper(unsigned, unsigned, unsigned) __asm__("BL_KLINE_SETBAUDRATE_WRAPPER");
+void q_BL_Kline_RxByte_ToBuf(unsigned ch, unsigned *buf) __asm__("Q_BL_KLINE_RXBYTE_TOBUF");
+void BL_Kline_SendByte_Blocking(unsigned b) __asm__("BL_KLINE_SENDBYTE_BLOCKING");
+void BL_Stub_Empty_08c7f4(void) __asm__("BL_STUB_EMPTY_08C7F4");
 
 typedef void (*fn0)(void);
+typedef void (*fn2)(unsigned, unsigned);
 typedef unsigned long (*fn3l)(unsigned, unsigned, unsigned);
 
 #define B(a) (*(unsigned char *)(a))
@@ -73,6 +81,11 @@ typedef unsigned long (*fn3l)(unsigned, unsigned, unsigned);
 #define PROTO     B(0xE782U)            /* bl_kline_proto_state */
 #define PROG_PHASE B(0xE785U)
 #define PROG_FMT  B(0xE786U)
+#define SUBSTATE  B(0xE783U)            /* bl_kline_proto_substate */
+#define DRIVER_RDY B(0xE784U)           /* bl_flash_driver_ready */
+#define THR_A     B(0xE65EU)            /* the P2 thresholds */
+#define THR_B     B(0xE65FU)
+#define P3        W(0xE54CU)
 
 #define PC(n)      _getbit(bl_prog_comm_flags, n)
 #define SET_PC(n)  _putbit(1, bl_prog_comm_flags, n)
@@ -201,6 +214,75 @@ static void between(void)
     }
     _putbit(PC(14), bl_prog_comm_flags, 15);
     app_hook(0xA0424UL);
+}
+
+/* the K-line's receive: a byte read into a stack word and dropped, both
+   interrupts back on (page 0's pointers at 246H/252H; the receive through
+   the bootloader's own wrapper while it runs) */
+static void rx_rearm(void)
+{
+    unsigned b;
+
+    if (IN_BOOT)
+        q_BL_Kline_RxByte_ToBuf(0, &b);
+    else
+        ((fn2)FN(0x00246UL))(0, (unsigned)&b);
+    ((fn2)FN(0x00252UL))(0, 6);
+}
+
+/* a response being sent (the flash driver ready): bl_prog_comm_flags bit 5
+   the 300000-baud switch for the next one (protocol state 8); else, once
+   the P2 minimum (or with bit 4 the minimum + 10) has passed, the session's
+   rate back, the timing for a copied request (bit 13: from SID 83H's sets
+   or the defaults), and the response's first byte sent (the protocol's
+   state 9, 0BH or 0CH by its PCI and bit 8) */
+void BL_Prog_DeferredResponse_SM(void)
+{
+    if (DRIVER_RDY != 1) {
+        BL_Stub_Empty_08c7f4();
+        return;
+    }
+    if (PC(5)) {
+        fast_baud();
+        BUF_BASE = RESP_PTR;
+        CLR_PC(5);
+        SET_PC(4);
+        PROTO = 8;
+        if (!IN_BOOT)
+            rx_rearm();
+        return;
+    }
+    if (!((!PC(4) && (unsigned)THR_A + 1 <= TIMER) || (PC(4) && (unsigned)THR_A + 10 < TIMER)))
+        return;
+    if (PC(13)) {
+        if (KC(12)) {
+            THR_A = 6;
+            THR_B = 0;
+            P3 = 4;
+        } else {
+            THR_A = 0x19;
+            THR_B = 5;
+            P3 = 0x17;
+        }
+    }
+    session_baud();
+    CLR_PC(11);
+    CLR_PC(4);
+    if (!IN_BOOT)
+        rx_rearm();
+    PHASE = PROG_PHASE;
+    SET_KC(7);
+    SET_KC(9);
+    TIMER = 0;
+    if (PCI & 0xC0)
+        PROTO = 9;
+    else if (PC(8))
+        PROTO = 0x0B;
+    else
+        PROTO = 0x0C;
+    REQ_WR = PCI;
+    SUBSTATE = REQ_WR;
+    BL_Kline_SendByte_Blocking(SUBSTATE);
 }
 
 void KWP_Session_Tick(unsigned a0, unsigned a1)
