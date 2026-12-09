@@ -32,8 +32,7 @@ void KWP_BL_SID_1A_ReadEcuIdentification(void) __asm__("KWP_BL_SID_1A_READECUIDE
 void KWP_BL_SID_23_ReadMemoryByAddress(void) __asm__("KWP_BL_SID_23_READMEMORYBYADDRESS");
 void KWP_BL_SID_3D_WriteMemoryByAddress(void) __asm__("KWP_BL_SID_3D_WRITEMEMORYBYADDRESS");
 
-/* elsewhere in the bootloader */
-void BL_Check_Address_Range_Access(unsigned req, unsigned rpage, unsigned lim, unsigned lpage)
+void BL_Check_Address_Range_Access(unsigned moff, unsigned mpage, unsigned loff, unsigned lpage)
     __asm__("BL_CHECK_ADDRESS_RANGE_ACCESS");
 
 typedef void (*fn0)(void);
@@ -281,4 +280,104 @@ void KWP_BL_SID_3D_WriteMemoryByAddress(void)
     B(bl_exec_magic_b1__addr) = 0;
     B(bl_exec_arm_magic__addr) = 0;
     REQ = (unsigned char *)BUF_BASE;
+}
+
+/*
+ * The memory request's range check (23H, 3DH): the address (the request's
+ * width in bytes, big-endian, kept to 21 bits) against a region table
+ * (10-byte records: start, end, security flags at +8). In the region the
+ * address falls in, the range must end there, or run on into the regions
+ * that follow it without a gap, each allowing the unlocked levels (the
+ * byte the request's +0CH points at). NRC (at the request's +0EH): 22H not
+ * found or a gap, 33H a level missing, 0 allowed.
+ *
+ * The request (page:offset, its fields: +0 the request's pointer, +2 the
+ * length, +6 the address, 32 bits each, +0AH the width, +0CH/+0EH near
+ * pointers) and the limit (page:offset: the table's offset and page, +4
+ * the record count, counted down here) are paged. The asm wrote them
+ * through DPP0 set to the page, the offsets being below 4000H, and set
+ * DPP0 back to 24H.
+ */
+#define PAGED(page, off) ((unsigned long)(page) << 14 | ((off) & 0x3FFFU))
+#define PW(page, off) (*(unsigned _huge *)PAGED(page, off))
+#define PB(page, off) (*(unsigned char _huge *)PAGED(page, off))
+
+static unsigned long pl(unsigned page, unsigned off)
+{
+    return (unsigned long)PW(page, off + 2) << 16 | PW(page, off);
+}
+
+static void put_l(unsigned page, unsigned off, unsigned long v)
+{
+    PW(page, off) = (unsigned)v;
+    PW(page, off + 2) = (unsigned)(v >> 16);
+}
+
+void BL_Check_Address_Range_Access(unsigned moff, unsigned mpage, unsigned loff, unsigned lpage)
+{
+    unsigned toff = PW(lpage, loff), tpage = PW(lpage, loff + 2);
+    unsigned char n, done = 0;
+    unsigned char *nrc = (unsigned char *)PW(mpage, moff + 0x0E);
+    unsigned long a, len, end;
+
+#define ADDR    pl(mpage, moff + 6)
+#define LEN     pl(mpage, moff + 2)
+#define COUNT   PB(lpage, loff + 4)
+#define T_START pl(tpage, toff)
+#define T_END   pl(tpage, toff + 4)
+#define T_FLAGS PB(tpage, toff + 8)
+#define N_START pl(tpage, toff + 0x0A)
+#define N_END   pl(tpage, toff + 0x0E)
+#define N_FLAGS PB(tpage, toff + 0x12)
+#define LEVELS  (*(unsigned char *)PW(mpage, moff + 0x0C))
+
+    *nrc = 0x22;
+    put_l(mpage, moff + 6, 0);
+    for (n = PB(mpage, moff + 0x0A); n > 0; n--) {
+        unsigned req = PW(mpage, moff);
+
+        put_l(mpage, moff + 6, (ADDR << 8) + *(unsigned char *)req);
+        PW(mpage, moff) = req + 1;
+    }
+    if (LEN == 0)
+        return;
+    while (COUNT != 0 && !done) {
+        put_l(mpage, moff + 6, ADDR & 0x1FFFFFUL);
+        a = ADDR;
+        if (a < T_START || a > T_END) {
+            COUNT--;
+            toff += 10;
+            continue;
+        }
+        if (a + LEN - 1 > T_END) {
+            /* on into the next regions while they follow without a gap */
+            for (;;) {
+                if (T_END + 1 != N_START || COUNT == 0)
+                    break;
+                if ((LEVELS & T_FLAGS & N_FLAGS) == 0) {
+                    *nrc = 0x33;
+                    COUNT = 0;
+                    continue;
+                }
+                end = ADDR + LEN - 1;
+                if (end > N_END) {
+                    COUNT--;
+                    toff += 10;
+                    continue;
+                }
+                len = N_END - ADDR + 1;
+                if (!(LEN > len))
+                    *nrc = 0;
+                COUNT = 0;
+            }
+            done = 1;
+            continue;
+        }
+        if (LEN > T_END - a + 1) {
+            done = 1;
+            continue;
+        }
+        *nrc = (LEVELS & T_FLAGS) ? 0 : 0x33;
+        done = 1;
+    }
 }

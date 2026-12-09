@@ -1288,6 +1288,21 @@ Ported (each with its difftest and mutation check):
   a mask bit past the compared bytes, a message length the entry check
   already fixed). 28998 to 28730 bytes (with 0.2.52).
 
+- 2026-12-09: the memory request's range check
+  (BL_Check_Address_Range_Access, into `bsw/boot_kwp_mem.c` with its
+  callers 23H/3DH; kwp_compression.a66 calls it too) and the download's
+  range classification (BL_Flash_ClassifyOpAddrRange, near, into
+  `bsw/boot_flash.c`). The range check walks the region table and runs on
+  into the regions that follow without a gap; the asm wrote the request and
+  the limit through DPP0 set to their page (offsets below 4000H), the C
+  through paged pointers. Its own test (test_boot_rangecheck) builds region
+  tables in RAM. The C re-reads the request's 32-bit fields at each use as
+  the asm did; caching them in locals made it larger and slower (spills),
+  so it stays: 26% more instructions, the bootloader 28730 to 28974 bytes.
+  Mutants killed but two that don't build and three equivalent (a
+  threshold the earlier test decides, two starts the later checks also
+  give 0).
+
 A bootloader that differs between the images broke assumptions in the
 harness and in tests; changed with this first port:
 
