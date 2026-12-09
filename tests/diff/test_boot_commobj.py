@@ -138,6 +138,45 @@ def frames(rng):
     return v
 
 
+# the records' callbacks: a stub in RAM that stores R12 (what they get: the
+# tag index or the handle; R13-R15 are their callers' leftovers) at 0C5C0H
+# (+10H's) and at 0C5C2H (+18H's: a stub at 0C5B0H)
+CB, CB_REGS, CB18 = 0xC5A0, 0xC5C0, 0xC5B0
+CB_CODE = bytes([0xF6, 0xFC]) + CB_REGS.to_bytes(2, "little") + b"\xdb\x00"
+CB18_CODE = bytes([0xF6, 0xFC]) + (CB_REGS + 2).to_bytes(2, "little") + b"\xdb\x00"
+
+
+def machine(rng):
+    """the state machines: the records' callbacks (+10H, +18H) the RAM stub,
+    the mailboxes' states 0-10 or random, timers 0, 1, 2 or random, block
+    sizes and separation times 0 or small, sent counts around them, the
+    tags' mailboxes 0-3, the result byte the CAN2 poll returns (0C194H)
+    random"""
+    v = frames(rng)
+    recs = bytearray(v[RECS])
+    for k in range(4):
+        recs[28 * k + 0x10:28 * k + 0x14] = w(CB) + w(0)
+        recs[28 * k + 0x18:28 * k + 0x1C] = w(CB18) + w(0)
+        recs[28 * k + 1] = rng.randrange(4)
+    mbx = bytearray(v[MBX])
+    for k in range(4):
+        mbx[16 * k:16 * k + 2] = w(rng.choice((0, 1, 1, 2, rng.getrandbits(16))))
+        mbx[16 * k + 4] = rng.choice(list(range(11)) + [rng.getrandbits(8)])
+        mbx[16 * k + 5] = rng.choice((0, 1, 2, rng.getrandbits(8)))
+        mbx[16 * k + 6] = rng.choice((0, 0, 5, rng.getrandbits(8)))
+        mbx[16 * k + 9] = rng.choice((0, 1, 2, rng.getrandbits(8)))
+        mbx[16 * k + 0x0E] = rng.getrandbits(8)
+    tags = bytearray(v[TAGS])
+    for k in range(5):
+        tags[8 * k + 2] = rng.randrange(4)
+    v.update({RECS: bytes(recs), MBX: bytes(mbx), TAGS: bytes(tags), CB: CB_CODE, CB18: CB18_CODE, CB_REGS: bytes(8),
+              0xC194: bytes([rng.choice((0, 1, rng.getrandbits(8)))]),
+              "R12": rng.getrandbits(8) << 8 | rng.randrange(5)})
+    return v
+
+
+SM = dict(watch=(("CommObj_Tp_BuildConsecFrame", 1), ("CommObj_Tp_OnRxFrame", 1), ("CommObj_Tp_TxStateMachine", 1)),
+          stubs=("CommObj_Tp_BuildConsecFrame", "CommObj_Tp_OnRxFrame"))
 TX = dict(watch=(("BL_CAN2_Tx_Dispatch", "R14", "R13", "bytes", 3),), stubs=("BL_CAN2_Tx_Dispatch",))
 TESTS = [Case("CommObj_Manager_Init", init, returns=(), runs=1500),
          Case("CommObj_Tp_SetTxData", segment, returns=("RL4",), runs=2000),
@@ -147,6 +186,9 @@ TESTS = [Case("CommObj_Manager_Init", init, returns=(), runs=1500),
          Case("CommObj_Tp_BeginSend", frames, returns=("RL4",), runs=3000, **TX),
          Case("CommObj_Tp_BuildConsecFrame", frames, returns=(), runs=3000, **TX),
          Case("CommObj_Tp_SendFrame", frames, returns=(), runs=2000, **TX),
+         Case("CommObj_Tp_TxStateMachine", machine, returns=(), runs=4000, **SM),
+         Case("CommObj_Tp_Dispatch", machine, returns=(), runs=3000, **SM),
+         Case("CommObj_Service_All", machine, returns=(), runs=3000, **SM),
          Case("CommObj_SetPendingByHandle", pending, returns=("RL4",), runs=2000),
          Case("?CommObj_Helper1", manager, returns=(), runs=500),
          Case("?CommObj_Helper2", manager, returns=(), runs=100)]

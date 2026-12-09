@@ -446,23 +446,10 @@ BOOTLOW SECTION CODE AT 00000H
         DW      SOF BL_Kline_Service_Dispatch, SEG BL_Kline_Service_Dispatch          ; 0x0033C
         DW      SOF BL_Kline_Service_Dispatch, SEG BL_Kline_Service_Dispatch          ; 0x00340
         DB      001H,000H,030H,003H,000H,000H
-        DW      SOF L_B286          ; 0x0034A
-        DW      SOF L_B2EA          ; 0x0034C
-        DW      SOF L_B16E          ; 0x0034E
-        DW      SOF L_B33E          ; 0x00350
-        DW      SOF L_B33E          ; 0x00352
-        DW      SOF L_B22A          ; 0x00354
-        DW      SOF L_B30A          ; 0x00356
-        DW      SOF L_B3C8          ; 0x00358
-        DW      SOF L_B3C8          ; 0x0035A
-        DW      SOF L_B3C8          ; 0x0035C
-        DW      SOF L_B3D8          ; 0x0035E
-        DW      SOF L_B3CC          ; 0x00360
-        DW      SOF L_B3D0          ; 0x00362
-        DW      SOF L_B3D0          ; 0x00364
-        DW      SOF L_B3E0          ; 0x00366
-        DW      SOF L_B3E0          ; 0x00368
-        DW      SOF L_B3D4          ; 0x0036A
+        ; 0x0034A-0x0036B: CommObj_Tp_TxStateMachine's (7) and CommObj_Tp_Dispatch's
+        ; (10) state tables; their C (bsw/boot_commobj.c) has switches, nothing reads these
+        DW      0, 0, 0, 0, 0, 0, 0          ; 0x0034A
+        DW      0, 0, 0, 0, 0, 0, 0, 0, 0, 0          ; 0x00358
         DB      058H,0E5H,004H,001H,001H,000H,0AEH,0C1H,007H,000H,000H,000H,001H,001H,000H,000H
         DB      006H,000H,010H,000H,001H,000H,000H,000H,000H,000H,000H,000H
         DW      SOF KWP_Disp_RespFlush_Ch0, SEG KWP_Disp_RespFlush_Ch0          ; 0x00388

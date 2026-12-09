@@ -1364,6 +1364,17 @@ Ported (each with its difftest and mutation check):
   into the stacks, and R12 and the next 2 registers alone. Mutants all
   killed. 27854 to 27446 bytes.
 
+- 2026-12-09: the transport's state machines into `bsw/boot_commobj.c`:
+  CommObj_Tp_TxStateMachine (a frame sent, by the mailbox's state),
+  CommObj_Tp_Dispatch (the mailboxes' timers and their expiry) and
+  CommObj_Service_All (the polled channels). Page 0's two jump tables at
+  034AH and 0358H became switches; their words are zeroed in boot_low and
+  their arms' PUBLIC lines are gone. The application's comm_build.c calls
+  TxStateMachine by the bootloader's link address: its macro now uses the
+  C symbol's (upper case) name. The records' callbacks are a RAM stub that
+  stores R12 alone (the tag index or the handle they get; R13-R15 are the
+  callers' leftovers). Mutants all killed. 27446 to 27268 bytes.
+
 A bootloader that differs between the images broke assumptions in the
 harness and in tests; changed with this first port:
 

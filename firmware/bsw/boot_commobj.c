@@ -36,10 +36,17 @@ unsigned char CommObj_Tp_SubmitSegment(unsigned h, unsigned buf, unsigned lenp, 
 unsigned char CommObj_Tp_BeginSend(unsigned h, unsigned len) __asm__("COMMOBJ_TP_BEGINSEND");
 void CommObj_Tp_BuildConsecFrame(unsigned h) __asm__("COMMOBJ_TP_BUILDCONSECFRAME");
 void CommObj_Tp_SendFrame(unsigned h, unsigned status) __asm__("COMMOBJ_TP_SENDFRAME");
+void CommObj_Tp_TxStateMachine(unsigned i) __asm__("COMMOBJ_TP_TXSTATEMACHINE");
+void CommObj_Tp_Dispatch(void) __asm__("COMMOBJ_TP_DISPATCH");
+void CommObj_Service_All(void) __asm__("COMMOBJ_SERVICE_ALL");
 
 /* elsewhere in the bootloader */
 void CommObj_InitMailboxByHandle(unsigned h) __asm__("COMMOBJ_INITMAILBOXBYHANDLE");
 void BL_CAN2_Tx_Dispatch(unsigned co, unsigned len, unsigned data) __asm__("BL_CAN2_TX_DISPATCH");
+void BL_CAN2_Poll_Dispatch(unsigned co, unsigned char *out) __asm__("BL_CAN2_POLL_DISPATCH");
+void CommObj_Tp_OnRxFrame(unsigned i) __asm__("COMMOBJ_TP_ONRXFRAME");
+
+typedef void (*fn1)(unsigned);
 
 #define W(a) (*(unsigned *)(a))
 #define B(a) (*(unsigned char *)(a))
@@ -358,4 +365,152 @@ void CommObj_Tp_SendFrame(unsigned h, unsigned status)
     *(unsigned *)mbx = pw(rpage, roff + 4);
     ((unsigned *)pm)[7] |= 0x0010;
     BL_CAN2_Tx_Dispatch(co, n, (unsigned)f);
+}
+
+/* the tag list (the descriptor's +8: 8 bytes each, +0 the CAN2 channel
+   word, +2 the mailbox) */
+static unsigned char tag_mailbox(unsigned i)
+{
+    return pb(pw(MGR_PAGE, MGR_OFF + 0x0A), pw(MGR_PAGE, MGR_OFF + 8) + 2 + ((unsigned)(unsigned char)i << 3));
+}
+
+/* a record's far callback (+10H when sent, +18H on a timeout) */
+static void record_callback(unsigned roff, unsigned rpage, unsigned at, unsigned arg)
+{
+    ((fn1)((unsigned long)pw(rpage, roff + at + 2) << 16 | pw(rpage, roff + at)))(arg);
+}
+
+/* a frame of tag i's mailbox went out: by the mailbox's state (page 0's
+   jump table at 034AH did it: now 0, the C has its switch) the message
+   done (its record's +10H callback, the tag index in R12 as the asm left
+   it), the flow control awaited, the next consecutive frame or its
+   separation time, or a flow control's end */
+void CommObj_Tp_TxStateMachine(unsigned i)
+{
+    unsigned char m = tag_mailbox(i), *mbx = (unsigned char *)mailbox(m), p;
+    unsigned roff = rec_off(m), rpage = REC_PAGE;
+    unsigned char *cb;
+
+    switch (mbx[4]) {
+    case 1:                             /* a single frame */
+        cb = ctrlblk(pb(rpage, roff + 9));
+        *(unsigned *)mbx = 0;
+        mbx[4] = 0;
+        ((unsigned *)mbx)[7] |= 0x0001;
+        cb[0x0B] &= 0xFE;
+        ((unsigned *)mbx)[7] &= 0xFFFD;
+        record_callback(roff, rpage, 0x10, i);
+        break;
+    case 2:                             /* the first frame: a flow control awaited */
+        mbx[4] = 5;
+        *(unsigned *)mbx = pw(rpage, roff + 6);
+        ((unsigned *)mbx)[7] |= 0x0008;
+        break;
+    case 3:                             /* a consecutive frame */
+        cb = ctrlblk(pb(rpage, roff + 9));
+        *(unsigned *)mbx = 0;
+        if (*(unsigned *)(cb + 4) < ((unsigned *)mbx)[1]) {
+            if (mbx[9] < mbx[5] || mbx[5] == 0) {
+                if (mbx[6] != 0) {
+                    mbx[4] = 4;
+                    *(unsigned *)mbx = mbx[6];
+                } else {
+                    mbx[4] = 3;
+                    CommObj_Tp_BuildConsecFrame(m);
+                }
+            } else {                    /* the block's end: the next flow control */
+                mbx[9] = 0;
+                mbx[4] = 5;
+                *(unsigned *)mbx = pw(rpage, roff + 6);
+            }
+        } else {
+            mbx[4] = 0;
+            ((unsigned *)mbx)[7] |= 0x0001;
+            ((unsigned *)mbx)[7] &= 0xFFFD;
+            cb[0x0B] &= 0xFE;
+            record_callback(roff, rpage, 0x10, i);
+        }
+        break;
+    case 6:                             /* our flow control (go on): the partner waits */
+        p = pb(rpage, roff + 1);
+        mbx[4] = 0;
+        ((unsigned char *)mailbox(p))[4] = 0x0A;
+        *mailbox(p) = pw(rpage, rec_off(p) + 6);
+        break;
+    case 7:                             /* our flow control (overflow): both reset */
+        p = pb(rpage, roff + 1);
+        CommObj_InitMailboxByHandle(m);
+        CommObj_InitMailboxByHandle(p);
+        break;
+    }
+}
+
+/* the mailboxes' timers (+0, a word, counted down to 0 once): on the
+   expiry, by the state (page 0's jump table at 0358H did it), the next
+   consecutive frame or the message's end with a result (+0CH: 1 no
+   answer, 2 no flow control, 3 the partner's, 4 a timeout), the mailbox
+   reset and its record's +18H callback called with the handle */
+void CommObj_Tp_Dispatch(void)
+{
+    unsigned char *mb = (unsigned char *)MAILBOXES, r, st = 0xFF, fire = 0;
+    unsigned roff = pw(MGR_PAGE, MGR_OFF + 4), rpage = pw(MGR_PAGE, MGR_OFF + 6);
+    int h;
+
+    for (h = 0; h < (int)pb(MGR_PAGE, MGR_OFF); h++, mb += 16, roff += 0x1C) {
+        unsigned t = *(unsigned *)mb;
+
+        if (t != 0) {
+            *(unsigned *)mb = --t;
+            if (t == 0) {
+                fire = 1;
+                st = mb[4];
+            }
+        }
+        if (fire) {
+            r = 0;
+            switch (st) {
+            case 1: case 2: case 3: r = 1; break;
+            case 4: CommObj_Tp_BuildConsecFrame((unsigned char)h); break;
+            case 5: r = 3; break;
+            case 6: case 7: r = 2; break;
+            case 10: r = 4; break;
+            }
+            if (r != 0) {
+                CommObj_InitMailboxByHandle((unsigned char)h);
+                if (r == 2) {
+                    unsigned char *pm = (unsigned char *)mailbox(pb(rpage, roff + 1));
+
+                    pm[4] = 0;
+                    ((unsigned *)pm)[7] &= 0xFFEF;
+                }
+                mb[0x0C] = r;
+                record_callback(roff, rpage, 0x18, (unsigned char)h);
+            }
+        }
+        fire = 0;
+    }
+}
+
+/* each tag's mailbox with a frame under way (+0EH bit 4): the CAN2 channel
+   polled, a frame received or sent handled */
+void CommObj_Service_All(void)
+{
+    int i;
+    unsigned char st;
+
+    for (i = 0; i < (int)pb(MGR_PAGE, MGR_OFF + 1); i++) {
+        unsigned char m = tag_mailbox(i);
+
+        if (!(mailbox(m)[7] & 0x0010))
+            continue;
+        BL_CAN2_Poll_Dispatch(pw(pw(MGR_PAGE, MGR_OFF + 0x0A), pw(MGR_PAGE, MGR_OFF + 8) + ((unsigned)i << 3)), &st);
+        if (st == 0)
+            continue;
+        if (pb(REC_PAGE, rec_off(m)) == 0)
+            CommObj_Tp_OnRxFrame((unsigned char)i);
+        else {
+            mailbox(m)[7] &= 0xFFEF;
+            CommObj_Tp_TxStateMachine((unsigned char)i);
+        }
+    }
 }
