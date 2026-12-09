@@ -217,11 +217,16 @@ def flash(image_path):
     t.s.reset()
     t.s.set_adc(1, 0x2A0)
     t.s.run_for(5.0)
-    app = 0                 # the application calls the bootloader's CRC step: sample
-    for _ in range(100):
-        t.s.run_for(0.01)
+    # the application spends most of this second in the bootloader's CRC step
+    # (its background checks, through page 0): sample where the CPU is, at an
+    # interval that isn't a multiple of the scheduler's 10 ms tick (every
+    # 10 ms sample saw the same phase of it, so the count, about 20-30 of 100,
+    # moved with the layout); the bootloader's download loop never gets there
+    app = 0
+    for _ in range(1000):
+        t.s.run_for(0.000997)
         app += t.s.pc >= 0xA0000
-    out.append((b"reset", b"application" if app > 20 else b"bootloader"))
+    out.append((b"reset", b"application" if app > 50 else b"bootloader"))
     out.append((b"\x81", t.connect()))
     return out
 

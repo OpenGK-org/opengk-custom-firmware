@@ -133,7 +133,9 @@ def erase(rng):
     return v
 
 
-FLASH = dict(returns=(), memory=[(0x84000, 0x88000)], max_instructions=5_000_000)
+# 0E7A8H/0E7AAH: the driver's tick count and timer mark, from the timer at
+# 0FE52H: they depend on how many instructions ran before the driver did
+FLASH = dict(returns=(), memory=[(0x84000, 0x88000)], max_instructions=5_000_000, ram_mask=[(0xE7A8, 0xE7AC)])
 
 GUARDS = ("BL_Flash_Guard_Bank9_Pre_RetOk", "BL_Flash_Guard_Bank9_Post_RetOk", "BL_Flash_Guard_Bank10_Pre_RetOk",
           "BL_Flash_Guard_Bank10_Post_RetOk", "BL_Flash_GuardStub_RetOk_5", "BL_Flash_GuardStub_RetOk_6",
