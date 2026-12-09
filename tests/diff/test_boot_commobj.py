@@ -13,7 +13,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from difftest import Case                                      # noqa: E402
+from difftest import Case, USP                                 # noqa: E402
 
 REF = "0813045"     # last commit with the assembly version
 
@@ -61,7 +61,64 @@ def pending(rng):
     return v
 
 
+DATA, BUF, LENP = 0xC600, 0xC680, 0xC5F0
+
+
+def segment(rng):
+    """the segment routines: records of type 0/1 (receive/send), control
+    blocks pointing at data in RAM (0C600H) or 0, their lengths small or
+    random, their modes (the initial words' byte +4) 0, 1 or random,
+    mailbox lengths random; the handle, lengths, pointer (0C680H or 0) and
+    limit random around them; the sending's start (CommObj_Tp_BeginSend,
+    assembly in both) runs"""
+    v = manager(rng)
+    recs = bytearray(v[RECS])
+    for k in range(4):
+        recs[28 * k] = rng.choice((0, 1, 0, 1, rng.getrandbits(8)))
+    v[RECS] = bytes(recs)
+    cbs = bytearray(v[CBS])
+    init = bytearray(v[INIT])
+    for k in range(4):
+        cbs[12 * k:12 * k + 4] = w(rng.choice((DATA, DATA, 0))) + w(rng.choice((0, 4, 16, 0x0FFF, 0x1000,
+                                                                              rng.getrandbits(16))))
+        init[6 * k + 4] = rng.choice((0, 1, 0, 1, rng.getrandbits(8)))
+    mbx = bytearray(v[MBX])
+    for k in range(4):
+        mbx[16 * k + 2:16 * k + 4] = w(rng.choice((0, 4, 8, 16, 40)))     # a copy stays in the buffers
+    v.update({RECS: bytes(recs), CBS: bytes(cbs), INIT: bytes(init), MBX: bytes(mbx),
+              DATA: bytes(rng.getrandbits(8) for _ in range(64)),
+              BUF: bytes(rng.getrandbits(8) for _ in range(64)), LENP: w(rng.getrandbits(16)),
+              "R12": rng.getrandbits(8) << 8 | rng.choice((0, 1, 2, 3, 4)),
+              "R13": rng.choice((0, 2, 4, 16, rng.getrandbits(16))),
+              "R14": rng.choice((0, 4, 8, 16, 0x0FFF, 0x1000, rng.getrandbits(16))),
+              "R15": rng.choice((BUF, 0, rng.getrandbits(16)))})
+    return v
+
+
+def write(rng):
+    v = segment(rng)
+    v.update({"R14": rng.choice((0, 4, 8, 16, rng.getrandbits(6))), "R15": rng.choice((BUF, BUF, 0))})
+    v[USP] = w(rng.choice((0, 4, 16, 40, 0xFFFF)))     # the fifth argument (the limit), on the user stack
+    return v
+
+
+def send(rng):
+    v = segment(rng)
+    v.update({"R13": rng.choice((0, 4, 8, 16, 40, rng.getrandbits(16))), "R14": rng.choice((BUF, 0))})
+    return v
+
+
+def submit(rng):
+    v = segment(rng)
+    v.update({"R13": rng.choice((BUF, 0)), "R14": LENP, "R15": rng.choice((0, 4, 16, 40, 0xFFFF))})
+    return v
+
+
 TESTS = [Case("CommObj_Manager_Init", init, returns=(), runs=1500),
+         Case("CommObj_Tp_SetTxData", segment, returns=("RL4",), runs=2000),
+         Case("CommObj_Tp_Send", send, returns=("RL4",), runs=3000),
+         Case("CommObj_Tp_SubmitSegment", submit, returns=("RL4",), runs=3000),
+         Case("CommObj_Tp_WriteSegment", write, returns=("RL4",), runs=3000),
          Case("CommObj_SetPendingByHandle", pending, returns=("RL4",), runs=2000),
          Case("?CommObj_Helper1", manager, returns=(), runs=500),
          Case("?CommObj_Helper2", manager, returns=(), runs=100)]

@@ -1344,6 +1344,16 @@ Ported (each with its difftest and mutation check):
   cstart jumps. So does BL_download_service_loop for now: the main loop
   never returns, so difftest can't compare it, and only make kwp runs it.
 
+- 2026-12-09: the transport's segment routines into `bsw/boot_commobj.c`:
+  CommObj_Tp_SetTxData, CommObj_Tp_WriteSegment (its fifth argument on the
+  user stack, as the asm passed it and as the C convention does: the
+  caller pushes it, the callee finds it at [R0] on entry),
+  CommObj_Tp_Send and CommObj_Tp_SubmitSegment. The test passes
+  WriteSegment's fifth argument by writing it at difftest's USP, and lets
+  CommObj_Tp_BeginSend (assembly) run, since a stub would return its
+  leftover RL4. Mutants killed but one equivalent (BeginSend reads only
+  R12) and one that doesn't build. 28162 to 27854 bytes.
+
 A bootloader that differs between the images broke assumptions in the
 harness and in tests; changed with this first port:
 
