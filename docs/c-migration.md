@@ -1231,6 +1231,22 @@ Ported (each with its difftest and mutation check):
   equivalent ones (the seeds below 4000H, SetPenaltyDelay's 0 and 1) and
   two that don't build. 29894 to 29638 bytes.
 
+- 2026-12-09: `bsw/boot_kwp_entry.c`, the session entries: 10H
+  StartDiagnosticSession, the tester-present dispatch, a channel's status
+  class (page 0's jump table at 03F8H zeroed; the C has its own switch),
+  the receive channels' reset, entering the standard and the programming
+  session, the response's flush. The application's pointer table (read
+  through DPP1 at 44xxH) as linear 0A04xxH. Some of its entries point back
+  into the bootloader by name (the mailbox status, the segment submit, the
+  pending clear, the transmit data). The test stubs the transport and the
+  session set-up and watches them with only the arguments they take:
+  difftest's `watch` takes ("NAME", n), R12 and the next n-1 registers (the
+  rest are their callers' leftovers). The mailboxes' base (0C1AAH) points
+  at RAM, the pending clear is stubbed (it writes where random descriptors
+  say), and the application's handle lookup runs (a stub would hand back
+  its own address's low byte). Mutants killed but two equivalent and the
+  programming flag kept across the stubbed restart. 29638 to 29580 bytes.
+
 A bootloader that differs between the images broke assumptions in the
 harness and in tests; changed with this first port:
 

@@ -117,7 +117,8 @@ class Case:
     watch       calls to compare, in order: function names, or (name, ptr, len) to
                 also compare the len bytes at ptr (register names: ("NAME", "R14",
                 "R15"), or a data address and a count: ("NAME", 0xE7BC, 4), the
-                bytes alone); R12-R15 are recorded at each entry, but for ("NAME",)
+                bytes alone), or ("NAME", n): R12 and the next n-1 registers alone
+                (what the callee takes); R12-R15 are recorded at each entry, but for ("NAME",)
                 (a function that takes none). A ptr into the stacks
                 (a word on the user stack, compiler issue 36) is recorded as
                 "stack" and its bytes left out.
@@ -257,11 +258,14 @@ class Image:
                 name, ptr, ln, args = w, None, None, True
             elif len(w) == 1:                   # ("NAME",): the call alone, no registers
                 (name,), ptr, ln, args = w, None, None, False
+            elif len(w) == 2:                   # ("NAME", n): its first n arguments, R12 on
+                (name, args), ptr, ln = w, None, None
             else:
                 (name, ptr, ln), args = w, not isinstance(w[1], int)
 
             def record(s, name=name, ptr=ptr, ln=ln, args=args):
-                regs = tuple(s.r[i] for i in range(12, 16)) if args else ()
+                n = 4 if args is True else args or 0
+                regs = tuple(s.r[i] for i in range(12, 12 + n))
                 data = None
                 if isinstance(ptr, int):          # a fixed data address and length
                     data = bytes(s.read(s.data_address(ptr), ln))

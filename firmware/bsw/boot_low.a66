@@ -479,16 +479,9 @@ BOOTLOW SECTION CODE AT 00000H
         DB      001H,000H,000H,000H,0FFH,0FFH,0FFH,0FFH,002H,000H,001H,000H,0FFH,0FFH,0FFH,0FFH
         DB      003H,000H,002H,000H,0FFH,0FFH,0FFH,0FFH,003H,003H,000H,002H,078H,003H,000H,000H
         DB      0CCH,003H,000H,000H,06CH,003H,000H,000H,0B6H,0C1H,0E6H,0C1H
-        DW      SOF L_B836          ; 0x003F8
-        DW      SOF L_B83A          ; 0x003FA
-        DW      SOF L_B836          ; 0x003FC
-        DW      SOF L_B83A          ; 0x003FE
-        DW      SOF L_B83A          ; 0x00400
-        DW      SOF L_B83E          ; 0x00402
-        DW      SOF L_B832          ; 0x00404
-        DW      SOF L_B842          ; 0x00406
-        DW      SOF L_B84A          ; 0x00408
-        DW      SOF L_B846          ; 0x0040A
+        ; 0x003F8-0x0040B: KWP_CommObj_GetStatusClass's status table (ten arms); its C
+        ; (bsw/boot_kwp_entry.c) has a switch of its own, nothing reads these
+        DW      0, 0, 0, 0, 0, 0, 0, 0, 0, 0          ; 0x003F8
         DB      080H,025H,000H,000H
         ; SID 0x10 selector 05: request exact 125000 baud (24 MHz, BRS=0, reload=5).
         DB      000H,04BH,000H,000H,000H,096H,000H,000H,000H,0E1H,000H,000H,048H,0E8H,001H,000H
