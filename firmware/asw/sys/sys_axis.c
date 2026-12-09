@@ -12,10 +12,7 @@
 
 #include "zone_syms.h"
 #include "../rt/ip.h"
-
-void Get_Word_Y_Axis(unsigned off, unsigned pag, unsigned x) __asm__("GET_WORD_Y_AXIS");
-unsigned Read_Table_Indexed(unsigned off, unsigned pag) __asm__("READ_TABLE_INDEXED");
-void Get_Byte_X_Axis(unsigned off, unsigned pag, unsigned x) __asm__("GET_BYTE_X_AXIS");
+#include "rt.h"
 
 /* the index of the breakpoint of a word axis at or below x to y_idx */
 void Get_Word_Y_Axis(unsigned off, unsigned pag, unsigned x)

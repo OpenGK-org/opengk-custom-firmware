@@ -11,8 +11,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
-
-unsigned long SMARTRA_gen_challenge_lcg(void) __asm__("SMARTRA_GEN_CHALLENGE_LCG");
+#include "asw/imob/imob.h"
 
 unsigned long SMARTRA_gen_challenge_lcg(void)
 {

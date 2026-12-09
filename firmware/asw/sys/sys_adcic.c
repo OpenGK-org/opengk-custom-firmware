@@ -24,9 +24,8 @@
 #include <c166.h>
 #include <reg167.h>
 #include "zone_syms.h"
+#include "asw/sys/sys.h"
 
-void Set_lv_err_com_resp_imob(void) __asm__("SET_LV_ERR_COM_RESP_IMOB");
-void Reset_ADCIC_4da(void) __asm__("RESET_ADCIC_4DA");
 void Reset_P3_4f0(void) __asm__("RESET_P3_4F0");
 void Reset_CC10IC_514(void) __asm__("RESET_CC10IC_514");
 

@@ -9,12 +9,10 @@
 #include "cal.h"
 #include "rt.h"
 #include "evlog.h"
+#include "asw/asw.h"
 
-void Reset_lv_ch_294(void) __asm__("RESET_LV_CH_294");
-void CatHeat_Coord(void) __asm__("CATHEAT_COORD");
 void Log_Event_f96a(void) __asm__("LOG_EVENT_F96A");
 void Calc_CatHeat_State_2(void) __asm__("CALC_CATHEAT_STATE_2");
-void Calc_MAF_Int_CH(void) __asm__("CALC_MAF_INT_CH");
 
 #define BIT(n) (1U << (n))
 #define t_ti   ZS_U16(lv_cat_f6fc)     /* heating time left, injection */

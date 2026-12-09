@@ -9,14 +9,7 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void Set_iga_bas_cor_a10(void) __asm__("SET_IGA_BAS_COR_A10");
-void Calc_IGA_Bas_Cor(void) __asm__("CALC_IGA_BAS_COR");
-void Init_IGA_Dif_Min_Ext(void) __asm__("INIT_IGA_DIF_MIN_EXT");
-void Calc_IGA_Dif_Min_Ext_Lim(void) __asm__("CALC_IGA_DIF_MIN_EXT_LIM");
-void Calc_IGA_Bas(void) __asm__("CALC_IGA_BAS");
-void Reset_cVar1_bb2(void) __asm__("RESET_CVAR1_BB2");
-void Calc_IGA_Min(void) __asm__("CALC_IGA_MIN");
+#include "asw/iga/iga.h"
 
 #define BIT(n) (1U << (n))
 #define TST(w, n) (((w) & BIT(n)) != 0)

@@ -19,17 +19,7 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void Diag_LS_Up_Response(unsigned r8 __attribute__((c166_regparam("R8"))),
-                         unsigned r9 __attribute__((c166_regparam("R9"))))
-    __asm__("DIAG_LS_UP_RESPONSE");
-void Diag_LS_Down_Response(unsigned r8 __attribute__((c166_regparam("R8"))),
-                           unsigned r9 __attribute__((c166_regparam("R9"))))
-    __asm__("DIAG_LS_DOWN_RESPONSE");
-void Calc_LS_Cur_Up(void) __asm__("CALC_LS_CUR_UP");
-void Calc_LS_Cur_Up_2(void) __asm__("CALC_LS_CUR_UP_2");
-void Calc_LS_Cur_Down(void) __asm__("CALC_LS_CUR_DOWN");
-void Calc_LS_Cur_Down_2(void) __asm__("CALC_LS_CUR_DOWN_2");
+#include "asw/asw.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 

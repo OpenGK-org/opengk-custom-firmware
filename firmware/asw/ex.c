@@ -7,13 +7,10 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "asw/asw.h"
+#include "asw/seg/seg.h"
 
-void Calc_prs_ex(void) __asm__("CALC_PRS_EX");
-void Calc_prs_ex_c47b(void) __asm__("CALC_PRS_EX_C47B");
 void Calc_Seg_T_Mes(void) __asm__("CALC_SEG_T_MES");
-void Set_state_iv(void) __asm__("SET_STATE_IV");
-void Calc_ER_Seg_Nr(void) __asm__("CALC_ER_SEG_NR");
-void Calc_Drv0_Er_Osc(void) __asm__("CALC_DRV0_ER_OSC");
 
 void Calc_prs_ex(void)
 {

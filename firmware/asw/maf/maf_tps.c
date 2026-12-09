@@ -12,14 +12,9 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void Reset_sum_maf_tps_plaus_diag_2_9f0(void) __asm__("RESET_SUM_MAF_TPS_PLAUS_DIAG_2_9F0");
-void Diag_MAF_Sensor(void) __asm__("DIAG_MAF_SENSOR");
-void Diag_MAF_TPS_Ratio(void) __asm__("DIAG_MAF_TPS_RATIO");
-void DTC_Update_Debounced(unsigned rec, unsigned dtc, unsigned inc, unsigned max)
-    __asm__("DTC_UPDATE_DEBOUNCED");
-void Diag_MAF_TPS_Plaus_1(void) __asm__("DIAG_MAF_TPS_PLAUS_1");
-void Diag_MAF_TPS_Plaus_2(void) __asm__("DIAG_MAF_TPS_PLAUS_2");
+#include "asw/dtc/dtc.h"
+#include "asw/maf/maf.h"
+#include "asw/plaus/plaus.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define err2 lv_err_maf_tps_ratio_2

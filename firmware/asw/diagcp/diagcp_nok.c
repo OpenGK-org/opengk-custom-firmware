@@ -9,19 +9,14 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "asw/diagcp/diagcp.h"
+#include "asw/dtp/dtp.h"
+#include "asw/plaus/plaus.h"
 
 void Reset_lv_err_maf_tps_ratio_2_110(void) __asm__("RESET_LV_ERR_MAF_TPS_RATIO_2_110");
 void ClrBits_lv_diagcp_cdn_nok_116(void) __asm__("CLRBITS_LV_DIAGCP_CDN_NOK_116");
-void DiagCP_Set_Config(void) __asm__("DIAGCP_SET_CONFIG");
-void DiagCP_Precond(void) __asm__("DIAGCP_PRECOND");
 void Reset_lv_diagcp_cdn_nok_1f8(void) __asm__("RESET_LV_DIAGCP_CDN_NOK_1F8");
-void DiagCP_Collect_Samples(void) __asm__("DIAGCP_COLLECT_SAMPLES");
 void DiagCP_Collect_Reset(void) __asm__("DIAGCP_COLLECT_RESET");
-void _near Acq_DiagCP_Pressure(void) __asm__("ACQ_DIAGCP_PRESSURE");
-void _near Delay_Dc397(unsigned x) __asm__("DELAY_DC397");
-void DiagCP_Acq_Dtp(void) __asm__("DIAGCP_ACQ_DTP");
-void Log_Event_f94a(void) __asm__("LOG_EVENT_F94A");
-void Log_Event_f97a(void) __asm__("LOG_EVENT_F97A");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define err2 lv_err_maf_tps_ratio_2

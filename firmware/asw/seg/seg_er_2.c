@@ -20,17 +20,13 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "asw/seg/seg.h"
 
 typedef unsigned char u8;
 
 int _near Mul_Div_S16(int a, int b, int c) __asm__("MUL_DIV_S16");
 unsigned _near RetC_0_ae0(void) __asm__("RETC_0_AE0");
 void _near Advance_Buffer_2(unsigned *p, unsigned n, unsigned x) __asm__("ADVANCE_BUFFER_2");
-void _near Calc_IV_Off_ER(void) __asm__("CALC_IV_OFF_ER");
-void _near Calc_ER_Thd_Adapt_2(void) __asm__("CALC_ER_THD_ADAPT_2");
-void _near Calc_Mis_Detect_Cond(void) __asm__("CALC_MIS_DETECT_COND");
-void _near Calc_ER_Av_Seg(void) __asm__("CALC_ER_AV_SEG");
-void _near Diag_IV_Misfire(void) __asm__("DIAG_IV_MISFIRE");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define IGA  lv_iga_dif_max_er

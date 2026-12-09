@@ -6,12 +6,10 @@
 #include <c166.h>
 #include "zone_syms.h"
 #include "rt.h"
+#include "asw/asw.h"
+#include "nvm.h"
 
-void Calc_TI_CO_IS(void) __asm__("CALC_TI_CO_IS");
-void NVM_Save_s63e(void) __asm__("NVM_SAVE_S63E");
 void Reset_Dc97a_c38(void) __asm__("RESET_DC97A_C38");
-void Elevated_Write_Routine_prg_zone_wrapper(unsigned lo, unsigned hi, unsigned src, unsigned n)
-    __asm__("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define nvm_off ZS_U16(diag_f890)

@@ -16,14 +16,7 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void Calc_TQI_Min_Pu(void) __asm__("CALC_TQI_MIN_PU");
-void Reset_tqi_req_slow_2d6(void) __asm__("RESET_TQI_REQ_SLOW_2D6");
-void Reset_tq_msr_int_306(void) __asm__("RESET_TQ_MSR_INT_306");
-void ClrBits_lv_asr_act_30e(void) __asm__("CLRBITS_LV_ASR_ACT_30E");
-void Calc_TQI_ASR_FAST(void) __asm__("CALC_TQI_ASR_FAST");
-void Calc_TQI_MSR(void) __asm__("CALC_TQI_MSR");
-void Calc_TQI_Req_MinMax(void) __asm__("CALC_TQI_REQ_MINMAX");
+#include "asw/tqi/tqi.h"
 
 #define BIT(n) (1U << (n))
 #define TST(w, n) (((w) & BIT(n)) != 0)

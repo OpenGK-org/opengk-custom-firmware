@@ -7,13 +7,7 @@
 #include "cal.h"
 #include "rt.h"
 #include "iumpr.h"
-
-void Reset_state_rbm_ls_down_swt_ef0(void) __asm__("RESET_STATE_RBM_LS_DOWN_SWT_EF0");
-void ClrBits_state_rbm_ls_down_swt_efa(void) __asm__("CLRBITS_STATE_RBM_LS_DOWN_SWT_EFA");
-void Calc_RBM_LS_Down_Swt(void) __asm__("CALC_RBM_LS_DOWN_SWT");
-void Reset_state_rbm_vls_down_plaus_f8a(void) __asm__("RESET_STATE_RBM_VLS_DOWN_PLAUS_F8A");
-void ClrBits_state_rbm_vls_down_plaus_f94(void) __asm__("CLRBITS_STATE_RBM_VLS_DOWN_PLAUS_F94");
-void Calc_RBM_VLS_Down_Plaus(void) __asm__("CALC_RBM_VLS_DOWN_PLAUS");
+#include "asw/rbm/rbm.h"
 
 #define BIT(n) (1U << (n))
 #define swt   state_rbm_ls_down_swt

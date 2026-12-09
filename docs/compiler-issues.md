@@ -60,6 +60,7 @@ checked against openc166 0.7.44 and openc166-llvm 0.2.35, which the build pins
 | 49 | The 5WY19 board has no flash behind CS1: the bootloader can't erase or program | fixed (openc166 0.7.76) |
 | 50 | A far read with a constant segment loads the segment into a register every iteration (EXTS Rn), and copy loops address base + index | fixed (0.2.48) |
 | 51 | clang crashes (SIGSEGV) in the branch relaxation pass on the bootloader's 31H handler | fixed (0.2.52) |
+| 52 | A `c166_regparam` in a callee-saved register, passed on unchanged, is saved and restored and blocks the tail call | open |
 
 ## 1. Near data assumes DPPn = n (blocker for C data)
 
@@ -2228,4 +2229,38 @@ relaxing the out-of-range bit test on that unanalyzable block crashed; the
 rewrite now waits until after relaxation when a conditional branch comes
 first (lit test CodeGen/C166/branch-relax-return.ll). The case is back in
 the switch.
+
+## 52. A `c166_regparam` in a callee-saved register, passed on unchanged, is saved and restored and blocks the tail call
+
+**Component:** back end (openc166-llvm 0.2.52, `-Os`). Performance only.
+
+Found when the shared headers made three hidden register inputs explicit
+(`IVVT_MesStep_Start` passing R6 to `IVVT_OCV_Meas_1`, `Sched_Diag_Tasks` and
+`Set_Conf_VIN_Diag` passing R8 down to `Find_Fmy_Slot`). Before, the C left
+the register alone and the callee read it as it arrived; with the value a
+parameter the code is the same but for a save and restore of the register
+around the body, and the last call is `CALLS` + `RETS` instead of `JMPS`.
+The register is callee-saved and nothing in the function changes it, so
+neither is needed. [repro/issue52_regparam_passthrough.c](repro/issue52_regparam_passthrough.c):
+
+    clang --target=c166 -mabi=small -Os -std=c99 -ffreestanding -fno-builtin \
+          -nostdlibinc -S -o - docs/repro/issue52_regparam_passthrough.c
+
+gives
+
+    MOV     [-R0], R8
+    CALLS   SEG H, SOF H
+    CALLS   SEG G, SOF G
+    MOV     R8, [R0+]
+    RETS
+
+where `CALLS SEG H, SOF H` and `JMPS SEG G, SOF G` would do. In `LS_Diag_Group_2`
+(asw/cat/cat_ls.c), which passes R9 to `Calc_LSH_Up_OBD2_Temp` and
+`Diag_LS_Up_Response`, the value is also kept in R6 and copied to R9 before
+each call, with R6 spilled.
+
+**Firmware meanwhile:** nothing; it costs 4-10 bytes
+in each of cop.c, vin.c, ivvt_cam_3.c and cat_ls.c (a word of stack each).
+
+**State:** open.
 

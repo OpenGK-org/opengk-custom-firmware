@@ -13,9 +13,7 @@
  */
 #include <c166.h>
 #include <reg167.h>
-
-void Reset_CC28IC_e22(void) __asm__("RESET_CC28IC_E22");
-void Output_CC12_P2_12_Disable(void) __asm__("OUTPUT_CC12_P2_12_DISABLE");
+#include "asw/sys/sys.h"
 
 void Reset_CC28IC_e22(void)
 {

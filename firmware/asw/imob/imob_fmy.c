@@ -22,6 +22,9 @@
 #include <c166.h>
 #include "zone_syms.h"
 #include "cal.h"
+#include "asw/dtc/dtc.h"
+#include "asw/imob/imob.h"
+#include "asw/sys/sys.h"
 
 void SMARTRA_auth_protocol_sm(void) __asm__("SMARTRA_AUTH_PROTOCOL_SM");
 void _near SMARTRA_auth_step1_Init_arm(void) __asm__("SMARTRA_AUTH_STEP1_INIT_ARM");
@@ -33,12 +36,6 @@ void _near SMARTRA_auth_step6_VerifyResp_arm(void) __asm__("SMARTRA_AUTH_STEP6_V
 void _near SMARTRA_auth_step7_WriteKey_arm(void) __asm__("SMARTRA_AUTH_STEP7_WRITEKEY_ARM");
 void _near Imob_CommErr_DTC_V2(void) __asm__("IMOB_COMMERR_DTC_V2");
 void _near L_BD656(void) __asm__("L_BD656");
-void SMARTRA_flush_RX_buffers(void) __asm__("SMARTRA_FLUSH_RX_BUFFERS");
-void SMARTRA_load_response_compare(const unsigned char *key, const unsigned char *id,
-                                   const unsigned char *chal) __asm__("SMARTRA_LOAD_RESPONSE_COMPARE");
-unsigned long SMARTRA_gen_challenge_lcg(void) __asm__("SMARTRA_GEN_CHALLENGE_LCG");
-void SMARTRA_disable(void) __asm__("SMARTRA_DISABLE");
-void DTC_Update_Immediate(unsigned rec, unsigned dtc) __asm__("DTC_UPDATE_IMMEDIATE");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define U8(n)  ZS_U8(n)

@@ -13,55 +13,38 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "asw/asw.h"
+#include "asw/cam/cam.h"
+#include "asw/cat/cat.h"
+#include "asw/comm/comm.h"
+#include "asw/conf/conf.h"
+#include "asw/cp/cp.h"
+#include "asw/diagcp/diagcp.h"
+#include "asw/evap/evap.h"
+#include "asw/iga/iga.h"
+#include "asw/is/is.h"
+#include "asw/ivvt/ivvt.h"
+#include "asw/lam/lam.h"
+#include "asw/lamb/lamb.h"
+#include "asw/lo/lo.h"
+#include "asw/maf/maf.h"
+#include "asw/plaus/plaus.h"
+#include "asw/rbm/rbm.h"
+#include "asw/scc/scc.h"
+#include "asw/seg/seg.h"
+#include "asw/slv/slv.h"
+#include "asw/stuck/stuck.h"
+#include "asw/sys/sys.h"
+#include "asw/teg/teg.h"
+#include "asw/th/th.h"
+#include "asw/ti/ti.h"
+#include "asw/tipr/tipr.h"
+#include "asw/toil/toil.h"
+#include "asw/tooth/tooth.h"
+#include "asw/vls/vls.h"
+#include "asw/vs/vs.h"
 
-void EngState_TrailThrottle(void) __asm__("ENGSTATE_TRAILTHROTTLE");
-void Calc_MAF_Dif_CH_Cond(void) __asm__("CALC_MAF_DIF_CH_COND");
-void Calc_t_pu(void) __asm__("CALC_T_PU");
-void Calc_PL_State_FromVS(void) __asm__("CALC_PL_STATE_FROMVS");
 void Calc_t_min_pu(void) __asm__("CALC_T_MIN_PU");
-
-#define X(n, s) void n(void) __asm__(s);
-X(AcComp_AccIn_Alt, "ACCOMP_ACCIN_ALT") X(AcComp_AccIn_Reset, "ACCOMP_ACCIN_RESET")
-X(AcComp_StartCond, "ACCOMP_STARTCOND") X(Calc_AST_Enrich, "CALC_AST_ENRICH")
-X(Calc_Ctr_Stop_FSD, "CALC_CTR_STOP_FSD") X(Calc_ER_Adapt_State, "CALC_ER_ADAPT_STATE")
-X(Calc_FSD_Precond, "CALC_FSD_PRECOND") X(Calc_Fac_WF_VO, "CALC_FAC_WF_VO")
-X(Calc_IGA_St, "CALC_IGA_ST") X(Calc_LSH_Up_Init, "CALC_LSH_UP_INIT")
-X(Calc_Mis_Ctr_Voltage, "CALC_MIS_CTR_VOLTAGE") X(Calc_TIA_TCO_Plaus, "CALC_TIA_TCO_PLAUS")
-X(Calc_Thermostat_Diag_State, "CALC_THERMOSTAT_DIAG_STATE") X(CanPurge_Reset_Gated, "CANPURGE_RESET_GATED")
-X(CanPurge_SetAct, "CANPURGE_SETACT") X(CanPurge_Set_Close_4, "CANPURGE_SET_CLOSE_4")
-X(CatHeat_Coord, "CATHEAT_COORD") X(DiagCP_Collect_Samples, "DIAGCP_COLLECT_SAMPLES")
-X(DiagCP_Precond, "DIAGCP_PRECOND") X(Diag_DTC_dd1a2, "DIAG_DTC_DD1A2")
-X(Diag_DTC_dd1da, "DIAG_DTC_DD1DA") X(IVVT_CamSp_Group, "IVVT_CAMSP_GROUP")
-X(Init_TOil_Model, "INIT_TOIL_MODEL") X(Init_WF_SegCtr, "INIT_WF_SEGCTR")
-X(LSH_Down_Heater_Start, "LSH_DOWN_HEATER_START") X(LS_Up_OBD2_Freq_Gated, "LS_UP_OBD2_FREQ_GATED")
-X(Lookup_TI_AST_CP, "LOOKUP_TI_AST_CP") X(Nop_b60cc, "NOP_B60CC")
-X(OBD_Readiness_Grp3, "OBD_READINESS_GRP3") X(Reset_Dc2d1_03a, "RESET_DC2D1_03A")
-X(Reset_Dc33d_612, "RESET_DC33D_612") X(Reset_LS_State_Group_2, "RESET_LS_STATE_GROUP_2")
-X(Reset_RBM_Soft, "RESET_RBM_SOFT") X(Reset_TI_CH, "RESET_TI_CH")
-X(Reset_ctr_cold_st_3c2, "RESET_CTR_COLD_ST_3C2") X(Reset_lv_err_maf_tps_ratio_2_24e, "RESET_LV_ERR_MAF_TPS_RATIO_2_24E")
-X(Reset_n_max_thd_49e, "RESET_N_MAX_THD_49E") X(Reset_sVar1_694, "RESET_SVAR1_694")
-X(Reset_state_rbm_cam_dif_ivvt_in_654, "RESET_STATE_RBM_CAM_DIF_IVVT_IN_654")
-X(Reset_state_rbm_ls_down_swt_ef0, "RESET_STATE_RBM_LS_DOWN_SWT_EF0")
-X(Reset_state_rbm_lsh_down_obd2_0ac, "RESET_STATE_RBM_LSH_DOWN_OBD2_0AC")
-X(Reset_state_rbm_lsh_up_obd2_864, "RESET_STATE_RBM_LSH_UP_OBD2_864")
-X(Reset_state_rbm_tco_plaus_86a, "RESET_STATE_RBM_TCO_PLAUS_86A")
-X(Reset_state_rbm_tco_stuck_04a, "RESET_STATE_RBM_TCO_STUCK_04A")
-X(Reset_state_rbm_tco_stuck_rng_0e2, "RESET_STATE_RBM_TCO_STUCK_RNG_0E2")
-X(Reset_state_rbm_th_det_746, "RESET_STATE_RBM_TH_DET_746")
-X(Reset_state_rbm_tia_plaus_16e, "RESET_STATE_RBM_TIA_PLAUS_16E")
-X(Reset_state_rbm_toil_stuck_374, "RESET_STATE_RBM_TOIL_STUCK_374")
-X(Reset_state_rbm_vls_down_plaus_f8a, "RESET_STATE_RBM_VLS_DOWN_PLAUS_F8A")
-X(Reset_state_rbm_vls_up_frq_5bc, "RESET_STATE_RBM_VLS_UP_FRQ_5BC")
-X(Reset_state_rbm_vls_up_plaus_50e, "RESET_STATE_RBM_VLS_UP_PLAUS_50E")
-X(Reset_toil_mes_max_diag_fca, "RESET_TOIL_MES_MAX_DIAG_FCA") X(Set_Df97e_702, "SET_DF97E_702")
-X(Set_RBM_Cat_Diag_State, "SET_RBM_CAT_DIAG_STATE") X(Set_state_rbm_cps_mecha_34c, "SET_STATE_RBM_CPS_MECHA_34C")
-X(Set_state_rbm_dtp_noise_2c2, "SET_STATE_RBM_DTP_NOISE_2C2")
-X(Set_state_rbm_leak_large_46e, "SET_STATE_RBM_LEAK_LARGE_46E")
-X(Set_state_rbm_leak_small_3d0, "SET_STATE_RBM_LEAK_SMALL_3D0")
-X(Set_state_rbm_maf_dif_ch_204, "SET_STATE_RBM_MAF_DIF_CH_204") X(Set_ti_er_ad_f5c, "SET_TI_ER_AD_F5C")
-X(Tail_Calc_N_SP_Add_Cat_b92, "TAIL_CALC_N_SP_ADD_CAT_B92")
-X(UpdBits_lv_iga_tra_knk_ce6, "UPDBITS_LV_IGA_TRA_KNK_CE6") X(exhaust_gas_sub, "EXHAUST_GAS_SUB")
-#undef X
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define cdn lv_cdn_diag_maf_dif_ch_int

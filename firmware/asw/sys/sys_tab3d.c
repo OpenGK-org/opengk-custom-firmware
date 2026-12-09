@@ -14,19 +14,13 @@
  * R4 (RL4 from the byte tables).
  */
 #include "../rt/ip.h"
+#include "rt.h"
 
 struct ip3d {
     unsigned data, data_pag;
     unsigned ax1, ax1_pag;
     unsigned ax2, ax2_pag;
 };
-
-unsigned Get_Byte_3D_Table_DWord_XByte_YByte(const struct ip3d *t, unsigned x, unsigned y)
-    __asm__("GET_BYTE_3D_TABLE_DWORD_XBYTE_YBYTE");
-unsigned Get_Word_3D_Table_DWord_XByte_YByte(const struct ip3d *t, unsigned x, unsigned y)
-    __asm__("GET_WORD_3D_TABLE_DWORD_XBYTE_YBYTE");
-unsigned Get_Byte_3D_Table_DWord_XWord_YWord(const struct ip3d *t, unsigned x, unsigned y)
-    __asm__("GET_BYTE_3D_TABLE_DWORD_XWORD_YWORD");
 
 /* bax: both axes of bytes; bd: table of bytes */
 IP_INLINE unsigned rd3d(const struct ip3d *t, unsigned x, unsigned y, int bax, int bd)

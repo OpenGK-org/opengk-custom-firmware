@@ -16,15 +16,9 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void Calc_Cat_Eff_Ratio(void) __asm__("CALC_CAT_EFF_RATIO");
-void Calc_Cat_MMV(void) __asm__("CALC_CAT_MMV");
-void Diag_Cat_Eff_Main(void) __asm__("DIAG_CAT_EFF_MAIN");
-
-void DiagCP_SetActive(void) __asm__("DIAGCP_SETACTIVE");
-void Diag_DTC_dd282(void) __asm__("DIAG_DTC_DD282");
-void Set_lv_act_diagcps(void) __asm__("SET_LV_ACT_DIAGCPS");
-void Set_lv_act_diagcps_43F8(void) __asm__("SET_LV_ACT_DIAGCPS_43F8");
+#include "asw/asw.h"
+#include "asw/cat/cat.h"
+#include "asw/dtc/dtc.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define inh lv_inh_fsd_cp

@@ -14,6 +14,15 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "asw/asw.h"
+#include "asw/bank/bank.h"
+#include "asw/cam/cam.h"
+#include "asw/diag/diag.h"
+#include "asw/knk/knk.h"
+#include "asw/mem/mem.h"
+#include "asw/seg/seg.h"
+#include "asw/tps/tps.h"
+#include "asw/tq/tq.h"
 
 #define ARM(f, n) unsigned char _near f(void) __asm__(n);
 ARM(Reset_Adapt_Group, "RESET_ADAPT_GROUP") ARM(Reset_Adapt_Group_2, "RESET_ADAPT_GROUP_2")
@@ -22,15 +31,6 @@ ARM(KWP_Reset_Adapt_LamGate, "KWP_RESET_ADAPT_LAMGATE") ARM(KWP_Reset_ER_Adapt, 
 ARM(KWP_Reset_IGA_ER_Mem, "KWP_RESET_IGA_ER_MEM") ARM(KWP_Reset_CPPWM_AdMem, "KWP_RESET_CPPWM_ADMEM")
 ARM(KWP_Reset_Adapt_PlGate, "KWP_RESET_ADAPT_PLGATE") ARM(KWP_Reset_Cam_Edges, "KWP_RESET_CAM_EDGES")
 ARM(return_error_code_0x31_out_of_range, "RETURN_ERROR_CODE_0X31_OUT_OF_RANGE")
-unsigned char KWP_io_adaptive_values_adjustment(unsigned char lid) __asm__("KWP_IO_ADAPTIVE_VALUES_ADJUSTMENT");
-
-#define V(f, n) void f(void) __asm__(n);
-V(Calc_Cam_Ref_Edges, "CALC_CAM_REF_EDGES") V(Calc_ER_Thd_Adapt, "CALC_ER_THD_ADAPT")
-V(Calc_TPS_AD_MMV_IS, "CALC_TPS_AD_MMV_IS") V(Init_IGA_Knk_Adapt, "INIT_IGA_KNK_ADAPT")
-V(Reset_TQ_Dif_IS_Ad, "RESET_TQ_DIF_IS_AD") V(Reset_cppwm_ad_mem_ee0, "RESET_CPPWM_AD_MEM_EE0")
-V(Reset_ctr_cold_st_b96, "RESET_CTR_COLD_ST_B96") V(Reset_iga_er_ad_mem_142, "RESET_IGA_ER_AD_MEM_142")
-V(Set_maf_fac_alti_mmv_7a6, "SET_MAF_FAC_ALTI_MMV_7A6")
-V(Set_ratio_tqi_bas_max_stnd_2_750, "SET_RATIO_TQI_BAS_MAX_STND_2_750") V(Tail_f0c400c_918, "TAIL_F0C400C_918")
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define CDN lv_cdn_diag_maf_dif_ch_int

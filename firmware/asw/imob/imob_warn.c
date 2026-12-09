@@ -14,15 +14,12 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "asw/dtc/dtc.h"
+#include "asw/imob/imob.h"
 
-void Imob_DTC_update_comms(void) __asm__("IMOB_DTC_UPDATE_COMMS");
-void SMARTRA_auth_begin(void) __asm__("SMARTRA_AUTH_BEGIN");
-void SMARTRA_auth_post_update(void) __asm__("SMARTRA_AUTH_POST_UPDATE");
-void Imob_Update_WarnLamp(unsigned code) __asm__("IMOB_UPDATE_WARNLAMP");
 void Imob_WarnLamp_Dly(void) __asm__("IMOB_WARNLAMP_DLY");
 void Imob_SetFmy_2(void) __asm__("IMOB_SETFMY_2");
 void Imob_Ign_Delay(void) __asm__("IMOB_IGN_DELAY");
-void DTC_Update_Immediate(unsigned rec, unsigned dtc) __asm__("DTC_UPDATE_IMMEDIATE");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define fmy lv_fmy_imob

@@ -6,10 +6,7 @@
 #include "cal.h"
 #include "rt.h"
 #include "iumpr.h"
-
-void Set_RBM_Cat_Diag_State(void) __asm__("SET_RBM_CAT_DIAG_STATE");
-void Set_RBM_Cat_Diag_State_2(void) __asm__("SET_RBM_CAT_DIAG_STATE_2");
-void Calc_RBM_Cat_Diag(void) __asm__("CALC_RBM_CAT_DIAG");
+#include "asw/cat/cat.h"
 
 #define BIT(n) (1U << (n))
 #define state state_rbm_cat_diag

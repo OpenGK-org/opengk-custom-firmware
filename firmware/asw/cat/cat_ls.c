@@ -17,6 +17,13 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "asw/asw.h"
+#include "asw/cat/cat.h"
+#include "asw/comm/comm.h"
+#include "asw/lam/lam.h"
+#include "asw/plaus/plaus.h"
+#include "asw/rbm/rbm.h"
+#include "asw/vls/vls.h"
 
 #define RP(r) __attribute__((c166_regparam(r)))
 
@@ -24,26 +31,6 @@ void Calc_Cat_Temp_Dly(void) __asm__("CALC_CAT_TEMP_DLY");
 void Set_lv_cam_ad_di_ivvt_b5d8(void) __asm__("SET_LV_CAM_AD_DI_IVVT_B5D8");
 void LS_Diag_Group_1(unsigned r8 RP("R8"), unsigned r9 RP("R9")) __asm__("LS_DIAG_GROUP_1");
 void LS_Diag_Group_2(unsigned r6 RP("R6"), unsigned r7 RP("R7"), unsigned r8 RP("R8")) __asm__("LS_DIAG_GROUP_2");
-
-void Diag_LS_Down_Response(unsigned r8 RP("R8"), unsigned r9 RP("R9")) __asm__("DIAG_LS_DOWN_RESPONSE");
-void Diag_LS_Up_Response(unsigned r8 RP("R8"), unsigned r9 RP("R9")) __asm__("DIAG_LS_UP_RESPONSE");
-void Calc_Lam_Ctl_Limits(unsigned r7 RP("R7")) __asm__("CALC_LAM_CTL_LIMITS");
-void Calc_TI_AD_ADD_MMV(unsigned r6 RP("R6")) __asm__("CALC_TI_AD_ADD_MMV");
-
-#define V(f, n) void f(void) __asm__(n);
-V(Calc_MAF_MMV_Dly, "CALC_MAF_MMV_DLY") V(Calc_LS_Down_Sig, "CALC_LS_DOWN_SIG")
-V(Diag_DTC_dd220, "DIAG_DTC_DD220") V(Diag_DTC_dd22e, "DIAG_DTC_DD22E")
-V(Diag_Cat_Eff_VlsDown, "DIAG_CAT_EFF_VLSDOWN") V(Diag_FSD_CP_VlsDown, "DIAG_FSD_CP_VLSDOWN")
-V(Calc_LSH_Down_OBD2_Temp, "CALC_LSH_DOWN_OBD2_TEMP") V(Calc_RBM_LSH_Down_OBD2, "CALC_RBM_LSH_DOWN_OBD2")
-V(Calc_RBM_LS_Down_Swt, "CALC_RBM_LS_DOWN_SWT") V(Calc_RBM_VLS_Down_Plaus, "CALC_RBM_VLS_DOWN_PLAUS")
-V(Calc_Inh_FSD_CP, "CALC_INH_FSD_CP") V(Calc_Cat_VLS_Diag, "CALC_CAT_VLS_DIAG")
-V(Calc_LS_Up_Amplitude, "CALC_LS_UP_AMPLITUDE") V(Diag_DTC_dd1dab, "DIAG_DTC_DD1DAB")
-V(Diag_DTC_dd1f6, "DIAG_DTC_DD1F6") V(Diag_DTC_dd212, "DIAG_DTC_DD212") V(Diag_DTC_dd204, "DIAG_DTC_DD204")
-V(Calc_LSH_Up_OBD2_Temp, "CALC_LSH_UP_OBD2_TEMP") V(Check_CatStruct_Stub, "CHECK_CATSTRUCT_STUB")
-V(Calc_RBM_VLS_Up_Plaus, "CALC_RBM_VLS_UP_PLAUS") V(Calc_RBM_VLS_Up_Frq, "CALC_RBM_VLS_UP_FRQ")
-V(Calc_RBM_LSH_Up_OBD2, "CALC_RBM_LSH_UP_OBD2") V(CanPurge_Set_Close_3, "CANPURGE_SET_CLOSE_3")
-V(Check_fd66_Stub, "CHECK_FD66_STUB") V(Calc_LS_Up_Switching, "CALC_LS_UP_SWITCHING")
-V(Calc_Cat_MMV, "CALC_CAT_MMV") V(Diag_Cat_Eff_Main, "DIAG_CAT_EFF_MAIN") V(Calc_DynWatch_DYW, "CALC_DYNWATCH_DYW")
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define CAT state_cat_diag
@@ -195,7 +182,7 @@ void LS_Diag_Group_2(unsigned r6 RP("R6"), unsigned r7 RP("R7"), unsigned r8 RP(
     }
     if (U8(diag_c243) == 0) {
         Diag_DTC_dd204();
-        Calc_LSH_Up_OBD2_Temp();
+        Calc_LSH_Up_OBD2_Temp(r9);
         Check_CatStruct_Stub();
         Calc_RBM_VLS_Up_Plaus();
         Calc_RBM_VLS_Up_Frq();

@@ -33,29 +33,13 @@
  * back to 24H. All descriptors have offsets below 4000H.
  */
 #include "ip.h"
+#include "rt.h"
 
 struct ip3d {
     unsigned data, data_pag;
     unsigned ax1, ax1_pag;
     unsigned ax2, ax2_pag;
 };
-
-unsigned Get_IP_Word_3D_Table_DWord_XWord_YWord(const struct ip3d *t, unsigned x, unsigned y)
-    __asm__("GET_IP_WORD_3D_TABLE_DWORD_XWORD_YWORD");
-unsigned char Get_IP_Byte_3D_Table_DWord_XWord_YByte(const struct ip3d *t, unsigned x, unsigned y)
-    __asm__("GET_IP_BYTE_3D_TABLE_DWORD_XWORD_YBYTE");
-unsigned Get_IP_Word_3D_Table_DWord_XWord_YByte(const struct ip3d *t, unsigned x, unsigned y)
-    __asm__("GET_IP_WORD_3D_TABLE_DWORD_XWORD_YBYTE");
-unsigned char Get_IP_Byte_3D_Table_DWord_XByte_YByte(const struct ip3d *t, unsigned x, unsigned y)
-    __asm__("GET_IP_BYTE_3D_TABLE_DWORD_XBYTE_YBYTE");
-unsigned Get_IP_Word_3D_Table_DWord_XByte_YWord(const struct ip3d *t, unsigned x, unsigned y)
-    __asm__("GET_IP_WORD_3D_TABLE_DWORD_XBYTE_YWORD");
-unsigned Get_IP_Word_3D_Table_DWord_XByte_YByte(const struct ip3d *t, unsigned x, unsigned y)
-    __asm__("GET_IP_WORD_3D_TABLE_DWORD_XBYTE_YBYTE");
-unsigned char Get_IP_Byte_3D_Table_DWord_XByte_YWord(const struct ip3d *t, unsigned x, unsigned y)
-    __asm__("GET_IP_BYTE_3D_TABLE_DWORD_XBYTE_YWORD");
-unsigned char Get_IP_Byte_3D_Table_DWord_XWord_YWord(const struct ip3d *t, unsigned x, unsigned y)
-    __asm__("GET_IP_BYTE_3D_TABLE_DWORD_XWORD_YWORD");
 
 /* b1, b2: axis 1 and 2 of bytes; bd: table of bytes (else words) */
 IP_INLINE unsigned ip3d(const struct ip3d *t, unsigned x, unsigned y,

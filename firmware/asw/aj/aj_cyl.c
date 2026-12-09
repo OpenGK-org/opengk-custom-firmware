@@ -7,20 +7,13 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void CylCalc_Group_1(void) __asm__("CYLCALC_GROUP_1");
-void Set_lv_act_aj(void) __asm__("SET_LV_ACT_AJ");
-void CylCalc_Group_2(void) __asm__("CYLCALC_GROUP_2");
-void CylCalc_Group_3(void) __asm__("CYLCALC_GROUP_3");
-void Lookup_Df389_Tia(void) __asm__("LOOKUP_DF389_TIA");
-void Calc_Fac_IGA_Max_Knk(void) __asm__("CALC_FAC_IGA_MAX_KNK");
-void Lookup_Dc3b5_TqAddCh(void) __asm__("LOOKUP_DC3B5_TQADDCH");
-void Calc_N_SP_IS_Base(void) __asm__("CALC_N_SP_IS_BASE");
-void Calc_IGA_TempFac(void) __asm__("CALC_IGA_TEMPFAC");
-void Reset_cVar1_bb2(void) __asm__("RESET_CVAR1_BB2");
-void Reset_sVar1_7f6(void) __asm__("RESET_SVAR1_7F6");
-void Calc_Lamb_Ref_Add_TCO(void) __asm__("CALC_LAMB_REF_ADD_TCO");
-void Calc_WallFilm_Seg_2(void) __asm__("CALC_WALLFILM_SEG_2");
+#include "asw/aj/aj.h"
+#include "asw/asw.h"
+#include "asw/iga/iga.h"
+#include "asw/is/is.h"
+#include "asw/knk/knk.h"
+#include "asw/lamb/lamb.h"
+#include "asw/seg/seg.h"
 
 void CylCalc_Group_1(void)
 {

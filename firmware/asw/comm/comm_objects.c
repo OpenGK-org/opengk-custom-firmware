@@ -20,12 +20,7 @@
 #include <c166.h>
 #include <reg167.h>
 #include "zone_syms.h"
-
-void CCP_Connect_ArmCanObjects(void) __asm__("CCP_CONNECT_ARMCANOBJECTS");
-void CCP_Rebuild_CanDaqObjects(void) __asm__("CCP_REBUILD_CANDAQOBJECTS");
-void CAN_wipe_recurring_msg_obj_from_buffer_(unsigned char *rec) __asm__("CAN_WIPE_RECURRING_MSG_OBJ_FROM_BUFFER_");
-void Move_xFF_items__from_PTR_R12_to_PTR_R13(volatile unsigned char *dst, const unsigned char *src, unsigned n)
-    __asm__("MOVE_XFF_ITEMS__FROM_PTR_R12_TO_PTR_R13");
+#include "asw/comm/comm.h"
 
 #define C2W(a) (*(volatile unsigned *)(a))
 #define DAQ_OBJ ((unsigned *)0xE16CU)
@@ -65,14 +60,14 @@ void CCP_Rebuild_CanDaqObjects(void)
             w[1] = d[0];
             w[2] = d[1] & 0xF8FF;
             o[6] = (unsigned char)((((unsigned)l[3] << 2) | (b1 << 1) | ((d[1] & 0x0100) >> 6)) << 2);
-            Move_xFF_items__from_PTR_R12_to_PTR_R13(o + 7, DATA, 8);
+            Move_xFF_items__from_PTR_R12_to_PTR_R13((unsigned char *)o + 7, DATA, 8);
             DAQ_OBJ[i] = 0;
         } else {
             w[0] = 0x5555;
             w[1] = 0xFFFF;
             w[2] = 0xFFFF;
             o[6] = 0;
-            Move_xFF_items__from_PTR_R12_to_PTR_R13(o + 7, DATA, 8);
+            Move_xFF_items__from_PTR_R12_to_PTR_R13((unsigned char *)o + 7, DATA, 8);
         }
     }
     C2W(0xEE00) &= 0xFFFE;

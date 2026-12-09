@@ -19,25 +19,10 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "asw/comm/comm.h"
 
 void CCP_Init(void) __asm__("CCP_INIT");
 void L_A53AE(void) __asm__("L_A53AE");
-void CCP_Resp_Dispatch(unsigned char *m) __asm__("CCP_RESP_DISPATCH");
-unsigned char CCP_Svc_Prog_DAQ(unsigned char *m) __asm__("CCP_SVC_PROG_DAQ");
-
-void CCP_Prog_State(void) __asm__("CCP_PROG_STATE");
-void CCP_DAQ_Security(void) __asm__("CCP_DAQ_SECURITY");
-void CCP_Reset_State(void) __asm__("CCP_RESET_STATE");
-/* its result is RL6, which it sets on some paths only: the caller's
-   otherwise, 0 in CCP_Svc_Prog_DAQ */
-unsigned char CCP_Svc_Conn_Security(unsigned char *m, unsigned r6 __attribute__((c166_regparam("R6"))))
-    __asm__("CCP_SVC_CONN_SECURITY");
-/* the same, where the result isn't used */
-void conn_security(unsigned char *m) __asm__("CCP_SVC_CONN_SECURITY");
-void CCP_Cmd_StateMachine(unsigned char *m) __asm__("CCP_CMD_STATEMACHINE");
-void CCP_Set_EngineFlags(unsigned char *m) __asm__("CCP_SET_ENGINEFLAGS");
-void Move_xFF_items__from_PTR_R12_to_PTR_R13(unsigned char *dst, const unsigned char *src, unsigned n)
-    __asm__("MOVE_XFF_ITEMS__FROM_PTR_R12_TO_PTR_R13");
 
 #define U8(n) ZS_U8(n)
 #define U16(n) ZS_U16(n)
@@ -58,7 +43,7 @@ void CCP_Init(void)
 
 void L_A53AE(void)
 {
-    conn_security((unsigned char *)0xFAF4U);
+    CCP_Svc_Conn_Security((unsigned char *)0xFAF4U, 0);
 }
 
 void CCP_Resp_Dispatch(unsigned char *m)
@@ -75,15 +60,15 @@ void CCP_Resp_Dispatch(unsigned char *m)
         U8(ccp_d7bc) = m[0] == 0x1D ? 0x17 : 0x18;
         CCP_Svc_Prog_DAQ(AT(ccp_d7bc));
         U8(ccp_d7b8) = m[0] == 0x1D ? 0x1A : 0x1B;
-        conn_security(AT(ccp_d7b8));
+        CCP_Svc_Conn_Security(AT(ccp_d7b8), 0);
         break;
     case 0x1F:
         U8(ccp_d7b8) = 0x19;
-        conn_security(AT(ccp_d7b8));
+        CCP_Svc_Conn_Security(AT(ccp_d7b8), 0);
         break;
     case 0x20:
         U8(ccp_d7b8) = 0x1C;
-        conn_security(AT(ccp_d7b8));
+        CCP_Svc_Conn_Security(AT(ccp_d7b8), 0);
         m[2] = U8(ccp_d7ba);
         break;
     default:

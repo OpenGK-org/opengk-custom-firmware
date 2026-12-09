@@ -14,13 +14,10 @@
 #include <c166.h>
 #include "zone_syms.h"
 #include "rt.h"
+#include "asw/asw.h"
+#include "asw/dtc/dtc.h"
 
-void DTC_Update_Immediate(unsigned char *rec, const unsigned char *desc) __asm__("DTC_UPDATE_IMMEDIATE");
 void DTC_Calc_Activation(unsigned char *rec, const unsigned char *desc) __asm__("DTC_CALC_ACTIVATION");
-void DTC_Calc_Activation_MIL(unsigned mask) __asm__("DTC_CALC_ACTIVATION_MIL");
-
-void DTC_Capture_FreezeFrame(void) __asm__("DTC_CAPTURE_FREEZEFRAME");
-void DTC_Update_Status_MIL(unsigned char *rec, const unsigned char *desc) __asm__("DTC_UPDATE_STATUS_MIL");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define B(a) (*(unsigned char *)(a))
@@ -104,7 +101,7 @@ static void update(unsigned char *rec, const unsigned char *desc, int activation
         rec[1] = 0xFF;
         if (activation && rec[0x0C] == 0)
             rec[0x0C] = 1;
-        DTC_Update_Status_MIL(rec, desc);
+        DTC_Update_Status_MIL((unsigned)rec, (unsigned)desc);
         rec[3] = 0x28;
         if (rec[2] < 0xFF)
             rec[2]++;
@@ -112,13 +109,15 @@ static void update(unsigned char *rec, const unsigned char *desc, int activation
         if ((dtc_status_work & 0x0F) != result)
             copy_env(rec, desc);
         rec[0] = (dtc_status_work & 0xF0) | result;
-        DTC_Update_Status_MIL(rec, desc);
+        DTC_Update_Status_MIL((unsigned)rec, (unsigned)desc);
     }
     result = 0;
 }
 
-void DTC_Update_Immediate(unsigned char *rec, const unsigned char *desc)
+void DTC_Update_Immediate(unsigned rec_addr, unsigned desc_addr)
 {
+    unsigned char *rec = (unsigned char *)rec_addr;
+    const unsigned char *desc = (const unsigned char *)desc_addr;
     update(rec, desc, 0);
 }
 
@@ -168,6 +167,6 @@ void DTC_Calc_Activation_MIL(unsigned mask)
             rec[2]++;
     }
     result = 8;
-    DTC_Update_Status_MIL(rec, MIL_DESC);
+    DTC_Update_Status_MIL((unsigned)rec, (unsigned)MIL_DESC);
     result = 0;
 }

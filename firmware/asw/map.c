@@ -11,10 +11,8 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void _near Acq_AMP_Mes(void) __asm__("ACQ_AMP_MES");
-void _near Calc_AirCharge_Model(void) __asm__("CALC_AIRCHARGE_MODEL");
-void OGK_EstimateBoost(void) __asm__("OGK_ESTIMATEBOOST");
+#include "asw/asw.h"
+#include "custom/custom.h"
 
 #define BIT(n) (1U << (n))
 #define TST(w, n) (((w) & BIT(n)) != 0)

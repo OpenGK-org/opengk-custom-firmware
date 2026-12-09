@@ -5,12 +5,12 @@
  * which the assembly built as (offset + k) | page << 14 (low word, an OR,
  * not an add) and page >> 2 (high word). xor_routine (comm_scan.a66) is a
  * reflected CRC-16 from 0FH over n bytes at page offset and page.
- * Include after zone_syms.h.
  */
 #ifndef NVM_H
 #define NVM_H
 
 #include <c166.h>
+#include "zone_syms.h"
 
 void Elevated_Write_Routine_prg_zone_wrapper(unsigned lo, unsigned hi, unsigned src, unsigned n)
     __asm__("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER");

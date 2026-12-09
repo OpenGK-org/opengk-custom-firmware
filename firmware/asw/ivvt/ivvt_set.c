@@ -9,9 +9,9 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "asw/ivvt/ivvt.h"
 
 void SetBits_lv_cam_ad_di_ivvt_066(void) __asm__("SETBITS_LV_CAM_AD_DI_IVVT_066");
-void IVVT_Set_RamPtr_3(void) __asm__("IVVT_SET_RAMPTR_3");
 
 void SetBits_lv_cam_ad_di_ivvt_066(void)
 {

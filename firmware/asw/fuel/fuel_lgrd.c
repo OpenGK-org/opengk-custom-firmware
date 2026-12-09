@@ -11,8 +11,7 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-unsigned _near Calc_FuelFlow_Lgrd(unsigned tgt, unsigned cur) __asm__("CALC_FUELFLOW_LGRD");
+#include "asw/fuel/fuel.h"
 
 unsigned _near Calc_FuelFlow_Lgrd(unsigned tgt, unsigned cur)
 {

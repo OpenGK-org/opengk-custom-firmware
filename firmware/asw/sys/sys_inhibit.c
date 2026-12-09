@@ -18,11 +18,7 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "nvm.h"
-
-void Calc_Cat_Diag_Inhibit(void) __asm__("CALC_CAT_DIAG_INHIBIT");
-void Calc_Cat_Diag_Inhibit_2(void) __asm__("CALC_CAT_DIAG_INHIBIT_2");
-void NVM_Restore_s5dc(void) __asm__("NVM_RESTORE_S5DC");
-void Set_Cat_Diag_Inh(void) __asm__("SET_CAT_DIAG_INH");
+#include "asw/sys/sys.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define ANY(w, m) (((w) & (m)) != 0)

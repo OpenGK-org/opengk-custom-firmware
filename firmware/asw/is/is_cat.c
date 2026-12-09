@@ -17,14 +17,9 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "asw/is/is.h"
 
-void Init_N_SP_IS(void) __asm__("INIT_N_SP_IS");
-void Tail_Calc_N_SP_Add_Cat_b92(void) __asm__("TAIL_CALC_N_SP_ADD_CAT_B92");
-void Calc_N_SP_IS_Sel(void) __asm__("CALC_N_SP_IS_SEL");
-void Calc_N_SP_IS_Base(void) __asm__("CALC_N_SP_IS_BASE");
 void Calc_N_SP_Add_Cat(void) __asm__("CALC_N_SP_ADD_CAT");
-void Calc_N_SP_IS_Cor(void) __asm__("CALC_N_SP_IS_COR");
-void Calc_N_DIF(void) __asm__("CALC_N_DIF");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define puls lv_maf_puls

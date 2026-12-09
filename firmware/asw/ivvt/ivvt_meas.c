@@ -23,10 +23,10 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "asw/ivvt/ivvt.h"
 
 typedef unsigned char u8;
 
-void IVVT_CamMeas_Dispatch(const unsigned *rec) __asm__("IVVT_CAMMEAS_DISPATCH");
 u8 _near IVVT_CamMeas_St0_Init(const unsigned *rec, unsigned m, unsigned s) __asm__("IVVT_CAMMEAS_ST0_INIT");
 u8 _near IVVT_CamMeas_St1_WaitMove(const unsigned *rec, unsigned m, unsigned s) __asm__("IVVT_CAMMEAS_ST1_WAITMOVE");
 u8 _near IVVT_CamMeas_St2_WaitSettle(const unsigned *rec, unsigned m, unsigned s)
@@ -35,8 +35,6 @@ u8 _near IVVT_CamMeas_St3_Confirm(const unsigned *rec, unsigned m, unsigned s) _
 u8 _near IVVT_CamMeas_St4_Timeout(const unsigned *rec, unsigned m, unsigned s) __asm__("IVVT_CAMMEAS_ST4_TIMEOUT");
 u8 _near IVVT_CamMeas_St5_Done(const unsigned *rec, unsigned m, unsigned s) __asm__("IVVT_CAMMEAS_ST5_DONE");
 void _near IVVT_CamMeas_Trip(void) __asm__("IVVT_CAMMEAS_TRIP");
-_Bool Diag_IVVT_SetDTC_d61e(unsigned r) __asm__("DIAG_IVVT_SETDTC_D61E");
-_Bool Set_IVVT_Trip_Avl(unsigned r12) __asm__("SET_IVVT_TRIP_AVL");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define B(p, k) (*(u8 *)((p) + (k)))

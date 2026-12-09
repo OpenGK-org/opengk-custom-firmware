@@ -8,12 +8,9 @@
 #include "rt.h"
 #include "iumpr.h"
 #include "evlog.h"
+#include "asw/th/th.h"
 
-void Set_Df97e_702(void) __asm__("SET_DF97E_702");
 void Log_Event_f97e(void) __asm__("LOG_EVENT_F97E");
-void Reset_state_rbm_th_det_746(void) __asm__("RESET_STATE_RBM_TH_DET_746");
-void ClrBits_state_rbm_th_det_750(void) __asm__("CLRBITS_STATE_RBM_TH_DET_750");
-void Calc_RBM_Th_Det(void) __asm__("CALC_RBM_TH_DET");
 
 #define BIT(n) (1U << (n))
 #define state state_rbm_th_det

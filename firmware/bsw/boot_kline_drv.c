@@ -31,37 +31,16 @@
 #include <c166.h>
 #include <reg167.h>
 #include "zone_syms.h"
+#include "bsw/boot.h"
 
 void BL_Kline_OnTxBufIrq(void) __asm__("BL_KLINE_ONTXBUFIRQ");
 void BL_Kline_TxByte_Handler(unsigned, unsigned, unsigned, unsigned) __asm__("BL_KLINE_TXBYTE_HANDLER");
 void BL_Kline_OnRxIrq(unsigned, unsigned, unsigned, unsigned) __asm__("BL_KLINE_ONRXIRQ");
 void BL_Kline_ChannelOp(unsigned, unsigned, unsigned, unsigned) __asm__("?BL_KLINE_CHANNELOP");
-unsigned long q_BL_Kline_BaudSelect(unsigned off, unsigned page) __asm__("Q_BL_KLINE_BAUDSELECT");
-unsigned long BL_Kline_GetAchievableBaudrate(unsigned ch, unsigned lo, unsigned hi)
-    __asm__("BL_KLINE_GETACHIEVABLEBAUDRATE");
-unsigned long BL_Kline_GetChannelStatus(unsigned ch) __asm__("BL_KLINE_GETCHANNELSTATUS");
 void BL_Kline_ASC0_Shutdown(void) __asm__("BL_KLINE_ASC0_SHUTDOWN");
-unsigned BL_Kline_CalcBaudrateReload(unsigned long baud) __asm__("BL_KLINE_CALCBAUDRATERELOAD");
 void BL_Kline_Service_Dispatch(unsigned, unsigned, unsigned, unsigned) __asm__("BL_KLINE_SERVICE_DISPATCH");
-void BL_Kline_InitBaud_Default(void) __asm__("BL_KLINE_INITBAUD_DEFAULT");
-void BL_Kline_SendByte_Blocking(unsigned b) __asm__("BL_KLINE_SENDBYTE_BLOCKING");
-void q_BL_Kline_RxByte_ToBuf(unsigned ch, unsigned *buf) __asm__("Q_BL_KLINE_RXBYTE_TOBUF");
 void q_BL_Kline_TxByte_FromBuf(unsigned ch, unsigned v) __asm__("Q_BL_KLINE_TXBYTE_FROMBUF");
-void j_BL_Kline_KwpProtocol_SM(unsigned, unsigned, unsigned, unsigned) __asm__("J_BL_KLINE_KWPPROTOCOL_SM");
-void BL_Stub_Empty_08c7f4(void) __asm__("BL_STUB_EMPTY_08C7F4");
-
-/* elsewhere in the bootloader */
-void BL_Kline_KwpProtocol_SM(unsigned, unsigned, unsigned, unsigned) __asm__("BL_KLINE_KWPPROTOCOL_SM");
-void BL_Kline_RxByte_ToBuf(unsigned ch, unsigned *buf) __asm__("BL_KLINE_RXBYTE_TOBUF");
-void BL_Kline_TxByte_FromBuf(unsigned ch, const unsigned *buf) __asm__("BL_KLINE_TXBYTE_FROMBUF");
-unsigned long q_BL_Kline_GetChannelStatus(unsigned ch) __asm__("Q_BL_KLINE_GETCHANNELSTATUS");
-unsigned long BL_Sub_8C778(unsigned, unsigned, unsigned) __asm__("BL_SUB_8C778");
-unsigned long BL_Kline_SetBaudrate_Wrapper(unsigned, unsigned, unsigned) __asm__("BL_KLINE_SETBAUDRATE_WRAPPER");
-/* page 0's 32/32 unsigned division (2014H) the assembly called, through
-   bsw/boot_icall.a66's far label: C's own would be the runtime's ___udivsi3,
-   which isn't linked */
-unsigned long q_rt_udiv32(unsigned long n __attribute__((c166_regparam("R4"))),
-                          unsigned long d __attribute__((c166_regparam("R10")))) __asm__("BL_UDIV32");
+void j_BL_Kline_KwpProtocol_SM(void) __asm__("J_BL_KLINE_KWPPROTOCOL_SM");
 
 typedef void (*fn4)(unsigned, unsigned, unsigned, unsigned);
 typedef unsigned long (*fn3l)(unsigned, unsigned, unsigned);
@@ -258,7 +237,7 @@ unsigned BL_Kline_CalcBaudrateReload(unsigned long baud)
 void BL_Kline_Service_Dispatch(unsigned r12, unsigned r13, unsigned r14, unsigned r15)
 {
     if (IN_BOOT)
-        j_BL_Kline_KwpProtocol_SM(r12, r13, r14, r15);
+        j_BL_Kline_KwpProtocol_SM();
     else
         ((fn4)FN(0x00236UL))(r12, r13, r14, r15);
 }
@@ -309,9 +288,9 @@ void q_BL_Kline_TxByte_FromBuf(unsigned ch, unsigned v)
     BL_Kline_TxByte_FromBuf(ch, &v);
 }
 
-void j_BL_Kline_KwpProtocol_SM(unsigned r12, unsigned r13, unsigned r14, unsigned r15)
+void j_BL_Kline_KwpProtocol_SM(void)
 {
-    BL_Kline_KwpProtocol_SM(r12, r13, r14, r15);
+    BL_Kline_KwpProtocol_SM();
 }
 
 void BL_Stub_Empty_08c7f4(void)

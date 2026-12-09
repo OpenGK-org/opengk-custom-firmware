@@ -9,16 +9,13 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "asw/asw.h"
+#include "asw/dtc/dtc.h"
 
 void Set_lv_inh_fsd_cp_b87e(void) __asm__("SET_LV_INH_FSD_CP_B87E");
 void Set_lv_inh_fsd_cp_b87f(void) __asm__("SET_LV_INH_FSD_CP_B87F");
 void ClrBits_lv_inh_fsd_cp_7f8(void) __asm__("CLRBITS_LV_INH_FSD_CP_7F8");
-void Calc_FSD_Precond(void) __asm__("CALC_FSD_PRECOND");
-void Reset_state_rbm_tco_plaus_86a(void) __asm__("RESET_STATE_RBM_TCO_PLAUS_86A");
-void ClrBits_state_rbm_tco_plaus_874(void) __asm__("CLRBITS_STATE_RBM_TCO_PLAUS_874");
 void Calc_FSD_Precond_2(void) __asm__("CALC_FSD_PRECOND_2");
-void Calc_RBM_TCO_Plaus(void) __asm__("CALC_RBM_TCO_PLAUS");
-void Diag_DTC_dd1be(void) __asm__("DIAG_DTC_DD1BE");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define fsd lv_inh_fsd_cp

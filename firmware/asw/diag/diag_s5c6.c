@@ -12,12 +12,7 @@
 #include "zone_syms.h"
 #include "rt.h"
 #include "nvm.h"
-
-void NVM_Save_s1fa(void) __asm__("NVM_SAVE_S1FA");
-void Calc_Fcut_State(void) __asm__("CALC_FCUT_STATE");
-void NVM_Restore_s5c6(void) __asm__("NVM_RESTORE_S5C6");
-void NVM_Save_s5c6(void) __asm__("NVM_SAVE_S5C6");
-void Reset__ctr_km_mil_on_166(void) __asm__("RESET__CTR_KM_MIL_ON_166");
+#include "asw/diag/diag.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define state ZS_U8(g_c223)

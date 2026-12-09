@@ -20,26 +20,20 @@
 #include <c166.h>
 #include "zone_syms.h"
 #include "boot_syms.h"
+#include "asw/comm/comm.h"
 
-void Tail_f0a6818_5b8(void) __asm__("TAIL_F0A6818_5B8");
 void L_A65BE(void) __asm__("L_A65BE");
 void L_A6626(void) __asm__("L_A6626");
 void L_A6632(void) __asm__("L_A6632");
 void L_A663A(void) __asm__("L_A663A");
 void L_A6642(void) __asm__("L_A6642");
 void L_A664A(void) __asm__("L_A664A");
-unsigned char CCP_DAQ_BuildDTO(const unsigned char *odt, unsigned k, unsigned n) __asm__("CCP_DAQ_BUILDDTO");
-void Init_CommObj_States(void) __asm__("INIT_COMMOBJ_STATES");
-void KWP_Build_NegResponse(void) __asm__("KWP_BUILD_NEGRESPONSE");
 void CCP_Check_Checksum(void) __asm__("CCP_CHECK_CHECKSUM");
 
-void CCP_Svc_Prog_DAQ(unsigned char *msg) __asm__("CCP_SVC_PROG_DAQ");
-void CCP_Set_EngineFlags(unsigned char *msg) __asm__("CCP_SET_ENGINEFLAGS");
 /* the bootloader's transport layer (bootloader.a66 or its C, addresses from its link) */
 typedef void (*tp_fn)(unsigned char obj);
 #define CommObj_Tp_TxStateMachine ((tp_fn)(unsigned long)COMMOBJ_TP_TXSTATEMACHINE__addr)   /* C since 2026-12-09 */
 #define CommObj_Tp_OnRxFrame ((tp_fn)(unsigned long)COMMOBJ_TP_ONRXFRAME__addr)   /* C since 2026-12-09 */
-void CCP_Calc_Checksum(void) __asm__("CCP_CALC_CHECKSUM");
 
 #define U8(n) ZS_U8(n)
 #define U16(n) ZS_U16(n)

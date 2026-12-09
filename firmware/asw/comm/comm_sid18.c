@@ -17,15 +17,9 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "asw/comm/comm.h"
 
 void KWP_SID18_ReadDTCByStatus(void) __asm__("KWP_SID18_READDTCBYSTATUS");
-unsigned char KWP_GetDTCRecordByStatus(unsigned char *out, unsigned filter, unsigned idx,
-                                       unsigned r6 __attribute__((c166_regparam("R6"))),
-                                       unsigned r7 __attribute__((c166_regparam("R7"))))
-    __asm__("KWP_GETDTCRECORDBYSTATUS");
-
-unsigned Get_DTC_Record_1(unsigned i, unsigned r13) __asm__("GET_DTC_RECORD_1");
-unsigned char DTC_Status_Proc_4(const unsigned char *rec) __asm__("DTC_STATUS_PROC_4");
 
 #define U8(n) ZS_U8(n)
 #define U16(n) ZS_U16(n)

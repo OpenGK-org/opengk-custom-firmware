@@ -15,15 +15,12 @@
 #include <c166.h>
 #include <reg167.h>
 #include "zone_syms.h"
+#include "bsw/boot.h"
 
 void BL_Kline_ASC0_Init(void) __asm__("BL_KLINE_ASC0_INIT");
 void BL_Kline_TX_Byte(unsigned ch, unsigned v) __asm__("BL_KLINE_TX_BYTE");
 unsigned BL_Kline_RX_Byte(unsigned ch) __asm__("BL_KLINE_RX_BYTE");
 void BL_Kline_WriteSerialIrqEnables(unsigned ch, unsigned en) __asm__("BL_KLINE_WRITESERIALIRQENABLES");
-void BL_Kline_SetRxIrqEnable(unsigned ch, unsigned on) __asm__("BL_KLINE_SETRXIRQENABLE");
-void BL_Kline_SetErrIrqEnable(unsigned ch, unsigned on) __asm__("BL_KLINE_SETERRIRQENABLE");
-void BL_Kline_RxByte_ToBuf(unsigned ch, unsigned *buf) __asm__("BL_KLINE_RXBYTE_TOBUF");
-void BL_Kline_TxByte_FromBuf(unsigned ch, const unsigned *buf) __asm__("BL_KLINE_TXBYTE_FROMBUF");
 
 #define TBL_OFF  (*(unsigned *)0xE53CU)
 #define TBL_PAG  (*(unsigned *)0xE53EU)

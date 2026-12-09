@@ -10,10 +10,9 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "asw/mwss/mwss.h"
 
 void Diag_MWSS(void) __asm__("DIAG_MWSS");
-void Reset_Df380_408(void) __asm__("RESET_DF380_408");
-void Diag_DTC_dd140(void) __asm__("DIAG_DTC_DD140");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define v_now ZS_U8(diag_f380)

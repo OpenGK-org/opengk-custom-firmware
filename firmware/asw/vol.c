@@ -10,14 +10,13 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "asw/ar/ar.h"
+#include "asw/asw.h"
+#include "asw/maf/maf.h"
 
 void SetBits_lv_cp_set_close_508(void) __asm__("SETBITS_LV_CP_SET_CLOSE_508");
 void Set_lv_cp_set_close_d050(void) __asm__("SET_LV_CP_SET_CLOSE_D050");
 void Set_lv_cp_set_close_d052(void) __asm__("SET_LV_CP_SET_CLOSE_D052");
-void Reset_eff_vol_slop_540(void) __asm__("RESET_EFF_VOL_SLOP_540");
-void Calc_Prs_Up_Thr(void) __asm__("CALC_PRS_UP_THR");
-void Reset_ar_red_bas_thr_530(void) __asm__("RESET_AR_RED_BAS_THR_530");
-void Calc_AMP_Mdl_Dif_I(void) __asm__("CALC_AMP_MDL_DIF_I");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define close lv_cp_set_close

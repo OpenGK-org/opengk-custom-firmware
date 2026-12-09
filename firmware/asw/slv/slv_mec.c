@@ -13,14 +13,10 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "asw/dtc/dtc.h"
+#include "asw/slv/slv.h"
 
-void Calc_Inj_Pattern(void) __asm__("CALC_INJ_PATTERN");
-void Diag_IVVT_Elec_Slv(void) __asm__("DIAG_IVVT_ELEC_SLV");
-void Diag_IVVT_Trip_d62c(void) __asm__("DIAG_IVVT_TRIP_D62C");
 _Bool Diag_DTC_dd62c(unsigned char code) __asm__("DIAG_DTC_DD62C");
-void Diag_IVVT_Mec_Eval(void) __asm__("DIAG_IVVT_MEC_EVAL");
-void DTC_Update_Debounced(unsigned rec, unsigned dtc, unsigned inc, unsigned max)
-    __asm__("DTC_UPDATE_DEBOUNCED");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define trip lv_diag_trip_avl_ivvt

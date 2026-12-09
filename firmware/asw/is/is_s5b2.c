@@ -12,11 +12,8 @@
 #include "cal.h"
 #include "rt.h"
 #include "nvm.h"
-
-void Calc_N_SP_IS_MAX(void) __asm__("CALC_N_SP_IS_MAX");
-void NVM_Save_s5b2(void) __asm__("NVM_SAVE_S5B2");
-void Restore_TQ_Dif_IS_Ad(void) __asm__("RESTORE_TQ_DIF_IS_AD");
-void Reset_TQ_Dif_IS_Ad(void) __asm__("RESET_TQ_DIF_IS_AD");
+#include "asw/is/is.h"
+#include "asw/tq/tq.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 

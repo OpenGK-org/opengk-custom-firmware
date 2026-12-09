@@ -15,10 +15,7 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void Set_TQI_N_Max(void) __asm__("SET_TQI_N_MAX");
-void Calc_N_PRED_MAX_LIM(void) __asm__("CALC_N_PRED_MAX_LIM");
-unsigned Reset_pv_av_h_9d8(void) __asm__("RESET_PV_AV_H_9D8");
+#include "asw/asw.h"
 
 #define BIT(n) (1U << (n))
 #define TST(w, n) (((w) & BIT(n)) != 0)

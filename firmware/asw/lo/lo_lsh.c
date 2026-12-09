@@ -5,11 +5,9 @@
  */
 #include "zone_syms.h"
 #include "evlog.h"
+#include "asw/lo/lo.h"
 
 void Log_Event_f62c(void) __asm__("LOG_EVENT_F62C");
-void LSH_Down_Heater_Start(void) __asm__("LSH_DOWN_HEATER_START");
-void Calc_LSH_Down_PWM(void) __asm__("CALC_LSH_DOWN_PWM");
-void Calc_LSH_Down_Ctl(void) __asm__("CALC_LSH_DOWN_CTL");
 
 #define state      lam_bank_1_lsh_down_struct_state_lsh_down
 #define t_prev     lam_bank_1_lsh_down_struct_t_lsh_down_prev

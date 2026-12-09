@@ -8,10 +8,7 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void Acq_Cam_Raw(void) __asm__("ACQ_CAM_RAW");
-void Snapshot_MAF_IVVT(void) __asm__("SNAPSHOT_MAF_IVVT");
-void Calc_fac_vvt_1(void) __asm__("CALC_FAC_VVT_1");
+#include "asw/ivvt/ivvt.h"
 
 #define BIT(n) (1U << (n))
 #define IP_FAC_VVT_1 IP2D(0x4A0A)     /* over vo_1, not interpolated */

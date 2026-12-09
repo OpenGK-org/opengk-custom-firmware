@@ -8,15 +8,8 @@
 #include <c166.h>
 #include "zone_syms.h"
 #include "rt.h"
-
-void Diag_DTC_dd506bbbbbbb(void) __asm__("DIAG_DTC_DD506BBBBBBB");
-void SMARTRA_cmd_Arm(void) __asm__("SMARTRA_CMD_ARM");
-void SMARTRA_cmd_Arm_2(void) __asm__("SMARTRA_CMD_ARM_2");
-void Diag_DTC_dd522(void) __asm__("DIAG_DTC_DD522");
-void DTC_Update_Immediate(unsigned rec, unsigned dtc) __asm__("DTC_UPDATE_IMMEDIATE");
-void Imob_DTC_update_comms(void) __asm__("IMOB_DTC_UPDATE_COMMS");
-void Imob_Update_WarnLamp(unsigned on) __asm__("IMOB_UPDATE_WARNLAMP");
-void L_BCF16(void) __asm__("L_BCF16");
+#include "asw/dtc/dtc.h"
+#include "asw/imob/imob.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define cmd     ZS_U8(smartra_cmd)

@@ -17,12 +17,8 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void KWP_SID21_ResolveLID_Descriptor(unsigned char lid) __asm__("KWP_SID21_RESOLVELID_DESCRIPTOR");
-unsigned char Calc_Inh_IV_AS(unsigned char lid) __asm__("CALC_INH_IV_AS");
-unsigned KWP_App_IOControl_By_LocalId(unsigned char lid, unsigned char *out)
-    __asm__("KWP_APP_IOCONTROL_BY_LOCALID");
-unsigned Tail_Div_Ratio_U8_Sat_89e(unsigned a) __asm__("TAIL_DIV_RATIO_U8_SAT_89E");
+#include "asw/asw.h"
+#include "asw/comm/comm.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define BIT(c, n) ((unsigned)((c) != 0) << (n))

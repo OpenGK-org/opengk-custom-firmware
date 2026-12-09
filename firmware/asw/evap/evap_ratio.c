@@ -5,9 +5,7 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void Reset_lv_err_maf_tps_ratio_2_24e(void) __asm__("RESET_LV_ERR_MAF_TPS_RATIO_2_24E");
-void Calc_Evap_RBM_Cond(void) __asm__("CALC_EVAP_RBM_COND");
+#include "asw/evap/evap.h"
 
 #define BIT(n) (1U << (n))
 #define RBM_COND    BIT(14)     /* lv_err_maf_tps_ratio_2: conditions met */

@@ -20,22 +20,9 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-unsigned char KWP_ReadRecord_Fmt2(unsigned char *req, unsigned r13) __asm__("KWP_READRECORD_FMT2");
-unsigned char KWP_ReadRecord_Single(unsigned char *p, unsigned mode) __asm__("KWP_READRECORD_SINGLE");
-unsigned char KWP_ClearLearnedValues(void) __asm__("KWP_CLEARLEARNEDVALUES");
-
-unsigned Get_DTC_Record_2(unsigned i, unsigned r13) __asm__("GET_DTC_RECORD_2");
-unsigned Read_FreezeFrame_1(unsigned i) __asm__("READ_FREEZEFRAME_1");
-unsigned Read_FreezeFrame_2(unsigned i) __asm__("READ_FREEZEFRAME_2");
-unsigned char Reset_Adaptive_LearnedValues(void) __asm__("RESET_ADAPTIVE_LEARNEDVALUES");
-unsigned char OBD_Scale_FuelSys(unsigned carrier, unsigned state) __asm__("OBD_SCALE_FUELSYS");
-unsigned char OBD_Scale_FuelTrim(unsigned trim) __asm__("OBD_SCALE_FUELTRIM");
-unsigned char OBD_Scale_Temp(unsigned t) __asm__("OBD_SCALE_TEMP");
-void OBD_Scale_RPM(unsigned char *p, unsigned n) __asm__("OBD_SCALE_RPM");
-unsigned long Calc_CtrlModule_Voltage(unsigned long n __attribute__((c166_regparam("R4"))),
-                                      unsigned long d __attribute__((c166_regparam("R10"))))
-    __asm__("CALC_CTRLMODULE_VOLTAGE");
+#include "asw/comm/comm.h"
+#include "asw/dtc/dtc.h"
+#include "asw/misc/misc.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define U8(n) ZS_U8(n)

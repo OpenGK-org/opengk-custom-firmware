@@ -5,10 +5,7 @@
 #include "zone_syms.h"
 #include "rt.h"
 #include "iumpr.h"
-
-void Set_state_rbm_cps_mecha_34c(void) __asm__("SET_STATE_RBM_CPS_MECHA_34C");
-void ClrBits_state_rbm_cps_mecha_352(void) __asm__("CLRBITS_STATE_RBM_CPS_MECHA_352");
-void Calc_RBM_CPS_Mecha(void) __asm__("CALC_RBM_CPS_MECHA");
+#include "asw/asw.h"
 
 #define BIT(n) (1U << (n))
 #define state state_rbm_cps_mecha

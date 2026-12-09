@@ -10,8 +10,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
-
-void OGK_EstimateBoost(void) __asm__("OGK_ESTIMATEBOOST");
+#include "custom/custom.h"
 
 void OGK_EstimateBoost(void)
 {

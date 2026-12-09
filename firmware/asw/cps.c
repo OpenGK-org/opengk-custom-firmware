@@ -16,10 +16,9 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "asw/asw.h"
 
-void _near CanPurge_Reset(void) __asm__("CANPURGE_RESET");
 void CanPurge_Calc_PWM_Prs(void) __asm__("CANPURGE_CALC_PWM_PRS");
-void Tail_f0b28ec_99e(void) __asm__("TAIL_F0B28EC_99E");
 void Init_CPS_CPPWM(void) __asm__("INIT_CPS_CPPWM");
 void _near CanPurge_Calc_PWM(void) __asm__("CANPURGE_CALC_PWM");
 void _near CPS_CPPWM_Control(void) __asm__("CPS_CPPWM_CONTROL");

@@ -6,11 +6,7 @@
 #include "zone_syms.h"
 #include "rt.h"
 #include "iumpr.h"
-
-void Set_lv_n_max_isa_err_c903(void) __asm__("SET_LV_N_MAX_ISA_ERR_C903");
-void Reset_state_rbm_tco_stuck_04a(void) __asm__("RESET_STATE_RBM_TCO_STUCK_04A");
-void ClrBits_state_rbm_tco_stuck_054(void) __asm__("CLRBITS_STATE_RBM_TCO_STUCK_054");
-void Calc_RBM_TCO_Stuck(void) __asm__("CALC_RBM_TCO_STUCK");
+#include "asw/stuck/stuck.h"
 
 #define BIT(n) (1U << (n))
 #define state state_rbm_tco_stuck

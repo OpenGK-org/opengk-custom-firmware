@@ -14,6 +14,34 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "asw/aj/aj.h"
+#include "asw/ar/ar.h"
+#include "asw/asw.h"
+#include "asw/comm/comm.h"
+#include "asw/cp/cp.h"
+#include "asw/diag/diag.h"
+#include "asw/fuel/fuel.h"
+#include "asw/iga/iga.h"
+#include "asw/is/is.h"
+#include "asw/ivvt/ivvt.h"
+#include "asw/knk/knk.h"
+#include "asw/lam/lam.h"
+#include "asw/lamb/lamb.h"
+#include "asw/maf/maf.h"
+#include "asw/mis/mis.h"
+#include "asw/rbm/rbm.h"
+#include "asw/scc/scc.h"
+#include "asw/seg/seg.h"
+#include "asw/slv/slv.h"
+#include "asw/stuck/stuck.h"
+#include "asw/sys/sys.h"
+#include "asw/ti/ti.h"
+#include "asw/tipr/tipr.h"
+#include "asw/tooth/tooth.h"
+#include "asw/tps/tps.h"
+#include "asw/tq/tq.h"
+#include "asw/tqi/tqi.h"
+#include "asw/vs/vs.h"
 
 void Build_DAQ_SignalList(void) __asm__("BUILD_DAQ_SIGNALLIST");
 void Task_TI_Reset(void) __asm__("TASK_TI_RESET");
@@ -29,131 +57,6 @@ void Task_AirPath_ISA(void) __asm__("TASK_AIRPATH_ISA");
 void Task_TqConverter(void) __asm__("TASK_TQCONVERTER");
 void Calc_CPU_Load(void) __asm__("CALC_CPU_LOAD");
 void Task_SpeedLimit_Loss(void) __asm__("TASK_SPEEDLIMIT_LOSS");
-
-void Check_N_Window(unsigned p) __asm__("CHECK_N_WINDOW");
-#define X(n, s) void n(void) __asm__(s);
-X(AcComp_AccIn_Ctl, "ACCOMP_ACCIN_CTL")
-X(AcComp_PressureCutoff, "ACCOMP_PRESSURECUTOFF")
-X(Acq_Cam_Raw, "ACQ_CAM_RAW")
-X(Acq_MAF_Mes, "ACQ_MAF_MES")
-X(Acq_TPS, "ACQ_TPS")
-X(Calc_ACP, "CALC_ACP")
-X(Calc_AMP_Pred, "CALC_AMP_PRED")
-X(Calc_AR_Red_Avl, "CALC_AR_RED_AVL")
-X(Calc_AR_Red_Bas_Thr, "CALC_AR_RED_BAS_THR")
-X(Calc_Act_AJ, "CALC_ACT_AJ")
-X(Calc_AirPath_Sp, "CALC_AIRPATH_SP")
-X(Calc_AntiJerk_Filt, "CALC_ANTIJERK_FILT")
-X(Calc_COP_IGA_TI, "CALC_COP_IGA_TI")
-X(Calc_Cat_Diag_Inhibit_2, "CALC_CAT_DIAG_INHIBIT_2")
-X(Calc_EFF_IGA, "CALC_EFF_IGA")
-X(Calc_ER_Std, "CALC_ER_STD")
-X(Calc_Eff_Lamb, "CALC_EFF_LAMB")
-X(Calc_Eff_SCC_Pattern, "CALC_EFF_SCC_PATTERN")
-X(Calc_Eff_SCC_Upd, "CALC_EFF_SCC_UPD")
-X(Calc_FacTqReqClu_Hys, "CALC_FACTQREQCLU_HYS")
-X(Calc_Fac_CH_Red, "CALC_FAC_CH_RED")
-X(Calc_Fac_TQ_Req, "CALC_FAC_TQ_REQ")
-X(Calc_Fac_TQ_Req_TPS, "CALC_FAC_TQ_REQ_TPS")
-X(Calc_FuelFlow_Add_CP, "CALC_FUELFLOW_ADD_CP")
-X(Calc_GS_Act_Delay, "CALC_GS_ACT_DELAY")
-X(Calc_IGA_Tra_Knk, "CALC_IGA_TRA_KNK")
-X(Calc_ISA_CatHeat, "CALC_ISA_CATHEAT")
-X(Calc_ISA_Opening_Start, "CALC_ISA_OPENING_START")
-X(Calc_ISA_PWL_State, "CALC_ISA_PWL_STATE")
-X(Calc_Inh_IGC, "CALC_INH_IGC")
-X(Calc_Inj_Pattern, "CALC_INJ_PATTERN")
-X(Calc_Knk_Ad_Ast, "CALC_KNK_AD_AST")
-X(Calc_MAF_Alti_Cor, "CALC_MAF_ALTI_COR")
-X(Calc_MAF_Dif_CH_Cond, "CALC_MAF_DIF_CH_COND")
-X(Calc_MAF_HB, "CALC_MAF_HB")
-X(Calc_MAF_TQI_Ref, "CALC_MAF_TQI_REF")
-X(Calc_MAF_Variables, "CALC_MAF_VARIABLES")
-X(Calc_Mis_FadeOut_TPS, "CALC_MIS_FADEOUT_TPS")
-X(Calc_N_DIF, "CALC_N_DIF")
-X(Calc_N_PRED_MAX_LIM, "CALC_N_PRED_MAX_LIM")
-X(Calc_N_SP_IS_Cor, "CALC_N_SP_IS_COR")
-X(Calc_N_SP_IS_MAX, "CALC_N_SP_IS_MAX")
-X(Calc_N_SP_IS_Sel, "CALC_N_SP_IS_SEL")
-X(Calc_PL_State_FromVS, "CALC_PL_STATE_FROMVS")
-X(Calc_RBM_State, "CALC_RBM_STATE")
-X(Calc_Ratio_TQI_Bas_Stnd, "CALC_RATIO_TQI_BAS_STND")
-X(Calc_Seg_Timing, "CALC_SEG_TIMING")
-X(Calc_TI_ADD_DLY_VB, "CALC_TI_ADD_DLY_VB")
-X(Calc_TI_CatHeat, "CALC_TI_CATHEAT")
-X(Calc_TI_Cor_IVVT, "CALC_TI_COR_IVVT")
-X(Calc_TI_St_Rest, "CALC_TI_ST_REST")
-X(Calc_TPS_Av, "CALC_TPS_AV")
-X(Calc_TPS_GRD_SAM, "CALC_TPS_GRD_SAM")
-X(Calc_TPS_PWM, "CALC_TPS_PWM")
-X(Calc_TPS_Seg, "CALC_TPS_SEG")
-X(Calc_TQE, "CALC_TQE")
-X(Calc_TQI_ASR_FAST, "CALC_TQI_ASR_FAST")
-X(Calc_TQI_AV_EMS, "CALC_TQI_AV_EMS")
-X(Calc_TQI_GS_FAST_DEC, "CALC_TQI_GS_FAST_DEC")
-X(Calc_TQI_MSR, "CALC_TQI_MSR")
-X(Calc_TQI_Max, "CALC_TQI_MAX")
-X(Calc_TQI_Min_Pu, "CALC_TQI_MIN_PU")
-X(Calc_TQI_Ref_Bas, "CALC_TQI_REF_BAS")
-X(Calc_TQI_Req_Driv, "CALC_TQI_REQ_DRIV")
-X(Calc_TQI_Req_MinMax, "CALC_TQI_REQ_MINMAX")
-X(Calc_TQI_Sp, "CALC_TQI_SP")
-X(Calc_TQ_ADD_CP, "CALC_TQ_ADD_CP")
-X(Calc_TQ_Add_CH, "CALC_TQ_ADD_CH")
-X(Calc_TQ_Add_Coord, "CALC_TQ_ADD_COORD")
-X(Calc_TQ_Add_IS_Pred, "CALC_TQ_ADD_IS_PRED")
-X(Calc_TQ_Add_Tra, "CALC_TQ_ADD_TRA")
-X(Calc_TQ_DIF_IS_AD, "CALC_TQ_DIF_IS_AD")
-X(Calc_TQ_DIF_I_IS, "CALC_TQ_DIF_I_IS")
-X(Calc_TQ_DIF_P_D_IS, "CALC_TQ_DIF_P_D_IS")
-X(Calc_TQ_FR_St, "CALC_TQ_FR_ST")
-X(Calc_TQ_Loss, "CALC_TQ_LOSS")
-X(Calc_TQ_Loss_Acc, "CALC_TQ_LOSS_ACC")
-X(Calc_TQ_Loss_ECF, "CALC_TQ_LOSS_ECF")
-X(Calc_TQ_Loss_Sum, "CALC_TQ_LOSS_SUM")
-X(Calc_TQ_Min_Clu, "CALC_TQ_MIN_CLU")
-X(Calc_TQ_Req_Clu, "CALC_TQ_REQ_CLU")
-X(Calc_TQ_Req_Tra, "CALC_TQ_REQ_TRA")
-X(Calc_TQ_St, "CALC_TQ_ST")
-X(Calc_TqConverter, "CALC_TQCONVERTER")
-X(Calc_VS_ConfLearn, "CALC_VS_CONFLEARN")
-X(Calc_VS_RR, "CALC_VS_RR")
-X(Calc_VS_STATE_CFA, "CALC_VS_STATE_CFA")
-X(Calc_maf_sp, "CALC_MAF_SP")
-X(Calc_maf_sp_hb, "CALC_MAF_SP_HB")
-X(Calc_prs_ex_c47b, "CALC_PRS_EX_C47B")
-X(Calc_t_pu, "CALC_T_PU")
-X(CanPurge_Set_Close, "CANPURGE_SET_CLOSE")
-X(CanPurge_Set_Close_2, "CANPURGE_SET_CLOSE_2")
-X(Clamp_IGC_Dur_Min, "CLAMP_IGC_DUR_MIN")
-X(DTC_Capture_FreezeFrame, "DTC_CAPTURE_FREEZEFRAME")
-X(Dec_Dc346_SegCtr, "DEC_DC346_SEGCTR")
-X(Dec_Dc3b8, "DEC_DC3B8")
-X(Dec_IGA_Knk_Diag_Dly, "DEC_IGA_KNK_DIAG_DLY")
-X(Diag_ACP_Sensor, "DIAG_ACP_SENSOR")
-X(Diag_CAN_BusOff, "DIAG_CAN_BUSOFF")
-X(Diag_DTC_dd426, "DIAG_DTC_DD426")
-X(Diag_IGC_Dur, "DIAG_IGC_DUR")
-X(Diag_MAF_Dif_CH, "DIAG_MAF_DIF_CH")
-X(Diag_MAF_Sensor, "DIAG_MAF_SENSOR")
-X(DriveTrain_Engaged, "DRIVETRAIN_ENGAGED")
-X(EngSpeedLimit_Coord, "ENGSPEEDLIMIT_COORD")
-X(GearRatio_Detect, "GEARRATIO_DETECT")
-X(IVVT_Diag_Group, "IVVT_DIAG_GROUP")
-X(IVVT_MesStep_Tick, "IVVT_MESSTEP_TICK")
-X(IdleSpeedAdapt_Cond, "IDLESPEEDADAPT_COND")
-X(Nop_c4080, "NOP_C4080")
-X(Reset_Df748_14e, "RESET_DF748_14E")
-X(Reset_lv_crk_tooth_err_ece, "RESET_LV_CRK_TOOTH_ERR_ECE")
-X(Reset_pv_av_h_9d8, "RESET_PV_AV_H_9D8")
-X(Reset_uVar1_89c, "RESET_UVAR1_89C")
-X(SeqFuelCut_CylSel, "SEQFUELCUT_CYLSEL")
-X(Set_lv_diag_trip_avl_ivvt, "SET_LV_DIAG_TRIP_AVL_IVVT")
-X(Set_lv_er_carb_b4, "SET_LV_ER_CARB_B4")
-X(Set_lv_inh_fsd_cp, "SET_LV_INH_FSD_CP")
-X(Set_lv_n_max_isa_err_c903, "SET_LV_N_MAX_ISA_ERR_C903")
-X(Set_state_iv, "SET_STATE_IV")
-#undef X
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define cdn lv_cdn_diag_maf_dif_ch_int
@@ -237,7 +140,7 @@ void Calc_CDN_Diag_MAF_Cond(void)
         Calc_MAF_HB();
         if (!TST(lv_pl, 2) && W(cycnr_hys_pu) != 0 && --W(cycnr_hys_pu) == 0)
             B(n_hys_pu) = c_n_hys_min_puc;
-        Check_N_Window(0xD672);
+        Check_N_Window(&ZS_U8(obd_d672));
         Calc_IGA_Tra_Knk();
         SeqFuelCut_CylSel();
         Calc_Inj_Pattern();

@@ -13,9 +13,7 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void _near Calc_MAF_Cyl_Delay(void) __asm__("CALC_MAF_CYL_DELAY");
-void _near CanPurge_Calc_FuelFlow(void) __asm__("CANPURGE_CALC_FUELFLOW");
+#include "asw/cp/cp.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define U16(n) ZS_U16(n)

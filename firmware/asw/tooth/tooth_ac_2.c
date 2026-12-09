@@ -11,14 +11,10 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "asw/accin/accin.h"
+#include "asw/tooth/tooth.h"
 
-void AcComp_PressureCutoff(void) __asm__("ACCOMP_PRESSURECUTOFF");
-void AcComp_AccIn_Reset(void) __asm__("ACCOMP_ACCIN_RESET");
-void Calc_GS_Act_Delay(void) __asm__("CALC_GS_ACT_DELAY");
-void AcComp_StartCond(void) __asm__("ACCOMP_STARTCOND");
-void Clr_Out_AJ(void) __asm__("CLR_OUT_AJ");
 void Set_Out_AJ(void) __asm__("SET_OUT_AJ");
-_Bool AccInDelay_SetIfLonger(unsigned v) __asm__("ACCINDELAY_SETIFLONGER");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define err lv_crk_tooth_err

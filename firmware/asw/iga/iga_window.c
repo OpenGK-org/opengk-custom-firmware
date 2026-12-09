@@ -10,13 +10,11 @@
 #include <c166.h>
 #include "zone_syms.h"
 #include "rt.h"
+#include "asw/iga/iga.h"
+#include "asw/sys/sys.h"
 
 void Reset_trt_word_40c(void) __asm__("RESET_TRT_WORD_40C");
-void Check_N_Window(unsigned char *w) __asm__("CHECK_N_WINDOW");
 void Task_IV_Combustion(void) __asm__("TASK_IV_COMBUSTION");
-void Diag_IV_Combustion(void) __asm__("DIAG_IV_COMBUSTION");
-void SpinHalt_a3d48(void) __asm__("SPINHALT_A3D48");
-void ProgSession_StateMachine_VbGated(void) __asm__("PROGSESSION_STATEMACHINE_VBGATED");
 
 #define load ZS_U8(lv_iga_cc2b)
 

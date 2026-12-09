@@ -16,13 +16,12 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "asw/fuel/fuel.h"
 
-void Calc_FuelFlow_Add_CP(void) __asm__("CALC_FUELFLOW_ADD_CP");
 void _near Calc_FuelFlow_Add_CP_v2(void) __asm__("CALC_FUELFLOW_ADD_CP_V2");
 void _near Calc_FuelFlow_Add_CP_3(void) __asm__("CALC_FUELFLOW_ADD_CP_3");
 void _near Reset_uVar1_980(void) __asm__("RESET_UVAR1_980");
 void _near Reset_fuel_flow_add_ad_cp_9be(void) __asm__("RESET_FUEL_FLOW_ADD_AD_CP_9BE");
-unsigned _near Calc_FuelFlow_Lgrd(unsigned tgt, unsigned cur) __asm__("CALC_FUELFLOW_LGRD");
 
 /* the purge's fuel flow and its delayed value at the air mass's rate */
 static unsigned ramp(unsigned *dly)

@@ -12,16 +12,9 @@
 #include <c166.h>
 #include "zone_syms.h"
 #include "rt.h"
-
-void DTC_Status_Proc_1(unsigned id) __asm__("DTC_STATUS_PROC_1");
-void DTC_Status_Proc_2(unsigned id) __asm__("DTC_STATUS_PROC_2");
-void DTC_Status_Proc_3(unsigned id) __asm__("DTC_STATUS_PROC_3");
-void Eval_DTC_Status(unsigned id) __asm__("EVAL_DTC_STATUS");
-_Bool Calc_Mis_Rate_FromFault(unsigned id) __asm__("CALC_MIS_RATE_FROMFAULT");
-
-unsigned char Get_DTC_StatusBits(unsigned id) __asm__("GET_DTC_STATUSBITS");
-void DTC_Process_StatusByte(unsigned char *e, unsigned arg) __asm__("DTC_PROCESS_STATUSBYTE");
-void OBD_Readiness_Grp2(unsigned id) __asm__("OBD_READINESS_GRP2");
+#include "asw/asw.h"
+#include "asw/comm/comm.h"
+#include "asw/work/work.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define REC(id) ((unsigned char *)0xD0DAU + 14U * (id))
@@ -43,14 +36,14 @@ static void count(unsigned char *e)
 }
 
 /* the entry's processing; min: the record's counter only raised */
-static void process(unsigned char id, unsigned char *e, unsigned arg, int twice, int min)
+static void process(unsigned char id, unsigned char *e, const unsigned char *win, int twice, int min)
 {
     unsigned char *r = REC(id);
 
     e[FLAGS] |= 0x30;
     dtc_status_work = r[0];
     dtc_status_work |= 0x30;
-    DTC_Process_StatusByte(e, arg);
+    DTC_Process_StatusByte(e, win);
     if (e[CTR] < 3) {
         if (twice)
             count(e);
@@ -89,7 +82,7 @@ void DTC_Status_Proc_1(unsigned id)
         return;
     if (e[FLAGS] & 0x10)
         return;
-    process(id, e, 0xCA68, pending(b) || pending(c), 1);
+    process(id, e, &mis_a_win_n_32_unt, pending(b) || pending(c), 1);
 }
 
 void DTC_Status_Proc_2(unsigned id)
@@ -111,7 +104,7 @@ void DTC_Status_Proc_2(unsigned id)
     }
     if (e[FLAGS] & 0x10)
         return;
-    process(id, e, 0xCA6C, 0, 1);
+    process(id, e, &mis_b_win_n_32_unt, 0, 1);
 }
 
 void DTC_Status_Proc_3(unsigned id)
@@ -128,7 +121,7 @@ void DTC_Status_Proc_3(unsigned id)
     e = ENTRY(LIST_D, k);
     if (e[FLAGS] & 0x10)
         return;
-    process(id, e, 0xC952, 0, 0);
+    process(id, e, &fsd_win_n_32_unt, 0, 0);
 }
 
 void Eval_DTC_Status(unsigned id)

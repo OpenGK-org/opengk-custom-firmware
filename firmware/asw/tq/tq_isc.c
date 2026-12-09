@@ -13,13 +13,9 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "asw/tq/tq.h"
 
-void Init_ISC_State(void) __asm__("INIT_ISC_STATE");
-void Calc_TQ_DIF_P_D_IS(void) __asm__("CALC_TQ_DIF_P_D_IS");
-void Calc_TQ_DIF_I_IS(void) __asm__("CALC_TQ_DIF_I_IS");
 void Calc_ISC_StateReq(void) __asm__("CALC_ISC_STATEREQ");
-void ClrBits_lv_dc_rbm_5d0(void) __asm__("CLRBITS_LV_DC_RBM_5D0");
-void Calc_TQ_Add_IS_Pred(void) __asm__("CALC_TQ_ADD_IS_PRED");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define cdn lv_cdn_diag_maf_dif_ch_int

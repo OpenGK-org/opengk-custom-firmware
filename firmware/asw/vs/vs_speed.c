@@ -15,16 +15,10 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "asw/dtc/dtc.h"
+#include "asw/vs/vs.h"
 
-void Reset_n_max_thd_49e(void) __asm__("RESET_N_MAX_THD_49E");
-void EngSpeedLimit_Coord(void) __asm__("ENGSPEEDLIMIT_COORD");
 void Set_Out_FuelReq_2(void) __asm__("SET_OUT_FUELREQ_2");
-void Calc_VS_RR(void) __asm__("CALC_VS_RR");
-void Acq_TIA_TCO_Inputs(void) __asm__("ACQ_TIA_TCO_INPUTS");
-void Calc_TIA_TCO_Plaus(void) __asm__("CALC_TIA_TCO_PLAUS");
-void Diag_TPS_Det(void) __asm__("DIAG_TPS_DET");
-void DTC_Update_Debounced(unsigned rec, unsigned dtc, unsigned inc, unsigned max)
-    __asm__("DTC_UPDATE_DEBOUNCED");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define ISA lv_n_max_isa_err

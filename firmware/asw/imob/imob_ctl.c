@@ -10,12 +10,12 @@
 #include <c166.h>
 #include "zone_syms.h"
 #include "cal.h"
+#include "asw/imob/imob.h"
+#include "nvm.h"
 
 void Imob_Ctl_Data(void) __asm__("IMOB_CTL_DATA");
 void Imob_State_Tick(void) __asm__("IMOB_STATE_TICK");
 void Log_Event_f948(void) __asm__("LOG_EVENT_F948");
-void Imob_Update_WarnLamp(unsigned code) __asm__("IMOB_UPDATE_WARNLAMP");
-unsigned xor_routine(unsigned pof, unsigned pag, unsigned n) __asm__("XOR_ROUTINE");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define U8(n)  ZS_U8(n)

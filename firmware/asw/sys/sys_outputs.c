@@ -18,9 +18,7 @@
 #include <c166.h>
 #include <reg167.h>
 #include "zone_syms.h"
-
-void EngInj_ArmOutputs(void) __asm__("ENGINJ_ARMOUTPUTS");
-void EngInj_DisableOutputs(void) __asm__("ENGINJ_DISABLEOUTPUTS");
+#include "asw/sys/sys.h"
 
 #define U8 ZS_U8
 #define U16 ZS_U16

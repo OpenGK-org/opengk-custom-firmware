@@ -12,9 +12,9 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "asw/imob/imob.h"
 
 void SMARTRA_Cipher_Step(void) __asm__("SMARTRA_CIPHER_STEP");
-void SMARTRA_cipher_clock_bit(void) __asm__("SMARTRA_CIPHER_CLOCK_BIT");
 
 #define REQ ZS_U8(smartra_send_req)
 #define BYTE (*(unsigned char *)(0xC298U + REQ))

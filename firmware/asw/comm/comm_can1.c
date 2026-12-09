@@ -19,17 +19,12 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "asw/asw.h"
+#include "asw/comm/comm.h"
+#include "asw/dtc/dtc.h"
+#include "asw/tcu/tcu.h"
 
 void CAN1_Periodic_Task(void) __asm__("CAN1_PERIODIC_TASK");
-void CAN1_Init(void) __asm__("CAN1_INIT");
-unsigned char CAN1_Rx_ReadObject(unsigned char obj) __asm__("CAN1_RX_READOBJECT");
-unsigned char CAN1_Tx_SendObject(unsigned char obj) __asm__("CAN1_TX_SENDOBJECT");
-void CAN1_SetDefault_TcuSignals(void) __asm__("CAN1_SETDEFAULT_TCUSIGNALS");
-void CAN1_SetDefault_TcsSignals(void) __asm__("CAN1_SETDEFAULT_TCSSIGNALS");
-void CAN1_SetDefault_WheelSpeeds(void) __asm__("CAN1_SETDEFAULT_WHEELSPEEDS");
-void DTC_Update_Debounced(unsigned rec, unsigned dtc, unsigned inc, unsigned max) __asm__("DTC_UPDATE_DEBOUNCED");
-void DTC_Update_Immediate(unsigned rec, unsigned dtc) __asm__("DTC_UPDATE_IMMEDIATE");
-void OBD_Readiness_Grp2(unsigned char id) __asm__("OBD_READINESS_GRP2");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define U8 ZS_U8

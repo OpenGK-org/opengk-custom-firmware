@@ -23,20 +23,10 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "bsw/boot.h"
 
 void KWP_BL_SID_10_StartDiagSession_progB(void) __asm__("KWP_BL_SID_10_STARTDIAGSESSION_PROGB");
 void KWP_BL_SID_20_StopDiagSession_progB(void) __asm__("KWP_BL_SID_20_STOPDIAGSESSION_PROGB");
-unsigned char BL_Routine_VerifyAndRunMTOS(void) __asm__("BL_ROUTINE_VERIFYANDRUNMTOS");
-
-/* elsewhere in the bootloader */
-void KWP_SecAccess_GrantFromFlashFlags(void) __asm__("KWP_SECACCESS_GRANTFROMFLASHFLAGS");
-unsigned long BL_Sub_8C778(unsigned, unsigned, unsigned) __asm__("BL_SUB_8C778");
-unsigned long BL_Kline_SetBaudrate_Wrapper(unsigned, unsigned, unsigned) __asm__("BL_KLINE_SETBAUDRATE_WRAPPER");
-void calculate_crc16_checksum(const unsigned char _huge *p, unsigned *crc) __asm__("CALCULATE_CRC16_CHECKSUM");
-void BL_EnterProgrammingSession(void) __asm__("BL_ENTERPROGRAMMINGSESSION");
-/* page 0's 32/32 unsigned division (bsw/boot_icall.a66's far label) */
-unsigned long q_rt_udiv32(unsigned long n __attribute__((c166_regparam("R4"))),
-                          unsigned long d __attribute__((c166_regparam("R10")))) __asm__("BL_UDIV32");
 
 typedef void (*fn0)(void);
 typedef unsigned long (*fn3l)(unsigned, unsigned, unsigned);

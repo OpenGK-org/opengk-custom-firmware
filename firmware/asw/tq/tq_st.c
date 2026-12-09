@@ -12,9 +12,7 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void Calc_Fcut_Fast(void) __asm__("CALC_FCUT_FAST");
-void Calc_TQ_St(void) __asm__("CALC_TQ_ST");
+#include "asw/tq/tq.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 

@@ -12,53 +12,26 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void Calc_TQ_Loss_ECF(void) __asm__("CALC_TQ_LOSS_ECF");
-void Diag_DTC_dd108(void) __asm__("DIAG_DTC_DD108");
-void Diag_MAF_Dif_CH(void) __asm__("DIAG_MAF_DIF_CH");
-void Set_state_rbm_maf_dif_ch_204(void) __asm__("SET_STATE_RBM_MAF_DIF_CH_204");
-void ClrBits_state_rbm_maf_dif_ch_20a(void) __asm__("CLRBITS_STATE_RBM_MAF_DIF_CH_20A");
-void Calc_RBM_MAF_Dif_CH(void) __asm__("CALC_RBM_MAF_DIF_CH");
-void Diag_MAF_TPS_Ratio_d1be(void) __asm__("DIAG_MAF_TPS_RATIO_D1BE");
-
-void DTC_Update_Immediate(unsigned rec, unsigned dtc) __asm__("DTC_UPDATE_IMMEDIATE");
-#define X(n, s) void n(void) __asm__(s);
-X(AcComp_AccIn_Reset, "ACCOMP_ACCIN_RESET")
-X(Acq_TOIL, "ACQ_TOIL")
-X(Calc_Cat_Eff_Ratio, "CALC_CAT_EFF_RATIO")
-X(Calc_Eff_SCC_Av, "CALC_EFF_SCC_AV")
-X(Calc_FSD_OBD2_Ratio, "CALC_FSD_OBD2_RATIO")
-X(Calc_Fmy_Count, "CALC_FMY_COUNT")
-X(Calc_LS_Down_OBD2_PUC, "CALC_LS_DOWN_OBD2_PUC")
-X(Calc_TI_Hom_Base, "CALC_TI_HOM_BASE")
-X(Calc_prs_ex, "CALC_PRS_EX")
-X(ClrBits_lv_carb_err_0ba, "CLRBITS_LV_CARB_ERR_0BA")
-X(ClrBits_lv_ch_060, "CLRBITS_LV_CH_060")
-X(ClrBits_lv_dc_rbm_5d0, "CLRBITS_LV_DC_RBM_5D0")
-X(Clr_Out_AJ, "CLR_OUT_AJ")
-X(Diag_DTC_dd23c, "DIAG_DTC_DD23C")
-X(IVVT_Reset_CamSp, "IVVT_RESET_CAMSP")
-X(Init_Fault_Table_1, "INIT_FAULT_TABLE_1")
-X(Init_Knock_State, "INIT_KNOCK_STATE")
-X(Init_Misfire_Counters, "INIT_MISFIRE_COUNTERS")
-X(OBD_Readiness_DTC, "OBD_READINESS_DTC")
-X(Reset_Dc534_d9a, "RESET_DC534_D9A")
-X(Reset_Dc744_92e, "RESET_DC744_92E")
-X(Reset_Dcdc2_eb0, "RESET_DCDC2_EB0")
-X(Reset_Df627_d54, "RESET_DF627_D54")
-X(Reset_LS_State_Group_1, "RESET_LS_STATE_GROUP_1")
-X(Reset_WallFilm_TI, "RESET_WALLFILM_TI")
-X(Reset_iga_er_ad_add_b4a, "RESET_IGA_ER_AD_ADD_B4A")
-X(Reset_lv_ch_294, "RESET_LV_CH_294")
-X(Reset_mpl_iga_act_c8a, "RESET_MPL_IGA_ACT_C8A")
-X(Reset_sum_maf_tps_plaus_diag_2_9f0, "RESET_SUM_MAF_TPS_PLAUS_DIAG_2_9F0")
-X(Reset_ti_ch_9f0, "RESET_TI_CH_9F0")
-X(Reset_ti_er_ad_f4a, "RESET_TI_ER_AD_F4A")
-X(Reset_tq_msr_int_306, "RESET_TQ_MSR_INT_306")
-X(Set__t_ast_obd_ee2, "SET__T_AST_OBD_EE2")
-X(Set_lv_maf_puls, "SET_LV_MAF_PULS")
-X(Tail_f0b7bc8_bf8, "TAIL_F0B7BC8_BF8")
-#undef X
+#include "asw/asw.h"
+#include "asw/cat/cat.h"
+#include "asw/comm/comm.h"
+#include "asw/conf/conf.h"
+#include "asw/dtc/dtc.h"
+#include "asw/iga/iga.h"
+#include "asw/ivvt/ivvt.h"
+#include "asw/knk/knk.h"
+#include "asw/lamb/lamb.h"
+#include "asw/maf/maf.h"
+#include "asw/mis/mis.h"
+#include "asw/scc/scc.h"
+#include "asw/ti/ti.h"
+#include "asw/tipr/tipr.h"
+#include "asw/toil/toil.h"
+#include "asw/tooth/tooth.h"
+#include "asw/tq/tq.h"
+#include "asw/tqi/tqi.h"
+#include "asw/vls/vls.h"
+#include "asw/work/work.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define cdn lv_cdn_diag_maf_dif_ch_int

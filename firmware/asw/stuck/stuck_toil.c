@@ -5,9 +5,7 @@
 #include "zone_syms.h"
 #include "rt.h"
 #include "iumpr.h"
-
-void ClrBits_state_rbm_toil_stuck_37e(void) __asm__("CLRBITS_STATE_RBM_TOIL_STUCK_37E");
-void Calc_RBM_TOil_Stuck(void) __asm__("CALC_RBM_TOIL_STUCK");
+#include "asw/stuck/stuck.h"
 
 #define BIT(n) (1U << (n))
 #define state state_rbm_toil_stuck

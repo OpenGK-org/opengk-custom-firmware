@@ -12,21 +12,8 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void Calc_ER_Thd_Adapt(void) __asm__("CALC_ER_THD_ADAPT");
-void Calc_ER_Seg_Ad(void) __asm__("CALC_ER_SEG_AD");
-void Calc_ER_Seg_Nr(void) __asm__("CALC_ER_SEG_NR");
-void Lookup_Dc3b5_TqAddCh(void) __asm__("LOOKUP_DC3B5_TQADDCH");
-void Calc_Mis_FadeOut_TPS(void) __asm__("CALC_MIS_FADEOUT_TPS");
-void Dec_Dc3b8(void) __asm__("DEC_DC3B8");
-void Calc_Mis_Ctr_Voltage(void) __asm__("CALC_MIS_CTR_VOLTAGE");
-void _near Calc_Mis_Detect_Cond(void) __asm__("CALC_MIS_DETECT_COND");
-void _near Calc_ER_Av_Seg(void) __asm__("CALC_ER_AV_SEG");
-void _near Diag_IV_Misfire(void) __asm__("DIAG_IV_MISFIRE");
-void _near Calc_IV_Off_ER(void) __asm__("CALC_IV_OFF_ER");
-void _near Calc_ER_Thd_Adapt_2(void) __asm__("CALC_ER_THD_ADAPT_2");
-void Calc_Mis_Rate_Err(void) __asm__("CALC_MIS_RATE_ERR");
-void Diag_DTC_dd496(void) __asm__("DIAG_DTC_DD496");
+#include "asw/mis/mis.h"
+#include "asw/seg/seg.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define iga lv_iga_dif_max_er

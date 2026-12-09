@@ -13,12 +13,8 @@
  * (only their low byte counts, as in the assembly).
  */
 #include "zone_syms.h"
+#include "asw/comm/comm.h"
 
-unsigned Get_DTC_Record_1(unsigned i, unsigned r13) __asm__("GET_DTC_RECORD_1");
-unsigned Read_FreezeFrame_2(unsigned i) __asm__("READ_FREEZEFRAME_2");
-unsigned Get_DTC_Record_2(unsigned i, unsigned r13) __asm__("GET_DTC_RECORD_2");
-void Delay_Loop_da664(unsigned char *buf, unsigned n, unsigned from)
-    __asm__("DELAY_LOOP_DA664");
 void Nop_da69e(void) __asm__("NOP_DA69E");
 
 #define DTC_TAB   ((const unsigned *)0x5230U)

@@ -5,10 +5,7 @@
 #include "zone_syms.h"
 #include "rt.h"
 #include "iumpr.h"
-
-void Reset_state_rbm_tco_stuck_rng_0e2(void) __asm__("RESET_STATE_RBM_TCO_STUCK_RNG_0E2");
-void ClrBits_state_rbm_tco_stuck_rng_0ec(void) __asm__("CLRBITS_STATE_RBM_TCO_STUCK_RNG_0EC");
-void Calc_RBM_TCO_Stuck_Rng(void) __asm__("CALC_RBM_TCO_STUCK_RNG");
+#include "asw/asw.h"
 
 #define BIT(n) (1U << (n))
 #define state state_rbm_tco_stuck_rng

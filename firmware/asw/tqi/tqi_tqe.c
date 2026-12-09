@@ -13,11 +13,7 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void Calc_TQI_Sp(void) __asm__("CALC_TQI_SP");
-void Calc_TQE(void) __asm__("CALC_TQE");
-void Set_eff_tot_bas_21e(void) __asm__("SET_EFF_TOT_BAS_21E");
-void Calc_TQI_Ref_Bas(void) __asm__("CALC_TQI_REF_BAS");
+#include "asw/tqi/tqi.h"
 
 #define BIT(n) (1U << (n))
 #define TST(w, n) (((w) & BIT(n)) != 0)

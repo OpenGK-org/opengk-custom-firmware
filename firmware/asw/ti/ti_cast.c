@@ -14,14 +14,8 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void Calc_TI_WUP(void) __asm__("CALC_TI_WUP");
-void Calc_AST_Enrich_2(void) __asm__("CALC_AST_ENRICH_2");
-void Calc_TI_CAST(void) __asm__("CALC_TI_CAST");
-unsigned Calc_TI_Base_Map(void) __asm__("CALC_TI_BASE_MAP");
-void Calc_TIB(void) __asm__("CALC_TIB");
-
-unsigned char Lookup_Alti_Cor_MMV(void) __asm__("LOOKUP_ALTI_COR_MMV");
+#include "asw/asw.h"
+#include "asw/ti/ti.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define cdn lv_cdn_diag_maf_dif_ch_int

@@ -9,17 +9,15 @@
  * slot word being shifted (R13) across its inner loop; both are set before
  * they are read in each pass over the fault memory, so the values its
  * caller leaves there (callers.py: "reads R12L R13 on entry") never
- * matter. They are parameters here all the same. Replaces diag_s3da.a66.
+ * matter: they are locals here. Replaces diag_s3da.a66.
  * Callers read nothing afterwards (tools/callers.py).
  */
 #include <c166.h>
 #include "zone_syms.h"
 #include "cal.h"
 #include "nvm.h"
-
-void NVM_Restore_s3da(void) __asm__("NVM_RESTORE_S3DA");
-void Diag_VS_Plaus(unsigned r12, unsigned r13) __asm__("DIAG_VS_PLAUS");
-void Init_DTC_Shadow_Table(void) __asm__("INIT_DTC_SHADOW_TABLE");
+#include "asw/asw.h"
+#include "asw/diag/diag.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define B(a) (*(unsigned char *)(a))
@@ -53,8 +51,9 @@ void NVM_Restore_s3da(void)
 /* a record's age word, big-endian at +0/+1 (its +8/+9 in the shadow) */
 #define AGE(base, id) (B((base) + 14U * (id) + 1U) | (unsigned)B((base) + 14U * (id)) << 8)
 
-void Diag_VS_Plaus(unsigned r12, unsigned r13)
+void Diag_VS_Plaus(void)
 {
+    unsigned r12 = 0, r13 = 0;
     unsigned char k, i, j;
 
     for (k = 0; k < fmy_f_anz; k++) {

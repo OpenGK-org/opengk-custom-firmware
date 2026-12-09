@@ -1,0 +1,23 @@
+/*
+ * The functions of asw/sw/ that other modules call. One section per defining
+ * module; the definition's own comment says what each one does.
+ */
+#ifndef ASW_SW_SW_H
+#define ASW_SW_SW_H
+
+/* sw_pump.c */
+void c_t_max_ecu_sub(void) __asm__("C_T_MAX_ECU_SUB");
+void Ctl_FuelPump(void) __asm__("CTL_FUELPUMP");
+void Set_FuelPump_Latch(void) __asm__("SET_FUELPUMP_LATCH");
+void Tail_f0a52cc_b26(void) __asm__("TAIL_F0A52CC_B26");
+
+/* sw_pump_2.c */
+void FuelCut_TrailThrottle(void) __asm__("FUELCUT_TRAILTHROTTLE");
+void FuelPump_Out_1(void) __asm__("FUELPUMP_OUT_1");
+void FuelPump_Out_2(void) __asm__("FUELPUMP_OUT_2");
+void FuelPump_Out_3(void) __asm__("FUELPUMP_OUT_3");
+void FuelPump_Out_4(void) __asm__("FUELPUMP_OUT_4");
+void FuelPump_Out_5(void) __asm__("FUELPUMP_OUT_5");
+void Set_FuelPump_RunOn(void) __asm__("SET_FUELPUMP_RUNON");
+
+#endif

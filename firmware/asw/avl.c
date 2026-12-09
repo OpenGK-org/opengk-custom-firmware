@@ -5,9 +5,7 @@
  */
 #include "zone_syms.h"
 #include "rt.h"
-
-void Calc_AR_Red_Avl(void) __asm__("CALC_AR_RED_AVL");
-void Reset_uVar1_89c(void) __asm__("RESET_UVAR1_89C");
+#include "asw/asw.h"
 
 #define IP_AR_RED_MAX_ISA IP3D(0x47E8)   /* over FFFFh, n_C93C */
 #define IP_PQ_AVL         IP3D(0x47DC)   /* over a factor, fac_2_pq */

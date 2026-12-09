@@ -6,9 +6,7 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void Reset_Dc5dc_b9c(void) __asm__("RESET_DC5DC_B9C");
-void Calc_AirPath_Sp(void) __asm__("CALC_AIRPATH_SP");
+#include "asw/asw.h"
 
 #define opg_mdl ZS_U16(g_c5dc)          /* the filtered opening */
 

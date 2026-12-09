@@ -13,13 +13,12 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "asw/asw.h"
+#include "asw/sys/sys.h"
 
 void Reset_tco_rest_6ba(void) __asm__("RESET_TCO_REST_6BA");
 void Set_lv_maf_trim(void) __asm__("SET_LV_MAF_TRIM");
-unsigned char Lookup_Alti_Cor_MMV(void) __asm__("LOOKUP_ALTI_COR_MMV");
 void Calc_FCO(void) __asm__("CALC_FCO");
-void Calc_TI_RFU(void) __asm__("CALC_TI_RFU");
-void Set_Output_CC29(unsigned n) __asm__("SET_OUTPUT_CC29");
 
 #define TI_CTR ((volatile unsigned long *)0xFA28U)
 #define inj (*(volatile unsigned char *)inj_cc_3__addr)

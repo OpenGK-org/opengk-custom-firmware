@@ -15,11 +15,7 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void IVVT_MesStep_c(void) __asm__("IVVT_MESSTEP_C");
-void Calc_IVVT_HPWM_Base(void) __asm__("CALC_IVVT_HPWM_BASE");
-void Get_IP_Byte_Y_Axis(unsigned off, unsigned pag, unsigned x) __asm__("GET_IP_BYTE_Y_AXIS");
-unsigned char Get_IP_Byte_2D_Table(unsigned off, unsigned pag) __asm__("GET_IP_BYTE_2D_TABLE");
+#include "asw/ivvt/ivvt.h"
 
 #define INTAKE 0xCADAU                                      /* ivvt_in_1_struct */
 

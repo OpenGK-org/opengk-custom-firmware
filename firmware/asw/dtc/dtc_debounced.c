@@ -16,17 +16,11 @@
 #include <c166.h>
 #include "zone_syms.h"
 #include "rt.h"
+#include "asw/asw.h"
+#include "asw/comm/comm.h"
+#include "asw/dtc/dtc.h"
 
-void DTC_Update_Status_MIL(unsigned char *rec, const unsigned char *desc) __asm__("DTC_UPDATE_STATUS_MIL");
-void DTC_Update_Debounced(unsigned char *rec, const unsigned char *desc, unsigned inc, unsigned max)
-    __asm__("DTC_UPDATE_DEBOUNCED");
 void DTC_Debounce_Core(unsigned char *rec, const unsigned char *desc) __asm__("DTC_DEBOUNCE_CORE");
-void DTC_Update_Debounced_OBD(unsigned char *rec, const unsigned char *desc, unsigned inc, unsigned max)
-    __asm__("DTC_UPDATE_DEBOUNCED_OBD");
-void DTC_Update_Imm_V2(unsigned char *rec, const unsigned char *desc) __asm__("DTC_UPDATE_IMM_V2");
-
-void DTC_Capture_FreezeFrame(void) __asm__("DTC_CAPTURE_FREEZEFRAME");
-void OBD_Readiness_Grp2(unsigned id) __asm__("OBD_READINESS_GRP2");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define B(a) (*(unsigned char *)(a))
@@ -111,8 +105,10 @@ static void trip(unsigned char *rec, const unsigned char *desc, int mil)
     rec[0x0A] = f;
 }
 
-void DTC_Update_Status_MIL(unsigned char *rec, const unsigned char *desc)
+void DTC_Update_Status_MIL(unsigned rec_addr, unsigned desc_addr)
 {
+    unsigned char *rec = (unsigned char *)rec_addr;
+    const unsigned char *desc = (const unsigned char *)desc_addr;
     trip(rec, desc, 1);
 }
 
@@ -162,8 +158,10 @@ static void passed(unsigned char *rec, const unsigned char *desc, unsigned ctr)
     rec[1] = ctr;
 }
 
-void DTC_Update_Debounced(unsigned char *rec, const unsigned char *desc, unsigned inc, unsigned max)
+void DTC_Update_Debounced(unsigned rec_addr, unsigned desc_addr, unsigned inc, unsigned max)
 {
+    unsigned char *rec = (unsigned char *)rec_addr;
+    const unsigned char *desc = (const unsigned char *)desc_addr;
     unsigned char in = inc, mx = max;
     unsigned ctr;
 
@@ -206,22 +204,24 @@ void DTC_Update_Debounced(unsigned char *rec, const unsigned char *desc, unsigne
                     copy_env(rec, desc);
                 rec[0] = (ST & 0xF0) | result;
                 rec[3] = 0x28;
-                DTC_Update_Status_MIL(rec, desc);
+                DTC_Update_Status_MIL((unsigned)rec, (unsigned)desc);
             }
         } else if (mx != 0) {
             ctr = mx;
             if ((ST & 0x0F) != result)
                 copy_env(rec, desc);
             rec[0] = (ST & 0xF0) | result;
-            DTC_Update_Status_MIL(rec, desc);
+            DTC_Update_Status_MIL((unsigned)rec, (unsigned)desc);
         }
     }
     rec[1] = ctr;
     result = 0;
 }
 
-void DTC_Update_Debounced_OBD(unsigned char *rec, const unsigned char *desc, unsigned inc, unsigned max)
+void DTC_Update_Debounced_OBD(unsigned rec_addr, unsigned desc_addr, unsigned inc, unsigned max)
 {
+    unsigned char *rec = (unsigned char *)rec_addr;
+    const unsigned char *desc = (const unsigned char *)desc_addr;
     unsigned char in = inc, mx = max;
     unsigned ctr;
 
@@ -268,8 +268,10 @@ void DTC_Update_Debounced_OBD(unsigned char *rec, const unsigned char *desc, uns
     result = 0;
 }
 
-void DTC_Update_Imm_V2(unsigned char *rec, const unsigned char *desc)
+void DTC_Update_Imm_V2(unsigned rec_addr, unsigned desc_addr)
 {
+    unsigned char *rec = (unsigned char *)rec_addr;
+    const unsigned char *desc = (const unsigned char *)desc_addr;
     ST = rec[0];
     if (desc[0] == 0 || ((desc[0] & 0x0F) && TST(obd_sf, 13)))
         rec[0x0A] |= 0x20;

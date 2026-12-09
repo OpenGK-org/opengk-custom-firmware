@@ -14,37 +14,19 @@
 #include <c166.h>
 #include "zone_syms.h"
 #include "rt.h"
+#include "asw/asw.h"
+#include "asw/cam/cam.h"
+#include "asw/cat/cat.h"
+#include "asw/comm/comm.h"
+#include "asw/diag/diag.h"
+#include "asw/dtc/dtc.h"
+#include "asw/maf/maf.h"
+#include "asw/plaus/plaus.h"
+#include "asw/rbm/rbm.h"
+#include "asw/stuck/stuck.h"
+#include "asw/th/th.h"
 
-unsigned char Reset_Adaptive_LearnedValues(void) __asm__("RESET_ADAPTIVE_LEARNEDVALUES");
 void DTC_Status_Tick(unsigned char *rec) __asm__("DTC_STATUS_TICK");
-unsigned char Count_DTC_By_Status_2(unsigned code) __asm__("COUNT_DTC_BY_STATUS_2");
-unsigned Read_FreezeFrame_1(unsigned i) __asm__("READ_FREEZEFRAME_1");
-
-#define F(name, label) void name(void) __asm__(label);
-F(Calc_LS_Down_OBD2_Mod6, "CALC_LS_DOWN_OBD2_MOD6")
-F(ClrBits_state_rbm_cam_dif_ivvt_in_65e, "CLRBITS_STATE_RBM_CAM_DIF_IVVT_IN_65E")
-F(ClrBits_state_rbm_cps_mecha_352, "CLRBITS_STATE_RBM_CPS_MECHA_352")
-F(ClrBits_state_rbm_dtp_noise_2c8, "CLRBITS_STATE_RBM_DTP_NOISE_2C8")
-F(ClrBits_state_rbm_leak_large_474, "CLRBITS_STATE_RBM_LEAK_LARGE_474")
-F(ClrBits_state_rbm_leak_small_3d6, "CLRBITS_STATE_RBM_LEAK_SMALL_3D6")
-F(ClrBits_state_rbm_ls_down_swt_efa, "CLRBITS_STATE_RBM_LS_DOWN_SWT_EFA")
-F(ClrBits_state_rbm_lsh_down_obd2_0b6, "CLRBITS_STATE_RBM_LSH_DOWN_OBD2_0B6")
-F(ClrBits_state_rbm_lsh_up_obd2_86e, "CLRBITS_STATE_RBM_LSH_UP_OBD2_86E")
-F(ClrBits_state_rbm_maf_dif_ch_20a, "CLRBITS_STATE_RBM_MAF_DIF_CH_20A")
-F(ClrBits_state_rbm_tco_plaus_874, "CLRBITS_STATE_RBM_TCO_PLAUS_874")
-F(ClrBits_state_rbm_tco_stuck_054, "CLRBITS_STATE_RBM_TCO_STUCK_054")
-F(ClrBits_state_rbm_tco_stuck_rng_0ec, "CLRBITS_STATE_RBM_TCO_STUCK_RNG_0EC")
-F(ClrBits_state_rbm_th_det_750, "CLRBITS_STATE_RBM_TH_DET_750")
-F(ClrBits_state_rbm_tia_plaus_178, "CLRBITS_STATE_RBM_TIA_PLAUS_178")
-F(ClrBits_state_rbm_toil_stuck_37e, "CLRBITS_STATE_RBM_TOIL_STUCK_37E")
-F(ClrBits_state_rbm_vls_down_plaus_f94, "CLRBITS_STATE_RBM_VLS_DOWN_PLAUS_F94")
-F(ClrBits_state_rbm_vls_up_frq_5c6, "CLRBITS_STATE_RBM_VLS_UP_FRQ_5C6")
-F(ClrBits_state_rbm_vls_up_plaus_5b2, "CLRBITS_STATE_RBM_VLS_UP_PLAUS_5B2")
-F(Reset_OBD_Readiness_Group, "RESET_OBD_READINESS_GROUP")
-F(Reset_OBD_Stat, "RESET_OBD_STAT")
-F(Reset__ctr_km_mil_on_166, "RESET__CTR_KM_MIL_ON_166")
-F(Set_RBM_Cat_Diag_State_2, "SET_RBM_CAT_DIAG_STATE_2")
-#undef F
 
 typedef void (*handler)(void);
 

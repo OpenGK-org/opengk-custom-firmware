@@ -16,18 +16,11 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "asw/rbm/rbm.h"
+#include "asw/sys/sys.h"
 
-void Reset_RBM_Full(void) __asm__("RESET_RBM_FULL");
-void Reset_RBM_Soft(void) __asm__("RESET_RBM_SOFT");
-void RBM_Inc_IgnCyc_Ctr(void) __asm__("RBM_INC_IGNCYC_CTR");
-void Calc_RBM_State(void) __asm__("CALC_RBM_STATE");
 void RBM_Inc_CDN_Ctr(void) __asm__("RBM_INC_CDN_CTR");
 void Calc_RBM_DriveCond(void) __asm__("CALC_RBM_DRIVECOND");
-
-void NVM_Restore_s5dc(void) __asm__("NVM_RESTORE_S5DC");
-void Set_Cat_Diag_Inh(void) __asm__("SET_CAT_DIAG_INH");
-void Set_Cat_Diag_Inh_2(void) __asm__("SET_CAT_DIAG_INH_2");
-void Snapshot_RBM_States(void) __asm__("SNAPSHOT_RBM_STATES");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define NMON 0x13

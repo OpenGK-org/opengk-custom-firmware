@@ -5,10 +5,7 @@
 #include "zone_syms.h"
 #include "rt.h"
 #include "iumpr.h"
-
-void Reset_state_rbm_tia_plaus_16e(void) __asm__("RESET_STATE_RBM_TIA_PLAUS_16E");
-void ClrBits_state_rbm_tia_plaus_178(void) __asm__("CLRBITS_STATE_RBM_TIA_PLAUS_178");
-void Calc_RBM_TIA_Plaus(void) __asm__("CALC_RBM_TIA_PLAUS");
+#include "asw/plaus/plaus.h"
 
 #define BIT(n) (1U << (n))
 #define state state_rbm_tia_plaus

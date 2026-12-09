@@ -4,9 +4,7 @@
  */
 #include "zone_syms.h"
 #include "rt.h"
-
-void Calc_maf_fac_alti_mmv(void) __asm__("CALC_MAF_FAC_ALTI_MMV");
-void Calc_MAF_Alti_Cor(void) __asm__("CALC_MAF_ALTI_COR");
+#include "asw/asw.h"
 
 #define tmp ZS_U16(tmp32_lo)        /* the assembly kept the quotient here */
 

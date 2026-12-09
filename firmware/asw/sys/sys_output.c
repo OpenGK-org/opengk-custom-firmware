@@ -18,13 +18,8 @@
 #include <c166.h>
 #include <reg167.h>
 #include "zone_syms.h"
+#include "asw/sys/sys.h"
 
-void Reset_ODP7_230(unsigned char r) __asm__("RESET_ODP7_230");
-void Reset_CC30IC_24e(void) __asm__("RESET_CC30IC_24E");
-void Reset_ODP2_262(unsigned char r) __asm__("RESET_ODP2_262");
-void Set_Output_CC29(unsigned char r) __asm__("SET_OUTPUT_CC29");
-void Reset_CC29IC_2b4(void) __asm__("RESET_CC29IC_2B4");
-void Output_CC5_P2_5_Enable(void) __asm__("OUTPUT_CC5_P2_5_ENABLE");
 void Reset_Dfd62_338(void) __asm__("RESET_DFD62_338");
 
 #define U8 ZS_U8

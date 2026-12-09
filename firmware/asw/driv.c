@@ -11,11 +11,7 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void Calc_TMag_IVVT(void) __asm__("CALC_TMAG_IVVT");
-void Calc_TMag_IVVT_Slv(void) __asm__("CALC_TMAG_IVVT_SLV");
-void Calc_Fac_TQ_Req_TPS(void) __asm__("CALC_FAC_TQ_REQ_TPS");
-void Calc_TQI_Max(void) __asm__("CALC_TQI_MAX");
+#include "asw/asw.h"
 
 #define BIT(n) (1U << (n))
 #define TST(w, n) (((w) & BIT(n)) != 0)

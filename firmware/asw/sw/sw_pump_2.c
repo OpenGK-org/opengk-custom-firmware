@@ -7,24 +7,12 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void FuelPump_Out_1(void) __asm__("FUELPUMP_OUT_1");
-void FuelPump_Out_2(void) __asm__("FUELPUMP_OUT_2");
-void FuelCut_TrailThrottle(void) __asm__("FUELCUT_TRAILTHROTTLE");
-void FuelPump_Out_3(void) __asm__("FUELPUMP_OUT_3");
-void FuelPump_Out_4(void) __asm__("FUELPUMP_OUT_4");
-void Set_FuelPump_RunOn(void) __asm__("SET_FUELPUMP_RUNON");
-void FuelPump_Out_5(void) __asm__("FUELPUMP_OUT_5");
-void Diag_DTC_dd116(void) __asm__("DIAG_DTC_DD116");
-void Diag_MAF_TPS_Ratio_d1be(void) __asm__("DIAG_MAF_TPS_RATIO_D1BE");
-void EngState_TrailThrottle(void) __asm__("ENGSTATE_TRAILTHROTTLE");
-void Init_CC5_Output(void) __asm__("INIT_CC5_OUTPUT");
-void Output_CC12_P2_12_Disable(void) __asm__("OUTPUT_CC12_P2_12_DISABLE");
-void Output_CC5_P2_5_Enable(void) __asm__("OUTPUT_CC5_P2_5_ENABLE");
-void Read_Coding_Nibble(void) __asm__("READ_CODING_NIBBLE");
-void Reset_Dfaae_b84(void) __asm__("RESET_DFAAE_B84");
-void Set_TCO_Stop(void) __asm__("SET_TCO_STOP");
-void Set_TOIL_Stop(void) __asm__("SET_TOIL_STOP");
+#include "asw/asw.h"
+#include "asw/diag/diag.h"
+#include "asw/maf/maf.h"
+#include "asw/sw/sw.h"
+#include "asw/sys/sys.h"
+#include "asw/toil/toil.h"
 
 #define timer_b ZS_U16(sw_timer_b)
 

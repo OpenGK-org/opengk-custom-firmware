@@ -27,6 +27,7 @@
 #include <c166.h>
 #include "zone_syms.h"
 #include "rt.h"
+#include "asw/comm/comm.h"
 
 void KWP_SIDBA_MfgReadDTC(unsigned r6 __attribute__((c166_regparam("R6")))) __asm__("KWP_SIDBA_MFGREADDTC");
 void KWP_SID12_ReadFreezeFrameData(void) __asm__("KWP_SID12_READFREEZEFRAMEDATA");
@@ -36,22 +37,6 @@ void KWP_App_Process_Record_0a312c(void) __asm__("KWP_APP_PROCESS_RECORD_0A312C"
 void KWP_App_Process_Record_0a316a(void) __asm__("KWP_APP_PROCESS_RECORD_0A316A");
 void KWP_App_Process_Records_0a31b0(void) __asm__("KWP_APP_PROCESS_RECORDS_0A31B0");
 unsigned char KWP_ReadFreezeFrameRecord(unsigned char *out, unsigned rec) __asm__("KWP_READFREEZEFRAMERECORD");
-
-unsigned char KWP_GetDTCRecordByStatus(unsigned char *out, unsigned filter, unsigned idx,
-                                       unsigned r6 __attribute__((c166_regparam("R6"))),
-                                       unsigned r7 __attribute__((c166_regparam("R7"))))
-    __asm__("KWP_GETDTCRECORDBYSTATUS");
-unsigned char KWP_OBD_Svc01_ReadPID(unsigned char *p) __asm__("KWP_OBD_SVC01_READPID");
-unsigned char KWP_ReadRecord_Fmt2(unsigned char *req, unsigned r13) __asm__("KWP_READRECORD_FMT2");
-unsigned char KWP_ReadRecord_Single(unsigned char *p, unsigned mode) __asm__("KWP_READRECORD_SINGLE");
-unsigned char KWP_ClearLearnedValues(void) __asm__("KWP_CLEARLEARNEDVALUES");
-unsigned char KWP_App_Read_DataBlock_By_RecordId(unsigned char *req) __asm__("KWP_APP_READ_DATABLOCK_BY_RECORDID");
-unsigned char KWP_OBD_Svc09_VehicleInfo(unsigned char *req) __asm__("KWP_OBD_SVC09_VEHICLEINFO");
-unsigned Get_DTC_Record_2(unsigned i, unsigned r13) __asm__("GET_DTC_RECORD_2");
-unsigned char OBD_Scale_FuelSys(unsigned carrier, unsigned state) __asm__("OBD_SCALE_FUELSYS");
-unsigned char OBD_Scale_FuelTrim(unsigned trim) __asm__("OBD_SCALE_FUELTRIM");
-unsigned char OBD_Scale_Temp(unsigned t) __asm__("OBD_SCALE_TEMP");
-void OBD_Scale_RPM(unsigned char *p, unsigned n) __asm__("OBD_SCALE_RPM");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define U8(n) ZS_U8(n)

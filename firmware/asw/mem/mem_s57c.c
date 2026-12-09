@@ -10,10 +10,7 @@
 #include "zone_syms.h"
 #include "rt.h"
 #include "nvm.h"
-
-void Calc_ER_Adapt_Upd(void) __asm__("CALC_ER_ADAPT_UPD");
-void Reset_iga_er_ad_mem_142(void) __asm__("RESET_IGA_ER_AD_MEM_142");
-void NVM_Save_s57c(void) __asm__("NVM_SAVE_S57C");
+#include "asw/mem/mem.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 

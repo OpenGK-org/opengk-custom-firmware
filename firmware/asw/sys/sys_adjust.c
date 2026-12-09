@@ -27,28 +27,15 @@
 #include <c166.h>
 #include <reg167.h>
 #include "zone_syms.h"
+#include "asw/diag/diag.h"
+#include "asw/sys/sys.h"
+#include "asw/tq/tq.h"
 
 void CC26INT_Imob_Reset(void) __asm__("CC26INT_IMOB_RESET");
 void FuelPump_Out_Init(void) __asm__("FUELPUMP_OUT_INIT");
 void IVVT_Hold_Adjust(void) __asm__("IVVT_HOLD_ADJUST");
 void IVVT_Hold_Adjust_2(void) __asm__("IVVT_HOLD_ADJUST_2");
 void Reset_Dfba4_e0a(void) __asm__("RESET_DFBA4_E0A");
-
-void Diag_Output_SecAir(void) __asm__("DIAG_OUTPUT_SECAIR");
-void EngCrank_StopTimingCapture(void) __asm__("ENGCRANK_STOPTIMINGCAPTURE");
-void EngIgn_DisableOutputs(void) __asm__("ENGIGN_DISABLEOUTPUTS");
-void EngInj_DisableOutputs(void) __asm__("ENGINJ_DISABLEOUTPUTS");
-void Init_ECU_Ports(void) __asm__("INIT_ECU_PORTS");
-void Output_CC12_P2_12_Disable(void) __asm__("OUTPUT_CC12_P2_12_DISABLE");
-void Output_CC5_P2_5_Enable(void) __asm__("OUTPUT_CC5_P2_5_ENABLE");
-void Reset_ADCIC_4da(void) __asm__("RESET_ADCIC_4DA");
-void Reset_CC26IC_f1a(void) __asm__("RESET_CC26IC_F1A");
-void Reset_CC26IC_f38(void) __asm__("RESET_CC26IC_F38");
-void Reset_CC28IC_e22(void) __asm__("RESET_CC28IC_E22");
-void Reset_CC29IC_2b4(void) __asm__("RESET_CC29IC_2B4");
-void Reset_Dfd62_8ca(void) __asm__("RESET_DFD62_8CA");
-void Set_lv_err_com_resp_imob(void) __asm__("SET_LV_ERR_COM_RESP_IMOB");
-void SpinHalt_a3eae(void) __asm__("SPINHALT_A3EAE");
 
 #define U8 ZS_U8
 #define U16 ZS_U16

@@ -24,9 +24,7 @@
 #include <reg167.h>
 #include "zone_syms.h"
 #include "cal.h"
-
-void EngCrank_ArmTimingCapture(void) __asm__("ENGCRANK_ARMTIMINGCAPTURE");
-void EngCrank_StopTimingCapture(void) __asm__("ENGCRANK_STOPTIMINGCAPTURE");
+#include "asw/sys/sys.h"
 
 #define U8 ZS_U8
 #define U16 ZS_U16

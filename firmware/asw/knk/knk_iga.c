@@ -19,23 +19,10 @@
 #include "cal.h"
 #include "rt.h"
 #include "nvm.h"
+#include "asw/asw.h"
+#include "asw/knk/knk.h"
 
-void Init_Knock_State(void) __asm__("INIT_KNOCK_STATE");
-void Init_IGA_Knk_Adapt(void) __asm__("INIT_IGA_KNK_ADAPT");
-void Restore_Knks_Gain_NVM(void) __asm__("RESTORE_KNKS_GAIN_NVM");
 void Calc_IGA_Adj_Knk(void) __asm__("CALC_IGA_ADJ_KNK");
-void Dec_IGA_Knk_Diag_Dly(void) __asm__("DEC_IGA_KNK_DIAG_DLY");
-
-void Get_Byte_X_Axis(unsigned off, unsigned pag, unsigned x) __asm__("GET_BYTE_X_AXIS");
-void Get_Byte_Y_Axis(unsigned off, unsigned pag, unsigned x) __asm__("GET_BYTE_Y_AXIS");
-unsigned Read_Byte_Far(unsigned off, unsigned pag) __asm__("READ_BYTE_FAR");
-unsigned Read_Byte_Far_Scaled(unsigned off, unsigned pag) __asm__("READ_BYTE_FAR_SCALED");
-unsigned Add_Clamp_U8(unsigned a, unsigned b) __asm__("ADD_CLAMP_U8");
-unsigned SignByBit7_fe0f(unsigned a, unsigned b) __asm__("SIGNBYBIT7_FE0F");
-unsigned Interp_U16(unsigned x0, unsigned x1, unsigned frac) __asm__("INTERP_U16");
-unsigned Sat_Sub_S16_v2(unsigned a, unsigned b) __asm__("SAT_SUB_S16_V2");
-unsigned Abs_S16_Simple(int x) __asm__("ABS_S16_SIMPLE");
-void Diag_Knks_Cond(void) __asm__("DIAG_KNKS_COND");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define U8(n)  ZS_U8(n)

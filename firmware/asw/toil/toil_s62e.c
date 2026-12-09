@@ -9,11 +9,7 @@
 #include "cal.h"
 #include "rt.h"
 #include "nvm.h"
-
-void NVM_Restore_s62e(void) __asm__("NVM_RESTORE_S62E");
-void NVM_Save_s62e(void) __asm__("NVM_SAVE_S62E");
-void Acq_TOIL(void) __asm__("ACQ_TOIL");
-void Set_TOIL_Stop(void) __asm__("SET_TOIL_STOP");
+#include "asw/toil/toil.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 

@@ -7,9 +7,7 @@
  * (tools/callers.py).
  */
 #include "zone_syms.h"
-
-void Reset_sVar1_874(void) __asm__("RESET_SVAR1_874");
-void IVVT_Set_RamPtrs(unsigned char *const *src) __asm__("IVVT_SET_RAMPTRS");
+#include "asw/ivvt/ivvt.h"
 
 #define BIT(n) (1U << (n))
 #define cam_m ZS_U16(p_ivvt_cam_m)

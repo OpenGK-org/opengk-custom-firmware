@@ -29,17 +29,16 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "asw/ivvt/ivvt.h"
 
 typedef unsigned char u8;
 typedef signed char s8;
 
-void Calc_IVVT_CamAd_Pos(const unsigned *rec) __asm__("CALC_IVVT_CAMAD_POS");
 void _near IVVT_CamAd_Arm_1(const unsigned *rec, unsigned m, unsigned s) __asm__("IVVT_CAMAD_ARM_1");
 void _near IVVT_CamAd_Arm_2(const unsigned *rec, unsigned m, unsigned s) __asm__("IVVT_CAMAD_ARM_2");
 void _near IVVT_CamAd_Arm_3(const unsigned *rec, unsigned m, unsigned s) __asm__("IVVT_CAMAD_ARM_3");
 void _near Set_lv_cam_ad_di_ivvt(const unsigned *rec, unsigned m, unsigned s) __asm__("SET_LV_CAM_AD_DI_IVVT");
 void _near Calc_Cam_Ad_IVVT(const unsigned *rec, unsigned m, unsigned s) __asm__("CALC_CAM_AD_IVVT");
-void Diag_IVVT_Elec_SetDTC(void) __asm__("DIAG_IVVT_ELEC_SETDTC");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define B(p, k) (*(u8 *)((p) + (k)))

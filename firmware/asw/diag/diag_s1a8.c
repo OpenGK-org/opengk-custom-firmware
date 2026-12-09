@@ -10,13 +10,8 @@
 #include "zone_syms.h"
 #include "rt.h"
 #include "nvm.h"
-
-void NVM_Restore_s1a8(void) __asm__("NVM_RESTORE_S1A8");
-void Tail_f0c400c_918(void) __asm__("TAIL_F0C400C_918");
-void NVM_Save_s1a8(void) __asm__("NVM_SAVE_S1A8");
-void Reset_Dcc92_06e(void) __asm__("RESET_DCC92_06E");
-void Reset_amp_ad_00c(void) __asm__("RESET_AMP_AD_00C");
-void Reset_ar_red_ad_add_048(void) __asm__("RESET_AR_RED_AD_ADD_048");
+#include "asw/ar/ar.h"
+#include "asw/diag/diag.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 

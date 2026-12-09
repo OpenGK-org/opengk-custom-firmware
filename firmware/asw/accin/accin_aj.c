@@ -8,12 +8,12 @@
 #include <c166.h>
 #include "zone_syms.h"
 #include "rt.h"
+#include "asw/accin/accin.h"
+#include "asw/tooth/tooth.h"
 
 void AcComp_OffDelay_Tick(void) __asm__("ACCOMP_OFFDELAY_TICK");
 void Set_lv_act_aj_c7b0(void) __asm__("SET_LV_ACT_AJ_C7B0");
 void Clr_Out_AJ_2(void) __asm__("CLR_OUT_AJ_2");
-_Bool AccInDelay_SetIfLonger(unsigned v) __asm__("ACCINDELAY_SETIFLONGER");
-void Clr_Out_AJ(void) __asm__("CLR_OUT_AJ");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 

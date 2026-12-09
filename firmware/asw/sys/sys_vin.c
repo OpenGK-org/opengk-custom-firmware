@@ -13,9 +13,8 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "asw/sys/sys.h"
 
-void Check_VIN_Programmed(void) __asm__("CHECK_VIN_PROGRAMMED");
-_Bool KWP_SID3B_WriteBlock90(const unsigned char *src) __asm__("KWP_SID3B_WRITEBLOCK90");
 _Bool Is_Block_Erased(unsigned off, unsigned pag) __asm__("IS_BLOCK_ERASED");
 
 #define VIN ((unsigned char *)0xD72EU)                  /* 17 bytes */

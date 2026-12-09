@@ -14,13 +14,11 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "asw/asw.h"
+#include "asw/teg/teg.h"
 
 void Set_ctr_cold_st_3bc(void) __asm__("SET_CTR_COLD_ST_3BC");
-void Reset_ctr_cold_st_3c2(void) __asm__("RESET_CTR_COLD_ST_3C2");
-void exhaust_gas_sub(void) __asm__("EXHAUST_GAS_SUB");
-void Calc_TEG_Model(void) __asm__("CALC_TEG_MODEL");
-void Tail_f0ae180_90e(void) __asm__("TAIL_F0AE180_90E");
-void Lookup_Dc20c_Tco(void) __asm__("LOOKUP_DC20C_TCO");      /* mpl.c */
+      /* mpl.c */
 
 #define BIT(n) (1U << (n))
 #define TST(w, n) (((w) & BIT(n)) != 0)

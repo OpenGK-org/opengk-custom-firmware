@@ -18,13 +18,7 @@
  * shared returns and from the indirect calls further on).
  */
 #include <c166.h>
-
-void _near BL_CAN2_ReloadMailboxCfg_EF00(void) __asm__("BL_CAN2_RELOADMAILBOXCFG_EF00");
-void _near BL_CAN2_Init_CommObjects_0xEE00(void) __asm__("BL_CAN2_INIT_COMMOBJECTS_0XEE00");
-void _near BL_CAN2_LoadMailboxCfg_EF00(void) __asm__("BL_CAN2_LOADMAILBOXCFG_EF00");
-void _near BL_CAN2_LoadMailboxCfg_EE00(void) __asm__("BL_CAN2_LOADMAILBOXCFG_EE00");
-void CommObj_ReadMailboxStatus(unsigned h, unsigned char *out) __asm__("COMMOBJ_READMAILBOXSTATUS");
-void CommObj_ClearPendingFlagByHandle(unsigned h) __asm__("COMMOBJ_CLEARPENDINGFLAGBYHANDLE");
+#include "bsw/boot.h"
 
 #define W(a) (*(unsigned *)(a))
 /* a byte of page 0 by its 16-bit offset: zero-extended, so the compiler reads

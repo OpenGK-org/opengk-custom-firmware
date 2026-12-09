@@ -11,13 +11,13 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "asw/dtc/dtc.h"
 
 void Set_kwp_nrc_052(void) __asm__("SET_KWP_NRC_052");
 void SetBits_kwp_comms_flags_05c(void) __asm__("SETBITS_KWP_COMMS_FLAGS_05C");
 void KWP_SID14_ClearDiagnosticInformation(void) __asm__("KWP_SID14_CLEARDIAGNOSTICINFORMATION");
 unsigned char Compare_r9_to_0xff00_return_rl6_xFE_xFD_or_xFF(unsigned group)
     __asm__("COMPARE_R9_TO_0XFF00_RETURN_RL6_XFE_XFD_OR_XFF");
-unsigned char Reset_Adaptive_LearnedValues(void) __asm__("RESET_ADAPTIVE_LEARNEDVALUES");
 
 void Set_kwp_nrc_052(void)
 {

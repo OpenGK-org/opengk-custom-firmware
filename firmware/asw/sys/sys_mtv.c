@@ -18,11 +18,9 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "asw/sys/sys.h"
 
-void Calc_MTV_Ctr(void) __asm__("CALC_MTV_CTR");
 void Calc_Fac_MTV(void) __asm__("CALC_FAC_MTV");
-void Set_Conf_MTV(void) __asm__("SET_CONF_MTV");
-void Set_lv_inh_fsd_cp(void) __asm__("SET_LV_INH_FSD_CP");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define U8 ZS_U8

@@ -6,11 +6,9 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "asw/lamb/lamb.h"
 
 void Calc_Lamb_ER_Adapt(void) __asm__("CALC_LAMB_ER_ADAPT");
-void Lookup_Lamb_ER_Ad_Fac(void) __asm__("LOOKUP_LAMB_ER_AD_FAC");
-void Reset_ti_er_ad_f4a(void) __asm__("RESET_TI_ER_AD_F4A");
-void Set_ti_er_ad_f5c(void) __asm__("SET_TI_ER_AD_F5C");
 
 #define BIT(n) (1U << (n))
 #define fac   ZS_S16(lv_lam_c572)      /* the coolant temperature factor */

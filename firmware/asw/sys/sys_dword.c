@@ -14,20 +14,12 @@
  * EXTP and leaves DPP0 alone. Callers read R4 (RL4 from the byte tables).
  */
 #include "../rt/ip.h"
+#include "rt.h"
 
 struct ip2d {
     unsigned data, data_pag;
     unsigned axis, axis_pag;
 };
-
-unsigned Get_Word_2D_Table_DWord_YWord(const struct ip2d *t, unsigned x)
-    __asm__("GET_WORD_2D_TABLE_DWORD_YWORD");
-unsigned Get_Byte_2D_Table_DWord_YWord(const struct ip2d *t, unsigned x)
-    __asm__("GET_BYTE_2D_TABLE_DWORD_YWORD");
-unsigned Get_Word_2D_Table_DWord_YByte(const struct ip2d *t, unsigned x)
-    __asm__("GET_WORD_2D_TABLE_DWORD_YBYTE");
-unsigned Get_Byte_2D_Table_DWord_YByte(const struct ip2d *t, unsigned x)
-    __asm__("GET_BYTE_2D_TABLE_DWORD_YBYTE");
 
 /* bax: axis of bytes; bd: table of bytes */
 IP_INLINE unsigned rd2d(const struct ip2d *t, unsigned x, int bax, int bd)

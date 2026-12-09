@@ -7,16 +7,9 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void c_t_max_ecu_sub(void) __asm__("C_T_MAX_ECU_SUB");
-void Set_FuelPump_Latch(void) __asm__("SET_FUELPUMP_LATCH");
-void Ctl_FuelPump(void) __asm__("CTL_FUELPUMP");
-void Tail_f0a52cc_b26(void) __asm__("TAIL_F0A52CC_B26");
-void Diag_DTC_dd116(void) __asm__("DIAG_DTC_DD116");
-void Init_CC5_Output(void) __asm__("INIT_CC5_OUTPUT");
-void Output_CC12_P2_12_Disable(void) __asm__("OUTPUT_CC12_P2_12_DISABLE");
-void Output_CC5_P2_5_Enable(void) __asm__("OUTPUT_CC5_P2_5_ENABLE");
-void Read_Coding_Nibble(void) __asm__("READ_CODING_NIBBLE");
+#include "asw/asw.h"
+#include "asw/sw/sw.h"
+#include "asw/sys/sys.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define diag_inh (ZS_U8(lv_sched_diag_inh) & 1)

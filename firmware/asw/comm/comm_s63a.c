@@ -11,10 +11,7 @@
 #include <c166.h>
 #include "zone_syms.h"
 #include "nvm.h"
-
-unsigned long RetC_90000_160(void) __asm__("RETC_90000_160");
-void NVM_Restore_s63a(void) __asm__("NVM_RESTORE_S63A");
-void NVM_Save_s63a(void) __asm__("NVM_SAVE_S63A");
+#include "asw/comm/comm.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define req ZS_U8(kwp_c365)

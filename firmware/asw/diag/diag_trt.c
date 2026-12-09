@@ -9,55 +9,27 @@
 #include "zone_syms.h"
 #include "rt.h"
 #include "nvm.h"
+#include "asw/asw.h"
+#include "asw/bank/bank.h"
+#include "asw/cam/cam.h"
+#include "asw/comm/comm.h"
+#include "asw/diag/diag.h"
+#include "asw/diagcp/diagcp.h"
+#include "asw/dtc/dtc.h"
+#include "asw/evap/evap.h"
+#include "asw/imob/imob.h"
+#include "asw/is/is.h"
+#include "asw/knk/knk.h"
+#include "asw/mem/mem.h"
+#include "asw/mis/mis.h"
+#include "asw/mwss/mwss.h"
+#include "asw/toil/toil.h"
+#include "asw/tps/tps.h"
 
 void Calc_TRT_Word(void) __asm__("CALC_TRT_WORD");
 void NVM_Restore_s00c(void) __asm__("NVM_RESTORE_S00C");
 void Calc_TRT_Upd(void) __asm__("CALC_TRT_UPD");
 void NVM_Restore_s56a(void) __asm__("NVM_RESTORE_S56A");
-
-unsigned _near Parse_Serial_Nibbles(void) __asm__("PARSE_SERIAL_NIBBLES");
-void BL_Arm_Exec_Magic(unsigned pof, unsigned pag) __asm__("BL_ARM_EXEC_MAGIC");
-void DTC_Calc_Activation_MIL(unsigned bit) __asm__("DTC_CALC_ACTIVATION_MIL");
-void Backup_ER_Adapt_Seg(void) __asm__("BACKUP_ER_ADAPT_SEG");
-void CCP_Checksum_Gate(void) __asm__("CCP_CHECKSUM_GATE");
-void Calc_ECU_Diag_SF(void) __asm__("CALC_ECU_DIAG_SF");
-void Calc_ER_Adapt_Upd(void) __asm__("CALC_ER_ADAPT_UPD");
-void Calc_IGA_Ad2_Knk(void) __asm__("CALC_IGA_AD2_KNK");
-void Calc_MWSS_Vdif_2(void) __asm__("CALC_MWSS_VDIF_2");
-void Calc_Ratio_TQI_Max_Stnd(void) __asm__("CALC_RATIO_TQI_MAX_STND");
-void Calc_TI_AS(void) __asm__("CALC_TI_AS");
-void Calc_TI_CO_IS(void) __asm__("CALC_TI_CO_IS");
-void CanPurge_Adapt_Flow(void) __asm__("CANPURGE_ADAPT_FLOW");
-void DiagCP_Collect_Samples(void) __asm__("DIAGCP_COLLECT_SAMPLES");
-void DiagCP_Precond(void) __asm__("DIAGCP_PRECOND");
-void Imob_Init(void) __asm__("IMOB_INIT");
-void LamAdapt_TI_NVM_Restore(void) __asm__("LAMADAPT_TI_NVM_RESTORE");
-void NVM_Restore_s1a4(void) __asm__("NVM_RESTORE_S1A4");
-void NVM_Restore_s1a8(void) __asm__("NVM_RESTORE_S1A8");
-void NVM_Restore_s1ce_MisCtr(void) __asm__("NVM_RESTORE_S1CE_MISCTR");
-void NVM_Restore_s210(void) __asm__("NVM_RESTORE_S210");
-void NVM_Restore_s3da(void) __asm__("NVM_RESTORE_S3DA");
-void NVM_Restore_s4c2(void) __asm__("NVM_RESTORE_S4C2");
-void NVM_Restore_s56e(void) __asm__("NVM_RESTORE_S56E");
-void NVM_Restore_s574(void) __asm__("NVM_RESTORE_S574");
-void NVM_Restore_s578(void) __asm__("NVM_RESTORE_S578");
-void NVM_Restore_s5c6(void) __asm__("NVM_RESTORE_S5C6");
-void NVM_Restore_s5ce(void) __asm__("NVM_RESTORE_S5CE");
-void NVM_Restore_s62e(void) __asm__("NVM_RESTORE_S62E");
-void NVM_Restore_s62eb(void) __asm__("NVM_RESTORE_S62EB");
-void NVM_Restore_s63a(void) __asm__("NVM_RESTORE_S63A");
-void Reset_Adaptive_LearnedValues(void) __asm__("RESET_ADAPTIVE_LEARNEDVALUES");
-void Restore_Cam_Ad_NVM(void) __asm__("RESTORE_CAM_AD_NVM");
-void Restore_ER_Adapt(void) __asm__("RESTORE_ER_ADAPT");
-void Restore_Evap_Ctrs(void) __asm__("RESTORE_EVAP_CTRS");
-void Restore_Knks_Gain_NVM(void) __asm__("RESTORE_KNKS_GAIN_NVM");
-void Restore_OBD_Stat(void) __asm__("RESTORE_OBD_STAT");
-void Restore_TAM_NVM(void) __asm__("RESTORE_TAM_NVM");
-void Restore_TPS_AdMmv_IS(void) __asm__("RESTORE_TPS_ADMMV_IS");
-void Restore_TQ_Dif_IS_Ad(void) __asm__("RESTORE_TQ_DIF_IS_AD");
-void Set_Conf_VS(void) __asm__("SET_CONF_VS");
-void Set_Dc341_CamErr(void) __asm__("SET_DC341_CAMERR");
-void Set_opg_sp_st_isa_7dc(void) __asm__("SET_OPG_SP_ST_ISA_7DC");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 

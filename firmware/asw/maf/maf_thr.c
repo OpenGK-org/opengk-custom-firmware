@@ -14,15 +14,9 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void Reset_ar_red_bas_thr_ivs_522(void) __asm__("RESET_AR_RED_BAS_THR_IVS_522");
-void Reset_ar_red_bas_thr_530(void) __asm__("RESET_AR_RED_BAS_THR_530");
-void Calc_AR_Red_Bas_Thr(void) __asm__("CALC_AR_RED_BAS_THR");
-void Reset_Df7e6_57e(void) __asm__("RESET_DF7E6_57E");
-void Acq_MAF_Mes(void) __asm__("ACQ_MAF_MES");
-void Detect_MAF_Puls(void) __asm__("DETECT_MAF_PULS");
-void Calc_MAF_Kgh_Fac(void) __asm__("CALC_MAF_KGH_FAC");
-unsigned Abs_S16_Simple(int x) __asm__("ABS_S16_SIMPLE");
+#include "asw/ar/ar.h"
+#include "asw/asw.h"
+#include "asw/maf/maf.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define ctr ZS_U8(lv_maf_c31f)

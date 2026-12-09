@@ -14,10 +14,7 @@
  */
 #include <c166.h>
 #include <reg167.h>
-
-unsigned char CCP_Unlock_0x13(unsigned char *cmd) __asm__("CCP_UNLOCK_0X13");
-void Move_xFF_items__from_PTR_R12_to_PTR_R13(unsigned char *dst, const unsigned char *src, unsigned n)
-    __asm__("MOVE_XFF_ITEMS__FROM_PTR_R12_TO_PTR_R13");
+#include "asw/comm/comm.h"
 
 unsigned char CCP_Unlock_0x13(unsigned char *cmd)
 {

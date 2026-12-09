@@ -26,12 +26,9 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void Set_IVVT_PWM_State(void) __asm__("SET_IVVT_PWM_STATE");
-void Ctl_IVVT_OCV_PWM(const unsigned *c) __asm__("CTL_IVVT_OCV_PWM");
-void Read_T1_Extended(void *t) __asm__("READ_T1_EXTENDED");
-long Div_S32_Signed(long n __attribute__((c166_regparam("R4"))), long d __attribute__((c166_regparam("R10"))))
-    __asm__("DIV_S32_SIGNED");
+#include "asw/ivvt/ivvt.h"
+#include "asw/misc/misc.h"
+#include "asw/tq/tq.h"
 
 #define U8 ZS_U8
 #define U16 ZS_U16

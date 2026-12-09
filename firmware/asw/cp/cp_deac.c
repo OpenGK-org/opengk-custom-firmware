@@ -15,17 +15,11 @@
 #include <c166.h>
 #include "zone_syms.h"
 #include "cal.h"
+#include "asw/asw.h"
+#include "asw/cp/cp.h"
 
-void _near CanPurge_Lookup_State(void) __asm__("CANPURGE_LOOKUP_STATE");
 void _near CanPurge_Trans_Deac(void) __asm__("CANPURGE_TRANS_DEAC");
 void _near CanPurge_Trans_Act(void) __asm__("CANPURGE_TRANS_ACT");
-void _near Reset_cp_norm_deac_state_d74(void) __asm__("RESET_CP_NORM_DEAC_STATE_D74");
-void _near CanPurge_Calc_LamSum(void) __asm__("CANPURGE_CALC_LAMSUM");
-void _near CanPurge_Calc_Flow_2(void) __asm__("CANPURGE_CALC_FLOW_2");
-void _near CanPurge_State_Upd(void) __asm__("CANPURGE_STATE_UPD");
-void _near CanPurge_State_Upd_2(void) __asm__("CANPURGE_STATE_UPD_2");
-void _near Set_cp_state_fe8(void) __asm__("SET_CP_STATE_FE8");
-void _near CanPurge_Reset(void) __asm__("CANPURGE_RESET");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define act lv_cp_act

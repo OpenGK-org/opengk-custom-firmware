@@ -7,12 +7,8 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "asw/slv/slv.h"
 
-void Calc_IGA_ST_FF28(void) __asm__("CALC_IGA_ST_FF28");
-void Calc_IGA_St(void) __asm__("CALC_IGA_ST");
-void Set_lv_diag_trip_avl_ivvt(void) __asm__("SET_LV_DIAG_TRIP_AVL_IVVT");
-void Calc_maf_sp(void) __asm__("CALC_MAF_SP");
-void Calc_lamb_sp(void) __asm__("CALC_LAMB_SP");
 void KWP_SID35_RequestUpload(void) __asm__("KWP_SID35_REQUESTUPLOAD");
 
 #define BIT(n) (1U << (n))

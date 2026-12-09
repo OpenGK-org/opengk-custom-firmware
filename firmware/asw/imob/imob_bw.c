@@ -20,15 +20,13 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "nvm.h"
+#include "asw/asw.h"
+#include "asw/imob/imob.h"
 
-void Imob_Init(void) __asm__("IMOB_INIT");
 void _near Imob_SecuritySpeedCheck(void) __asm__("IMOB_SECURITYSPEEDCHECK");
 void _near Imob_BW_Update(void) __asm__("IMOB_BW_UPDATE");
 void _near Imob_SetFmy(void) __asm__("IMOB_SETFMY");
 void _near Imob_BW_Update_2(void) __asm__("IMOB_BW_UPDATE_2");
-void Imob_DTC_update_comms(void) __asm__("IMOB_DTC_UPDATE_COMMS");
-void SMARTRA_disable(void) __asm__("SMARTRA_DISABLE");
-unsigned long Read_DPP_Reg(unsigned a __attribute__((c166_regparam("R4")))) __asm__("READ_DPP_REG");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define U8(n)  ZS_U8(n)

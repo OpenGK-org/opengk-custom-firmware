@@ -6,10 +6,7 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void Reset_iga_min_teg_6dc(void) __asm__("RESET_IGA_MIN_TEG_6DC");
-void Calc_TEG_Dyn_Hys(void) __asm__("CALC_TEG_DYN_HYS");
-void Calc_IGA_Min_TEG(void) __asm__("CALC_IGA_MIN_TEG");
+#include "asw/teg/teg.h"
 
 #define BIT(n) (1U << (n))
 #define PL_ACTIVE   BIT(4)      /* lv_pl */

@@ -12,14 +12,8 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void Calc_IVVT_PWM_Freq(const unsigned *p) __asm__("CALC_IVVT_PWM_FREQ");
-void Calc_IVVT_PWM_Freq_2(const unsigned *p) __asm__("CALC_IVVT_PWM_FREQ_2");
-void IVVT_OCV_Meas_2(const unsigned *p) __asm__("IVVT_OCV_MEAS_2");
-void Calc_IVVT_HPWM_Freq(void) __asm__("CALC_IVVT_HPWM_FREQ");
-
-long Div_S32_Signed(long n __attribute__((c166_regparam("R4"))), long d __attribute__((c166_regparam("R10"))))
-    __asm__("DIV_S32_SIGNED");
+#include "asw/ivvt/ivvt.h"
+#include "asw/misc/misc.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define B(a) (*(unsigned char *)(a))

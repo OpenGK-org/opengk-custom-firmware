@@ -10,13 +10,7 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void Calc_TQ_Min_Clu(void) __asm__("CALC_TQ_MIN_CLU");
-void Init_TQ_Lamb_Defaults(void) __asm__("INIT_TQ_LAMB_DEFAULTS");
-void Reset_Df748_14e(void) __asm__("RESET_DF748_14E");
-void Calc_TQI_Req_Driv(void) __asm__("CALC_TQI_REQ_DRIV");
-void Reset_tqi_gs_slow_dec_196(void) __asm__("RESET_TQI_GS_SLOW_DEC_196");
-void Calc_TQI_GS_FAST_DEC(void) __asm__("CALC_TQI_GS_FAST_DEC");
+#include "asw/tq/tq.h"
 
 #define BIT(n) (1U << (n))
 #define TST(w, n) (((w) & BIT(n)) != 0)

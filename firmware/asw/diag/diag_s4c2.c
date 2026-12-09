@@ -18,13 +18,9 @@
 #include "cal.h"
 #include "rt.h"
 #include "nvm.h"
-
-void NVM_Restore_s4c2(void) __asm__("NVM_RESTORE_S4C2");
-void NVM_Save_s210b(void) __asm__("NVM_SAVE_S210B");
-void NVM_Save_s5dc(void) __asm__("NVM_SAVE_S5DC");
-
-void Calc_Ready_DC_Ctr(void) __asm__("CALC_READY_DC_CTR");
-unsigned char Get_DTC_StatusBits(unsigned id) __asm__("GET_DTC_STATUSBITS");
+#include "asw/asw.h"
+#include "asw/comm/comm.h"
+#include "asw/diag/diag.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define RDY ((unsigned *)0xF854)                        /* the readiness words, 4C2H.. */

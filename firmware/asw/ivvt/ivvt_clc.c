@@ -16,11 +16,8 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "asw/ivvt/ivvt.h"
 
-void Calc_Cam_Sp_Clc(void) __asm__("CALC_CAM_SP_CLC");
-void Calc_IVVT_CamSp_Clc_2(void) __asm__("CALC_IVVT_CAMSP_CLC_2");
-void Calc_Cam_Sp_Ctl(void) __asm__("CALC_CAM_SP_CTL");
-void Calc_IVVT_CamSp_Fac(void) __asm__("CALC_IVVT_CAMSP_FAC");
 void Set_Dcbd4_b06(void) __asm__("SET_DCBD4_B06");
 
 #define BIT(n) (1U << (n))

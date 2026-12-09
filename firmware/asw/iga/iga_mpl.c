@@ -13,14 +13,7 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void Reset_ign_mpl_crk_max_c7e(void) __asm__("RESET_IGN_MPL_CRK_MAX_C7E");
-void Reset_mpl_iga_act_c8a(void) __asm__("RESET_MPL_IGA_ACT_C8A");
-void Calc_Inh_IGC(void) __asm__("CALC_INH_IGC");
-void Calc_IGA_Tra_Knk(void) __asm__("CALC_IGA_TRA_KNK");
-void Lookup_Df389_Tia(void) __asm__("LOOKUP_DF389_TIA");
-void Set_iga_sp_e36(void) __asm__("SET_IGA_SP_E36");
-void Calc_EFF_IGA_SP(void) __asm__("CALC_EFF_IGA_SP");
+#include "asw/iga/iga.h"
 
 #define BIT(n) (1U << (n))
 #define TST(w, n) (((w) & BIT(n)) != 0)

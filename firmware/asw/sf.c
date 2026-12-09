@@ -11,11 +11,7 @@
 #include <c166.h>
 #include "zone_syms.h"
 #include "rt.h"
-
-_Bool Sort3_Bytes(const unsigned char *a, const unsigned char *b) __asm__("SORT3_BYTES");
-void DTC_Process_StatusByte(unsigned char *d, const unsigned char *s)
-    __asm__("DTC_PROCESS_STATUSBYTE");
-unsigned char Get_Diag_Status_Bits(unsigned i) __asm__("GET_DIAG_STATUS_BITS");
+#include "asw/asw.h"
 
 _Bool Sort3_Bytes(const unsigned char *a, const unsigned char *b)
 {

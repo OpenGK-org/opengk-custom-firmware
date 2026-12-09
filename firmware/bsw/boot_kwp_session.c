@@ -21,21 +21,11 @@
 #include <c166.h>
 #include <reg167.h>
 #include "zone_syms.h"
+#include "bsw/boot.h"
 
 void KWP_BL_SID_82_StopCommunication(void) __asm__("KWP_BL_SID_82_STOPCOMMUNICATION");
 void KWP_BL_SID_20_StopDiagnosticSession(void) __asm__("KWP_BL_SID_20_STOPDIAGNOSTICSESSION");
-void KWP_Rx_Buffers_Reset(void) __asm__("KWP_RX_BUFFERS_RESET");
 void KWP_RxBuf_Reset_BySession(void) __asm__("?KWP_HELPER_DB92");
-void BL_Kline_SetBaudrate(unsigned ch, unsigned lo, unsigned hi) __asm__("BL_KLINE_SETBAUDRATE");
-
-/* elsewhere in the bootloader */
-void KWP_Init_ProgrammingSession(void) __asm__("KWP_INIT_PROGRAMMINGSESSION");
-void BL_EnterProgrammingSession(void) __asm__("BL_ENTERPROGRAMMINGSESSION");
-void KWP_SecAccess_GrantFromFlashFlags(void) __asm__("KWP_SECACCESS_GRANTFROMFLASHFLAGS");
-void CommObj_ClearPendingFlagByHandle(unsigned h) __asm__("COMMOBJ_CLEARPENDINGFLAGBYHANDLE");
-void KWP_RxBuf_Reset_ClrFd04(void) __asm__("KWP_RXBUF_RESET_CLRFD04");
-void KWP_RxBuf_Reset_ClrFd02(void) __asm__("KWP_RXBUF_RESET_CLRFD02");
-unsigned BL_Kline_CalcBaudrateReload(unsigned lo, unsigned hi) __asm__("BL_KLINE_CALCBAUDRATERELOAD");
 
 #define B(a) (*(unsigned char *)(a))
 #define W(a) (*(unsigned *)(a))
@@ -108,5 +98,5 @@ void KWP_RxBuf_Reset_BySession(void)
 void BL_Kline_SetBaudrate(unsigned ch, unsigned lo, unsigned hi)
 {
     if (ch < CHANNELS)
-        S0BG = BL_Kline_CalcBaudrateReload(lo, hi);
+        S0BG = BL_Kline_CalcBaudrateReload((unsigned long)hi << 16 | lo);
 }

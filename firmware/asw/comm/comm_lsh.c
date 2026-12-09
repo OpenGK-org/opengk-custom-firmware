@@ -17,14 +17,8 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-unsigned char _near Diag_Cat_Eff_Ena(void) __asm__("DIAG_CAT_EFF_ENA");
-void Reset_temp_dif_lsh_down_obd2_08e(void) __asm__("RESET_TEMP_DIF_LSH_DOWN_OBD2_08E");
-void Reset_state_rbm_lsh_down_obd2_0ac(void) __asm__("RESET_STATE_RBM_LSH_DOWN_OBD2_0AC");
-void ClrBits_state_rbm_lsh_down_obd2_0b6(void) __asm__("CLRBITS_STATE_RBM_LSH_DOWN_OBD2_0B6");
-void Calc_LSH_Down_OBD2_Temp(void) __asm__("CALC_LSH_DOWN_OBD2_TEMP");
-void Calc_RBM_LSH_Down_OBD2(void) __asm__("CALC_RBM_LSH_DOWN_OBD2");
-void Diag_DTC_dd274(void) __asm__("DIAG_DTC_DD274");
+#include "asw/comm/comm.h"
+#include "asw/dtc/dtc.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define W(p, k) (*(unsigned *)((p) + (k)))

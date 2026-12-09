@@ -23,20 +23,12 @@
  * bytes.
  */
 #include "ip.h"
+#include "rt.h"
 
 struct ip2d {
     unsigned data, data_pag;
     unsigned axis, axis_pag;
 };
-
-unsigned Get_IP_Word_2D_Table_DWord_YWord(const struct ip2d *t, unsigned x)
-    __asm__("GET_IP_WORD_2D_TABLE_DWORD_YWORD");
-unsigned char Get_IP_Byte_2D_Table_DWord_YWord(const struct ip2d *t, unsigned x)
-    __asm__("GET_IP_BYTE_2D_TABLE_DWORD_YWORD");
-unsigned char Get_IP_Byte_2D_Table_DWord_YByte(const struct ip2d *t, unsigned x)
-    __asm__("GET_IP_BYTE_2D_TABLE_DWORD_YBYTE");
-unsigned Get_IP_Word_2D_Table_DWord_YByte(const struct ip2d *t, unsigned x)
-    __asm__("GET_IP_WORD_2D_TABLE_DWORD_YBYTE");
 
 /* xb, yb: axis and table of bytes (else words). A byte axis compares the low
    byte of x only. The search is ip_find's, with the early returns of the

@@ -25,24 +25,13 @@
 #include <c166.h>
 #include <reg167.h>
 #include "zone_syms.h"
+#include "asw/asw.h"
+#include "asw/comm/comm.h"
 
-unsigned char CCP_Svc_Conn_Security(unsigned char *cmd, unsigned r6 __attribute__((c166_regparam("R6"))))
-    __asm__("CCP_SVC_CONN_SECURITY");
 unsigned char CCP_Lookup_DaqObject_Idx(unsigned *w) __asm__("CCP_LOOKUP_DAQOBJECT_IDX");
 unsigned char CCP_Daq_SetPtr_0x0b(unsigned char *cmd) __asm__("CCP_DAQ_SETPTR_0X0B");
 unsigned char CCP_Daq_Prepare_0x0a(unsigned char *cmd) __asm__("CCP_DAQ_PREPARE_0X0A");
 unsigned char CCP_Daq_StartStop_0x0c(unsigned char *cmd) __asm__("CCP_DAQ_STARTSTOP_0X0C");
-
-void CAN_wipe_recurring_msg_obj_from_buffer_(unsigned char *rec) __asm__("CAN_WIPE_RECURRING_MSG_OBJ_FROM_BUFFER_");
-void CCP_Connect_ArmCanObjects(void) __asm__("CCP_CONNECT_ARMCANOBJECTS");
-void CCP_Rebuild_CanDaqObjects(void) __asm__("CCP_REBUILD_CANDAQOBJECTS");
-unsigned char CCP_GetSeed_0x12(unsigned char *cmd) __asm__("CCP_GETSEED_0X12");
-unsigned char CCP_Unlock_0x13(unsigned char *cmd) __asm__("CCP_UNLOCK_0X13");
-unsigned char CCP_GetCalPageStatus_0x1c(unsigned char *cmd) __asm__("CCP_GETCALPAGESTATUS_0X1C");
-void CCP_Resp_Dispatch(unsigned char *m) __asm__("CCP_RESP_DISPATCH");
-unsigned char CCP_Svc_Prog_DAQ(unsigned char *m) __asm__("CCP_SVC_PROG_DAQ");
-void Move_xFF_items__from_PTR_R12_to_PTR_R13(unsigned char *dst, const volatile unsigned char *src, unsigned n)
-    __asm__("MOVE_XFF_ITEMS__FROM_PTR_R12_TO_PTR_R13");
 
 #define U8 ZS_U8
 #define U16 ZS_U16
@@ -98,7 +87,7 @@ unsigned char CCP_Daq_Prepare_0x0a(unsigned char *cmd)
     obj = (volatile unsigned char *)*(unsigned *)(d + 4);
     U16(ccp_e158) = d;
     U8(ccp_e15a) = obj[6] >> 4;
-    Move_xFF_items__from_PTR_R12_to_PTR_R13((unsigned char *)ccp_e156__addr + 5, obj + 7, 8);
+    Move_xFF_items__from_PTR_R12_to_PTR_R13((unsigned char *)ccp_e156__addr + 5, (const unsigned char *)obj + 7, 8);
     if (i == 0x0E) {
         U16(ccp_fafc) = ((volatile unsigned *)obj)[1];
         CCP_Svc_Prog_DAQ(PROG);

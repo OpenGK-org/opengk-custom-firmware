@@ -9,16 +9,8 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void Diag_IVVT_CamDif_Inci(void) __asm__("DIAG_IVVT_CAMDIF_INCI");
-_Bool Diag_DTC_dd5f4(unsigned r) __asm__("DIAG_DTC_DD5F4");
-_Bool Diag_IVVT_SetDTC_d602(unsigned r) __asm__("DIAG_IVVT_SETDTC_D602");
-_Bool Diag_IVVT_SetDTC_d61e(unsigned r) __asm__("DIAG_IVVT_SETDTC_D61E");
-void DTC_Update_Debounced(unsigned rec, unsigned dtc, unsigned inc, unsigned max)
-    __asm__("DTC_UPDATE_DEBOUNCED");
-void DTC_Update_Debounced_OBD(unsigned rec, unsigned dtc, unsigned inc, unsigned max)
-    __asm__("DTC_UPDATE_DEBOUNCED_OBD");
-void DTC_Update_Immediate(unsigned rec, unsigned dtc) __asm__("DTC_UPDATE_IMMEDIATE");
+#include "asw/dtc/dtc.h"
+#include "asw/ivvt/ivvt.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define trip lv_diag_trip_avl_ivvt

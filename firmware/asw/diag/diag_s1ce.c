@@ -10,10 +10,7 @@
 #include "zone_syms.h"
 #include "rt.h"
 #include "nvm.h"
-
-void NVM_Restore_s1ce_MisCtr(void) __asm__("NVM_RESTORE_S1CE_MISCTR");
-void NVM_Save_s1ce_MisCtr(void) __asm__("NVM_SAVE_S1CE_MISCTR");
-void Calc_LS_Down_OBD2_Mod6(void) __asm__("CALC_LS_DOWN_OBD2_MOD6");
+#include "asw/diag/diag.h"
 
 #define MIS_DC ((unsigned *)ctr_mis_dc_cyl_0___addr)          /* 4 words at 1E8H */
 #define MIS_MMV ((unsigned *)ctr_mis_dc_mmv_cyl_0___addr)     /* 4 words at 1F0H */

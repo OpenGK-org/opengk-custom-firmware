@@ -10,12 +10,8 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void Calc_Fac_WF_VO_Fdout_B95A(void) __asm__("CALC_FAC_WF_VO_FDOUT_B95A");
-void Calc_Fac_WF_VO(void) __asm__("CALC_FAC_WF_VO");
-void WallFilm_VO_Comp(void) __asm__("WALLFILM_VO_COMP");
-void Calc_FAC_WF_VO_Fdout(void) __asm__("CALC_FAC_WF_VO_FDOUT");
-unsigned Abs_S16_Simple(int x) __asm__("ABS_S16_SIMPLE");
+#include "asw/asw.h"
+#include "asw/ti/ti.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define carb lv_carb_err

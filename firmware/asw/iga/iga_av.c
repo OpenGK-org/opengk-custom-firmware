@@ -16,30 +16,14 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "asw/asw.h"
+#include "asw/cp/cp.h"
+#include "asw/iga/iga.h"
+#include "asw/teg/teg.h"
 
-void Calc_IGA_Av(void) __asm__("CALC_IGA_AV");
 void L_C0028(void) __asm__("L_C0028");
-void Reset_Dc2d1_03a(void) __asm__("RESET_DC2D1_03A");
-void ClrBits_lv_ch_060(void) __asm__("CLRBITS_LV_CH_060");
 void Calc_IGA_AV_CYL(void) __asm__("CALC_IGA_AV_CYL");
 void Calc_IGA_Av_Gen(void) __asm__("CALC_IGA_AV_GEN");
-void Calc_EFF_IGA(void) __asm__("CALC_EFF_IGA");
-
-void Calc_EFF_IGA_SP(void) __asm__("CALC_EFF_IGA_SP");
-void Calc_IGA_Bas(void) __asm__("CALC_IGA_BAS");
-void Calc_IGA_Bas_Cor(void) __asm__("CALC_IGA_BAS_COR");
-void Calc_IGA_Dif_Min_Ext_Lim(void) __asm__("CALC_IGA_DIF_MIN_EXT_LIM");
-void Calc_IGA_Min(void) __asm__("CALC_IGA_MIN");
-void Calc_IGA_Min_TEG(void) __asm__("CALC_IGA_MIN_TEG");
-void Calc_IGA_Ref(void) __asm__("CALC_IGA_REF");
-void Calc_IGA_Ref_Cor(void) __asm__("CALC_IGA_REF_COR");
-void Calc_IGA_Temp_Cor(void) __asm__("CALC_IGA_TEMP_COR");
-void Calc_MPL_IGA_ACT(void) __asm__("CALC_MPL_IGA_ACT");
-void Calc_TD_Dwell_Base_2(void) __asm__("CALC_TD_DWELL_BASE_2");
-void Calc_VO_Sp(void) __asm__("CALC_VO_SP");
-void Calc_iga_bas_amp_cor(void) __asm__("CALC_IGA_BAS_AMP_COR");
-void Nop_cb6c8(void) __asm__("NOP_CB6C8");
-void Nop_cb6ca(void) __asm__("NOP_CB6CA");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define AV ((unsigned char *)iga_av_0__addr)            /* iga_av_0..3 */

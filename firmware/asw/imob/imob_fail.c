@@ -23,6 +23,8 @@
 #include <c166.h>
 #include "zone_syms.h"
 #include "cal.h"
+#include "asw/imob/imob.h"
+#include "asw/sys/sys.h"
 
 void Imob_CmdFail_WarnLamp(void) __asm__("IMOB_CMDFAIL_WARNLAMP");
 void _near Diag_DTC_dd506(void) __asm__("DIAG_DTC_DD506");
@@ -39,20 +41,6 @@ void _near SMARTRA_runtime_cmd_sm(void) __asm__("SMARTRA_RUNTIME_CMD_SM");
 void _near SMARTRA_cmd_Init(void) __asm__("SMARTRA_CMD_INIT");
 void _near SMARTRA_eval_comms_result(void) __asm__("SMARTRA_EVAL_COMMS_RESULT");
 void _near SMARTRA_cmd_RuntimeAuth(void) __asm__("SMARTRA_CMD_RUNTIMEAUTH");
-
-void Reset_lv_fmy_imob_f86(void) __asm__("RESET_LV_FMY_IMOB_F86");
-void Imob_DTC_Fmy(void) __asm__("IMOB_DTC_FMY");
-void Imob_Update_WarnLamp(unsigned code) __asm__("IMOB_UPDATE_WARNLAMP");
-void L_BCF10(void) __asm__("L_BCF10");
-void L_BCF16(void) __asm__("L_BCF16");
-void Diag_DTC_dd506bbbbbbb(void) __asm__("DIAG_DTC_DD506BBBBBBB");
-void SMARTRA_cmd_Arm(void) __asm__("SMARTRA_CMD_ARM");
-void SMARTRA_cmd_Arm_2(void) __asm__("SMARTRA_CMD_ARM_2");
-void Diag_DTC_dd522(void) __asm__("DIAG_DTC_DD522");
-void Imob_CommErr_DTC(void) __asm__("IMOB_COMMERR_DTC");
-void SMARTRA_clear_comms_timeout_flags(void) __asm__("SMARTRA_CLEAR_COMMS_TIMEOUT_FLAGS");
-void SMARTRA_flush_RX_buffers(void) __asm__("SMARTRA_FLUSH_RX_BUFFERS");
-void SMARTRA_runtime_auth_sm(void) __asm__("SMARTRA_RUNTIME_AUTH_SM");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define U8(n)  ZS_U8(n)

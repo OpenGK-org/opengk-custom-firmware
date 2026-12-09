@@ -13,10 +13,8 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void CanPurge_Set_Close_3(void) __asm__("CANPURGE_SET_CLOSE_3");
-void ClrBits_Dfd66_a1a(void) __asm__("CLRBITS_DFD66_A1A");
-unsigned Abs_S16_Simple(int x) __asm__("ABS_S16_SIMPLE");
+#include "asw/asw.h"
+#include "asw/lam/lam.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define close lv_cp_set_close

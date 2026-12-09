@@ -13,11 +13,10 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "asw/dtc/dtc.h"
 
 void Diag_IGC_Duration(void) __asm__("DIAG_IGC_DURATION");
 void Diag_IGC_Misfire(void) __asm__("DIAG_IGC_MISFIRE");
-void DTC_Update_Debounced(unsigned rec, unsigned dtc, unsigned inc, unsigned max)
-    __asm__("DTC_UPDATE_DEBOUNCED");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define U8(n) ZS_U8(n)

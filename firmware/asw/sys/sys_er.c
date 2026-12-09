@@ -12,10 +12,7 @@
 #include <c166.h>
 #include "zone_syms.h"
 #include "cal.h"
-
-_Bool Calc_ER_Adapt_Precond(void) __asm__("CALC_ER_ADAPT_PRECOND");
-_Bool Check_ER_Adapt_State(void) __asm__("CHECK_ER_ADAPT_STATE");
-void Calc_Conf_Mis(void) __asm__("CALC_CONF_MIS");
+#include "asw/sys/sys.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 

@@ -20,6 +20,7 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "asw/lo/lo.h"
 
 void Calc_LSH_Up_Loop(void) __asm__("CALC_LSH_UP_LOOP");
 void _near IGC_Dur_Arm_0(void) __asm__("IGC_DUR_ARM_0");
@@ -32,7 +33,6 @@ void _near IGC_Dur_Arm_6(void) __asm__("IGC_DUR_ARM_6");
 void _near L_B68E2(void) __asm__("L_B68E2");
 void _near L_B6956(void) __asm__("L_B6956");
 void _near L_B69AC(void) __asm__("L_B69AC");
-void _near Set_LSH_Up_PWM(void) __asm__("SET_LSH_UP_PWM");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define STATE lsh_up_bank_1_state_lsh_up

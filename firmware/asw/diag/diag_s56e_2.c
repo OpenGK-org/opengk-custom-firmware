@@ -7,12 +7,8 @@
 #include <c166.h>
 #include "zone_syms.h"
 #include "rt.h"
-
-void NVM_Save_s56e(void) __asm__("NVM_SAVE_S56E");
-void NVM_Save_s574(void) __asm__("NVM_SAVE_S574");
-unsigned xor_routine(unsigned pof, unsigned pag, unsigned n) __asm__("XOR_ROUTINE");
-void Elevated_Write_Routine_prg_zone_wrapper(unsigned lo, unsigned hi, unsigned src, unsigned n)
-    __asm__("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER");
+#include "asw/diag/diag.h"
+#include "nvm.h"
 
 /* src is RAM in page 3; the block's word k as a linear address */
 static void save(unsigned k, unsigned src, unsigned n)

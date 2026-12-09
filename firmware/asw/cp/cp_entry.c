@@ -11,16 +11,10 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "asw/asw.h"
+#include "asw/cp/cp.h"
 
-void CanPurge_Deac_State(void) __asm__("CANPURGE_DEAC_STATE");
-void CanPurge_Reset_Gated(void) __asm__("CANPURGE_RESET_GATED");
 void CanPurge_Ctl_Entry(void) __asm__("CANPURGE_CTL_ENTRY");
-void _near Reset_cp_norm_deac_state_d74(void) __asm__("RESET_CP_NORM_DEAC_STATE_D74");
-void _near CanPurge_Reset(void) __asm__("CANPURGE_RESET");
-void _near CanPurge_Lookup_State(void) __asm__("CANPURGE_LOOKUP_STATE");
-void _near CanPurge_Control_SM(void) __asm__("CANPURGE_CONTROL_SM");
-void _near CanPurge_Calc_RelFlow(void) __asm__("CANPURGE_CALC_RELFLOW");
-void CanPurge_SetAct_3(void) __asm__("CANPURGE_SETACT_3");
 
 void CanPurge_Deac_State(void)
 {

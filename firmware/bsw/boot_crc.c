@@ -12,9 +12,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
-
-void calculate_crc16_checksum(const unsigned char _huge *p, unsigned *crc)
-    __asm__("CALCULATE_CRC16_CHECKSUM");
+#include "bsw/boot.h"
 
 void calculate_crc16_checksum(const unsigned char _huge *p, unsigned *crc)
 {

@@ -23,29 +23,17 @@
 #include <c166.h>
 #include <reg167.h>
 #include "zone_syms.h"
+#include "bsw/boot.h"
 
-unsigned char BL_Flash_Guard_Bank9_Pre_RetOk(void) __asm__("BL_FLASH_GUARD_BANK9_PRE_RETOK");
-unsigned char BL_Flash_Guard_Bank9_Post_RetOk(void) __asm__("BL_FLASH_GUARD_BANK9_POST_RETOK");
-unsigned char BL_Flash_Guard_Bank10_Pre_RetOk(void) __asm__("BL_FLASH_GUARD_BANK10_PRE_RETOK");
-unsigned char BL_Flash_Guard_Bank10_Post_RetOk(void) __asm__("BL_FLASH_GUARD_BANK10_POST_RETOK");
 unsigned char BL_Flash_GuardStub_RetOk_5(void) __asm__("BL_FLASH_GUARDSTUB_RETOK_5");
 unsigned char BL_Flash_GuardStub_RetOk_6(void) __asm__("BL_FLASH_GUARDSTUB_RETOK_6");
 unsigned char BL_Flash_GuardStub_RetOk_7(void) __asm__("BL_FLASH_GUARDSTUB_RETOK_7");
 unsigned char BL_Flash_GuardStub_RetOk_8(void) __asm__("BL_FLASH_GUARDSTUB_RETOK_8");
 void BL_Flash_RunDriverAtAddr(unsigned lo, unsigned hi) __asm__("BL_FLASH_RUNDRIVERATADDR");
-void Elevated_Write_Routine_Wrapper(unsigned src, unsigned lo, unsigned hi, unsigned len)
-    __asm__("ELEVATED_WRITE_ROUTINE_WRAPPER");
-unsigned char _near BL_Flash_RunDriverOverAddrTable(unsigned off, unsigned page, unsigned n)
-    __asm__("BL_FLASH_RUNDRIVEROVERADDRTABLE");
-unsigned char _near BL_Download_Setup(void) __asm__("BL_DOWNLOAD_SETUP");
 void KWP_BL_SID_37_RequestTransferExit(void) __asm__("KWP_BL_SID_37_REQUESTTRANSFEREXIT");
-unsigned char _near BL_Flash_ClassifyOpAddrRange(void) __asm__("BL_FLASH_CLASSIFYOPADDRRANGE");
 
 void BL_Flash_RamDriver_CopyExecWipe(void) __asm__("BL_FLASH_RAMDRIVER_COPYEXECWIPE");
 void Elevated_Write_Routine(void) __asm__("ELEVATED_WRITE_ROUTINE");
-
-/* elsewhere in the bootloader */
-unsigned char _near BL_Transfer_Finalize(void) __asm__("BL_TRANSFER_FINALIZE");
 
 #define B(a) (*(unsigned char *)(a))
 #define W(a) (*(unsigned *)(a))

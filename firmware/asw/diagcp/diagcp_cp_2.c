@@ -10,12 +10,7 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-long _near Calc_DiagCP_Dtp(int dtp, unsigned n, long acc) __asm__("CALC_DIAGCP_DTP");
-unsigned _near Calc_DiagCP_Scale(long x) __asm__("CALC_DIAGCP_SCALE");
-unsigned _near DiagCP_Calc_Vol(unsigned ar) __asm__("DIAGCP_CALC_VOL");
-unsigned char _near Lookup_DiagCP_Vol(unsigned ar) __asm__("LOOKUP_DIAGCP_VOL");
-void _near DiagCP_Calc_ClMmv(void) __asm__("DIAGCP_CALC_CLMMV");
+#include "asw/diagcp/diagcp.h"
 
 /* acc + (tot_sum_dtp - 1 - 2n) * the model pressure at dtp, signed */
 long _near Calc_DiagCP_Dtp(int dtp, unsigned n, long acc)

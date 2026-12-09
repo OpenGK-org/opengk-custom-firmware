@@ -9,19 +9,8 @@
 #include <c166.h>
 #include "zone_syms.h"
 #include "rt.h"
-
-void Diag_DTC_dd1be(void) __asm__("DIAG_DTC_DD1BE");
-void Diag_Cat_Eff_SetDTC(void) __asm__("DIAG_CAT_EFF_SETDTC");
-void Diag_CP_FSD_SetDTC(void) __asm__("DIAG_CP_FSD_SETDTC");
-void Diag_DTC_dd282(void) __asm__("DIAG_DTC_DD282");
-void Diag_DTC_dd29e(void) __asm__("DIAG_DTC_DD29E");
-void Diag_DTC_dd290(void) __asm__("DIAG_DTC_DD290");
-void Diag_DTC_dd266(void) __asm__("DIAG_DTC_DD266");
-void Diag_DTC_dd274(void) __asm__("DIAG_DTC_DD274");
-void Diag_DTC_dd2c8(void) __asm__("DIAG_DTC_DD2C8");
-void DTC_Status_Proc_3(unsigned code) __asm__("DTC_STATUS_PROC_3");
-void DTC_Update_Imm_V2(unsigned rec, unsigned dtc) __asm__("DTC_UPDATE_IMM_V2");
-void DTC_Update_Immediate(unsigned rec, unsigned dtc) __asm__("DTC_UPDATE_IMMEDIATE");
+#include "asw/dtc/dtc.h"
+#include "asw/work/work.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define result ZS_U8(dtc_test_result)

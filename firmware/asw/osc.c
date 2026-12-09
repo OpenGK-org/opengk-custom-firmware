@@ -13,16 +13,13 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "asw/asw.h"
+#include "asw/sys/sys.h"
 
 void OBD_Set_SysFlags(void) __asm__("OBD_SET_SYSFLAGS");
 void Log_Event_f62d_b(void) __asm__("LOG_EVENT_F62D_B");
-void Calc_Drv0_Er_Osc(void) __asm__("CALC_DRV0_ER_OSC");
 void Calc_ER_Adapt_Mem(void) __asm__("CALC_ER_ADAPT_MEM");
-void Calc_ER_Adapt_State(void) __asm__("CALC_ER_ADAPT_STATE");
 void Log_Event_f96c(void) __asm__("LOG_EVENT_F96C");
-void ClrBits_lv_carb_err_0ba(void) __asm__("CLRBITS_LV_CARB_ERR_0BA");
-_Bool Calc_ER_Adapt_Precond(void) __asm__("CALC_ER_ADAPT_PRECOND");
-_Bool Check_ER_Adapt_State(void) __asm__("CHECK_ER_ADAPT_STATE");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define carb lv_carb_err

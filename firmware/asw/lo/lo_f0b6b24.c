@@ -9,11 +9,11 @@
 #include "cal.h"
 #include "rt.h"
 #include "evlog.h"
+#include "asw/lo/lo.h"
 
 void Tail_f0b6b24_a9a(void) __asm__("TAIL_F0B6B24_A9A");
 void Log_Event_f98a(void) __asm__("LOG_EVENT_F98A");
 void Log_Event_f950_Dly(void) __asm__("LOG_EVENT_F950_DLY");
-void _near Set_LSH_Up_PWM(void) __asm__("SET_LSH_UP_PWM");
 
 #define lshpwm_up lsh_up_bank_1_lshpwm_up
 #define v_efc     lsh_up_bank_1_v_efc_lsh_up

@@ -8,11 +8,8 @@
 #include <c166.h>
 #include "zone_syms.h"
 #include "rt.h"
-
-void SMARTRA_disable(void) __asm__("SMARTRA_DISABLE");
-void SMARTRA_Save_data_to_EEPROM(void) __asm__("SMARTRA_SAVE_DATA_TO_EEPROM");
-void Elevated_Write_Routine_prg_zone_wrapper(unsigned lo, unsigned hi, unsigned src, unsigned n)
-    __asm__("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER");
+#include "asw/imob/imob.h"
+#include "nvm.h"
 
 #define KEYS ((unsigned char *)0xCA0CU)     /* 4 keys of 4 bytes */
 

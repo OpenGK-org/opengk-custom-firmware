@@ -11,15 +11,14 @@
  * R4:R5. Callers read only those (tools/callers.py).
  */
 #include <c166.h>
+#include "asw/asw.h"
 
-int Abs_S16_Simple(int a) __asm__("ABS_S16_SIMPLE");
-unsigned long Read_DPP_Reg(unsigned a __attribute__((c166_regparam("R4")))) __asm__("READ_DPP_REG");
 unsigned long mul32(unsigned long a __attribute__((c166_regparam("R4"))),
                     unsigned long b __attribute__((c166_regparam("R10")))) __asm__("MUL32");
 
-int Abs_S16_Simple(int a)
+unsigned Abs_S16_Simple(int a)
 {
-    return a < 0 ? (int)(0U - (unsigned)a) : a;
+    return a < 0 ? 0U - (unsigned)a : (unsigned)a;
 }
 
 unsigned long Read_DPP_Reg(unsigned a __attribute__((c166_regparam("R4"))))

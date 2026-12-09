@@ -11,9 +11,9 @@
  * and parameters (Phase 4).
  */
 #include <c166.h>
+#include "nvm.h"
 
 void CCP_Validate_Program(void) __asm__("CCP_VALIDATE_PROGRAM");
-unsigned xor_routine(unsigned pof, unsigned pag, unsigned n) __asm__("XOR_ROUTINE");
 
 #define REGIONS ((const unsigned *)0x4F7AU)                 /* 0A0F7AH (DPP1): dest, length */
 #define IMAGE(k) (*(const unsigned _huge *)(0x88000UL + (k)))

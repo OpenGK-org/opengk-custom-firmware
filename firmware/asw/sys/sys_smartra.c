@@ -23,20 +23,15 @@
 #include <c166.h>
 #include <reg167.h>
 #include "zone_syms.h"
+#include "asw/sys/sys.h"
 
-void SMARTRA_flush_RX_buffers(void) __asm__("SMARTRA_FLUSH_RX_BUFFERS");
-void SMARTRA_tx_begin(void) __asm__("SMARTRA_TX_BEGIN");
 void SMARTRA_comms_timeout_monitor(void) __asm__("SMARTRA_COMMS_TIMEOUT_MONITOR");
-void SMARTRA_clear_comms_timeout_flags(void) __asm__("SMARTRA_CLEAR_COMMS_TIMEOUT_FLAGS");
 void _near L_A35DA(void) __asm__("L_A35DA");
 void _near L_A35F6(void) __asm__("L_A35F6");
 void _near L_A35FA(void) __asm__("L_A35FA");
 void _near L_A3614(void) __asm__("L_A3614");
 void _near L_A3624(void) __asm__("L_A3624");
 void _near L_A3636(void) __asm__("L_A3636");
-/* PUSH R5, PUSH R4, RETS: a far jump to R4:R5, the arguments passed on */
-void Push_To_System_Stack(unsigned a, unsigned b, unsigned long target __attribute__((c166_regparam("R4"))))
-    __asm__("PUSH_TO_SYSTEM_STACK");
 
 #define U8 ZS_U8
 #define U16 ZS_U16
@@ -82,7 +77,7 @@ void SMARTRA_tx_begin(void)
     _putbit(1, ERR, 3);
     _putbit(1, imob_fda0, 6);
     _putbit(0, P8, 6);
-    Push_To_System_Stack(0x0344, 0, BL_TX);
+    Push_To_System_Stack(0x0344, 0, 0, 0, BL_TX);
     _putbit(1, ST, 12);
 }
 

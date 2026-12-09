@@ -14,10 +14,8 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "asw/asw.h"
 
-void Calc_TOil_Model(void) __asm__("CALC_TOIL_MODEL");
-void Init_TOil_Model(void) __asm__("INIT_TOIL_MODEL");
-void Calc_TQ_Req_Tra(void) __asm__("CALC_TQ_REQ_TRA");
 void Calc_TQ_Tra_Ramp(void) __asm__("CALC_TQ_TRA_RAMP");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)

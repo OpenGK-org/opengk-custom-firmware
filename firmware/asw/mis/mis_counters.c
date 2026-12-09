@@ -14,21 +14,12 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "asw/dtc/dtc.h"
+#include "asw/iga/iga.h"
+#include "asw/mis/mis.h"
+#include "asw/work/work.h"
 
-void Init_Misfire_Counters(void) __asm__("INIT_MISFIRE_COUNTERS");
-void Calc_Mis_Rate_Err(void) __asm__("CALC_MIS_RATE_ERR");
 void Calc_Mis_Inh_IV(void) __asm__("CALC_MIS_INH_IV");
-void Diag_DTC_dd496(void) __asm__("DIAG_DTC_DD496");
-void Diag_DTC_dd4a4(void) __asm__("DIAG_DTC_DD4A4");
-
-void DTC_Update_Debounced(unsigned rec, unsigned dtc, unsigned inc, unsigned max)
-    __asm__("DTC_UPDATE_DEBOUNCED");
-void DTC_Update_Immediate(unsigned rec, unsigned dtc) __asm__("DTC_UPDATE_IMMEDIATE");
-void DTC_Status_Proc_1(unsigned id) __asm__("DTC_STATUS_PROC_1");
-void DTC_Status_Proc_2(unsigned id) __asm__("DTC_STATUS_PROC_2");
-void Eval_DTC_Status(unsigned id) __asm__("EVAL_DTC_STATUS");
-_Bool Calc_Mis_Rate_FromFault(unsigned id) __asm__("CALC_MIS_RATE_FROMFAULT");
-void Check_N_Window(unsigned p) __asm__("CHECK_N_WINDOW");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define U8(n) ZS_U8(n)
@@ -272,8 +263,8 @@ void Calc_Mis_Rate_Err(void)
             CNT_B[U8(seg_nr_er)] += 1;
             U16(mis_sum_a)++;
             U16(mis_sum_b)++;
-            Check_N_Window(0xCA68);
-            Check_N_Window(0xCA6C);
+            Check_N_Window(&mis_a_win_n_32_unt);
+            Check_N_Window(&mis_b_win_n_32_unt);
         }
         if (n_32 <= c_n_mis_ftp_max && U8(lv_iga_cc2b) <= c_maf_mis_ftp_max)
             U16(mis_nr_a_inside_ftp)++;

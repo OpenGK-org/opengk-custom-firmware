@@ -12,9 +12,7 @@
 #include <c166.h>
 #include "zone_syms.h"
 #include "cal.h"
-
-void Calc_Conf_Lam(void) __asm__("CALC_CONF_LAM");
-void Calc_Conf_CP(void) __asm__("CALC_CONF_CP");
+#include "asw/sys/sys.h"
 
 void Calc_Conf_Lam(void)
 {

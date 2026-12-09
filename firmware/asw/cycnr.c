@@ -14,12 +14,8 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void DiagCP_SetActive(void) __asm__("DIAGCP_SETACTIVE");
-void Set_lv_act_diagcps(void) __asm__("SET_LV_ACT_DIAGCPS");
-void Set_lv_act_diagcps_43F8(void) __asm__("SET_LV_ACT_DIAGCPS_43F8");
-void Diag_DTC_dd290(void) __asm__("DIAG_DTC_DD290");
-void Diag_DTC_dd29e(void) __asm__("DIAG_DTC_DD29E");
+#include "asw/asw.h"
+#include "asw/dtc/dtc.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define act lv_act_diagcps

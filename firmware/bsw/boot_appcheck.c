@@ -19,16 +19,12 @@
  * touch: the difftest checks R15 is preserved.
  */
 #include <c166.h>
+#include "bsw/boot.h"
 
-unsigned char _near Compare_start_of_PRG_zone_to_hardcoded_values_rets_bool_rl4(void)
-    __asm__("COMPARE_START_OF_PRG_ZONE_TO_HARDCODED_VALUES_RETS_BOOL_RL4");
-unsigned char _near BL_check_app_signature_09fff0(void) __asm__("BL_CHECK_APP_SIGNATURE_09FFF0");
 unsigned char _near BL_read_triple_redundant_block(const unsigned char _huge *src, unsigned char *dst,
                                                    unsigned len) __asm__("BL_READ_TRIPLE_REDUNDANT_BLOCK");
 unsigned char _near BL_compare_block_mirror_masked(const unsigned char *p, unsigned n, unsigned mask)
     __asm__("BL_COMPARE_BLOCK_MIRROR_MASKED");
-unsigned char _near BL_load_verify_redundant_blocks(unsigned mask1, unsigned mask2)
-    __asm__("BL_LOAD_VERIFY_REDUNDANT_BLOCKS");
 
 #define HW(a) (*(const unsigned _huge *)(a))
 #define HL(a) (*(const unsigned long _huge *)(a))

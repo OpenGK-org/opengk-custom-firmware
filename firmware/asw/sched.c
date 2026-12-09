@@ -9,35 +9,19 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void FuelPump_Out_6(void) __asm__("FUELPUMP_OUT_6");
-void vb_sub(void) __asm__("VB_SUB");
-unsigned char Clr_Diag_fd62_RetStatus(void) __asm__("CLR_DIAG_FD62_RETSTATUS");
-void SMARTRA_Phase_Sync(void) __asm__("SMARTRA_PHASE_SYNC");
-void write_eeprom_ti_co_is(void) __asm__("WRITE_EEPROM_TI_CO_IS");
-void BL_Set_ExecMagic_Full_2(void) __asm__("BL_SET_EXECMAGIC_FULL_2");
-void Calc_Inj_Pattern(void) __asm__("CALC_INJ_PATTERN");
-void Check_VIN_Programmed(void) __asm__("CHECK_VIN_PROGRAMMED");
-void ClrBits_Dfd66_a1a(void) __asm__("CLRBITS_DFD66_A1A");
-void ClrBits_lv_asr_act_30e(void) __asm__("CLRBITS_LV_ASR_ACT_30E");
-void ClrBits_lv_er_carb_b4_c7c(void) __asm__("CLRBITS_LV_ER_CARB_B4_C7C");
-void Diag_MAF_TPS_Ratio_d1be(void) __asm__("DIAG_MAF_TPS_RATIO_D1BE");
-void Init_CC5_Output(void) __asm__("INIT_CC5_OUTPUT");
-void Init_GearRatio(void) __asm__("INIT_GEARRATIO");
-void Init_ISC_State(void) __asm__("INIT_ISC_STATE");
-void Output_CC12_P2_12_Disable(void) __asm__("OUTPUT_CC12_P2_12_DISABLE");
-void Output_CC5_P2_5_Enable(void) __asm__("OUTPUT_CC5_P2_5_ENABLE");
-void Read_Coding_Nibble(void) __asm__("READ_CODING_NIBBLE");
-void Reset_Dc5dc_b9c(void) __asm__("RESET_DC5DC_B9C");
-void Reset_ISA(void) __asm__("RESET_ISA");
-void Reset_TI_IS(void) __asm__("RESET_TI_IS");
-void Reset_ar_red_bas_thr_ivs_522(void) __asm__("RESET_AR_RED_BAS_THR_IVS_522");
-void SMARTRA_auth_begin(void) __asm__("SMARTRA_AUTH_BEGIN");
-void SMARTRA_auth_post_update(void) __asm__("SMARTRA_AUTH_POST_UPDATE");
-void SMARTRA_tx_begin(void) __asm__("SMARTRA_TX_BEGIN");
-void Set_TCO_Stop(void) __asm__("SET_TCO_STOP");
-void Set_TOIL_Stop(void) __asm__("SET_TOIL_STOP");
-void Set_lv_cps_err(void) __asm__("SET_LV_CPS_ERR");
+#include "asw/asw.h"
+#include "asw/diag/diag.h"
+#include "asw/imob/imob.h"
+#include "asw/is/is.h"
+#include "asw/lam/lam.h"
+#include "asw/maf/maf.h"
+#include "asw/mis/mis.h"
+#include "asw/slv/slv.h"
+#include "asw/sys/sys.h"
+#include "asw/toil/toil.h"
+#include "asw/tq/tq.h"
+#include "asw/tqi/tqi.h"
+#include "asw/vls/vls.h"
 
 #define diag_inh (ZS_U8(lv_sched_diag_inh) & 1)
 

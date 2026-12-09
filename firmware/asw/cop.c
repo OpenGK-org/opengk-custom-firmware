@@ -4,53 +4,47 @@
  * at low speed or the coolant cold; lv_iga_dif_max_er bits 11-13), the
  * ECU self-diagnosis (the calibration's identification bytes at 90008H
  * against the program's at 0A0056H, the immobiliser-off code at 0A004CH)
- * and the configuration sequence at start. Replaces cop.a66. Callers read
- * no registers afterwards (tools/callers.py).
+ * and the configuration sequence at start. Replaces cop.a66. Sched_Diag_Tasks
+ * passes the R8 it arrives with on to Set_Conf_VIN_Diag (see vin.c). Callers
+ * read no registers afterwards (tools/callers.py).
  */
 #include <c166.h>
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
 #include "nvm.h"
+#include "asw/asw.h"
+#include "asw/bank/bank.h"
+#include "asw/cat/cat.h"
+#include "asw/comm/comm.h"
+#include "asw/diag/diag.h"
+#include "asw/diagcp/diagcp.h"
+#include "asw/dtc/dtc.h"
+#include "asw/evap/evap.h"
+#include "asw/iga/iga.h"
+#include "asw/ivvt/ivvt.h"
+#include "asw/lamb/lamb.h"
+#include "asw/maf/maf.h"
+#include "asw/plaus/plaus.h"
+#include "asw/rbm/rbm.h"
+#include "asw/slv/slv.h"
+#include "asw/stuck/stuck.h"
+#include "asw/sys/sys.h"
+#include "asw/tcu/tcu.h"
+#include "asw/teg/teg.h"
+#include "asw/th/th.h"
+#include "asw/ti/ti.h"
+#include "asw/toil/toil.h"
+#include "asw/tooth/tooth.h"
+#include "asw/tps/tps.h"
 
-void Sched_Diag_Tasks(void) __asm__("SCHED_DIAG_TASKS");
-void Calc_COP_IGA_TI(void) __asm__("CALC_COP_IGA_TI");
-void Calc_ECU_Diag_SF(void) __asm__("CALC_ECU_DIAG_SF");
-void Set_Conf_VS(void) __asm__("SET_CONF_VS");
-void DTC_Calc_Activation_MIL(unsigned bit) __asm__("DTC_CALC_ACTIVATION_MIL");
-
-#define F(n, s) void n(void) __asm__(s);
-F(Acq_TOIL_2, "ACQ_TOIL_2") F(Calc_Conf_CP, "CALC_CONF_CP") F(Calc_Conf_CatEff, "CALC_CONF_CATEFF")
-F(Calc_Conf_Lam, "CALC_CONF_LAM") F(Calc_Conf_Mis, "CALC_CONF_MIS")
-F(Calc_Evap_RBM_Cond, "CALC_EVAP_RBM_COND") F(Calc_FAC_WF_VO_Fdout, "CALC_FAC_WF_VO_FDOUT")
-F(Calc_Fcut_State, "CALC_FCUT_STATE") F(Calc_LS_Up_OBD2_CycNr, "CALC_LS_UP_OBD2_CYCNR")
-F(Calc_MAF_Dif_CH_Upd, "CALC_MAF_DIF_CH_UPD") F(Calc_MAF_Int_CH, "CALC_MAF_INT_CH")
-F(Calc_MAF_Model_Const, "CALC_MAF_MODEL_CONST") F(Calc_MAF_Trim_EOL, "CALC_MAF_TRIM_EOL")
-F(Calc_MAF_Trim_State, "CALC_MAF_TRIM_STATE") F(Calc_RBM_CPS_Mecha, "CALC_RBM_CPS_MECHA")
-F(Calc_RBM_Cat_Diag, "CALC_RBM_CAT_DIAG") F(Calc_RBM_DTP_Noise, "CALC_RBM_DTP_NOISE")
-F(Calc_RBM_Leak_Large, "CALC_RBM_LEAK_LARGE") F(Calc_RBM_Leak_Small, "CALC_RBM_LEAK_SMALL")
-F(Calc_RBM_MAF_Dif_CH, "CALC_RBM_MAF_DIF_CH") F(Calc_RBM_TCO_Plaus, "CALC_RBM_TCO_PLAUS")
-F(Calc_RBM_TCO_Stuck, "CALC_RBM_TCO_STUCK") F(Calc_RBM_TCO_Stuck_Rng, "CALC_RBM_TCO_STUCK_RNG")
-F(Calc_RBM_TIA_Plaus, "CALC_RBM_TIA_PLAUS") F(Calc_RBM_TOil_Stuck, "CALC_RBM_TOIL_STUCK")
-F(Calc_RBM_Th_Det, "CALC_RBM_TH_DET") F(Calc_TAst_OBD, "CALC_TAST_OBD")
-F(Calc_TEG_Cor, "CALC_TEG_COR") F(Calc_TEG_Dyn_Hys, "CALC_TEG_DYN_HYS")
-F(Calc_TEG_Model, "CALC_TEG_MODEL") F(Calc_TI_AS, "CALC_TI_AS") F(Calc_TOil_Model, "CALC_TOIL_MODEL")
-F(Calc_VS, "CALC_VS") F(Calc_lamb_sp, "CALC_LAMB_SP") F(Calc_maf_fac_alti_mmv, "CALC_MAF_FAC_ALTI_MMV")
-F(DiagCP_Set_Config, "DIAGCP_SET_CONFIG") F(Diag_Coding_MAF_TPS_Plaus, "DIAG_CODING_MAF_TPS_PLAUS")
-F(Diag_DTC_dd63a, "DIAG_DTC_DD63A") F(Diag_TOIL, "DIAG_TOIL") F(IVVT_Task_Group_2, "IVVT_TASK_GROUP_2")
-F(Learn_TPS_AdMmv_IS, "LEARN_TPS_ADMMV_IS") F(Lookup_Dc204_Tco, "LOOKUP_DC204_TCO")
-F(Lookup_Lamb_ER_Ad_Fac, "LOOKUP_LAMB_ER_AD_FAC") F(NVM_Restore_s5aa, "NVM_RESTORE_S5AA")
-F(NVM_Restore_s5ae, "NVM_RESTORE_S5AE") F(RBM_Inc_IgnCyc_Ctr, "RBM_INC_IGNCYC_CTR")
-F(Set_Conf_ACP, "SET_CONF_ACP") F(Set_Conf_Ad_Rst, "SET_CONF_AD_RST") F(Set_Conf_MIL_FMY, "SET_CONF_MIL_FMY")
-F(Set_Conf_MTV, "SET_CONF_MTV") F(Set_Conf_VIN_Diag, "SET_CONF_VIN_DIAG") F(Set_PL_Flags, "SET_PL_FLAGS")
-F(Set_lv_conf_mis, "SET_LV_CONF_MIS") F(Set_lv_maf_trim_e2d7, "SET_LV_MAF_TRIM_E2D7")
-F(Set_lv_maf_trim_e31a, "SET_LV_MAF_TRIM_E31A") F(Set_lv_pl, "SET_LV_PL")
+void Sched_Diag_Tasks(unsigned r8 __attribute__((c166_regparam("R8")))) __asm__("SCHED_DIAG_TASKS");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define er lv_iga_dif_max_er
 #define maf_cyl ZS_U8(lv_iga_cc2b)
 
-void Sched_Diag_Tasks(void)
+void Sched_Diag_Tasks(unsigned r8 __attribute__((c166_regparam("R8"))))
 {
     Calc_TI_AS();
     Calc_MAF_Trim_EOL();
@@ -91,7 +85,7 @@ void Sched_Diag_Tasks(void)
     Calc_RBM_MAF_Dif_CH();
     Calc_RBM_TIA_Plaus();
     RBM_Inc_IgnCyc_Ctr();
-    Set_Conf_VIN_Diag();
+    Set_Conf_VIN_Diag(r8);
     Calc_TAst_OBD();
 }
 

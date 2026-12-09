@@ -12,10 +12,7 @@
 #include "zone_syms.h"
 #include "rt.h"
 #include "nvm.h"
-
-void NVM_Restore_s1a4(void) __asm__("NVM_RESTORE_S1A4");
-void Set_maf_fac_alti_mmv_7a6(void) __asm__("SET_MAF_FAC_ALTI_MMV_7A6");
-void NVM_Save_s1a4(void) __asm__("NVM_SAVE_S1A4");
+#include "asw/diag/diag.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 

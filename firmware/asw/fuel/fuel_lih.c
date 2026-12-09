@@ -8,17 +8,11 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void Set_FuelPump_Latch_2(void) __asm__("SET_FUELPUMP_LATCH_2");
-void Calc_Crank_Err_LIH(void) __asm__("CALC_CRANK_ERR_LIH");
-void Set_Out_FuelReq_4(void) __asm__("SET_OUT_FUELREQ_4");
-void Tail_f0c7b8c_d2c(void) __asm__("TAIL_F0C7B8C_D2C");
-void Nop_e5d32(void) __asm__("NOP_E5D32");
-void Nop_e5d34(void) __asm__("NOP_E5D34");
-void DTC_Update_Status_MIL(unsigned rec, unsigned dtc) __asm__("DTC_UPDATE_STATUS_MIL");
-void Diag_DTC_dd116(void) __asm__("DIAG_DTC_DD116");
-void Diag_DTC_dd23c(void) __asm__("DIAG_DTC_DD23C");
-void Init_CC5_Output(void) __asm__("INIT_CC5_OUTPUT");
+#include "asw/asw.h"
+#include "asw/dtc/dtc.h"
+#include "asw/fuel/fuel.h"
+#include "asw/sys/sys.h"
+#include "asw/vls/vls.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 

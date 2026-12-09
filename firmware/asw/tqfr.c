@@ -9,14 +9,9 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "asw/asw.h"
 
-void Calc_TQ_ADD_CP(void) __asm__("CALC_TQ_ADD_CP");
-void Reset_sVar1_694(void) __asm__("RESET_SVAR1_694");
-void Calc_TQ_Loss_Sum(void) __asm__("CALC_TQ_LOSS_SUM");
-void Calc_TQ_Loss(void) __asm__("CALC_TQ_LOSS");
-void Calc_TQ_FR_St(void) __asm__("CALC_TQ_FR_ST");
-void Reset_sVar1_7f6(void) __asm__("RESET_SVAR1_7F6");
-void Calc_TQ_Loss_Trans(void) __asm__("CALC_TQ_LOSS_TRANS");   /* tpspwm.c */
+   /* tpspwm.c */
 
 #define BIT(n) (1U << (n))
 #define lv_tq ZS_S16(lv_tq_c672)

@@ -10,9 +10,7 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void Reset_TQ_Dif_IS_Ad(void) __asm__("RESET_TQ_DIF_IS_AD");
-void Calc_TQ_DIF_IS_AD(void) __asm__("CALC_TQ_DIF_IS_AD");
+#include "asw/tq/tq.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 

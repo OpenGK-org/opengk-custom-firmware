@@ -8,12 +8,8 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void Reset_fac_ch_red_fd6(void) __asm__("RESET_FAC_CH_RED_FD6");
-void Calc_Fac_CH_Red(void) __asm__("CALC_FAC_CH_RED");
-void Diag_DTC_dd63a(void) __asm__("DIAG_DTC_DD63A");
-void DTC_Update_Debounced(unsigned rec, unsigned dtc, unsigned inc, unsigned max)
-    __asm__("DTC_UPDATE_DEBOUNCED");
+#include "asw/asw.h"
+#include "asw/dtc/dtc.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define result ZS_U8(dtc_test_result)

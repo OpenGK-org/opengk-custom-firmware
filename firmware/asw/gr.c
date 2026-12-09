@@ -15,12 +15,7 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void DriveTrain_Engaged(void) __asm__("DRIVETRAIN_ENGAGED");
-void Init_GearRatio(void) __asm__("INIT_GEARRATIO");
-void GearRatio_Detect(void) __asm__("GEARRATIO_DETECT");
-
-unsigned Abs_S16_Simple(int a) __asm__("ABS_S16_SIMPLE");
+#include "asw/asw.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define cdn lv_cdn_diag_maf_dif_ch_int

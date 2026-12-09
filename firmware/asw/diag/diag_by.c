@@ -12,9 +12,7 @@
  * compares are instruction bytes. Kept as it is; to look at separately.
  */
 #include "zone_syms.h"
-
-void Find_DTC_By_Status(unsigned code) __asm__("FIND_DTC_BY_STATUS");
-unsigned Count_DTC_By_Status(unsigned code) __asm__("COUNT_DTC_BY_STATUS");
+#include "asw/diag/diag.h"
 
 #define N_DTC     10
 #define DTC_IDX(i) (((unsigned char *)0xCE8DU)[2 * (i)])

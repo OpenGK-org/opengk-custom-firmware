@@ -12,17 +12,11 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "asw/dtc/dtc.h"
+#include "asw/dtp/dtp.h"
+#include "asw/misc/misc.h"
 
-void _near Acq_DiagCP_Pressure(void) __asm__("ACQ_DIAGCP_PRESSURE");
-void _near Delay_Dc397(int p) __asm__("DELAY_DC397");
-void DiagCP_Acq_Dtp(void) __asm__("DIAGCP_ACQ_DTP");
 void DiagCP_SetDTC_d300(unsigned which, unsigned fault) __asm__("DIAGCP_SETDTC_D300");
-
-void DTC_Update_Debounced(unsigned rec, unsigned dtc, unsigned inc, unsigned max)
-    __asm__("DTC_UPDATE_DEBOUNCED");
-void DTC_Update_Immediate(unsigned rec, unsigned dtc) __asm__("DTC_UPDATE_IMMEDIATE");
-long Div_S32_Signed(long n __attribute__((c166_regparam("R4"))), long d __attribute__((c166_regparam("R10"))))
-    __asm__("DIV_S32_SIGNED");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define RING ((unsigned *)0xF7EEU)

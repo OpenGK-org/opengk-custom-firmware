@@ -11,16 +11,12 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "asw/diagcp/diagcp.h"
+#include "asw/dtc/dtc.h"
+#include "asw/dtp/dtp.h"
+#include "asw/plaus/plaus.h"
 
-void Diag_MAF_TPS_Plaus_1(void) __asm__("DIAG_MAF_TPS_PLAUS_1");
-void Diag_MAF_TPS_Plaus_2(void) __asm__("DIAG_MAF_TPS_PLAUS_2");
 void DiagCP_Task_Group(void) __asm__("DIAGCP_TASK_GROUP");
-void Log_Event_f94a(void) __asm__("LOG_EVENT_F94A");
-void DTC_Update_Immediate(unsigned rec, unsigned dtc) __asm__("DTC_UPDATE_IMMEDIATE");
-void DiagCP_Acq_Dtp(void) __asm__("DIAGCP_ACQ_DTP");
-void _near DiagCP_CDN_Check(void) __asm__("DIAGCP_CDN_CHECK");
-void _near DiagCP_Calc_ClMmv(void) __asm__("DIAGCP_CALC_CLMMV");
-void DiagCP_State_Dispatch(void) __asm__("DIAGCP_STATE_DISPATCH");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define amp lv_amp_ad_rst

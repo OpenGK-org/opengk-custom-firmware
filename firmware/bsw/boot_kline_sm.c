@@ -38,23 +38,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
-
-void BL_Kline_KwpProtocol_SM(void) __asm__("BL_KLINE_KWPPROTOCOL_SM");
-
-/* elsewhere in the bootloader */
-void BL_Kline_ProtoState6(unsigned t, unsigned b) __asm__("BL_KLINE_PROTOSTATE6");
-unsigned long q_BL_Kline_GetChannelStatus(unsigned ch) __asm__("Q_BL_KLINE_GETCHANNELSTATUS");
-void q_BL_Kline_RxByte_ToBuf(unsigned ch, unsigned *buf) __asm__("Q_BL_KLINE_RXBYTE_TOBUF");
-unsigned long BL_Sub_8C778(unsigned, unsigned, unsigned) __asm__("BL_SUB_8C778");
-unsigned long BL_Kline_SetBaudrate_Wrapper(unsigned, unsigned, unsigned) __asm__("BL_KLINE_SETBAUDRATE_WRAPPER");
-void BL_Kline_SetRxErrIrqEnables(unsigned ch, unsigned on) __asm__("BL_KLINE_SETRXERRIRQENABLES");
-void BL_Kline_SendByte_Blocking(unsigned b) __asm__("BL_KLINE_SENDBYTE_BLOCKING");
-void BL_Kline_Comm_Rearm(void) __asm__("BL_KLINE_COMM_REARM");
-void KWP_Set_TimingCounter_22(void) __asm__("KWP_SET_TIMINGCOUNTER_22");
-void KWP_SecAccess_GrantFromFlashFlags(void) __asm__("KWP_SECACCESS_GRANTFROMFLASHFLAGS");
-unsigned char CommObj_SetPendingByHandle(unsigned h) __asm__("COMMOBJ_SETPENDINGBYHANDLE");
-void KWP_ServiceTable_Dispatch(unsigned off, unsigned page, unsigned a0, unsigned a1)
-    __asm__("KWP_SERVICETABLE_DISPATCH");
+#include "bsw/boot.h"
 
 typedef unsigned long (*fn1l)(unsigned);
 typedef void (*fn2)(unsigned, unsigned);

@@ -15,13 +15,8 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void Calc_WallFilm_Seg(void) __asm__("CALC_WALLFILM_SEG");
-void Reset_WallFilm_TI(void) __asm__("RESET_WALLFILM_TI");
-void Init_WF_SegCtr(void) __asm__("INIT_WF_SEGCTR");
-void Calc_TI_ADD_WF(void) __asm__("CALC_TI_ADD_WF");
-void Calc_WallFilm_Seg_2(void) __asm__("CALC_WALLFILM_SEG_2");
-void Calc_TIB(void) __asm__("CALC_TIB");
+#include "asw/asw.h"
+#include "asw/ti/ti.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define cdn lv_cdn_diag_maf_dif_ch_int

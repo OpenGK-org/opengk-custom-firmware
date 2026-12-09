@@ -7,9 +7,8 @@
 #include "zone_syms.h"
 #include "rt.h"
 #include "nvm.h"
+#include "asw/diag/diag.h"
 
-void NVM_Restore_s56e(void) __asm__("NVM_RESTORE_S56E");
-void NVM_Restore_s574(void) __asm__("NVM_RESTORE_S574");
 void Restore_Loop_s56e(void) __asm__("RESTORE_LOOP_S56E");
 void Restore_Loop_s574(void) __asm__("RESTORE_LOOP_S574");
 

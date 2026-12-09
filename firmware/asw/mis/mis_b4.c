@@ -10,11 +10,7 @@
 #include "zone_syms.h"
 #include "rt.h"
 #include "nvm.h"
-
-void ClrBits_lv_er_carb_b4_c7c(void) __asm__("CLRBITS_LV_ER_CARB_B4_C7C");
-void Set_lv_er_carb_b4(void) __asm__("SET_LV_ER_CARB_B4");
-void NVM_Restore_s578(void) __asm__("NVM_RESTORE_S578");
-void NVM_Save_s578(void) __asm__("NVM_SAVE_S578");
+#include "asw/mis/mis.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define b4 lv_er_carb_b4

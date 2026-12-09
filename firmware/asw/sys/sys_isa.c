@@ -16,10 +16,7 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void Reset_ISA(void) __asm__("RESET_ISA");
-void UpdBits_lv_iga_tra_knk_ce6(void) __asm__("UPDBITS_LV_IGA_TRA_KNK_CE6");
-void Calc_ISA_Opening_Sp(void) __asm__("CALC_ISA_OPENING_SP");
+#include "asw/sys/sys.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define U16(n) ZS_U16(n)

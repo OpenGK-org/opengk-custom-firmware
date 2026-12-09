@@ -7,10 +7,10 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "asw/accin/accin.h"
 
 void AcComp_AccIn_Dly5(void) __asm__("ACCOMP_ACCIN_DLY5");
 void AcComp_AccIn_Tick(void) __asm__("ACCOMP_ACCIN_TICK");
-_Bool AccInDelay_SetIfLonger(unsigned v) __asm__("ACCINDELAY_SETIFLONGER");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 

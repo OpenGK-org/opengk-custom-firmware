@@ -16,17 +16,9 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "asw/ar/ar.h"
 
-void Reset_uVar1_082(void) __asm__("RESET_UVAR1_082");
-void Calc_AR_Red(void) __asm__("CALC_AR_RED");
-void Calc_AMP_Adapt(void) __asm__("CALC_AMP_ADAPT");
-void Calc_AMP_Model_PI(void) __asm__("CALC_AMP_MODEL_PI");
-void ReducedArea_Adapt(void) __asm__("REDUCEDAREA_ADAPT");
-void Calc_HFM_TimeConst(void) __asm__("CALC_HFM_TIMECONST");
-void Calc_AMP_Mdl_Dif_I(void) __asm__("CALC_AMP_MDL_DIF_I");
 int _near Scale_By_TSegAv(unsigned fac, int x, unsigned shift) __asm__("SCALE_BY_TSEGAV");
-
-unsigned Abs_S16(int a) __asm__("ABS_S16");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define rst lv_amp_ad_rst

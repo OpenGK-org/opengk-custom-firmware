@@ -22,11 +22,7 @@
 #include <c166.h>
 #include <reg167.h>
 #include "zone_syms.h"
-
-void Diag_Output_EGR(void) __asm__("DIAG_OUTPUT_EGR");
-void Reset_Dfd62_830(void) __asm__("RESET_DFD62_830");
-void Diag_Output_SecAir(void) __asm__("DIAG_OUTPUT_SECAIR");
-void Reset_Dfd62_8ca(void) __asm__("RESET_DFD62_8CA");
+#include "asw/diag/diag.h"
 
 #define U8 ZS_U8
 #define U16 ZS_U16

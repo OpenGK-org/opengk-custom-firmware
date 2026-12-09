@@ -13,14 +13,8 @@
 #include <c166.h>
 #include "zone_syms.h"
 #include "rt.h"
-
-void Imob_CommErr_DTC(void) __asm__("IMOB_COMMERR_DTC");
-void L_BCF10(void) __asm__("L_BCF10");
-void L_BCF16(void) __asm__("L_BCF16");
-void Reset_lv_fmy_imob_f86(void) __asm__("RESET_LV_FMY_IMOB_F86");
-void Imob_DTC_Fmy(void) __asm__("IMOB_DTC_FMY");
-void DTC_Update_Immediate(unsigned rec, unsigned dtc) __asm__("DTC_UPDATE_IMMEDIATE");
-void Imob_DTC_update_comms(void) __asm__("IMOB_DTC_UPDATE_COMMS");
+#include "asw/dtc/dtc.h"
+#include "asw/imob/imob.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define CMD   ZS_U8(smartra_cmd)

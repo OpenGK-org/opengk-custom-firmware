@@ -9,10 +9,9 @@
 #include <c166.h>
 #include "zone_syms.h"
 #include "rt.h"
+#include "asw/asw.h"
 
 void Calc_N_Grd(void) __asm__("CALC_N_GRD");
-void Tail_f0b7bc8_bf8(void) __asm__("TAIL_F0B7BC8_BF8");
-void Calc_Seg_Timing(void) __asm__("CALC_SEG_TIMING");
 
 #define SEG_T ((unsigned *)0xC940U)            /* per segment, 4 */
 #define SEG_TAB ((const unsigned char *)0x65EFU)

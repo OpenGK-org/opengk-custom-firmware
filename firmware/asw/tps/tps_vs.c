@@ -15,23 +15,12 @@
 #include "cal.h"
 #include "rt.h"
 #include "nvm.h"
+#include "asw/dtc/dtc.h"
+#include "asw/sys/sys.h"
+#include "asw/tps/tps.h"
 
-void Acq_TPS_Mes_Mon(void) __asm__("ACQ_TPS_MES_MON");
-void Calc_VS(void) __asm__("CALC_VS");
-void Calc_VS_ConfLearn(void) __asm__("CALC_VS_CONFLEARN");
 void Set_t_vs_min_diag_788(void) __asm__("SET_T_VS_MIN_DIAG_788");
-void NVM_Save_s641(void) __asm__("NVM_SAVE_S641");
 unsigned _near Acq_VehicleSpeed(unsigned char *p) __asm__("ACQ_VEHICLESPEED");
-
-void DTC_Update_Debounced(unsigned rec, unsigned dtc, unsigned inc, unsigned max)
-    __asm__("DTC_UPDATE_DEBOUNCED");
-void DTC_Update_Debounced_OBD(unsigned rec, unsigned dtc, unsigned inc, unsigned max)
-    __asm__("DTC_UPDATE_DEBOUNCED_OBD");
-void DTC_Update_Immediate(unsigned rec, unsigned dtc) __asm__("DTC_UPDATE_IMMEDIATE");
-void Reset_CC30IC_24e(void) __asm__("RESET_CC30IC_24E");
-void Reset_CC13IC_27e(void) __asm__("RESET_CC13IC_27E");
-void Reset_ODP7_230(unsigned v) __asm__("RESET_ODP7_230");
-void Reset_ODP2_262(unsigned v) __asm__("RESET_ODP2_262");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define B(a) (*(unsigned char *)(a))

@@ -18,7 +18,9 @@ from difftest import Case                                      # noqa: E402
 REF = "a6f3e62"
 
 SFRS = ("S0RIC", "S0CON", "S0BG", "P3", "DP3", "ODP3", "P8")
-WATCH = ("Push_To_System_Stack", ("SMARTRA_tx_begin",), ("SMARTRA_flush_RX_buffers",))
+# the transmit routine (q_BL_Kline_BaudSelect_w) takes R12 and R13 alone: the C
+# passes 0 in R14/R15, the assembly its own leftovers
+WATCH = (("Push_To_System_Stack", 2), ("SMARTRA_tx_begin",), ("SMARTRA_flush_RX_buffers",))
 
 
 def w(x):

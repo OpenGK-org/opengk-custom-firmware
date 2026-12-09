@@ -12,10 +12,7 @@
 #include "cal.h"
 #include "rt.h"
 #include "nvm.h"
-
-void Calc_Fac_IGA_Max_Knk(void) __asm__("CALC_FAC_IGA_MAX_KNK");
-void Clamp_IGA_Knk_Maps(void) __asm__("CLAMP_IGA_KNK_MAPS");
-void Store_Knks_Gain_NVM(void) __asm__("STORE_KNKS_GAIN_NVM");
+#include "asw/knk/knk.h"
 
 void Calc_Fac_IGA_Max_Knk(void)
 {

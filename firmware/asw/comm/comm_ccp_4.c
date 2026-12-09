@@ -11,15 +11,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
-
-void Init_KeyBuf_c508(void) __asm__("INIT_KEYBUF_C508");
-void CCP_Session_Ctl(void) __asm__("CCP_SESSION_CTL");
-void CCP_Session_Ctl_2(void) __asm__("CCP_SESSION_CTL_2");
-void Check_Threshold_a6580(unsigned char *p) __asm__("CHECK_THRESHOLD_A6580");
-void CCP_Set_Flags_2(void) __asm__("CCP_SET_FLAGS_2");
-void CCP_Submit_Cmd(unsigned char cmd) __asm__("CCP_SUBMIT_CMD");
-void CCP_Resp_Dispatch(unsigned char *msg) __asm__("CCP_RESP_DISPATCH");
-void CCP_Parse_Cmd(unsigned char *msg) __asm__("CCP_PARSE_CMD");
+#include "asw/comm/comm.h"
 
 /* the code flash's constants at 0A2433H/0A2434H, through DPP1 (page 28H) */
 #define STEP  (*(const unsigned char *)0x6433U)

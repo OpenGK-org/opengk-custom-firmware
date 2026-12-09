@@ -5,10 +5,7 @@
 #include "zone_syms.h"
 #include "rt.h"
 #include "iumpr.h"
-
-void Set_state_rbm_dtp_noise_2c2(void) __asm__("SET_STATE_RBM_DTP_NOISE_2C2");
-void ClrBits_state_rbm_dtp_noise_2c8(void) __asm__("CLRBITS_STATE_RBM_DTP_NOISE_2C8");
-void Calc_RBM_DTP_Noise(void) __asm__("CALC_RBM_DTP_NOISE");
+#include "asw/asw.h"
 
 #define BIT(n) (1U << (n))
 #define state state_rbm_dtp_noise

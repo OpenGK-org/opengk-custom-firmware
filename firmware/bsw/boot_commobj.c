@@ -18,17 +18,13 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "bsw/boot.h"
 
 void CommObj_Manager_Init(unsigned off, unsigned page) __asm__("COMMOBJ_MANAGER_INIT");
-unsigned char CommObj_SetPendingByHandle(unsigned h) __asm__("COMMOBJ_SETPENDINGBYHANDLE");
 void CommObj_Helper1(void) __asm__("?COMMOBJ_HELPER1");
 void CommObj_Helper2(void) __asm__("?COMMOBJ_HELPER2");
-unsigned char CommObj_Tp_SetTxData(unsigned h, unsigned ptr, unsigned len) __asm__("COMMOBJ_TP_SETTXDATA");
 unsigned char CommObj_Tp_WriteSegment(unsigned h, unsigned off, unsigned len, unsigned ptr, unsigned limit)
     __asm__("COMMOBJ_TP_WRITESEGMENT");
-unsigned char CommObj_Tp_Send(unsigned h, unsigned len, unsigned data) __asm__("COMMOBJ_TP_SEND");
-unsigned char CommObj_Tp_SubmitSegment(unsigned h, unsigned buf, unsigned lenp, unsigned limit)
-    __asm__("COMMOBJ_TP_SUBMITSEGMENT");
 unsigned char CommObj_Tp_BeginSend(unsigned h, unsigned len) __asm__("COMMOBJ_TP_BEGINSEND");
 void CommObj_Tp_BuildConsecFrame(unsigned h) __asm__("COMMOBJ_TP_BUILDCONSECFRAME");
 void CommObj_Tp_SendFrame(unsigned h, unsigned status) __asm__("COMMOBJ_TP_SENDFRAME");
@@ -38,11 +34,6 @@ void CommObj_Service_All(void) __asm__("COMMOBJ_SERVICE_ALL");
 
 void CommObj_InitMailboxByHandle(unsigned h) __asm__("COMMOBJ_INITMAILBOXBYHANDLE");
 void CommObj_Tp_OnRxFrame(unsigned i) __asm__("COMMOBJ_TP_ONRXFRAME");
-
-/* elsewhere in the bootloader */
-void BL_CAN2_Rx_Dispatch(unsigned co, unsigned buf, unsigned *id, unsigned char *dlc) __asm__("BL_CAN2_RX_DISPATCH");
-void BL_CAN2_Tx_Dispatch(unsigned co, unsigned len, unsigned data) __asm__("BL_CAN2_TX_DISPATCH");
-void BL_CAN2_Poll_Dispatch(unsigned co, unsigned char *out) __asm__("BL_CAN2_POLL_DISPATCH");
 
 typedef void (*fn1)(unsigned);
 

@@ -38,6 +38,17 @@ The bootloader goes **last**, not first:
   `firmware/cal/cal.inc`, so C uses the same names: RAM variables, `DEFA`
   bitwords, calibration labels. A `/*@a2l ...*/` comment form lets C define
   annotated objects for `tools/gen_a2l.py`.
+- Function declarations shared by path, one header per directory next to its
+  code (`asw/dtc/dtc.h`, `bsw/boot.h`, `firmware/` is on the include path):
+  every function called from another module, whether its definition is C or
+  assembly, with its `__asm__` name, in a section named after the defining
+  module. The defining C file includes its own header, so a declaration that
+  no longer matches its definition doesn't compile. A module declares
+  locally only what no other module calls. Before these (2026-12-09) each
+  file declared what it called, and 62 functions had drifted: the C
+  definitions took pointers where callers passed addresses, kept arguments
+  the assembly had passed through, or read a register (R6, R8, R9) their C
+  callers never set and left there by luck; those are parameters now.
 - A differential test harness on openc166's simulator: run the original asm
   function and the C version from the same random RAM, calibration and register
   state, compare what each wrote to memory and returned.
@@ -1358,7 +1369,8 @@ Ported (each with its difftest and mutation check):
   message's first frame (CommObj_Tp_BeginSend), its consecutive frames
   (CommObj_Tp_BuildConsecFrame) and a flow control (CommObj_Tp_SendFrame).
   Each builds its frame on the stack and hands it to BL_CAN2_Tx_Dispatch
-  (declared with three parameters here, so R15 passes as it was). The test
+  (declared with three parameters here, so R15 passes as it was; since the
+  shared headers it takes three, none of its callees reading R15). The test
   stubs the dispatch and compares the frame byte by byte. difftest's
   watch takes ("NAME", "R14", "R13", "bytes", 3): the bytes at a pointer
   into the stacks, and R12 and the next 2 registers alone. Mutants all

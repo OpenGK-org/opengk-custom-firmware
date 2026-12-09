@@ -21,47 +21,18 @@
 #include <c166.h>
 #include "zone_syms.h"
 #include "cal.h"
+#include "asw/asw.h"
+#include "asw/diag/diag.h"
+#include "asw/fuel/fuel.h"
+#include "asw/sw/sw.h"
+#include "asw/sys/sys.h"
 
-void Diag_IV_Combustion(void) __asm__("DIAG_IV_COMBUSTION");
-void ProgSession_StateMachine_VbGated(void) __asm__("PROGSESSION_STATEMACHINE_VBGATED");
 void _near L_A500C(void) __asm__("L_A500C");
 void _near L_A50B2(void) __asm__("L_A50B2");
 void _near L_A513E(void) __asm__("L_A513E");
 void _near L_A519A(void) __asm__("L_A519A");
 void _near L_A51DA(void) __asm__("L_A51DA");
 void _near L_A4FC6(void) __asm__("L_A4FC6");
-
-void Diag_Output_Stage(void) __asm__("DIAG_OUTPUT_STAGE");
-void Diag_Output_SecAir(void) __asm__("DIAG_OUTPUT_SECAIR");
-void Diag_Output_EGR(void) __asm__("DIAG_OUTPUT_EGR");
-void write_eeprom_ti_co_is(void) __asm__("WRITE_EEPROM_TI_CO_IS");
-void Clr_Diag_fd62_RetStatus(void) __asm__("CLR_DIAG_FD62_RETSTATUS");
-void SMARTRA_Phase_Sync(void) __asm__("SMARTRA_PHASE_SYNC");
-void vb_sub(void) __asm__("VB_SUB");
-void EngCrank_StopTimingCapture(void) __asm__("ENGCRANK_STOPTIMINGCAPTURE");
-void EngCrank_ArmTimingCapture(void) __asm__("ENGCRANK_ARMTIMINGCAPTURE");
-void EngInj_DisableOutputs(void) __asm__("ENGINJ_DISABLEOUTPUTS");
-void EngInj_ArmOutputs(void) __asm__("ENGINJ_ARMOUTPUTS");
-void EngIgn_DisableOutputs(void) __asm__("ENGIGN_DISABLEOUTPUTS");
-void EngIgn_ArmOutputs(void) __asm__("ENGIGN_ARMOUTPUTS");
-void FuelPump_Out_1(void) __asm__("FUELPUMP_OUT_1");
-void FuelPump_Out_2(void) __asm__("FUELPUMP_OUT_2");
-void FuelPump_Out_3(void) __asm__("FUELPUMP_OUT_3");
-void FuelPump_Out_4(void) __asm__("FUELPUMP_OUT_4");
-void FuelPump_Out_5(void) __asm__("FUELPUMP_OUT_5");
-void FuelPump_Out_6(void) __asm__("FUELPUMP_OUT_6");
-void Ctl_FuelPump(void) __asm__("CTL_FUELPUMP");
-void Set_FuelPump_Latch(void) __asm__("SET_FUELPUMP_LATCH");
-void Set_FuelPump_Latch_2(void) __asm__("SET_FUELPUMP_LATCH_2");
-void Set_FuelPump_RunOn(void) __asm__("SET_FUELPUMP_RUNON");
-void Set_Out_FuelReq_4(void) __asm__("SET_OUT_FUELREQ_4");
-void FuelCut_TrailThrottle(void) __asm__("FUELCUT_TRAILTHROTTLE");
-void Calc_Crank_Err_LIH(void) __asm__("CALC_CRANK_ERR_LIH");
-void Nop_e5d32(void) __asm__("NOP_E5D32");
-void Nop_e5d34(void) __asm__("NOP_E5D34");
-void Tail_f0a52cc_b26(void) __asm__("TAIL_F0A52CC_B26");
-void Tail_f0c7b8c_d2c(void) __asm__("TAIL_F0C7B8C_D2C");
-void c_t_max_ecu_sub(void) __asm__("C_T_MAX_ECU_SUB");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define U8 ZS_U8

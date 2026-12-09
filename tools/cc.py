@@ -151,7 +151,8 @@ def compile_all(include_dirs, tops=ASW_TOPS):
                      "(see docs/c-migration.md)")
     import gen_c_headers
     gen_c_headers.generate(GEN_INC)
-    incs = ["-I" + GEN_INC] + ["-I" + d for d in include_dirs]
+    # FW: the shared headers by path, such as "asw/dtc/dtc.h"
+    incs = ["-I" + GEN_INC, "-I" + FW] + ["-I" + d for d in include_dirs]
     out, errs = [], []
     for src in srcs:
         rel = os.path.relpath(src, FW).replace(os.sep, "/")

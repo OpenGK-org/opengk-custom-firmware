@@ -13,11 +13,11 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "asw/asw.h"
+#include "asw/slv/slv.h"
 
 void Calc_Cyl_Select_Seq(void) __asm__("CALC_CYL_SELECT_SEQ");
 void Calc_Cyl_Select_Case(void) __asm__("CALC_CYL_SELECT_CASE");
-void SeqFuelCut_CylSel(void) __asm__("SEQFUELCUT_CYLSEL");
-void Calc_Inj_Pattern(void) __asm__("CALC_INJ_PATTERN");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define dc lv_dc_rbm

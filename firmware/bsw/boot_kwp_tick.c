@@ -32,21 +32,10 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "bsw/boot.h"
 
 void KWP_Session_Tick(unsigned a0, unsigned a1) __asm__("KWP_SESSION_TICK");
 void BL_Prog_DeferredResponse_SM(void) __asm__("BL_PROG_DEFERREDRESPONSE_SM");
-
-/* elsewhere in the bootloader */
-void KWP_Init_ProgrammingSession(void) __asm__("KWP_INIT_PROGRAMMINGSESSION");
-void KWP_ServiceTable_Dispatch(unsigned off, unsigned page, unsigned a0, unsigned a1)
-    __asm__("KWP_SERVICETABLE_DISPATCH");
-void BL_KWP_Build_NegResponse(void) __asm__("BL_KWP_BUILD_NEGRESPONSE");
-void KWP_Build_PosResponse(void) __asm__("KWP_BUILD_POSRESPONSE");
-unsigned long BL_Sub_8C778(unsigned, unsigned, unsigned) __asm__("BL_SUB_8C778");
-unsigned long BL_Kline_SetBaudrate_Wrapper(unsigned, unsigned, unsigned) __asm__("BL_KLINE_SETBAUDRATE_WRAPPER");
-void q_BL_Kline_RxByte_ToBuf(unsigned ch, unsigned *buf) __asm__("Q_BL_KLINE_RXBYTE_TOBUF");
-void BL_Kline_SendByte_Blocking(unsigned b) __asm__("BL_KLINE_SENDBYTE_BLOCKING");
-void BL_Stub_Empty_08c7f4(void) __asm__("BL_STUB_EMPTY_08C7F4");
 
 typedef void (*fn0)(void);
 typedef void (*fn2)(unsigned, unsigned);

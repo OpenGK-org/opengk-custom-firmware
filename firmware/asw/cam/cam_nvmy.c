@@ -14,12 +14,8 @@
 #include "cal.h"
 #include "rt.h"
 #include "nvm.h"
-
-void Calc_Cam_Dif(void) __asm__("CALC_CAM_DIF");
-void Set_lv_cam_ad_avl_nvmy_ivvt(void) __asm__("SET_LV_CAM_AD_AVL_NVMY_IVVT");
-void Restore_Cam_Ad_NVM(void) __asm__("RESTORE_CAM_AD_NVM");
-void Calc_Cam_Ref_Edges(void) __asm__("CALC_CAM_REF_EDGES");
-void IVVT_Save_CamDif(void) __asm__("IVVT_SAVE_CAMDIF");
+#include "asw/cam/cam.h"
+#include "asw/ivvt/ivvt.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define avl lv_cam_ad_avl_nvmy_ivvt

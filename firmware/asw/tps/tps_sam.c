@@ -10,15 +10,8 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void Calc_TPS_ErrSubst(void) __asm__("CALC_TPS_ERRSUBST");
-void Acq_TPS(void) __asm__("ACQ_TPS");
-void Calc_TPS_Av(void) __asm__("CALC_TPS_AV");
-void Calc_TPS_Seg(void) __asm__("CALC_TPS_SEG");
-void Calc_TPS_GRD_SAM(void) __asm__("CALC_TPS_GRD_SAM");
-void AcComp_AccIn_OffDelay(void) __asm__("ACCOMP_ACCIN_OFFDELAY");
-void AcComp_AccIn_VS(void) __asm__("ACCOMP_ACCIN_VS");
-void Acq_TPS_Mes_Mon(void) __asm__("ACQ_TPS_MES_MON");
+#include "asw/tooth/tooth.h"
+#include "asw/tps/tps.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define det lv_err_tps_det

@@ -12,8 +12,7 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void _near CanPurge_Control_SM(void) __asm__("CANPURGE_CONTROL_SM");
+#include "asw/cp/cp.h"
 
 #define U16(n) ZS_U16(n)
 

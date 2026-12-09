@@ -14,13 +14,11 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "asw/asw.h"
+#include "asw/cam/cam.h"
+#include "asw/dtc/dtc.h"
 
-void _near Diag_DTC_dd124(void) __asm__("DIAG_DTC_DD124");
-void _near Snapshot_Cam_Edge_Ctr(void) __asm__("SNAPSHOT_CAM_EDGE_CTR");
-void _near Calc_Crank_Tooth_Pattern(void) __asm__("CALC_CRANK_TOOTH_PATTERN");
 void Set_Out_FuelReq(void) __asm__("SET_OUT_FUELREQ");
-void DTC_Update_Immediate(unsigned rec, unsigned dtc) __asm__("DTC_UPDATE_IMMEDIATE");
-unsigned Abs_S16_Simple(int x) __asm__("ABS_S16_SIMPLE");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define U8(n) ZS_U8(n)

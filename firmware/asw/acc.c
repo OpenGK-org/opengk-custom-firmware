@@ -14,10 +14,7 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void Calc_TQI_AV_EMS(void) __asm__("CALC_TQI_AV_EMS");
-void Reset_t_acc_fast_862(void) __asm__("RESET_T_ACC_FAST_862");
-void Calc_TQ_Loss_Acc(void) __asm__("CALC_TQ_LOSS_ACC");
+#include "asw/asw.h"
 
 #define BIT(n) (1U << (n))
 #define TST(w, n) (((w) & BIT(n)) != 0)

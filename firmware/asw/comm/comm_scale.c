@@ -21,8 +21,9 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "asw/comm/comm.h"
+#include "asw/rbm/rbm.h"
 
-unsigned char KWP_OBD_Svc09_VehicleInfo(unsigned char *req) __asm__("KWP_OBD_SVC09_VEHICLEINFO");
 unsigned char _near RetC_5_4ba(unsigned char *p) __asm__("RETC_5_4BA");
 unsigned char _near KWP_Build_VIN_Response(unsigned char *p) __asm__("KWP_BUILD_VIN_RESPONSE");
 unsigned char _near KWP_Build_ECUID_Response(unsigned char *p) __asm__("KWP_BUILD_ECUID_RESPONSE");
@@ -30,13 +31,6 @@ unsigned char _near RetC_6_704(unsigned char *p) __asm__("RETC_6_704");
 unsigned char _near OBD_Build_Mode09_Status(unsigned char *p) __asm__("OBD_BUILD_MODE09_STATUS");
 unsigned char _near RetC_fe_85e(void) __asm__("RETC_FE_85E");
 unsigned char _near RetC_ff_864(void) __asm__("RETC_FF_864");
-unsigned char OBD_Scale_FuelSys(unsigned carrier, unsigned state) __asm__("OBD_SCALE_FUELSYS");
-unsigned Tail_Div_Ratio_U8_Sat_89e(unsigned a) __asm__("TAIL_DIV_RATIO_U8_SAT_89E");
-unsigned OBD_Scale_Temp(unsigned t) __asm__("OBD_SCALE_TEMP");
-unsigned OBD_Scale_FuelTrim(unsigned trim) __asm__("OBD_SCALE_FUELTRIM");
-void OBD_Scale_RPM(unsigned char *p, unsigned n) __asm__("OBD_SCALE_RPM");
-
-unsigned char OBD_Mode09_CountItems(unsigned char *dst) __asm__("OBD_MODE09_COUNTITEMS");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define M09 ((const unsigned char *)obd_m09_b0__addr)          /* 0C4D0H, 32 bytes */

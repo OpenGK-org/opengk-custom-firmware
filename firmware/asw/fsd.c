@@ -10,15 +10,10 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void Calc_Inh_FSD_CP(void) __asm__("CALC_INH_FSD_CP");
-void Calc_Ctr_Stop_FSD(void) __asm__("CALC_CTR_STOP_FSD");
-void Calc_FSD_OBD2_Ratio(void) __asm__("CALC_FSD_OBD2_RATIO");
-void Calc_Ctr_Stop_FSD_2(void) __asm__("CALC_CTR_STOP_FSD_2");
-void Check_N_Window(unsigned p) __asm__("CHECK_N_WINDOW");
-void Eval_DTC_Status(unsigned bit) __asm__("EVAL_DTC_STATUS");
-void Diag_DTC_dd2c8(void) __asm__("DIAG_DTC_DD2C8");
-void DTC_Update_Immediate(unsigned rec, unsigned dtc) __asm__("DTC_UPDATE_IMMEDIATE");
+#include "asw/asw.h"
+#include "asw/dtc/dtc.h"
+#include "asw/iga/iga.h"
+#include "asw/work/work.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define inh lv_inh_fsd_cp
@@ -64,7 +59,7 @@ static void monitor(unsigned bank)
         _putbit(0, cat, 11);
         B16(T_MAX)++;
         if (!TST(inh, 7))
-            Check_N_Window(0xC952);
+            Check_N_Window(&fsd_win_n_32_unt);
         if (B16(T_MAX) > c_t_sum_max_max_fsd &&
             (int)B16(0x1A) > (int)(c_ti_ad_fac_max_fsd - 0x8000U)) {
             _putbit(1, inh, 7);
@@ -79,7 +74,7 @@ static void monitor(unsigned bank)
         _putbit(1, cat, 11);
         B16(T_MIN)++;
         if (!TST(inh, 7))
-            Check_N_Window(0xC952);
+            Check_N_Window(&fsd_win_n_32_unt);
         if (B16(T_MIN) > c_t_sum_min_max_fsd &&
             (int)B16(0x1A) < (int)(c_ti_ad_fac_min_fsd - 0x8000U)) {
             _putbit(1, inh, 7);

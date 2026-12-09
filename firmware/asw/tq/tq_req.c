@@ -5,9 +5,7 @@
 #include <c166.h>
 #include "zone_syms.h"
 #include "rt.h"
-
-void Calc_TQ_Req_Clu(void) __asm__("CALC_TQ_REQ_CLU");
-void Calc_Fac_TQ_Req(void) __asm__("CALC_FAC_TQ_REQ");
+#include "asw/tq/tq.h"
 
 #define BIT(n) (1U << (n))
 #define tq_f744 ZS_U16(lv_tq_f744)     /* a factor limit (compared with fac_tq_req_driv) */

@@ -12,10 +12,8 @@
 #include <c166.h>
 #include "zone_syms.h"
 #include "rt.h"
+#include "asw/imob/imob.h"
 
-void SMARTRA_load_response_compare(const unsigned char *key, const unsigned char *id,
-                                   const unsigned char *chal) __asm__("SMARTRA_LOAD_RESPONSE_COMPARE");
-void SMARTRA_cipher_clock_bit(void) __asm__("SMARTRA_CIPHER_CLOCK_BIT");
 unsigned char SMARTRA_cipher_output_sbox(void) __asm__("SMARTRA_CIPHER_OUTPUT_SBOX");
 
 #define B(a) (*(const unsigned char *)(a))

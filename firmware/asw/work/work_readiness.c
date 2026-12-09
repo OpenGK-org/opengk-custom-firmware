@@ -14,14 +14,10 @@
 #include <c166.h>
 #include "zone_syms.h"
 #include "rt.h"
-
-void OBD_Readiness_DTC(void) __asm__("OBD_READINESS_DTC");
-void OBD_Readiness_Grp4(void) __asm__("OBD_READINESS_GRP4");
-
-unsigned char Get_DTC_StatusBits(unsigned id) __asm__("GET_DTC_STATUSBITS");
-_Bool Sort3_Bytes(const unsigned char *a, const unsigned char *b) __asm__("SORT3_BYTES");
-void Nop_db00c(unsigned char *e) __asm__("NOP_DB00C");
-void Diag_DTC_dd4a4(void) __asm__("DIAG_DTC_DD4A4");
+#include "asw/asw.h"
+#include "asw/comm/comm.h"
+#include "asw/mis/mis.h"
+#include "asw/work/work.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define ST dtc_status_work

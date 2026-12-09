@@ -21,19 +21,15 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "asw/asw.h"
+#include "asw/dtc/dtc.h"
 
-void _near Acq_TCO_Mes(void) __asm__("ACQ_TCO_MES");
 void _near tco_sub_St0_Idle(unsigned k) __asm__("TCO_SUB_ST0_IDLE");
 void _near tco_sub_St1_IS1_Deb(unsigned k) __asm__("TCO_SUB_ST1_IS1_DEB");
 void _near tco_sub_St2_IS2_Deb(unsigned k) __asm__("TCO_SUB_ST2_IS2_DEB");
 void _near tco_sub_St3_Hold(unsigned k) __asm__("TCO_SUB_ST3_HOLD");
 void _near tco_sub_St4_PUC_Wait(unsigned k) __asm__("TCO_SUB_ST4_PUC_WAIT");
 void _near tco_sub_St5_PUC_Subst(unsigned k) __asm__("TCO_SUB_ST5_PUC_SUBST");
-
-unsigned Read_MulDiv_MD(unsigned a, unsigned b) __asm__("READ_MULDIV_MD");
-void DTC_Update_Debounced(unsigned rec, unsigned dtc, unsigned inc, unsigned max) __asm__("DTC_UPDATE_DEBOUNCED");
-void DTC_Update_Imm_V2(unsigned rec, unsigned dtc) __asm__("DTC_UPDATE_IMM_V2");
-void DTC_Update_Immediate(unsigned rec, unsigned dtc) __asm__("DTC_UPDATE_IMMEDIATE");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define CAM   lv_cam_err

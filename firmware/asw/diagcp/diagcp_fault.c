@@ -20,11 +20,8 @@
 #include <c166.h>
 #include "zone_syms.h"
 #include "cal.h"
-
-void _near DiagCP_SetFaultState(unsigned char r) __asm__("DIAGCP_SETFAULTSTATE");
-unsigned long _near DiagCP_Calc_DtpDyw(unsigned lim) __asm__("DIAGCP_CALC_DTPDYW");
-int Sat_Sub_S16(int a, int b) __asm__("SAT_SUB_S16");
-unsigned Abs_S16(int a) __asm__("ABS_S16");
+#include "asw/diagcp/diagcp.h"
+#include "rt.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define RATIO2 lv_err_maf_tps_ratio_2

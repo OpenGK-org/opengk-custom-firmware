@@ -13,9 +13,7 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-int Calc_TQ_Add_Coord(void) __asm__("CALC_TQ_ADD_COORD");
-void Calc_TQ_Add_Tra(void) __asm__("CALC_TQ_ADD_TRA");
+#include "asw/tqi/tqi.h"
 
 #define BIT(n) (1U << (n))
 #define TST(w, n) (((w) & BIT(n)) != 0)

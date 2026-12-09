@@ -16,9 +16,8 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "bsw/boot.h"
 
-void KWP_SecAccess_GrantFromFlashFlags(void) __asm__("KWP_SECACCESS_GRANTFROMFLASHFLAGS");
-void KWP_SecAccess_SetPenaltyDelay(unsigned why) __asm__("KWP_SECACCESS_SETPENALTYDELAY");
 void KWP_SecAccess_PenaltyTick(void) __asm__("KWP_SECACCESS_PENALTYTICK");
 void BL_Toggle_e79d_bit3(void) __asm__("BL_TOGGLE_E79D_BIT3");
 void BL_Set_e79d_bit3(void) __asm__("BL_SET_E79D_BIT3");

@@ -20,24 +20,11 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "bsw/boot.h"
 
-void KWP_Init_ProgrammingSession(void) __asm__("KWP_INIT_PROGRAMMINGSESSION");
 void KWP_Setup_CommChannels(unsigned ch) __asm__("KWP_SETUP_COMMCHANNELS");
-void KWP_ServiceTable_Dispatch(unsigned off, unsigned page, unsigned a0, unsigned a1)
-    __asm__("KWP_SERVICETABLE_DISPATCH");
 unsigned long KWP_Helper_ed26(void) __asm__("?KWP_HELPER_ED26");
 void KWP_Process_Request(unsigned a0, unsigned a1) __asm__("KWP_PROCESS_REQUEST");
-
-/* elsewhere in the bootloader */
-void KWP_SecAccess_GrantFromFlashFlags(void) __asm__("KWP_SECACCESS_GRANTFROMFLASHFLAGS");
-void KWP_SecAccess_SetPenaltyDelay(unsigned why) __asm__("KWP_SECACCESS_SETPENALTYDELAY");
-void BL_EnterProgrammingSession(void) __asm__("BL_ENTERPROGRAMMINGSESSION");
-void BL_Kline_InitBaud_Default(void) __asm__("BL_KLINE_INITBAUD_DEFAULT");
-void KWP_Rx_Buffers_Reset(void) __asm__("KWP_RX_BUFFERS_RESET");
-void CommObj_ClearPendingFlagByHandle(unsigned h) __asm__("COMMOBJ_CLEARPENDINGFLAGBYHANDLE");
-void CommObj_SetPendingByHandle(unsigned h) __asm__("COMMOBJ_SETPENDINGBYHANDLE");
-void CommObj_Tp_SetTxData(unsigned h, unsigned buf, unsigned limit) __asm__("COMMOBJ_TP_SETTXDATA");
-void CommObj_Tp_Send(unsigned h, unsigned len, unsigned r14) __asm__("COMMOBJ_TP_SEND");
 
 typedef void (*fn0)(void);
 typedef void (*fn2)(unsigned, unsigned);

@@ -7,10 +7,8 @@
 #include <c166.h>
 #include "zone_syms.h"
 #include "rt.h"
-
-void CanPurge_Adapt_Flow(void) __asm__("CANPURGE_ADAPT_FLOW");
-void Reset_cppwm_ad_mem_ee0(void) __asm__("RESET_CPPWM_AD_MEM_EE0");
-unsigned xor_routine(unsigned pof, unsigned pag, unsigned n) __asm__("XOR_ROUTINE");
+#include "asw/mem/mem.h"
+#include "nvm.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define nvm_off ZS_U16(diag_f890)

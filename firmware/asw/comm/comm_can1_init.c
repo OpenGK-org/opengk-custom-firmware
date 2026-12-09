@@ -14,12 +14,8 @@
 #include <c166.h>
 #include "zone_syms.h"
 #include "cal.h"
-
-void Calc_TI_AS(void) __asm__("CALC_TI_AS");
-void CAN1_Init(void) __asm__("CAN1_INIT");
-void CAN1_SetDefault_TcuSignals(void) __asm__("CAN1_SETDEFAULT_TCUSIGNALS");
-void CAN1_SetDefault_TcsSignals(void) __asm__("CAN1_SETDEFAULT_TCSSIGNALS");
-void CAN1_SetDefault_WheelSpeeds(void) __asm__("CAN1_SETDEFAULT_WHEELSPEEDS");
+#include "asw/comm/comm.h"
+#include "asw/tcu/tcu.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define U8 ZS_U8

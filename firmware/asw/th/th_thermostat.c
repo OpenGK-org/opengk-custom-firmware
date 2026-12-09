@@ -11,10 +11,10 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "asw/comm/comm.h"
+#include "asw/th/th.h"
 
 void Diag_Thermostat(void) __asm__("DIAG_THERMOSTAT");
-void Calc_Thermostat_Diag_State(void) __asm__("CALC_THERMOSTAT_DIAG_STATE");
-void Diag_Lam_Lim_d1cc(void) __asm__("DIAG_LAM_LIM_D1CC");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define m lv_err_pres_mwss

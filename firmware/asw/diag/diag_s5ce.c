@@ -10,10 +10,9 @@
 #include "zone_syms.h"
 #include "rt.h"
 #include "nvm.h"
+#include "asw/diag/diag.h"
 
-void NVM_Restore_s5ce(void) __asm__("NVM_RESTORE_S5CE");
 void ClrBits_lv_amp_ad_rst_d76(void) __asm__("CLRBITS_LV_AMP_AD_RST_D76");
-void NVM_Save_s5ce(void) __asm__("NVM_SAVE_S5CE");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 

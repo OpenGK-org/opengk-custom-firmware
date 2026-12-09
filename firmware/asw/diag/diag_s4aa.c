@@ -11,10 +11,8 @@
 #include "zone_syms.h"
 #include "rt.h"
 #include "nvm.h"
-
-void Restore_ER_Adapt(void) __asm__("RESTORE_ER_ADAPT");
-void NVM_Save_s4aa(void) __asm__("NVM_SAVE_S4AA");
-void Calc_ER_Thd_Adapt(void) __asm__("CALC_ER_THD_ADAPT");
+#include "asw/diag/diag.h"
+#include "asw/seg/seg.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define THD ((unsigned *)0xF818U)

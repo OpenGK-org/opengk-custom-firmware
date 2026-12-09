@@ -24,17 +24,12 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "asw/asw.h"
+#include "asw/lam/lam.h"
 
-void Reset_lam_bank_1_lam_up_ti_ad_ad_c6c(void) __asm__("RESET_LAM_BANK_1_LAM_UP_TI_AD_AD_C6C");
-void Reset_Dc788_c76(void) __asm__("RESET_DC788_C76");
-void Reset_Dfd66_c88(void) __asm__("RESET_DFD66_C88");
-void CanPurge_Set_Close_2(void) __asm__("CANPURGE_SET_CLOSE_2");
-void Calc_Lam_Ctl_Limits(unsigned r7 __attribute__((c166_regparam("R7")))) __asm__("CALC_LAM_CTL_LIMITS");
-void Calc_TI_AD_ADD_MMV(unsigned r6 __attribute__((c166_regparam("R6")))) __asm__("CALC_TI_AD_ADD_MMV");
 void LamCtl_Regulation(unsigned bank, unsigned r7 __attribute__((c166_regparam("R7"))))
     __asm__("LAMCTL_REGULATION");
 void _near Set_lv_cp_set_close(unsigned bank) __asm__("SET_LV_CP_SET_CLOSE");
-void Calc_Lam_MV_Dyw(void) __asm__("CALC_LAM_MV_DYW");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 

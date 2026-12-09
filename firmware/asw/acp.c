@@ -8,13 +8,8 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void Set_Conf_ACP(void) __asm__("SET_CONF_ACP");
-void Calc_ACP_State(void) __asm__("CALC_ACP_STATE");
-void Calc_ACP(void) __asm__("CALC_ACP");
-void Diag_ACP_Sensor(void) __asm__("DIAG_ACP_SENSOR");
-void DTC_Update_Debounced(unsigned rec, unsigned dtc, unsigned inc, unsigned max)
-    __asm__("DTC_UPDATE_DEBOUNCED");
+#include "asw/asw.h"
+#include "asw/dtc/dtc.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define prev ZS_U8(g_c21f)

@@ -10,10 +10,7 @@
 #include "zone_syms.h"
 #include "rt.h"
 #include "nvm.h"
-
-void NVM_Restore_s62eb(void) __asm__("NVM_RESTORE_S62EB");
-void NVM_Save_s62eb(void) __asm__("NVM_SAVE_S62EB");
-void Set_TCO_Stop(void) __asm__("SET_TCO_STOP");
+#include "asw/diag/diag.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 

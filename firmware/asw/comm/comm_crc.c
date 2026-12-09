@@ -8,8 +8,7 @@
  * comm_magic.a66.
  */
 #include <c166.h>
-
-unsigned xor_routine(unsigned pof, unsigned pag, unsigned n) __asm__("XOR_ROUTINE");
+#include "nvm.h"
 
 #define TABLE ((const unsigned *)0x65F6U)                  /* 0A25F6H (DPP1) */
 

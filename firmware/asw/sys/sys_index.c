@@ -10,10 +10,7 @@
  * (tools/callers.py). Replaces sys_index.a66.
  */
 #include <c166.h>
-
-unsigned Find_FlashCmd_Index(unsigned id) __asm__("FIND_FLASHCMD_INDEX");
-unsigned Resolve_Paged_Addr(unsigned sof, unsigned seg) __asm__("RESOLVE_PAGED_ADDR");
-void Nop_ccac2(unsigned sof, unsigned seg, unsigned lo, unsigned hi) __asm__("NOP_CCAC2");
+#include "asw/sys/sys.h"
 
 #define CMDS ((const unsigned char *)0x4FA2U)          /* page 28H, DPP1 */
 #define DPP ((volatile unsigned *)0xFE00U)             /* DPP0-DPP3 */

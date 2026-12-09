@@ -19,11 +19,7 @@
 #include "cal.h"
 #include "rt.h"
 #include "nvm.h"
-
-void NVM_Save_s3da(void) __asm__("NVM_SAVE_S3DA");
-void Backup_ER_Adapt_Seg(void) __asm__("BACKUP_ER_ADAPT_SEG");
-void Backup_ER_Adapt(void) __asm__("BACKUP_ER_ADAPT");
-void Init_DTC_Shadow_Table(void) __asm__("INIT_DTC_SHADOW_TABLE");
+#include "asw/asw.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define SHADOW ((unsigned char *)0xCE00)               /* ten 14-byte entries */

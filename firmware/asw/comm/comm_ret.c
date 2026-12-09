@@ -16,22 +16,8 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void Diag_CAN_BusOff(void) __asm__("DIAG_CAN_BUSOFF");
-void Reset_Dc2b4_028(void) __asm__("RESET_DC2B4_028");
-void Diag_Lam_Lim_d1cc(void) __asm__("DIAG_LAM_LIM_D1CC");
-unsigned long Calc_CatHeat_State(void) __asm__("CALC_CATHEAT_STATE");
-unsigned Is_CCP_Active(void) __asm__("IS_CCP_ACTIVE");
-unsigned RetC_1_142(void) __asm__("RETC_1_142");
-unsigned RetC_1_14c(void) __asm__("RETC_1_14C");
-unsigned RetC_1_156(void) __asm__("RETC_1_156");
-void Set_ADDRSEL2_15a(void) __asm__("SET_ADDRSEL2_15A");
-
-void DTC_Update_Debounced(unsigned rec, unsigned dtc, unsigned inc, unsigned max)
-    __asm__("DTC_UPDATE_DEBOUNCED");
-void DTC_Update_Immediate(unsigned rec, unsigned dtc) __asm__("DTC_UPDATE_IMMEDIATE");
-void Get_IP_Byte_Y_Axis(unsigned off, unsigned pag, unsigned x) __asm__("GET_IP_BYTE_Y_AXIS");
-unsigned char Get_IP_Byte_2D_Table(unsigned off, unsigned pag) __asm__("GET_IP_BYTE_2D_TABLE");
+#include "asw/comm/comm.h"
+#include "asw/dtc/dtc.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define U8 ZS_U8          /* aliases: ZS_ pastes the name unexpanded */

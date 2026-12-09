@@ -12,25 +12,11 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "asw/ar/ar.h"
+#include "asw/asw.h"
+#include "asw/maf/maf.h"
 
-void Set_lv_maf_puls(void) __asm__("SET_LV_MAF_PULS");
-void Calc_MAF_Variables(void) __asm__("CALC_MAF_VARIABLES");
-void Calc_MAF_Model_Const(void) __asm__("CALC_MAF_MODEL_CONST");
-void Calc_AMP_Pred(void) __asm__("CALC_AMP_PRED");
 void _near Calc_Map_Drv1(void) __asm__("CALC_MAP_DRV1");
-
-void _near Acq_AMP_Mes(void) __asm__("ACQ_AMP_MES");
-void _near Calc_AirCharge_Model(void) __asm__("CALC_AIRCHARGE_MODEL");
-void Reset_amp_mdl_026(void) __asm__("RESET_AMP_MDL_026");
-void Calc_Prs_Up_Thr(void) __asm__("CALC_PRS_UP_THR");
-void Reset_uVar1_082(void) __asm__("RESET_UVAR1_082");
-void Calc_AR_Red(void) __asm__("CALC_AR_RED");
-void Calc_AMP_Adapt(void) __asm__("CALC_AMP_ADAPT");
-void Calc_AMP_Model_PI(void) __asm__("CALC_AMP_MODEL_PI");
-void Diag_MAF_TPS_Ratio(void) __asm__("DIAG_MAF_TPS_RATIO");
-void ReducedArea_Adapt(void) __asm__("REDUCEDAREA_ADAPT");
-void Set_lv_cp_set_close_d074(void) __asm__("SET_LV_CP_SET_CLOSE_D074");
-void Calc_HFM_TimeConst(void) __asm__("CALC_HFM_TIMECONST");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 

@@ -10,11 +10,7 @@
 
 #include "zone_syms.h"
 #include "../rt/ip.h"
-
-unsigned Read_Byte_Far(unsigned off, unsigned pag) __asm__("READ_BYTE_FAR");
-unsigned Read_Byte_Far_Scaled(unsigned off, unsigned pag) __asm__("READ_BYTE_FAR_SCALED");
-unsigned Read_Word_Far(unsigned off, unsigned pag) __asm__("READ_WORD_FAR");
-void Get_Byte_Y_Axis(unsigned off, unsigned pag, unsigned x) __asm__("GET_BYTE_Y_AXIS");
+#include "rt.h"
 
 /* RL4: the byte at y_idx in the byte table at off, pag */
 unsigned Read_Byte_Far(unsigned off, unsigned pag)

@@ -19,17 +19,7 @@
 #include "cal.h"
 #include "rt.h"
 #include "nvm.h"
-
-void Set_lv_maf_trim_e2d7(void) __asm__("SET_LV_MAF_TRIM_E2D7");
-void Set_lv_pl(void) __asm__("SET_LV_PL");
-void OBD_Build_DTC_List(void) __asm__("OBD_BUILD_DTC_LIST");
-void Set__t_ast_obd_ee2(void) __asm__("SET__T_AST_OBD_EE2");
-void Calc_TAst_OBD(void) __asm__("CALC_TAST_OBD");
-void Restore_OBD_Stat(void) __asm__("RESTORE_OBD_STAT");
-void Reset_OBD_Stat(void) __asm__("RESET_OBD_STAT");
-void NVM_Save_s1c2(void) __asm__("NVM_SAVE_S1C2");
-void Inc_Ctr_Wup_DTC_Clr(void) __asm__("INC_CTR_WUP_DTC_CLR");
-void Set_lv_maf_trim_e31a(void) __asm__("SET_LV_MAF_TRIM_E31A");
+#include "asw/comm/comm.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define U8(a) (*(unsigned char *)(a))

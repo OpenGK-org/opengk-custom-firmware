@@ -5,12 +5,7 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void Set_iga_ref_cor_f66(void) __asm__("SET_IGA_REF_COR_F66");
-void Calc_IGA_Ref_Cor(void) __asm__("CALC_IGA_REF_COR");
-void Calc_IGA_TempFac(void) __asm__("CALC_IGA_TEMPFAC");
-void Calc_IGA_Temp_Cor(void) __asm__("CALC_IGA_TEMP_COR");
-void Calc_IGA_Ref(void) __asm__("CALC_IGA_REF");
+#include "asw/iga/iga.h"
 
 #define BIT(n) (1U << (n))
 #define maf_hb   ZS_U8(lv_iga_cc2b)

@@ -22,11 +22,7 @@
 #include <c166.h>
 #include <reg167.h>
 #include "zone_syms.h"
-
-void EngIgn_ArmOutputs(void) __asm__("ENGIGN_ARMOUTPUTS");
-void EngIgn_DisableOutputs(void) __asm__("ENGIGN_DISABLEOUTPUTS");
-void Ctl_Ign_Output_CC6(unsigned r12, unsigned t) __asm__("CTL_IGN_OUTPUT_CC6");
-void Set_Ign_Output_CC6(unsigned r12) __asm__("SET_IGN_OUTPUT_CC6");
+#include "asw/sys/sys.h"
 
 #define U8 ZS_U8
 

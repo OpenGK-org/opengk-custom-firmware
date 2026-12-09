@@ -13,12 +13,8 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "asw/ivvt/ivvt.h"
 
-void IdleSpeedAdapt_Cond(void) __asm__("IDLESPEEDADAPT_COND");
-void IVVT_Set_Inhibit(void) __asm__("IVVT_SET_INHIBIT");
-void Reset_uVar1_4a2(void) __asm__("RESET_UVAR1_4A2");
-void Reset_state_ivvt_4c0(void) __asm__("RESET_STATE_IVVT_4C0");
-void IVVT_State_Transition(void) __asm__("IVVT_STATE_TRANSITION");
 void L_AE6B2(void) __asm__("L_AE6B2");
 
 #define BIT(n) (1U << (n))

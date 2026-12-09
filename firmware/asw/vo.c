@@ -6,10 +6,7 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void Set_iga_bas_amp_cor_73a(void) __asm__("SET_IGA_BAS_AMP_COR_73A");
-void Calc_iga_bas_amp_cor(void) __asm__("CALC_IGA_BAS_AMP_COR");
-void Calc_VO_Sp(void) __asm__("CALC_VO_SP");
+#include "asw/asw.h"
 
 #define BIT(n) (1U << (n))
 

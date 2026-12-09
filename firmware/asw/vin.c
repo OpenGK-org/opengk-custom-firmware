@@ -4,23 +4,21 @@
  * The VIN is 17 bytes at 3E1DH in page 0 (the bootloader's), erased FFh;
  * lv_crk_tooth_err bit 11 says one is programmed. Without it (when the
  * MIL family sample is 3 and the coding asks) DTC 0x44 (ECU) is reported
- * at once; with it a reported one is cleared. Find_Fmy_Slot uses R8 as it
- * arrives when the code isn't listed, the caller's R8: this C leaves R8
- * alone. Set_Dc341_ec8 is a pointer-table target; callers read no
- * registers afterwards (tools/callers.py).
+ * at once; with it a reported one is cleared. Find_Fmy_Slot deletes the
+ * slot in R8 when the code isn't listed: the assembly left it as it arrived
+ * from the scheduler, so Set_Conf_VIN_Diag and Sched_Diag_Tasks (cop.c)
+ * take it as a parameter and pass it on. Set_Dc341_ec8 is a pointer-table
+ * target; callers read no registers afterwards (tools/callers.py).
  */
 #include <c166.h>
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "asw/asw.h"
+#include "asw/diag/diag.h"
+#include "asw/dtc/dtc.h"
 
-void Reset_Dcdc2_eb0(void) __asm__("RESET_DCDC2_EB0");
 void Set_Dc341_ec8(void) __asm__("SET_DC341_EC8");
-void Reset_lv_crk_tooth_err_ece(void) __asm__("RESET_LV_CRK_TOOTH_ERR_ECE");
-void Set_Conf_VIN_Diag(void) __asm__("SET_CONF_VIN_DIAG");
-void DTC_Update_Immediate(unsigned rec, unsigned dtc) __asm__("DTC_UPDATE_IMMEDIATE");
-void Find_Fmy_Slot(unsigned code) __asm__("FIND_FMY_SLOT");
-void Find_DTC_By_Status(unsigned code) __asm__("FIND_DTC_BY_STATUS");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define VIN(i) (*(const unsigned char _far *)_mkfp(0x3E1DU + (i), 0))
@@ -43,7 +41,7 @@ void Reset_lv_crk_tooth_err_ece(void)
     nr_pat_eng_rev = 0;
 }
 
-void Set_Conf_VIN_Diag(void)
+void Set_Conf_VIN_Diag(unsigned r8 __attribute__((c166_regparam("R8"))))
 {
     unsigned char c = c_conf_vin_diag;
     unsigned i;
@@ -68,7 +66,7 @@ void Set_Conf_VIN_Diag(void)
             ZS_U16(dtc_st_grp_ecu) &= 0xFFEF;
     } else if (TST(lv_ecu_err, 4)) {
         _putbit(0, lv_ecu_err, 4);
-        Find_Fmy_Slot(0x44);
+        Find_Fmy_Slot(0x44, r8);
         Find_DTC_By_Status(0x44);
     }
 }

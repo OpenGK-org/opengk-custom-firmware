@@ -24,15 +24,7 @@
  */
 #include "zone_syms.h"
 #include "ip.h"
-
-void Get_IP_Byte_X_Axis(unsigned off, unsigned pag, unsigned x)
-    __asm__("GET_IP_BYTE_X_AXIS");
-void Get_IP_Byte_Y_Axis(unsigned off, unsigned pag, unsigned x)
-    __asm__("GET_IP_BYTE_Y_AXIS");
-void Get_IP_Word_X_Axis(unsigned off, unsigned pag, unsigned x)
-    __asm__("GET_IP_WORD_X_AXIS");
-void Get_IP_Word_Y_Axis(unsigned off, unsigned pag, unsigned x)
-    __asm__("GET_IP_WORD_Y_AXIS");
+#include "rt.h"
 
 /* where x lies on the axis: ip_find's search, the results stored at one exit
    (faster here than ip_find and the stores after it); y: the Y results, else

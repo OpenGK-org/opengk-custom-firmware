@@ -10,10 +10,10 @@
 #include <c166.h>
 #include "zone_syms.h"
 #include "rt.h"
+#include "asw/dtc/dtc.h"
 
 void Diag_CRC16(void) __asm__("DIAG_CRC16");
 void Reset_Dc2b6_e9a(void) __asm__("RESET_DC2B6_E9A");
-void DTC_Calc_Activation_MIL(unsigned bit) __asm__("DTC_CALC_ACTIVATION_MIL");
 
 typedef void (*bl_fn)(void);
 

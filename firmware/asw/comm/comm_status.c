@@ -16,17 +16,15 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "asw/comm/comm.h"
+#include "asw/diag/diag.h"
+#include "asw/dtc/dtc.h"
 
 void KWP_SID17_ReadStatusOfDTC(unsigned r6 __attribute__((c166_regparam("R6")))) __asm__("KWP_SID17_READSTATUSOFDTC");
 unsigned char KWP_CountDTCByStatus(unsigned char *out, unsigned mask,
                                    unsigned r6 __attribute__((c166_regparam("R6"))),
                                    const unsigned char *r9 __attribute__((c166_regparam("R9"))))
     __asm__("KWP_COUNTDTCBYSTATUS");
-unsigned char DTC_Status_Proc_4(const unsigned char *rec) __asm__("DTC_STATUS_PROC_4");
-
-unsigned char Count_DTC_By_Status(unsigned mask) __asm__("COUNT_DTC_BY_STATUS");
-unsigned char Count_DTC_By_Status_2(unsigned mask) __asm__("COUNT_DTC_BY_STATUS_2");
-unsigned Get_DTC_Record_1(unsigned i, unsigned r13) __asm__("GET_DTC_RECORD_1");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define U8(n) ZS_U8(n)

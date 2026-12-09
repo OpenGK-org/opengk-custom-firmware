@@ -3,9 +3,7 @@
  * Called from hi/hi_iga.a66 (Calc_Eff_SCC_Upd) and maf/maf_pu.a66 (the reset).
  */
 #include "zone_syms.h"
-
-void Reset_Dc33d_612(void) __asm__("RESET_DC33D_612");
-void Calc_Eff_SCC_Upd(void) __asm__("CALC_EFF_SCC_UPD");
+#include "asw/scc/scc.h"
 
 /* a history of five counts, newest first: how many of bits 0-3 of
    prev_state_iv were set at each update */

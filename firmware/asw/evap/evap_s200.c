@@ -13,9 +13,8 @@
 #include "cal.h"
 #include "rt.h"
 #include "nvm.h"
+#include "asw/evap/evap.h"
 
-void Restore_Evap_Ctrs(void) __asm__("RESTORE_EVAP_CTRS");
-void NVM_Save_s200(void) __asm__("NVM_SAVE_S200");
 void DiagCP_Evap_Counters(void) __asm__("DIAGCP_EVAP_COUNTERS");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)

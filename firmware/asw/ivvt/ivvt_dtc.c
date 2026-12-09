@@ -16,13 +16,8 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void Set_cam_dif_int_save_ivvt_in_1_07e(void) __asm__("SET_CAM_DIF_INT_SAVE_IVVT_IN_1_07E");
-void Diag_IVVT_Elec_SetDTC(void) __asm__("DIAG_IVVT_ELEC_SETDTC");
-void Diag_DTC_dd610(const unsigned *rec) __asm__("DIAG_DTC_DD610");
-_Bool Diag_DTC_dd5f4(unsigned r) __asm__("DIAG_DTC_DD5F4");
-_Bool Diag_IVVT_SetDTC_d602(unsigned r) __asm__("DIAG_IVVT_SETDTC_D602");
-void DTC_Update_Immediate(unsigned rec, unsigned dtc) __asm__("DTC_UPDATE_IMMEDIATE");
+#include "asw/dtc/dtc.h"
+#include "asw/ivvt/ivvt.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define B(k) (*(unsigned char *)(m + (k)))

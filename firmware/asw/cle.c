@@ -12,9 +12,8 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "asw/asw.h"
 
-void Set_ctr_cyc_cle_slv_ivvt_f22(void) __asm__("SET_CTR_CYC_CLE_SLV_IVVT_F22");
-void IVVT_OCV_CleanSlv(void) __asm__("IVVT_OCV_CLEANSLV");
 void L_AFFFE(void) __asm__("L_AFFFE");
 
 #define BIT(n) (1U << (n))

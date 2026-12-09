@@ -10,8 +10,8 @@
  */
 #include "zone_syms.h"
 #include "rt.h"
+#include "asw/rbm/rbm.h"
 
-unsigned char OBD_Mode09_CountItems(unsigned char *dst) __asm__("OBD_MODE09_COUNTITEMS");
 unsigned char Calc_RBM_Ratio_Tmp(unsigned grp, unsigned char *dst)
     __asm__("CALC_RBM_RATIO_TMP");
 unsigned char Reset_RBM_Ctrs(void) __asm__("RESET_RBM_CTRS");

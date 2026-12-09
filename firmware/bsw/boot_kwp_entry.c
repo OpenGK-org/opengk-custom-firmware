@@ -25,28 +25,11 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "bsw/boot.h"
 
 void KWP_BL_SID_10_StartDiagnosticSession(void) __asm__("KWP_BL_SID_10_STARTDIAGNOSTICSESSION");
 void KWP_Dispatch_TesterPresentProg(void) __asm__("KWP_DISPATCH_TESTERPRESENTPROG");
 unsigned char KWP_CommObj_GetStatusClass(unsigned h) __asm__("KWP_COMMOBJ_GETSTATUSCLASS");
-void KWP_Comm_ResetRxChannels(unsigned ch) __asm__("KWP_COMM_RESETRXCHANNELS");
-void KWP_Enter_StandardSession(unsigned ch) __asm__("KWP_ENTER_STANDARDSESSION");
-void KWP_Enter_ProgrammingSession(unsigned h) __asm__("KWP_ENTER_PROGRAMMINGSESSION");
-void KWP_Response_Flush(unsigned close, unsigned r13) __asm__("KWP_RESPONSE_FLUSH");
-
-/* elsewhere in the bootloader */
-void BL_EnterProgrammingSession(void) __asm__("BL_ENTERPROGRAMMINGSESSION");
-void KWP_SecAccess_GrantFromFlashFlags(void) __asm__("KWP_SECACCESS_GRANTFROMFLASHFLAGS");
-void BL_Flash_ClearDriverReady(void) __asm__("BL_FLASH_CLEARDRIVERREADY");
-void CommObj_ReadMailboxStatus(unsigned h, unsigned char *out) __asm__("COMMOBJ_READMAILBOXSTATUS");
-void CommObj_ClearPendingFlagByHandle(unsigned h) __asm__("COMMOBJ_CLEARPENDINGFLAGBYHANDLE");
-void CommObj_SetPendingByHandle(unsigned h) __asm__("COMMOBJ_SETPENDINGBYHANDLE");
-void CommObj_Tp_SubmitSegment(unsigned h, unsigned buf, unsigned lenp, unsigned limit)
-    __asm__("COMMOBJ_TP_SUBMITSEGMENT");
-void CommObj_Tp_SetTxData(unsigned h, unsigned buf, unsigned limit) __asm__("COMMOBJ_TP_SETTXDATA");
-void KWP_Init_ProgrammingSession(void) __asm__("KWP_INIT_PROGRAMMINGSESSION");
-void KWP_ServiceTable_Dispatch(unsigned off, unsigned page, unsigned a0, unsigned a1)
-    __asm__("KWP_SERVICETABLE_DISPATCH");
 
 typedef void (*fn0)(void);
 typedef unsigned char (*fn2c)(unsigned, unsigned);

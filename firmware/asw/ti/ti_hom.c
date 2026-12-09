@@ -15,22 +15,11 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "asw/asw.h"
+#include "asw/is/is.h"
+#include "asw/ti/ti.h"
 
-void Calc_TI_Hom_Base(void) __asm__("CALC_TI_HOM_BASE");
-void Calc_AST_Enrich(void) __asm__("CALC_AST_ENRICH");
 void Calc_TI_Inj_SOI_EOI(void) __asm__("CALC_TI_INJ_SOI_EOI");
-void Calc_TI_Pos_WallFilm(void) __asm__("CALC_TI_POS_WALLFILM");
-void Calc_TI_ADD_DLY_VB(void) __asm__("CALC_TI_ADD_DLY_VB");
-
-void Calc_AST_Enrich_2(void) __asm__("CALC_AST_ENRICH_2");
-void Calc_TI_ADD_WF(void) __asm__("CALC_TI_ADD_WF");
-unsigned Calc_TI_Base_Map(void) __asm__("CALC_TI_BASE_MAP");
-void Calc_TI_CAST(void) __asm__("CALC_TI_CAST");
-void Calc_TI_FL(void) __asm__("CALC_TI_FL");
-void Calc_TI_IS(void) __asm__("CALC_TI_IS");
-void Calc_TI_RFU(void) __asm__("CALC_TI_RFU");
-void Calc_TI_WUP(void) __asm__("CALC_TI_WUP");
-void WallFilm_VO_Comp(void) __asm__("WALLFILM_VO_COMP");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define cdn lv_cdn_diag_maf_dif_ch_int

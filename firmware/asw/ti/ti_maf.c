@@ -13,14 +13,9 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-unsigned char KWP_App_Handler_0e4644(unsigned id, const unsigned char *d) __asm__("KWP_APP_HANDLER_0E4644");
-unsigned char KWP_App_Handler_0e46bc(unsigned id, const unsigned char *d) __asm__("KWP_APP_HANDLER_0E46BC");
-unsigned char KWP_App_Handler_0e4d00(unsigned id, const unsigned char *d) __asm__("KWP_APP_HANDLER_0E4D00");
-
-void Reset_lv_conf_mis_59c(void) __asm__("RESET_LV_CONF_MIS_59C");
-void Reset_lv_conf_mis_69a(void) __asm__("RESET_LV_CONF_MIS_69A");
-void Calc_VS(void) __asm__("CALC_VS");
+#include "asw/tcu/tcu.h"
+#include "asw/ti/ti.h"
+#include "asw/tps/tps.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define OK 0x00

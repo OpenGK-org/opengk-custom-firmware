@@ -4,9 +4,7 @@
  */
 #include "zone_syms.h"
 #include "rt.h"
-
-void Set_opg_sp_st_isa_7dc(void) __asm__("SET_OPG_SP_ST_ISA_7DC");
-void Calc_ISA_Opening_Start(void) __asm__("CALC_ISA_OPENING_START");
+#include "asw/asw.h"
 
 #define BIT(n) (1U << (n))
 

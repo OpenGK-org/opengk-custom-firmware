@@ -10,13 +10,10 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "asw/asw.h"
+#include "asw/vls/vls.h"
 
-void Reset_Dfd68_050(void) __asm__("RESET_DFD68_050");
-void Init_LS_Down(void) __asm__("INIT_LS_DOWN");
-void Nop_b60cc(void) __asm__("NOP_B60CC");
-void Calc_LS_Down_Sig(void) __asm__("CALC_LS_DOWN_SIG");
 void LS_Down_ReadyCheck(void) __asm__("LS_DOWN_READYCHECK");
-unsigned Abs_S16_Simple(int x) __asm__("ABS_S16_SIMPLE");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define ctr ZS_U8(g_c244)

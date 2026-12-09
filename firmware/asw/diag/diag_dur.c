@@ -15,15 +15,11 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "asw/diag/diag.h"
+#include "asw/dtc/dtc.h"
 
-void Clamp_IGC_Dur_Min(void) __asm__("CLAMP_IGC_DUR_MIN");
-void Clamp_IGC_Dur_Min_2(void) __asm__("CLAMP_IGC_DUR_MIN_2");
 void Diag_DTC_dd2d6(void) __asm__("DIAG_DTC_DD2D6");
-void Diag_DTC_dd426(void) __asm__("DIAG_DTC_DD426");
 void Reset_Df4c3_e20(void) __asm__("RESET_DF4C3_E20");
-
-void DTC_Update_Debounced(unsigned rec, unsigned dtc, unsigned inc, unsigned max)
-    __asm__("DTC_UPDATE_DEBOUNCED");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define U8(n) ZS_U8(n)

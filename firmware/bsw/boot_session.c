@@ -21,14 +21,10 @@
 #include <c166.h>
 #include <reg167.h>
 #include "zone_syms.h"
+#include "bsw/boot.h"
 
 void _near BL_Timer1_Init(void) __asm__("BL_TIMER1_INIT");
-void BL_EnterProgrammingSession(void) __asm__("BL_ENTERPROGRAMMINGSESSION");
-unsigned char _near BL_Transfer_Finalize(void) __asm__("BL_TRANSFER_FINALIZE");
-unsigned char BL_CheckRoutinePreconditions(unsigned idx, unsigned p2, unsigned p3)
-    __asm__("BL_CHECKROUTINEPRECONDITIONS");
 void KWP_Check_ServicePermission(unsigned off, unsigned page) __asm__("KWP_CHECK_SERVICEPERMISSION");
-void _near BL_RamMirror_Copy8(unsigned char *dst, const unsigned char *src) __asm__("BL_RAMMIRROR_COPY8");
 
 #define B(a) (*(unsigned char *)(a))
 #define PROG_STATE   B(0xE7C1U)

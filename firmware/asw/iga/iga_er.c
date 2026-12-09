@@ -16,13 +16,9 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "asw/iga/iga.h"
 
-void Calc_FacTqReqClu_Hys(void) __asm__("CALC_FACTQREQCLU_HYS");
 void Calc_IGA_ER_Adapt(void) __asm__("CALC_IGA_ER_ADAPT");
-void Lookup_Dc204_Tco(void) __asm__("LOOKUP_DC204_TCO");
-void Reset_iga_er_ad_add_b4a(void) __asm__("RESET_IGA_ER_AD_ADD_B4A");
-void Calc_ER_Std(void) __asm__("CALC_ER_STD");
-void Reset_Dc534_d9a(void) __asm__("RESET_DC534_D9A");
 
 #define BIT(n) (1U << (n))
 #define TST(w, n) (((w) & BIT(n)) != 0)

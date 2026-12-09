@@ -13,11 +13,7 @@
 #include "cal.h"
 #include "rt.h"
 #include "nvm.h"
-
-void Learn_TPS_AdMmv_IS(void) __asm__("LEARN_TPS_ADMMV_IS");
-void Restore_TPS_AdMmv_IS(void) __asm__("RESTORE_TPS_ADMMV_IS");
-void Calc_TPS_AD_MMV_IS(void) __asm__("CALC_TPS_AD_MMV_IS");
-void NVM_Save_s1b0(void) __asm__("NVM_SAVE_S1B0");
+#include "asw/tps/tps.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define ad    (*(volatile unsigned *)tps_ad_mmv_is__addr)

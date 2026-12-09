@@ -17,17 +17,10 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "asw/asw.h"
+#include "asw/comm/comm.h"
 
-void Reset_OBD_Readiness_Group(void) __asm__("RESET_OBD_READINESS_GROUP");
-void Clear_Fault_Slot(unsigned id) __asm__("CLEAR_FAULT_SLOT");
 void OBD_Readiness_Grp1(void) __asm__("OBD_READINESS_GRP1");
-void OBD_Readiness_Grp2(unsigned id) __asm__("OBD_READINESS_GRP2");
-void OBD_Readiness_Grp3(void) __asm__("OBD_READINESS_GRP3");
-unsigned char Get_DTC_StatusBits(unsigned id) __asm__("GET_DTC_STATUSBITS");
-void Nop_db00c(unsigned char *e) __asm__("NOP_DB00C");
-void Calc_Ready_DC_Ctr(void) __asm__("CALC_READY_DC_CTR");
-void Init_Fault_Table_1(void) __asm__("INIT_FAULT_TABLE_1");
-void Init_Fault_Table_2(void) __asm__("INIT_FAULT_TABLE_2");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define DESC0(id) (((const unsigned char *)0x522EU)[22U * (unsigned char)(id)])

@@ -14,14 +14,8 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void Calc_Cat_VLS_Diag(void) __asm__("CALC_CAT_VLS_DIAG");
-void Calc_MAF_MMV_Dly(void) __asm__("CALC_MAF_MMV_DLY");
-void Filt_Lam_Dly_I_Ad(void) __asm__("FILT_LAM_DLY_I_AD");
-void Reset_Dc79e_8fa(void) __asm__("RESET_DC79E_8FA");
-void Calc_Lam_Dly_CatFac(void) __asm__("CALC_LAM_DLY_CATFAC");
-void _near Calc_Lam_Dly_PI(unsigned char *b) __asm__("CALC_LAM_DLY_PI");
-void _near ClrBits_Dfd6a_afc(unsigned char *b) __asm__("CLRBITS_DFD6A_AFC");
+#include "asw/asw.h"
+#include "asw/lam/lam.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define ctl2 state_lam_ctl2

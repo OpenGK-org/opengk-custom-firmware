@@ -6,9 +6,7 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void Reset_TI_IS(void) __asm__("RESET_TI_IS");
-void Calc_TI_IS(void) __asm__("CALC_TI_IS");
+#include "asw/is/is.h"
 
 #define BIT(n) (1U << (n))
 #define st ZS_S8(st_ti_is)        /* the filtered correction */

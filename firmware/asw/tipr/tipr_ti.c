@@ -7,11 +7,7 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void Reset_ti_ch_9f0(void) __asm__("RESET_TI_CH_9F0");
-void Reset_TI_CH(void) __asm__("RESET_TI_CH");
-void Calc_TI_CatHeat(void) __asm__("CALC_TI_CATHEAT");
-void Calc_Cyl_InjPhase(void) __asm__("CALC_CYL_INJPHASE");
+#include "asw/tipr/tipr.h"
 
 #define BIT(n) (1U << (n))
 

@@ -5,13 +5,7 @@
 #include "zone_syms.h"
 #include "rt.h"
 #include "iumpr.h"
-
-void Set_state_rbm_leak_small_3d0(void) __asm__("SET_STATE_RBM_LEAK_SMALL_3D0");
-void ClrBits_state_rbm_leak_small_3d6(void) __asm__("CLRBITS_STATE_RBM_LEAK_SMALL_3D6");
-void Calc_RBM_Leak_Small(void) __asm__("CALC_RBM_LEAK_SMALL");
-void Set_state_rbm_leak_large_46e(void) __asm__("SET_STATE_RBM_LEAK_LARGE_46E");
-void ClrBits_state_rbm_leak_large_474(void) __asm__("CLRBITS_STATE_RBM_LEAK_LARGE_474");
-void Calc_RBM_Leak_Large(void) __asm__("CALC_RBM_LEAK_LARGE");
+#include "asw/asw.h"
 
 #define BIT(n) (1U << (n))
 

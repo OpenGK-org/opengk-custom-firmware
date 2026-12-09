@@ -16,33 +16,29 @@
 #include "cal.h"
 #include "rt.h"
 #include "nvm.h"
+#include "asw/asw.h"
+#include "asw/bank/bank.h"
+#include "asw/comm/comm.h"
+#include "asw/diag/diag.h"
+#include "asw/dtc/dtc.h"
+#include "asw/evap/evap.h"
+#include "asw/imob/imob.h"
+#include "asw/is/is.h"
+#include "asw/knk/knk.h"
+#include "asw/maf/maf.h"
+#include "asw/mem/mem.h"
+#include "asw/mis/mis.h"
+#include "asw/mwss/mwss.h"
+#include "asw/tcu/tcu.h"
+#include "asw/toil/toil.h"
+#include "asw/tooth/tooth.h"
+#include "asw/tps/tps.h"
 
 void NVM_Save_s00c(void) __asm__("NVM_SAVE_S00C");
 void Store_TRT_NVM(void) __asm__("STORE_TRT_NVM");
 void Inc_Ctr_f896_NVM(void) __asm__("INC_CTR_F896_NVM");
 void NVM_Save_s56a(void) __asm__("NVM_SAVE_S56A");
 void Calc_ECU_Diag_SF_2(void) __asm__("CALC_ECU_DIAG_SF_2");
-void Set_PL_Flags(void) __asm__("SET_PL_FLAGS");
-void Set_Conf_Ad_Rst(void) __asm__("SET_CONF_AD_RST");
-unsigned _near Parse_Serial_Nibbles(void) __asm__("PARSE_SERIAL_NIBBLES");
-void DTC_Calc_Activation_MIL(unsigned bit) __asm__("DTC_CALC_ACTIVATION_MIL");
-
-#define F(n, s) void n(void) __asm__(s);
-F(Backup_ER_Adapt, "BACKUP_ER_ADAPT") F(Diag_VS_Plaus, "DIAG_VS_PLAUS")
-F(NVM_Save_s1a4, "NVM_SAVE_S1A4") F(NVM_Save_s1a8, "NVM_SAVE_S1A8") F(NVM_Save_s1b0, "NVM_SAVE_S1B0")
-F(NVM_Save_s1b4, "NVM_SAVE_S1B4") F(NVM_Save_s1c2, "NVM_SAVE_S1C2")
-F(NVM_Save_s1ce_MisCtr, "NVM_SAVE_S1CE_MISCTR") F(NVM_Save_s1fa, "NVM_SAVE_S1FA")
-F(NVM_Save_s200, "NVM_SAVE_S200") F(NVM_Save_s210, "NVM_SAVE_S210") F(NVM_Save_s210b, "NVM_SAVE_S210B")
-F(NVM_Save_s3da, "NVM_SAVE_S3DA") F(NVM_Save_s4aa, "NVM_SAVE_S4AA") F(NVM_Save_s56e, "NVM_SAVE_S56E")
-F(NVM_Save_s574, "NVM_SAVE_S574") F(NVM_Save_s578, "NVM_SAVE_S578") F(NVM_Save_s57c, "NVM_SAVE_S57C")
-F(NVM_Save_s582_CamAd, "NVM_SAVE_S582_CAMAD") F(NVM_Save_s5aa, "NVM_SAVE_S5AA")
-F(NVM_Save_s5ae, "NVM_SAVE_S5AE") F(NVM_Save_s5b2, "NVM_SAVE_S5B2") F(NVM_Save_s5c6, "NVM_SAVE_S5C6")
-F(NVM_Save_s5ce, "NVM_SAVE_S5CE") F(NVM_Save_s5d8, "NVM_SAVE_S5D8") F(NVM_Save_s5dc, "NVM_SAVE_S5DC")
-F(NVM_Save_s62e, "NVM_SAVE_S62E") F(NVM_Save_s62eb, "NVM_SAVE_S62EB") F(NVM_Save_s632, "NVM_SAVE_S632")
-F(NVM_Save_s63a, "NVM_SAVE_S63A") F(NVM_Save_s63e, "NVM_SAVE_S63E") F(NVM_Save_s640, "NVM_SAVE_S640")
-F(NVM_Save_s641, "NVM_SAVE_S641") F(NVM_Save_s642, "NVM_SAVE_S642") F(NVM_Save_s643, "NVM_SAVE_S643")
-F(SMARTRA_Save_data_to_EEPROM, "SMARTRA_SAVE_DATA_TO_EEPROM")
-F(Store_IGA_Knk_Ad_NVM, "STORE_IGA_KNK_AD_NVM") F(Store_Knks_Gain_NVM, "STORE_KNKS_GAIN_NVM")
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 

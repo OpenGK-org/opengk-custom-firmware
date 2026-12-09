@@ -12,12 +12,7 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void Reset_Dc744_92e(void) __asm__("RESET_DC744_92E");
-void _near Calc_Lam_Dly_PI(unsigned char *b) __asm__("CALC_LAM_DLY_PI");
-void _near ClrBits_Dfd6a_afc(unsigned char *b) __asm__("CLRBITS_DFD6A_AFC");
-void Calc_DynWatch_DYW(void) __asm__("CALC_DYNWATCH_DYW");
-void Calc_Lam_MV_Dyw(void) __asm__("CALC_LAM_MV_DYW");
+#include "asw/asw.h"
 
 #define BIT(n) (1U << (n))
 #define TST(w, n) (((w) & BIT(n)) != 0)

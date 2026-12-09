@@ -5,10 +5,7 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void Calc_TPS_PWM(void) __asm__("CALC_TPS_PWM");
-void Tail_f0c5ec6_f48(void) __asm__("TAIL_F0C5EC6_F48");
-void Calc_TQ_Loss_Trans(void) __asm__("CALC_TQ_LOSS_TRANS");
+#include "asw/asw.h"
 
 #define BIT(n) (1U << (n))
 #define PP2 ZS_SFR16(PP2_F03C)            /* PWM channel 2 period (ESFR) */

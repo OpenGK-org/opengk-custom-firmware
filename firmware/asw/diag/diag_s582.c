@@ -16,8 +16,7 @@
 #include "cal.h"
 #include "rt.h"
 #include "nvm.h"
-
-void NVM_Save_s582_CamAd(void) __asm__("NVM_SAVE_S582_CAMAD");
+#include "asw/diag/diag.h"
 
 #define EDGES_A 0xF6B0U         /* the 16 edge words (as cam_nvmy.c) */
 #define EDGES_B 0xCABAU

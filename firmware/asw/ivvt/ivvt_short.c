@@ -13,9 +13,7 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-_Bool Set_IVVT_Trip_Avl(unsigned r12) __asm__("SET_IVVT_TRIP_AVL");
-void Diag_IVVT_ShortTrip(void) __asm__("DIAG_IVVT_SHORTTRIP");
+#include "asw/ivvt/ivvt.h"
 
 #define BIT(n) (1U << (n))
 #define TST(w, n) (((w) & BIT(n)) != 0)

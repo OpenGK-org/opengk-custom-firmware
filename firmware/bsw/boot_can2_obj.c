@@ -16,15 +16,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
-
-void BL_CAN2_Tx_SetupMsgObj(void) __asm__("BL_CAN2_TX_SETUPMSGOBJ");
-void BL_CAN2_Rx_ReadMsgObj(void) __asm__("BL_CAN2_RX_READMSGOBJ");
-void BL_CAN2_Poll_Status(void) __asm__("BL_CAN2_POLL_STATUS");
-
-/* elsewhere in the bootloader */
-void _near BL_RamMirror_Copy8(unsigned char *dst, const unsigned char *src) __asm__("BL_RAMMIRROR_COPY8");
-void _near BL_CAN2_ReloadMailboxCfg_EF00(void) __asm__("BL_CAN2_RELOADMAILBOXCFG_EF00");
-void _near BL_CAN2_Init_CommObjects_0xEE00(void) __asm__("BL_CAN2_INIT_COMMOBJECTS_0XEE00");
+#include "bsw/boot.h"
 
 #define B(a) (*(unsigned char *)(a))
 #define W(a) (*(unsigned *)(a))

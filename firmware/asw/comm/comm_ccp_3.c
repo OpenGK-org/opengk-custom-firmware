@@ -19,29 +19,12 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "asw/comm/comm.h"
 
-void Move_xFF_items__from_PTR_R12_to_PTR_R13(unsigned char *dst, const unsigned char *src, unsigned n)
-    __asm__("MOVE_XFF_ITEMS__FROM_PTR_R12_TO_PTR_R13");
 void Move_xFF_items__from_PTR_R12_to_PTR_R13_5F1C(unsigned char *dst, const unsigned char *src, unsigned n)
     __asm__("MOVE_XFF_ITEMS__FROM_PTR_R12_TO_PTR_R13_5F1C");
-void CCP_Reset_State(void) __asm__("CCP_RESET_STATE");
 void CCP_Cmd_Entry(unsigned which) __asm__("CCP_CMD_ENTRY");
-void CCP_Cmd_StateMachine(unsigned char *m) __asm__("CCP_CMD_STATEMACHINE");
-void CCP_Parse_Cmd(unsigned char *m) __asm__("CCP_PARSE_CMD");
-void CCP_Set_EngineFlags(unsigned char *m) __asm__("CCP_SET_ENGINEFLAGS");
 void L_A64C6(void) __asm__("L_A64C6");
-void CCP_Submit_Cmd(unsigned char cmd) __asm__("CCP_SUBMIT_CMD");
-
-void CCP_Resp_Dispatch(unsigned char *m) __asm__("CCP_RESP_DISPATCH");
-void CCP_Session_Ctl(void) __asm__("CCP_SESSION_CTL");
-void CCP_Session_Ctl_2(void) __asm__("CCP_SESSION_CTL_2");
-void CCP_Set_Flags_2(void) __asm__("CCP_SET_FLAGS_2");
-unsigned char CCP_Svc_Prog_DAQ(unsigned char *m) __asm__("CCP_SVC_PROG_DAQ");
-void Check_Threshold_a6580(unsigned char *p) __asm__("CHECK_THRESHOLD_A6580");
-void Init_CommObj_States(void) __asm__("INIT_COMMOBJ_STATES");
-void Init_KeyBuf_c508(void) __asm__("INIT_KEYBUF_C508");
-void KWP_Build_NegResponse(void) __asm__("KWP_BUILD_NEGRESPONSE");
-void Tail_f0a6818_5b8(void) __asm__("TAIL_F0A6818_5B8");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define U8(n) ZS_U8(n)

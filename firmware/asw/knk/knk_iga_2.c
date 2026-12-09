@@ -16,13 +16,9 @@
 #include "cal.h"
 #include "rt.h"
 #include "nvm.h"
+#include "asw/knk/knk.h"
 
-void Calc_Knk_Ad_Ast(void) __asm__("CALC_KNK_AD_AST");
-void Calc_IGA_Ad2_Knk(void) __asm__("CALC_IGA_AD2_KNK");
-void Store_IGA_Knk_Ad_NVM(void) __asm__("STORE_IGA_KNK_AD_NVM");
 void Env_IGA_Adj_Knk(void) __asm__("ENV_IGA_ADJ_KNK");
-void Clamp_IGA_Knk_Maps(void) __asm__("CLAMP_IGA_KNK_MAPS");
-void Init_IGA_Knk_Adapt(void) __asm__("INIT_IGA_KNK_ADAPT");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define MAPS 0xF395U            /* iga_ad_0..3: 4 x 60 bytes */

@@ -4,9 +4,7 @@
  * (tools/callers.py).
  */
 #include "zone_syms.h"
-
-void Snapshot_RBM_States(void) __asm__("SNAPSHOT_RBM_STATES");
-void Set_Cat_Diag_Inh_2(void) __asm__("SET_CAT_DIAG_INH_2");
+#include "asw/rbm/rbm.h"
 
 #define BIT(n) (1U << (n))
 #define lc_inh_dc_rbm (*(const unsigned char *)0x046BU)    /* calibration, 9046BH */

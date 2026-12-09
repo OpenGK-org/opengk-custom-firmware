@@ -16,14 +16,11 @@
 #include "cal.h"
 #include "rt.h"
 #include "nvm.h"
+#include "asw/asw.h"
+#include "asw/bank/bank.h"
+#include "asw/lam/lam.h"
 
-void LamAdapt_TI_NVM_Restore(void) __asm__("LAMADAPT_TI_NVM_RESTORE");
-void Reset_ctr_cold_st_b96(void) __asm__("RESET_CTR_COLD_ST_B96");
 void Lam_Adapt_Init_NVM(void) __asm__("LAM_ADAPT_INIT_NVM");
-void NVM_Save_s1b4(void) __asm__("NVM_SAVE_S1B4");
-void Calc_Conf_CatEff(void) __asm__("CALC_CONF_CATEFF");
-void Calc_Ctr_Stop_FSD_2(void) __asm__("CALC_CTR_STOP_FSD_2");
-void Filt_Lam_Dly_I_Ad(void) __asm__("FILT_LAM_DLY_I_AD");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define add_mmv lam_bank_1_lam_up_ti_ad_add_mmv

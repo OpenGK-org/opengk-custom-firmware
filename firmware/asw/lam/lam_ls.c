@@ -14,17 +14,12 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "asw/asw.h"
+#include "asw/lam/lam.h"
 
-void Init_LS_Up_Struct(void) __asm__("INIT_LS_UP_STRUCT");
-void Reset_Dfd6a_070(void) __asm__("RESET_DFD6A_070");
-void CanPurge_Set_Close_4(void) __asm__("CANPURGE_SET_CLOSE_4");
 void Acq_LS_Up_Voltage(void) __asm__("ACQ_LS_UP_VOLTAGE");
-void Calc_LS_Up_Amplitude(void) __asm__("CALC_LS_UP_AMPLITUDE");
 void Calc_LS_Up_Carrier(void) __asm__("CALC_LS_UP_CARRIER");
 void Log_Event_d03c8(void) __asm__("LOG_EVENT_D03C8");
-void Calc_LS_Up_Switching(void) __asm__("CALC_LS_UP_SWITCHING");
-
-unsigned Abs_S16_Simple(int a) __asm__("ABS_S16_SIMPLE");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define W(k) (*(unsigned *)(bank + (k)))

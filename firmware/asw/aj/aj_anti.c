@@ -14,9 +14,7 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void Calc_AntiJerk_Filt(void) __asm__("CALC_ANTIJERK_FILT");
-void Calc_Act_AJ(void) __asm__("CALC_ACT_AJ");
+#include "asw/aj/aj.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define aj lv_act_aj

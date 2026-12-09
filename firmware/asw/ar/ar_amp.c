@@ -4,12 +4,7 @@
  */
 #include "zone_syms.h"
 #include "cal.h"
-
-void Reset_amp_ad_00c(void) __asm__("RESET_AMP_AD_00C");
-void Reset_amp_mdl_026(void) __asm__("RESET_AMP_MDL_026");
-void Reset_ar_red_ad_add_048(void) __asm__("RESET_AR_RED_AD_ADD_048");
-void Reset_Dcc92_06e(void) __asm__("RESET_DCC92_06E");
-void Nop_c4080(void) __asm__("NOP_C4080");
+#include "asw/ar/ar.h"
 
 #define g_cc92 ZS_S16(g_cc92)       /* ar_red_ad_add, stored by Reset_Dcc92_06e */
 #define g_cc94 ZS_S16(g_cc94)       /* ar_red_ad_fac, the same */

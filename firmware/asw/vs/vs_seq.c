@@ -15,21 +15,18 @@
 #include <c166.h>
 #include "zone_syms.h"
 #include "cal.h"
+#include "asw/aj/aj.h"
+#include "asw/asw.h"
+#include "asw/comm/comm.h"
+#include "asw/teg/teg.h"
+#include "asw/ti/ti.h"
+#include "asw/vs/vs.h"
 
-void Diag_TPS_Det(void) __asm__("DIAG_TPS_DET");
 void _near Sched_TempDiag_Task(void) __asm__("SCHED_TEMPDIAG_TASK");
 void _near CylSeq_Cyl1(void) __asm__("CYLSEQ_CYL1");
 void _near CylSeq_Cyl2(void) __asm__("CYLSEQ_CYL2");
 void _near CylSeq_Cyl3(void) __asm__("CYLSEQ_CYL3");
 void _near CylSeq_Cyl4(void) __asm__("CYLSEQ_CYL4");
-
-void _near Acq_TCO_Mes(void) __asm__("ACQ_TCO_MES");
-void _near Acq_TIA_Mes(void) __asm__("ACQ_TIA_MES");
-#define V(f, n) void f(void) __asm__(n);
-V(Calc_TI_Pos_WallFilm, "CALC_TI_POS_WALLFILM") V(CylCalc_Group_1, "CYLCALC_GROUP_1")
-V(CylCalc_Group_2, "CYLCALC_GROUP_2") V(CylCalc_Group_3, "CYLCALC_GROUP_3")
-V(Inc_Ctr_Wup_DTC_Clr, "INC_CTR_WUP_DTC_CLR") V(Set_lv_act_aj, "SET_LV_ACT_AJ")
-V(Tail_f0ae180_90e, "TAIL_F0AE180_90E")
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define STEP ZS_U8(lv_cyl_f4af)

@@ -7,11 +7,9 @@
 #include "cal.h"
 #include "rt.h"
 #include "evlog.h"
+#include "asw/lo/lo.h"
 
 void Log_Event_f95e(void) __asm__("LOG_EVENT_F95E");
-void Calc_LSH_Up_Init(void) __asm__("CALC_LSH_UP_INIT");
-void Calc_LSH_Up_State(void) __asm__("CALC_LSH_UP_STATE");
-void Calc_LSH_Up_PWM(void) __asm__("CALC_LSH_UP_PWM");
 
 #define state     lsh_up_bank_1_state_lsh_up
 #define v_efc     lsh_up_bank_1_v_efc_lsh_up

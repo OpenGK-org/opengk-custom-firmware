@@ -9,10 +9,8 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void Calc_TI_St_Rest(void) __asm__("CALC_TI_ST_REST");
-void Calc_TI_Cor_IVVT(void) __asm__("CALC_TI_COR_IVVT");
-unsigned char Lookup_Alti_Cor_MMV(void) __asm__("LOOKUP_ALTI_COR_MMV");
+#include "asw/asw.h"
+#include "asw/tipr/tipr.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define alti ZS_U8(lv_ti_f50d)

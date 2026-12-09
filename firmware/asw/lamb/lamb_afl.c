@@ -6,11 +6,7 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void Calc_Cam_Sp_AFL(void) __asm__("CALC_CAM_SP_AFL");
-void Reset_Eff_Lamb(void) __asm__("RESET_EFF_LAMB");
-void Calc_Eff_Lamb(void) __asm__("CALC_EFF_LAMB");
-void Calc_Lamb_Ref_Add_TCO(void) __asm__("CALC_LAMB_REF_ADD_TCO");
+#include "asw/lamb/lamb.h"
 
 void Calc_Cam_Sp_AFL(void)
 {

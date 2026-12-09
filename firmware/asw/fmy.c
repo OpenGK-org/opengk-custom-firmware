@@ -16,20 +16,10 @@
 #include "cal.h"
 #include "rt.h"
 #include "nvm.h"
-
-void Calc_Fmy_Count(void) __asm__("CALC_FMY_COUNT");
-void Find_Fmy_Slot(unsigned code, unsigned char slot __attribute__((c166_regparam("R8"))))
-    __asm__("FIND_FMY_SLOT");
-void Set_Conf_MIL_FMY(void) __asm__("SET_CONF_MIL_FMY");
-void NVM_Restore_s210(void) __asm__("NVM_RESTORE_S210");
-void NVM_Save_s210(void) __asm__("NVM_SAVE_S210");
-void DTC_Capture_FreezeFrame(void) __asm__("DTC_CAPTURE_FREEZEFRAME");
-
-void Clear_Fault_Slot(unsigned id) __asm__("CLEAR_FAULT_SLOT");
-void Delay_Loop_da664(unsigned char *buf, unsigned n, unsigned from) __asm__("DELAY_LOOP_DA664");
-void OBD_Readiness_Grp4(void) __asm__("OBD_READINESS_GRP4");
-unsigned Read_FreezeFrame_1(unsigned i) __asm__("READ_FREEZEFRAME_1");
-unsigned Read_FreezeFrame_2(unsigned i) __asm__("READ_FREEZEFRAME_2");
+#include "asw/asw.h"
+#include "asw/comm/comm.h"
+#include "asw/dtc/dtc.h"
+#include "asw/work/work.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define B(a) (*(unsigned char *)(a))

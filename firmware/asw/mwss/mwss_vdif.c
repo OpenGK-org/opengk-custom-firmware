@@ -10,15 +10,10 @@
 #include "cal.h"
 #include "rt.h"
 #include "nvm.h"
+#include "asw/dtc/dtc.h"
+#include "asw/mwss/mwss.h"
 
-void Diag_DTC_dd140(void) __asm__("DIAG_DTC_DD140");
 void Calc_MWSS_Vdif(void) __asm__("CALC_MWSS_VDIF");
-void NVM_Save_s642(void) __asm__("NVM_SAVE_S642");
-void Calc_MWSS_Vdif_2(void) __asm__("CALC_MWSS_VDIF_2");
-void DTC_Update_Debounced_OBD(unsigned rec, unsigned dtc, unsigned inc, unsigned max)
-    __asm__("DTC_UPDATE_DEBOUNCED_OBD");
-void DTC_Update_Immediate(unsigned rec, unsigned dtc) __asm__("DTC_UPDATE_IMMEDIATE");
-void Reset_Df380_408(void) __asm__("RESET_DF380_408");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define result ZS_U8(dtc_test_result)

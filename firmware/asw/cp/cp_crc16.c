@@ -5,11 +5,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
-
-/* (the OEM name; it finds the flash region of a download) */
-unsigned CanPurge_SetAct_2(unsigned long addr, unsigned len, unsigned sel)
-    __asm__("CANPURGE_SETACT_2");
-unsigned Calc_CRC16_Flash(unsigned long addr, unsigned len) __asm__("CALC_CRC16_FLASH");
+#include "asw/cp/cp.h"
 
 #define BIT(n) (1U << (n))
 

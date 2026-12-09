@@ -10,13 +10,8 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void Init_Fault_Table_1(void) __asm__("INIT_FAULT_TABLE_1");
-void Calc_Ready_DC_Ctr(void) __asm__("CALC_READY_DC_CTR");
-void Init_Fault_Table_2(void) __asm__("INIT_FAULT_TABLE_2");
-void Diag_Coding_MAF_TPS_Plaus(void) __asm__("DIAG_CODING_MAF_TPS_PLAUS");
-unsigned char Get_Diag_Status_Bits(unsigned i) __asm__("GET_DIAG_STATUS_BITS");
-void OBD_Build_DTC_List(void) __asm__("OBD_BUILD_DTC_LIST");
+#include "asw/asw.h"
+#include "asw/comm/comm.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define NR_DTC 0x66

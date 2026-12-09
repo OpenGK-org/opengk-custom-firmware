@@ -12,16 +12,9 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void Diag_Cat_Eff_VlsDown(void) __asm__("DIAG_CAT_EFF_VLSDOWN");
-void Diag_FSD_CP_VlsDown(void) __asm__("DIAG_FSD_CP_VLSDOWN");
-void Calc_LS_Down_OBD2_PUC(void) __asm__("CALC_LS_DOWN_OBD2_PUC");
-void Diag_DTC_dd23c(void) __asm__("DIAG_DTC_DD23C");
-unsigned char _near Diag_Cat_Eff_Ena(void) __asm__("DIAG_CAT_EFF_ENA");
-void Diag_Cat_Eff_SetDTC(void) __asm__("DIAG_CAT_EFF_SETDTC");
-void Diag_CP_FSD_SetDTC(void) __asm__("DIAG_CP_FSD_SETDTC");
-void DTC_Update_Imm_V2(unsigned rec, unsigned dtc) __asm__("DTC_UPDATE_IMM_V2");
-void DTC_Update_Immediate(unsigned rec, unsigned dtc) __asm__("DTC_UPDATE_IMMEDIATE");
+#include "asw/comm/comm.h"
+#include "asw/dtc/dtc.h"
+#include "asw/vls/vls.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define inh lv_inh_fsd_cp

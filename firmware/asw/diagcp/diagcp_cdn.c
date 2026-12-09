@@ -12,10 +12,7 @@
 #include <c166.h>
 #include "zone_syms.h"
 #include "cal.h"
-
-void Log_Event_f97a(void) __asm__("LOG_EVENT_F97A");
-unsigned char _near DiagCP_IntrState(void) __asm__("DIAGCP_INTRSTATE");
-void _near DiagCP_CDN_Check(void) __asm__("DIAGCP_CDN_CHECK");
+#include "asw/diagcp/diagcp.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define RATIO2 lv_err_maf_tps_ratio_2

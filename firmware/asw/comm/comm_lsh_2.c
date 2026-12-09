@@ -19,13 +19,8 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void Reset_temp_dif_lsh_up_obd2_66c(void) __asm__("RESET_TEMP_DIF_LSH_UP_OBD2_66C");
-void Calc_LSH_Up_OBD2_Temp(unsigned r9 __attribute__((c166_regparam("R9")))) __asm__("CALC_LSH_UP_OBD2_TEMP");
-void Reset_state_rbm_lsh_up_obd2_864(void) __asm__("RESET_STATE_RBM_LSH_UP_OBD2_864");
-void ClrBits_state_rbm_lsh_up_obd2_86e(void) __asm__("CLRBITS_STATE_RBM_LSH_UP_OBD2_86E");
-void Calc_RBM_LSH_Up_OBD2(void) __asm__("CALC_RBM_LSH_UP_OBD2");
-void Diag_DTC_dd266(void) __asm__("DIAG_DTC_DD266");
+#include "asw/comm/comm.h"
+#include "asw/dtc/dtc.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define W(p, k) (*(unsigned *)((p) + (k)))

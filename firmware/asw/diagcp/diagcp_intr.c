@@ -36,8 +36,11 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "asw/asw.h"
+#include "asw/diagcp/diagcp.h"
+#include "asw/dtc/dtc.h"
+#include "asw/dtp/dtp.h"
 
-void DiagCP_State_Dispatch(void) __asm__("DIAGCP_STATE_DISPATCH");
 void _near DiagCP_St0_Precond(void) __asm__("DIAGCP_ST0_PRECOND");
 void _near DiagCP_St1(void) __asm__("DIAGCP_ST1");
 void _near DiagCP_St2(void) __asm__("DIAGCP_ST2");
@@ -52,19 +55,6 @@ void _near DiagCP_VapCheck_Fault(void) __asm__("DIAGCP_VAPCHECK_FAULT");
 void _near DiagCP_VapCheck(void) __asm__("DIAGCP_VAPCHECK");
 void _near DiagCP_Noise_Abort(void) __asm__("DIAGCP_NOISE_ABORT");
 void _near L_D3586(void) __asm__("L_D3586");
-
-unsigned char _near DiagCP_IntrState(void) __asm__("DIAGCP_INTRSTATE");
-void _near DiagCP_SetFaultState(unsigned char r) __asm__("DIAGCP_SETFAULTSTATE");
-unsigned long _near DiagCP_Calc_DtpDyw(unsigned lim) __asm__("DIAGCP_CALC_DTPDYW");
-long _near Calc_DiagCP_Dtp(int dtp, unsigned n, long acc) __asm__("CALC_DIAGCP_DTP");
-unsigned _near Calc_DiagCP_Scale(long x) __asm__("CALC_DIAGCP_SCALE");
-unsigned _near DiagCP_Calc_Vol(unsigned ar) __asm__("DIAGCP_CALC_VOL");
-unsigned char _near Lookup_DiagCP_Vol(unsigned ar) __asm__("LOOKUP_DIAGCP_VOL");
-void _near Calc_DiagCP_Evac_Slop(void) __asm__("CALC_DIAGCP_EVAC_SLOP");
-void _near Reset_uVar1_9b0(void) __asm__("RESET_UVAR1_9B0");
-void _near Delay_Dc397(int p) __asm__("DELAY_DC397");
-void DTC_Update_Immediate(unsigned rec, unsigned dtc) __asm__("DTC_UPDATE_IMMEDIATE");
-unsigned Abs_S16_Simple(int a) __asm__("ABS_S16_SIMPLE");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define RATIO2 lv_err_maf_tps_ratio_2

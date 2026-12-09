@@ -31,12 +31,9 @@
 #include <c166.h>
 #include <reg167.h>
 #include "zone_syms.h"
+#include "asw/sys/sys.h"
 
-void Read_Coding_Nibble(void) __asm__("READ_CODING_NIBBLE");
-void SpinHalt_a3d48(void) __asm__("SPINHALT_A3D48");
-void Init_ECU_Ports(void) __asm__("INIT_ECU_PORTS");
 void Reset_Dfbae_e8e(void) __asm__("RESET_DFBAE_E8E");
-void SpinHalt_a3eae(void) __asm__("SPINHALT_A3EAE");
 
 #define U8 ZS_U8
 #define U16 ZS_U16

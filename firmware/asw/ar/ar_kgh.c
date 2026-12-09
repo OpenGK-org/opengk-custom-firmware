@@ -10,12 +10,8 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void Set_lv_cp_set_close_d074(void) __asm__("SET_LV_CP_SET_CLOSE_D074");
-void Calc_MAF_Kgh_Fac(void) __asm__("CALC_MAF_KGH_FAC");
-void Calc_MAF_HB(void) __asm__("CALC_MAF_HB");
-void Calc_MAF_TQI_Ref(void) __asm__("CALC_MAF_TQI_REF");
-void Detect_MAF_Puls(void) __asm__("DETECT_MAF_PULS");
+#include "asw/ar/ar.h"
+#include "asw/maf/maf.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define amp lv_amp_ad_rst

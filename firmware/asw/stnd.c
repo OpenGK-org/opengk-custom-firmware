@@ -13,12 +13,7 @@
 #include "cal.h"
 #include "rt.h"
 #include "nvm.h"
-
-void Calc_Ratio_TQI_Bas_Stnd(void) __asm__("CALC_RATIO_TQI_BAS_STND");
-void Calc_Ratio_TQI_Max_Stnd(void) __asm__("CALC_RATIO_TQI_MAX_STND");
-void Set_ratio_tqi_bas_max_stnd_2_750(void) __asm__("SET_RATIO_TQI_BAS_MAX_STND_2_750");
-void NVM_Save_s5d8(void) __asm__("NVM_SAVE_S5D8");
-void Set_tqi_av_ems_7dc(void) __asm__("SET_TQI_AV_EMS_7DC");
+#include "asw/asw.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define r1 ratio_tqi_bas_max_stnd_1

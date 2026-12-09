@@ -6,11 +6,7 @@
 #include <c166.h>
 #include "zone_syms.h"
 #include "rt.h"
-
-void CAN1_SetDefault_TcuSignals(void) __asm__("CAN1_SETDEFAULT_TCUSIGNALS");
-void CAN1_SetDefault_TcsSignals(void) __asm__("CAN1_SETDEFAULT_TCSSIGNALS");
-void CAN1_SetDefault_WheelSpeeds(void) __asm__("CAN1_SETDEFAULT_WHEELSPEEDS");
-void Calc_MAF_Dif_CH_Upd(void) __asm__("CALC_MAF_DIF_CH_UPD");
+#include "asw/tcu/tcu.h"
 
 #define BIT(n) (1U << (n))
 #define lv_maf_9014a (*(const unsigned char *)0x014AU)     /* calibration, 9014AH */

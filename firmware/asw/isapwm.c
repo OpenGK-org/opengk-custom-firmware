@@ -11,14 +11,10 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "asw/asw.h"
+#include "asw/dtc/dtc.h"
 
-void Calc_IGC_Dur_Fault(void) __asm__("CALC_IGC_DUR_FAULT");
 void L_CD90C(void) __asm__("L_CD90C");
-void Calc_ISA_CatHeat(void) __asm__("CALC_ISA_CATHEAT");
-void Diag_IGC_Dur(void) __asm__("DIAG_IGC_DUR");
-void CanPurge_Set_Close(void) __asm__("CANPURGE_SET_CLOSE");
-void DTC_Update_Debounced(unsigned rec, unsigned dtc, unsigned inc, unsigned max)
-    __asm__("DTC_UPDATE_DEBOUNCED");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define coil1 ZS_U8(g_f4c3)

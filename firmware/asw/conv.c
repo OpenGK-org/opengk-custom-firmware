@@ -15,11 +15,9 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "asw/asw.h"
 
 void Set_Dc332_ef0(void) __asm__("SET_DC332_EF0");
-void Calc_TQ_Add_CH(void) __asm__("CALC_TQ_ADD_CH");
-void Reset_tq_conv_036(void) __asm__("RESET_TQ_CONV_036");
-void Calc_TqConverter(void) __asm__("CALC_TQCONVERTER");
 
 #define BIT(n) (1U << (n))
 #define TST(w, n) (((w) & BIT(n)) != 0)

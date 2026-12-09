@@ -22,18 +22,9 @@
 #include "cal.h"
 #include "rt.h"
 #include "nvm.h"
-
-void NVM_Restore_s632(void) __asm__("NVM_RESTORE_S632");
-void NVM_Save_s632(void) __asm__("NVM_SAVE_S632");
-void Calc_MAF_Trim_EOL(void) __asm__("CALC_MAF_TRIM_EOL");
-void Calc_MAF_Trim_State(void) __asm__("CALC_MAF_TRIM_STATE");
-
-void Ctl_Ign_Output_CC6(unsigned char stage, unsigned dwell) __asm__("CTL_IGN_OUTPUT_CC6");
-void Set_Ign_Output_CC6(unsigned char stage) __asm__("SET_IGN_OUTPUT_CC6");
-/* misc_div.a66's 32-bit division: n in R4:R5, d in R10:R11, the quotient in R4 */
-unsigned long Div_S32_Signed(long n __attribute__((c166_regparam("R4"))),
-                             long d __attribute__((c166_regparam("R10"))))
-    __asm__("DIV_S32_SIGNED");
+#include "asw/maf/maf.h"
+#include "asw/misc/misc.h"
+#include "asw/sys/sys.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define U8 ZS_U8

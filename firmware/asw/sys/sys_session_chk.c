@@ -10,8 +10,8 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "asw/sys/sys.h"
 
-unsigned char Is_BL_Prog_Session(void) __asm__("IS_BL_PROG_SESSION");
 unsigned char Sub32_8(unsigned long addr) __asm__("SUB32_8");
 
 unsigned char Is_BL_Prog_Session(void)

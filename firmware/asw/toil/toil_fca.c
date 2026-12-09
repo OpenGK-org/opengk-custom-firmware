@@ -12,16 +12,8 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void Acq_TOIL_2(void) __asm__("ACQ_TOIL_2");
-void Reset_toil_mes_max_diag_fca(void) __asm__("RESET_TOIL_MES_MAX_DIAG_FCA");
-void Diag_TOIL(void) __asm__("DIAG_TOIL");
-void Reset_state_rbm_toil_stuck_374(void) __asm__("RESET_STATE_RBM_TOIL_STUCK_374");
-void DTC_Update_Debounced(unsigned rec, unsigned dtc, unsigned inc, unsigned max)
-    __asm__("DTC_UPDATE_DEBOUNCED");
-void DTC_Update_Debounced_OBD(unsigned rec, unsigned dtc, unsigned inc, unsigned max)
-    __asm__("DTC_UPDATE_DEBOUNCED_OBD");
-void DTC_Update_Immediate(unsigned rec, unsigned dtc) __asm__("DTC_UPDATE_IMMEDIATE");
+#include "asw/dtc/dtc.h"
+#include "asw/toil/toil.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define bus lv_can_bus_off_err

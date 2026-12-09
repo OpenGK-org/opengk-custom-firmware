@@ -15,12 +15,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
-
-void CCP_DAQ_Security(void) __asm__("CCP_DAQ_SECURITY");
-void CCP_Prog_State(void) __asm__("CCP_PROG_STATE");
-unsigned char CCP_GetSeed_0x12(unsigned char *cmd) __asm__("CCP_GETSEED_0X12");
-void Move_xFF_items__from_PTR_R12_to_PTR_R13(unsigned char *dst, const unsigned char *src, unsigned n)
-    __asm__("MOVE_XFF_ITEMS__FROM_PTR_R12_TO_PTR_R13");
+#include "asw/comm/comm.h"
 
 #define DAQ_OBJ ((unsigned *)0xE16CU)                       /* 15 words */
 #define DAQ_PTR ((unsigned *)0xE18AU)

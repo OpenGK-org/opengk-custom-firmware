@@ -18,16 +18,14 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "asw/comm/comm.h"
 
 unsigned CCP_DAQ_Scheduler(unsigned k) __asm__("CCP_DAQ_SCHEDULER");
 void CCP_DAQ_Task_A(void) __asm__("CCP_DAQ_TASK_A");
 void CCP_DAQ_Task_B(void) __asm__("CCP_DAQ_TASK_B");
 void CCP_DAQ_Task_C(void) __asm__("CCP_DAQ_TASK_C");
 void CCP_DAQ_Task_D(void) __asm__("CCP_DAQ_TASK_D");
-void Advance_Buffer_Ptr(unsigned char *p, unsigned n, unsigned odt) __asm__("ADVANCE_BUFFER_PTR");
 void Advance_Buffer_Ptr_C966(unsigned char *p, unsigned n, unsigned odt) __asm__("ADVANCE_BUFFER_PTR_C966");
-unsigned Flash_Compare_Block(unsigned char *dst, const unsigned *blk) __asm__("FLASH_COMPARE_BLOCK");
-unsigned char CCP_DAQ_BuildDTO(unsigned odt, unsigned k, unsigned n) __asm__("CCP_DAQ_BUILDDTO");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define LIST(k) ((unsigned char *)0xE50CU + 8U * (k))
@@ -47,7 +45,7 @@ unsigned CCP_DAQ_Scheduler(unsigned k)
     if (e[0] != 1)
         return 1;
     n = e[1] - e[2] + 1;
-    left = n - CCP_DAQ_BuildDTO(ODT_BASE(k) + 16U * e[2], k, n);
+    left = n - CCP_DAQ_BuildDTO((const unsigned char *)(ODT_BASE(k) + 16U * e[2]), k, n);
     if (e[1] < e[2] + left) {
         e[2] = 0;
         return 1;
@@ -74,7 +72,7 @@ void CCP_DAQ_Task_C(void)
 
     if (TST(kwp_prog_flags, 8) || e[0] != 1)
         return;
-    CCP_DAQ_BuildDTO(ODT_BASE5 + 16U * e[2], 5, 1);
+    CCP_DAQ_BuildDTO((const unsigned char *)(ODT_BASE5 + 16U * e[2]), 5, 1);
     if (e[1] < e[2] + 1)
         e[2] = 0;
     else

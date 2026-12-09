@@ -12,10 +12,8 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void _near Acq_TIA_Mes(void) __asm__("ACQ_TIA_MES");
-void DTC_Update_Debounced(unsigned rec, unsigned dtc, unsigned inc, unsigned max)
-    __asm__("DTC_UPDATE_DEBOUNCED");
+#include "asw/asw.h"
+#include "asw/dtc/dtc.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define ISA lv_n_max_isa_err

@@ -10,17 +10,11 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "asw/asw.h"
+#include "asw/cam/cam.h"
+#include "asw/dtc/dtc.h"
 
-void Set_Dc341_CamErr(void) __asm__("SET_DC341_CAMERR");
-void Reset_Dfaae_b84(void) __asm__("RESET_DFAAE_B84");
-void Diag_DTC_dd116(void) __asm__("DIAG_DTC_DD116");
 void Set_lv_crk_tooth_err(void) __asm__("SET_LV_CRK_TOOTH_ERR");
-void Dec_Dc346_SegCtr(void) __asm__("DEC_DC346_SEGCTR");
-void Reset_Df627_d54(void) __asm__("RESET_DF627_D54");
-void DTC_Update_Immediate(unsigned rec, unsigned dtc) __asm__("DTC_UPDATE_IMMEDIATE");
-void _near Diag_DTC_dd124(void) __asm__("DIAG_DTC_DD124");
-void _near Calc_Crank_Tooth_Pattern(void) __asm__("CALC_CRANK_TOOTH_PATTERN");
-void _near Snapshot_Cam_Edge_Ctr(void) __asm__("SNAPSHOT_CAM_EDGE_CTR");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define err lv_crk_tooth_err

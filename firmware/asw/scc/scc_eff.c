@@ -9,12 +9,9 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void Reset_Eff_SCC(void) __asm__("RESET_EFF_SCC");
-void Calc_Eff_SCC_Av(void) __asm__("CALC_EFF_SCC_AV");
-void Calc_Eff_SCC_Pattern(void) __asm__("CALC_EFF_SCC_PATTERN");
-void Calc_Fcut_Fast(void) __asm__("CALC_FCUT_FAST");
-void Calc_Inj_Pattern(void) __asm__("CALC_INJ_PATTERN");
+#include "asw/scc/scc.h"
+#include "asw/slv/slv.h"
+#include "asw/tq/tq.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define ONE 0x8000U

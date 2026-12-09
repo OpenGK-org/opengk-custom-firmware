@@ -20,12 +20,9 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "bsw/boot.h"
 
-void KWP_RxBuf_Reset_ClrFd04(void) __asm__("KWP_RXBUF_RESET_CLRFD04");
-void KWP_RxBuf_Reset_ClrFd02(void) __asm__("KWP_RXBUF_RESET_CLRFD02");
 void KWP_P2Timer_Tick(void) __asm__("KWP_P2TIMER_TICK");
-void BL_KWP_Build_NegResponse(void) __asm__("BL_KWP_BUILD_NEGRESPONSE");
-void KWP_Build_PosResponse(void) __asm__("KWP_BUILD_POSRESPONSE");
 unsigned long KWP_SelectServiceTable(unsigned long session) __asm__("KWP_SELECTSERVICETABLE");
 
 #define B(a) (*(unsigned char *)(a))

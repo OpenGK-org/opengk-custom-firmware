@@ -13,13 +13,12 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "asw/asw.h"
+#include "asw/dtc/dtc.h"
 
-void Diag_Knks_Cond(void) __asm__("DIAG_KNKS_COND");
 void Diag_Knks_Dyw(unsigned char k) __asm__("DIAG_KNKS_DYW");
 void Set_Knks_Err_Dyw(void) __asm__("SET_KNKS_ERR_DYW");
 void Diag_Knks_SetDTC(void) __asm__("DIAG_KNKS_SETDTC");
-void DTC_Update_Debounced(unsigned rec, unsigned dtc, unsigned inc, unsigned max)
-    __asm__("DTC_UPDATE_DEBOUNCED");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define err lv_knks_1_err_dyw

@@ -17,13 +17,8 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void IVVT_MesStep_d(void) __asm__("IVVT_MESSTEP_D");
-void IVVT_MesStep_e(void) __asm__("IVVT_MESSTEP_E");
-void Calc_IVVT_Delay(void) __asm__("CALC_IVVT_DELAY");
-void IVVT_OCV_Meas_1(const unsigned *rec, unsigned r6 __attribute__((c166_regparam("R6"))))
-    __asm__("IVVT_OCV_MEAS_1");
-int Abs_S16_Simple(int a) __asm__("ABS_S16_SIMPLE");
+#include "asw/asw.h"
+#include "asw/ivvt/ivvt.h"
 
 #define W(k) (*(unsigned *)(m + (k)))
 #define B(k) (*(unsigned char *)(m + (k)))
@@ -91,7 +86,7 @@ void IVVT_OCV_Meas_1(const unsigned *rec, unsigned r6 __attribute__((c166_regpar
     } else if (B(0xA9) != 0) {
         /* the end: moved far enough, the time taken for this direction */
         if (B(0xA7) == 3 && W(0x34) == 3 && B(0x64) == 0 && B(0x66) == 0) {
-            if (Abs_S16_Simple((int)B(0x14) - (int)B(0xA6)) < (int)c_cam_dif_min_dly_ivvt)
+            if (Abs_S16_Simple((int)B(0x14) - (int)B(0xA6)) < c_cam_dif_min_dly_ivvt)
                 goto out;
             B(0xA9) = 0;
             if (W(0x36) == 1)

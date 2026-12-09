@@ -5,10 +5,7 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void Calc_Cam_Sp_Add(void) __asm__("CALC_CAM_SP_ADD");
-void Calc_IVVT_CamSp_Add(void) __asm__("CALC_IVVT_CAMSP_ADD");
-void Calc_Cam_Sp_Add_2(void) __asm__("CALC_CAM_SP_ADD_2");
+#include "asw/ivvt/ivvt.h"
 
 #define BIT(n) (1U << (n))
 #define inh     ivvt_in_1_struct_ivvt_lv_inh_ivvt      /* IVVT inhibited */

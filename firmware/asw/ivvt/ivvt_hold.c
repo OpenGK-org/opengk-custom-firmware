@@ -16,16 +16,8 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void IVVT_MesStep_a(void) __asm__("IVVT_MESSTEP_A");
-void IVVT_MesStep_b(void) __asm__("IVVT_MESSTEP_B");
-void Calc_IVVT_CamAd_Hold(const unsigned *p) __asm__("CALC_IVVT_CAMAD_HOLD");
-void Nop_aef6c(const unsigned *p) __asm__("NOP_AEF6C");
-void Calc_IVVT_HPWM_Adapt(const unsigned *p) __asm__("CALC_IVVT_HPWM_ADAPT");
-
-unsigned long Calc_CtrlModule_Voltage(unsigned long n __attribute__((c166_regparam("R4"))),
-                                      unsigned long d __attribute__((c166_regparam("R10"))))
-    __asm__("CALC_CTRLMODULE_VOLTAGE");
+#include "asw/ivvt/ivvt.h"
+#include "asw/misc/misc.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define B(a) (*(unsigned char *)(a))

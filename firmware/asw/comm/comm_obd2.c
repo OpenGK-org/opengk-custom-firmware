@@ -7,10 +7,9 @@
 #include <c166.h>
 #include "zone_syms.h"
 #include "rt.h"
+#include "asw/comm/comm.h"
 
-void Calc_LS_Up_OBD2_CycNr(void) __asm__("CALC_LS_UP_OBD2_CYCNR");
 void Calc_LS_Up_OBD2_Freq(void) __asm__("CALC_LS_UP_OBD2_FREQ");
-void LS_Up_OBD2_Freq_Gated(void) __asm__("LS_UP_OBD2_FREQ_GATED");
 
 #define U8(n)  ZS_U8(n)
 #define U16(n) ZS_U16(n)

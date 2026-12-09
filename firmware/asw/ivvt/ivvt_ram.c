@@ -13,12 +13,7 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void IVVT_Set_RamPtr_1(void) __asm__("IVVT_SET_RAMPTR_1");
-void IVVT_Set_RamPtr_2(void) __asm__("IVVT_SET_RAMPTR_2");
-void IVVT_CamAd_State(void) __asm__("IVVT_CAMAD_STATE");
-void Set_Idx_Cam_Ad(unsigned char *const *src) __asm__("SET_IDX_CAM_AD");
-void Nop_b4872(void) __asm__("NOP_B4872");
+#include "asw/ivvt/ivvt.h"
 
 #define cam_m ZS_U16(p_ivvt_cam_m)
 #define cam_s ZS_U16(p_ivvt_cam_s)

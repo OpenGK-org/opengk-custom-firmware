@@ -18,20 +18,12 @@
 #include <c166.h>
 #include <reg167.h>
 #include "zone_syms.h"
+#include "bsw/boot.h"
 
-void BL_Routine_ProgramLevelFlag(unsigned lo, unsigned seg) __asm__("BL_ROUTINE_PROGRAMLEVELFLAG");
 void KWP_BL_SID_34_RequestDownload(void) __asm__("KWP_BL_SID_34_REQUESTDOWNLOAD");
 void KWP_BL_SID_36_TransferData(void) __asm__("KWP_BL_SID_36_TRANSFERDATA");
 void KWP_BL_SID_3B_WriteDataByLocalId(void) __asm__("KWP_BL_SID_3B_WRITEDATABYLOCALID");
 unsigned char _near BL_Program_TransferBlock(unsigned char *src, unsigned len) __asm__("BL_PROGRAM_TRANSFERBLOCK");
-
-/* elsewhere in the bootloader */
-void Elevated_Write_Routine_Wrapper(unsigned src, unsigned lo, unsigned hi, unsigned len)
-    __asm__("ELEVATED_WRITE_ROUTINE_WRAPPER");
-unsigned char BL_CheckRoutinePreconditions(unsigned idx, unsigned p2, unsigned p3)
-    __asm__("BL_CHECKROUTINEPRECONDITIONS");
-unsigned char _near BL_Download_Setup(void) __asm__("BL_DOWNLOAD_SETUP");
-unsigned char _near BL_Flash_ClassifyOpAddrRange(void) __asm__("BL_FLASH_CLASSIFYOPADDRRANGE");
 
 #define B(a) (*(unsigned char *)(a))
 #define W(a) (*(unsigned *)(a))

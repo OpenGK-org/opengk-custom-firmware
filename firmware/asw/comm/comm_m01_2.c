@@ -21,13 +21,8 @@
 #include <c166.h>
 #include "zone_syms.h"
 #include "cal.h"
-
-unsigned char KWP_App_Read_DataBlock_By_RecordId(unsigned char *req) __asm__("KWP_APP_READ_DATABLOCK_BY_RECORDID");
-
-/* misc_div.a66's 32-bit division: n in R4:R5, d in R10:R11, the quotient in R4 */
-unsigned long Div_S32_Signed(long n __attribute__((c166_regparam("R4"))),
-                             long d __attribute__((c166_regparam("R10"))))
-    __asm__("DIV_S32_SIGNED");
+#include "asw/comm/comm.h"
+#include "asw/misc/misc.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define U8(n) ZS_U8(n)

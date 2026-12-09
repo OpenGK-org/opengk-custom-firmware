@@ -24,30 +24,11 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "bsw/boot.h"
 
 unsigned char _near BL_Routine_EraseOrInit(unsigned which) __asm__("BL_ROUTINE_ERASEORINIT");
 unsigned _near BL_Routine_ComputeChecksum(void) __asm__("BL_ROUTINE_COMPUTECHECKSUM");
 void KWP_BL_SID_31_StartRoutineByAddress(void) __asm__("KWP_BL_SID_31_STARTROUTINEBYADDRESS");
-
-/* elsewhere in the bootloader */
-unsigned char _near BL_Flash_ClassifyOpAddrRange(void) __asm__("BL_FLASH_CLASSIFYOPADDRRANGE");
-unsigned char _near BL_check_app_signature_09fff0(void) __asm__("BL_CHECK_APP_SIGNATURE_09FFF0");
-unsigned char _near Compare_start_of_PRG_zone_to_hardcoded_values_rets_bool_rl4(void)
-    __asm__("COMPARE_START_OF_PRG_ZONE_TO_HARDCODED_VALUES_RETS_BOOL_RL4");
-unsigned char _near BL_load_verify_redundant_blocks(unsigned mask1, unsigned mask2)
-    __asm__("BL_LOAD_VERIFY_REDUNDANT_BLOCKS");
-unsigned char _near BL_Flash_RunDriverOverAddrTable(unsigned off, unsigned page, unsigned n)
-    __asm__("BL_FLASH_RUNDRIVEROVERADDRTABLE");
-unsigned char BL_Flash_Guard_Bank9_Pre_RetOk(void) __asm__("BL_FLASH_GUARD_BANK9_PRE_RETOK");
-unsigned char BL_Flash_Guard_Bank9_Post_RetOk(void) __asm__("BL_FLASH_GUARD_BANK9_POST_RETOK");
-unsigned char BL_Flash_Guard_Bank10_Pre_RetOk(void) __asm__("BL_FLASH_GUARD_BANK10_PRE_RETOK");
-unsigned char BL_Flash_Guard_Bank10_Post_RetOk(void) __asm__("BL_FLASH_GUARD_BANK10_POST_RETOK");
-void Elevated_Write_Routine_Wrapper(unsigned src, unsigned lo, unsigned hi, unsigned len)
-    __asm__("ELEVATED_WRITE_ROUTINE_WRAPPER");
-unsigned char BL_CheckRoutinePreconditions(unsigned idx, unsigned p2, unsigned p3)
-    __asm__("BL_CHECKROUTINEPRECONDITIONS");
-void BL_Routine_ProgramLevelFlag(unsigned lo, unsigned seg) __asm__("BL_ROUTINE_PROGRAMLEVELFLAG");
-unsigned char BL_Routine_VerifyAndRunMTOS(void) __asm__("BL_ROUTINE_VERIFYANDRUNMTOS");
 
 typedef void (*fn0)(void);
 

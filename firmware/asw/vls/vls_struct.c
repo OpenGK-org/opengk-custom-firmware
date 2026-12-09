@@ -15,25 +15,10 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void Set_lv_cps_err(void) __asm__("SET_LV_CPS_ERR");
-void Diag_DTC_dd1da(void) __asm__("DIAG_DTC_DD1DA");
-void Diag_DTC_dd212(void) __asm__("DIAG_DTC_DD212");
-void Diag_DTC_dd1dab(void) __asm__("DIAG_DTC_DD1DAB");
-void Check_fd66_Stub(void) __asm__("CHECK_FD66_STUB");
-void Check_CatStruct_Stub(void) __asm__("CHECK_CATSTRUCT_STUB");
-void Diag_DTC_dd1f6(void) __asm__("DIAG_DTC_DD1F6");
-void Diag_DTC_dd204(void) __asm__("DIAG_DTC_DD204");
-void Diag_DTC_dd220(void) __asm__("DIAG_DTC_DD220");
-void Diag_DTC_dd22e(void) __asm__("DIAG_DTC_DD22E");
-
-void Check_N_Window(unsigned p) __asm__("CHECK_N_WINDOW");
-void DTC_Status_Proc_3(unsigned code) __asm__("DTC_STATUS_PROC_3");
-void DTC_Update_Debounced(unsigned rec, unsigned dtc, unsigned inc, unsigned max) __asm__("DTC_UPDATE_DEBOUNCED");
-void DTC_Update_Debounced_OBD(unsigned rec, unsigned dtc, unsigned inc, unsigned max)
-    __asm__("DTC_UPDATE_DEBOUNCED_OBD");
-void DTC_Update_Immediate(unsigned rec, unsigned dtc) __asm__("DTC_UPDATE_IMMEDIATE");
-void Eval_DTC_Status(unsigned bit) __asm__("EVAL_DTC_STATUS");
+#include "asw/dtc/dtc.h"
+#include "asw/iga/iga.h"
+#include "asw/vls/vls.h"
+#include "asw/work/work.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define W(k) (*(unsigned *)(bank + (k)))
@@ -166,7 +151,7 @@ void Diag_DTC_dd212(void)
         return;
     }
     if (!TST(lv_inh_fsd_cp, 7) && (TST(ctl, 3) || TST(ctl, 2)) && conf_cat_eff == 1)
-        Check_N_Window(0xC952);
+        Check_N_Window(&fsd_win_n_32_unt);
     if (!TST(ctl, 4) || !TST(ctl, 15)) {
         if (!CAM)
             up_c(0);

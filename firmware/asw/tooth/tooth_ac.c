@@ -12,14 +12,8 @@
 #include "cal.h"
 #include "rt.h"
 #include "nvm.h"
-
-void Set_lv_conf_mis(void) __asm__("SET_LV_CONF_MIS");
-void NVM_Save_s640(void) __asm__("NVM_SAVE_S640");
-void AcComp_AccIn_Ctl(void) __asm__("ACCOMP_ACCIN_CTL");
-void AcComp_AccIn_Alt(void) __asm__("ACCOMP_ACCIN_ALT");
-void AcComp_AccIn_VS(void) __asm__("ACCOMP_ACCIN_VS");
-void AcComp_AccIn_OffDelay(void) __asm__("ACCOMP_ACCIN_OFFDELAY");
-_Bool AccInDelay_SetIfLonger(unsigned v) __asm__("ACCINDELAY_SETIFLONGER");
+#include "asw/accin/accin.h"
+#include "asw/tooth/tooth.h"
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define err lv_crk_tooth_err

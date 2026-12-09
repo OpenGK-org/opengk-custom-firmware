@@ -25,17 +25,12 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "asw/asw.h"
+#include "asw/sys/sys.h"
 
 void KWP_SID21_ReadDataByLocalId(void) __asm__("KWP_SID21_READDATABYLOCALID");
 void KWP_SID2C_DynamicallyDefineLocalId(void) __asm__("KWP_SID2C_DYNAMICALLYDEFINELOCALID");
 void KWP_SID3B_WriteDataByLocalId(void) __asm__("KWP_SID3B_WRITEDATABYLOCALID");
-
-void KWP_SID21_ResolveLID_Descriptor(unsigned char lid) __asm__("KWP_SID21_RESOLVELID_DESCRIPTOR");
-_Bool KWP_SID3B_WriteBlock90(unsigned char *data) __asm__("KWP_SID3B_WRITEBLOCK90");
-/* PUSH R5, PUSH R4, RETS: a far jump to R4:R5, the arguments passed on */
-void Push_To_System_Stack(unsigned blk, unsigned blk_pag, unsigned frame, unsigned frame_pag,
-                          unsigned long target __attribute__((c166_regparam("R4"))))
-    __asm__("PUSH_TO_SYSTEM_STACK");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define U8 ZS_U8

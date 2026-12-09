@@ -25,8 +25,11 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "asw/asw.h"
+#include "asw/comm/comm.h"
+#include "asw/cp/cp.h"
+#include "asw/sys/sys.h"
 
-void KWP_Init_Resp(void) __asm__("KWP_INIT_RESP");
 void KWP_Flash_Svc_Dispatch(void) __asm__("KWP_FLASH_SVC_DISPATCH");
 void Log_Event_fd62(void) __asm__("LOG_EVENT_FD62");
 void _near KWP_Flash_Svc_Default(void) __asm__("KWP_FLASH_SVC_DEFAULT");
@@ -37,25 +40,6 @@ void _near KWP_Flash_Cmd33_RoutineCtrl_ProgErase(void) __asm__("KWP_FLASH_CMD33_
 ARM(03) ARM(04) ARM(05) ARM(06) ARM(07) ARM(08) ARM(09) ARM(12) ARM(13) ARM(14) ARM(15) ARM(16)
 ARM(17) ARM(18) ARM(19) ARM(20) ARM(21) ARM(22) ARM(23) ARM(24) ARM(25) ARM(27) ARM(32) ARM(34)
 ARM(35)
-
-unsigned CanPurge_SetAct_2(unsigned long addr, unsigned len, unsigned sel) __asm__("CANPURGE_SETACT_2");
-unsigned Calc_CRC16_Flash(unsigned long addr, unsigned len) __asm__("CALC_CRC16_FLASH");
-unsigned char Interp_Scale_Buffer(unsigned long addr, const unsigned char *src, unsigned n)
-    __asm__("INTERP_SCALE_BUFFER");
-void Nop_ccac2(unsigned sof, unsigned seg, unsigned lo, unsigned hi) __asm__("NOP_CCAC2");
-unsigned Find_FlashCmd_Index(unsigned id) __asm__("FIND_FLASHCMD_INDEX");
-unsigned Resolve_Paged_Addr(unsigned sof, unsigned seg) __asm__("RESOLVE_PAGED_ADDR");
-void Advance_Buffer_Ptr(unsigned char *p, unsigned n, unsigned odt) __asm__("ADVANCE_BUFFER_PTR");
-unsigned Flash_Compare_Block(unsigned char *dst, const unsigned *blk) __asm__("FLASH_COMPARE_BLOCK");
-unsigned long RetC_90000_160(void) __asm__("RETC_90000_160");
-unsigned long Calc_CatHeat_State(void) __asm__("CALC_CATHEAT_STATE");
-unsigned RetC_1_156(unsigned lo, unsigned hi) __asm__("RETC_1_156");
-unsigned Is_CCP_Active(unsigned a, unsigned b, unsigned c, unsigned d) __asm__("IS_CCP_ACTIVE");
-unsigned RetC_1_142(unsigned a, unsigned b, unsigned c, unsigned d) __asm__("RETC_1_142");
-unsigned RetC_1_14c(unsigned a, unsigned b, unsigned c, unsigned d) __asm__("RETC_1_14C");
-void Set_ADDRSEL2_15a(void) __asm__("SET_ADDRSEL2_15A");
-unsigned char Is_BL_Prog_Session(void) __asm__("IS_BL_PROG_SESSION");
-unsigned char call_to_RSW_from_prog_zone(unsigned char mode) __asm__("CALL_TO_RSW_FROM_PROG_ZONE");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define U8(n) ZS_U8(n)
@@ -679,7 +663,7 @@ void _near KWP_Flash_Cmd17_arm(void)
         NRC = 0x31;
         return;
     }
-    if (!(MASK & 1) || RetC_1_156(U16(kwp_dl_addr), U16(kwp_dl_count)) == 0) {
+    if (!(MASK & 1) || RetC_1_156() == 0) {
         NRC = 0x33;
         return;
     }
@@ -725,16 +709,18 @@ void _near KWP_Flash_Cmd18_arm(void)
 
 void _near KWP_Flash_Cmd19_arm(void)
 {
-    unsigned lo = (unsigned)BUF_3, hi = (unsigned)(BUF_3 >> 16), ok;
+    unsigned ok;
 
     if (SEC < 6) {
         NRC = 0x31;
         return;
     }
+    /* the assembly passed kwp_cec2, kwp_cec4 and the request's 32-bit value
+       in R12-R15; none of the three checks reads them */
     switch (U8(kwp_c369)) {
-    case 1: ok = Is_CCP_Active(U16(kwp_cec2), U16(kwp_cec4), lo, hi); break;
-    case 2: ok = RetC_1_142(U16(kwp_cec2), U16(kwp_cec4), lo, hi); break;
-    case 0x40: ok = RetC_1_14c(U16(kwp_cec2), U16(kwp_cec4), lo, hi); break;
+    case 1: ok = Is_CCP_Active(); break;
+    case 2: ok = RetC_1_142(); break;
+    case 0x40: ok = RetC_1_14c(); break;
     default: ok = 0; break;
     }
     if (ok != 0) {

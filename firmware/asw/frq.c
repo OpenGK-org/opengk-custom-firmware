@@ -5,10 +5,7 @@
 #include "zone_syms.h"
 #include "rt.h"
 #include "iumpr.h"
-
-void Reset_state_rbm_vls_up_frq_5bc(void) __asm__("RESET_STATE_RBM_VLS_UP_FRQ_5BC");
-void ClrBits_state_rbm_vls_up_frq_5c6(void) __asm__("CLRBITS_STATE_RBM_VLS_UP_FRQ_5C6");
-void Calc_RBM_VLS_Up_Frq(void) __asm__("CALC_RBM_VLS_UP_FRQ");
+#include "asw/asw.h"
 
 #define BIT(n) (1U << (n))
 #define state state_rbm_vls_up_frq

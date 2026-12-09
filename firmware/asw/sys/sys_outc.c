@@ -14,10 +14,8 @@
 #include <c166.h>
 #include <reg167.h>
 #include "zone_syms.h"
+#include "asw/sys/sys.h"
 
-void Reset_CC13IC_27e(void) __asm__("RESET_CC13IC_27E");
-void Init_CC5_Output(void) __asm__("INIT_CC5_OUTPUT");
-void Diag_Output_Stage(void) __asm__("DIAG_OUTPUT_STAGE");
 void Nop_a535e(unsigned *val, unsigned *chk, unsigned v) __asm__("NOP_A535E");
 _Bool Compare_Buffers_Eq(const unsigned *val, const unsigned *chk) __asm__("COMPARE_BUFFERS_EQ");
 

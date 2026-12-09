@@ -6,11 +6,7 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void Calc_TD_Dwell_Base(void) __asm__("CALC_TD_DWELL_BASE");
-void Calc_TD_Dwell_Base_2(void) __asm__("CALC_TD_DWELL_BASE_2");
-void Lookup_Dc20c_Tco(void) __asm__("LOOKUP_DC20C_TCO");
-void Calc_MPL_IGA_ACT(void) __asm__("CALC_MPL_IGA_ACT");
+#include "asw/asw.h"
 
 #define BIT(n) (1U << (n))
 #define nr_mpl_is ZS_U8(lv_tco_c20c)

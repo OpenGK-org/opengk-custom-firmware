@@ -15,11 +15,8 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "asw/cp/cp.h"
 
-void CanPurge_Set_TState(void) __asm__("CANPURGE_SET_TSTATE");
-void Lookup_TI_AST_CP(void) __asm__("LOOKUP_TI_AST_CP");
-void CanPurge_SetAct(void) __asm__("CANPURGE_SETACT");
-void CanPurge_SetAct_3(void) __asm__("CANPURGE_SETACT_3");
 void _near CanPurge_State_Ctl(void) __asm__("CANPURGE_STATE_CTL");
 void _near EvapEmission_Duration_TCP(void) __asm__("EVAPEMISSION_DURATION_TCP");
 void _near CanPurge_Calc_Limits(void) __asm__("CANPURGE_CALC_LIMITS");
@@ -42,7 +39,6 @@ void _near CanPurge_Calc_Limits(void) __asm__("CANPURGE_CALC_LIMITS");
                        _putbit(0, act, 12); _putbit(0, act, 13); _putbit(0, act, 6); } while (0)
 #define HOLD_10() do { _putbit(1, act, 10); _putbit(0, act, 11); _putbit(0, act, 12); \
                        _putbit(0, act, 13); } while (0)
-
 
 static inline __attribute__((always_inline)) int ofs(unsigned v)
 {

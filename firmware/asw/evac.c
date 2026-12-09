@@ -8,9 +8,7 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
-
-void _near Calc_DiagCP_Evac_Slop(void) __asm__("CALC_DIAGCP_EVAC_SLOP");
-void _near Reset_uVar1_9b0(void) __asm__("RESET_UVAR1_9B0");
+#include "asw/asw.h"
 
 #define BIT(n) (1U << (n))
 #define evac_mmv     ZS_S16(dtp_evac_mmv)       /* filtered tank pressure */

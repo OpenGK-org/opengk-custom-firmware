@@ -24,8 +24,9 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "asw/comm/comm.h"
+#include "asw/misc/misc.h"
 
-unsigned char KWP_OBD_Svc01_ReadPID(unsigned char *req) __asm__("KWP_OBD_SVC01_READPID");
 unsigned char _near RetC_fe_936(void) __asm__("RETC_FE_936");
 unsigned char _near RetC_ff_93c(void) __asm__("RETC_FF_93C");
 unsigned char _near OBD_M01_PIDn_name(unsigned char *p) __asm__("OBD_M01_PIDn_NAME");
@@ -69,15 +70,6 @@ unsigned char _near OBD_M01_PID45_RelThrottlePos(unsigned char *p) __asm__("OBD_
 unsigned char _near OBD_M01_PID46_AmbientAirTemp(unsigned char *p) __asm__("OBD_M01_PID46_AMBIENTAIRTEMP");
 unsigned char _near OBD_M01_PID4D_TimeMILOn(unsigned char *p) __asm__("OBD_M01_PID4D_TIMEMILON");
 unsigned char _near OBD_M01_PID4E_TimeSinceDTCClear(unsigned char *p) __asm__("OBD_M01_PID4E_TIMESINCEDTCCLEAR");
-
-unsigned char OBD_Scale_FuelSys(unsigned carrier, unsigned char state) __asm__("OBD_SCALE_FUELSYS");
-unsigned char OBD_Scale_FuelTrim(int trim) __asm__("OBD_SCALE_FUELTRIM");
-unsigned char OBD_Scale_Temp(unsigned t) __asm__("OBD_SCALE_TEMP");
-void OBD_Scale_RPM(unsigned char *p, unsigned n) __asm__("OBD_SCALE_RPM");
-unsigned Tail_Div_Ratio_U8_Sat_89e(unsigned a) __asm__("TAIL_DIV_RATIO_U8_SAT_89E");
-unsigned long Calc_CtrlModule_Voltage(unsigned long n __attribute__((c166_regparam("R4"))),
-                                      unsigned long d __attribute__((c166_regparam("R10"))))
-    __asm__("CALC_CTRLMODULE_VOLTAGE");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define U8(n) ZS_U8(n)

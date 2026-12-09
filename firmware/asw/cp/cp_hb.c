@@ -4,14 +4,11 @@
  * (tools/callers.py).
  */
 #include "zone_syms.h"
+#include "asw/cp/cp.h"
 
-void Diag_VS_Purge_Cond(void) __asm__("DIAG_VS_PURGE_COND");
-void Calc_maf_sp_hb(void) __asm__("CALC_MAF_SP_HB");
 void Nop_cb6c0(void) __asm__("NOP_CB6C0");
 void Nop_cb6c2(void) __asm__("NOP_CB6C2");
 void Nop_cb6c4(void) __asm__("NOP_CB6C4");
-void Nop_cb6c8(void) __asm__("NOP_CB6C8");
-void Nop_cb6ca(void) __asm__("NOP_CB6CA");
 
 #define BIT(n) (1U << (n))
 #define W ZS_U16

@@ -8,14 +8,12 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "asw/dtc/dtc.h"
+#include "asw/vs/vs.h"
 
-void Diag_Cam_N_Max_d194(void) __asm__("DIAG_CAM_N_MAX_D194");
 void SetBits_lv_n_max_isa_err_e54(void) __asm__("SETBITS_LV_N_MAX_ISA_ERR_E54");
 void Set_lv_n_max_isa_err(void) __asm__("SET_LV_N_MAX_ISA_ERR");
 void Init_TCO_Sub(void) __asm__("INIT_TCO_SUB");
-void Diag_DTC_dd1a2(void) __asm__("DIAG_DTC_DD1A2");
-void DTC_Update_Imm_V2(unsigned rec, unsigned dtc) __asm__("DTC_UPDATE_IMM_V2");
-void DTC_Update_Immediate(unsigned rec, unsigned dtc) __asm__("DTC_UPDATE_IMMEDIATE");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define grp ZS_U16(dtc_grp_maf_dif)

@@ -19,15 +19,7 @@
  */
 #include "zone_syms.h"
 #include "ip.h"
-
-unsigned Get_IP_Word_2D_Table(unsigned off, unsigned pag)
-    __asm__("GET_IP_WORD_2D_TABLE");
-unsigned char Get_IP_Byte_2D_Table(unsigned off, unsigned pag)
-    __asm__("GET_IP_BYTE_2D_TABLE");
-unsigned Get_IP_Word_3D_Table(unsigned off, unsigned pag)
-    __asm__("GET_IP_WORD_3D_TABLE");
-unsigned char Get_IP_Byte_3D_Table(unsigned off, unsigned pag)
-    __asm__("GET_IP_BYTE_3D_TABLE");
+#include "rt.h"
 
 IP_INLINE unsigned tab2d(unsigned off, unsigned pag, int byte)
 {

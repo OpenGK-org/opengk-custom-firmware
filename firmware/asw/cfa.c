@@ -15,10 +15,9 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "asw/asw.h"
 
 void Set_lv_cdn_diag_maf_dif_ch_int(void) __asm__("SET_LV_CDN_DIAG_MAF_DIF_CH_INT");
-void Reset_state_cfa_is_92a(void) __asm__("RESET_STATE_CFA_IS_92A");
-void Calc_VS_STATE_CFA(void) __asm__("CALC_VS_STATE_CFA");
 void Set_Out_Latch_Clr(void) __asm__("SET_OUT_LATCH_CLR");
 void Set_Out_Latch_B2(void) __asm__("SET_OUT_LATCH_B2");
 void Set_Out_Latch_B1(void) __asm__("SET_OUT_LATCH_B1");
