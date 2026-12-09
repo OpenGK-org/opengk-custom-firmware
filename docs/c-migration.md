@@ -1321,6 +1321,18 @@ Ported (each with its difftest and mutation check):
   NRC 22H for a rate too far off never comes. The C keeps this (the low
   word); the two mutants about it survive as equivalent. 28614 to 28204 bytes.
 
+- 2026-12-09: BL_Crc_Verify_Step into `bsw/boot_crc.c`: one byte of each
+  of the three background CRC walks (boot zones from page 0's table, the
+  ECU's program blocks from the image header, the calibration) per call.
+  The tables are read as the asm read them: page 0's with EXTP (the
+  offset wrapping in the page) and the application's and calibration's as
+  near data through DPP1/DPP2. A first C with linear addresses differed for
+  a zone index past the table, where 0BEE8H + index x 8 runs into DPP3's RAM
+  (test_crc's Diag_CRC16 caught it). Mutants all killed. 28204 to 28200
+  bytes. cut_funcs.py (the scratch helper) now stops at a "C since" note,
+  so a cut can't take a data block that follows the routine (it took
+  BL_FlashDriver_RamImage_Program's twice before).
+
 A bootloader that differs between the images broke assumptions in the
 harness and in tests; changed with this first port:
 
