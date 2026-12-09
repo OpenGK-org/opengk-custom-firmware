@@ -1417,6 +1417,32 @@ Ported (each with its difftest and mutation check):
   (the odd start's address step is one word: an odd low word never
   borrows). Bootloader 26680 to 26442 bytes.
 
+- 2026-12-09: the K-line KWP protocol state machine into
+  `bsw/boot_kline_sm.c` (BL_Kline_KwpProtocol_SM, 16 states: the wake
+  byte, a request's header and SID, its checksum, the turnaround, the
+  response's bytes each after its echo). Page 0's jump table at 0420H
+  became a switch (zeroed in boot_low). State 6, a request's data bytes,
+  stays in assembly as BL_Kline_ProtoState6: custom/kwp_program_rx.a66's
+  fast TransferData receive (boot2, 08F4F8H, GKFlasher's fast flashing)
+  is entered by a jump with the state machine's frame (R9 the timer, the
+  byte at [R0]) and leaves by jumps to L_CC80, L_CC88 or L_D02A. The shim
+  builds that frame and owns those three labels (the original receive
+  between them), so the custom code is unchanged; the request pointers'
+  check that followed L_D02A is the C's, after the call. The test runs
+  the channel's status and receive (the channel table pinned to channel
+  0: random, it could point into the stacks) and the rates' computation,
+  stubs and watches the calls with effects elsewhere, and counts the
+  application's hook (0A041CH) in a RAM stub. 26442 to 25964 bytes.
+
+  The KWP flash session's last step first failed at this size, and
+  passed with 2 bytes of padding. The ECU did start the application,
+  which spends about 75% of that second in the bootloader's CRC step
+  (its background checks). tools/kwp_session.py sampled the PC every
+  10 ms, the scheduler's own tick, so every sample saw the same phase of
+  it and the count (20-30 of 100, against "more than 20") moved with the
+  layout. It samples every 997 us now (1000 samples: 450 here, 0 with a
+  blank program area).
+
 A bootloader that differs between the images broke assumptions in the
 harness and in tests; changed with this first port:
 

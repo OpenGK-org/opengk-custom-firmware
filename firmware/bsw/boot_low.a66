@@ -472,22 +472,10 @@ BOOTLOW SECTION CODE AT 00000H
         DB      080H,025H,000H,000H
         ; SID 0x10 selector 05: request exact 125000 baud (24 MHz, BRS=0, reload=5).
         DB      000H,04BH,000H,000H,000H,096H,000H,000H,000H,0E1H,000H,000H,048H,0E8H,001H,000H
-        DW      SOF L_C968          ; 0x00420
-        DW      SOF L_CA5E          ; 0x00422
-        DW      SOF L_CB86          ; 0x00424
-        DW      SOF L_CBAE          ; 0x00426
-        DW      SOF L_CBE4          ; 0x00428
-        DW      SOF L_CC26          ; 0x0042A
-        DW      SOF L_CC7A          ; 0x0042C
-        DW      SOF L_CCCA          ; 0x0042E
-        DW      SOF L_CDAA          ; 0x00430
-        DW      SOF L_CDFA          ; 0x00432
-        DW      SOF L_CE3A          ; 0x00434
-        DW      SOF L_CE88          ; 0x00436
-        DW      SOF L_CEC8          ; 0x00438
-        DW      SOF L_CF1C          ; 0x0043A
-        DW      SOF L_CF66          ; 0x0043C
-        DW      SOF L_CF9A          ; 0x0043E
+        ; 0x00420-0x0043F: BL_Kline_KwpProtocol_SM's state table (16); its C
+        ; (bsw/boot_kline_sm.c) has a switch, nothing reads these
+        DW      0, 0, 0, 0, 0, 0, 0, 0          ; 0x00420
+        DW      0, 0, 0, 0, 0, 0, 0, 0          ; 0x00430
         DB      003H,08AH,06AH,003H,08BH,044H,003H,08CH,06CH,003H,08DH,06CH,003H,08EH,06CH,003H
         DB      08FH,068H,004H,090H,06FH,062H,003H,091H,06CH,003H,092H,06CH,003H,098H,06AH,003H
         DB      099H,044H,0FFH,0FFH,0E2H,07FH,009H,000H,0ECH,07FH,009H,000H,0DAH,03FH,000H,000H
