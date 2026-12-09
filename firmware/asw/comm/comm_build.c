@@ -38,7 +38,7 @@ void CCP_Set_EngineFlags(unsigned char *msg) __asm__("CCP_SET_ENGINEFLAGS");
 /* the bootloader's transport layer (bootloader.a66 or its C, addresses from its link) */
 typedef void (*tp_fn)(unsigned char obj);
 #define CommObj_Tp_TxStateMachine ((tp_fn)(unsigned long)COMMOBJ_TP_TXSTATEMACHINE__addr)   /* C since 2026-12-09 */
-#define CommObj_Tp_OnRxFrame ((tp_fn)(unsigned long)CommObj_Tp_OnRxFrame__addr)
+#define CommObj_Tp_OnRxFrame ((tp_fn)(unsigned long)COMMOBJ_TP_ONRXFRAME__addr)   /* C since 2026-12-09 */
 void CCP_Calc_Checksum(void) __asm__("CCP_CALC_CHECKSUM");
 
 #define U8(n) ZS_U8(n)

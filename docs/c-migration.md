@@ -1375,6 +1375,28 @@ Ported (each with its difftest and mutation check):
   stores R12 alone (the tag index or the handle they get; R13-R15 are the
   callers' leftovers). Mutants all killed. 27446 to 27268 bytes.
 
+- 2026-12-09: the transport's receive into `bsw/boot_commobj.c`:
+  CommObj_Tp_OnRxFrame (a single, first, consecutive or flow control frame
+  by its protocol control nibble) and CommObj_InitMailboxByHandle (kept in
+  assembly so far, because its callers passed the handle on in R12; all of
+  them are C now). The transport layer is all C. The asm called the
+  records' callbacks with the CAN2 read's leftover R12 on most paths; the
+  C passes the tag index there (and the handle after a mailbox reset, as
+  the asm did). A first frame's length keeps its low byte alone, as the
+  asm did. The application's comm_build.c calls OnRxFrame by the C
+  symbol's address. The test runs the bootloader's own CAN2 read on
+  message objects 2/3 of the controller at 0EF00H, masks 0C192H (the
+  read's buffer pointer, a stack address) and counts each callback slot's
+  calls in a RAM stub. A record's partner past the table sends a flow
+  control's callback through a random pointer (in both), so the test keeps
+  partners to records 0-3. Most inputs are crafted so that tag i's
+  mailbox and control block expect the frame (its message id, tag,
+  state and sequence number), else the consecutive frames' paths stay
+  rare. Mutants killed but three: one equivalent (InitMailboxByHandle
+  clearing bit 0 when it is clear) and the handle passed to two +18H
+  callbacks, which the counting stubs can't see (R12 there was a
+  leftover on the other paths). 27268 to 26680 bytes.
+
 A bootloader that differs between the images broke assumptions in the
 harness and in tests; changed with this first port:
 

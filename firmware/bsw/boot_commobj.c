@@ -9,10 +9,6 @@
  * The descriptor's page:offset is kept at 0C1A6H/0C1A8H, the bases at
  * 0C1AAH/0C1ACH.
  *
- * CommObj_InitMailboxByHandle stays in assembly for now: its callers in the
- * transport's receive path call a descriptor's callback right after it with
- * the handle still in R12, which the asm doesn't touch.
- *
  * ?CommObj_Helper1/2 have no caller; their loops' effect is kept.
  *
  * And the transport's segment routines (below).
@@ -40,11 +36,13 @@ void CommObj_Tp_TxStateMachine(unsigned i) __asm__("COMMOBJ_TP_TXSTATEMACHINE");
 void CommObj_Tp_Dispatch(void) __asm__("COMMOBJ_TP_DISPATCH");
 void CommObj_Service_All(void) __asm__("COMMOBJ_SERVICE_ALL");
 
-/* elsewhere in the bootloader */
 void CommObj_InitMailboxByHandle(unsigned h) __asm__("COMMOBJ_INITMAILBOXBYHANDLE");
+void CommObj_Tp_OnRxFrame(unsigned i) __asm__("COMMOBJ_TP_ONRXFRAME");
+
+/* elsewhere in the bootloader */
+void BL_CAN2_Rx_Dispatch(unsigned co, unsigned buf, unsigned *id, unsigned char *dlc) __asm__("BL_CAN2_RX_DISPATCH");
 void BL_CAN2_Tx_Dispatch(unsigned co, unsigned len, unsigned data) __asm__("BL_CAN2_TX_DISPATCH");
 void BL_CAN2_Poll_Dispatch(unsigned co, unsigned char *out) __asm__("BL_CAN2_POLL_DISPATCH");
-void CommObj_Tp_OnRxFrame(unsigned i) __asm__("COMMOBJ_TP_ONRXFRAME");
 
 typedef void (*fn1)(unsigned);
 
@@ -512,5 +510,224 @@ void CommObj_Service_All(void)
             mailbox(m)[7] &= 0xFFEF;
             CommObj_Tp_TxStateMachine((unsigned char)i);
         }
+    }
+}
+
+/* a mailbox reset: zeroed, then by its record's type a receive one's
+   (0) frame state 9, block size and separation time from the record's
+   +3/+2, +0EH bit 4 (polled); a send one's (1) tag (+0AH) the first tag
+   with this mailbox; its control block's claim (+0BH bit 0, +6 the
+   mailbox) dropped if it was this mailbox's */
+void CommObj_InitMailboxByHandle(unsigned h)
+{
+    unsigned char *mbx = (unsigned char *)mailbox(h), *cb, t;
+    unsigned roff = rec_off(h), rpage = REC_PAGE;
+    int k;
+
+    cb = ctrlblk(pb(rpage, roff + 9));
+    for (k = 0; k < 16; k++)
+        mbx[k] = 0;
+    t = pb(rpage, roff);
+    if (t == 0) {
+        mbx[4] = 9;
+        mbx[5] = pb(rpage, roff + 3);
+        mbx[6] = pb(rpage, roff + 2);
+        ((unsigned *)mbx)[7] |= 0x0010;
+    } else if (t == 1) {
+        for (k = 0; k < (int)pb(MGR_PAGE, MGR_OFF + 1); k++)
+            if (tag_mailbox(k) == (unsigned char)h) {
+                mbx[0x0A] = k;
+                break;
+            }
+    }
+    if ((cb[0x0B] & 1) && cb[6] == (unsigned char)h)
+        cb[0x0B] &= 0xFE;
+}
+
+/* a frame for tag i: read from its CAN2 channel and taken by its protocol
+   control information (data byte 0's high nibble): a single frame (0)
+   copied whole into the mailbox's control block, a first frame (1)
+   claiming the block (a flow control sent back: go on, or 2 overflow), a
+   consecutive frame (2) by its sequence number into the block, a flow
+   control (3) for the partner's send. The records' callbacks: +10H a
+   message received, +14H a first frame, +18H an abort (+0CH the reason:
+   5 a sequence, 6/8 a flow control's, 7 a new message); the asm left in
+   R12 the handle after a mailbox reset, else whatever the CAN2 read did:
+   the C passes the tag index there */
+void CommObj_Tp_OnRxFrame(unsigned i)
+{
+    unsigned char d[8], dlc, m, mid, pci, len, ok = 0, idx = 0, st;
+    unsigned long id;
+    unsigned mindlc = 2, roff, rpage, k;
+    unsigned char *mbx, *cb, *buf;
+
+    m = tag_mailbox(i);
+    mbx = (unsigned char *)mailbox(m);
+    roff = rec_off(m);
+    rpage = REC_PAGE;
+    cb = ctrlblk(pb(rpage, roff + 9));
+    BL_CAN2_Rx_Dispatch(tag((unsigned char)i), (unsigned)d, (unsigned *)&id, &dlc);
+    mid = (unsigned char)((unsigned)id & pw(pw(MGR_PAGE, MGR_OFF + 0x0A), pw(MGR_PAGE, MGR_OFF + 8) + 4 + ((unsigned)(unsigned char)i << 3)));
+    pci = d[0] >> 4;
+    if (dlc < 2)
+        pci = 0xFF;
+    else {
+        mindlc = 3;
+        if (pci != 3 && pb(rpage, roff + 8) == 1 && dlc != 8)
+            pci = 0xFF;
+    }
+
+    switch (pci) {
+    case 0:                             /* a single frame */
+        len = d[0] & 0x0F;
+        idx = 1;
+        if (len > 7 || len == 0)
+            return;
+        if (mbx[4] != 9) {              /* a message under way: dropped */
+            mbx[4] = 9;
+            cb[0x0B] &= 0xFE;
+            ((unsigned *)mbx)[7] &= 0xFFFD;
+            ((unsigned *)mbx)[7] &= 0xFFFE;
+            mbx[0x0C] = 7;
+            record_callback(roff, rpage, 0x18, i);
+        }
+        mbx[0x0A] = i;
+        *(unsigned *)(cb + 4) = 0;
+        mbx[7] = mid;
+        if (cb[0x0B] != 0)
+            return;
+        buf = (unsigned char *)*(unsigned *)cb;
+        for (k = 0; (int)k < (int)len; k++)
+            *buf++ = d[idx++];
+        ((unsigned *)mbx)[1] = len;
+        ((unsigned *)mbx)[7] |= 0x0001;
+        record_callback(roff, rpage, 0x10, i);
+        return;
+
+    case 1:                             /* a first frame */
+        if (pb(rpage, roff + 1) != 0xFF && pb(rpage, roff + 1) < pb(MGR_PAGE, MGR_OFF) && dlc == 8) {
+            len = d[1];                 /* the asm kept the length's low byte alone */
+            idx = 2;
+            if (len > 7) {
+                if (cb[0x0B] == 0 && mbx[4] == 9) {
+                    cb[0x0B] |= 1;
+                    cb[6] = m;
+                    ok = 1;
+                } else if ((cb[0x0B] & 1) && cb[6] == m) {
+                    mbx[4] = 9;
+                    ok = 1;
+                    mbx[0x0C] = 7;
+                    ((unsigned *)mbx)[7] &= 0xFFFD;
+                    ((unsigned *)mbx)[7] &= 0xFFFE;
+                    record_callback(roff, rpage, 0x18, i);
+                }
+            }
+        }
+        if (!ok)
+            return;
+        ((unsigned *)mbx)[7] |= 0x0002;
+        ((unsigned *)mbx)[7] &= 0xFFFE;
+        mbx[0x0A] = i;
+        mbx[7] = mid;
+        cb[0x0A] = 0;
+        *(unsigned *)(cb + 4) = 0;
+        cb[7] = mid;
+        mbx[8] = 0;
+        cb[8] = i;
+        mbx[0x0B] = 1;
+        mbx[9] = 0;
+        if (len > *(unsigned *)(cb + 2)) {
+            CommObj_Tp_SendFrame(m, 2);
+            return;
+        }
+        ((unsigned *)mbx)[1] = len;
+        for (k = idx; (int)k < 8; k++)
+            ((unsigned char *)*(unsigned *)cb)[(*(unsigned *)(cb + 4))++] = d[k];
+        record_callback(roff, rpage, 0x14, i);
+        CommObj_Tp_SendFrame(m, 0);
+        return;
+
+    case 2:                             /* a consecutive frame */
+        if (cb[0x0B] != 0 && (!(cb[0x0B] & 1) || cb[6] != m))
+            return;
+        if (cb[7] != mid || cb[8] != (unsigned char)i || mbx[8] != 0 || mbx[4] != 0x0A)
+            return;
+        *(unsigned *)mbx = 0;
+        ok = 1;
+        if (pb(rpage, roff + 8) != 1) {
+            unsigned rem = ((unsigned *)mbx)[1] - *(unsigned *)(cb + 4);
+
+            if (rem <= 7) {
+                if (rem > (unsigned)dlc - 1)
+                    ok = 0;
+            } else if (dlc != 8)
+                ok = 0;
+        }
+        if (!ok)
+            return;
+        if ((d[0] & 0x0F) != mbx[0x0B]) {   /* out of sequence */
+            CommObj_InitMailboxByHandle(m);
+            mbx[0x0C] = 5;
+            record_callback(roff, rpage, 0x18, m);
+            return;
+        }
+        for (idx = 1; *(unsigned *)(cb + 4) < ((unsigned *)mbx)[1] && idx < 8; idx++)
+            if (*(unsigned *)(cb + 4) < *(unsigned *)(cb + 2))
+                ((unsigned char *)*(unsigned *)cb)[(*(unsigned *)(cb + 4))++] = d[idx];
+            else
+                cb[0x0A] = 1;
+        if (*(unsigned *)(cb + 4) < ((unsigned *)mbx)[1] && cb[0x0A] == 0) {
+            if (++mbx[0x0B] > 0x0F)
+                mbx[0x0B] = 0;
+            mbx[9]++;
+            if (mbx[5] != 0 && mbx[9] == mbx[5]) {
+                mbx[9] = 0;
+                CommObj_Tp_SendFrame(m, 0);
+            } else
+                *(unsigned *)mbx = pw(rpage, roff + 6);
+            return;
+        }
+        ((unsigned *)mbx)[7] &= 0xFFFD;
+        ((unsigned *)mbx)[7] |= 0x0001;
+        cb[0x0B] &= 0xFE;
+        mbx[4] = 9;
+        record_callback(roff, rpage, 0x10, i);
+        return;
+
+    case 3: {                           /* a flow control for the partner's send */
+        unsigned char p = pb(rpage, roff + 1), fs, *pm = (unsigned char *)mailbox(p);
+        unsigned poff = rec_off(p);
+
+        if (pb(rpage, poff + 8) == 1 && dlc != 8)
+            return;
+        if (dlc < mindlc || pm[4] != 5)
+            return;
+        if (!(((unsigned *)pm)[7] & 0x0008) && (mbx[7] != mid || mbx[0x0A] != (unsigned char)i || mbx[8] != 0))
+            return;
+        fs = d[0] & 0x0F;
+        if (((unsigned *)pm)[7] & 0x0008) {     /* the first one: block size, separation time */
+            mbx[7] = mid;
+            mbx[0x0A] = i;
+            mbx[8] = 0;
+            pm[5] = d[1];
+            st = d[2];
+            if (st > 0x7F)
+                st = st >= 0xF1 && st <= 0xF9 ? 1 : 0x7F;
+            pm[6] = st != 0 ? (unsigned char)((st + 4) / 5 + 1) : 0;
+            ((unsigned *)pm)[7] &= 0xFFF7;
+        }
+        *(unsigned *)pm = 0;
+        if (fs == 0) {
+            pm[4] = 3;
+            CommObj_Tp_BuildConsecFrame(p);
+        } else if (fs == 1)
+            *(unsigned *)pm = pw(rpage, roff + 6);
+        else {
+            CommObj_InitMailboxByHandle(p);
+            pm[0x0C] = fs == 2 ? 8 : 6;
+            record_callback(poff, rpage, 0x18, p);
+        }
+        return;
+    }
     }
 }
