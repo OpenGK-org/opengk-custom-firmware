@@ -122,7 +122,8 @@ class Case:
                 (a function that takes none). A ptr into the stacks
                 (a word on the user stack, compiler issue 36) is recorded as
                 "stack" and its bytes left out, but for ("NAME", "R12", "R15",
-                "bytes"): the bytes compared, the pointer not.
+                "bytes"): the bytes compared, the pointer not; ("NAME", "R14",
+                "R13", "bytes", 3) records R12 and the next 2 registers alone.
     stubs       far functions (by name, each image's own address) that return at
                 once for the call: a RETS written at their entry. A callee that
                 would run on the random RAM (a session's set-up) is still
@@ -263,7 +264,9 @@ class Image:
                 (name, args), ptr, ln = w, None, None
             else:
                 (name, ptr, ln), args = w[:3], not isinstance(w[1], int)
-            on_stack = len(w) == 4 and w[3] == "bytes"
+            on_stack = len(w) >= 4 and w[3] == "bytes"
+            if on_stack and len(w) == 5:        # and only R12 on, n of them
+                args = w[4]
 
             def record(s, name=name, ptr=ptr, ln=ln, args=args, on_stack=on_stack):
                 n = 4 if args is True else args or 0
@@ -274,7 +277,7 @@ class Image:
                 elif ptr:
                     p = s.r[int(ptr[1:])]
                     if STACKS[0] <= p < STACKS[1]:
-                        regs = tuple("stack" if s.r[i] == p else s.r[i] for i in range(12, 16))
+                        regs = tuple("stack" if s.r[i] == p else s.r[i] for i in range(12, 12 + n))
                         data = bytes(s.read(s.data_address(p), s.r[int(ln[1:])])) if on_stack else "stack"
                     else:
                         data = bytes(s.read(s.data_address(p), s.r[int(ln[1:])]))

@@ -33,10 +33,13 @@ unsigned char CommObj_Tp_WriteSegment(unsigned h, unsigned off, unsigned len, un
 unsigned char CommObj_Tp_Send(unsigned h, unsigned len, unsigned data) __asm__("COMMOBJ_TP_SEND");
 unsigned char CommObj_Tp_SubmitSegment(unsigned h, unsigned buf, unsigned lenp, unsigned limit)
     __asm__("COMMOBJ_TP_SUBMITSEGMENT");
+unsigned char CommObj_Tp_BeginSend(unsigned h, unsigned len) __asm__("COMMOBJ_TP_BEGINSEND");
+void CommObj_Tp_BuildConsecFrame(unsigned h) __asm__("COMMOBJ_TP_BUILDCONSECFRAME");
+void CommObj_Tp_SendFrame(unsigned h, unsigned status) __asm__("COMMOBJ_TP_SENDFRAME");
 
 /* elsewhere in the bootloader */
 void CommObj_InitMailboxByHandle(unsigned h) __asm__("COMMOBJ_INITMAILBOXBYHANDLE");
-unsigned char CommObj_Tp_BeginSend(unsigned h, unsigned len) __asm__("COMMOBJ_TP_BEGINSEND");
+void BL_CAN2_Tx_Dispatch(unsigned co, unsigned len, unsigned data) __asm__("BL_CAN2_TX_DISPATCH");
 
 #define W(a) (*(unsigned *)(a))
 #define B(a) (*(unsigned char *)(a))
@@ -235,4 +238,124 @@ unsigned char CommObj_Tp_SubmitSegment(unsigned h, unsigned buf, unsigned lenp, 
     if (r == 0)
         *(unsigned *)lenp = mbx[1];
     return r;
+}
+
+/* the transport's frames, built on the stack and handed to the CAN2
+   channel (the mailbox's tag, its index at +0AH into the descriptor's tag
+   list, is the channel/object word): a message's first frame (single, or
+   the first of several: 10H | length), its consecutive frames (20H | the
+   sequence 0-0FH) and a flow control (30H | the status). A record with +8
+   = 1 fills a frame to 8 bytes with the descriptor's byte +2. The
+   mailbox's +4 is its state (1 single, 2 first sent, 3 consecutive, 6/7
+   flow control), +9 the frames sent, +0BH the sequence, +0EH flags. */
+
+static unsigned tag(unsigned char i)
+{
+    return pw(pw(MGR_PAGE, MGR_OFF + 0x0A), pw(MGR_PAGE, MGR_OFF + 8) + ((unsigned)i << 3));
+}
+
+#define FILL pb(MGR_PAGE, MGR_OFF + 2)
+
+/* the message's first frame, from the control block's data (len bytes);
+   2 the mailbox busy or the block another handle's, 0 sent */
+unsigned char CommObj_Tp_BeginSend(unsigned h, unsigned len)
+{
+    unsigned char *mbx = (unsigned char *)mailbox(h), f[8], n;
+    unsigned roff = rec_off(h), rpage = REC_PAGE;
+    unsigned char *cb = ctrlblk(pb(rpage, roff + 9));
+    const unsigned char *src;
+    int k;
+
+    if (mbx[4] != 0)
+        return 2;
+    if (!(cb[0x0B] == 0 || ((cb[0x0B] & 2) && cb[6] == (unsigned char)h)))
+        return 2;
+    cb[0x0B] |= 1;
+    cb[6] = (unsigned char)h;
+    src = (const unsigned char *)*(unsigned *)cb;
+    if (len > 7) {
+        f[0] = 0x10 | ((len >> 8) & 0x0F);
+        f[1] = (unsigned char)len;
+        k = 2;
+        n = 8;
+        mbx[0x0B] = 0;
+        mbx[9] = 0;
+        mbx[4] = 2;
+        cb[0x0A] = 0;
+    } else {
+        f[0] = (unsigned char)len;
+        k = 1;
+        n = (unsigned char)(len + 1);
+        mbx[4] = 1;
+    }
+    *(unsigned *)(cb + 4) = 0;
+    *(unsigned *)(cb + 4) += n - k;
+    for (; k < n; k++)
+        f[k] = *src++;
+    if (pb(rpage, roff + 8) == 1 && n < 8)
+        for (n = 8; k < n; k++)
+            f[k] = FILL;
+    *(unsigned *)mbx = pw(rpage, roff + 4);
+    ((unsigned *)mbx)[7] &= 0xFFFE;
+    ((unsigned *)mbx)[7] |= 0x0002;
+    ((unsigned *)mbx)[7] |= 0x0010;
+    BL_CAN2_Tx_Dispatch(tag(mbx[0x0A]), n, (unsigned)f);
+    return 0;
+}
+
+/* the next consecutive frame: up to 7 bytes from the control block's
+   position (+4) to the mailbox's length */
+void CommObj_Tp_BuildConsecFrame(unsigned h)
+{
+    unsigned char *mbx = (unsigned char *)mailbox(h), f[8], n = 1;
+    unsigned roff = rec_off(h), rpage = REC_PAGE, co = tag(mbx[0x0A]), pos;
+    unsigned char i = pb(rpage, roff + 9);
+    int k;
+
+    f[0] = 0x20;
+    if (++mbx[0x0B] > 0x0F)
+        mbx[0x0B] = 0;
+    f[0] |= mbx[0x0B];
+    pos = *(unsigned *)(ctrlblk(i) + 4);
+    for (k = 1; k < 8; k++)
+        if (pos < ((unsigned *)mbx)[1]) {
+            f[k] = ((const unsigned char *)*(unsigned *)ctrlblk(i))[pos];
+            pos++;
+            n++;
+        } else if (pb(rpage, roff + 8) == 1) {
+            f[k] = FILL;
+            n = 8;
+        }
+    *(unsigned *)(ctrlblk(i) + 4) = pos;
+    mbx[9]++;
+    mbx[4] = 3;
+    *(unsigned *)mbx = pw(rpage, roff + 4);
+    ((unsigned *)mbx)[7] |= 0x0010;
+    BL_CAN2_Tx_Dispatch(co, n, (unsigned)f);
+}
+
+/* a flow control (30H | status, then the mailbox's block size and
+   separation time) on the partner record's mailbox */
+void CommObj_Tp_SendFrame(unsigned h, unsigned status)
+{
+    unsigned char *mbx = (unsigned char *)mailbox(h), f[8], n = 3, st;
+    unsigned roff = rec_off(h), rpage = REC_PAGE;
+    unsigned char *pm = (unsigned char *)mailbox(pb(rpage, roff + 1));
+    unsigned co = tag(pm[0x0A]);
+    int k;
+
+    f[0] = 0x30 | (unsigned char)status;
+    f[1] = mbx[5];
+    f[2] = mbx[6];
+    if (pb(rpage, roff + 8) == 1)
+        for (k = 4; k <= 8; k++) {
+            f[k - 1] = FILL;
+            n = 8;
+        }
+    st = (unsigned char)status == 0 ? 6 : 7;
+    mbx[4] = st;
+    pm[4] = st;
+    *(unsigned *)mbx = pw(rpage, roff + 4);
+    ((unsigned *)pm)[7] |= 0x0010;
+    BL_CAN2_Tx_Dispatch(co, n, (unsigned)f);
 }

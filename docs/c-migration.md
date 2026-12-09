@@ -1354,6 +1354,16 @@ Ported (each with its difftest and mutation check):
   leftover RL4. Mutants killed but one equivalent (BeginSend reads only
   R12) and one that doesn't build. 28162 to 27854 bytes.
 
+- 2026-12-09: the transport's frames into `bsw/boot_commobj.c`: a
+  message's first frame (CommObj_Tp_BeginSend), its consecutive frames
+  (CommObj_Tp_BuildConsecFrame) and a flow control (CommObj_Tp_SendFrame).
+  Each builds its frame on the stack and hands it to BL_CAN2_Tx_Dispatch
+  (declared with three parameters here, so R15 passes as it was). The test
+  stubs the dispatch and compares the frame byte by byte. difftest's
+  watch takes ("NAME", "R14", "R13", "bytes", 3): the bytes at a pointer
+  into the stacks, and R12 and the next 2 registers alone. Mutants all
+  killed. 27854 to 27446 bytes.
+
 A bootloader that differs between the images broke assumptions in the
 harness and in tests; changed with this first port:
 

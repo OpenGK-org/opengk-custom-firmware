@@ -114,11 +114,39 @@ def submit(rng):
     return v
 
 
+def frames(rng):
+    """the frames: mailboxes' states 0 or random, sequence and position
+    near their wraps, lengths 0-7, 8 or more, records' fill flag (+8) 1 or
+    not, partners (+1) 0-3, tag lists' words random; the frame handed to
+    the CAN2 channel (stubbed) compared byte by byte"""
+    v = segment(rng)
+    recs = bytearray(v[RECS])
+    for k in range(4):
+        recs[28 * k + 1] = rng.randrange(4)
+        recs[28 * k + 8] = rng.choice((1, 0, rng.getrandbits(8)))
+    mbx = bytearray(v[MBX])
+    for k in range(4):
+        mbx[16 * k + 4] = rng.choice((0, 0, 1, rng.getrandbits(8)))
+        mbx[16 * k + 0x0A] = rng.randrange(5)
+        mbx[16 * k + 0x0B] = rng.choice((0, 0x0E, 0x0F, rng.getrandbits(8)))
+    cbs = bytearray(v[CBS])
+    for k in range(4):
+        cbs[12 * k + 4:12 * k + 6] = w(rng.choice((0, 2, 6, 14, 30, 38)))
+    v.update({RECS: bytes(recs), MBX: bytes(mbx), CBS: bytes(cbs),
+              "R12": rng.getrandbits(8) << 8 | rng.randrange(4),    # a record the test made
+              "R13": rng.choice((0, 1, 5, 6, 7, 8, 13, 40, 0x0FFF, rng.getrandbits(16)))})
+    return v
+
+
+TX = dict(watch=(("BL_CAN2_Tx_Dispatch", "R14", "R13", "bytes", 3),), stubs=("BL_CAN2_Tx_Dispatch",))
 TESTS = [Case("CommObj_Manager_Init", init, returns=(), runs=1500),
          Case("CommObj_Tp_SetTxData", segment, returns=("RL4",), runs=2000),
          Case("CommObj_Tp_Send", send, returns=("RL4",), runs=3000),
          Case("CommObj_Tp_SubmitSegment", submit, returns=("RL4",), runs=3000),
          Case("CommObj_Tp_WriteSegment", write, returns=("RL4",), runs=3000),
+         Case("CommObj_Tp_BeginSend", frames, returns=("RL4",), runs=3000, **TX),
+         Case("CommObj_Tp_BuildConsecFrame", frames, returns=(), runs=3000, **TX),
+         Case("CommObj_Tp_SendFrame", frames, returns=(), runs=2000, **TX),
          Case("CommObj_SetPendingByHandle", pending, returns=("RL4",), runs=2000),
          Case("?CommObj_Helper1", manager, returns=(), runs=500),
          Case("?CommObj_Helper2", manager, returns=(), runs=100)]
