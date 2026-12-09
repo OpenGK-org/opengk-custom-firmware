@@ -1247,6 +1247,17 @@ Ported (each with its difftest and mutation check):
   its own address's low byte). Mutants killed but two equivalent and the
   programming flag kept across the stubbed restart. 29638 to 29580 bytes.
 
+- 2026-12-09: `bsw/boot_kwp_glue.c`: the programming session's restart
+  (KWP_Init_ProgrammingSession), the channels' set-up, the service table's
+  dispatch, a request's processing (the service, its response framed and
+  sent after the P2 minimum) and ?KWP_Helper_ed26 (no caller). The test
+  gives the dispatch a service table in RAM (the handlers the
+  application's Nop_dfc02, watched) and stubs the dispatch where the
+  request's processing calls it. Mutants killed but two that don't build,
+  one equivalent (bit 8 cleared after the flags were zeroed) and two only
+  a stubbed callee could see (the session state 1 between the restart's
+  callees, bit 13 set again by a real service). 29580 to 29588 bytes.
+
 A bootloader that differs between the images broke assumptions in the
 harness and in tests; changed with this first port:
 

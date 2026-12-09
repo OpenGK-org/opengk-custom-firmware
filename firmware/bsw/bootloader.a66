@@ -211,7 +211,6 @@ PUBLIC Elevated_Write_Routine
 PUBLIC KWP_BL_SID_10_StartDiagSession_progB
 PUBLIC KWP_BL_SID_20_StopDiagSession_progB
 PUBLIC KWP_BL_SID_31_StartRoutineByAddress
-PUBLIC KWP_Process_Request
 PUBLIC KWP_Session_Tick
 PUBLIC L_CC80
 PUBLIC L_CC88
@@ -254,10 +253,13 @@ PUBLIC L_CF66
 PUBLIC L_CF9A
 ; called from the bootloader's C (firmware/bsw/*.c)
 PUBLIC BL_Flash_ClassifyOpAddrRange
-PUBLIC KWP_Init_ProgrammingSession
-PUBLIC KWP_ServiceTable_Dispatch
 PUBLIC BL_Kline_KwpProtocol_SM
 EXTERN OGK_KwpProgrammingReceive:FAR
+EXTERN KWP_Process_Request:FAR       ; firmware/bsw/boot_kwp_glue.c
+EXTERN ?KWP_Helper_ed26:FAR       ; firmware/bsw/boot_kwp_glue.c
+EXTERN KWP_ServiceTable_Dispatch:FAR       ; firmware/bsw/boot_kwp_glue.c
+EXTERN KWP_Setup_CommChannels:FAR       ; firmware/bsw/boot_kwp_glue.c
+EXTERN KWP_Init_ProgrammingSession:FAR       ; firmware/bsw/boot_kwp_glue.c
 EXTERN KWP_Response_Flush:FAR       ; firmware/bsw/boot_kwp_entry.c
 EXTERN KWP_Enter_ProgrammingSession:FAR       ; firmware/bsw/boot_kwp_entry.c
 EXTERN KWP_Enter_StandardSession:FAR       ; firmware/bsw/boot_kwp_entry.c
@@ -5031,197 +5033,8 @@ L_B558:              ; 0x8b558
 ; ---- KWP_Response_Flush (@0x8bada): C since 2026-12-08, firmware/bsw/boot_kwp_entry.c
 
 
-; ======== KWP_Process_Request  (@0x8bbcc) ========
-KWP_Process_Request:
-        MOV [-R0],R13
-        MOV [-R0],R12
-        MOVBZ R4,kwp_session_state
-        AND R4,#02H
-        JMPA cc_EQ,L_BDEA
-        MOV kwp_req_arg0,R12
-        MOV kwp_req_arg1,R13
-        JB kwp_prog_flags.09H,L_BBEA
-        JMPA cc_UC,L_BDEA
-L_BBEA:              ; 0x8bbea
-        JNB kwp_prog_flags.0DH,L_BC42
-        BCLR kwp_prog_flags.0DH
-        BCLR kwp_prog_flags.0AH
-        BCLR kwp_comms_flags.0AH
-        BCLR kwp_comms_flags.0DH
-        BCLR kwp_comms_flags.0BH
-        MOV R4,kwp_msg_len
-        CMP R4,kwp_buf_limit
-        JMPR cc_UGT,L_BC36
-        MOV R4,kwp_buf_base
-        MOV kwp_req_ptr,R4
-        MOV R12,#DATA16 0604H
-        MOV R13,#DATA16 00H
-        MOV R14,kwp_req_arg0
-        MOV R15,kwp_req_arg1
-        CALLS 008H,KWP_ServiceTable_Dispatch
-        JNB kwp_prog_flags.07H,L_BC3E
-        MOVB RL4,kwp_nrc
-        CMPB RL4,#DATA16 011H
-        JMPR cc_EQ,L_BC32
-        CMPB RL4,#DATA16 012H
-        JMPR cc_NE,L_BC3E
-L_BC32:              ; 0x8bc32
-        BSET kwp_comms_flags.0AH
-        JMPR cc_UC,L_BC3E
-L_BC36:              ; 0x8bc36
-        MOVB RL4,#DATA16 010H
-        MOVB kwp_nrc,RL4
-L_BC3E:              ; 0x8bc3e
-        BSET kwp_prog_flags.0BH
-        JMPR cc_UC,L_BC60
-L_BC42:              ; 0x8bc42
-        JB kwp_prog_flags.0FH,L_BC60
-        JB kwp_prog_flags.0AH,L_BC60
-        MOV R12,#DATA16 0604H
-        MOV R13,#DATA16 00H
-        MOV R14,kwp_req_arg0
-        MOV R15,kwp_req_arg1
-        CALLS 008H,KWP_ServiceTable_Dispatch
-        BSET kwp_prog_flags.0BH
-L_BC60:              ; 0x8bc60
-        JNB kwp_comms_flags.0AH,L_BC82
-        JNB kwp_comms_flags.0DH,L_BC82
-        JNB kwp_prog_flags.0BH,L_BC82
-        MOV R12,#DATA16 0604H
-        MOV R13,#DATA16 00H
-        MOV R14,kwp_req_arg0
-        MOV R15,kwp_req_arg1
-        CALLS 008H,KWP_ServiceTable_Dispatch
-        BCLR kwp_comms_flags.0DH
-L_BC82:              ; 0x8bc82
-        JB kwp_prog_flags.0BH,L_BC8A
-        JMPA cc_UC,L_BDA6
-L_BC8A:              ; 0x8bc8a
-        JB kwp_comms_flags.0AH,L_BD0E
-        MOVB RL4,kwp_nrc
-        JMPR cc_NE,L_BCAE
-        MOV R4,kwp_msg_len
-        MOV kwp_e78c,R4
-        MOVB RL4,kwp_record_fmt
-        ORB RL4,#DATA16 040H
-        MOV R5,kwp_buf_base
-        SUB R5,#01H
-        MOVB [R5],RL4
-        JMPR cc_UC,L_BCD4
-L_BCAE:              ; 0x8bcae
-        MOV R4,#03H
-        MOV kwp_e78c,R4
-        MOVB RL4,#DATA16 07FH
-        MOV R5,kwp_buf_base
-        SUB R5,#01H
-        MOVB [R5],RL4
-        MOV R4,kwp_buf_base
-        MOVB [R4],kwp_record_fmt
-        MOVB RL4,kwp_nrc
-        MOV R5,kwp_buf_base
-        MOVB [R5+#01H],RL4
-L_BCD4:              ; 0x8bcd4
-        JNB bl_mode_status_flags.05H,L_BCEE
-        MOVB RL4,kwp_commobj_handle_tx
-        MOVBZ R12,RL4
-        MOV R13,kwp_buf_base
-        SUB R13,#01H
-        MOV R14,kwp_buf_limit
-        CALLS 008H,CommObj_Tp_SetTxData
-        JMPR cc_UC,L_BD0A
-L_BCEE:              ; 0x8bcee
-        MOVB RL4,kwp_commobj_handle_tx
-        MOVBZ R12,RL4
-        MOV R13,kwp_buf_base
-        SUB R13,#01H
-        MOV R14,kwp_buf_limit
-        MOV R4,0443CH
-        MOV R5,0443EH
-        CALLS 000H,rt_callfar_via_r5r4
-L_BD0A:              ; 0x8bd0a
-        BSET kwp_prog_flags.0FH
-        JMPR cc_UC,L_BDA4
-L_BD0E:              ; 0x8bd0e
-        BCLR kwp_comms_flags.0AH
-        JB kwp_comms_flags.0BH,L_BDA4
-        JNB bl_mode_status_flags.05H,L_BD2C
-        MOVB RL4,kwp_commobj_handle_tx
-        MOVBZ R12,RL4
-        MOV R13,#DATA16 0E558H
-        MOV R14,kwp_buf_limit
-        CALLS 008H,CommObj_Tp_SetTxData
-        JMPR cc_UC,L_BD46
-L_BD2C:              ; 0x8bd2c
-        MOVB RL4,kwp_commobj_handle_tx
-        MOVBZ R12,RL4
-        MOV R13,#DATA16 0E558H
-        MOV R14,kwp_buf_limit
-        MOV R4,0443CH
-        MOV R5,0443EH
-        CALLS 000H,rt_callfar_via_r5r4
-L_BD46:              ; 0x8bd46
-        BCLR kwp_prog_flags.09H
-        MOV R4,kwp_session_p3_timeout
-        CMP R4,#DATA16 0FFEEH
-        JMPR cc_C,L_BD5C
-        JB kwp_comms_flags.0DH,L_BD5C
-        MOVB kwp_session_state,ZEROS
-        JMPR cc_UC,L_BD60
-L_BD5C:              ; 0x8bd5c
-        BSET kwp_comms_flags.09H
-        BSET kwp_comms_flags.08H
-L_BD60:              ; 0x8bd60
-        JNB bl_mode_status_flags.05H,L_BD92
-        JB bl_mode_status_flags.05H,L_BD74
-        MOV R4,04420H
-        MOV R5,04422H
-        CALLS 000H,rt_callfar_via_r5r4
-L_BD74:              ; 0x8bd74
-        MOV R12,#00H
-        CALLS 008H,CommObj_ClearPendingFlagByHandle
-        MOV R12,#02H
-        CALLS 008H,CommObj_ClearPendingFlagByHandle
-        JB bl_mode_status_flags.05H,L_BDA4
-        MOV R4,04424H
-        MOV R5,04426H
-        CALLS 000H,rt_callfar_via_r5r4
-        JMPR cc_UC,L_BDA4
-L_BD92:              ; 0x8bd92
-        MOV R12,#02H
-        MOV R13,#00H
-        MOV R14,#00H
-        MOV R4,0441CH
-        MOV R5,0441EH
-        CALLS 000H,rt_callfar_via_r5r4
-L_BDA4:              ; 0x8bda4
-        BCLR kwp_prog_flags.0BH
-L_BDA6:              ; 0x8bda6
-        JNB kwp_prog_flags.0FH,L_BDEA
-        JB kwp_prog_flags.0AH,L_BDEA
-        MOVBZ R4,kwp_timing_thr_a
-        CMP R4,kwp_timing_counter
-        JMPR cc_UGT,L_BDEA
-        BSET kwp_prog_flags.0AH
-        JNB bl_mode_status_flags.05H,L_BDD0
-        MOVB RL4,kwp_commobj_handle_tx
-        MOVBZ R12,RL4
-        MOV R13,kwp_e78c
-        MOV R14,#00H
-        CALLS 008H,CommObj_Tp_Send
-        JMPR cc_UC,L_BDE8
-L_BDD0:              ; 0x8bdd0
-        MOVB RL4,kwp_commobj_handle_tx
-        MOVBZ R12,RL4
-        MOV R13,kwp_e78c
-        MOV R14,#00H
-        MOV R4,04434H
-        MOV R5,04436H
-        CALLS 000H,rt_callfar_via_r5r4
-L_BDE8:              ; 0x8bde8
-        BCLR kwp_prog_flags.0FH
-L_BDEA:              ; 0x8bdea
-        ADD R0,#04H
-        RETS
+; ---- KWP_Process_Request (@0x8bbcc): C since 2026-12-08, firmware/bsw/boot_kwp_glue.c
+
 
 ; ---- KWP_RxBuf_Reset_ClrFd02 (@0x8bdee): C since 2026-12-08, firmware/bsw/boot_kwp_resp.c
 
@@ -7553,55 +7366,8 @@ L_DAC0:              ; 0x8dac0
 ; ---- KWP_CheckSessionTimeout (@0x8dae6): C since 2026-12-08, firmware/bsw/boot_stubs.c
 
 
-; ======== KWP_Init_ProgrammingSession  (@0x8dafa) ========
-        ; KWP_Init_ProgrammingSession: (re)initializes the KWP2000 programming session. Guard: runs only if
-        ; DAT_00fd0a & 0x20 (programming allowed), else Push_To_System_Stack_Program and return. Resets
-        ; kwp_session_state=1/flags=0, grants security via KWP_SecAccess_GrantFromFlashFlags, P3 timeout=5000
-        ; ms, RX buffer base 0xe559 (limit 0xff), bl_addr_size=3; then BL_EnterProgrammingSession + FUN_08be0c
-        ; + FUN_08b596 (comm-object reset); finally clears busy bit and session_state=0.
-KWP_Init_ProgrammingSession:
-        JNB bl_mode_status_flags.05H,L_DB84
-        BSET kwp_comms_flags.09H
-        MOV kwp_timing_counter,ZEROS
-        MOVB RL4,#01H
-        MOVB kwp_session_state,RL4
-        MOV kwp_comms_flags,ZEROS
-        CALLS 008H,KWP_SecAccess_GrantFromFlashFlags
-        MOVB kwp_session_type_idx,ZEROS
-        MOVB kwp_e765,ZEROS
-        MOVB RL4,#DATA16 019H
-        MOVB kwp_timing_thr_a,RL4
-        MOVB RL4,#DATA16 037H
-        MOVB kwp_timing_thr_b,RL4
-        MOV R4,#DATA16 01388H
-        MOV kwp_session_p3_timeout,R4
-        MOV R4,#DATA16 0E559H
-        MOV kwp_req_ptr,R4
-        MOV R5,#DATA16 0E559H
-        MOV kwp_buf_base,R5
-        MOV R2,#DATA16 0FFH
-        MOV kwp_buf_limit,R2
-        MOV kwp_dyndef_len,ZEROS
-        MOV R2,#DATA16 0E65DH
-        EXTP #03H, #01H
-        MOV 027D4H,R2
-        MOV R3,#DATA16 0E661H
-        EXTP #03H, #01H
-        MOV 027D6H,R3
-        MOVB RL4,#03H
-        EXTP #03H, #01H
-        MOVB 027D2H,RL4
-        CALLS 008H,BL_EnterProgrammingSession
-        CALLS 008H,BL_Kline_InitBaud_Default
-        CALLS 008H,KWP_Rx_Buffers_Reset
-        BCLR kwp_comms_flags.08H
-        MOVB kwp_session_state,ZEROS
-        RETS
-L_DB84:              ; 0x8db84
-        MOV R4,04414H
-        MOV R5,04416H
-        CALLS 000H,rt_callfar_via_r5r4
-        RETS
+; ---- KWP_Init_ProgrammingSession (@0x8dafa): C since 2026-12-08, firmware/bsw/boot_kwp_glue.c
+
 
 ; ---- ?KWP_Helper_db92 (@0x8db92): C since 2026-12-08, firmware/bsw/boot_kwp_session.c
 
@@ -8226,173 +7992,17 @@ L_E7CC:              ; 0x8e7cc
 shared_rets_8ed24:
         RETS
 
-; ======== ?KWP_Helper_ed26  (@0x8ed26) ========
-?KWP_Helper_ed26:
-        EXTP #03H, #02H
-        MOV R4,027CEH
-        MOV R5,027D0H
-        SUB R4,#00H
-        SUBC R5,#00H
-        RETS
+; ---- ?KWP_Helper_ed26 (@0x8ed26): C since 2026-12-08, firmware/bsw/boot_kwp_glue.c
 
-; ======== KWP_Setup_CommChannels  (@0x8ed38) ========
-KWP_Setup_CommChannels:
-        MOV [-R0],R12
-        CMP R12,#00H
-        JMPR cc_NE,L_ED4A
-        MOV R12,#00H
-        CALLS 008H,KWP_SecAccess_SetPenaltyDelay
-        CALLS 008H,KWP_Init_ProgrammingSession
-        JMPR cc_UC,L_EDD8
-L_ED4A:              ; 0x8ed4a
-        BCLR kwp_comms_flags.0FH
-        MOV R12,#00H
-        MOV R13,#00H
-        MOV R4,04418H
-        MOV R5,0441AH
-        CALLS 000H,rt_callfar_via_r5r4
-        MOVBZ R10,kwp_commobj_handle_tx
-        MOV R11,#00H
-        SUB R10,R4
-        SUBC R11,R5
-        JMPR cc_NE,L_ED6C
-        MOVB kwp_commobj_handle_tx,ZEROS
-L_ED6C:              ; 0x8ed6c
-        MOV R12,#01H
-        MOV R13,#00H
-        MOV R4,04418H
-        MOV R5,0441AH
-        CALLS 000H,rt_callfar_via_r5r4
-        MOVBZ R10,kwp_commobj_handle_rx
-        MOV R11,#00H
-        SUB R10,R4
-        SUBC R11,R5
-        JMPR cc_NE,L_ED90
-        MOVB RL4,#01H
-        MOVB kwp_commobj_handle_rx,RL4
-        JMPR cc_UC,L_EDB2
-L_ED90:              ; 0x8ed90
-        MOV R12,#02H
-        MOV R13,#00H
-        MOV R4,04418H
-        MOV R5,0441AH
-        CALLS 000H,rt_callfar_via_r5r4
-        MOVBZ R10,kwp_commobj_handle_rx
-        MOV R11,#00H
-        SUB R10,R4
-        SUBC R11,R5
-        JMPR cc_NE,L_EDB2
-        MOVB RL4,#02H
-        MOVB kwp_commobj_handle_rx,RL4
-L_EDB2:              ; 0x8edb2
-        JNB kwp_comms_flags.0BH,L_EDC6
-        MOVBZ R12,kwp_commobj_handle_tx
-        CALLS 008H,CommObj_SetPendingByHandle
-        MOV R12,#02H
-        CALLS 008H,CommObj_SetPendingByHandle
-        JMPR cc_UC,L_EDD8
-L_EDC6:              ; 0x8edc6
-        MOV R12,#00H
-        CALLS 008H,CommObj_ClearPendingFlagByHandle
-        MOV R12,#01H
-        CALLS 008H,CommObj_ClearPendingFlagByHandle
-        MOV R12,#02H
-        CALLS 008H,CommObj_ClearPendingFlagByHandle
-L_EDD8:              ; 0x8edd8
-        ADD R0,#02H
-        RETS
+
+; ---- KWP_Setup_CommChannels (@0x8ed38): C since 2026-12-08, firmware/bsw/boot_kwp_glue.c
+
 
 ; ---- BL_CheckRoutinePreconditions (@0x8eddc): C since 2026-12-08, firmware/bsw/boot_session.c
 
 
-; ======== KWP_ServiceTable_Dispatch  (@0x8ee0c) ========
-KWP_ServiceTable_Dispatch:
-        MOV [-R0],R15
-        MOV [-R0],R14
-        MOV [-R0],R13
-        MOV [-R0],R12
-        MOV [-R0],R9
-        MOV [-R0],R8
-        MOV [-R0],R7
-        MOV [-R0],R6
-        MOVB RL6,#00H
-        MOVB RL4,#DATA16 011H
-        MOVB kwp_nrc,RL4
-        MOV R4,R14
-        OR R4,R15
-        JMPR cc_EQ,L_EE40
-        MOV R12,[R0+#0CH]
-        MOV R13,[R0+#0EH]
-        MOV R4,04410H
-        MOV R5,04412H
-        CALLS 000H,rt_callfar_via_r5r4
-L_EE40:              ; 0x8ee40
-        JB kwp_comms_flags.0FH,L_EED0
-        MOV R4,[R0+#08H]
-        MOV R5,[R0+#0AH]
-        EXTP R5, #03H
-        MOV R8,[R4+#08H]
-        MOV R9,[R4+#0AH]
-        NOP
-        MOV R7,#00H
-        JMPR cc_UC,L_EEB4
-L_EE5C:              ; 0x8ee5c
-        EXTP R9, #02H
-        MOVB RL4,[R8+#04H]
-        NOP
-        CMPB RL4,kwp_record_fmt
-        JMPR cc_NE,L_EE96
-        MOV R12,R8
-        MOV R13,R9
-        ADD R12,#05H
-        EXTP #00H, #02H
-        MOV R4,kwp_216
-        MOV R5,kwp_218
-        CALLS 000H,rt_callfar_via_r5r4
-        MOVB RL4,kwp_nrc
-        JMPR cc_NE,L_EE92
-        EXTP R9, #02H
-        MOV R5,[R8+#02H]
-        MOV R4,[R8]
-        CALLS 000H,rt_callfar_via_r5r4
-L_EE92:              ; 0x8ee92
-        MOVB RL6,#01H
-        JMPR cc_UC,L_EEB2
-L_EE96:              ; 0x8ee96
-        MOV R4,[R0+#08H]
-        MOV R5,[R0+#0AH]
-        EXTP R5, #02H
-        MOVB RL3,[R4+#02H]
-        NOP
-        MOVBZ R2,RL3
-        MOV R4,R8
-        MOV R5,R9
-        ADD R4,R2
-        MOV R8,R4
-        MOV R9,R5
-L_EEB2:              ; 0x8eeb2
-        ADD R7,#01H
-L_EEB4:              ; 0x8eeb4
-        MOV R4,[R0+#08H]
-        MOV R5,[R0+#0AH]
-        EXTP R5, #02H
-        MOVB RL3,[R4+#01H]
-        NOP
-        MOVBZ R2,RL3
-        CMP R7,R2
-        JMPR cc_NC,L_EED2
-        CMPB RL6,#00H
-        JMPR cc_EQ,L_EE5C
-        JMPR cc_UC,L_EED2
-L_EED0:              ; 0x8eed0
-        BCLR kwp_comms_flags.0FH
-L_EED2:              ; 0x8eed2
-        MOV R6,[R0+]
-        MOV R7,[R0+]
-        MOV R8,[R0+]
-        MOV R9,[R0+]
-        ADD R0,#DATA16 08H
-        RETS
+; ---- KWP_ServiceTable_Dispatch (@0x8ee0c): C since 2026-12-08, firmware/bsw/boot_kwp_glue.c
+
 
 ; ---- KWP_Check_ServicePermission (@0x8eee0): C since 2026-12-08, firmware/bsw/boot_session.c
 
