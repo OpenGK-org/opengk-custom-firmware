@@ -1258,6 +1258,23 @@ Ported (each with its difftest and mutation check):
   a stubbed callee could see (the session state 1 between the restart's
   callees, bit 13 set again by a real service). 29580 to 29588 bytes.
 
+- 2026-12-09: `bsw/boot_kwp_tick.c`, the K-line session tick
+  (KWP_Session_Tick). In the assembly it ran on into
+  KWP_SessionTick_SendResponse and ?KWP_SessionTick_Helper1-4 by jumps,
+  all leaving through the tick's epilogue (none could be entered alone;
+  Helper3/4 had no caller): one function with static parts now. The erased
+  words at 08D7D0H-08D7FBH sat in its deferred-change path. There they ran
+  as BSET R15.15 and, after them, BSET bl_mode_status_flags.15 and MUL
+  R5,R0, before the 300000-baud setting. The C keeps the bit 15 set (R15
+  and MD are not read after). The test steers the flag words into the
+  paths (no request, a response under way, a request received) besides
+  random ones, which rarely reach the deeper paths. And `bsw/boot_kwp_progb.c`:
+  20H StopDiagnosticSession of comms table B, and SID 31H's routine 0FAH
+  (the uploaded MTOS loader checked: header, "MT", CRC; then run at
+  0C014H; its test stub there sets a bit to show the call). Mutants killed
+  but one equivalent (the state timer the response's builder overwrites)
+  and one that doesn't build. 29588 to 28998 bytes.
+
 A bootloader that differs between the images broke assumptions in the
 harness and in tests; changed with this first port:
 
