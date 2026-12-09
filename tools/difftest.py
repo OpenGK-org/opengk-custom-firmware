@@ -121,7 +121,8 @@ class Case:
                 (what the callee takes); R12-R15 are recorded at each entry, but for ("NAME",)
                 (a function that takes none). A ptr into the stacks
                 (a word on the user stack, compiler issue 36) is recorded as
-                "stack" and its bytes left out.
+                "stack" and its bytes left out, but for ("NAME", "R12", "R15",
+                "bytes"): the bytes compared, the pointer not.
     stubs       far functions (by name, each image's own address) that return at
                 once for the call: a RETS written at their entry. A callee that
                 would run on the random RAM (a session's set-up) is still
@@ -261,9 +262,10 @@ class Image:
             elif len(w) == 2:                   # ("NAME", n): its first n arguments, R12 on
                 (name, args), ptr, ln = w, None, None
             else:
-                (name, ptr, ln), args = w, not isinstance(w[1], int)
+                (name, ptr, ln), args = w[:3], not isinstance(w[1], int)
+            on_stack = len(w) == 4 and w[3] == "bytes"
 
-            def record(s, name=name, ptr=ptr, ln=ln, args=args):
+            def record(s, name=name, ptr=ptr, ln=ln, args=args, on_stack=on_stack):
                 n = 4 if args is True else args or 0
                 regs = tuple(s.r[i] for i in range(12, 12 + n))
                 data = None
@@ -272,7 +274,8 @@ class Image:
                 elif ptr:
                     p = s.r[int(ptr[1:])]
                     if STACKS[0] <= p < STACKS[1]:
-                        regs, data = tuple("stack" if s.r[i] == p else s.r[i] for i in range(12, 16)), "stack"
+                        regs = tuple("stack" if s.r[i] == p else s.r[i] for i in range(12, 16))
+                        data = bytes(s.read(s.data_address(p), s.r[int(ln[1:])])) if on_stack else "stack"
                     else:
                         data = bytes(s.read(s.data_address(p), s.r[int(ln[1:])]))
                 self.calls.append((name, regs, data))

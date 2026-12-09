@@ -1275,6 +1275,19 @@ Ported (each with its difftest and mutation check):
   but one equivalent (the state timer the response's builder overwrites)
   and one that doesn't build. 29588 to 28998 bytes.
 
+- 2026-12-09: `bsw/boot_routines.c`: 31H StartRoutineByLocalId with its
+  flash routines (BL_Routine_EraseOrInit, BL_Routine_ComputeChecksum, both
+  near). Its first C crashed openc166-llvm 0.2.49 (compiler issue 51,
+  fixed in 0.2.52). The test patches the application's signature
+  (09FFF0H), the program zone's start (0A0000H) and the triple-stored
+  blocks (3FE8H, 0A0068H, 090010H) so every path runs; the near driver
+  loop runs with the far driver call stubbed (a stub is a RETS). difftest's
+  `watch` takes ("NAME", "R12", "R15", "bytes"): the bytes at a pointer
+  into the stacks compared, the pointer not (the 4 bytes the elevated write
+  gets). Mutants killed but three equivalent (the bank guards always OK,
+  a mask bit past the compared bytes, a message length the entry check
+  already fixed). 28998 to 28730 bytes (with 0.2.52).
+
 A bootloader that differs between the images broke assumptions in the
 harness and in tests; changed with this first port:
 
@@ -1297,6 +1310,13 @@ harness and in tests; changed with this first port:
   test_comm_cmd01's "addresses the images agree on" leave the bootloader
   out; test_ex keeps seg_nr a segment number (a random one stored over the
   freeze-frame list).
+- The references (build/ref/<commit>) are built once, with the compiler of
+  that day, and kept: after a compiler bump the application's C in a
+  reference can sit elsewhere than in the new image. A test therefore
+  doesn't put an application routine's address into data (a callback, a
+  handler); it uses a stub in RAM (the same in both): test_boot_kline_drv's
+  stores R12-R15 to compared RAM, test_boot_kwp_glue's sets a bit. Stubs and
+  watches by name are fine (each image's own address).
 - `reloc_scan.py --boot`'s `nearimm` skips `[Rn+#disp]` displacements and
   the flash-unlock/RAM-test patterns, which coincide with code offsets as
   the code moves.
