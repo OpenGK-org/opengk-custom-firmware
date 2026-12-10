@@ -16,8 +16,8 @@
 #include "rt.h"
 #include "asw/asw.h"
 #include "asw/dtc/dtc.h"
+#include "bits.h"
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define act lv_act_diagcps
 #define W(k) (*(unsigned *)(bank + (k)))
 #define SW(k) (*(int *)(bank + (k)))

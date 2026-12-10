@@ -13,8 +13,8 @@
 #include "rt.h"
 #include "nvm.h"
 #include "asw/diag/diag.h"
+#include "bits.h"
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define state ZS_U8(g_c223)
 #define dist ZS_U32(g_c6fa)
 #define last ZS_U16(g_c700)

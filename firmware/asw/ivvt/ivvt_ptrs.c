@@ -8,8 +8,8 @@
  */
 #include "zone_syms.h"
 #include "asw/ivvt/ivvt.h"
+#include "bits.h"
 
-#define BIT(n) (1U << (n))
 #define cam_m ZS_U16(p_ivvt_cam_m)
 
 void Reset_sVar1_874(void)

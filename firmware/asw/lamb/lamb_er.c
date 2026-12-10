@@ -7,10 +7,10 @@
 #include "cal.h"
 #include "rt.h"
 #include "asw/lamb/lamb.h"
+#include "bits.h"
 
 void Calc_Lamb_ER_Adapt(void) __asm__("CALC_LAMB_ER_ADAPT");
 
-#define BIT(n) (1U << (n))
 #define fac   ZS_S16(lv_lam_c572)      /* the coolant temperature factor */
 #define clc   lamb_er_ad_clc
 #define cor   lamb_er_ad_cor

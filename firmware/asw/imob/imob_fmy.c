@@ -25,6 +25,7 @@
 #include "asw/dtc/dtc.h"
 #include "asw/imob/imob.h"
 #include "asw/sys/sys.h"
+#include "bits.h"
 
 void SMARTRA_auth_protocol_sm(void) __asm__("SMARTRA_AUTH_PROTOCOL_SM");
 void _near SMARTRA_auth_step1_Init_arm(void) __asm__("SMARTRA_AUTH_STEP1_INIT_ARM");
@@ -37,7 +38,6 @@ void _near SMARTRA_auth_step7_WriteKey_arm(void) __asm__("SMARTRA_AUTH_STEP7_WRI
 void _near Imob_CommErr_DTC_V2(void) __asm__("IMOB_COMMERR_DTC_V2");
 void _near L_BD656(void) __asm__("L_BD656");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define U8(n)  ZS_U8(n)
 #define U16(n) ZS_U16(n)
 #define STEP  U8(smartra_proto_step)

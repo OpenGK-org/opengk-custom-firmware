@@ -12,10 +12,10 @@
 #include "rt.h"
 #include "asw/asw.h"
 #include "asw/vls/vls.h"
+#include "bits.h"
 
 void LS_Down_ReadyCheck(void) __asm__("LS_DOWN_READYCHECK");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define ctr ZS_U8(g_c244)
 
 /* the bank structure's fields, at their byte offsets */

@@ -8,10 +8,9 @@
 #include "cal.h"
 #include "rt.h"
 #include "asw/slv/slv.h"
+#include "bits.h"
 
 void KWP_SID35_RequestUpload(void) __asm__("KWP_SID35_REQUESTUPLOAD");
-
-#define BIT(n) (1U << (n))
 
 /* the start ignition angle over the speed and the coolant temperature */
 void Calc_IGA_ST_FF28(void)

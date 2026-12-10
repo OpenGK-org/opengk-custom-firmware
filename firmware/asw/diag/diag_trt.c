@@ -25,13 +25,12 @@
 #include "asw/mwss/mwss.h"
 #include "asw/toil/toil.h"
 #include "asw/tps/tps.h"
+#include "bits.h"
 
 void Calc_TRT_Word(void) __asm__("CALC_TRT_WORD");
 void NVM_Restore_s00c(void) __asm__("NVM_RESTORE_S00C");
 void Calc_TRT_Upd(void) __asm__("CALC_TRT_UPD");
 void NVM_Restore_s56a(void) __asm__("NVM_RESTORE_S56A");
-
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 
 void Calc_TRT_Word(void)
 {

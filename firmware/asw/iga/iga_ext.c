@@ -10,9 +10,8 @@
 #include "cal.h"
 #include "rt.h"
 #include "asw/iga/iga.h"
+#include "bits.h"
 
-#define BIT(n) (1U << (n))
-#define TST(w, n) (((w) & BIT(n)) != 0)
 #define iga_c2de ZS_S8(lv_iga_c2de)
 #define IGA_EXT_REQ ((const signed char *)0xF487U)   /* 4 bytes */
 

@@ -15,10 +15,10 @@
 #include "asw/dtc/dtc.h"
 #include "asw/dtp/dtp.h"
 #include "asw/plaus/plaus.h"
+#include "bits.h"
 
 void DiagCP_Task_Group(void) __asm__("DIAGCP_TASK_GROUP");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define amp lv_amp_ad_rst
 #define err2 lv_err_maf_tps_ratio_2
 #define result ZS_U8(dtc_test_result)

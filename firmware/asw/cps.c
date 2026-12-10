@@ -17,6 +17,7 @@
 #include "cal.h"
 #include "rt.h"
 #include "asw/asw.h"
+#include "bits.h"
 
 void CanPurge_Calc_PWM_Prs(void) __asm__("CANPURGE_CALC_PWM_PRS");
 void Init_CPS_CPPWM(void) __asm__("INIT_CPS_CPPWM");
@@ -24,7 +25,6 @@ void _near CanPurge_Calc_PWM(void) __asm__("CANPURGE_CALC_PWM");
 void _near CPS_CPPWM_Control(void) __asm__("CPS_CPPWM_CONTROL");
 void CanPurgeSol_Adapt(unsigned r9 __attribute__((c166_regparam("R9")))) __asm__("CANPURGESOL_ADAPT");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define U16(n) ZS_U16(n)
 #define MULT(a, b, c) multipied_r12_r13_UGT_r14_rets_r4(a, b, c)
 

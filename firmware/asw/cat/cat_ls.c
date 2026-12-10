@@ -24,6 +24,7 @@
 #include "asw/plaus/plaus.h"
 #include "asw/rbm/rbm.h"
 #include "asw/vls/vls.h"
+#include "bits.h"
 
 #define RP(r) __attribute__((c166_regparam(r)))
 
@@ -32,7 +33,6 @@ void Set_lv_cam_ad_di_ivvt_b5d8(void) __asm__("SET_LV_CAM_AD_DI_IVVT_B5D8");
 void LS_Diag_Group_1(unsigned r8 RP("R8"), unsigned r9 RP("R9")) __asm__("LS_DIAG_GROUP_1");
 void LS_Diag_Group_2(unsigned r6 RP("R6"), unsigned r7 RP("R7"), unsigned r8 RP("R8")) __asm__("LS_DIAG_GROUP_2");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define CAT state_cat_diag
 #define W(k) (*(unsigned *)(b + (k)))
 #define U8(n) ZS_U8(n)

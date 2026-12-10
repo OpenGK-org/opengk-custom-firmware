@@ -14,8 +14,8 @@
 #include "rt.h"
 #include "asw/ivvt/ivvt.h"
 #include "asw/misc/misc.h"
+#include "bits.h"
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define B(a) (*(unsigned char *)(a))
 #define W(a) (*(unsigned *)(a))
 #define CAM_M ZS_U16(p_ivvt_cam_m)

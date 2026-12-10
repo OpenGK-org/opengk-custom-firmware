@@ -22,6 +22,7 @@
 #include "rt.h"
 #include "asw/asw.h"
 #include "asw/cp/cp.h"
+#include "bits.h"
 
 void _near CanPurge_Calc_Flow_4(void) __asm__("CANPURGE_CALC_FLOW_4");
 void _near CanPurge_Calc_Flow_3(void) __asm__("CANPURGE_CALC_FLOW_3");
@@ -31,7 +32,6 @@ void _near CanPurge_Calc_LamDif_2(void) __asm__("CANPURGE_CALC_LAMDIF_2");
 void _near CanPurge_Ramp_Open(void) __asm__("CANPURGE_RAMP_OPEN");
 void _near Set_cp_state_68c(void) __asm__("SET_CP_STATE_68C");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define fast lv_fcut_fast
 
 /* the flow's steps for the air mass: closing, opening */

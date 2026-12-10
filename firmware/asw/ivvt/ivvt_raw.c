@@ -9,8 +9,8 @@
 #include "cal.h"
 #include "rt.h"
 #include "asw/ivvt/ivvt.h"
+#include "bits.h"
 
-#define BIT(n) (1U << (n))
 #define IP_FAC_VVT_1 IP2D(0x4A0A)     /* over vo_1, not interpolated */
 
 /* the cam position (modulo 3C0H) plus its reference correction and the

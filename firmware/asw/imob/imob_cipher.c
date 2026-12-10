@@ -13,6 +13,7 @@
 #include "zone_syms.h"
 #include "rt.h"
 #include "asw/imob/imob.h"
+#include "bits.h"
 
 unsigned char SMARTRA_cipher_output_sbox(void) __asm__("SMARTRA_CIPHER_OUTPUT_SBOX");
 
@@ -24,7 +25,6 @@ unsigned char SMARTRA_cipher_output_sbox(void) __asm__("SMARTRA_CIPHER_OUTPUT_SB
 #define BYTE_IDX ZS_U8(imob_c2a5)
 #define OUT ZS_U8(imob_c2a6)
 #define LOADED TST(lv_er_carb_b4, 2)
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define BT(w, n) (((w) >> (n)) & 1U)
 #define NIB(w0, a, w1, b, w2, c, w3, d) \
     (BT(w0, a) << 3 | BT(w1, b) << 2 | BT(w2, c) << 1 | BT(w3, d))

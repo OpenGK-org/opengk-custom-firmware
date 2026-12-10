@@ -11,10 +11,9 @@
 #include "rt.h"
 #include "nvm.h"
 #include "asw/diag/diag.h"
+#include "bits.h"
 
 void ClrBits_lv_amp_ad_rst_d76(void) __asm__("CLRBITS_LV_AMP_AD_RST_D76");
-
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 
 void NVM_Restore_s5ce(void)
 {

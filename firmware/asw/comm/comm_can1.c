@@ -23,10 +23,10 @@
 #include "asw/comm/comm.h"
 #include "asw/dtc/dtc.h"
 #include "asw/tcu/tcu.h"
+#include "bits.h"
 
 void CAN1_Periodic_Task(void) __asm__("CAN1_PERIODIC_TASK");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define U8 ZS_U8
 #define U16 ZS_U16
 #define C1W(n) (*(volatile unsigned *)n##__addr)

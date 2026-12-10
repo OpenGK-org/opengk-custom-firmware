@@ -17,10 +17,10 @@
 #include "rt.h"
 #include "asw/dtc/dtc.h"
 #include "asw/vs/vs.h"
+#include "bits.h"
 
 void Set_Out_FuelReq_2(void) __asm__("SET_OUT_FUELREQ_2");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define ISA lv_n_max_isa_err
 #define CRK lv_crk_tooth_err
 #define U8(n)  ZS_U8(n)

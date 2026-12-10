@@ -18,10 +18,10 @@
 #include "asw/asw.h"
 #include "asw/bank/bank.h"
 #include "asw/lam/lam.h"
+#include "bits.h"
 
 void Lam_Adapt_Init_NVM(void) __asm__("LAM_ADAPT_INIT_NVM");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define add_mmv lam_bank_1_lam_up_ti_ad_add_mmv
 #define fac_mmv lam_bank_1_lam_up_ti_ad_fac_mmv
 #define cat_diag lam_bank_1_cat_eff_struct_cat_diag

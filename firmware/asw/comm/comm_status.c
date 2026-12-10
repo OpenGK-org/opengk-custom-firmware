@@ -19,6 +19,7 @@
 #include "asw/comm/comm.h"
 #include "asw/diag/diag.h"
 #include "asw/dtc/dtc.h"
+#include "bits.h"
 
 void KWP_SID17_ReadStatusOfDTC(unsigned r6 __attribute__((c166_regparam("R6")))) __asm__("KWP_SID17_READSTATUSOFDTC");
 unsigned char KWP_CountDTCByStatus(unsigned char *out, unsigned mask,
@@ -26,7 +27,6 @@ unsigned char KWP_CountDTCByStatus(unsigned char *out, unsigned mask,
                                    const unsigned char *r9 __attribute__((c166_regparam("R9"))))
     __asm__("KWP_COUNTDTCBYSTATUS");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define U8(n) ZS_U8(n)
 #define U16(n) ZS_U16(n)
 #define ST dtc_status_work

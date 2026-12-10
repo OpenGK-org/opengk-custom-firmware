@@ -7,8 +7,8 @@
 #include "cal.h"
 #include "rt.h"
 #include "asw/asw.h"
+#include "bits.h"
 
-#define BIT(n) (1U << (n))
 #define nr_mpl_is ZS_U8(lv_tco_c20c)
 #define nr_mpl_st ZS_U8(lv_tco_c20b)
 

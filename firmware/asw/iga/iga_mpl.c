@@ -14,9 +14,8 @@
 #include "cal.h"
 #include "rt.h"
 #include "asw/iga/iga.h"
+#include "bits.h"
 
-#define BIT(n) (1U << (n))
-#define TST(w, n) (((w) & BIT(n)) != 0)
 #define tk lv_iga_tra_knk
 #define inh_dly ZS_U8(g_f38b)
 #define knk_fac ZS_U8(lv_knk_f389)

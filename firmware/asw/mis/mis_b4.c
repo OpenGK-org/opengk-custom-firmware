@@ -11,8 +11,8 @@
 #include "rt.h"
 #include "nvm.h"
 #include "asw/mis/mis.h"
+#include "bits.h"
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define b4 lv_er_carb_b4
 
 void ClrBits_lv_er_carb_b4_c7c(void)

@@ -12,8 +12,8 @@
 #include "asw/scc/scc.h"
 #include "asw/slv/slv.h"
 #include "asw/tq/tq.h"
+#include "bits.h"
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define ONE 0x8000U
 #define cdb0 ZS_U16(g_cdb0)
 #define cdb2 ZS_U16(g_cdb2)

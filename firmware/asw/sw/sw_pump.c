@@ -10,8 +10,8 @@
 #include "asw/asw.h"
 #include "asw/sw/sw.h"
 #include "asw/sys/sys.h"
+#include "bits.h"
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define diag_inh (ZS_U8(lv_sched_diag_inh) & 1)
 #define timer_b  ZS_U16(sw_timer_b)
 

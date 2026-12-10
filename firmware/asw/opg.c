@@ -5,8 +5,7 @@
 #include "zone_syms.h"
 #include "rt.h"
 #include "asw/asw.h"
-
-#define BIT(n) (1U << (n))
+#include "bits.h"
 
 /* the maps and curves (descriptors in page 28H) */
 #define IP_OPG_ST_ABS   IP3D(0x4804)    /* over n_C93C, tco: with abs_def bit 4 */

@@ -6,8 +6,8 @@
 #include "cal.h"
 #include "rt.h"
 #include "asw/evap/evap.h"
+#include "bits.h"
 
-#define BIT(n) (1U << (n))
 #define RBM_COND    BIT(14)     /* lv_err_maf_tps_ratio_2: conditions met */
 #define DIAG_ACTIVE BIT(11)     /* lv_cdn_diag_maf_dif_ch_int */
 

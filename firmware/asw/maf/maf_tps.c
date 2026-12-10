@@ -15,8 +15,8 @@
 #include "asw/dtc/dtc.h"
 #include "asw/maf/maf.h"
 #include "asw/plaus/plaus.h"
+#include "bits.h"
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define err2 lv_err_maf_tps_ratio_2
 #define amp lv_amp_ad_rst
 #define ad_hi (*(volatile unsigned char *)lv_tps_f78f__addr)

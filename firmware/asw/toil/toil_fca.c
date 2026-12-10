@@ -14,8 +14,8 @@
 #include "rt.h"
 #include "asw/dtc/dtc.h"
 #include "asw/toil/toil.h"
+#include "bits.h"
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define bus lv_can_bus_off_err
 #define mwss lv_err_pres_mwss
 #define mdl toil_mdl_byte_3_

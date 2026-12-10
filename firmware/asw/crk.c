@@ -13,10 +13,10 @@
 #include "asw/asw.h"
 #include "asw/cam/cam.h"
 #include "asw/dtc/dtc.h"
+#include "bits.h"
 
 void Set_lv_crk_tooth_err(void) __asm__("SET_LV_CRK_TOOTH_ERR");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define err lv_crk_tooth_err
 #define ctr ZS_U8(crank_tim_0)
 #define tim6 ZS_U8(crank_tim_6)

@@ -15,10 +15,10 @@
 #include "cal.h"
 #include "rt.h"
 #include "asw/asw.h"
+#include "bits.h"
 
 void Calc_TQ_Tra_Ramp(void) __asm__("CALC_TQ_TRA_RAMP");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define cdn lv_cdn_diag_maf_dif_ch_int
 #define STATE ZS_U16(tq_req_tra_state)
 #define RANGE ZS_U16(tq_range)

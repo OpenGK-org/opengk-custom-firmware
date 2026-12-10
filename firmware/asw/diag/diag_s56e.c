@@ -8,11 +8,10 @@
 #include "rt.h"
 #include "nvm.h"
 #include "asw/diag/diag.h"
+#include "bits.h"
 
 void Restore_Loop_s56e(void) __asm__("RESTORE_LOOP_S56E");
 void Restore_Loop_s574(void) __asm__("RESTORE_LOOP_S574");
-
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 
 /* n bytes of the block at k to dst, when the block isn't to be reset and
    its sum (at k + n) is right */

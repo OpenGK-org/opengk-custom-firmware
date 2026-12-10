@@ -15,10 +15,10 @@
 #include "rt.h"
 #include "asw/dtc/dtc.h"
 #include "asw/slv/slv.h"
+#include "bits.h"
 
 _Bool Diag_DTC_dd62c(unsigned char code) __asm__("DIAG_DTC_DD62C");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define trip lv_diag_trip_avl_ivvt
 #define tra lv_iga_tra_knk
 #define PATTERN(n) (*(const unsigned *)(0x1D8AU + 2U * (n)))   /* 91D8AH, through DPP0 */

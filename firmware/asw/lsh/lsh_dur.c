@@ -21,6 +21,7 @@
 #include "cal.h"
 #include "rt.h"
 #include "asw/lo/lo.h"
+#include "bits.h"
 
 void Calc_LSH_Up_Loop(void) __asm__("CALC_LSH_UP_LOOP");
 void _near IGC_Dur_Arm_0(void) __asm__("IGC_DUR_ARM_0");
@@ -34,7 +35,6 @@ void _near L_B68E2(void) __asm__("L_B68E2");
 void _near L_B6956(void) __asm__("L_B6956");
 void _near L_B69AC(void) __asm__("L_B69AC");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define STATE lsh_up_bank_1_state_lsh_up
 #define T     lsh_up_bank_1_t_lsh_up
 #define V     lsh_up_bank_1_v_efc_lsh_up

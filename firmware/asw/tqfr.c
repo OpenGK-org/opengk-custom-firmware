@@ -10,10 +10,10 @@
 #include "cal.h"
 #include "rt.h"
 #include "asw/asw.h"
+#include "bits.h"
 
    /* tpspwm.c */
 
-#define BIT(n) (1U << (n))
 #define lv_tq ZS_S16(lv_tq_c672)
 
 /* descriptors in page 28H */

@@ -17,6 +17,7 @@
 #include "asw/ivvt/ivvt.h"
 #include "asw/lamb/lamb.h"
 #include "asw/slv/slv.h"
+#include "bits.h"
 
 void IVVT_Rev_Clc_Tick(void) __asm__("IVVT_REV_CLC_TICK");
 void IVVT_MesStep_Start(unsigned r6 __attribute__((c166_regparam("R6")))) __asm__("IVVT_MESSTEP_START");
@@ -24,7 +25,6 @@ void IVVT_MesStep_Start(unsigned r6 __attribute__((c166_regparam("R6")))) __asm_
 /* the cams' parameter records and pointer pairs, in page 28H (through DPP1) */
 #define REC(a) ((const unsigned *)(a))
 #define PTRS(a) ((unsigned char *const *)(a))
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define inhibited (ivvt_in_1_struct_ivvt_lv_inh_ivvt != 0)
 #define cam_m ZS_U16(p_ivvt_cam_m)
 #define cam_s ZS_U16(p_ivvt_cam_s)

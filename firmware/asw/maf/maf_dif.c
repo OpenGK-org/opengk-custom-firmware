@@ -32,8 +32,8 @@
 #include "asw/tqi/tqi.h"
 #include "asw/vls/vls.h"
 #include "asw/work/work.h"
+#include "bits.h"
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define cdn lv_cdn_diag_maf_dif_ch_int
 #define B(n) ZS_U8(n)
 #define W(n) ZS_U16(n)

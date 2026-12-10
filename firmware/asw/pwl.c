@@ -11,11 +11,11 @@
 #include "rt.h"
 #include "asw/asw.h"
 #include "asw/sys/sys.h"
+#include "bits.h"
 
 void Set_Df38d_c0e(void) __asm__("SET_DF38D_C0E");
 void Calc_ISA_PWL(void) __asm__("CALC_ISA_PWL");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define st ZS_U8(st_isa_pwl)
 #define knk lv_iga_tra_knk
 

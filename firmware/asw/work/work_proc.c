@@ -15,8 +15,8 @@
 #include "asw/asw.h"
 #include "asw/comm/comm.h"
 #include "asw/work/work.h"
+#include "bits.h"
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define REC(id) ((unsigned char *)0xD0DAU + 14U * (id))
 #define LIST_A 0xD69AU
 #define LIST_B 0xD6BAU

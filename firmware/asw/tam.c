@@ -13,13 +13,12 @@
 #include "rt.h"
 #include "nvm.h"
 #include "asw/asw.h"
+#include "bits.h"
 
 void Set_tam_874(void) __asm__("SET_TAM_874");
 void Acq_TAM(void) __asm__("ACQ_TAM");
 void Acq_TAM_2(void) __asm__("ACQ_TAM_2");
 void Calc_TAM_Min_DiagCP_9958(void) __asm__("CALC_TAM_MIN_DIAGCP_9958");
-
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 
 void Set_tam_874(void)
 {

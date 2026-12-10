@@ -16,12 +16,12 @@
 #include "rt.h"
 #include "asw/asw.h"
 #include "asw/lam/lam.h"
+#include "bits.h"
 
 void Acq_LS_Up_Voltage(void) __asm__("ACQ_LS_UP_VOLTAGE");
 void Calc_LS_Up_Carrier(void) __asm__("CALC_LS_UP_CARRIER");
 void Log_Event_d03c8(void) __asm__("LOG_EVENT_D03C8");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define W(k) (*(unsigned *)(bank + (k)))
 #define SW(k) (*(int *)(bank + (k)))
 #define B(k) (*(unsigned char *)(bank + (k)))

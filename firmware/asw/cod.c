@@ -12,8 +12,8 @@
 #include "rt.h"
 #include "asw/asw.h"
 #include "asw/comm/comm.h"
+#include "bits.h"
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define NR_DTC 0x66
 #define READY ((unsigned *)0xF854U)
 #define READY_DC ((unsigned *)0xD70AU)

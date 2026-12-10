@@ -6,8 +6,8 @@
 #include "zone_syms.h"
 #include "rt.h"
 #include "asw/tq/tq.h"
+#include "bits.h"
 
-#define BIT(n) (1U << (n))
 #define tq_f744 ZS_U16(lv_tq_f744)     /* a factor limit (compared with fac_tq_req_driv) */
 #define tq_f752 ZS_U16(lv_tq_f752)
 

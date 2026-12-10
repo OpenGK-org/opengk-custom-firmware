@@ -11,8 +11,8 @@
 #include "rt.h"
 #include "asw/asw.h"
 #include "asw/tipr/tipr.h"
+#include "bits.h"
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define alti ZS_U8(lv_ti_f50d)
 #define trim ZS_U16(lv_maf_trim)
 

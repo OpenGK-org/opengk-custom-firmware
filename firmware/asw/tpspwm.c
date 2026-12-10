@@ -6,8 +6,8 @@
 #include "cal.h"
 #include "rt.h"
 #include "asw/asw.h"
+#include "bits.h"
 
-#define BIT(n) (1U << (n))
 #define PP2 ZS_SFR16(PP2_F03C)            /* PWM channel 2 period (ESFR) */
 #define PW2 ZS_SFR16(PW2_FE34)            /* PWM channel 2 pulse width */
 

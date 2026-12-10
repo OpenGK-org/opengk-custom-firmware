@@ -13,8 +13,7 @@
 #include "cal.h"
 #include "rt.h"
 #include "asw/tq/tq.h"
-
-#define TST(w, n) (((w) & (1U << (n))) != 0)
+#include "bits.h"
 
 void Calc_Fcut_Fast(void)
 {

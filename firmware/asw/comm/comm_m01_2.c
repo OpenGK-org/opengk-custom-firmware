@@ -23,8 +23,8 @@
 #include "cal.h"
 #include "asw/comm/comm.h"
 #include "asw/misc/misc.h"
+#include "bits.h"
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define U8(n) ZS_U8(n)
 #define U16(n) ZS_U16(n)
 #define REC ((const unsigned char *)ZS_U16(p_lam_bank1))

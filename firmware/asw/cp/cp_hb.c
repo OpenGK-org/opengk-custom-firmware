@@ -5,12 +5,12 @@
  */
 #include "zone_syms.h"
 #include "asw/cp/cp.h"
+#include "bits.h"
 
 void Nop_cb6c0(void) __asm__("NOP_CB6C0");
 void Nop_cb6c2(void) __asm__("NOP_CB6C2");
 void Nop_cb6c4(void) __asm__("NOP_CB6C4");
 
-#define BIT(n) (1U << (n))
 #define W ZS_U16
 
 /* the diagnosis state, its models and accumulators to their start values

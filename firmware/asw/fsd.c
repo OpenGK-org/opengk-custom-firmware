@@ -14,8 +14,8 @@
 #include "asw/dtc/dtc.h"
 #include "asw/iga/iga.h"
 #include "asw/work/work.h"
+#include "bits.h"
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define inh lv_inh_fsd_cp
 #define cat state_cat_diag
 #define ticks ZS_U8(g_c253)

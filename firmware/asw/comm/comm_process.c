@@ -28,6 +28,7 @@
 #include "zone_syms.h"
 #include "rt.h"
 #include "asw/comm/comm.h"
+#include "bits.h"
 
 void KWP_SIDBA_MfgReadDTC(unsigned r6 __attribute__((c166_regparam("R6")))) __asm__("KWP_SIDBA_MFGREADDTC");
 void KWP_SID12_ReadFreezeFrameData(void) __asm__("KWP_SID12_READFREEZEFRAMEDATA");
@@ -38,7 +39,6 @@ void KWP_App_Process_Record_0a316a(void) __asm__("KWP_APP_PROCESS_RECORD_0A316A"
 void KWP_App_Process_Records_0a31b0(void) __asm__("KWP_APP_PROCESS_RECORDS_0A31B0");
 unsigned char KWP_ReadFreezeFrameRecord(unsigned char *out, unsigned rec) __asm__("KWP_READFREEZEFRAMERECORD");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define U8(n) ZS_U8(n)
 #define U16(n) ZS_U16(n)
 #define REQ ((unsigned char *)U16(kwp_req_ptr))

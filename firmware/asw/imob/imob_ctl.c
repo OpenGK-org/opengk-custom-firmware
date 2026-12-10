@@ -12,12 +12,12 @@
 #include "cal.h"
 #include "asw/imob/imob.h"
 #include "nvm.h"
+#include "bits.h"
 
 void Imob_Ctl_Data(void) __asm__("IMOB_CTL_DATA");
 void Imob_State_Tick(void) __asm__("IMOB_STATE_TICK");
 void Log_Event_f948(void) __asm__("LOG_EVENT_F948");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define U8(n)  ZS_U8(n)
 #define U16(n) ZS_U16(n)
 

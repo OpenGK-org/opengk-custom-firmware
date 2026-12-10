@@ -13,10 +13,10 @@
 #include "rt.h"
 #include "asw/accin/accin.h"
 #include "asw/tooth/tooth.h"
+#include "bits.h"
 
 void Set_Out_AJ(void) __asm__("SET_OUT_AJ");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define err lv_crk_tooth_err
 
 /* a cut-off is deferred (bit 1) while traction control asks, or while

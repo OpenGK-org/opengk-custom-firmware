@@ -31,6 +31,7 @@
 #include "zone_syms.h"
 #include "asw/asw.h"
 #include "asw/comm/comm.h"
+#include "bits.h"
 
 unsigned char CCP_Lookup_DaqObject_Idx(unsigned *w) __asm__("CCP_LOOKUP_DAQOBJECT_IDX");
 unsigned char CCP_Daq_SetPtr_0x0b(unsigned char *cmd) __asm__("CCP_DAQ_SETPTR_0X0B");
@@ -39,7 +40,6 @@ unsigned char CCP_Daq_StartStop_0x0c(unsigned char *cmd) __asm__("CCP_DAQ_STARTS
 
 #define U8 ZS_U8
 #define U16 ZS_U16
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define MASK() _putbit(0, XP1IC, 6)
 #define UNMASK() _putbit(1, XP1IC, 6)
 #define DAQ_OBJ ((unsigned *)0xE16CU)                       /* 15 words */

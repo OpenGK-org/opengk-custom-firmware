@@ -6,8 +6,7 @@
 #include <c166.h>
 #include "zone_syms.h"
 #include "asw/cp/cp.h"
-
-#define BIT(n) (1U << (n))
+#include "bits.h"
 
 /* the region tables in page 28H (through DPP1) */
 struct region {

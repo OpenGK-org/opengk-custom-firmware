@@ -14,11 +14,10 @@
 #include "cal.h"
 #include "rt.h"
 #include "asw/ivvt/ivvt.h"
+#include "bits.h"
 
 void L_AE6B2(void) __asm__("L_AE6B2");
 
-#define BIT(n) (1U << (n))
-#define TST(w, n) (((w) & BIT(n)) != 0)
 #define st      ZS_U16(state_ivvt)
 #define st_tran ZS_U16(state_ivvt_tran)
 #define is_dly  ZS_U8(lv_isc_c20d)

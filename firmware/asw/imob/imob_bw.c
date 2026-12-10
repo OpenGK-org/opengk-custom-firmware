@@ -22,13 +22,13 @@
 #include "nvm.h"
 #include "asw/asw.h"
 #include "asw/imob/imob.h"
+#include "bits.h"
 
 void _near Imob_SecuritySpeedCheck(void) __asm__("IMOB_SECURITYSPEEDCHECK");
 void _near Imob_BW_Update(void) __asm__("IMOB_BW_UPDATE");
 void _near Imob_SetFmy(void) __asm__("IMOB_SETFMY");
 void _near Imob_BW_Update_2(void) __asm__("IMOB_BW_UPDATE_2");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define U8(n)  ZS_U8(n)
 #define U16(n) ZS_U16(n)
 #define FMY lv_fmy_imob

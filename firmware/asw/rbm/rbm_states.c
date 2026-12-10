@@ -5,8 +5,8 @@
  */
 #include "zone_syms.h"
 #include "asw/rbm/rbm.h"
+#include "bits.h"
 
-#define BIT(n) (1U << (n))
 #define lc_inh_dc_rbm (*(const unsigned char *)0x046BU)    /* calibration, 9046BH */
 #define ctr           ZS_U8(lv_cat_c383)
 

@@ -19,6 +19,7 @@
 #include <c166.h>
 #include "zone_syms.h"
 #include "asw/comm/comm.h"
+#include "bits.h"
 
 unsigned CCP_DAQ_Scheduler(unsigned k) __asm__("CCP_DAQ_SCHEDULER");
 void CCP_DAQ_Task_A(void) __asm__("CCP_DAQ_TASK_A");
@@ -27,7 +28,6 @@ void CCP_DAQ_Task_C(void) __asm__("CCP_DAQ_TASK_C");
 void CCP_DAQ_Task_D(void) __asm__("CCP_DAQ_TASK_D");
 void Advance_Buffer_Ptr_C966(unsigned char *p, unsigned n, unsigned odt) __asm__("ADVANCE_BUFFER_PTR_C966");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define LIST(k) ((unsigned char *)0xE50CU + 8U * (k))
 #define ODT_BASE(k) (*(const unsigned *)(0x4F56U + 6U * (k)))  /* page 28H, DPP1 */
 #define ODT_BASE5 (*(const unsigned *)0x4F74U)

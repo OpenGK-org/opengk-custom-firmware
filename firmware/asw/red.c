@@ -10,8 +10,8 @@
 #include "rt.h"
 #include "asw/asw.h"
 #include "asw/dtc/dtc.h"
+#include "bits.h"
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define result ZS_U8(dtc_test_result)
 
 void Reset_fac_ch_red_fd6(void)

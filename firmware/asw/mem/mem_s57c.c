@@ -11,8 +11,7 @@
 #include "rt.h"
 #include "nvm.h"
 #include "asw/mem/mem.h"
-
-#define TST(w, n) (((w) & (1U << (n))) != 0)
+#include "bits.h"
 
 void Calc_ER_Adapt_Upd(void)
 {

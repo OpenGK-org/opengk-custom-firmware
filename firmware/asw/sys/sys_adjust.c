@@ -30,6 +30,7 @@
 #include "asw/diag/diag.h"
 #include "asw/sys/sys.h"
 #include "asw/tq/tq.h"
+#include "bits.h"
 
 void CC26INT_Imob_Reset(void) __asm__("CC26INT_IMOB_RESET");
 void FuelPump_Out_Init(void) __asm__("FUELPUMP_OUT_INIT");
@@ -39,7 +40,6 @@ void Reset_Dfba4_e0a(void) __asm__("RESET_DFBA4_E0A");
 
 #define U8 ZS_U8
 #define U16 ZS_U16
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 /* (period + 1) x duty / 10000H */
 #define DUTY(p, d) ((unsigned)(((unsigned long)(unsigned)((p) + 1) * (d)) >> 16))
 #define SCALE(p, d) ((unsigned)(((unsigned long)(p) * (d)) >> 16))

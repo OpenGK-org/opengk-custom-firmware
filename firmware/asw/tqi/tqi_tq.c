@@ -14,9 +14,8 @@
 #include "cal.h"
 #include "rt.h"
 #include "asw/tqi/tqi.h"
+#include "bits.h"
 
-#define BIT(n) (1U << (n))
-#define TST(w, n) (((w) & BIT(n)) != 0)
 #define act lv_act_cle_slv_ivvt
 #define slow ((int)tqi_req_tra_slow)
 #define IP_MAF_ADD_MAX IP3D(0x4652)     /* over n_32, tqi_add_max */

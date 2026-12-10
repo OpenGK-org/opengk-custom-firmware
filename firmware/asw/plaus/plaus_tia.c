@@ -6,8 +6,8 @@
 #include "rt.h"
 #include "iumpr.h"
 #include "asw/plaus/plaus.h"
+#include "bits.h"
 
-#define BIT(n) (1U << (n))
 #define state state_rbm_tia_plaus
 
 void Reset_state_rbm_tia_plaus_16e(void)

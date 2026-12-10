@@ -10,8 +10,8 @@
 #include "rt.h"
 #include "asw/asw.h"
 #include "asw/dtc/dtc.h"
+#include "bits.h"
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define prev ZS_U8(g_c21f)
 #define st   state_acp
 

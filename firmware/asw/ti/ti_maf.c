@@ -16,8 +16,8 @@
 #include "asw/tcu/tcu.h"
 #include "asw/ti/ti.h"
 #include "asw/tps/tps.h"
+#include "bits.h"
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define OK 0x00
 #define COND 0x22
 #define RANGE 0x31

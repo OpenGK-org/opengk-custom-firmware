@@ -12,10 +12,10 @@
 #include "rt.h"
 #include "asw/asw.h"
 #include "asw/cp/cp.h"
+#include "bits.h"
 
 void _near L_B1FEE(void) __asm__("L_B1FEE");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define act lv_cp_act
 #define fast lv_fcut_fast
 

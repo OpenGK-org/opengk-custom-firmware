@@ -27,12 +27,12 @@
 #include "zone_syms.h"
 #include "asw/asw.h"
 #include "asw/sys/sys.h"
+#include "bits.h"
 
 void KWP_SID21_ReadDataByLocalId(void) __asm__("KWP_SID21_READDATABYLOCALID");
 void KWP_SID2C_DynamicallyDefineLocalId(void) __asm__("KWP_SID2C_DYNAMICALLYDEFINELOCALID");
 void KWP_SID3B_WriteDataByLocalId(void) __asm__("KWP_SID3B_WRITEDATABYLOCALID");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define U8 ZS_U8
 #define U16 ZS_U16
 #define REQ ((unsigned char *)U16(kwp_req_ptr))

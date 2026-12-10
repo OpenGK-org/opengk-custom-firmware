@@ -10,8 +10,7 @@
 #include "rt.h"
 #include "nvm.h"
 #include "asw/toil/toil.h"
-
-#define TST(w, n) (((w) & (1U << (n))) != 0)
+#include "bits.h"
 
 void NVM_Restore_s62e(void)
 {

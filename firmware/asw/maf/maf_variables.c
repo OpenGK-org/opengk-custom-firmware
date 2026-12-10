@@ -15,10 +15,9 @@
 #include "asw/ar/ar.h"
 #include "asw/asw.h"
 #include "asw/maf/maf.h"
+#include "bits.h"
 
 void _near Calc_Map_Drv1(void) __asm__("CALC_MAP_DRV1");
-
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 
 void Set_lv_maf_puls(void)
 {

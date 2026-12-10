@@ -14,10 +14,10 @@
 #include "cal.h"
 #include "rt.h"
 #include "asw/tq/tq.h"
+#include "bits.h"
 
 void Calc_ISC_StateReq(void) __asm__("CALC_ISC_STATEREQ");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define cdn lv_cdn_diag_maf_dif_ch_int
 #define ACTIVE TST(lv_dc_rbm, 10)               /* the controller requested */
 #define STAND TST(cdn, 11)

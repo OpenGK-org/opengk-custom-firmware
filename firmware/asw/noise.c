@@ -6,8 +6,8 @@
 #include "rt.h"
 #include "iumpr.h"
 #include "asw/asw.h"
+#include "bits.h"
 
-#define BIT(n) (1U << (n))
 #define state state_rbm_dtp_noise
 
 void Set_state_rbm_dtp_noise_2c2(void)

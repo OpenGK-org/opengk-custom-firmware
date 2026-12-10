@@ -15,8 +15,8 @@
 #include "rt.h"
 #include "asw/dtc/dtc.h"
 #include "asw/imob/imob.h"
+#include "bits.h"
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define CMD   ZS_U8(smartra_cmd)
 #define READY ZS_U8(imob_resp_ready)
 

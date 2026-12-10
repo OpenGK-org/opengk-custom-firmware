@@ -7,8 +7,7 @@
 #include "cal.h"
 #include "rt.h"
 #include "asw/asw.h"
-
-#define BIT(n) (1U << (n))
+#include "bits.h"
 
 #define IP_IGA_AMP      IP3D(0x470C)    /* over n_32, amp */
 #define IP_FAC_BAS_VVT  IP2D(0x4724)    /* over vo_ratio */

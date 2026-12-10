@@ -17,10 +17,10 @@
 #include "rt.h"
 #include "nvm.h"
 #include "asw/knk/knk.h"
+#include "bits.h"
 
 void Env_IGA_Adj_Knk(void) __asm__("ENV_IGA_ADJ_KNK");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define MAPS 0xF395U            /* iga_ad_0..3: 4 x 60 bytes */
 #define MAPS_LEN 0xF0U
 

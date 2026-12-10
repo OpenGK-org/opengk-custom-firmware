@@ -11,9 +11,7 @@
 #include "cal.h"
 #include "rt.h"
 #include "asw/tq/tq.h"
-
-#define BIT(n) (1U << (n))
-#define TST(w, n) (((w) & BIT(n)) != 0)
+#include "bits.h"
 
 /* descriptors in page 28H */
 #define IP_FAC_N_DIF_IS  IP2D(0x4B6E)   /* over n_sp_is_ratio */

@@ -27,12 +27,12 @@
 #include <reg167.h>
 #include "zone_syms.h"
 #include "asw/sys/sys.h"
+#include "bits.h"
 
 void Nop_a535e(unsigned *val, unsigned *chk, unsigned v) __asm__("NOP_A535E");
 _Bool Compare_Buffers_Eq(const unsigned *val, const unsigned *chk) __asm__("COMPARE_BUFFERS_EQ");
 void Reset_Dfd62_338(void) __asm__("RESET_DFD62_338");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define U8 ZS_U8
 
 void Reset_CC13IC_27e(void)

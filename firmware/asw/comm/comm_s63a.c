@@ -12,8 +12,8 @@
 #include "zone_syms.h"
 #include "nvm.h"
 #include "asw/comm/comm.h"
+#include "bits.h"
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define req ZS_U8(kwp_c365)
 #define tries ZS_U8(kwp_c366)
 

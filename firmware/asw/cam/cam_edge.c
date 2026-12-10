@@ -17,10 +17,10 @@
 #include "asw/asw.h"
 #include "asw/cam/cam.h"
 #include "asw/dtc/dtc.h"
+#include "bits.h"
 
 void Set_Out_FuelReq(void) __asm__("SET_OUT_FUELREQ");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define U8(n) ZS_U8(n)
 #define result U8(dtc_test_result)
 #define debounce U8(diag_c340)

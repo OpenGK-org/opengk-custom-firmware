@@ -16,12 +16,11 @@
 #include "rt.h"
 #include "asw/asw.h"
 #include "asw/teg/teg.h"
+#include "bits.h"
 
 void Set_ctr_cold_st_3bc(void) __asm__("SET_CTR_COLD_ST_3BC");
       /* mpl.c */
 
-#define BIT(n) (1U << (n))
-#define TST(w, n) (((w) & BIT(n)) != 0)
 #define puls lv_maf_puls
 #define vs5 TST(lv_cdn_diag_vs_plaus, 5)
 #define fac_tmp ZS_U8(teg_fac_tmp)

@@ -18,10 +18,10 @@
 #include "cal.h"
 #include "rt.h"
 #include "asw/is/is.h"
+#include "bits.h"
 
 void Calc_N_SP_Add_Cat(void) __asm__("CALC_N_SP_ADD_CAT");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define puls lv_maf_puls
 #define W(n) ZS_U16(n)
 #define BASE ((unsigned *)n_sp_is_base_0__addr)        /* n_sp_is_base_0..5 */

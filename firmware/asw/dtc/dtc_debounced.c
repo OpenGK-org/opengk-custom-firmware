@@ -19,10 +19,10 @@
 #include "asw/asw.h"
 #include "asw/comm/comm.h"
 #include "asw/dtc/dtc.h"
+#include "bits.h"
 
 void DTC_Debounce_Core(unsigned char *rec, const unsigned char *desc) __asm__("DTC_DEBOUNCE_CORE");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define B(a) (*(unsigned char *)(a))
 #define W(a) (*(unsigned *)(a))
 #define result ZS_U8(dtc_test_result)

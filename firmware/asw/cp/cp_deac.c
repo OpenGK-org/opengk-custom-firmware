@@ -17,11 +17,11 @@
 #include "cal.h"
 #include "asw/asw.h"
 #include "asw/cp/cp.h"
+#include "bits.h"
 
 void _near CanPurge_Trans_Deac(void) __asm__("CANPURGE_TRANS_DEAC");
 void _near CanPurge_Trans_Act(void) __asm__("CANPURGE_TRANS_ACT");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define act lv_cp_act
 
 /* a lean step (bit 9) leaves it to the caller; a stop (bit 7) clears the

@@ -13,8 +13,7 @@
 #include "asw/fuel/fuel.h"
 #include "asw/sys/sys.h"
 #include "asw/vls/vls.h"
-
-#define TST(w, n) (((w) & (1U << (n))) != 0)
+#include "bits.h"
 
 /* the request byte's bit 0 off; the output bits 13 by whether any is left */
 static void latch(void)

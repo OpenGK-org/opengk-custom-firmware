@@ -6,8 +6,8 @@
 #include "cal.h"
 #include "rt.h"
 #include "asw/ivvt/ivvt.h"
+#include "bits.h"
 
-#define BIT(n) (1U << (n))
 #define inh     ivvt_in_1_struct_ivvt_lv_inh_ivvt      /* IVVT inhibited */
 #define sp_add  ivvt_in_struct_sp_add_ivvt_cam_sp_add_ivvt
 #define add_is  ZS_U16(lv_ivvt_cbe4)    /* the additive at idle */

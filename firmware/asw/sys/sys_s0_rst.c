@@ -14,12 +14,11 @@
 #include <c166.h>
 #include <reg167.h>
 #include "zone_syms.h"
+#include "bits.h"
 
 void Reset_S0TIC_e34(void) __asm__("RESET_S0TIC_E34");
 void Reset_S0TBIC_e40(void) __asm__("RESET_S0TBIC_E40");
 void Reset_S0EIC_e4e(void) __asm__("RESET_S0EIC_E4E");
-
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 
 /* can_sched_flags1.n |= can_sched_flags0.n; can_sched_flags0.n = can_sched_flags2.n */
 #define PASS(n)                                                         \

@@ -19,8 +19,8 @@
 #include "asw/iga/iga.h"
 #include "asw/vls/vls.h"
 #include "asw/work/work.h"
+#include "bits.h"
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define W(k) (*(unsigned *)(bank + (k)))
 #define SW(k) (*(int *)(bank + (k)))
 #define B(k) (*(unsigned char *)(bank + (k)))

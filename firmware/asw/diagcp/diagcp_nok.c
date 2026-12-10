@@ -12,13 +12,13 @@
 #include "asw/diagcp/diagcp.h"
 #include "asw/dtp/dtp.h"
 #include "asw/plaus/plaus.h"
+#include "bits.h"
 
 void Reset_lv_err_maf_tps_ratio_2_110(void) __asm__("RESET_LV_ERR_MAF_TPS_RATIO_2_110");
 void ClrBits_lv_diagcp_cdn_nok_116(void) __asm__("CLRBITS_LV_DIAGCP_CDN_NOK_116");
 void Reset_lv_diagcp_cdn_nok_1f8(void) __asm__("RESET_LV_DIAGCP_CDN_NOK_1F8");
 void DiagCP_Collect_Reset(void) __asm__("DIAGCP_COLLECT_RESET");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define err2 lv_err_maf_tps_ratio_2
 #define nok  lv_diagcp_cdn_nok
 #define c_g_9014d (*(const unsigned char *)g_9014d__near)

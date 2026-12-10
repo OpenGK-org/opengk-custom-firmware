@@ -23,6 +23,7 @@
 #include "rt.h"
 #include "asw/comm/comm.h"
 #include "asw/rbm/rbm.h"
+#include "bits.h"
 
 unsigned char _near RetC_5_4ba(unsigned char *p) __asm__("RETC_5_4BA");
 unsigned char _near KWP_Build_VIN_Response(unsigned char *p) __asm__("KWP_BUILD_VIN_RESPONSE");
@@ -32,7 +33,6 @@ unsigned char _near OBD_Build_Mode09_Status(unsigned char *p) __asm__("OBD_BUILD
 unsigned char _near RetC_fe_85e(void) __asm__("RETC_FE_85E");
 unsigned char _near RetC_ff_864(void) __asm__("RETC_FF_864");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define M09 ((const unsigned char *)obd_m09_b0__addr)          /* 0C4D0H, 32 bytes */
 #define ECUID ((const unsigned char *)0x004CU)                /* 9004CH, 12 bytes (DPP0) */
 /* the calibration's VIN: c_kwp_io_vin_1 at 207H, _2-_9 at 210H-217H,

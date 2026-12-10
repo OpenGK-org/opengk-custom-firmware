@@ -6,8 +6,7 @@
 #include "rt.h"
 #include "iumpr.h"
 #include "asw/asw.h"
-
-#define BIT(n) (1U << (n))
+#include "bits.h"
 
 void Set_state_rbm_leak_small_3d0(void)
 {

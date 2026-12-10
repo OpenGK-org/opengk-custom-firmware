@@ -20,8 +20,8 @@
 #include "rt.h"
 #include "nvm.h"
 #include "asw/asw.h"
+#include "bits.h"
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define SHADOW ((unsigned char *)0xCE00)               /* ten 14-byte entries */
 #define SH_IDX(i) (*(unsigned char *)(0xCE8C + 2 * (i)))
 #define SH_ST(i) (*(unsigned char *)(0xCE8D + 2 * (i)))

@@ -17,11 +17,9 @@
 #include "cal.h"
 #include "rt.h"
 #include "asw/ivvt/ivvt.h"
+#include "bits.h"
 
 void Set_Dcbd4_b06(void) __asm__("SET_DCBD4_B06");
-
-#define BIT(n) (1U << (n))
-#define TST(w, n) (((w) & BIT(n)) != 0)
 
 #define inh       ivvt_in_1_struct_ivvt_lv_inh_ivvt
 #define sp        ivvt_in_struct_sp_ivvt_cam_sp_ivvt

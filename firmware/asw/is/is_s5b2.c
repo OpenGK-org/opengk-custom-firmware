@@ -13,8 +13,7 @@
 #include "nvm.h"
 #include "asw/is/is.h"
 #include "asw/tq/tq.h"
-
-#define TST(w, n) (((w) & (1U << (n))) != 0)
+#include "bits.h"
 
 void Calc_N_SP_IS_MAX(void)
 {

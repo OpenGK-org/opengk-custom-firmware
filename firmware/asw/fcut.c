@@ -16,9 +16,8 @@
 #include "cal.h"
 #include "rt.h"
 #include "asw/asw.h"
+#include "bits.h"
 
-#define BIT(n) (1U << (n))
-#define TST(w, n) (((w) & BIT(n)) != 0)
 #define act lv_act_cle_slv_ivvt
 #define dif_i_hi ZS_S16(g_c5ae)
 #define dif_i_lo ZS_U16(tq_n_max_dif_i)

@@ -16,10 +16,10 @@
 #include "rt.h"
 #include "asw/asw.h"
 #include "asw/dtc/dtc.h"
+#include "bits.h"
 
 void DTC_Calc_Activation(unsigned char *rec, const unsigned char *desc) __asm__("DTC_CALC_ACTIVATION");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define B(a) (*(unsigned char *)(a))
 #define W(a) (*(unsigned *)(a))
 #define result ZS_U8(dtc_test_result)

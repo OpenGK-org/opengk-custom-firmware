@@ -20,8 +20,7 @@
 #include "cal.h"
 #include "rt.h"
 #include "asw/asw.h"
-
-#define TST(w, n) (((w) & (1U << (n))) != 0)
+#include "bits.h"
 
 /* the bank structure's fields, at their byte offsets */
 #define W(k)  (*(unsigned *)(bank + (k)))

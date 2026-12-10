@@ -19,10 +19,10 @@
 #include "rt.h"
 #include "asw/asw.h"
 #include "asw/comm/comm.h"
+#include "bits.h"
 
 void OBD_Readiness_Grp1(void) __asm__("OBD_READINESS_GRP1");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define DESC0(id) (((const unsigned char *)0x522EU)[22U * (unsigned char)(id)])
 #define GROUP ((const unsigned char *)0x5AF2U)
 #define REC(id) ((unsigned char *)0xD0DAU + 14U * (id))

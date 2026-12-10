@@ -18,13 +18,12 @@
 #include "asw/iga/iga.h"
 #include "asw/mis/mis.h"
 #include "asw/work/work.h"
+#include "bits.h"
 
 void Calc_Mis_Inh_IV(void) __asm__("CALC_MIS_INH_IV");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define U8(n) ZS_U8(n)
 #define U16(n) ZS_U16(n)
-#define W(a) (*(unsigned *)(a))
 #define result U8(dtc_test_result)
 #define B4 lv_er_carb_b4
 #define CNT_A ((unsigned *)0xCA7AU)

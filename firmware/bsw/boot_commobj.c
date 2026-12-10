@@ -38,7 +38,6 @@ void CommObj_Tp_OnRxFrame(unsigned i) __asm__("COMMOBJ_TP_ONRXFRAME");
 typedef void (*fn1)(unsigned);
 
 #define W(a) (*(unsigned *)(a))
-#define B(a) (*(unsigned char *)(a))
 #define MGR_OFF   W(0xC1A6U)
 #define MGR_PAGE  W(0xC1A8U)
 #define MAILBOXES W(0xC1AAU)

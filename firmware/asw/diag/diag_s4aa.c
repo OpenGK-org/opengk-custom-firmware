@@ -13,8 +13,8 @@
 #include "nvm.h"
 #include "asw/diag/diag.h"
 #include "asw/seg/seg.h"
+#include "bits.h"
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define THD ((unsigned *)0xF818U)
 
 void Restore_ER_Adapt(void)

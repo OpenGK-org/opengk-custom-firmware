@@ -7,8 +7,8 @@
 #include "cal.h"
 #include "rt.h"
 #include "asw/teg/teg.h"
+#include "bits.h"
 
-#define BIT(n) (1U << (n))
 #define PL_ACTIVE   BIT(4)      /* lv_pl */
 #define DIAG_ACTIVE BIT(11)     /* lv_cdn_diag_maf_dif_ch_int */
 

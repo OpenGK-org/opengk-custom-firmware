@@ -15,13 +15,12 @@
 #include "cal.h"
 #include "rt.h"
 #include "asw/cp/cp.h"
+#include "bits.h"
 
 void _near CanPurge_State_Ctl(void) __asm__("CANPURGE_STATE_CTL");
 void _near EvapEmission_Duration_TCP(void) __asm__("EVAPEMISSION_DURATION_TCP");
 void _near CanPurge_Calc_Limits(void) __asm__("CANPURGE_CALC_LIMITS");
 
-#define BIT(n) (1U << (n))
-#define TST(w, n) (((w) & BIT(n)) != 0)
 #define act lv_cp_act
 #define carrier lam_bank_1_lam_up_lam_up_carrier
 #define t_ast_min ZS_U16(lv_ti_cf16)

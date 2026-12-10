@@ -14,8 +14,8 @@
 #include "rt.h"
 #include "asw/mis/mis.h"
 #include "asw/seg/seg.h"
+#include "bits.h"
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define iga lv_iga_dif_max_er
 #define THD ((unsigned *)0xF818U)
 #define SEG_N ((unsigned *)0xD078U)

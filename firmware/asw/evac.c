@@ -9,8 +9,8 @@
 #include "cal.h"
 #include "rt.h"
 #include "asw/asw.h"
+#include "bits.h"
 
-#define BIT(n) (1U << (n))
 #define evac_mmv     ZS_S16(dtp_evac_mmv)       /* filtered tank pressure */
 #define evac_slop    ZS_S16(dtp_evac_slop)
 #define slop_mmv     ZS_S16(dtp_evac_slop_mmv)  /* filtered slope */

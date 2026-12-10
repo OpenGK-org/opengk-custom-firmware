@@ -16,8 +16,8 @@
 #include "nvm.h"
 #include "asw/cam/cam.h"
 #include "asw/ivvt/ivvt.h"
+#include "bits.h"
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define avl lv_cam_ad_avl_nvmy_ivvt
 #define last ZS_U8(lv_ivvt_c2f5)        /* the previous measurement */
 #define last2 ZS_U8(lv_ivvt_c2f6)       /* the one before */

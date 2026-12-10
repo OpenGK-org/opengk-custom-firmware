@@ -8,8 +8,7 @@
 #include "cal.h"
 #include "rt.h"
 #include "asw/tipr/tipr.h"
-
-#define BIT(n) (1U << (n))
+#include "bits.h"
 
 void Reset_ti_ch_9f0(void)
 {

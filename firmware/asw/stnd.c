@@ -14,8 +14,8 @@
 #include "rt.h"
 #include "nvm.h"
 #include "asw/asw.h"
+#include "bits.h"
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define r1 ratio_tqi_bas_max_stnd_1
 #define r2 ratio_tqi_bas_max_stnd_2
 #define r2_inter ZS_U16(ratio_tqi_bas_max_stnd_2_inter)

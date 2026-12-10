@@ -17,10 +17,10 @@
 #include "cal.h"
 #include "rt.h"
 #include "asw/ar/ar.h"
+#include "bits.h"
 
 int _near Scale_By_TSegAv(unsigned fac, int x, unsigned shift) __asm__("SCALE_BY_TSEGAV");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define rst lv_amp_ad_rst
 #define close lv_cp_set_close
 #define W(n) ZS_U16(n)

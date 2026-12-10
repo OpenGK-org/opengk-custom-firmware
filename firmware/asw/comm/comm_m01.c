@@ -26,6 +26,7 @@
 #include "rt.h"
 #include "asw/comm/comm.h"
 #include "asw/misc/misc.h"
+#include "bits.h"
 
 unsigned char _near RetC_fe_936(void) __asm__("RETC_FE_936");
 unsigned char _near RetC_ff_93c(void) __asm__("RETC_FF_93C");
@@ -71,7 +72,6 @@ unsigned char _near OBD_M01_PID46_AmbientAirTemp(unsigned char *p) __asm__("OBD_
 unsigned char _near OBD_M01_PID4D_TimeMILOn(unsigned char *p) __asm__("OBD_M01_PID4D_TIMEMILON");
 unsigned char _near OBD_M01_PID4E_TimeSinceDTCClear(unsigned char *p) __asm__("OBD_M01_PID4E_TIMESINCEDTCCLEAR");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define U8(n) ZS_U8(n)
 #define U16(n) ZS_U16(n)
 #define MIS lv_conf_mis

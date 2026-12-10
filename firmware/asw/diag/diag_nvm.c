@@ -33,14 +33,13 @@
 #include "asw/toil/toil.h"
 #include "asw/tooth/tooth.h"
 #include "asw/tps/tps.h"
+#include "bits.h"
 
 void NVM_Save_s00c(void) __asm__("NVM_SAVE_S00C");
 void Store_TRT_NVM(void) __asm__("STORE_TRT_NVM");
 void Inc_Ctr_f896_NVM(void) __asm__("INC_CTR_F896_NVM");
 void NVM_Save_s56a(void) __asm__("NVM_SAVE_S56A");
 void Calc_ECU_Diag_SF_2(void) __asm__("CALC_ECU_DIAG_SF_2");
-
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 
 /* the sum of n bytes at k, written after them */
 static void save_sum(unsigned k, unsigned n)

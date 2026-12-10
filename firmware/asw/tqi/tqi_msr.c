@@ -16,9 +16,8 @@
 #include "cal.h"
 #include "rt.h"
 #include "asw/tqi/tqi.h"
+#include "bits.h"
 
-#define BIT(n) (1U << (n))
-#define TST(w, n) (((w) & BIT(n)) != 0)
 #define asr lv_asr_act
 #define IP_TQI_MIN_PU  IP3D(0x4BA2)     /* over n_32, tco */
 #define IP_TQI_ADD_PUC IP2D(0x4BAE)     /* over n_32 */

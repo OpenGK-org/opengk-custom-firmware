@@ -6,8 +6,8 @@
 #include "cal.h"
 #include "rt.h"
 #include "asw/iga/iga.h"
+#include "bits.h"
 
-#define BIT(n) (1U << (n))
 #define maf_hb   ZS_U8(lv_iga_cc2b)
 #define fac_ref  ZS_S8(lv_iga_c208)     /* temperature factors, offset 80H removed */
 #define fac_bas  ZS_S8(lv_iga_c209)

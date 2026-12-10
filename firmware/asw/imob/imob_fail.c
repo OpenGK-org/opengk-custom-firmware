@@ -25,6 +25,7 @@
 #include "cal.h"
 #include "asw/imob/imob.h"
 #include "asw/sys/sys.h"
+#include "bits.h"
 
 void Imob_CmdFail_WarnLamp(void) __asm__("IMOB_CMDFAIL_WARNLAMP");
 void _near Diag_DTC_dd506(void) __asm__("DIAG_DTC_DD506");
@@ -42,7 +43,6 @@ void _near SMARTRA_cmd_Init(void) __asm__("SMARTRA_CMD_INIT");
 void _near SMARTRA_eval_comms_result(void) __asm__("SMARTRA_EVAL_COMMS_RESULT");
 void _near SMARTRA_cmd_RuntimeAuth(void) __asm__("SMARTRA_CMD_RUNTIMEAUTH");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define U8(n)  ZS_U8(n)
 #define U16(n) ZS_U16(n)
 #define FMY  lv_fmy_imob

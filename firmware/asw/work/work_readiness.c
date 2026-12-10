@@ -18,8 +18,8 @@
 #include "asw/comm/comm.h"
 #include "asw/mis/mis.h"
 #include "asw/work/work.h"
+#include "bits.h"
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define ST dtc_status_work
 #define FF ((unsigned char *)0xC3DBU)
 #define ENTRY(id) ((unsigned char *)0xD0D0U + 14U * (id))

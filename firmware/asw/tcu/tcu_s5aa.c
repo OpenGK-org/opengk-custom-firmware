@@ -13,10 +13,9 @@
 #include "rt.h"
 #include "nvm.h"
 #include "asw/tcu/tcu.h"
+#include "bits.h"
 
 void Reset_CAN_AsrAbs(void) __asm__("RESET_CAN_ASRABS");
-
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 
 /* the flag byte at k (sum at k + 2) equals v */
 static int stored(unsigned k, unsigned char v)

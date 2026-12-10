@@ -17,8 +17,8 @@
 #include "asw/ar/ar.h"
 #include "asw/asw.h"
 #include "asw/maf/maf.h"
+#include "bits.h"
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define ctr ZS_U8(lv_maf_c31f)
 #define IP_AR_RED_THR IP3D(0x4A26)
 #define IP_AR_RED_ISA IP3D(0x4A1A)

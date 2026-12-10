@@ -17,10 +17,10 @@
 #include "asw/asw.h"
 #include "asw/diag/diag.h"
 #include "asw/dtc/dtc.h"
+#include "bits.h"
 
 void Set_Dc341_ec8(void) __asm__("SET_DC341_EC8");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define VIN(i) (*(const unsigned char _far *)_mkfp(0x3E1DU + (i), 0))
 
 void Reset_Dcdc2_eb0(void)

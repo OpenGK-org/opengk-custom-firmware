@@ -9,8 +9,8 @@
 #include "rt.h"
 #include "asw/mem/mem.h"
 #include "nvm.h"
+#include "bits.h"
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define nvm_off ZS_U16(diag_f890)
 #define nvm_pag ZS_U16(diag_f892)
 #define NVM(k)  (*(const unsigned _far *)_mkfp(nvm_off + (k), nvm_pag))

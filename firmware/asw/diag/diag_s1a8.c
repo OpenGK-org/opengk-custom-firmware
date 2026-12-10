@@ -12,8 +12,7 @@
 #include "nvm.h"
 #include "asw/ar/ar.h"
 #include "asw/diag/diag.h"
-
-#define TST(w, n) (((w) & (1U << (n))) != 0)
+#include "bits.h"
 
 void NVM_Restore_s1a8(void)
 {

@@ -16,12 +16,12 @@
 #include "rt.h"
 #include "asw/dtc/dtc.h"
 #include "asw/imob/imob.h"
+#include "bits.h"
 
 void Imob_WarnLamp_Dly(void) __asm__("IMOB_WARNLAMP_DLY");
 void Imob_SetFmy_2(void) __asm__("IMOB_SETFMY_2");
 void Imob_Ign_Delay(void) __asm__("IMOB_IGN_DELAY");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define fmy lv_fmy_imob
 #define bw imob_bw
 #define U8(n) ZS_U8(n)

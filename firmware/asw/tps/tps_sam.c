@@ -12,8 +12,8 @@
 #include "rt.h"
 #include "asw/tooth/tooth.h"
 #include "asw/tps/tps.h"
+#include "bits.h"
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define det lv_err_tps_det
 #define ad    (*(volatile unsigned *)tps_ad_mmv_is__addr)
 #define ad_hi (*(volatile unsigned char *)lv_tps_f78f__addr)

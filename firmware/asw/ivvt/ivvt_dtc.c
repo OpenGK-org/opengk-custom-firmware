@@ -18,8 +18,8 @@
 #include "rt.h"
 #include "asw/dtc/dtc.h"
 #include "asw/ivvt/ivvt.h"
+#include "bits.h"
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define B(k) (*(unsigned char *)(m + (k)))
 #define ST   ZS_U16(state_ivvt)
 

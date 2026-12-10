@@ -10,12 +10,12 @@
 #include "rt.h"
 #include "asw/dtc/dtc.h"
 #include "asw/vs/vs.h"
+#include "bits.h"
 
 void SetBits_lv_n_max_isa_err_e54(void) __asm__("SETBITS_LV_N_MAX_ISA_ERR_E54");
 void Set_lv_n_max_isa_err(void) __asm__("SET_LV_N_MAX_ISA_ERR");
 void Init_TCO_Sub(void) __asm__("INIT_TCO_SUB");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define grp ZS_U16(dtc_grp_maf_dif)
 
 static void dtc_d194(void)

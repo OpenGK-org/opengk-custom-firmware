@@ -24,6 +24,7 @@
 #include <reg167.h>
 #include "zone_syms.h"
 #include "asw/sys/sys.h"
+#include "bits.h"
 
 void SMARTRA_comms_timeout_monitor(void) __asm__("SMARTRA_COMMS_TIMEOUT_MONITOR");
 void _near L_A35DA(void) __asm__("L_A35DA");
@@ -35,7 +36,6 @@ void _near L_A3636(void) __asm__("L_A3636");
 
 #define U8 ZS_U8
 #define U16 ZS_U16
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define ERR lv_err_com_resp_imob
 #define ST smartra_comms_status
 #define TIMER U16(smartra_byte_timer)

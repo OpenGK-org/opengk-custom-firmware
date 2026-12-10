@@ -12,9 +12,8 @@
 #include "cal.h"
 #include "rt.h"
 #include "asw/asw.h"
+#include "bits.h"
 
-#define BIT(n) (1U << (n))
-#define TST(w, n) (((w) & BIT(n)) != 0)
 #define W(p, o) (*(unsigned *)((p) + (o)))
 #define SW(p, o) (*(int *)((p) + (o)))
 #define lam_c744 ZS_U16(lv_lam_c744)

@@ -24,6 +24,7 @@
 #include "cal.h"
 #include "rt.h"
 #include "asw/ivvt/ivvt.h"
+#include "bits.h"
 
 typedef unsigned char u8;
 
@@ -36,7 +37,6 @@ u8 _near IVVT_CamMeas_St4_Timeout(const unsigned *rec, unsigned m, unsigned s) _
 u8 _near IVVT_CamMeas_St5_Done(const unsigned *rec, unsigned m, unsigned s) __asm__("IVVT_CAMMEAS_ST5_DONE");
 void _near IVVT_CamMeas_Trip(void) __asm__("IVVT_CAMMEAS_TRIP");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define B(p, k) (*(u8 *)((p) + (k)))
 #define W(p, k) (*(unsigned *)((p) + (k)))
 #define POS(r) (*(const u8 *)(r)[0])

@@ -26,12 +26,11 @@
 #include "rt.h"
 #include "asw/asw.h"
 #include "asw/lam/lam.h"
+#include "bits.h"
 
 void LamCtl_Regulation(unsigned bank, unsigned r7 __attribute__((c166_regparam("R7"))))
     __asm__("LAMCTL_REGULATION");
 void _near Set_lv_cp_set_close(unsigned bank) __asm__("SET_LV_CP_SET_CLOSE");
-
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 
 #define W(k)  (*(unsigned *)(bank + (k)))
 #define SW(k) (*(int *)(bank + (k)))

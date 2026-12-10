@@ -23,10 +23,10 @@
 #include <reg167.h>
 #include "zone_syms.h"
 #include "asw/diag/diag.h"
+#include "bits.h"
 
 #define U8 ZS_U8
 #define U16 ZS_U16
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 
 /* the next measurement: its interrupt requested (XP2, a software one) */
 #define START() _bfld(XP2IC, 0x80, 0x80)

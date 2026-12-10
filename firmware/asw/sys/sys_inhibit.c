@@ -19,8 +19,8 @@
 #include "cal.h"
 #include "nvm.h"
 #include "asw/sys/sys.h"
+#include "bits.h"
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define ANY(w, m) (((w) & (m)) != 0)
 #define B(n) (1U << (n))
 #define INH lv_cat_diag_inh_1

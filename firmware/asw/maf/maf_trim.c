@@ -25,8 +25,8 @@
 #include "asw/maf/maf.h"
 #include "asw/misc/misc.h"
 #include "asw/sys/sys.h"
+#include "bits.h"
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define U8 ZS_U8
 #define U16 ZS_U16
 #define LMT U16(lv_maf_trim)

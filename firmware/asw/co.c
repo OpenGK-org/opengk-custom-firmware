@@ -8,10 +8,10 @@
 #include "rt.h"
 #include "asw/asw.h"
 #include "nvm.h"
+#include "bits.h"
 
 void Reset_Dc97a_c38(void) __asm__("RESET_DC97A_C38");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define nvm_off ZS_U16(diag_f890)
 #define nvm_pag ZS_U16(diag_f892)
 #define ti_mem  ZS_U16(lv_ti_c97a)

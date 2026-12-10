@@ -17,11 +17,11 @@
 #include "rt.h"
 #include "asw/diag/diag.h"
 #include "asw/dtc/dtc.h"
+#include "bits.h"
 
 void Diag_DTC_dd2d6(void) __asm__("DIAG_DTC_DD2D6");
 void Reset_Df4c3_e20(void) __asm__("RESET_DF4C3_E20");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define U8(n) ZS_U8(n)
 #define result ZS_U8(dtc_test_result)
 #define AT_LEAST_2(v) do { if (U8(v) <= 2) U8(v) = 2; } while (0)

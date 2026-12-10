@@ -22,8 +22,8 @@
 #include "cal.h"
 #include "asw/diagcp/diagcp.h"
 #include "rt.h"
+#include "bits.h"
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define RATIO2 lv_err_maf_tps_ratio_2
 #define NOK    lv_diagcp_cdn_nok
 

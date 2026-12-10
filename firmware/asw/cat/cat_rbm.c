@@ -7,8 +7,8 @@
 #include "rt.h"
 #include "iumpr.h"
 #include "asw/cat/cat.h"
+#include "bits.h"
 
-#define BIT(n) (1U << (n))
 #define state state_rbm_cat_diag
 #define lam_bank1 ((const unsigned char *)ZS_U16(p_lam_bank1))
 #define cat_sum (*(const unsigned *)(lam_bank1 + 0x142))   /* in bank 1's structure */

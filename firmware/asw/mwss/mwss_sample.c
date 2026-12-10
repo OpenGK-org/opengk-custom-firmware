@@ -11,10 +11,10 @@
 #include "cal.h"
 #include "rt.h"
 #include "asw/mwss/mwss.h"
+#include "bits.h"
 
 void Diag_MWSS(void) __asm__("DIAG_MWSS");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define v_now ZS_U8(diag_f380)
 #define t_heal ZS_U16(diag_f6d8)
 

@@ -15,8 +15,8 @@
 #include "cal.h"
 #include "rt.h"
 #include "asw/aj/aj.h"
+#include "bits.h"
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define aj lv_act_aj
 #define S16(n) ZS_S16(n)
 

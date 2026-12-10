@@ -49,6 +49,9 @@ The bootloader goes **last**, not first:
   definitions took pointers where callers passed addresses, kept arguments
   the assembly had passed through, or read a register (R6, R8, R9) their C
   callers never set and left there by luck; those are parameters now.
+  `BIT(n)` and `TST(w, n)` are in `firmware/inc/bits.h` (221 modules had
+  their own copy); other shorthands (`W`, `B`, `U8`) differ by module and stay
+  local.
 - A differential test harness on openc166's simulator: run the original asm
   function and the C version from the same random RAM, calibration and register
   state, compare what each wrote to memory and returned.

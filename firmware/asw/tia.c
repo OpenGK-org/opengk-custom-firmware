@@ -23,6 +23,7 @@
 #include "rt.h"
 #include "asw/asw.h"
 #include "asw/dtc/dtc.h"
+#include "bits.h"
 
 void _near tco_sub_St0_Idle(unsigned k) __asm__("TCO_SUB_ST0_IDLE");
 void _near tco_sub_St1_IS1_Deb(unsigned k) __asm__("TCO_SUB_ST1_IS1_DEB");
@@ -31,7 +32,6 @@ void _near tco_sub_St3_Hold(unsigned k) __asm__("TCO_SUB_ST3_HOLD");
 void _near tco_sub_St4_PUC_Wait(unsigned k) __asm__("TCO_SUB_ST4_PUC_WAIT");
 void _near tco_sub_St5_PUC_Subst(unsigned k) __asm__("TCO_SUB_ST5_PUC_SUBST");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define CAM   lv_cam_err
 #define ISA   lv_n_max_isa_err
 #define LAM   lv_lam_lim_1_err

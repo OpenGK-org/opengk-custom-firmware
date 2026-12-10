@@ -14,8 +14,8 @@
 #include "cal.h"
 #include "rt.h"
 #include "asw/cp/cp.h"
+#include "bits.h"
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define U16(n) ZS_U16(n)
 #define MULT(a, b, c) multipied_r12_r13_UGT_r14_rets_r4(a, b, c)
 

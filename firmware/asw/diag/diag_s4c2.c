@@ -21,8 +21,8 @@
 #include "asw/asw.h"
 #include "asw/comm/comm.h"
 #include "asw/diag/diag.h"
+#include "bits.h"
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define RDY ((unsigned *)0xF854)                        /* the readiness words, 4C2H.. */
 #define FF_LIST ((unsigned char *)0xC3DB)               /* the freeze-frame DTC ids */
 #define OBD_FF ((unsigned char *)obd_ff_rpm__addr)      /* 36 bytes */

@@ -19,10 +19,10 @@
 #include "cal.h"
 #include "rt.h"
 #include "asw/sys/sys.h"
+#include "bits.h"
 
 void Calc_Fac_MTV(void) __asm__("CALC_FAC_MTV");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define U8 ZS_U8
 #define U16 ZS_U16
 #define P3 ZS_SFR16(P3_FFC4)

@@ -43,10 +43,10 @@
 #include "asw/tooth/tooth.h"
 #include "asw/vls/vls.h"
 #include "asw/vs/vs.h"
+#include "bits.h"
 
 void Calc_t_min_pu(void) __asm__("CALC_T_MIN_PU");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define cdn lv_cdn_diag_maf_dif_ch_int
 #define n_min_pl_cond ZS_U8(n_min_pl_cond)
 

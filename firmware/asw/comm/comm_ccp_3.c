@@ -20,13 +20,13 @@
 #include <c166.h>
 #include "zone_syms.h"
 #include "asw/comm/comm.h"
+#include "bits.h"
 
 void Move_xFF_items__from_PTR_R12_to_PTR_R13_5F1C(unsigned char *dst, const unsigned char *src, unsigned n)
     __asm__("MOVE_XFF_ITEMS__FROM_PTR_R12_TO_PTR_R13_5F1C");
 void CCP_Cmd_Entry(unsigned which) __asm__("CCP_CMD_ENTRY");
 void L_A64C6(void) __asm__("L_A64C6");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define U8(n) ZS_U8(n)
 #define U16(n) ZS_U16(n)
 #define AT(n) ((unsigned char *)n##__addr)

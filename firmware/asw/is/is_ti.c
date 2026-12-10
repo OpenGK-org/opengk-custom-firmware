@@ -7,8 +7,8 @@
 #include "cal.h"
 #include "rt.h"
 #include "asw/is/is.h"
+#include "bits.h"
 
-#define BIT(n) (1U << (n))
 #define st ZS_S8(st_ti_is)        /* the filtered correction */
 
 #define IP_TI_IS_COLD IP3D(0x4844)  /* over n_dif_cor, tq_add_ch (offset 8000H) */

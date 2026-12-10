@@ -16,8 +16,8 @@
 #include "rt.h"
 #include "asw/asw.h"
 #include "asw/ti/ti.h"
+#include "bits.h"
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define cdn lv_cdn_diag_maf_dif_ch_int
 #define AT TST(lv_conf_mis, 10)
 #define B(n) ZS_U8(n)

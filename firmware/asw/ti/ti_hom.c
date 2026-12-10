@@ -18,10 +18,10 @@
 #include "asw/asw.h"
 #include "asw/is/is.h"
 #include "asw/ti/ti.h"
+#include "bits.h"
 
 void Calc_TI_Inj_SOI_EOI(void) __asm__("CALC_TI_INJ_SOI_EOI");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define cdn lv_cdn_diag_maf_dif_ch_int
 #define W(n) ZS_U16(n)
 #define B(n) ZS_U8(n)

@@ -15,13 +15,13 @@
 #include "rt.h"
 #include "asw/asw.h"
 #include "asw/sys/sys.h"
+#include "bits.h"
 
 void OBD_Set_SysFlags(void) __asm__("OBD_SET_SYSFLAGS");
 void Log_Event_f62d_b(void) __asm__("LOG_EVENT_F62D_B");
 void Calc_ER_Adapt_Mem(void) __asm__("CALC_ER_ADAPT_MEM");
 void Log_Event_f96c(void) __asm__("LOG_EVENT_F96C");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define carb lv_carb_err
 #define FF(i) (*(unsigned char *)(0xC3DBU + (i)))                  /* the fault memory list */
 #define REC(idx, k) (*(unsigned char *)(0xD0D0U + 14U * (idx) + (k)))  /* the DTC records */

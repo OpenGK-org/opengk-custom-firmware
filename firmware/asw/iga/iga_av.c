@@ -20,12 +20,12 @@
 #include "asw/cp/cp.h"
 #include "asw/iga/iga.h"
 #include "asw/teg/teg.h"
+#include "bits.h"
 
 void L_C0028(void) __asm__("L_C0028");
 void Calc_IGA_AV_CYL(void) __asm__("CALC_IGA_AV_CYL");
 void Calc_IGA_Av_Gen(void) __asm__("CALC_IGA_AV_GEN");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define AV ((unsigned char *)iga_av_0__addr)            /* iga_av_0..3 */
 #define INV ((unsigned char *)iga_er_seg__addr)         /* their complements */
 #define RAW ((unsigned char *)iga_0__addr)              /* iga_0..3 */

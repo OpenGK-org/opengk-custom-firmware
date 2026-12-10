@@ -16,6 +16,7 @@
 #include "cal.h"
 #include "rt.h"
 #include "asw/asw.h"
+#include "bits.h"
 
 void Set_lv_cdn_diag_maf_dif_ch_int(void) __asm__("SET_LV_CDN_DIAG_MAF_DIF_CH_INT");
 void Set_Out_Latch_Clr(void) __asm__("SET_OUT_LATCH_CLR");
@@ -24,7 +25,6 @@ void Set_Out_Latch_B1(void) __asm__("SET_OUT_LATCH_B1");
 void Set_Out_Latch_B12(void) __asm__("SET_OUT_LATCH_B12");
 void Set_Out_Latch_B0(void) __asm__("SET_OUT_LATCH_B0");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define cdn lv_cdn_diag_maf_dif_ch_int
 #define U8(n) ZS_U8(n)
 #define MAP(a) Get_Byte_3D_Table_DWord_XByte_YByte(IP3D(a), tco, vs_state_cfa)

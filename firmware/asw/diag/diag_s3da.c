@@ -18,8 +18,8 @@
 #include "nvm.h"
 #include "asw/asw.h"
 #include "asw/diag/diag.h"
+#include "bits.h"
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define B(a) (*(unsigned char *)(a))
 #define W(a) (*(unsigned *)(a))
 #define SLOT(i)  B(0xCE8CU + 2U * (i))      /* the slot's record index */

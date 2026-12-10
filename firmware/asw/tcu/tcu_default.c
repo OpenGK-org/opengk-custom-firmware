@@ -7,8 +7,8 @@
 #include "zone_syms.h"
 #include "rt.h"
 #include "asw/tcu/tcu.h"
+#include "bits.h"
 
-#define BIT(n) (1U << (n))
 #define lv_maf_9014a (*(const unsigned char *)0x014AU)     /* calibration, 9014AH */
 
 /* a torque request byte (FFh: full, 0: none) as a torque: q * tq_stnd *

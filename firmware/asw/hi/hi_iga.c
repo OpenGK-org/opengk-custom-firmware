@@ -42,6 +42,7 @@
 #include "asw/tq/tq.h"
 #include "asw/tqi/tqi.h"
 #include "asw/vs/vs.h"
+#include "bits.h"
 
 void Build_DAQ_SignalList(void) __asm__("BUILD_DAQ_SIGNALLIST");
 void Task_TI_Reset(void) __asm__("TASK_TI_RESET");
@@ -58,7 +59,6 @@ void Task_TqConverter(void) __asm__("TASK_TQCONVERTER");
 void Calc_CPU_Load(void) __asm__("CALC_CPU_LOAD");
 void Task_SpeedLimit_Loss(void) __asm__("TASK_SPEEDLIMIT_LOSS");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define cdn lv_cdn_diag_maf_dif_ch_int
 #define er lv_iga_dif_max_er
 #define B(n) ZS_U8(n)

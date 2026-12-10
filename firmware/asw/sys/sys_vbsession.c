@@ -26,6 +26,7 @@
 #include "asw/fuel/fuel.h"
 #include "asw/sw/sw.h"
 #include "asw/sys/sys.h"
+#include "bits.h"
 
 void _near L_A500C(void) __asm__("L_A500C");
 void _near L_A50B2(void) __asm__("L_A50B2");
@@ -34,7 +35,6 @@ void _near L_A519A(void) __asm__("L_A519A");
 void _near L_A51DA(void) __asm__("L_A51DA");
 void _near L_A4FC6(void) __asm__("L_A4FC6");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define U8 ZS_U8
 #define U16 ZS_U16
 #define ST U8(bl_prog_session_state)

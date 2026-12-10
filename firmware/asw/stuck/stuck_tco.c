@@ -7,8 +7,8 @@
 #include "rt.h"
 #include "iumpr.h"
 #include "asw/stuck/stuck.h"
+#include "bits.h"
 
-#define BIT(n) (1U << (n))
 #define state state_rbm_tco_stuck
 
 /* with lv_pl bit 4: lv_n_max_isa_err bit 12 set when the pressure error

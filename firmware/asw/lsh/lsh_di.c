@@ -24,6 +24,7 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "bits.h"
 
 void Set_lv_cam_ad_di_ivvt_6464(void) __asm__("SET_LV_CAM_AD_DI_IVVT_6464");
 void _near Set_lv_cam_ad_di_ivvt_b64a(void) __asm__("SET_LV_CAM_AD_DI_IVVT_B64A");
@@ -32,7 +33,6 @@ void _near Set_lv_cam_ad_di_ivvt_b64f(void) __asm__("SET_LV_CAM_AD_DI_IVVT_B64F"
 void _near L_B64D4(void) __asm__("L_B64D4");
 void _near L_B6500(void) __asm__("L_B6500");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define DI     lv_cam_ad_di_ivvt
 #define STATE  lam_bank_1_lsh_down_struct_state_lsh_down
 #define PWM    lam_bank_1_lsh_down_struct_lshpwm_down

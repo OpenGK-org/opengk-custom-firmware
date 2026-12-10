@@ -13,9 +13,8 @@
 #include "cal.h"
 #include "rt.h"
 #include "asw/tqi/tqi.h"
+#include "bits.h"
 
-#define BIT(n) (1U << (n))
-#define TST(w, n) (((w) & BIT(n)) != 0)
 #define act lv_act_cle_slv_ivvt
 #define IP_MAF_SP_TQI IP3D(0x463A)     /* over n_32, tqi_sp_maf */
 #define IP_TQI_REF    IP3D(0x4646)     /* over n_32, maf_word */

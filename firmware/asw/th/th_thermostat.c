@@ -13,10 +13,10 @@
 #include "rt.h"
 #include "asw/comm/comm.h"
 #include "asw/th/th.h"
+#include "bits.h"
 
 void Diag_Thermostat(void) __asm__("DIAG_THERMOSTAT");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define m lv_err_pres_mwss
 #define b4 lv_er_carb_b4
 

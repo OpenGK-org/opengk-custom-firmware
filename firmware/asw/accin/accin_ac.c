@@ -8,11 +8,10 @@
 #include "cal.h"
 #include "rt.h"
 #include "asw/accin/accin.h"
+#include "bits.h"
 
 void AcComp_AccIn_Dly5(void) __asm__("ACCOMP_ACCIN_DLY5");
 void AcComp_AccIn_Tick(void) __asm__("ACCOMP_ACCIN_TICK");
-
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 
 void AcComp_AccIn_Dly5(void)
 {

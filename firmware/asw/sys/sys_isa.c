@@ -17,8 +17,8 @@
 #include "cal.h"
 #include "rt.h"
 #include "asw/sys/sys.h"
+#include "bits.h"
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define U16(n) ZS_U16(n)
 #define KNK lv_iga_tra_knk
 #define TRA U16(opg_sp_tra_st_mdl_isa)

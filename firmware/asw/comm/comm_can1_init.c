@@ -16,8 +16,8 @@
 #include "cal.h"
 #include "asw/comm/comm.h"
 #include "asw/tcu/tcu.h"
+#include "bits.h"
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define U8 ZS_U8
 #define U16 ZS_U16
 #define TEMPLATE ((const unsigned *)0x50B4U)                /* 0A10B4H (DPP1), 15 x 16 bytes */

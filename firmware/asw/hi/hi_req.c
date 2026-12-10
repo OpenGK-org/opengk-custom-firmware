@@ -33,11 +33,11 @@
 #include "asw/tqi/tqi.h"
 #include "asw/vls/vls.h"
 #include "asw/vs/vs.h"
+#include "bits.h"
 
 void CAN_Init_Task(void) __asm__("CAN_INIT_TASK");
 void Set_Out_FuelReq_3(void) __asm__("SET_OUT_FUELREQ_3");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define wr ZS_U8(tq_hi_wr)
 #define rd ZS_U8(tq_hi_rd)
 #define HIST ((unsigned char *)0xF62EU)    /* 32 entries */

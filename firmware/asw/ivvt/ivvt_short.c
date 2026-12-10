@@ -14,9 +14,8 @@
 #include "cal.h"
 #include "rt.h"
 #include "asw/ivvt/ivvt.h"
+#include "bits.h"
 
-#define BIT(n) (1U << (n))
-#define TST(w, n) (((w) & BIT(n)) != 0)
 #define trip lv_diag_trip_avl_ivvt
 #define n_min_cam ZS_U8(lv_ivvt_c2ed)
 #define n_max_cam ZS_U8(lv_ivvt_c2ee)

@@ -23,6 +23,7 @@
 #include "asw/seg/seg.h"
 #include "asw/tps/tps.h"
 #include "asw/tq/tq.h"
+#include "bits.h"
 
 #define ARM(f, n) unsigned char _near f(void) __asm__(n);
 ARM(Reset_Adapt_Group, "RESET_ADAPT_GROUP") ARM(Reset_Adapt_Group_2, "RESET_ADAPT_GROUP_2")
@@ -32,7 +33,6 @@ ARM(KWP_Reset_IGA_ER_Mem, "KWP_RESET_IGA_ER_MEM") ARM(KWP_Reset_CPPWM_AdMem, "KW
 ARM(KWP_Reset_Adapt_PlGate, "KWP_RESET_ADAPT_PLGATE") ARM(KWP_Reset_Cam_Edges, "KWP_RESET_CAM_EDGES")
 ARM(return_error_code_0x31_out_of_range, "RETURN_ERROR_CODE_0X31_OUT_OF_RANGE")
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define CDN lv_cdn_diag_maf_dif_ch_int
 #define SESSION TST(can_fd58, 9)
 

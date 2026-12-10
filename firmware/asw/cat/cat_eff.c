@@ -19,8 +19,8 @@
 #include "asw/asw.h"
 #include "asw/cat/cat.h"
 #include "asw/dtc/dtc.h"
+#include "bits.h"
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define inh lv_inh_fsd_cp
 #define cat state_cat_diag
 #define W(k) (*(unsigned *)(bank + (k)))

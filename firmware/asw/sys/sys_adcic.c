@@ -25,13 +25,13 @@
 #include <reg167.h>
 #include "zone_syms.h"
 #include "asw/sys/sys.h"
+#include "bits.h"
 
 void Reset_P3_4f0(void) __asm__("RESET_P3_4F0");
 void Reset_CC10IC_514(void) __asm__("RESET_CC10IC_514");
 
 #define U8 ZS_U8
 #define U16 ZS_U16
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define MAF_LIN_TAB 0x1B8AU                         /* the table's near address (DPP0: page 24H) */
 #define ADC_RES ((unsigned *)0xFA6AU)               /* the 16 channels' results */
 

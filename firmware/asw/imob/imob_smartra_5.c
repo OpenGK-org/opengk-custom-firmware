@@ -18,6 +18,7 @@
 #include "zone_syms.h"
 #include "asw/imob/imob.h"
 #include "asw/sys/sys.h"
+#include "bits.h"
 
 void _near Imob_Handle_FrameR(void) __asm__("IMOB_HANDLE_FRAMER");
 void _near Imob_CheckKeySignature(void) __asm__("IMOB_CHECKKEYSIGNATURE");
@@ -26,7 +27,6 @@ void _near SMARTRA_Send_Frame(void) __asm__("SMARTRA_SEND_FRAME");
 void _near SMARTRA_rt_VerifyResp(void) __asm__("SMARTRA_RT_VERIFYRESP");
 void _near SMARTRA_rt_SetCmdFail(void) __asm__("SMARTRA_RT_SETCMDFAIL");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define U8(n)  ZS_U8(n)
 #define FRAME U8(smartra_frame_buf)         /* the frame's type: 05h positive */
 #define CODE  U8(smartra_tx_cmd)            /* its first byte: 15h a NAK */

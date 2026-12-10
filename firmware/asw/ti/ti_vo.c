@@ -12,8 +12,8 @@
 #include "rt.h"
 #include "asw/asw.h"
 #include "asw/ti/ti.h"
+#include "bits.h"
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define carb lv_carb_err
 #define FAST ((unsigned *)vo_fast_wf_z0__addr)     /* z0..z3 */
 #define SLOW ((unsigned *)vo_slow_wf_z0__addr)

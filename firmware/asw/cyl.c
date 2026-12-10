@@ -15,11 +15,11 @@
 #include "rt.h"
 #include "asw/asw.h"
 #include "asw/slv/slv.h"
+#include "bits.h"
 
 void Calc_Cyl_Select_Seq(void) __asm__("CALC_CYL_SELECT_SEQ");
 void Calc_Cyl_Select_Case(void) __asm__("CALC_CYL_SELECT_CASE");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define dc lv_dc_rbm
 #define step ZS_U8(lv_cyl_c230)
 

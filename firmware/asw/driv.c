@@ -12,9 +12,8 @@
 #include "cal.h"
 #include "rt.h"
 #include "asw/asw.h"
+#include "bits.h"
 
-#define BIT(n) (1U << (n))
-#define TST(w, n) (((w) & BIT(n)) != 0)
 #define ivvt_c21c ZS_U8(lv_ivvt_c21c)
 
 /* descriptors in page 28H */

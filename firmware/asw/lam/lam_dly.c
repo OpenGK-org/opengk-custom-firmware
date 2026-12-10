@@ -16,8 +16,8 @@
 #include "rt.h"
 #include "asw/asw.h"
 #include "asw/lam/lam.h"
+#include "bits.h"
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define ctl2 state_lam_ctl2
 #define W(k) (*(unsigned *)(bank + (k)))
 #define SW(k) (*(int *)(bank + (k)))

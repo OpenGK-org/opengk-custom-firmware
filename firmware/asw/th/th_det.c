@@ -9,10 +9,10 @@
 #include "iumpr.h"
 #include "evlog.h"
 #include "asw/th/th.h"
+#include "bits.h"
 
 void Log_Event_f97e(void) __asm__("LOG_EVENT_F97E");
 
-#define BIT(n) (1U << (n))
 #define state state_rbm_th_det
 
 void Set_Df97e_702(void)

@@ -23,6 +23,7 @@
 #include "asw/asw.h"
 #include "asw/imob/imob.h"
 #include "asw/ti/ti.h"
+#include "bits.h"
 
 void KWP_App_SubFunction_Dispatcher(void) __asm__("KWP_APP_SUBFUNCTION_DISPATCHER");
 void KWP_SID31_StartRoutineByLocalId(void) __asm__("KWP_SID31_STARTROUTINEBYLOCALID");
@@ -39,7 +40,6 @@ void _near KWP_App_SID_reject_NRC11(void) __asm__("KWP_APP_SID_REJECT_NRC11");
 ARM(12) ARM(13) ARM(14) ARM(15) ARM(16) ARM(17) ARM(18) ARM(19)
 ARM(1A) ARM(1B) ARM(1C) ARM(1D) ARM(1E) ARM(20) ARM(21)
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define U8(n) ZS_U8(n)
 #define U16(n) ZS_U16(n)
 #define REQ ((unsigned char *)ZS_U16(kwp_req_ptr))

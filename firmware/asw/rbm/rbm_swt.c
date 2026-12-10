@@ -8,8 +8,8 @@
 #include "rt.h"
 #include "iumpr.h"
 #include "asw/rbm/rbm.h"
+#include "bits.h"
 
-#define BIT(n) (1U << (n))
 #define swt   state_rbm_ls_down_swt
 #define plaus state_rbm_vls_down_plaus
 /* bank 1's count of rear O2 sensor switches, in its structure */

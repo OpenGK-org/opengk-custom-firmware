@@ -20,8 +20,8 @@
 #include "rt.h"
 #include "nvm.h"
 #include "asw/comm/comm.h"
+#include "bits.h"
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define U8(a) (*(unsigned char *)(a))
 #define REC0(id) U8(0xD0DAU + 14U * (id))
 #define GROUP ((const unsigned char *)0x5AF8U)           /* page 28H, DPP1 */

@@ -6,8 +6,8 @@
 #include "rt.h"
 #include "iumpr.h"
 #include "asw/stuck/stuck.h"
+#include "bits.h"
 
-#define BIT(n) (1U << (n))
 #define state state_rbm_toil_stuck
 
 void ClrBits_state_rbm_toil_stuck_37e(void)

@@ -15,11 +15,10 @@
 #include "cal.h"
 #include "rt.h"
 #include "asw/asw.h"
+#include "bits.h"
 
 void Set_Dc332_ef0(void) __asm__("SET_DC332_EF0");
 
-#define BIT(n) (1U << (n))
-#define TST(w, n) (((w) & BIT(n)) != 0)
 #define aj lv_act_aj
 #define st_conv  ZS_S16(st_tq_conv)
 #define conv_sm  ZS_U8(st_tq_conv_sm)

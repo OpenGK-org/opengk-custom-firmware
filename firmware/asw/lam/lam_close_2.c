@@ -15,8 +15,8 @@
 #include "rt.h"
 #include "asw/asw.h"
 #include "asw/lam/lam.h"
+#include "bits.h"
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define close lv_cp_set_close
 #define t_stop ZS_U16(lv_cp_cf94)
 

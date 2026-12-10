@@ -18,12 +18,11 @@
 #include "asw/dtc/dtc.h"
 #include "asw/sys/sys.h"
 #include "asw/tps/tps.h"
+#include "bits.h"
 
 void Set_t_vs_min_diag_788(void) __asm__("SET_T_VS_MIN_DIAG_788");
 unsigned _near Acq_VehicleSpeed(unsigned char *p) __asm__("ACQ_VEHICLESPEED");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
-#define B(a) (*(unsigned char *)(a))
 #define W(a) (*(unsigned *)(a))
 #define result ZS_U8(dtc_test_result)
 #define DET lv_err_tps_det

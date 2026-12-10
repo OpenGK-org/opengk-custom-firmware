@@ -13,10 +13,10 @@
 #include "rt.h"
 #include "asw/asw.h"
 #include "asw/dtc/dtc.h"
+#include "bits.h"
 
 void L_CD90C(void) __asm__("L_CD90C");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define coil1 ZS_U8(g_f4c3)
 #define coil2 ZS_U8(g_f4c4)
 #define dly ZS_U8(lv_iga_cf8e)

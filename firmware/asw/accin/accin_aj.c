@@ -10,12 +10,11 @@
 #include "rt.h"
 #include "asw/accin/accin.h"
 #include "asw/tooth/tooth.h"
+#include "bits.h"
 
 void AcComp_OffDelay_Tick(void) __asm__("ACCOMP_OFFDELAY_TICK");
 void Set_lv_act_aj_c7b0(void) __asm__("SET_LV_ACT_AJ_C7B0");
 void Clr_Out_AJ_2(void) __asm__("CLR_OUT_AJ_2");
-
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 
 void AcComp_OffDelay_Tick(void)
 {

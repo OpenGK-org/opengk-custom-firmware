@@ -18,11 +18,11 @@
 #include "rt.h"
 #include "asw/rbm/rbm.h"
 #include "asw/sys/sys.h"
+#include "bits.h"
 
 void RBM_Inc_CDN_Ctr(void) __asm__("RBM_INC_CDN_CTR");
 void Calc_RBM_DriveCond(void) __asm__("CALC_RBM_DRIVECOND");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define NMON 0x13
 #define MON(i) ((unsigned *)((const unsigned *)0x46C0)[2 * (i)])    /* num, den, flags */
 #define FLAGS(i) (*(unsigned char *)(MON(i) + 2))

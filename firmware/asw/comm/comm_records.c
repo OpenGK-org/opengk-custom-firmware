@@ -23,8 +23,8 @@
 #include "asw/comm/comm.h"
 #include "asw/dtc/dtc.h"
 #include "asw/misc/misc.h"
+#include "bits.h"
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define U8(n) ZS_U8(n)
 #define U16(n) ZS_U16(n)
 #define FRAME TST(obd_sf, 4)

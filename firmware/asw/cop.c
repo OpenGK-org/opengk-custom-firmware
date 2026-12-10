@@ -37,10 +37,10 @@
 #include "asw/toil/toil.h"
 #include "asw/tooth/tooth.h"
 #include "asw/tps/tps.h"
+#include "bits.h"
 
 void Sched_Diag_Tasks(unsigned r8 __attribute__((c166_regparam("R8")))) __asm__("SCHED_DIAG_TASKS");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define er lv_iga_dif_max_er
 #define maf_cyl ZS_U8(lv_iga_cc2b)
 

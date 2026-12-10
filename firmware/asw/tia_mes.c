@@ -14,8 +14,8 @@
 #include "rt.h"
 #include "asw/asw.h"
 #include "asw/dtc/dtc.h"
+#include "bits.h"
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define ISA lv_n_max_isa_err
 
 /* the range DTC (P0110 family, record 0D15CH) with the result set before */

@@ -10,8 +10,8 @@
 #include "rt.h"
 #include "asw/dtc/dtc.h"
 #include "asw/imob/imob.h"
+#include "bits.h"
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define cmd     ZS_U8(smartra_cmd)
 #define result  ZS_U8(dtc_test_result)
 #define tries   ZS_U8(diag_ca3c)

@@ -21,6 +21,7 @@
 #include "asw/teg/teg.h"
 #include "asw/ti/ti.h"
 #include "asw/vs/vs.h"
+#include "bits.h"
 
 void _near Sched_TempDiag_Task(void) __asm__("SCHED_TEMPDIAG_TASK");
 void _near CylSeq_Cyl1(void) __asm__("CYLSEQ_CYL1");
@@ -28,7 +29,6 @@ void _near CylSeq_Cyl2(void) __asm__("CYLSEQ_CYL2");
 void _near CylSeq_Cyl3(void) __asm__("CYLSEQ_CYL3");
 void _near CylSeq_Cyl4(void) __asm__("CYLSEQ_CYL4");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define STEP ZS_U8(lv_cyl_f4af)
 
 void _near Sched_TempDiag_Task(void)

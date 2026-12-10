@@ -14,8 +14,8 @@
 #include "nvm.h"
 #include "asw/accin/accin.h"
 #include "asw/tooth/tooth.h"
+#include "bits.h"
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define err lv_crk_tooth_err
 #define aj lv_act_aj
 #define ac_conf ZS_U8(g_f99d)

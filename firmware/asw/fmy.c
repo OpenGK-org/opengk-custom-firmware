@@ -20,8 +20,8 @@
 #include "asw/comm/comm.h"
 #include "asw/dtc/dtc.h"
 #include "asw/work/work.h"
+#include "bits.h"
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define B(a) (*(unsigned char *)(a))
 #define W(a) (*(unsigned *)(a))
 #define FF ((unsigned char *)0xC3DBU)

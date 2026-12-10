@@ -15,10 +15,10 @@
 #include "asw/dtc/dtc.h"
 #include "asw/dtp/dtp.h"
 #include "asw/misc/misc.h"
+#include "bits.h"
 
 void DiagCP_SetDTC_d300(unsigned which, unsigned fault) __asm__("DIAGCP_SETDTC_D300");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define RING ((unsigned *)0xF7EEU)
 #define DTP_RING ((int *)0xF80EU)
 #define IDX ZS_U8(idx_cp_prs_ring)

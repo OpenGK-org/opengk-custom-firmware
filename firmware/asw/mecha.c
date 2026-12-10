@@ -6,8 +6,8 @@
 #include "rt.h"
 #include "iumpr.h"
 #include "asw/asw.h"
+#include "bits.h"
 
-#define BIT(n) (1U << (n))
 #define state state_rbm_cps_mecha
 
 void Set_state_rbm_cps_mecha_34c(void)

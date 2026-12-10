@@ -14,10 +14,10 @@
 #include "rt.h"
 #include "nvm.h"
 #include "asw/evap/evap.h"
+#include "bits.h"
 
 void DiagCP_Evap_Counters(void) __asm__("DIAGCP_EVAP_COUNTERS");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define nok lv_diagcp_cdn_nok
 #define NCTR 14
 #define CTR ((unsigned char *)ctr_evap_t_is__addr)

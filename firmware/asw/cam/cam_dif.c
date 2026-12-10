@@ -6,8 +6,8 @@
 #include "rt.h"
 #include "iumpr.h"
 #include "asw/cam/cam.h"
+#include "bits.h"
 
-#define BIT(n) (1U << (n))
 #define state state_rbm_cam_dif_ivvt_in
 #define inh   ivvt_in_1_struct_diag_mec_inci_ivvt_lv_inh_rbm_cam_dif_ivvt
 

@@ -10,11 +10,11 @@
 #include "rt.h"
 #include "evlog.h"
 #include "asw/asw.h"
+#include "bits.h"
 
 void Log_Event_f96a(void) __asm__("LOG_EVENT_F96A");
 void Calc_CatHeat_State_2(void) __asm__("CALC_CATHEAT_STATE_2");
 
-#define BIT(n) (1U << (n))
 #define t_ti   ZS_U16(lv_cat_f6fc)     /* heating time left, injection */
 #define t_iga  ZS_U16(lv_cat_f6fe)     /* heating time left, ignition */
 #define active ZS_U16(lv_cat_f96a)

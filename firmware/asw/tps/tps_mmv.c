@@ -14,8 +14,8 @@
 #include "rt.h"
 #include "nvm.h"
 #include "asw/tps/tps.h"
+#include "bits.h"
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define ad    (*(volatile unsigned *)tps_ad_mmv_is__addr)
 #define ad_lo (*(volatile unsigned char *)tps_ad_mmv_is__addr)
 #define ad_hi (*(volatile unsigned char *)lv_tps_f78f__addr)

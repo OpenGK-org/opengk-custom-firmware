@@ -13,9 +13,8 @@
 #include "rt.h"
 #include "asw/asw.h"
 #include "custom/custom.h"
+#include "bits.h"
 
-#define BIT(n) (1U << (n))
-#define TST(w, n) (((w) & BIT(n)) != 0)
 #define thr_con  ZS_U16(g_cc6e)        /* the throttle's flow constant */
 #define egr_con  ZS_U16(g_cc70)        /* the EGR valve's */
 #define seg_con  ZS_U16(g_cc6c)        /* the segment time's */

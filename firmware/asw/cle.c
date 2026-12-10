@@ -13,11 +13,10 @@
 #include "cal.h"
 #include "rt.h"
 #include "asw/asw.h"
+#include "bits.h"
 
 void L_AFFFE(void) __asm__("L_AFFFE");
 
-#define BIT(n) (1U << (n))
-#define TST(w, n) (((w) & BIT(n)) != 0)
 #define cle_req ZS_U8(lv_ivvt_c215)
 #define IP_PWM_CLE IP2D(0x45A8)     /* over ctr_step_cle_slv_ivvt */
 

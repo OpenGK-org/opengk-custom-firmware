@@ -11,8 +11,8 @@
 #include "rt.h"
 #include "asw/dtc/dtc.h"
 #include "asw/work/work.h"
+#include "bits.h"
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define result ZS_U8(dtc_test_result)
 #define held TST(lv_cam_ad_di_ivvt, 9)
 #define lam_err (*(volatile unsigned *)lv_lam_lim_1_err__addr)

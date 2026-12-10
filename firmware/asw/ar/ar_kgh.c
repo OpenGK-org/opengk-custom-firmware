@@ -12,8 +12,8 @@
 #include "rt.h"
 #include "asw/ar/ar.h"
 #include "asw/maf/maf.h"
+#include "bits.h"
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define amp lv_amp_ad_rst
 #define maf_ref ZS_U16(lv_maf_f7ec)
 

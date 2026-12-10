@@ -30,6 +30,7 @@
 #include "cal.h"
 #include "rt.h"
 #include "asw/ivvt/ivvt.h"
+#include "bits.h"
 
 typedef unsigned char u8;
 typedef signed char s8;
@@ -40,7 +41,6 @@ void _near IVVT_CamAd_Arm_3(const unsigned *rec, unsigned m, unsigned s) __asm__
 void _near Set_lv_cam_ad_di_ivvt(const unsigned *rec, unsigned m, unsigned s) __asm__("SET_LV_CAM_AD_DI_IVVT");
 void _near Calc_Cam_Ad_IVVT(const unsigned *rec, unsigned m, unsigned s) __asm__("CALC_CAM_AD_IVVT");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define B(p, k) (*(u8 *)((p) + (k)))
 #define W(p, k) (*(unsigned *)((p) + (k)))
 #define REF(r)  (*(const u8 *)(r)[0])

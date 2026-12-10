@@ -13,12 +13,12 @@
 #include "asw/ar/ar.h"
 #include "asw/asw.h"
 #include "asw/maf/maf.h"
+#include "bits.h"
 
 void SetBits_lv_cp_set_close_508(void) __asm__("SETBITS_LV_CP_SET_CLOSE_508");
 void Set_lv_cp_set_close_d050(void) __asm__("SET_LV_CP_SET_CLOSE_D050");
 void Set_lv_cp_set_close_d052(void) __asm__("SET_LV_CP_SET_CLOSE_D052");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define close lv_cp_set_close
 #define amp_rst lv_amp_ad_rst
 

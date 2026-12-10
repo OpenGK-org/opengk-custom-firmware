@@ -29,6 +29,7 @@
 #include "asw/comm/comm.h"
 #include "asw/cp/cp.h"
 #include "asw/sys/sys.h"
+#include "bits.h"
 
 void KWP_Flash_Svc_Dispatch(void) __asm__("KWP_FLASH_SVC_DISPATCH");
 void Log_Event_fd62(void) __asm__("LOG_EVENT_FD62");
@@ -41,7 +42,6 @@ ARM(03) ARM(04) ARM(05) ARM(06) ARM(07) ARM(08) ARM(09) ARM(12) ARM(13) ARM(14) 
 ARM(17) ARM(18) ARM(19) ARM(20) ARM(21) ARM(22) ARM(23) ARM(24) ARM(25) ARM(27) ARM(32) ARM(34)
 ARM(35)
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define U8(n) ZS_U8(n)
 #define U16(n) ZS_U16(n)
 #define B(a) (*(unsigned char *)(a))

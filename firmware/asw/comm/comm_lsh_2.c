@@ -21,8 +21,8 @@
 #include "rt.h"
 #include "asw/comm/comm.h"
 #include "asw/dtc/dtc.h"
+#include "bits.h"
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define W(p, k) (*(unsigned *)((p) + (k)))
 #define B(p, k) (*(unsigned char *)((p) + (k)))
 #define ST(r)  W(r, 0x1A8)

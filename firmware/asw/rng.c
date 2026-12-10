@@ -6,8 +6,8 @@
 #include "rt.h"
 #include "iumpr.h"
 #include "asw/asw.h"
+#include "bits.h"
 
-#define BIT(n) (1U << (n))
 #define state state_rbm_tco_stuck_rng
 
 void Reset_state_rbm_tco_stuck_rng_0e2(void)

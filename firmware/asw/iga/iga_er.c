@@ -17,11 +17,10 @@
 #include "cal.h"
 #include "rt.h"
 #include "asw/iga/iga.h"
+#include "bits.h"
 
 void Calc_IGA_ER_Adapt(void) __asm__("CALC_IGA_ER_ADAPT");
 
-#define BIT(n) (1U << (n))
-#define TST(w, n) (((w) & BIT(n)) != 0)
 #define ct lv_ct
 #define tco_fac  ZS_U8(lv_tco_c204)
 #define std_av_lo ZS_U16(g_c534)

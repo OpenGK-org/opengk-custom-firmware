@@ -21,10 +21,10 @@
 #include "nvm.h"
 #include "asw/asw.h"
 #include "asw/knk/knk.h"
+#include "bits.h"
 
 void Calc_IGA_Adj_Knk(void) __asm__("CALC_IGA_ADJ_KNK");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define U8(n)  ZS_U8(n)
 #define U16(n) ZS_U16(n)
 #define BA(a)  ((unsigned char *)(a))
