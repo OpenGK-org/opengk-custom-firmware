@@ -1,4 +1,4 @@
-"""asw/imob/imob_log.c against the assembly it was split from (imob_smartra_3.a66).
+"""Part of asw/imob/imob_fmy.c against imob_smartra_3.a66, which it came from.
 
 The send request around 0Bh, the event ring's indexes 0-31, equal or one
 apart.

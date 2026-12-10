@@ -7,6 +7,7 @@
 
 /* ivvt_cam.c */
 void Calc_IVVT_CamAd_Pos(const unsigned *rec) __asm__("CALC_IVVT_CAMAD_POS");
+void IVVT_Set_RamPtr_3(void) __asm__("IVVT_SET_RAMPTR_3");
 
 /* ivvt_cam_2.c */
 void Calc_Cam_Sp_Add(void) __asm__("CALC_CAM_SP_ADD");
@@ -28,11 +29,6 @@ void Calc_Cam_Sp_Ctl(void) __asm__("CALC_CAM_SP_CTL");
 void Calc_IVVT_CamSp_Clc_2(void) __asm__("CALC_IVVT_CAMSP_CLC_2");
 void Calc_IVVT_CamSp_Fac(void) __asm__("CALC_IVVT_CAMSP_FAC");
 
-/* ivvt_dtc.c */
-void Diag_DTC_dd610(const unsigned *rec) __asm__("DIAG_DTC_DD610");
-void Diag_IVVT_Elec_SetDTC(void) __asm__("DIAG_IVVT_ELEC_SETDTC");
-void Set_cam_dif_int_save_ivvt_in_1_07e(void) __asm__("SET_CAM_DIF_INT_SAVE_IVVT_IN_1_07E");
-
 /* ivvt_freq.c */
 void Calc_IVVT_HPWM_Freq(void) __asm__("CALC_IVVT_HPWM_FREQ");
 void Calc_IVVT_PWM_Freq(const unsigned *p) __asm__("CALC_IVVT_PWM_FREQ");
@@ -53,7 +49,10 @@ _Bool Diag_IVVT_SetDTC_d602(unsigned r) __asm__("DIAG_IVVT_SETDTC_D602");
 _Bool Diag_IVVT_SetDTC_d61e(unsigned r) __asm__("DIAG_IVVT_SETDTC_D61E");
 
 /* ivvt_meas.c */
+void Diag_DTC_dd610(const unsigned *rec) __asm__("DIAG_DTC_DD610");
+void Diag_IVVT_Elec_SetDTC(void) __asm__("DIAG_IVVT_ELEC_SETDTC");
 void IVVT_CamMeas_Dispatch(const unsigned *rec) __asm__("IVVT_CAMMEAS_DISPATCH");
+void Set_cam_dif_int_save_ivvt_in_1_07e(void) __asm__("SET_CAM_DIF_INT_SAVE_IVVT_IN_1_07E");
 
 /* ivvt_ocv.c */
 void Calc_IVVT_Delay(void) __asm__("CALC_IVVT_DELAY");
@@ -83,9 +82,6 @@ void Set_Idx_Cam_Ad(unsigned char *const *src) __asm__("SET_IDX_CAM_AD");
 void Acq_Cam_Raw(void) __asm__("ACQ_CAM_RAW");
 void Calc_fac_vvt_1(void) __asm__("CALC_FAC_VVT_1");
 void Snapshot_MAF_IVVT(void) __asm__("SNAPSHOT_MAF_IVVT");
-
-/* ivvt_set.c */
-void IVVT_Set_RamPtr_3(void) __asm__("IVVT_SET_RAMPTR_3");
 
 /* ivvt_short.c */
 void Diag_IVVT_ShortTrip(void) __asm__("DIAG_IVVT_SHORTTRIP");

@@ -1,5 +1,8 @@
 /*
- * Immobilizer: the command failure and limp-home handling by the RAM
+ * Immobilizer: the control data kept for the NVM copy (speed, bits and
+ * their checksum, the timers), the RAM state's tick (the activation delay,
+ * the security delay, the learn timeout) and the event log entries; and
+ * the command failure and limp-home handling by the RAM
  * state (0 the reset, 1 the limp-home code entry, 2 the learn result, 3/4
  * the run-time check, others the family DTC). In state 1 with an error
  * (lv_ecu_err bit 15, imob_bw bit 11, lv_fmy_imob bit 11) and limp-home
@@ -12,7 +15,7 @@
  *
  * The assembly was imob_fail.a66's two `JMPI` dispatches (the tables at
  * 4902H and 490CH, data_0xa0500.a66) into labels inside imob_smartra.a66,
- * and imob_smartra.a66's own (4918H) into arms that end in imob_fmy_dtc.c's
+ * and imob_smartra.a66's own (4918H) into arms that end in imob_fmy.c's
  * tails; that kept both in assembly. Here the dispatches are switches over
  * near functions and calls of the far arms and tails; the tables still
  * hold the offsets (nothing jumps through them now), so this stays at
@@ -23,9 +26,11 @@
 #include <c166.h>
 #include "zone_syms.h"
 #include "cal.h"
+#include "nvm.h"
 #include "asw/imob/imob.h"
 #include "asw/sys/sys.h"
 #include "bits.h"
+#include "evlog.h"
 
 void Imob_CmdFail_WarnLamp(void) __asm__("IMOB_CMDFAIL_WARNLAMP");
 void _near Diag_DTC_dd506(void) __asm__("DIAG_DTC_DD506");
@@ -42,6 +47,9 @@ void _near SMARTRA_runtime_cmd_sm(void) __asm__("SMARTRA_RUNTIME_CMD_SM");
 void _near SMARTRA_cmd_Init(void) __asm__("SMARTRA_CMD_INIT");
 void _near SMARTRA_eval_comms_result(void) __asm__("SMARTRA_EVAL_COMMS_RESULT");
 void _near SMARTRA_cmd_RuntimeAuth(void) __asm__("SMARTRA_CMD_RUNTIMEAUTH");
+void Imob_Ctl_Data(void) __asm__("IMOB_CTL_DATA");
+void Imob_State_Tick(void) __asm__("IMOB_STATE_TICK");
+void Log_Event_f948(void) __asm__("LOG_EVENT_F948");
 
 #define U8(n)  ZS_U8(n)
 #define U16(n) ZS_U16(n)
@@ -50,6 +58,82 @@ void _near SMARTRA_cmd_RuntimeAuth(void) __asm__("SMARTRA_CMD_RUNTIMEAUTH");
 #define CARB lv_er_carb_b4
 #define STEP U8(diag_c283)
 #define CMD  U8(smartra_cmd)
+
+static void log_event(unsigned char e)
+{
+    evlog_mid(e);
+}
+
+void Imob_Ctl_Data(void)
+{
+    U16(req_imob_b) = 1;
+    if (imob_data_ram_state_imob == 2 && U8(imob_c292) < 0xFF)
+        U8(imob_c292)++;
+    if (U8(imob_resp_ready) > 0)
+        U8(imob_resp_ready)--;
+    imob_data_ctl_n_32_imob = n_32;
+    imob_data_ctl_vs_imob = vs;
+    _putbit(TST(lv_cam_err, 7), imob_bw, 0);
+    U16(bw_imob_nvm) = imob_bw & 0x0F1F;
+    /* 8 bytes from 0E7E2H (page 3) */
+    U16(cks_imob_nvm) = xor_routine(0x27E2, 3, 8);
+    if (U8(imob_c295) < 0xFF)
+        U8(imob_c295)++;
+    if (TST(lv_fmy_imob, 1)) {
+        /* every other call (the toggled bit clear): the learn timer */
+        _putbit(!TST(lv_er_carb_b4, 1), lv_er_carb_b4, 1);
+        if (U16(imob_ca42) > 0 && !TST(lv_er_carb_b4, 1))
+            U16(imob_ca42)--;
+    }
+    if (!TST(imob_bw, 8) && TST(lv_cdn_diag_maf_dif_ch_int, 11)) {
+        _putbit(0, lv_fmy_imob, 6);
+        U16(imob_ca44) = 1;
+        U16(g_f974) = 1;
+    }
+}
+
+void Imob_State_Tick(void)
+{
+    U16(req_imob_c) = 1;
+    log_event(0x3D);
+    if (imob_data_ram_state_imob == 4) {
+        if (U16(imob_ca40) == 0) {
+            Imob_Update_WarnLamp(0);
+            U8(ctr_imob_nvm_1) = 0;
+            U8(ctr_imob_nvm_2) = 0;
+            imob_data_ram_state_imob = 1;
+            U8(imob_sdr_ctr) = U8(lv_crank_c289);
+            U8(smartra_cmd) = 1;
+            U8(imob_resp_ready) = c_max_dly_act_imob;
+        } else {
+            U16(imob_ca40)--;
+        }
+    }
+    if (!TST(can_fd58, 9) && TST(imob_bw, 2)) {
+        if (U8(imob_c290) < c_dly_secu_2_imob) {
+            U8(imob_c290)++;
+        } else {
+            Imob_Update_WarnLamp(0);
+            U16(imob_ca44) = 0;
+            _putbit(0, imob_bw, 2);
+            _putbit(1, imob_bw, 8);
+            _putbit(0, lv_fmy_imob, 1);
+        }
+    }
+    if (!TST(lv_fmy_imob, 13) && !TST(imob_bw, 8) && TST(can_fd58, 9) && n_32 == 0 && !TST(lv_fmy_imob, 1)) {
+        if (U8(imob_c298) == 0)
+            _putbit(1, lv_fmy_imob, 13);
+        else
+            U8(imob_c298)--;
+    }
+}
+
+void Log_Event_f948(void)
+{
+    U16(req_imob_a) = 1;
+    log_event(0x39);
+    log_event(0x3A);
+}
 
 /* the limp-home timer (in 5ths) and its start */
 static void lih_timer(unsigned char t)

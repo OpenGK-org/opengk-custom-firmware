@@ -1,4 +1,4 @@
-"""asw/diagcp/diagcp_cdn.c against the assembly it was split from (diagcp_intr.a66).
+"""Part of asw/diagcp/diagcp_intr.c against diagcp_intr.a66, which it came from.
 
 The fault words clear in most runs (one random bit set in some), the
 diagnosis state 0-12 or random, eol_state 1 or not, the purge state 0, 3,

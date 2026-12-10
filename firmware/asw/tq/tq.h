@@ -28,10 +28,6 @@ void Init_ISC_State(void) __asm__("INIT_ISC_STATE");
 void Calc_Fac_TQ_Req(void) __asm__("CALC_FAC_TQ_REQ");
 void Calc_TQ_Req_Clu(void) __asm__("CALC_TQ_REQ_CLU");
 
-/* tq_st.c */
-void Calc_Fcut_Fast(void) __asm__("CALC_FCUT_FAST");
-void Calc_TQ_St(void) __asm__("CALC_TQ_ST");
-
 /* tq_t1.a66 */
 void Read_T1_Extended(void *t) __asm__("READ_T1_EXTENDED");
 void Reset_CC26IC_f1a(void) __asm__("RESET_CC26IC_F1A");

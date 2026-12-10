@@ -1,6 +1,6 @@
 """asw/di.c against the assembly it replaced (di.a66, rel.a66 and cp_purge_2.a66).
 
-The dispatcher and each arm, near (cp_entry.c calls the dispatcher with
+The dispatcher and each arm, near (cp_deac.c calls the dispatcher with
 CALLA, its table reached the arms with JMPI). cp_state 0-7 or random,
 cp_tra_state 0, 1, 3, 4, 12 or random; the flow around its limit, the
 requested value (cp_vsmdl_8, or the minimum's map when cp_vsmdl_7 is 0)

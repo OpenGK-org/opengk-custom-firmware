@@ -1,4 +1,4 @@
-"""asw/diagcp/diagcp_fault.c against the assembly it was split from (vap.a66).
+"""Part of asw/diagcp/diagcp_intr.c against vap.a66, which it came from.
 
 The result (R12) 0, 1, 2 or a random byte (every caller loads a word
 constant 0-2), conf_diagcp 2 or not, eol_state 1 or not, the purge values

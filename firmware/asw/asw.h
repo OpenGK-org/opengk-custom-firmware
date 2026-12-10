@@ -112,7 +112,10 @@ void Set_lv_act_diagcps_43F8(void) __asm__("SET_LV_ACT_DIAGCPS_43F8");
 void SeqFuelCut_CylSel(void) __asm__("SEQFUELCUT_CYLSEL");
 
 /* di.c */
+void _near Calc_MAF_Cyl_Delay(void) __asm__("CALC_MAF_CYL_DELAY");
+void _near CanPurge_Calc_FuelFlow(void) __asm__("CANPURGE_CALC_FUELFLOW");
 void _near CanPurge_Calc_RelFlow(void) __asm__("CANPURGE_CALC_RELFLOW");
+void _near CanPurge_Control_SM(void) __asm__("CANPURGE_CONTROL_SM");
 
 /* driv.c */
 void Calc_Fac_TQ_Req_TPS(void) __asm__("CALC_FAC_TQ_REQ_TPS");
@@ -279,8 +282,6 @@ void Reset_state_rbm_tco_plaus_86a(void) __asm__("RESET_STATE_RBM_TCO_PLAUS_86A"
 
 /* tia.c */
 void _near Acq_TCO_Mes(void) __asm__("ACQ_TCO_MES");
-
-/* tia_mes.c */
 void _near Acq_TIA_Mes(void) __asm__("ACQ_TIA_MES");
 
 /* tpspwm.c */

@@ -1,5 +1,4 @@
-"""asw/sys/sys_vbsession.c against the assembly it was split from
-(sys_combustion.a66).
+"""Part of asw/sys/sys_combustion.c against sys_combustion.a66, which it came from.
 
 ProgSession_StateMachine_VbGated: bl_prog_session_state 0-5 or random,
 lv_sched_diag_inh 0, 1 or random, can_fd58 random, the engine flags

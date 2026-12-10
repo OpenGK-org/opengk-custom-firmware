@@ -1,5 +1,7 @@
 /*
- * IVVT: the cam position's adaptation by state_ivvt (0 the reference,
+ * IVVT: the cam measurement's inhibit bit and the master record's pointer
+ * to the bank's cam position (0F6D6H, set only for the bank's own record
+ * at 0CADAH), and the cam position's adaptation by state_ivvt (0 the reference,
  * 1 and 3 the raw position with the offset and the integrator's byte,
  * 2 the reference learning request, 4 the adaptation proper: the offset
  * against the reference map's value within its hysteresis, the map
@@ -40,6 +42,7 @@ void _near IVVT_CamAd_Arm_2(const unsigned *rec, unsigned m, unsigned s) __asm__
 void _near IVVT_CamAd_Arm_3(const unsigned *rec, unsigned m, unsigned s) __asm__("IVVT_CAMAD_ARM_3");
 void _near Set_lv_cam_ad_di_ivvt(const unsigned *rec, unsigned m, unsigned s) __asm__("SET_LV_CAM_AD_DI_IVVT");
 void _near Calc_Cam_Ad_IVVT(const unsigned *rec, unsigned m, unsigned s) __asm__("CALC_CAM_AD_IVVT");
+void SetBits_lv_cam_ad_di_ivvt_066(void) __asm__("SETBITS_LV_CAM_AD_DI_IVVT_066");
 
 #define B(p, k) (*(u8 *)((p) + (k)))
 #define W(p, k) (*(unsigned *)((p) + (k)))
@@ -53,6 +56,19 @@ void _near Calc_Cam_Ad_IVVT(const unsigned *rec, unsigned m, unsigned s) __asm__
 #define INH     ivvt_in_1_struct_ivvt_lv_inh_ivvt
 #define CTR     ivvt_in_1_struct_pos_ivvt_ctr_cam_ad_ivvt
 #define IDX     idx_cam_ad_ivvt
+
+void SetBits_lv_cam_ad_di_ivvt_066(void)
+{
+    _putbit(1, lv_cam_ad_di_ivvt, 0);
+}
+
+void IVVT_Set_RamPtr_3(void)
+{
+    unsigned m = ZS_U16(p_ivvt_cam_m);
+
+    if (m == 0xCADA)
+        *(unsigned *)(m + 0xDE) = 0xF6D6;
+}
 
 static u8 clamp(int x)
 {

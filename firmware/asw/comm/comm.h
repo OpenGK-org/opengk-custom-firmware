@@ -12,7 +12,7 @@ void Init_CommObj_States(void) __asm__("INIT_COMMOBJ_STATES");
 void KWP_Build_NegResponse(void) __asm__("KWP_BUILD_NEGRESPONSE");
 void Tail_f0a6818_5b8(void) __asm__("TAIL_F0A6818_5B8");
 
-/* comm_can1_init.c */
+/* comm_can1.c */
 void Calc_TI_AS(void) __asm__("CALC_TI_AS");
 void CAN1_Init(void) __asm__("CAN1_INIT");
 

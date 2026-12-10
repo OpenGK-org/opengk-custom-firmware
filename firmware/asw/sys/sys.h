@@ -14,7 +14,9 @@ void EngCrank_ArmTimingCapture(void) __asm__("ENGCRANK_ARMTIMINGCAPTURE");
 void EngCrank_StopTimingCapture(void) __asm__("ENGCRANK_STOPTIMINGCAPTURE");
 
 /* sys_combustion.c */
+void Diag_IV_Combustion(void) __asm__("DIAG_IV_COMBUSTION");
 void Output_CC12_P2_12_Disable(void) __asm__("OUTPUT_CC12_P2_12_DISABLE");
+void ProgSession_StateMachine_VbGated(void) __asm__("PROGSESSION_STATEMACHINE_VBGATED");
 void Reset_CC28IC_e22(void) __asm__("RESET_CC28IC_E22");
 
 /* sys_conf.c */
@@ -94,10 +96,6 @@ void Push_To_System_Stack(unsigned a, unsigned b, unsigned c, unsigned d,
 /* sys_sub32.a66 */
 unsigned char Interp_Scale_Buffer(unsigned long addr, const unsigned char *src, unsigned n)
     __asm__("INTERP_SCALE_BUFFER");
-
-/* sys_vbsession.c */
-void Diag_IV_Combustion(void) __asm__("DIAG_IV_COMBUSTION");
-void ProgSession_StateMachine_VbGated(void) __asm__("PROGSESSION_STATEMACHINE_VBGATED");
 
 /* sys_vin.c */
 void Check_VIN_Programmed(void) __asm__("CHECK_VIN_PROGRAMMED");

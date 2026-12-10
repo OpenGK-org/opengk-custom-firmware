@@ -1,4 +1,4 @@
-"""asw/ivvt/ivvt_set.c against the assembly it was split from (ivvt_cam.a66).
+"""Part of asw/ivvt/ivvt_cam.c against ivvt_cam.a66, which it came from.
 
 p_ivvt_cam_m the bank's record (0CADAH) in half the runs, else another
 RAM address; lv_cam_ad_di_ivvt random.

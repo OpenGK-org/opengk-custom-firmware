@@ -11,7 +11,6 @@
 region A 0xA3F1A 0xB0000
     asw/tq/tq_t1.a66
     asw/sys/sys_adjust.c
-    asw/sys/sys_vbsession.c
     asw/sys/sys_combustion.c
     asw/diag/diag_output.c
     asw/sys/sys_capture.c
@@ -70,17 +69,12 @@ region B 0xB0000 0xC0000
     asw/tqi/tqi_tqe.c
     asw/tqi/tqi_tq.c
     asw/tqfr.c
-    asw/tq/tq_st.c
-    asw/fuel/fuel_lgrd.c
     asw/fuel/fuel_flow.c
     asw/tq/tq_req.c
     asw/acp.c
-    asw/cp/cp_entry.c
     asw/cp/cp_deac.c
     asw/cp/cp_purge.c
-    asw/cp/cp_ctl.c
     asw/di.c
-    asw/cp/cp_flow.c
     asw/cps.c
     asw/mem/mem_cppwm.c
     asw/diag/diag_s5c6.c
@@ -91,9 +85,7 @@ region B 0xB0000 0xC0000
     asw/tq/tq_isc.c
     asw/ivvt/ivvt_ram.c
     asw/ivvt/ivvt_ptrs.c
-    asw/ivvt/ivvt_set.c
     asw/ivvt/ivvt_cam.c
-    asw/ivvt/ivvt_dtc.c
     asw/ivvt/ivvt_meas.c
     asw/ivvt/ivvt_cam_2.c
     asw/lam/lam_dly.c
@@ -136,16 +128,11 @@ region B 0xB0000 0xC0000
     asw/mem/mem_s57c.c
     asw/sys/sys_er.c
     asw/imob/imob_bw.c
-    asw/imob/imob_ctl.c
     asw/imob/imob_fail.c
     asw/imob/imob_dd506bbbbbbb.c
-    asw/imob/imob_fmy_dtc.c
     asw/imob/imob_fmy.c
-    asw/imob/imob_log.c
-    asw/imob/imob_step.c
     asw/imob/imob_warn.c
     asw/imob/imob_smartra_4.c
-    asw/imob/imob_lcg.c
     asw/imob/imob_smartra_5.c
     asw/imob/imob_cipher.c
     asw/mis/mis_counters.c
@@ -208,14 +195,12 @@ region C 0xC0000 0xD0000
     asw/vin.c
     asw/cam/cam_edge.c
     asw/iga/iga_window.c
-    asw/vs/vs_speed.c
     asw/vs/vs_seq.c
     asw/vs/vs_max.c
     asw/diag/diag_s62eb.c
     asw/stuck/stuck_tco.c
     asw/rng.c
     asw/plaus/plaus_tia.c
-    asw/tia_mes.c
     asw/tia.c
     asw/tps/tps_sam.c
     asw/tps/tps_mmv.c
@@ -254,9 +239,7 @@ region D 0xD0000 0xE0000
     asw/mecha.c
     asw/leak.c
     asw/evap/evap_s200.c
-    asw/diagcp/diagcp_cdn.c
     asw/diagcp/diagcp_intr.c
-    asw/diagcp/diagcp_fault.c
     asw/diagcp/diagcp_cp_2.c
     asw/evac.c
     asw/dtp/dtp_cp.c
@@ -270,7 +253,6 @@ region D 0xD0000 0xE0000
     asw/diag/diag_dur.c
     asw/hi/hi_iga.c
     asw/cop.c
-    asw/comm/comm_can1_init.c
     asw/comm/comm_can1.c
     asw/tcu/tcu_s5aa.c
     asw/can1.a66

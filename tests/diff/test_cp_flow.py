@@ -1,4 +1,4 @@
-"""asw/cp/cp_flow.c against the assembly it was split from (cp_purge_2.a66).
+"""Part of asw/di.c against cp_purge_2.a66, which it came from.
 
 Calc_MAF_Cyl_Delay: the air mass, its delay states and filter random, the
 time constant curve constant in some runs. CanPurge_Calc_FuelFlow: the

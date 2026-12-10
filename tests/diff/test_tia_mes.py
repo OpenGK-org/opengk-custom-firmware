@@ -1,4 +1,4 @@
-"""asw/tia_mes.c against the assembly it was split from (tia.a66's Acq_TIA_Mes).
+"""Part of asw/tia.c against tia.a66's Acq_TIA_Mes, which it came from.
 
 The air temperature curve constant in most runs, so tia_mes is known: on
 the range limits, around tia by the gradient limit, or random. The

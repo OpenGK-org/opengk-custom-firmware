@@ -1,19 +1,267 @@
 /*
- * The CC28 and CC12 outputs switched off: Reset_CC28IC_e22 (CC28's
- * interrupt, an extended SFR, and its mode in CCM7) and
- * Output_CC12_P2_12_Disable (CC12's interrupt and mode in CCM3, P2.12
- * low).
+ * The injector outputs' diagnosis, the supply-voltage-gated session
+ * manager, and the CC28 and CC12 outputs switched off.
  *
- * Both far. FuelPump_Out_Init calls them on its way into the bootloader
+ * Diag_IV_Combustion: the output stages, secondary air and EGR checked,
+ * each cylinder's injector fault taken from the stage words through the
+ * masks at 6344H, the misfire inhibit bits from dtc_cond_s1-s3.
+ *
+ * ProgSession_StateMachine_VbGated: the battery and ignition voltages (vb,
+ * v_igk), the voltage windows in can_fd58 (bit 10 a jump start, 11 and 12
+ * the OBD windows, 9 the ignition on), then bl_prog_session_state 0-5 (0
+ * running, 1 synchronising, 2 run-on, 3 the run-on delay g_fbdc, 4 off, 5
+ * inhibited by the scheduler's diagnosis), which stops and re-arms the
+ * injection, ignition and crank capture around a session and drives the
+ * fuel pump. The session's `JMPI` table at 0A234CH (data_0xa0500.a66)
+ * still lists its arms, near functions here (L_A500C ... L_A4FC6); the
+ * dispatcher is a switch and their shared tail (clearing sched_flags2 bit
+ * 15) the end of it.
+ *
+ * Reset_CC28IC_e22 (CC28's interrupt, an extended SFR, and its mode in
+ * CCM7) and Output_CC12_P2_12_Disable (CC12's interrupt and mode in CCM3,
+ * P2.12 low): FuelPump_Out_Init calls them on its way into the bootloader
  * (session.a66, CALLS 008H,02018H), which tools/callers.py assumes reads
- * R12-R15: these don't touch R13-R15 (checked in the generated code),
- * nor does anything FuelPump_Out_Init calls after them that is C.
- * Replaces sys_combustion.a66 (the injectors' diagnosis and the session
- * manager are in sys_vbsession.c).
+ * R12-R15: these don't touch R13-R15 (checked in the generated code), nor
+ * does anything FuelPump_Out_Init calls after them that is C.
+ *
+ * All far; callers read nothing these leave (tools/callers.py). Replaces
+ * sys_combustion.a66.
  */
 #include <c166.h>
 #include <reg167.h>
+#include "zone_syms.h"
+#include "cal.h"
+#include "asw/asw.h"
+#include "asw/diag/diag.h"
+#include "asw/fuel/fuel.h"
+#include "asw/sw/sw.h"
 #include "asw/sys/sys.h"
+#include "bits.h"
+
+void _near L_A500C(void) __asm__("L_A500C");
+void _near L_A50B2(void) __asm__("L_A50B2");
+void _near L_A513E(void) __asm__("L_A513E");
+void _near L_A519A(void) __asm__("L_A519A");
+void _near L_A51DA(void) __asm__("L_A51DA");
+void _near L_A4FC6(void) __asm__("L_A4FC6");
+
+#define U8 ZS_U8
+#define U16 ZS_U16
+#define ST U8(bl_prog_session_state)
+#define INH U8(lv_sched_diag_inh)
+#define IGN TST(can_fd58, 9)
+#define IV_MASK ((const unsigned *)0x6344U)                 /* 0A2344H, page 28H (DPP1) */
+
+void Diag_IV_Combustion(void)
+{
+    unsigned char m, k, r = 0;
+
+    Diag_Output_Stage();
+    Diag_Output_SecAir();
+    Diag_Output_EGR();
+    m = U8(diag_f59a);
+    for (k = 0; k < 4; k++) {
+        if (!(m & (1U << k)))
+            continue;
+        if (U16(diag_fbaa) & U16(diag_fba8) & IV_MASK[k])
+            U8(diag_iv) |= (unsigned char)(1U << k);
+        U8(inj_cc_5) &= (unsigned char)~(1U << k);
+    }
+    U8(diag_f59a) = U8(inj_cc_5);
+    if (TST(dtc_cond_s1, 1) || TST(U16(dtc_cond_s2), 1) || TST(U16(dtc_cond_s3), 1))
+        r = 1;
+    if (TST(dtc_cond_s1, 3) || TST(U16(dtc_cond_s2), 3) || TST(U16(dtc_cond_s3), 3))
+        r |= 2;
+    if (TST(dtc_cond_s1, 5) || TST(U16(dtc_cond_s2), 5) || TST(U16(dtc_cond_s3), 5))
+        r |= 4;
+    if (TST(dtc_cond_s1, 7) || TST(U16(dtc_cond_s2), 7) || TST(U16(dtc_cond_s3), 7))
+        r |= 8;
+    U8(iv_diag_mis) |= r;
+}
+
+/* the engine stopped for the session: crank capture, injection, ignition */
+static void stop(void)
+{
+    EngCrank_StopTimingCapture();
+    EngInj_DisableOutputs();
+    EngIgn_DisableOutputs();
+}
+
+static void rearm(void)
+{
+    EngInj_ArmOutputs();
+    EngIgn_ArmOutputs();
+    EngCrank_ArmTimingCapture();
+}
+
+/* 0: running */
+void _near L_A500C(void)
+{
+    Set_Out_FuelReq_4();
+    if (!IGN) {
+        stop();
+        c_t_max_ecu_sub();
+        ST = 4;
+    } else if (INH != 0) {
+        stop();
+        FuelPump_Out_1();
+        ST = 5;
+    } else if (U8(stop_eng) != 0) {
+        stop();
+        Ctl_FuelPump();
+        rearm();
+    } else if (U8(run_eng) != 0) {
+        Set_FuelPump_Latch();
+        if (U8(syn_eng) != 0) {
+            FuelCut_TrailThrottle();
+            ST = 2;
+        } else {
+            ST = 1;
+        }
+    }
+}
+
+/* 1: synchronising */
+void _near L_A50B2(void)
+{
+    Tail_f0c7b8c_d2c();
+    if (!IGN) {
+        stop();
+        FuelPump_Out_2();
+        ST = 4;
+    } else if (INH != 0) {
+        stop();
+        FuelPump_Out_3();
+        ST = 5;
+    } else if (U8(stop_eng) != 0) {
+        EngInj_DisableOutputs();
+        EngIgn_DisableOutputs();
+        FuelPump_Out_3();
+        rearm();
+        ST = 0;
+    } else if (U8(syn_eng) != 0) {
+        FuelCut_TrailThrottle();
+        ST = 2;
+    }
+}
+
+/* 2: the run-on */
+void _near L_A513E(void)
+{
+    if (INH != 0) {
+        stop();
+        FuelPump_Out_4();
+        ST = 5;
+    } else if (!IGN) {
+        Set_FuelPump_RunOn();
+        U16(g_fbdc) = 0xFFFF;
+        ST = 3;
+    } else if (U8(stop_eng) != 0) {
+        EngInj_DisableOutputs();
+        EngIgn_DisableOutputs();
+        FuelPump_Out_4();
+        rearm();
+        ST = 0;
+    }
+}
+
+/* 3: the run-on's delay */
+void _near L_A519A(void)
+{
+    if (IGN) {
+        Set_FuelPump_Latch_2();
+        ST = 2;
+    } else if (U8(stop_eng) != 0 || U16(g_fbdc)-- == 0) {
+        stop();
+        FuelPump_Out_5();
+        ST = 4;
+    }
+}
+
+/* 4: off */
+void _near L_A51DA(void)
+{
+    Nop_e5d32();
+    if (!IGN || TST(sched_flags, 0))
+        return;
+    Calc_Crank_Err_LIH();
+    if (INH != 0) {
+        ST = 5;
+    } else {
+        rearm();
+        ST = 0;
+    }
+}
+
+/* 5: inhibited */
+void _near L_A4FC6(void)
+{
+    Nop_e5d34();
+    if (!IGN) {
+        EngInj_DisableOutputs();
+        EngIgn_DisableOutputs();
+        c_t_max_ecu_sub();
+        ST = 4;
+    } else if (INH == 0) {
+        EngInj_DisableOutputs();
+        EngIgn_DisableOutputs();
+        Tail_f0a52cc_b26();
+        rearm();
+        ST = 0;
+    }
+}
+
+/* both voltages over x, or within [lo, hi] */
+#define OVER(x) (U8(vb) > (x) || U8(v_igk) > (x))
+#define WITHIN(lo, hi) (U8(vb) >= (lo) && U8(v_igk) >= (lo) && U8(vb) <= (hi) && U8(v_igk) <= (hi))
+
+void ProgSession_StateMachine_VbGated(void)
+{
+    U8(vb) = (unsigned char)(U16(maf_avg2) >> 2);
+    U8(v_igk) = (unsigned char)(U16(maf_avg) >> 2);
+    if (!(INH & 1))
+        _putbit(OVER(c_vb_min_jump), can_fd58, 10);
+    else
+        _putbit(OVER(0x0E), can_fd58, 10);
+    if (TST(can_fd58, 14)) {
+        _putbit(0, can_fd58, 11);
+        _putbit(0, can_fd58, 12);
+        if (IGN) {
+            _putbit(0, can_fd58, 9);
+            write_eeprom_ti_co_is();
+        }
+        Clr_Diag_fd62_RetStatus();
+    } else {
+        if (!(INH & 1)) {
+            _putbit(WITHIN(c_vb_min_obd1, c_vb_max_diag), can_fd58, 11);
+            _putbit(WITHIN(c_vb_min_obd2, c_vb_max_diag), can_fd58, 12);
+        } else {
+            _Bool ok = U8(vb) >= 9 && U8(v_igk) >= 9;
+
+            _putbit(ok, can_fd58, 11);
+            _putbit(ok, can_fd58, 12);
+        }
+        if (!IGN) {
+            _putbit(1, can_fd58, 9);
+            SMARTRA_Phase_Sync();
+        }
+        vb_sub();
+    }
+    switch (ST) {
+    case 0: L_A500C(); break;
+    case 1: L_A50B2(); break;
+    case 2: L_A513E(); break;
+    case 3: L_A519A(); break;
+    case 4: L_A51DA(); break;
+    case 5: L_A4FC6(); break;
+    default:
+        stop();
+        FuelPump_Out_6();
+        ST = 5;
+        break;
+    }
+    _putbit(0, sched_flags2, 15);
+}
 
 void Reset_CC28IC_e22(void)
 {

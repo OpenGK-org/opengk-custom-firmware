@@ -6,6 +6,12 @@
  * negative response (15h) aborts (smartra_cmd 7); anything else not
  * understood sets the response error bit.
  *
+ * And the challenge generator, a 32-bit linear congruential step over the
+ * seed at smartra_lcg_seed (low word) and smartra_lcg_const (high word),
+ * stirred with the watchdog counter and the coolant temperature; the new
+ * seed is the result (R4:R5), which its callers read. The products are
+ * the low 32 bits, as mul32 gives.
+ *
  * The assembly dispatched through the table at 493AH (data_0xa0500.a66)
  * into arms ending in its tail L_BDEE0, which popped the R6 it pushed;
  * that kept it in assembly. Here each arm is a near function called from
@@ -32,6 +38,17 @@ void _near SMARTRA_rt_SetCmdFail(void) __asm__("SMARTRA_RT_SETCMDFAIL");
 #define FRAME U8(smartra_frame_buf)         /* the frame's type: 05h positive */
 #define CODE  U8(smartra_tx_cmd)            /* its first byte: 15h a NAK */
 #define RX    TST(smartra_comms_status, 12) /* a frame received */
+
+unsigned long SMARTRA_gen_challenge_lcg(void)
+{
+    unsigned long s = ((unsigned long)ZS_U16(smartra_lcg_const) << 16 | ZS_U16(smartra_lcg_seed)) +
+                      ZS_U16(ctr_wdt_service);
+
+    s = s * tco * 0x4E6DUL + 0x499602D3UL;
+    ZS_U16(smartra_lcg_seed) = (unsigned)s;
+    ZS_U16(smartra_lcg_const) = (unsigned)(s >> 16);
+    return s;
+}
 
 /* a frame that isn't the one expected: a NAK aborts, else an error */
 static void unexpected(void)

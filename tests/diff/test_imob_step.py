@@ -1,4 +1,4 @@
-"""asw/imob/imob_step.c against the assembly it was split from (imob_smartra_3.a66).
+"""Part of asw/imob/imob_fmy.c against imob_smartra_3.a66, which it came from.
 
 The send request 0-13 or random (both bit ranges and their edges), the
 cipher state and imob_c2a6 random (the clock bit decides it), the frame

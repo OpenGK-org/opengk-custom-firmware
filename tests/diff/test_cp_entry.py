@@ -1,4 +1,4 @@
-"""asw/cp/cp_entry.c against the assembly it was split from (cp_deac.a66).
+"""Part of asw/cp/cp_deac.c against cp_deac.a66, which it came from.
 
 The purge configured or not, lv_cp_act bit 5 either way, the states and
 flows random; the task entry runs the state lookup and either the

@@ -1,16 +1,21 @@
 /*
- * Canister purge: the state lookup (cp_state 0-6 to its step, out of range
- * back to 1) and the transitions out of deactivation and into the ramp
- * (by lv_cp_act: bit 9 a lean step, 7 or 8 a stop, 10 a lean request, 12
- * an interruption).
+ * Canister purge: the task entry, the state lookup and the transitions
+ * out of deactivation, all only with a purge valve configured.
+ *
+ * The task entry: activation, state lookup, then the interruption state
+ * machine and relative flow while active, else the reset; and the resets
+ * of the deactivation state.
+ *
+ * The state lookup: cp_state 0-6 to its step, out of range back to 1; the
+ * transitions out of deactivation and into the ramp by lv_cp_act (bit 9 a
+ * lean step, 7 or 8 a stop, 10 a lean request, 12 an interruption).
  *
  * The assembly dispatched through the table at 46A6H (data_0xa0500.a66)
- * into arms in this module, cp_entry.c and cp_purge.c, returning with
- * their own RET. Here the dispatcher is a switch calling the near arms;
- * the table still holds their offsets (nothing jumps through it now), so
- * the module stays at cp_deac.a66's place in the layout. Near: cp_entry.c
- * calls it. Callers read nothing afterwards (tools/callers.py). Replaces
- * cp_deac.a66.
+ * into arms in this module and cp_purge.c, returning with their own RET.
+ * Here the dispatcher is a switch calling the near arms; the table still
+ * holds their offsets (nothing jumps through it now), so the module stays
+ * at cp_deac.a66's place in the layout. Callers read nothing afterwards
+ * (tools/callers.py). Replaces cp_deac.a66.
  */
 #include <c166.h>
 #include "zone_syms.h"
@@ -21,8 +26,46 @@
 
 void _near CanPurge_Trans_Deac(void) __asm__("CANPURGE_TRANS_DEAC");
 void _near CanPurge_Trans_Act(void) __asm__("CANPURGE_TRANS_ACT");
+void CanPurge_Ctl_Entry(void) __asm__("CANPURGE_CTL_ENTRY");
 
 #define act lv_cp_act
+
+void CanPurge_Deac_State(void)
+{
+    if (conf_cp == 0)
+        return;
+    cp_state = 0;
+    cp_tra_state = 0;
+    cp_norm_deac_state = 0;
+    ZS_U16(state_cp_ctl) = 0;
+}
+
+void CanPurge_Reset_Gated(void)
+{
+    if (conf_cp != 0)
+        CanPurge_Reset();
+}
+
+void CanPurge_Ctl_Entry(void)
+{
+    if (conf_cp == 0)
+        return;
+    CanPurge_SetAct_3();
+    CanPurge_Lookup_State();
+    if (lv_cp_act & (1U << 5)) {
+        CanPurge_Control_SM();
+        CanPurge_Calc_RelFlow();
+    } else {
+        CanPurge_Reset();
+    }
+}
+
+void _near Reset_cp_norm_deac_state_d74(void)
+{
+    cp_norm_deac_state = 0;
+    ZS_U16(state_cp_ctl) = 0;
+    cp_tra_state = 0;
+}
 
 /* a lean step (bit 9) leaves it to the caller; a stop (bit 7) clears the
    interruption state */

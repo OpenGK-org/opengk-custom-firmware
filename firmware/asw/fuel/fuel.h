@@ -6,10 +6,10 @@
 #define ASW_FUEL_FUEL_H
 
 /* fuel_flow.c */
+void Calc_Fcut_Fast(void) __asm__("CALC_FCUT_FAST");
 void Calc_FuelFlow_Add_CP(void) __asm__("CALC_FUELFLOW_ADD_CP");
-
-/* fuel_lgrd.c */
 unsigned _near Calc_FuelFlow_Lgrd(unsigned tgt, unsigned cur) __asm__("CALC_FUELFLOW_LGRD");
+void Calc_TQ_St(void) __asm__("CALC_TQ_ST");
 
 /* fuel_lih.c */
 void Calc_Crank_Err_LIH(void) __asm__("CALC_CRANK_ERR_LIH");

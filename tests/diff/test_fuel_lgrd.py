@@ -1,4 +1,4 @@
-"""asw/fuel/fuel_lgrd.c against the assembly it was split from (fuel_flow.a66).
+"""Part of asw/fuel/fuel_flow.c against fuel_flow.a66, which it came from.
 
 The target (R12) and current value (R13) apart by about the rising or
 falling step, the step curves constant in some runs, the air mass random.

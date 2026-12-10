@@ -1,4 +1,4 @@
-"""asw/imob/imob_ctl.c against the assembly it was split from (imob_fail.a66).
+"""Part of asw/imob/imob_fail.c against imob_fail.a66, which it came from.
 
 The RAM state 1, 2, 4 or random, the counters 0, 1, FEh, FFh or random,
 the timers 0, 1 or random, the security delay on its limit, the status

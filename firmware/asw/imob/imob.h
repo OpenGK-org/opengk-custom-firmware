@@ -21,21 +21,19 @@ void Diag_DTC_dd522(void) __asm__("DIAG_DTC_DD522");
 void SMARTRA_cmd_Arm(void) __asm__("SMARTRA_CMD_ARM");
 void SMARTRA_cmd_Arm_2(void) __asm__("SMARTRA_CMD_ARM_2");
 
-/* imob_fmy_dtc.c */
+/* imob_fmy.c */
 void Imob_CommErr_DTC(void) __asm__("IMOB_COMMERR_DTC");
 void Imob_DTC_Fmy(void) __asm__("IMOB_DTC_FMY");
 void L_BCF10(void) __asm__("L_BCF10");
 void L_BCF16(void) __asm__("L_BCF16");
 void Reset_lv_fmy_imob_f86(void) __asm__("RESET_LV_FMY_IMOB_F86");
 
-/* imob_lcg.c */
-unsigned long SMARTRA_gen_challenge_lcg(void) __asm__("SMARTRA_GEN_CHALLENGE_LCG");
-
 /* imob_smartra_4.c */
 void SMARTRA_disable(void) __asm__("SMARTRA_DISABLE");
 void SMARTRA_Save_data_to_EEPROM(void) __asm__("SMARTRA_SAVE_DATA_TO_EEPROM");
 
 /* imob_smartra_5.c */
+unsigned long SMARTRA_gen_challenge_lcg(void) __asm__("SMARTRA_GEN_CHALLENGE_LCG");
 void SMARTRA_runtime_auth_sm(void) __asm__("SMARTRA_RUNTIME_AUTH_SM");
 
 /* imob_warn.c */

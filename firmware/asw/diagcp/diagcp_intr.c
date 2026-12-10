@@ -1,8 +1,11 @@
 /*
- * EVAP leak diagnosis (DiagCP): the state machine. Each call counts
- * t_diagcp, ends a finished diagnosis (state 11, after the delay) or
- * closes the purge after it (12), stops or holds on the interruption state
- * (diagcp_cdn.c) and otherwise runs the state's step:
+ * EVAP leak diagnosis (DiagCP): the state machine, the interruption state
+ * and condition check that start and hold it, and the end of a diagnosis.
+ *
+ * DiagCP_State_Dispatch: each call counts t_diagcp, ends a finished
+ * diagnosis (state 11, after the delay) or closes the purge after it (12),
+ * stops or holds on the interruption state and otherwise runs the state's
+ * step:
  *
  *   1  the pressure's noise over c_t_1_dif_diagcp (its spread and slope)
  *   2  the purge valve closing, 3 the shut-off valve's delay,
@@ -20,16 +23,32 @@
  * which of the others are cleared differs between them; the code keeps
  * each path's order.
  *
+ * DiagCP_IntrState (whether a fault, the driving state or the tank's
+ * conditions stop or hold the diagnosis; its result read in RL4) and
+ * DiagCP_CDN_Check (the conditions that start it), both near (the
+ * dispatcher and plaus_tps.c call them with CALLA), and the event log
+ * entry.
+ *
+ * The end of a diagnosis (its result in R12L: 0/1 the fault path, 2 the
+ * component check, which with conf_diagcp 2 counts as the fault path),
+ * with the purge's part-load time, the state, the interruption bits and
+ * the end-of-line sequence. And the tank pressure's dynamic watch
+ * (DiagCP_Calc_DtpDyw: the mean of the pressure and its last value, the
+ * step to it, and whether that is below the limit in R12, the result in
+ * RL4). It leaves the limit in R5, which diagcp_st7.a66 read (RH5) much
+ * later on a path the caller check couldn't rule out, so the C returns a
+ * long: the limit in R5, the result in R4; its callers are all C now and
+ * read the result alone.
+ *
  * The assembly was diagcp_intr.a66's dispatcher, jumping through the
  * table at 505EH (data_0xa0500.a66) into arms in diagcp_cp.a66,
  * dtp_st6.a66, diagcp_st7.a66 and vap.a66 that all ended in vap.a66's
- * L_D3586 popping the R8/R9 the dispatcher pushed; that kept the five in
- * assembly. Here the dispatcher is a switch over near arms; the table
- * still holds their offsets (and L_D3586's, an empty near function now),
- * so they stay at diagcp_intr.a66's place in the layout, in the segment of
- * diagcp_cdn.c and diagcp_fault.c, which they call near. plaus_tps.c calls
- * the dispatcher (far). Callers read nothing afterwards (tools/callers.py).
- * Replaces diagcp_intr.a66, diagcp_cp.a66, dtp_st6.a66, diagcp_st7.a66 and
+ * L_D3586 popping the R8/R9 the dispatcher pushed. Here the dispatcher is
+ * a switch over near arms; the table still holds their offsets (and
+ * L_D3586's, an empty near function now), so they stay at
+ * diagcp_intr.a66's place in the layout. plaus_tps.c calls the dispatcher
+ * (far). Callers read nothing afterwards (tools/callers.py). Replaces
+ * diagcp_intr.a66, diagcp_cp.a66, dtp_st6.a66, diagcp_st7.a66 and
  * vap.a66.
  */
 #include <c166.h>
@@ -40,6 +59,8 @@
 #include "asw/diagcp/diagcp.h"
 #include "asw/dtc/dtc.h"
 #include "asw/dtp/dtp.h"
+#include "bits.h"
+#include "evlog.h"
 
 void _near DiagCP_St0_Precond(void) __asm__("DIAGCP_ST0_PRECOND");
 void _near DiagCP_St1(void) __asm__("DIAGCP_ST1");
@@ -56,7 +77,6 @@ void _near DiagCP_VapCheck(void) __asm__("DIAGCP_VAPCHECK");
 void _near DiagCP_Noise_Abort(void) __asm__("DIAGCP_NOISE_ABORT");
 void _near L_D3586(void) __asm__("L_D3586");
 
-#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define RATIO2 lv_err_maf_tps_ratio_2
 #define NOK    lv_diagcp_cdn_nok
 #define ACT    lv_act_diagcps
@@ -65,13 +85,115 @@ void _near L_D3586(void) __asm__("L_D3586");
 #define CAT    ZS_U16(lv_cat_f874)
 #define F978   ZS_U16(state_diagcp_F978)
 #define SUMDIA sum_obd_diag_ram_sum_diagcp
-
 /* the leak DTCs: record, DTC table entry, the bit for lv_cps_err and the group */
 #define REC(k)  (0xD31CU + 14U * (k))
 #define DTC(k)  (0x55CAU + 0x16U * (k))
-#define BIT(k)  (0x400U << (k))
+#define LEAK_BIT(k) (0x400U << (k))
 #define STAT(k) (*(volatile unsigned char *)(REC(k) + 12U))     /* g_d328 ... g_d352 */
-#define OTHERS(k) (0x3C00U & ~BIT(k))
+#define OTHERS(k) (0x3C00U & ~LEAK_BIT(k))
+
+/* event 33h into the ring at 0F64EH (32 entries; full drops the oldest) */
+void Log_Event_f97a(void)
+{
+    ZS_U16(g_f97a) = 5;
+    evlog_mid(0x33);
+}
+
+/* a fault that stops the diagnosis */
+static _Bool any_fault(void)
+{
+    return TST(lv_cam_err, 7) || TST(lv_cam_err, 8) || TST(lv_cam_err, 12) || TST(lv_cam_err, 13) ||
+           TST(lv_cam_err, 14) || TST(lv_lam_lim_1_err, 0) || TST(lv_lam_lim_1_err, 1) ||
+           TST(lv_dur_igc_0_err, 13) || TST(lv_dur_igc_0_err, 14) || TST(lv_ecu_err, 0) ||
+           TST(lv_dur_igc_0_err, 15) || TST(lv_cam_err, 10) || TST(lv_cam_err, 11) ||
+           TST(lv_cam_err, 0) || TST(lv_cam_err, 1) || TST(lv_lam_lim_1_err, 3) ||
+           TST(lv_lam_lim_1_err, 5) || TST(lv_lam_lim_1_err, 6) || TST(lv_lam_lim_1_err, 13) ||
+           TST(lv_lam_lim_1_err, 7) || TST(lv_lam_lim_1_err, 11) || TST(lv_cps_err, 4) ||
+           TST(lv_cps_err, 7) || ZS_U8(g_d301) != 0 || TST(lv_cps_err, 5) || TST(lv_cps_err, 15) ||
+           TST(lv_cps_err, 14) || TST(lv_cam_err, 2) || TST(lv_cam_err, 3) ||
+           (lv_dur_igc_0_err & 0xFF) != 0 || TST(lv_er_carb_b4, 4);
+}
+
+/* 0 run, 1 hold, 2 stopped by a fault */
+unsigned char _near DiagCP_IntrState(void)
+{
+    if (any_fault()) {
+        _putbit(1, RATIO2, 13);
+        ZS_U16(lv_cat_f874) &= 0xC1BF;
+        return 2;
+    }
+    _putbit(0, RATIO2, 13);
+    if (!TST(can_fd58, 12) || TST(lv_cp_set_close, 6) || !(lam_bank_1_lam_up_lam_up_carrier & 1))
+        return 1;
+    if (eol_state_diagcp != 1 && tam_min_diagcp < c_tam_min_diagcp)
+        return 1;
+    if (eol_state_diagcp == 1 && cl_mmv_diagcp > c_cl_mmv_max_eol)
+        return 1;
+    if (vs_rr > 0 && (state_diagcp == 8 || state_diagcp == 9 || state_diagcp == 10)) {
+        intr_state_diagcp |= 0x200;
+        if (state_diagcp != 8)
+            return 1;
+        _putbit(0, RATIO2, 8);
+        _putbit(0, RATIO2, 9);
+        _putbit(0, NOK, 9);
+        _putbit(0, NOK, 10);
+        ZS_U16(state_diagcp_F978) = 0;
+        state_diagcp = 12;
+        return 0;
+    }
+    if (vs_rr < c_vs_max_diagcp)
+        return 0;
+    return state_diagcp <= 7;
+}
+
+void _near DiagCP_CDN_Check(void)
+{
+    if (TST(lv_cdn_diag_maf_dif_ch_int, 11) || TST(lv_pl, 4))
+        return;
+    if (cp_state == 3) {
+        _putbit(1, NOK, 0);
+    } else if (TST(NOK, 0) && cp_state == 4) {
+        _putbit(0, NOK, 0);
+        if (cl_mmv < c_cl_mmv_pl_diagcp && rel_flow_cps > c_rel_flow_min_cp_diagcp)
+            t_pl_diagcp = c_t_1_pl_diagcp;
+        else
+            t_pl_diagcp = c_t_2_pl_diagcp;
+    }
+    if (TST(RATIO2, 10))
+        return;
+    if (!TST(lv_err_pres_mwss, 10) && TST(lv_err_pres_mwss, 11) && t_ast >= c_t_min_diagcp) {
+        tam_min_diagcp = tam;
+        _putbit(1, lv_err_pres_mwss, 10);
+    }
+    cdn_state_diagcp = DiagCP_IntrState();
+    /* the end-of-line test starts at once */
+    if (!(eol_state_diagcp == 1 && cdn_state_diagcp == 0 && cp_state != 0 && t_ast > ZS_U16(lv_ti_cf16) &&
+          dtp_sword < c_dtp_max_diagcp && dtp_sword > c_dtp_min_diagcp)) {
+        if (state_diagcp != 0 || cdn_state_diagcp != 0 || maf_fac_alti_mmv < c_maf_fac_alti_max_diagcp ||
+            tco <= c_ti_tco_ad_min || t_ast < c_t_min_diagcp || t_pl_diagcp != 0 ||
+            dtp_sword >= c_dtp_max_diagcp || dtp_sword <= c_dtp_min_diagcp ||
+            !((cp_state == 4 && cl_mmv <= c_cl_mmv_norm_diagcp_max) ||
+              (TST(lv_fcut_fast, 9) && cl_mmv_norm_purge_end <= c_cl_mmv_norm_diagcp_max)) ||
+            TST(NOK, 1)) {
+            if (cdn_state_diagcp == 2)
+                intr_state_diagcp |= 1;
+            return;
+        }
+    }
+    if (cl_mmv > c_cl_mmv_norm_diagcp || cl_mmv_norm_purge_end > c_cl_mmv_norm_diagcp)
+        _putbit(1, NOK, 2);
+    t_diagcp = 0;
+    intr_state_diagcp = 0;
+    ZS_U8(g_c39a) = 0;
+    ZS_U8(g_c399) = 0;
+    dtp_mv_per_sword = 0;
+    t_dtp_grd_diagcp = 0;
+    _putbit(0, NOK, 1);
+    ZS_U16(g_f992) = 0;
+    ZS_U8(g_c39c) = 0;
+    _putbit(1, RATIO2, 10);
+    state_diagcp = 1;
+}
 
 /* a DTC record updated: its error bit from the work status, its group bit
    cleared when the record is done */
@@ -88,7 +210,7 @@ static void upd(unsigned rec, unsigned dtc, unsigned m)
 
 static void leak(unsigned k)
 {
-    upd(REC(k), DTC(k), BIT(k));
+    upd(REC(k), DTC(k), LEAK_BIT(k));
 }
 
 /* the same with the test result set to 8 first */
@@ -383,20 +505,20 @@ static void evac_leak(void)
     leak8(2);
     intr_state_diagcp |= 0x2000;
     if (STAT(2) == 3) {
-        both(BIT(1));
-        both(BIT(0));
+        both(LEAK_BIT(1));
+        both(LEAK_BIT(0));
     }
     if (STAT(3) != 0) {
         leak8(3);
         both(OTHERS(3));
     } else {
-        both(BIT(3));
+        both(LEAK_BIT(3));
     }
     if (STAT(1) != 0) {
         leak8(1);
         both(OTHERS(1));
     } else {
-        CAT &= ~BIT(1);
+        CAT &= ~LEAK_BIT(1);
     }
 }
 
@@ -407,7 +529,7 @@ static void evac_end(void)
         leak8(0);
         both(OTHERS(0));
     } else {
-        CAT &= ~BIT(0);
+        CAT &= ~LEAK_BIT(0);
     }
     sum_inc();
     stop();
@@ -523,20 +645,20 @@ void _near DiagCP_St7_EvacLeakMeas(void)
             leak8(3);
             intr_state_diagcp |= 0x2000;
             if (STAT(3) == 3) {
-                both(BIT(1));
-                both(BIT(0));
+                both(LEAK_BIT(1));
+                both(LEAK_BIT(0));
             }
             if (STAT(2) != 0) {
                 leak8(2);
                 both(OTHERS(2));
             } else {
-                both(BIT(2));
+                both(LEAK_BIT(2));
             }
             if (STAT(1) != 0) {
                 leak8(1);
                 both(OTHERS(1));
             } else {
-                CAT &= ~BIT(1);
+                CAT &= ~LEAK_BIT(1);
             }
         }
         evac_end();
@@ -561,7 +683,7 @@ void _near DiagCP_St7_EvacLeakMeas(void)
     }
     ZS_S16(g_d03c) = dtp_mv;
     leak(3);
-    M06 &= ~BIT(3);
+    M06 &= ~LEAK_BIT(3);
     flow_sp_cps_ext = 0;
     _putbit(1, ACT, 4);
     stop();
@@ -659,13 +781,13 @@ void _near DiagCP_St9_ModelEval(void)
     if (diagcp_dia <= c_diagcp_dia_min) {
         diagcp_dia_mod_6 = diagcp_dia;
         leak(2);
-        M06 &= ~BIT(2);
+        M06 &= ~LEAK_BIT(2);
         leak(1);
-        M06 &= ~BIT(1);
+        M06 &= ~LEAK_BIT(1);
         leak(0);
-        M06 &= ~BIT(0);
+        M06 &= ~LEAK_BIT(0);
     } else {
-        both(BIT(2));
+        both(LEAK_BIT(2));
         if (TST(NOK, 2)) {
             _putbit(1, NOK, 7);
             intr_state_diagcp |= 0x4000;
@@ -677,13 +799,13 @@ void _near DiagCP_St9_ModelEval(void)
                 both(OTHERS(1));
             if (STAT(2) != 0) {
                 leak8(2);
-                both(BIT(1));
-                both(BIT(0));
+                both(LEAK_BIT(1));
+                both(LEAK_BIT(0));
             }
             if (STAT(0) != 0)
                 leak8(0);
             else
-                both(BIT(0));
+                both(LEAK_BIT(0));
         } else if (TST(ACT, 5)) {
             _putbit(1, NOK, 7);
             intr_state_diagcp |= 0x400;
@@ -695,13 +817,13 @@ void _near DiagCP_St9_ModelEval(void)
                 both(OTHERS(0));
             if (STAT(2) != 0) {
                 leak8(2);
-                both(BIT(1));
-                both(BIT(0));
+                both(LEAK_BIT(1));
+                both(LEAK_BIT(0));
             }
             if (STAT(1) != 0)
                 leak8(1);
             else
-                both(BIT(1));
+                both(LEAK_BIT(1));
         }
     }
     if (TST(NOK, 7)) {
@@ -803,7 +925,7 @@ void _near DiagCP_VapCheck_Fault(void)
                     leak8(1);
                     both(OTHERS(1));
                 } else {
-                    both(BIT(1));
+                    both(LEAK_BIT(1));
                 }
             }
             if (TST(NOK, 7)) {
@@ -920,4 +1042,72 @@ void DiagCP_State_Dispatch(void)
     case 15: DiagCP_VapCheck(); break;
     default: break;
     }
+}
+
+/* the diagnosis' flags back to idle */
+static void idle_flags(void)
+{
+    _putbit(0, RATIO2, 6);
+    _putbit(0, RATIO2, 7);
+    _putbit(0, RATIO2, 8);
+    _putbit(0, RATIO2, 9);
+    _putbit(0, lv_act_diagcps, 3);
+    _putbit(0, RATIO2, 10);
+}
+
+void _near DiagCP_SetFaultState(unsigned char r)
+{
+    if (!TST(state_out_req, 9))
+        ZS_U16(lv_maf_f9da) = (unsigned)(((unsigned long)ZS_U16(maf_pwm_base) * 0x20CU) >> 16);
+    _putbit(0, RATIO2, 5);
+    if (cl_mmv < c_cl_mmv_pl_diagcp && rel_flow_cps > c_rel_flow_min_cp_diagcp)
+        t_pl_diagcp = c_t_1_pl_diagcp;
+    else
+        t_pl_diagcp = c_t_2_pl_diagcp;
+    _putbit(0, lv_act_diagcps, 3);
+    _putbit(0, RATIO2, 8);
+    _putbit(0, RATIO2, 9);
+    _putbit(0, NOK, 9);
+    _putbit(0, NOK, 10);
+    ZS_U16(state_diagcp_F978) = 0;
+    _putbit(1, RATIO2, 6);
+    _putbit(0, RATIO2, 7);
+    if (r == 2) {
+        if (conf_diagcp == 2) {
+            r = 0;
+        } else {
+            state_diagcp = 13;
+            idle_flags();
+        }
+    }
+    if (r == 0 || r == 1) {
+        intr_state_diagcp |= 2;
+        state_diagcp = 11;
+        _putbit(0, NOK, 2);
+    }
+    if (eol_state_diagcp == 1) {
+        eol_state_diagcp = 2;
+        idle_flags();
+        intr_state_diagcp &= 0xFFFD;
+        state_diagcp = 0;
+        _putbit(0, NOK, 2);
+        ZS_U16(g_f992) = c_t_dly_eol_diagcp;
+        _putbit(1, NOK, 1);
+    }
+}
+
+unsigned long _near DiagCP_Calc_DtpDyw(unsigned lim)
+{
+    unsigned char r;
+
+    dtp_mv_dyw = (dtp_sword >> 1) + ((int)ZS_U16(g_cfba) >> 1);
+    dtp_dif_dyw = Sat_Sub_S16(dtp_mv_dyw, dtp_sword);
+    if (Abs_S16(dtp_dif_dyw) < lim) {
+        _putbit(1, RATIO2, 15);
+        r = 1;
+    } else {
+        _putbit(0, RATIO2, 15);
+        r = 0;
+    }
+    return (unsigned long)lim << 16 | r;
 }

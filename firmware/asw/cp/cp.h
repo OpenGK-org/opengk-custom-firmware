@@ -11,20 +11,11 @@ unsigned Calc_CRC16_Flash(unsigned long addr, unsigned len) __asm__("CALC_CRC16_
 unsigned CanPurge_SetAct_2(unsigned long addr, unsigned len, unsigned sel)
     __asm__("CANPURGE_SETACT_2");
 
-/* cp_ctl.c */
-void _near CanPurge_Control_SM(void) __asm__("CANPURGE_CONTROL_SM");
-
 /* cp_deac.c */
-void _near CanPurge_Lookup_State(void) __asm__("CANPURGE_LOOKUP_STATE");
-
-/* cp_entry.c */
 void CanPurge_Deac_State(void) __asm__("CANPURGE_DEAC_STATE");
+void _near CanPurge_Lookup_State(void) __asm__("CANPURGE_LOOKUP_STATE");
 void CanPurge_Reset_Gated(void) __asm__("CANPURGE_RESET_GATED");
 void _near Reset_cp_norm_deac_state_d74(void) __asm__("RESET_CP_NORM_DEAC_STATE_D74");
-
-/* cp_flow.c */
-void _near Calc_MAF_Cyl_Delay(void) __asm__("CALC_MAF_CYL_DELAY");
-void _near CanPurge_Calc_FuelFlow(void) __asm__("CANPURGE_CALC_FUELFLOW");
 
 /* cp_hb.c */
 void Calc_maf_sp_hb(void) __asm__("CALC_MAF_SP_HB");

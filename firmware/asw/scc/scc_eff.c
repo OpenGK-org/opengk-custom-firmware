@@ -9,9 +9,9 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "asw/fuel/fuel.h"
 #include "asw/scc/scc.h"
 #include "asw/slv/slv.h"
-#include "asw/tq/tq.h"
 #include "bits.h"
 
 #define ONE 0x8000U

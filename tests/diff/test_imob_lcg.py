@@ -1,4 +1,4 @@
-"""asw/imob/imob_lcg.c against the assembly it was split from (imob_smartra_5.a66).
+"""Part of asw/imob/imob_smartra_5.c against imob_smartra_5.a66, which it came from.
 
 The seed, the watchdog counter and the coolant temperature random (the
 seed's low word near FFFFh in some runs, so the add carries); R4/R5

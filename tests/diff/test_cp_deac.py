@@ -1,6 +1,6 @@
 """asw/cp/cp_deac.c against the assembly it replaced (cp_deac.a66).
 
-All near (cp_entry.c calls the dispatcher with CALLA, its table reached
+All near (the task entry calls the dispatcher with CALLA, its table reached
 the transitions with JMPI). cp_state 0-7 or random (the switch's range
 and above it), lv_cp_act with bits 7-12 each set in about half the runs,
 cp_norm_deac_state 0, 1, 2 or random, c_t_wait_ramp_open 0, 1 or random; the

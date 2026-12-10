@@ -1,4 +1,4 @@
-"""asw/imob/imob_fmy_dtc.c against the assembly it was split from (imob_fmy.a66).
+"""Part of asw/imob/imob_fmy.c against imob_fmy.a66, which it came from.
 
 smartra_tx_len (the error subcode) each value Imob_CommErr_DTC knows and
 random ones; smartra_cmd 0, 1, 3, 4, 6 or random; imob_resp_ready 0, 1 or

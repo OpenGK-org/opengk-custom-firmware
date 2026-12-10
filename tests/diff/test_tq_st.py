@@ -1,4 +1,4 @@
-"""asw/tq/tq_st.c against the assembly it was split from (tq_fcut.a66).
+"""Part of asw/fuel/fuel_flow.c against tq_fcut.a66, which it came from.
 
 Calc_Fcut_Fast: the part-load bits, the conditions met in half the runs,
 tco and n_32 on their minimums, the torque request 0 or not. Calc_TQ_St:

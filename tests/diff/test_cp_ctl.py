@@ -1,4 +1,4 @@
-"""asw/cp/cp_ctl.c against the assembly it was split from (di.a66).
+"""Part of asw/di.c against di.a66, which it came from.
 
 cp_norm_deac_state 0, 1, 2 or random, state_cp_ctl 0, 1, 2 or random
 (equal to it in some runs), the interruption timers on their limits,

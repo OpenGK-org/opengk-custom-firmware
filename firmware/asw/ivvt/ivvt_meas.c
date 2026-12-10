@@ -1,7 +1,18 @@
 /*
- * IVVT: the cam phaser's response measurement. While the cam is held
- * (state_ivvt 2 or 4) it integrates the position error outside the
- * hysteresis band against its limit (the cam difference DTC, 0D61EH);
+ * IVVT: the oil-control valve's electrical DTC and the cam phaser's
+ * response measurement.
+ *
+ * Diag_DTC_dd610: the electrical DTC (0D610H) from the two checks behind
+ * it, the valve's driver (Diag_IVVT_SetDTC_d602, +0E7H in the cam record)
+ * and the cam's mechanical position check (Diag_DTC_dd5f4, +0E2H: off its
+ * reference in states 1 and 4, outside its target band in state 2), with
+ * the battery voltage high enough; passed once neither check nor the CAN
+ * group bits flag it. Its parameter (R12) is a record of two pointers to
+ * the cam position bytes.
+ *
+ * IVVT_CamMeas_Dispatch: while the cam is held (state_ivvt 2 or 4) it
+ * integrates the position error outside the hysteresis band against its
+ * limit (the cam difference DTC, 0D61EH);
  * then a sub-state machine (+0E0H in the cam record) times the cam's move
  * and settle after a toggle (0: start, 1: moving, 2: settling, 3:
  * confirmed, 4: timed out, 5: done), and in state 2 the end-stop flag
@@ -16,13 +27,16 @@
  * pointers: +0 the position, +2 its end, +4 the target, +6 the time
  * limit (a word), +8 the reference. state_ivvt and state_trip_ivvt are
  * words, as the assembly reads them. ivvt_cam_3.c calls it and reads
- * nothing afterwards (tools/callers.py). Replaces ivvt_elec.a66 and
+ * nothing afterwards; Diag_DTC_dd610's callers neither
+ * (tools/callers.py).
+ * Replaces ivvt_elec.a66 and
  * ivvt_meas.a66.
  */
 #include <c166.h>
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "asw/dtc/dtc.h"
 #include "asw/ivvt/ivvt.h"
 #include "bits.h"
 
@@ -47,6 +61,67 @@ void _near IVVT_CamMeas_Trip(void) __asm__("IVVT_CAMMEAS_TRIP");
 #define ST ZS_U16(state_ivvt)
 #define TRIP ZS_U16(ivvt_in_1_struct_diag_mec_ivvt_state_trip_ivvt)
 #define CAMMEAS ZS_U8(state_ivvt_cammeas)
+
+static void dtc(unsigned char res)
+{
+    ZS_U8(dtc_test_result) = res;
+    DTC_Update_Immediate(0xD610, 0x5A6E);
+    _putbit(TST(dtc_status_work, 6), lv_acp_err, 0);
+    if (ZS_U8(g_d61a) & 0x20)
+        ZS_U16(diag_f86e) &= 0xFFFE;
+}
+
+/* the battery high enough and the valve's diagnosis not inhibited */
+static _Bool enabled(void)
+{
+    return vb >= c_vb_diag_ivvt && !TST(lv_diag_trip_avl_ivvt, 1) && !TST(lv_cam_ad_di_ivvt, 4);
+}
+
+void Set_cam_dif_int_save_ivvt_in_1_07e(void)
+{
+    cam_dif_int_save_ivvt_in_1 = 0;
+}
+
+void Diag_IVVT_Elec_SetDTC(void)
+{
+    unsigned m = ZS_U16(p_ivvt_cam_m);
+
+    if (enabled() && B(m, 0x21) != 0) {
+        /* the commanded and the read-back output state */
+        unsigned char r = **(unsigned **)(m + 0x0A) == **(unsigned **)(m + 0x08) ? 0x10 : 0x11;
+
+        B(m, 0xE7) = Diag_IVVT_SetDTC_d602(r);
+    }
+    if (B(m, 0xE7) != 0)
+        dtc(8);
+}
+
+void Diag_DTC_dd610(const unsigned *rec)
+{
+    unsigned m = ZS_U16(p_ivvt_cam_m);
+    const unsigned char *tgt = (const unsigned char *)rec[0];
+    unsigned char r = 0;
+
+    if (enabled()) {
+        r = 0x10;
+        if ((ST == 1 || ST == 4) &&
+            (unsigned char)subtract_r12_r13_negate_if_not_rets_r4(B(m, 0x17), *tgt) > c_cam_hys_ref_ivvt) {
+            r = 0x11;
+        } else if (ST == 2) {
+            unsigned char lo = Max0_S16((int)*tgt - (int)*(const unsigned char *)rec[1] -
+                                        (int)c_cam_hys_diag_mec_ivvt);
+
+            if (B(m, 0x14) < lo || B(m, 0x14) > (unsigned char)Sat_Add_U8(*tgt, c_cam_hys_diag_mec_ivvt))
+                r = 0x11;
+        }
+    }
+    B(m, 0xE2) = Diag_DTC_dd5f4(r);
+    if (B(m, 0xE2) != 0)
+        dtc(8);
+    if (!(ZS_U16(dtc_st_grp_can) & 0x4000) && B(m, 0xE2) == 0 && !(ZS_U16(dtc_st_grp_can) & 0x8000) &&
+        B(m, 0xE7) == 0)
+        dtc(0);
+}
 
 /* the sub-state's time against the record's limit */
 static _Bool timed_out(const unsigned *rec, unsigned m)

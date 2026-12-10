@@ -9,6 +9,23 @@
  * protocol; after three attempts it sets the DTC at 0D522H. While the
  * activation delay (imob_resp_ready) is out, ans_err_com_imob is 2.
  *
+ * Also the communication-error DTCs and the command that follows an
+ * exchange (L_BCF16: retry while the response is pending, else fail with
+ * lv_fmy_imob bit 11), the fault memory's reset and DTC update; the event
+ * log entry 3Bh with the one-shot scheduler request, while the send
+ * request is at most 0Bh; and one cipher byte step (eight clock bits;
+ * during send requests 4-7 and 8-11 the bit, imob_c2a6, inverted in the
+ * first range, is shifted into the frame byte at 0C298H + the request,
+ * which then counts on). The cipher clock (imob_cipher.c) reads no
+ * registers on entry: callers.py's RH2/RH3/RH6 there are byte values
+ * combined with word XOR/AND and only their low byte used.
+ *
+ * L_BCF10 and L_BCF16 were labels inside Imob_CommErr_DTC:
+ * imob_smartra.a66 jumped to them (`JMPA`; imob_fail.c calls them), the
+ * table at 0A0918H holds L_BCF16's offset and imob_dd506bbbbbbb.c calls
+ * it; none of them passes anything, so they are functions here. They stay
+ * in segment B with imob_smartra.
+ *
  * The assembly was imob_fmy.a66's dispatcher, jumping through the table at
  * 4928H (data_0xa0500.a66) into arms in imob_smartra_2.a66 and
  * imob_smartra_3.a66 that ended in imob_smartra_3.a66's tail L_BD656,
@@ -16,12 +33,14 @@
  * the dispatcher is a switch over near arms; the table still holds their
  * offsets (L_BD656's too, an empty near function now), so they stay at
  * imob_fmy.a66's place in the layout. Called from the task table (far);
- * nothing reads registers afterwards. Replaces imob_fmy.a66,
+ * nothing reads registers afterwards, nor after the others
+ * (tools/callers.py). Replaces imob_fmy.a66,
  * imob_smartra_2.a66 and imob_smartra_3.a66.
  */
 #include <c166.h>
 #include "zone_syms.h"
 #include "cal.h"
+#include "rt.h"
 #include "asw/dtc/dtc.h"
 #include "asw/imob/imob.h"
 #include "asw/sys/sys.h"
@@ -38,6 +57,8 @@ void _near SMARTRA_auth_step6_VerifyResp_arm(void) __asm__("SMARTRA_AUTH_STEP6_V
 void _near SMARTRA_auth_step7_WriteKey_arm(void) __asm__("SMARTRA_AUTH_STEP7_WRITEKEY_ARM");
 void _near Imob_CommErr_DTC_V2(void) __asm__("IMOB_COMMERR_DTC_V2");
 void _near L_BD656(void) __asm__("L_BD656");
+void Log_Event_f93c_Imob(void) __asm__("LOG_EVENT_F93C_IMOB");
+void SMARTRA_Cipher_Step(void) __asm__("SMARTRA_CIPHER_STEP");
 
 #define U8(n)  ZS_U8(n)
 #define U16(n) ZS_U16(n)
@@ -46,6 +67,90 @@ void _near L_BD656(void) __asm__("L_BD656");
 #define CODE  U8(smartra_tx_cmd)            /* its first byte: 15h a NAK */
 #define RX    TST(smartra_comms_status, 12) /* a frame received */
 #define DONE  U8(imob_key_wr_done)
+#define CMD   ZS_U8(smartra_cmd)
+#define READY ZS_U8(imob_resp_ready)
+#define REQ ZS_U8(smartra_send_req)
+#define BYTE (*(unsigned char *)(0xC298U + REQ))
+
+/* after an exchange: the command and the answer error from the status */
+void L_BCF16(void)
+{
+    if (CMD == 0)
+        return;
+    if (TST(smartra_comms_status, 14)) {
+        if (ans_err_com_imob != 3)
+            ans_err_com_imob = 2;
+        if (READY > 0)
+            CMD = 1;
+    }
+    if (TST(smartra_comms_status, 13) || TST(smartra_comms_status, 15) || TST(lv_err_com_resp_imob, 0)) {
+        if (ans_err_com_imob != 3)
+            ans_err_com_imob = 1;
+        if (READY > 0)
+            CMD = 1;
+    }
+    if (READY != 0)
+        return;
+    if (CMD == 0 || CMD == 3 || CMD == 4 || CMD == 6)
+        return;
+    _putbit(1, lv_fmy_imob, 11);
+    CMD = 4;
+}
+
+/* the DTC with its record and descriptor, its status bit in lv_ecu_err,
+   the group bit cleared once it is done */
+#define DTC(res, rec, desc, bit, done, grp)                    \
+    do {                                                       \
+        ZS_U8(dtc_test_result) = (res);                        \
+        DTC_Update_Immediate(rec, desc);                       \
+        _putbit(TST(dtc_status_work, 6), lv_ecu_err, bit);     \
+        if (ZS_U8(done) & 0x20)                                \
+            ZS_U16(dtc_st_grp_ecu) &= (grp);                   \
+    } while (0)
+
+void Imob_CommErr_DTC(void)
+{
+    ans_err_com_imob = 3;
+    switch (ZS_U8(smartra_tx_len)) {
+    case 1:
+        DTC(1, 0xD506, 0x58CC, 13, dtc_done_imob_b, 0xDFFF);
+        break;
+    case 2:
+        DTC(4, 0xD4F8, 0x58B6, 12, dtc_done_imob_a, 0xEFFF);
+        break;
+    case 3:
+        DTC(4, 0xD514, 0x58E2, 14, dtc_done_imob_c, 0xBFFF);
+        break;
+    case 4:
+        DTC(8, 0xD4F8, 0x58B6, 12, dtc_done_imob_a, 0xEFFF);
+        break;
+    case 0x11: case 0x12: case 0x13: case 0x14: case 0x15: case 0x16: case 0x17:
+        DTC(1, 0xD4F8, 0x58B6, 12, dtc_done_imob_a, 0xEFFF);
+        break;
+    }
+    CMD = 1;
+    L_BCF16();
+}
+
+void L_BCF10(void)
+{
+    CMD = 4;
+    L_BCF16();
+}
+
+void Reset_lv_fmy_imob_f86(void)
+{
+    _putbit(0, lv_fmy_imob, 2);
+    _putbit(0, lv_fmy_imob, 1);
+    _putbit(0, imob_bw, 1);
+    _putbit(1, imob_bw, 8);
+}
+
+void Imob_DTC_Fmy(void)
+{
+    _putbit(1, lv_fmy_imob, 14);
+    Imob_DTC_update_comms();
+}
 
 /* the immobilizer DTCs: record, table entry, lv_ecu_err bit (12-15 for
    records a-d), group bit cleared when done */
@@ -317,4 +422,32 @@ void SMARTRA_auth_protocol_sm(void)
     }
     if (U8(imob_resp_ready) == 0)
         U8(ans_err_com_imob) = 2;
+}
+
+void Log_Event_f93c_Imob(void)
+{
+    if (ZS_U8(smartra_send_req) > 0x0B)
+        return;
+    ZS_U16(t_oneshot_sched) = 1;
+    evlog_mid(0x3B);
+}
+
+void SMARTRA_Cipher_Step(void)
+{
+    unsigned char i;
+
+    for (i = 0; i < 8; i++) {
+        SMARTRA_cipher_clock_bit();
+        if (REQ > 3 && REQ < 8) {
+            BYTE <<= 1;
+            if (ZS_U8(imob_c2a6) != 1)
+                BYTE |= 1;
+        }
+        if (REQ > 7 && REQ < 12) {
+            BYTE <<= 1;
+            if (ZS_U8(imob_c2a6) == 1)
+                BYTE |= 1;
+        }
+    }
+    REQ++;
 }

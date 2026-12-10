@@ -1,5 +1,12 @@
 # Rewriting the firmware in C
 
+The rewrite is done: what stays assembly, and why, is under
+[Stays in assembly](#stays-in-assembly); how to write a module now is in the
+README's [Writing code](../README.md#writing-code). This document is the plan
+and the log of the work, kept for the reasons behind the code: why a function
+takes a register parameter, why a module sits where it does in the layout,
+what each compiler issue cost.
+
 Plan for moving OPENGK01 from C166 assembly to C, compiled with openc166's C
 compiler (Clang with a C166 back end, [openc166-llvm](https://github.com/Dante383/openc166-llvm)).
 This is the compiler's first large user, so finding and fixing compiler issues
@@ -52,6 +59,11 @@ The bootloader goes **last**, not first:
   `BIT(n)` and `TST(w, n)` are in `firmware/inc/bits.h` (221 modules had
   their own copy); other shorthands (`W`, `B`, `U8`) differ by module and stay
   local.
+- After the port (2026-12-10): the 21 modules split off an assembly module so
+  that part could be C first (`sys_outc.c`, `tia_mes.c`, `cp_entry.c`, ...)
+  are merged back into the C module their origin became, in the layout's
+  order, so each OEM module is one file again; their tests keep their names.
+  The notes below name them as they were then.
 - A differential test harness on openc166's simulator: run the original asm
   function and the C version from the same random RAM, calibration and register
   state, compare what each wrote to memory and returned.

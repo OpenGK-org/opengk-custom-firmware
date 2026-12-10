@@ -1,4 +1,4 @@
-"""asw/comm/comm_can1_init.c against the assembly it was split from (comm_can1.a66).
+"""Part of asw/comm/comm_can1.c against comm_can1.a66, which it came from.
 
 Calc_TI_AS: the flag words random, the after-start calibration random.
 CAN1_Init: the CAN1 controller's registers and objects (0EF00H-0EFFFH)

@@ -1,4 +1,4 @@
-"""asw/ivvt/ivvt_dtc.c against the assembly it was split from (ivvt_elec.a66).
+"""Part of asw/ivvt/ivvt_meas.c against ivvt_elec.a66, which it came from.
 
 p_ivvt_cam_m at a record at 0E200H whose +08H/+0AH point at two equal or
 different words (0E400H/0E402H), +0E2H/+0E7H/+21H 0 or not, the position

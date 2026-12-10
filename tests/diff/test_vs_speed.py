@@ -1,4 +1,4 @@
-"""asw/vs/vs_speed.c against the assembly it was split from (vs_seq.a66).
+"""Part of asw/vs/vs_seq.c against vs_seq.a66, which it came from.
 
 EngSpeedLimit_Coord: the condition words random or clear, vs 0 or random,
 tco, n_32, the gears and the standstill timer on their limits, the

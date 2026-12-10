@@ -1,7 +1,7 @@
 /*
  * Immobiliser DTCs (records 0D506H, 0D4F8H, 0D514H, 0D522H) and the
  * SMARTRA command arming. Replaces imob_dd506bbbbbbb.a66. Each ends in
- * L_BCF16 (imob_fmy_dtc.c), which the assembly jumped to: a tail that
+ * L_BCF16 (imob_fmy.c), which the assembly jumped to: a tail that
  * touches no stack and returns, so calling it does the same. All four are
  * pointer-table targets.
  */
