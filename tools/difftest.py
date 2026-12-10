@@ -120,7 +120,7 @@ class Case:
                 bytes alone), or ("NAME", n): R12 and the next n-1 registers alone
                 (what the callee takes); R12-R15 are recorded at each entry, but for ("NAME",)
                 (a function that takes none). A ptr into the stacks
-                (a word on the user stack, compiler issue 36) is recorded as
+                (a word on the user stack) is recorded as
                 "stack" and its bytes left out, but for ("NAME", "R12", "R15",
                 "bytes"): the bytes compared, the pointer not; ("NAME", "R14",
                 "R13", "bytes", 3) records R12 and the next 2 registers alone.

@@ -28,7 +28,7 @@ void Calc_TQ_Req_Clu(void)
 /* fac_tq_cru_sub: the driver's factor, or the (larger) limit at F744H when
    lv_lam_fd2c bit 11 enables it; fac_tq_req: that, or the (smaller) limit
    at F752H when bit 12 enables it. lv_fcut_fast bits 2-4 say which won.
-   The flags go through _putbit (BSET/BCLR): compiler issue 33. */
+   The flags go through _putbit (BSET/BCLR). */
 void Calc_Fac_TQ_Req(void)
 {
     unsigned t;

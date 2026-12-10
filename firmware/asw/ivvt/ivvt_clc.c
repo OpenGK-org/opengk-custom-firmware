@@ -9,8 +9,8 @@
  * state_ivvt, state_ivvt_tran and state_ivvt_act are read as words (the
  * header declares bytes); lv_ivvt_c20f keeps the low byte of the last
  * transition. lv_ct bit 14: the pedal above the full-load threshold. The
- * flag bit is written with _putbit (BSET/BCLR): compiler issue 33.
- * Callers read no registers afterwards (tools/callers.py).
+ * flag bit is written with _putbit (BSET/BCLR). Callers read no registers
+ * afterwards (tools/callers.py).
  */
 #include <c166.h>
 #include "zone_syms.h"

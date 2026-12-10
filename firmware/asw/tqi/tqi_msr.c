@@ -6,11 +6,10 @@
  * The selection mixes unsigned and signed comparisons as the assembly
  * does; the helpers say which. lv_asr_act bits: 2/3 the set point below
  * the base at minimum ignition (hysteresis), 4 the fast request rises,
- * 5/6 fast torque/ignition intervention enabled, 7 ASR fast active,
- * 8/9 MSR requested/active, 10 its integral at the limit, 11 its time at
- * the limit. The flag bits are written with _putbit (BSET/BCLR):
- * compiler issue 33. Callers read no registers afterwards
- * (tools/callers.py).
+ * 5/6 fast torque/ignition intervention enabled, 7 ASR fast active, 8/9
+ * MSR requested/active, 10 its integral at the limit, 11 its time at the
+ * limit. The flag bits are written with _putbit (BSET/BCLR). Callers
+ * read no registers afterwards (tools/callers.py).
  */
 #include <c166.h>
 #include "zone_syms.h"

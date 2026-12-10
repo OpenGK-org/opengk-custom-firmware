@@ -2,8 +2,8 @@
 
 The NVM block (diag_f890/f892) is in RAM (page 3, 0D400H): 12h bytes at
 5B2H and at 5C4H mostly their xor_routine sum (see test_mem_cppwm).
-NVM_Save_s5b2's recorded source address (bl_exec_src_ptr) is left out
-(compiler issue 36). The idle speeds are random with limits.
+NVM_Save_s5b2's recorded source address (bl_exec_src_ptr) and the sum
+it points at are compared. The idle speeds are random with limits.
 """
 import os
 import sys
@@ -43,5 +43,5 @@ def inputs(rng):
 
 
 TESTS = [Case("Calc_N_SP_IS_MAX", inputs, returns=(), runs=3000),
-         Case("NVM_Save_s5b2", inputs, returns=(), runs=300, ram_mask=[(0xE7A4, 0xE7A6)], watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15"),)),
+         Case("NVM_Save_s5b2", inputs, returns=(), runs=300, watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15", "bytes"),)),
          Case("Restore_TQ_Dif_IS_Ad", inputs, returns=(), runs=3000)]

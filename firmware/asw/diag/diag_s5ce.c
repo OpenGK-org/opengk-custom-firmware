@@ -3,8 +3,8 @@
  * block at 5CEH/5CFH, their xor_routine sum at 5D0H. Replaces
  * diag_s5ce.a66. NVM_Save_s5ce writes the sum from a word on the user
  * stack, which the elevated write only records (bl_exec_src_ptr); where
- * the C keeps it may differ (compiler issue 36). Callers read no
- * registers afterwards (tools/callers.py).
+ * the C keeps it may differ from the assembly. Callers read no registers
+ * afterwards (tools/callers.py).
  */
 #include <c166.h>
 #include "zone_syms.h"

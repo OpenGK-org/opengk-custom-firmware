@@ -9,7 +9,7 @@ combinations. Restore_OBD_Stat: the NVM block (diag_f890/f892) in RAM
 (page 3, 0D400H), 0AH bytes at 1C2H and at 1CCH mostly their xor_routine
 sum (see test_mem_cppwm). NVM_Save_s1c2: each elevated write's address,
 length and data recorded, and the sum's xor_routine call; the recorded
-source address (bl_exec_src_ptr) left out (compiler issue 36).
+source address (bl_exec_src_ptr) and the sum it points at compared.
 Set_lv_maf_trim_e31a: p_vs_meas at a record in RAM whose +4 points at
 the pulse count, the distance near its saturation, vs_fac not 0.
 """
@@ -97,7 +97,7 @@ TESTS = [Case("Set_lv_maf_trim_e2d7", conf, returns=(), runs=200),
          Case("Calc_TAst_OBD", tast, returns=(), runs=6000),
          Case("Restore_OBD_Stat", nvm, returns=(), runs=2000),
          Case("Reset_OBD_Stat", returns=(), runs=50),
-         Case("NVM_Save_s1c2", nvm, returns=(), runs=300, ram_mask=[(0xE7A4, 0xE7A6)],
-              watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15"), "XOR_ROUTINE")),
+         Case("NVM_Save_s1c2", nvm, returns=(), runs=300,
+              watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15", "bytes"), "XOR_ROUTINE")),
          Case("Inc_Ctr_Wup_DTC_Clr", ctr, returns=(), runs=200),
          Case("Set_lv_maf_trim_e31a", dist, returns=(), runs=4000)]

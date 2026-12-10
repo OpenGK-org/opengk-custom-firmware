@@ -3,7 +3,8 @@
 The NVM block (diag_f890/f892) is in RAM (page 3, 0D400H): the flag bytes
 at 5AAH and 5AEH (often 40h/10h, or another value) with mostly their
 xor_routine sums after them (see test_mem_cppwm). The saves' recorded
-source address (bl_exec_src_ptr) is left out (compiler issue 36).
+source address (bl_exec_src_ptr) is left out (the C's stack frame is not
+the assembly's); the sum in the stack word is compared.
 """
 import os
 import sys
@@ -38,9 +39,9 @@ def inputs(rng):
 
 M = [(0xE7A4, 0xE7A6)]
 TESTS = [Case("NVM_Restore_s5aa", inputs, returns=(), runs=2000),
-         Case("NVM_Save_s5aa", inputs, returns=(), runs=300, ram_mask=M, watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15"),)),
+         Case("NVM_Save_s5aa", inputs, returns=(), runs=300, ram_mask=M, watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15", "bytes"),)),
          Case("Reset_lv_conf_mis_59c", inputs, returns=(), runs=50),
          Case("NVM_Restore_s5ae", inputs, returns=(), runs=2000),
-         Case("NVM_Save_s5ae", inputs, returns=(), runs=300, ram_mask=M, watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15"),)),
+         Case("NVM_Save_s5ae", inputs, returns=(), runs=300, ram_mask=M, watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15", "bytes"),)),
          Case("Reset_lv_conf_mis_69a", inputs, returns=(), runs=50),
          Case("Reset_CAN_AsrAbs", inputs, returns=(), runs=50)]

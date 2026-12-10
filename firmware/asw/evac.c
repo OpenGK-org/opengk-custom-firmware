@@ -52,8 +52,7 @@ void _near Calc_DiagCP_Evac_Slop(void)
     if (s < slop_mmv_min)
         slop_mmv_min = s;
     slop_mmv_dif = Abs_Diff_S16(slop_mmv_max, slop_mmv_min);
-    /* the flags with _putbit (BSET): as |=, the two BSETs of bit 5 are
-       merged into one OR through a pointer (compiler issue 33) */
+    /* the flags with _putbit (BSET): each set is one atomic BSET */
     if (slop_mmv_dif > c_max_dif_slop_mmv)
         _putbit(1, lv_act_diagcps, 5);
 }

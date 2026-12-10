@@ -4,8 +4,8 @@
  * abs_def bit 4), each with its xor_routine sum in the next word; the CAN
  * ASR/ABS reset. Replaces tcu_s5aa.a66. The saves write the flag byte and
  * the sum from words on the user stack, which the elevated write only
- * records (bl_exec_src_ptr); where the C keeps them may differ (compiler
- * issue 36). Reset_CAN_AsrAbs is a pointer-table target; callers read no
+ * records (bl_exec_src_ptr); where the C keeps them may differ from the
+ * assembly. Reset_CAN_AsrAbs is a pointer-table target; callers read no
  * registers afterwards (tools/callers.py).
  */
 #include <c166.h>

@@ -3,8 +3,8 @@
  * factors (pedal/TPS and the minimum from the air mass) and the indicated
  * torque limits. Replaces driv.a66.
  *
- * The flag bit is written with _putbit (BSET/BCLR), as in the assembly:
- * compiler issue 33. Callers read no registers afterwards
+ * The flag bit is written with _putbit (BSET/BCLR), as in
+ * the assembly. Callers read no registers afterwards
  * (tools/callers.py).
  */
 #include <c166.h>

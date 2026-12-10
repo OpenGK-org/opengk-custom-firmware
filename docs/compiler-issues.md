@@ -61,6 +61,7 @@ checked against openc166 0.7.44 and openc166-llvm 0.2.35, which the build pins
 | 50 | A far read with a constant segment loads the segment into a register every iteration (EXTS Rn), and copy loops address base + index | fixed (0.2.48) |
 | 51 | clang crashes (SIGSEGV) in the branch relaxation pass on the bootloader's 31H handler | fixed (0.2.52) |
 | 52 | A `c166_regparam` in a callee-saved register, passed on unchanged, is saved and restored and blocks the tail call | open |
+| 53 | A constant used as an operand after a call is kept in a callee-saved register (issue 36 covers arguments only) | open |
 
 ## 1. Near data assumes DPPn = n (blocker for C data)
 
@@ -2264,3 +2265,39 @@ in each of cop.c, vin.c, ivvt_cam_3.c and cat_ls.c (a word of stack each).
 
 **State:** open.
 
+## 53. A constant used as an operand after a call is kept in a callee-saved register
+
+**Component:** back end (openc166-llvm 0.2.52, `-Os`). Performance, and the
+stack layout of functions that pass a local's address on.
+
+Issue 36's fix loads a constant again after a call when the later use is
+an argument. When the later use is an operand (`ADD Rn, mem`), the
+constant is still kept in a callee-saved register across the call. Found
+when the differential tests began comparing the address the NVM saves pass
+to the elevated write: `Store_Knks_Gain_NVM` (asw/knk/knk_maps.c) passes
+5D2H to `nvm_write` and then adds it to the block's offset for `nvm_sum`,
+so R6 is saved and its stack word lies 2 bytes deeper than the
+assembly's. [repro/issue53_const_operand_after_call.c](repro/issue53_const_operand_after_call.c):
+
+    clang --target=c166 -mabi=small -Os -std=c99 -ffreestanding -fno-builtin \
+          -nostdlibinc -S -o - docs/repro/issue53_const_operand_after_call.c
+
+gives
+
+    MOV     [-R0], R6
+    MOV     R6, #1490
+    MOV     R13, #4
+    MOV     R12, R6
+    CALLS   SEG _w, SOF _w
+    ADD     R6, NOF _base
+    MOV     NOF _r, R6
+    MOV     R6, [R0+]
+    RETS
+
+where `MOV R12, #1490 / MOV R13, #4 / CALLS _w / MOV R4, #1490 /
+ADD R4, NOF _base / MOV NOF _r, R4 / RETS` is 7 instructions, no stack.
+
+**Firmware meanwhile:** nothing. test_knk_maps leaves bl_exec_src_ptr out
+for `Store_Knks_Gain_NVM` (the sum in the stack word is compared).
+
+**State:** open.

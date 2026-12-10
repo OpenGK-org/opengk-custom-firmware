@@ -7,8 +7,8 @@ combinations and the warm-up counter 1, 2 or random. Find_Fmy_Slot gets a
 stored code or another, R8 a stored slot. The NVM block (diag_f890/f892)
 is in RAM (page 3, 0E000H) with a count (mostly 0-5, sometimes past 1Eh),
 ids below 44h and mostly a valid xor_routine sum (see test_mem_cppwm).
-The saves' recorded source address (bl_exec_src_ptr) is left out
-(compiler issue 36). The routines called run as they are.
+The saves' recorded source address (bl_exec_src_ptr) and the sum it
+points at are compared. The routines called run as they are.
 """
 import os
 import sys
@@ -73,11 +73,10 @@ def find(rng):
     return v
 
 
-M = [(0xE7A4, 0xE7A6)]
-W = (("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15"),)
+W = (("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15", "bytes"),)
 TESTS = [Case("Calc_Fmy_Count", inputs, returns=(), runs=4000),
          Case("Find_Fmy_Slot", find, returns=(), runs=3000),
          Case("Set_Conf_MIL_FMY", inputs, returns=(), runs=300),
          Case("NVM_Restore_s210", inputs, returns=(), runs=2000),
-         Case("NVM_Save_s210", inputs, returns=(), runs=300, ram_mask=M, watch=W),
+         Case("NVM_Save_s210", inputs, returns=(), runs=300, watch=W),
          Case("DTC_Capture_FreezeFrame", inputs, returns=(), runs=2000)]

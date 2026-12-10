@@ -5,8 +5,7 @@
  * Calc_Lam_Dly_PI and ClrBits_Dfd6a_afc are near (lam_dly.a66 calls them
  * with CALLA) and take the lambda bank structure (lam_dly.a66 documents
  * it). The flag bits are written with _putbit (BSET/BCLR), as in the
- * assembly: compiler issue 33. Callers read no registers afterwards
- * (tools/callers.py).
+ * assembly. Callers read no registers afterwards (tools/callers.py).
  */
 #include <c166.h>
 #include "zone_syms.h"

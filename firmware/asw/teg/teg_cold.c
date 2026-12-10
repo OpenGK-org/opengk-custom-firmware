@@ -7,8 +7,8 @@
  * lv_maf_puls bits: 13/14 the integrated air mass passed its minimum for
  * the inlet/outlet model (cold start done), 15 the catalyst too hot for
  * fuel cut (hysteresis). Temperatures are words limited to 7FF0h. The
- * flag bits are written with _putbit (BSET/BCLR): compiler issue 33.
- * Callers read no registers afterwards (tools/callers.py).
+ * flag bits are written with _putbit (BSET/BCLR). Callers read no
+ * registers afterwards (tools/callers.py).
  */
 #include <c166.h>
 #include "zone_syms.h"

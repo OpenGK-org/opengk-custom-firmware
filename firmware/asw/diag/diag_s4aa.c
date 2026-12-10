@@ -4,7 +4,7 @@
  * lv_iga_dif_max_er bit 0 at 4BEH), their xor_routine sum at 4C0H.
  * Replaces diag_s4aa.a66. NVM_Save_s4aa writes the flag and then the sum
  * from one word on the user stack, which the elevated write only records
- * (bl_exec_src_ptr); where the C keeps it may differ (compiler issue 36).
+ * (bl_exec_src_ptr); where the C keeps it may differ from the assembly.
  * Callers read no registers afterwards (tools/callers.py).
  */
 #include <c166.h>

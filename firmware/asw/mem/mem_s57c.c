@@ -3,7 +3,7 @@
  * 57EH, iga_er_ad_mem at 57FH of the NVM block, their xor_routine sum at
  * 580H). Replaces mem_s57c.a66. NVM_Save_s57c writes the sum from a word
  * on the user stack, which the elevated write only records
- * (bl_exec_src_ptr); where the C keeps it may differ (compiler issue 36).
+ * (bl_exec_src_ptr); where the C keeps it may differ from the assembly.
  * Callers read no registers afterwards (tools/callers.py).
  */
 #include <c166.h>

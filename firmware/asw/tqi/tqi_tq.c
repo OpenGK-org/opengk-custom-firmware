@@ -4,8 +4,8 @@
  *
  * lv_act_cle_slv_ivvt bits: 14 a reserve above the minimum (with
  * hysteresis), 13 the reserve is requested, 12 the catalyst-heating
- * reserve. The flag bits are written with _putbit (BSET/BCLR): compiler
- * issue 33. tqi_req_tra_slow is compared signed, as in the assembly.
+ * reserve. The flag bits are written with _putbit (BSET/BCLR).
+ * tqi_req_tra_slow is compared signed, as in the assembly.
  * Calc_TQ_Add_Coord returns tq_add_act: its caller reads RH4 afterwards
  * (tools/callers.py); Calc_TQ_Add_Tra's callers read nothing.
  */

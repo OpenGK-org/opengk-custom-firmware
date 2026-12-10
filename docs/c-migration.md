@@ -211,7 +211,8 @@ them:
   the assembly only looked at the low byte. Take words and narrow inside
   (comm_record).
 - `MOV Rn, 0FE0EH` after a multiply is MDL (the low word), not MDH.
-- Flag bits (0FD00H-0FDFFH) always with `_putbit` (compiler issue 33); after
+- Flag bits (0FD00H-0FDFFH) always with `_putbit`, one BSET/BCLR each (compiler
+  issue 33 made it necessary; fixed, it stays the convention); after
   each build: `grep -rnE 'MOVB?\s+0FD[0-9A-F]{2}H, *R|ORB?\s+0FD|ANDB?\s+0FD' build/c/`.
 - Functions called with CALLA are `_near`, tested with `Case(near=True)`.
 - Pointer-table targets (L_AFFFE, L_AE6B2) are ordinary C functions.

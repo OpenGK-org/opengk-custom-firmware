@@ -3,7 +3,8 @@
 The NVM block (diag_f890/f892) is in RAM (page 3, 0D400H): 16h bytes at
 4AAH (the flag byte at 4BEH often 0) and at 4C0H mostly their
 xor_routine sum (see test_mem_cppwm). NVM_Save_s4aa's recorded source
-address (bl_exec_src_ptr) is left out (compiler issue 36).
+address (bl_exec_src_ptr) is left out (the C's stack frame is not the
+assembly's); the sum in the stack word is compared.
 """
 import os
 import sys
@@ -32,4 +33,4 @@ def inputs(rng):
 
 
 TESTS = [Case("Restore_ER_Adapt", inputs, returns=(), runs=3000),
-         Case("NVM_Save_s4aa", inputs, returns=(), runs=500, ram_mask=[(0xE7A4, 0xE7A6)], watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15"),))]
+         Case("NVM_Save_s4aa", inputs, returns=(), runs=500, ram_mask=[(0xE7A4, 0xE7A6)], watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15", "bytes"),))]

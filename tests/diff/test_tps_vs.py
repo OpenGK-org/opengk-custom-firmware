@@ -10,7 +10,7 @@ to FFFFh). The source configuration 0-4, the calibrated minimum and
 factor large enough for a 32-bit product; the plausibility conditions
 met in half the runs. The DTC routines run as they are; the SFR resets
 aren't compared. NVM_Save_s641's recorded source address
-(bl_exec_src_ptr) is left out (compiler issue 36).
+(bl_exec_src_ptr) and the sum it points at are compared.
 """
 import os
 import sys
@@ -96,12 +96,11 @@ def acq(rng):
     return v
 
 
-M = [(0xE7A4, 0xE7A6)]
-W = (("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15"),)
+W = (("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15", "bytes"),)
 TESTS = [Case("Acq_TPS_Mes_Mon", inputs, returns=(), runs=6000),
          Case("Calc_VS", inputs, returns=(), runs=2000),
          Case("Calc_VS_ConfLearn", inputs, returns=(), runs=8000),
          Case("Acq_VehicleSpeed", acq, returns=("RL4",), near=True, runs=4000),
          Case("Set_t_vs_min_diag_788", inputs, returns=(), runs=50),
          Case("NVM_Save_s641", lambda rng: {ram("diag_f890"): w(0x2000), ram("diag_f892"): w(3)},
-              returns=(), runs=50, ram_mask=M, watch=W)]
+              returns=(), runs=50, watch=W)]

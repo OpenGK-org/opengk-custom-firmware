@@ -2,9 +2,9 @@
  * The stop coolant temperature tco_stop in the NVM block at 62FH (with
  * toil_stop at 62EH, their xor_routine sum at 630H). Replaces
  * diag_s62eb.a66. NVM_Save_s62eb writes the sum from a word on the user
- * stack, which the elevated write only records (bl_exec_src_ptr); the C's
- * word is 2 bytes deeper than the assembly's [R0] (compiler issue 36).
- * Callers read no registers afterwards (tools/callers.py).
+ * stack, which the elevated write only records (bl_exec_src_ptr); the
+ * C's word is where the assembly's [R0] was. Callers read no registers
+ * afterwards (tools/callers.py).
  */
 #include <c166.h>
 #include "zone_syms.h"

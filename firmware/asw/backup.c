@@ -11,7 +11,7 @@
  * index and state pairs at 0CE8CH; block 3DAH..471H, sum at 472H). Replaces
  * backup.a66. The saves write their sums from a word on the user stack,
  * which the elevated write only records (bl_exec_src_ptr); where the C
- * keeps it may differ (compiler issue 36). Callers read no registers
+ * keeps it may differ from the assembly. Callers read no registers
  * afterwards (tools/callers.py).
  */
 #include <c166.h>

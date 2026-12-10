@@ -5,7 +5,8 @@ counter (0D610H); the state byte 0/1/random, the OBD and configuration
 flags random. The NVM block (diag_f890/f892) is in RAM (page 3, 0D400H)
 with six bytes at 5C6H and mostly their xor_routine sum at 5CCH (see
 test_mem_cppwm). The saves' recorded source address (bl_exec_src_ptr) is
-left out (compiler issue 36).
+left out (the C's stack frame is not the assembly's); the sum in the
+stack word is compared.
 """
 import os
 import sys
@@ -38,8 +39,8 @@ def inputs(rng):
 
 
 M = [(0xE7A4, 0xE7A6)]
-TESTS = [Case("NVM_Save_s1fa", inputs, returns=(), runs=300, ram_mask=M, watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15"),)),
+TESTS = [Case("NVM_Save_s1fa", inputs, returns=(), runs=300, ram_mask=M, watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15", "bytes"),)),
          Case("Calc_Fcut_State", inputs, returns=(), runs=5000),
          Case("NVM_Restore_s5c6", inputs, returns=(), runs=2000),
-         Case("NVM_Save_s5c6", inputs, returns=(), runs=300, ram_mask=M, watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15"),)),
+         Case("NVM_Save_s5c6", inputs, returns=(), runs=300, ram_mask=M, watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15", "bytes"),)),
          Case("Reset__ctr_km_mil_on_166", inputs, returns=(), runs=50)]

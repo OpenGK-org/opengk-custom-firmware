@@ -15,8 +15,8 @@ void Calc_Lamb_ER_Adapt(void) __asm__("CALC_LAMB_ER_ADAPT");
 #define clc   lamb_er_ad_clc
 #define cor   lamb_er_ad_cor
 #define ctr   lamb_er_ad_cor_dly_ctr
-/* lv_ct: bit 9 adaptation running, 8 at a limit, 7 adapting (flags
-   through _putbit: compiler issue 33) */
+/* lv_ct: bit 9 adaptation running, 8 at a limit, 7 adapting (flags through
+   _putbit) */
 
 void Reset_ti_er_ad_f4a(void)
 {

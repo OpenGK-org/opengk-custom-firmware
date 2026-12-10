@@ -6,8 +6,8 @@
  * transition retard counts down, 3 cleared with them, 5 the set-point
  * efficiency below the base threshold (hysteresis), 4 the torque
  * intervention by ignition acts. The flag bits are written with _putbit
- * (BSET/BCLR), as in the assembly: compiler issue 33. Callers read no
- * registers afterwards (tools/callers.py).
+ * (BSET/BCLR), as in the assembly. Callers read no registers afterwards
+ * (tools/callers.py).
  */
 #include <c166.h>
 #include "zone_syms.h"

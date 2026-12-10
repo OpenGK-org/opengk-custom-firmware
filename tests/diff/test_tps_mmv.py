@@ -4,8 +4,8 @@ The adaptation word (its high byte lv_tps_f78f) and its last value near
 the calibrated maximum; the throttle near its idle limit; the NVM block
 (diag_f890/f892) in RAM (page 3, 0D400H) with the two bytes at 1B0H and
 mostly their xor_routine sum at 1B2H (see test_mem_cppwm).
-NVM_Save_s1b0's recorded source address (bl_exec_src_ptr) is left out
-(compiler issue 36).
+NVM_Save_s1b0's recorded source address (bl_exec_src_ptr) and the sum
+it points at are compared.
 """
 import os
 import sys
@@ -51,4 +51,4 @@ def inputs(rng):
 TESTS = [Case("Learn_TPS_AdMmv_IS", inputs, returns=(), runs=5000),
          Case("Restore_TPS_AdMmv_IS", inputs, returns=(), runs=4000),
          Case("Calc_TPS_AD_MMV_IS", inputs, returns=(), runs=3000),
-         Case("NVM_Save_s1b0", inputs, returns=(), runs=300, ram_mask=[(0xE7A4, 0xE7A6)], watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15"),))]
+         Case("NVM_Save_s1b0", inputs, returns=(), runs=300, watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15", "bytes"),))]

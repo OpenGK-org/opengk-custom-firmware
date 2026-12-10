@@ -2,9 +2,8 @@
 
 The NVM block (diag_f890/f892) is in RAM (page 3, 0D400H): six bytes at
 1A8H and at 1AEH mostly their xor_routine sum (see test_mem_cppwm).
-NVM_Save_s1a8's recorded source address (bl_exec_src_ptr) is left out:
-the bootloader copies later, and the C's stack word may sit elsewhere
-(compiler issue 36).
+NVM_Save_s1a8's recorded source address (bl_exec_src_ptr) and the sum
+it points at are compared.
 """
 import os
 import sys
@@ -33,4 +32,4 @@ def inputs(rng):
 
 TESTS = [Case("NVM_Restore_s1a8", inputs, returns=(), runs=3000),
          Case("Tail_f0c400c_918", inputs, returns=(), runs=100),
-         Case("NVM_Save_s1a8", inputs, returns=(), runs=500, ram_mask=[(0xE7A4, 0xE7A6)], watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15"),))]
+         Case("NVM_Save_s1a8", inputs, returns=(), runs=500, watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15", "bytes"),))]

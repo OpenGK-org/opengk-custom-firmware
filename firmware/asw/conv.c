@@ -8,8 +8,7 @@
  * calls, halved with the slower rate (shift 2 instead of 1). lv_act_aj
  * bit 7 keeps abs_def bit 2 (the transmission engaged), bit 6 the
  * anti-jerk delay passed. The flag bits are written with _putbit
- * (BSET/BCLR): compiler issue 33. Callers read no registers afterwards
- * (tools/callers.py).
+ * (BSET/BCLR). Callers read no registers afterwards (tools/callers.py).
  */
 #include <c166.h>
 #include "zone_syms.h"

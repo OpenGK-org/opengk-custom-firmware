@@ -90,7 +90,7 @@ def state(rng):
 
 TESTS = [Case("NVM_Restore_s632", nvm, returns=(), runs=3000),
          Case("NVM_Save_s632", nvm, returns=(), runs=300, ram_mask=[(0xE7A4, 0xE7A6)],
-              watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15"), "XOR_ROUTINE")),
+              watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15", "bytes"), "XOR_ROUTINE")),
          Case("Calc_MAF_Trim_EOL", eol, returns=(), runs=6000),
          Case("Calc_MAF_Trim_State", state, returns=("P6", "PW0", "PW1", "PW3"), runs=15000,
               watch=("CTL_IGN_OUTPUT_CC6", "SET_IGN_OUTPUT_CC6"))]

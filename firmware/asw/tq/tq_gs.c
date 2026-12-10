@@ -2,8 +2,8 @@
  * Minimum clutch torque, driver torque request and gear-shift torque
  * reduction. Replaces tq_gs.a66.
  *
- * The flag bits are written with _putbit (BSET/BCLR), as in the assembly:
- * compiler issue 33. Callers read no registers afterwards
+ * The flag bits are written with _putbit (BSET/BCLR), as in
+ * the assembly. Callers read no registers afterwards
  * (tools/callers.py).
  */
 #include <c166.h>

@@ -8,7 +8,7 @@
  * built ((offset + 0EH) | page << 14, page >> 2, counted up with carry).
  * The sum is written from a word on the user stack, which the elevated
  * write only records (bl_exec_src_ptr); where the C keeps it may differ
- * (compiler issue 36). Callers read no registers afterwards
+ * from the assembly. Callers read no registers afterwards
  * (tools/callers.py).
  */
 #include <c166.h>

@@ -4,9 +4,9 @@ The NVM block (diag_f890/f892) is in RAM (page 3, 0D400H; the offset's
 bits 14/15 drawn either way, so the restore's linear address meets both
 forms): 0F2H bytes at 00EH (the maps and the retard, bytes around 80h)
 mostly with their xor_routine sum at 100H (see test_mem_cppwm). The
-save's recorded source address (bl_exec_src_ptr) is left out (compiler
-issue 36). lv_pl, can_fd58 and conf_ad_rst so the restore runs or resets;
-the after-start switch's time and flags around their limits.
+save's recorded source address (bl_exec_src_ptr) and the sum it points at
+are compared. lv_pl, can_fd58 and conf_ad_rst so the restore runs or
+resets; the after-start switch's time and flags around their limits.
 """
 import os
 import sys
@@ -41,8 +41,7 @@ def inputs(rng):
             "cal": {cal("c_swi_ad_knk"): bytes([rng.choice((0, 0, 1))]), cal("c_t_knk_ad_ast"): bytes([t])}}
 
 
-M = [(0xE7A4, 0xE7A6)]
 TESTS = [Case("Calc_Knk_Ad_Ast", inputs, returns=(), runs=2000),
          Case("Calc_IGA_Ad2_Knk", inputs, returns=(), runs=1500),
-         Case("Store_IGA_Knk_Ad_NVM", inputs, returns=(), runs=300, ram_mask=M, watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15"),)),
+         Case("Store_IGA_Knk_Ad_NVM", inputs, returns=(), runs=300, watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15", "bytes"),)),
          Case("Env_IGA_Adj_Knk", inputs, returns=(), runs=200)]

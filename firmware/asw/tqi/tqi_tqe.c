@@ -5,9 +5,8 @@
  *
  * lv_act_cle_slv_ivvt bit 10: the set point differs from the base by more
  * than the calibrated band (hysteresis); bit 11: the ignition takes the
- * fast set point. The flag bits are written with _putbit (BSET/BCLR):
- * compiler issue 33. Callers read no registers afterwards
- * (tools/callers.py).
+ * fast set point. The flag bits are written with _putbit (BSET/BCLR).
+ * Callers read no registers afterwards (tools/callers.py).
  */
 #include <c166.h>
 #include "zone_syms.h"

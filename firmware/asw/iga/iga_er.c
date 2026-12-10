@@ -9,8 +9,8 @@
  * long g_c534 (low word) : er_std_av_sword_1_. lv_ct bits: 0 the clutch
  * request below the idle threshold, 1 the adaptation learns, 2 at its
  * limit, 3 it runs, 4/5 the roughness disturbed, 6 initialised. The flag
- * bits are written with _putbit (BSET/BCLR): compiler issue 33. Callers
- * read no registers afterwards (tools/callers.py).
+ * bits are written with _putbit (BSET/BCLR). Callers read no registers
+ * afterwards (tools/callers.py).
  */
 #include <c166.h>
 #include "zone_syms.h"

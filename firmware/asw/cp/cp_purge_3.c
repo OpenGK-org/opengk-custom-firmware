@@ -4,12 +4,11 @@
  * Replaces cp_purge_3.a66.
  *
  * CanPurge_State_Ctl, EvapEmission_Duration_TCP and CanPurge_Calc_Limits
- * are near (CanPurge_SetAct_3 calls them with CALLA). lv_cp_act bits:
- * 5 purge released, 14 a new purge starts, 6 purge active; 7-13 the
- * reason it is held (the lowest set one; the higher ones cleared with it).
- * The flag bits are written with _putbit (BSET/BCLR), in the assembly's
- * order: compiler issue 33. Callers read no registers afterwards
- * (tools/callers.py).
+ * are near (CanPurge_SetAct_3 calls them with CALLA). lv_cp_act bits: 5
+ * purge released, 14 a new purge starts, 6 purge active; 7-13 the reason
+ * it is held (the lowest set one; the higher ones cleared with it). The
+ * flag bits are written with _putbit (BSET/BCLR), in the assembly's order.
+ * Callers read no registers afterwards (tools/callers.py).
  */
 #include <c166.h>
 #include "zone_syms.h"

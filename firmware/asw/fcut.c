@@ -7,9 +7,9 @@
  * speed above the limit), 4 its I part restarts from the P part; 6, 7 and
  * 5 keep bits 3, 2 and 4 of the last call. The I part is a long whose
  * high word is g_c5ae and low word tq_n_max_dif_i. The flag bits are
- * written with _putbit (BSET/BCLR): compiler issue 33. Callers read no
- * registers afterwards, except R4 of Reset_pv_av_h_9d8 (its high byte;
- * tools/callers.py), which returns pv_av_h / 4 as the assembly left it.
+ * written with _putbit (BSET/BCLR). Callers read no registers afterwards,
+ * except R4 of Reset_pv_av_h_9d8 (its high byte; tools/callers.py), which
+ * returns pv_av_h / 4 as the assembly left it.
  */
 #include <c166.h>
 #include "zone_syms.h"

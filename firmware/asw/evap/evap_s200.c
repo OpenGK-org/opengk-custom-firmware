@@ -5,7 +5,7 @@
  * block at 200H..20DH (sum at 20EH) across drives. Replaces evap_s200.a66.
  * The save writes its sum from a word on the user stack, which the
  * elevated write only records (bl_exec_src_ptr); where the C keeps it may
- * differ (compiler issue 36). Callers read no registers afterwards
+ * differ from the assembly. Callers read no registers afterwards
  * (tools/callers.py).
  */
 #include <c166.h>

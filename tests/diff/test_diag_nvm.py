@@ -3,10 +3,11 @@
 The NVM block (diag_f890/f892) is in RAM (page 3, 0D400H), as in
 test_diag_s5c6. The elevated write only records its arguments
 (bl_exec_*), the last call's; the saves that write a sum from a word on
-the user stack record a source address that differs in C (compiler issue
-36), so bl_exec_src_ptr is left out of those. trt_word and the counter
-at diag_f896 drawn at their wrap points; the configuration bytes 1, 0 or
-random. Parse_Serial_Nibbles is near (R4).
+the user stack record a source address that differs in C (the C's stack
+frame is not the assembly's), so bl_exec_src_ptr is left out of those;
+the sum it points at is compared. trt_word and the counter at diag_f896
+drawn at their wrap points; the configuration bytes 1, 0 or random.
+Parse_Serial_Nibbles is near (R4).
 
 Calc_ECU_Diag_SF_2 isn't run: on random RAM one of its saves doesn't
 return. Its calls, in order, the lv_sched_diag_inh and can_fd58 conditions,
@@ -47,10 +48,10 @@ def inputs(rng):
 
 
 M = [(0xE7A4, 0xE7A6)]
-TESTS = [Case("NVM_Save_s00c", inputs, returns=(), runs=500, ram_mask=M, watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15"),)),
-         Case("Store_TRT_NVM", inputs, returns=(), runs=500, watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15"),)),
-         Case("Inc_Ctr_f896_NVM", inputs, returns=(), runs=500, watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15"),)),
-         Case("NVM_Save_s56a", inputs, returns=(), runs=500, ram_mask=M, watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15"),)),
+TESTS = [Case("NVM_Save_s00c", inputs, returns=(), runs=500, ram_mask=M, watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15", "bytes"),)),
+         Case("Store_TRT_NVM", inputs, returns=(), runs=500, watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15", "bytes"),)),
+         Case("Inc_Ctr_f896_NVM", inputs, returns=(), runs=500, watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15", "bytes"),)),
+         Case("NVM_Save_s56a", inputs, returns=(), runs=500, ram_mask=M, watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15", "bytes"),)),
          Case("Set_PL_Flags", inputs, returns=(), runs=200),
          Case("Set_Conf_Ad_Rst", inputs, returns=(), runs=100),
          Case("Parse_Serial_Nibbles", inputs, returns=("R4",), runs=300, near=True)]

@@ -69,8 +69,7 @@ void CAN1_SetDefault_WheelSpeeds(void)
 }
 
 /* the diagnosis condition bit 1 from the calibration: set for 2, cleared
-   for 3, else left (_putbit: as |= and &= the two become one
-   read-modify-write of the word, compiler issue 33) */
+   for 3, else left (_putbit) */
 void Calc_MAF_Dif_CH_Upd(void)
 {
     if (lv_maf_9014a == 2)

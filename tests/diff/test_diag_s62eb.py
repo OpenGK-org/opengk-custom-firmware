@@ -3,8 +3,8 @@
 The NVM block (diag_f890/f892) is in RAM (page 3, 0D400H): the stop
 temperatures at 62EH and at 630H mostly their xor_routine sum (see
 test_mem_cppwm). NVM_Save_s62eb's recorded source address
-(bl_exec_src_ptr) is left out: the C's stack word is 2 bytes deeper
-(compiler issue 36), and the bootloader copies later.
+(bl_exec_src_ptr) and the sum it points at are compared (the
+bootloader copies later).
 """
 import os
 import sys
@@ -32,5 +32,5 @@ def inputs(rng):
 
 
 TESTS = [Case("NVM_Restore_s62eb", inputs, returns=(), runs=3000),
-         Case("NVM_Save_s62eb", inputs, returns=(), runs=500, ram_mask=[(0xE7A4, 0xE7A6)], watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15"),)),
+         Case("NVM_Save_s62eb", inputs, returns=(), runs=500, watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15", "bytes"),)),
          Case("Set_TCO_Stop", inputs, returns=(), runs=50)]

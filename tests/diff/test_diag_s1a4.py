@@ -3,11 +3,9 @@
 The NVM block (diag_f890/f892) is in RAM (page 3, 0D400H): the factor at
 1A4H and at 1A6H mostly its xor_routine sum (see test_mem_cppwm), else
 random. NVM_Save_s1a4 passes the address of its stack word to the
-elevated write, which records it in bl_exec_src_ptr (0E7A4H). The C's
-word is 4 bytes deeper (it saves R6/R7 for two constants, compiler issue
-36), so that pointer is left out. The bootloader copies the bytes later,
-so the test can't see the sum (a wrong one passes); it is nvm_sum, the
-same as NVM_Restore_s1a4's check, which the test does see.
+elevated write, which records it in bl_exec_src_ptr (0E7A4H). The
+pointer and the sum in the stack word are compared (the bootloader
+copies the bytes later).
 """
 import os
 import sys
@@ -35,4 +33,4 @@ def inputs(rng):
 
 TESTS = [Case(f, inputs, returns=(), runs=r) for f, r in
          (("NVM_Restore_s1a4", 3000), ("Set_maf_fac_alti_mmv_7a6", 50), )] + \
-        [Case("NVM_Save_s1a4", inputs, returns=(), runs=1000, ram_mask=[(0xE7A4, 0xE7A6)], watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15"),))]
+        [Case("NVM_Save_s1a4", inputs, returns=(), runs=1000, watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15", "bytes"),))]

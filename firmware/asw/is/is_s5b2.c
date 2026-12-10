@@ -1,11 +1,10 @@
 /*
  * Idle speed: the maximum set point, and the idle torque adaptation in the
- * NVM block (5B2H-5C3H: the three values and the three 32-bit
- * integrators, their xor_routine sum at 5C4H). Replaces is_s5b2.a66.
- * NVM_Save_s5b2 writes the sum from a word on the user stack, which the
- * elevated write only records (bl_exec_src_ptr); where the C keeps it may
- * differ (compiler issue 36). Callers read no registers afterwards
- * (tools/callers.py).
+ * NVM block (5B2H-5C3H: the three values and the three 32-bit integrators,
+ * their xor_routine sum at 5C4H). Replaces is_s5b2.a66. NVM_Save_s5b2
+ * writes the sum from a word on the user stack, which the elevated write
+ * only records (bl_exec_src_ptr); where the C keeps it may differ from the
+ * assembly. Callers read no registers afterwards (tools/callers.py).
  */
 #include <c166.h>
 #include "zone_syms.h"

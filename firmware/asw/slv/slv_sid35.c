@@ -29,8 +29,7 @@ void Calc_IGA_St(void)
 }
 
 /* the IVVT diagnosis trip is available with the oil temperature above its
-   minimum and the battery voltage between its limits (_putbit: compiler
-   issue 33) */
+   minimum and the battery voltage between its limits (_putbit) */
 void Set_lv_diag_trip_avl_ivvt(void)
 {
     _putbit(toil > c_toil_min_cle_slv_ivvt && vb > c_vb_min_cle_slv_ivvt && vb < c_vb_max_cle_slv_ivvt,

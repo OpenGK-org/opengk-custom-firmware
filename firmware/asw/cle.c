@@ -4,9 +4,9 @@
  *
  * lv_ivvt_c215: cleaning requested; lv_act_cle_slv_ivvt bit 1: the start
  * time is taken, bit 0: the PWM runs. The flag bits are written with
- * _putbit (BSET/BCLR), as in the assembly: compiler issue 33. L_AFFFE is
- * an empty function that sys_spin.a66's pointer table calls. Callers read
- * no registers afterwards (tools/callers.py).
+ * _putbit (BSET/BCLR), as in the assembly. L_AFFFE is an empty function
+ * that sys_spin.a66's pointer table calls. Callers read no registers
+ * afterwards (tools/callers.py).
  */
 #include <c166.h>
 #include "zone_syms.h"

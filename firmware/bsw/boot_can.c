@@ -23,9 +23,8 @@
 #define W(a) (*(unsigned *)(a))
 /* a byte of page 0 by its 16-bit offset: zero-extended, so the compiler reads
    it with EXTS #0 and the offset, without carrying into the segment each time
-   (a _huge or _far pointer that is incremented does: twice the instructions);
-   with openc166-llvm 0.2.48 the copy is 6 instructions a byte, as the
-   assembly's (compiler issue 50) */
+   (a _huge or _far pointer that is incremented does: twice the
+   instructions); the copy is 6 instructions a byte, as the assembly's */
 #define PAGE0_BYTE(off) (*(const unsigned char _huge *)(unsigned long)(unsigned)(off))
 #define FAR(pag, off) ((unsigned char _huge *)((unsigned long)(pag) << 14 | ((off) & 0x3FFFU)))
 

@@ -1,15 +1,15 @@
 /*
  * NVM storage at shutdown: the serial number (00AH, with its sum at 00CH),
  * the run time in three copies (0, 2, 4: trt_word, +1, +2), the 32-bit
- * counter at 006H, the bytes at 56AH with their sum, and the save
- * sequence (Calc_ECU_Diag_SF_2: the block's address from the bootloader,
- * then every module's save). Also the power-latch and adaptation-reset
- * configuration, and Parse_Serial_Nibbles (near, R4: the low nibbles of
- * the calibration header's serial at 0A0050H..53H, through DPP1).
- * Replaces diag_nvm.a66. The sums are written from a word on the user
- * stack, which the elevated write only records (bl_exec_src_ptr); where
- * the C keeps it may differ (compiler issue 36). Callers read no
- * registers afterwards (tools/callers.py).
+ * counter at 006H, the bytes at 56AH with their sum, and the save sequence
+ * (Calc_ECU_Diag_SF_2: the block's address from the bootloader, then every
+ * module's save). Also the power-latch and adaptation-reset configuration,
+ * and Parse_Serial_Nibbles (near, R4: the low nibbles of the calibration
+ * header's serial at 0A0050H..53H, through DPP1). Replaces diag_nvm.a66.
+ * The sums are written from a word on the user stack, which the elevated
+ * write only records (bl_exec_src_ptr); where the C keeps it may differ
+ * from the assembly. Callers read no registers afterwards
+ * (tools/callers.py).
  */
 #include <c166.h>
 #include "zone_syms.h"

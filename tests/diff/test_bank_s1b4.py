@@ -5,7 +5,7 @@ test_diag_s5c6: 12 bytes at 1B4H, mostly with their xor_routine sum at
 1C0H, the offset and factor words drawn around their calibrated limits.
 conf_lam, conf_cat_eff and conf_ad_rst 0, 1, 2 or random; can_fd58 bit 2
 and lv_pl bit 12 random. The save's recorded source address
-(bl_exec_src_ptr) is left out (compiler issue 36); it runs
+(bl_exec_src_ptr) and the sum it points at are compared; it runs
 Calc_Ctr_Stop_FSD_2 and Filt_Lam_Dly_I_Ad on random RAM.
 """
 import os
@@ -44,9 +44,8 @@ def inputs(rng):
                     cal("c_conf_cat_eff"): small()}}
 
 
-M = [(0xE7A4, 0xE7A6)]
 TESTS = [Case("LamAdapt_TI_NVM_Restore", inputs, returns=(), runs=5000),
          Case("Reset_ctr_cold_st_b96", inputs, returns=(), runs=100),
          Case("Lam_Adapt_Init_NVM", inputs, returns=(), runs=1000),
-         Case("NVM_Save_s1b4", inputs, returns=(), runs=1000, ram_mask=M, watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15"),)),
+         Case("NVM_Save_s1b4", inputs, returns=(), runs=1000, watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15", "bytes"),)),
          Case("Calc_Conf_CatEff", inputs, returns=(), runs=500)]

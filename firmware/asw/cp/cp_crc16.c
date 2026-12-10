@@ -30,8 +30,6 @@ unsigned CanPurge_SetAct_2(unsigned long addr, unsigned len, unsigned sel)
     for (; n; n--, r++) {
         if (addr < r->start || addr > r->end || addr + len - 1 > r->end)
             continue;
-        /* BSET/BCLR: written as an if/else of |= and &=, the bit becomes a
-           read-modify-write of the word, not atomic (compiler issue 33) */
         _putbit(r->flag != 0, lv_cp_act, 2);
         return r->id;
     }

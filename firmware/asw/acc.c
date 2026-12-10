@@ -7,8 +7,8 @@
  * lv_act_aj bit 12), 13 the fast fade timer t_acc_fast runs, 14 the slow
  * one (t_acc_slow, counted every 100 calls), 15 the loss ramps toward a
  * new map value. The flag bits are written with _putbit (BSET/BCLR), as
- * in the assembly: compiler issue 33. Callers read no registers
- * afterwards (tools/callers.py).
+ * in the assembly. Callers read no registers afterwards
+ * (tools/callers.py).
  */
 #include <c166.h>
 #include "zone_syms.h"

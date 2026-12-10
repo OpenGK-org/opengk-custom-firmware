@@ -2,8 +2,8 @@
  * Crank segment timing: the segment period (t_seg_av, 2/3 of the 32-bit
  * capture), the speed n_C93C/n_32 and the speed gradient n_grd. Replaces
  * crank.a66. The segment's table row is at 65EFH (page 28H, through DPP1).
- * The assembly's PRIOR is 16 - __builtin_clz here (compiler issue 37) and
- * its mul32 a long product. Callers read no registers afterwards
+ * The assembly's PRIOR is 16 - __builtin_clz here and its mul32 a long
+ * product. Callers read no registers afterwards
  * (tools/callers.py).
  */
 #include <c166.h>

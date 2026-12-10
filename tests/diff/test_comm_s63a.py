@@ -4,9 +4,8 @@ The NVM block (diag_f890/f892) is in RAM (page 3, 0D400H): the request
 and its retry count at 63AH/63BH (0, 3 or random) and at 63CH mostly
 their xor_routine sum (see test_mem_cppwm); can_fd58 bit 2 set in some
 runs. NVM_Save_s63a: each elevated write's address, length and data
-recorded, and the sum's xor_routine call (its value, on the stack, is
-not); the recorded source address (bl_exec_src_ptr) left out
-(compiler issue 36). RetC_90000_160: R4:R5.
+recorded, the sum's xor_routine call, and the recorded source address
+(bl_exec_src_ptr) with the sum it points at. RetC_90000_160: R4:R5.
 """
 import os
 import sys
@@ -33,6 +32,6 @@ def inputs(rng):
 
 
 TESTS = [Case("NVM_Restore_s63a", inputs, returns=(), runs=3000),
-         Case("NVM_Save_s63a", inputs, returns=(), runs=300, ram_mask=[(0xE7A4, 0xE7A6)],
-              watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15"), "XOR_ROUTINE")),
+         Case("NVM_Save_s63a", inputs, returns=(), runs=300,
+              watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15", "bytes"), "XOR_ROUTINE")),
          Case("RetC_90000_160", returns=("R4", "R5"), runs=10)]

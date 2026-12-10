@@ -1,6 +1,6 @@
 /*
- * The intake cam adaptation save (NVM block 582H..5A7H, sum at 5A8H):
- * when the adapted reference has moved outside c_cam_hys_ref_ivvt of the
+ * The intake cam adaptation save (NVM block 582H..5A7H, sum at 5A8H): when
+ * the adapted reference has moved outside c_cam_hys_ref_ivvt of the
  * initial one, or moved at all with an adaptation pending and a tooth
  * offset tolerance (lv_cam_ad_avl_nvmy_ivvt bit 3), the stored copies
  * (cam_ad_avl_nvm_z, cam_ref_nvm, ...) are written back; otherwise the
@@ -8,7 +8,7 @@
  * took its fifth argument on the user stack and had no other caller: it is
  * a static function here (no longer exported). The sum is written from a
  * word on the user stack, which the elevated write only records
- * (bl_exec_src_ptr); where the C keeps it may differ (compiler issue 36).
+ * (bl_exec_src_ptr); where the C keeps it may differ from the assembly.
  * Callers read no registers afterwards (tools/callers.py).
  */
 #include <c166.h>

@@ -41,9 +41,7 @@ void CatHeat_Coord(void)
     t_ti = Read_Word_Far(CAL_AT(id_t_cat_ti__tco_st));
     Get_Byte_Y_Axis(CAL_AT(ldpm_tco_7), tco_st);
     t_iga = Read_Word_Far(CAL_AT(id_t_cat_iga__tco_st));
-    /* the flags with _putbit (BSET/BCLR): as |= and &= in the two branches,
-       the word is read before the branch and written in each (compiler
-       issue 33) */
+    /* the flags with _putbit (BSET/BCLR) */
     if (!t_iga) {
         _putbit(0, lv_lam_fd2c, 15);
         _putbit(0, lv_ch, 4);

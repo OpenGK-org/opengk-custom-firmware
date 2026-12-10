@@ -161,8 +161,7 @@ unsigned Div_Ratio_U8_Sat(unsigned a, unsigned b)
     if (a >= b)
         return 0xFF;
     q = _divu32((unsigned long)a << 16, b);
-    /* q / 100H rounded; past FFh exactly when q + 80h carries. (Not
-       __builtin_add_overflow: compiler issue 26.) */
+    /* q / 100H rounded; past FFh exactly when q + 80h carries */
     if (q >= 0xFF80U)
         return 0xFF;
     return (q + 0x80U) >> 8;

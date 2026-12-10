@@ -3,9 +3,8 @@
 The NVM block (diag_f890/f892) is in RAM (page 3, 0D400H): the flag byte
 at 578H (often 0) and at 57AH mostly its xor_routine sum (see
 test_mem_cppwm); t_ast around 300, the flags random. NVM_Save_s578's
-recorded source address (bl_exec_src_ptr) is left out: the bootloader
-copies later, and the C's stack words may sit elsewhere (compiler issue
-36).
+recorded source address (bl_exec_src_ptr) is left out (the C's stack
+frame is not the assembly's); the sum in the stack word is compared.
 """
 import os
 import sys
@@ -34,4 +33,4 @@ def inputs(rng):
 
 TESTS = [Case(f, inputs, returns=(), runs=r) for f, r in
          (("ClrBits_lv_er_carb_b4_c7c", 50), ("Set_lv_er_carb_b4", 2000), ("NVM_Restore_s578", 3000))] + \
-        [Case("NVM_Save_s578", inputs, returns=(), runs=500, ram_mask=[(0xE7A4, 0xE7A6)], watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15"),))]
+        [Case("NVM_Save_s578", inputs, returns=(), runs=500, ram_mask=[(0xE7A4, 0xE7A6)], watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15", "bytes"),))]

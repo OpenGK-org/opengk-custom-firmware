@@ -6,8 +6,8 @@
  * 3 fault, 4 adaptation; state_ivvt_tran gives the transition taken
  * (1-0EH). Both are words (the header declares bytes). lv_ct bit 13:
  * IVVT released (L_AE6B2, a pointer target, sets it). The flag bits are
- * written with _putbit (BSET/BCLR), as in the assembly: compiler issue
- * 33. Callers read no registers afterwards (tools/callers.py).
+ * written with _putbit (BSET/BCLR), as in the assembly. Callers read no
+ * registers afterwards (tools/callers.py).
  */
 #include <c166.h>
 #include "zone_syms.h"

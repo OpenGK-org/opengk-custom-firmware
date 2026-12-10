@@ -3,7 +3,7 @@
  * the NVM block, their xor_routine sum at 1AEH). Replaces diag_s1a8.a66.
  * NVM_Save_s1a8 writes the sum from a word on the user stack, which the
  * elevated write only records (bl_exec_src_ptr); where the C keeps it may
- * differ (compiler issue 36). Callers read no registers afterwards
+ * differ from the assembly. Callers read no registers afterwards
  * (tools/callers.py).
  */
 #include <c166.h>

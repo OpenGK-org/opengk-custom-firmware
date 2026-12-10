@@ -3,9 +3,9 @@
 The NVM block (diag_f890/f892) is in RAM (page 3, 0D400H; the offset's
 bits 14/15 either way): 2AH bytes at 1CEH mostly with their xor_routine
 sum at 1F8H (see test_mem_cppwm); can_fd58 bit 2 random. The save's
-recorded source address (bl_exec_src_ptr) is left out (compiler issue 36);
-every elevated write the save makes is compared (watch: offset, page,
-length and the bytes written, but for the sum's stack word).
+recorded source address (bl_exec_src_ptr) is left out (the C's stack frame
+is not the assembly's); every elevated write the save makes is compared
+(watch: offset, page, length and the bytes written, the sum's included).
 """
 import os
 import sys
@@ -30,7 +30,7 @@ def inputs(rng):
 
 
 M = [(0xE7A4, 0xE7A6)]
-EW = (("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15"),)
+EW = (("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15", "bytes"),)
 TESTS = [Case("NVM_Restore_s1ce_MisCtr", inputs, returns=(), runs=2000),
          Case("NVM_Save_s1ce_MisCtr", inputs, returns=(), runs=300, ram_mask=M, watch=EW),
          Case("Calc_LS_Down_OBD2_Mod6", inputs, returns=(), runs=200)]

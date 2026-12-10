@@ -2,8 +2,10 @@
 
 The coolant temperature near the calibrated window; the four adaptation
 maps (0F395H, 3CH bytes each) random, with the step random calibration at
-times. Store_Knks_Gain_NVM's recorded source address (bl_exec_src_ptr) is
-left out (compiler issue 36).
+times. Store_Knks_Gain_NVM (the NVM block in RAM at 0D400H, the gains
+random): its recorded source address (bl_exec_src_ptr) is left out, the C
+keeping 5D2H in R6 across the call (compiler issue 53); the sum in the
+stack word is compared.
 """
 import os
 import sys
@@ -28,6 +30,16 @@ def inputs(rng):
     return v
 
 
+BLK = 0xD400
+
+
+def nvm(rng):
+    """the NVM block in RAM (page 3, 0D400H; the offset's bits 14/15 either way), the gains at 5D2H random"""
+    return {ram("diag_f890"): ((BLK & 0x3FFF) | rng.choice((0, 0x4000, 0xC000))).to_bytes(2, "little"),
+            ram("diag_f892"): (3).to_bytes(2, "little"),
+            BLK + 0x5D2: bytes(rng.getrandbits(8) for _ in range(4))}
+
+
 TESTS = [Case("Calc_Fac_IGA_Max_Knk", inputs, returns=(), runs=2000),
          Case("Clamp_IGA_Knk_Maps", inputs, returns=(), runs=500),
-         Case("Store_Knks_Gain_NVM", inputs, returns=(), runs=300, ram_mask=[(0xE7A4, 0xE7A6)], watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15"),))]
+         Case("Store_Knks_Gain_NVM", nvm, returns=(), runs=300, ram_mask=[(0xE7A4, 0xE7A6)], watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15", "bytes"),))]
