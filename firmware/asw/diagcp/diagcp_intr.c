@@ -26,8 +26,8 @@
  * DiagCP_IntrState (whether a fault, the driving state or the tank's
  * conditions stop or hold the diagnosis; its result read in RL4) and
  * DiagCP_CDN_Check (the conditions that start it), both near (the
- * dispatcher and plaus_tps.c call them with CALLA), and the event log
- * entry.
+ * dispatcher calls them with CALLA, plaus_tps.c DiagCP_CDN_Check), and
+ * the event log entry.
  *
  * The end of a diagnosis (its result in R12L: 0/1 the fault path, 2 the
  * component check, which with conf_diagcp 2 counts as the fault path),
@@ -76,6 +76,9 @@ void _near DiagCP_VapCheck_Fault(void) __asm__("DIAGCP_VAPCHECK_FAULT");
 void _near DiagCP_VapCheck(void) __asm__("DIAGCP_VAPCHECK");
 void _near DiagCP_Noise_Abort(void) __asm__("DIAGCP_NOISE_ABORT");
 void _near L_D3586(void) __asm__("L_D3586");
+unsigned long _near DiagCP_Calc_DtpDyw(unsigned lim) __asm__("DIAGCP_CALC_DTPDYW");
+unsigned char _near DiagCP_IntrState(void) __asm__("DIAGCP_INTRSTATE");
+void _near DiagCP_SetFaultState(unsigned char r) __asm__("DIAGCP_SETFAULTSTATE");
 
 #define RATIO2 lv_err_maf_tps_ratio_2
 #define NOK    lv_diagcp_cdn_nok

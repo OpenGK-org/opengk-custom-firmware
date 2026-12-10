@@ -13,10 +13,7 @@ unsigned _near DiagCP_Calc_Vol(unsigned ar) __asm__("DIAGCP_CALC_VOL");
 unsigned char _near Lookup_DiagCP_Vol(unsigned ar) __asm__("LOOKUP_DIAGCP_VOL");
 
 /* diagcp_intr.c */
-unsigned long _near DiagCP_Calc_DtpDyw(unsigned lim) __asm__("DIAGCP_CALC_DTPDYW");
 void _near DiagCP_CDN_Check(void) __asm__("DIAGCP_CDN_CHECK");
-unsigned char _near DiagCP_IntrState(void) __asm__("DIAGCP_INTRSTATE");
-void _near DiagCP_SetFaultState(unsigned char r) __asm__("DIAGCP_SETFAULTSTATE");
 void DiagCP_State_Dispatch(void) __asm__("DIAGCP_STATE_DISPATCH");
 void Log_Event_f97a(void) __asm__("LOG_EVENT_F97A");
 
