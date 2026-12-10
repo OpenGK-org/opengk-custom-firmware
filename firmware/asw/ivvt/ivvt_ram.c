@@ -3,7 +3,7 @@
  * adaptation index. Replaces ivvt_ram.a66.
  *
  * p_ivvt_cam_m points at the current bank's structure (0CADAH is the one
- * ivvt_cam_3.a66 sets up, whose pointers are set here first, as in
+ * ivvt_cam_3.c sets up, whose pointers are set here first, as in
  * ivvt_ptrs.c); the word at offset 0C0H of it points at the bank's 16-word
  * cam adaptation table. Every access goes through the pointers, as in the
  * assembly, so a table that overlaps the structure behaves the same.

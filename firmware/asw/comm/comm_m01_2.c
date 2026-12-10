@@ -14,7 +14,7 @@
  * in this cycle (its done byte's bit 5). p_lam_bank1's record holds some
  * values.
  *
- * Far, called from comm_process.a66, which reads only RL4 afterwards
+ * Far, called from comm_process.c, which reads only RL4 afterwards
  * (tools/callers.py). Replaces comm_m01_2.a66 (its other services are C
  * since earlier today: comm_m01.c, comm_scale.c, comm_records.c).
  */

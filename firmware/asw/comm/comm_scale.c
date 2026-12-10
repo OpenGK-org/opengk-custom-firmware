@@ -9,7 +9,7 @@
  * none pending, else 0FDH); and the scalings the mode 01 PIDs use (fuel
  * system status, fuel trim, temperature, engine speed, load).
  *
- * The dispatcher is a far function (comm_process.a66 calls it) and becomes
+ * The dispatcher is a far function (comm_process.c calls it) and becomes
  * a switch; the types, which the table at 0A1B9CH still lists by offset,
  * are near functions taking the answer's pointer (the dispatcher's R9)
  * and returning the length (its RL6); L_E2868, the shared tail, is the

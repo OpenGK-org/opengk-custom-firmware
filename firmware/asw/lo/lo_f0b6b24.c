@@ -1,6 +1,6 @@
 /*
  * Front O2 heater PWM output and two event log entries. Replaces
- * lo_f0b6b24.a66. Set_LSH_Up_PWM is near (RET): lsh/lsh_dur.a66 calls it
+ * lo_f0b6b24.a66. Set_LSH_Up_PWM is near (RET): lsh/lsh_dur.c calls it
  * with CALLA, in the same segment. The Log_Event_* functions and the tail
  * are called from the event table (evlog.h); callers read no registers
  * afterwards (tools/callers.py).

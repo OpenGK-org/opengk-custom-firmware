@@ -6,7 +6,7 @@
  * The 19 members are listed at 46C0H in page 28H (through DPP1): a pointer
  * to the member's counter pair (completions, conditions) and its group.
  * The items go out big-endian. The functions return 0 in RL4, as the
- * assembly did (comm_scale.a66 reads it after OBD_Mode09_CountItems).
+ * assembly did (comm_scale.c reads it after OBD_Mode09_CountItems).
  */
 #include "zone_syms.h"
 #include "rt.h"

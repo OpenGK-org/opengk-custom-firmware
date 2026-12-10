@@ -2,7 +2,7 @@
  * The raw cam position, the MAF for IVVT and the VVT factor. Replaces
  * ivvt_raw.a66. Callers read no registers afterwards (tools/callers.py);
  * the assembly of Acq_Cam_Raw also left a flag in PSW.USR0, which its
- * caller (hi_iga.a66) doesn't read.
+ * caller (hi_iga.c) doesn't read.
  */
 #include <c166.h>
 #include "zone_syms.h"

@@ -2,8 +2,8 @@
  * Steady-state detection (dynamic watch) and the lambda controller's
  * delay PI terms and dynamic flag. Replaces dyw.a66.
  *
- * Calc_Lam_Dly_PI and ClrBits_Dfd6a_afc are near (lam_dly.a66 calls them
- * with CALLA) and take the lambda bank structure (lam_dly.a66 documents
+ * Calc_Lam_Dly_PI and ClrBits_Dfd6a_afc are near (lam_dly.c calls them
+ * with CALLA) and take the lambda bank structure (lam_dly.c documents
  * it). The flag bits are written with _putbit (BSET/BCLR), as in the
  * assembly. Callers read no registers afterwards (tools/callers.py).
  */

@@ -1,6 +1,6 @@
 /*
  * Reset/init helpers for ambient-pressure and reduced-area adaptation values.
- * Replaces ar_amp.a66. Called from diag/diag_s1a8.a66 and maf/maf_variables.a66.
+ * Replaces ar_amp.a66. Called from diag/diag_s1a8.c and maf/maf_variables.c.
  */
 #include "zone_syms.h"
 #include "cal.h"

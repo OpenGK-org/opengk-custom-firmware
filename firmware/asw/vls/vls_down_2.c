@@ -5,7 +5,7 @@
  * front over the cycles, lv_inh_fsd_cp bit 10 aged), the fuel-system /
  * purge plausibility state machine (+190H, lv_inh_fsd_cp bits 11-15), the
  * power-up check reset and the rear O2 DTCs (records 0D2BAH, 0D23CH).
- * Replaces vls_down_2.a66. Diag_Cat_Eff_Ena (comm_lsh.a66) is near and
+ * Replaces vls_down_2.a66. Diag_Cat_Eff_Ena (comm_lsh.c) is near and
  * returns RL4. Callers read no registers afterwards (tools/callers.py).
  */
 #include <c166.h>

@@ -1,11 +1,11 @@
 /*
  * DTC status byte processing and diagnosis status bits. Replaces sf.a66.
  *
- * The 7-byte records of work_readiness.a66: speed window (0 low, 2 high),
+ * The 7-byte records of work_readiness.c: speed window (0 low, 2 high),
  * load window (1 low, 3 high), 4 status (bit 6 set once processed; bit 0
  * or 1 by obd_sf bit 1), 6 a constant 50H. Sort3_Bytes says whether a
  * record's windows contain another's; it returns in USR0 (_Bool), which
- * the callers test after the call. Get_Diag_Status_Bits' callers (cod.a66)
+ * the callers test after the call. Get_Diag_Status_Bits' callers (cod.c)
  * read RL4 only, the others' no registers (tools/callers.py).
  */
 #include <c166.h>

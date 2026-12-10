@@ -581,7 +581,7 @@ unsigned Sat_S8(int a)
 
 /* x >> s; FFFFh when that doesn't fit in 16 bits. (With s = 0 the
    assembly also gave FFFFh when the caller's R3 wasn't 0; its one caller,
-   in crank.a66, uses s = 0 only for a nonzero high word.) */
+   in crank.c, uses s = 0 only for a nonzero high word.) */
 unsigned Lsr_U32_Ovf(unsigned long x, unsigned s)
 {
     unsigned hi = (unsigned)(x >> 16);

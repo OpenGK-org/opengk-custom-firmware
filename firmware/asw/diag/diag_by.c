@@ -8,7 +8,7 @@
  * each at CE00H. Count_DTC_By_Status reads a "DTC table" of 16H-byte
  * entries with three codes each from 5230H through DPP1 (page 28H, 0A5230H):
  * in this image, as in the OEM's, that address holds the code of
- * sys/sys_output.a66 (Reset_ODP7_230), not a table, so the codes it
+ * sys/sys_output.c (Reset_ODP7_230), not a table, so the codes it
  * compares are instruction bytes. Kept as it is; to look at separately.
  */
 #include "zone_syms.h"

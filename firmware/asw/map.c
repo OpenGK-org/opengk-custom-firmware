@@ -3,7 +3,7 @@
  * EGR flows against the cylinder flow (Acq_AMP_Mes), and the air charge
  * with its prediction (Calc_AirCharge_Model). Replaces map.a66.
  *
- * Both functions are near: maf_variables.a66 calls them with CALLA.
+ * Both functions are near: maf_variables.c calls them with CALLA.
  * Words wrap as in the assembly (unsigned arithmetic). The model ends with
  * the custom boost estimate (custom/boost_estimate.c). Callers read no
  * registers afterwards (tools/callers.py).

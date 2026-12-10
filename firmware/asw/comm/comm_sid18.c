@@ -12,7 +12,7 @@
  * KWP_SID18_ReadDTCByStatus passes the filter it keeps in R6 and its
  * index in R7, as the assembly did.
  *
- * All far; comm_process.a66 calls KWP_GetDTCRecordByStatus too and reads
+ * All far; comm_process.c calls KWP_GetDTCRecordByStatus too and reads
  * only RL4 afterwards (tools/callers.py). Replaces comm_sid18.a66.
  */
 #include <c166.h>

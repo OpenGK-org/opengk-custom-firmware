@@ -1,6 +1,6 @@
 /*
  * Torque pattern efficiency update. Replaces scc_eff_2.a66.
- * Called from hi/hi_iga.a66 (Calc_Eff_SCC_Upd) and maf/maf_pu.a66 (the reset).
+ * Called from hi/hi_iga.c (Calc_Eff_SCC_Upd) and maf/maf_pu.c (the reset).
  */
 #include "zone_syms.h"
 #include "asw/scc/scc.h"

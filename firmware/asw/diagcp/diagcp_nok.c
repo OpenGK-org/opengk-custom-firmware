@@ -1,7 +1,7 @@
 /*
  * Canister purge system diagnosis (DiagCP): configuration, preconditions
  * and the pressure sample window. Replaces diagcp_nok.a66.
- * Acq_DiagCP_Pressure and Delay_Dc397 (dtp_cp.a66) are near functions in
+ * Acq_DiagCP_Pressure and Delay_Dc397 (dtp_cp.c) are near functions in
  * this segment (CALLA). Callers read no registers afterwards
  * (tools/callers.py).
  */

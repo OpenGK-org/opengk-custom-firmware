@@ -1,6 +1,6 @@
 /*
  * EVAP rate-based monitor enable conditions. Replaces evap_ratio.a66.
- * Called from cop.a66 (Calc_Evap_RBM_Cond) and maf/maf_pu.a66 (the reset).
+ * Called from cop.c (Calc_Evap_RBM_Cond) and maf/maf_pu.c (the reset).
  */
 #include "zone_syms.h"
 #include "cal.h"

@@ -2,7 +2,7 @@
  * The start-up restore sequence (Calc_TRT_Word: the NVM block's address
  * from the bootloader, every module's NVM restore in turn), the total run
  * time counter and the NVM restores of 00AH (the serial check) and 56AH.
- * Replaces diag_trt.a66. Parse_Serial_Nibbles (diag_nvm.a66) is near and
+ * Replaces diag_trt.a66. Parse_Serial_Nibbles (diag_nvm.c) is near and
  * returns R4. Callers read no registers afterwards (tools/callers.py).
  */
 #include <c166.h>

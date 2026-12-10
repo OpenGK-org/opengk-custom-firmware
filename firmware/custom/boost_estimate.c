@@ -6,7 +6,7 @@
  * during manifold filling, compressor heating, EGR or throttle transients.
  * See docs/boost-estimate.md.
  *
- * Called from Calc_AirCharge_Model (asw/map.a66) after the air model update.
+ * Called from Calc_AirCharge_Model (asw/map.c) after the air model update.
  */
 #include <c166.h>
 #include "zone_syms.h"

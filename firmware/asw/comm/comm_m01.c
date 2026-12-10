@@ -10,7 +10,7 @@
  * barometric pressure, the catalyst temperatures, the module voltage,
  * the absolute load, the equivalence ratio.
  *
- * The dispatcher is a far function (comm_process.a66 calls it) and becomes
+ * The dispatcher is a far function (comm_process.c calls it) and becomes
  * a switch; the PIDs, which the table at 0A1AFEH still lists by offset,
  * are near functions taking the answer's pointer (the dispatcher's R9)
  * and returning the length (its RL7), and RetC_fe_936/RetC_ff_93c the

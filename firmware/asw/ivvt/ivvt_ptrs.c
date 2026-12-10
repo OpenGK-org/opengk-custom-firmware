@@ -2,7 +2,7 @@
  * IVVT per-bank RAM structure pointers. Replaces ivvt_ptrs.a66.
  *
  * p_ivvt_cam_m points at the current bank's structure in RAM (0CADAH is
- * the one ivvt_cam_3.a66 sets up); words at offsets 8, 0AH, 10H and 22H of
+ * the one ivvt_cam_3.c sets up); words at offsets 8, 0AH, 10H and 22H of
  * it point at that bank's variables. Callers read no registers afterwards
  * (tools/callers.py).
  */

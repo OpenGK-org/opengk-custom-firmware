@@ -9,7 +9,7 @@
  * values' reset (KWP_ClearLearnedValues: with the engine off and the
  * ignition on, else 0FDH).
  *
- * All far, called from comm_process.a66, which reads only RL4 afterwards
+ * All far, called from comm_process.c, which reads only RL4 afterwards
  * (tools/callers.py). KWP_ReadRecord_Fmt2's DTC (PID 02H) comes from
  * Get_DTC_Record_2, which returns its caller's R13 when kwp_c360 is
  * neither 0 nor 1: R13 is Fmt2's own second parameter, the R13 its
