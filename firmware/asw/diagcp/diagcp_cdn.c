@@ -14,6 +14,7 @@
 #include "cal.h"
 #include "asw/diagcp/diagcp.h"
 #include "bits.h"
+#include "evlog.h"
 
 #define RATIO2 lv_err_maf_tps_ratio_2
 #define NOK    lv_diagcp_cdn_nok
@@ -22,12 +23,7 @@
 void Log_Event_f97a(void)
 {
     ZS_U16(g_f97a) = 5;
-    ((unsigned char *)0xF64EU)[ZS_U8(tq_mid_wr)] = 0x33;
-    ZS_U8(tq_mid_wr) = (ZS_U8(tq_mid_wr) + 1) & 0x1F;
-    if (ZS_U8(tq_mid_wr) == ZS_U8(tq_mid_rd)) {
-        _putbit(1, sched_flags, 2);
-        ZS_U8(tq_mid_rd) = (ZS_U8(tq_mid_rd) + 1) & 0x1F;
-    }
+    evlog_mid(0x33);
 }
 
 /* a fault that stops the diagnosis */

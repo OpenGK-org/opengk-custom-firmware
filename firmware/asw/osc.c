@@ -16,6 +16,7 @@
 #include "asw/asw.h"
 #include "asw/sys/sys.h"
 #include "bits.h"
+#include "evlog.h"
 
 void OBD_Set_SysFlags(void) __asm__("OBD_SET_SYSFLAGS");
 void Log_Event_f62d_b(void) __asm__("LOG_EVENT_F62D_B");
@@ -110,12 +111,7 @@ void OBD_Set_SysFlags(void)
    queue drops its oldest and says so (sched_flags bit 3) */
 static void enqueue(unsigned char ev)
 {
-    ((unsigned char *)0xF66EU)[ZS_U8(tq_lo_wr)] = ev;
-    ZS_U8(tq_lo_wr) = (ZS_U8(tq_lo_wr) + 1) & 0x1F;
-    if (ZS_U8(tq_lo_wr) == ZS_U8(tq_lo_rd)) {
-        _putbit(1, sched_flags, 3);
-        ZS_U8(tq_lo_rd) = (ZS_U8(tq_lo_rd) + 1) & 0x1F;
-    }
+    evlog(ev);
 }
 
 void Log_Event_f62d_b(void)

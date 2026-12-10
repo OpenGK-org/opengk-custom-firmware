@@ -18,6 +18,7 @@
 #include "asw/lamb/lamb.h"
 #include "asw/slv/slv.h"
 #include "bits.h"
+#include "evlog.h"
 
 void IVVT_Rev_Clc_Tick(void) __asm__("IVVT_REV_CLC_TICK");
 void IVVT_MesStep_Start(unsigned r6 __attribute__((c166_regparam("R6")))) __asm__("IVVT_MESSTEP_START");
@@ -30,9 +31,6 @@ void IVVT_MesStep_Start(unsigned r6 __attribute__((c166_regparam("R6")))) __asm_
 #define cam_s ZS_U16(p_ivvt_cam_s)
 #define rev ZS_U8(ctr_rev_clc_ivvt)
 #define dly ZS_U16(t_dly_mes_ivvt)
-#define wr ZS_U8(tq_mid_wr)
-#define rd ZS_U8(tq_mid_rd)
-#define HIST ((unsigned char *)0xF64EU)    /* 32 entries */
 
 /* the intake cam's structures for the workers */
 static void cams(void)
@@ -153,12 +151,7 @@ void IVVT_Rev_Clc_Tick(void)
         IVVT_CamMeas_Dispatch(REC(0x4794));
     }
     if (ZS_U16(state_ivvt) == 3 && TST(lv_diag_trip_avl_ivvt, 15)) {
-        HIST[wr] = 0x42;
-        wr = (wr + 1) & 0x1F;
-        if (wr == rd) {
-            _putbit(1, sched_flags, 2);
-            rd = (rd + 1) & 0x1F;
-        }
+        evlog_mid(0x42);
     }
 }
 

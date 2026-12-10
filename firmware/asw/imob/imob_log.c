@@ -8,6 +8,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "evlog.h"
 
 void Log_Event_f93c_Imob(void) __asm__("LOG_EVENT_F93C_IMOB");
 
@@ -16,10 +17,5 @@ void Log_Event_f93c_Imob(void)
     if (ZS_U8(smartra_send_req) > 0x0B)
         return;
     ZS_U16(t_oneshot_sched) = 1;
-    ((unsigned char *)0xF64EU)[ZS_U8(tq_mid_wr)] = 0x3B;
-    ZS_U8(tq_mid_wr) = (ZS_U8(tq_mid_wr) + 1) & 0x1F;
-    if (ZS_U8(tq_mid_wr) == ZS_U8(tq_mid_rd)) {
-        _putbit(1, sched_flags, 2);
-        ZS_U8(tq_mid_rd) = (ZS_U8(tq_mid_rd) + 1) & 0x1F;
-    }
+    evlog_mid(0x3B);
 }

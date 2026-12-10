@@ -13,6 +13,7 @@
 #include "asw/imob/imob.h"
 #include "nvm.h"
 #include "bits.h"
+#include "evlog.h"
 
 void Imob_Ctl_Data(void) __asm__("IMOB_CTL_DATA");
 void Imob_State_Tick(void) __asm__("IMOB_STATE_TICK");
@@ -23,12 +24,7 @@ void Log_Event_f948(void) __asm__("LOG_EVENT_F948");
 
 static void log_event(unsigned char e)
 {
-    ((unsigned char *)0xF64EU)[U8(tq_mid_wr)] = e;
-    U8(tq_mid_wr) = (U8(tq_mid_wr) + 1) & 0x1F;
-    if (U8(tq_mid_wr) == U8(tq_mid_rd)) {
-        _putbit(1, sched_flags, 2);
-        U8(tq_mid_rd) = (U8(tq_mid_rd) + 1) & 0x1F;
-    }
+    evlog_mid(e);
 }
 
 void Imob_Ctl_Data(void)

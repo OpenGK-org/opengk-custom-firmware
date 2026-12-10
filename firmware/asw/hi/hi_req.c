@@ -34,13 +34,10 @@
 #include "asw/vls/vls.h"
 #include "asw/vs/vs.h"
 #include "bits.h"
+#include "evlog.h"
 
 void CAN_Init_Task(void) __asm__("CAN_INIT_TASK");
 void Set_Out_FuelReq_3(void) __asm__("SET_OUT_FUELREQ_3");
-
-#define wr ZS_U8(tq_hi_wr)
-#define rd ZS_U8(tq_hi_rd)
-#define HIST ((unsigned char *)0xF62EU)    /* 32 entries */
 
 /* the torque-history entry 0EH; a full ring drops its oldest (sched_flags
    bit 1 says so) */
@@ -51,12 +48,7 @@ void CAN_Init_Task(void)
     KWP_Init_Resp();
     if (ZS_U8(lv_sched_diag_inh) & 1)
         return;
-    HIST[wr] = 0x0E;
-    wr = (wr + 1) & 0x1F;
-    if (wr == rd) {
-        _putbit(1, sched_flags, 1);
-        rd = (rd + 1) & 0x1F;
-    }
+    evlog_hi(0x0E);
 }
 
 void Set_Out_FuelReq_3(void)

@@ -17,6 +17,7 @@
 #include "asw/asw.h"
 #include "asw/lam/lam.h"
 #include "bits.h"
+#include "evlog.h"
 
 void Acq_LS_Up_Voltage(void) __asm__("ACQ_LS_UP_VOLTAGE");
 void Calc_LS_Up_Carrier(void) __asm__("CALC_LS_UP_CARRIER");
@@ -179,12 +180,7 @@ void Calc_LS_Up_Carrier(void)
 
 void Log_Event_d03c8(void)
 {
-    ((unsigned char *)0xF66E)[ZS_U8(tq_lo_wr)] = 0x14;
-    ZS_U8(tq_lo_wr) = (ZS_U8(tq_lo_wr) + 1) & 0x1F;
-    if (ZS_U8(tq_lo_wr) == ZS_U8(tq_lo_rd)) {      /* full: the oldest one goes */
-        _putbit(1, sched_flags, 3);
-        ZS_U8(tq_lo_rd) = (ZS_U8(tq_lo_rd) + 1) & 0x1F;
-    }
+    evlog(0x14);
     ZS_U16(lv_cp_f95a) = 1;
 }
 

@@ -24,6 +24,7 @@
 #include "asw/imob/imob.h"
 #include "asw/ti/ti.h"
 #include "bits.h"
+#include "evlog.h"
 
 void KWP_App_SubFunction_Dispatcher(void) __asm__("KWP_APP_SUBFUNCTION_DISPATCHER");
 void KWP_SID31_StartRoutineByLocalId(void) __asm__("KWP_SID31_STARTROUTINEBYLOCALID");
@@ -46,7 +47,6 @@ ARM(1A) ARM(1B) ARM(1C) ARM(1D) ARM(1E) ARM(20) ARM(21)
 #define LEN U16(kwp_msg_len)
 #define NRC U8(kwp_nrc)
 #define STATE U8(imob_data_ram_state_imob)
-#define TQ_MID ((unsigned char *)0xF64EU)
 
 /* ---- the sub-function dispatcher ---- */
 
@@ -405,12 +405,7 @@ void _near KWP_App_SID_1A_case(unsigned char *p)
 
 static void queue_3c(void)
 {
-    TQ_MID[U8(tq_mid_wr)] = 0x3C;
-    U8(tq_mid_wr) = (U8(tq_mid_wr) + 1) & 0x1F;
-    if (U8(tq_mid_wr) == U8(tq_mid_rd)) {
-        _putbit(1, sched_flags, 2);
-        U8(tq_mid_rd) = (U8(tq_mid_rd) + 1) & 0x1F;
-    }
+    evlog_mid(0x3C);
 }
 
 static void learn(unsigned char *p, unsigned char k)

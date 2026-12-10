@@ -16,6 +16,7 @@
 #include "asw/dtp/dtp.h"
 #include "asw/plaus/plaus.h"
 #include "bits.h"
+#include "evlog.h"
 
 void DiagCP_Task_Group(void) __asm__("DIAGCP_TASK_GROUP");
 
@@ -23,9 +24,6 @@ void DiagCP_Task_Group(void) __asm__("DIAGCP_TASK_GROUP");
 #define err2 lv_err_maf_tps_ratio_2
 #define result ZS_U8(dtc_test_result)
 #define grp ZS_U16(dtc_grp_maf_dif)
-#define wr ZS_U8(tq_mid_wr)
-#define rd ZS_U8(tq_mid_rd)
-#define HIST ((unsigned char *)0xF64EU)
 
 static void dtc_maf(void)
 {
@@ -144,10 +142,5 @@ void DiagCP_Task_Group(void)
 void Log_Event_f94a(void)
 {
     ZS_U16(g_f94a) = 5;
-    HIST[wr] = 0x32;
-    wr = (wr + 1) & 0x1F;
-    if (wr == rd) {
-        _putbit(1, sched_flags, 2);
-        rd = (rd + 1) & 0x1F;
-    }
+    evlog_mid(0x32);
 }

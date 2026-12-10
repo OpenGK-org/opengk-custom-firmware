@@ -25,6 +25,7 @@
 #include "asw/rbm/rbm.h"
 #include "asw/vls/vls.h"
 #include "bits.h"
+#include "evlog.h"
 
 #define RP(r) __attribute__((c166_regparam(r)))
 
@@ -102,12 +103,7 @@ void Calc_Cat_Temp_Dly(void)
 
 static void log_event(unsigned char e)
 {
-    ((unsigned char *)0xF64EU)[U8(tq_mid_wr)] = e;
-    U8(tq_mid_wr) = (U8(tq_mid_wr) + 1) & 0x1F;
-    if (U8(tq_mid_wr) == U8(tq_mid_rd)) {
-        _putbit(1, sched_flags, 2);
-        U8(tq_mid_rd) = (U8(tq_mid_rd) + 1) & 0x1F;
-    }
+    evlog_mid(e);
 }
 
 void Set_lv_cam_ad_di_ivvt_b5d8(void)

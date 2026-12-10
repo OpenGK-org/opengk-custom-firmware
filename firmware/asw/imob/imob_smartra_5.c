@@ -19,6 +19,7 @@
 #include "asw/imob/imob.h"
 #include "asw/sys/sys.h"
 #include "bits.h"
+#include "evlog.h"
 
 void _near Imob_Handle_FrameR(void) __asm__("IMOB_HANDLE_FRAMER");
 void _near Imob_CheckKeySignature(void) __asm__("IMOB_CHECKKEYSIGNATURE");
@@ -90,12 +91,7 @@ void _near Imob_CheckKeySignature(void)
 
 static void log_event(unsigned char e)
 {
-    ((unsigned char *)0xF64EU)[U8(tq_mid_wr)] = e;
-    U8(tq_mid_wr) = (U8(tq_mid_wr) + 1) & 0x1F;
-    if (U8(tq_mid_wr) == U8(tq_mid_rd)) {
-        _putbit(1, sched_flags, 2);
-        U8(tq_mid_rd) = (U8(tq_mid_rd) + 1) & 0x1F;
-    }
+    evlog_mid(e);
 }
 
 void _near Imob_ValidateKey(void)

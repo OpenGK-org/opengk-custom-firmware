@@ -26,6 +26,7 @@
 #include "asw/imob/imob.h"
 #include "asw/sys/sys.h"
 #include "bits.h"
+#include "evlog.h"
 
 void SMARTRA_auth_protocol_sm(void) __asm__("SMARTRA_AUTH_PROTOCOL_SM");
 void _near SMARTRA_auth_step1_Init_arm(void) __asm__("SMARTRA_AUTH_STEP1_INIT_ARM");
@@ -136,12 +137,7 @@ void _near SMARTRA_proto_SendFrame3(void)
 
 static void log_event(unsigned char e)
 {
-    ((unsigned char *)0xF64EU)[U8(tq_mid_wr)] = e;
-    U8(tq_mid_wr) = (U8(tq_mid_wr) + 1) & 0x1F;
-    if (U8(tq_mid_wr) == U8(tq_mid_rd)) {
-        _putbit(1, sched_flags, 2);
-        U8(tq_mid_rd) = (U8(tq_mid_rd) + 1) & 0x1F;
-    }
+    evlog_mid(e);
 }
 
 void _near Imob_ValidateKey_Fmy(void)

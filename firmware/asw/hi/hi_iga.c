@@ -43,6 +43,7 @@
 #include "asw/tqi/tqi.h"
 #include "asw/vs/vs.h"
 #include "bits.h"
+#include "evlog.h"
 
 void Build_DAQ_SignalList(void) __asm__("BUILD_DAQ_SIGNALLIST");
 void Task_TI_Reset(void) __asm__("TASK_TI_RESET");
@@ -67,23 +68,13 @@ void Task_SpeedLimit_Loss(void) __asm__("TASK_SPEEDLIMIT_LOSS");
 /* a task id into the high ring (sched_flags bit 1 when full) */
 static void push_hi(unsigned char id)
 {
-    ((unsigned char *)0xF62E)[B(tq_hi_wr)] = id;
-    B(tq_hi_wr) = (B(tq_hi_wr) + 1) & 0x1F;
-    if (B(tq_hi_wr) == B(tq_hi_rd)) {
-        _putbit(1, sched_flags, 1);
-        B(tq_hi_rd) = (B(tq_hi_rd) + 1) & 0x1F;
-    }
+    evlog_hi(id);
 }
 
 /* the middle ring (bit 2) */
 static void push_mid(unsigned char id)
 {
-    ((unsigned char *)0xF64E)[B(tq_mid_wr)] = id;
-    B(tq_mid_wr) = (B(tq_mid_wr) + 1) & 0x1F;
-    if (B(tq_mid_wr) == B(tq_mid_rd)) {
-        _putbit(1, sched_flags, 2);
-        B(tq_mid_rd) = (B(tq_mid_rd) + 1) & 0x1F;
-    }
+    evlog_mid(id);
 }
 
 void Build_DAQ_SignalList(void)
