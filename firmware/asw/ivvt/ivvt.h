@@ -46,10 +46,6 @@ void IVVT_MesStep_a(void) __asm__("IVVT_MESSTEP_A");
 void IVVT_MesStep_b(void) __asm__("IVVT_MESSTEP_B");
 void Nop_aef6c(const unsigned *p) __asm__("NOP_AEF6C");
 
-/* ivvt_hpwm.c */
-void Calc_IVVT_HPWM_Base(void) __asm__("CALC_IVVT_HPWM_BASE");
-void IVVT_MesStep_c(void) __asm__("IVVT_MESSTEP_C");
-
 /* ivvt_inci.c */
 _Bool Diag_DTC_dd5f4(unsigned r) __asm__("DIAG_DTC_DD5F4");
 void Diag_IVVT_CamDif_Inci(void) __asm__("DIAG_IVVT_CAMDIF_INCI");
@@ -71,7 +67,9 @@ void IVVT_Set_RamPtrs(unsigned char *const *src) __asm__("IVVT_SET_RAMPTRS");
 void Reset_sVar1_874(void) __asm__("RESET_SVAR1_874");
 
 /* ivvt_pwm.c */
+void Calc_IVVT_HPWM_Base(void) __asm__("CALC_IVVT_HPWM_BASE");
 void Ctl_IVVT_OCV_PWM(const unsigned *c) __asm__("CTL_IVVT_OCV_PWM");
+void IVVT_MesStep_c(void) __asm__("IVVT_MESSTEP_C");
 void Set_IVVT_PWM_State(void) __asm__("SET_IVVT_PWM_STATE");
 
 /* ivvt_ram.c */

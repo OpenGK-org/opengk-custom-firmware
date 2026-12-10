@@ -1,5 +1,13 @@
 /*
- * The CAPCOM outputs' set-up and resets that write extended SFRs (EXTR):
+ * The CAPCOM outputs: their set-up and resets, the output stages'
+ * feedback and a word with its check value. Replaces sys_output.a66.
+ *
+ * Reset_CC13IC_27e (CC13's interrupt and mode off), Init_CC5_Output (CC5's
+ * compare output set up with its table of angles at 0F60CH/0F610H),
+ * Diag_Output_Stage (the output stages' feedback flags in sched_flags2),
+ * Nop_a535e (a word stored with its check value: the word - 6393H) and
+ * Compare_Buffers_Eq (USR0 set when they differ, which tq_t1 reads).
+ *
  * Reset_ODP7_230 (P7.6 push-pull input, the request byte g_f5eb from
  * R12, CC30's interrupt 53H, CCM7's channel 30 mode 0AH), Reset_CC30IC_24e
  * (CC30's interrupt and mode off), Reset_ODP2_262 (P2.13 the same, CC13's
@@ -10,19 +18,69 @@
  * push-pull output) and Reset_Dfd62_338 (the output diagnosis' state,
  * capcom_12 bit 15 and XP2's request set, a software interrupt).
  *
- * All far; their callers read nothing they leave (tools/callers.py; the
- * fuel pump's initialisation ends in the bootloader, assumed to read
- * R12-R15, which these don't change). Replaces sys_output.a66 (the
- * functions without ESFR writes are in sys_outc.c).
+ * The interrupt control and mode bytes are written with BFLDL. All far;
+ * their callers read nothing they leave (tools/callers.py; the fuel
+ * pump's initialisation ends in the bootloader, assumed to read R12-R15,
+ * which these don't change).
  */
 #include <c166.h>
 #include <reg167.h>
 #include "zone_syms.h"
 #include "asw/sys/sys.h"
 
+void Nop_a535e(unsigned *val, unsigned *chk, unsigned v) __asm__("NOP_A535E");
+_Bool Compare_Buffers_Eq(const unsigned *val, const unsigned *chk) __asm__("COMPARE_BUFFERS_EQ");
 void Reset_Dfd62_338(void) __asm__("RESET_DFD62_338");
 
+#define TST(w, n) (((w) & (1U << (n))) != 0)
 #define U8 ZS_U8
+
+void Reset_CC13IC_27e(void)
+{
+    _bfld(CC13IC, 0xFF, 0x00);
+    _bfld(CCM3, 0xF0, 0x00);
+    ZS_U8(g_f5f1) = 0;
+    ZS_U8(capcom_10) = 0;
+}
+
+void Init_CC5_Output(void)
+{
+    unsigned i;
+
+    CC5 = 0x0FFF;
+    _bfld(CC5IC, 0xFF, 0x59);
+    _bfld(CCM1, 0xF0, 0x50);
+    for (i = 0; i < 4; i++) {
+        ((unsigned char *)0xF60CU)[i] = (unsigned char)(30U * i + 0x16);
+        ((unsigned char *)0xF610U)[i] = (unsigned char)(30U * i + 0x1D);
+    }
+}
+
+void Diag_Output_Stage(void)
+{
+    if (TST(capcom_12, 7) || TST(sched_flags2, 8)) {
+        _putbit(0, sched_flags2, 9);
+        _putbit(1, sched_flags2, 7);
+        _putbit(0, capcom_12, 7);
+    } else if (!TST(sched_flags2, 9)) {
+        _putbit(1, sched_flags2, 9);
+        if (!TST(sched_flags2, 10)) {
+            _putbit(1, sched_flags2, 10);
+            _putbit(0, sched_flags2, 7);
+        }
+    }
+}
+
+void Nop_a535e(unsigned *val, unsigned *chk, unsigned v)
+{
+    *val = v;
+    *chk = v - 0x6393U;
+}
+
+_Bool Compare_Buffers_Eq(const unsigned *val, const unsigned *chk)
+{
+    return *val != (unsigned)(*chk + 0x6393U);
+}
 
 void Reset_ODP7_230(unsigned char r)
 {

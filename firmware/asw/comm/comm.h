@@ -21,6 +21,8 @@ void CCP_Resp_Dispatch(unsigned char *m) __asm__("CCP_RESP_DISPATCH");
 unsigned char CCP_Svc_Prog_DAQ(unsigned char *m) __asm__("CCP_SVC_PROG_DAQ");
 
 /* comm_ccp_2.c */
+void CCP_DAQ_Security(void) __asm__("CCP_DAQ_SECURITY");
+void CCP_Prog_State(void) __asm__("CCP_PROG_STATE");
 /* its result is RL6, which it sets on some paths only: r6 otherwise */
 unsigned char CCP_Svc_Conn_Security(unsigned char *cmd,
                                     unsigned r6 __attribute__((c166_regparam("R6"))))
@@ -47,11 +49,6 @@ void Init_KeyBuf_c508(void) __asm__("INIT_KEYBUF_C508");
 /* comm_ccp_5.a66 */
 void CCP_Calc_Checksum(void) __asm__("CCP_CALC_CHECKSUM");
 void CCP_Checksum_Gate(void) __asm__("CCP_CHECKSUM_GATE");
-
-/* comm_ccp_6.c */
-void CCP_DAQ_Security(void) __asm__("CCP_DAQ_SECURITY");
-unsigned char CCP_GetSeed_0x12(unsigned char *cmd) __asm__("CCP_GETSEED_0X12");
-void CCP_Prog_State(void) __asm__("CCP_PROG_STATE");
 
 /* comm_cmd01.c */
 void KWP_Init_Resp(void) __asm__("KWP_INIT_RESP");
@@ -154,6 +151,7 @@ unsigned OBD_Scale_Temp(unsigned t) __asm__("OBD_SCALE_TEMP");
 unsigned Tail_Div_Ratio_U8_Sat_89e(unsigned a) __asm__("TAIL_DIV_RATIO_U8_SAT_89E");
 
 /* comm_seed.c */
+unsigned char CCP_GetSeed_0x12(unsigned char *cmd) __asm__("CCP_GETSEED_0X12");
 unsigned char CCP_Unlock_0x13(unsigned char *cmd) __asm__("CCP_UNLOCK_0X13");
 
 /* comm_sid18.c */

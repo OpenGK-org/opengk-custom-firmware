@@ -1,5 +1,10 @@
 /*
- * The IVVT oil-control valve's PWM: Set_IVVT_PWM_State (the master
+ * The IVVT oil-control valve's PWM. IVVT_MesStep_c (the intake cam's
+ * measurement step c: the master structure's word at +36H set while the
+ * slave is the intake's 0CBCAH, its byte at +68H cleared, then the hold
+ * base for the intake structure 0CADAH) and Calc_IVVT_HPWM_Base (the oil
+ * temperature's axis, then, unless the intake's control is inhibited, the
+ * hold delay lv_ivvt_cbd8 from ip_t_dly_add_ivvt_in). Set_IVVT_PWM_State (the master
  * structure at p_ivvt_cam_m reset) and Ctl_IVVT_OCV_PWM (with the cam
  * control's parameter block at R12: +0/+2 the addresses of the set point
  * and actual bytes, +4 ... +1EH the tables as page offset and page). The
@@ -17,9 +22,8 @@
  * re-armed (0CEH: enabled, level 3, group 2); CCM4's channel 16 is
  * switched off with it.
  *
- * Both far; callers read nothing (tools/callers.py). Replaces
- * ivvt_pwm.a66 (the hold base and measurement step c are in
- * ivvt_hpwm.c).
+ * All far; callers read nothing (tools/callers.py). Replaces
+ * ivvt_pwm.a66.
  */
 #include <c166.h>
 #include <reg167.h>
@@ -51,6 +55,24 @@
         _bfld(CC16IC, 0xFF, 0);                                     \
     } while (0)
 #define CC16_ON() _bfld(CC16IC, 0xFF, 0xCE)
+
+void IVVT_MesStep_c(void)
+{
+    unsigned char *m = (unsigned char *)ZS_U16(p_ivvt_cam_m);
+
+    if (ZS_U16(p_ivvt_cam_s) == 0xCBCA)
+        *(unsigned *)(m + 0x36) = 1;
+    m[0x68] = 0;
+    if ((unsigned)m == INTAKE)
+        Calc_IVVT_HPWM_Base();
+}
+
+void Calc_IVVT_HPWM_Base(void)
+{
+    Get_IP_Byte_Y_Axis(CAL_AT(ldpm_toil_1_ivvt), ZS_U8(toil));
+    if (ZS_U8(ivvt_in_1_struct_ivvt_lv_inh_ivvt) == 0)
+        ZS_U8(lv_ivvt_cbd8) = Get_IP_Byte_2D_Table(CAL_AT(ip_t_dly_add_ivvt_in));
+}
 
 static void clear(unsigned char *m)
 {

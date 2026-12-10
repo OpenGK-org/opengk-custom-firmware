@@ -1,4 +1,4 @@
-"""asw/sys/sys_outc.c against the assembly it was split from (sys_output.a66).
+"""asw/sys/sys_output.c's functions without ESFR writes against sys_output.a66.
 
 Reset_CC13IC_27e and Init_CC5_Output: the SFRs they set (CC13IC, CCM3,
 CC5, CC5IC, CCM1) random before and compared after. Diag_Output_Stage:

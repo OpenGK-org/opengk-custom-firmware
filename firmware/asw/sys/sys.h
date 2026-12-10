@@ -53,13 +53,11 @@ void Calc_MTV_Ctr(void) __asm__("CALC_MTV_CTR");
 void Set_Conf_MTV(void) __asm__("SET_CONF_MTV");
 void Set_lv_inh_fsd_cp(void) __asm__("SET_LV_INH_FSD_CP");
 
-/* sys_outc.c */
+/* sys_output.c */
 void Diag_Output_Stage(void) __asm__("DIAG_OUTPUT_STAGE");
 void Init_CC5_Output(void) __asm__("INIT_CC5_OUTPUT");
-void Reset_CC13IC_27e(void) __asm__("RESET_CC13IC_27E");
-
-/* sys_output.c */
 void Output_CC5_P2_5_Enable(void) __asm__("OUTPUT_CC5_P2_5_ENABLE");
+void Reset_CC13IC_27e(void) __asm__("RESET_CC13IC_27E");
 void Reset_CC29IC_2b4(void) __asm__("RESET_CC29IC_2B4");
 void Reset_CC30IC_24e(void) __asm__("RESET_CC30IC_24E");
 void Reset_ODP2_262(unsigned char r) __asm__("RESET_ODP2_262");

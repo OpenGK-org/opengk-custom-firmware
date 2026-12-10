@@ -1,5 +1,8 @@
 /*
- * CCP UNLOCK (13H), CCP_Unlock_0x13: with the CAN interrupt masked
+ * CCP GET_SEED (12H) and UNLOCK (13H). CCP_GetSeed_0x12: the response
+ * object of the command (cmd[2] -> +4) framed 0FAFFH, the request's 8
+ * bytes from cmd + 5 copied to its data at +7, then 0E7FFH; no seed is
+ * generated (as in the assembly). CCP_Unlock_0x13: with the CAN interrupt masked
  * (XP1IC.6), the key (cmd[6..7]) goes into the list whose head the
  * command's descriptor holds (cmd[2] -> +8): a list whose words are the
  * next node's address. An empty list takes the key as its first node,
@@ -9,12 +12,22 @@
  * walked to its end or to the key and the key stored there. The key is
  * never checked against the seed: any key unlocks (as in the assembly).
  *
- * Far; its callers read RL4 (0) or nothing (tools/callers.py). Replaces
+ * Both far; their callers read RL4 (0) or nothing (tools/callers.py). Replaces
  * comm_seed.a66.
  */
 #include <c166.h>
 #include <reg167.h>
 #include "asw/comm/comm.h"
+
+unsigned char CCP_GetSeed_0x12(unsigned char *cmd)
+{
+    volatile unsigned *obj = (volatile unsigned *)*(unsigned *)(*(unsigned *)(cmd + 2) + 4);  /* a CAN message object */
+
+    *obj = 0xFAFF;
+    Move_xFF_items__from_PTR_R12_to_PTR_R13((unsigned char *)obj + 7, cmd + 5, 8);
+    *obj = 0xE7FF;
+    return 0;
+}
 
 unsigned char CCP_Unlock_0x13(unsigned char *cmd)
 {

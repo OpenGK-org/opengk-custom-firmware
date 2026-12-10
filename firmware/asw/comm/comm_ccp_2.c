@@ -1,5 +1,9 @@
 /*
- * The CCP's connection and DAQ services: CCP_Svc_Conn_Security (the
+ * The CCP's set-up, connection and DAQ services: CCP_DAQ_Security (the
+ * DAQ lists' object pointers at 0E18AH from the 8 descriptors of 10 bytes
+ * at 6378H in page 28H, by their CAN object's index, the active mask from
+ * them, the security state reset), CCP_Prog_State (the programming state
+ * and its 8 bytes at 0C512H cleared), CCP_Svc_Conn_Security (the
  * command's operation, or with 0 the one its byte 2's flags ask for: 4
  * START_STOP 0CH, 2 0AH, 1 0BH, 8 0DH, the last of them winning; by
  * ccp_security_state: 0 takes only CONNECT 1AH (the objects armed,
@@ -38,10 +42,39 @@ unsigned char CCP_Daq_StartStop_0x0c(unsigned char *cmd) __asm__("CCP_DAQ_STARTS
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define MASK() _putbit(0, XP1IC, 6)
 #define UNMASK() _putbit(1, XP1IC, 6)
+#define DAQ_OBJ ((unsigned *)0xE16CU)                       /* 15 words */
+#define DAQ_PTR ((unsigned *)0xE18AU)
+#define DESC 0x6378U                                        /* 0A2378H (DPP1), 10 bytes each */
 #define DAQ_PTR ((unsigned *)0xE18AU)
 #define BITS ((const unsigned *)0x6358U)                    /* 0A2358H, page 28H (DPP1) */
 #define PROG ((unsigned char *)ccp_e156__addr)
 #define RESP ((unsigned char *)ccp_e164__addr)
+
+void CCP_DAQ_Security(void)
+{
+    unsigned i, d = DESC, mask = 0;
+
+    for (i = 0; i < 0x0F; i++)
+        DAQ_OBJ[i] = 0;
+    for (i = 0; i < 8; i++) {
+        unsigned k = ((*(const unsigned *)(d + 4) - 0xEE10U) & 0xF0) >> 4;
+
+        DAQ_PTR[k] = d;
+        d += 10;
+        mask |= 1U << k;
+    }
+    ZS_U16(ccp_daq_active_mask) = mask;
+    ZS_U16(ccp_security_state) = 0;
+}
+
+void CCP_Prog_State(void)
+{
+    unsigned char i;
+
+    for (i = 0; i < 8; i++)
+        ((unsigned char *)0xC512U)[i] = 0;
+    ZS_U16(ccp_prog_state_D798) = 0;
+}
 
 unsigned char CCP_Lookup_DaqObject_Idx(unsigned *w)
 {

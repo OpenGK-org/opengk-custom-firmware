@@ -1,5 +1,5 @@
-"""asw/comm/comm_ccp_6.c against the assembly it was split from
-(comm_ccp_2.a66, comm_seed.a66).
+"""CCP_DAQ_Security and CCP_Prog_State (asw/comm/comm_ccp_2.c) and
+CCP_GetSeed_0x12 (comm_seed.c) against comm_ccp_2.a66 and comm_seed.a66.
 
 CCP_DAQ_Security: the descriptors at 6378H as calibrated, the tables at
 0E16CH/0E18AH random. CCP_Prog_State: 0C512H random. CCP_GetSeed_0x12:

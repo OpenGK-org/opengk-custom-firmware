@@ -1,4 +1,4 @@
-"""asw/ivvt/ivvt_hpwm.c against the assembly it was split from (ivvt_pwm.a66).
+"""asw/ivvt/ivvt_pwm.c's hold base and measurement step c against ivvt_pwm.a66.
 
 IVVT_MesStep_c: the master structure the intake's (0CADAH) or the
 exhaust's (0CBCAH) or another RAM address, the slave the intake's
