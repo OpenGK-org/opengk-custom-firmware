@@ -1,13 +1,17 @@
 # opengk-custom-firmware
 
 Custom firmware for the Siemens **SIMK43** engine ECU (Hyundai/Kia, Infineon C167CR),
-software **OPENGK01**, written in C166 assembly (Keil A166 syntax) and built with
-[openc166](https://github.com/dante383/openc166).
+software **OPENGK01**, written in C, with some C166 assembly (Keil A166 syntax), and
+built with [openc166](https://github.com/dante383/openc166) and its C compiler
+([openc166-llvm](https://github.com/Dante383/openc166-llvm), Clang with a C166 back
+end).
 
-The `.a66` files under `firmware/` are the source. Edit them directly; the build
-produces a complete 512 KB flash image with all checksums fixed, and an ASAP2 (A2L)
-description of it for INCA/CANape/CCP tools. The 1 MiB flash image and Intel HEX files
-are padded for the CPU address space.
+The firmware began as the OEM binary, disassembled and reverse engineered, and was
+then rewritten module by module in C ([how](docs/c-migration.md)). The `.c` and `.a66`
+files under `firmware/` are the source. Edit them directly; the build produces a
+complete 512 KB flash image with all checksums fixed, and an ASAP2 (A2L) description
+of it for INCA/CANape/CCP tools. The 1 MiB flash image and Intel HEX files are padded
+for the CPU address space.
 
 ## New Features
 
@@ -28,10 +32,11 @@ make                                     # -> build/out/opengk01.bin + .a2l + .h
 
 | Command | What it does |
 |---|---|
-| `make` / `make build` | assemble and link everything, fix checksums, write the image |
+| `make` / `make build` | compile, assemble and link everything, fix checksums, write the image |
 | `make check` | `build`, then validate the A2L with a2ltool (see below) |
 | `make reloc` | list numeric references into movable code (should say `open: none`) |
-| `make difftest` | `build`, then compare rewritten functions with their reference in the simulator |
+| `make difftest` | `build`, then compare the C functions with the assembly they replaced, in the simulator |
+| `make kwp` | a scripted KWP2000 session (bootloader, application, a full flash) in the simulator; `KWP_REF=<image>` compares the answers with another build |
 | `make seedkey` | build the CCP seed & key DLLs (needs MinGW-w64) |
 | `make clean` | remove `build/out/` |
 | `python3 tools/build.py -v` | build, printing every assembler warning |
@@ -78,47 +83,60 @@ firmware/
   bsw/
     boot_low.a66      0x00000  interrupt/trap vector table + runtime helpers
     boot_info.a66     0x03E00  IDs, Boot checksum table
-    bootloader.a66    0x88000  seg-8 bootloader; linked with custom/kwp_program_rx.a66 and
-                               custom/kwp_compression.a66 (boot2), first: its PUBLIC entry
-                               points become build/gen/inc/boot_syms.inc (and boot_syms.h)
-                               for boot_low and the application
-  asw/                0xA0000  application, one file per module
+    bootloader.a66    0x88000  seg-8 bootloader: cstart, self-tests and what stays in
+                               assembly; linked with the bootloader's C (boot_*.c, placed
+                               by boot_layout.txt), boot_icall.a66 and the boot2
+                               extensions custom/kwp_program_rx.a66 and
+                               custom/kwp_compression.a66. Its PUBLIC entry points
+                               become build/gen/inc/boot_syms.inc (and boot_syms.h) for
+                               boot_low and the application
+    boot_*.c                   the bootloader in C: KWP2000 on K-line and CAN, security
+                               access, flash programming, the application check
+    boot.h, boot_page.h        what the bootloader's modules call of each other
+  asw/                0xA0000  application, one file per module (.c, a few .a66)
     ivvt/ knk/ lam/ maf/ iga/ ...   engine functions, a directory per subsystem
     comm/                           KWP2000, CCP, OBD
     sys/                            OS, interrupt handlers, drivers
     rt/                             runtime library (map interpolation, saturating math)
-    *.a66                           subsystems with a single module
+    <dir>/<dir>.h                   the functions of <dir>/ that other modules call
+    *.c, asw.h                      subsystems with a single module, and their header
     asw_header.a66                  ASW ID block + Program checksum table
   cal/
     opengk01.dat      0x90000  calibration image, 64 KB
     cal.inc                    every calibration label + description + ;@a2l annotation
   custom/                      new modules (linked with asw, except the two boot2 ones)
   layout.txt                   where each application module goes (the linker script)
+  boot_layout.txt              where the bootloader's C modules go
   ids.txt                      ECU identification: chassis, calibration, ASW and boot versions
   inc/
     REG167.INC                 C167 SFRs (from openc166, MIT)
     zone_syms.inc              shared RAM/SFR/bit names for asw (+ ;@a2l measurements)
     a2l.inc                    A2L project data, memory segments, CCP, conversions
+    rt.h, nvm.h, evlog.h, ...  C headers shared by all modules: the runtime library,
+                               the NVM block, the event rings, bit helpers (bits.h)
 a2l/
   ccp.aml                      CCP A2ML interface description (ASAM CCP 2.1)
+tests/diff/                    differential tests: each C function against its assembly
 tools/
   build.py  checksum.py
   ids.py                       writes the firmware/ids.txt strings into the image
   layout.py                    module placement (layout.txt) + near-reference check
   reloc_scan.py                finds numeric references into movable code
   layout_shuffle.py            scrambled layout for relocation tests
-  cc.py                        compiles the C modules for the asw link
+  cc.py                        compiles the C modules
   fetch_clang.sh               fetches the pinned C166 clang (make clang)
   gen_c_headers.py             zone_syms.h / cal.h from the .inc files
   difftest.py                  differential tests in the simulator (tests/diff/)
+  callers.py                   what callers read after a call, and a function on entry
+  kwp_session.py               scripted KWP2000 sessions in the simulator (make kwp)
   gen_a2l.py                   A2L generator (reads the ;@a2l annotations)
 build/                         outputs (not committed)
 ```
 
 The application is split along the original source-module boundaries (recovered from
 how the linker laid the code out). Many file names are still placeholders
-(`ivvt_cam_2.a66`, `comm_flash_7.a66`, ...); rename files freely, the build globs
-`firmware/asw/**/*.a66`.
+(`ivvt_cam_2.c`, `comm_ccp_3.c`, ...); rename files freely (and their line in
+`layout.txt`), the build globs `firmware/asw/**/*.c` and `*.a66`.
 
 ### Flash map
 
@@ -128,24 +146,28 @@ how the linker laid the code out). Many file names are still placeholders
 |---|---|---|---|
 | 0x00000-0x02085 | 0x00000 | vectors, runtime helpers | `bsw/boot_low.a66` |
 | 0x03E00-0x03FFF | 0x03E00 | boot info, Boot checksum table | `bsw/boot_info.a66` |
-| 0x88000-0x8FFFF | 0x08000 | bootloader | `bsw/bootloader.a66` |
+| 0x88000-0x8FFFF | 0x08000 | bootloader | `bsw/bootloader.a66`, `bsw/boot_*.c` |
 | 0x90000-0x9FFFF | 0x10000 | calibration | `cal/opengk01.dat` |
 | 0xA0000-0xA3F19 | 0x20000 | header, vector trampolines, constant tables (fixed) | `asw/**` |
-| 0xA3F1A-0xE5E0B | 0x23F1A | application modules, per `layout.txt` | `asw/**` |
-| 0xE5E0C-0xFE1FF | 0x65E0C | **erased (0xFF), about 97 KB free** | `custom/**` lands here (`*`) |
+| 0xA3F1A-0xFE1FF | 0x23F1A | application modules, per `layout.txt` (regions A-F; the build prints how full each is, and E and F have most of the room) | `asw/**`; `custom/**` lands at the `*` entry |
 | 0xFE200-0xFFF33 | 0x7E200 | runtime library | `asw/rt/`, `asw/sys/` |
 
-The application addresses are those of the stock layout; edits move code around
-(see [Module layout](#module-layout)). There is also a 6 KB erased hole in segment A
-(0xAC168-0xAD8FF) and about 27 KB erased at the end of calibration (0x996CE-0x9FFFF).
+Module addresses follow from `layout.txt` and the modules' sizes, so edits move code
+around (see [Module layout](#module-layout)). Segment A keeps the OEM's erased gap
+before 0xAD900 (an `@` entry in `layout.txt`), and about 27 KB are erased at the end
+of calibration (0x996CE-0x9FFFF).
 
 ## How the build works
 
 `tools/build.py` builds three link units separately:
 
-1. **bsw**: each `firmware/bsw/*.a66` is assembled on its own.
-2. **asw**: every `firmware/asw/**/*.a66` plus `firmware/custom/**/*.a66` is linked
-   in one openc166 run. `EXTERN` names resolve to `PUBLIC` ones across files, as with
+1. **bsw**: `boot_low.a66` and `boot_info.a66` are assembled on their own; the
+   bootloader (`bootloader.a66`, `boot_icall.a66`, the boot2 extensions and the
+   C in `firmware/bsw/*.c`, placed by `firmware/boot_layout.txt`) is linked as one
+   unit.
+2. **asw**: every `firmware/asw/**` and `firmware/custom/**` module, `.c` and
+   `.a66`, is linked in one openc166 run. `tools/cc.py` compiles each C file to an
+   A166 module first. `EXTERN` names resolve to `PUBLIC` ones across files, as with
    Keil's L166. Each module's address comes from `firmware/layout.txt`; then every
    near call/jump is checked to stay in its 64 KB segment.
 3. **cal**: `opengk01.dat` is copied to 0x90000.
@@ -160,7 +182,7 @@ region checksums are recomputed (`tools/checksum.py`):
 
 | Region | Table | CRC init | Zones |
 |---|---|---|---|
-| Boot | 0x3EEC | 0x3FE4 | 0x00000-0x02085, 0x88000-0x8F467 |
+| Boot | 0x3EEC | 0x3FE4 | 0x00000-0x02085, 0x88000 to the bootloader's end |
 | Calibration | 0x97EE0 | 0x9000C | 0x90000-0x96BE9, 0x98000-0x996CD |
 | Program | 0xA0010 | 0xA0052 | one per segment, from the layout (stock: 0xA0210-0xE5E0B, 0xFE200-0xFFF33, 6 zones; room for 7) |
 
@@ -299,23 +321,61 @@ Releases ship two builds; put the one matching your tool next to the A2L:
 
 ## Writing code
 
-Each asw module looks like this:
+Most modules are C. A new one goes in `firmware/custom/` (or anywhere under `asw/`),
+and unlisted modules land at the `*` entry of `layout.txt`, in the free flash:
 
-```asm
-$MOD167
-$SEGMENTED
-$INCLUDE (REG167.INC)
-$INCLUDE (zone_syms.inc)
-PUBLIC  Calc_IVVT_HPWM_Base, Ctl_IVVT_OCV_PWM, ...    ; its functions
-EXTERN  Get_IP_Byte_2D_Table:NEAR, Sat_Add_S16:NEAR   ; what it uses from other modules
-; calibration labels used here (documented in cal/cal.inc)
-c_t_sum_if_min_ivvt                  EQU  09072CH
-S_IVVT_PWM SECTION CODE                               ; placed by layout.txt
+```c
+/*
+ * What the module does, and who calls it (custom/boost_estimate.c is a
+ * complete example).
+ */
+#include <c166.h>
+#include "zone_syms.h"     /* RAM variables by name, typed from their ;@a2l annotation */
+#include "cal.h"           /* calibration labels: c_* values, ip_* maps and axes */
+#include "rt.h"            /* the runtime library: map lookups (CAL_AT(ip_x)), saturating math */
+#include "asw/ivvt/ivvt.h" /* what it calls in ivvt/ */
+#include "custom/custom.h" /* its own functions, declared there */
+#include "bits.h"          /* BIT(n), TST(w, n) */
+
+void My_Feature(void)
+{
+    if (TST(lv_cam_err, 10))
+        _putbit(1, lv_n_max_isa_err, 7);
+    Calc_IVVT_Delay();
+}
 ```
 
-Code is relocatable: edit any module freely, add or remove instructions, and the
-build moves whatever follows. New modules go in `firmware/custom/` (or anywhere under
-`asw/`); unlisted modules land at the `*` entry of `layout.txt`, in the free flash:
+- **Names.** A function's link name is its upper-case name (A166 without `$CASE`):
+  every function another module calls is declared once, in its directory's header
+  (`custom/custom.h`: `void My_Feature(void) __asm__("MY_FEATURE");`), and the
+  defining file includes that header too, so a declaration can't drift from its
+  definition. Functions only the module uses are `static`.
+- **Calls.** The convention is TASKING Classic: arguments in R12-R15, the result in
+  R4 (R4:R5), R6-R9 callee-saved, R0 the user stack. `_near` makes a function
+  `CALLA`/`RET` (callers in the same 64 KB segment only); the rest are far.
+  A parameter in another register is `__attribute__((c166_regparam("R8")))`.
+- **Flag bits** (0FD00H-0FDFFH, shared with the interrupts) are written with
+  `_putbit(cond, word, bit)`, one `BSET`/`BCLR` each.
+- **Limits** (`tools/cc.py` checks them): code only, no variables or constants of a
+  module's own (RAM variables are the fixed-address ones in `zone_syms.h`); no calls
+  into the C runtime (`___udivsi3` ...: use `_divu32()` and friends from
+  `<c166.h>`); interrupt functions only as `_interrupt(-1)` without a stack.
+- **Checking a change.** `tools/difftest.py` calls a function in two images in the
+  simulator from the same random state and compares registers, RAM and the calls it
+  makes; `tests/diff/` holds a test per module, run against the assembly each C
+  module replaced. `tools/callers.py` says what a function's callers read after it
+  returns (`--entry NAME`: what it reads on entry), which is what a change of
+  registers or results must respect.
+
+The compiler is pinned (`make clang`; `C166_CLANG` points the build at another
+one). Problems found in it are written up in
+[compiler-issues.md](docs/compiler-issues.md).
+
+### Assembly modules
+
+What stays assembly (the vector table, the page-28h trampolines and tables, the
+interrupt handlers that switch register banks, the bootloader's cstart, see
+[c-migration.md](docs/c-migration.md#stays-in-assembly)) is A166:
 
 ```asm
 $MOD167
@@ -326,7 +386,7 @@ $INCLUDE (cal.inc)                ; calibration labels: c_*, ip_*, ...
 PUBLIC  My_Feature
 EXTERN  Calc_IVVT_Delay:NEAR
 
-S_MY_FEATURE SECTION CODE         ; one code section per module
+S_MY_FEATURE SECTION CODE         ; one code section per module, placed by layout.txt
 My_Feature:
         CALLS   SEG Calc_IVVT_Delay, SOF Calc_IVVT_Delay
         RETS
@@ -334,38 +394,8 @@ S_MY_FEATURE ENDS
         END
 ```
 
-### C modules
-
-The firmware is moving to C, one module at a time ([plan](docs/c-migration.md),
-[compiler issues found so far](docs/compiler-issues.md)). A `.c` file anywhere
-under `firmware/asw/` or `firmware/custom/` is compiled with openc166's C166
-clang (`C166_CLANG=/path/to/clang`) and linked like an `.a66` module: it is
-listed in `layout.txt` by its `.c` path, and its code section is named after
-the file (`boost_estimate.c` -> `BOOST_ESTIMATE_PR`), so file names must be
-unique. `make clang` fetches the pinned compiler into `build/tools/c166-clang/`;
-`C166_CLANG` points the build at another one.
-
-```c
-#include "zone_syms.h"   /* RAM variables by name, typed from their ;@a2l annotation */
-#include "cal.h"         /* calibration labels: CAL_U8(c_x), CAL_POF/CAL_PAG(ip_x) */
-
-/* assembly names are upper case in the link (A166 without $CASE) */
-extern int Sat_Add_S16(int a, int b) __asm__("SAT_ADD_S16");
-
-void My_Feature(void) __asm__("MY_FEATURE");
-void My_Feature(void)
-{
-    boost_est = (unsigned int)Sat_Add_S16((int)maf_kgh_mes, 0x10);
-}
-```
-
-For now a C module may hold code only (no variables or constants of its own),
-may not call the C runtime (`___udivsi3` ...; use `_divu32()` and friends
-from `<c166.h>`) and has no interrupt functions; `tools/cc.py` checks this.
-
-`tools/difftest.py` checks a rewrite by calling the old and new function in
-the simulator from the same random state and comparing registers and RAM;
-tests live in `tests/diff/`, and CI runs them.
+Code is relocatable: edit any module freely, add or remove instructions, and the
+build moves whatever follows.
 
 ### Module layout
 
@@ -404,12 +434,16 @@ modules moved to segment F) for testing that a build really relocates:
 Other things to know:
 
 - **Calibration and other paged data** is reached through a data page pointer (DPP).
-  `cal.inc` holds physical addresses, and code names the page register explicitly:
+  In C, `cal.h` gives each label as a value (`c_tia_max_diag`) and as a page:offset
+  pair (`CAL_AT(ip_x)` from `rt.h`). In assembly, `cal.inc` holds physical
+  addresses, and code names the page register explicitly:
   `MOVBZ R5, DPP0:c_n_di_cam_ctl_end_psn_ivvt`. In most of the application
   DPP0 = page 24h (0x90000, calibration), but some functions run with DPP0 = page 3
   (internal RAM). Check the DPP setup of the code you hook into.
 - **Maps and axes** are passed to the runtime (`Get_IP_*`) as a page:offset pair,
-  `R12` = offset, `R13` = page:
+  `R12` = offset, `R13` = page; in C
+  `Get_IP_Byte_Y_Axis(CAL_AT(ip_maf_tps_diag_x), n_32)` and
+  `Get_IP_Word_2D_Table(CAL_AT(ip_maf_tps_diag))`, in assembly:
   ```asm
           MOV R12,#DATA16 POF ip_maf_tps_diag_x   ; axis object
           MOV R13,#DATA16 PAG ip_maf_tps_diag_x
@@ -428,7 +462,8 @@ Other things to know:
   [Identification](#identification)). The CRC init values sit inside the ID strings, so
   the build's checksum fix takes care of any change.
 - **Names are case-insensitive** in A166. A section named `MY_FEATURE` clashes with
-  a label `My_Feature`.
+  a label `My_Feature` (a C module's section is named after its file:
+  `boost_estimate.c` -> `BOOST_ESTIMATE_PR`, so file names must be unique).
 - **`%` starts an MPL macro call**, even inside a comment. Write `pct`.
 - **Use `CALLS`/`JMPS` with `SEG x, SOF x`** to reach code in another 64 KB segment.
   `CALLA`/`JMPA` only work within the same segment (the build checks).
@@ -439,7 +474,7 @@ Other things to know:
 
 - Custom calibration parameters in the free calibration space.
 - CCP DAQ lists (event channels, ODT sizes) and checksum in the A2L.
-- Choose real file names; KWP/comm is probably split too finely (43 modules).
+- Choose real file names; KWP/comm is probably split too finely (37 modules).
 - Name the remaining placeholder labels (`L_xxxxx`, `T_xxxxx` jump tables).
 
 ## K-Line performance

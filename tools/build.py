@@ -3,12 +3,14 @@
 
 Link units (each is its own program, as the OEM built them separately):
 
-  bsw   every firmware/bsw/*.a66, each assembled on its own
-        (vectors + runtime helpers, boot info block, seg-8 bootloader)
-  asw   firmware/asw/**/*.a66 + firmware/custom/**/*.a66, linked together
-        (EXTERN/PUBLIC resolved across files, like L166).  Module addresses come
-        from firmware/layout.txt (tools/layout.py); every near call/jump is then
-        checked to stay inside its 64 KB segment.
+  bsw   boot_low.a66 (vectors + runtime helpers) and boot_info.a66 (boot info
+        block), each assembled on its own; the seg-8 bootloader (bootloader.a66,
+        boot_icall.a66, the boot2 extensions and firmware/bsw/*.c, placed by
+        firmware/boot_layout.txt) linked as one unit (tools/layout.py link_boot)
+  asw   firmware/asw/** + firmware/custom/**, .c (compiled by tools/cc.py) and
+        .a66, linked together (EXTERN/PUBLIC resolved across files, like L166).
+        Module addresses come from firmware/layout.txt (tools/layout.py); every
+        near call/jump is then checked to stay inside its 64 KB segment.
   cal   firmware/cal/opengk01.dat, copied to 0x90000 (file 0x10000)
 
 Every byte lands at file offset `addr & 0x7FFFF`; two units writing the same
