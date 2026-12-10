@@ -64,6 +64,12 @@ The bootloader goes **last**, not first:
   are merged back into the C module their origin became, in the layout's
   order, so each OEM module is one file again; their tests keep their names.
   The notes below name them as they were then.
+- `ZS_U8(x)`/`ZS_U16(x)` on a symbol that zone_syms.h already types that way
+  look redundant (667 of them, 2026-12-10), but they are not: through the
+  typed symbol the compiler knows the store can't alias the far reads around
+  it and reorders them, which takes more registers (17 modules grew, backup.c
+  by 14 instructions). Through the address the C keeps the assembly's order.
+  Leave them.
 - A differential test harness on openc166's simulator: run the original asm
   function and the C version from the same random RAM, calibration and register
   state, compare what each wrote to memory and returned.
