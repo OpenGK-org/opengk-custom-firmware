@@ -21,6 +21,7 @@
 #include <c166.h>
 #include "zone_syms.h"
 #include "bsw/boot.h"
+#include "bsw/boot_page.h"
 
 void KWP_Setup_CommChannels(unsigned ch) __asm__("KWP_SETUP_COMMCHANNELS");
 unsigned long KWP_Helper_ed26(void) __asm__("?KWP_HELPER_ED26");
@@ -56,16 +57,6 @@ typedef void (*fn3)(unsigned, unsigned, unsigned);
 #define PROG(n)       _getbit(kwp_prog_flags, n)
 #define SET_PROG(n)   _putbit(1, kwp_prog_flags, n)
 #define CLR_PROG(n)   _putbit(0, kwp_prog_flags, n)
-
-static unsigned pw(unsigned page, unsigned off)
-{
-    return *(const unsigned _huge *)((unsigned long)page << 14 | (off & 0x3FFFU));
-}
-
-static unsigned char pb(unsigned page, unsigned off)
-{
-    return *(const unsigned char _huge *)((unsigned long)page << 14 | (off & 0x3FFFU));
-}
 
 /* in the bootloader: the session's state reset, K-line at the default
    rate, the programming session entered; else the application's set-up */
@@ -137,16 +128,16 @@ void KWP_ServiceTable_Dispatch(unsigned off, unsigned page, unsigned a0, unsigne
         _putbit(0, kwp_comms_flags, 15);
         return;
     }
-    roff = pw(page, off + 8);
-    rpage = pw(page, off + 0x0A);
-    for (i = 0; i < pb(page, off + 1) && !found; i++) {
-        if (pb(rpage, roff + 4) == REC_FMT) {
+    roff = page_word(page, off + 8);
+    rpage = page_word(page, off + 0x0A);
+    for (i = 0; i < page_byte(page, off + 1) && !found; i++) {
+        if (page_byte(rpage, roff + 4) == REC_FMT) {
             ((fn2)FN(0x00216UL))(roff + 5, rpage);
             if (NRC == 0)
-                ((fn0)((unsigned long)pw(rpage, roff + 2) << 16 | pw(rpage, roff)))();
+                ((fn0)((unsigned long)page_word(rpage, roff + 2) << 16 | page_word(rpage, roff)))();
             found = 1;
         } else
-            roff += pb(page, off + 2);
+            roff += page_byte(page, off + 2);
     }
 }
 

@@ -19,6 +19,7 @@
 #include <c166.h>
 #include "zone_syms.h"
 #include "bsw/boot.h"
+#include "bsw/boot_page.h"
 
 void CommObj_Manager_Init(unsigned off, unsigned page) __asm__("COMMOBJ_MANAGER_INIT");
 void CommObj_Helper1(void) __asm__("?COMMOBJ_HELPER1");
@@ -43,34 +44,24 @@ typedef void (*fn1)(unsigned);
 #define MAILBOXES W(0xC1AAU)
 #define CTRLBLKS  W(0xC1ACU)
 
-static unsigned pw(unsigned page, unsigned off)
-{
-    return *(const unsigned _huge *)((unsigned long)page << 14 | (off & 0x3FFFU));
-}
-
-static unsigned char pb(unsigned page, unsigned off)
-{
-    return *(const unsigned char _huge *)((unsigned long)page << 14 | (off & 0x3FFFU));
-}
-
 void CommObj_Manager_Init(unsigned off, unsigned page)
 {
     int i;
 
     MGR_OFF = off;
     MGR_PAGE = page;
-    MAILBOXES = pw(page, off + 0x10);
-    CTRLBLKS = pw(page, off + 0x12);
-    for (i = 0; i < (int)pb(page, off); i++)
+    MAILBOXES = page_word(page, off + 0x10);
+    CTRLBLKS = page_word(page, off + 0x12);
+    for (i = 0; i < (int)page_byte(page, off); i++)
         CommObj_InitMailboxByHandle((unsigned char)i);
-    for (i = 0; i < (int)pb(page, off + 3); i++) {
+    for (i = 0; i < (int)page_byte(page, off + 3); i++) {
         unsigned char *blk = (unsigned char *)(CTRLBLKS + (unsigned)i * 12);
-        unsigned soff = pw(page, off + 0x0C), spage = pw(page, off + 0x0E);
+        unsigned soff = page_word(page, off + 0x0C), spage = page_word(page, off + 0x0E);
 
-        *(unsigned *)blk = pw(spage, soff + (unsigned)i * 6);
-        soff = pw(page, off + 0x0C);
-        spage = pw(page, off + 0x0E);
-        *(unsigned *)(blk + 2) = pw(spage, soff + 2 + (unsigned)i * 6);
+        *(unsigned *)blk = page_word(spage, soff + (unsigned)i * 6);
+        soff = page_word(page, off + 0x0C);
+        spage = page_word(page, off + 0x0E);
+        *(unsigned *)(blk + 2) = page_word(spage, soff + 2 + (unsigned)i * 6);
         *(unsigned *)(blk + 4) = 0;
         blk[0x0A] = 0;
         blk[0x0B] = 0;
@@ -81,10 +72,10 @@ void CommObj_Manager_Init(unsigned off, unsigned page)
    pending (bit 1), the handle stored; else busy */
 unsigned char CommObj_SetPendingByHandle(unsigned h)
 {
-    unsigned roff = pw(MGR_PAGE, MGR_OFF + 4) + (unsigned)(unsigned char)h * 28;
-    unsigned rpage = pw(MGR_PAGE, MGR_OFF + 6);
-    unsigned char *blk = (unsigned char *)(CTRLBLKS + (unsigned)pb(rpage, roff + 9) * 12);
-    unsigned char r = pb(rpage, roff) == 0 ? 1 : 2;
+    unsigned roff = page_word(MGR_PAGE, MGR_OFF + 4) + (unsigned)(unsigned char)h * 28;
+    unsigned rpage = page_word(MGR_PAGE, MGR_OFF + 6);
+    unsigned char *blk = (unsigned char *)(CTRLBLKS + (unsigned)page_byte(rpage, roff + 9) * 12);
+    unsigned char r = page_byte(rpage, roff) == 0 ? 1 : 2;
 
     if (blk[0x0B] == 0 || ((blk[0x0B] & 3) == 1 && blk[6] == (unsigned char)h)) {
         blk[0x0B] |= 2;
@@ -99,7 +90,7 @@ void CommObj_Helper1(void)
 {
     int i;
 
-    for (i = 0; i < (int)pb(MGR_PAGE, MGR_OFF); i++)
+    for (i = 0; i < (int)page_byte(MGR_PAGE, MGR_OFF); i++)
         CommObj_InitMailboxByHandle((unsigned char)i);
 }
 
@@ -118,10 +109,10 @@ void CommObj_Helper2(void)
 /* the record and control block of a handle */
 static unsigned rec_off(unsigned h)
 {
-    return pw(MGR_PAGE, MGR_OFF + 4) + (unsigned)(unsigned char)h * 28;
+    return page_word(MGR_PAGE, MGR_OFF + 4) + (unsigned)(unsigned char)h * 28;
 }
 
-#define REC_PAGE pw(MGR_PAGE, MGR_OFF + 6)
+#define REC_PAGE page_word(MGR_PAGE, MGR_OFF + 6)
 
 static unsigned char *ctrlblk(unsigned char i)
 {
@@ -130,7 +121,7 @@ static unsigned char *ctrlblk(unsigned char i)
 
 static unsigned char cb_mode(unsigned char i)
 {
-    return pb(pw(MGR_PAGE, MGR_OFF + 0x0E), pw(MGR_PAGE, MGR_OFF + 0x0C) + 4 + (unsigned)i * 6);
+    return page_byte(page_word(MGR_PAGE, MGR_OFF + 0x0E), page_word(MGR_PAGE, MGR_OFF + 0x0C) + 4 + (unsigned)i * 6);
 }
 
 static unsigned *mailbox(unsigned h)
@@ -142,7 +133,7 @@ static unsigned *mailbox(unsigned h)
 unsigned char CommObj_Tp_SetTxData(unsigned h, unsigned ptr, unsigned len)
 {
     unsigned roff = rec_off(h);
-    unsigned char i = pb(REC_PAGE, roff + 9), *cb = ctrlblk(i);
+    unsigned char i = page_byte(REC_PAGE, roff + 9), *cb = ctrlblk(i);
 
     if (cb_mode(i) == 1 && len <= 0x0FFF
         && (cb[0x0B] == 0 || ((cb[0x0B] & 2) && cb[6] == (unsigned char)h))) {
@@ -162,12 +153,12 @@ unsigned char CommObj_Tp_WriteSegment(unsigned h, unsigned off, unsigned len, un
 {
     unsigned *mbx = mailbox(h);
     unsigned roff = rec_off(h), rpage = REC_PAGE;
-    unsigned char i = pb(rpage, roff + 9), *cb = ctrlblk(i), r = 0, kind;
+    unsigned char i = page_byte(rpage, roff + 9), *cb = ctrlblk(i), r = 0, kind;
     const unsigned char *src;
     unsigned char *dst;
     int n = 0;
 
-    if (pb(rpage, roff) == 0) {
+    if (page_byte(rpage, roff) == 0) {
         src = (const unsigned char *)*(unsigned *)cb;
         dst = (unsigned char *)ptr;
         kind = 1;
@@ -202,9 +193,9 @@ unsigned char CommObj_Tp_WriteSegment(unsigned h, unsigned off, unsigned len, un
 unsigned char CommObj_Tp_Send(unsigned h, unsigned len, unsigned data)
 {
     unsigned roff = rec_off(h);
-    unsigned char i = pb(REC_PAGE, roff + 9), r;
+    unsigned char i = page_byte(REC_PAGE, roff + 9), r;
 
-    if ((unsigned char)h >= pb(MGR_PAGE, MGR_OFF) || pb(REC_PAGE, roff) != 1
+    if ((unsigned char)h >= page_byte(MGR_PAGE, MGR_OFF) || page_byte(REC_PAGE, roff) != 1
         || len > *(unsigned *)(ctrlblk(i) + 2))
         return 0xFF;
     if (!((cb_mode(i) == 1 && data == 0) || (cb_mode(i) == 0 && data != 0)))
@@ -221,10 +212,10 @@ unsigned char CommObj_Tp_Send(unsigned h, unsigned len, unsigned data)
 unsigned char CommObj_Tp_SubmitSegment(unsigned h, unsigned buf, unsigned lenp, unsigned limit)
 {
     unsigned roff = rec_off(h);
-    unsigned char i = pb(REC_PAGE, roff + 9), r;
+    unsigned char i = page_byte(REC_PAGE, roff + 9), r;
     unsigned *mbx = mailbox(h);
 
-    if ((unsigned char)h >= pb(MGR_PAGE, MGR_OFF) || pb(REC_PAGE, roff) != 0)
+    if ((unsigned char)h >= page_byte(MGR_PAGE, MGR_OFF) || page_byte(REC_PAGE, roff) != 0)
         return 0xFF;
     if (!((cb_mode(i) == 1 && buf == 0) || (cb_mode(i) == 0 && buf != 0)))
         return 0xFF;
@@ -246,10 +237,10 @@ unsigned char CommObj_Tp_SubmitSegment(unsigned h, unsigned buf, unsigned lenp, 
 
 static unsigned tag(unsigned char i)
 {
-    return pw(pw(MGR_PAGE, MGR_OFF + 0x0A), pw(MGR_PAGE, MGR_OFF + 8) + ((unsigned)i << 3));
+    return page_word(page_word(MGR_PAGE, MGR_OFF + 0x0A), page_word(MGR_PAGE, MGR_OFF + 8) + ((unsigned)i << 3));
 }
 
-#define FILL pb(MGR_PAGE, MGR_OFF + 2)
+#define FILL page_byte(MGR_PAGE, MGR_OFF + 2)
 
 /* the message's first frame, from the control block's data (len bytes);
    2 the mailbox busy or the block another handle's, 0 sent */
@@ -257,7 +248,7 @@ unsigned char CommObj_Tp_BeginSend(unsigned h, unsigned len)
 {
     unsigned char *mbx = (unsigned char *)mailbox(h), f[8], n;
     unsigned roff = rec_off(h), rpage = REC_PAGE;
-    unsigned char *cb = ctrlblk(pb(rpage, roff + 9));
+    unsigned char *cb = ctrlblk(page_byte(rpage, roff + 9));
     const unsigned char *src;
     int k;
 
@@ -287,10 +278,10 @@ unsigned char CommObj_Tp_BeginSend(unsigned h, unsigned len)
     *(unsigned *)(cb + 4) += n - k;
     for (; k < n; k++)
         f[k] = *src++;
-    if (pb(rpage, roff + 8) == 1 && n < 8)
+    if (page_byte(rpage, roff + 8) == 1 && n < 8)
         for (n = 8; k < n; k++)
             f[k] = FILL;
-    *(unsigned *)mbx = pw(rpage, roff + 4);
+    *(unsigned *)mbx = page_word(rpage, roff + 4);
     ((unsigned *)mbx)[7] &= 0xFFFE;
     ((unsigned *)mbx)[7] |= 0x0002;
     ((unsigned *)mbx)[7] |= 0x0010;
@@ -304,7 +295,7 @@ void CommObj_Tp_BuildConsecFrame(unsigned h)
 {
     unsigned char *mbx = (unsigned char *)mailbox(h), f[8], n = 1;
     unsigned roff = rec_off(h), rpage = REC_PAGE, co = tag(mbx[0x0A]), pos;
-    unsigned char i = pb(rpage, roff + 9);
+    unsigned char i = page_byte(rpage, roff + 9);
     int k;
 
     f[0] = 0x20;
@@ -317,14 +308,14 @@ void CommObj_Tp_BuildConsecFrame(unsigned h)
             f[k] = ((const unsigned char *)*(unsigned *)ctrlblk(i))[pos];
             pos++;
             n++;
-        } else if (pb(rpage, roff + 8) == 1) {
+        } else if (page_byte(rpage, roff + 8) == 1) {
             f[k] = FILL;
             n = 8;
         }
     *(unsigned *)(ctrlblk(i) + 4) = pos;
     mbx[9]++;
     mbx[4] = 3;
-    *(unsigned *)mbx = pw(rpage, roff + 4);
+    *(unsigned *)mbx = page_word(rpage, roff + 4);
     ((unsigned *)mbx)[7] |= 0x0010;
     BL_CAN2_Tx_Dispatch(co, n, (unsigned)f);
 }
@@ -335,14 +326,14 @@ void CommObj_Tp_SendFrame(unsigned h, unsigned status)
 {
     unsigned char *mbx = (unsigned char *)mailbox(h), f[8], n = 3, st;
     unsigned roff = rec_off(h), rpage = REC_PAGE;
-    unsigned char *pm = (unsigned char *)mailbox(pb(rpage, roff + 1));
+    unsigned char *pm = (unsigned char *)mailbox(page_byte(rpage, roff + 1));
     unsigned co = tag(pm[0x0A]);
     int k;
 
     f[0] = 0x30 | (unsigned char)status;
     f[1] = mbx[5];
     f[2] = mbx[6];
-    if (pb(rpage, roff + 8) == 1)
+    if (page_byte(rpage, roff + 8) == 1)
         for (k = 4; k <= 8; k++) {
             f[k - 1] = FILL;
             n = 8;
@@ -350,7 +341,7 @@ void CommObj_Tp_SendFrame(unsigned h, unsigned status)
     st = (unsigned char)status == 0 ? 6 : 7;
     mbx[4] = st;
     pm[4] = st;
-    *(unsigned *)mbx = pw(rpage, roff + 4);
+    *(unsigned *)mbx = page_word(rpage, roff + 4);
     ((unsigned *)pm)[7] |= 0x0010;
     BL_CAN2_Tx_Dispatch(co, n, (unsigned)f);
 }
@@ -359,13 +350,13 @@ void CommObj_Tp_SendFrame(unsigned h, unsigned status)
    word, +2 the mailbox) */
 static unsigned char tag_mailbox(unsigned i)
 {
-    return pb(pw(MGR_PAGE, MGR_OFF + 0x0A), pw(MGR_PAGE, MGR_OFF + 8) + 2 + ((unsigned)(unsigned char)i << 3));
+    return page_byte(page_word(MGR_PAGE, MGR_OFF + 0x0A), page_word(MGR_PAGE, MGR_OFF + 8) + 2 + ((unsigned)(unsigned char)i << 3));
 }
 
 /* a record's far callback (+10H when sent, +18H on a timeout) */
 static void record_callback(unsigned roff, unsigned rpage, unsigned at, unsigned arg)
 {
-    ((fn1)((unsigned long)pw(rpage, roff + at + 2) << 16 | pw(rpage, roff + at)))(arg);
+    ((fn1)((unsigned long)page_word(rpage, roff + at + 2) << 16 | page_word(rpage, roff + at)))(arg);
 }
 
 /* a frame of tag i's mailbox went out: by the mailbox's state (page 0's
@@ -381,7 +372,7 @@ void CommObj_Tp_TxStateMachine(unsigned i)
 
     switch (mbx[4]) {
     case 1:                             /* a single frame */
-        cb = ctrlblk(pb(rpage, roff + 9));
+        cb = ctrlblk(page_byte(rpage, roff + 9));
         *(unsigned *)mbx = 0;
         mbx[4] = 0;
         ((unsigned *)mbx)[7] |= 0x0001;
@@ -391,11 +382,11 @@ void CommObj_Tp_TxStateMachine(unsigned i)
         break;
     case 2:                             /* the first frame: a flow control awaited */
         mbx[4] = 5;
-        *(unsigned *)mbx = pw(rpage, roff + 6);
+        *(unsigned *)mbx = page_word(rpage, roff + 6);
         ((unsigned *)mbx)[7] |= 0x0008;
         break;
     case 3:                             /* a consecutive frame */
-        cb = ctrlblk(pb(rpage, roff + 9));
+        cb = ctrlblk(page_byte(rpage, roff + 9));
         *(unsigned *)mbx = 0;
         if (*(unsigned *)(cb + 4) < ((unsigned *)mbx)[1]) {
             if (mbx[9] < mbx[5] || mbx[5] == 0) {
@@ -409,7 +400,7 @@ void CommObj_Tp_TxStateMachine(unsigned i)
             } else {                    /* the block's end: the next flow control */
                 mbx[9] = 0;
                 mbx[4] = 5;
-                *(unsigned *)mbx = pw(rpage, roff + 6);
+                *(unsigned *)mbx = page_word(rpage, roff + 6);
             }
         } else {
             mbx[4] = 0;
@@ -420,13 +411,13 @@ void CommObj_Tp_TxStateMachine(unsigned i)
         }
         break;
     case 6:                             /* our flow control (go on): the partner waits */
-        p = pb(rpage, roff + 1);
+        p = page_byte(rpage, roff + 1);
         mbx[4] = 0;
         ((unsigned char *)mailbox(p))[4] = 0x0A;
-        *mailbox(p) = pw(rpage, rec_off(p) + 6);
+        *mailbox(p) = page_word(rpage, rec_off(p) + 6);
         break;
     case 7:                             /* our flow control (overflow): both reset */
-        p = pb(rpage, roff + 1);
+        p = page_byte(rpage, roff + 1);
         CommObj_InitMailboxByHandle(m);
         CommObj_InitMailboxByHandle(p);
         break;
@@ -441,10 +432,10 @@ void CommObj_Tp_TxStateMachine(unsigned i)
 void CommObj_Tp_Dispatch(void)
 {
     unsigned char *mb = (unsigned char *)MAILBOXES, r, st = 0xFF, fire = 0;
-    unsigned roff = pw(MGR_PAGE, MGR_OFF + 4), rpage = pw(MGR_PAGE, MGR_OFF + 6);
+    unsigned roff = page_word(MGR_PAGE, MGR_OFF + 4), rpage = page_word(MGR_PAGE, MGR_OFF + 6);
     int h;
 
-    for (h = 0; h < (int)pb(MGR_PAGE, MGR_OFF); h++, mb += 16, roff += 0x1C) {
+    for (h = 0; h < (int)page_byte(MGR_PAGE, MGR_OFF); h++, mb += 16, roff += 0x1C) {
         unsigned t = *(unsigned *)mb;
 
         if (t != 0) {
@@ -466,7 +457,7 @@ void CommObj_Tp_Dispatch(void)
             if (r != 0) {
                 CommObj_InitMailboxByHandle((unsigned char)h);
                 if (r == 2) {
-                    unsigned char *pm = (unsigned char *)mailbox(pb(rpage, roff + 1));
+                    unsigned char *pm = (unsigned char *)mailbox(page_byte(rpage, roff + 1));
 
                     pm[4] = 0;
                     ((unsigned *)pm)[7] &= 0xFFEF;
@@ -486,15 +477,15 @@ void CommObj_Service_All(void)
     int i;
     unsigned char st;
 
-    for (i = 0; i < (int)pb(MGR_PAGE, MGR_OFF + 1); i++) {
+    for (i = 0; i < (int)page_byte(MGR_PAGE, MGR_OFF + 1); i++) {
         unsigned char m = tag_mailbox(i);
 
         if (!(mailbox(m)[7] & 0x0010))
             continue;
-        BL_CAN2_Poll_Dispatch(pw(pw(MGR_PAGE, MGR_OFF + 0x0A), pw(MGR_PAGE, MGR_OFF + 8) + ((unsigned)i << 3)), &st);
+        BL_CAN2_Poll_Dispatch(page_word(page_word(MGR_PAGE, MGR_OFF + 0x0A), page_word(MGR_PAGE, MGR_OFF + 8) + ((unsigned)i << 3)), &st);
         if (st == 0)
             continue;
-        if (pb(REC_PAGE, rec_off(m)) == 0)
+        if (page_byte(REC_PAGE, rec_off(m)) == 0)
             CommObj_Tp_OnRxFrame((unsigned char)i);
         else {
             mailbox(m)[7] &= 0xFFEF;
@@ -514,17 +505,17 @@ void CommObj_InitMailboxByHandle(unsigned h)
     unsigned roff = rec_off(h), rpage = REC_PAGE;
     int k;
 
-    cb = ctrlblk(pb(rpage, roff + 9));
+    cb = ctrlblk(page_byte(rpage, roff + 9));
     for (k = 0; k < 16; k++)
         mbx[k] = 0;
-    t = pb(rpage, roff);
+    t = page_byte(rpage, roff);
     if (t == 0) {
         mbx[4] = 9;
-        mbx[5] = pb(rpage, roff + 3);
-        mbx[6] = pb(rpage, roff + 2);
+        mbx[5] = page_byte(rpage, roff + 3);
+        mbx[6] = page_byte(rpage, roff + 2);
         ((unsigned *)mbx)[7] |= 0x0010;
     } else if (t == 1) {
-        for (k = 0; k < (int)pb(MGR_PAGE, MGR_OFF + 1); k++)
+        for (k = 0; k < (int)page_byte(MGR_PAGE, MGR_OFF + 1); k++)
             if (tag_mailbox(k) == (unsigned char)h) {
                 mbx[0x0A] = k;
                 break;
@@ -555,15 +546,15 @@ void CommObj_Tp_OnRxFrame(unsigned i)
     mbx = (unsigned char *)mailbox(m);
     roff = rec_off(m);
     rpage = REC_PAGE;
-    cb = ctrlblk(pb(rpage, roff + 9));
+    cb = ctrlblk(page_byte(rpage, roff + 9));
     BL_CAN2_Rx_Dispatch(tag((unsigned char)i), (unsigned)d, (unsigned *)&id, &dlc);
-    mid = (unsigned char)((unsigned)id & pw(pw(MGR_PAGE, MGR_OFF + 0x0A), pw(MGR_PAGE, MGR_OFF + 8) + 4 + ((unsigned)(unsigned char)i << 3)));
+    mid = (unsigned char)((unsigned)id & page_word(page_word(MGR_PAGE, MGR_OFF + 0x0A), page_word(MGR_PAGE, MGR_OFF + 8) + 4 + ((unsigned)(unsigned char)i << 3)));
     pci = d[0] >> 4;
     if (dlc < 2)
         pci = 0xFF;
     else {
         mindlc = 3;
-        if (pci != 3 && pb(rpage, roff + 8) == 1 && dlc != 8)
+        if (pci != 3 && page_byte(rpage, roff + 8) == 1 && dlc != 8)
             pci = 0xFF;
     }
 
@@ -595,7 +586,7 @@ void CommObj_Tp_OnRxFrame(unsigned i)
         return;
 
     case 1:                             /* a first frame */
-        if (pb(rpage, roff + 1) != 0xFF && pb(rpage, roff + 1) < pb(MGR_PAGE, MGR_OFF) && dlc == 8) {
+        if (page_byte(rpage, roff + 1) != 0xFF && page_byte(rpage, roff + 1) < page_byte(MGR_PAGE, MGR_OFF) && dlc == 8) {
             len = d[1];                 /* the asm kept the length's low byte alone */
             idx = 2;
             if (len > 7) {
@@ -644,7 +635,7 @@ void CommObj_Tp_OnRxFrame(unsigned i)
             return;
         *(unsigned *)mbx = 0;
         ok = 1;
-        if (pb(rpage, roff + 8) != 1) {
+        if (page_byte(rpage, roff + 8) != 1) {
             unsigned rem = ((unsigned *)mbx)[1] - *(unsigned *)(cb + 4);
 
             if (rem <= 7) {
@@ -674,7 +665,7 @@ void CommObj_Tp_OnRxFrame(unsigned i)
                 mbx[9] = 0;
                 CommObj_Tp_SendFrame(m, 0);
             } else
-                *(unsigned *)mbx = pw(rpage, roff + 6);
+                *(unsigned *)mbx = page_word(rpage, roff + 6);
             return;
         }
         ((unsigned *)mbx)[7] &= 0xFFFD;
@@ -685,10 +676,10 @@ void CommObj_Tp_OnRxFrame(unsigned i)
         return;
 
     case 3: {                           /* a flow control for the partner's send */
-        unsigned char p = pb(rpage, roff + 1), fs, *pm = (unsigned char *)mailbox(p);
+        unsigned char p = page_byte(rpage, roff + 1), fs, *pm = (unsigned char *)mailbox(p);
         unsigned poff = rec_off(p);
 
-        if (pb(rpage, poff + 8) == 1 && dlc != 8)
+        if (page_byte(rpage, poff + 8) == 1 && dlc != 8)
             return;
         if (dlc < mindlc || pm[4] != 5)
             return;
@@ -711,7 +702,7 @@ void CommObj_Tp_OnRxFrame(unsigned i)
             pm[4] = 3;
             CommObj_Tp_BuildConsecFrame(p);
         } else if (fs == 1)
-            *(unsigned *)pm = pw(rpage, roff + 6);
+            *(unsigned *)pm = page_word(rpage, roff + 6);
         else {
             CommObj_InitMailboxByHandle(p);
             pm[0x0C] = fs == 2 ? 8 : 6;

@@ -15,6 +15,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "bsw/boot_page.h"
 
 void KWP_BL_SID_83_AccessTimingParameters(void) __asm__("KWP_BL_SID_83_ACCESSTIMINGPARAMETERS");
 
@@ -38,7 +39,7 @@ static unsigned char session_type(void)
     unsigned off = HW(0x00614UL), page = HW(0x00616UL);
 
     off += B(0xE65CU);                  /* kwp_session_type_idx */
-    return *(const unsigned char _huge *)((unsigned long)page << 14 | (off & 0x3FFFU));
+    return page_byte(page, off);
 }
 
 /* the five bytes after the first */

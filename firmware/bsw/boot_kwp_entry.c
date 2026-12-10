@@ -26,6 +26,7 @@
 #include <c166.h>
 #include "zone_syms.h"
 #include "bsw/boot.h"
+#include "bsw/boot_page.h"
 
 void KWP_BL_SID_10_StartDiagnosticSession(void) __asm__("KWP_BL_SID_10_STARTDIAGNOSTICSESSION");
 void KWP_Dispatch_TesterPresentProg(void) __asm__("KWP_DISPATCH_TESTERPRESENTPROG");
@@ -72,11 +73,6 @@ typedef void (*fn4)(unsigned, unsigned, unsigned, unsigned);
 #define SET_PROG(n)   _putbit(1, kwp_prog_flags, n)
 #define CLR_PROG(n)   _putbit(0, kwp_prog_flags, n)
 
-static unsigned char pbyte(unsigned page, unsigned off)
-{
-    return *(const unsigned char _huge *)((unsigned long)page << 14 | (off & 0x3FFFU));
-}
-
 static void rx_buffer(void)
 {
     W(kwp_req_ptr__addr) = RXBUF;
@@ -121,7 +117,7 @@ void KWP_BL_SID_10_StartDiagnosticSession(void)
     }
     NRC = 0x22;
     for (i = 0; i < HB(0x00604UL); i++) {
-        if (pbyte(HW(0x0060AUL), HW(0x00608UL) + i) != *REQ)
+        if (page_byte(HW(0x0060AUL), HW(0x00608UL) + i) != *REQ)
             continue;
         NRC = 0;
         SESSION_IDX = i;

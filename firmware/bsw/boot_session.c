@@ -22,6 +22,7 @@
 #include <reg167.h>
 #include "zone_syms.h"
 #include "bsw/boot.h"
+#include "bsw/boot_page.h"
 
 void _near BL_Timer1_Init(void) __asm__("BL_TIMER1_INIT");
 void KWP_Check_ServicePermission(unsigned off, unsigned page) __asm__("KWP_CHECK_SERVICEPERMISSION");
@@ -75,7 +76,7 @@ unsigned char BL_CheckRoutinePreconditions(unsigned idx, unsigned p2, unsigned p
 void KWP_Check_ServicePermission(unsigned off, unsigned page)
 {
     unsigned a = off + SESSION_IDX;
-    unsigned char p = *(const unsigned char _huge *)((unsigned long)page << 14 | (a & 0x3FFFU)) & 7;
+    unsigned char p = page_byte(page, a) & 7;
 
     if (p == 0)
         B(kwp_nrc__addr) = 0x80;

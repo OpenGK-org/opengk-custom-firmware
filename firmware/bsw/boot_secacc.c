@@ -17,6 +17,7 @@
 #include <c166.h>
 #include "zone_syms.h"
 #include "bsw/boot.h"
+#include "bsw/boot_page.h"
 
 void KWP_SecAccess_PenaltyTick(void) __asm__("KWP_SECACCESS_PENALTYTICK");
 void BL_Toggle_e79d_bit3(void) __asm__("BL_TOGGLE_E79D_BIT3");
@@ -116,11 +117,6 @@ static unsigned seed_off(void)
     return P0W(0x04C8UL + ((unsigned)LEVEL << 2)) & 0x3FFF;
 }
 
-static unsigned char pbyte(unsigned page, unsigned off)
-{
-    return *(const unsigned char _huge *)((unsigned long)page << 14 | (off & 0x3FFFU));
-}
-
 void KWP_BL_SID_27_SecurityAccess(void)
 {
     unsigned i, page, off;
@@ -155,7 +151,7 @@ void KWP_BL_SID_27_SecurityAccess(void)
                     page = seed_page();
                     off = seed_off();
                     for (i = 0; i < SKLEN; i++)
-                        REQ[1 + i] = pbyte(page, off + i);
+                        REQ[1 + i] = page_byte(page, off + i);
                     MSG_LEN += 2;
                 }
                 NRC = 0;
@@ -187,7 +183,7 @@ void KWP_BL_SID_27_SecurityAccess(void)
         page = seed_page();
         off = seed_off();
         for (i = 0; i < SKLEN; i++)
-            if (pbyte(page, off + SKLEN + i) != REQ[1 + i]) {
+            if (page_byte(page, off + SKLEN + i) != REQ[1 + i]) {
                 if (FAILS >= 1) {
                     FAILS = 0;
                     KWP_SecAccess_SetPenaltyDelay(1);

@@ -32,6 +32,7 @@
 #include <reg167.h>
 #include "zone_syms.h"
 #include "bsw/boot.h"
+#include "bsw/boot_page.h"
 
 void BL_Kline_OnTxBufIrq(void) __asm__("BL_KLINE_ONTXBUFIRQ");
 void BL_Kline_TxByte_Handler(unsigned, unsigned, unsigned, unsigned) __asm__("BL_KLINE_TXBYTE_HANDLER");
@@ -56,25 +57,14 @@ typedef void (*fn2)(unsigned, unsigned);
 #define TBL_OFF (*(unsigned *)0xE53CU)
 #define TBL_PAG (*(unsigned *)0xE53EU)
 
-/* a word or byte at page:offset, the offset wrapping in its page (EXTP) */
-static unsigned pw(unsigned page, unsigned off)
-{
-    return *(const unsigned _huge *)((unsigned long)page << 14 | (off & 0x3FFFU));
-}
-
-static unsigned char pb(unsigned page, unsigned off)
-{
-    return *(const unsigned char _huge *)((unsigned long)page << 14 | (off & 0x3FFFU));
-}
-
 /* the selected channel's count byte, its configuration record's callback */
-#define CHANNELS pb(TBL_PAG, TBL_OFF)
+#define CHANNELS page_byte(TBL_PAG, TBL_OFF)
 
 static inline __attribute__((always_inline)) unsigned long callback(unsigned at)
 {
-    unsigned off = pw(TBL_PAG, TBL_OFF + 2), page = pw(TBL_PAG, TBL_OFF + 4);
+    unsigned off = page_word(TBL_PAG, TBL_OFF + 2), page = page_word(TBL_PAG, TBL_OFF + 4);
 
-    return (unsigned long)pw(page, off + at + 2) << 16 | pw(page, off + at);
+    return (unsigned long)page_word(page, off + at + 2) << 16 | page_word(page, off + at);
 }
 
 void BL_Kline_OnTxBufIrq(void)
@@ -113,15 +103,15 @@ void BL_Kline_ChannelOp(unsigned r12, unsigned r13, unsigned r14, unsigned r15)
    base value, mode and parity, the four interrupt levels, the baud rate */
 unsigned long q_BL_Kline_BaudSelect(unsigned off, unsigned page)
 {
-    unsigned rec = pw(page, off + 2), rpage = pw(page, off + 4);
+    unsigned rec = page_word(page, off + 2), rpage = page_word(page, off + 4);
     unsigned v, reload;
 
     P3 |= 0x0400;
     ODP3 &= ~0x0400;
     DP3 |= 0x0400;
     (void)S0RBUF;
-    v = pw(rpage, rec + 4);
-    switch (pb(rpage, rec + 1)) {       /* S0M: 1, 3, 4, 7; S0STP (bit 3) */
+    v = page_word(rpage, rec + 4);
+    switch (page_byte(rpage, rec + 1)) {       /* S0M: 1, 3, 4, 7; S0STP (bit 3) */
     case 0: v = (v & 0xFFF0) | 0x01; v &= ~8; break;
     case 1: v = (v & 0xFFF0) | 0x03; v &= ~8; break;
     case 3: v = (v & 0xFFF0) | 0x04; v &= ~8; break;
@@ -132,7 +122,7 @@ unsigned long q_BL_Kline_BaudSelect(unsigned off, unsigned page)
     case 9: v = (v & 0xFFF0) | 0x07 | 8; break;
     default: break;                     /* 2, 8 and above 9: as it is */
     }
-    if (pb(rpage, rec + 2) < 2)
+    if (page_byte(rpage, rec + 2) < 2)
         v &= ~8;
     else
         v |= 8;
@@ -141,7 +131,7 @@ unsigned long q_BL_Kline_BaudSelect(unsigned off, unsigned page)
     S0TIC = (S0TIC & 0xFF00) | 0x55;
     S0RIC = (S0RIC & 0xFF00) | 0x56;
     S0EIC = (S0EIC & 0xFF00) | 0x54;
-    S0BG = reload = BL_Kline_CalcBaudrateReload(pw(rpage, rec + 6));
+    S0BG = reload = BL_Kline_CalcBaudrateReload(page_word(rpage, rec + 6));
     _putbit(1, bl_mode_status_flags, 0);
     _putbit(0, bl_mode_status_flags, 1);
     _putbit(1, bl_mode_status_flags, 2);

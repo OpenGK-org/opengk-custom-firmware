@@ -26,6 +26,7 @@
 #include <c166.h>
 #include <reg167.h>
 #include "zone_syms.h"
+#include "bsw/boot_page.h"
 
 void BL_Append_EcuId_Record(void) __asm__("BL_APPEND_ECUID_RECORD");
 void KWP_BL_SID_1A_ReadEcuIdentification(void) __asm__("KWP_BL_SID_1A_READECUIDENTIFICATION");
@@ -65,17 +66,6 @@ struct limit {                          /* a region table: page:offset, count */
     unsigned char n;
 };
 
-/* a word or byte at page:offset, the offset wrapping in its page (EXTP) */
-static unsigned pw(unsigned page, unsigned off)
-{
-    return *(const unsigned _huge *)((unsigned long)page << 14 | (off & 0x3FFFU));
-}
-
-static unsigned char pb(unsigned page, unsigned off)
-{
-    return *(const unsigned char _huge *)((unsigned long)page << 14 | (off & 0x3FFFU));
-}
-
 /* a linear address's page */
 static unsigned page_of(unsigned lo, unsigned hi)
 {
@@ -90,20 +80,20 @@ void BL_Append_EcuId_Record(void)
     unsigned char i = 2, n, sum = 0;
     unsigned off, e0, e1, page;
 
-    n = pb(SRC_HI, SRC_LO) - 2;
+    n = page_byte(SRC_HI, SRC_LO) - 2;
     do {
-        sum += pb(SRC_HI, SRC_LO + i) & 0x0F;
+        sum += page_byte(SRC_HI, SRC_LO + i) & 0x0F;
         i++;
     } while (--n);
     MSG_LEN += sum;
     off = DST_LO + ((unsigned)REC_IDX << 2);
-    e0 = pw(DST_HI, off);
-    e1 = pw(DST_HI, off + 2);
+    e0 = page_word(DST_HI, off);
+    e1 = page_word(DST_HI, off + 2);
     page = page_of(e0, e1);
     off = e0 & 0x3FFF;
     for (; sum != 0; sum--) {
         REQ++;
-        *REQ = pb(page, off);
+        *REQ = page_byte(page, off);
         off++;
     }
 }
@@ -138,13 +128,13 @@ void KWP_BL_SID_1A_ReadEcuIdentification(void)
     if (opt == 0x81) {
         do {
             REQ++;
-            *REQ = pb(page, off);
+            *REQ = page_byte(page, off);
             MSG_LEN++;
             off++;
         } while (*REQ != 0xFF);
     } else {
-        for (idx = 0; pb(page, off) != 0xFF; idx++) {
-            if (opt == 0x80 || pb(page, off + 1) == opt) {
+        for (idx = 0; page_byte(page, off) != 0xFF; idx++) {
+            if (opt == 0x80 || page_byte(page, off + 1) == opt) {
                 SRC_LO = off;
                 SRC_HI = page;
                 DST_LO = dlo;
@@ -152,7 +142,7 @@ void KWP_BL_SID_1A_ReadEcuIdentification(void)
                 REC_IDX = idx;
                 BL_Append_EcuId_Record();
             }
-            off += pb(page, off);
+            off += page_byte(page, off);
         }
     }
     NRC = MSG_LEN > 2 ? 0 : 0x12;
@@ -170,9 +160,9 @@ static void limit(struct limit *l, unsigned long own, unsigned long app)
     } else {
         unsigned off = HW(app), page = HW(app + 2);
 
-        l->off = pw(page, off);
-        l->page = pw(page, off + 2);
-        l->n = pb(page, off + 4);
+        l->off = page_word(page, off);
+        l->page = page_word(page, off + 2);
+        l->n = page_byte(page, off + 4);
     }
 }
 
@@ -213,7 +203,7 @@ void KWP_BL_SID_23_ReadMemoryByAddress(void)
     off = ADDR_LO & 0x3FFF;
     MSG_LEN = LEN_LO + 1;
     while ((LEN_LO | LEN_HI) != 0) {
-        *out++ = pb(page, off++);
+        *out++ = page_byte(page, off++);
         if (LEN_LO-- == 0)
             LEN_HI--;
     }

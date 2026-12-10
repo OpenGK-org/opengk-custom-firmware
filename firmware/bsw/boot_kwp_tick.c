@@ -33,6 +33,7 @@
 #include <c166.h>
 #include "zone_syms.h"
 #include "bsw/boot.h"
+#include "bsw/boot_page.h"
 
 void KWP_Session_Tick(unsigned a0, unsigned a1) __asm__("KWP_SESSION_TICK");
 void BL_Prog_DeferredResponse_SM(void) __asm__("BL_PROG_DEFERREDRESPONSE_SM");
@@ -87,7 +88,7 @@ static unsigned char session_type(void)
 {
     unsigned off = HW(0x00614UL) + B(0xE65CU), page = HW(0x00616UL);
 
-    return *(const unsigned char _huge *)((unsigned long)page << 14 | (off & 0x3FFFU));
+    return page_byte(page, off);
 }
 
 static void app_hook(unsigned long at)

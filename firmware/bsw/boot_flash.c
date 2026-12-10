@@ -24,6 +24,7 @@
 #include <reg167.h>
 #include "zone_syms.h"
 #include "bsw/boot.h"
+#include "bsw/boot_page.h"
 
 unsigned char BL_Flash_GuardStub_RetOk_5(void) __asm__("BL_FLASH_GUARDSTUB_RETOK_5");
 unsigned char BL_Flash_GuardStub_RetOk_6(void) __asm__("BL_FLASH_GUARDSTUB_RETOK_6");
@@ -81,8 +82,8 @@ unsigned char _near BL_Flash_RunDriverOverAddrTable(unsigned off, unsigned page,
 
     while (i < (unsigned char)n && ok) {
         unsigned a = off + ((unsigned)i++ << 2);
-        unsigned lo = *(const unsigned _huge *)((unsigned long)page << 14 | (a & 0x3FFFU));
-        unsigned hi = *(const unsigned _huge *)((unsigned long)page << 14 | ((a + 2) & 0x3FFFU));
+        unsigned lo = page_word(page, a);
+        unsigned hi = page_word(page, a + 2);
 
         BL_Flash_RunDriverAtAddr(lo, hi);
         if (!_getbit(bl_mode_status_flags, 8))

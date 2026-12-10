@@ -24,6 +24,7 @@
 #include <c166.h>
 #include "zone_syms.h"
 #include "bsw/boot.h"
+#include "bsw/boot_page.h"
 
 void KWP_BL_SID_10_StartDiagSession_progB(void) __asm__("KWP_BL_SID_10_STARTDIAGSESSION_PROGB");
 void KWP_BL_SID_20_StopDiagSession_progB(void) __asm__("KWP_BL_SID_20_STOPDIAGSESSION_PROGB");
@@ -79,7 +80,7 @@ static unsigned char session_type_at(unsigned char i)
 {
     unsigned off = HW(0x00614UL) + i, page = HW(0x00616UL);
 
-    return *(const unsigned char _huge *)((unsigned long)page << 14 | (off & 0x3FFFU));
+    return page_byte(page, off);
 }
 
 /* 10H StartDiagnosticSession of comms table B: the session type in the
