@@ -17,7 +17,7 @@
 #include "asw/asw.h"
 #include "bits.h"
 
-#define tq_cd76 ZS_S16(lv_tq_cd76)
+#define av_ems_prev ZS_S16(tqi_av_ems_prev)
 #define slow_div ZS_U8(t_acc_slow_div)
 #define loss_z ZS_S16(tq_loss_acc_z)
 #define loss_ramp ZS_S16(tq_loss_acc_ramp)
@@ -38,8 +38,8 @@ void Calc_TQI_AV_EMS(void)
 
     if (!TST(lv_ast, 6))
         return;
-    if (((TST(lv_asr_act, 1) && TST(lv_asr_req, 5) && tqi_gs_req < (unsigned)tq_cd76) ||
-         (TST(lv_asr_act, 7) && TST(lv_asr_req, 4) && tqi_asr_req < (unsigned)tq_cd76)) &&
+    if (((TST(lv_asr_act, 1) && TST(lv_asr_req, 5) && tqi_gs_req < (unsigned)av_ems_prev) ||
+         (TST(lv_asr_act, 7) && TST(lv_asr_req, 4) && tqi_asr_req < (unsigned)av_ems_prev)) &&
         !TST(lv_pl, 2)) {
         hi = Sat_Add_S16(tqi_ems, tq_dif_p_d_fast_is);
         hi = Min_S16(Mul_Q15_Sat_Signed(tqi_ref_iga, eff_lamb_av), hi);
@@ -48,7 +48,7 @@ void Calc_TQI_AV_EMS(void)
     } else {
         tqi_av_ems = tqi_av;
     }
-    tq_cd76 = tqi_av_ems;
+    av_ems_prev = tqi_av_ems;
 }
 
 void Reset_t_acc_fast_862(void)

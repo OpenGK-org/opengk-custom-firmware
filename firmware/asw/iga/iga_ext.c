@@ -12,7 +12,7 @@
 #include "asw/iga/iga.h"
 #include "bits.h"
 
-#define iga_c2de ZS_S8(lv_iga_c2de)
+#define min_tco_cor ZS_S8(iga_min_tco_cor)
 #define IGA_EXT_REQ ((const signed char *)0xF487U)   /* 4 bytes */
 
 /* descriptors in page 28H */
@@ -107,10 +107,10 @@ void Calc_IGA_Bas(void)
 
 void Reset_cVar1_bb2(void)
 {
-    iga_c2de = (signed char)(Get_IP_Byte_3D_Table_DWord_XWord_YByte(IP_IGA_MIN_TCO, tco, vo) - 0x80);
+    min_tco_cor = (signed char)(Get_IP_Byte_3D_Table_DWord_XWord_YByte(IP_IGA_MIN_TCO, tco, vo) - 0x80);
 }
 
-/* The minimum angle map (with the temperature offset lv_iga_c2de), scaled
+/* The minimum angle map (with the temperature offset iga_min_tco_cor), scaled
    by the start-cycle map, as the retard itself (lc_iga_min_rel) or from
    the reference angle; at most the external limit. iga_min is the
    reference minus it. */
@@ -121,7 +121,7 @@ void Calc_IGA_Min(void)
     if (!TST(lv_ast, 6))
         return;
     a = Get_IP_Byte_3D_Table_DWord_XByte_YByte(IP_IGA_MIN, n_32, ZS_U8(maf_word_byte_1_)) +
-        (unsigned)(int)iga_c2de - 0x80;
+        (unsigned)(int)min_tco_cor - 0x80;
     a = (unsigned)Mul_S16_Q9_Sat((int)a, Get_IP_Byte_2D_Table_DWord_YWord(IP_IGA_MIN_ST,
                                                                          cycnr_st_ast));
     if (lc_iga_min_rel != 0)

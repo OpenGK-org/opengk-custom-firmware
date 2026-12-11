@@ -263,7 +263,7 @@ lv_ivvt_c21c                 EQU  0C21CH
 acp                          EQU  0C21DH
 ;@a2l MEASUREMENT UBYTE conv=cv_none_94
 state_acp                    EQU  0C21EH
-g_c21f                       EQU  0C21FH
+acp_prev                     EQU  0C21FH
 lam_sum_cp                   EQU  0C220H
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=3.0
 lam_p_sum_cp                 EQU  0C221H
@@ -564,7 +564,7 @@ iga_bas                      EQU  0C2DBH
 iga_dif_min                  EQU  0C2DCH
 ;@a2l MEASUREMENT UBYTE conv=cv_degcrk_7 fmt=5.1
 iga_min                      EQU  0C2DDH
-lv_iga_c2de                  EQU  0C2DEH
+iga_min_tco_cor              EQU  0C2DEH
 ;@a2l MEASUREMENT UBYTE conv=cv_degcrk_7 fmt=5.1
 iga_sp                       EQU  0C2DFH
 ;@a2l MEASUREMENT UBYTE conv=cv_degcrk_11 fmt=5.1
@@ -646,7 +646,7 @@ iga_adj_max_knk              EQU  0C318H
 ctr_knk_ad_cyc               EQU  0C319H
 idx_knk_nl_ad                EQU  0C31AH
 flags_knk_cyl_chg            EQU  0C31BH
-lv_maf_c31f                  EQU  0C31FH
+ctr_maf_puls                 EQU  0C31FH
 ;@a2l MEASUREMENT UBYTE conv=cv_none_2 fmt=5.3
 maf_fac_alti_mmv             EQU  0C320H
 ;@a2l MEASUREMENT UBYTE conv=cv_mg_per_stk fmt=4.0
@@ -1345,7 +1345,7 @@ tqfr                         EQU  0C66CH
 tqfr_mec                     EQU  0C66EH
 ;@a2l MEASUREMENT SWORD conv=cv_nm_2 fmt=7.2
 tq_loss_1                    EQU  0C670H
-lv_tq_c672                   EQU  0C672H
+tq_loss_2                    EQU  0C672H
 ;@a2l MEASUREMENT SWORD conv=cv_nm_2 fmt=7.2
 tq_st                        EQU  0C674H
 ;@a2l MEASUREMENT SWORD conv=cv_nm_2 fmt=7.2
@@ -2621,7 +2621,7 @@ ratio_tqi_bas_max_stnd_2     EQU  0CD70H
 ratio_tqi_bas_max_stnd_2_inter EQU  0CD72H
 ;@a2l MEASUREMENT UBYTE conv=cv_none_2 fmt=5.3
 ratio_tqi_bas_max_stnd_3     EQU  0CD74H
-lv_tq_cd76                   EQU  0CD76H
+tqi_av_ems_prev              EQU  0CD76H
 ;@a2l MEASUREMENT SWORD conv=cv_nm_2 fmt=7.2
 tq_dif_aj                    EQU  0CD78H
 ;@a2l MEASUREMENT SWORD conv=cv_rpm_3 fmt=6.0

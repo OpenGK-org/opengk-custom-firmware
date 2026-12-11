@@ -12,7 +12,7 @@
 #include "asw/dtc/dtc.h"
 #include "bits.h"
 
-#define prev ZS_U8(g_c21f)
+#define prev ZS_U8(acp_prev)
 #define st   state_acp
 
 void Set_Conf_ACP(void)

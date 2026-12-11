@@ -19,7 +19,7 @@
 #include "asw/maf/maf.h"
 #include "bits.h"
 
-#define ctr ZS_U8(lv_maf_c31f)
+#define ctr ZS_U8(ctr_maf_puls)
 #define IP_AR_RED_THR IP3D(0x4A26)
 #define IP_AR_RED_ISA IP3D(0x4A1A)
 

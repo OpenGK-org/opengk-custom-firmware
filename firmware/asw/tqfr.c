@@ -14,7 +14,7 @@
 
    /* tpspwm.c */
 
-#define lv_tq ZS_S16(lv_tq_c672)
+#define loss_2 ZS_S16(tq_loss_2)
 
 /* descriptors in page 28H */
 #define IP_TQFR_ST_INI  IP2D(0x466A)    /* over tco_st */
@@ -51,7 +51,7 @@ void Calc_TQ_Loss_Sum(void)
 {
     Calc_TQ_Loss_Trans();
     tq_loss_1 = Sat_Add_S16(tqfr_bas, tq_loss_add);
-    tq_loss = lv_tq > tq_loss_1 ? lv_tq : tq_loss_1;
+    tq_loss = loss_2 > tq_loss_1 ? loss_2 : tq_loss_1;
 }
 
 /* The friction map over n and the cylinder air mass gives tqfr; with the
@@ -77,8 +77,8 @@ void Calc_TQ_Loss(void)
     }
     tq_loss_req_clu = Interp_S16(tq_loss_req_clu, t,
                                  (unsigned)c_crlc_tq_loss_req_clu << 8);
-    lv_tq = ofs(Get_IP_Word_3D_Table_DWord_XByte_YWord(IP_TQ_C672, n_C93C, tco));
-    _putbit(tq_loss_1 < lv_tq, lv_act_cle_slv_ivvt, 15);
+    loss_2 = ofs(Get_IP_Word_3D_Table_DWord_XByte_YWord(IP_TQ_C672, n_C93C, tco));
+    _putbit(tq_loss_1 < loss_2, lv_act_cle_slv_ivvt, 15);
 }
 
 /* While cranking (lv_pl bit 9), tqfr_st steps by the map over tco_st: to

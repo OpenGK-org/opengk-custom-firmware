@@ -12,7 +12,7 @@ from difftest import Case                                      # noqa: E402
 
 REF = "1e521a8"     # last commit with the assembly version
 
-WORDS = ("tqi_gs_req", "lv_tq_cd76", "tqi_asr_req", "tqi_av", "tqi_ems",
+WORDS = ("tqi_gs_req", "tqi_av_ems_prev", "tqi_asr_req", "tqi_av", "tqi_ems",
          "tq_dif_p_d_fast_is", "tqi_ref_iga", "eff_lamb_av", "tqi_ref", "eff_iga_min",
          "tq_loss_acc", "tq_loss_acc_z", "tq_loss_acc_ramp", "tq_dif_is_ad_acc",
          "lv_ast", "lv_asr_act", "lv_asr_req", "lv_pl", "lv_act_aj", "lv_im_acin")
