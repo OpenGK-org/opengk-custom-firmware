@@ -123,7 +123,7 @@ unsigned char KWP_ReadRecord_Fmt2(unsigned char *req, unsigned r13)
         p[3] = 0;
         return 5;
     case 0x42:
-        return FRAME ? word(p, (unsigned)Calc_CtrlModule_Voltage((unsigned long)U8(obd_ff_vbat) * 0x6590U, 0xFF))
+        return FRAME ? word(p, (unsigned)Div_U32_U32((unsigned long)U8(obd_ff_vbat) * 0x6590U, 0xFF))
                      : 0xFE;
     case 0x43:
         return FRAME ? word(p, U16(obd_ff_maf_ratio)) : 0xFE;

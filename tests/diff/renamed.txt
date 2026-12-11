@@ -180,3 +180,5 @@ Set_Df38d_c0e Set_PWL_State_3
 Set_Df97e_702 Start_Tmr_Thermostat
 Inc_Dfbb0_bf2_0294 T1INT_handler_0294
 Inc_Dfbb2_bf8_0308 T8INT_handler_0308
+Calc_CtrlModule_Voltage Div_U32_U32
+Div_S32_S16_b Div_U32_Wide

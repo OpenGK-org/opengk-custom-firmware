@@ -1,17 +1,17 @@
 ; asw/misc/misc_div.a66
-; 32-bit division helpers and control module (battery) voltage.
+; 32-bit division helpers.
 $MOD167
 $SEGMENTED
 $INCLUDE (REG167.INC)
 $INCLUDE (zone_syms.inc)
 
-PUBLIC  Calc_CtrlModule_Voltage, Div_S32_S16_b, Div_S32_Signed
+PUBLIC  Div_U32_U32, Div_U32_Wide, Div_S32_Signed
 
 S_MISC_DIV SECTION CODE
 
 ; ======== Div_S32_Signed  (@0xdfee4) ========
         ; Div_S32_Signed(): compiler runtime. Signed 32/32 divide, dividend r5:r4, divisor r11:r10; magnitude
-        ; via inline long-div or Div_S32_S16_b, sign applied to result. Returns signed quotient.
+        ; via inline long-div or Div_U32_Wide, sign applied to result. Returns signed quotient.
 Div_S32_Signed:
         SUB R0,#02H
         MOV [R0],0FF1CH
@@ -47,7 +47,7 @@ L_DFF1E:                 ; 0xdff1e
         MOV R4,0FE0EH
         JMPR cc_UC,L_DFF3C
 L_DFF38:                 ; 0xdff38
-        CALLS SEG Div_S32_S16_b, SOF Div_S32_S16_b
+        CALLS SEG Div_U32_Wide, SOF Div_U32_Wide
 L_DFF3C:                 ; 0xdff3c
         MOV R11,[R0+]
         JNB R11.00H,L_DFF48
@@ -57,13 +57,14 @@ L_DFF3C:                 ; 0xdff3c
 L_DFF48:                 ; 0xdff48
         RETS
 
-; ======== Calc_CtrlModule_Voltage  (@0xdff4a) ========
+; ======== Div_U32_U32  (@0xdff4a) ========
         ; ------------------------------------------------------------
-        ; OEM (verified): Control-module (battery) voltage computation from ADC registers (OBD PID42 source).
+        ; Unsigned 32/32 divide: R5:R4 / R11:R10, the quotient in R5:R4; two DIVU/DIVLU steps when the
+        ; divisor fits 16 bits, else Div_U32_Wide. Once named after its first caller, OBD PID 42's voltage.
         ; ------------------------------------------------------------
-Calc_CtrlModule_Voltage:
+Div_U32_U32:
         OR R11,R11
-        JMPR cc_NE,Div_S32_S16_b
+        JMPR cc_NE,Div_U32_Wide
         MOV 0FE0EH,R5
         DIVU R10
         MOV R5,0FE0EH
@@ -72,11 +73,12 @@ Calc_CtrlModule_Voltage:
         MOV R4,0FE0EH
         RETS
 
-; ======== Div_S32_S16_b  (@0xdff64) ========
+; ======== Div_U32_Wide  (@0xdff64) ========
         ; ------------------------------------------------------------
-        ; Named by caller-context + body analysis (push to 100pct).
+        ; Div_U32_U32 with a divisor over 16 bits: both shifted right until it fits, the estimate
+        ; divided, multiplied back and corrected.
         ; ------------------------------------------------------------
-Div_S32_S16_b:
+Div_U32_Wide:
         MOV [-R0],R4
         MOV [-R0],R5
         MOV [-R0],R10

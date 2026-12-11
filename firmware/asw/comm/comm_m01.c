@@ -558,5 +558,5 @@ unsigned char _near OBD_M01_PID3E_CatTemp_B2S1(unsigned char *p)
 
 unsigned char _near OBD_M01_PID42_CtrlModuleVoltage(unsigned char *p)
 {
-    return word(p, (unsigned)Calc_CtrlModule_Voltage((unsigned long)vb * 0x6590U, 0xFF));
+    return word(p, (unsigned)Div_U32_U32((unsigned long)vb * 0x6590U, 0xFF));
 }

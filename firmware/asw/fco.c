@@ -6,7 +6,7 @@
  * The injection interrupts add each injection's time to fco_ti_lo/hi and
  * copy it to one of a pair of longs at 0FA28H (fco_sum, fco_sum2_lo/hi),
  * the one fco_buf_sel bit 0 then picks; read again until fco_buf_sel holds
- * still. The assembly's Calc_CtrlModule_Voltage (misc_div.a66)
+ * still. The assembly's Div_U32_U32 (misc_div.a66)
  * divides by 2710000h exactly (floor). Lookup_Alti_Cor_MMV's callers read
  * RL4; the others' read no registers (tools/callers.py).
  */

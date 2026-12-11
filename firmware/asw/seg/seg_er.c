@@ -5,7 +5,7 @@
  *
  * Calc_Mis_Detect_Cond, Calc_ER_Av_Seg, Diag_IV_Misfire, Calc_IV_Off_ER
  * and Calc_ER_Thd_Adapt_2 are near functions in this segment (CALLA).
- * The assembly's Calc_CtrlModule_Voltage divides a 16-bit value by 10
+ * The assembly's Div_U32_U32 divides a 16-bit value by 10
  * there. Callers read no registers afterwards (tools/callers.py).
  */
 #include <c166.h>

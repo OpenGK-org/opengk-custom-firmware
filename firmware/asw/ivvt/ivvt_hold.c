@@ -7,7 +7,7 @@
  * adaptation from the cam's response time (+0C6H the 32-bit time at the
  * step, +0CAH/+0CCH the results, +0CEH-+0D3H its state). Arguments: the
  * cam's set point and limits (pointers at p[0]/p[1]) and a table (p[2],
- * p[3]: page offset and page). Calc_CtrlModule_Voltage (misc_div.a66) is
+ * p[3]: page offset and page). Div_U32_U32 (misc_div.a66) is
  * an unsigned 32/32 division in R4:R5 and R10:R11 (compiler issue 41).
  * Replaces ivvt_hold.a66. Callers read no registers afterwards beyond
  * R6-R9 (tools/callers.py).
@@ -208,7 +208,7 @@ static void response(unsigned m, unsigned s)
             T_RESP = (0xFFFFFFFFUL - (t0 - 1)) + t1;
         else
             T_RESP = t1 - t0;
-        q = Calc_CtrlModule_Voltage(
+        q = Div_U32_U32(
             MulAdd_U32_Sat(0x0002DC6CUL, (unsigned char)Abs_Dif_Wrap(MB(0x14), MB(0xD0))),
             T_RESP);
         r7 = (unsigned char)Sat_HiByte_ff(Sel_Ovf_U16((unsigned)q, (unsigned)(q >> 16)));
