@@ -74,7 +74,7 @@ BL_Scan_Validate_Blocks:
         MOV [-R0],R7
         MOV [-R0],R6
         MOV R6,R12
-        BCLR can_fd58.07H
+        BCLR lv_ecu_stat.07H
         MOV R7,#00H
         JMPA cc_UC,L_DEADA
 L_DE784:                 ; 0xde784
@@ -194,10 +194,10 @@ L_DE826:                 ; 0xde826
         MOVBZ R4,RL4
         AND R4,#04H
         JMPR cc_EQ,L_DE8AE
-        BSET can_fd58.03H
+        BSET lv_ecu_stat.03H
         JMPR cc_UC,L_DE8B0
 L_DE8AE:                 ; 0xde8ae
-        BCLR can_fd58.03H
+        BCLR lv_ecu_stat.03H
 L_DE8B0:                 ; 0xde8b0
         MOV R4,R6
         ADD R4,R7
@@ -218,7 +218,7 @@ L_DE8B0:                 ; 0xde8b0
         EXTP #03H, #02H
         MOV DPP0:bl_cur_addr_lo,R8
         MOV DPP0:bl_cur_addr_hi,R9
-        BSET can_fd58.04H
+        BSET lv_ecu_stat.04H
         JMPA cc_UC,L_DEA84
 L_DE8F2:                 ; 0xde8f2
         MOV R4,bl_blk_hdr0
@@ -266,10 +266,10 @@ L_DE92A:                 ; 0xde92a
         MOVBZ R4,RL4
         AND R4,#04H
         JMPR cc_EQ,L_DE968
-        BSET can_fd58.03H
+        BSET lv_ecu_stat.03H
         JMPR cc_UC,L_DE96A
 L_DE968:                 ; 0xde968
-        BCLR can_fd58.03H
+        BCLR lv_ecu_stat.03H
 L_DE96A:                 ; 0xde96a
         MOV R4,R6
         ADD R4,R7
@@ -290,7 +290,7 @@ L_DE96A:                 ; 0xde96a
         EXTP #03H, #02H
         MOV DPP0:bl_cur_addr_lo,R8
         MOV DPP0:bl_cur_addr_hi,R9
-        BSET can_fd58.04H
+        BSET lv_ecu_stat.04H
         JMPR cc_UC,L_DEA84
 L_DE9AA:                 ; 0xde9aa
         EXTP R9, #03H
@@ -346,10 +346,10 @@ L_DE9EA:                 ; 0xde9ea
         MOVBZ R4,RL4
         AND R4,#04H
         JMPR cc_EQ,L_DEA38
-        BSET can_fd58.03H
+        BSET lv_ecu_stat.03H
         JMPR cc_UC,L_DEA3A
 L_DEA38:                 ; 0xdea38
-        BCLR can_fd58.03H
+        BCLR lv_ecu_stat.03H
 L_DEA3A:                 ; 0xdea3a
         MOV R4,R6
         ADD R4,R7
@@ -376,7 +376,7 @@ L_DEA3A:                 ; 0xdea3a
         EXTP #03H, #02H
         MOV DPP0:bl_cur_addr_lo,R8
         MOV DPP0:bl_cur_addr_hi,R9
-        BSET can_fd58.04H
+        BSET lv_ecu_stat.04H
 L_DEA84:                 ; 0xdea84
         EXTP R9, #02H
         MOV R5,[R8+#02H]
@@ -402,7 +402,7 @@ L_DEAB6:                 ; 0xdeab6
         NOP
         CMP R4,#DATA16 0383CH
         JMPR cc_NE,L_DEAC8
-        BCLR can_fd58.07H
+        BCLR lv_ecu_stat.07H
         JMPR cc_UC,L_DEAD8
 L_DEAC8:                 ; 0xdeac8
         EXTP R9, #02H
@@ -410,7 +410,7 @@ L_DEAC8:                 ; 0xdeac8
         NOP
         CMP R4,#DATA16 07C3EH
         JMPR cc_NE,L_DEAD8
-        BSET can_fd58.07H
+        BSET lv_ecu_stat.07H
 L_DEAD8:                 ; 0xdead8
         ADD R7,#01H
 L_DEADA:                 ; 0xdeada
@@ -450,20 +450,20 @@ BL_Validate_Setup:
         MOV R14,#00H
         MOV R15,#04H
         CALLS SEG BL_Scan_Validate_Blocks, SOF BL_Scan_Validate_Blocks
-        BMOV can_fd58.08H,can_fd58.07H
+        BMOV lv_ecu_stat.08H,lv_ecu_stat.07H
         MOV R12,#DATA16 0F566H
         MOV R13,#DATA16 06000H
         MOV R14,#00H
         MOV R15,#04H
         CALLS SEG BL_Scan_Validate_Blocks, SOF BL_Scan_Validate_Blocks
-        JB can_fd58.04H,L_DEBD8
+        JB lv_ecu_stat.04H,L_DEBD8
         MOV R9,#00H
 L_DEB4A:                 ; 0xdeb4a
         MOVB RL4,[R9+#0F562H]
         MOVBZ R4,RL4
         AND R4,#02H
         JMPR cc_EQ,L_DEB88
-        BSET can_fd58.04H
+        BSET lv_ecu_stat.04H
         MOV R4,R9
         SHL R4,#0BH
         ADD R4,#DATA16 04000H
@@ -484,14 +484,14 @@ L_DEB88:                 ; 0xdeb88
         ADD R9,#01H
         CMP R9,#04H
         JMPR cc_C,L_DEB4A
-        JB can_fd58.04H,L_DEBD8
+        JB lv_ecu_stat.04H,L_DEBD8
         MOV R9,#00H
 L_DEB94:                 ; 0xdeb94
         MOVB RL4,[R9+#0F566H]
         MOVBZ R4,RL4
         AND R4,#02H
         JMPR cc_EQ,L_DEBD2
-        BSET can_fd58.04H
+        BSET lv_ecu_stat.04H
         MOV R4,R9
         SHL R4,#0BH
         ADD R4,#DATA16 06000H
@@ -584,7 +584,7 @@ Elevated_Write_Routine_prg_zone_wrapper:
         MOV R5,kwp_288
         CALLS SEG Push_To_System_Stack, SOF Push_To_System_Stack
         JB bl_mode_status_flags.07H,L_DEC6E
-        BSET can_fd58.03H
+        BSET lv_ecu_stat.03H
 L_DEC6E:                 ; 0xdec6e
         ADD R0,#DATA16 00008H
         RETS

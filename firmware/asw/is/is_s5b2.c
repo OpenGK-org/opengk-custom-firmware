@@ -39,7 +39,7 @@ void NVM_Save_s5b2(void)
 
 void Restore_TQ_Dif_IS_Ad(void)
 {
-    if ((TST(lv_pl, 12) && conf_ad_rst != 0) || TST(can_fd58, 2) ||
+    if ((TST(lv_pl, 12) && conf_ad_rst != 0) || TST(lv_ecu_stat, 2) ||
         NVM_U16(0x5C4) != nvm_sum(0x5B2, 0x12)) {
         Reset_TQ_Dif_IS_Ad();
         return;

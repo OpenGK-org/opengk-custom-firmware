@@ -114,7 +114,7 @@ static unsigned group1(void)
 {
     unsigned mil = 0;
 
-    if (TST(can_fd58, 11)) {
+    if (TST(lv_ecu_stat, 11)) {
         if (conf_cp)
             BLOCK(dbc_cps, 13, 0xD2D6, 0x555C, c_abc_inc_cps, c_abc_max_cps, lv_cps_err, 5, dtc_st_cps,
                   dtc_st_grp_cp, 0xFFDF);
@@ -164,7 +164,7 @@ static unsigned group1(void)
    only its first pass tests) */
 static void group2(void)
 {
-    if (TST(can_fd58, 11) && conf_lam && !TST(lv_pl, 4) && !TST(lv_cdn_diag_maf_dif_ch_int, 11)
+    if (TST(lv_ecu_stat, 11) && conf_lam && !TST(lv_pl, 4) && !TST(lv_cdn_diag_maf_dif_ch_int, 11)
         && vb > c_vb_min_lsh_diag && vb < c_vb_max_lsh_diag) {
         unsigned i;
 
@@ -218,7 +218,7 @@ static unsigned group3(void)
 {
     unsigned mil = 0;
 
-    if (TST(can_fd58, 11)) {
+    if (TST(lv_ecu_stat, 11)) {
         if (TST(lv_conf_mis, 6))
             RELAY(dbc_mil, 12, dtc_cond_mil, 0xD4EA, 0x58A0, c_abc_inc_mil, c_abc_max_mil, lv_ecu_err, 11,
                   dtc_st_mil, dtc_st_grp_ecu, 0xF7FF, 0x1000);
@@ -292,7 +292,7 @@ void Diag_DTC_CPS(void)
 
 void Diag_DTC_ISA(void)
 {
-    if (TST(can_fd58, 9) && TST(can_fd58, 11)) {
+    if (TST(lv_ecu_stat, 9) && TST(lv_ecu_stat, 11)) {
         if (Get_IP_Word_2D_Table_DWord_YByte(IP2D(0x5094), vb) < isapwm_isa
             && Get_IP_Word_2D_Table_DWord_YByte(IP2D(0x509C), vb) > isapwm_isa) {
             ISA(dbc_isa_1, 8, res_isa_1, 0xD426, 0x576C, c_abc_inc_isa_1, c_abc_max_isa_1, 13, dtc_done_isa_1, 0xDFFF);

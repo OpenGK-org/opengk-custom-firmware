@@ -1,7 +1,7 @@
 """asw/imob/imob_warn.c against the assembly it replaced (imob_warn.a66).
 
 The immobiliser flag words random with the gates (lv_conf_mis bit 8,
-imob_bw bit 8, can_fd58 bit 9, ...) mostly open; the states and counters
+imob_bw bit 8, lv_ecu_stat bit 9, ...) mostly open; the states and counters
 drawn at and around their tested values (ctr_lamp_imob 0/1/2, the lamp delay
 0/1, the ignition delay 0/1, the fast-key byte around its window, the
 lamp counter at 0 and FFh). Imob_Update_WarnLamp's code in R12: 0, small,
@@ -38,7 +38,7 @@ def inputs(rng):
     v = {ram("lv_conf_mis"): flags(rng, (2, 8), 0.7),
          ram("imob_bw"): flags(rng, (8,), 0.6),
          ram("lv_fmy_imob"): w(rng.getrandbits(16)),
-         ram("can_fd58"): flags(rng, (9,), 0.8),
+         ram("lv_ecu_stat"): flags(rng, (9,), 0.8),
          ram("lv_cdn_diag_maf_dif_ch_int"): flags(rng, (11,), 0.8),
          ram("state_out_req"): flags(rng, (10,), 0.3),
          ram("imob_sdr_ctr"): b(rng.choice((1, 1, 0, rng.getrandbits(8)))),

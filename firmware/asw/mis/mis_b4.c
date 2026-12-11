@@ -23,7 +23,7 @@ void ClrBits_lv_er_carb_b4_c7c(void)
 /* bit 8 clears after 300 (t_ast) with lv_pl bit 9; bit 9 says it was set */
 void Set_lv_er_carb_b4(void)
 {
-    if (!TST(can_fd58, 9))
+    if (!TST(lv_ecu_stat, 9))
         return;
     if (!TST(b4, 8)) {
         _putbit(1, b4, 9);
@@ -37,7 +37,7 @@ void Set_lv_er_carb_b4(void)
 
 void NVM_Restore_s578(void)
 {
-    if (TST(can_fd58, 2) || NVM_U16(0x57A) != nvm_sum(0x578, 2)) {
+    if (TST(lv_ecu_stat, 2) || NVM_U16(0x57A) != nvm_sum(0x578, 2)) {
         _putbit(1, b4, 8);
         return;
     }

@@ -30,7 +30,7 @@
 #define LAM lv_lam_lim_1_err
 #define IGC lv_dur_igc_0_err
 #define ERC lv_er_carb_b4
-#define FD58 can_fd58
+#define FD58 lv_ecu_stat
 #define CAT_EFF (ZS_U8(conf_cat_eff) == 1)
 #define DONE(x) ((ZS_U8(x) & 0x10) != 0)
 #define RBM_FLAGS ((unsigned char *)0xC370U)              /* 19 bytes */
@@ -49,7 +49,7 @@ void Calc_Cat_Diag_Inhibit(void)
     PUC |= B(15) | B(14) | B(8) | B(3) | B(4);
 }
 
-/* bit 13 := !can_fd58.9, then PSW.V := bit 13 | !can_fd58.11 */
+/* bit 13 := !lv_ecu_stat.9, then PSW.V := bit 13 | !lv_ecu_stat.11 */
 static _Bool not_both(void)
 {
     _putbit(!TST(FD58, 9), INH, 13);

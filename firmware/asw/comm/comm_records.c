@@ -192,7 +192,7 @@ unsigned char KWP_ClearLearnedValues(void)
 {
     if (!TST(lv_conf_mis, 4))
         return 0xFF;
-    if (!TST(can_fd58, 9) || !TST(lv_cdn_diag_maf_dif_ch_int, 11))
+    if (!TST(lv_ecu_stat, 9) || !TST(lv_cdn_diag_maf_dif_ch_int, 11))
         return 0xFD;
     Reset_Adaptive_LearnedValues();
     return 0;

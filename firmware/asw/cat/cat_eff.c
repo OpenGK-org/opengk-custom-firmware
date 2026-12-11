@@ -203,7 +203,7 @@ void Diag_Cat_Eff_Main(void)
         goto out;
     }
     if (TST(lv_cat_diag_inh_1, 2)) {
-        if (TST(can_fd58, 12) && !TST(lv_cam_ad_di_ivvt, 9))
+        if (TST(lv_ecu_stat, 12) && !TST(lv_cam_ad_di_ivvt, 9))
             ZS_U16(g_f872) &= 0x7FFF;
         _putbit(0, cat, 6);
         _putbit(0, cat, 5);

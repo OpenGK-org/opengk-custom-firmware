@@ -21,7 +21,7 @@ void NVM_Restore_s1ce_MisCtr(void)
 {
     unsigned char i;
 
-    if ((can_fd58 & 4) || nvm_sum(0x1CE, 0x2A) != NVM_U16(0x1F8)) {
+    if ((lv_ecu_stat & 4) || nvm_sum(0x1CE, 0x2A) != NVM_U16(0x1F8)) {
         Calc_LS_Down_OBD2_Mod6();
         return;
     }

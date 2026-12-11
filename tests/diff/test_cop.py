@@ -62,7 +62,7 @@ def inputs(rng):
          ram("n_32"): b(rng.getrandbits(8)), ram("tco"): b(rng.getrandbits(8)),
          ram("tco_st"): b(rng.getrandbits(8)),
          ram("ti_cop"): w(rng.choice((0, 1, 0x7F0, 0x800, rng.getrandbits(12), rng.getrandbits(16)))),
-         ram("lv_conf_mis"): w(rng.getrandbits(16)), ram("can_fd58"): w(rng.getrandbits(16)),
+         ram("lv_conf_mis"): w(rng.getrandbits(16)), ram("lv_ecu_stat"): w(rng.getrandbits(16)),
          ram("nvm_blk_off"): w(BLK & 0x3FFF), ram("nvm_blk_pag"): w(3),
          BLK + 0x641: b(rng.getrandbits(8)),
          "cal": {cal("c_vs_min_cop"): b(vmin), cal("c_vs_hys_cop"): b(vhys),

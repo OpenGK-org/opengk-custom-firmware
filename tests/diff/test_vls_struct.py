@@ -89,7 +89,7 @@ def inputs(rng):
          "cal": {**{cal(n): w(x) for n, x in cw.items()}, **{cal(n): b(x) for n, x in cb.items()}}}
     for rec in (0xD1DA, 0xD1E8, 0xD1F6, 0xD204, 0xD212, 0xD220, 0xD22E, 0xD23C, 0xD2C8):
         v[rec + 10] = b(rng.choice((0x20, 0, rng.getrandbits(8))))
-    for n in ("can_fd58", "state_lam_ctl", "state_lam_ctl2", "lv_cps_err", "lv_cam_ad_di_ivvt", "lv_lam_lim_1_err",
+    for n in ("lv_ecu_stat", "state_lam_ctl", "state_lam_ctl2", "lv_cps_err", "lv_cam_ad_di_ivvt", "lv_lam_lim_1_err",
               "lv_inh_fsd_cp", "lv_inh_int_puc_1", "lv_cp_set_close", "dtc_grp_lam", "g_f872", "obd_mode06_avail2",
               "lv_pl", "ls_down_cur_carrier", "state_cat_diag", "lv_cat_diag_inh_1", "dtc_st_grp_cp"):
         v[ram(n)] = w(rng.getrandbits(16))
@@ -136,7 +136,7 @@ def inputs(rng):
         v[BANK + 0xE8] = w(cw["c_r_down_max_ls_scg"] + rng.randint(-1, 1))
     elif r < 0.4:
         # dd212 to its resistance check (bit 3, the signal not above its minimum)
-        v[ram("can_fd58")] = flag("can_fd58", 0x800)
+        v[ram("lv_ecu_stat")] = flag("lv_ecu_stat", 0x800)
         v[ram("state_lam_ctl")] = flag("state_lam_ctl", 0x8019, 4)
         v[ram("lv_cps_err")] = flag("lv_cps_err", 0, 0x60)
         v[ram("lv_cam_ad_di_ivvt")] = flag("lv_cam_ad_di_ivvt", 0, 0x200)

@@ -52,7 +52,7 @@ static int within(unsigned k, int lo, int hi)
 
 void LamAdapt_TI_NVM_Restore(void)
 {
-    if (TST(can_fd58, 2) || nvm_sum(0x1B4, 12) != NVM_U16(0x1C0)) {
+    if (TST(lv_ecu_stat, 2) || nvm_sum(0x1B4, 12) != NVM_U16(0x1C0)) {
         Reset_ctr_cold_st_b96();
         return;
     }

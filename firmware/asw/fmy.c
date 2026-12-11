@@ -114,7 +114,7 @@ void NVM_Restore_s210(void)
 {
     unsigned k;
 
-    if (TST(can_fd58, 2) || nvm_sum(0x210, 0x1C8) != NVM_U16(0x3D8)) {
+    if (TST(lv_ecu_stat, 2) || nvm_sum(0x210, 0x1C8) != NVM_U16(0x3D8)) {
         ZS_U16(kwp_d664) = trt_word;            /* none (or a bad) copy */
         return;
     }

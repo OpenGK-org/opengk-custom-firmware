@@ -227,7 +227,7 @@ void Set_Conf_VS(void)
     NVM_Restore_s5aa();
     NVM_Restore_s5ae();
     _putbit(1, lv_conf_mis, 9);
-    conf_vs = TST(can_fd58, 2) ? 3 : NVM_U8(0x641);
+    conf_vs = TST(lv_ecu_stat, 2) ? 3 : NVM_U8(0x641);
     Calc_VS();
     Calc_Conf_Mis();
     Set_PL_Flags();

@@ -6,7 +6,7 @@
  * cam reference and adaptation, the knock gains (47BH..47EH, kept where
  * their flags at 5D2H are set); each backed up only when it differs from
  * its initial value, and restored at start (or set to the initial values
- * when the block's sum is wrong or the reset request can_fd58 bit 2 is
+ * when the block's sum is wrong or the reset request lv_ecu_stat bit 2 is
  * set). And the DTC shadow table (ten 14-byte entries at 0CE00H, their
  * index and state pairs at 0CE8CH; block 3DAH..471H, sum at 472H). Replaces
  * backup.a66. The saves write their sums from a word on the user stack,
@@ -53,7 +53,7 @@ void Backup_ER_Adapt_Seg(void)
 {
     unsigned i;
 
-    if (!TST(can_fd58, 2) && nvm_sum(0x474, 0x2E) == NVM_U16(0x4A2)) {
+    if (!TST(lv_ecu_stat, 2) && nvm_sum(0x474, 0x2E) == NVM_U16(0x4A2)) {
         SEG_BK[0] = 0;
         SEG_BK[1] = NVM_U16(0x474);
         SEG_BK[2] = NVM_U16(0x476);

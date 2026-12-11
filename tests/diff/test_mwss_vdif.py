@@ -21,7 +21,7 @@ def inputs(rng):
     v = {ram("nvm_blk_off"): ((BLK & 0x3FFF) | rng.choice((0, 0xC000))).to_bytes(2, "little"),
          ram("nvm_blk_pag"): (3).to_bytes(2, "little"),
          0xC3DB: bytes(rng.randrange(0, 0x60) for _ in range(5))}
-    for n in ("can_fd58", "lv_err_pres_mwss", "lv_cam_err"):
+    for n in ("lv_ecu_stat", "lv_err_pres_mwss", "lv_cam_err"):
         v[ram(n)] = rng.getrandbits(16).to_bytes(2, "little")
     return v
 

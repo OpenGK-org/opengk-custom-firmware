@@ -155,7 +155,7 @@ void Set_lv_iga_dif_max_er(void)
 {
     _putbit(!TST(er, 7), er, 7);
     Calc_TI_ADD_DLY_VB();
-    if (!TST(can_fd58, 11))
+    if (!TST(lv_ecu_stat, 11))
         Clamp_IGC_Dur_Min();
     if (vb < c_vb_min_obd1 && B(dbc_rly_efp) <= 2)
         B(dbc_rly_efp) = 2;

@@ -5,7 +5,7 @@ bits 14/15 drawn either way, so the restore's linear address meets both
 forms): 0F2H bytes at 00EH (the maps and the retard, bytes around 80h)
 mostly with their xor_routine sum at 100H (see test_mem_cppwm). The
 save's recorded source address (bl_exec_src_ptr) and the sum it points at
-are compared. lv_pl, can_fd58 and conf_ad_rst so the restore runs or
+are compared. lv_pl, lv_ecu_stat and conf_ad_rst so the restore runs or
 resets; the after-start switch's time and flags around their limits.
 """
 import os
@@ -32,7 +32,7 @@ def inputs(rng):
     return {ram("nvm_blk_off"): w((BLK & 0x3FFF) | rng.choice((0, 0x4000, 0xC000))),
             ram("nvm_blk_pag"): w(3),
             BLK + 0x0E: data + w(s),
-            ram("lv_pl"): w(rng.getrandbits(16)), ram("can_fd58"): w(rng.getrandbits(16) & ~4 if rng.random() < 0.8
+            ram("lv_pl"): w(rng.getrandbits(16)), ram("lv_ecu_stat"): w(rng.getrandbits(16) & ~4 if rng.random() < 0.8
                                                                    else rng.getrandbits(16)),
             ram("conf_ad_rst"): bytes([rng.choice((0, 0, 1, 2))]),
             ram("lv_cdn_diag_maf_dif_ch_int"): w(rng.getrandbits(16)),

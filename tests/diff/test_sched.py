@@ -21,7 +21,7 @@ def inputs(rng):
     v = {ram("lv_sched_diag_inh"): bytes([rng.getrandbits(8)]),
          0xC3DB: bytes(rng.randrange(0, 0x60) for _ in range(5)),
          ram("fmy_f_anz"): bytes([rng.randrange(6)]),
-         ram("can_fd58"): 0}
+         ram("lv_ecu_stat"): 0}
     for n in ("vb", "v_igk"):
         v[ram(n)] = bytes([rng.choice((0, 0x50, 0x80, 0x90, 0xA0, 0xFF, rng.getrandbits(8)))])
     c = {}

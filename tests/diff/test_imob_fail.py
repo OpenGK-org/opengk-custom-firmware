@@ -46,7 +46,7 @@ def inputs(rng):
     v[ram("imob_bw")] = w(rng.getrandbits(16))
     v[ram("lv_er_carb_b4")] = w(rng.getrandbits(16))
     v[ram("state_lih_imob")] = b(rng.choice((0, 1, 2, 3, 4, 5, 6, rng.getrandbits(8))))
-    v[ram("can_fd58")] = w(rng.getrandbits(16) & ~0x4000)
+    v[ram("lv_ecu_stat")] = w(rng.getrandbits(16) & ~0x4000)
     v[ram("imob_sdr_ctr")] = b(rng.choice((1, 1, 4, rng.getrandbits(8))))
     t96, t97 = rng.getrandbits(8), rng.getrandbits(8)
     v[ram("imob_c296")] = b(t96)

@@ -25,7 +25,7 @@ def inputs(rng):
             ram("tq_hi_rd"): bytes([rng.choice(((w + 1) & 31, rng.randrange(32), rng.getrandbits(8)))]),
             ram("lv_sched_diag_inh"): bytes([rng.getrandbits(8)]),
             ram("dbc_rly_efp"): bytes([rng.choice((0, 1, 2, 3, rng.getrandbits(8)))]),
-            ram("can_fd58"): 0,
+            ram("lv_ecu_stat"): 0,
             ram("idx_cp_prs_ring"): bytes([rng.randrange(16)]),
             ram("fmy_f_anz"): bytes([rng.randrange(6)]),
             ram("crc_status"): 0}

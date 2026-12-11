@@ -38,7 +38,7 @@ def inputs(rng):
         v[ram(n)] = b(pick(rng, 0, 1, 0xFE, 0xFF))
     for n in ("ctr_dly_lock_imob", "ctr_dly_lih_imob"):
         v[ram(n)] = w(pick(rng, 0, 1, bits=16))
-    for n in ("lv_cam_err", "imob_bw", "lv_fmy_imob", "lv_er_carb_b4", "lv_cdn_diag_maf_dif_ch_int", "can_fd58"):
+    for n in ("lv_cam_err", "imob_bw", "lv_fmy_imob", "lv_er_carb_b4", "lv_cdn_diag_maf_dif_ch_int", "lv_ecu_stat"):
         v[ram(n)] = w(rng.getrandbits(16))
     return v
 

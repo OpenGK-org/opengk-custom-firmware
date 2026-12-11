@@ -3,7 +3,7 @@
  * output tests and adjustments. Each returns the negative response code
  * (0 accepted, 22h conditions not correct, 31h out of range, 79h wrong
  * length); id is the local identifier, d the first data byte. The output
- * tests need the tester (can_fd58 bit 9), most of them the engine at
+ * tests need the tester (lv_ecu_stat bit 9), most of them the engine at
  * standstill (lv_cdn_diag_maf_dif_ch_int bit 11) or idle (bit 14) and no
  * test of all outputs (state_out_req bit 0) running; an accepted request
  * sets lv_maf_trim bit 8. Replaces ti_maf.a66. Callers read only RL4
@@ -23,7 +23,7 @@
 #define RANGE 0x31
 #define LEN 0x79
 #define MSG_LEN ZS_U16(kwp_msg_len)
-#define TESTER TST(can_fd58, 9)
+#define TESTER TST(lv_ecu_stat, 9)
 #define STAND TST(lv_cdn_diag_maf_dif_ch_int, 11)
 #define IDLE TST(lv_cdn_diag_maf_dif_ch_int, 14)
 #define ALL_OUT TST(state_out_req, 0)

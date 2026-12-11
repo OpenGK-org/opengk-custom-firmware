@@ -96,7 +96,7 @@ void Calc_Fac_MTV(void)
             }
             MOTOR_OFF();
             _putbit(0, state_mtv, 1);
-            _putbit(SWITCH, can_fd58, 15);
+            _putbit(SWITCH, lv_ecu_stat, 15);
             _putbit(TST(P6, 5), state_mtv, 0);
             THD = MAX;
             U8(mtv_ctr) = MAX;

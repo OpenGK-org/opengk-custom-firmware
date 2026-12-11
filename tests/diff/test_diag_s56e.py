@@ -25,7 +25,7 @@ def inputs(rng):
     sa = crc(a) if rng.random() < 0.7 else rng.getrandbits(16)
     sb = crc(b) if rng.random() < 0.7 else rng.getrandbits(16)
     v[BLK + 0x56E] = a + sa.to_bytes(2, "little") + b + sb.to_bytes(2, "little")
-    for n in ("lv_pl", "can_fd58"):
+    for n in ("lv_pl", "lv_ecu_stat"):
         v[ram(n)] = (rng.getrandbits(16) & rng.getrandbits(16)).to_bytes(2, "little")
     return v
 

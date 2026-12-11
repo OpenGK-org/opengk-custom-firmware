@@ -19,7 +19,7 @@ static int restore(unsigned k, unsigned n, unsigned char *dst)
 {
     unsigned i;
 
-    if (TST(lv_pl, 12) || TST(can_fd58, 2) || NVM_U16(k + n) != nvm_sum(k, n))
+    if (TST(lv_pl, 12) || TST(lv_ecu_stat, 2) || NVM_U16(k + n) != nvm_sum(k, n))
         return 0;
     for (i = 0; i < n; i++)
         dst[i] = NVM_U8(k + i);

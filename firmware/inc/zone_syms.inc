@@ -90,7 +90,13 @@ lv_pl                        DEFA 0FD52H
 ;@a2l MEASUREMENT UBYTE conv=cv_none_68 mask=0x80 "member of c_lv_ti_min_lv_ti_lim_min_lv_rest_lv_st_es_lv_maf_trim"
 lv_maf_trim                  DEFA 0FD54H
 state_out_act                DEFA 0FD56H
-can_fd58                     DEFA 0FD58H
+; lv_ecu_stat: bits 0-8 the reprogramming request's and the flash block scan's
+; (comm_magic.a66, comm_scan.a66; bit 2 also diag_trt.c); 9 the ignition on (set and cleared by ProgSession_StateMachine_VbGated on bit 14's
+; edges); 10 a voltage over c_vb_min_jump; 11 and 12 both voltages in the OBD
+; windows; 13 a low ignition reading seen and 14 the ignition voltage low
+; (Calc_MAF_Base, adc_igk under 0C4H six times, over 0ECH three to clear);
+; 15 the MTV position switch
+lv_ecu_stat                  DEFA 0FD58H
 state_mtv                    DEFA 0FD5AH
 smartra_comms_status         DEFA 0FD5CH
 ;@a2l MEASUREMENT UBYTE conv=cv_none_68 mask=0x1 "member of c_lv_err_com_resp_imob"
@@ -3468,8 +3474,10 @@ imob_data_ctl_key_nr_learn_imob EQU  0E7E6H
 ctr_imob_nvm_1               EQU  0E7E7H
 ctr_imob_nvm_2               EQU  0E7E8H
 cks_imob_nvm                 EQU  0E7EAH
-lv_maf_e7fc                  EQU  0E7FCH
-lv_maf_e7fe                  EQU  0E7FEH
+; the reset's cause, kept over it: the trap flags (TFR) the NMI trap saw, or
+; 10H for the ADC's channel check; rst_cause_inv its complement
+rst_cause                    EQU  0E7FCH
+rst_cause_inv                EQU  0E7FEH
 can_tx_ctrl                  EQU  0EE00H
 can_tx_obj_idx               EQU  0EE02H
 C1CSR                        EQU  0EF00H
@@ -3819,8 +3827,8 @@ lv_cp_f561                   EQU  0F561H
 vb                           EQU  0F574H
 ;@a2l MEASUREMENT UBYTE conv=cv_v_3 fmt=5.2
 v_igk                        EQU  0F575H
-ctr_maf_rng                  EQU  0F576H
-div_maf_avg                  EQU  0F577H
+ctr_igk_low                  EQU  0F576H
+div_v_igk_avg                EQU  0F577H
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=3.0
 mtv_ctr                      EQU  0F578H
 thd_mtv                      EQU  0F579H
@@ -3913,7 +3921,7 @@ t_cur_dly_ls_down            EQU  0F5C5H
 adc_ch_sel                   EQU  0F5C6H
 div_adc_ch1                  EQU  0F5C7H
 div_adc_ch2                  EQU  0F5C8H
-ctr_maf_fault                EQU  0F5C9H
+ctr_adc_ch_err               EQU  0F5C9H
 crank_tim_5                  EQU  0F5CAH
 ;@a2l MEASUREMENT UBYTE conv=cv_none_68 mask=0x1
 cam_1_level                  EQU  0F5CBH
@@ -4493,11 +4501,11 @@ bl_blk_end0                  EQU  0F9B2H
 bl_blk_end1                  EQU  0F9B4H
 bl_cur_addr_lo               EQU  0F9B6H
 bl_cur_addr_hi               EQU  0F9B8H
-maf_avg                      EQU  0F9BAH
-maf_avg2                     EQU  0F9BCH
-maf_avg_acc                  EQU  0F9BEH
-div_maf_avg2                 EQU  0F9C0H
-maf_avg2_acc                 EQU  0F9C2H
+v_igk_avg                    EQU  0F9BAH
+vb_avg                       EQU  0F9BCH
+v_igk_acc                    EQU  0F9BEH
+div_vb_avg                   EQU  0F9C0H
+vb_acc                       EQU  0F9C2H
 mtv_pos_sr                   EQU  0F9C4H
 g_f9c6                       EQU  0F9C6H
 lv_ivvt_f9c8                 EQU  0F9C8H
@@ -4588,21 +4596,26 @@ vls_cur_on_vls_up_1          EQU  0FA64H
 vls_cur_off_vls_down_1       EQU  0FA66H
 ;@a2l MEASUREMENT UWORD conv=cv_v_5 fmt=5.3
 vls_cur_on_vls_down_1        EQU  0FA68H
+; the ADC's results, channel n at 0FA6AH + 2n with the channel number in bits
+; 12-15 (Calc_MAF_Base checks adc_igk's and resets after 200 bad ones, cause
+; 10H in rst_cause): 0 MAF, 1 ignition, 3 rear O2, 4 battery, 6 oil
+; temperature, 7 front O2, 8 canister pressure, 10 throttle, 11 coolant,
+; 12 MWSS, 13 A/C pressure, 14 intake air temperature
 maf_raw                      EQU  0FA6AH
-adc_maf_st                   EQU  0FA6CH
+adc_igk                      EQU  0FA6CH
 adc_vls_down                 EQU  0FA70H
-lv_maf_fa72                  EQU  0FA72H
+adc_vb                       EQU  0FA72H
 adc_toil                     EQU  0FA76H
 adc_vls_up                   EQU  0FA78H
 adc_cp_prs                   EQU  0FA7AH
-lv_tps_fa7e                  EQU  0FA7EH
+adc_tps                      EQU  0FA7EH
 adc_tco                      EQU  0FA80H
-diag_fa82                    EQU  0FA82H
-lv_maf_fa84                  EQU  0FA84H
-lv_tco_fa86                  EQU  0FA86H
+adc_mwss                     EQU  0FA82H
+adc_acp                      EQU  0FA84H
+adc_tia                      EQU  0FA86H
 g_fa88                       EQU  0FA88H
 p_maf_lin_tab                EQU  0FA8AH
-imob_fa8c                    EQU  0FA8CH
+p_maf_lin_tab_pag            EQU  0FA8CH
 maf_acc_lo                   EQU  0FA8EH
 maf_acc_hi                   EQU  0FA90H
 maf_acc2_lo                  EQU  0FA92H

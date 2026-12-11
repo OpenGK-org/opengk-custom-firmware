@@ -15,7 +15,7 @@
 
 void NVM_Restore_s62eb(void)
 {
-    if ((TST(lv_pl, 12) && conf_ad_rst != 0 && conf_ad_rst != 2) || TST(can_fd58, 2) ||
+    if ((TST(lv_pl, 12) && conf_ad_rst != 0 && conf_ad_rst != 2) || TST(lv_ecu_stat, 2) ||
         NVM_U16(0x630) != nvm_sum(0x62E, 2)) {
         tco_stop = 0;
         return;

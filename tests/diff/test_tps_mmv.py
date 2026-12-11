@@ -30,14 +30,14 @@ def inputs(rng):
          ram("conf_ad_rst"): bytes([rng.choice((0, 1, rng.getrandbits(8)))]),
          ram("tps_ad_mmv_is"): bytes([rng.getrandbits(8), b(rng)]),
          ram("lv_tps_f798"): rng.getrandbits(16).to_bytes(2, "little"),
-         ram("lv_tps_fa7e"): rng.getrandbits(16).to_bytes(2, "little"),
+         ram("adc_tps"): rng.getrandbits(16).to_bytes(2, "little"),
          ram("lv_sched_diag_inh"): bytes([rng.getrandbits(8)])}
     for n in ("tps", "tps_mes", "tps_mes_diag", "vs"):
         v[ram(n)] = bytes([b(rng)])
     data = bytes([rng.getrandbits(8), b(rng)])
     s = crc(data) if rng.random() < 0.7 else rng.getrandbits(16)
     v[BLK + 0x1B0] = data + s.to_bytes(2, "little")
-    for n in ("lv_pl", "can_fd58", "lv_cam_err"):
+    for n in ("lv_pl", "lv_ecu_stat", "lv_cam_err"):
         v[ram(n)] = rng.getrandbits(16).to_bytes(2, "little")
     c = {}
     for n in ("c_tps_ad_crlc", "c_tps_add", "c_tps_is", "c_tps_max_is", "c_tps_mes_min_diag"):

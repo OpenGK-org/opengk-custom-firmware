@@ -127,7 +127,7 @@ unsigned char _near DiagCP_IntrState(void)
         return 2;
     }
     _putbit(0, RATIO2, 13);
-    if (!TST(can_fd58, 12) || TST(lv_cp_set_close, 6) || !(lam_bank_1_lam_up_lam_up_carrier & 1))
+    if (!TST(lv_ecu_stat, 12) || TST(lv_cp_set_close, 6) || !(lam_bank_1_lam_up_lam_up_carrier & 1))
         return 1;
     if (eol_state_diagcp != 1 && tam_min_diagcp < c_tam_min_diagcp)
         return 1;

@@ -49,5 +49,5 @@ void NVM_Save_s642(void)
 
 void Calc_MWSS_Vdif_2(void)
 {
-    v_dif_max_mwss_diag = TST(can_fd58, 2) ? 0 : NVM_U8(0x642);
+    v_dif_max_mwss_diag = TST(lv_ecu_stat, 2) ? 0 : NVM_U8(0x642);
 }

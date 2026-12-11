@@ -45,7 +45,7 @@ void CAN1_Periodic_Task(void) __asm__("CAN1_PERIODIC_TASK");
 #define ASR U16(lv_asr_req)
 #define ABS U16(abs_def)
 #define ERR U16(lv_can_bus_off_err)
-#define IGN TST(can_fd58, 9)
+#define IGN TST(lv_ecu_stat, 9)
 #define PROG TST(U16(kwp_prog_flags), 8)
 #define STND320 ((unsigned)U8(tq_stnd) * 320U)              /* the standard torque, x 5 << 6 */
 /* the received frame (0F83CH on) and the one sent (0F832H on) */

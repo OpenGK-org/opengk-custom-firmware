@@ -55,7 +55,7 @@ void Calc_LSH_Up_OBD2_Temp(unsigned r9 __attribute__((c166_regparam("R9"))))
 
     if (ST(r) == 7)
         return;
-    if (!TST(can_fd58, 9) || TST(lv_pl, 4) || TST(lv_cdn_diag_maf_dif_ch_int, 11) || TST(lv_cat_diag_inh_1, 9)) {
+    if (!TST(lv_ecu_stat, 9) || TST(lv_pl, 4) || TST(lv_cdn_diag_maf_dif_ch_int, 11) || TST(lv_cat_diag_inh_1, 9)) {
         restart(r, 0);
         return;
     }

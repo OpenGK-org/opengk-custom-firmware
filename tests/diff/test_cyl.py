@@ -42,13 +42,13 @@ def inputs(rng):
                  cal("lc_ena_fcut_aj"): b(rng.choice((0, 1))), cal("lc_inh_dt_pu"): b(rng.choice((0, 1))),
                  cal("c_nr_sel_cyl_1"): b(rng.randint(1, 8)), cal("c_nr_sel_cyl_2"): b(rng.randint(1, 8)),
                  cal("c_nr_sel_cyl_3"): b(rng.randint(1, 8))}}
-    for n in ("lv_dc_rbm", "lv_pl", "lv_cdn_diag_maf_dif_ch_int", "abs_def", "lv_ch", "can_fd58", "lv_iga_tra_knk"):
+    for n in ("lv_dc_rbm", "lv_pl", "lv_cdn_diag_maf_dif_ch_int", "abs_def", "lv_ch", "lv_ecu_stat", "lv_iga_tra_knk"):
         v[ram(n)] = w(rng.getrandbits(16))
     if rng.random() < 0.7:
         x = int.from_bytes(v[ram("lv_cdn_diag_maf_dif_ch_int")], "little") & ~(1 << 11)
         v[ram("lv_cdn_diag_maf_dif_ch_int")] = w(x)
         v[ram("lv_pl")] = w(int.from_bytes(v[ram("lv_pl")], "little") & ~(1 << 4))
-        v[ram("can_fd58")] = w(int.from_bytes(v[ram("can_fd58")], "little") | (1 << 9))
+        v[ram("lv_ecu_stat")] = w(int.from_bytes(v[ram("lv_ecu_stat")], "little") | (1 << 9))
     return v
 
 

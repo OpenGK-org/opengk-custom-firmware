@@ -1,6 +1,6 @@
 """asw/vin.c against the assembly it replaced (vin.a66).
 
-Set_Conf_VIN_Diag runs with its gates mostly open (can_fd58 bit 9, the
+Set_Conf_VIN_Diag runs with its gates mostly open (lv_ecu_stat bit 9, the
 MIL family sample 3, the coding byte random) and random R8, which
 Find_Fmy_Slot uses when 44h isn't in the freeze-frame list; the list
 entries stay below 60h (the DTC table, see comm_record). The VIN is the
@@ -22,7 +22,7 @@ def inputs(rng):
     f = rng.getrandbits(16)
     if rng.random() < 0.8:
         f |= 1 << 9
-    v[ram("can_fd58")] = f.to_bytes(2, "little")
+    v[ram("lv_ecu_stat")] = f.to_bytes(2, "little")
     e = rng.getrandbits(16)
     if rng.random() < 0.7:
         e &= ~(1 << 11)

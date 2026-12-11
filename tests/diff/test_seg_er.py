@@ -1,7 +1,7 @@
 """asw/seg/seg_er.c against the assembly it replaced (seg_er.a66).
 
 The segment index (seg_nr_prev) is 0-3; the misfire chain runs as it is on
-random RAM, with can_fd58 0, the cp ring index 0-15, the freeze-frame
+random RAM, with lv_ecu_stat 0, the cp ring index 0-15, the freeze-frame
 count 0-5 and crc_status 0 (see test_sw_pump_2, test_hi_req). The delays
 sit near the calibrated ones, the counters random. seg_nr is a cylinder
 segment (0-3): Calc_Mis_Detect_Cond (seg_er_2.a66) stores at
@@ -24,7 +24,7 @@ def inputs(rng):
          ram("mis_segt_inh"): bytes([rng.choice((0, 1, rng.getrandbits(8)))]),
          ram("t_seg_ad_dly"): bytes([rng.choice((0, 1, rng.getrandbits(8)))]),
          ram("mis_maf_dif_dly"): rng.choice((0, 1, 5, rng.getrandbits(16))).to_bytes(2, "little"),
-         ram("can_fd58"): 0, ram("idx_cp_prs_ring"): bytes([rng.randrange(16)]),
+         ram("lv_ecu_stat"): 0, ram("idx_cp_prs_ring"): bytes([rng.randrange(16)]),
          ram("fmy_f_anz"): bytes([rng.randrange(6)]), ram("crc_status"): 0}
     for n in ("lv_iga_dif_max_er", "state_out_fault", "abs_def", "lv_act_diagcps"):
         v[ram(n)] = rng.getrandbits(16).to_bytes(2, "little")

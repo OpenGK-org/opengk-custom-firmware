@@ -352,7 +352,7 @@ L_AB7D0:                 ; 0xab7d0
         AND R0,#DATA16 00FFCH
         SHR R0,#01H
         ADD R0,p_maf_lin_tab
-        MOV R1,imob_fa8c
+        MOV R1,p_maf_lin_tab_pag
         EXTP R1, #01H
         MOV R0,[R0]
         CMP R0,maf_max
@@ -379,67 +379,67 @@ L_AB820:                 ; 0xab820
         MOVB RL0,#05H
         MOVB div_maf_tick,RL0
 L_AB82E:                 ; 0xab82e
-        MOV R0,adc_maf_st
+        MOV R0,adc_igk
         AND R0,#DATA16 003FFH
-        JNB can_fd58.0EH,L_AB85A
+        JNB lv_ecu_stat.0EH,L_AB85A
         CMP R0,#DATA16 000ECH
         JMPR cc_ULE,L_AB850
-        ADDB ctr_maf_rng,ONES
+        ADDB ctr_igk_low,ONES
         JMPR cc_NE,L_AB878
-        BCLR can_fd58.0EH
+        BCLR lv_ecu_stat.0EH
         MOVB RL1,#03H
-        MOVB ctr_maf_rng,RL1
+        MOVB ctr_igk_low,RL1
         JMPR cc_UC,L_AB878
 L_AB850:                 ; 0xab850
-        BSET can_fd58.0DH
+        BSET lv_ecu_stat.0DH
         MOVB RL1,#06H
-        MOVB ctr_maf_rng,RL1
+        MOVB ctr_igk_low,RL1
         JMPR cc_UC,L_AB878
 L_AB85A:                 ; 0xab85a
         CMP R0,#DATA16 000C4H
         JMPR cc_NC,L_AB872
-        BSET can_fd58.0DH
-        ADDB ctr_maf_rng,ONES
+        BSET lv_ecu_stat.0DH
+        ADDB ctr_igk_low,ONES
         JMPR cc_NE,L_AB878
-        BSET can_fd58.0EH
+        BSET lv_ecu_stat.0EH
         MOVB RL1,#06H
-        MOVB ctr_maf_rng,RL1
+        MOVB ctr_igk_low,RL1
         JMPR cc_UC,L_AB878
 L_AB872:                 ; 0xab872
         MOVB RL1,#03H
-        MOVB ctr_maf_rng,RL1
+        MOVB ctr_igk_low,RL1
 L_AB878:                 ; 0xab878
-        CMPB ZEROS,div_maf_avg
+        CMPB ZEROS,div_v_igk_avg
         JMPR cc_NE,L_AB88E
         JNB sched_flags.04H,L_AB8A2
         MOVB RL1,#08H
-        MOVB div_maf_avg,RL1
-        MOV maf_avg_acc,ZEROS
+        MOVB div_v_igk_avg,RL1
+        MOV v_igk_acc,ZEROS
         JMPR cc_UC,L_AB8A2
 L_AB88E:                 ; 0xab88e
-        ADD maf_avg_acc,R0
-        ADDB div_maf_avg,ONES
+        ADD v_igk_acc,R0
+        ADDB div_v_igk_avg,ONES
         JMPR cc_NE,L_AB8A2
-        MOV R0,maf_avg_acc
+        MOV R0,v_igk_acc
         SHR R0,#03H
-        MOV maf_avg,R0
+        MOV v_igk_avg,R0
 L_AB8A2:                 ; 0xab8a2
-        CMPB ZEROS,div_maf_avg2
+        CMPB ZEROS,div_vb_avg
         JMPR cc_NE,L_AB8B8
         JNB sched_flags.04H,L_AB8D4
         MOVB RL1,#08H
-        MOVB div_maf_avg2,RL1
-        MOV maf_avg2_acc,ZEROS
+        MOVB div_vb_avg,RL1
+        MOV vb_acc,ZEROS
         JMPR cc_UC,L_AB8D4
 L_AB8B8:                 ; 0xab8b8
-        MOV R0,lv_maf_fa72
+        MOV R0,adc_vb
         AND R0,#DATA16 003FFH
-        ADD maf_avg2_acc,R0
-        ADDB div_maf_avg2,ONES
+        ADD vb_acc,R0
+        ADDB div_vb_avg,ONES
         JMPR cc_NE,L_AB8D4
-        MOV R0,maf_avg2_acc
+        MOV R0,vb_acc
         SHR R0,#03H
-        MOV maf_avg2,R0
+        MOV vb_avg,R0
 L_AB8D4:                 ; 0xab8d4
         CMPB ZEROS,conf_acp
         JMPR cc_EQ,L_AB90C
@@ -451,7 +451,7 @@ L_AB8D4:                 ; 0xab8d4
         MOV acp_avg_acc,ZEROS
         JMPR cc_UC,L_AB90C
 L_AB8F0:                 ; 0xab8f0
-        MOV R0,lv_maf_fa84
+        MOV R0,adc_acp
         AND R0,#DATA16 003FFH
         ADD acp_avg_acc,R0
         ADDB div_acp_avg,ONES
@@ -460,26 +460,26 @@ L_AB8F0:                 ; 0xab8f0
         SHR R0,#03H
         MOV v_acp_mes,R0
 L_AB90C:                 ; 0xab90c
-        MOV R0,adc_maf_st
+        MOV R0,adc_igk
         AND R0,#DATA16 0F000H
         CMP R0,#DATA16 01000H
         JMPR cc_EQ,L_AB942
-        SUBB ctr_maf_fault,ONES
-        MOVB RL0,ctr_maf_fault
+        SUBB ctr_adc_ch_err,ONES
+        MOVB RL0,ctr_adc_ch_err
         CMPB RL0,#DATA16 000C8H
         JMPR cc_NE,L_AB94E
         MOV R0,#DATA16 00010H
-        MOV lv_maf_e7fc,R0
+        MOV rst_cause,R0
         XOR R0,0FF1EH
-        MOV lv_maf_e7fe,R0
+        MOV rst_cause_inv,R0
         MOV WDTCON,#DATA16 0FF00H
         SRVWDT
 L_AB940:                 ; 0xab940
         JMPR cc_UC,L_AB940
 L_AB942:                 ; 0xab942
-        MOVB ctr_maf_fault,ZEROS
+        MOVB ctr_adc_ch_err,ZEROS
         MOV R0,#DATA16 0F000H                    ;@reloc-ok constant
-        XOR adc_maf_st,R0
+        XOR adc_igk,R0
 L_AB94E:                 ; 0xab94e
         MOVB RL0,#01H
         CMPB RL0,div_maf_tick
@@ -534,11 +534,11 @@ L_AB9A8:                 ; 0xab9a8
         BMOVN state_mtv.00H,PSW.03H
         MOVBZ R1,RL0
         MOVB RL0,[R1+#04504H]
-        BCMP can_fd58.0FH,R0.00H
+        BCMP lv_ecu_stat.0FH,R0.00H
         JMPR cc_NN,L_ABA22
-        BMOV can_fd58.0FH,R0.00H
+        BMOV lv_ecu_stat.0FH,R0.00H
         JB state_mtv.00H,L_AB9F4
-        JNB can_fd58.0FH,L_AB9F0
+        JNB lv_ecu_stat.0FH,L_AB9F0
         SUBB mtv_ctr,ONES
         JMPR cc_UC,L_AB9F4
 L_AB9F0:                 ; 0xab9f0

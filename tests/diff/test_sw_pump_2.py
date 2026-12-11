@@ -21,7 +21,7 @@ def inputs(rng):
             ram("imob_learn_act"): bytes([rng.choice((0, 1, rng.getrandbits(8)))]),
             ram("lv_sched_diag_inh"): bytes([rng.getrandbits(8)]),
             ram("state_out_fault"): rng.getrandbits(16).to_bytes(2, "little"),
-            ram("can_fd58"): 0,
+            ram("lv_ecu_stat"): 0,
             ram("idx_cp_prs_ring"): bytes([rng.randrange(16)]),
             ram("fmy_f_anz"): bytes([rng.randrange(6)])}
 

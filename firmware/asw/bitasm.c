@@ -88,7 +88,7 @@ void KWP_SID21_ResolveLID_Descriptor(unsigned char lid)
             BIT(TST(lv_im_p8_p7, 15), 3) | BIT(TST(lv_im_acin, 4), 4);
         SCRATCH(kwp_lid1_stat2, v);
         v = BIT(TST(state_out_fault, 14), 1) | BIT(TST(state_out_fault, 10), 3) |
-            BIT(TST(state_out_fault, 9), 4) | BIT(TST(can_fd58, 9), 6) | BIT(TST(lv_pl, 13), 7);
+            BIT(TST(state_out_fault, 9), 4) | BIT(TST(lv_ecu_stat, 9), 6) | BIT(TST(lv_pl, 13), 7);
         v |= BIT(TST(obd_sf, 14), 0);
         SCRATCH(kwp_lid1_stat3, v);
         v = BIT(TST(lv_ct, 0), 0) | BIT(TST(lv_err_tps_det, 2), 1) | BIT(TST(lv_pl, 2), 2) |
@@ -183,8 +183,8 @@ void KWP_SID21_ResolveLID_Descriptor(unsigned char lid)
             desc(7);
         break;
     case 0x91:
-        v = BIT(TST(can_fd58, 9), 0) | BIT(TST(can_fd58, 10), 1) | BIT(TST(can_fd58, 11), 2) |
-            BIT(TST(can_fd58, 12), 3) | BIT(TST(sched_flags2, 14), 4) | BIT(TST(lv_pl, 13), 5) |
+        v = BIT(TST(lv_ecu_stat, 9), 0) | BIT(TST(lv_ecu_stat, 10), 1) | BIT(TST(lv_ecu_stat, 11), 2) |
+            BIT(TST(lv_ecu_stat, 12), 3) | BIT(TST(sched_flags2, 14), 4) | BIT(TST(lv_pl, 13), 5) |
             BIT(TST(lv_pl, 12), 6);
         BYTE(kwp_lid91_stat0, v);
         BYTE(kwp_lid91_stat1, BIT(TST(abs_def, 2), 0));
@@ -216,7 +216,7 @@ void KWP_SID21_ResolveLID_Descriptor(unsigned char lid)
             c_sd_f1_b_1, c_sd_f1_b_2, c_sd_f1_b_3, c_sd_f1_b_4);
         v = BIT(TST(abs_def, 4), 0) | BIT(TST(abs_def, 2), 1) | BIT(TST(lv_im_p8_p7, 15), 2) |
             BIT(TST(lv_im_acin, 4), 3) | BIT(TST(obd_sf, 14), 4) | BIT(TST(state_out_fault, 14), 5) |
-            BIT(TST(can_fd58, 9), 6) | BIT(TST(lv_ct, 0), 7);
+            BIT(TST(lv_ecu_stat, 9), 6) | BIT(TST(lv_ct, 0), 7);
         BYTE(kwp_lidf1_stat0, v);
         v = BIT(TST(lv_err_tps_det, 2), 0) | BIT(TST(lv_pl, 2), 1) | BIT(TST(state_out_fault, 13), 2) |
             BIT(TST(lv_im_p6_p4, 6), 3) | BIT(TST(state_lam_ctl, 0), 4) |
@@ -249,7 +249,7 @@ unsigned char Calc_Inh_IV_AS(unsigned char lid)
 {
     switch (lid) {
     case 0x3F:
-        if (!TST(can_fd58, 9))
+        if (!TST(lv_ecu_stat, 9))
             return 0x22;
         state_out_req = 0;
         inh_iv_as = 0;
@@ -261,7 +261,7 @@ unsigned char Calc_Inh_IV_AS(unsigned char lid)
         _putbit(0, lv_maf_trim, 14);
         return 0;
     case 0x70:
-        if (!TST(can_fd58, 9))
+        if (!TST(lv_ecu_stat, 9))
             return 0x22;
         _putbit(0, lv_asr_req, 3);
         ti_as_0_ = c_ti_as_0;
@@ -277,30 +277,30 @@ unsigned char Calc_Inh_IV_AS(unsigned char lid)
     case 0x8E:
         if (conf_cp == 0)
             return 0x31;
-        if (!TST(can_fd58, 9))
+        if (!TST(lv_ecu_stat, 9))
             return 0x22;
         _putbit(0, lv_iga_dif_max_er, 15);
         cppwm_as = c_cppwm_as;
         return 0;
     case 0x8F:
-        if (!TST(can_fd58, 9))
+        if (!TST(lv_ecu_stat, 9))
             return 0x22;
         _putbit(0, lv_iga_dif_max_er, 14);
         return 0;
     case 0x90:
         if (TST(lv_conf_mis, 0))
             return 0x31;
-        if (!TST(can_fd58, 9))
+        if (!TST(lv_ecu_stat, 9))
             return 0x22;
         ti_co_is = ZS_S16(lv_ti_c97a);
         return 0;
     case 0x91:
-        if (!TST(can_fd58, 9) || !TST(lv_cdn_diag_maf_dif_ch_int, 14) || tco <= c_tco_min_n_asa)
+        if (!TST(lv_ecu_stat, 9) || !TST(lv_cdn_diag_maf_dif_ch_int, 14) || tco <= c_tco_min_n_asa)
             return 0x22;
         n_sp_is_adj_asa = U8(kwp_f38f);
         return 0;
     case 0xA0:
-        if (!TST(can_fd58, 9))
+        if (!TST(lv_ecu_stat, 9))
             return 0x22;
         U8(kwp_c360) = 0;
         return 0;
@@ -311,7 +311,7 @@ unsigned char Calc_Inh_IV_AS(unsigned char lid)
 
 /* the request's length, then the tester's session */
 #define LEN(n) if (U16(kwp_msg_len) != (n)) { nrc = 0x79; break; }
-#define CAN    if (!TST(can_fd58, 9)) { nrc = 0x22; break; }
+#define CAN    if (!TST(lv_ecu_stat, 9)) { nrc = 0x22; break; }
 #define FF(c)  (*out = (c) ? 0xFF : 0)
 
 unsigned KWP_App_IOControl_By_LocalId(unsigned char lid, unsigned char *out)
@@ -379,7 +379,7 @@ unsigned KWP_App_IOControl_By_LocalId(unsigned char lid, unsigned char *out)
         break;
     case 0x91:
         LEN(3)
-        if (!TST(can_fd58, 9) || !TST(lv_cdn_diag_maf_dif_ch_int, 14) || tco <= c_tco_min_n_asa) {
+        if (!TST(lv_ecu_stat, 9) || !TST(lv_cdn_diag_maf_dif_ch_int, 14) || tco <= c_tco_min_n_asa) {
             nrc = 0x22;
             break;
         }

@@ -84,7 +84,7 @@ void NVM_Save_s56a(void)
 
 void Calc_ECU_Diag_SF_2(void)
 {
-    if (TST(can_fd58, 0)) {
+    if (TST(lv_ecu_stat, 0)) {
         ZS_U16(ctr_nvm_saves) = NVM_U16(6);
         ZS_U16(ctr_nvm_saves_hi) = NVM_U16(8);
     } else {

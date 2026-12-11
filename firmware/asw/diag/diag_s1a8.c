@@ -16,7 +16,7 @@
 
 void NVM_Restore_s1a8(void)
 {
-    if ((TST(lv_pl, 12) && conf_ad_rst != 0) || TST(can_fd58, 2) ||
+    if ((TST(lv_pl, 12) && conf_ad_rst != 0) || TST(lv_ecu_stat, 2) ||
         NVM_U16(0x1AE) != nvm_sum(0x1A8, 6)) {
         Tail_f0c400c_918();
     } else {

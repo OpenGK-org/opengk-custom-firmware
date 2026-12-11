@@ -48,7 +48,7 @@ def meas(rng, v, m, a):
 def inputs(rng):
     raw = rng.getrandbits(10)
     tmin, tmax = rng.randint(0, 80), rng.randint(150, 255)
-    v = {ram("lv_tps_fa7e"): w(rng.getrandbits(6) << 10 | raw),
+    v = {ram("adc_tps"): w(rng.getrandbits(6) << 10 | raw),
          ram("tps_mes_10_diag"): w(raw + rng.randint(-20, 20)), ram("tps_mes_diag"): b((raw >> 2) + rng.randint(-5, 5)),
          ram("lv_err_tps_det"): w(rng.getrandbits(16)), ram("sched_flags2"): w(rng.getrandbits(16)),
          ram("lv_cam_err"): w(rng.getrandbits(16) & ~(0x1AF if rng.random() < 0.6 else 0)),
@@ -63,7 +63,7 @@ def inputs(rng):
          ram("p_vs_meas"): w(rng.choice(MEAS)), ram("vs_cap_ctr0"): b(rng.getrandbits(8)),
          ram("vs_cap_ctr1"): b(rng.getrandbits(8)), ram("t_vs_min_learn"): w(rng.choice((0, 1, rng.getrandbits(8)))),
          ram("vs_scale"): w(rng.getrandbits(16)), ram("vs_fac_div"): w(rng.choice((1, 4, rng.getrandbits(16) | 1))),
-         ram("can_fd58"): w(rng.getrandbits(16) & ~0x4000), ram("lv_ct"): w(rng.getrandbits(16)),
+         ram("lv_ecu_stat"): w(rng.getrandbits(16) & ~0x4000), ram("lv_ct"): w(rng.getrandbits(16)),
          ram("lv_iga_tra_knk"): w(rng.getrandbits(16)), ram("lv_conf_mis"): w(rng.getrandbits(16)),
          ram("tco"): b(rng.getrandbits(8)), ram("n_max_thd"): w(rng.getrandbits(16)),
          ram("n_C93C"): w(rng.getrandbits(16)), ram("maf_word_byte_1_"): b(rng.getrandbits(8)),
@@ -82,7 +82,7 @@ def inputs(rng):
                  cal("c_t_vs_min_diag_at"): w(rng.choice((6, rng.getrandbits(4))))}}
     if rng.random() < 0.5:
         # the plausibility conditions met (speed 0 with engine load)
-        v.update({ram("can_fd58"): w(0x0A00), ram("lv_ct"): w(0), ram("lv_iga_tra_knk"): w(0), ram("tco"): b(0xFF),
+        v.update({ram("lv_ecu_stat"): w(0x0A00), ram("lv_ct"): w(0), ram("lv_iga_tra_knk"): w(0), ram("tco"): b(0xFF),
                   ram("n_max_thd"): w(0xFFFF), ram("n_C93C"): w(0), ram("maf_word_byte_1_"): b(0xFF), ram("n_32"): b(0xFF)})
         v["cal"].update({cal("c_tco_vs_min_diag"): b(0), cal("c_n_vs_max_hys_diag"): w(0)})
     for m, a in zip(MEAS, AREA):

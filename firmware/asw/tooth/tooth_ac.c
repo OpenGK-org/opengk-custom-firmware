@@ -25,7 +25,7 @@ void Set_lv_conf_mis(void)
     unsigned char v = NVM_U8(0x640);
 
     ac_conf = v;
-    if (TST(can_fd58, 2) || v != 0) {
+    if (TST(lv_ecu_stat, 2) || v != 0) {
         ac_conf = 1;
         _putbit(1, lv_conf_mis, 13);
     } else {

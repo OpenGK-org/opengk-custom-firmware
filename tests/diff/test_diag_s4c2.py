@@ -63,7 +63,7 @@ def inputs(rng):
          ram("fmy_f_anz"): b(rng.randrange(6)),
          0xC3DB: bytes(rng.choice(FRAMED + (rng.randrange(0x60),)) for _ in range(5)),
          ram("obd_ff_mon_id"): b(rng.choice((0x58, ids[0], rng.randrange(0x60)))),
-         ram("can_fd58"): w(rng.getrandbits(16) & ~(4 if rng.random() < 0.8 else 0)),
+         ram("lv_ecu_stat"): w(rng.getrandbits(16) & ~(4 if rng.random() < 0.8 else 0)),
          ram("lv_pl"): w(rng.getrandbits(16) & ~(0x1000 if rng.random() < 0.8 else 0)),
          ram("obd_sf"): w(rng.getrandbits(16))}
     return v

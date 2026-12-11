@@ -40,13 +40,13 @@ void Reset_mpl_iga_act_c8a(void)
     _putbit(0, tk, 1);
 }
 
-/* All four cylinders inhibited with a crank tooth error (can_fd58 bit 9)
+/* All four cylinders inhibited with a crank tooth error (lv_ecu_stat bit 9)
    or eight calls after the bit went; none otherwise */
 void Calc_Inh_IGC(void)
 {
     if (TST(lv_cdn_diag_maf_dif_ch_int, 11))
         return;
-    if (TST(can_fd58, 9)) {
+    if (TST(lv_ecu_stat, 9)) {
         if (TST(lv_crk_tooth_err, 9)) {
             inh_igc |= 0x0F;
         } else {

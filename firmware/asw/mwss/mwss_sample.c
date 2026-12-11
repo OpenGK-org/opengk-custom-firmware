@@ -20,7 +20,7 @@ void Diag_MWSS(void) __asm__("DIAG_MWSS");
 
 static unsigned char sample(void)
 {
-    return (unsigned char)((ZS_U16(diag_fa82) & 0x03FF) >> 2);
+    return (unsigned char)((ZS_U16(adc_mwss) & 0x03FF) >> 2);
 }
 
 void Diag_MWSS(void)
@@ -28,7 +28,7 @@ void Diag_MWSS(void)
     unsigned char x = sample(), d;
 
     v_now = x;
-    if (!TST(can_fd58, 11))
+    if (!TST(lv_ecu_stat, 11))
         return;
     if (x > v_max_mwss_diag)
         v_max_mwss_diag = x;

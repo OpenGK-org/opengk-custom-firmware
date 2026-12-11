@@ -27,7 +27,7 @@
 /* without the delay adaptation: only the purge flags' reset */
 static void inhibited(unsigned mask)
 {
-    if (TST(can_fd58, 12) && !TST(lv_cam_ad_di_ivvt, 9))
+    if (TST(lv_ecu_stat, 12) && !TST(lv_cam_ad_di_ivvt, 9))
         ZS_U16(lv_cat_f874) &= mask;
 }
 

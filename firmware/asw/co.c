@@ -20,7 +20,7 @@ void Calc_TI_CO_IS(void)
 {
     unsigned v;
 
-    if (TST(lv_conf_mis, 0) || TST(can_fd58, 2)) {
+    if (TST(lv_conf_mis, 0) || TST(lv_ecu_stat, 2)) {
         Reset_Dc97a_c38();
         return;
     }

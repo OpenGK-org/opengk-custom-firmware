@@ -34,7 +34,7 @@ static int cle_cdn(void)
 }
 
 /* Once requested, the PWM starts after a delay from the request (the
-   start delay with can_fd58 bit 9, the other one without) and steps
+   start delay with lv_ecu_stat bit 9, the other one without) and steps
    through its map; after twice c_ctr_step_cle_slv_ivvt steps a cycle is
    counted and the steps start again. */
 void IVVT_OCV_CleanSlv(void)
@@ -58,7 +58,7 @@ void IVVT_OCV_CleanSlv(void)
         t_st_cle_slv_ivvt = t_dly_mes_ivvt;
     } else if (!TST(lv_act_cle_slv_ivvt, 0)) {
         d = t_dly_mes_ivvt - t_st_cle_slv_ivvt;
-        if (TST(can_fd58, 9) ? d >= c_t_dly_st_cle_slv_ivvt : d >= c_t_dly_pwl_cle_slv_ivvt)
+        if (TST(lv_ecu_stat, 9) ? d >= c_t_dly_st_cle_slv_ivvt : d >= c_t_dly_pwl_cle_slv_ivvt)
             _putbit(1, lv_act_cle_slv_ivvt, 0);
     }
     if (!TST(lv_act_cle_slv_ivvt, 0))

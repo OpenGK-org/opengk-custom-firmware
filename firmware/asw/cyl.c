@@ -130,7 +130,7 @@ void SeqFuelCut_CylSel(void)
         if (TST(dc, 6) && TST(lv_pl, 0))
             case_sel_cyl = 3;
     }
-    if (TST(lv_cdn_diag_maf_dif_ch_int, 11) || TST(lv_pl, 4) || !TST(can_fd58, 9)) {
+    if (TST(lv_cdn_diag_maf_dif_ch_int, 11) || TST(lv_pl, 4) || !TST(lv_ecu_stat, 9)) {
         stop_cut();
     } else if (case_sel_cyl == 1) {
         if (TST(lv_pl, 0) || TST(lv_cdn_diag_maf_dif_ch_int, 14) || TST(lv_pl, 1)) {

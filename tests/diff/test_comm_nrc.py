@@ -36,11 +36,11 @@ def sid14(rng):
     g = group(rng)
     return {**ranges(rng), ram("kwp_msg_len"): w(rng.choice((3, 3, 3, 2, 4, rng.getrandbits(16)))),
             ram("kwp_req_ptr"): w(REQ), REQ: bytes([g >> 8, g & 0xFF]),
-            ram("can_fd58"): w(rng.getrandbits(16) & ~0x4000)}
+            ram("lv_ecu_stat"): w(rng.getrandbits(16) & ~0x4000)}
 
 
 def cmp(rng):
-    return {**ranges(rng), "R12": group(rng), ram("can_fd58"): w(rng.getrandbits(16) & ~0x4000)}
+    return {**ranges(rng), "R12": group(rng), ram("lv_ecu_stat"): w(rng.getrandbits(16) & ~0x4000)}
 
 
 TESTS = [Case("Set_kwp_nrc_052", returns=(), runs=50),

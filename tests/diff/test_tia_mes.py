@@ -57,7 +57,7 @@ def inputs(rng):
         c[cal(k)] = b(pick(rng, 0, 1, 2, 0xFF))
     v = {ram("tia"): b(tia), ram("tco"): b(tco), ram("tco_st"): b(tco_st), ram("vs"): b(vs),
          ram("tia_st"): b(st), ram("t_ast"): w(tast),
-         ram("can_fd58"): w(rng.getrandbits(16) | (0x200 if rng.random() < 0.85 else 0)),
+         ram("lv_ecu_stat"): w(rng.getrandbits(16) | (0x200 if rng.random() < 0.85 else 0)),
          ram("sched_flags2"): w(rng.getrandbits(16) | (0x4000 if rng.random() < 0.85 else 0)),
          ram("t_tco_min_tia_plaus"): w(pick(rng, 0, 0, 1)), ram("lv_tco_c356"): b(pick(rng, 0, 0, 1)),
          ram("t_vs_tia_plaus"): b(pick(rng, 0, 1, 2)), ram("dtc_abc_tia"): b(pick(rng, 0)),

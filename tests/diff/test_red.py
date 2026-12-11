@@ -24,7 +24,7 @@ def b(rng):
 def inputs(rng):
     v = {ram(n): b(rng) for n in FAC + ("vb", "vs", "tia")}
     v[ram("amp")] = rng.getrandbits(16).to_bytes(2, "little")
-    for n in ("lv_ch", "abs_def", "state_out_fault", "can_fd58", "lv_cdn_diag_maf_dif_ch_int", "lv_pl",
+    for n in ("lv_ch", "abs_def", "state_out_fault", "lv_ecu_stat", "lv_cdn_diag_maf_dif_ch_int", "lv_pl",
               "lv_can_bus_off_err"):
         v[ram(n)] = rng.getrandbits(16).to_bytes(2, "little")
     c = {}

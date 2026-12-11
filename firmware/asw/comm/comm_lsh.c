@@ -39,7 +39,7 @@ unsigned char _near Diag_Cat_Eff_Ena(void)
             _putbit(1, state_cat_diag, 7);
             return 1;
         }
-        if (TST(can_fd58, 12) && !TST(lv_cam_ad_di_ivvt, 9)) {
+        if (TST(lv_ecu_stat, 12) && !TST(lv_cam_ad_di_ivvt, 9)) {
             ZS_U16(lv_cat_f874) &= 0xFFF7;
             ZS_U16(g_f872) &= 0xFBFF;
             ZS_U16(lv_cat_f874) &= 0xFFFB;
@@ -84,7 +84,7 @@ void Calc_LSH_Down_OBD2_Temp(void)
 
     if (ST(r) == 7)
         return;
-    if (!TST(can_fd58, 9) || TST(lv_pl, 4) || TST(lv_cdn_diag_maf_dif_ch_int, 11) || TST(lv_cat_diag_inh_1, 11)) {
+    if (!TST(lv_ecu_stat, 9) || TST(lv_pl, 4) || TST(lv_cdn_diag_maf_dif_ch_int, 11) || TST(lv_cat_diag_inh_1, 11)) {
         restart(r, 0);
         return;
     }

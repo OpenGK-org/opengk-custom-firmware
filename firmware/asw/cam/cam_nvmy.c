@@ -76,7 +76,7 @@ void Restore_Cam_Ad_NVM(void)
     unsigned long lin;
     unsigned i;
 
-    if ((TST(lv_pl, 12) && conf_ad_rst != 0) || TST(can_fd58, 2) ||
+    if ((TST(lv_pl, 12) && conf_ad_rst != 0) || TST(lv_ecu_stat, 2) ||
         nvm_sum(0x582, 0x26) != NVM_U16(0x5A8)) {
         Calc_Cam_Ref_Edges();
         return;

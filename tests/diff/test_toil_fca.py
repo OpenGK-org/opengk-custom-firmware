@@ -1,6 +1,6 @@
 """asw/toil/toil_fca.c against the assembly it replaced (toil_fca.a66).
 
-The gates (can_fd58 bit 9, sched_flags2 bit 14) mostly open and the
+The gates (lv_ecu_stat bit 9, sched_flags2 bit 14) mostly open and the
 fault flags (lv_can_bus_off_err, lv_cam_err, lv_lam_lim_1_err,
 lv_err_pres_mwss) set a fifth of the time; the measured and modelled oil
 temperatures, their spreads and the coolant drawn around the calibrated
@@ -42,7 +42,7 @@ def inputs(rng):
     near = lambda n: b(lim[n] + rng.randint(-1, 1) if rng.random() < 0.6 else rng.getrandbits(8))  # noqa: E731
     p = rng.choice((0.0, 0.05, 0.2))
     gate = lambda bit: w(rng.getrandbits(16) | (1 << bit) if rng.random() < 0.85 else 0)  # noqa: E731
-    v = {ram("can_fd58"): gate(9), ram("sched_flags2"): gate(14),
+    v = {ram("lv_ecu_stat"): gate(9), ram("sched_flags2"): gate(14),
          ram("lv_can_bus_off_err"): flags(rng, p), ram("lv_cam_err"): flags(rng, p),
          ram("lv_lam_lim_1_err"): flags(rng, p), ram("lv_err_pres_mwss"): flags(rng, p * 2),
          ram("lv_cdn_diag_maf_dif_ch_int"): flags(rng, p), ram("lv_pl"): flags(rng, p),

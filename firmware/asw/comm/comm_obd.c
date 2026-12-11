@@ -110,7 +110,7 @@ void Calc_TAst_OBD(void)
     } else {
         ZS_U8(obd_c4f4)++;
     }
-    if (!TST(can_fd58, 9) || !TST(obd_sf, 10))
+    if (!TST(lv_ecu_stat, 9) || !TST(obd_sf, 10))
         return;
     if ((obd_sf & 0xC000) && !TST(obd_sf, 12)) {
         if (ZS_U8(obd_c4f3) != 1) {
@@ -148,7 +148,7 @@ void Reset_OBD_Stat(void)
 
 void Restore_OBD_Stat(void)
 {
-    if (TST(can_fd58, 2) || NVM_U16(0x1CC) != nvm_sum(0x1C2, 0x0A)) {
+    if (TST(lv_ecu_stat, 2) || NVM_U16(0x1CC) != nvm_sum(0x1C2, 0x0A)) {
         Reset_OBD_Stat();
         return;
     }
@@ -185,7 +185,7 @@ void Inc_Ctr_Wup_DTC_Clr(void)
 
 void Set_lv_maf_trim_e31a(void)
 {
-    if (!TST(can_fd58, 9) || ZS_U8(conf_vs) == 3) {
+    if (!TST(lv_ecu_stat, 9) || ZS_U8(conf_vs) == 3) {
         _putbit(0, lv_maf_trim, 1);
     } else if (!TST(lv_maf_trim, 1)) {
         ZS_U16(lv_maf_d726) = PULSES;

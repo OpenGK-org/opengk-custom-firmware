@@ -4,7 +4,7 @@ Each function (far): the serial port's control, baud rate and receive
 interrupt registers, P3/P8 and their direction and open-drain registers
 random before (interrupts are off: requests stay pending) and compared
 after. The phase 0-7 or random, the byte timer around each phase's limit
-(14H, 1, 4, 25BH), the ignition (can_fd58 bit 9) and the link's flags
+(14H, 1, 4, 25BH), the ignition (lv_ecu_stat bit 9) and the link's flags
 random; the bootloader's transmit routine (through Push_To_System_Stack)
 runs as it is, its call compared.
 """
@@ -34,7 +34,7 @@ def inputs(rng):
     v[ram("smartra_byte_timer")] = w(rng.choice((lim, lim + 1, lim - 1, 0, rng.getrandbits(16))))
     v[ram("smartra_comms_phase")] = bytes([rng.choice((0, 1, 2, 3, 4, 5, 6, 7, rng.getrandbits(8)))])
     v[ram("smartra_io_subphase")] = bytes([rng.getrandbits(8)])
-    for n in ("smartra_comms_status", "lv_err_com_resp_imob", "can_fd58", "lv_im_p8_p7"):
+    for n in ("smartra_comms_status", "lv_err_com_resp_imob", "lv_ecu_stat", "lv_im_p8_p7"):
         v[ram(n)] = w(rng.getrandbits(16))
     return v
 

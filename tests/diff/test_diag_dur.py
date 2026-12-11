@@ -3,7 +3,7 @@
 The group dividers 0 in most runs, the debounce bytes 0, 1, 2, 3 or
 random; the condition words, the relay condition words and bytes, the
 output states, the configuration bits and the injection mask random;
-can_fd58 bits 9 and 11 set in most runs (14 clear: EEPROM writes); the
+lv_ecu_stat bits 9 and 11 set in most runs (14 clear: EEPROM writes); the
 heaters' duty bytes (0C918H, 0CE54H) and the battery voltage around their
 calibrated windows (set here); the idle actuator's duty inside or outside
 its window by the calibration's tables (targeted: the window's tables
@@ -45,7 +45,7 @@ def inputs(rng):
     vmin, vmax = rng.randint(50, 120), rng.randint(130, 220)
     pmin, pmax = rng.randint(0, 100), rng.randint(150, 255)
     v = {ram("dtc_test_result"): b(rng.choice((0, 1, 2, 4, 8))),
-         ram("can_fd58"): w(rng.getrandbits(16) & ~0x4000 | (0x0A00 if rng.random() < 0.8 else 0)),
+         ram("lv_ecu_stat"): w(rng.getrandbits(16) & ~0x4000 | (0x0A00 if rng.random() < 0.8 else 0)),
          ram("n_32"): b(rng.choice((9, 10, rng.getrandbits(8)))),
          ram("lv_inj_pattern"): w(rng.getrandbits(16) & ~(0xFF if rng.random() < 0.7 else 0)),
          ram("conf_lam"): b(rng.choice((0, 1, 2, 2))), ram("conf_cat_eff"): b(rng.choice((0, 1, 1))),
@@ -74,13 +74,13 @@ def inputs(rng):
         k = rng.randint(0x200, 0xFF00)
         v["cal"][0x92BCC] = w(k) * 4 + w(k - 0x100) * 4
         v[ram("isapwm_isa")] = w(k + rng.choice((-1, 0, 0, 1)))
-        v[ram("can_fd58")] = w(0x0A00)
+        v[ram("lv_ecu_stat")] = w(0x0A00)
     elif r < 0.4:
         # the front heater's test with the exhaust temperature on its limit
         t = rng.getrandbits(16)
         v.update({ram("teg_dyn"): w(t), 0xC916: w(1) + b(pmin + 1), ram("dtc_cond_s1"): w(0x0200),
                   ram("dbc_lsh_up"): b(0), ram("div_dtc_g2"): b(0), ram("conf_lam"): b(1), ram("vb"): b(vmin + 1),
-                  ram("lv_pl"): w(0), ram("lv_cdn_diag_maf_dif_ch_int"): w(0), ram("can_fd58"): w(0x0A00),
+                  ram("lv_pl"): w(0), ram("lv_cdn_diag_maf_dif_ch_int"): w(0), ram("lv_ecu_stat"): w(0x0A00),
                   ram("dtc_st_lsh_up"): b(0)})
         v["cal"][cal("c_teg_dyn_min_lsh_diag")] = w(t + rng.choice((-1, 0, 0, 1)))
     return v

@@ -1,9 +1,9 @@
 """Part of asw/sys/sys_combustion.c against sys_combustion.a66, which it came from.
 
 ProgSession_StateMachine_VbGated: bl_prog_session_state 0-5 or random,
-lv_sched_diag_inh 0, 1 or random, can_fd58 random, the engine flags
+lv_sched_diag_inh 0, 1 or random, lv_ecu_stat random, the engine flags
 (stop_eng, run_eng, syn_eng) 0, 1 or random, the run-on delay t_dly_run_on 0, 1
-or random, the voltages (maf_avg2, maf_avg: 4 x vb, v_igk) around the
+or random, the voltages (vb_avg, v_igk_avg: 4 x vb, v_igk) around the
 calibrated windows and the fixed ones (0EH, 9); the callees as they are,
 every call recorded in order (none takes arguments; the CP ring index and fault count in range
 for DiagCP_Acq_Dtp and Calc_Fmy_Count); the word at 0FBF2H (a code address a
@@ -47,13 +47,13 @@ def session(rng):
     lims = (j, o1, o2, mx, 0x0E, 9)
     return {ram("bl_prog_session_state"): b(rng.choice((0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, rng.getrandbits(8)))),
             ram("lv_sched_diag_inh"): b(rng.choice((0, 0, 1, rng.getrandbits(8)))),
-            ram("can_fd58"): w(rng.getrandbits(16)), ram("sched_flags"): w(rng.getrandbits(16)),
+            ram("lv_ecu_stat"): w(rng.getrandbits(16)), ram("sched_flags"): w(rng.getrandbits(16)),
             ram("sched_flags2"): w(rng.getrandbits(16)),
             ram("stop_eng"): b(rng.choice((0, 0, 1, rng.getrandbits(8)))),
             ram("run_eng"): b(rng.choice((0, 1, 1, rng.getrandbits(8)))),
             ram("syn_eng"): b(rng.choice((0, 1, rng.getrandbits(8)))),
             ram("t_dly_run_on"): w(rng.choice((0, 1, 2, rng.getrandbits(16)))),
-            ram("maf_avg2"): w(volt(rng, lims)), ram("maf_avg"): w(volt(rng, lims)),
+            ram("vb_avg"): w(volt(rng, lims)), ram("v_igk_avg"): w(volt(rng, lims)),
             # callees reach DiagCP_Acq_Dtp and Calc_Fmy_Count, which need these in range
             ram("idx_cp_prs_ring"): b(rng.randrange(16)), ram("fmy_f_anz"): b(rng.randrange(6)),
             "cal": {cal("c_vb_min_jump"): b(j), cal("c_vb_min_obd1"): b(o1), cal("c_vb_min_obd2"): b(o2),

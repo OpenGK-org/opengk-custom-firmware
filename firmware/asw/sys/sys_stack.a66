@@ -194,7 +194,7 @@ L_CFFDE:                 ; 0xcffde
         MOV WDTCON,#DATA16 0EA01H
         SRVWDT
 L_CFFE6:                 ; 0xcffe6
-        JB can_fd58.0EH,L_CFFDE
+        JB lv_ecu_stat.0EH,L_CFFDE
         SRST
         JMPR cc_UC,L_CFFF6
 L_CFFF0:                 ; 0xcfff0

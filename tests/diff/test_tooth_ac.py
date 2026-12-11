@@ -51,7 +51,7 @@ def inputs(rng):
          ram("t_ast"): w(rng.choice((cw["c_acin_dly_4"] + rng.randint(-1, 1), rng.getrandbits(16)))),
          ram("amp_ad"): w(rng.choice((cw["c_amp_ad_accin_dly_4"] + rng.randint(-1, 1), rng.getrandbits(16)))),
          "cal": {**{cal(n): b(x) for n, x in c.items()}, **{cal(n): w(x) for n, x in cw.items()}}}
-    for n in ("can_fd58", "lv_im_acin", "lv_im_p8_p7", "lv_act_aj", "lv_crk_tooth_err", "lv_asr_req",
+    for n in ("lv_ecu_stat", "lv_im_acin", "lv_im_p8_p7", "lv_act_aj", "lv_crk_tooth_err", "lv_asr_req",
               "state_out_fault", "lv_cdn_diag_maf_dif_ch_int", "lv_pl", "lv_cam_err", "lv_ct"):
         v[ram(n)] = w(rng.getrandbits(16))
     return v

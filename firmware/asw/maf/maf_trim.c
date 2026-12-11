@@ -57,7 +57,7 @@ static void nominal(void)
 
 void NVM_Restore_s632(void)
 {
-    if (TST(can_fd58, 2) || NVM_U16(0x638) != nvm_sum(0x632, 6)) {
+    if (TST(lv_ecu_stat, 2) || NVM_U16(0x638) != nvm_sum(0x632, 6)) {
         _putbit(0, LMT, 7);
         nominal();
         U8(state_maf_trim) = 0xFF;
@@ -196,7 +196,7 @@ void Calc_MAF_Trim_State(void)
 
     if (!TST(LMT, 8))
         return;
-    if (!TST(can_fd58, 9))
+    if (!TST(lv_ecu_stat, 9))
         stop();
     _putbit(0, LMT, 8);
     if (TST(REQ, 0)) {                                  /* the main relay */

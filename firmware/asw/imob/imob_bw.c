@@ -173,7 +173,7 @@ void Imob_Init(void)
     for (i = 0; i < 0x35; i++)
         if (NVM_U8(0x138 + i) != 0xFF)
             any = 1;
-    if (any != 1 || !TST(can_fd58, 0)) {
+    if (any != 1 || !TST(lv_ecu_stat, 0)) {
         reset();
     } else {
         /* each byte by two of the three copies, until three disagree */

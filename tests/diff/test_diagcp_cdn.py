@@ -76,14 +76,14 @@ def inputs(rng):
               ram("t_pl_diagcp"): w(rng.choice((0, 0, 1, rng.getrandbits(16)))),
               ram("tq_mid_wr"): b(wr), ram("tq_mid_rd"): b(rng.choice(((wr + 1) & 31, wr, rng.getrandbits(5)))),
               "cal": c})
-    for n in ("can_fd58", "lv_cp_set_close", "lv_err_maf_tps_ratio_2", "lv_diagcp_cdn_nok",
+    for n in ("lv_ecu_stat", "lv_cp_set_close", "lv_err_maf_tps_ratio_2", "lv_diagcp_cdn_nok",
               "lv_cdn_diag_maf_dif_ch_int", "lv_pl", "lv_err_pres_mwss", "lv_fcut_fast"):
         v[ram(n)] = w(rng.getrandbits(16))
     if rng.random() < 0.5:
         # past the entry gates
         for n, bit in (("lv_cdn_diag_maf_dif_ch_int", 0x800), ("lv_pl", 0x10), ("lv_err_maf_tps_ratio_2", 0x400)):
             v[ram(n)] = w(int.from_bytes(v[ram(n)], "little") & ~bit)
-        v[ram("can_fd58")] = w(int.from_bytes(v[ram("can_fd58")], "little") | 0x1000)
+        v[ram("lv_ecu_stat")] = w(int.from_bytes(v[ram("lv_ecu_stat")], "little") | 0x1000)
         v[ram("lv_cp_set_close")] = w(int.from_bytes(v[ram("lv_cp_set_close")], "little") & ~0x40)
         v[ram("lam_bank_1_lam_up_lam_up_carrier")] = w(rng.getrandbits(16) | 1)
     if rng.random() < 0.35:
@@ -94,7 +94,7 @@ def inputs(rng):
         v[ram("dtc_abc_dtp_con")] = b(0)
         for n, clr, st in (("lv_cdn_diag_maf_dif_ch_int", 0x800, 0), ("lv_pl", 0x10, 0),
                            ("lv_err_maf_tps_ratio_2", 0x400, 0), ("lv_cp_set_close", 0x40, 0),
-                           ("lv_diagcp_cdn_nok", 0x3, 0), ("can_fd58", 0, 0x1000), ("lv_err_pres_mwss", 0x800, 0)):
+                           ("lv_diagcp_cdn_nok", 0x3, 0), ("lv_ecu_stat", 0, 0x1000), ("lv_err_pres_mwss", 0x800, 0)):
             v[ram(n)] = w(int.from_bytes(v[ram(n)], "little") & ~clr | st)
         v[ram("lam_bank_1_lam_up_lam_up_carrier")] = w(rng.getrandbits(16) | 1)
         v[ram("eol_state_diagcp")] = b(0)

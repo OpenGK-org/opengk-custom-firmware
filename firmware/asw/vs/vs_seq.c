@@ -257,7 +257,7 @@ void Acq_TIA_TCO_Inputs(void)
 {
     _putbit(1, ISA, 7);
     _putbit(0, ISA, 11);
-    v_tia = (U16(lv_tco_fa86) & 0x3FF) >> 2;
+    v_tia = (U16(adc_tia) & 0x3FF) >> 2;
     Get_IP_Byte_Y_Axis(CAL_AT(sst_utal_kf_tal), v_tia);
     tia_mes = Get_IP_Byte_2D_Table(CAL_AT(ip_tia__vtia));
     if (tia_mes > c_tia_max_diag || tia_mes < c_tia_min_diag)

@@ -2,7 +2,7 @@
 
 NVM_Restore_s632/NVM_Save_s632: the NVM block (nvm_blk_off/f892) in RAM
 (page 3, 0D400H) as test_comm_s63a has it: the record at 632H-637H random
-or plausible, its xor_routine sum at 638H mostly right; can_fd58 bit 2
+or plausible, its xor_routine sum at 638H mostly right; lv_ecu_stat bit 2
 set in some runs; the saves' elevated writes recorded by address and
 length and data (the two on the stack recorded as such), the block in
 RAM compared.
@@ -44,7 +44,7 @@ def nvm(rng):
                   rng.getrandbits(8), rng.getrandbits(8), rng.choice((0x80, rng.getrandbits(8))), rng.getrandbits(8)))
     s = crc(data) if rng.random() < 0.7 else rng.getrandbits(16)
     v[BLK + 0x632] = data + s.to_bytes(2, "little")
-    v.update({ram("can_fd58"): w(rng.getrandbits(16) & ~rng.choice((4, 4, 0))),
+    v.update({ram("lv_ecu_stat"): w(rng.getrandbits(16) & ~rng.choice((4, 4, 0))),
               ram("lv_maf_trim"): w(rng.getrandbits(16)), ram("v_maf_trim"): w(rng.getrandbits(16)),
               ram("fac_maf_trim"): b(rng.getrandbits(8)), ram("state_maf_trim"): b(rng.getrandbits(8))})
     return v
@@ -76,7 +76,7 @@ def state(rng):
          ram("p_ivvt_cam_m"): w(rng.choice((0xCADA, 0xCADA, rng.getrandbits(16)))),
          "cal": {cal(n): b(rng.getrandbits(8)) for n in ("c_min_pwm_isa", "c_max_pwm_isa", "c_min_pwm_ocv",
                                                           "c_max_pwm_ocv", "c_min_pwm_cps", "c_max_pwm_cps")}}
-    for n in ("state_out_req", "state_out_act", "state_out_diag", "state_out_fault", "can_fd58", "lv_im_p6_p4",
+    for n in ("state_out_req", "state_out_act", "state_out_diag", "state_out_fault", "lv_ecu_stat", "lv_im_p6_p4",
               "lv_cdn_diag_maf_dif_ch_int", "lv_conf_mis", "td_bas", "isapwm_isa", "ivvt_hpwm_div",
               "ivvt_hpwm_cmp_hold", "ivvt_hpwm_cmp", "ivvt_in_1_struct_hpwm_ivvt_ivvtpwm", "cps_pwm_base",
               "cps_pwm_cmp", "cppwm_cps", "maf_pwm_base", "maf_pwm_cmp", "lv_err_maf_tps_ratio_2",

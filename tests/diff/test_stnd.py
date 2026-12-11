@@ -39,7 +39,7 @@ def inputs(rng):
         v[ram(n)] = bytes([b(rng)])
     for n in ("amp", "eff_iga_bas_cor", "ratio_tqi_bas_max_stnd_2"):
         v[ram(n)] = w(rng)
-    for n in ("lv_cdn_diag_maf_dif_ch_int", "lv_pl", "can_fd58"):
+    for n in ("lv_cdn_diag_maf_dif_ch_int", "lv_pl", "lv_ecu_stat"):
         v[ram(n)] = rng.getrandbits(16).to_bytes(2, "little")
     c = {}
     for n in ("c_maf_max_ratio_tqi_bas_max_stnd", "c_maf_min_ratio_tqi_bas_max_stnd",

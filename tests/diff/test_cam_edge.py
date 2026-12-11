@@ -48,11 +48,11 @@ def inputs(rng):
                  cal("c_abc_inc_cam"): b(rng.choice((1, 2, rng.getrandbits(8)))),
                  cal("c_n_grd_cam_lih_diag"): b(rng.randint(0, 20)),
                  cal("c_cam_diag_eng_stop_max"): b(rng.getrandbits(3))}}
-    for n in ("can_fd58", "sched_flags2", "lv_cam_err", "lv_crk_tooth_err", "state_out_fault", "state_out_req",
+    for n in ("lv_ecu_stat", "sched_flags2", "lv_cam_err", "lv_crk_tooth_err", "state_out_fault", "state_out_req",
               "state_out_diag"):
         v[ram(n)] = w(rng.getrandbits(16))
     if rng.random() < 0.8:
-        v[ram("can_fd58")] = w(0x200)
+        v[ram("lv_ecu_stat")] = w(0x200)
         v[ram("sched_flags2")] = w(0x4000)
         v[ram("lv_cam_err")] = w(int.from_bytes(v[ram("lv_cam_err")], "little") & ~(1 << 5))
         v[ram("lv_crk_tooth_err")] = w(int.from_bytes(v[ram("lv_crk_tooth_err")], "little") & ~0x280)

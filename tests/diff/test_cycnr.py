@@ -65,7 +65,7 @@ def inputs(rng):
         v[BANK + k] = w(word(rng))
     for k in (0x28, 0x2C, 0x2E, 0x30, 0x32, 0x150, 0x152, 0x154, 0x156):
         v[BANK + k] = w(word(rng) if rng.random() < 0.7 else 0)
-    for n in ("state_cat_diag", "state_lam_ctl2", "lv_cat_diag_inh_1", "can_fd58", "lv_cam_ad_di_ivvt",
+    for n in ("state_cat_diag", "state_lam_ctl2", "lv_cat_diag_inh_1", "lv_ecu_stat", "lv_cam_ad_di_ivvt",
               "lv_act_diagcps"):
         v[ram(n)] = w(rng.getrandbits(16))
     if rng.random() < 0.85:

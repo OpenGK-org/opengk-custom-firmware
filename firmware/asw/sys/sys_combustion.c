@@ -7,7 +7,7 @@
  * masks at 6344H, the misfire inhibit bits from dtc_cond_s1-s3.
  *
  * ProgSession_StateMachine_VbGated: the battery and ignition voltages (vb,
- * v_igk), the voltage windows in can_fd58 (bit 10 a jump start, 11 and 12
+ * v_igk), the voltage windows in lv_ecu_stat (bit 10 a jump start, 11 and 12
  * the OBD windows, 9 the ignition on), then bl_prog_session_state 0-5 (0
  * running, 1 synchronising, 2 run-on, 3 the run-on delay t_dly_run_on, 4 off, 5
  * inhibited by the scheduler's diagnosis), which stops and re-arms the
@@ -49,7 +49,7 @@ void _near L_A4FC6(void) __asm__("L_A4FC6");
 #define U16 ZS_U16
 #define ST U8(bl_prog_session_state)
 #define INH U8(lv_sched_diag_inh)
-#define IGN TST(can_fd58, 9)
+#define IGN TST(lv_ecu_stat, 9)
 #define IV_MASK ((const unsigned *)0x6344U)                 /* 0A2344H, page 28H (DPP1) */
 
 void Diag_IV_Combustion(void)
@@ -217,32 +217,32 @@ void _near L_A4FC6(void)
 
 void ProgSession_StateMachine_VbGated(void)
 {
-    U8(vb) = (unsigned char)(U16(maf_avg2) >> 2);
-    U8(v_igk) = (unsigned char)(U16(maf_avg) >> 2);
+    U8(vb) = (unsigned char)(U16(vb_avg) >> 2);
+    U8(v_igk) = (unsigned char)(U16(v_igk_avg) >> 2);
     if (!(INH & 1))
-        _putbit(OVER(c_vb_min_jump), can_fd58, 10);
+        _putbit(OVER(c_vb_min_jump), lv_ecu_stat, 10);
     else
-        _putbit(OVER(0x0E), can_fd58, 10);
-    if (TST(can_fd58, 14)) {
-        _putbit(0, can_fd58, 11);
-        _putbit(0, can_fd58, 12);
+        _putbit(OVER(0x0E), lv_ecu_stat, 10);
+    if (TST(lv_ecu_stat, 14)) {
+        _putbit(0, lv_ecu_stat, 11);
+        _putbit(0, lv_ecu_stat, 12);
         if (IGN) {
-            _putbit(0, can_fd58, 9);
+            _putbit(0, lv_ecu_stat, 9);
             write_eeprom_ti_co_is();
         }
         Clr_Diag_fd62_RetStatus();
     } else {
         if (!(INH & 1)) {
-            _putbit(WITHIN(c_vb_min_obd1, c_vb_max_diag), can_fd58, 11);
-            _putbit(WITHIN(c_vb_min_obd2, c_vb_max_diag), can_fd58, 12);
+            _putbit(WITHIN(c_vb_min_obd1, c_vb_max_diag), lv_ecu_stat, 11);
+            _putbit(WITHIN(c_vb_min_obd2, c_vb_max_diag), lv_ecu_stat, 12);
         } else {
             _Bool ok = U8(vb) >= 9 && U8(v_igk) >= 9;
 
-            _putbit(ok, can_fd58, 11);
-            _putbit(ok, can_fd58, 12);
+            _putbit(ok, lv_ecu_stat, 11);
+            _putbit(ok, lv_ecu_stat, 12);
         }
         if (!IGN) {
-            _putbit(1, can_fd58, 9);
+            _putbit(1, lv_ecu_stat, 9);
             SMARTRA_Phase_Sync();
         }
         vb_sub();

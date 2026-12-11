@@ -46,7 +46,7 @@ def inputs(rng):
          BLK + 0x474: data + w(s),
          BLK + 0x5D2: bytes(rng.choice((0, 0, rng.getrandbits(8))) for _ in range(4)),
          BLK + 0x3DA: bytes(rng.getrandbits(8) for _ in range(0x98)),
-         ram("can_fd58"): w(rng.getrandbits(16)),
+         ram("lv_ecu_stat"): w(rng.getrandbits(16)),
          0xF818: b"".join(w(rng.choice((0, rng.getrandbits(16)))) for _ in range(4)),
          0xF7A0: bytes(rng.getrandbits(8) for _ in range(0x22)),
          0xC300: bytes(rng.getrandbits(8) for _ in range(8)),

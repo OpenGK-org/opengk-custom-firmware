@@ -108,7 +108,7 @@ void Restore_Knks_Gain_NVM(void)
 {
     unsigned i;
 
-    if (!TST(lv_pl, 12) && !TST(can_fd58, 2) && nvm_sum(0x5D2, 4) == NVM_U16(0x5D6)) {
+    if (!TST(lv_pl, 12) && !TST(lv_ecu_stat, 2) && nvm_sum(0x5D2, 4) == NVM_U16(0x5D6)) {
         for (i = 0; i < 4; i++)
             GAIN_AD[i] = NVM_U8(0x5D2 + i);
         return;
@@ -165,7 +165,7 @@ void Calc_IGA_Adj_Knk(void)
     /* the control's enable: the load above its minimum by speed and coolant */
     Get_IP_Byte_Y_Axis(CAL_AT(ldpm_n_3_9), U8(n_32));
     Get_IP_Byte_X_Axis(CAL_AT(ldp_tco__maf_min_knk), U8(tco));
-    _putbit(!TST(lv_cdn_diag_maf_dif_ch_int, 11) && !TST(lv_pl, 4) && TST(can_fd58, 9) &&
+    _putbit(!TST(lv_cdn_diag_maf_dif_ch_int, 11) && !TST(lv_pl, 4) && TST(lv_ecu_stat, 9) &&
                 Get_IP_Byte_3D_Table(CAL_AT(ip_maf_min_knk__n__tco)) <= U8(maf_knk),
             AVL, 5);
 

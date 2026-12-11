@@ -40,13 +40,13 @@ void Set_lv_err_com_resp_imob(void)
     unsigned ch;
 
     U16(p_maf_lin_tab) = MAF_LIN_TAB & 0x3FFF;
-    U16(imob_fa8c) = DPP0;                           /* the DPP of MAF_LIN_TAB >> 14, 0 */
-    _putbit(0, can_fd58, 14);
-    U8(ctr_maf_rng) = 3;
-    _putbit(0, can_fd58, 13);
-    U8(div_maf_avg2) = 8;
-    U16(maf_avg_acc) = 0;
-    U16(maf_avg2_acc) = 0;
+    U16(p_maf_lin_tab_pag) = DPP0;                           /* the DPP of MAF_LIN_TAB >> 14, 0 */
+    _putbit(0, lv_ecu_stat, 14);
+    U8(ctr_igk_low) = 3;
+    _putbit(0, lv_ecu_stat, 13);
+    U8(div_vb_avg) = 8;
+    U16(v_igk_acc) = 0;
+    U16(vb_acc) = 0;
     U8(div_acp_avg) = 8;
     U16(acp_avg_acc) = 0;
     U8(div_adc_ch1) = 2;
@@ -56,7 +56,7 @@ void Set_lv_err_com_resp_imob(void)
     U16(maf_raw) = ADDAT;
     U16(maf_raw) = ADDAT2;
     U16(maf_raw) = 0;
-    U8(ctr_maf_fault) = 0;
+    U8(ctr_adc_ch_err) = 0;
     _putbit(0, lv_err_com_resp_imob, 7);
     for (ch = 0; ch < 0x10; ch++) {
         unsigned t0;

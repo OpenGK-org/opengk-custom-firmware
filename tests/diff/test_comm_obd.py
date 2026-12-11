@@ -4,7 +4,7 @@ Each function (far). OBD_Build_DTC_List: obd_rdy_cont bits 0/1, each
 group list's counter (+5) and dtc_trip_mis 0, 3 or random, the grouped
 DTCs' records (the table at 5AF8H: 1FH, 24H, 47H-4AH) with bit 4 or not,
 the trip-done words random. Calc_TAst_OBD: the counters at and around
-their limits, obd_sf bits 10-12/14/15 and can_fd58 bit 9 in all
+their limits, obd_sf bits 10-12/14/15 and lv_ecu_stat bit 9 in all
 combinations. Restore_OBD_Stat: the NVM block (nvm_blk_off/f892) in RAM
 (page 3, 0D400H), 0AH bytes at 1C2H and at 1CCH mostly their xor_routine
 sum (see test_mem_cppwm). NVM_Save_s1c2: each elevated write's address,
@@ -55,7 +55,7 @@ def near_max(rng, bits=16):
 def tast(rng):
     return {ram("lv_pl"): w(rng.getrandbits(16)), ram("t_ast_obd"): w(near_max(rng)),
             ram("obd_c4f4"): b(rng.choice((0x3A, 0x3B, 0x3C, 0, rng.getrandbits(8)))),
-            ram("t_dtc_clr"): w(near_max(rng)), ram("can_fd58"): w(rng.getrandbits(16) | rng.choice((0x200, 0x200, 0))),
+            ram("t_dtc_clr"): w(near_max(rng)), ram("lv_ecu_stat"): w(rng.getrandbits(16) | rng.choice((0x200, 0x200, 0))),
             ram("obd_sf"): w(rng.getrandbits(16) | rng.choice((0x400, 0x400, 0))),
             ram("obd_c4f3"): b(rng.choice((1, 1, 0, rng.getrandbits(8)))),
             ram("obd_c4f2"): b(rng.choice((0x3A, 0x3B, 0x3C, 0, rng.getrandbits(8)))),
@@ -64,7 +64,7 @@ def tast(rng):
 
 def nvm(rng):
     v = {ram("nvm_blk_off"): w((BLK & 0x3FFF) | rng.choice((0, 0x4000, 0xC000))), ram("nvm_blk_pag"): w(3),
-         ram("can_fd58"): w(rng.getrandbits(16) & ~rng.choice((4, 4, 0)))}
+         ram("lv_ecu_stat"): w(rng.getrandbits(16) & ~rng.choice((4, 4, 0)))}
     data = bytes(rng.getrandbits(8) for _ in range(0x0A))
     s = crc(data) if rng.random() < 0.7 else rng.getrandbits(16)
     v[BLK + 0x1C2] = data + s.to_bytes(2, "little")
@@ -73,7 +73,7 @@ def nvm(rng):
 
 def dist(rng):
     p = rng.getrandbits(16)
-    return {ram("can_fd58"): w(rng.getrandbits(16) | rng.choice((0x200, 0x200, 0))),
+    return {ram("lv_ecu_stat"): w(rng.getrandbits(16) | rng.choice((0x200, 0x200, 0))),
             ram("conf_vs"): b(rng.choice((0, 1, 2, 3))), ram("lv_maf_trim"): w(rng.getrandbits(16)),
             ram("p_vs_meas"): w(0xE300), 0xE304: w(0xE320), 0xE320: w(p),
             ram("lv_maf_d726"): w(rng.choice((p, p - 1, p - 100, rng.getrandbits(16)))),

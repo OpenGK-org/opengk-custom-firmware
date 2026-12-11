@@ -28,10 +28,10 @@ BL_Set_ExecMagic_NVM:
         SUB R0,#04H
         MOV R6,R12
         MOV R7,R13
-        BCLR can_fd58.03H
-        BCLR can_fd58.04H
-        BCLR can_fd58.06H
-        BCLR can_fd58.05H
+        BCLR lv_ecu_stat.03H
+        BCLR lv_ecu_stat.04H
+        BCLR lv_ecu_stat.06H
+        BCLR lv_ecu_stat.05H
         MOV bl_blk_addr_lo,ZEROS
         MOV bl_blk_addr_hi,ZEROS
         MOV bl_blk_cnt_lo,ZEROS
@@ -73,7 +73,7 @@ L_DE126:                 ; 0xde126
         MOV WDTCON,#DATA16 09201H
         SRVWDT
         CALLS SEG BL_Validate_Setup, SOF BL_Validate_Setup
-        JB can_fd58.04H,L_DE13A
+        JB lv_ecu_stat.04H,L_DE13A
         JMPA cc_UC,L_DE26C
 L_DE13A:                 ; 0xde13a
         EXTP #03H, #01H
@@ -99,10 +99,10 @@ L_DE13A:                 ; 0xde13a
         MOV [R0+#02H],R5
         CMP R5,#DATA16 0003CH
         JMPR cc_EQ,L_DE186
-        JNB can_fd58.08H,L_DE18E
+        JNB lv_ecu_stat.08H,L_DE18E
 L_DE186:                 ; 0xde186
-        BCLR can_fd58.04H
-        BSET can_fd58.06H
+        BCLR lv_ecu_stat.04H
+        BSET lv_ecu_stat.06H
         JMPA cc_UC,L_DE286
 L_DE18E:                 ; 0xde18e
         MOV R12,#DATA16 0F566H
@@ -112,11 +112,11 @@ L_DE18E:                 ; 0xde18e
         JMPR cc_NE,L_DE1A8
         MOV R8,#DATA16 02000H
         MOV R9,#01H
-        BSET can_fd58.04H
+        BSET lv_ecu_stat.04H
         JMPA cc_UC,L_DE286
 L_DE1A8:                 ; 0xde1a8
-        BCLR can_fd58.04H
-        BSET can_fd58.06H
+        BCLR lv_ecu_stat.04H
+        BSET lv_ecu_stat.06H
         JMPA cc_UC,L_DE286
 L_DE1B0:                 ; 0xde1b0
         MOV R4,[R0]
@@ -126,12 +126,12 @@ L_DE1B0:                 ; 0xde1b0
         MOV R9,R8
         SHR R9,#0EH
         AND R8,#DATA16 03FFFH
-        BSET can_fd58.04H
+        BSET lv_ecu_stat.04H
         MOV R4,[R0]
         CMP R4,#01H
         JMPR cc_C,L_DE286
-        JNB can_fd58.08H,L_DE1D2
-        BSET can_fd58.06H
+        JNB lv_ecu_stat.08H,L_DE1D2
+        BSET lv_ecu_stat.06H
         JMPR cc_UC,L_DE286
 L_DE1D2:                 ; 0xde1d2
         MOV R12,#DATA16 0F566H
@@ -139,7 +139,7 @@ L_DE1D2:                 ; 0xde1d2
         CALLS SEG Scan_Block_Bit0_Set, SOF Scan_Block_Bit0_Set
         CMP R4,#04H
         JMPR cc_EQ,L_DE286
-        BSET can_fd58.06H
+        BSET lv_ecu_stat.06H
         JMPR cc_UC,L_DE286
 L_DE1E4:                 ; 0xde1e4
         MOV R12,#DATA16 0F566H
@@ -157,10 +157,10 @@ L_DE1E4:                 ; 0xde1e4
         MOV [R0+#02H],R5
         CMP R5,#DATA16 0003CH
         JMPR cc_EQ,L_DE216
-        JNB can_fd58.07H,L_DE21C
+        JNB lv_ecu_stat.07H,L_DE21C
 L_DE216:                 ; 0xde216
-        BCLR can_fd58.04H
-        BSET can_fd58.05H
+        BCLR lv_ecu_stat.04H
+        BSET lv_ecu_stat.05H
         JMPR cc_UC,L_DE286
 L_DE21C:                 ; 0xde21c
         MOV R12,#DATA16 0F562H
@@ -170,11 +170,11 @@ L_DE21C:                 ; 0xde21c
         JMPR cc_NE,L_DE232
         MOV R8,#00H
         MOV R9,#01H
-        BSET can_fd58.04H
+        BSET lv_ecu_stat.04H
         JMPR cc_UC,L_DE286
 L_DE232:                 ; 0xde232
-        BCLR can_fd58.04H
-        BSET can_fd58.05H
+        BCLR lv_ecu_stat.04H
+        BSET lv_ecu_stat.05H
         JMPR cc_UC,L_DE286
 L_DE238:                 ; 0xde238
         MOV R4,[R0]
@@ -184,12 +184,12 @@ L_DE238:                 ; 0xde238
         MOV R9,R8
         SHR R9,#0EH
         AND R8,#DATA16 03FFFH
-        BSET can_fd58.04H
+        BSET lv_ecu_stat.04H
         MOV R4,[R0]
         CMP R4,#01H
         JMPR cc_C,L_DE286
-        JNB can_fd58.07H,L_DE25A
-        BSET can_fd58.05H
+        JNB lv_ecu_stat.07H,L_DE25A
+        BSET lv_ecu_stat.05H
         JMPR cc_UC,L_DE286
 L_DE25A:                 ; 0xde25a
         MOV R12,#DATA16 0F562H
@@ -197,7 +197,7 @@ L_DE25A:                 ; 0xde25a
         CALLS SEG Scan_Block_Bit0_Set, SOF Scan_Block_Bit0_Set
         CMP R4,#04H
         JMPR cc_EQ,L_DE286
-        BSET can_fd58.05H
+        BSET lv_ecu_stat.05H
         JMPR cc_UC,L_DE286
 L_DE26C:                 ; 0xde26c
         MOV R12,#DATA16 0F562H
@@ -207,11 +207,11 @@ L_DE26C:                 ; 0xde26c
         JMPR cc_NE,L_DE282
         MOV R8,#00H
         MOV R9,#01H
-        BSET can_fd58.04H
+        BSET lv_ecu_stat.04H
         JMPR cc_UC,L_DE286
 L_DE282:                 ; 0xde282
-        BCLR can_fd58.04H
-        BSET can_fd58.05H
+        BCLR lv_ecu_stat.04H
+        BSET lv_ecu_stat.05H
 L_DE286:                 ; 0xde286
         MOV R4,bl_blk_addr_lo
         MOV R5,bl_blk_addr_hi
@@ -240,7 +240,7 @@ L_DE2D4:                 ; 0xde2d4
         MOVB bl_exec_magic_b2,RL4
         MOVB RL5,#DATA16 00035H
         MOVB bl_exec_magic_b3,RL5
-        JB can_fd58.04H,L_DE3B2
+        JB lv_ecu_stat.04H,L_DE3B2
         MOV R4,[R0+#02H]
         JMPR cc_EQ,L_DE324
         MOVB RL4,#DATA16 00065H
@@ -264,7 +264,7 @@ L_DE2D4:                 ; 0xde2d4
         MOVB RL4,#DATA16 00053H
         MOVB bl_exec_arm_magic,RL4
 L_DE324:                 ; 0xde324
-        JNB can_fd58.05H,L_DE36A
+        JNB lv_ecu_stat.05H,L_DE36A
         MOV R12,#DATA16 04000H
         MOV R13,#00H
         CALLS SEG Elevated_Eeprom_Clear__Routine, SOF Elevated_Eeprom_Clear__Routine
@@ -291,7 +291,7 @@ L_DE356:                 ; 0xde356
         AND R8,#DATA16 03FFFH
         JMPR cc_UC,L_DE3AE
 L_DE36A:                 ; 0xde36a
-        JNB can_fd58.06H,L_DE3AE
+        JNB lv_ecu_stat.06H,L_DE3AE
         MOV R12,#DATA16 06000H
         MOV R13,#00H
         CALLS SEG Elevated_Eeprom_Clear__Routine, SOF Elevated_Eeprom_Clear__Routine
@@ -317,10 +317,10 @@ L_DE39C:                 ; 0xde39c
         SHR R9,#0EH
         AND R8,#DATA16 03FFFH
 L_DE3AE:                 ; 0xde3ae
-        BCLR can_fd58.06H
-        BCLR can_fd58.05H
+        BCLR lv_ecu_stat.06H
+        BCLR lv_ecu_stat.05H
 L_DE3B2:                 ; 0xde3b2
-        BCLR can_fd58.03H
+        BCLR lv_ecu_stat.03H
         MOV R12,R8
         MOV R13,R9
         SHL R13,#0EH
@@ -375,7 +375,7 @@ L_DE3B2:                 ; 0xde3b2
         MOV R4,[R0]
         ADD R4,#DATA16 00010H
         MOV [R0],R4
-        JNB can_fd58.03H,L_DE45E
+        JNB lv_ecu_stat.03H,L_DE45E
         MOV R12,R8
         MOV R13,R9
         MOV R14,R4
@@ -438,7 +438,7 @@ L_DE49C:                 ; 0xde49c
         MOV R14,R0
         MOV R15,#02H
         CALLS SEG Elevated_Write_Routine_prg_zone_wrapper, SOF Elevated_Write_Routine_prg_zone_wrapper
-        JNB can_fd58.06H,L_DE542
+        JNB lv_ecu_stat.06H,L_DE542
         MOV R4,#DATA16 07C3EH
         MOV [R0],R4
         MOV R12,R8
@@ -478,7 +478,7 @@ L_DE49C:                 ; 0xde49c
         CALLS SEG Elevated_Write_Routine_prg_zone_wrapper, SOF Elevated_Write_Routine_prg_zone_wrapper
         JMPR cc_UC,L_DE5A4
 L_DE542:                 ; 0xde542
-        JNB can_fd58.05H,L_DE5A4
+        JNB lv_ecu_stat.05H,L_DE5A4
         MOV R4,#DATA16 07C3EH
         MOV [R0],R4
         MOV R12,R8
@@ -524,9 +524,9 @@ L_DE5AC:                 ; 0xde5ac
         MOVB bl_exec_magic_b1,ZEROS
         MOVB bl_exec_magic_b2,ZEROS
         MOVB bl_exec_magic_b3,ZEROS
-        BCLR can_fd58.04H
-        BCLR can_fd58.05H
-        BCLR can_fd58.06H
+        BCLR lv_ecu_stat.04H
+        BCLR lv_ecu_stat.05H
+        BCLR lv_ecu_stat.06H
         ADD R0,#04H
         MOV R6,[R0+]
         MOV R7,[R0+]
@@ -546,11 +546,11 @@ BL_Arm_Exec_Magic:
         MOV [-R0],R9
         MOV [-R0],R8
         MOV [-R0],R7
-        BCLR can_fd58.00H
-        BCLR can_fd58.01H
-        BCLR can_fd58.02H
-        BCLR can_fd58.03H
-        BCLR can_fd58.04H
+        BCLR lv_ecu_stat.00H
+        BCLR lv_ecu_stat.01H
+        BCLR lv_ecu_stat.02H
+        BCLR lv_ecu_stat.03H
+        BCLR lv_ecu_stat.04H
         MOV R4,#00H
         MOV R5,#00H
         EXTP #03H, #02H
@@ -561,7 +561,7 @@ BL_Arm_Exec_Magic:
         MOV bl_blk_cnt_lo,ZEROS
         MOV bl_blk_cnt_hi,ZEROS
         CALLS SEG BL_Validate_Setup, SOF BL_Validate_Setup
-        JNB can_fd58.04H,L_DE66C
+        JNB lv_ecu_stat.04H,L_DE66C
         EXTP #03H, #02H
         MOV R7,DPP0:bl_cur_addr_lo
         MOV R8,DPP0:bl_cur_addr_hi
@@ -570,12 +570,12 @@ BL_Arm_Exec_Magic:
         SUB R4,bl_blk_addr_lo
         SUBC R5,bl_blk_addr_hi
         JMPR cc_EQ,L_DE62C
-        BSET can_fd58.01H
+        BSET lv_ecu_stat.01H
 L_DE62C:                 ; 0xde62c
         MOV R4,#DATA16 00010H
         EXTP #03H, #01H
         ADD DPP0:bl_cur_addr_lo,R4
-        BSET can_fd58.00H
+        BSET lv_ecu_stat.00H
         MOV R9,#00H
 L_DE63C:                 ; 0xde63c
         MOV R4,R7
@@ -598,11 +598,11 @@ L_DE63C:                 ; 0xde63c
         JMPR cc_C,L_DE63C
         JMPR cc_UC,L_DE66C
 L_DE66A:                 ; 0xde66a
-        BSET can_fd58.02H
+        BSET lv_ecu_stat.02H
 L_DE66C:                 ; 0xde66c
-        BCLR can_fd58.04H
-        BCLR can_fd58.05H
-        BCLR can_fd58.06H
+        BCLR lv_ecu_stat.04H
+        BCLR lv_ecu_stat.05H
+        BCLR lv_ecu_stat.06H
         MOVB bl_exec_arm_magic,ZEROS
         MOVB bl_exec_magic_b1,ZEROS
         MOVB bl_exec_magic_b2,ZEROS
@@ -626,7 +626,7 @@ BL_Set_Mode_Status:
         MOV R13,#DATA16 00028H
         MOV R14,#DATA16 0AC53H
         CALLS SEG BL_Set_ExecMagic_NVM, SOF BL_Set_ExecMagic_NVM
-        BMOVN bl_mode_status_flags.07H,can_fd58.03H
+        BMOVN bl_mode_status_flags.07H,lv_ecu_stat.03H
         MOV R4,DPP1:0A0476H
         MOV R5,DPP1:0A0478H
         CALLS SEG Push_To_System_Stack, SOF Push_To_System_Stack

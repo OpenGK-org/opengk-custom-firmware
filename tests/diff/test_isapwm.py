@@ -46,7 +46,7 @@ def inputs(rng):
          ram("n_sp_is"): w(n_sp),
          ram("n_C93C"): w(rng.choice((n_sp + dmax + rng.randint(-2, 2), n_sp - dmin + rng.randint(-2, 2),
                                       n_sp, rng.getrandbits(16)))),
-         ram("can_fd58"): flags(rng, (9, 11), 0.85),
+         ram("lv_ecu_stat"): flags(rng, (9, 11), 0.85),
          ram("lv_ct"): flags(rng, (0,), 0.8),
          ram("lv_cdn_diag_maf_dif_ch_int"): flags(rng, (11,), 0.15),
          ram("lv_pl"): flags(rng, (4,), 0.15),

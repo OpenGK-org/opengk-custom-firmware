@@ -32,7 +32,7 @@ void NVM_Restore_s3da(void)
 {
     unsigned char i, j;
 
-    if (TST(can_fd58, 2) || nvm_sum(0x3DA, 0x98) != NVM_U16(0x472) || c_clr_fmy_backup != 0) {
+    if (TST(lv_ecu_stat, 2) || nvm_sum(0x3DA, 0x98) != NVM_U16(0x472) || c_clr_fmy_backup != 0) {
         Init_DTC_Shadow_Table();
         return;
     }

@@ -293,7 +293,7 @@ void Diag_MAF_TPS_Ratio_d1be(void)
     AcComp_AccIn_Reset();
     Clr_Out_AJ();
     t_ast = 0;
-    if (!TST(can_fd58, 9)) {
+    if (!TST(lv_ecu_stat, 9)) {
         Calc_LS_Down_OBD2_PUC();
         Diag_DTC_P0140();
         Calc_Cat_Eff_Ratio();

@@ -1,6 +1,6 @@
 /*
  * KWP: the adaptation resets by local identifier (50h-5Ch), each gated on
- * the session (can_fd58 bit 9) and the engine state, with its negative
+ * the session (lv_ecu_stat bit 9) and the engine state, with its negative
  * response code (22h conditions not met, 31h out of range) in RL4.
  *
  * The assembly dispatched through the table at 610CH (data_0xa0500.a66)
@@ -34,7 +34,7 @@ ARM(KWP_Reset_Adapt_PlGate, "KWP_RESET_ADAPT_PLGATE") ARM(KWP_Reset_Cam_Edges, "
 ARM(return_error_code_0x31_out_of_range, "RETURN_ERROR_CODE_0X31_OUT_OF_RANGE")
 
 #define CDN lv_cdn_diag_maf_dif_ch_int
-#define SESSION TST(can_fd58, 9)
+#define SESSION TST(lv_ecu_stat, 9)
 
 /* idle (CDN bit 11) with the tester's session */
 #define IDLE_SESSION (TST(CDN, 11) && SESSION)

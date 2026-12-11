@@ -57,14 +57,14 @@ def inputs(rng, focus=None):
         v[ram("dtc_abc_dtp_con")] = b(0)
         v[ram("lv_er_carb_b4")] = w(rng.getrandbits(16) & ~0x10)
         v[ram("lv_cps_err")] = w(rng.getrandbits(16) & ~0xC0B0)
-        v[ram("can_fd58")] = w((rng.getrandbits(16) | 0x1000) & ~0x4000)
+        v[ram("lv_ecu_stat")] = w((rng.getrandbits(16) | 0x1000) & ~0x4000)
         v[ram("lv_cp_set_close")] = w(rng.getrandbits(16) & ~0x40)
         v[ram("lam_bank_1_lam_up_lam_up_carrier")] = w(rng.getrandbits(16) | 1)
         v[ram("tam_min_diagcp")] = b(0xFF)
         v[ram("cl_mmv_diagcp")] = w(0)
         v[ram("vs_rr")] = b(0)
     else:
-        v[ram("can_fd58")] = w(rng.getrandbits(16) & ~0x4000)
+        v[ram("lv_ecu_stat")] = w(rng.getrandbits(16) & ~0x4000)
     # the flag words
     r2 = rng.getrandbits(16)
     v[ram("lv_err_maf_tps_ratio_2")] = w(r2)

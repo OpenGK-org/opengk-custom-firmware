@@ -7,7 +7,7 @@ freeze-frame list at 0C3DBH (as its callers, below fmy_f_anz; past the
 list the bytes are random RAM and index past the DTC table, into data with
 pointers to code that moves), with the records at 0D0D0H random.
 Reset_Adaptive_LearnedValues runs every entry's reset handler on random
-RAM, with can_fd58 0, the cp ring index 0-15, the freeze-frame count 0-5
+RAM, with lv_ecu_stat 0, the cp ring index 0-15, the freeze-frame count 0-5
 and crc_status 0 (see test_sw_pump_2, test_hi_req).
 """
 import os
@@ -27,7 +27,7 @@ REC = 0xD600
 
 def inputs(rng):
     return {"R12": rng.choice((rng.choice(CODES), rng.choice(CODES), rng.getrandbits(16), 0)),
-            ram("can_fd58"): 0, ram("idx_cp_prs_ring"): bytes([rng.randrange(16)]),
+            ram("lv_ecu_stat"): 0, ram("idx_cp_prs_ring"): bytes([rng.randrange(16)]),
             ram("fmy_f_anz"): bytes([rng.randrange(6)]), ram("crc_status"): 0}
 
 

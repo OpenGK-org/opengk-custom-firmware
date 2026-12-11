@@ -28,10 +28,10 @@ def w(x):
 def inputs(rng):
     v = {n: rng.getrandbits(16) for n in SFRS}
     v["ADCON"] &= ~0x0380                                        # no conversion running
-    for n in ("p_maf_lin_tab", "imob_fa8c", "maf_avg_acc", "maf_avg2_acc", "acp_avg_acc", "maf_raw",
-              "lv_err_com_resp_imob", "can_fd58"):
+    for n in ("p_maf_lin_tab", "p_maf_lin_tab_pag", "v_igk_acc", "vb_acc", "acp_avg_acc", "maf_raw",
+              "lv_err_com_resp_imob", "lv_ecu_stat"):
         v[ram(n)] = w(rng.getrandbits(16))
-    for n in ("ctr_maf_rng", "div_maf_avg2", "div_acp_avg", "div_adc_ch1", "div_adc_ch2", "ctr_maf_fault",
+    for n in ("ctr_igk_low", "div_vb_avg", "div_acp_avg", "div_adc_ch1", "div_adc_ch2", "ctr_adc_ch_err",
               "adc_ch_sel"):
         v[ram(n)] = bytes([rng.getrandbits(8)])
     v[0xFA6A] = bytes(rng.getrandbits(8) for _ in range(32))

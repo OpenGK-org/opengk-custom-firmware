@@ -274,9 +274,9 @@ void Calc_Mis_Rate_Err(void)
             window_b();
         Diag_DTC_Mis();
     }
-    _putbit((lv_cam_err & 0x006C) || (lv_dur_igc_0_err & 0x000F) || (lv_cps_err & 0x0060) || !TST(can_fd58, 12),
+    _putbit((lv_cam_err & 0x006C) || (lv_dur_igc_0_err & 0x000F) || (lv_cps_err & 0x0060) || !TST(lv_ecu_stat, 12),
             B4, 6);
-    _putbit((lv_cam_err & 0x006C) || TST(lv_carb_err, 9) || !TST(can_fd58, 12) || TST(lv_diag_trip_avl_ivvt, 4)
+    _putbit((lv_cam_err & 0x006C) || TST(lv_carb_err, 9) || !TST(lv_ecu_stat, 12) || TST(lv_diag_trip_avl_ivvt, 4)
             || TST(B4, 8), B4, 7);
 }
 

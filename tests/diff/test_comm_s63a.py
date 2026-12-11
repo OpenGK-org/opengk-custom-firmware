@@ -2,7 +2,7 @@
 
 The NVM block (nvm_blk_off/f892) is in RAM (page 3, 0D400H): the request
 and its retry count at 63AH/63BH (0, 3 or random) and at 63CH mostly
-their xor_routine sum (see test_mem_cppwm); can_fd58 bit 2 set in some
+their xor_routine sum (see test_mem_cppwm); lv_ecu_stat bit 2 set in some
 runs. NVM_Save_s63a: each elevated write's address, length and data
 recorded, the sum's xor_routine call, and the recorded source address
 (bl_exec_src_ptr) with the sum it points at. RetC_90000_160: R4:R5.
@@ -26,7 +26,7 @@ def inputs(rng):
     data = bytes((rng.choice((0, 1, rng.getrandbits(8))), rng.choice((0, 2, 3, 4, 0xFF, rng.getrandbits(8)))))
     s = crc(data) if rng.random() < 0.7 else rng.getrandbits(16)
     v[BLK + 0x63A] = data + s.to_bytes(2, "little")
-    v[ram("can_fd58")] = (rng.getrandbits(16) & ~rng.choice((4, 4, 0))).to_bytes(2, "little")
+    v[ram("lv_ecu_stat")] = (rng.getrandbits(16) & ~rng.choice((4, 4, 0))).to_bytes(2, "little")
     v[ram("ccp_engine_flags")] = rng.getrandbits(16).to_bytes(2, "little")
     return v
 

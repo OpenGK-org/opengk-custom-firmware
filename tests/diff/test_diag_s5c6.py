@@ -33,7 +33,7 @@ def inputs(rng):
     data = bytes(rng.getrandbits(8) for _ in range(6))
     s = crc(data) if rng.random() < 0.7 else rng.getrandbits(16)
     v[BLK + 0x5C6] = data + s.to_bytes(2, "little")
-    for n in ("can_fd58", "obd_sf", "lv_fcut_fast"):
+    for n in ("lv_ecu_stat", "obd_sf", "lv_fcut_fast"):
         v[ram(n)] = rng.getrandbits(16).to_bytes(2, "little")
     return v
 

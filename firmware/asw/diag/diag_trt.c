@@ -35,7 +35,7 @@ void NVM_Restore_s56a(void) __asm__("NVM_RESTORE_S56A");
 void Calc_TRT_Word(void)
 {
     BL_Arm_Exec_Magic(0x5C, 0x28);
-    if (TST(can_fd58, 0)) {
+    if (TST(lv_ecu_stat, 0)) {
         ZS_U16(nvm_blk_off) = ZS_U16(bl_cur_addr_lo);
         ZS_U16(nvm_blk_pag) = ZS_U16(bl_cur_addr_hi);
     } else {
@@ -114,7 +114,7 @@ void Calc_TRT_Word(void)
 void NVM_Restore_s00c(void)
 {
     if (nvm_sum(0x0A, 2) != NVM_U16(0x0C) || NVM_U16(0x0A) != Parse_Serial_Nibbles())
-        _putbit(1, can_fd58, 2);
+        _putbit(1, lv_ecu_stat, 2);
 }
 
 /* the run time from the three copies at 0, 2 and 4 that agree */
@@ -132,7 +132,7 @@ void Calc_TRT_Upd(void)
 
 void NVM_Restore_s56a(void)
 {
-    if (!TST(lv_pl, 12) && !TST(can_fd58, 2) && nvm_sum(0x56A, 2) == NVM_U16(0x56C)) {
+    if (!TST(lv_pl, 12) && !TST(lv_ecu_stat, 2) && nvm_sum(0x56A, 2) == NVM_U16(0x56C)) {
         tco_rest = NVM_U8(0x56A);
         ZS_U8(lv_ti_f4a6) = NVM_U8(0x56B);
     } else {

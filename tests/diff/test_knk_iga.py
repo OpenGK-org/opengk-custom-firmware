@@ -49,7 +49,7 @@ def inputs(rng):
          ram("tco"): b(rng.getrandbits(8)),
          ram("lv_cdn_diag_maf_dif_ch_int"): w(rng.getrandbits(16) & ~(0x800 if rng.random() < 0.9 else 0)),
          ram("lv_pl"): w(rng.getrandbits(16) & ~(0x1010 if rng.random() < 0.9 else 0)),
-         ram("can_fd58"): w(rng.getrandbits(16) & ~0x4004 | (0x200 if rng.random() < 0.9 else 0)),
+         ram("lv_ecu_stat"): w(rng.getrandbits(16) & ~0x4004 | (0x200 if rng.random() < 0.9 else 0)),
          ram("lv_cam_ad_avl_nvmy_ivvt"): w(rng.getrandbits(16)),
          ram("lv_iga_tra_knk"): w(rng.getrandbits(16)), ram("lv_ch"): w(rng.getrandbits(16)),
          ram("lv_err_tps_det"): w(rng.getrandbits(16)), ram("lv_lam_c32b"): b(rng.getrandbits(8)),
@@ -120,7 +120,7 @@ def clean(rng, v, c):
     for n_, mask in (("lv_dur_igc_0_err", 0x1FF), ("lv_cam_err", 0x7C0F), ("lv_lam_lim_1_err", 0x2083),
                      ("lv_diag_trip_avl_ivvt", 0x38), ("lv_cdn_diag_maf_dif_ch_int", 0x800), ("lv_pl", 0x10)):
         v[ram(n_)] = w(int.from_bytes(v[ram(n_)], "little") & ~mask)
-    v[ram("can_fd58")] = w(int.from_bytes(v[ram("can_fd58")], "little") | 0x200)
+    v[ram("lv_ecu_stat")] = w(int.from_bytes(v[ram("lv_ecu_stat")], "little") | 0x200)
     for n_ in ("crk_lih_act", "cam_err_lih", "lv_knk_c2fa", "dly_iga_adj_knk_diag", "n_grd", "tps_grd_abs",
                "t_tps_tra_knk"):
         v[ram(n_)] = b(0)

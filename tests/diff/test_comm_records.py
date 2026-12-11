@@ -73,7 +73,7 @@ def single(rng):
 
 def clear(rng):
     v = common(rng)
-    v.update({ram("can_fd58"): w(rng.getrandbits(16)), ram("lv_cdn_diag_maf_dif_ch_int"): w(rng.getrandbits(16)),
+    v.update({ram("lv_ecu_stat"): w(rng.getrandbits(16)), ram("lv_cdn_diag_maf_dif_ch_int"): w(rng.getrandbits(16)),
               # the adaptive reset reaches DiagCP_Acq_Dtp and Calc_Fmy_Count, which need these in range
               ram("idx_cp_prs_ring"): b(rng.randrange(16)), ram("fmy_f_anz"): b(rng.randrange(6))})
     return v

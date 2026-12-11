@@ -46,7 +46,7 @@ def inputs(rng):
     ser = SERIAL if rng.random() < 0.6 else rng.getrandbits(16)
     v[BLK + 0x0A] = summed(rng, ser.to_bytes(2, "little"))
     v[BLK + 0x56A] = summed(rng, bytes(rng.getrandbits(8) for _ in range(2)))
-    for n in ("can_fd58", "lv_pl"):
+    for n in ("lv_ecu_stat", "lv_pl"):
         v[ram(n)] = rng.getrandbits(16).to_bytes(2, "little")
     return v
 

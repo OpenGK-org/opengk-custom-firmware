@@ -69,7 +69,7 @@ void _near Acq_TIA_Mes(void)
 {
     unsigned char r;
 
-    v_tia = (ZS_U16(lv_tco_fa86) & 0x3FF) >> 2;
+    v_tia = (ZS_U16(adc_tia) & 0x3FF) >> 2;
     Get_IP_Byte_Y_Axis(CAL_AT(sst_utal_kf_tal), v_tia);
     tia_mes = Get_IP_Byte_2D_Table(CAL_AT(ip_tia__vtia));
     if (tia_mes > c_tia_max_diag) {
@@ -109,7 +109,7 @@ void _near Acq_TIA_Mes(void)
     }
     if (TST(lv_pl, 4) && TST(lv_pl, 8))
         tia_st = tia;
-    if (!TST(can_fd58, 9) || !TST(sched_flags2, 14))
+    if (!TST(lv_ecu_stat, 9) || !TST(sched_flags2, 14))
         return;
 
     /* plausibility: the timers since the coolant passed its threshold and
@@ -211,7 +211,7 @@ static unsigned step(void)
 
 static _Bool pl_cut(void)
 {
-    return TST(lv_pl, 2) || !TST(can_fd58, 9);
+    return TST(lv_pl, 2) || !TST(lv_ecu_stat, 9);
 }
 
 static void add(unsigned k)
@@ -323,7 +323,7 @@ void _near tco_sub_St5_PUC_Subst(unsigned k)
    the rationality DTCs when the model moved but the measurement didn't */
 static void rationality(void)
 {
-    if (!TST(can_fd58, 9) || !TST(sched_flags2, 14) || TST(ISA, 9))
+    if (!TST(lv_ecu_stat, 9) || !TST(sched_flags2, 14) || TST(ISA, 9))
         return;
     if (TST(CAM, 12) || TST(CAM, 14) || TST(LAM, 1) || TST(LAM, 0)) {
         ZS_U16(dtc_grp_tco) &= 0xDFFF;
@@ -425,7 +425,7 @@ void _near Acq_TCO_Mes(void)
         take_over();
     }
     _putbit(ZS_U8(tco_diag_ena) != 0, ISA, 14);
-    if (TST(can_fd58, 9) && TST(sched_flags2, 14)) {
+    if (TST(lv_ecu_stat, 9) && TST(sched_flags2, 14)) {
         g = tco_mes > ZS_U8(tco_mes_z) ? tco_mes - ZS_U8(tco_mes_z) : ZS_U8(tco_mes_z) - tco_mes;
         ZS_U8(tco_mes_grd) = g;
         ZS_U8(tco_mes_z) = tco_mes;

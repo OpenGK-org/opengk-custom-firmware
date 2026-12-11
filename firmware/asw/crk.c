@@ -68,7 +68,7 @@ static void count(void)
 
 void Diag_DTC_Crk(void)
 {
-    if (!TST(can_fd58, 9) || TST(err, 9))
+    if (!TST(lv_ecu_stat, 9) || TST(err, 9))
         return;
     if (!TST(sched_flags2, 14)) {
         lih = 1;

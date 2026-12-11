@@ -73,7 +73,7 @@ static void sensor(void)
         v_dtp_mes += RING[i];
     v = v_dtp_mes / 10;
     v_dtp_mes = v;
-    if (!TST(can_fd58, 12)) {
+    if (!TST(lv_ecu_stat, 12)) {
         t_v_dtp_mes = 0;
     } else if (v > c_v_dtp_max_diag) {
         t_v_dtp_mes = 0;
@@ -153,7 +153,7 @@ void DiagCP_Acq_Dtp(void)
     if (conf_diagcp == 0)
         return;
     sensor();
-    if (!TST(lv_cdn_diag_maf_dif_ch_int, 11) && TST(can_fd58, 12) && tam >= c_tam_min_diagcp)
+    if (!TST(lv_cdn_diag_maf_dif_ch_int, 11) && TST(lv_ecu_stat, 12) && tam >= c_tam_min_diagcp)
         window();
     if (TST(lv_cps_err, 8)) {
         F874 &= 0xFDFF;

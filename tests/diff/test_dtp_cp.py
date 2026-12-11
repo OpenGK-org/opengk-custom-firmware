@@ -4,7 +4,7 @@ The sample ring (0F7EEH) random 10-bit around a level, its index 0-15;
 the pressure ring (0F80EH) random, its index 0-3; the range and valve
 thresholds (set in calibration) around the mean; the window's spans and
 sample counter around their limits, the noise state 0-4; the flags
-random, can_fd58 bit 14 clear (EEPROM writes); in a fifth of the runs
+random, lv_ecu_stat bit 14 clear (EEPROM writes); in a fifth of the runs
 the window evaluated with the speed at its limit. The DTC routines run as
 they are.
 """
@@ -36,7 +36,7 @@ def inputs(rng):
          ram("idx_cp_prs_ring"): b(rng.randint(0, 15)), ram("idx_dtp_ring"): b(rng.randint(0, 3)),
          ram("adc_cp_prs"): w(rng.getrandbits(16)),
          ram("conf_diagcp"): b(rng.choice((0, 1, 1, 1))),
-         ram("can_fd58"): w(rng.getrandbits(16) & ~0x4000 | (0x1000 if rng.random() < 0.8 else 0)),
+         ram("lv_ecu_stat"): w(rng.getrandbits(16) & ~0x4000 | (0x1000 if rng.random() < 0.8 else 0)),
          ram("lv_cdn_diag_maf_dif_ch_int"): w(rng.getrandbits(16) & ~(0x800 if rng.random() < 0.7 else 0)),
          ram("lv_cps_err"): w(rng.getrandbits(16) & ~(0x43C0 if rng.random() < 0.6 else 0)),
          ram("lv_cam_err"): w(rng.getrandbits(16) & ~(0x180 if rng.random() < 0.6 else 0)),
@@ -65,7 +65,7 @@ def inputs(rng):
         # the window evaluated, the speed exactly at its limit
         vmax = rng.randint(1, 255)
         v.update({ram("nr_dtp_con_diag_sample"): b(0), ram("lv_cps_err"): w(0), ram("lv_cam_err"): w(0),
-                  ram("lv_inh_int_puc_1"): w(0), ram("lv_cdn_diag_maf_dif_ch_int"): w(0), ram("can_fd58"): w(0x1000),
+                  ram("lv_inh_int_puc_1"): w(0), ram("lv_cdn_diag_maf_dif_ch_int"): w(0), ram("lv_ecu_stat"): w(0x1000),
                   ram("tam"): b(0xFF), ram("vs"): b(0), ram("vs_dtp_max_diag"): b(vmax),
                   ram("maf_cps"): w(100), ram("maf_cps_max_diag"): w(200), ram("maf_cps_min_diag"): w(50),
                   ram("v_dtp"): w(rng.randint(1, 1023))})

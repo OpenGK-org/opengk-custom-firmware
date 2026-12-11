@@ -64,7 +64,7 @@ void NVM_Restore_s4c2(void)
     unsigned char st;
     int found;
 
-    if (TST(lv_pl, 12) || nvm_sum(0x4C2, 0xA6) != NVM_U16(0x568) || TST(can_fd58, 2)) {
+    if (TST(lv_pl, 12) || nvm_sum(0x4C2, 0xA6) != NVM_U16(0x568) || TST(lv_ecu_stat, 2)) {
         Calc_Ready_DC_Ctr();
         return;
     }

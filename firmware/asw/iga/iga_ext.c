@@ -50,7 +50,7 @@ void Init_IGA_Dif_Min_Ext(void)
     iga_dif_min_ext_lim = 0xFF;
 }
 
-/* While an external limit applies (can_fd58 bit 9) and it is calibrated on
+/* While an external limit applies (lv_ecu_stat bit 9) and it is calibrated on
    or a fault is present: the retard allowed by the lowest of the four
    external requests (at most 7Fh), at least the torque-model retard.
    FFh (none) without a fault. */
@@ -60,7 +60,7 @@ void Calc_IGA_Dif_Min_Ext_Lim(void)
     unsigned char k;
     unsigned r;
 
-    if (!TST(can_fd58, 9))
+    if (!TST(lv_ecu_stat, 9))
         return;
     if (lc_iga_min_ext_lim_man == 0 && !TST(lv_dur_igc_0_err, 13) &&
         !TST(lv_dur_igc_0_err, 14) && !TST(lv_amp_ad_rst, 13) &&

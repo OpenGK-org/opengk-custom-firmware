@@ -2,7 +2,7 @@
 
 The NVM block (nvm_blk_off/f892) is in RAM (page 3, 0D400H; the offset's
 bits 14/15 either way): 2AH bytes at 1CEH mostly with their xor_routine
-sum at 1F8H (see test_mem_cppwm); can_fd58 bit 2 random. The save's
+sum at 1F8H (see test_mem_cppwm); lv_ecu_stat bit 2 random. The save's
 recorded source address (bl_exec_src_ptr) is left out (the C's stack frame
 is not the assembly's); every elevated write the save makes is compared
 (watch: offset, page, length and the bytes written, the sum's included).
@@ -26,7 +26,7 @@ def inputs(rng):
     return {ram("nvm_blk_off"): ((BLK & 0x3FFF) | rng.choice((0, 0x4000, 0xC000))).to_bytes(2, "little"),
             ram("nvm_blk_pag"): (3).to_bytes(2, "little"),
             BLK + 0x1CE: data + s.to_bytes(2, "little"),
-            ram("can_fd58"): rng.getrandbits(16).to_bytes(2, "little")}
+            ram("lv_ecu_stat"): rng.getrandbits(16).to_bytes(2, "little")}
 
 
 M = [(0xE7A4, 0xE7A6)]

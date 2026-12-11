@@ -69,7 +69,7 @@ def inputs(rng):
         v[ram(n)] = b(2 * rng.randrange(10))
     for n in ("lv_pl", "lv_cdn_diag_maf_dif_ch_int", "lv_err_tps_det", "lv_cam_err", "lv_cps_err", "lv_dur_igc_0_err",
               "lv_amp_ad_rst", "lv_lam_lim_1_err", "state_lam_ctl", "lv_ch", "abs_def", "obd_sf", "lv_maf_trim",
-              "state_out_req", "lv_conf_mis", "can_fd58"):
+              "state_out_req", "lv_conf_mis", "lv_ecu_stat"):
         v[ram(n)] = w(rng.getrandbits(16))
     if rng.random() < 0.5:
         # the diagnosis running, its steady-state windows wide open

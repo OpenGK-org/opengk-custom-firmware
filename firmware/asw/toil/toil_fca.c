@@ -96,7 +96,7 @@ static void stuck(void)
 {
     if (tco_st >= c_tco_st_max_toil_stuck_diag || TST(lv_cdn_diag_maf_dif_ch_int, 11) || TST(lv_pl, 4))
         return;
-    if (!TST(can_fd58, 9) || !TST(sched_flags2, 14) || TST(mwss, 13)) {
+    if (!TST(lv_ecu_stat, 9) || !TST(sched_flags2, 14) || TST(mwss, 13)) {
         _putbit(1, mwss, 13);
         return;
     }
@@ -121,7 +121,7 @@ static void stuck(void)
 
 static void plaus(void)
 {
-    if (!TST(can_fd58, 9) || !TST(sched_flags2, 14) || TST(lv_cdn_diag_maf_dif_ch_int, 11) ||
+    if (!TST(lv_ecu_stat, 9) || !TST(sched_flags2, 14) || TST(lv_cdn_diag_maf_dif_ch_int, 11) ||
         TST(lv_pl, 4) || TST(lv_cam_err, 12) || TST(lv_lam_lim_1_err, 1) || TST(lv_cam_err, 13) ||
         TST(lv_cam_err, 14) || TST(mwss, 5) || TST(bus, 9) || TST(bus, 10))
         return;
@@ -140,7 +140,7 @@ static void plaus(void)
 
 void Diag_TOIL(void)
 {
-    if (TST(can_fd58, 9) && TST(sched_flags2, 14))
+    if (TST(lv_ecu_stat, 9) && TST(sched_flags2, 14))
         range();
     stuck();
     plaus();

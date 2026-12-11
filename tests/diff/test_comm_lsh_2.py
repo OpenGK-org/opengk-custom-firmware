@@ -68,7 +68,7 @@ def temp(rng):
          h: w(rng.choice((4, 4, 4, 3, rng.getrandbits(16)))) + b(pwm),
          ram("lv_cam_ad_di_ivvt"): w(di), ram("vb"): b(vb), ram("teg_dyn"): w(teg),
          ram("maf_kgh"): w(rng.getrandbits(16)),
-         ram("can_fd58"): w((rng.getrandbits(16) | (0x200 if ok else 0)) & ~0x4000),
+         ram("lv_ecu_stat"): w((rng.getrandbits(16) | (0x200 if ok else 0)) & ~0x4000),
          ram("lv_pl"): w(rng.getrandbits(16) & (~0x10 if ok else 0xFFFF)),
          ram("lv_cdn_diag_maf_dif_ch_int"): w(rng.getrandbits(16) & (~0x800 if ok else 0xFFFF)),
          ram("lv_cat_diag_inh_1"): w(rng.getrandbits(16) & (~0x200 if ok else 0xFFFF)),

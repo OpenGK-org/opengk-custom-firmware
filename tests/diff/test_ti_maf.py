@@ -5,7 +5,7 @@ The identifier each handler knows, or a random one; the data byte (at
 tester, standstill and idle bits set in most runs, the other flags, the
 temperatures and the counters random (the idle injection offset near its
 limits; a fifth of the runs of 0e46bc the offset's request with its
-conditions met). can_fd58 bit 14 stays clear (EEPROM writes).
+conditions met). lv_ecu_stat bit 14 stays clear (EEPROM writes).
 """
 import os
 import sys
@@ -50,7 +50,7 @@ def inputs(fn):
         v = {"R12": (rng.getrandbits(8) << 8 if rng.random() < 0.3 else 0) | i, "R13": DATA,
              DATA: b(rng.choice((0, 1, 0xFF, 0xFE, 2, rng.getrandbits(8)))),
              ram("kwp_msg_len"): w(rng.choice((4, 4, 3, 3, rng.getrandbits(16)))),
-             ram("can_fd58"): w(int.from_bytes(flags(rng, (9,), ()), "little") & ~0x4000),
+             ram("lv_ecu_stat"): w(int.from_bytes(flags(rng, (9,), ()), "little") & ~0x4000),
              ram("lv_cdn_diag_maf_dif_ch_int"): flags(rng, (11, 14), ()),
              ram("state_out_req"): flags(rng, (), (0,)), ram("lv_conf_mis"): w(rng.getrandbits(16)),
              ram("lv_maf_trim"): w(rng.getrandbits(16)), ram("lv_asr_req"): w(rng.getrandbits(16)),
@@ -70,7 +70,7 @@ def inputs(fn):
                      cal("c_conf_vs"): b(rng.choice((0, 1, 2)))}}
         if fn == "KWP_App_Handler_0e46bc" and rng.random() < 0.2:
             # the idle injection offset, its conditions met
-            v.update({"R12": 0x90, ram("kwp_msg_len"): w(4), ram("can_fd58"): w(0x200),
+            v.update({"R12": 0x90, ram("kwp_msg_len"): w(4), ram("lv_ecu_stat"): w(0x200),
                       ram("lv_cdn_diag_maf_dif_ch_int"): w(0x4000), ram("lv_conf_mis"): w(0),
                       ram("vs"): b(0), ram("tco"): b(0xFF), ram("lv_cam_err"): w(0), ram("lv_dur_igc_0_err"): w(0),
                       ram("ti_co_is"): w(rng.choice((-0x200, -0x1FD, -0x1FC, -0x1FB, 0x1F8, 0x1F9, 0x1FA,

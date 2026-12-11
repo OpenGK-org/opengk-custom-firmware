@@ -42,7 +42,7 @@ def isa(rng):
               ram("lv_iga_tra_knk"): w(rng.getrandbits(16) | rng.choice((0x200, 0x200, 0))),
               ram("opg_sp_mdl_isa"): w(m), ram("opg_sp_tra_st_mdl_isa"): w(t),
               ram("lv_iga_dif_max_er"): w(rng.getrandbits(16) & ~rng.choice((0x4000, 0x4000, 0))),
-              ram("lv_cdn_diag_maf_dif_ch_int"): w(rng.getrandbits(16)), ram("can_fd58"): w(rng.getrandbits(16)),
+              ram("lv_cdn_diag_maf_dif_ch_int"): w(rng.getrandbits(16)), ram("lv_ecu_stat"): w(rng.getrandbits(16)),
               ram("lv_err_tps_det"): w(rng.getrandbits(16)), ram("lv_ct"): w(rng.getrandbits(16)),
               ram("lv_cat_diag_inh_1"): w(rng.getrandbits(16)),
               "cal": {cal("lc_opg_isa_man"): b(rng.choice((0, 0, 0, 1, 2))),

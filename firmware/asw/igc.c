@@ -83,7 +83,7 @@ void Diag_IGC_Duration(void)
         igc_diag_mis &= ~BIT(c);
 
     if ((ZS_U16(lv_inj_pattern) & 0xFF) || (U8(msk_inj_cyl_ok) & 0x0F) || TST(lv_cdn_diag_maf_dif_ch_int, 11) ||
-        TST(lv_pl, 4) || !TST(can_fd58, 11) || TST(lv_cam_err, 2) || TST(lv_cam_err, 3) || TST(lv_cam_err, 6) ||
+        TST(lv_pl, 4) || !TST(lv_ecu_stat, 11) || TST(lv_cam_err, 2) || TST(lv_cam_err, 3) || TST(lv_cam_err, 6) ||
         mpl_iga_act != 0) {
         hold = 0x14;
         return;

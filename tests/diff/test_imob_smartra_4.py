@@ -18,7 +18,7 @@ def inputs(rng):
     return {ram("nvm_blk_off"): rng.getrandbits(16).to_bytes(2, "little"),
             ram("nvm_blk_pag"): rng.getrandbits(16).to_bytes(2, "little"),
             ram("lv_conf_mis"): rng.getrandbits(16).to_bytes(2, "little"),
-            ram("can_fd58"): 0}
+            ram("lv_ecu_stat"): 0}
 
 
 TESTS = [Case("SMARTRA_disable", inputs, returns=(), runs=200),

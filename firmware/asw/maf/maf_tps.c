@@ -50,8 +50,8 @@ void Reset_sum_maf_tps_plaus_diag_2_9f0(void)
 
 void Diag_MAF_Sensor(void)
 {
-    if (TST(can_fd58, 9) && !TST(lv_cdn_diag_maf_dif_ch_int, 11) && !TST(lv_pl, 4) &&
-        TST(can_fd58, 11) &&
+    if (TST(lv_ecu_stat, 9) && !TST(lv_cdn_diag_maf_dif_ch_int, 11) && !TST(lv_pl, 4) &&
+        TST(lv_ecu_stat, 11) &&
         !(ZS_U8(res_isa_2) == 2 && TST(lv_dur_igc_0_err, 14) && (ZS_U8(res_isa_1) == 4 || ZS_U8(res_isa_1) == 1))) {
         if (maf_kgh_mes > c_maf_max_diag) {
             ZS_U8(dtc_test_result) = 1;
@@ -83,7 +83,7 @@ static int ratio_out(void)
 
 void Diag_MAF_TPS_Ratio(void)
 {
-    if (n_32 <= c_n_min_ratio_chk || !TST(can_fd58, 12)) {
+    if (n_32 <= c_n_min_ratio_chk || !TST(lv_ecu_stat, 12)) {
         _putbit(0, err2, 2);
     } else if (TST(lv_cps_err, 5) || TST(lv_cps_err, 6) || TST(lv_err_tps_det, 4) || TST(amp, 11) ||
                TST(lv_dur_igc_0_err, 13) || TST(lv_dur_igc_0_err, 14) || TST(lv_cam_err, 10) ||

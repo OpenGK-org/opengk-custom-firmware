@@ -4,7 +4,7 @@ Check_N_Window gets a 4-byte window in RAM (n high often 0, the bytes
 near n_32 and maf_word_byte_1_). Task_IV_Combustion's callees run as they are;
 the freeze-frame list (0C3DBH) they read stays below 60h entries of the
 "DTC table" at 5230H, past which it reads code that moved (comm_record),
-and can_fd58 is 0 (bit 14 starts EEPROM writes through the bootloader,
+and lv_ecu_stat is 0 (bit 14 starts EEPROM writes through the bootloader,
 which the simulator doesn't finish).
 """
 import os
@@ -28,7 +28,7 @@ def window(rng):
 
 
 def ff_list(rng):
-    return {0xC3DB: bytes(rng.randrange(0, 0x60) for _ in range(5)), ram("can_fd58"): 0}
+    return {0xC3DB: bytes(rng.randrange(0, 0x60) for _ in range(5)), ram("lv_ecu_stat"): 0}
 
 
 TESTS = [

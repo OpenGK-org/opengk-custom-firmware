@@ -3,7 +3,7 @@
 The IVVT workers run as they are on random RAM, with the inhibit byte 0
 or 1, state_ivvt 0-4 or random, the event ring indexes random (full and
 not), R6 random (IVVT_OCV_Meas_1 reads its caller's RL6), and the usual
-bounds: can_fd58 0, the cp ring index 0-15, the freeze-frame count 0-5,
+bounds: lv_ecu_stat 0, the cp ring index 0-15, the freeze-frame count 0-5,
 crc_status 0 (see test_sw_pump_2, test_hi_req). p_ivvt_cam_m/_s hold the
 intake cam structures (0CADAH, 0CBCAH), as the firmware keeps them: some
 workers run before a group sets them, and a random pointer can read
@@ -34,7 +34,7 @@ def inputs(rng):
          ram("p_ivvt_cam_m"): (0xCADA).to_bytes(2, "little"),
          ram("p_ivvt_cam_s"): (0xCBCA).to_bytes(2, "little"),
          ram("ctr_rev_clc_ivvt"): bytes([rng.choice((0, 1, 0xFF, rng.getrandbits(8)))]),
-         ram("can_fd58"): 0, ram("idx_cp_prs_ring"): bytes([rng.randrange(16)]),
+         ram("lv_ecu_stat"): 0, ram("idx_cp_prs_ring"): bytes([rng.randrange(16)]),
          ram("fmy_f_anz"): bytes([rng.randrange(6)]), ram("crc_status"): 0}
     if rng.random() < 0.4:
         v["cal"] = {cal("lc_ena_dly_mes_clc_ivvt"): bytes([rng.choice((0, 1))])}

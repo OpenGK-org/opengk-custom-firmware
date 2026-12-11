@@ -17,7 +17,7 @@ WORDS = ("amp", "tqi_ref_lamb_scc", "eff_iga_min", "tqi_sp", "tqi_asr_fast", "tq
          "tqi_msr", "tq_msr_int", "n_sp_is", "n_C93C", "tqi_asr_req", "tqi_msr_req", "tq_loss",
          "t_msr", "tqi_add_act", "tqi_gs_slow_dec", "tqi_n_max", "tqi_min_req",
          "tqi_gs_slow_inc", "tqi_req_tra", "tqi_gs_fast_dec", "tqi_gs_fast_inc",
-         "lv_pl", "lv_asr_act", "lv_asr_req", "can_fd58", "lv_dur_igc_0_err", "lv_cam_err",
+         "lv_pl", "lv_asr_act", "lv_asr_req", "lv_ecu_stat", "lv_dur_igc_0_err", "lv_cam_err",
          "lv_cps_err", "lv_cdn_diag_maf_dif_ch_int")
 BYTES = ("n_32", "tco", "tqi_tcs_can", "tqi_msr_can", "vs")
 EDGES = (0, 1, 0x7FFF, 0x8000, 0x8001, 0xFFFF, 0xFFFE)

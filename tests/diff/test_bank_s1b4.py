@@ -3,7 +3,7 @@
 The NVM block (nvm_blk_off/f892) is in RAM (page 3, 0D400H), as in
 test_diag_s5c6: 12 bytes at 1B4H, mostly with their xor_routine sum at
 1C0H, the offset and factor words drawn around their calibrated limits.
-conf_lam, conf_cat_eff and conf_ad_rst 0, 1, 2 or random; can_fd58 bit 2
+conf_lam, conf_cat_eff and conf_ad_rst 0, 1, 2 or random; lv_ecu_stat bit 2
 and lv_pl bit 12 random. The save's recorded source address
 (bl_exec_src_ptr) and the sum it points at are compared; it runs
 Calc_Ctr_Stop_FSD_2 and Filt_Lam_Dly_I_Ad on random RAM.
@@ -37,7 +37,7 @@ def inputs(rng):
             ram("nvm_blk_pag"): w(3),
             BLK + 0x1B4: data + w(s),
             ram("conf_lam"): small(), ram("conf_cat_eff"): small(), ram("conf_ad_rst"): small(),
-            ram("can_fd58"): w(rng.getrandbits(16)), ram("lv_pl"): w(rng.getrandbits(16)),
+            ram("lv_ecu_stat"): w(rng.getrandbits(16)), ram("lv_pl"): w(rng.getrandbits(16)),
             ram("lv_conf_mis"): w(rng.getrandbits(16)),
             "cal": {cal("c_ti_ad_add_min"): w(amin), cal("c_ti_ad_add_max"): w(amax),
                     cal("c_ti_ad_fac_min"): w(fmin), cal("c_ti_ad_fac_max"): w(fmax),

@@ -47,7 +47,7 @@ void Set_Conf_VIN_Diag(unsigned r8 __attribute__((c166_regparam("R8"))))
     unsigned i;
 
     conf_vin_diag = c;
-    if (!TST(can_fd58, 9) || TST(lv_crk_tooth_err, 11) || conf_mil_fmy_sam != 3 || c == 0)
+    if (!TST(lv_ecu_stat, 9) || TST(lv_crk_tooth_err, 11) || conf_mil_fmy_sam != 3 || c == 0)
         return;
     for (i = 0; i < 17; i++) {
         if (VIN(i) != 0xFF) {

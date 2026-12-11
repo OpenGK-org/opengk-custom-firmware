@@ -109,7 +109,7 @@ void Imob_State_Tick(void)
             U16(ctr_dly_lock_imob)--;
         }
     }
-    if (!TST(can_fd58, 9) && TST(imob_bw, 2)) {
+    if (!TST(lv_ecu_stat, 9) && TST(imob_bw, 2)) {
         if (U8(ctr_dly_secu_2_imob) < c_dly_secu_2_imob) {
             U8(ctr_dly_secu_2_imob)++;
         } else {
@@ -120,7 +120,7 @@ void Imob_State_Tick(void)
             _putbit(0, lv_fmy_imob, 1);
         }
     }
-    if (!TST(lv_fmy_imob, 13) && !TST(imob_bw, 8) && TST(can_fd58, 9) && n_32 == 0 && !TST(lv_fmy_imob, 1)) {
+    if (!TST(lv_fmy_imob, 13) && !TST(imob_bw, 8) && TST(lv_ecu_stat, 9) && n_32 == 0 && !TST(lv_fmy_imob, 1)) {
         if (U8(ctr_dly_secu_a_imob) == 0)
             _putbit(1, lv_fmy_imob, 13);
         else
@@ -145,7 +145,7 @@ static void lih_timer(unsigned char t)
 /* step 0: the entry starts (the pedal released) */
 void _near Imob_Lih_Start(void)
 {
-    if (!TST(can_fd58, 9))
+    if (!TST(lv_ecu_stat, 9))
         return;
     U16(pin_lih_imob) = 0;
     U8(ctr_press_lih_imob) = 0;
@@ -301,7 +301,7 @@ void _near L_BCC10(void)
         SMARTRA_clear_comms_timeout_flags();
         CMD = 1;
     }
-    if (!TST(can_fd58, 9) && CMD != 0) {
+    if (!TST(lv_ecu_stat, 9) && CMD != 0) {
         CMD = 0;
         if (!TST(BW, 2))
             _putbit(1, BW, 8);

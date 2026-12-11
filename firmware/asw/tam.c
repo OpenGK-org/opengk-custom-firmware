@@ -40,7 +40,7 @@ void Acq_TAM(void)
    temperature less c_tam_ofs */
 void Acq_TAM_2(void)
 {
-    if (!TST(can_fd58, 9))
+    if (!TST(lv_ecu_stat, 9))
         return;
     if (tam >= tia) {
         tam = tia;
@@ -82,7 +82,7 @@ void Calc_TAM_Min_DiagCP_9958(void)
 
 void Restore_TAM_NVM(void)
 {
-    if (TST(lv_pl, 12) || TST(can_fd58, 2))
+    if (TST(lv_pl, 12) || TST(lv_ecu_stat, 2))
         Set_tam_874();
     else
         tam = NVM_U8(0x643);

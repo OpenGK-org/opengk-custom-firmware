@@ -73,7 +73,7 @@ void OBD_Set_SysFlags(void)
     else
         _putbit(0, obd_sf, 8);
     _putbit(0, obd_sf, 14);
-    if (!TST(can_fd58, 9)) {
+    if (!TST(lv_ecu_stat, 9)) {
         mil(0);
         _putbit(0, obd_sf, 12);
     } else if (TST(lv_cdn_diag_maf_dif_ch_int, 11)) {

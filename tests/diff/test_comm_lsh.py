@@ -66,7 +66,7 @@ def temp(rng):
     return {REC: bytes(r), ram("p_lam_bank1"): w(REC),
             ram("lv_cam_ad_di_ivvt"): w(rng.getrandbits(16)), ram("vb"): b(vb), ram("temp_cat_word"): w(tc),
             ram("maf_kgh"): w(rng.getrandbits(16)),
-            ram("can_fd58"): w((rng.getrandbits(16) | (0x200 if ok else 0)) & ~0x4000),
+            ram("lv_ecu_stat"): w((rng.getrandbits(16) | (0x200 if ok else 0)) & ~0x4000),
             ram("lv_pl"): w(rng.getrandbits(16) & (~0x10 if ok else 0xFFFF)),
             ram("lv_cdn_diag_maf_dif_ch_int"): w(rng.getrandbits(16) & (~0x800 if ok else 0xFFFF)),
             ram("lv_cat_diag_inh_1"): w(rng.getrandbits(16) & (~0x800 if ok else 0xFFFF)),
@@ -94,7 +94,7 @@ def ena(rng):
             ram("ls_down_cur_carrier"): w(rng.getrandbits(16) | (1 if rng.random() < 0.8 else 0)),
             ram("tco"): b(t), ram("vs"): b(v), ram("lv_cat_diag_cond"): b(k),
             ram("lv_cat_diag_inh_1"): w(rng.getrandbits(16)),
-            ram("can_fd58"): w(rng.getrandbits(16) & ~0x4000),
+            ram("lv_ecu_stat"): w(rng.getrandbits(16) & ~0x4000),
             ram("lv_cam_ad_di_ivvt"): w(rng.getrandbits(16)), "cal": c}
 
 

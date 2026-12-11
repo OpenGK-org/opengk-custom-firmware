@@ -17,7 +17,7 @@ void ClrBits_lv_amp_ad_rst_d76(void) __asm__("CLRBITS_LV_AMP_AD_RST_D76");
 
 void NVM_Restore_s5ce(void)
 {
-    if (TST(lv_pl, 12) || TST(can_fd58, 2) || NVM_U16(0x5D0) != nvm_sum(0x5CE, 2)) {
+    if (TST(lv_pl, 12) || TST(lv_ecu_stat, 2) || NVM_U16(0x5D0) != nvm_sum(0x5CE, 2)) {
         ClrBits_lv_amp_ad_rst_d76();
         return;
     }

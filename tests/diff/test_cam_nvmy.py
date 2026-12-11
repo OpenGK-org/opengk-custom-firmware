@@ -45,7 +45,7 @@ def inputs(rng):
             BLK + 0x582: data + w(s),
             ram("cam_ref_ivvt_in_1_byte_1_"): b(f6d1), ram("cam_ad_ivvt_in_1_byte_1_"): b(rng.getrandbits(8)),
             ram("conf_ad_rst"): b(rng.choice((0, 0, 1))),
-            ram("lv_pl"): w(rng.getrandbits(16)), ram("can_fd58"): w(rng.getrandbits(16) & ~4),
+            ram("lv_pl"): w(rng.getrandbits(16)), ram("lv_ecu_stat"): w(rng.getrandbits(16) & ~4),
             ram("lv_cam_ad_avl_nvmy_ivvt"): w(rng.getrandbits(16)), ram("lv_dc_rbm"): w(rng.getrandbits(16)),
             "cal": {cal("c_cam_hys_req_ad_ext"): b(rng.getrandbits(6)),
                     cal("c_cam_dif_min_req_ad_ext"): b(rng.getrandbits(6)),

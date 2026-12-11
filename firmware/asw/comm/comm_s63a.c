@@ -1,7 +1,7 @@
 /*
  * The NVM block's bytes at 63AH/63BH (kwp_c365, kwp_c366: a pending
  * request and its retry count) with their xor_routine sum at 63CH: the
- * restore (cleared when can_fd58 bit 2 is set or the sum is wrong; a
+ * restore (cleared when lv_ecu_stat bit 2 is set or the sum is wrong; a
  * pending request sets ccp_engine_flags bit 9 and counts its retries, the
  * third clears it) and the save; and the constant 90000H (R4:R5).
  *
@@ -25,7 +25,7 @@ unsigned long RetC_90000_160(void)
 void NVM_Restore_s63a(void)
 {
     _putbit(0, ccp_engine_flags, 9);
-    if (TST(can_fd58, 2) || NVM_U16(0x63C) != nvm_sum(0x63A, 2)) {
+    if (TST(lv_ecu_stat, 2) || NVM_U16(0x63C) != nvm_sum(0x63A, 2)) {
         req = 0;
         tries = 0;
         return;

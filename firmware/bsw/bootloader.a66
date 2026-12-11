@@ -186,8 +186,8 @@ secacc_fail_count      EQU  0E7C2H
 kwp_e7c3               EQU  0E7C3H
 bl_download_substate   EQU  0E7C4H
 bl_prog_session_state  EQU  0E7C5H
-lv_maf_e7fc            EQU  0E7FCH
-lv_maf_e7fe            EQU  0E7FEH
+rst_cause              EQU  0E7FCH
+rst_cause_inv          EQU  0E7FEH
 g_f200                 EQU  0F200H
 g_f202                 EQU  0F202H
 g_f204                 EQU  0F204H
@@ -1830,9 +1830,9 @@ BL_Unused_IntVector_Reti_3:
 NMITRAP_handler_body:
         MOV DPP3,#DATA16 03H
         MOV MDH,0FFACH
-        MOV lv_maf_e7fc,MDH
+        MOV rst_cause,MDH
         XOR MDH,0FF1EH
-        MOV lv_maf_e7fe,MDH
+        MOV rst_cause_inv,MDH
         MOV WDTCON,#DATA16 0FF00H
         SRVWDT
         MOV MDH,#DATA16 0FFH

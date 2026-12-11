@@ -83,7 +83,7 @@ void _near Diag_DTC_Cam(void)
         *(unsigned *)(pm + 0x10) = 0xF6D4;
         *(int *)(pm + 0x12) = cam_ad_ivvt_in_1;
     }
-    if (!TST(can_fd58, 9) || !TST(sched_flags2, 14) || TST(lv_cam_err, 5) || TST(lv_crk_tooth_err, 7) ||
+    if (!TST(lv_ecu_stat, 9) || !TST(sched_flags2, 14) || TST(lv_cam_err, 5) || TST(lv_crk_tooth_err, 7) ||
         TST(lv_crk_tooth_err, 9))
         return;
     ctr = cam_1_edge_ctr;

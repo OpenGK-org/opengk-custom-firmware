@@ -135,7 +135,7 @@ void _near L_A3636(void)
 
 void SMARTRA_comms_timeout_monitor(void)
 {
-    if (!TST(can_fd58, 9)) {
+    if (!TST(lv_ecu_stat, 9)) {
         if (TST(ERR, 1))
             SMARTRA_tx_begin();
         return;

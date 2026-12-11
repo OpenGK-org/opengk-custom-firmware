@@ -41,7 +41,7 @@ def inputs(rng):
     v[BLK + 0x1FA] = data + s.to_bytes(2, "little")
     for n in ("conf_cp", "conf_ad_rst"):
         v[ram(n)] = bytes([rng.choice((0, 0, 1, rng.getrandbits(8)))])
-    for n in ("lv_pl", "can_fd58"):
+    for n in ("lv_pl", "lv_ecu_stat"):
         v[ram(n)] = (rng.getrandbits(16) & rng.getrandbits(16)).to_bytes(2, "little")
     return v
 

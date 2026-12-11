@@ -25,7 +25,7 @@ _Bool Diag_DTC_SLV_IVVT(unsigned char code) __asm__("DIAG_DTC_SLV_IVVT");
 
 void Calc_Inj_Pattern(void)
 {
-    if (!TST(can_fd58, 9)) {
+    if (!TST(lv_ecu_stat, 9)) {
         nr_pat = 8;
     } else {
         unsigned char m = nr_pat_sel_cyl > nr_pat_eng_rev ? nr_pat_sel_cyl : nr_pat_eng_rev;
@@ -131,7 +131,7 @@ _Bool Diag_DTC_SLV_IVVT(unsigned char code)
 
 void Diag_IVVT_Mec_Eval(void)
 {
-    _putbit(!(TST(can_fd58, 9) && TST(can_fd58, 11) &&
+    _putbit(!(TST(lv_ecu_stat, 9) && TST(lv_ecu_stat, 11) &&
               (lc_ocv_diag_es != 0 || (!TST(lv_cdn_diag_maf_dif_ch_int, 11) && !TST(lv_pl, 4)))),
             trip, 0);
     _putbit((TST(lv_cam_err, 5) && c_t_ast_inh_lih_ivvt < t_ast) || TST(lv_cam_err, 6) ||

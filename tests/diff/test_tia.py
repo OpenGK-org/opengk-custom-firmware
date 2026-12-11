@@ -70,7 +70,7 @@ def inputs(rng):
     v.update({ram("tco_adc_sum"): w(rng.getrandbits(rng.choice((8, 10, 16)))),
               ram("tco_adc_cnt"): b(rng.choice((0, 1, 4, 16, 64, rng.getrandbits(8)))),
               ram("sched_flags2"): w(rng.getrandbits(16) | (0x4000 if rng.random() < 0.7 else 0)),
-              ram("can_fd58"): w((rng.getrandbits(16) | (0x200 if rng.random() < 0.7 else 0)) & ~0x4000),
+              ram("lv_ecu_stat"): w((rng.getrandbits(16) | (0x200 if rng.random() < 0.7 else 0)) & ~0x4000),
               ram("lv_pl"): w(rng.getrandbits(16)),
               ram("lv_cdn_diag_maf_dif_ch_int"): w(rng.getrandbits(16)),
               ram("tia"): b(rng.getrandbits(8)), ram("tco"): b(t), ram("tco_mes_z"): b(z),

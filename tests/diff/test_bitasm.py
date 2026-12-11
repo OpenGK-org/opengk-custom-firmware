@@ -4,7 +4,7 @@ SID 21h's local identifiers: each supported one (and random ones), LID
 90h's index 0-6; the status bits random, the values scaled from random
 RAM. Calc_Inh_IV_AS and the I/O control: each local identifier they
 know (and random ones), the request length 3, 4 or random, the session
-bit (can_fd58 bit 9) set in most runs, the configuration bits random, the
+bit (lv_ecu_stat bit 9) set in most runs, the configuration bits random, the
 values on their limits (ti_co_is, the coolant temperature on its minimum,
 kwp_c360 0, 1 or random); the reply buffer at 0E100H, its first byte 1 in
 most runs.
@@ -43,7 +43,7 @@ def common(rng, lids):
          BUF: bytes([1 if lid in (0x95, 0x96) and rng.random() < 0.8 else rng.getrandbits(8)])
          + bytes(rng.getrandbits(8) for _ in range(9)),
          ram("kwp_msg_len"): w(rng.choice((3, 3, 4, 4, rng.getrandbits(16)))),
-         ram("can_fd58"): w(rng.getrandbits(16) | (0x200 if rng.random() < 0.8 else 0)),
+         ram("lv_ecu_stat"): w(rng.getrandbits(16) | (0x200 if rng.random() < 0.8 else 0)),
          ram("kwp_lid90_idx"): b(rng.randint(0, 6)),
          ram("kwp_c360"): b(rng.choice((0, 1, rng.getrandbits(8)))),
          ram("conf_cp"): b(rng.choice((0, 1, rng.getrandbits(8)))),

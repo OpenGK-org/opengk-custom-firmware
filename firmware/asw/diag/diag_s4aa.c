@@ -22,7 +22,7 @@ void Restore_ER_Adapt(void)
     unsigned i;
 
     if (!TST(lv_conf_mis, 2) || (TST(lv_pl, 12) && conf_ad_rst != 0 && conf_ad_rst != 2) ||
-        TST(can_fd58, 2) || NVM_U16(0x4C0) != nvm_sum(0x4AA, 0x16)) {
+        TST(lv_ecu_stat, 2) || NVM_U16(0x4C0) != nvm_sum(0x4AA, 0x16)) {
         Calc_ER_Thd_Adapt();
         return;
     }

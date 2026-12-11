@@ -34,7 +34,7 @@ void Restore_Evap_Ctrs(void)
 {
     unsigned i;
 
-    if (!TST(can_fd58, 2) && nvm_sum(0x200, NCTR) == NVM_U16(0x20E) && lc_ctr_evap_rst == 0) {
+    if (!TST(lv_ecu_stat, 2) && nvm_sum(0x200, NCTR) == NVM_U16(0x20E) && lc_ctr_evap_rst == 0) {
         for (i = 0; i < NCTR; i++)
             CTR[i] = NVM_U8(0x200 + i);
     } else {

@@ -16,7 +16,7 @@ REF = "677d150"     # last commit with the assembly version
 def inputs(rng):
     return {ram("nvm_blk_off"): rng.getrandbits(16).to_bytes(2, "little"),
             ram("nvm_blk_pag"): rng.getrandbits(16).to_bytes(2, "little"),
-            ram("can_fd58"): 0}
+            ram("lv_ecu_stat"): 0}
 
 
 TESTS = [Case("NVM_Save_s56e", inputs, returns=(), runs=1000, watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15"),)),

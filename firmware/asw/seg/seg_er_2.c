@@ -171,7 +171,7 @@ void _near Calc_Mis_Detect_Cond(void)
     _putbit(1, ACT, 15);
     if (TST(IGA, 2) || ZS_U8(n_32_z_er) < c_n_min_er || n_32 > c_n_max_er || ZS_U8(mis_segt_inh) != 0 ||
         (ZS_U8(iv_off_er) & CYL) || TST(lv_cam_err, 5) || TST(lv_cam_err, 6) || TST(lv_cam_err, 2) ||
-        TST(lv_cam_err, 3) || TST(lv_carb_err, 9) || !TST(can_fd58, 12) || TST(lv_diag_trip_avl_ivvt, 4) ||
+        TST(lv_cam_err, 3) || TST(lv_carb_err, 9) || !TST(lv_ecu_stat, 12) || TST(lv_diag_trip_avl_ivvt, 4) ||
         TST(lv_er_carb_b4, 8)) {
         ZS_U16(maf_min_er) = 0;
     } else {

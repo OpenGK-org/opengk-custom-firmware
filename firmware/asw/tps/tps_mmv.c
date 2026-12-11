@@ -45,8 +45,8 @@ void Learn_TPS_AdMmv_IS(void)
 
 void Restore_TPS_AdMmv_IS(void)
 {
-    ZS_U8(tps_mes) = (unsigned char)((ZS_U16(lv_tps_fa7e) & 0x03FF) >> 2);
-    if ((TST(lv_pl, 12) && conf_ad_rst != 0) || TST(can_fd58, 2) ||
+    ZS_U8(tps_mes) = (unsigned char)((ZS_U16(adc_tps) & 0x03FF) >> 2);
+    if ((TST(lv_pl, 12) && conf_ad_rst != 0) || TST(lv_ecu_stat, 2) ||
         NVM_U16(0x1B2) != nvm_sum(0x1B0, 2)) {
         Calc_TPS_AD_MMV_IS();
         return;

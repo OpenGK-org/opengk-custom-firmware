@@ -33,7 +33,7 @@ def inputs(rng):
         v[ram(n)] = w(rng)
     for n in ("n_32", "res_isa_2", "res_isa_1", "obd_ff_ctl", "dtc_abc_maf", "tps_mes", "lv_maf_c387", "tco"):
         v[ram(n)] = b(rng)
-    for n in ("can_fd58", "lv_cdn_diag_maf_dif_ch_int", "lv_pl", "lv_dur_igc_0_err", "lv_cps_err",
+    for n in ("lv_ecu_stat", "lv_cdn_diag_maf_dif_ch_int", "lv_pl", "lv_dur_igc_0_err", "lv_cps_err",
               "lv_err_tps_det", "lv_amp_ad_rst", "lv_cam_err", "lv_lam_lim_1_err", "lv_err_maf_tps_ratio_2",
               "state_lam_ctl"):
         x = rng.getrandbits(16)

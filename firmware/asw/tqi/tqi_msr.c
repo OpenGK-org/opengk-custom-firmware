@@ -106,7 +106,7 @@ void ClrBits_lv_asr_act_30e(void)
    ignition, cam or crank faults; 7FFFh (none) otherwise */
 void Calc_TQI_ASR_FAST(void)
 {
-    if (!TST(can_fd58, 9))
+    if (!TST(lv_ecu_stat, 9))
         return;
     if (TST(lv_pl, 0) && !TST(lv_asr_req, 10) && !TST(lv_dur_igc_0_err, 0) &&
         !TST(lv_dur_igc_0_err, 1) && !TST(lv_dur_igc_0_err, 2) && !TST(lv_dur_igc_0_err, 3) &&
@@ -127,7 +127,7 @@ void Calc_TQI_ASR_FAST(void)
    losses / 32) and time count while it asks. */
 void Calc_TQI_MSR(void)
 {
-    if (!TST(can_fd58, 9))
+    if (!TST(lv_ecu_stat, 9))
         return;
     _putbit(TST(lv_asr_req, 7) && !TST(lv_cdn_diag_maf_dif_ch_int, 11) && !TST(lv_pl, 4) &&
             !TST(lv_asr_req, 4) && !TST(asr, 11) && !TST(asr, 10) &&

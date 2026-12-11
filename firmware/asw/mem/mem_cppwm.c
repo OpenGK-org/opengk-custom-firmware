@@ -19,7 +19,7 @@ void CanPurge_Adapt_Flow(void)
 {
     unsigned lo, hi, sum;
 
-    if (conf_cp == 0 || (TST(lv_pl, 12) && conf_ad_rst != 0) || TST(can_fd58, 2)) {
+    if (conf_cp == 0 || (TST(lv_pl, 12) && conf_ad_rst != 0) || TST(lv_ecu_stat, 2)) {
         Reset_cppwm_ad_mem_ee0();
         return;
     }

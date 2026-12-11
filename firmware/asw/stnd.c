@@ -59,7 +59,7 @@ void Calc_Ratio_TQI_Max_Stnd(void)
     r2_inter = 0x80;
     r1 = 0x80;
     ratio_tqi_bas_max_stnd = 0x80;
-    if ((TST(lv_pl, 12) && conf_ad_rst != 0) || TST(can_fd58, 2) ||
+    if ((TST(lv_pl, 12) && conf_ad_rst != 0) || TST(lv_ecu_stat, 2) ||
         NVM_U16(0x5DA) != nvm_sum(0x5D8, 2)) {
         Set_ratio_tqi_bas_max_stnd_2_750();
         return;

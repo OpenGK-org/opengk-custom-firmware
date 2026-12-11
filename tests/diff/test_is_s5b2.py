@@ -30,7 +30,7 @@ def inputs(rng):
     data = bytes(rng.getrandbits(8) for _ in range(0x12))
     s = crc(data) if rng.random() < 0.7 else rng.getrandbits(16)
     v[BLK + 0x5B2] = data + s.to_bytes(2, "little")
-    for n in ("lv_pl", "can_fd58", "lv_cdn_diag_maf_dif_ch_int"):
+    for n in ("lv_pl", "lv_ecu_stat", "lv_cdn_diag_maf_dif_ch_int"):
         v[ram(n)] = rng.getrandbits(16).to_bytes(2, "little")
     c = {}
     if rng.random() < 0.4:

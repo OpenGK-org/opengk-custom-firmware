@@ -47,7 +47,7 @@ void Calc_IGA_Ad2_Knk(void)
     unsigned long lin;
     unsigned i;
 
-    if ((TST(lv_pl, 12) && conf_ad_rst != 0) || TST(can_fd58, 2) ||
+    if ((TST(lv_pl, 12) && conf_ad_rst != 0) || TST(lv_ecu_stat, 2) ||
         nvm_sum(0x0E, 0xF2) != NVM_U16(0x100)) {
         Init_IGA_Knk_Adapt();
         return;

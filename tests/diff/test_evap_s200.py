@@ -47,7 +47,7 @@ def inputs(rng):
          "cal": {cal("c_t_is_rbm"): w(rng.choice((tis, tis - 1, rng.getrandbits(16)))),
                  cal("c_tam_min_evap_rbm"): b(tmin), cal("c_tam_max_evap_rbm"): b(tmax),
                  cal("lc_ctr_evap_rst"): b(rng.choice((0, 0, 1)))}}
-    for n in ("can_fd58", "obd_sf", "lv_diagcp_cdn_nok"):
+    for n in ("lv_ecu_stat", "obd_sf", "lv_diagcp_cdn_nok"):
         v[ram(n)] = w(rng.getrandbits(16))
     if rng.random() < 0.7:
         v[ram("obd_sf")] = w(int.from_bytes(v[ram("obd_sf")], "little") | 0x2000)

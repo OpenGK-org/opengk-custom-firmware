@@ -13,7 +13,7 @@ record's or not, a definition present in some runs; the range check runs
 in the bootloader as it is (its NRC pointer at 0E7D6H to kwp_nrc, its
 security bits' pointer at 0E7D4H to secacc_unlocked_bits, the
 region table's page at 0A28FCH as the original has it).
-KWP_SID3B_WriteDataByLocalId: identifier 90H or random, can_fd58 random,
+KWP_SID3B_WriteDataByLocalId: identifier 90H or random, lv_ecu_stat random,
 the length 13H mostly; the block write as it is.
 """
 import os
@@ -122,7 +122,7 @@ def sid3b(rng):
     v.update({ram("kwp_req_ptr"): w(RX + 2),
               RX + 2: bytes([rng.choice((0x90, 0x90, 0x90, rng.getrandbits(8)))]) +
               bytes(rng.getrandbits(8) for _ in range(0x14)),
-              ram("can_fd58"): w(rng.getrandbits(16)), ram("kwp_msg_len"): w(rng.choice((0x13, 0x13, 0x12, 2)))})
+              ram("lv_ecu_stat"): w(rng.getrandbits(16)), ram("kwp_msg_len"): w(rng.choice((0x13, 0x13, 0x12, 2)))})
     return v
 
 

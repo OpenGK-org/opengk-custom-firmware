@@ -131,7 +131,7 @@ def detect(rng):
          ram("iv_off_er"): b(rng.getrandbits(8)),
          ram("lv_cam_err"): w(rng.getrandbits(16) & (~0x6C if ok else 0xFFFF)),
          ram("lv_carb_err"): w(rng.getrandbits(16) & (~0x200 if ok else 0xFFFF)),
-         ram("can_fd58"): w((rng.getrandbits(16) | (0x1000 if ok else 0)) & ~0x4000),
+         ram("lv_ecu_stat"): w((rng.getrandbits(16) | (0x1000 if ok else 0)) & ~0x4000),
          ram("lv_diag_trip_avl_ivvt"): w(rng.getrandbits(16) & (~0x10 if ok else 0xFFFF)),
          ram("lv_er_carb_b4"): w(rng.getrandbits(16) & (~0x100 if ok else 0xFFFF)),
          ram("abs_def"): w(rng.getrandbits(16)), ram("amp"): w(rng.getrandbits(16)),

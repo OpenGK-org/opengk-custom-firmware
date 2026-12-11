@@ -20,7 +20,7 @@ void Reset_CAN_AsrAbs(void) __asm__("RESET_CAN_ASRABS");
 /* the flag byte at k (sum at k + 2) equals v */
 static int stored(unsigned k, unsigned char v)
 {
-    return !TST(can_fd58, 2) && NVM_U16(k + 2) == nvm_sum(k, 2) && NVM_U8(k) == v;
+    return !TST(lv_ecu_stat, 2) && NVM_U16(k + 2) == nvm_sum(k, 2) && NVM_U8(k) == v;
 }
 
 /* the flag byte and its sum, from the stack as the assembly did */

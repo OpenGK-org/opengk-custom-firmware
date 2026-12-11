@@ -45,7 +45,7 @@ def inputs(rng):
          ram("ctr_crk_seg_act_osc"): b(rng.choice((0, 1, rng.getrandbits(8)))),
          ram("maf_word"): w(rng.getrandbits(16)),
          "cal": {cal("c_crk_n_max_osc"): b(nmax), cal("c_crk_vs_n_ratio_osc"): b(ratio)}}
-    for n in ("lv_carb_err", "obd_sf", "lv_conf_mis", "can_fd58", "lv_cdn_diag_maf_dif_ch_int", "lv_er_carb_b4",
+    for n in ("lv_carb_err", "obd_sf", "lv_conf_mis", "lv_ecu_stat", "lv_cdn_diag_maf_dif_ch_int", "lv_er_carb_b4",
               "state_out_fault", "state_out_req", "state_out_diag", "lv_cam_err", "lv_lam_fd2c", "lv_ch"):
         v[ram(n)] = w(rng.getrandbits(16))
     if rng.random() < 0.7:

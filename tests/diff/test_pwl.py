@@ -21,7 +21,7 @@ def inputs(rng):
     v = {ram("st_isa_pwl"): bytes([rng.choice((0, 1, 2, 3, rng.getrandbits(8)))]),
          ram("pwl_dly_ctr"): bytes([rng.choice((0, 1, 0xFF, rng.getrandbits(8)))]),
          ram("opg_sp_pwl_isa"): w(rng), ram("opg_sp_isa"): w(rng)}
-    for n in ("can_fd58", "lv_cdn_diag_maf_dif_ch_int", "lv_iga_tra_knk"):
+    for n in ("lv_ecu_stat", "lv_cdn_diag_maf_dif_ch_int", "lv_iga_tra_knk"):
         v[ram(n)] = rng.getrandbits(16).to_bytes(2, "little")
     c = {}
     if rng.random() < 0.7:

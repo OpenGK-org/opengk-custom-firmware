@@ -10,7 +10,7 @@ drawn at their wrap points; the configuration bytes 1, 0 or random.
 Parse_Serial_Nibbles is near (R4).
 
 Calc_ECU_Diag_SF_2 isn't run: on random RAM one of its saves doesn't
-return. Its calls, in order, the lv_sched_diag_inh and can_fd58 conditions,
+return. Its calls, in order, the lv_sched_diag_inh and lv_ecu_stat conditions,
 DTC_Calc_Activation_MIL's argument and its stores were compared with the
 assembly's: identical, except that the C inlines Inc_Ctr_NVM_Saves (the
 32-bit increment and its one elevated write, tested on their own here).
@@ -37,7 +37,7 @@ def inputs(rng):
          ram("trt_word"): w(rng.choice((0, 0xFFFE, 0xFFFF, rng.getrandbits(16)))),
          ram("ctr_nvm_saves"): w(rng.choice((0xFFFF, 0xFFFE, rng.getrandbits(16)))),
          ram("ctr_nvm_saves_hi"): w(rng.choice((0xFFFF, 0, rng.getrandbits(16)))),
-         ram("can_fd58"): w(rng.getrandbits(16)), ram("lv_pl"): w(rng.getrandbits(16)),
+         ram("lv_ecu_stat"): w(rng.getrandbits(16)), ram("lv_pl"): w(rng.getrandbits(16)),
          BLK: bytes(rng.getrandbits(8) for _ in range(16)),
          BLK + 0x56A: bytes(rng.getrandbits(8) for _ in range(4)),
          "cal": {cal("c_conf_nvmy_rst"): bytes([rng.choice((1, 0, rng.getrandbits(8)))]),

@@ -1,6 +1,6 @@
 """asw/crk.c against the assembly it replaced (crk.a66).
 
-The gates (can_fd58 bit 9, sched_flags2 bit 14) mostly open; the error
+The gates (lv_ecu_stat bit 9, sched_flags2 bit 14) mostly open; the error
 counters (diag_faaf, crank_tim_18: 0, 1, 2 or random), the debounce
 counter around 0 and c_abc_max_crk, crk_lih_act mostly 0; the flag words
 random. The DTC record and the near callees of Set_lv_crk_tooth_err run as
@@ -27,7 +27,7 @@ def b(x):
 def inputs(rng):
     mx = rng.getrandbits(8)
     gate = lambda bit: w(rng.getrandbits(16) | (1 << bit) if rng.random() < 0.85 else rng.getrandbits(16))  # noqa: E731
-    v = {ram("can_fd58"): gate(9), ram("sched_flags2"): gate(14),
+    v = {ram("lv_ecu_stat"): gate(9), ram("sched_flags2"): gate(14),
          ram("abc_crk"): b(rng.choice((0, 1, mx, mx - 1, mx + 1, rng.getrandbits(8)))),
          ram("crk_lih_act"): b(rng.choice((0, 0, 0, 1, rng.getrandbits(8)))),
          ram("crank_tim_18"): w(rng.choice((0, 0, 1, 2, rng.getrandbits(16)))),

@@ -2,11 +2,11 @@
 
 Each function (far). The inhibits: the codings (conf_lam 0 or not,
 conf_cat_eff 1 or not, conf_cp 0 or not), each fault word 0, one bit,
-two bits or random, can_fd58 bits 9/11/12, the O2 monitors' done bytes
+two bits or random, lv_ecu_stat bits 9/11/12, the O2 monitors' done bytes
 with bit 4 or not, the inhibit words themselves random (bits 12/13 are
 the code's scratch). NVM_Restore_s5dc: the NVM block (nvm_blk_off/f892) in
 RAM (page 3, 0D400H), 50H bytes at 5DCH and at 62CH mostly their
-xor_routine sum (see test_mem_cppwm), can_fd58 bit 2 set in some runs.
+xor_routine sum (see test_mem_cppwm), lv_ecu_stat bit 2 set in some runs.
 Set_Cat_Diag_Inh: the fault bits and the calibration's lc_inh_dc_rbm.
 """
 import os
@@ -44,7 +44,7 @@ def inputs(rng):
     v[ram("conf_lam")] = b(rng.choice((0, 1, 1, 1, rng.getrandbits(8))))
     v[ram("conf_cat_eff")] = b(rng.choice((1, 1, 0, 2)))
     v[ram("conf_cp")] = b(rng.choice((0, 1, 1)))
-    v[ram("can_fd58")] = w(rng.getrandbits(16))
+    v[ram("lv_ecu_stat")] = w(rng.getrandbits(16))
     for n in ("dtc_done_o2h_0", "dtc_done_o2_0", "dtc_done_o2_1", "dtc_done_o2_2", "dtc_done_p1134"):
         v[ram(n)] = b(rng.getrandbits(8) & ~rng.choice((0x10, 0x10, 0)))
     v[ram("lv_cat_diag_inh_1")] = w(rng.getrandbits(16))
@@ -54,7 +54,7 @@ def inputs(rng):
 
 def nvm(rng):
     v = {ram("nvm_blk_off"): w((BLK & 0x3FFF) | rng.choice((0, 0x4000, 0xC000))), ram("nvm_blk_pag"): w(3),
-         ram("can_fd58"): w(rng.getrandbits(16) & ~rng.choice((4, 4, 0))),
+         ram("lv_ecu_stat"): w(rng.getrandbits(16) & ~rng.choice((4, 4, 0))),
          ram("lv_cat_diag_inh_1"): w(rng.getrandbits(16))}
     data = bytes(rng.getrandbits(8) for _ in range(0x50))
     s = crc(data) if rng.random() < 0.7 else rng.getrandbits(16)

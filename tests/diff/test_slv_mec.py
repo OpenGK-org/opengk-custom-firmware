@@ -47,7 +47,7 @@ def inputs(rng):
               "ivvt_in_1_struct_diag_mec_ivvt_lv_err_cam_dif_ivvt",
               "ivvt_in_1_struct_diag_mec_ivvt_lv_err_tooth_off"):
         v[ram(n)] = b(rng.choice((0, 0, 0, 1)))
-    for n in ("can_fd58", "lv_pl", "lv_iga_tra_knk", "lv_diag_trip_avl_ivvt", "lv_ivvt_fba6", "dtc_cond_s1",
+    for n in ("lv_ecu_stat", "lv_pl", "lv_iga_tra_knk", "lv_diag_trip_avl_ivvt", "lv_ivvt_fba6", "dtc_cond_s1",
               "dtc_cond_s2", "dtc_cond_s3", "lv_acp_err", "lv_cam_err", "lv_cdn_diag_maf_dif_ch_int"):
         v[ram(n)] = w(rng.getrandbits(16))
     return v

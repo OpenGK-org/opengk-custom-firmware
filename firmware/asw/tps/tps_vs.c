@@ -39,7 +39,7 @@ unsigned _near Acq_VehicleSpeed(unsigned char *p) __asm__("ACQ_VEHICLESPEED");
 
 void Acq_TPS_Mes_Mon(void)
 {
-    unsigned raw = ZS_U16(lv_tps_fa7e) & 0x3FF;
+    unsigned raw = ZS_U16(adc_tps) & 0x3FF;
 
     tps_mes = raw >> 2;
     if (tps_mes < c_tps_mes_min_diag) {
@@ -255,11 +255,11 @@ void Calc_VS_ConfLearn(void)
     }
     ZS_U16(vs_rbm) = Mul_U16_Sat16(vs, 100);
     _putbit(vs >= c_vs_min_run, DET, 15);
-    if (TST(can_fd58, 9)) {
+    if (TST(lv_ecu_stat, 9)) {
         if (vs == 0) {
             if (old != 0)
                 DIAG_T = 0;
-            if (TST(can_fd58, 11) && !TST(lv_ct, 0) && !TST(lv_iga_tra_knk, 13) && tco > c_tco_vs_min_diag
+            if (TST(lv_ecu_stat, 11) && !TST(lv_ct, 0) && !TST(lv_iga_tra_knk, 13) && tco > c_tco_vs_min_diag
                 && Sat_Sub_U16(n_max_thd, c_n_vs_max_hys_diag) > n_C93C
                 && ((CONF10 && ZS_U8(maf_word_byte_1_) >= c_maf_vs_min_diag_at && n_32 >= c_n_vs_min_diag_at)
                     || (!CONF10 && ZS_U8(maf_word_byte_1_) >= c_maf_vs_min_diag && n_32 >= c_n_vs_min_diag))) {
@@ -275,7 +275,7 @@ void Calc_VS_ConfLearn(void)
             _putbit(0, lv_cdn_diag_vs_plaus, 1);
             if (old == 0)
                 DIAG_T = 0;
-            if (!TST(can_fd58, 11))
+            if (!TST(lv_ecu_stat, 11))
                 DIAG_T = 0;
             else if (DIAG_T >= T_LIM)
                 plaus(0);

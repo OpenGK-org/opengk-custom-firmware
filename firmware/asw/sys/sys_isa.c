@@ -86,7 +86,7 @@ void Calc_ISA_Opening_Sp(void)
         U16(opg_sp_isa) = c_opg_isa_man;
     } else {
         if (TST(lv_cdn_diag_maf_dif_ch_int, 11))
-            sp = TST(can_fd58, 9) ? c_opg_sp_es_isa : U16(opg_sp_pwl_isa);
+            sp = TST(lv_ecu_stat, 9) ? c_opg_sp_es_isa : U16(opg_sp_pwl_isa);
         else if (TST(lv_err_tps_det, 5) && !TST(lv_ct, 0))
             sp = Get_IP_Word_2D_Table_DWord_YWord(IP2D(0x49EA), U16(n_C93C));
         else if (lc_opg_sp_st_isa == 0)

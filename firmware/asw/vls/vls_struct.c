@@ -67,7 +67,7 @@ static void done(unsigned rec, unsigned mask)
 /* g_f872's bits cleared (with the ignition-on flags, unless IVVT) */
 static void clr_f872(unsigned mask)
 {
-    if (TST(can_fd58, 9) && TST(can_fd58, 11) && !CAM)
+    if (TST(lv_ecu_stat, 9) && TST(lv_ecu_stat, 11) && !CAM)
         F872 &= mask;
 }
 
@@ -143,7 +143,7 @@ void Diag_DTC_VLS_Up_C(void)
 {
     unsigned bank = ZS_U16(p_lam_bank1);
 
-    if (!TST(can_fd58, 11) || !TST(ctl, 0) || tco <= c_tco_min_lam_lim_diag)
+    if (!TST(lv_ecu_stat, 11) || !TST(ctl, 0) || tco <= c_tco_min_lam_lim_diag)
         return;
     if (TST(lv_cps_err, 5) || TST(lv_cps_err, 6) || CAM || TST(lim, 13)) {
         if (!CAM)
@@ -251,7 +251,7 @@ high:
     }
     if (TST(puc, 11)) {
         B(0x114) = 0;
-        if (TST(can_fd58, 9) && TST(can_fd58, 11) && !CAM)
+        if (TST(lv_ecu_stat, 9) && TST(lv_ecu_stat, 11) && !CAM)
             F872 &= 0xFFF7;
         goto out;
     }

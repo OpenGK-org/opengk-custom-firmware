@@ -177,7 +177,7 @@ void Imob_SetFmy_2(void)
 {
     unsigned n = U16(ctr_lamp_imob);
 
-    if (n != 0 && TST(can_fd58, 9) && TST(lv_cdn_diag_maf_dif_ch_int, 11)) {
+    if (n != 0 && TST(lv_ecu_stat, 9) && TST(lv_cdn_diag_maf_dif_ch_int, 11)) {
         pwm(!(TST(fmy, 6) && (n & 1)));
         U16(ctr_lamp_imob)--;
         U16(tmr_imob_lamp) = 5;
