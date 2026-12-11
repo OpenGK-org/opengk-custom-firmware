@@ -265,7 +265,7 @@ void Calc_Mis_Rate_Err(void)
             Check_N_Window(&mis_a_win_n_32_unt);
             Check_N_Window(&mis_b_win_n_32_unt);
         }
-        if (n_32 <= c_n_mis_ftp_max && U8(lv_iga_cc2b) <= c_maf_mis_ftp_max)
+        if (n_32 <= c_n_mis_ftp_max && U8(maf_word_byte_1_) <= c_maf_mis_ftp_max)
             U16(mis_nr_a_inside_ftp)++;
         if (!ACT_OFF && ++U16(mis_nr_tdc_a) == 0x190)
             window_a();

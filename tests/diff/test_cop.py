@@ -58,7 +58,7 @@ def inputs(rng):
          ram("iga_cop"): b(rng.getrandbits(8)),
          ram("iga_mv_adj_knk"): b(rng.choice((near(imin), rng.getrandbits(8)))),
          ram("iga_bas_temp_cor"): b(rng.choice((0, rng.randint(-8, 8), rng.getrandbits(8)))),
-         ram("lv_iga_cc2b"): b(rng.getrandbits(8)),
+         ram("maf_word_byte_1_"): b(rng.getrandbits(8)),
          ram("n_32"): b(rng.getrandbits(8)), ram("tco"): b(rng.getrandbits(8)),
          ram("tco_st"): b(rng.getrandbits(8)),
          ram("ti_cop"): w(rng.choice((0, 1, 0x7F0, 0x800, rng.getrandbits(12), rng.getrandbits(16)))),

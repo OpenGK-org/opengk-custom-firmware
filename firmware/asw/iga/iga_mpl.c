@@ -84,7 +84,7 @@ void Calc_IGA_Tra_Knk(void)
         }
         if (TST(lv_err_tps_det, 8) && !TST(tk, 1)) {
             Get_Byte_Y_Axis(CAL_AT(sstm_n_4_4), n_32);
-            Get_Byte_X_Axis(CAL_AT(sst_lm_tab_zw_inst_kr), ZS_U8(lv_iga_cc2b));
+            Get_Byte_X_Axis(CAL_AT(sst_lm_tab_zw_inst_kr), ZS_U8(maf_word_byte_1_));
             r = (signed char)(by_conf(CAL_AT(id_iga_tra_knk_at__n__maf),
                                       CAL_AT(id_iga_tra_knk__n__maf)) - 0x80);
             r = (signed char)SignByBit7_fe0f((unsigned)(int)r, knk_fac);

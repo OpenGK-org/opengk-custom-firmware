@@ -211,7 +211,7 @@ void Calc_LS_Up_Switching(void)
         unsigned char t;
 
         Get_IP_Byte_Y_Axis(CAL_AT(ldpm_n_32__ti_lam), n_32);
-        Get_IP_Byte_X_Axis(CAL_AT(ldpm_maf__ti_lam), ZS_U8(lv_iga_cc2b));
+        Get_IP_Byte_X_Axis(CAL_AT(ldpm_maf__ti_lam), ZS_U8(maf_word_byte_1_));
         t = Get_IP_Byte_3D_Table(CAL_AT(ip_t_afl_lock__n_32__maf));
         if (B(0x93) >= t)
             _putbit(0, ctl2, 7);

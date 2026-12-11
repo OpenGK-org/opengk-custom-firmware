@@ -39,7 +39,7 @@ void Calc_MAF_Kgh_Fac(void)
 
 void Calc_MAF_HB(void)
 {
-    maf_hb = ZS_U8(lv_iga_cc2b);
+    maf_hb = ZS_U8(maf_word_byte_1_);
 }
 
 /* lv_amp_ad_rst bits: 7 lv_pl bit 0 last call, 8 ramping, 9 down, 10 the

@@ -16,7 +16,7 @@
 #define IGA_EXT_REQ ((const signed char *)0xF487U)   /* 4 bytes */
 
 /* descriptors in page 28H */
-#define IP_IGA_MIN      IP3D(0x499A)    /* over n_32, lv_iga_cc2b */
+#define IP_IGA_MIN      IP3D(0x499A)    /* over n_32, maf_word_byte_1_ */
 #define IP_IGA_MIN_TCO  IP3D(0x49A6)    /* over tco, vo */
 #define IP_IGA_MIN_ST   IP2D(0x49B2)    /* over cycnr_st_ast */
 
@@ -80,11 +80,11 @@ void Calc_IGA_Dif_Min_Ext_Lim(void)
                               ? iga_dif_min_teg_bas : iga_dif_min_ext_lim_max;
 }
 
-/* the n/load map at the breakpoints of n_32 and lv_iga_cc2b */
+/* the n/load map at the breakpoints of n_32 and maf_word_byte_1_ */
 static unsigned bas_map(unsigned off, unsigned pag)
 {
     Get_IP_Byte_Y_Axis(CAL_AT(ldpm_n_32__iga), n_32);
-    Get_IP_Byte_X_Axis(CAL_AT(ldpm_maf_hb__iga), ZS_U8(lv_iga_cc2b));
+    Get_IP_Byte_X_Axis(CAL_AT(ldpm_maf_hb__iga), ZS_U8(maf_word_byte_1_));
     return Get_IP_Byte_3D_Table(off, pag);
 }
 
@@ -120,7 +120,7 @@ void Calc_IGA_Min(void)
 
     if (!TST(lv_ast, 6))
         return;
-    a = Get_IP_Byte_3D_Table_DWord_XByte_YByte(IP_IGA_MIN, n_32, ZS_U8(lv_iga_cc2b)) +
+    a = Get_IP_Byte_3D_Table_DWord_XByte_YByte(IP_IGA_MIN, n_32, ZS_U8(maf_word_byte_1_)) +
         (unsigned)(int)iga_c2de - 0x80;
     a = (unsigned)Mul_S16_Q9_Sat((int)a, Get_IP_Byte_2D_Table_DWord_YWord(IP_IGA_MIN_ST,
                                                                          cycnr_st_ast));

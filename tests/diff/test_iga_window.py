@@ -1,7 +1,7 @@
 """asw/iga/iga_window.c against the assembly it replaced (iga_window.a66).
 
 Check_N_Window gets a 4-byte window in RAM (n high often 0, the bytes
-near n_32 and lv_iga_cc2b). Task_IV_Combustion's callees run as they are;
+near n_32 and maf_word_byte_1_). Task_IV_Combustion's callees run as they are;
 the freeze-frame list (0C3DBH) they read stays below 60h entries of the
 "DTC table" at 5230H, past which it reads code that moved (comm_record),
 and can_fd58 is 0 (bit 14 starts EEPROM writes through the bootloader,
@@ -24,7 +24,7 @@ def window(rng):
     w = [max(0, min(255, x + rng.randrange(-20, 21))) for x in (n, l, n, l)]
     if rng.random() < 0.2:
         w[2] = 0
-    return {W: bytes(w), "R12": W, ram("n_32"): bytes([n]), ram("lv_iga_cc2b"): bytes([l])}
+    return {W: bytes(w), "R12": W, ram("n_32"): bytes([n]), ram("maf_word_byte_1_"): bytes([l])}
 
 
 def ff_list(rng):

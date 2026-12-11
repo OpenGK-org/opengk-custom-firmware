@@ -53,7 +53,7 @@ void _near Calc_Lam_Dly_PI(unsigned char *b)
     _putbit(1, ctl2, 0);
     maf = maf_word;
     Get_IP_Byte_Y_Axis(CAL_AT(ldp_n_32_ip_vls_sp_dly), n_32);
-    Get_IP_Byte_X_Axis(CAL_AT(ldp_maf_ip_vls_sp_dly), ZS_U8(lv_iga_cc2b));
+    Get_IP_Byte_X_Axis(CAL_AT(ldp_maf_ip_vls_sp_dly), ZS_U8(maf_word_byte_1_));
     W(b, 0x4E) = Get_IP_Word_3D_Table(CAL_AT(ip_vls_sp_dly__n__maf)) - W(b, 0x96);
     if (maf > c_maf_lam_dly_p_min && maf < c_maf_lam_dly_p_max &&
         n_32 > c_n_lam_dly_p_min && n_32 < c_n_lam_dly_p_max) {

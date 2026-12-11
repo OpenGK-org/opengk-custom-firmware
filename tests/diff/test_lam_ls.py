@@ -51,7 +51,7 @@ def inputs(rng):
          ram("adc_vls_up"): w(rng.getrandbits(16)),
          ram("tq_lo_wr"): b(wr), ram("tq_lo_rd"): b(rng.choice((wr, (wr + 1) & 0x1F, rng.randrange(32)))),
          ram("teg_dyn"): w(rng.getrandbits(16)), ram("n_32"): b(rng.getrandbits(8)),
-         ram("lv_iga_cc2b"): b(rng.getrandbits(8)), ram("tco_st"): b(rng.getrandbits(8)),
+         ram("maf_word_byte_1_"): b(rng.getrandbits(8)), ram("tco_st"): b(rng.getrandbits(8)),
          ram("conf_lam"): b(rng.choice((0, 1))),
          ram("dtc_st_lsh_up"): b(rng.getrandbits(8)), ram("dtc_done_vls_up_stk"): b(rng.getrandbits(8)),
          "cal": {**{cal(n): w(x) for n, x in cw.items()},

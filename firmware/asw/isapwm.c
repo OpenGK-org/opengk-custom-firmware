@@ -109,7 +109,7 @@ void Diag_IGC_Dur(void)
 
     if (!TST(can_fd58, 11) || !TST(can_fd58, 9) || TST(lv_cdn_diag_maf_dif_ch_int, 11) ||
         TST(lv_pl, 4) || dly < c_t_dly_isapwm_diag_1 || tco <= c_tco_min_is_diag ||
-        tco >= c_tco_max_is_diag || TST(lv_ast, 1) || ZS_U8(lv_iga_cc2b) >= c_maf_max_is_diag ||
+        tco >= c_tco_max_is_diag || TST(lv_ast, 1) || ZS_U8(maf_word_byte_1_) >= c_maf_max_is_diag ||
         (cppwm >> 7) >= c_cppwm_max_is_diag) {
         t_dly_isapwm_diag = 0;
         return;

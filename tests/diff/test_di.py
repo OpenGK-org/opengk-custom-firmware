@@ -70,9 +70,9 @@ def inputs(rng):
          ram("fuel_flow_add_ad_cp"): w(rng.choice((0, rng.getrandbits(16)))),
          ram("t_wait_ramp_open"): w(tw), ram("lv_fcut_fast"): w(rng.getrandbits(16)),
          "cal": c}
-    for n in ("rel_flow_cps_old", "rel_flow_cps_dly_mmv", "maf_cyl", "maf_dly_mmv", "n_32", "lv_iga_cc2b",
+    for n in ("rel_flow_cps_old", "rel_flow_cps_dly_mmv", "maf_cyl", "maf_dly_mmv", "n_32", "maf_word_byte_1_",
               "ti_lam_cp_1", "lam_dif_cp"):
-        v[ram(n)] = w(rng.getrandbits(16)) if n not in ("n_32", "lv_iga_cc2b") else b(rng.getrandbits(8))
+        v[ram(n)] = w(rng.getrandbits(16)) if n not in ("n_32", "maf_word_byte_1_") else b(rng.getrandbits(8))
     return v
 
 

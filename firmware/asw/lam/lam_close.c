@@ -288,7 +288,7 @@ void LamCtl_Regulation(unsigned bank, unsigned r7 __attribute__((c166_regparam("
         }
         ph = B(0x34);
         if (ph <= 1) {
-            Get_IP_Byte_Y_Axis(CAL_AT(ldpm_maf__ti_lam), ZS_U8(lv_iga_cc2b));
+            Get_IP_Byte_Y_Axis(CAL_AT(ldpm_maf__ti_lam), ZS_U8(maf_word_byte_1_));
             if (ph == 0) {
                 if (!TST(ctl2, 9)) {
                     r7 = STEP(Get_IP_Byte_2D_Table(CAL_AT(ip_lam_neg_i_is__maf)), c_lam_fac_i);
@@ -321,7 +321,7 @@ void LamCtl_Regulation(unsigned bank, unsigned r7 __attribute__((c166_regparam("
                 _putbit(0, ctl, 8);
             }
             Get_IP_Byte_Y_Axis(CAL_AT(ldpm_n_32__ti_lam), n_32);
-            Get_IP_Byte_X_Axis(CAL_AT(ldpm_maf__ti_lam), ZS_U8(lv_iga_cc2b));
+            Get_IP_Byte_X_Axis(CAL_AT(ldpm_maf__ti_lam), ZS_U8(maf_word_byte_1_));
             if (TST(ctl2, 10)) {
                 unsigned long d;
 

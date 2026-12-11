@@ -206,7 +206,7 @@ void _near CanPurge_Calc_Flow_3(void)
 
     if (ZS_U16(cp_vsmdl_7) == 0) {
         Get_IP_Byte_Y_Axis(CAL_AT(ldpm_n_32_ip_rel_flow_min_cps), n_32);
-        Get_IP_Byte_X_Axis(CAL_AT(ldpm_maf_ip_rel_flow_min_cps), ZS_U8(lv_iga_cc2b));
+        Get_IP_Byte_X_Axis(CAL_AT(ldpm_maf_ip_rel_flow_min_cps), ZS_U8(maf_word_byte_1_));
         tgt = Get_IP_Word_3D_Table(CAL_AT(ip_rel_flow_min_cps__n_32__maf));
     } else {
         tgt = ZS_U16(cp_vsmdl_8);
@@ -368,7 +368,7 @@ void _near CanPurge_Calc_FuelFlow(void)
         unsigned crlc;
 
         Get_IP_Byte_Y_Axis(CAL_AT(ldpm_n_32_ip_rel_flow_min_cps), n_32);
-        Get_IP_Byte_X_Axis(CAL_AT(ldpm_maf_ip_rel_flow_min_cps), ZS_U8(lv_iga_cc2b));
+        Get_IP_Byte_X_Axis(CAL_AT(ldpm_maf_ip_rel_flow_min_cps), ZS_U8(maf_word_byte_1_));
         if (cp_state == 3)
             crlc = Get_IP_Word_3D_Table(CAL_AT(ip_cl_crlc_ramp_open__n_32__maf));
         else

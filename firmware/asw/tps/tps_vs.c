@@ -261,8 +261,8 @@ void Calc_VS_ConfLearn(void)
                 DIAG_T = 0;
             if (TST(can_fd58, 11) && !TST(lv_ct, 0) && !TST(lv_iga_tra_knk, 13) && tco > c_tco_vs_min_diag
                 && Sat_Sub_U16(n_max_thd, c_n_vs_max_hys_diag) > n_C93C
-                && ((CONF10 && ZS_U8(lv_iga_cc2b) >= c_maf_vs_min_diag_at && n_32 >= c_n_vs_min_diag_at)
-                    || (!CONF10 && ZS_U8(lv_iga_cc2b) >= c_maf_vs_min_diag && n_32 >= c_n_vs_min_diag))) {
+                && ((CONF10 && ZS_U8(maf_word_byte_1_) >= c_maf_vs_min_diag_at && n_32 >= c_n_vs_min_diag_at)
+                    || (!CONF10 && ZS_U8(maf_word_byte_1_) >= c_maf_vs_min_diag && n_32 >= c_n_vs_min_diag))) {
                 _putbit(1, lv_cdn_diag_vs_plaus, 1);
                 if (DIAG_T >= T_LIM)
                     plaus(1);

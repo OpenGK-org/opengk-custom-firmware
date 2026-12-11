@@ -61,7 +61,7 @@ static unsigned judge(unsigned c, int mis)
             igc_diag_mis |= BIT(c);
     } else {
         Get_Byte_Y_Axis(CAL_AT(ldpm_n_32__fac_er), n_32);
-        Get_Byte_X_Axis(CAL_AT(ldpm_maf_hb__fac_er), U8(lv_iga_cc2b));
+        Get_Byte_X_Axis(CAL_AT(ldpm_maf_hb__fac_er), U8(maf_word_byte_1_));
         if ((DUR(c) & 0x7FFF) < Read_Table_Indexed(CAL_AT(id_t_igc_dur_min__n__maf))) {
             U8(dtc_test_result) = 2;
             if (mis)

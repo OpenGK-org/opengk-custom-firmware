@@ -153,7 +153,7 @@ void Calc_TEG_Model(void)
 
     if (vs5) {
         pow_dif_1 = pow_dif(eff_iga_bas, eff_iga_av_cbk_1, tqi_ref);
-        t = teg_stat(ZS_U8(lv_iga_cc2b), pow_dif_1, ZS_U16(lamb_sp_z));
+        t = teg_stat(ZS_U8(maf_word_byte_1_), pow_dif_1, ZS_U16(lamb_sp_z));
         fac_tmp = (unsigned char)Get_Byte_2D_Table_DWord_YByte(IP_FAC_SCC, nr_pat_scc_teg_1);
         t = Mul_U16_Hi(t, (unsigned char)(0xC0 - fac_tmp) * 0x155U);
         c = tco + Get_IP_Word_2D_Table_DWord_YWord(IP_TEG_TCO, maf_kgh);

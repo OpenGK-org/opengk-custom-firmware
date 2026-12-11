@@ -79,7 +79,7 @@ def inputs(rng):
          ram("p_lam_bank1"): w(BANK if rng.random() < 0.95 else BANK + 2 * rng.randint(-8, 8)),
          ram("tco"): b(rng.getrandbits(8)), ram("tco_st"): b(rng.getrandbits(8)),
          ram("tia"): b(rng.getrandbits(8)), ram("n_32"): b(rng.getrandbits(8)),
-         ram("lv_iga_cc2b"): b(rng.getrandbits(8)),
+         ram("maf_word_byte_1_"): b(rng.getrandbits(8)),
          ram("conf_lam"): b(rng.choice((0, 1, rng.getrandbits(8)))),
          ram("cp_state"): w(pick(rng, 0, 1, 2)), ram("cp_tra_state"): w(pick(rng, 0, 0)),
          ram("flow_sp_cps"): w(pick(rng, 0, 0)),

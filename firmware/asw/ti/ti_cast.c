@@ -35,7 +35,7 @@ void Calc_TI_WUP(void)
 
     map_amp_dif = Sat_Sub_U16(amp, map);
     Get_IP_Byte_Y_Axis(CAL_AT(ldpm_n_32__ti_wup), n_32);
-    Get_IP_Byte_X_Axis(CAL_AT(sstm_lm_6_4), B(lv_iga_cc2b));
+    Get_IP_Byte_X_Axis(CAL_AT(sstm_lm_6_4), B(maf_word_byte_1_));
     if (AT)
         k = Get_IP_Byte_3D_Table(CAL_AT(ip_ti_wup_at__n__maf));
     else
@@ -150,7 +150,7 @@ void Calc_TIB(void)
         Get_IP_Byte_Y_Axis(CAL_AT(sst_tkw_kf_ti_katv_fak), tco);
         B(ti_fac_not_cat) = Get_IP_Byte_2D_Table(CAL_AT(ip_ti_fac_not_cat__tco));
         Get_IP_Byte_Y_Axis(CAL_AT(sst_n_kf_ti_katv), n_32);
-        Get_IP_Byte_X_Axis(CAL_AT(sst_lm_kf_ti_katv), B(lv_iga_cc2b));
+        Get_IP_Byte_X_Axis(CAL_AT(sst_lm_kf_ti_katv), B(maf_word_byte_1_));
         k = Get_IP_Byte_3D_Table(CAL_AT(ip_ti_not_cat__n__maf));
         tib = Mul_Frac_Sat_x2(Mul_Frac_Sat_x2(base, B(ti_fac_not_cat)), k);
         return;

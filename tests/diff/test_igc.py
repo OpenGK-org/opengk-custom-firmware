@@ -38,7 +38,7 @@ def inputs(rng):
          ram("mpl_iga_act"): b(rng.choice((0, 0, 0, 1))),
          ram("can_fd58"): w(rng.getrandbits(16) | (0x800 if rng.random() < 0.85 else 0)),
          "cal": {cal("c_igc_dur_n_max_diag"): b(nmax), cal("c_tco_igc_dur_min"): b(tmin)}}
-    for n in ("lv_conf_mis", "lv_dur_igc_0_err", "lv_iga_c2ea", "igc_diag_mis", "lv_iga_cc2b", "inh_iv_as",
+    for n in ("lv_conf_mis", "lv_dur_igc_0_err", "lv_iga_c2ea", "igc_diag_mis", "maf_word_byte_1_", "inh_iv_as",
               "inh_iv_mis", "imob_inj_cut"):
         v[ram(n)] = rng.getrandbits(16).to_bytes(2, "little") if n in ("lv_conf_mis", "lv_dur_igc_0_err") else \
             b(rng.getrandbits(8))

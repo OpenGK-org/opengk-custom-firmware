@@ -8,7 +8,7 @@
 #include "asw/iga/iga.h"
 #include "bits.h"
 
-#define maf_hb   ZS_U8(lv_iga_cc2b)
+#define load     ZS_U8(maf_word_byte_1_)    /* maf_word's high byte now, not the maf_hb copy */
 #define fac_ref  ZS_S8(lv_iga_c208)     /* temperature factors, offset 80H removed */
 #define fac_bas  ZS_S8(lv_iga_c209)
 
@@ -53,7 +53,7 @@ void Calc_IGA_Temp_Cor(void)
     if (!(lv_ast & BIT(6)))
         return;
     Get_IP_Byte_Y_Axis(CAL_AT(ldpm_n_32__iga_temp), n_32);
-    Get_IP_Byte_X_Axis(CAL_AT(ldpm_maf_hb__iga_temp), maf_hb);
+    Get_IP_Byte_X_Axis(CAL_AT(ldpm_maf_hb__iga_temp), load);
     iga_ref_temp_cor = mul8((signed char)(Get_IP_Byte_3D_Table(CAL_AT(ip_iga_ref_temp__n_32__maf_hb)) - 0x80),
                             fac_ref);
     iga_bas_temp_cor = mul8((signed char)(Get_IP_Byte_3D_Table(CAL_AT(ip_iga_bas_temp__n_32__maf_hb)) - 0x80),
@@ -71,6 +71,6 @@ void Calc_IGA_Ref(void)
     Get_IP_Word_Y_Axis(CAL_AT(ldpm_lamb_sp__iga), lamb_sp);
     l = Get_IP_Byte_2D_Table(CAL_AT(ip_iga_ref_lamb__lamb_sp));
     Get_IP_Byte_Y_Axis(CAL_AT(ldpm_n_32__iga), n_32);
-    Get_IP_Byte_X_Axis(CAL_AT(ldpm_maf_hb__iga), maf_hb);
+    Get_IP_Byte_X_Axis(CAL_AT(ldpm_maf_hb__iga), load);
     iga_ref = clamp8(Get_IP_Byte_3D_Table(CAL_AT(ip_iga_ref__n_32__maf_hb)) + l - 0x80);
 }

@@ -224,7 +224,7 @@ void Diag_Cat_Eff_Main(void)
             W(0x134) = mv;
             W(0x13C) = W(0x13E) != 0 ? W(0x138) / W(0x13E) : 0xFFFF;
             Get_IP_Byte_Y_Axis(CAL_AT(ldpm_n_34), n_32);
-            Get_IP_Byte_X_Axis(CAL_AT(ldpm_maf_11), ZS_U8(lv_iga_cc2b));
+            Get_IP_Byte_X_Axis(CAL_AT(ldpm_maf_11), ZS_U8(maf_word_byte_1_));
             if (TST(abs_def, 4))
                 m = Get_IP_Word_3D_Table(CAL_AT(ip_vls_cat_int_max_at__n__maf));
             else

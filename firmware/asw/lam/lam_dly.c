@@ -59,7 +59,7 @@ void Calc_Cat_VLS_Diag(void)
         ClrBits_Dfd6a_afc((unsigned char *)bank);
     }
     Get_IP_Byte_Y_Axis(CAL_AT(ldp_n_32_ip_fac_lam_dly), n_32);
-    Get_IP_Byte_X_Axis(CAL_AT(ldp_maf_ip_fac_lam_dly), ZS_U8(lv_iga_cc2b));
+    Get_IP_Byte_X_Axis(CAL_AT(ldp_maf_ip_fac_lam_dly), ZS_U8(maf_word_byte_1_));
     f = Get_IP_Byte_3D_Table(CAL_AT(ip_fac_lam_dly__n__maf));
     SW(0x48) = Read_MD_Signed(Sat_Add_S16(SW(0x50), SW(0x54)), f);
 }

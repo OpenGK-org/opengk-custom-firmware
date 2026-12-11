@@ -158,9 +158,9 @@ void Calc_IGA_Adj_Knk(void)
     d = U8(n_32) > U8(n_knk) ? U8(n_32) - U8(n_knk) : U8(n_knk) - U8(n_32);
     if (d >= c_n_iga_hys_knk)
         U8(n_knk) = U8(n_32);
-    d = U8(lv_iga_cc2b) > U8(maf_knk) ? U8(lv_iga_cc2b) - U8(maf_knk) : U8(maf_knk) - U8(lv_iga_cc2b);
+    d = U8(maf_word_byte_1_) > U8(maf_knk) ? U8(maf_word_byte_1_) - U8(maf_knk) : U8(maf_knk) - U8(maf_word_byte_1_);
     if (d >= c_maf_iga_hys_knk)
-        U8(maf_knk) = U8(lv_iga_cc2b);
+        U8(maf_knk) = U8(maf_word_byte_1_);
 
     /* the control's enable: the load above its minimum by speed and coolant */
     Get_IP_Byte_Y_Axis(CAL_AT(ldpm_n_3_9), U8(n_32));
@@ -218,7 +218,7 @@ void Calc_IGA_Adj_Knk(void)
     U8(step_iga_dec_knk) = (unsigned char)Read_Byte_Far(CAL_AT(id_iga_dec_knk_1__n));
     U8(iga_dec_knk_2) = (unsigned char)Read_Byte_Far(CAL_AT(id_iga_dec_knk_2__n));
     Get_IP_Byte_Y_Axis(CAL_AT(ldpm_n_fil_frq_knk), U8(n_32));
-    Get_IP_Byte_X_Axis(CAL_AT(ldpm_maf_1_9), U8(lv_iga_cc2b));
+    Get_IP_Byte_X_Axis(CAL_AT(ldpm_maf_1_9), U8(maf_word_byte_1_));
     U8(iga_adj_knk_max_diag) = Get_IP_Byte_3D_Table(CAL_AT(ip_iga_max_knk__n__maf));
 
     /* the retard's limit */
@@ -330,7 +330,7 @@ store:
     _putbit(bad, AVL, 15);
     if (!bad && c_swi_ad_knk == 0 && TST(AVL, 5) && !TST(AVL, 6) && !TST(AVL, 7) &&
         U8(dly_iga_adj_knk_diag) == 0 &&
-        (unsigned char)Read_Byte_Far(CAL_AT(id_maf_min_ad_knk__n)) <= U8(lv_iga_cc2b)) {
+        (unsigned char)Read_Byte_Far(CAL_AT(id_maf_min_ad_knk__n)) <= U8(maf_word_byte_1_)) {
         unsigned char bit = (unsigned char)(1U << (cyl & 15));
         unsigned k = (unsigned)c_iga_ad1_lgrd_knk << 6;
 

@@ -45,7 +45,7 @@ def inputs(rng):
     v = {ram("ctr_cyl_knk"): b(rng.choice((0, 0, 1, 2, 3))),
          ram("idx_knk_load_zone"): b(rng.randint(0, 4)),
          ram("n_32"): b(n), ram("n_knk"): b(around(rng, n, 4)),
-         ram("lv_iga_cc2b"): b(rng.choice((0xFF, 0xFF, m))), ram("maf_knk"): b(rng.choice((0xFF, 0xFF, m))),
+         ram("maf_word_byte_1_"): b(rng.choice((0xFF, 0xFF, m))), ram("maf_knk"): b(rng.choice((0xFF, 0xFF, m))),
          ram("tco"): b(rng.getrandbits(8)),
          ram("lv_cdn_diag_maf_dif_ch_int"): w(rng.getrandbits(16) & ~(0x800 if rng.random() < 0.9 else 0)),
          ram("lv_pl"): w(rng.getrandbits(16) & ~(0x1010 if rng.random() < 0.9 else 0)),
@@ -158,7 +158,7 @@ def targeted(rng, v, c, cyl, mode):
         c[cal("id_maf_min_ad_knk__n")] = b(m) * 10
         for n_ in ("n_32", "n_knk", "maf_knk"):
             v[ram(n_)] = b(0)
-        v[ram("lv_iga_cc2b")] = b(m + rng.choice((-1, 0, 1)) if m else 0)
+        v[ram("maf_word_byte_1_")] = b(m + rng.choice((-1, 0, 1)) if m else 0)
         v[ram("lv_cam_ad_avl_nvmy_ivvt")] = w(avl & ~0x4000 | (0x1000 if rng.random() < 0.7 else 0))
         sub = rng.random()
         if 0.3 <= sub < 0.6:

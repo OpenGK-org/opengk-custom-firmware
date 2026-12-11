@@ -66,7 +66,7 @@ def inputs(rng):
          ram("can_fd58"): w(rng.getrandbits(16) & ~0x4000), ram("lv_ct"): w(rng.getrandbits(16)),
          ram("lv_iga_tra_knk"): w(rng.getrandbits(16)), ram("lv_conf_mis"): w(rng.getrandbits(16)),
          ram("tco"): b(rng.getrandbits(8)), ram("n_max_thd"): w(rng.getrandbits(16)),
-         ram("n_C93C"): w(rng.getrandbits(16)), ram("lv_iga_cc2b"): b(rng.getrandbits(8)),
+         ram("n_C93C"): w(rng.getrandbits(16)), ram("maf_word_byte_1_"): b(rng.getrandbits(8)),
          ram("t_vs_min_diag"): w(rng.choice((0, 1, 5, 6, rng.getrandbits(16)))),
          ram("lv_cdn_diag_vs_plaus"): w(rng.getrandbits(16)),
          "cal": {cal("c_tps_mes_min_diag"): b(tmin), cal("c_tps_mes_max_diag"): b(tmax),
@@ -83,7 +83,7 @@ def inputs(rng):
     if rng.random() < 0.5:
         # the plausibility conditions met (speed 0 with engine load)
         v.update({ram("can_fd58"): w(0x0A00), ram("lv_ct"): w(0), ram("lv_iga_tra_knk"): w(0), ram("tco"): b(0xFF),
-                  ram("n_max_thd"): w(0xFFFF), ram("n_C93C"): w(0), ram("lv_iga_cc2b"): b(0xFF), ram("n_32"): b(0xFF)})
+                  ram("n_max_thd"): w(0xFFFF), ram("n_C93C"): w(0), ram("maf_word_byte_1_"): b(0xFF), ram("n_32"): b(0xFF)})
         v["cal"].update({cal("c_tco_vs_min_diag"): b(0), cal("c_n_vs_max_hys_diag"): w(0)})
     for m, a in zip(MEAS, AREA):
         meas(rng, v, m, a)

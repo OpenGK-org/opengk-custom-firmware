@@ -38,7 +38,7 @@ void Calc_Eff_Lamb(void)
     unsigned r;
 
     Get_IP_Byte_Y_Axis(CAL_AT(ldp_n__lamb_ref), n_32);
-    Get_IP_Byte_X_Axis(CAL_AT(ldp_maf__lamb_ref), ZS_U8(lv_iga_cc2b));
+    Get_IP_Byte_X_Axis(CAL_AT(ldp_maf__lamb_ref), ZS_U8(maf_word_byte_1_));
     lamb_ref = Get_IP_Word_3D_Table(CAL_AT(ip_lamb_ref__n__maf));
     r = Sat_Add_S16_v2(lamb_ref, lamb_ref_add_tco);
     lamb_ref_cor = r < 0x7FFF ? r : 0x7FFF;

@@ -17,7 +17,7 @@
 #define IP_FAC_N_DIF_IS  IP2D(0x4B6E)   /* over n_sp_is_ratio */
 #define IP_TQI_MIN_PU    IP3D(0x4B76)   /* over n_32, tco */
 #define IP_TQI_MIN_AMP   IP2D(0x4B82)   /* over amp */
-#define IP_TQI_GS_DEC    IP3D(0x4B8A)   /* over n_32, lv_iga_cc2b */
+#define IP_TQI_GS_DEC    IP3D(0x4B8A)   /* over n_32, maf_word_byte_1_ */
 #define IP_TQI_GS_DEC_ASR IP3D(0x4B96)
 
 #define tq_ctr ZS_U8(lv_tq_c32a)
@@ -123,7 +123,7 @@ void Reset_tqi_gs_slow_dec_196(void)
 
 /* The fast gear-shift reduction (lv_asr_act bit 1) while the transmission
    asks (abs_def bit 2, tqi_tcu_can below FFh; in gears 2-3 under condition
-   bit 14): at least the map over n_32 and lv_iga_cc2b (the ASR map under
+   bit 14): at least the map over n_32 and maf_word_byte_1_ (the ASR map under
    an ASR request). 7FFFh (none) otherwise. */
 void Calc_TQI_GS_FAST_DEC(void)
 {
@@ -135,7 +135,7 @@ void Calc_TQI_GS_FAST_DEC(void)
         _putbit(1, lv_asr_act, 1);
         m = TST(lv_asr_req, 4) || TST(lv_asr_req, 7) ? IP_TQI_GS_DEC_ASR : IP_TQI_GS_DEC;
         tqi_gs_fast_dec = Max_U16(tqi_gs_req, Get_IP_Word_3D_Table_DWord_XByte_YByte(
-            m, n_32, ZS_U8(lv_iga_cc2b)));
+            m, n_32, ZS_U8(maf_word_byte_1_)));
         return;
     }
     _putbit(0, lv_asr_act, 1);

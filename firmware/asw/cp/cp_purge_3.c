@@ -171,7 +171,7 @@ void _near CanPurge_Calc_Limits(void)
         _putbit(0, lv_fcut_fast, 10);
     _putbit(TST(state_out_act, 13), act, 15);
     Get_IP_Byte_Y_Axis(CAL_AT(ldpm_n_32_ip_rel_flow_min_cps), n_32);
-    Get_IP_Byte_X_Axis(CAL_AT(ldpm_maf_ip_rel_flow_min_cps), ZS_U8(lv_iga_cc2b));
+    Get_IP_Byte_X_Axis(CAL_AT(ldpm_maf_ip_rel_flow_min_cps), ZS_U8(maf_word_byte_1_));
     fuel_lim = (unsigned)ofs(Get_IP_Word_3D_Table(CAL_AT(ip_fuel_flow_max_cp__n_32__maf)));
     flow_lim = Get_IP_Word_3D_Table(CAL_AT(ip_rel_flow_max_cps__n_32__maf));
     Get_IP_Byte_Y_Axis(CAL_AT(ldpm_tia_ip_ti_lam_max_cp), tia);
@@ -236,8 +236,8 @@ void _near CanPurge_Calc_Limits(void)
     Get_IP_Byte_Y_Axis(CAL_AT(ldpm_n_32_ip_maf_cp_bol), n_32);
     if (TST(lv_cam_ad_di_ivvt, 8) && n_32 < c_n_cp_tol && n_32 > c_n_cp_bol &&
         prs_cps > c_prs_max_3_cps &&
-        Get_IP_Byte_2D_Table(CAL_AT(ip_maf_cp_tol__n_32)) > ZS_U8(lv_iga_cc2b) &&
-        Get_IP_Byte_2D_Table(CAL_AT(ip_maf_cp_bol__n_32)) < ZS_U8(lv_iga_cc2b)) {
+        Get_IP_Byte_2D_Table(CAL_AT(ip_maf_cp_tol__n_32)) > ZS_U8(maf_word_byte_1_) &&
+        Get_IP_Byte_2D_Table(CAL_AT(ip_maf_cp_bol__n_32)) < ZS_U8(maf_word_byte_1_)) {
         _putbit(1, act, 11);
         return;
     }

@@ -52,7 +52,7 @@ def inputs(rng):
          ram("maf_kgh"): w(rng.getrandbits(16)), ram("tps_grd_abs"): b(rng.getrandbits(8)),
          ram("vs"): b(rng.getrandbits(8)), ram("n_32"): b(rng.getrandbits(8)), ram("tco"): b(rng.getrandbits(8)),
          ram("lv_cat_diag_cond"): b(rng.getrandbits(8)), ram("cl_mmv"): w(rng.getrandbits(16)),
-         ram("cp_state"): w(rng.choice((5, rng.getrandbits(16)))), ram("lv_iga_cc2b"): b(rng.getrandbits(8)),
+         ram("cp_state"): w(rng.choice((5, rng.getrandbits(16)))), ram("maf_word_byte_1_"): b(rng.getrandbits(8)),
          ram("conf_cat_eff"): b(rng.choice((1, 1, 0))),
          "cal": {cal("c_vls_cat_mv_min"): w(mvmin), cal("c_vls_cat_mv_max"): w(mvmax),
                  cal("c_vls_cat_mv_delta_max"): w(rng.getrandbits(10)),

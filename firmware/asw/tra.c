@@ -34,7 +34,7 @@ void Calc_TOil_Model(void)
     if (TST(cdn, 11) || TST(lv_pl, 4))
         return;
     Get_IP_Byte_Y_Axis(CAL_AT(ldp_n_32__toil_mdl), n_32);
-    Get_IP_Byte_X_Axis(CAL_AT(ldp_maf__toil_mdl), ZS_U8(lv_iga_cc2b));
+    Get_IP_Byte_X_Axis(CAL_AT(ldp_maf__toil_mdl), ZS_U8(maf_word_byte_1_));
     t = Get_IP_Byte_3D_Table(CAL_AT(ip_toil_mdl__n_32__maf));
     TOIL = Interp_Lin_U32(TOIL, (unsigned)t << 8, c_toil_mdl_crlc);
 }

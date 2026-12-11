@@ -28,7 +28,7 @@ def b(x):
 
 def inputs(rng):
     v = {ram("amp"): w(rng.getrandbits(16)), ram("map"): w(rng.getrandbits(16)),
-         ram("n_32"): b(rng.getrandbits(8)), ram("lv_iga_cc2b"): b(rng.getrandbits(8)),
+         ram("n_32"): b(rng.getrandbits(8)), ram("maf_word_byte_1_"): b(rng.getrandbits(8)),
          ram("maf_fac_alti_mmv"): b(rng.getrandbits(8)), ram("tco_st"): b(rng.getrandbits(8)),
          ram("tco"): b(rng.getrandbits(8)), ram("vo"): w(rng.getrandbits(16)),
          ram("fac_wf_vo_fdout"): b(rng.getrandbits(8)),

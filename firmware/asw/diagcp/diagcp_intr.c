@@ -901,7 +901,7 @@ void _near DiagCP_VapCheck_Fault(void)
 
             cl_vap_chk = r < c_cl_max_cp ? r : c_cl_max_cp;
         }
-        k = Get_IP_Word_3D_Table_DWord_XByte_YByte(IP3D(0x5052), n_32, ZS_U8(lv_iga_cc2b));
+        k = Get_IP_Word_3D_Table_DWord_XByte_YByte(IP3D(0x5052), n_32, ZS_U8(maf_word_byte_1_));
         cl_mmv_vap_chk = Interp_U16(cl_mmv_vap_chk, cl_vap_chk, k);
         if (t_dtp_grd_vap_chk == 0) {
             cl_mmv_vap_chk_grd = Sat_Sub_U16(cl_vap_chk, cl_vap_chk_tmp);

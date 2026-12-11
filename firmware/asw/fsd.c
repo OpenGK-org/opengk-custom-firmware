@@ -51,7 +51,7 @@ static void monitor(unsigned bank)
 
     _putbit(1, cat, 9);
     dev = Sat_Add_S16(*(int *)(bank + 0x0A), *(int *)(bank + 0x1A)) >> 1;
-    if (n_32 > c_n_min_ti_ad_fsd && ZS_U8(lv_iga_cc2b) > c_maf_min_ti_ad_fsd)
+    if (n_32 > c_n_min_ti_ad_fsd && ZS_U8(maf_word_byte_1_) > c_maf_min_ti_ad_fsd)
         dev = Sat_Add_S16(dev, *(int *)(bank + 0x1E));
 
     if (dev >= c_lam_max_fsd) {

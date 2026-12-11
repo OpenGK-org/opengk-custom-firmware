@@ -11,7 +11,7 @@
 
 #define IP_IGA_AMP      IP3D(0x470C)    /* over n_32, amp */
 #define IP_FAC_BAS_VVT  IP2D(0x4724)    /* over vo_ratio */
-#define IP_IGA_BAS_VVT  IP3D(0x4718)    /* over n_32, lv_iga_cc2b */
+#define IP_IGA_BAS_VVT  IP3D(0x4718)    /* over n_32, maf_word_byte_1_ */
 #define IP_FAC_REF_VVT  IP2D(0x4738)
 #define IP_IGA_REF_VVT  IP3D(0x472C)
 
@@ -36,7 +36,7 @@ void Calc_iga_bas_amp_cor(void)
 static signed char vvt_cor(const struct ip3d *map, const struct ip2d *fac)
 {
     int f = (int)(Get_IP_Word_2D_Table_DWord_YByte(fac, vo_ratio) - 0x8000U);
-    int c = (signed char)(Get_IP_Byte_3D_Table_DWord_XByte_YByte(map, n_32, ZS_U8(lv_iga_cc2b)) - 0x80);
+    int c = (signed char)(Get_IP_Byte_3D_Table_DWord_XByte_YByte(map, n_32, ZS_U8(maf_word_byte_1_)) - 0x80);
     int v = MulDiv_S16_Sat_v2(c, f, 0x400);
 
     return (signed char)(v > 0x7F ? 0x7F : v < -0x80 ? -0x80 : v);

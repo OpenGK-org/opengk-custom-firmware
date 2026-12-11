@@ -20,7 +20,7 @@ WORDS = ("lv_ti_cf16", "t_ast", "t_cp", "t_cp_ad_1", "cl_mmv", "lv_cp_cf10", "cp
          "lam_bank_1_lam_up_lam_up_carrier", "cp_flow", "lam_bank_1_lam_up_lam_mv")
 FLAGS = ("lv_cp_act", "lv_fcut_fast", "state_out_act", "lv_act_diagcps", "lv_cp_set_close",
          "lv_inh_int_puc_1", "lv_cam_ad_di_ivvt", "lv_ast", "lv_pl", "lv_cdn_diag_maf_dif_ch_int")
-BYTES = ("conf_cp", "tco_st", "tco", "n_32", "lv_iga_cc2b", "tia", "pat_inh_iv")
+BYTES = ("conf_cp", "tco_st", "tco", "n_32", "maf_word_byte_1_", "tia", "pat_inh_iv")
 CAL_W = ("c_cl_min_cp", "c_t_1_cp", "c_t_2_cp", "c_t_min_cp", "c_ti_t_ad_1", "c_lam_0_cp_min",
          "c_prs_max_1_cps", "c_prs_max_2_cps", "c_prs_max_3_cps", "c_ti_lam_min_cp")
 CAL_B = ("c_n_cp_bol", "c_n_cp_tol", "c_tco_min_cp", "c_tia_min_cp")

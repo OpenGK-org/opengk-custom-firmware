@@ -144,7 +144,7 @@ void _near L_B6500(void)
     else if (STATE == 5)
         RDIF = 0;
     Get_IP_Byte_Y_Axis(CAL_AT(ldp_n_lshpwm_down), n_32);
-    Get_IP_Byte_X_Axis(CAL_AT(ldp_maf_lshpwm_down), ZS_U8(lv_iga_cc2b));
+    Get_IP_Byte_X_Axis(CAL_AT(ldp_maf_lshpwm_down), ZS_U8(maf_word_byte_1_));
     d = Get_IP_Byte_3D_Table(CAL_AT(ip_lshpwm_down__n__maf));
     switch (STATE) {
     case 2:

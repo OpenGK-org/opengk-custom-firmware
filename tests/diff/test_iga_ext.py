@@ -18,7 +18,7 @@ WORDS = ("lamb_sp", "vo", "cycnr_st_ast", "lv_ast", "can_fd58", "lv_dur_igc_0_er
          "abs_def", "lv_cam_err")
 BYTES = ("iga_bas", "iga_tra_knk", "iga_bas_temp_cor", "iga_bas_vvt_cor",
          "iga_bas_amp_cor", "iga_dif_min_ext_lim", "iga_ref_cor", "iga_dif_min_teg_bas",
-         "gr_mt", "n_32", "lv_iga_cc2b", "tco", "lv_iga_c2de", "iga_dif_min")
+         "gr_mt", "n_32", "maf_word_byte_1_", "tco", "lv_iga_c2de", "iga_dif_min")
 FLAGS = ("lv_ast", "can_fd58", "lv_dur_igc_0_err", "lv_amp_ad_rst", "lv_err_tps_det",
          "lv_diag_trip_avl_ivvt", "lv_ecu_err", "abs_def", "lv_cam_err")
 

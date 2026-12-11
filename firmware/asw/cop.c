@@ -42,7 +42,7 @@
 void Sched_Diag_Tasks(unsigned r8 __attribute__((c166_regparam("R8")))) __asm__("SCHED_DIAG_TASKS");
 
 #define er lv_iga_dif_max_er
-#define maf_cyl ZS_U8(lv_iga_cc2b)
+#define maf_cyl ZS_U8(maf_word_byte_1_)
 
 void Sched_Diag_Tasks(unsigned r8 __attribute__((c166_regparam("R8"))))
 {

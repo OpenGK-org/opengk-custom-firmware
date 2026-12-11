@@ -19,7 +19,7 @@ def word(rng):
 
 
 def inputs(rng):
-    return {ram("n_32"): bytes([rng.getrandbits(8)]), ram("lv_iga_cc2b"): bytes([rng.getrandbits(8)]),
+    return {ram("n_32"): bytes([rng.getrandbits(8)]), ram("maf_word_byte_1_"): bytes([rng.getrandbits(8)]),
             ram("tco"): bytes([rng.getrandbits(8)]), ram("lamb_ref_add_tco"): word(rng),
             ram("lamb_mv"): word(rng), ram("lamb_sp"): word(rng), ram("lamb_mv_max"): word(rng),
             ram("lamb_sp_cp"): word(rng),

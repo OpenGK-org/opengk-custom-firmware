@@ -2316,7 +2316,7 @@ lv_maf_cc26                  EQU  0CC26H
 maf_puls                     EQU  0CC28H
 ;@a2l MEASUREMENT UWORD conv=cv_mg_per_stk_2 fmt=7.2
 maf_word                     EQU  0CC2AH
-lv_iga_cc2b                  EQU  0CC2BH
+maf_word_byte_1_             EQU  0CC2BH
 ;@a2l MEASUREMENT UWORD conv=cv_kg_per_h_2 fmt=7.2
 maf_kgh_clc                  EQU  0CC2CH
 ;@a2l MEASUREMENT UWORD conv=cv_kg_per_h_2 fmt=7.2

@@ -20,7 +20,7 @@ WORDS = ("teg_subt_st", "teg_down_subt_st", "int_teg_maf", "teg_cat_up_mdl_1",
          "eff_iga_min_add_max", "tqi_add_max", "maf_add_max", "teg_stat_1",
          "lv_pl", "lv_cdn_diag_maf_dif_ch_int", "lv_maf_puls", "lv_cdn_diag_vs_plaus")
 BYTES = ("ctr_cold_st", "tco_st", "lv_teg_coldst", "tia", "fac_teg_min_cor",
-         "fac_teg_cat_down_min_cor", "n_32", "lv_iga_cc2b", "vs", "nr_pat_scc_teg_1", "tco",
+         "fac_teg_cat_down_min_cor", "n_32", "maf_word_byte_1_", "vs", "nr_pat_scc_teg_1", "tco",
          "teg_fac_tmp", "fac_int_teg_maf_sa")
 EDGES = (0, 1, 0x7FF0, 0x7FF1, 0x3DE0, 0x3DE1, 0x8000, 0xFFFF, 0x0400)
 
