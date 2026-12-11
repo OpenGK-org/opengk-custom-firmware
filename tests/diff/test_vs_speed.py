@@ -63,7 +63,7 @@ def inputs(rng):
     c[cal("c_vs_max_rr")] = b(rng.choice((vr, vr + 1, hi, 0xFF)))
     c[cal("ip_wheel_grd_mmv_thd__vs_rr")] = w(rng.getrandbits(rng.choice((4, 8, 16)))) * 8
     v.update({ram("vs"): b(vs), ram("tco"): b(t), ram("n_32"): b(n32), ram("gr_mt"): b(gm), ram("gr_at"): b(ga),
-              ram("lv_vs_cdc4"): w(tm), ram("vs_max"): b(rng.getrandbits(8)),
+              ram("t_n_max_vs_0"): w(tm), ram("vs_max"): b(rng.getrandbits(8)),
               ram("n_C93C"): w(rng.getrandbits(16)), ram("pat_inh_iv"): b(rng.choice((8, 8, 0, rng.getrandbits(8)))),
               ram("tmr_efp_vs"): w(rng.choice((0, 1, rng.getrandbits(16)))),
               ram("state_fuel_req"): b(rng.choice((0, 4, 5, rng.getrandbits(8)))),

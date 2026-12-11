@@ -123,10 +123,10 @@ void _near Acq_TIA_Mes(void)
         ZS_U16(t_tco_min_tia_plaus) = c_t_tco_min_tia_plaus;
     }
     if (vs > c_vs_min_tia_plaus) {
-        if (ZS_U8(lv_tco_c356) == 0)
-            ZS_U8(lv_tco_c356) = 0;
+        if (ZS_U8(t_vs_min_tia_plaus) == 0)
+            ZS_U8(t_vs_min_tia_plaus) = 0;
         else
-            ZS_U8(lv_tco_c356)--;
+            ZS_U8(t_vs_min_tia_plaus)--;
     }
     if (Get_IP_Word_2D_Table_DWord_YByte((const struct ip2d *)0x4C76U, tia_st) < t_is)
         _putbit(1, ISA, 10);
@@ -134,7 +134,7 @@ void _near Acq_TIA_Mes(void)
         !TST(lv_lam_lim_1_err, 1) && !TST(lv_cam_err, 13) && !TST(lv_cam_err, 14) &&
         !TST(lv_lam_lim_1_err, 0) && t_ast > c_t_tia_plaus && TST(ISA, 10) &&
         (int)tco - (int)tco_st > (int)c_tco_dif_tia_plaus - 0x40 && ZS_U16(t_tco_min_tia_plaus) == 0 &&
-        ZS_U8(lv_tco_c356) == 0)
+        ZS_U8(t_vs_min_tia_plaus) == 0)
         _putbit(1, ISA, 5);
     else
         _putbit(0, ISA, 5);

@@ -90,40 +90,40 @@ void EngSpeedLimit_Coord(void)
         !TST(lv_cam_err, 5) && !TST(lv_cam_err, 12) && !TST(lv_cam_err, 13) && !TST(lv_cam_err, 14) &&
         !TST(lv_lam_lim_1_err, 0) && !TST(lv_lam_lim_1_err, 1) && !TST(lv_cam_err, 7) &&
         !TST(lv_cam_err, 8)) {
-        if (U16(lv_vs_cdc4) >= c_t_n_max_vs_0) {
+        if (U16(t_n_max_vs_0) >= c_t_n_max_vs_0) {
             _putbit(1, CRK, 12);
             n_max_vs_0 = c_n_max_vs_0;
         } else {
-            U16(lv_vs_cdc4)++;
+            U16(t_n_max_vs_0)++;
         }
     } else {
         _putbit(0, CRK, 12);
-        U16(lv_vs_cdc4) = 0;
+        U16(t_n_max_vs_0) = 0;
         n_max_vs_0 = 0xFF;
     }
     /* the gear */
     if (!TST(lv_cam_err, 7) && !TST(lv_cam_err, 8) &&
         ((!TST(abs_def, 4) && gr_mt >= c_gr_mt) || (TST(abs_def, 4) && gr_at >= c_gr_at))) {
-        U8(lv_vs_c34a) = c_n_max_gr;
+        U8(n_max_gr) = c_n_max_gr;
         _putbit(1, CRK, 13);
     } else {
-        U8(lv_vs_c34a) = 0xFF;
+        U8(n_max_gr) = 0xFF;
         _putbit(0, CRK, 13);
     }
     /* the speed sensors */
     if ((TST(lv_cam_err, 7) || TST(lv_cam_err, 8)) && (!TST(abs_def, 4) || gr_at >= c_gr_at)) {
-        U8(lv_vs_c34b) = c_n_max_vs_err;
+        U8(n_max_vs_err) = c_n_max_vs_err;
         _putbit(1, CRK, 14);
     } else {
-        U8(lv_vs_c34b) = 0xFF;
+        U8(n_max_vs_err) = 0xFF;
         _putbit(0, CRK, 14);
     }
     /* throttle and air mass both failed */
     if ((TST(lv_cam_err, 0) || TST(lv_cam_err, 1)) && (TST(lv_cam_err, 2) || TST(lv_cam_err, 3))) {
-        U8(lv_vs_c34c) = c_n_max_tps_maf_err;
+        U8(n_max_tps_maf_err) = c_n_max_tps_maf_err;
         _putbit(1, CRK, 15);
     } else {
-        U8(lv_vs_c34c) = 0xFF;
+        U8(n_max_tps_maf_err) = 0xFF;
         _putbit(0, CRK, 15);
     }
     /* the idle actuator */
@@ -160,21 +160,21 @@ void EngSpeedLimit_Coord(void)
         U8(state_fuel_req) &= 0xFB;
         fuel_req();
     }
-    U8(lv_vs_c34e) = U8(crk_lih_act) == 0 ? 0xFF : c_n_max_crk_lih;
+    U8(n_max_crk_lih) = U8(crk_lih_act) == 0 ? 0xFF : c_n_max_crk_lih;
     if (!TST(lv_ch, 6))
         n_max_tm = TST(abs_def, 4) ? c_n_max_at : c_n_max_mt;
     else
         n_max_tm = TST(abs_def, 4) ? c_n_max_at_dt : c_n_max_mt_dt;
 
     /* the lowest */
-    a = min8(n_max_vs_0, U8(lv_vs_c34a));
-    b = min8(U8(lv_vs_c34b), U8(lv_vs_c34c));
+    a = min8(n_max_vs_0, U8(n_max_gr));
+    b = min8(U8(n_max_vs_err), U8(n_max_tps_maf_err));
     if (b < a)
         a = b;
     d = n_max_vs_max >> 5;
     if ((unsigned char)d > U8(n_max_isa_err))
         d = U8(n_max_isa_err);
-    e = min8(U8(lv_vs_c34e), n_max_tm);
+    e = min8(U8(n_max_crk_lih), n_max_tm);
     if (e < d)
         d = e;
     n = d < a ? d : a;
@@ -311,7 +311,7 @@ void Calc_TIA_TCO_Plaus(void)
     t_dly_tco_sub = c_t_dly_tco_sub;
     if (!TST(obd_sf, 13)) {
         _putbit(0, ISA, 9);
-        U8(lv_tco_c356) = c_t_vs_min_tia_plaus;
+        U8(t_vs_min_tia_plaus) = c_t_vs_min_tia_plaus;
         _putbit(0, ISA, 10);
     }
     if (TST(lv_cam_err, 12) || TST(lv_cam_err, 13) || TST(lv_cam_err, 14) || TST(lv_lam_lim_1_err, 0) ||

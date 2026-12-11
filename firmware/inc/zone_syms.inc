@@ -703,11 +703,11 @@ cam_1_tooth_prev             EQU  0C347H
 conf_vin_diag                EQU  0C348H
 ;@a2l MEASUREMENT UBYTE conv=cv_rpm fmt=4.0
 n_max_vs_0                   EQU  0C349H
-lv_vs_c34a                   EQU  0C34AH
-lv_vs_c34b                   EQU  0C34BH
-lv_vs_c34c                   EQU  0C34CH
+n_max_gr                     EQU  0C34AH
+n_max_vs_err                 EQU  0C34BH
+n_max_tps_maf_err            EQU  0C34CH
 n_max_isa_err                EQU  0C34DH
-lv_vs_c34e                   EQU  0C34EH
+n_max_crk_lih                EQU  0C34EH
 ;@a2l MEASUREMENT UBYTE conv=cv_rpm fmt=4.0
 n_max_tm                     EQU  0C34FH
 ;@a2l MEASUREMENT UBYTE conv=cv_none_3 fmt=1.0
@@ -721,7 +721,7 @@ state_rbm_tco_stuck          EQU  0C353H
 ;@a2l MEASUREMENT UBYTE conv=cv_none_3 fmt=1.0
 state_rbm_tco_stuck_rng      EQU  0C354H
 t_vs_tia_plaus               EQU  0C355H
-lv_tco_c356                  EQU  0C356H
+t_vs_min_tia_plaus           EQU  0C356H
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=4.0
 ctr_tps_noise                EQU  0C357H
 ;@a2l MEASUREMENT UBYTE conv=cv_s_4 fmt=4.2
@@ -2680,7 +2680,7 @@ t_accin_off_dly              EQU  0CDBCH
 t_gs_act_dly                 EQU  0CDBEH
 cvn_cal                      EQU  0CDC0H
 cam_1_edge_ctr_prev          EQU  0CDC2H
-lv_vs_cdc4                   EQU  0CDC4H
+t_n_max_vs_0                 EQU  0CDC4H
 ;@a2l MEASUREMENT UWORD conv=cv_rpm_3 fmt=4.0
 n_max_vs_max                 EQU  0CDC6H
 ;@a2l MEASUREMENT UWORD conv=cv_none_114 fmt=7.4
@@ -3857,8 +3857,8 @@ ssc_stg_fb_1                 EQU  0F585H
 ssc_stg_fb_2                 EQU  0F586H
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=3.0
 prev_state_iv                EQU  0F587H
-lv_ti_f588                   EQU  0F588H
-lv_ti_f589                   EQU  0F589H
+lv_tipr_seq                  EQU  0F588H
+lv_tipr_end                  EQU  0F589H
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=3.0
 tooth_nr_tipr_first          EQU  0F58AH
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=3.0

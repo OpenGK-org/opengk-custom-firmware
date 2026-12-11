@@ -35,8 +35,8 @@ static unsigned x3_4(unsigned x)
 void Calc_TI_Hom_Base(void)
 {
     W(ti_inj_min_pw) = x3_4(0x32);
-    B(lv_ti_f588) = tco <= c_tco_max_tipr_seq;
-    B(lv_ti_f589) = c_tipr_end != 0;
+    B(lv_tipr_seq) = tco <= c_tco_max_tipr_seq;
+    B(lv_tipr_end) = c_tipr_end != 0;
     if (W(tmr_max_rest) != 0) {
         W(tmr_max_rest) = 0;
         tco_rest = tco;

@@ -928,7 +928,7 @@ CC8INT_handler:
         JMPA cc_EQ,L_A9E08
         MOVB RL2,crk_lih_act
         JMPA cc_NE,L_A9D88
-        MOVB RL2,lv_ti_f588
+        MOVB RL2,lv_tipr_seq
         JMPA cc_NE,L_A9D5C
         MOVB RL2,#0AH
         CMPB RL2,inj_ic_cyl0
@@ -1200,7 +1200,7 @@ L_A9E10:                 ; 0xa9e10
         MOVB RL1,#0AH
         MOVB inj_ic_cyl0,RL1
         MOV R4,#00H
-        MOVB RL1,lv_ti_f588
+        MOVB RL1,lv_tipr_seq
         JMPR cc_NE,L_A9EB6
         JB lv_err_com_resp_imob.0DH,L_A9E92
         JB R2.00H,L_A9E5C
@@ -1265,7 +1265,7 @@ L_A9ED6:                 ; 0xa9ed6
         MOVB RL1,#0AH
         MOVB inj_ic_cyl1,RL1
         MOV R5,#00H
-        MOVB RL1,lv_ti_f588
+        MOVB RL1,lv_tipr_seq
         JMPR cc_NE,L_A9F58
         JB lv_err_com_resp_imob.0DH,L_A9F34
         JB R2.00H,L_A9EFE
@@ -1330,7 +1330,7 @@ L_A9F78:                 ; 0xa9f78
         MOVB RL1,#0AH
         MOVB inj_ic_cyl2,RL1
         MOV R6,#00H
-        MOVB RL1,lv_ti_f588
+        MOVB RL1,lv_tipr_seq
         JMPR cc_NE,L_A9FFA
         JB lv_err_com_resp_imob.0DH,L_A9FD6
         JB R2.00H,L_A9FA0
@@ -1395,7 +1395,7 @@ L_AA01A:                 ; 0xaa01a
         MOVB RL1,#0AH
         MOVB inj_ic_cyl3,RL1
         MOV R7,#00H
-        MOVB RL1,lv_ti_f588
+        MOVB RL1,lv_tipr_seq
         JMPR cc_NE,L_AA0A0
         JB lv_err_com_resp_imob.0DH,L_AA07C
         JB R2.00H,L_AA044
@@ -1487,7 +1487,7 @@ L_AA0C4:                 ; 0xaa0c4
         MOVB inj_ic_cyl3,RL2
         JMPA cc_UC,L_AA494
 L_AA114:                 ; 0xaa114
-        MOVB RL2,lv_ti_f588
+        MOVB RL2,lv_tipr_seq
         JMPA cc_NE,L_AA494
         MOVB RL2,inj_ic_cyl0
         CMPB RL2,#DATA16 0000AH
@@ -1569,7 +1569,7 @@ L_AA1D8:                 ; 0xaa1d8
         CMP R0,R1
         JMPR cc_C,L_AA1F8
         BSET state_mtv.06H
-        MOVBZ R0,lv_ti_f589
+        MOVBZ R0,lv_tipr_end
         JMPR cc_EQ,L_AA1F8
         MOVB RL2,#DATA16 00010H
         CMPB RL2,inj_ic_cyl0
@@ -1658,7 +1658,7 @@ L_AA2B4:                 ; 0xaa2b4
         CMP R0,R1
         JMPR cc_C,L_AA2D4
         BSET state_mtv.09H
-        MOVBZ R0,lv_ti_f589
+        MOVBZ R0,lv_tipr_end
         JMPR cc_EQ,L_AA2D4
         MOVB RL2,#DATA16 00010H
         CMPB RL2,inj_ic_cyl1
@@ -1747,7 +1747,7 @@ L_AA390:                 ; 0xaa390
         CMP R0,R1
         JMPR cc_C,L_AA3B0
         BSET state_mtv.0CH
-        MOVBZ R0,lv_ti_f589
+        MOVBZ R0,lv_tipr_end
         JMPR cc_EQ,L_AA3B0
         MOVB RL2,#DATA16 00010H
         CMPB RL2,inj_ic_cyl2
@@ -1836,7 +1836,7 @@ L_AA46C:                 ; 0xaa46c
         CMP R0,R1
         JMPR cc_C,L_AA48C
         BSET state_mtv.0FH
-        MOVBZ R0,lv_ti_f589
+        MOVBZ R0,lv_tipr_end
         JMPR cc_EQ,L_AA48C
         MOVB RL2,#DATA16 00010H
         CMPB RL2,inj_ic_cyl3
