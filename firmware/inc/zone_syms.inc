@@ -158,8 +158,6 @@ g_202                        EQU  00202H
 g_204                        EQU  00204H
 ccp_206                      EQU  00206H
 ccp_208                      EQU  00208H
-kwp_20a                      EQU  0020AH
-kwp_20c                      EQU  0020CH
 kwp_21a                      EQU  0021AH
 kwp_21c                      EQU  0021CH
 g_21e                        EQU  0021EH
@@ -174,8 +172,6 @@ g_22e                        EQU  0022EH
 g_230                        EQU  00230H
 g_232                        EQU  00232H
 g_234                        EQU  00234H
-imob_23e                     EQU  0023EH
-imob_240                     EQU  00240H
 kwp_24a                      EQU  0024AH
 kwp_24c                      EQU  0024CH
 kwp_24e                      EQU  0024EH
@@ -186,36 +182,11 @@ ccp_25a                      EQU  0025AH
 ccp_25c                      EQU  0025CH
 lv_isc_25e                   EQU  0025EH
 lv_isc_260                   EQU  00260H
-diag_27e                     EQU  0027EH
-diag_280                     EQU  00280H
 ccp_282                      EQU  00282H
 ccp_284                      EQU  00284H
 kwp_286                      EQU  00286H
 kwp_288                      EQU  00288H
 secacc_hyundai_autogrant_fuse EQU  03E00H
-kwp_vin_3e1d                 EQU  03E1DH
-kwp_vin_3e1e                 EQU  03E1EH
-kwp_vin_3e1f                 EQU  03E1FH
-kwp_vin_3e20                 EQU  03E20H
-kwp_vin_3e21                 EQU  03E21H
-kwp_vin_3e22                 EQU  03E22H
-kwp_vin_3e23                 EQU  03E23H
-kwp_vin_3e24                 EQU  03E24H
-kwp_vin_3e25                 EQU  03E25H
-kwp_vin_3e26                 EQU  03E26H
-kwp_vin_3e27                 EQU  03E27H
-kwp_vin_3e28                 EQU  03E28H
-kwp_vin_3e29                 EQU  03E29H
-kwp_vin_3e2a                 EQU  03E2AH
-kwp_vin_3e2b                 EQU  03E2BH
-kwp_vin_3e2c                 EQU  03E2CH
-kwp_vin_3e2d                 EQU  03E2DH
-lv_maf_3f28                  EQU  03F28H
-lv_maf_3f29                  EQU  03F29H
-lv_maf_3f2a                  EQU  03F2AH
-lv_maf_3f2b                  EQU  03F2BH
-lv_maf_3f2c                  EQU  03F2CH
-lv_maf_3f2d                  EQU  03F2DH
 secacc_siemens_autogrant_fuse EQU  03FBEH
 out_latch_ext                EQU  0A000H
 g_c000                       EQU  0C000H
@@ -1134,7 +1105,6 @@ lv_ivvt_c580                 EQU  0C580H
 lv_ivvt_c582                 EQU  0C582H
 lv_ivvt_c584                 EQU  0C584H
 lv_ivvt_c586                 EQU  0C586H
-lv_ivvt_c588                 EQU  0C588H
 ;@a2l MEASUREMENT UWORD conv=cv_ms_3 fmt=6.0
 t_st_cle_slv_ivvt            EQU  0C58AH
 ;@a2l MEASUREMENT UWORD conv=cv_hz fmt=3.0
@@ -2244,7 +2214,6 @@ ivvt_in_1_struct_raw_ivvt_cam_raw EQU  0CADCH
 ivvt_in_1_struct_raw_ivvt_lv_cam_level_save_ivvt EQU  0CADDH
 ;@a2l MEASUREMENT ULONG conv=cv_us_4 fmt=11.0
 ivvt_in_1_struct_raw_ivvt_cam_psn_cap_save_ivvt EQU  0CADEH
-lv_ivvt_cae0                 EQU  0CAE0H
 ;@a2l MEASUREMENT SWORD conv=cv_degcrk_2 fmt=7.3
 ivvt_in_1_struct_pos_ivvt_cam_ref_dif_ivvt EQU  0CAE6H
 ;@a2l MEASUREMENT UBYTE conv=cv_degcrk_4 fmt=7.3
@@ -3917,8 +3886,6 @@ inh_igc                      EQU  0F5A3H
 ign_cc_3                     EQU  0F5A5H
 iga_er_seg                   EQU  0F5A8H
 lv_iga_f5a9                  EQU  0F5A9H
-lv_iga_f5aa                  EQU  0F5AAH
-lv_iga_f5ab                  EQU  0F5ABH
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=3.0
 td_igc_cut                   EQU  0F5ACH
 ign_cmp_a                    EQU  0F5ADH
