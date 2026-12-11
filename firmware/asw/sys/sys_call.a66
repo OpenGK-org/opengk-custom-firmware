@@ -11,7 +11,7 @@
 ; ssc_stg_*; the knock IC's echoed sum checked, sched_flags2 bit 7 when wrong) and sends the next;
 ; SSCEINT_handler (table 65C4H) ends an exchange on an error.
 ;
-; Calc_MAF_Base is CC26's interrupt, every 0BBH/0BCH T1 counts (1 ms): the MAF sample linearised
+; Calc_MAF_Base is CC26's interrupt, every 0BBH/0BCH counts of its timer (1 ms): the MAF sample linearised
 ; through the table at p_maf_lin_tab into maf_min/maf_max and the accumulators, div_maf_tick's
 ; 5 ms tick for the scheduler, the ignition voltage's low check (lv_ecu_stat bits 13 and 14), the
 ; averages of eight samples of the ignition and battery voltages and the A/C pressure, the ADC
