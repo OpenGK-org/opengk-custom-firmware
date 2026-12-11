@@ -1,6 +1,21 @@
 ; asw/sys/sys_call.a66
-; XP2 interrupt handler, call-through helpers and MAF base air mass. The SSC transmit handler
+; The SSC's exchanges with its three devices and the CC26 interrupt. The SSC transmit handler
 ; (SetBits_SSCTIC) is C since 2026-12-06 (sys_call_rst.c).
+;
+; XP2INT_handler, a software interrupt the diagnoses request, serves the highest pending request in
+; ssc_req under xp2_req_mask unless the SSC is busy (sched_flags2 bit 6): it selects the device on
+; the external output latch (out_latch bits 3 and 4, P6.7) and sends its command, through the
+; table at 65B4H: the knock IC's five-byte frame (knks_tx_0..4), the relay driver's 0A6H and the
+; output stage driver's 96H with the outputs' state (ssc_out_word). SSCRINT_handler takes each
+; received byte, by the device in R5 through the table at 65BCH, into the receive bytes (ssc_rly_*,
+; ssc_stg_*; the knock IC's echoed sum checked, sched_flags2 bit 7 when wrong) and sends the next;
+; SSCEINT_handler (table 65C4H) ends an exchange on an error.
+;
+; Calc_MAF_Base is CC26's interrupt, every 0BBH/0BCH T1 counts (1 ms): the MAF sample linearised
+; through the table at p_maf_lin_tab into maf_min/maf_max and the accumulators, div_maf_tick's
+; 5 ms tick for the scheduler, the ignition voltage's low check (lv_ecu_stat bits 13 and 14), the
+; averages of eight samples of the ignition and battery voltages and the A/C pressure, the ADC
+; channel check (rst_cause 10H and a watchdog reset after 200 bad ones), the MTV position switch.
 $MOD167
 $SEGMENTED
 $INCLUDE (REG167.INC)
