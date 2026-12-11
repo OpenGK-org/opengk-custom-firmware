@@ -20,7 +20,7 @@
 #define IP_TQI_GS_DEC    IP3D(0x4B8A)   /* over n_32, maf_word_byte_1_ */
 #define IP_TQI_GS_DEC_ASR IP3D(0x4B96)
 
-#define tq_ctr ZS_U8(lv_tq_c32a)
+#define tq_ctr ZS_U8(div_tq_min_clu)
 
 /* a map value without its 8000h offset */
 static inline __attribute__((always_inline)) int ofs(unsigned v)
@@ -29,7 +29,7 @@ static inline __attribute__((always_inline)) int ofs(unsigned v)
 }
 
 /* While the pull-up (lv_ast bit 5) holds and neither start bit of lv_pl is
-   set, the counter lv_tq_c32a counts 1-3 and the torques are computed on
+   set, the counter div_tq_min_clu counts 1-3 and the torques are computed on
    0 only (every fourth call); otherwise every call. The minimum clutch
    torque is the start torque, the pull-up torque tq_min_clu_2 or the loss
    (at start). */

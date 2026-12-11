@@ -679,7 +679,7 @@ fac_int_teg_maf_sa           EQU  0C326H
 teg_fac_tmp                  EQU  0C327H
 ti_deac_cst                  EQU  0C328H
 ti_fac_not_cat               EQU  0C329H
-lv_tq_c32a                   EQU  0C32AH
+div_tq_min_clu               EQU  0C32AH
 lv_lam_c32b                  EQU  0C32BH
 ;@a2l MEASUREMENT UBYTE conv=cv_none_2 fmt=5.3
 ratio_tqi_bas_max_stnd       EQU  0C32CH
