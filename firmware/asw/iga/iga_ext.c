@@ -50,8 +50,8 @@ void Init_IGA_Dif_Min_Ext(void)
     iga_dif_min_ext_lim = 0xFF;
 }
 
-/* While an external limit applies (lv_ecu_stat bit 9) and it is calibrated on
-   or a fault is present: the retard allowed by the lowest of the four
+/* With the ignition on (lv_ecu_stat bit 9), while the external limit is
+   calibrated on or a fault is present: the retard allowed by the lowest of the four
    external requests (at most 7Fh), at least the torque-model retard.
    FFh (none) without a fault. */
 void Calc_IGA_Dif_Min_Ext_Lim(void)

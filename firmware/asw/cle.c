@@ -34,7 +34,8 @@ static int cle_cdn(void)
 }
 
 /* Once requested, the PWM starts after a delay from the request (the
-   start delay with lv_ecu_stat bit 9, the other one without) and steps
+   start delay with the ignition on, lv_ecu_stat bit 9, the other one
+   without) and steps
    through its map; after twice c_ctr_step_cle_slv_ivvt steps a cycle is
    counted and the steps start again. */
 void IVVT_OCV_CleanSlv(void)

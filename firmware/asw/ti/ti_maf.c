@@ -3,7 +3,7 @@
  * output tests and adjustments. Each returns the negative response code
  * (0 accepted, 22h conditions not correct, 31h out of range, 79h wrong
  * length); id is the local identifier, d the first data byte. The output
- * tests need the tester (lv_ecu_stat bit 9), most of them the engine at
+ * tests need the ignition on (lv_ecu_stat bit 9), most of them the engine at
  * standstill (lv_cdn_diag_maf_dif_ch_int bit 11) or idle (bit 14) and no
  * test of all outputs (state_out_req bit 0) running; an accepted request
  * sets lv_maf_trim bit 8. Replaces ti_maf.a66. Callers read only RL4
@@ -23,14 +23,14 @@
 #define RANGE 0x31
 #define LEN 0x79
 #define MSG_LEN ZS_U16(kwp_msg_len)
-#define TESTER TST(lv_ecu_stat, 9)
+#define IGN TST(lv_ecu_stat, 9)
 #define STAND TST(lv_cdn_diag_maf_dif_ch_int, 11)
 #define IDLE TST(lv_cdn_diag_maf_dif_ch_int, 14)
 #define ALL_OUT TST(state_out_req, 0)
 
 /* an output request: w.n follows d (a macro: _putbit's bit is a constant) */
 #define OUT_REQ(w, n) do { \
-        if (!TESTER || !STAND || ALL_OUT) \
+        if (!IGN || !STAND || ALL_OUT) \
             return COND; \
         if (*d) { \
             _putbit(1, lv_maf_trim, 8); \
@@ -43,7 +43,7 @@
 
 /* an injection valve's inhibition (inh_iv_as bit) */
 #define INH_REQ(bit) do { \
-        if (!TESTER || !IDLE) \
+        if (!IGN || !IDLE) \
             return COND; \
         if (*d == 0xFF) { \
             inh_iv_as |= (bit); \
@@ -71,7 +71,7 @@ unsigned char KWP_App_Handler_0e4644(unsigned id, const unsigned char *d)
     c = *d;
     if ((c & 0xFE) || !(c & 1))
         return RANGE;
-    if (!TESTER || STAND)
+    if (!IGN || STAND)
         return COND;
     if ((unsigned char)id == 0x95)
         eol_state_diagcp = 1;
@@ -82,7 +82,7 @@ unsigned char KWP_App_Handler_0e4644(unsigned id, const unsigned char *d)
 
 /* the paired valve tests (12h, 14h): state_out_req bit 4 until both off */
 #define PAIR_REQ(mine, other) do { \
-        if (!TESTER || !STAND || ALL_OUT) \
+        if (!IGN || !STAND || ALL_OUT) \
             return COND; \
         if (*d) { \
             _putbit(1, lv_maf_trim, 8); \
@@ -124,7 +124,7 @@ static unsigned char outputs(unsigned char id, const unsigned char *d)
     case 0x1B:
         OUT_REQ(state_out_req, 1);
     case 0x1C:                                  /* all outputs */
-        if (!TESTER || !STAND)
+        if (!IGN || !STAND)
             return COND;
         if (*d) {
             _putbit(1, lv_maf_trim, 8);
@@ -169,7 +169,7 @@ unsigned char KWP_App_Handler_0e46bc(unsigned id, const unsigned char *d)
         return r;
     switch (i) {
     case 0x70:                                  /* all injection times */
-        if (!TESTER)
+        if (!IGN)
             return COND;
         _putbit(1, lv_asr_req, 3);
         r = *d;
@@ -182,19 +182,19 @@ unsigned char KWP_App_Handler_0e46bc(unsigned id, const unsigned char *d)
     case 0x72:
     case 0x73:
     case 0x74:                                  /* one cylinder's */
-        if (!TESTER)
+        if (!IGN)
             return COND;
         _putbit(1, lv_asr_req, 3);
         ((unsigned char *)0xF49EU)[i] = *d;      /* ti_as_0_.. */
         return OK;
     case 0x79:
-        if (!TESTER)
+        if (!IGN)
             return COND;
         _putbit(1, lv_asr_req, 3);
         soi_as = *d;
         return OK;
     case 0x7A:
-        if (!TESTER)
+        if (!IGN)
             return COND;
         _putbit(1, lv_asr_req, 3);
         _putbit(0, lv_maf_trim, 9);
@@ -202,7 +202,7 @@ unsigned char KWP_App_Handler_0e46bc(unsigned id, const unsigned char *d)
         ZS_U8(msk_inj_cyl_ok) = inh_iv_as | ZS_U8(imob_inj_cut);
         return OK;
     case 0x8F:
-        if (!TESTER)
+        if (!IGN)
             return COND;
         _putbit(1, lv_iga_dif_max_er, 14);
         ZS_U16(opg_sp_isa_ext_adj) = *d;
@@ -210,7 +210,7 @@ unsigned char KWP_App_Handler_0e46bc(unsigned id, const unsigned char *d)
     case 0x90:                                  /* idle injection offset */
         if (TST(lv_conf_mis, 0))
             return RANGE;
-        if (!TESTER || !IDLE || vs != 0 || tco <= c_tco_min_co_is
+        if (!IGN || !IDLE || vs != 0 || tco <= c_tco_min_co_is
             || (lv_cam_err & 0x1085) || (lv_dur_igc_0_err & 0x600F))
             return COND;
         if (*d == 0) {
@@ -224,7 +224,7 @@ unsigned char KWP_App_Handler_0e46bc(unsigned id, const unsigned char *d)
         }
         return OK;
     case 0x91:                                  /* idle speed offset */
-        if (!TESTER || !IDLE || tco <= c_tco_min_n_asa)
+        if (!IGN || !IDLE || tco <= c_tco_min_n_asa)
             return COND;
         if (*d == 0)
             n_sp_is_adj_asa = Sat_Sub_U8(n_sp_is_adj_asa, 1);
@@ -232,7 +232,7 @@ unsigned char KWP_App_Handler_0e46bc(unsigned id, const unsigned char *d)
             n_sp_is_adj_asa = Sat_Add_U8(n_sp_is_adj_asa, 1);
         return OK;
     case 0xA0:
-        if (!TESTER)
+        if (!IGN)
             return COND;
         if (*d == 0)
             ZS_U8(kwp_dtc_mem_sel) = 0;
@@ -248,7 +248,7 @@ unsigned char KWP_App_Handler_0e46bc(unsigned id, const unsigned char *d)
 #define DO_REQ(fn) do { \
         if (MSG_LEN != 4) \
             return LEN; \
-        if (!TESTER) \
+        if (!IGN) \
             return COND; \
         if (*d == 0) \
             fn; \
@@ -265,14 +265,14 @@ unsigned char KWP_App_Handler_0e4d00(unsigned id, const unsigned char *d)
             return RANGE;
         if (MSG_LEN != 3)
             return LEN;
-        if (!TESTER)
+        if (!IGN)
             return COND;
         ZS_U16(ti_co_is_save) = ti_co_is;
         return OK;
     case 0x91:
         if (MSG_LEN != 3)
             return LEN;
-        if (!TESTER || !IDLE || tco <= c_tco_min_n_asa)
+        if (!IGN || !IDLE || tco <= c_tco_min_n_asa)
             return COND;
         ZS_U8(n_sp_is_adj_asa_save) = n_sp_is_adj_asa;
         return OK;
@@ -283,7 +283,7 @@ unsigned char KWP_App_Handler_0e4d00(unsigned id, const unsigned char *d)
     case 0x42:
         if (MSG_LEN != 4)
             return LEN;
-        if (!TESTER || c_conf_vs == 0)
+        if (!IGN || c_conf_vs == 0)
             return COND;
         if (*d == 0) {
             conf_vs = 3;
