@@ -17,12 +17,12 @@
 #include "bits.h"
 
 #define iga lv_iga_dif_max_er
-#define THD ((unsigned *)0xF818U)
+#define THD ((unsigned *)seg_ad_mmv_0___addr)
 #define SEG_N ((unsigned *)0xD078U)
 #define SEG_MAF ((unsigned *)0xD080U)
-#define SEG_T ((unsigned *)0xD066U)
-#define MIS_NEW ((unsigned *)0xD096U)
-#define MIS_AV ((unsigned *)0xD09EU)
+#define SEG_T ((unsigned *)seg_t_mes_er_0___addr)
+#define MIS_NEW ((unsigned *)ctr_mis_dc_cyl_0___addr)
+#define MIS_AV ((unsigned *)ctr_mis_dc_mmv_cyl_0___addr)
 #define inh ZS_U8(mis_segt_inh)
 #define cfg ZS_U8(mis_er_cfg)
 #define cyl_bit ZS_U8(mis_er_cyl_bit)

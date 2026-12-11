@@ -51,8 +51,8 @@ void Init_CC5_Output(void)
     _bfld(CC5IC, 0xFF, 0x59);
     _bfld(CCM1, 0xF0, 0x50);
     for (i = 0; i < 4; i++) {
-        ((unsigned char *)0xF60CU)[i] = (unsigned char)(30U * i + 0x16);
-        ((unsigned char *)0xF610U)[i] = (unsigned char)(30U * i + 0x1D);
+        ((unsigned char *)iga_knk_win_lo_z0__addr)[i] = (unsigned char)(30U * i + 0x16);
+        ((unsigned char *)iga_knk_win_hi_z0__addr)[i] = (unsigned char)(30U * i + 0x1D);
     }
 }
 

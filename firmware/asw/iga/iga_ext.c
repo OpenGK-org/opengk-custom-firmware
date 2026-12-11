@@ -13,7 +13,7 @@
 #include "bits.h"
 
 #define min_tco_cor ZS_S8(iga_min_tco_cor)
-#define IGA_EXT_REQ ((const signed char *)0xF487U)   /* 4 bytes */
+#define IGA_EXT_REQ ((const signed char *)iga_adj_knk_s_0___addr)   /* 4 bytes */
 
 /* descriptors in page 28H */
 #define IP_IGA_MIN      IP3D(0x499A)    /* over n_32, maf_word_byte_1_ */

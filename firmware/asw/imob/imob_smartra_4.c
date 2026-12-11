@@ -11,7 +11,7 @@
 #include "asw/imob/imob.h"
 #include "nvm.h"
 
-#define KEYS ((unsigned char *)0xCA0CU)     /* 4 keys of 4 bytes */
+#define KEYS ((unsigned char *)imob_key_table__addr)     /* 4 keys of 4 bytes */
 
 void SMARTRA_disable(void)
 {

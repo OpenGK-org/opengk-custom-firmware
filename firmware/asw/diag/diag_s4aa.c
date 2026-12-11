@@ -15,7 +15,7 @@
 #include "asw/seg/seg.h"
 #include "bits.h"
 
-#define THD ((unsigned *)0xF818U)
+#define THD ((unsigned *)seg_ad_mmv_0___addr)
 
 void Restore_ER_Adapt(void)
 {

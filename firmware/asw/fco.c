@@ -21,7 +21,7 @@ void Reset_tco_rest_6ba(void) __asm__("RESET_TCO_REST_6BA");
 void Set_lv_maf_trim(void) __asm__("SET_LV_MAF_TRIM");
 void Calc_FCO(void) __asm__("CALC_FCO");
 
-#define TI_CTR ((volatile unsigned long *)0xFA28U)
+#define TI_CTR ((volatile unsigned long *)fco_sum__addr)
 #define inj (*(volatile unsigned char *)fco_buf_sel__addr)
 #define acc ZS_U32(fco_acc_lo)
 #define rest ZS_U32(fco_rest_lo)

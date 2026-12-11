@@ -284,8 +284,8 @@ void _near Imob_ValidateKey_Fmy(void)
         U16(imob_resp_len) = (unsigned)ch;
         U16(imob_resp_b0) = (unsigned)(ch >> 16);
     }
-    SMARTRA_load_response_compare((const unsigned char *)0xCA1E, (const unsigned char *)0xC28B,
-                                  (const unsigned char *)0xCA4A);
+    SMARTRA_load_response_compare((const unsigned char *)q_imob_seed_material__addr, (const unsigned char *)imob_new_key0__addr,
+                                  (const unsigned char *)imob_resp_len__addr);
     U8(smartra_send_req) = 0;
     U16(tmr_smartra_cipher) = 1;
     log_event(0x3B);

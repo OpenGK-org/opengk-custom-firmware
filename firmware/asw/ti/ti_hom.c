@@ -262,7 +262,7 @@ void Calc_TI_Inj_SOI_EOI(void)
     ti_hom_bas_1 = x3_4(ti1);
 
     _int166(0x67);                              /* EngOut_Scheduler */
-    v = ((unsigned *)0xFA1A)[seg_nr];
+    v = ((unsigned *)ti_cyl_0___addr)[seg_nr];
     ti_cyl_sam = v > 0xBFFF ? 0xFFFF : (unsigned)(((unsigned long)v * 0xAAAA) >> 15);
 }
 

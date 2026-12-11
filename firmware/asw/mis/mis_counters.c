@@ -26,8 +26,8 @@ void Calc_Mis_Inh_IV(void) __asm__("CALC_MIS_INH_IV");
 #define U16(n) ZS_U16(n)
 #define result U8(dtc_test_result)
 #define B4 lv_er_carb_b4
-#define CNT_A ((unsigned *)0xCA7AU)
-#define CNT_B ((unsigned *)0xCA84U)
+#define CNT_A ((unsigned *)mis_a_0___addr)
+#define CNT_B ((unsigned *)mis_b_0___addr)
 #define ACT_OFF (TST(lv_act_diagcps, 15) && !TST(lv_carb_err, 9))
 
 /* cylinder c's misfire DTC (its status into lv_ecu_err bit 7 + c) */

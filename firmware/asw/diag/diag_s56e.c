@@ -28,19 +28,19 @@ static int restore(unsigned k, unsigned n, unsigned char *dst)
 
 void NVM_Restore_s56e(void)
 {
-    if (!restore(0x56E, 4, (unsigned char *)0xD718U))
+    if (!restore(0x56E, 4, (unsigned char *)sum_obd_diag_ram_sum_cat_eff_1_diag__addr))
         Restore_Loop_s56e();
 }
 
 void NVM_Restore_s574(void)
 {
-    if (!restore(0x574, 2, (unsigned char *)0xD71CU))
+    if (!restore(0x574, 2, (unsigned char *)ctr_mis_a__addr))
         Restore_Loop_s574();
 }
 
 void Restore_Loop_s56e(void)
 {
-    unsigned char *p = (unsigned char *)0xD718U;
+    unsigned char *p = (unsigned char *)sum_obd_diag_ram_sum_cat_eff_1_diag__addr;
     unsigned i;
 
     for (i = 0; i < 4; i++)
@@ -49,7 +49,7 @@ void Restore_Loop_s56e(void)
 
 void Restore_Loop_s574(void)
 {
-    unsigned char *p = (unsigned char *)0xD71CU;
+    unsigned char *p = (unsigned char *)ctr_mis_a__addr;
     unsigned i;
 
     for (i = 0; i < 2; i++)

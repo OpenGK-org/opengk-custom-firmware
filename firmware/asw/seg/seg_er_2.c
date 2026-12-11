@@ -33,7 +33,7 @@ void _near Advance_Buffer_2(unsigned *p, unsigned n, unsigned x) __asm__("ADVANC
 #define ACT  lv_act_diagcps
 #define CYL  ZS_U8(mis_er_cyl_bit)
 #define SNAP ((u8 *)0xC3C2U)                    /* the ignition angles by segment */
-#define SEGT ((unsigned *)0xD056U)              /* the segment times t0-t7 */
+#define SEGT ((unsigned *)er_seg_t0__addr)              /* the segment times t0-t7 */
 #define AT   TST(abs_def, 4)
 
 int _near Mul_Div_S16(int a, int b, int c)
@@ -90,7 +90,7 @@ void _near Calc_ER_Thd_Adapt_2(void)
     _putbit(0, ACT, 13);
     for (i = 1; i <= 3; i++) {
         int p = Mul_Div_S16(i, (int)d0, 4);
-        int x = Sat_Sub_S16((int)Sat_Sub_S16_v2(((unsigned *)0xD066U)[i], ZS_U16(seg_t_mes_er_0_)), p);
+        int x = Sat_Sub_S16((int)Sat_Sub_S16_v2(((unsigned *)seg_t_mes_er_0___addr)[i], ZS_U16(seg_t_mes_er_0_)), p);
         int *c = (int *)0xF81AU + (i - 1);
 
         x = Div_Q16_Round(Shl6_Sat_S16(x), ZS_U16(seg_t_mes_er_0_));
@@ -198,7 +198,7 @@ void _near Calc_ER_Av_Seg(void)
     unsigned r7, t;
 
     seg_t_cor = Sat_Add_S16_v2(seg_t_mes,
-                               Mul_S16_Hi((int)(0U - ((unsigned *)0xF818U)[seg_nr_er]), seg_t_mes) >> 6);
+                               Mul_S16_Hi((int)(0U - ((unsigned *)seg_ad_mmv_0___addr)[seg_nr_er]), seg_t_mes) >> 6);
     drv0_er = ((long)SEGT[4] - (long)SEGT[5]) * 4;
     drv1_er = (int)Sat_Sub_S16_v2(SEGT[2], SEGT[6]);
     Get_IP_Byte_Y_Axis(CAL_AT(ldpm_n_32__drv2_er), n_32);
@@ -241,7 +241,7 @@ void _near Calc_ER_Av_Seg(void)
             unsigned *ctr;
 
             mis_state_er |= CYL;
-            ((unsigned *)0xD088U)[seg_nr_er]++;
+            ((unsigned *)mis_sum_er_0___addr)[seg_nr_er]++;
             ctr = (unsigned *)0xD096U + seg_nr_er;
             if (*ctr < 0xFFFF)
                 (*ctr)++;

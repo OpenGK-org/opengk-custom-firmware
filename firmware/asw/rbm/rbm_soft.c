@@ -26,7 +26,7 @@ void Calc_RBM_DriveCond(void) __asm__("CALC_RBM_DRIVECOND");
 #define NMON 0x13
 #define MON(i) ((unsigned *)((const unsigned *)0x46C0)[2 * (i)])    /* num, den, flags */
 #define FLAGS(i) (*(unsigned char *)(MON(i) + 2))
-#define COND(i) (((unsigned char *)0xC370)[i])
+#define COND(i) (((unsigned char *)sn_rbm_cat_diag__addr)[i])
 #define ST state_dc_rbm
 
 static void clear_dc(void)

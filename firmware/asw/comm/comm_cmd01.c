@@ -311,7 +311,7 @@ void _near CCP_Dnload(void)
     }
     if (n != 0) {
         if (TST(lv_cp_act, 3)) {
-            if (Interp_Scale_Buffer(DL, (const unsigned char *)0xD783U, n) == 0) {
+            if (Interp_Scale_Buffer(DL, (const unsigned char *)ccp_cro_3__addr, n) == 0) {
                 set_dl(DL + n);
             } else {
                 _putbit(0, lv_cp_act, 3);
@@ -354,7 +354,7 @@ void _near CCP_Dnload_6(void)
         return;
     }
     if (TST(lv_cp_act, 3)) {
-        if (Interp_Scale_Buffer(DL, (const unsigned char *)0xD782U, 6) == 0) {
+        if (Interp_Scale_Buffer(DL, (const unsigned char *)ccp_cro_2__addr, 6) == 0) {
             set_dl(DL + 6);
         } else {
             _putbit(0, lv_cp_act, 3);

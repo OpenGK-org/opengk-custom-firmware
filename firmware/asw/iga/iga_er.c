@@ -25,10 +25,10 @@ void Calc_IGA_ER_Adapt(void) __asm__("CALC_IGA_ER_ADAPT");
 #define tco_fac  ZS_U8(lv_tco_c204)
 #define std_av_lo ZS_U16(er_std_av_lo)
 #define std_av    ZS_U32(er_std_av_lo)        /* er_std_av_sword_1_ : er_std_av_lo */
-#define ER_RAW  ((int *)0xC538U)        /* per segment */
+#define ER_RAW  ((int *)er_stnd_0___addr)        /* per segment */
 #define ER_FIL  ((unsigned long *)0xC540U)
-#define ER_DEV  ((int *)0xC550U)
-#define ER_STD  ((int *)0xC558U)
+#define ER_DEV  ((int *)er_stnd_dif_0___addr)
+#define ER_STD  ((int *)er_std_0___addr)
 
 static inline __attribute__((always_inline)) int ofs(unsigned v)
 {

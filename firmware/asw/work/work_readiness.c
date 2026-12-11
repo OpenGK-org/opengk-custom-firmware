@@ -29,7 +29,7 @@
 #define LIST_B 0xD6BAU
 #define LIST_C 0xD6DAU
 #define LIST_D 0xD6FAU
-#define BAND ((const unsigned char *)0xD672U)
+#define BAND ((const unsigned char *)obd_win_n_32_unt__addr)
 #define FLAGS 4
 #define CTR 5
 #define TMR 6

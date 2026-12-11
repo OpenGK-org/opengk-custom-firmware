@@ -33,7 +33,7 @@
 #define FD58 lv_ecu_stat
 #define CAT_EFF (ZS_U8(conf_cat_eff) == 1)
 #define DONE(x) ((ZS_U8(x) & 0x10) != 0)
-#define RBM_FLAGS ((unsigned char *)0xC370U)              /* 19 bytes */
+#define RBM_FLAGS ((unsigned char *)sn_rbm_cat_diag__addr)              /* 19 bytes */
 #define RBM_PTR(i) (*(unsigned *const *)(0x46C0U + 4U * (i))) /* page 28H, DPP1 */
 
 void Calc_Cat_Diag_Inhibit(void)
