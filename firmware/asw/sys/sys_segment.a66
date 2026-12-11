@@ -35,7 +35,7 @@ L_A809E:                 ; 0xa809e
         MOV CC15,T1_FE52
         CMP T0,T7_F050
         JMPR cc_ULE,L_A80B4
-        SUBB crank_tim_10,ONES
+        SUBB ctr_t0_ahead_t7,ONES
         JMPR cc_UC,L_A80CC
 L_A80B4:                 ; 0xa80b4
         SUB T0,0FF1EH
@@ -43,7 +43,7 @@ L_A80B4:                 ; 0xa80b4
         NOP
         CMP R1,T7_F050
         JMPR cc_UGT,L_A80CC
-        SUBB crank_tim_9,ONES
+        SUBB ctr_t0_behind_t7,ONES
         SUB T0,0FF1EH
 L_A80CC:                 ; 0xa80cc
         SUB T7_F050,ONES
@@ -79,7 +79,7 @@ L_A811E:                 ; 0xa811e
         CMP T0,T7_F050
         JMPR cc_NC,L_A81A4
         SUB T0,0FF1EH
-        SUBB crank_tim_9,ONES
+        SUBB ctr_t0_behind_t7,ONES
         JBC ccp_engine_flags.04H,L_A8146
         CMP T0,T7_F050
         BMOV ccp_engine_flags.04H,PSW.01H
@@ -89,7 +89,7 @@ L_A811E:                 ; 0xa811e
 L_A8146:                 ; 0xa8146
         CMP T0,T7_F050
         JMPR cc_NC,L_A8194
-        SUBB crank_tim_9,ONES
+        SUBB ctr_t0_behind_t7,ONES
         EXTR #01H
         BFLDL 0F170H,#0FFH,#00H
         BFLDL 0FF68H,#0FFH,#00H

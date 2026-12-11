@@ -3979,8 +3979,8 @@ run_eng                      EQU  0F5D6H
 syn_eng                      EQU  0F5D7H
 tooth_nr_cam                 EQU  0F5D8H
 crk_vld_tooth_n              EQU  0F5D9H
-crank_tim_9                  EQU  0F5DAH
-crank_tim_10                 EQU  0F5DBH
+ctr_t0_behind_t7             EQU  0F5DAH
+ctr_t0_ahead_t7              EQU  0F5DBH
 cam_teeth_next               EQU  0F5DCH
 ctr_cam_edge_lih             EQU  0F5DDH
 ; channel 14's samples at four crank angles (sys_adcint.a66): the CC22
