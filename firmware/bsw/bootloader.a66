@@ -23,7 +23,7 @@ g_c160                 EQU  0C160H
 kwp_comms_flags        DEFA 0FD00H
 bl_prog_comm_flags     DEFA 0FD02H
 kwp_prog_flags         DEFA 0FD04H
-lv_iga_fd06            DEFA 0FD06H
+out_latch              DEFA 0FD06H
 bl_mode_status_flags   DEFA 0FD0AH
 
 ; --- named RAM/XRAM data ---
@@ -444,7 +444,7 @@ cstart_reset_selftest_ramtest:
         MOV STKUN,#DATA16 0F2C4H
         MOV SP,#DATA16 0F2C4H
         MOV R8,#DATA16 03BH
-        MOV lv_iga_fd06,R8
+        MOV out_latch,R8
         EXTP #02H, #01H
         MOV 02000H,R8
         EINIT

@@ -20,7 +20,7 @@ XP2INT_handler:
         BCMP sched_flags2.06H,sched_flags2.06H
         JMPA cc_C,L_AB62A
         MOV R0,capcom_12
-        AND R0,g_fbac
+        AND R0,xp2_req_mask
         JMPA cc_EQ,L_AB62A
         PRIOR R5,R0
         ADD R5,R5
@@ -58,11 +58,11 @@ L_AB4F4:                 ; 0xab4f4  (pointer target)
         BSET SSCCON.0FH
         BFLDL 0FF76H,#0C0H,#040H
         BSET P3.0DH
-        BCLR lv_iga_fd06.04H
+        BCLR out_latch.04H
         EXTP #02H, #04H
         SCXT CP,#DATA16 0FD06H
         NOP
-        MOV DPP0:g_a000,R0
+        MOV DPP0:out_latch_ext,R0
         POP CP
         NOP
         MOV R2,state_out_diag
@@ -85,11 +85,11 @@ L_AB54C:                 ; 0xab54c
 L_AB552:                 ; 0xab552
         MOV R0,R2
 L_AB554:                 ; 0xab554
-        MOV R1,g_fbbe
+        MOV R1,ssc_out_word
         MOV diag_fbc0,R1
-        MOV g_fbbe,R0
-        MOVB g_f582,RL0
-        MOVB g_f582,RH0
+        MOV ssc_out_word,R0
+        MOVB ssc_tx_buf,RL0
+        MOVB ssc_tx_buf,RH0
         MOV R3,#DATA16 0F582H
         MOV R6,#01H
         EXTR #01H
@@ -108,22 +108,22 @@ L_AB57C:                 ; 0xab57c  (pointer target)
         BSET SSCCON.0FH
         BFLDL 0FF76H,#0C0H,#040H
         BSET P3.0DH
-        BCLR lv_iga_fd06.04H
+        BCLR out_latch.04H
         EXTP #02H, #04H
         SCXT CP,#DATA16 0FD06H
         NOP
-        MOV DPP0:g_a000,R0
+        MOV DPP0:out_latch_ext,R0
         POP CP
         NOP
         MOV R0,g_fbae
         CPL R0
-        MOV g_fbac,R0
-        MOV R0,g_fbbe
+        MOV xp2_req_mask,R0
+        MOV R0,ssc_out_word
         MOV diag_fbc0,R0
         MOV R0,R2
-        MOV g_fbbe,R0
-        MOVB g_f582,RL0
-        MOVB g_f582,RH0
+        MOV ssc_out_word,R0
+        MOVB ssc_tx_buf,RL0
+        MOVB ssc_tx_buf,RH0
         MOV R3,#DATA16 0F582H
         MOV R6,#01H
         EXTR #01H
@@ -143,11 +143,11 @@ L_AB5E6:                 ; 0xab5e6  (pointer target)
         BSET SSCCON.0FH
         BFLDL 0FF76H,#0C0H,#040H
         BSET P3.0DH
-        BCLR lv_iga_fd06.03H
+        BCLR out_latch.03H
         EXTP #02H, #04H
         SCXT CP,#DATA16 0FD06H
         NOP
-        MOV DPP0:g_a000,R0
+        MOV DPP0:out_latch_ext,R0
         POP CP
         NOP
         MOV R6,#03H
@@ -191,11 +191,11 @@ L_AB660:                 ; 0xab660  (pointer target)
         MOVB [R6+#0F580H],RL0
         SUB R6,#01H
         JMPR cc_NN,L_AB6AC
-        BSET lv_iga_fd06.04H
+        BSET out_latch.04H
         EXTP #02H, #04H
         SCXT CP,#DATA16 0FD06H
         NOP
-        MOV DPP0:g_a000,R0
+        MOV DPP0:out_latch_ext,R0
         POP CP
         NOP
         BCLR capcom_12.0EH
@@ -208,7 +208,7 @@ L_AB660:                 ; 0xab660  (pointer target)
         BFLDL 0F128H,#07H,#0EH
         BCLR sched_flags2.03H
         MOV R0,#DATA16 02000H
-        MOV g_fbac,R0
+        MOV xp2_req_mask,R0
         JMPR cc_UC,L_AB6B2
 L_AB6A4:                 ; 0xab6a4
         EXTR #01H
@@ -224,11 +224,11 @@ L_AB6B4:                 ; 0xab6b4  (pointer target)
         MOVB [R6+#0F580H],RL0
         SUB R6,#01H
         JMPR cc_NE,L_AB6E0
-        BSET lv_iga_fd06.04H
+        BSET out_latch.04H
         EXTP #02H, #04H
         SCXT CP,#DATA16 0FD06H
         NOP
-        MOV DPP0:g_a000,R0
+        MOV DPP0:out_latch_ext,R0
         POP CP
         NOP
         BCLR capcom_12.0DH
@@ -246,11 +246,11 @@ L_AB6E8:                 ; 0xab6e8  (pointer target)
         MOVB [R6+#0F583H],RL0
         SUB R6,#01H
         JMPR cc_NN,L_AB714
-        BSET lv_iga_fd06.03H
+        BSET out_latch.03H
         EXTP #02H, #04H
         SCXT CP,#DATA16 0FD06H
         NOP
-        MOV DPP0:g_a000,R0
+        MOV DPP0:out_latch_ext,R0
         POP CP
         NOP
         BCLR capcom_12.0CH
@@ -281,11 +281,11 @@ L_AB72A:                 ; 0xab72a  (pointer target)
         BFLDL 0F196H,#0C0H,#0C0H
         JMPR cc_UC,L_AB7A0
 L_AB73A:                 ; 0xab73a  (pointer target)
-        BSET lv_iga_fd06.04H
+        BSET out_latch.04H
         EXTP #02H, #04H
         SCXT CP,#DATA16 0FD06H
         NOP
-        MOV DPP0:g_a000,R0
+        MOV DPP0:out_latch_ext,R0
         POP CP
         NOP
         BSET capcom_12.06H
@@ -295,11 +295,11 @@ L_AB73A:                 ; 0xab73a  (pointer target)
         BFLDL 0F196H,#0C0H,#0C0H
         JMPR cc_UC,L_AB7A0
 L_AB75C:                 ; 0xab75c  (pointer target)
-        BSET lv_iga_fd06.04H
+        BSET out_latch.04H
         EXTP #02H, #04H
         SCXT CP,#DATA16 0FD06H
         NOP
-        MOV DPP0:g_a000,R0
+        MOV DPP0:out_latch_ext,R0
         POP CP
         NOP
         BSET capcom_12.05H
@@ -309,11 +309,11 @@ L_AB75C:                 ; 0xab75c  (pointer target)
         BFLDL 0F196H,#0C0H,#0C0H
         JMPR cc_UC,L_AB7A0
 L_AB77E:                 ; 0xab77e  (pointer target)
-        BSET lv_iga_fd06.03H
+        BSET out_latch.03H
         EXTP #02H, #04H
         SCXT CP,#DATA16 0FD06H
         NOP
-        MOV DPP0:g_a000,R0
+        MOV DPP0:out_latch_ext,R0
         POP CP
         NOP
         BSET capcom_12.04H
@@ -567,7 +567,7 @@ L_ABA22:                 ; 0xaba22
         JB lv_err_com_resp_imob.05H,L_ABA28
         JMPR cc_UC,L_ABB08
 L_ABA28:                 ; 0xaba28
-        MOVBZ R0,diag_f5be
+        MOVBZ R0,state_cur_ls_up
         MOV R0,[R0+#065CCH]
         JMPI cc_UC,[R0]
 L_ABA32:                 ; 0xaba32  (pointer target)
@@ -580,26 +580,26 @@ L_ABA32:                 ; 0xaba32  (pointer target)
         BSET ADCIC.07H
 L_ABA46:                 ; 0xaba46
         MOVB RL0,#02H
-        MOVB diag_f5be,RL0
+        MOVB state_cur_ls_up,RL0
         JMPR cc_UC,L_ABB08
 L_ABA4E:                 ; 0xaba4e  (pointer target)
-        MOV R0,adc_fa78
+        MOV R0,adc_vls_up
         AND R0,#DATA16 003FFH
         MOV vls_cur_off_vls_up_1,R0
-        MOVB RL0,diag_f5c0
-        MOVB g_f5bf,RL0
-        BCLR lv_iga_fd06.00H
+        MOVB RL0,t_cur_on_ls_up
+        MOVB t_cur_ls_up,RL0
+        BCLR out_latch.00H
         EXTP #02H, #04H
         SCXT CP,#DATA16 0FD06H
         NOP
-        MOV DPP0:g_a000,R0
+        MOV DPP0:out_latch_ext,R0
         POP CP
         NOP
         MOVB RL0,#04H
-        MOVB diag_f5be,RL0
+        MOVB state_cur_ls_up,RL0
         JMPR cc_UC,L_ABB08
 L_ABA7E:                 ; 0xaba7e  (pointer target)
-        ADDB g_f5bf,ONES
+        ADDB t_cur_ls_up,ONES
         JMPR cc_NE,L_ABB08
         MOV R0,#DATA16 01000H
         ATOMIC #02H
@@ -610,30 +610,30 @@ L_ABA7E:                 ; 0xaba7e  (pointer target)
         BSET ADCIC.07H
 L_ABA98:                 ; 0xaba98
         MOVB RL0,#06H
-        MOVB diag_f5be,RL0
+        MOVB state_cur_ls_up,RL0
         JMPR cc_UC,L_ABB08
 L_ABAA0:                 ; 0xabaa0  (pointer target)
-        MOV R0,adc_fa78
+        MOV R0,adc_vls_up
         AND R0,#DATA16 003FFH
         MOV vls_cur_on_vls_up_1,R0
-        MOVB RL0,diag_f5c1
-        MOVB g_f5bf,RL0
-        BSET lv_iga_fd06.00H
+        MOVB RL0,t_cur_dly_ls_up
+        MOVB t_cur_ls_up,RL0
+        BSET out_latch.00H
         EXTP #02H, #04H
         SCXT CP,#DATA16 0FD06H
         NOP
-        MOV DPP0:g_a000,R0
+        MOV DPP0:out_latch_ext,R0
         POP CP
         NOP
         MOVB RL0,#08H
-        MOVB diag_f5be,RL0
+        MOVB state_cur_ls_up,RL0
         JMPR cc_UC,L_ABB08
 L_ABAD0:                 ; 0xabad0  (pointer target)
-        MOV R0,adc_fa78
+        MOV R0,adc_vls_up
         AND R0,#DATA16 003FFH
         CMP R0,vls_cur_on_vls_up_1
         JMPR cc_UGT,L_ABAE4
-        ADDB g_f5bf,ONES
+        ADDB t_cur_ls_up,ONES
         JMPR cc_NE,L_ABB08
 L_ABAE4:                 ; 0xabae4
         MOV R0,#DATA16 01000H
@@ -645,17 +645,17 @@ L_ABAE4:                 ; 0xabae4
         BSET ADCIC.07H
 L_ABAF8:                 ; 0xabaf8
         MOVB RL0,#0AH
-        MOVB diag_f5be,RL0
+        MOVB state_cur_ls_up,RL0
         JMPR cc_UC,L_ABB08
 L_ABB00:                 ; 0xabb00  (pointer target)
         BCLR lv_err_com_resp_imob.05H
         MOVB RL0,#00H
-        MOVB diag_f5be,RL0
+        MOVB state_cur_ls_up,RL0
 L_ABB08:                 ; 0xabb08
         JB lv_err_com_resp_imob.06H,L_ABB0E
         JMPR cc_UC,L_ABBEE
 L_ABB0E:                 ; 0xabb0e
-        MOVBZ R0,diag_f5c2
+        MOVBZ R0,state_cur_ls_down
         MOV R0,[R0+#065D8H]
         JMPI cc_UC,[R0]
 L_ABB18:                 ; 0xabb18  (pointer target)
@@ -668,26 +668,26 @@ L_ABB18:                 ; 0xabb18  (pointer target)
         BSET ADCIC.07H
 L_ABB2C:                 ; 0xabb2c
         MOVB RL0,#02H
-        MOVB diag_f5c2,RL0
+        MOVB state_cur_ls_down,RL0
         JMPR cc_UC,L_ABBEE
 L_ABB34:                 ; 0xabb34  (pointer target)
-        MOV R0,g_fa70
+        MOV R0,adc_vls_down
         AND R0,#DATA16 003FFH
         MOV vls_cur_off_vls_down_1,R0
-        MOVB RL0,diag_f5c4
-        MOVB g_f5c3,RL0
-        BCLR lv_iga_fd06.01H
+        MOVB RL0,t_cur_on_ls_down
+        MOVB t_cur_ls_down,RL0
+        BCLR out_latch.01H
         EXTP #02H, #04H
         SCXT CP,#DATA16 0FD06H
         NOP
-        MOV DPP0:g_a000,R0
+        MOV DPP0:out_latch_ext,R0
         POP CP
         NOP
         MOVB RL0,#04H
-        MOVB diag_f5c2,RL0
+        MOVB state_cur_ls_down,RL0
         JMPR cc_UC,L_ABBEE
 L_ABB64:                 ; 0xabb64  (pointer target)
-        ADDB g_f5c3,ONES
+        ADDB t_cur_ls_down,ONES
         JMPR cc_NE,L_ABBEE
         MOV R0,#DATA16 00800H
         ATOMIC #02H
@@ -698,30 +698,30 @@ L_ABB64:                 ; 0xabb64  (pointer target)
         BSET ADCIC.07H
 L_ABB7E:                 ; 0xabb7e
         MOVB RL0,#06H
-        MOVB diag_f5c2,RL0
+        MOVB state_cur_ls_down,RL0
         JMPR cc_UC,L_ABBEE
 L_ABB86:                 ; 0xabb86  (pointer target)
-        MOV R0,g_fa70
+        MOV R0,adc_vls_down
         AND R0,#DATA16 003FFH
         MOV vls_cur_on_vls_down_1,R0
-        MOVB RL0,diag_f5c5
-        MOVB g_f5c3,RL0
-        BSET lv_iga_fd06.01H
+        MOVB RL0,t_cur_dly_ls_down
+        MOVB t_cur_ls_down,RL0
+        BSET out_latch.01H
         EXTP #02H, #04H
         SCXT CP,#DATA16 0FD06H
         NOP
-        MOV DPP0:g_a000,R0
+        MOV DPP0:out_latch_ext,R0
         POP CP
         NOP
         MOVB RL0,#08H
-        MOVB diag_f5c2,RL0
+        MOVB state_cur_ls_down,RL0
         JMPR cc_UC,L_ABBEE
 L_ABBB6:                 ; 0xabbb6  (pointer target)
-        MOV R0,g_fa70
+        MOV R0,adc_vls_down
         AND R0,#DATA16 003FFH
         CMP R0,vls_cur_on_vls_down_1
         JMPR cc_UGT,L_ABBCA
-        ADDB g_f5c3,ONES
+        ADDB t_cur_ls_down,ONES
         JMPR cc_NE,L_ABBEE
 L_ABBCA:                 ; 0xabbca
         MOV R0,#DATA16 00800H
@@ -733,12 +733,12 @@ L_ABBCA:                 ; 0xabbca
         BSET ADCIC.07H
 L_ABBDE:                 ; 0xabbde
         MOVB RL0,#0AH
-        MOVB diag_f5c2,RL0
+        MOVB state_cur_ls_down,RL0
         JMPR cc_UC,L_ABBEE
 L_ABBE6:                 ; 0xabbe6  (pointer target)
         BCLR lv_err_com_resp_imob.06H
         MOVB RL0,#00H
-        MOVB diag_f5c2,RL0
+        MOVB state_cur_ls_down,RL0
 L_ABBEE:                 ; 0xabbee
         POP CP
         RETI

@@ -89,7 +89,7 @@ def inputs(rng):
         x = rng.getrandbits(10)
         v[ram(on)] = w(x)
         v[ram(off)] = w(rng.choice((x, x - rng.getrandbits(8), rng.getrandbits(10))))
-    for n in ("diag_f5c0", "diag_f5c1", "diag_f5c4", "diag_f5c5", "diag_f5be", "diag_f5c2"):
+    for n in ("t_cur_on_ls_up", "t_cur_dly_ls_up", "t_cur_on_ls_down", "t_cur_dly_ls_down", "state_cur_ls_up", "state_cur_ls_down"):
         v[ram(n)] = b(rng.getrandbits(8))
     c = {}
     for side in ("up", "down"):

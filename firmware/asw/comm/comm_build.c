@@ -63,15 +63,15 @@ void L_A65BE(void)
     U8(ccp_svc_cmd) = 0x28;
     U8(ccp_svc_param) = 0;
     CCP_Svc_Prog_DAQ(MSG);
-    U8(kwp_sec_level) = U8(g_d743);
+    U8(kwp_sec_level) = U8(ccp_svc_sec_level);
     U8(kwp_cmd_id) = U8(ccp_svc_arg);
-    U8(kwp_cmd_param) = U8(g_d745);
-    U8(kwp_dl_buf) = U8(g_d746);
-    U8(kwp_dl_data1) = U8(g_d747);
-    U8(kwp_dl_data2) = U8(g_d748);
-    U8(kwp_dl_data3) = U8(g_d749);
-    U8(kwp_dl_data4) = U8(g_d74a);
-    U8(kwp_dl_data5) = U8(g_d74b);
+    U8(kwp_cmd_param) = U8(ccp_svc_cmd_param);
+    U8(kwp_dl_buf) = U8(ccp_svc_dl_buf);
+    U8(kwp_dl_data1) = U8(ccp_svc_dl_data1);
+    U8(kwp_dl_data2) = U8(ccp_svc_dl_data2);
+    U8(kwp_dl_data3) = U8(ccp_svc_dl_data3);
+    U8(kwp_dl_data4) = U8(ccp_svc_dl_data4);
+    U8(kwp_dl_data5) = U8(ccp_svc_dl_data5);
     sched(0);
 }
 

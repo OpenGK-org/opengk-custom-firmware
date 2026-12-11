@@ -103,7 +103,7 @@ void Reset_Dfd62_8ca(void)
     _putbit(0, sched_flags2, 12);
     U16(dtc_rly_cond2) = 0;
     U16(dtc_rly_cond1) = 0;
-    U16(g_fbbe) = U16(state_out_diag);
+    U16(ssc_out_word) = U16(state_out_diag);
     U16(diag_fbc0) = U16(state_out_diag);
     U8(diag_f580) = 0xA6;
 }

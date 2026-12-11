@@ -156,11 +156,11 @@ L_CFF72:                 ; 0xcff72
         CALLS SEG Set_lv_err_com_resp_imob, SOF Set_lv_err_com_resp_imob
         CALLS SEG Reset_CC26IC_f1a, SOF Reset_CC26IC_f1a
         BSET lv_iga_fd92.06H
-        BSET lv_iga_fd06.06H
+        BSET out_latch.06H
         ATOMIC #03H
-        MOV R4,lv_iga_fd06
+        MOV R4,out_latch
         EXTP #02H, #01H
-        MOV DPP0:g_a000,R4
+        MOV DPP0:out_latch_ext,R4
         MOV R9,T1_FE52
         JMPR cc_UC,L_CFFA0
 L_CFF98:                 ; 0xcff98
@@ -172,11 +172,11 @@ L_CFFA0:                 ; 0xcffa0
         CMP R4,#DATA16 0249FH
         JMPR cc_ULE,L_CFF98
         BCLR lv_iga_fd92.06H
-        BCLR lv_iga_fd06.06H
+        BCLR out_latch.06H
         ATOMIC #03H
-        MOV R4,lv_iga_fd06
+        MOV R4,out_latch
         EXTP #02H, #01H
-        MOV DPP0:g_a000,R4
+        MOV DPP0:out_latch_ext,R4
         BCLR can_fd9e.0DH
         BCLR P4.05H
         MOV R9,T1_FE52

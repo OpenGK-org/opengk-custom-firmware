@@ -120,7 +120,7 @@ void Calc_LS_Down_Sig(void)
     unsigned char i;
 
     if (!TST(lv_err_com_resp_imob, 6))
-        W(VLS) = ZS_U16(g_fa70) & 0x3FF;
+        W(VLS) = ZS_U16(adc_vls_down) & 0x3FF;
     *(unsigned char *)(bank + VLS8) = W(VLS) >> 2;
     if (TST(lv_cdn_diag_maf_dif_ch_int, 11) || !TST(lv_pl, 9)) {
         W(GRD_MIN) = 0;

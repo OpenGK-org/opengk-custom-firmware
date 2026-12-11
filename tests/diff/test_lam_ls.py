@@ -48,7 +48,7 @@ def inputs(rng):
          BANK + 0x70: w(rng.choice((0xFFFF, 0xFFFE, rng.getrandbits(8), rng.getrandbits(16)))),
          BANK + 0x6D: bytes(rng.choice((0xFF, 0xFE, rng.getrandbits(8))) for _ in range(3)),
          BANK + 0x93: b(rng.getrandbits(8)), BANK + 0xC6: w(near(cw["c_r_min_ls_ready"])),
-         ram("adc_fa78"): w(rng.getrandbits(16)),
+         ram("adc_vls_up"): w(rng.getrandbits(16)),
          ram("tq_lo_wr"): b(wr), ram("tq_lo_rd"): b(rng.choice((wr, (wr + 1) & 0x1F, rng.randrange(32)))),
          ram("teg_dyn"): w(rng.getrandbits(16)), ram("n_32"): b(rng.getrandbits(8)),
          ram("lv_iga_cc2b"): b(rng.getrandbits(8)), ram("tco_st"): b(rng.getrandbits(8)),

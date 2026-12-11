@@ -157,19 +157,19 @@ static inline void response(const int dn, unsigned r8, unsigned r9, unsigned ban
         _putbit(1, fd68, F_IDLE);
         if (!TST(lv_cam_ad_di_ivvt, 9)) {
             if (dn) {
-                ZS_U8(diag_f5c4) = c_t_cur_on_ls_down;
-                ZS_U8(diag_f5c5) = c_t_cur_dly_ls_down;
+                ZS_U8(t_cur_on_ls_down) = c_t_cur_on_ls_down;
+                ZS_U8(t_cur_dly_ls_down) = c_t_cur_dly_ls_down;
             } else {
-                ZS_U8(diag_f5c0) = c_t_cur_on_ls_up;
-                ZS_U8(diag_f5c1) = c_t_cur_dly_ls_up;
+                ZS_U8(t_cur_on_ls_up) = c_t_cur_on_ls_up;
+                ZS_U8(t_cur_dly_ls_up) = c_t_cur_dly_ls_up;
             }
         }
         if (S(c_t_cur_on_ls_up, c_t_cur_on_ls_down) > 0) {
             _putbit(1, lv_err_com_resp_imob, S(5, 6));
             if (dn)
-                ZS_U8(diag_f5c2) = 0;
+                ZS_U8(state_cur_ls_down) = 0;
             else
-                ZS_U8(diag_f5be) = 0;
+                ZS_U8(state_cur_ls_up) = 0;
             _putbit(1, fd68, F_ON);
             W(ST) = 2;
         } else {
@@ -259,11 +259,11 @@ off:
     _putbit(0, fd68, F_OK);
     if (!TST(lv_cam_ad_di_ivvt, 9)) {
         if (dn) {
-            ZS_U8(diag_f5c4) = 0;
-            ZS_U8(diag_f5c5) = 0;
+            ZS_U8(t_cur_on_ls_down) = 0;
+            ZS_U8(t_cur_dly_ls_down) = 0;
         } else {
-            ZS_U8(diag_f5c0) = 0;
-            ZS_U8(diag_f5c1) = 0;
+            ZS_U8(t_cur_on_ls_up) = 0;
+            ZS_U8(t_cur_dly_ls_up) = 0;
         }
     }
     W(ST) = 0;
@@ -298,8 +298,8 @@ void Diag_LS_Down_Response(unsigned r8 __attribute__((c166_regparam("R8"))),
 void Calc_LS_Cur_Up(void)
 {
     lam_bank_1_ls_cur_struct_ls_cur_carrier = 0;
-    ZS_U8(diag_f5c1) = c_t_cur_dly_ls_up;
-    ZS_U8(diag_f5c0) = c_t_cur_on_ls_up;
+    ZS_U8(t_cur_dly_ls_up) = c_t_cur_dly_ls_up;
+    ZS_U8(t_cur_on_ls_up) = c_t_cur_on_ls_up;
     ZS_U16(lam_bank_1_ls_cur_struct_t_cur_off_ls_up) = c_t_cur_off_ls_up;
     ZS_U16(lam_bank_1_ls_cur_struct_state_r_up_ls) = 0;
     lam_bank_1_ls_cur_struct_drv1_vls_up_mmv_thd_min = 0;
@@ -328,8 +328,8 @@ void Calc_LS_Cur_Up_2(void)
 void Calc_LS_Cur_Down(void)
 {
     lam_bank_1_ls_cur_struct_ls_cur_carrier = 0;
-    ZS_U8(diag_f5c5) = c_t_cur_dly_ls_down;
-    ZS_U8(diag_f5c4) = c_t_cur_on_ls_down;
+    ZS_U8(t_cur_dly_ls_down) = c_t_cur_dly_ls_down;
+    ZS_U8(t_cur_on_ls_down) = c_t_cur_on_ls_down;
     ZS_U16(lam_bank_1_ls_cur_struct_t_cur_off_ls_down) = c_t_cur_off_ls_down;
     ZS_U16(lam_bank_1_ls_cur_struct_state_r_down_ls) = 0;
     lam_bank_1_ls_cur_struct_drv1_vls_down_mmv_thd_min = 0;

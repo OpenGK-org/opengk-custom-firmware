@@ -28,7 +28,7 @@ void Queue_LS_Up_Carrier(void) __asm__("QUEUE_LS_UP_CARRIER");
 #define B(k) (*(unsigned char *)(bank + (k)))
 #define ctl2 state_lam_ctl2
 #define CARRIER lam_bank_1_ls_up_ls_up_carrier
-#define ADC_VLS (ZS_U16(adc_fa78) & 0x3FF)
+#define ADC_VLS (ZS_U16(adc_vls_up) & 0x3FF)
 #define STEPS ((int *)(bank + 0x84))                    /* the last six steps */
 
 void Init_LS_Up_Struct(void)

@@ -6,15 +6,15 @@
  * lv_im_acin, can_fd9e and imob_fda0 are taken over if they still differ
  * 3 T1 counts later), Init_ECU_Ports (state_out_diag cleared, the ports'
  * levels and directions, the external output latch at 0A000H (page 2)
- * loaded with lv_iga_fd06 = 3BH, all open-drain registers cleared),
- * Reset_Dfbae_e8e (g_fbac/g_fbae, the SSC's receive and error interrupts
+ * loaded with out_latch = 3BH, all open-drain registers cleared),
+ * Reset_Dfbae_e8e (xp2_req_mask/g_fbae, the SSC's receive and error interrupts
  * 69H/68H, XP2's 6AH) and SpinHalt_a3eae (the SSC off and its interrupts
  * and XP2's cleared, P6.7 set, the latch written three times with
- * lv_iga_fd06 bits 4 and 3 set, 5 T1 counts, then P3.8 an input and
+ * out_latch bits 4 and 3 set, 5 T1 counts, then P3.8 an input and
  * P3.9/P3.13 high outputs, sched_flags2 bit 6 and capcom_12 cleared).
  *
  * SpinHalt_a3eae's ATOMIC groups (the interrupt clears; each latch write
- * with the lv_iga_fd06 read before it) are inline assembly, so the
+ * with the out_latch read before it) are inline assembly, so the
  * protected instructions are the assembly's; so is ODP4's clear (0F1CAH,
  * which reg167.h and REG167.INC don't name). Under EXTR the assembly's
  * `BFLDH DP3_FFC6` is ODP3's high byte and `BFLDL 0FF96H` XP2IC.
@@ -40,7 +40,7 @@ void Reset_Dfbae_e8e(void) __asm__("RESET_DFBAE_E8E");
 #define CODING (*(const unsigned char *)0x65EAU)                  /* 0A25EAH, page 28H (DPP1) */
 #define LATCH (*(volatile unsigned _far *)_mkfp(0x2000U, 2))       /* 0A000H, external */
 
-/* lv_iga_fd06 written to the latch, uninterrupted */
+/* out_latch written to the latch, uninterrupted */
 #define LATCH_WRITE()                                                   \
     __asm__ volatile("ATOMIC #03H\n"                                    \
                      "\tMOV R4, 0FD06H\n"                               \
@@ -89,8 +89,8 @@ void Init_ECU_Ports(void)
     _bfld(DP6, 0xCF, 0xCF);
     _bfld(P8, 0x57, 0x03);
     _bfld(DP8, 0x57, 0x57);
-    U16(lv_iga_fd06) = 0x003B;
-    LATCH = U16(lv_iga_fd06);
+    U16(out_latch) = 0x003B;
+    LATCH = U16(out_latch);
     _bfld(ODP2, 0x00FF, 0);
     _bfld(ODP3, 0x00FF, 0);
     _bfld(ODP2, 0xFF00, 0);
@@ -104,7 +104,7 @@ void Init_ECU_Ports(void)
 void Reset_Dfbae_e8e(void)
 {
     U16(g_fbae) = 0x0FFF;
-    U16(g_fbac) = 0xF000;
+    U16(xp2_req_mask) = 0xF000;
     _bfld(SSCRIC, 0xFF, 0x69);
     _bfld(SSCEIC, 0xFF, 0x68);
     _bfld(XP2IC, 0xFF, 0x6A);
@@ -122,11 +122,11 @@ void SpinHalt_a3eae(void)
                      "\tEXTR #01H\n"
                      "\tBFLDL XP2IC, #0FFH, #00H" ::: "memory");
     _putbit(1, P6, 7);
-    _putbit(1, lv_iga_fd06, 4);
+    _putbit(1, out_latch, 4);
     LATCH_WRITE();
-    _putbit(1, lv_iga_fd06, 4);
+    _putbit(1, out_latch, 4);
     LATCH_WRITE();
-    _putbit(1, lv_iga_fd06, 3);
+    _putbit(1, out_latch, 3);
     LATCH_WRITE();
     t0 = T1;
     while ((unsigned)(T1 - t0) < 5)
