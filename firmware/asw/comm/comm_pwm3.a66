@@ -56,7 +56,7 @@ L_ABC50:                 ; 0xabc50
 L_ABC58:                 ; 0xabc58
         JMPR cc_UC,L_ABC84
 L_ABC5A:                 ; 0xabc5a
-        ADDB capcom_5,ONES
+        ADDB ctr_fco_pulse,ONES
         JMPR cc_EQ,L_ABC7A
         ADD R0,#DATA16 00177H
         MOV CC29_FE7A,R0
@@ -188,22 +188,22 @@ L_ABDA8:                 ; 0xabda8
         MOV CC5_FE8A,R1
         BFLDL 0FF54H,#0F0H,#050H
         MOVB RL1,#DATA16 00050H
-        MOVB capcom_0,RL1
+        MOVB knks_tx_0,RL1
         MOVB RL1,[R0+#0F614H]
-        MOVB capcom_1,RL1
+        MOVB knks_tx_1,RL1
         MOVB RL1,[R0+#0F620H]
-        MOVB capcom_2,RL1
+        MOVB knks_tx_2,RL1
         MOVB RL1,[R0+#0F61CH]
-        MOVB capcom_3,RL1
+        MOVB knks_tx_3,RL1
         MOVB RL1,[R0+#0F618H]
-        MOVB capcom_4,RL1
-        BMOV sched_flags2.08H,capcom_12.0FH
-        BSET capcom_12.0FH
+        MOVB knks_tx_4,RL1
+        BMOV sched_flags2.08H,ssc_req.0FH
+        BSET ssc_req.0FH
         EXTR #01H
         BFLDL 0F196H,#080H,#080H
         MOV R0,#DATA16 04000H
         ATOMIC #02H
-        OR capcom_11,R0
+        OR adc_req_prio,R0
         BSET lv_err_com_resp_imob.0AH
         ATOMIC #02H
         JNB lv_err_com_resp_imob.09H,L_ABDF8

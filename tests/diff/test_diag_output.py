@@ -1,6 +1,6 @@
 """asw/diag/diag_output.c against diag_output.a66.
 
-Each function (far). capcom_12's busy bits (4/12, 5/6/13/14) clear in
+Each function (far). ssc_req's busy bits (4/12, 5/6/13/14) clear in
 most runs, ssc_stg_echo 96H and ssc_rly_echo 0A6H in most (the measurement's
 evaluation), sched_flags2 random (bit 5 / bit 12: first pass or not),
 the feedback bytes and words random; XP2IC random (interrupts are off: the
@@ -30,7 +30,7 @@ def inputs(rng):
     c12 = rng.getrandbits(16)
     if rng.random() < 0.7:
         c12 &= ~0x7070
-    v = {ram("capcom_12"): w(c12), ram("sched_flags2"): w(rng.getrandbits(16)),
+    v = {ram("ssc_req"): w(c12), ram("sched_flags2"): w(rng.getrandbits(16)),
          ram("ssc_stg_echo"): b(rng.choice((0x96, 0x96, 0x96, 0x69, rng.getrandbits(8)))),
          ram("ssc_rly_echo"): b(rng.choice((0xA6, 0xA6, 0xA6, 0x59, rng.getrandbits(8)))),
          "XP2IC": rng.getrandbits(16),

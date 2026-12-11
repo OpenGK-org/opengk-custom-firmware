@@ -1,7 +1,7 @@
 """asw/comm/comm_pwm3_rst.c and asw/sys/sys_call_rst.c against the
 assembly they were split from (comm_pwm3.a66, sys_call.a66).
 
-The handlers, called as interrupts (RETI): the counters, capcom_12 and the
+The handlers, called as interrupts (RETI): the counters, ssc_req and the
 control registers they change random before and compared after; all
 registers and MDL/MDH/MDC preserved.
 """
@@ -20,7 +20,7 @@ SFRS = ("CC28IC", "CCM7", "XP2IC", "SSCTIC")
 
 def inputs(rng):
     v = {n: rng.getrandbits(16) for n in SFRS}
-    for n in ("t1_hi", "t8_hi", "capcom_12"):
+    for n in ("t1_hi", "t8_hi", "ssc_req"):
         v[ram(n)] = rng.choice((0xFFFF, rng.getrandbits(16))).to_bytes(2, "little")
     for i in range(1, 16):
         v["R%d" % i] = rng.getrandbits(16)

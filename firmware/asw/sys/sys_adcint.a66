@@ -21,8 +21,8 @@ ADCINT_handler:
         CMPB RL0,#DATA16 0000EH
         JMPR cc_NE,L_A83BA
         ATOMIC #02H
-        MOVBZ R1,capcom_6
-        MOVB capcom_6,ZEROS
+        MOVBZ R1,adc_ang_pend
+        MOVB adc_ang_pend,ZEROS
 L_A838C:                 ; 0xa838c
         CMP R1,#00H
         JMPR cc_EQ,L_A83BA
@@ -45,13 +45,13 @@ L_A83BA:                 ; 0xa83ba
         ADD R0,#DATA16 0FA6AH
         MOV [R0],ADDAT_FEA0
         JNB lv_err_com_resp_imob.0AH,L_A83EA
-        MOV R1,capcom_11
+        MOV R1,adc_req_prio
         AND R1,#DATA16 05800H
         PRIOR R0,R1
         MOV R1,#DATA16 07FFFH
         ROR R1,R0
         AND R1,#DATA16 05800H
-        AND capcom_11,R1
+        AND adc_req_prio,R1
         BMOVN lv_err_com_resp_imob.0AH,PSW.03H
         BSET lv_err_com_resp_imob.0BH
         MOVB RL0,[R0+#064AEH]
@@ -122,22 +122,22 @@ CC22INT_handler:
         SCXT CP,#DATA16 0FC0CH
         NOP
         BFLDH CCM5_FF24,#0FH,#00H
-        MOVB RL0,capcom_7
+        MOVB RL0,adc_ang_next
         MOVB RH0,RL0
         DB      067H,0F0H,0FFH,0FFH             ; ANDB RL0,#0FFH in its original encoding (unused high byte 0FFh)
         JMPR cc_EQ,L_A84A2
-        ORB capcom_6,RL0
+        ORB adc_ang_pend,RL0
         MOV R1,#DATA16 01000H
         ATOMIC #02H
-        OR capcom_11,R1
+        OR adc_req_prio,R1
         BSET lv_err_com_resp_imob.0AH
         ATOMIC #02H
         JNB lv_err_com_resp_imob.09H,L_A84A2
         BSET ADCIC.07H
 L_A84A2:                 ; 0xa84a2
         MOV R0,#00H
-        MOVB capcom_7,RL0
-        MOVB capcom_8,ONES
+        MOVB adc_ang_next,RL0
+        MOVB adc_ang_dist,ONES
 L_A84AC:                 ; 0xa84ac
         MOVB RL1,[R0+#04500H]
         MOVB RH1,[R0+#0F5DEH]
@@ -153,30 +153,30 @@ L_A84C2:                 ; 0xa84c2
         JMPR cc_SGE,L_A84D0
         ADD R1,#DATA16 00078H
 L_A84D0:                 ; 0xa84d0
-        CMPB RL1,capcom_8
+        CMPB RL1,adc_ang_dist
         JMPR cc_UGT,L_A84EE
         JMPR cc_C,L_A84E2
         MOV R2,#01H
         SHL R2,R0
-        ORB capcom_7,RL2
+        ORB adc_ang_next,RL2
         JMPR cc_UC,L_A84EE
 L_A84E2:                 ; 0xa84e2
         MOV R2,#01H
         SHL R2,R0
-        MOVB capcom_7,RL2
-        MOVB capcom_8,RL1
+        MOVB adc_ang_next,RL2
+        MOVB adc_ang_dist,RL1
 L_A84EE:                 ; 0xa84ee
         CMPI1 R0,#03H
         JMPR cc_C,L_A84AC
         BFLDH CCM5_FF24,#0FH,#06H
-        CMPB ONES,capcom_8
+        CMPB ONES,adc_ang_dist
         JMPR cc_NE,L_A8504
         MOVB RL2,#0FH
-        MOVB capcom_7,RL2
+        MOVB adc_ang_next,RL2
         JMPR cc_UC,L_A8532
 L_A8504:                 ; 0xa8504
         MOV R1,CC22_FE6C
-        MOVBZ R0,capcom_8
+        MOVBZ R0,adc_ang_dist
         ADD CC22_FE6C,R0
         CMP CC22,#DATA16 00078H
         JMPR cc_ULE,L_A851A

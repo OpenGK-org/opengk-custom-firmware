@@ -11,7 +11,7 @@
  * 69H/68H, XP2's 6AH) and SpinHalt_a3eae (the SSC off and its interrupts
  * and XP2's cleared, P6.7 set, the latch written three times with
  * out_latch bits 4 and 3 set, 5 T1 counts, then P3.8 an input and
- * P3.9/P3.13 high outputs, sched_flags2 bit 6 and capcom_12 cleared).
+ * P3.9/P3.13 high outputs, sched_flags2 bit 6 and ssc_req cleared).
  *
  * SpinHalt_a3eae's ATOMIC groups (the interrupt clears; each latch write
  * with the out_latch read before it) are inline assembly, so the
@@ -139,5 +139,5 @@ void SpinHalt_a3eae(void)
     _putbit(1, P3, 13);
     _putbit(1, DP3, 13);
     _putbit(0, sched_flags2, 6);
-    capcom_12 = 0;
+    ssc_req = 0;
 }

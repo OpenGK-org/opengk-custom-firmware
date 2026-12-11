@@ -32,7 +32,7 @@ def inputs(rng):
     v = {n: rng.getrandbits(16) for n in SFRS}
     v["SSCCON"] &= 0x7FFF                                        # the SSC off
     for n in ("lv_im_acin", "lv_im_p6_p4", "lv_im_p8_p7", "out_latch", "state_out_diag", "sched_flags2",
-              "capcom_12", "xp2_req_mask", "g_fbae"):
+              "ssc_req", "xp2_req_mask", "g_fbae"):
         v[ram(n)] = w(rng.getrandbits(16))
     v[ram("inj_cc_1")] = bytes([rng.getrandbits(8)])
     v[0xA25EA] = bytes([rng.getrandbits(8)])

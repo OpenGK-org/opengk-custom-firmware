@@ -3,7 +3,7 @@
  * Inc_Dfbb2_bf8 (T1's and T8's overflows, counted in t1_hi and t8_hi,
  * the high words Read_T1_Extended and the capture handlers put above them),
  * and Reset_CC28IC_f26 (CC28's request cleared and its mode's low bits off,
- * capcom_12 bit 13 set and XP2's request raised with its interrupt
+ * ssc_req bit 13 set and XP2's request raised with its interrupt
  * enabled: the output diagnosis' software interrupt). Reached through the
  * page-28H trampolines (misc_spin.a66).
  *
@@ -32,6 +32,6 @@ void _interrupt(-1) Reset_CC28IC_f26(void)
 {
     _bfld(CC28IC, 0x80, 0);
     _bfld(CCM7, 0x07, 0);
-    _putbit(1, capcom_12, 13);
+    _putbit(1, ssc_req, 13);
     _bfld(XP2IC, 0xC0, 0xC0);
 }

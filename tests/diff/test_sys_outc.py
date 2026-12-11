@@ -2,7 +2,7 @@
 
 Reset_CC13IC_27e and Init_CC5_Output: the SFRs they set (CC13IC, CCM3,
 CC5, CC5IC, CCM1) random before and compared after. Diag_Output_Stage:
-sched_flags2 and capcom_12 random. Nop_a535e and Compare_Buffers_Eq: the
+sched_flags2 and ssc_req random. Nop_a535e and Compare_Buffers_Eq: the
 word and its check value in RAM, equal (with the offset 6393H) in some
 runs; USR0 compared.
 """
@@ -28,7 +28,7 @@ def sfrs(rng):
 
 
 def flags(rng):
-    return {ram("sched_flags2"): w(rng.getrandbits(16)), ram("capcom_12"): w(rng.getrandbits(16))}
+    return {ram("sched_flags2"): w(rng.getrandbits(16)), ram("ssc_req"): w(rng.getrandbits(16))}
 
 
 def pair(rng):

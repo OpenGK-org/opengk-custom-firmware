@@ -151,7 +151,9 @@ dtc_cond_s1                  DEFA 0FDA2H
 dtc_cond_s2                  DEFA 0FDA4H
 dtc_cond_s3                  DEFA 0FDA6H
 diag_fda8                    DEFA 0FDA8H
-capcom_12                    DEFA 0FDAAH
+; ssc_req: the SSC's requests, the highest pending one under xp2_req_mask
+; served by the XP2 interrupt (sys_call.a66), and its devices' busy bits
+ssc_req                      DEFA 0FDAAH
 dtc_rly_cond1                DEFA 0FDACH
 dtc_rly_cond2                DEFA 0FDAEH
 can_sched_flags0             DEFA 0FDB0H
@@ -3833,11 +3835,14 @@ div_v_igk_avg                EQU  0F577H
 mtv_ctr                      EQU  0F578H
 thd_mtv                      EQU  0F579H
 st_mtv                       EQU  0F57AH
-capcom_0                     EQU  0F57BH
-capcom_1                     EQU  0F57CH
-capcom_2                     EQU  0F57DH
-capcom_3                     EQU  0F57EH
-capcom_4                     EQU  0F57FH
+; the knock IC's SSC frame, sent from knks_tx_0 up with P6.7 its select: 50H,
+; then the cylinder's channel select (knks_cmd_ch_, 0E0H), band-pass, integrator
+; and gain commands, which the CC5 interrupt copies for the next cylinder
+knks_tx_0                    EQU  0F57BH
+knks_tx_1                    EQU  0F57CH
+knks_tx_2                    EQU  0F57DH
+knks_tx_3                    EQU  0F57EH
+knks_tx_4                    EQU  0F57FH
 ; the SSC's receive bytes, each block written from its top down so that the
 ; command's echo comes last (sys_call.a66): the relay driver's (command 0A6H,
 ; out_latch bit 4) echo and feedback byte, the output stage driver's (96H,
@@ -3909,7 +3914,7 @@ ign_dwell_a                  EQU  0F5B3H
 ign_dwell_b                  EQU  0F5B4H
 imob_f5b5                    EQU  0F5B5H
 ign_cc_8                     EQU  0F5B6H
-capcom_5                     EQU  0F5B7H
+ctr_fco_pulse                EQU  0F5B7H
 smartra_comms_phase          EQU  0F5B8H
 smartra_io_subphase          EQU  0F5BAH
 smartra_frame_cksum          EQU  0F5BBH
@@ -3955,9 +3960,13 @@ crank_tim_9                  EQU  0F5DAH
 crank_tim_10                 EQU  0F5DBH
 crank_tim_11                 EQU  0F5DCH
 ctr_cam_edge_lih             EQU  0F5DDH
-capcom_6                     EQU  0F5E7H
-capcom_7                     EQU  0F5E8H
-capcom_8                     EQU  0F5E9H
+; channel 14's samples at four crank angles (sys_adcint.a66): the CC22
+; interrupt keeps the next ones due (adc_ang_next, mask) and their distance in
+; teeth (adc_ang_dist); due, they go into adc_ang_pend and the priority
+; request adc_req_prio bit 12, and the ADC interrupt stores them at 0FAFEH
+adc_ang_pend                 EQU  0F5E7H
+adc_ang_next                 EQU  0F5E8H
+adc_ang_dist                 EQU  0F5E9H
 vs1_div_ctr                  EQU  0F5EAH
 vs1_div                      EQU  0F5EBH
 vs1_wr                       EQU  0F5ECH
@@ -3999,10 +4008,10 @@ iga_knk_win_hi_z0            EQU  0F610H
 iga_knk_win_hi_z1            EQU  0F611H
 iga_knk_win_hi_z2            EQU  0F612H
 iga_knk_win_hi_z3            EQU  0F613H
-lv_knk_f614                  EQU  0F614H
-lv_knk_f615                  EQU  0F615H
-lv_knk_f616                  EQU  0F616H
-lv_knk_f617                  EQU  0F617H
+knks_cmd_ch_0_               EQU  0F614H
+knks_cmd_ch_1_               EQU  0F615H
+knks_cmd_ch_2_               EQU  0F616H
+knks_cmd_ch_3_               EQU  0F617H
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=2.0
 knks_cmd_gain_0_             EQU  0F618H
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=2.0
@@ -4631,7 +4640,7 @@ maf_acc2_cnt                 EQU  0FA98H
 maf_max                      EQU  0FA9AH
 ;@a2l MEASUREMENT UWORD conv=cv_kg_per_h_7 fmt=7.2
 maf_min                      EQU  0FA9CH
-capcom_11                    EQU  0FA9EH
+adc_req_prio                 EQU  0FA9EH
 ; Crank and cam timing (sys_s0.a66, sys_segment.a66). T1 runs at 24 MHz/128
 ; (187.5 kHz), t1_hi counting its overflows; t5_hi does the same for T5. T0 and
 ; T7 count the crank teeth, and a segment is 30 teeth (180 degrees of crank).

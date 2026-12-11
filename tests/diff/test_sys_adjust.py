@@ -47,7 +47,7 @@ TESTS = [Case(f, inputs, returns=SFRS, runs=300) for f in
 
 # FuelPump_Out_Init and CC26INT_Imob_Reset: the calls they make, in order
 # (the callees run as they are). T1 runs: the secondary air's diagnosis
-# sets capcom_12 bit 14, and the second wait ends after 0BBH counts; the
+# sets ssc_req bit 14, and the second wait ends after 0BBH counts; the
 # bits 13/14 clear or set before.
 CALLS = tuple((n,) for n in (
     "Reset_Dfd62_8ca", "Diag_Output_SecAir", "Init_ECU_Ports", "EngInj_DisableOutputs", "EngIgn_DisableOutputs",
@@ -59,7 +59,7 @@ CALLS = tuple((n,) for n in (
 def init(rng):
     v = inputs(rng)
     c12 = rng.getrandbits(16)
-    v[ram("capcom_12")] = w(c12 & ~0x6000 if rng.random() < 0.6 else c12 | 0x2000)
+    v[ram("ssc_req")] = w(c12 & ~0x6000 if rng.random() < 0.6 else c12 | 0x2000)
     del v["T01CON"]
     v[ram("state_out_diag")] = w(rng.getrandbits(16))
     return v

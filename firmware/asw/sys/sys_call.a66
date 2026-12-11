@@ -19,7 +19,7 @@ XP2INT_handler:
         SCXT CP,#DATA16 0FC44H
         BCMP sched_flags2.06H,sched_flags2.06H
         JMPA cc_C,L_AB62A
-        MOV R0,capcom_12
+        MOV R0,ssc_req
         AND R0,xp2_req_mask
         JMPA cc_EQ,L_AB62A
         PRIOR R5,R0
@@ -43,7 +43,7 @@ L_AB4B8:                 ; 0xab4b8  (pointer target)
         MOV R3,#DATA16 0F57BH
         MOVB SSCTB_F0B0,[R3]
         ADD R3,#01H
-        MOVBZ R2,capcom_0
+        MOVBZ R2,knks_tx_0
         EXTR #01H
         BFLDL 0F196H,#0C0H,#00H
         JMPA cc_UC,L_AB62A
@@ -175,7 +175,7 @@ L_AB63A:                 ; 0xab63a  (pointer target)
         JMPR cc_EQ,L_AB64A
         BSET sched_flags2.07H
 L_AB64A:                 ; 0xab64a
-        BCLR capcom_12.0FH
+        BCLR ssc_req.0FH
         BCLR sched_flags2.06H
         EXTR #01H
         BFLDL 0F196H,#0C0H,#0C0H
@@ -198,7 +198,7 @@ L_AB660:                 ; 0xab660  (pointer target)
         MOV DPP0:out_latch_ext,R0
         POP CP
         NOP
-        BCLR capcom_12.0EH
+        BCLR ssc_req.0EH
         BCLR sched_flags2.06H
         JNB sched_flags2.03H,L_AB6A4
         MOV R0,#0BH
@@ -231,7 +231,7 @@ L_AB6B4:                 ; 0xab6b4  (pointer target)
         MOV DPP0:out_latch_ext,R0
         POP CP
         NOP
-        BCLR capcom_12.0DH
+        BCLR ssc_req.0DH
         BCLR sched_flags2.06H
         EXTR #01H
         BFLDL 0F196H,#0C0H,#0C0H
@@ -253,7 +253,7 @@ L_AB6E8:                 ; 0xab6e8  (pointer target)
         MOV DPP0:out_latch_ext,R0
         POP CP
         NOP
-        BCLR capcom_12.0CH
+        BCLR ssc_req.0CH
         BCLR sched_flags2.06H
         EXTR #01H
         BFLDL 0F196H,#0C0H,#0C0H
@@ -274,8 +274,8 @@ CallVia_71e:
         JMPI cc_UC,[R0]
 L_AB72A:                 ; 0xab72a  (pointer target)
         BSET P6.07H
-        BSET capcom_12.07H
-        BCLR capcom_12.0FH
+        BSET ssc_req.07H
+        BCLR ssc_req.0FH
         BCLR sched_flags2.06H
         EXTR #01H
         BFLDL 0F196H,#0C0H,#0C0H
@@ -288,8 +288,8 @@ L_AB73A:                 ; 0xab73a  (pointer target)
         MOV DPP0:out_latch_ext,R0
         POP CP
         NOP
-        BSET capcom_12.06H
-        BCLR capcom_12.0EH
+        BSET ssc_req.06H
+        BCLR ssc_req.0EH
         BCLR sched_flags2.06H
         EXTR #01H
         BFLDL 0F196H,#0C0H,#0C0H
@@ -302,8 +302,8 @@ L_AB75C:                 ; 0xab75c  (pointer target)
         MOV DPP0:out_latch_ext,R0
         POP CP
         NOP
-        BSET capcom_12.05H
-        BCLR capcom_12.0DH
+        BSET ssc_req.05H
+        BCLR ssc_req.0DH
         BCLR sched_flags2.06H
         EXTR #01H
         BFLDL 0F196H,#0C0H,#0C0H
@@ -316,8 +316,8 @@ L_AB77E:                 ; 0xab77e  (pointer target)
         MOV DPP0:out_latch_ext,R0
         POP CP
         NOP
-        BSET capcom_12.04H
-        BCLR capcom_12.0CH
+        BSET ssc_req.04H
+        BCLR ssc_req.0CH
         BCLR sched_flags2.06H
         EXTR #01H
         BFLDL 0F196H,#0C0H,#0C0H
@@ -573,7 +573,7 @@ L_ABA28:                 ; 0xaba28
 L_ABA32:                 ; 0xaba32  (pointer target)
         MOV R0,#DATA16 01000H
         ATOMIC #02H
-        OR capcom_11,R0
+        OR adc_req_prio,R0
         BSET lv_err_com_resp_imob.0AH
         ATOMIC #02H
         JNB lv_err_com_resp_imob.09H,L_ABA46
@@ -603,7 +603,7 @@ L_ABA7E:                 ; 0xaba7e  (pointer target)
         JMPR cc_NE,L_ABB08
         MOV R0,#DATA16 01000H
         ATOMIC #02H
-        OR capcom_11,R0
+        OR adc_req_prio,R0
         BSET lv_err_com_resp_imob.0AH
         ATOMIC #02H
         JNB lv_err_com_resp_imob.09H,L_ABA98
@@ -638,7 +638,7 @@ L_ABAD0:                 ; 0xabad0  (pointer target)
 L_ABAE4:                 ; 0xabae4
         MOV R0,#DATA16 01000H
         ATOMIC #02H
-        OR capcom_11,R0
+        OR adc_req_prio,R0
         BSET lv_err_com_resp_imob.0AH
         ATOMIC #02H
         JNB lv_err_com_resp_imob.09H,L_ABAF8
@@ -661,7 +661,7 @@ L_ABB0E:                 ; 0xabb0e
 L_ABB18:                 ; 0xabb18  (pointer target)
         MOV R0,#DATA16 00800H
         ATOMIC #02H
-        OR capcom_11,R0
+        OR adc_req_prio,R0
         BSET lv_err_com_resp_imob.0AH
         ATOMIC #02H
         JNB lv_err_com_resp_imob.09H,L_ABB2C
@@ -691,7 +691,7 @@ L_ABB64:                 ; 0xabb64  (pointer target)
         JMPR cc_NE,L_ABBEE
         MOV R0,#DATA16 00800H
         ATOMIC #02H
-        OR capcom_11,R0
+        OR adc_req_prio,R0
         BSET lv_err_com_resp_imob.0AH
         ATOMIC #02H
         JNB lv_err_com_resp_imob.09H,L_ABB7E
@@ -726,7 +726,7 @@ L_ABBB6:                 ; 0xabbb6  (pointer target)
 L_ABBCA:                 ; 0xabbca
         MOV R0,#DATA16 00800H
         ATOMIC #02H
-        OR capcom_11,R0
+        OR adc_req_prio,R0
         BSET lv_err_com_resp_imob.0AH
         ATOMIC #02H
         JNB lv_err_com_resp_imob.09H,L_ABBDE

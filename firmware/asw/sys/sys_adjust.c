@@ -56,7 +56,7 @@ static void wait_diag(void)
 {
     unsigned t0 = T1;
 
-    while ((TST(capcom_12, 14) || TST(capcom_12, 13)) && (unsigned)(T1 - t0) < 0xBB)
+    while ((TST(ssc_req, 14) || TST(ssc_req, 13)) && (unsigned)(T1 - t0) < 0xBB)
         ;
 }
 

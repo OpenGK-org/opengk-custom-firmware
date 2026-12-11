@@ -16,7 +16,7 @@
  * as one ATOMIC sequence), Reset_CC29IC_2b4 (CC29 off, P7.5 a high
  * push-pull output), Output_CC5_P2_5_Enable (CC5 off, P2.5 a low
  * push-pull output) and Reset_Dfd62_338 (the output diagnosis' state,
- * capcom_12 bit 15 and XP2's request set, a software interrupt).
+ * ssc_req bit 15 and XP2's request set, a software interrupt).
  *
  * The interrupt control and mode bytes are written with BFLDL. All far;
  * their callers read nothing they leave (tools/callers.py; the fuel
@@ -58,10 +58,10 @@ void Init_CC5_Output(void)
 
 void Diag_Output_Stage(void)
 {
-    if (TST(capcom_12, 7) || TST(sched_flags2, 8)) {
+    if (TST(ssc_req, 7) || TST(sched_flags2, 8)) {
         _putbit(0, sched_flags2, 9);
         _putbit(1, sched_flags2, 7);
-        _putbit(0, capcom_12, 7);
+        _putbit(0, ssc_req, 7);
     } else if (!TST(sched_flags2, 9)) {
         _putbit(1, sched_flags2, 9);
         if (!TST(sched_flags2, 10)) {
@@ -114,7 +114,7 @@ void Set_Output_CC29(unsigned char r)
 {
     _bfld(CC29IC, 0xFF, 0);
     _bfld(CCM7, 0xF0, 0);
-    U8(capcom_5) = r;
+    U8(ctr_fco_pulse) = r;
     /* P7.5 low and the compare armed at T8's count, uninterrupted */
     __asm__ volatile("ATOMIC #04H\n"
                      "\tBCLR P7.5\n"
@@ -131,7 +131,7 @@ void Reset_CC29IC_2b4(void)
     _putbit(1, P7, 5);
     _putbit(0, ODP7, 5);
     _putbit(1, DP7, 5);
-    U8(capcom_5) = 0;
+    U8(ctr_fco_pulse) = 0;
 }
 
 void Output_CC5_P2_5_Enable(void)
@@ -147,11 +147,11 @@ void Reset_Dfd62_338(void)
 {
     _putbit(0, sched_flags2, 9);
     _putbit(0, sched_flags2, 10);
-    U8(capcom_0) = 0x50;
-    U8(capcom_1) = 0;
-    U8(capcom_2) = 0;
-    U8(capcom_3) = 0;
-    U8(capcom_4) = 0;
-    _putbit(1, capcom_12, 15);
+    U8(knks_tx_0) = 0x50;
+    U8(knks_tx_1) = 0;
+    U8(knks_tx_2) = 0;
+    U8(knks_tx_3) = 0;
+    U8(knks_tx_4) = 0;
+    _putbit(1, ssc_req, 15);
     _bfld(XP2IC, 0x80, 0x80);
 }

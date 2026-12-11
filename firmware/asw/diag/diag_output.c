@@ -1,17 +1,17 @@
 /*
  * The EGR and secondary air output stages' diagnosis, run from the task
- * and completed by the output interrupts (capcom_12's busy bits):
+ * and completed by the output interrupts (ssc_req's busy bits):
  * Diag_Output_EGR (while a measurement is pending or ssc_stg_echo isn't 96H,
  * the measurement restarts; otherwise, from the second pass on, the
  * feedback bytes ssc_stg_fb_0-2 as two bits per output, the short-circuit,
  * open-load and over-temperature conditions ORed into dtc_cond_s1-s3
  * where diag_fda8 and diag_fba8 agree; then the next measurement started:
- * ssc_stg_echo 69H, capcom_12 bit 12 and XP2's request, a software interrupt),
+ * ssc_stg_echo 69H, ssc_req bit 12 and XP2's request, a software interrupt),
  * Diag_Output_SecAir (the same for the relays: ssc_rly_fb against
- * ssc_out_word_prev into dtc_rly_cond1/2, ssc_rly_echo 59H/0A6H, capcom_12 bit 14)
+ * ssc_out_word_prev into dtc_rly_cond1/2, ssc_rly_echo 59H/0A6H, ssc_req bit 14)
  * and their resets Reset_Dfd62_830 and Reset_Dfd62_8ca.
  *
- * The assembly left capcom_12 bit 12 or 13 in USR0 on the restart path;
+ * The assembly left ssc_req bit 12 or 13 in USR0 on the restart path;
  * no caller reads it. All far; callers read nothing they leave
  * (tools/callers.py; FuelPump_Out_Init calls Diag_Output_SecAir and
  * Reset_Dfd62_8ca, and its caller passes R13-R15 on to the bootloader:
@@ -33,10 +33,10 @@
 
 void Diag_Output_EGR(void)
 {
-    if (TST(capcom_12, 4) || TST(capcom_12, 12) || U8(ssc_stg_echo) != 0x96) {
+    if (TST(ssc_req, 4) || TST(ssc_req, 12) || U8(ssc_stg_echo) != 0x96) {
         _putbit(0, sched_flags2, 5);
         _putbit(1, sched_flags2, 4);
-        _putbit(0, capcom_12, 4);
+        _putbit(0, ssc_req, 4);
     } else {
         unsigned fb = U16(diag_fda8);
 
@@ -60,7 +60,7 @@ void Diag_Output_EGR(void)
     }
     U16(diag_fda8) = 0xFFFF;
     U8(ssc_stg_echo) = 0x69;
-    _putbit(1, capcom_12, 12);
+    _putbit(1, ssc_req, 12);
     START();
 }
 
@@ -78,12 +78,12 @@ void Reset_Dfd62_830(void)
 
 void Diag_Output_SecAir(void)
 {
-    if (TST(capcom_12, 6) || TST(capcom_12, 14) || TST(capcom_12, 5) || TST(capcom_12, 13)
+    if (TST(ssc_req, 6) || TST(ssc_req, 14) || TST(ssc_req, 5) || TST(ssc_req, 13)
         || U8(ssc_rly_echo) != 0xA6) {
         _putbit(0, sched_flags2, 12);
         _putbit(1, sched_flags2, 11);
-        _putbit(0, capcom_12, 6);
-        _putbit(0, capcom_12, 5);
+        _putbit(0, ssc_req, 6);
+        _putbit(0, ssc_req, 5);
     } else if (TST(sched_flags2, 12)) {
         unsigned r = (unsigned)U8(ssc_rly_fb) << 8;
 
@@ -94,7 +94,7 @@ void Diag_Output_SecAir(void)
         _putbit(1, sched_flags2, 12);
     }
     U8(ssc_rly_echo) = 0x59;
-    _putbit(1, capcom_12, 14);
+    _putbit(1, ssc_req, 14);
     START();
 }
 

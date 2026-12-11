@@ -83,10 +83,10 @@ void Init_Knock_State(void)
         EVT[i] = 0;
         CMD_GN[i] = 0;
     }
-    U8(lv_knk_f614) = 0xE0;
-    U8(lv_knk_f615) = 0xE0;
-    U8(lv_knk_f616) = 0xE0;
-    U8(lv_knk_f617) = 0xE0;
+    U8(knks_cmd_ch_0_) = 0xE0;
+    U8(knks_cmd_ch_1_) = 0xE0;
+    U8(knks_cmd_ch_2_) = 0xE0;
+    U8(knks_cmd_ch_3_) = 0xE0;
 }
 
 void Init_IGA_Knk_Adapt(void)
