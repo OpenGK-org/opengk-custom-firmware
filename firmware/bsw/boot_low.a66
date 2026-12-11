@@ -45,10 +45,10 @@ Acq_Crank_Segment      EQU  002A8H
 CRINT_handler          EQU  002ACH
 ADCINT_handler         EQU  002B0H
 SpinHalt_a02b4         EQU  002B4H
-Reset_S0TIC        EQU  002B8H
+Reset_S0TIC            EQU  002B8H
 SMARTRA_asc0_rx_isr    EQU  002BCH
-Reset_S0EIC        EQU  002C0H
-SetBits_SSCTIC     EQU  002C4H
+Reset_S0EIC            EQU  002C0H
+SetBits_SSCTIC         EQU  002C4H
 SSCRINT_handler        EQU  002C8H
 SSCEINT_handler        EQU  002CCH
 CC16INT_handler        EQU  002D0H
@@ -72,7 +72,7 @@ SpinHalt_a031c         EQU  0031CH
 CC29INT_handler        EQU  00320H
 CC30INT_handler        EQU  00324H
 SpinHalt_a0328         EQU  00328H
-Reset_S0TBIC       EQU  0032CH
+Reset_S0TBIC           EQU  0032CH
 SpinHalt_a0330         EQU  00330H
 SpinHalt_a0334         EQU  00334H
 SpinHalt_a0338         EQU  00338H
@@ -97,7 +97,7 @@ SpinHalt_a0380         EQU  00380H
 SpinHalt_a0384         EQU  00384H
 SpinHalt_a0388         EQU  00388H
 SpinHalt_a038c         EQU  0038CH
-Trap_Crank_Restart EQU  00390H
+Trap_Crank_Restart     EQU  00390H
 SpinHalt_a0394         EQU  00394H
 SpinHalt_a0398         EQU  00398H
 SpinHalt_a039c         EQU  0039CH
@@ -180,10 +180,10 @@ BOOTLOW SECTION CODE AT 00000H
         JMPS 00AH,CRINT_handler                 ; trap 27h
         JMPS 00AH,ADCINT_handler                ; trap 28h
         JMPS 00AH,SpinHalt_a02b4                ; trap 29h
-        JMPS 00AH,Reset_S0TIC               ; trap 2Ah
+        JMPS 00AH,Reset_S0TIC                   ; trap 2Ah
         JMPS 00AH,SMARTRA_asc0_rx_isr           ; trap 2Bh
-        JMPS 00AH,Reset_S0EIC               ; trap 2Ch
-        JMPS 00AH,SetBits_SSCTIC            ; trap 2Dh
+        JMPS 00AH,Reset_S0EIC                   ; trap 2Ch
+        JMPS 00AH,SetBits_SSCTIC                ; trap 2Dh
         JMPS 00AH,SSCRINT_handler               ; trap 2Eh
         JMPS 00AH,SSCEINT_handler               ; trap 2Fh
         JMPS 00AH,CC16INT_handler               ; trap 30h
@@ -219,7 +219,7 @@ BOOTLOW SECTION CODE AT 00000H
         JMPS 00AH,CC29INT_handler               ; trap 44h
         JMPS 00AH,CC30INT_handler               ; trap 45h
         JMPS 00AH,SpinHalt_a0328                ; trap 46h
-        JMPS 00AH,Reset_S0TBIC              ; trap 47h
+        JMPS 00AH,Reset_S0TBIC                  ; trap 47h
         JMPS 00AH,SpinHalt_a0330                ; trap 48h
         JMPS 00AH,SpinHalt_a0334                ; trap 49h
         JMPS 00AH,SpinHalt_a0338                ; trap 4Ah
@@ -248,7 +248,7 @@ BOOTLOW SECTION CODE AT 00000H
         JMPS 00AH,SpinHalt_a038c                ; trap 5Fh
 
 ; ======== Trap_Crank_Restart  (@0x180) ========
-        JMPS 00AH,Trap_Crank_Restart       ; trap 60h
+        JMPS 00AH,Trap_Crank_Restart            ; trap 60h
         JMPS 00AH,SpinHalt_a0394                ; trap 61h
         JMPS 00AH,SpinHalt_a0398                ; trap 62h
         JMPS 00AH,SpinHalt_a039c                ; trap 63h
