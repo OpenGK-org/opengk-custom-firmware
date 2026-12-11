@@ -1,6 +1,6 @@
 /*
  * Fuel pump relay output variants (CC5/P2.5 on, CC12/P2.12 off) with the
- * run-on time sw_timer_b and the ECU run time sw_timer_c. Replaces
+ * run-on time tmr_efp and the ECU run time tmr_max_ecu. Replaces
  * sw_pump_2.a66. Callers read no registers afterwards (tools/callers.py).
  */
 #include <c166.h>
@@ -14,7 +14,7 @@
 #include "asw/sys/sys.h"
 #include "asw/toil/toil.h"
 
-#define timer_b ZS_U16(sw_timer_b)
+#define efp_tmr ZS_U16(tmr_efp)
 
 static void relay_on(void)
 {
@@ -26,9 +26,9 @@ static void relay_on(void)
 static void max_ecu(void)
 {
     if (ZS_U8(lv_sched_diag_inh) & 1)
-        ZS_U16(sw_timer_c) = 1;
+        ZS_U16(tmr_max_ecu) = 1;
     else
-        ZS_U16(sw_timer_c) = ZS_U8(imob_ca2a) == 1 ? c_t_max_ecu_imob : c_t_max_ecu;
+        ZS_U16(tmr_max_ecu) = ZS_U8(imob_ca2a) == 1 ? c_t_max_ecu_imob : c_t_max_ecu;
 }
 
 static void stop_temps(void)
@@ -48,8 +48,8 @@ void FuelPump_Out_2(void)
     relay_on();
     max_ecu();
     Read_Coding_Nibble();
-    timer_b = c_t_efp;
-    ZS_U16(crank_tim_13) = 0;
+    efp_tmr = c_t_efp;
+    ZS_U16(tmr_trt) = 0;
     stop_temps();
 }
 
@@ -63,7 +63,7 @@ void FuelPump_Out_3(void)
 {
     relay_on();
     Diag_MAF_TPS_Ratio_d1be();
-    timer_b = c_t_efp;
+    efp_tmr = c_t_efp;
     Init_CC5_Output();
     Reset_Dfaae_b84();
     stop_temps();
@@ -73,8 +73,8 @@ void FuelPump_Out_4(void)
 {
     relay_on();
     Diag_MAF_TPS_Ratio_d1be();
-    if ((state_out_fault & (1U << 13)) && timer_b == 0)
-        timer_b = c_t_efp;
+    if ((state_out_fault & (1U << 13)) && efp_tmr == 0)
+        efp_tmr = c_t_efp;
     Diag_DTC_dd116();
     Init_CC5_Output();
     stop_temps();
@@ -82,7 +82,7 @@ void FuelPump_Out_4(void)
 
 void Set_FuelPump_RunOn(void)
 {
-    timer_b = c_t_efp;
+    efp_tmr = c_t_efp;
 }
 
 void FuelPump_Out_5(void)
@@ -91,6 +91,6 @@ void FuelPump_Out_5(void)
     max_ecu();
     Read_Coding_Nibble();
     Diag_MAF_TPS_Ratio_d1be();
-    ZS_U16(crank_tim_13) = 0;
+    ZS_U16(tmr_trt) = 0;
     stop_temps();
 }

@@ -17,12 +17,12 @@ void Log_Event_f97e(void) __asm__("LOG_EVENT_F97E");
 
 void Set_Df97e_702(void)
 {
-    ZS_U16(diag_f97e) = 5;
+    ZS_U16(tmr_thermostat) = 5;
 }
 
 void Log_Event_f97e(void)
 {
-    ZS_U16(diag_f97e) = 5;
+    ZS_U16(tmr_thermostat) = 5;
     evlog(0x3F);
 }
 

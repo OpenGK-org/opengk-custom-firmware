@@ -71,12 +71,12 @@ void Calc_Cyl_Select_Case(void)
     if (t_fcut_aj != 0)
         t_fcut_aj--;
     if (t_fcut_aj != 0) {
-        ZS_U16(g_f946) = 1;
+        ZS_U16(tmr_sel_cyl) = 1;
         return;
     }
     nr_sel_cyl = 8;
     pattern();
-    ZS_U16(g_f946) = 0;
+    ZS_U16(tmr_sel_cyl) = 0;
     _putbit(0, dc, 4);
     _putbit(0, dc, 3);
     case_sel_cyl = 0;
@@ -103,7 +103,7 @@ static void select(unsigned char n, int to_stop)
         if (!TST(dc, 4)) {
             _putbit(1, dc, 4);
             osc_time();
-            ZS_U16(g_f946) = 1;
+            ZS_U16(tmr_sel_cyl) = 1;
         }
     }
 }
@@ -121,7 +121,7 @@ void SeqFuelCut_CylSel(void)
         nr_sel_cyl = 1;
         step = 0;
         osc_time();
-        ZS_U16(g_f946) = 0;
+        ZS_U16(tmr_sel_cyl) = 0;
         _putbit(0, dc, 4);
         if (TST(dc, 5) && TST(lv_pl, 2))
             case_sel_cyl = 1;

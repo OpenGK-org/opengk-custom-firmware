@@ -30,10 +30,10 @@ void SetBits_lv_cp_set_close_508(void)
 void Set_lv_cp_set_close_d050(void)
 {
     if (TST(close, 13)) {
-        ZS_U16(lv_cp_f95a) = 1;
+        ZS_U16(tmr_ls_up_carrier) = 1;
         _putbit(1, close, 11);
     } else {
-        ZS_U16(lv_cp_f958) = 0x0A;
+        ZS_U16(tmr_ls_ready) = 0x0A;
     }
 }
 
@@ -41,7 +41,7 @@ void Set_lv_cp_set_close_d052(void)
 {
     if (lsh_up_bank_1_v_efc_lsh_up > c_v_lsh_up_ls_ready)
         _putbit(1, close, 13);
-    ZS_U16(lv_cp_f98c) = TST(close, 13) ? 0 : 1;
+    ZS_U16(tmr_lsh_up_ready) = TST(close, 13) ? 0 : 1;
 }
 
 void Reset_eff_vol_slop_540(void)

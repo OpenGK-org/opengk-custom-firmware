@@ -25,7 +25,7 @@ void Tail_f0b6b24_a9a(void)
 
 void Log_Event_f98a(void)
 {
-    ZS_U16(g_f98a) = 1;
+    ZS_U16(tmr_lsh_up_loop) = 1;
     evlog(0x16);
 }
 
@@ -38,7 +38,7 @@ void Log_Event_f950_Dly(void)
     ZS_U8(g_c247) = c - 1;
     if (!c)
         return;
-    ZS_U16(g_f950) = 1;
+    ZS_U16(tmr_lsh_up_pwm) = 1;
     evlog(0x17);
 }
 

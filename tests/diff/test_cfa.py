@@ -44,7 +44,7 @@ def inputs(rng):
          ram("t_cfa_rtd"): b(rng.choice((0, 0, 1, rng.getrandbits(8)))),
          ram("t_cfa_low_hys"): b(rng.choice((0, c["c_t_dur_low_hys"], rng.getrandbits(8)))),
          ram("tco_hys_cfa"): b(rng.choice((0, 0, rng.getrandbits(8)))),
-         ram("cfa_pwl_flag"): w(rng.choice((0, 0, 1, rng.getrandbits(16)))),
+         ram("tmr_cfa_after_run"): w(rng.choice((0, 0, 1, rng.getrandbits(16)))),
          ram("pwl_dly_ctr"): b(rng.choice((0, 1, 0xFF, rng.getrandbits(8)))),
          ram("conf_acp"): b(rng.choice((0, 1))), ram("state_acp"): b(rng.choice((0, 1, 2, 3, 4))),
          ram("t_ast"): w(rng.choice((toff, toff + 1, rng.getrandbits(16)))),

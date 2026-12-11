@@ -5,12 +5,18 @@
  * with the reader, the oldest event is dropped and sched_flags bit 1, 2
  * or 3 says so. Needs zone_syms.h.
  *
- * The Log_Event_* functions using them are called from a far-pointer table
- * in page 28H (sys/data_0xa0500.a66), by a dispatcher not identified yet:
- * their C uses R4 and R5 only, as the assembly did (checked in the build
- * output). That is why the full flag is set with |= here, not _putbit:
- * with _putbit the compiler takes R1 for the code byte (one instruction
- * shorter).
+ * The background loop in tq/tq_t1.a66 (Sched_Main_Loop) takes one
+ * event at a time, high ring first, and calls the task at 0A2218H + 4 *
+ * code (sys/data_0xa0500.a66). The same loop counts down the 45 software
+ * timers (tmr_* at 0F93CH-0F994H, zone_syms.inc) and calls the function
+ * at 0A2164H + 2 * (timer - 0F93CH) when one reaches 0. Many of those,
+ * the Log_Event_* functions among them, re-arm their timer and queue a
+ * task here.
+ *
+ * The loop keeps only R6 (a timer's index) across those calls. The full
+ * flag is set with |= here, which keeps the timer functions on R4 and R5
+ * as the assembly was; _putbit would be one instruction shorter and take
+ * R1 for the code byte, which the loop does not use either.
  */
 #ifndef EVLOG_H
 #define EVLOG_H

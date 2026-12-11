@@ -66,7 +66,7 @@ static void log_event(unsigned char e)
 
 void Imob_Ctl_Data(void)
 {
-    U16(req_imob_b) = 1;
+    U16(tmr_imob_ctl_data) = 1;
     if (imob_data_ram_state_imob == 2 && U8(imob_c292) < 0xFF)
         U8(imob_c292)++;
     if (U8(imob_resp_ready) > 0)
@@ -88,13 +88,13 @@ void Imob_Ctl_Data(void)
     if (!TST(imob_bw, 8) && TST(lv_cdn_diag_maf_dif_ch_int, 11)) {
         _putbit(0, lv_fmy_imob, 6);
         U16(imob_ca44) = 1;
-        U16(g_f974) = 1;
+        U16(tmr_imob_lamp) = 1;
     }
 }
 
 void Imob_State_Tick(void)
 {
-    U16(req_imob_c) = 1;
+    U16(tmr_imob_state) = 1;
     log_event(0x3D);
     if (imob_data_ram_state_imob == 4) {
         if (U16(imob_ca40) == 0) {
@@ -130,7 +130,7 @@ void Imob_State_Tick(void)
 
 void Log_Event_f948(void)
 {
-    U16(req_imob_a) = 1;
+    U16(tmr_imob_comms) = 1;
     log_event(0x39);
     log_event(0x3A);
 }
@@ -139,7 +139,7 @@ void Log_Event_f948(void)
 static void lih_timer(unsigned char t)
 {
     U16(imob_ca44) = (unsigned)t / 5;
-    U16(g_f974) = 1;
+    U16(tmr_imob_lamp) = 1;
 }
 
 /* step 0: the entry starts (the pedal released) */

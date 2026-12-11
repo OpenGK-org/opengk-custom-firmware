@@ -86,7 +86,7 @@ void _near DiagCP_SetFaultState(unsigned char r) __asm__("DIAGCP_SETFAULTSTATE")
 #define GRP    ZS_U16(dtc_st_grp_cp)
 #define M06    ZS_U16(obd_mode06_avail)
 #define CAT    ZS_U16(lv_cat_f874)
-#define F978   ZS_U16(state_diagcp_F978)
+#define STEP_TMR   ZS_U16(tmr_step_diagcp)
 #define SUMDIA sum_obd_diag_ram_sum_diagcp
 /* the leak DTCs: record, DTC table entry, the bit for lv_cps_err and the group */
 #define REC(k)  (0xD31CU + 14U * (k))
@@ -98,7 +98,7 @@ void _near DiagCP_SetFaultState(unsigned char r) __asm__("DIAGCP_SETFAULTSTATE")
 /* event 33h into the ring at 0F64EH (32 entries; full drops the oldest) */
 void Log_Event_f97a(void)
 {
-    ZS_U16(g_f97a) = 5;
+    ZS_U16(tmr_evap_ctr_diagcp) = 5;
     evlog_mid(0x33);
 }
 
@@ -140,7 +140,7 @@ unsigned char _near DiagCP_IntrState(void)
         _putbit(0, RATIO2, 9);
         _putbit(0, NOK, 9);
         _putbit(0, NOK, 10);
-        ZS_U16(state_diagcp_F978) = 0;
+        ZS_U16(tmr_step_diagcp) = 0;
         state_diagcp = 12;
         return 0;
     }
@@ -192,7 +192,7 @@ void _near DiagCP_CDN_Check(void)
     dtp_mv_per_sword = 0;
     t_dtp_grd_diagcp = 0;
     _putbit(0, NOK, 1);
-    ZS_U16(g_f992) = 0;
+    ZS_U16(tmr_dly_eol_diagcp) = 0;
     ZS_U8(g_c39c) = 0;
     _putbit(1, RATIO2, 10);
     state_diagcp = 1;
@@ -243,7 +243,7 @@ static void start(unsigned t)
     _putbit(0, RATIO2, 9);
     _putbit(1, NOK, 9);
     _putbit(0, NOK, 10);
-    F978 = t;
+    STEP_TMR = t;
 }
 
 static void stop(void)
@@ -252,7 +252,7 @@ static void stop(void)
     _putbit(0, RATIO2, 9);
     _putbit(0, NOK, 9);
     _putbit(0, NOK, 10);
-    F978 = 0;
+    STEP_TMR = 0;
 }
 
 static _Bool idle(void)
@@ -626,7 +626,7 @@ void _near DiagCP_St7_EvacLeakMeas(void)
         _putbit(0, NOK, 6);
         _putbit(0, NOK, 5);
         _putbit(0, NOK, 4);
-        ZS_U16(diag_f976) = c_t_max_fac_slop_mmv;
+        ZS_U16(tmr_fac_slop_mmv_diagcp) = c_t_max_fac_slop_mmv;
         return;
     }
     dtp_dif_act_sword = Sat_Sub_S16(dtp_mv, dtp_evac_beg_diagcp);
@@ -952,7 +952,7 @@ void _near DiagCP_VapCheck(void)
         _putbit(0, RATIO2, 9);
         _putbit(1, NOK, 9);
         _putbit(0, NOK, 10);
-        F978 = c_t_dly_vap_chk;
+        STEP_TMR = c_t_dly_vap_chk;
         return;
     }
     if (!TST(NOK, 10))
@@ -1008,7 +1008,7 @@ void DiagCP_State_Dispatch(void)
     if (state_diagcp == 12) {
         _putbit(0, NOK, 4);
         _putbit(0, NOK, 5);
-        ZS_U16(diag_f976) = 0;
+        ZS_U16(tmr_fac_slop_mmv_diagcp) = 0;
         maf_base(0x20C);
         _putbit(0, RATIO2, 5);
         if (flow_sp_cps_ext > 0) {
@@ -1072,7 +1072,7 @@ void _near DiagCP_SetFaultState(unsigned char r)
     _putbit(0, RATIO2, 9);
     _putbit(0, NOK, 9);
     _putbit(0, NOK, 10);
-    ZS_U16(state_diagcp_F978) = 0;
+    ZS_U16(tmr_step_diagcp) = 0;
     _putbit(1, RATIO2, 6);
     _putbit(0, RATIO2, 7);
     if (r == 2) {
@@ -1094,7 +1094,7 @@ void _near DiagCP_SetFaultState(unsigned char r)
         intr_state_diagcp &= 0xFFFD;
         state_diagcp = 0;
         _putbit(0, NOK, 2);
-        ZS_U16(g_f992) = c_t_dly_eol_diagcp;
+        ZS_U16(tmr_dly_eol_diagcp) = c_t_dly_eol_diagcp;
         _putbit(1, NOK, 1);
     }
 }

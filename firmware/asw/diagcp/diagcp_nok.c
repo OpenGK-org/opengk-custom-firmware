@@ -59,7 +59,7 @@ void DiagCP_Precond(void)
         state_diagcp = 0x0D;
         t_diagcp = 0;
         t_pl_diagcp = 0;
-        ZS_U16(state_diagcp_F978) = 0;
+        ZS_U16(tmr_step_diagcp) = 0;
         _putbit(0, err2, 6);
         _putbit(0, err2, 7);
         _putbit(0, err2, 8);
@@ -79,13 +79,13 @@ void DiagCP_Precond(void)
         _putbit(0, nok, 2);
     }
     _putbit(0, nok, 1);
-    ZS_U16(g_f992) = 0;
+    ZS_U16(tmr_dly_eol_diagcp) = 0;
 }
 
 void Reset_lv_diagcp_cdn_nok_1f8(void)
 {
     _putbit(1, nok, 4);
-    ZS_U16(diag_f976) = 0;
+    ZS_U16(tmr_fac_slop_mmv_diagcp) = 0;
 }
 
 void DiagCP_Collect_Samples(void)

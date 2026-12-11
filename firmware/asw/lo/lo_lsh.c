@@ -32,7 +32,7 @@ void LSH_Down_Heater_Start(void)
 {
     if (conf_cat_eff != 1)
         return;
-    ZS_U16(g_f95e) = 5;
+    ZS_U16(tmr_lsh_down) = 5;
     evlog(0x15);
     state = 1;
     t_prev = 0;
@@ -41,7 +41,7 @@ void LSH_Down_Heater_Start(void)
 /* the heater off */
 void Calc_LSH_Down_PWM(void)
 {
-    ZS_U16(g_f95e) = 0;
+    ZS_U16(tmr_lsh_down) = 0;
     state = 0;
     t_prev = 0;
     pwm = 0;

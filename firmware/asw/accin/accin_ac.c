@@ -28,7 +28,7 @@ void AcComp_AccIn_Dly5(void)
 void AcComp_AccIn_Tick(void)
 {
     if (--t_accin_dly != 0) {
-        ZS_U16(g_f962) = 1;
+        ZS_U16(tmr_accin_dly) = 1;
         return;
     }
     state_acc_dly = 0;
@@ -36,6 +36,6 @@ void AcComp_AccIn_Tick(void)
         !TST(lv_crk_tooth_err, 4) && !TST(lv_crk_tooth_err, 5)) {
         _putbit(1, lv_act_aj, 12);
         Get_IP_Byte_Y_Axis(CAL_AT(ldpm_n_32__accin_dly), n_32);
-        ZS_U16(sw_timer_a) = Get_IP_Word_2D_Table(CAL_AT(ip_accin_dly_2__n_32));
+        ZS_U16(tmr_accin_dly_2) = Get_IP_Word_2D_Table(CAL_AT(ip_accin_dly_2__n_32));
     }
 }

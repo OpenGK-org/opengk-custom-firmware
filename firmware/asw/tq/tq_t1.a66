@@ -5,7 +5,7 @@ $SEGMENTED
 $INCLUDE (REG167.INC)
 $INCLUDE (zone_syms.inc)
 
-PUBLIC  CCP_Main_Task, Calc_CPU_Load_Idle, Read_T1_Extended, Reset_CC26IC_f1a, Reset_CC26IC_f38, Reset_Df68f_9ac
+PUBLIC  CCP_Main_Task, Sched_Main_Loop, Read_T1_Extended, Reset_CC26IC_f1a, Reset_CC26IC_f38, Reset_Df68f_9ac
 PUBLIC  Reset_T1_f44
 EXTERN  Add32_Carry:NEAR, CCP_Check_Checksum:NEAR, CCP_Cmd_Entry:NEAR, CCP_Init:NEAR
 EXTERN  Calc_FCO:NEAR, Calc_IGA_ER_Adapt:NEAR, Calc_Lamb_ER_Adapt:NEAR, Calc_N_SP_Add_Cat:NEAR
@@ -207,11 +207,17 @@ L_A40B8:                 ; 0xa40b8
 L_A40EC:                 ; 0xa40ec
         RETS
 
-; ======== Calc_CPU_Load_Idle  (@0xa40ee) ========
+; ======== Sched_Main_Loop  (@0xa40ee) ========
         ; ------------------------------------------------------------
-        ; OEM (verified by ccp_/bl_/cpu output signals): Idle-task CPU-load measurement: cpu_load / t_ast.
+        ; The scheduler's background loop; it never returns. On each tick (sched_flags bit 4) it
+        ; runs the tick's own work and queues its tasks, and counts down the software timers
+        ; (tmr_* at 0F93CH-0F994H, in four groups: 1, 11, 25 and 8), calling the function at
+        ; 0A2164H + 2 * (timer - 0F93CH) for each one that reaches 0. Between ticks it runs one
+        ; queued task at a time (the high ring first, then middle, then low) from the table at
+        ; 0A2218H + 4 * code, or, with all three empty, counts ctr_cpu_idle (the CPU load) and
+        ; steps Diag_CRC16. (Was named Calc_CPU_Load_Idle.)
         ; ------------------------------------------------------------
-Calc_CPU_Load_Idle:
+Sched_Main_Loop:
         MOV [-R0],R9
         MOV [-R0],R6
 L_A40F2:                 ; 0xa40f2
@@ -576,7 +582,7 @@ L_A451E:                 ; 0xa451e
         ANDB RL4,#DATA16 0001FH
         MOVB tq_lo_rd,RL4
         ; ------------------------------------------------------------
-        ; (likely) RAM/paged global @0xa4552 [dpp]  W:{-}  R:{Calc_CPU_Load_Idle}
+        ; (likely) RAM/paged global @0xa4552 [dpp]  W:{-}  R:{Sched_Main_Loop}
         ; ------------------------------------------------------------
 lv_isc_a4552:            ; 0xa4552
         MOVB RL4,#DATA16 00035H
@@ -1088,7 +1094,7 @@ L_A4B00:                 ; 0xa4b00
         MOV R4,0FE0EH
         SHR R4,#01H
         MOV ctr_wdt_service,R4
-        CALLS SEG Calc_CPU_Load_Idle, SOF Calc_CPU_Load_Idle
+        CALLS SEG Sched_Main_Loop, SOF Sched_Main_Loop
         RETS
 
 S_TQ_T1 ENDS

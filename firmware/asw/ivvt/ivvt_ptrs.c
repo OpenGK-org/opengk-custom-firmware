@@ -18,7 +18,7 @@ void Reset_sVar1_874(void)
 
     m[0x1E] = 0;
     lv_cam_ad_di_ivvt &= ~BIT(2);
-    ZS_U16(t_ref_req_ivvt) = 0;
+    ZS_U16(tmr_ref_req_ivvt) = 0;
     lv_cam_ad_di_ivvt &= ~BIT(0);
     lv_dc_rbm &= ~BIT(15);
     lv_cam_ad_avl_nvmy_ivvt &= ~BIT(2);

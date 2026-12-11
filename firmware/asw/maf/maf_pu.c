@@ -126,7 +126,7 @@ static void mis_reset(void)
     _putbit(0, lv_pl, 6);
     _putbit(1, lv_pl, 3);
     if (TST(lv_conf_mis, 2))
-        ZS_U16(t_mis_min_pu) = 0;
+        ZS_U16(tmr_mis_min_pu) = 0;
 }
 
 /* the start finished (the speed and cycles of its tolerance reached) */
@@ -145,7 +145,7 @@ static void start_done(void)
     _putbit(0, lv_pl, 8);
     _putbit(1, lv_pl, 9);
     if (!TST(lv_n_max_isa_err, 4))
-        ZS_U16(t_tia_tco_diag) = c_t_tia_tco_diag;
+        ZS_U16(tmr_tia_tco_diag) = c_t_tia_tco_diag;
     ZS_U8(tco_eng_start) = tco;
     cycnr_st_ast = 0;
     Get_IP_Byte_Y_Axis(CAL_AT(sst_tal_kf_ti_kns), tia);
@@ -161,7 +161,7 @@ static void start_done(void)
     _putbit(0, lv_maf_trim, 6);
     _putbit(0, lv_pl, 7);
     ZS_U16(maf_wf_init) = 0;
-    ZS_U16(t_max_rest) = c_t_max_rest;
+    ZS_U16(tmr_max_rest) = c_t_max_rest;
     Init_WF_SegCtr();
     Calc_Fac_WF_VO();
     Reset_ctr_cold_st_3c2();
@@ -287,7 +287,7 @@ void Calc_MAF_Dif_CH_Cond(void)
         ZS_U8(n_hys_pu) = c_n_hys_max_puc;
         ZS_U16(cycnr_hys_pu) = c_cycnr_hys_puc;
         if (TST(lv_conf_mis, 2))
-            ZS_U16(t_mis_min_pu) = c_t_mis_min_puc;
+            ZS_U16(tmr_mis_min_pu) = c_t_mis_min_puc;
         return;
     }
     if (TST(lv_pl, 2)) {                                        /* power-up cut */

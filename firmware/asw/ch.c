@@ -17,7 +17,7 @@ void Calc_CatHeat_State_2(void) __asm__("CALC_CATHEAT_STATE_2");
 
 #define t_ti   ZS_U16(lv_cat_f6fc)     /* heating time left, injection */
 #define t_iga  ZS_U16(lv_cat_f6fe)     /* heating time left, ignition */
-#define active ZS_U16(lv_cat_f96a)
+#define ch_tmr ZS_U16(tmr_ch_state)
 
 void Reset_lv_ch_294(void)
 {
@@ -52,12 +52,12 @@ void CatHeat_Coord(void)
     _putbit(1, lv_ch, 3);
     if (t_ti)
         _putbit(1, lv_ch, 4);
-    active = 1;
+    ch_tmr = 1;
 }
 
 void Log_Event_f96a(void)
 {
-    active = 1;
+    ch_tmr = 1;
     evlog(0x2D);
 }
 
@@ -79,7 +79,7 @@ void Calc_CatHeat_State_2(void)
     if (!t_ti || !(lv_ch & BIT(3)))
         lv_ch &= ~BIT(4);
     if (!(lv_ch & BIT(3)))
-        active = 0;
+        ch_tmr = 0;
 }
 
 /* the MAF integral (maf_kgh / 10H a call, saturated) while heating, bit 5

@@ -57,11 +57,11 @@ static void request_on(void)
         if (TST(aj, 14)) {
             _putbit(1, aj, 11);
         } else if (TST(state_out_fault, 14)) {
-            ZS_U16(lv_isc_f940) = 0;
+            ZS_U16(tmr_accin_dly_3) = 0;
             _putbit(1, aj, 11);
         } else {
             Get_IP_Byte_Y_Axis(CAL_AT(ldpm_n_32__accin_dly), n_32);
-            ZS_U16(sw_timer_a) = Get_IP_Word_2D_Table(CAL_AT(ip_accin_dly_2__n_32));
+            ZS_U16(tmr_accin_dly_2) = Get_IP_Word_2D_Table(CAL_AT(ip_accin_dly_2__n_32));
         }
     }
 }
@@ -79,9 +79,9 @@ static void request_off(void)
             _putbit(0, aj, 11);
         } else if (TST(state_out_fault, 14)) {
             Get_IP_Byte_Y_Axis(CAL_AT(ldpm_n_32__accin_dly), n_32);
-            ZS_U16(lv_isc_f940) = Get_IP_Word_2D_Table(CAL_AT(ip_accin_dly_3__n_32));
+            ZS_U16(tmr_accin_dly_3) = Get_IP_Word_2D_Table(CAL_AT(ip_accin_dly_3__n_32));
         } else {
-            ZS_U16(sw_timer_a) = 0;
+            ZS_U16(tmr_accin_dly_2) = 0;
             _putbit(0, aj, 11);
         }
     }
@@ -99,7 +99,7 @@ void AcComp_AccIn_Ctl(void)
     if (!TST(lv_cdn_diag_maf_dif_ch_int, 11) && !TST(lv_pl, 4)) {
         /* a new request after the start delay ends the altitude delay */
         if (TST(lv_im_acin, 4) && !TST(err, 0) && t_ast > c_acin_dly_4 && state_acc_dly == 2) {
-            ZS_U16(g_f962) = 0;
+            ZS_U16(tmr_accin_dly) = 0;
             t_accin_dly = 0;
             state_acc_dly = 0;
         }
@@ -152,7 +152,7 @@ void AcComp_AccIn_OffDelay(void)
         state_acc_dly = 8;
         if (c_t_accin_off_dly != 0) {
             t_accin_off_dly = c_t_accin_off_dly;
-            ZS_U16(g_f964) = 1;
+            ZS_U16(tmr_accin_off_dly) = 1;
         }
     }
 }

@@ -23,7 +23,7 @@ static void set_share(void)
 
 void Log_Event_f95e(void)
 {
-    ZS_U16(g_f95e) = 5;
+    ZS_U16(tmr_lsh_down) = 5;
     evlog(0x15);
 }
 
@@ -46,18 +46,18 @@ void Calc_LSH_Up_Init(void)
     ZS_U8(lv_iga_c246) = v;
     v_efc = v;
     state = 1;
-    ZS_U16(g_f98a) = 1;
+    ZS_U16(tmr_lsh_up_loop) = 1;
     evlog(0x16);
     if (c_t_lshpwm_up_fast_vb_cor) {
         ZS_U8(g_c247) = c_t_lshpwm_up_fast_vb_cor;
-        ZS_U16(g_f950) = 1;
+        ZS_U16(tmr_lsh_up_pwm) = 1;
     }
 }
 
 /* the heater state reset, the heater off */
 void Calc_LSH_Up_State(void)
 {
-    ZS_U16(g_f98a) = 0;
+    ZS_U16(tmr_lsh_up_loop) = 0;
     state = 0;
     lsh_up_bank_1_t_lsh_up = 0;
     lsh_up_bank_1_t_lsh_up_lim = 0;

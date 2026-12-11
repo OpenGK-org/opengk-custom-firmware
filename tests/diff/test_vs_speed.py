@@ -65,7 +65,7 @@ def inputs(rng):
     v.update({ram("vs"): b(vs), ram("tco"): b(t), ram("n_32"): b(n32), ram("gr_mt"): b(gm), ram("gr_at"): b(ga),
               ram("lv_vs_cdc4"): w(tm), ram("vs_max"): b(rng.getrandbits(8)),
               ram("n_C93C"): w(rng.getrandbits(16)), ram("pat_inh_iv"): b(rng.choice((8, 8, 0, rng.getrandbits(8)))),
-              ram("lv_vs_f984"): w(rng.choice((0, 1, rng.getrandbits(16)))),
+              ram("tmr_efp_vs"): w(rng.choice((0, 1, rng.getrandbits(16)))),
               ram("state_fuel_req"): b(rng.choice((0, 4, 5, rng.getrandbits(8)))),
               ram("crank_tim_6"): b(rng.choice((0, 1))),
               ram("g_d426"): b(rng.getrandbits(8)), ram("g_d434"): b(rng.getrandbits(8)),

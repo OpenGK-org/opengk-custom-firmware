@@ -37,7 +37,7 @@ void Set_Dcbd4_b06(void) __asm__("SET_DCBD4_B06");
 #define st_act    ZS_U16(ivvt_in_1_struct_ctl_ivvt_state_ivvt_act)
 #define last_tran ZS_U8(lv_ivvt_c20f)
 #define lgrd_on   ZS_U8(lv_ivvt_cbd4)
-#define lgrd_t    ZS_U16(lv_ivvt_f952)
+#define lgrd_t    ZS_U16(tmr_ivvt_lgrd)
 #define maf_z1    ZS_U16(lv_ivvt_c57e)
 #define maf_z2    ZS_U16(lv_ivvt_c580)
 

@@ -78,19 +78,19 @@ static void after_run(void)
 {
     if (!TST(cdn, 11)) {
         if (t_ast > c_t_off_cfa_st) {
-            if (ZS_U16(cfa_pwl_flag) != 0) {
-                ZS_U16(cfa_pwl_flag) = 0;
+            if (ZS_U16(tmr_cfa_after_run) != 0) {
+                ZS_U16(tmr_cfa_after_run) = 0;
                 if (pwl_dly_ctr != 0)
                     pwl_dly_ctr--;
             }
             _putbit(1, cdn, 2);
             _putbit(0, cdn, 3);
-        } else if (ZS_U16(cfa_pwl_flag) == 0) {
+        } else if (ZS_U16(tmr_cfa_after_run) == 0) {
             _putbit(0, cdn, 2);
         }
         return;
     }
-    if (TST(cdn, 2) && ZS_U16(cfa_pwl_flag) == 0) {
+    if (TST(cdn, 2) && ZS_U16(tmr_cfa_after_run) == 0) {
         if (!TST(cdn, 3)) {
             _putbit(1, cdn, 3);
             if (tco < c_tco_on_cfa_es) {
@@ -99,7 +99,7 @@ static void after_run(void)
                 unsigned char t = Get_Byte_3D_Table_DWord_XByte_YByte(IP3D(0x51A4), tco, tia);
 
                 if (t != 0) {
-                    ZS_U16(cfa_pwl_flag) = t;
+                    ZS_U16(tmr_cfa_after_run) = t;
                     pwl_dly_ctr++;
                 } else {
                     _putbit(0, cdn, 2);

@@ -30,7 +30,7 @@ void FuelPump_Out_6(void)
     Output_CC5_P2_5_Enable();
     Output_CC12_P2_12_Disable();
     Read_Coding_Nibble();
-    ZS_U16(sw_timer_b) = c_t_efp;
+    ZS_U16(tmr_efp) = c_t_efp;
     Diag_MAF_TPS_Ratio_d1be();
     Init_CC5_Output();
     Set_TOIL_Stop();

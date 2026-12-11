@@ -70,7 +70,7 @@ void Calc_FSD_Precond(void)
     t_min = Get_IP_Word_2D_Table(CAL_AT(ip_t_tco_min__tia_st));
     Get_IP_Byte_Y_Axis(CAL_AT(ldp_tco_st_ip_t_ast_max_lscl), tco_st);
     ZS_U16(t_ast_max_lscl) = Get_IP_Word_2D_Table(CAL_AT(ip_t_ast_max_lscl__tco_st));
-    ZS_U16(lv_isc_f956) = 5;
+    ZS_U16(tmr_fsd_precond) = 5;
 }
 
 void Reset_state_rbm_tco_plaus_86a(void)
@@ -104,7 +104,7 @@ void Calc_FSD_Precond_2(void)
     lim = TST(lv_cdn_diag_maf_dif_ch_int, 14) ? Get_IP_Byte_2D_Table(CAL_AT(ip_tco_lam_min_is__tco_st))
                                              : Get_IP_Byte_2D_Table(CAL_AT(ip_tco_lam_min__tco_st));
     if (!TST(obd_sf, 13)) {
-        ZS_U16(lv_isc_f956) = 5;
+        ZS_U16(tmr_fsd_precond) = 5;
     } else if (lim <= tco_st) {
         _putbit(1, fsd, 9);
     } else if (lim < tco) {
@@ -116,7 +116,7 @@ void Calc_FSD_Precond_2(void)
         Diag_DTC_dd1be();
         _putbit(1, fsd, 9);
     } else {
-        ZS_U16(lv_isc_f956) = 5;
+        ZS_U16(tmr_fsd_precond) = 5;
     }
 }
 

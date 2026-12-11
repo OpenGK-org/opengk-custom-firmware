@@ -253,7 +253,7 @@ void Diag_MAF_TPS_Ratio_d1be(void)
     Calc_TI_Hom_Base();
     Reset_Df627_d54();
     if (TST(lv_conf_mis, 2))
-        W(t_mis_min_pu) = 0;
+        W(tmr_mis_min_pu) = 0;
     B(state_fuel_req) &= 0xFD;
     if (B(state_fuel_req) == 0) {
         _putbit(1, state_out_fault, 13);
@@ -282,7 +282,7 @@ void Diag_MAF_TPS_Ratio_d1be(void)
         state_diagcp = 0x0D;
         t_diagcp = 0;
         t_pl_diagcp = 0;
-        W(state_diagcp_F978) = 0;
+        W(tmr_step_diagcp) = 0;
         _putbit(0, lv_err_maf_tps_ratio_2, 6);
         _putbit(0, lv_err_maf_tps_ratio_2, 7);
         _putbit(0, lv_err_maf_tps_ratio_2, 8);
@@ -311,7 +311,7 @@ void Diag_MAF_TPS_Ratio_d1be(void)
         if (B(g_d1c8) & 0x20)
             W(diag_f864) &= 0xFFFD;
     }
-    W(t_tia_tco_diag) = 0;
+    W(tmr_tia_tco_diag) = 0;
     Reset_LS_State_Group_1();
     Calc_FSD_OBD2_Ratio();
     Reset_WallFilm_TI();

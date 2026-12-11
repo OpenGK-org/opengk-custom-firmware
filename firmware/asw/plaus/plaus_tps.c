@@ -141,6 +141,6 @@ void DiagCP_Task_Group(void)
 
 void Log_Event_f94a(void)
 {
-    ZS_U16(g_f94a) = 5;
+    ZS_U16(tmr_diagcp_task) = 5;
     evlog_mid(0x32);
 }

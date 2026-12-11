@@ -61,7 +61,7 @@ void SMARTRA_auth_begin(void)
     if ((TST(lv_ecu_err, 15) || TST(bw, 11) || TST(lv_im_acin, 3)) && !TST(fmy, 12) && !TST(bw, 2))
         _putbit(1, bw, 9);
     if (U16(imob_ca44) != 0)
-        U16(g_f974) = 1;
+        U16(tmr_imob_lamp) = 1;
 
     /* a key turned again within the fast-key window */
     if (imob_data_ram_state_imob == 2 && U8(imob_c292) != 0) {
@@ -180,7 +180,7 @@ void Imob_SetFmy_2(void)
     if (n != 0 && TST(can_fd58, 9) && TST(lv_cdn_diag_maf_dif_ch_int, 11)) {
         pwm(!(TST(fmy, 6) && (n & 1)));
         U16(imob_ca44)--;
-        U16(g_f974) = 5;
+        U16(tmr_imob_lamp) = 5;
     } else {
         pwm(0);
     }
@@ -188,7 +188,7 @@ void Imob_SetFmy_2(void)
 
 void Imob_Ign_Delay(void)
 {
-    U16(lv_imob_init_done) = 1;
+    U16(tmr_imob_ign_dly) = 1;
     if (!TST(bw, 8)) {
         U8(t_ign_dly_imob) = c_ign_dly_imob;
         U8(imob_c286) = 0;

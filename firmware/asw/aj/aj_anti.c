@@ -144,7 +144,7 @@ void Calc_Act_AJ(void)
     if (ZS_U8(g_c332) != 0 || !TST(aj, 4)) {
         _putbit(0, aj, 1);
         ZS_U8(g_c332) = 0;
-        ZS_U16(g_f96e) = 0;
+        ZS_U16(tmr_act_max_aj) = 0;
     } else {
         if (TST(abs_def, 4)) {
             S16(g_cd92) = Get_Word_2D_Table_DWord_YByte(IP2D(0x4BEA), gr_at);
@@ -157,7 +157,7 @@ void Calc_Act_AJ(void)
             _putbit(1, aj, 1);
     }
     if (TST(aj, 1) && ZS_U8(g_c32f) == 0)
-        ZS_U16(g_f96e) = c_t_act_max_aj;
+        ZS_U16(tmr_act_max_aj) = c_t_act_max_aj;
     ZS_U8(g_c330) = TST(aj, 5);
     ZS_U8(g_c32f) = TST(aj, 1);
 }

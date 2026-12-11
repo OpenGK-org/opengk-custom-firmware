@@ -37,7 +37,7 @@ void Calc_ISA_PWL_State(void)
         uncount();
         st = 0;
         _putbit(0, knk, 8);
-        ZS_U16(lv_isc_f98e) = 0;
+        ZS_U16(tmr_isa_open_dly) = 0;
     }
     Calc_ISA_Opening_Sp();
 }
@@ -58,7 +58,7 @@ void Calc_ISA_PWL(void)
         opg_sp_pwl_isa = opg_sp_isa;
         d = c_t_isa_open_dly;
         if (d != 0)
-            ZS_U16(lv_isc_f98e) = d;
+            ZS_U16(tmr_isa_open_dly) = d;
         else
             st = 3;
         pwl_dly_ctr++;

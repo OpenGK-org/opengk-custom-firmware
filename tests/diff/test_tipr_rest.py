@@ -22,7 +22,7 @@ def inputs(rng):
     t = rng.getrandbits(8)
     v = {ram("tco"): bytes([t]),
          ram("tco_rest"): bytes([rng.choice((0xFF, t, (t + rng.randrange(-20, 21)) & 0xFF, b(rng)))]),
-         ram("lv_ti_f94e"): rng.choice((0, 0, 1, rng.getrandbits(16))).to_bytes(2, "little"),
+         ram("tmr_min_ecu_rest"): rng.choice((0, 0, 1, rng.getrandbits(16))).to_bytes(2, "little"),
          ram("state_ivvt"): rng.choice((2, 2, 0, 0x102, rng.getrandbits(16))).to_bytes(2, "little")}
     for n in ("ti_as_0_", "soi_as", "vo_ratio", "maf_fac_alti_mmv", "pwl_dly_ctr"):
         v[ram(n)] = bytes([b(rng)])

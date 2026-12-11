@@ -37,8 +37,8 @@ void Calc_TI_Hom_Base(void)
     W(ti_inj_min_pw) = x3_4(0x32);
     B(lv_ti_f588) = tco <= c_tco_max_tipr_seq;
     B(lv_ti_f589) = c_tipr_end != 0;
-    if (W(t_max_rest) != 0) {
-        W(t_max_rest) = 0;
+    if (W(tmr_max_rest) != 0) {
+        W(tmr_max_rest) = 0;
         tco_rest = tco;
     }
     B(lv_ti_f4a6) = tco;
@@ -87,7 +87,7 @@ void Calc_AST_Enrich(void)
         W(maf_wf_init) = 0;
         return;
     }
-    W(lv_ti_f94e) = 0;
+    W(tmr_min_ecu_rest) = 0;
     _putbit(0, lv_maf_trim, 2);
     if (pwl_dly_ctr != 0)
         pwl_dly_ctr--;

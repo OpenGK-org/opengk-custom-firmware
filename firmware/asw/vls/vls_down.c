@@ -48,7 +48,7 @@ static void reset(void)
 void Reset_Dfd68_050(void)
 {
     reset();
-    ZS_U16(g_f960) = 0;
+    ZS_U16(tmr_ls_down_ready) = 0;
 }
 
 void Init_LS_Down(void)
@@ -68,7 +68,7 @@ void Init_LS_Down(void)
     lam_bank_1_ls_down_struct_drv1_vls_down_mmv = 0;
     for (i = 0; i <= 5; i++)
         ((volatile unsigned *)0xC7FA)[i] = 0;
-    ZS_U16(g_f960) = 1;
+    ZS_U16(tmr_ls_down_ready) = 1;
 }
 
 void Nop_b60cc(void)
@@ -183,5 +183,5 @@ void LS_Down_ReadyCheck(void)
             lam_bank_1_ls_down_struct_ls_down_carrier |= 1;
         }
     }
-    ZS_U16(g_f960) = (lam_bank_1_ls_down_struct_ls_down_carrier & 1) ? 0 : 1;
+    ZS_U16(tmr_ls_down_ready) = (lam_bank_1_ls_down_struct_ls_down_carrier & 1) ? 0 : 1;
 }

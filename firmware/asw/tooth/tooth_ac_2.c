@@ -71,9 +71,9 @@ void AcComp_AccIn_Reset(void)
         if (!TST(state_out_req, 2))
             _putbit(0, state_out_diag, 14);
     }
-    ZS_U16(sw_timer_a) = 0;
-    ZS_U16(lv_isc_f940) = 0;
-    ZS_U16(g_f962) = 0;
+    ZS_U16(tmr_accin_dly_2) = 0;
+    ZS_U16(tmr_accin_dly_3) = 0;
+    ZS_U16(tmr_accin_dly) = 0;
     t_accin_dly = 0;
     state_acc_dly = 0;
     _putbit(0, lv_act_aj, 12);
@@ -117,7 +117,7 @@ void AcComp_StartCond(void)
         _putbit(1, lv_act_aj, 13);
         _putbit(1, lv_act_aj, 14);
         out_on();
-        ZS_U16(lv_tco_f942) = c_t_accout_st_act;
+        ZS_U16(tmr_accout_st_act) = c_t_accout_st_act;
     }
 }
 
@@ -128,8 +128,8 @@ void Clr_Out_AJ(void)
     _putbit(0, state_out_fault, 14);
     if (!TST(state_out_req, 2))
         _putbit(0, state_out_diag, 14);
-    ZS_U16(lv_tco_f942) = 0;
-    ZS_U16(g_f944) = 0;
+    ZS_U16(tmr_accout_st_act) = 0;
+    ZS_U16(tmr_accout_off) = 0;
     _putbit(0, lv_act_aj, 13);
     _putbit(0, lv_act_aj, 14);
 }

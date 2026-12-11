@@ -147,16 +147,16 @@ void EngSpeedLimit_Coord(void)
     if (vs_ratio <= 0x7FF) {
         _putbit(1, ISA, 1);
         if (pat_inh_iv == 8) {
-            if (TST(state_out_fault, 13) && U16(lv_vs_f984) == 0)
-                U16(lv_vs_f984) = c_t_efp;
+            if (TST(state_out_fault, 13) && U16(tmr_efp_vs) == 0)
+                U16(tmr_efp_vs) = c_t_efp;
         } else {
-            U16(lv_vs_f984) = 0;
+            U16(tmr_efp_vs) = 0;
             U8(state_fuel_req) &= 0xFB;
             fuel_req();
         }
     } else {
         _putbit(0, ISA, 1);
-        U16(lv_vs_f984) = 0;
+        U16(tmr_efp_vs) = 0;
         U8(state_fuel_req) &= 0xFB;
         fuel_req();
     }

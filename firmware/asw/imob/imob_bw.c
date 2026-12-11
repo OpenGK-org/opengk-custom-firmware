@@ -164,7 +164,7 @@ void Imob_Init(void)
     _putbit(0, FMY, 8);
     key_state_imob = 0;
     U8(smartra_proto_step) = 1;
-    U16(lv_imob_init_done) = 1;
+    U16(tmr_imob_ign_dly) = 1;
     tab = Read_DPP_Reg(0xCA08);
     /* anything learnt in the first two copies */
     for (i = 0; i < 0x35; i++)
@@ -229,9 +229,9 @@ void Imob_Init(void)
     U16(imob_ca58) = U16(imob_ca16);
     U16(key_imob_4) = U16(imob_ca18);
     U16(imob_ca5c) = U16(imob_ca1a);
-    U16(req_imob_a) = 1;
-    U16(req_imob_b) = 1;
-    U16(req_imob_c) = 1;
+    U16(tmr_imob_comms) = 1;
+    U16(tmr_imob_ctl_data) = 1;
+    U16(tmr_imob_state) = 1;
     switch (imob_data_ram_state_imob) {
     case 1: Imob_SecuritySpeedCheck(); break;
     case 0: case 2: case 3: case 4: Imob_BW_Update(); break;

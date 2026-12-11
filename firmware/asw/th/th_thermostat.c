@@ -63,7 +63,7 @@ void Diag_Thermostat(void)
     }
     if (TST(m, 6) || TST(b4, 14) || TST(m, 7)) {
         _putbit(0, m, 4);
-        ZS_U16(diag_f97e) = 0;
+        ZS_U16(tmr_thermostat) = 0;
     }
     if (!TST(m, 4)) {
         /* nothing to watch */

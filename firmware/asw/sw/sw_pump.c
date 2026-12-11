@@ -1,6 +1,6 @@
 /*
  * Electric fuel pump control: relay output (CC5/P2.5), run-on timer
- * sw_timer_b, request latch (state_out_fault/diag bit 13). Replaces
+ * tmr_efp, request latch (state_out_fault/diag bit 13). Replaces
  * sw_pump.a66. Callers read no registers afterwards (tools/callers.py).
  */
 #include <c166.h>
@@ -13,13 +13,13 @@
 #include "bits.h"
 
 #define diag_inh (ZS_U8(lv_sched_diag_inh) & 1)
-#define timer_b  ZS_U16(sw_timer_b)
+#define efp_tmr  ZS_U16(tmr_efp)
 
 /* the run-on time, when the pump is requested and the timer is out */
 static void arm_run_on(void)
 {
-    if (TST(state_out_fault, 13) && timer_b == 0)
-        timer_b = c_t_efp;
+    if (TST(state_out_fault, 13) && efp_tmr == 0)
+        efp_tmr = c_t_efp;
 }
 
 void c_t_max_ecu_sub(void)
@@ -27,20 +27,20 @@ void c_t_max_ecu_sub(void)
     Output_CC5_P2_5_Enable();
     Output_CC12_P2_12_Disable();
     if (diag_inh)
-        ZS_U16(sw_timer_c) = 1;
+        ZS_U16(tmr_max_ecu) = 1;
     else
-        ZS_U16(sw_timer_c) = ZS_U8(imob_ca2a) == 1 ? c_t_max_ecu_imob : c_t_max_ecu;
+        ZS_U16(tmr_max_ecu) = ZS_U8(imob_ca2a) == 1 ? c_t_max_ecu_imob : c_t_max_ecu;
     if (!diag_inh) {
         Read_Coding_Nibble();
         arm_run_on();
-        ZS_U16(crank_tim_13) = 0;
+        ZS_U16(tmr_trt) = 0;
     }
 }
 
 void Set_FuelPump_Latch(void)
 {
     Diag_DTC_dd116();
-    timer_b = 0;
+    efp_tmr = 0;
     ZS_U8(state_fuel_req) &= 0xFE;
     if (ZS_U8(state_fuel_req) == 0) {
         _putbit(1, state_out_fault, 13);

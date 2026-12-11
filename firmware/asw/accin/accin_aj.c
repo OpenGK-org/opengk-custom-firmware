@@ -19,7 +19,7 @@ void Clr_Out_AJ_2(void) __asm__("CLR_OUT_AJ_2");
 void AcComp_OffDelay_Tick(void)
 {
     if (--t_accin_off_dly != 0)
-        ZS_U16(g_f964) = 1;
+        ZS_U16(tmr_accin_off_dly) = 1;
 }
 
 void Set_lv_act_aj_c7b0(void)
@@ -29,7 +29,7 @@ void Set_lv_act_aj_c7b0(void)
         return;
     }
     _putbit(0, lv_act_aj, 13);
-    ZS_U16(g_f944) = Get_IP_Word_2D_Table_DWord_YByte(IP2D(0x4C3E), n_32);
+    ZS_U16(tmr_accout_off) = Get_IP_Word_2D_Table_DWord_YByte(IP2D(0x4C3E), n_32);
 }
 
 /* the output's fault and diagnosis bits, unless bit 11 holds it */
@@ -53,7 +53,7 @@ _Bool AccInDelay_SetIfLonger(unsigned v)
     if (v < t_accin_dly || v == 0)
         return 0;
     if (t_accin_dly == 0)
-        ZS_U16(g_f962) = 1;
+        ZS_U16(tmr_accin_dly) = 1;
     t_accin_dly = v;
     if (TST(imob_fda0, 15)) {
         if (!TST(lv_act_aj, 14)) {
@@ -61,8 +61,8 @@ _Bool AccInDelay_SetIfLonger(unsigned v)
             if (!TST(state_out_req, 2))
                 _putbit(0, state_out_diag, 14);
         }
-        ZS_U16(lv_isc_f940) = 0;
-        ZS_U16(sw_timer_a) = 0;
+        ZS_U16(tmr_accin_dly_3) = 0;
+        ZS_U16(tmr_accin_dly_2) = 0;
         _putbit(0, lv_act_aj, 12);
     }
     return 1;

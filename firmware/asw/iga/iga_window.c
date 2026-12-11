@@ -21,7 +21,7 @@ void Task_IV_Combustion(void) __asm__("TASK_IV_COMBUSTION");
 void Reset_trt_word_40c(void)
 {
     trt_word++;
-    ZS_U16(crank_tim_13) = 0x168;
+    ZS_U16(tmr_trt) = 0x168;
 }
 
 void Check_N_Window(unsigned char *w)

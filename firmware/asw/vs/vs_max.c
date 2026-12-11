@@ -42,7 +42,7 @@ void Set_lv_n_max_isa_err(void)
     _putbit(0, lv_n_max_isa_err, 4);
     _putbit(0, lv_n_max_isa_err, 9);
     if (!TST(lv_cdn_diag_maf_dif_ch_int, 11) && !TST(lv_pl, 4) && !TST(lv_n_max_isa_err, 4))
-        ZS_U16(t_tia_tco_diag) = c_t_tia_tco_diag;
+        ZS_U16(tmr_tia_tco_diag) = c_t_tia_tco_diag;
 }
 
 void Init_TCO_Sub(void)

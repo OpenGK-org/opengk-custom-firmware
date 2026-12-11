@@ -117,12 +117,12 @@ static void enqueue(unsigned char ev)
 void Log_Event_f62d_b(void)
 {
     enqueue(0x2C);
-    ZS_U16(g_f968) = 5;
+    ZS_U16(tmr_obd_sys_flags) = 5;
 }
 
 void Log_Event_f96c(void)
 {
-    ZS_U16(g_f96c) = 1;
+    ZS_U16(tmr_er_adapt_mem) = 1;
     enqueue(0x2E);
 }
 
@@ -201,7 +201,7 @@ void Calc_ER_Adapt_Mem(void)
         _putbit(0, carb, 11);
     }
     if (!TST(carb, 12) && !TST(carb, 13) && !TST(carb, 14))
-        ZS_U16(g_f96c) = 0;
+        ZS_U16(tmr_er_adapt_mem) = 0;
 }
 
 /* the adaptation state from the catalyst heating (lv_lam_fd2c bit 15,
@@ -210,7 +210,7 @@ void Calc_ER_Adapt_State(void)
 {
     int heat, ch;
 
-    ZS_U16(g_f96c) = 1;
+    ZS_U16(tmr_er_adapt_mem) = 1;
     er_ad_state_lst = er_ad_state;
     _putbit(1, carb, 12);
     _putbit(Calc_ER_Adapt_Precond(), carb, 11);

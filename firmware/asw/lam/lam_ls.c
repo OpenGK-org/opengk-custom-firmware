@@ -60,10 +60,10 @@ void Reset_Dfd6a_070(void)
     _putbit(0, ctl2, 8);
     _putbit(0, ctl2, 11);
     CARRIER = 0;
-    ZS_U16(lv_cp_f958) = 0;
+    ZS_U16(tmr_ls_ready) = 0;
     _putbit(0, lv_cp_set_close, 11);
-    ZS_U16(lv_cp_f95a) = 0;
-    ZS_U16(lv_cp_f95c) = 0;
+    ZS_U16(tmr_ls_up_carrier) = 0;
+    ZS_U16(tmr_ls_tco_st) = 0;
     _putbit(0, lv_cp_set_close, 12);
 }
 
@@ -71,11 +71,11 @@ void CanPurge_Set_Close_4(void)
 {
     if (conf_lam == 0)
         return;
-    ZS_U16(lv_cp_f958) = c_t_dly_ls_ready;
+    ZS_U16(tmr_ls_ready) = c_t_dly_ls_ready;
     _putbit(0, lv_cp_set_close, 11);
-    ZS_U16(lv_cp_f98c) = 1;
+    ZS_U16(tmr_lsh_up_ready) = 1;
     _putbit(0, lv_cp_set_close, 13);
-    ZS_U16(lv_cp_f95c) = Get_IP_Word_2D_Table_DWord_YByte(IP2D(0x4FEE), tco_st);
+    ZS_U16(tmr_ls_tco_st) = Get_IP_Word_2D_Table_DWord_YByte(IP2D(0x4FEE), tco_st);
     _putbit(0, lv_cp_set_close, 12);
 }
 
@@ -175,13 +175,13 @@ void Calc_LS_Up_Carrier(void)
         CARRIER |= 0x0100;
     }
     if (CARRIER & 0x0100)
-        ZS_U16(lv_cp_f95c) = 0;
+        ZS_U16(tmr_ls_tco_st) = 0;
 }
 
 void Log_Event_d03c8(void)
 {
     evlog(0x14);
-    ZS_U16(lv_cp_f95a) = 1;
+    ZS_U16(tmr_ls_up_carrier) = 1;
 }
 
 void Calc_LS_Up_Switching(void)

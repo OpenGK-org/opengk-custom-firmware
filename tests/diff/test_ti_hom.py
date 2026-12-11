@@ -49,7 +49,7 @@ def inputs(rng):
          ram("msk_inj_cyl_ok"): b(rng.choice((0, 0, 0, rng.getrandbits(8)))),
          ram("lv_inj_pattern"): w(rng.choice((0, 0, rng.getrandbits(16)))),
          ram("cam_err_lih"): b(rng.choice((0, 0, 0, rng.getrandbits(8)))),
-         ram("t_max_rest"): w(rng.choice((0, rng.getrandbits(16)))),
+         ram("tmr_max_rest"): w(rng.choice((0, rng.getrandbits(16)))),
          ram("pwl_dly_ctr"): b(rng.choice((0, 1, rng.getrandbits(8)))),
          ram("ti1"): w(rng.choice((tmin, rng.getrandbits(16)))),
          ram("ti_as_min_base"): w(rng.getrandbits(16)),

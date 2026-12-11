@@ -41,7 +41,7 @@ static void ecu_dtc(void)
 
 void Set_FuelPump_Latch_2(void)
 {
-    ZS_U16(sw_timer_b) = 0;
+    ZS_U16(tmr_efp) = 0;
     latch();
     ecu_dtc();
     Diag_DTC_dd23c();
@@ -49,12 +49,12 @@ void Set_FuelPump_Latch_2(void)
 
 void Calc_Crank_Err_LIH(void)
 {
-    ZS_U16(sw_timer_c) = 0;
+    ZS_U16(tmr_max_ecu) = 0;
     _putbit(0, lv_iga_dif_max_er, 6);
     if (!(ZS_U8(lv_sched_diag_inh) & 1)) {
-        ZS_U16(sw_timer_b) = c_t_efp_igk;
+        ZS_U16(tmr_efp) = c_t_efp_igk;
         latch();
-        ZS_U16(crank_tim_13) = 0x168;
+        ZS_U16(tmr_trt) = 0x168;
         if (TST(lv_cdn_diag_maf_dif_ch_int, 12)) {
             unsigned char t = (unsigned char)(c_abc_max_crk >> 1);
 
@@ -73,7 +73,7 @@ void Set_Out_FuelReq_4(void)
     Diag_DTC_dd116();
     if (first_vld_tooth == 0)
         return;
-    ZS_U16(sw_timer_b) = 0;
+    ZS_U16(tmr_efp) = 0;
     latch();
 }
 

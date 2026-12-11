@@ -32,8 +32,8 @@ void Calc_TI_St_Rest(void)
         if (c_t_min_ecu_rest == 0 || !TST(trim, 6)) {
             fac = 0xFFFF;
         } else {
-            if (ZS_U16(lv_ti_f94e) == 0) {
-                ZS_U16(lv_ti_f94e) = c_t_min_ecu_rest;
+            if (ZS_U16(tmr_min_ecu_rest) == 0) {
+                ZS_U16(tmr_min_ecu_rest) = c_t_min_ecu_rest;
                 _putbit(1, trim, 2);
                 pwl_dly_ctr++;
             }

@@ -177,17 +177,17 @@ void _near Set_lv_cam_ad_di_ivvt(const unsigned *rec, unsigned m, unsigned s)
         if (raw_grd(m) <= c_cam_raw_grd_max_ivvt) {
             if (!TST(DI, 2)) {
                 _putbit(1, DI, 2);
-                ZS_U16(t_ref_req_ivvt) = c_t_min_ref_req_ivvt;
+                ZS_U16(tmr_ref_req_ivvt) = c_t_min_ref_req_ivvt;
             }
         } else {
             _putbit(0, DI, 2);
             _putbit(0, DI, 1);
-            ZS_U16(t_ref_req_ivvt) = 0;
+            ZS_U16(tmr_ref_req_ivvt) = 0;
         }
     } else {
         _putbit(0, DI, 2);
         _putbit(0, DI, 1);
-        ZS_U16(t_ref_req_ivvt) = 0;
+        ZS_U16(tmr_ref_req_ivvt) = 0;
     }
     if (B(m, 0x03) != 0 &&
         (TST(lv_cam_ad_avl_nvmy_ivvt, 0) ||
@@ -329,7 +329,7 @@ void Calc_IVVT_CamAd_Pos(const unsigned *rec)
             _putbit(0, DI, 2);
         } else if (TRAN == 1 || TRAN == 7 || TRAN == 14) {
             _putbit(0, DI, 2);
-            ZS_U16(t_ref_req_ivvt) = 0;
+            ZS_U16(tmr_ref_req_ivvt) = 0;
             _putbit(0, DI, 0);
             _putbit(0, lv_dc_rbm, 15);
             B(m, 0x1F) = 0;

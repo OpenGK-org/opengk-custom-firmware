@@ -56,7 +56,7 @@ void IVVT_Set_Inhibit(void)
 
 void Reset_uVar1_4a2(void)
 {
-    ZS_U16(lv_ivvt_f980) = (unsigned char)Get_Byte_2D_Table_DWord_YByte(IP_F980, toil);
+    ZS_U16(tmr_ivvt_toil) = (unsigned char)Get_Byte_2D_Table_DWord_YByte(IP_F980, toil);
     _putbit(0, lv_ct, 13);
     ivvt_dly = c_sum_cyc_cam_diag_ivvt;
 }
@@ -65,7 +65,7 @@ void Reset_state_ivvt_4c0(void)
 {
     st = 0;
     st_tran = 0;
-    ZS_U16(lv_ivvt_f980) = 0;
+    ZS_U16(tmr_ivvt_toil) = 0;
     _putbit(0, lv_ct, 13);
 }
 

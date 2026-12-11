@@ -17,7 +17,7 @@ REF = "5f8d2d2"     # last commit with the assembly version
 
 
 def inputs(rng):
-    return {ram("sw_timer_b"): rng.choice((0, 0, 1, rng.getrandbits(16))).to_bytes(2, "little"),
+    return {ram("tmr_efp"): rng.choice((0, 0, 1, rng.getrandbits(16))).to_bytes(2, "little"),
             ram("imob_ca2a"): bytes([rng.choice((0, 1, rng.getrandbits(8)))]),
             ram("lv_sched_diag_inh"): bytes([rng.getrandbits(8)]),
             ram("state_out_fault"): rng.getrandbits(16).to_bytes(2, "little"),

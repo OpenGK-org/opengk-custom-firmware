@@ -199,7 +199,7 @@ L_CFFE6:                 ; 0xcffe6
         JMPR cc_UC,L_CFFF6
 L_CFFF0:                 ; 0xcfff0
         MOV R4,#01H
-        MOV sw_timer_c,R4
+        MOV tmr_max_ecu,R4
 L_CFFF6:                 ; 0xcfff6
         MOV R9,[R0+]
         RETS

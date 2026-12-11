@@ -148,7 +148,7 @@ void _near Imob_ValidateKey(void)
             SMARTRA_load_response_compare((const unsigned char *)0xCA1E, (const unsigned char *)0xC28B,
                                           (const unsigned char *)0xCA4A);
             U8(smartra_send_req) = 0;
-            ZS_U16(t_oneshot_sched) = 1;
+            ZS_U16(tmr_smartra_cipher) = 1;
             log_event(0x3B);
             U8(smartra_send_state) = 4;
         } else {

@@ -101,8 +101,8 @@ void Set_Out_FuelReq_3(void)
     Calc_TPS_ErrSubst();
     Calc_Fac_WF_VO_Fdout_B95A();
     Calc_WallFilm_Seg();
-    ZS_U16(crank_tim_13) = 0x168;
-    ZS_U16(g_f968) = 1;
+    ZS_U16(tmr_trt) = 0x168;
+    ZS_U16(tmr_obd_sys_flags) = 1;
     Reset_state_cfa_is_92a();
     Reset_Df380_408();
     Reset_Dfd62_8ca();
@@ -135,6 +135,6 @@ void Set_Out_FuelReq_3(void)
         if (!TST(state_out_req, 4))
             _putbit(0, state_out_diag, 13);
     }
-    ZS_U16(sw_timer_b) = c_t_efp_igk;
+    ZS_U16(tmr_efp) = c_t_efp_igk;
     Diag_MAF_TPS_Ratio_d1be();
 }
