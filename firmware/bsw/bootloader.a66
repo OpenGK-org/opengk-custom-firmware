@@ -17,7 +17,7 @@ rt_read_dword_far_r5r4 EQU  02006H
 q_rt_udiv32            EQU  02014H
 g_c000                 EQU  0C000H
 MTOS_RamEntry          EQU  0C014H
-g_c160                 EQU  0C160H
+bl_drv_tail                 EQU  0C160H
 
 ; --- bit-addressable RAM words ---
 kwp_comms_flags        DEFA 0FD00H
@@ -73,11 +73,11 @@ crc_boot_crc_init      EQU  03FE6H
 bl_3ff0                EQU  03FF0H
 bl_3ff2                EQU  03FF2H
 bl_4454                EQU  04454H
-g_c166                 EQU  0C166H
-g_c168                 EQU  0C168H
-g_c16a                 EQU  0C16AH
-g_c16c                 EQU  0C16CH
-g_c16e                 EQU  0C16EH
+bl_div_5ms                 EQU  0C166H
+bl_div_10ms                 EQU  0C168H
+bl_div_200ms                 EQU  0C16AH
+bl_div_2s                 EQU  0C16CH
+bl_t1_ms_mark                 EQU  0C16EH
 g_c170                 EQU  0C170H
 adc_c176               EQU  0C176H
 adc_c178               EQU  0C178H
@@ -165,9 +165,9 @@ bl_exec_addr_lo        EQU  0E7A0H
 bl_exec_addr_hi        EQU  0E7A2H
 bl_exec_src_ptr        EQU  0E7A4H
 bl_exec_len            EQU  0E7A6H
-g_e7a8                 EQU  0E7A8H
-g_e7aa                 EQU  0E7AAH
-g_e7ac                 EQU  0E7ACH
+bl_erase_ms                 EQU  0E7A8H
+bl_tail_t1_mark                 EQU  0E7AAH
+bl_tail_period                 EQU  0E7ACH
 bl_op_addr_lo          EQU  0E7AEH
 bl_op_addr_mid         EQU  0E7AFH
 bl_op_addr_bank        EQU  0E7B0H
@@ -931,12 +931,12 @@ L_91DE:              ; 0x891de
         MOV [R12],R1
 L_91EA:              ; 0x891ea
         MOV R9,0FE52H
-        SUB R9,g_e7aa
-        CMP R9,g_e7ac
+        SUB R9,bl_tail_t1_mark
+        CMP R9,bl_tail_period
         JMPR cc_C,L_9204
-        MOV R9,g_e7ac
-        ADD g_e7aa,R9
-        CALLS 000H,g_c160
+        MOV R9,bl_tail_period
+        ADD bl_tail_t1_mark,R9
+        CALLS 000H,bl_drv_tail
 L_9204:              ; 0x89204
         MOV R9,0FE52H
         SUB R9,R8
@@ -1012,8 +1012,9 @@ BL_FlashDriver_RamImage_Erase: ; 0x89290
         ; ------------------------------------------------------------
         ; BL flash ERASE driver (RAM-relocated) - the exact blob CopyExecWipe copies 0x89290->RAM 0x90000.
         ; Gated by arm magic (S/e,AC/96,CA,35); writes erase command (0x8811->0x5554, 0x2244->0xAAAA,
-        ; 5->target) then polls to completion with a WDT-serviced timeout (DAT_00e7aa/e7ac). EXECUTED from
-        ; RAM, not flash.
+        ; 5->target) then polls to completion, servicing the WDT, for at most 30000 ms (R7 counts the
+        ; milliseconds, kept in bl_erase_ms); every bl_tail_period T1 ticks it calls bl_drv_tail. EXECUTED
+        ; from RAM, not flash.
         ; ------------------------------------------------------------
 BL_FlashDriver_RamCode_Erase:
         PUSH R7
@@ -1080,12 +1081,12 @@ L_9332:              ; 0x89332
         MOV WDTCON,#DATA16 0101H
         SRVWDT
         MOV R9,0FE52H
-        SUB R9,g_e7aa
-        CMP R9,g_e7ac
+        SUB R9,bl_tail_t1_mark
+        CMP R9,bl_tail_period
         JMPR cc_C,L_9354
-        MOV R9,g_e7ac
-        ADD g_e7aa,R9
-        CALLS 000H,g_c160
+        MOV R9,bl_tail_period
+        ADD bl_tail_t1_mark,R9
+        CALLS 000H,bl_drv_tail
 L_9354:              ; 0x89354
         MOV R1,0FE52H
         SUB R1,R8
@@ -1136,7 +1137,7 @@ L_93CA:              ; 0x893ca
 L_93D6:              ; 0x893d6
         BSET bl_mode_status_flags.08H
 L_93D8:              ; 0x893d8
-        MOV g_e7a8,R7
+        MOV bl_erase_ms,R7
         POP R7
         POP R8
         RETS
@@ -1158,20 +1159,25 @@ BL_FlashDriver_RamImage_Rets: ; 0x893f0
 BL_FlashDriver_RamImage_End:  ; 0x893f2, end of the image the RAM driver copies
 
 ; ======== BL_download_service_loop  (@0x893f2) ========
+        ; The bootloader's main loop. T1 runs at 24 MHz/128, 0BBH ticks a millisecond
+        ; (bl_t1_ms_mark the last one): every 1 ms the ADC and the P2 timer, every 5 ms
+        ; (bl_div_5ms) the transport, every 10 ms (bl_div_10ms) the watchdog, the adc_c178 check
+        ; and the KWP request/session/timeout steps, every 2 s (bl_div_2s) the security-access
+        ; penalty. bl_div_200ms counts 20 of the 10 ms steps and nothing reads it.
 BL_download_service_loop:
         MOV [-R0],R9
         BSET bl_mode_status_flags.05H
         BCLR PSW.0BH
         CALLA cc_UC,BL_Timer1_Init
-        MOV g_c16e,T1
+        MOV bl_t1_ms_mark,T1
         MOV R4,#05H
-        MOV g_c166,R4
+        MOV bl_div_5ms,R4
         MOV R5,#02H
-        MOV g_c168,R5
+        MOV bl_div_10ms,R5
         MOV R2,#DATA16 015H
-        MOV g_c16a,R2
+        MOV bl_div_200ms,R2
         MOV R3,#DATA16 0C8H
-        MOV g_c16c,R3
+        MOV bl_div_2s,R3
         MOV R1,#01H
         MOV g_c170,R1
         CALLS 008H,BL_CAN_Init_Mailboxes
@@ -1198,25 +1204,25 @@ L_9452:              ; 0x89452
         MOV 0E7B6H,ZEROS
 L_9466:              ; 0x89466
         MOV R4,0FE52H
-        SUB R4,g_c16e
+        SUB R4,bl_t1_ms_mark
         CMP R4,#DATA16 0BBH
         JMPR cc_ULE,L_9488
         MOV R4,#DATA16 0BBH
-        ADD g_c16e,R4
+        ADD bl_t1_ms_mark,R4
         CALLA cc_UC,BL_Adc_Poll_Accumulate
-        ADD g_c166,ONES
+        ADD bl_div_5ms,ONES
         CALLS 008H,KWP_P2Timer_Tick
 L_9488:              ; 0x89488
-        MOV R4,g_c166
+        MOV R4,bl_div_5ms
         JMPA cc_NE,L_9534
         MOV R5,#05H
-        MOV g_c166,R5
+        MOV bl_div_5ms,R5
         CALLS 008H,CommObj_Tp_Dispatch
-        ADD g_c168,ONES
-        MOV R4,g_c168
+        ADD bl_div_10ms,ONES
+        MOV R4,bl_div_10ms
         JMPA cc_NE,L_950C
         MOV R5,#02H
-        MOV g_c168,R5
+        MOV bl_div_10ms,R5
         MOV WDTCON,#DATA16 0EA01H
         SRVWDT
         MOV R4,adc_c178
@@ -1254,18 +1260,18 @@ L_94F8:              ; 0x894f8
         CALLS 008H,KWP_Session_Tick
         CALLS 008H,KWP_CheckSessionTimeout
 L_950C:              ; 0x8950c
-        ADD g_c16a,ONES
-        MOV R4,g_c16a
+        ADD bl_div_200ms,ONES
+        MOV R4,bl_div_200ms
         JMPR cc_NE,L_951E
         MOV R5,#DATA16 014H
-        MOV g_c16a,R5
+        MOV bl_div_200ms,R5
 L_951E:              ; 0x8951e
-        ADD g_c16c,ONES
-        MOV R4,g_c16c
+        ADD bl_div_2s,ONES
+        MOV R4,bl_div_2s
         JMPR cc_NE,L_9534
         CALLS 008H,KWP_SecAccess_PenaltyTick
         MOV R4,#DATA16 0C8H
-        MOV g_c16c,R4
+        MOV bl_div_2s,R4
 L_9534:              ; 0x89534
         MOV R4,0FF6EH
         OR R4,#DATA16 040H

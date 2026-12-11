@@ -195,7 +195,7 @@ static void run_driver(const unsigned char _huge *img, unsigned n)
     _srvwdt();
     for (k = 0; k < n; k++)
         DRV_RAM[k] = img[k];
-    W(0xE7ACU) = 0xFFFF;
+    W(0xE7ACU) = 0xFFFF;                /* bl_tail_period: the tail (a RETS) all but never */
     for (k = 0; k < t; k++)
         TAIL_RAM[k] = IMG_RETS[k];
     if (!_getbit(bl_mode_status_flags, 5))
