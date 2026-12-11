@@ -14,7 +14,7 @@ void Calc_TQ_Min_Clu(void) __asm__("CALC_TQ_MIN_CLU");
 void Calc_TQI_GS_FAST_DEC(void) __asm__("CALC_TQI_GS_FAST_DEC");
 void Calc_TQI_Req_Driv(void) __asm__("CALC_TQI_REQ_DRIV");
 void Init_TQ_Lamb_Defaults(void) __asm__("INIT_TQ_LAMB_DEFAULTS");
-void Reset_Df748_14e(void) __asm__("RESET_DF748_14E");
+void Init_TQ_GS_Run(void) __asm__("INIT_TQ_GS_RUN");
 void Reset_tqi_gs_slow_dec(void) __asm__("RESET_TQI_GS_SLOW_DEC");
 
 /* tq_isc.c */

@@ -215,7 +215,7 @@ void Task_TQ_Limits(void)
 void Task_TQ_Clu(void)
 {
     _putbit(!TST(er, 9), er, 9);
-    Reset_Df748_14e();
+    Init_TQ_GS_Run();
     Calc_TQ_St();
     Calc_N_PRED_MAX_LIM();
     Calc_TQ_Loss_Acc();

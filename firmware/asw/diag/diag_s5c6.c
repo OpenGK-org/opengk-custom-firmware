@@ -44,7 +44,7 @@ void Calc_Fcut_State(void)
         _putbit(0, lv_fcut_fast, 15);
     } else if ((obd_sf & 0xC000) && !TST(obd_sf, 12)) {
         if (state != 1) {
-            Reset__ctr_km_mil_on_166();
+            Reset_Dist_MIL_On();
         } else if (TST(lv_fcut_fast, 15)) {
             unsigned now = PULSES, d = now - last;
 
@@ -56,7 +56,7 @@ void Calc_Fcut_State(void)
             _putbit(1, lv_fcut_fast, 15);
         }
     } else if (TST(obd_sf, 11)) {
-        Reset__ctr_km_mil_on_166();
+        Reset_Dist_MIL_On();
     } else if (!TST(obd_sf, 12)) {
         state = 0;
     } else {
@@ -68,7 +68,7 @@ void Calc_Fcut_State(void)
 void NVM_Restore_s5c6(void)
 {
     if (TST(lv_ecu_stat, 2) || NVM_U16(0x5CC) != nvm_sum(0x5C6, 6)) {
-        Reset__ctr_km_mil_on_166();
+        Reset_Dist_MIL_On();
         return;
     }
     ZS_U16(dist_mil_on) = NVM_U16(0x5C6);
@@ -85,7 +85,7 @@ void NVM_Save_s5c6(void)
     save_sum(0x5C6, 6);
 }
 
-void Reset__ctr_km_mil_on_166(void)
+void Reset_Dist_MIL_On(void)
 {
     ctr_km_mil_on = 0;
     ZS_U16(dist_mil_on) = 0;

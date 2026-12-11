@@ -73,7 +73,7 @@ unsigned char Reset_Adaptive_LearnedValues(void)
     ClrBits_state_rbm_toil_stuck();
     ClrBits_state_rbm_maf_dif_ch();
     ClrBits_state_rbm_tia_plaus();
-    Reset__ctr_km_mil_on_166();
+    Reset_Dist_MIL_On();
     ZS_U16(dtc_act_shadow) = 0;
     ZS_U16(dtc_act) = 0;
     return 0;

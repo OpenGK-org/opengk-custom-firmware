@@ -45,7 +45,7 @@ void Reset_lam_bank_1_lam_up_ti_ad_ad(void)
     lam_bank_1_lam_up_ti_ad_fac_mmv = 0;
 }
 
-void Reset_Dc788_c76(void)
+void Save_TI_Ad_Add_Mmv(void)
 {
     ZS_U16(g_c788) = lam_bank_1_lam_up_ti_ad_add_mmv;
     ZS_U16(g_c78a) = lam_bank_1_lam_up_ti_ad_add_mmv;

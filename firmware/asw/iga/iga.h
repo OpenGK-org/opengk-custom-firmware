@@ -24,7 +24,7 @@ void Calc_IGA_Bas_Cor(void) __asm__("CALC_IGA_BAS_COR");
 void Calc_IGA_Dif_Min_Ext_Lim(void) __asm__("CALC_IGA_DIF_MIN_EXT_LIM");
 void Calc_IGA_Min(void) __asm__("CALC_IGA_MIN");
 void Init_IGA_Dif_Min_Ext(void) __asm__("INIT_IGA_DIF_MIN_EXT");
-void Reset_cVar1_bb2(void) __asm__("RESET_CVAR1_BB2");
+void Calc_IGA_Min_Tco_Cor(void) __asm__("CALC_IGA_MIN_TCO_COR");
 void Set_iga_bas_cor(void) __asm__("SET_IGA_BAS_COR");
 
 /* iga_mpl.c */

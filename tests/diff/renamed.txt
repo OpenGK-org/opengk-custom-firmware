@@ -307,3 +307,7 @@ Set_tam_874 Set_tam
 Set_ti_er_ad_f5c Set_ti_er_ad
 Set_tqi_av_ems_7dc Set_tqi_av_ems
 UpdBits_lv_iga_tra_knk_ce6 UpdBits_lv_iga_tra_knk
+Reset_cVar1_bb2 Calc_IGA_Min_Tco_Cor
+Reset__ctr_km_mil_on_166 Reset_Dist_MIL_On
+Reset_Dc788_c76 Save_TI_Ad_Add_Mmv
+Reset_Df748_14e Init_TQ_GS_Run

@@ -98,7 +98,7 @@ void Init_TQ_Lamb_Defaults(void)
     _putbit(0, lv_lam_fd2c, 10);
 }
 
-void Reset_Df748_14e(void)
+void Init_TQ_GS_Run(void)
 {
     ZS_S16(g_f748) = tq_max_clu;
     _putbit(TST(lv_ch, 3), lv_lam_fd2c, 15);

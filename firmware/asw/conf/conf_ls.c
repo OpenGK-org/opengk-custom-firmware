@@ -35,7 +35,7 @@ void Reset_LS_State_Group_2(void)
     if (conf_lam == 0)
         return;
     Init_LS_Up_Struct();
-    Reset_Dc788_c76();
+    Save_TI_Ad_Add_Mmv();
     Calc_LSH_Up_PWM();
     Reset_temp_dif_lsh_up_obd2();
     Calc_LS_Cur_Up();

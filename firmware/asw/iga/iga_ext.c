@@ -105,7 +105,7 @@ void Calc_IGA_Bas(void)
     iga_bas = clamp_u8(a);
 }
 
-void Reset_cVar1_bb2(void)
+void Calc_IGA_Min_Tco_Cor(void)
 {
     min_tco_cor = (signed char)(Get_IP_Byte_3D_Table_DWord_XWord_YByte(IP_IGA_MIN_TCO, tco, vo) - 0x80);
 }

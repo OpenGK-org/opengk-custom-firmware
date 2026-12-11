@@ -69,7 +69,7 @@ void Calc_Fcut_State(void) __asm__("CALC_FCUT_STATE");
 void NVM_Restore_s5c6(void) __asm__("NVM_RESTORE_S5C6");
 void NVM_Save_s1fa(void) __asm__("NVM_SAVE_S1FA");
 void NVM_Save_s5c6(void) __asm__("NVM_SAVE_S5C6");
-void Reset__ctr_km_mil_on_166(void) __asm__("RESET__CTR_KM_MIL_ON_166");
+void Reset_Dist_MIL_On(void) __asm__("RESET_DIST_MIL_ON");
 
 /* diag_s5ce.c */
 void NVM_Restore_s5ce(void) __asm__("NVM_RESTORE_S5CE");
