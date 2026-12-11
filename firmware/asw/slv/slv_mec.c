@@ -85,7 +85,7 @@ static void dtc(void)
     DTC_Update_Debounced(0xD62C, 0x5A9A, c_abc_inc_slv_ivvt, c_abc_max_slv_ivvt);
     _putbit(TST(dtc_status_work, 6), lv_acp_err, 2);
     if (ZS_U8(dtc_done_slv_ivvt) & 0x20)
-        ZS_U16(diag_f86e) &= 0xFFFB;
+        ZS_U16(dtc_ncpl_6_) &= 0xFFFB;
 }
 
 void Diag_IVVT_Trip_d62c(void)

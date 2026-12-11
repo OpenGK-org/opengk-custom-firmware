@@ -41,7 +41,7 @@ static void dtc(unsigned k)
     default: _putbit(TST(dtc_status_work, 6), lv_dur_igc_0_err, 7); break;
     }
     if (*(unsigned char *)(rec + 0x0A) & 0x20)
-        ZS_U16(dtc_st_grp_igc) &= ~(0x10U << k);
+        ZS_U16(dtc_ncpl_3_) &= ~(0x10U << k);
 }
 
 /* the DTC result for cylinder c: 1 never reached the current (below the

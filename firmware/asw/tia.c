@@ -48,7 +48,7 @@ void _near tco_sub_St5_PUC_Subst(unsigned k) __asm__("TCO_SUB_ST5_PUC_SUBST");
 #define STATE ZS_U8(tco_sub_state)
 #define DEB   ZS_U16(tco_sub_deb_ctr)
 #define WORD  tco_sub_word
-#define GRP   ZS_U16(dtc_grp_maf_dif)
+#define GRP   ZS_U16(dtc_ncpl_0_)
 
 /* the range DTC (P0110 family, record 0D15CH) with the result set before */
 static void tia_dtc(void)
@@ -56,7 +56,7 @@ static void tia_dtc(void)
     DTC_Update_Debounced(0xD15C, 0x530A, c_abc_inc_tia, c_abc_max_tia);
     _putbit(TST(dtc_status_work, 6), lv_cam_err, 10);
     if (ZS_U8(dtc_done_tia) & 0x20)
-        ZS_U16(dtc_grp_maf_dif) &= 0xFBFF;
+        ZS_U16(dtc_ncpl_0_) &= 0xFBFF;
 }
 
 static _Bool any_err(void)
@@ -164,7 +164,7 @@ void _near Acq_TIA_Mes(void)
     DTC_Update_Debounced(0xD16A, 0x5320, c_abc_inc_tia_plaus_diag, c_abc_max_tia_plaus_diag);
     _putbit(TST(dtc_status_work, 6), lv_cam_err, 11);
     if (ZS_U8(dtc_done_tia_plaus_diag) & 0x20)
-        ZS_U16(dtc_grp_maf_dif) &= 0xF7FF;
+        ZS_U16(dtc_ncpl_0_) &= 0xF7FF;
     if (!TST(ISA, 11) && ((unsigned char)Div_Ratio_U8_Sat(c_abc_max_tia_plaus_diag, c_abc_inc_tia_plaus_diag) >> 1))
         _putbit(1, ISA, 11);
 }
@@ -326,7 +326,7 @@ static void rationality(void)
     if (!TST(lv_ecu_stat, 9) || !TST(sched_flags2, 14) || TST(ISA, 9))
         return;
     if (TST(CAM, 12) || TST(CAM, 14) || TST(LAM, 1) || TST(LAM, 0)) {
-        ZS_U16(dtc_grp_tco) &= 0xDFFF;
+        ZS_U16(dtc_nena_0_) &= 0xDFFF;
         return;
     }
     if (tco_mes < tco_mes_min_diag)
@@ -434,7 +434,7 @@ void _near Acq_TCO_Mes(void)
         DTC_Update_Debounced(0xD1B0, 0x538E, c_abc_inc_tco_grd_diag, c_abc_max_tco_grd_diag);
         _putbit(TST(dtc_status_work, 6), LAM, 0);
         if (ZS_U8(dtc_done_tco_grd) & 0x20)
-            ZS_U16(dtc_grp_lam) &= 0xFFFE;
+            ZS_U16(dtc_ncpl_1_) &= 0xFFFE;
     }
     if (eng_state < 2) {
         /* the start values */

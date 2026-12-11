@@ -28,7 +28,7 @@
 static void inhibited(unsigned mask)
 {
     if (TST(lv_ecu_stat, 12) && !TST(lv_cam_ad_di_ivvt, 9))
-        ZS_U16(lv_cat_f874) &= mask;
+        ZS_U16(dtc_nena_2_) &= mask;
 }
 
 /* a completed lean (rich: +2, +4) period: its count, sums and ratio to

@@ -90,8 +90,8 @@ def inputs(rng):
     for rec in (0xD1DA, 0xD1E8, 0xD1F6, 0xD204, 0xD212, 0xD220, 0xD22E, 0xD23C, 0xD2C8):
         v[rec + 10] = b(rng.choice((0x20, 0, rng.getrandbits(8))))
     for n in ("lv_ecu_stat", "state_lam_ctl", "state_lam_ctl2", "lv_cps_err", "lv_cam_ad_di_ivvt", "lv_lam_lim_1_err",
-              "lv_inh_fsd_cp", "lv_inh_int_puc_1", "lv_cp_set_close", "dtc_grp_lam", "g_f872", "obd_mode06_avail2",
-              "lv_pl", "ls_down_cur_carrier", "state_cat_diag", "lv_cat_diag_inh_1", "dtc_st_grp_cp"):
+              "lv_inh_fsd_cp", "lv_inh_int_puc_1", "lv_cp_set_close", "dtc_ncpl_1_", "dtc_nena_1_", "obd_mode06_avail2",
+              "lv_pl", "ls_down_cur_carrier", "state_cat_diag", "lv_cat_diag_inh_1", "dtc_ncpl_2_"):
         v[ram(n)] = w(rng.getrandbits(16))
     if rng.random() < 0.8:
         v[ram("lv_cam_ad_di_ivvt")] = w(int.from_bytes(v[ram("lv_cam_ad_di_ivvt")], "little") & ~0x200)

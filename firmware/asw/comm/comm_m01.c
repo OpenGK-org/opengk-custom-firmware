@@ -262,22 +262,22 @@ unsigned char _near OBD_M01_PID41_MonitorStatus_ThisCycle(unsigned char *p)
     *p++ = supported();
     *p++ = supported_c();
     if (TST(MIS, 1)) {
-        if (U16(dtc_grp_lam) & 0x8000)
+        if (U16(dtc_ncpl_1_) & 0x8000)
             b = 1;
-        if (!(OPEN(lv_cps_err, 1, dtc_st_grp_cp, 0x02) || OPEN(lv_cps_err, 2, dtc_st_grp_cp, 0x04) ||
-              OPEN(lv_cps_err, 3, dtc_st_grp_cp, 0x08) || OPEN(lv_lam_lim_1_err, 5, dtc_grp_lam, 0x20) ||
-              OPEN(lv_lam_lim_1_err, 6, dtc_grp_lam, 0x40) || OPEN(lv_lam_lim_1_err, 9, dtc_grp_lam, 0x200)) &&
-            ((U16(dtc_st_grp_cp) & 0x000E) || (U16(dtc_grp_lam) & 0x0260)))
+        if (!(OPEN(lv_cps_err, 1, dtc_ncpl_2_, 0x02) || OPEN(lv_cps_err, 2, dtc_ncpl_2_, 0x04) ||
+              OPEN(lv_cps_err, 3, dtc_ncpl_2_, 0x08) || OPEN(lv_lam_lim_1_err, 5, dtc_ncpl_1_, 0x20) ||
+              OPEN(lv_lam_lim_1_err, 6, dtc_ncpl_1_, 0x40) || OPEN(lv_lam_lim_1_err, 9, dtc_ncpl_1_, 0x200)) &&
+            ((U16(dtc_ncpl_2_) & 0x000E) || (U16(dtc_ncpl_1_) & 0x0260)))
             b |= 0x20;
-        if (!(OPEN(lv_lam_lim_1_err, 13, dtc_grp_lam, 0x2000) || OPEN(lv_lam_lim_1_err, 14, dtc_grp_lam, 0x4000)) &&
-            (U16(dtc_grp_lam) & 0x6000))
+        if (!(OPEN(lv_lam_lim_1_err, 13, dtc_ncpl_1_, 0x2000) || OPEN(lv_lam_lim_1_err, 14, dtc_ncpl_1_, 0x4000)) &&
+            (U16(dtc_ncpl_1_) & 0x6000))
             b |= 0x40;
     }
     if (DIAGCP &&
-        !(OPEN(lv_cps_err, 10, dtc_st_grp_cp, 0x400) || OPEN(lv_cps_err, 11, dtc_st_grp_cp, 0x800) ||
-          OPEN(lv_cps_err, 12, dtc_st_grp_cp, 0x1000) || OPEN(lv_cps_err, 13, dtc_st_grp_cp, 0x2000) ||
-          OPEN(lv_cps_err, 6, dtc_st_grp_cp, 0x40)) &&
-        (U16(dtc_st_grp_cp) & 0x3C40))
+        !(OPEN(lv_cps_err, 10, dtc_ncpl_2_, 0x400) || OPEN(lv_cps_err, 11, dtc_ncpl_2_, 0x800) ||
+          OPEN(lv_cps_err, 12, dtc_ncpl_2_, 0x1000) || OPEN(lv_cps_err, 13, dtc_ncpl_2_, 0x2000) ||
+          OPEN(lv_cps_err, 6, dtc_ncpl_2_, 0x40)) &&
+        (U16(dtc_ncpl_2_) & 0x3C40))
         b |= 4;
     *p = b;
     return 4;

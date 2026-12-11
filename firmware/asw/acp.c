@@ -97,7 +97,7 @@ void Diag_ACP_Sensor(void)
     DTC_Update_Debounced(0xD656, 0x5ADC, c_abc_inc_acp_diag, c_abc_max_acp_diag);
     _putbit(TST(dtc_status_work, 6), lv_acp_err, 5);
     if (ZS_U8(dtc_done_acp) & 0x20)
-        ZS_U16(diag_f86e) &= 0xFFDF;
+        ZS_U16(dtc_ncpl_6_) &= 0xFFDF;
     if (TST(lv_acp_err, 5))
         st = 3;
 }

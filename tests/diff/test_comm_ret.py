@@ -52,7 +52,7 @@ def bus_off(rng):
                       cal("c_t_rly_main_diag"): b(rng.getrandbits(8)),
                       cal("c_t_dly_rly_main_diag"): b(rng.getrandbits(8))}})
     for n in ("lv_ecu_stat", "lv_iga_dif_max_er", "lv_im_p6_p4", "state_out_req", "lv_er_carb_b4", "dtc_rly_cond1",
-              "dtc_rly_cond2", "lv_can_bus_off_err", "dtc_st_grp_can"):
+              "dtc_rly_cond2", "lv_can_bus_off_err", "dtc_ncpl_5_"):
         v[ram(n)] = w(rng.getrandbits(16))
     return v
 
@@ -62,7 +62,7 @@ def lam_lim(rng):
     for n in ("lv_cam_err", "lv_dur_igc_0_err", "lv_lam_lim_1_err"):
         v[ram(n)] = w(sparse(rng))
     v[ram("lv_er_carb_b4")] = w(rng.getrandbits(16) & ~rng.choice((0x10, 0x10, 0)))
-    for n in ("lv_err_pres_mwss", "lv_cdn_diag_maf_dif_ch_int", "g_f872", "dtc_grp_lam"):
+    for n in ("lv_err_pres_mwss", "lv_cdn_diag_maf_dif_ch_int", "dtc_nena_1_", "dtc_ncpl_1_"):
         v[ram(n)] = w(rng.getrandbits(16) | rng.choice((0x10, 0x10, 0)))
     v.update({ram("state_th_diag"): w(rng.choice((1, 1, 1, 0, 2, rng.getrandbits(16)))),
               ram("tco_st"): b(rng.getrandbits(8)), ram("tco_mes"): b(rng.getrandbits(8)),

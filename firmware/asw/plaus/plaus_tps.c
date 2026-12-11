@@ -23,7 +23,7 @@ void DiagCP_Task_Group(void) __asm__("DIAGCP_TASK_GROUP");
 #define amp lv_amp_ad_rst
 #define err2 lv_err_maf_tps_ratio_2
 #define result ZS_U8(dtc_test_result)
-#define grp ZS_U16(dtc_grp_maf_dif)
+#define grp ZS_U16(dtc_ncpl_0_)
 
 static void dtc_maf(void)
 {

@@ -204,7 +204,7 @@ void Diag_Cat_Eff_Main(void)
     }
     if (TST(lv_cat_diag_inh_1, 2)) {
         if (TST(lv_ecu_stat, 12) && !TST(lv_cam_ad_di_ivvt, 9))
-            ZS_U16(g_f872) &= 0x7FFF;
+            ZS_U16(dtc_nena_1_) &= 0x7FFF;
         _putbit(0, cat, 6);
         _putbit(0, cat, 5);
         restart(bank, 1);

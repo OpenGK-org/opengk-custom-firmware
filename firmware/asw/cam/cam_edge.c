@@ -48,7 +48,7 @@ static void dtc(void)
     DTC_Update_Immediate(0xD124, 0x52B2);
     _putbit(TST(dtc_status_work, 6), lv_cam_err, 6);
     if (U8(dtc_done_cam) & 0x20)
-        ZS_U16(dtc_grp_maf_dif) &= 0xFFBF;
+        ZS_U16(dtc_ncpl_0_) &= 0xFFBF;
 }
 
 /* the edge at the right tooth for the level: the averages, or 8 */

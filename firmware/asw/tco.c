@@ -53,7 +53,7 @@ void ClrBits_lv_inh_fsd_cp_7f8(void)
 static void inhibit(void)
 {
     _putbit(1, fsd, 9);
-    ZS_U16(g_f872) &= 0xFFFD;
+    ZS_U16(dtc_nena_1_) &= 0xFFFD;
 }
 
 void Calc_FSD_Precond(void)
@@ -126,7 +126,7 @@ void Calc_RBM_TCO_Plaus(void)
 
     if (!TST(obd_sf, 13))
         return;
-    if (!(st & 1) && !(ZS_U16(dtc_grp_lam) & 2))
+    if (!(st & 1) && !(ZS_U16(dtc_ncpl_1_) & 2))
         st |= 1;
     if (!(st & 2) && sensor_err())
         st |= 2;

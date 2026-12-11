@@ -15,20 +15,20 @@
 
 #define trip lv_diag_trip_avl_ivvt
 #define result ZS_U8(dtc_test_result)
-#define grp_can ZS_U16(dtc_st_grp_can)
-#define grp_acp ZS_U16(diag_f86e)
+#define ncpl_5 ZS_U16(dtc_ncpl_5_)
+#define ncpl_6 ZS_U16(dtc_ncpl_6_)
 
 /* each DTC's status bit and its group bit, cleared when the done byte has
    bit 5 (macros: _putbit's bit number is a constant) */
 #define AFTER_D5F4() do { \
         _putbit(TST(dtc_status_work, 6), lv_can_bus_off_err, 14); \
-        if (ZS_U8(dtc_done_ad_mec_ref_ivvt) & 0x20) grp_can &= 0xBFFF; } while (0)
+        if (ZS_U8(dtc_done_ad_mec_ref_ivvt) & 0x20) ncpl_5 &= 0xBFFF; } while (0)
 #define AFTER_D602() do { \
         _putbit(TST(dtc_status_work, 6), lv_can_bus_off_err, 15); \
-        if (ZS_U8(dtc_done_tooth_off_ivvt) & 0x20) grp_can &= 0x7FFF; } while (0)
+        if (ZS_U8(dtc_done_tooth_off_ivvt) & 0x20) ncpl_5 &= 0x7FFF; } while (0)
 #define AFTER_D61E() do { \
         _putbit(TST(dtc_status_work, 6), lv_acp_err, 1); \
-        if (ZS_U8(dtc_done_cam_dif_ivvt) & 0x20) grp_acp &= 0xFFFD; } while (0)
+        if (ZS_U8(dtc_done_cam_dif_ivvt) & 0x20) ncpl_6 &= 0xFFFD; } while (0)
 
 void Diag_IVVT_CamDif_Inci(void)
 {

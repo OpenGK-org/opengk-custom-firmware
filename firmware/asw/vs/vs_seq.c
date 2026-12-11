@@ -268,7 +268,7 @@ void Acq_TIA_TCO_Inputs(void)
     DTC_Update_Debounced(0xD16A, 0x5320, c_abc_inc_tia_plaus_diag, c_abc_max_tia_plaus_diag);
     _putbit(TST(dtc_status_work, 6), lv_cam_err, 11);
     if (U8(dtc_done_tia_plaus_diag) & 0x20)
-        U16(dtc_grp_maf_dif) &= 0xF7FF;
+        U16(dtc_ncpl_0_) &= 0xF7FF;
     _putbit(1, ISA, 6);
     v_tco_word = (U16(adc_tco) & 0x3FF) << 6;
     U16(tco_adc_sum) = 0;

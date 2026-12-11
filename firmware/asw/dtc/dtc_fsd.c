@@ -17,8 +17,8 @@
 #define held TST(lv_cam_ad_di_ivvt, 9)
 #define lam_err (*(volatile unsigned *)lv_lam_lim_1_err__addr)
 #define cps_err (*(volatile unsigned *)lv_cps_err__addr)
-#define grp_cp ZS_U16(dtc_st_grp_cp)
-#define grp_lam ZS_U16(dtc_grp_lam)
+#define ncpl_2 ZS_U16(dtc_ncpl_2_)
+#define ncpl_1 ZS_U16(dtc_ncpl_1_)
 
 /* the record's update, its status into err.bit, its group bit cleared
    (grp &= keep) when the done byte has bit 5 (a macro: _putbit's bit
@@ -34,7 +34,7 @@ void Diag_DTC_TCO_Lam(void)
 {
     if (TST(lv_inh_fsd_cp, 8))
         result = 8;
-    UPDATE(DTC_Update_Immediate, 0xD1BE, 0x53A4, lam_err, 1, dtc_done_tco_lam, grp_lam, 0xFFFD);
+    UPDATE(DTC_Update_Immediate, 0xD1BE, 0x53A4, lam_err, 1, dtc_done_tco_lam, ncpl_1, 0xFFFD);
 }
 
 void Diag_Cat_Eff_SetDTC(void)
@@ -42,7 +42,7 @@ void Diag_Cat_Eff_SetDTC(void)
     if (TST(lv_inh_fsd_cp, 10))
         result = 2;
     if (!held)
-        UPDATE(DTC_Update_Immediate, 0xD2AC, 0x551A, cps_err, 2, dtc_done_o2_1, grp_cp, 0xFFFB);
+        UPDATE(DTC_Update_Immediate, 0xD2AC, 0x551A, cps_err, 2, dtc_done_o2_1, ncpl_2, 0xFFFB);
 }
 
 /* the purge flow DTC, and with it the coupled lambda DTC (0D23CH) */
@@ -54,15 +54,15 @@ void Diag_CP_FSD_SetDTC(void)
         result = 8;
     if (held)
         return;
-    UPDATE(DTC_Update_Imm_V2, 0xD2BA, 0x5530, cps_err, 3, dtc_done_o2_2, grp_cp, 0xFFF7);
+    UPDATE(DTC_Update_Imm_V2, 0xD2BA, 0x5530, cps_err, 3, dtc_done_o2_2, ncpl_2, 0xFFF7);
     if (fault) {
-        if ((grp_cp & 8) || !TST(cps_err, 3))
+        if ((ncpl_2 & 8) || !TST(cps_err, 3))
             return;
         result = 8;
-    } else if ((grp_lam & 0x200) || TST(lam_err, 9) || (grp_cp & 8) || TST(cps_err, 3)) {
+    } else if ((ncpl_1 & 0x200) || TST(lam_err, 9) || (ncpl_2 & 8) || TST(cps_err, 3)) {
         return;
     }
-    UPDATE(DTC_Update_Immediate, 0xD23C, 0x546A, lam_err, 10, dtc_done_p0140, grp_lam, 0xFBFF);
+    UPDATE(DTC_Update_Immediate, 0xD23C, 0x546A, lam_err, 10, dtc_done_p0140, ncpl_1, 0xFBFF);
 }
 
 void Diag_DTC_Cat_Eff(void)
@@ -71,7 +71,7 @@ void Diag_DTC_Cat_Eff(void)
         result = 2;
     if (held)
         return;
-    UPDATE(DTC_Update_Immediate, 0xD282, 0x54D8, lam_err, 15, dtc_done_cat_eff, grp_lam, 0x7FFF);
+    UPDATE(DTC_Update_Immediate, 0xD282, 0x54D8, lam_err, 15, dtc_done_cat_eff, ncpl_1, 0x7FFF);
     if (ZS_U8(sum_obd_diag_ram_sum_cat_eff_1_diag) != 0xFF)
         ZS_U8(sum_obd_diag_ram_sum_cat_eff_1_diag)++;
 }
@@ -81,7 +81,7 @@ void Diag_DTC_O2_0(void)
     if (TST(lv_act_diagcps, 9))
         result = 8;
     if (!held)
-        UPDATE(DTC_Update_Immediate, 0xD29E, 0x5504, cps_err, 1, dtc_done_o2_0, grp_cp, 0xFFFD);
+        UPDATE(DTC_Update_Immediate, 0xD29E, 0x5504, cps_err, 1, dtc_done_o2_0, ncpl_2, 0xFFFD);
 }
 
 void Diag_DTC_P1134(void)
@@ -89,7 +89,7 @@ void Diag_DTC_P1134(void)
     if (TST(lv_act_diagcps, 10))
         result = 8;
     if (!held)
-        UPDATE(DTC_Update_Immediate, 0xD290, 0x54EE, cps_err, 0, dtc_done_p1134, grp_cp, 0xFFFE);
+        UPDATE(DTC_Update_Immediate, 0xD290, 0x54EE, cps_err, 0, dtc_done_p1134, ncpl_2, 0xFFFE);
 }
 
 void Diag_DTC_O2H_0(void)
@@ -97,7 +97,7 @@ void Diag_DTC_O2H_0(void)
     if (TST(lv_act_diagcps, 12))
         result = 8;
     if (!held)
-        UPDATE(DTC_Update_Immediate, 0xD266, 0x54AC, lam_err, 13, dtc_done_o2h_0, grp_lam, 0xDFFF);
+        UPDATE(DTC_Update_Immediate, 0xD266, 0x54AC, lam_err, 13, dtc_done_o2h_0, ncpl_1, 0xDFFF);
 }
 
 void Diag_DTC_O2H_1(void)
@@ -105,7 +105,7 @@ void Diag_DTC_O2H_1(void)
     if (TST(lv_err_pres_mwss, 2))
         result = 8;
     if (!held)
-        UPDATE(DTC_Update_Immediate, 0xD274, 0x54C2, lam_err, 14, dtc_done_o2h_1, grp_lam, 0xBFFF);
+        UPDATE(DTC_Update_Immediate, 0xD274, 0x54C2, lam_err, 14, dtc_done_o2h_1, ncpl_1, 0xBFFF);
 }
 
 void Diag_DTC_FSD(void)
@@ -116,6 +116,6 @@ void Diag_DTC_FSD(void)
         result = 2;
     if (held)
         return;
-    UPDATE(DTC_Update_Immediate, 0xD2C8, 0x5546, cps_err, 4, dtc_done_fsd, grp_cp, 0xFFEF);
+    UPDATE(DTC_Update_Immediate, 0xD2C8, 0x5546, cps_err, 4, dtc_done_fsd, ncpl_2, 0xFFEF);
     DTC_Status_Proc_3(0x24);
 }

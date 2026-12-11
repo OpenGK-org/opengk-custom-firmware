@@ -18,13 +18,13 @@
 #define auth    ZS_U8(imob_auth_state)
 
 /* one ECU DTC: lv_ecu_err bit 'bit' from its status, the group's bit off
-   (dtc_st_grp_ecu &= keep) when its done byte has bit 5 (a macro: the bit
+   (dtc_ncpl_4_ &= keep) when its done byte has bit 5 (a macro: the bit
    number of _putbit is a constant) */
 #define DTC(rec, code, bit, done, keep) do { \
         DTC_Update_Immediate(rec, code); \
         _putbit(TST(dtc_status_work, 6), lv_ecu_err, bit); \
         if (ZS_U8(done) & 0x20) \
-            ZS_U16(dtc_st_grp_ecu) &= keep; \
+            ZS_U16(dtc_ncpl_4_) &= keep; \
     } while (0)
 
 void Diag_DTC_Imob(void)

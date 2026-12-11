@@ -24,7 +24,7 @@ from difftest import Case                                      # noqa: E402
 REF = "f12c090"
 
 WORDS = ("lv_asr_req", "lv_asr_act", "lv_act_aj", "abs_def", "lv_conf_mis", "lv_ecu_stat", "lv_can_bus_off_err",
-         "kwp_prog_flags", "dtc_status_work", "dtc_st_grp_can", "lv_cam_err", "lv_pl", "state_out_fault",
+         "kwp_prog_flags", "dtc_status_work", "dtc_ncpl_5_", "lv_cam_err", "lv_pl", "state_out_fault",
          "lv_lam_lim_1_err", "lv_ct", "lv_cdn_diag_maf_dif_ch_int", "obd_sf", "lv_cat_diag_inh_1", "can_f85e",
          "kwp_bitasm_scratch", "tqi_av", "tqi_av_ems", "tq_loss", "tqi_asr_req", "tqi_gs_req", "n_C93C",
          "fco_word_1_", "ctr_igk_cyc_rbm", "ctr_cdn_obd_rbm", "n_tur_conv", "tqi_msr_req", "tqi_asr_slw_req",

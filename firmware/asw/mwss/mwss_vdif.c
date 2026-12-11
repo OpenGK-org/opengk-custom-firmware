@@ -17,7 +17,7 @@
 void Calc_MWSS_Vdif(void) __asm__("CALC_MWSS_VDIF");
 
 #define result ZS_U8(dtc_test_result)
-#define grp    ZS_U16(dtc_grp_maf_dif)
+#define grp    ZS_U16(dtc_ncpl_0_)
 
 void Diag_DTC_MWSS(void)
 {

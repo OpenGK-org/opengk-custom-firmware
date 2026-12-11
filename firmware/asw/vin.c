@@ -63,7 +63,7 @@ void Set_Conf_VIN_Diag(unsigned r8 __attribute__((c166_regparam("R8"))))
         DTC_Update_Immediate(0xD488, 0x5806);
         _putbit(TST(dtc_status_work, 6), lv_ecu_err, 4);
         if (ZS_U8(dtc_done_vin) & 0x20)
-            ZS_U16(dtc_st_grp_ecu) &= 0xFFEF;
+            ZS_U16(dtc_ncpl_4_) &= 0xFFEF;
     } else if (TST(lv_ecu_err, 4)) {
         _putbit(0, lv_ecu_err, 4);
         Find_Fmy_Slot(0x44, r8);

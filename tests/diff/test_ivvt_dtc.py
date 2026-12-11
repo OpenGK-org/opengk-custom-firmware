@@ -54,7 +54,7 @@ def inputs(rng):
                  cal("c_abc_max_tooth_off_ivvt"): b(rng.choice((1, 10, rng.getrandbits(8)))),
                  cal("c_abc_inc_ad_mec_ref_ivvt"): b(rng.choice((0, 1, rng.getrandbits(8)))),
                  cal("c_abc_max_ad_mec_ref_ivvt"): b(rng.choice((1, 10, rng.getrandbits(8))))}}
-    for k in ("lv_diag_trip_avl_ivvt", "lv_cam_ad_di_ivvt", "dtc_st_grp_can"):
+    for k in ("lv_diag_trip_avl_ivvt", "lv_cam_ad_di_ivvt", "dtc_ncpl_5_"):
         v[ram(k)] = w(rng.getrandbits(16) & rng.choice((0xFFFF, ~0x12 & 0xFFFF)))
     return v
 

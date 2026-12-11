@@ -105,7 +105,7 @@ void Calc_TRT_Word(void)
     DTC_Calc_Activation_MIL(0x3F);
     _putbit(TST(dtc_status_work, 6), lv_ecu_err, 3);
     if (ZS_U8(dtc_ecu_flags) & 0x20)
-        ZS_U16(dtc_st_grp_ecu) &= 0xFFF7;
+        ZS_U16(dtc_ncpl_4_) &= 0xFFF7;
     crc_status |= 0x1084;
 }
 

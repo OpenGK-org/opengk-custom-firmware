@@ -66,10 +66,10 @@ void Diag_DTC_VB(void)
     DTC_Update_Debounced(0xD63A, 0x5AB0, c_abc_inc_vb, c_abc_max_vb);
     _putbit(TST(dtc_status_work, 6), lv_acp_err, 3);
     if (ZS_U8(dtc_done_vb_low) & 0x20)
-        ZS_U16(diag_f86e) &= 0xFFF7;
+        ZS_U16(dtc_ncpl_6_) &= 0xFFF7;
     result = vb > c_vb_h_diag ? 1 : 0;
     DTC_Update_Debounced(0xD648, 0x5AC6, c_abc_inc_vb, c_abc_max_vb);
     _putbit(TST(dtc_status_work, 6), lv_acp_err, 4);
     if (ZS_U8(dtc_done_vb_high) & 0x20)
-        ZS_U16(diag_f86e) &= 0xFFEF;
+        ZS_U16(dtc_ncpl_6_) &= 0xFFEF;
 }

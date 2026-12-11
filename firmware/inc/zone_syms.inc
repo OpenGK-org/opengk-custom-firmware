@@ -4360,19 +4360,24 @@ obd_mode06_avail2            EQU  0F856H
 obd_mode06_avail             EQU  0F858H
 dtc_mil_grp                  EQU  0F85CH
 can_f85e                     EQU  0F85EH
-dtc_grp_maf_dif              EQU  0F862H
-dtc_grp_lam                  EQU  0F864H
-dtc_st_grp_cp                EQU  0F866H
-dtc_st_grp_igc               EQU  0F868H
-dtc_st_grp_ecu               EQU  0F86AH
-dtc_st_grp_can               EQU  0F86CH
-diag_f86e                    EQU  0F86EH
-dtc_grp_tco                  EQU  0F870H
-g_f872                       EQU  0F872H
-lv_cat_f874                  EQU  0F874H
-g_f876                       EQU  0F876H
-lv_iga_f878                  EQU  0F878H
-dtc_grp_toil                 EQU  0F87AH
+; two bitmaps over the DTC indices (cod.c), bit i & 15 of word i >> 4, all
+; set at key-off and when the DTCs are cleared (Init_Fault_Table_1):
+; dtc_ncpl_ a test not completed (cleared when its record is done, bit 20H
+; of its flags), dtc_nena_ not enabled (cleared where its conditions were
+; met); Get_Diag_Status_Bits reports them as bits 2 and 3
+dtc_ncpl_0_                  EQU  0F862H
+dtc_ncpl_1_                  EQU  0F864H
+dtc_ncpl_2_                  EQU  0F866H
+dtc_ncpl_3_                  EQU  0F868H
+dtc_ncpl_4_                  EQU  0F86AH
+dtc_ncpl_5_                  EQU  0F86CH
+dtc_ncpl_6_                  EQU  0F86EH
+dtc_nena_0_                  EQU  0F870H
+dtc_nena_1_                  EQU  0F872H
+dtc_nena_2_                  EQU  0F874H
+dtc_nena_3_                  EQU  0F876H
+dtc_nena_4_                  EQU  0F878H
+dtc_nena_5_                  EQU  0F87AH
 ;@a2l MEASUREMENT UWORD conv=cv_h fmt=6.1
 trt_word                     EQU  0F87EH
 trt_word_hi                  EQU  0F87FH

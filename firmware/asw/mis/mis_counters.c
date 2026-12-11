@@ -35,7 +35,7 @@ void Calc_Mis_Inh_IV(void) __asm__("CALC_MIS_INH_IV");
         DTC_Update_Debounced(0xD4B2 + 14 * (c), 0x5848 + 22 * (c), c_abc_max_er, c_abc_max_er); \
         _putbit(TST(dtc_status_work, 6), lv_ecu_err, 7 + (c)); \
         if (U8(done) & 0x20) \
-            U16(dtc_st_grp_ecu) &= ~(0x80U << (c)); \
+            U16(dtc_ncpl_4_) &= ~(0x80U << (c)); \
     } while (0)
 
 #define ALL_CYL_DTC() do { \
@@ -298,7 +298,7 @@ void Diag_DTC_T_Seg(void)
     DTC_Update_Debounced(0xD496, 0x581C, c_abc_inc_t_seg_diag, c_abc_max_t_seg_diag);
     _putbit(TST(dtc_status_work, 6), lv_ecu_err, 5);
     if (U8(dtc_done_t_seg) & 0x20)
-        U16(dtc_st_grp_ecu) &= 0xFFDF;
+        U16(dtc_ncpl_4_) &= 0xFFDF;
 }
 
 /* two or more cylinders misfiring */
@@ -311,5 +311,5 @@ void Diag_DTC_Mis(void)
     DTC_Update_Immediate(0xD4A4, 0x5832);
     _putbit(TST(dtc_status_work, 6), lv_ecu_err, 6);
     if (U8(dtc_done_mis) & 0x20)
-        U16(dtc_st_grp_ecu) &= 0xFFBF;
+        U16(dtc_ncpl_4_) &= 0xFFBF;
 }

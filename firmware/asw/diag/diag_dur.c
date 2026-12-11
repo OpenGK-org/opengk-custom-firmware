@@ -107,7 +107,7 @@ void Clamp_IGC_Dur_Min_2(void)
             AT_LEAST_2(dbc); \
         else \
             BLOCK(dbc, n, 0xD370 + 14 * (k), 0x564E + 22 * (k), c_abc_inc_iv, c_abc_max_iv, \
-                  lv_dur_igc_0_err, k, done, dtc_st_grp_igc, ~(1U << (k))); \
+                  lv_dur_igc_0_err, k, done, dtc_ncpl_3_, ~(1U << (k))); \
     } while (0)
 
 static unsigned group1(void)
@@ -117,10 +117,10 @@ static unsigned group1(void)
     if (TST(lv_ecu_stat, 11)) {
         if (conf_cp)
             BLOCK(dbc_cps, 13, 0xD2D6, 0x555C, c_abc_inc_cps, c_abc_max_cps, lv_cps_err, 5, dtc_st_cps,
-                  dtc_st_grp_cp, 0xFFDF);
+                  dtc_ncpl_2_, 0xFFDF);
         if (conf_diagcp)
             BLOCK(dbc_sov, 14, 0xD354, 0x5622, c_abc_inc_sov, c_abc_max_sov, lv_cps_err, 14, dtc_st_sov,
-                  dtc_st_grp_cp, 0xBFFF);
+                  dtc_ncpl_2_, 0xBFFF);
         if (n_32 < 10 || (ZS_U16(lv_inj_pattern) & 0xFF)) {
             AT_LEAST_2(dbc_igc0);
             AT_LEAST_2(dbc_igc1);
@@ -133,7 +133,7 @@ static unsigned group1(void)
             COIL(3, 7, dbc_igc3, dtc_st_igc3);
         }
         RELAY(dbc_rly_efp, 13, dtc_cond_rly_efp, 0xD46C, 0x57DA, c_abc_inc_rly_efp, c_abc_max_rly_efp,
-              lv_ecu_err, 2, dtc_st_rly_efp, dtc_st_grp_ecu, 0xFFFB, 0x2000);
+              lv_ecu_err, 2, dtc_st_rly_efp, dtc_ncpl_4_, 0xFFFB, 0x2000);
     }
     /* the conditions consumed (bit by bit, as the assembly's BCLRs) */
     _putbit(0, dtc_rly_cond2, 13);
@@ -183,7 +183,7 @@ static void group2(void)
                     else if (TST(dtc_cond_s3, 9))
                         result = 4;
                     UPDATE(0xD24A, 0x5480, c_abc_inc_lsh_up, c_abc_max_lsh_up, lv_lam_lim_1_err, 11,
-                           dtc_st_lsh_up, dtc_grp_lam, 0xF7FF);
+                           dtc_st_lsh_up, dtc_ncpl_1_, 0xF7FF);
                 }
             }
             if (i == 0 && !(U8(dtc_st_lsh_down) & 0x10) && conf_cat_eff == 1 && down[0x108] > c_pwm_lsh_down_min
@@ -199,7 +199,7 @@ static void group2(void)
                     else if (TST(dtc_cond_s3, 11))
                         result = 4;
                     UPDATE(0xD258, 0x5496, c_abc_inc_lsh_down, c_abc_max_lsh_down, lv_lam_lim_1_err, 12,
-                           dtc_st_lsh_down, dtc_grp_lam, 0xEFFF);
+                           dtc_st_lsh_down, dtc_ncpl_1_, 0xEFFF);
                 }
             }
         }
@@ -221,7 +221,7 @@ static unsigned group3(void)
     if (TST(lv_ecu_stat, 11)) {
         if (TST(lv_conf_mis, 6))
             RELAY(dbc_mil, 12, dtc_cond_mil, 0xD4EA, 0x58A0, c_abc_inc_mil, c_abc_max_mil, lv_ecu_err, 11,
-                  dtc_st_mil, dtc_st_grp_ecu, 0xF7FF, 0x1000);
+                  dtc_st_mil, dtc_ncpl_4_, 0xF7FF, 0x1000);
         if (TST(lv_conf_mis, 8)) {              /* the MIL's CAN message */
             if (U8(dbc_mil_imob) != 0) {
                 U8(dbc_mil_imob)--;
@@ -231,16 +231,16 @@ static unsigned group3(void)
                     result = 0;
                 else
                     UPDATE(0xD53E, 0x5924, c_abc_inc_mil_imob, c_abc_max_mil_imob, lv_can_bus_off_err, 1,
-                           dtc_st_mil_imob, dtc_st_grp_can, 0xFFFD);
+                           dtc_st_mil_imob, dtc_ncpl_5_, 0xFFFD);
             }
         }
         RELAY(dbc_rly_fan_l, 10, dtc_cond_fan_l, 0xD54C, 0x593A, c_abc_inc_rly_fan_l, c_abc_max_rly_fan_l,
-              lv_can_bus_off_err, 2, dtc_st_rly_fan_l, dtc_st_grp_can, 0xFFFB, 0x0400);
+              lv_can_bus_off_err, 2, dtc_st_rly_fan_l, dtc_ncpl_5_, 0xFFFB, 0x0400);
         RELAY(dbc_rly_fan_h, 9, dtc_cond_fan_h, 0xD55A, 0x5950, c_abc_inc_rly_fan_h, c_abc_max_rly_fan_h,
-              lv_can_bus_off_err, 3, dtc_st_rly_fan_h, dtc_st_grp_can, 0xFFF7, 0x0200);
+              lv_can_bus_off_err, 3, dtc_st_rly_fan_h, dtc_ncpl_5_, 0xFFF7, 0x0200);
         if (TST(lv_conf_mis, 13))
             RELAY(dbc_rly_ac, 14, dtc_cond_rly_ac, 0xD45E, 0x57C4, c_abc_inc_rly_accout, c_abc_max_rly_accout,
-                  lv_ecu_err, 1, dtc_st_rly_ac, dtc_st_grp_ecu, 0xFFFD, 0x4000);
+                  lv_ecu_err, 1, dtc_st_rly_ac, dtc_ncpl_4_, 0xFFFD, 0x4000);
     }
     /* the conditions consumed (bit by bit, as the assembly's BCLRs) */
     _putbit(0, dtc_rly_cond2, 12);
@@ -286,7 +286,7 @@ void Diag_DTC_CPS(void)
             unsigned char r = TST(dtc_cond_s1, n) ? 1 : TST(dtc_cond_s2, n) ? 2 : TST(dtc_cond_s3, n) ? 4 : 0; \
             result = r; \
             U8(keep_res) = r; \
-            UPDATE(rec, desc, inc, max, lv_dur_igc_0_err, bit, done, dtc_st_grp_igc, keep); \
+            UPDATE(rec, desc, inc, max, lv_dur_igc_0_err, bit, done, dtc_ncpl_3_, keep); \
         } \
     } while (0)
 

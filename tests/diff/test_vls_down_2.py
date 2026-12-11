@@ -63,8 +63,8 @@ def inputs(rng):
          ram("div_ls_diag_10a"): b(rng.choice((0, 0, 1))),
          ram("conf_cat_eff"): b(rng.choice((1, 1, 0))),
          "cal": {**{cal(n): w(x) for n, x in cw.items()}, **{cal(n): b(x) for n, x in cb.items()}}}
-    for n in ("state_cat_diag", "lv_inh_fsd_cp", "lv_pl", "lv_err_pres_mwss", "lv_cam_ad_di_ivvt", "dtc_grp_lam",
-              "lv_lam_lim_1_err", "dtc_st_grp_cp", "lv_cps_err", "ls_down_cur_carrier", "state_lam_ctl", "state_lam_ctl2"):
+    for n in ("state_cat_diag", "lv_inh_fsd_cp", "lv_pl", "lv_err_pres_mwss", "lv_cam_ad_di_ivvt", "dtc_ncpl_1_",
+              "lv_lam_lim_1_err", "dtc_ncpl_2_", "lv_cps_err", "ls_down_cur_carrier", "state_lam_ctl", "state_lam_ctl2"):
         v[ram(n)] = w(rng.getrandbits(16))
     if rng.random() < 0.7:
         v[ram("state_cat_diag")] = w(int.from_bytes(v[ram("state_cat_diag")], "little") & ~0x100)

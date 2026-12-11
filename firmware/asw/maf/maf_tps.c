@@ -27,7 +27,7 @@ static void dtc_maf_range(void)
     DTC_Update_Debounced(0xD0EC, 0x525A, c_abc_inc_maf, c_abc_max_maf);
     _putbit(TST(dtc_status_work, 6), lv_cam_err, 2);
     if (ZS_U8(dtc_done_maf) & 0x20)
-        ZS_U16(dtc_grp_maf_dif) &= 0xFFFB;
+        ZS_U16(dtc_ncpl_0_) &= 0xFFFB;
 }
 
 static void either_dtc(void)
@@ -90,7 +90,7 @@ void Diag_MAF_TPS_Ratio(void)
                TST(lv_cam_err, 11) || TST(lv_cam_err, 12) || TST(lv_cam_err, 13) ||
                TST(lv_cam_err, 14) || TST(lv_lam_lim_1_err, 0) || TST(lv_lam_lim_1_err, 1)) {
         _putbit(0, err2, 2);
-        ZS_U16(dtc_grp_tco) &= 0xFFF5;
+        ZS_U16(dtc_nena_0_) &= 0xFFF5;
     } else {
         _putbit(1, err2, 2);
     }

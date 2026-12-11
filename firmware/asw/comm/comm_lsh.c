@@ -40,9 +40,9 @@ unsigned char _near Diag_Cat_Eff_Ena(void)
             return 1;
         }
         if (TST(lv_ecu_stat, 12) && !TST(lv_cam_ad_di_ivvt, 9)) {
-            ZS_U16(lv_cat_f874) &= 0xFFF7;
-            ZS_U16(g_f872) &= 0xFBFF;
-            ZS_U16(lv_cat_f874) &= 0xFFFB;
+            ZS_U16(dtc_nena_2_) &= 0xFFF7;
+            ZS_U16(dtc_nena_1_) &= 0xFBFF;
+            ZS_U16(dtc_nena_2_) &= 0xFFFB;
         }
     }
     _putbit(0, state_cat_diag, 7);
@@ -101,7 +101,7 @@ void Calc_LSH_Down_OBD2_Temp(void)
     if (TST(lv_cat_diag_inh_1, 10)) {
         restart(r, 3);
         if (!TST(lv_cam_ad_di_ivvt, 9))
-            ZS_U16(g_f872) &= 0xBFFF;
+            ZS_U16(dtc_nena_1_) &= 0xBFFF;
         return;
     }
     if (temp_cat_word > c_temp_min_lsh_down_obd2) {

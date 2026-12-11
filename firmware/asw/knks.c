@@ -39,7 +39,7 @@ void Diag_Knks_Cond(void)
     } else if (ZS_U8(crk_lih_act) != 0 || cam_err_lih != 0 || ZS_U8(lv_knk_c2fa) != 0) {
         _putbit(0, err, 14);
         _putbit(1, err, 11);
-        ZS_U16(g_f876) &= 0xFEFF;
+        ZS_U16(dtc_nena_3_) &= 0xFEFF;
     } else {
         _putbit(1, err, 14);
     }
@@ -118,6 +118,6 @@ void Diag_Knks_SetDTC(void)
     DTC_Update_Debounced(0xD3E0, 0x56FE, c_abc_inc_nl_knk, c_abc_max_nl_knk);
     _putbit(TST(dtc_status_work, 6), lv_dur_igc_0_err, 8);
     if (ZS_U8(dtc_done_nl_knk) & 0x20)
-        ZS_U16(dtc_st_grp_igc) &= 0xFEFF;
+        ZS_U16(dtc_ncpl_3_) &= 0xFEFF;
     _putbit(0, err, 4);
 }

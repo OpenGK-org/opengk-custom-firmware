@@ -35,7 +35,7 @@ void Calc_RBM_CamDif_IVVT(void)
 {
     if (!(obd_sf & BIT(13)))
         return;
-    if (!(state & BIT(0)) && !(ZS_U16(diag_f86e) & BIT(1)))
+    if (!(state & BIT(0)) && !(ZS_U16(dtc_ncpl_6_) & BIT(1)))
         state |= BIT(0);
     if (!(state & BIT(1)) && inh)
         state |= BIT(1);

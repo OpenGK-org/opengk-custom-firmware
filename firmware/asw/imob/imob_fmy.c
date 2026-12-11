@@ -105,7 +105,7 @@ void L_BCF16(void)
         DTC_Update_Immediate(rec, desc);                       \
         _putbit(TST(dtc_status_work, 6), lv_ecu_err, bit);     \
         if (ZS_U8(done) & 0x20)                                \
-            ZS_U16(dtc_st_grp_ecu) &= (grp);                   \
+            ZS_U16(dtc_ncpl_4_) &= (grp);                   \
     } while (0)
 
 void Imob_CommErr_DTC(void)
@@ -162,7 +162,7 @@ static void dtc(unsigned rec, unsigned tab, unsigned m)
     else
         lv_ecu_err &= ~m;
     if (*(volatile unsigned char *)(rec + 10U) & 0x20)
-        U16(dtc_st_grp_ecu) &= ~m;
+        U16(dtc_ncpl_4_) &= ~m;
 }
 
 #define DTC_A() dtc(0xD4F8, 0x58B6, 0x1000)

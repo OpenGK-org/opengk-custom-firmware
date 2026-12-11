@@ -34,7 +34,7 @@ static void bus_off_dtc(void)
     DTC_Update_Debounced(0xD568, 0x5966, 1, 1);
     _putbit(TST(dtc_status_work, 6), U16(lv_can_bus_off_err), 4);
     if (U8(dtc_done_p0560) & 0x20)
-        U16(dtc_st_grp_can) &= 0xFFEF;
+        U16(dtc_ncpl_5_) &= 0xFFEF;
 }
 
 void Diag_CAN_BusOff(void)
@@ -131,7 +131,7 @@ void Diag_Lam_Lim_d1cc(void)
         _putbit(1, U16(lv_er_carb_b4), 15);
         _putbit(1, U16(lv_er_carb_b4), 14);
         if (!TST(U16(lv_cdn_diag_maf_dif_ch_int), 11))
-            U16(g_f872) &= 0xFFFB;
+            U16(dtc_nena_1_) &= 0xFFFB;
     } else {
         _putbit(0, U16(lv_er_carb_b4), 15);
         _putbit(TST(U16(lv_cdn_diag_maf_dif_ch_int), 11), U16(lv_er_carb_b4), 14);
@@ -150,7 +150,7 @@ void Diag_Lam_Lim_d1cc(void)
     DTC_Update_Immediate(0xD1CC, 0x53BA);
     _putbit(TST(dtc_status_work, 6), U16(lv_lam_lim_1_err), 2);
     if (U8(dtc_done_p0128) & 0x20)
-        U16(dtc_grp_lam) &= 0xFFFB;
+        U16(dtc_ncpl_1_) &= 0xFFFB;
 }
 
 unsigned long Calc_CatHeat_State(void)

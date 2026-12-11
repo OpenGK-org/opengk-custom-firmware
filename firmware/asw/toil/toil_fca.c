@@ -21,7 +21,7 @@
 #define mdl toil_mdl_byte_3_
 #define peak ZS_U8(toil_mdl_max)
 #define result ZS_U8(dtc_test_result)
-#define grp_can ZS_U16(dtc_st_grp_can)
+#define ncpl_5 ZS_U16(dtc_ncpl_5_)
 
 void Acq_TOIL_2(void)
 {
@@ -55,7 +55,7 @@ static void dtc_range(void)
     DTC_Update_Debounced(0xD5AE, 0x59D4, c_abc_inc_toil, c_abc_max_toil);
     _putbit(TST(dtc_status_work, 6), bus, 9);
     if (ZS_U8(dtc_done_toil) & 0x20)
-        grp_can &= 0xFDFF;
+        ncpl_5 &= 0xFDFF;
 }
 
 static void range(void)
@@ -102,7 +102,7 @@ static void stuck(void)
     }
     if (TST(lv_cam_err, 12) || TST(lv_lam_lim_1_err, 1) || TST(lv_lam_lim_1_err, 0) ||
         TST(bus, 9) || TST(bus, 12) || TST(bus, 11)) {
-        ZS_U16(dtc_grp_toil) &= 0xFBFF;
+        ZS_U16(dtc_nena_5_) &= 0xFBFF;
         _putbit(1, mwss, 13);
         return;
     }
@@ -115,7 +115,7 @@ static void stuck(void)
     DTC_Update_Debounced_OBD(0xD5BC, 0x59EA, CAL_U8(c_inc_toil_stuck), CAL_U8(c_max_toil_stuck));
     _putbit(TST(dtc_status_work, 6), bus, 10);
     if (ZS_U8(dtc_done_toil_stuck) & 0x20)
-        grp_can &= 0xFBFF;
+        ncpl_5 &= 0xFBFF;
     _putbit(1, mwss, 13);
 }
 
@@ -130,12 +130,12 @@ static void plaus(void)
     DTC_Update_Debounced_OBD(0xD5D8, 0x5A16, c_abc_inc_toil_plaus_l, c_abc_max_toil_plaus_l);
     _putbit(TST(dtc_status_work, 6), bus, 12);
     if (ZS_U8(dtc_done_toil_plaus_l) & 0x20)
-        grp_can &= 0xEFFF;
+        ncpl_5 &= 0xEFFF;
     result = tco < c_tco_min_toil_plaus_h && toil_mes > c_toil_max_diag_cam_dif_ivvt ? 8 : 0;
     DTC_Update_Debounced_OBD(0xD5CA, 0x5A00, c_abc_inc_toil_plaus_h, c_abc_max_toil_plaus_h);
     _putbit(TST(dtc_status_work, 6), bus, 11);
     if (ZS_U8(dtc_done_toil_plaus_h) & 0x20)
-        grp_can &= 0xF7FF;
+        ncpl_5 &= 0xF7FF;
 }
 
 void Diag_TOIL(void)
@@ -148,7 +148,7 @@ void Diag_TOIL(void)
     DTC_Update_Immediate(0xD5E6, 0x5A2C);
     _putbit(TST(dtc_status_work, 6), bus, 13);
     if (ZS_U8(dtc_done_toil_rat) & 0x20)
-        grp_can &= 0xDFFF;
+        ncpl_5 &= 0xDFFF;
 }
 
 void Reset_state_rbm_toil_stuck_374(void)

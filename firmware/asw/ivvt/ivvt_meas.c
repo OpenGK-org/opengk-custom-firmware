@@ -68,7 +68,7 @@ static void dtc(unsigned char res)
     DTC_Update_Immediate(0xD610, 0x5A6E);
     _putbit(TST(dtc_status_work, 6), lv_acp_err, 0);
     if (ZS_U8(dtc_done_p0016) & 0x20)
-        ZS_U16(diag_f86e) &= 0xFFFE;
+        ZS_U16(dtc_ncpl_6_) &= 0xFFFE;
 }
 
 /* the battery high enough and the valve's diagnosis not inhibited */
@@ -118,7 +118,7 @@ void Diag_DTC_P0016(const unsigned *rec)
     B(m, 0xE2) = Diag_DTC_AD_Mec_Ref_IVVT(r);
     if (B(m, 0xE2) != 0)
         dtc(8);
-    if (!(ZS_U16(dtc_st_grp_can) & 0x4000) && B(m, 0xE2) == 0 && !(ZS_U16(dtc_st_grp_can) & 0x8000) &&
+    if (!(ZS_U16(dtc_ncpl_5_) & 0x4000) && B(m, 0xE2) == 0 && !(ZS_U16(dtc_ncpl_5_) & 0x8000) &&
         B(m, 0xE7) == 0)
         dtc(0);
 }

@@ -38,7 +38,7 @@ void Imob_DTC_update_comms(void)
     DTC_Update_Immediate(0xD530, 0x590E);
     _putbit(TST(dtc_status_work, 6), lv_can_bus_off_err, 0);
     if (U8(dtc_done_p1696) & 0x20)
-        U16(dtc_st_grp_can) &= 0xFFFE;
+        U16(dtc_ncpl_5_) &= 0xFFFE;
 }
 
 void SMARTRA_auth_begin(void)

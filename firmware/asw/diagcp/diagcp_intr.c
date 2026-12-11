@@ -83,9 +83,9 @@ void _near DiagCP_SetFaultState(unsigned char r) __asm__("DIAGCP_SETFAULTSTATE")
 #define RATIO2 lv_err_maf_tps_ratio_2
 #define NOK    lv_diagcp_cdn_nok
 #define ACT    lv_act_diagcps
-#define GRP    ZS_U16(dtc_st_grp_cp)
+#define NCPL    ZS_U16(dtc_ncpl_2_)
 #define M06    ZS_U16(obd_mode06_avail)
-#define CAT    ZS_U16(lv_cat_f874)
+#define NENA    ZS_U16(dtc_nena_2_)
 #define STEP_TMR   ZS_U16(tmr_step_diagcp)
 #define SUMDIA sum_obd_diag_ram_sum_diagcp
 /* the leak DTCs: record, DTC table entry, the bit for lv_cps_err and the group;
@@ -123,7 +123,7 @@ unsigned char _near DiagCP_IntrState(void)
 {
     if (any_fault()) {
         _putbit(1, RATIO2, 13);
-        ZS_U16(lv_cat_f874) &= 0xC1BF;
+        ZS_U16(dtc_nena_2_) &= 0xC1BF;
         return 2;
     }
     _putbit(0, RATIO2, 13);
@@ -209,7 +209,7 @@ static void upd(unsigned rec, unsigned dtc, unsigned m)
     else
         lv_cps_err &= ~m;
     if (*(volatile unsigned char *)(rec + 10U) & 0x20)
-        GRP &= ~m;
+        NCPL &= ~m;
 }
 
 static void leak(unsigned k)
@@ -227,7 +227,7 @@ static void leak8(unsigned k)
 /* group and mode-06 availability bits cleared */
 static void both(unsigned m)
 {
-    GRP &= ~m;
+    NCPL &= ~m;
     M06 &= ~m;
 }
 
@@ -463,7 +463,7 @@ void _near DiagCP_St5(void)
         dtp_dif_cor_mod_6_sword = dtp_mv;
         ZS_U8(dtc_test_result) = 8;
         upd(0xD2E4, 0x5572, 0x40);
-        CAT &= 0xC3FF;
+        NENA &= 0xC3FF;
         intr_state_diagcp |= 0x4000;
         _putbit(1, NOK, 13);
         DiagCP_SetFaultState(2);
@@ -522,7 +522,7 @@ static void evac_leak(void)
         leak8(1);
         both(OTHERS(1));
     } else {
-        CAT &= ~LEAK_BIT(1);
+        NENA &= ~LEAK_BIT(1);
     }
 }
 
@@ -533,7 +533,7 @@ static void evac_end(void)
         leak8(0);
         both(OTHERS(0));
     } else {
-        CAT &= ~LEAK_BIT(0);
+        NENA &= ~LEAK_BIT(0);
     }
     sum_inc();
     stop();
@@ -662,7 +662,7 @@ void _near DiagCP_St7_EvacLeakMeas(void)
                 leak8(1);
                 both(OTHERS(1));
             } else {
-                CAT &= ~LEAK_BIT(1);
+                NENA &= ~LEAK_BIT(1);
             }
         }
         evac_end();

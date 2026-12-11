@@ -7,7 +7,7 @@
  * (Set_lv_cps_err) and the DTC refresh of all of them (dd1da). Per DTC
  * record (0D1DAH ...): its update, lv_lam_lim_1_err's bit from
  * dtc_status_work bit 6, and when its done byte (record + 0AH) has bit 5,
- * the DTC's bit in dtc_grp_lam cleared. The structure's +120H/+121H collect
+ * the DTC's bit in dtc_ncpl_1_ cleared. The structure's +120H/+121H collect
  * which checks ran (0EH: all three). Replaces vls_struct.a66. Callers
  * read no registers afterwards (tools/callers.py).
  */
@@ -28,8 +28,8 @@
 #define ctl state_lam_ctl
 #define puc lv_inh_int_puc_1
 #define lim lv_lam_lim_1_err
-#define F864 ZS_U16(dtc_grp_lam)
-#define F872 ZS_U16(g_f872)
+#define NCPL ZS_U16(dtc_ncpl_1_)
+#define NENA ZS_U16(dtc_nena_1_)
 #define RESULT ZS_U8(dtc_test_result)
 
 /* the records: status record, DTC descriptor */
@@ -42,11 +42,11 @@
 #define DOWN_PUC 0xD22E, 0x5454
 #define DOWN_B 0xD23C, 0x546A
 
-/* the DTC's bit in dtc_grp_lam cleared when its record is done */
+/* the DTC's bit in dtc_ncpl_1_ cleared when its record is done */
 static void done(unsigned rec, unsigned mask)
 {
     if (*(unsigned char *)(rec + 10) & 0x20)
-        F864 &= mask;
+        NCPL &= mask;
 }
 
 /* a record's update and its error bit in lv_lam_lim_1_err */
@@ -64,11 +64,11 @@ static void done(unsigned rec, unsigned mask)
 #define DEB_UP() deb(UP, c_abc_inc_vls_up, c_abc_max_vls_up, 3)
 #define DEB_DOWN() deb(DOWN, c_abc_inc_vls_down, c_abc_max_vls_down, 8)
 
-/* g_f872's bits cleared (with the ignition-on flags, unless IVVT) */
-static void clr_f872(unsigned mask)
+/* dtc_nena_1_'s bits cleared (with the ignition-on flags, unless IVVT) */
+static void clr_nena(unsigned mask)
 {
     if (TST(lv_ecu_stat, 9) && TST(lv_ecu_stat, 11) && !CAM)
-        F872 &= mask;
+        NENA &= mask;
 }
 
 void Set_lv_cps_err(void)
@@ -77,7 +77,7 @@ void Set_lv_cps_err(void)
     DTC_Update_Immediate(0xD2C8, 0x5546);
     _putbit(TST(dtc_status_work, 6), lv_cps_err, 4);
     if (ZS_U8(dtc_done_fsd) & 0x20)
-        ZS_U16(dtc_st_grp_cp) &= 0xFFEF;
+        ZS_U16(dtc_ncpl_2_) &= 0xFFEF;
 }
 
 /* the DTC multiplex value from its status nibble */
@@ -147,7 +147,7 @@ void Diag_DTC_VLS_Up_C(void)
         return;
     if (TST(lv_cps_err, 5) || TST(lv_cps_err, 6) || CAM || TST(lim, 13)) {
         if (!CAM)
-            F872 &= 0xFF7F;
+            NENA &= 0xFF7F;
         return;
     }
     if (!TST(lv_inh_fsd_cp, 7) && (TST(ctl, 3) || TST(ctl, 2)) && conf_cat_eff == 1)
@@ -228,7 +228,7 @@ void Diag_DTC_VLS_Up_Circuit(void)
         if (B(0x122) > c_t_lam_lim_aft_lscl && W(0x110) == 1 && !CAM)
             ZS_U8(dtc_done_vls_up) |= 0x20;
     } else if ((TST(lv_cps_err, 5) || TST(lv_cps_err, 6)) && !CAM) {
-        F872 &= 0xFFF7;
+        NENA &= 0xFFF7;
     }
     B(0x118) = 0;
     B(0x119) = 0;
@@ -252,7 +252,7 @@ high:
     if (TST(puc, 11)) {
         B(0x114) = 0;
         if (TST(lv_ecu_stat, 9) && TST(lv_ecu_stat, 11) && !CAM)
-            F872 &= 0xFFF7;
+            NENA &= 0xFFF7;
         goto out;
     }
     if (TST(lv_cp_set_close, 12)) {             /* the heater's closed loop */
@@ -270,7 +270,7 @@ high:
             B(0x114) = 0;
         } else if (TST(lim, 11) && teg_dyn <= c_temp_min_ls_up) {
             B(0x114) = 0;
-            F872 &= 0xFFF7;
+            NENA &= 0xFFF7;
         } else if (B(0x114) >= c_t_dly_vls_up_oc_diag && W(0xC6) > c_r_up_min_vls_up_oc) {
             B(0x120) |= 8;
             W(0x110) = 3;
@@ -290,8 +290,8 @@ high:
     }
 out:
     _putbit(TST(lv_cp_set_close, 7), lv_cp_set_close, 6);
-    if (!CAM && (F864 & 0x0008) && B(0x120) == 0x0E) {
-        F864 &= 0xFFF7;
+    if (!CAM && (NCPL & 0x0008) && B(0x120) == 0x0E) {
+        NCPL &= 0xFFF7;
         if (!TST(lim, 3))
             ZS_U16(obd_mode06_avail2) &= 0xFFF7;
     }
@@ -330,7 +330,7 @@ void Diag_DTC_VLS_Up_PUC(void)
         W(0x66) >= c_maf_int_max_vls_up_diag || CAM || lsh_up_bank_1_state_lsh_up != 4)
         return;
     if (TST(puc, 12) || CAM || TST(lim, 3) || (TST(lim, 11) && teg_dyn <= c_temp_min_ls_up)) {
-        clr_f872(0xFFCF);
+        clr_nena(0xFFCF);
         return;
     }
     if (W(0x6A) > c_vls_up_min_puc) {
@@ -339,14 +339,14 @@ void Diag_DTC_VLS_Up_PUC(void)
             return;
         deb_obd(UP_PUC, c_abc_inc_vls_up_puc, c_abc_max_vls_up_puc, 5);
         done(0xD1F6, 0xFFDF);
-        if (!(F864 & 0x0020) && TST(lim, 5))
+        if (!(NCPL & 0x0020) && TST(lim, 5))
             up_b(1);
     } else {
         if (CAM)
             return;
         deb_obd(UP_PUC, c_abc_inc_vls_up_puc, c_abc_max_vls_up_puc, 5);
         done(0xD1F6, 0xFFDF);
-        if (!(F864 & 0x0020) && !TST(lim, 5) && !(F864 & 0x0040) && !TST(lim, 6))
+        if (!(NCPL & 0x0020) && !TST(lim, 5) && !(NCPL & 0x0040) && !TST(lim, 6))
             up_b(0);
     }
 }
@@ -360,7 +360,7 @@ void Diag_DTC_VLS_Up_Stk(void)
         lsh_up_bank_1_state_lsh_up != 4)
         return;
     if (TST(puc, 13) || CAM || TST(lim, 3) || (TST(lim, 11) && teg_dyn <= c_temp_min_ls_up)) {
-        clr_f872(0xFFAF);
+        clr_nena(0xFFAF);
         return;
     }
     if (Sat_Sub_U16(W(0x76), W(0x78)) < c_vls_dif_bol_tol_min) {
@@ -369,14 +369,14 @@ void Diag_DTC_VLS_Up_Stk(void)
             return;
         deb_obd(UP_STK, c_abc_inc_vls_up_stk, c_abc_max_vls_up_stk, 6);
         done(0xD204, 0xFFBF);
-        if (!(F864 & 0x0040) && TST(lim, 6))
+        if (!(NCPL & 0x0040) && TST(lim, 6))
             up_b(2);
     } else {
         if (CAM)
             return;
         deb_obd(UP_STK, c_abc_inc_vls_up_stk, c_abc_max_vls_up_stk, 6);
         done(0xD204, 0xFFBF);
-        if (!(F864 & 0x0040) && !TST(lim, 6) && !(F864 & 0x0020) && !TST(lim, 5))
+        if (!(NCPL & 0x0040) && !TST(lim, 6) && !(NCPL & 0x0020) && !TST(lim, 5))
             up_b(0);
     }
 }
@@ -395,7 +395,7 @@ void Diag_DTC_VLS_Down(void)
     } else if (TST(puc, 15)) {
         B(0x116) = 0;
         B(0x117) = 0;
-        clr_f872(0xFEFF);
+        clr_nena(0xFEFF);
     } else if (B(0x116) < c_t_dly_vls_down_min_diag) {
         B(0x116)++;
         if (B(0x116) >= c_t_dly_vls_down_min_diag)
@@ -442,14 +442,14 @@ void Diag_DTC_VLS_Down(void)
             DEB_DOWN();
         }
     } else {
-        clr_f872(0xFEFF);
+        clr_nena(0xFEFF);
     }
 
     if (!TST(ls_down_cur_carrier, 0) || W(0x106) != 4 ||
         (temp_cat_word <= c_temp_cat_down_ls_ready && (CAM || TST(lim, 12)))) {
         B(0x115) = 0;
     } else if (TST(puc, 14)) {
-        clr_f872(0xFEFF);
+        clr_nena(0xFEFF);
         B(0x115) = 0;
     } else if (W(0x96) > c_vls_down_afl_diag && W(0x96) < c_vls_down_afr_diag) {   /* open circuit */
         if (B(0x115) < c_t_dly_vls_down_oc_diag) {
@@ -477,8 +477,8 @@ void Diag_DTC_VLS_Down(void)
             ZS_U8(dtc_done_vls_down) |= 0x20;
     }
 
-    if (!CAM && (F864 & 0x0100) && B(0x121) == 0x0E) {
-        F864 &= 0xFEFF;
+    if (!CAM && (NCPL & 0x0100) && B(0x121) == 0x0E) {
+        NCPL &= 0xFEFF;
         if (!TST(lim, 8))
             ZS_U16(obd_mode06_avail2) &= 0xFEFF;
     }
@@ -493,7 +493,7 @@ void Diag_DTC_VLS_Down_PUC(void)
         return;
     if (TST(lv_cat_diag_inh_1, 0) || CAM || TST(lim, 8) ||
         (TST(lim, 12) && temp_cat_word <= c_temp_cat_down_ls_ready)) {
-        clr_f872(0xF9FF);
+        clr_nena(0xF9FF);
         return;
     }
     if (W(0x96) > c_vls_down_min_puc) {
@@ -501,7 +501,7 @@ void Diag_DTC_VLS_Down_PUC(void)
         if (!CAM) {
             deb_obd(DOWN_PUC, c_abc_inc_vls_down_puc, c_abc_max_vls_down_puc, 9);
             done(0xD22E, 0xFDFF);
-            if (!(F864 & 0x0200) && TST(lim, 9)) {
+            if (!(NCPL & 0x0200) && TST(lim, 9)) {
                 RESULT = 1;
                 imm(DOWN_B, 10);
                 done(0xD23C, 0xFBFF);
@@ -510,7 +510,7 @@ void Diag_DTC_VLS_Down_PUC(void)
     } else if (!CAM) {
         deb_obd(DOWN_PUC, c_abc_inc_vls_down_puc, c_abc_max_vls_down_puc, 9);
         done(0xD22E, 0xFDFF);
-        if (!(F864 & 0x0200) && !TST(lim, 9) && !(ZS_U16(dtc_st_grp_cp) & 0x0008) && !TST(lv_cps_err, 3)) {
+        if (!(NCPL & 0x0200) && !TST(lim, 9) && !(ZS_U16(dtc_ncpl_2_) & 0x0008) && !TST(lv_cps_err, 3)) {
             imm(DOWN_B, 10);
             done(0xD23C, 0xFBFF);
         }

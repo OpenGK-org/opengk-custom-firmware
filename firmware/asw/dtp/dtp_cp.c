@@ -24,8 +24,8 @@ void DiagCP_SetDTC_d300(unsigned which, unsigned fault) __asm__("DIAGCP_SETDTC_D
 #define IDX ZS_U8(idx_cp_prs_ring)
 #define DTP_IDX ZS_U8(idx_dtp_ring)
 #define result ZS_U8(dtc_test_result)
-#define GRP ZS_U16(dtc_st_grp_cp)
-#define F874 ZS_U16(lv_cat_f874)
+#define NCPL ZS_U16(dtc_ncpl_2_)
+#define NENA ZS_U16(dtc_nena_2_)
 
 void _near Acq_DiagCP_Pressure(void)
 {
@@ -51,7 +51,7 @@ void _near Fill_DTP_Ring(int p)
 #define DONE(bit, done, keep) do { \
         _putbit(TST(dtc_status_work, 6), lv_cps_err, bit); \
         if (ZS_U8(done) & 0x20) \
-            GRP &= (keep); \
+            NCPL &= (keep); \
     } while (0)
 #define SENSOR() do { \
         DTC_Update_Debounced(0xD2F2, 0x5588, c_abc_inc_dtp_sens, c_abc_max_dtp_sens); \
@@ -134,7 +134,7 @@ static void window(void)
     maf_cps_dif_diag = Sat_Sub_U16(maf_cps_max_diag, maf_cps_min_diag);
     if ((lv_cps_err & 0x02C0) || (lv_cam_err & 0x0180) || (lv_inh_int_puc_1 & 0x0060)) {
         window_reset();
-        F874 &= 0xFEFF;
+        NENA &= 0xFEFF;
     } else if (nr_dtp_con_diag_sample != 0) {
         nr_dtp_con_diag_sample--;
     } else {
@@ -156,7 +156,7 @@ void DiagCP_Acq_Dtp(void)
     if (!TST(lv_cdn_diag_maf_dif_ch_int, 11) && TST(lv_ecu_stat, 12) && tam >= c_tam_min_diagcp)
         window();
     if (TST(lv_cps_err, 8)) {
-        F874 &= 0xFDFF;
+        NENA &= 0xFDFF;
     } else if (cdn_dtp_noise_state_diag == 1) {
         DiagCP_SetDTC_d300(1, 0);
         cdn_dtp_noise_state_diag = 3;

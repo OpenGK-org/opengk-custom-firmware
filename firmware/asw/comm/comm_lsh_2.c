@@ -72,7 +72,7 @@ void Calc_LSH_Up_OBD2_Temp(unsigned r9 __attribute__((c166_regparam("R9"))))
     if (TST(lv_cat_diag_inh_1, 8)) {
         restart(r, 3);
         if (!TST(lv_cam_ad_di_ivvt, 9))
-            ZS_U16(g_f872) &= 0xDFFF;
+            ZS_U16(dtc_nena_1_) &= 0xDFFF;
         return;
     }
     if (teg_dyn > c_temp_min_lsh_up_obd2) {
