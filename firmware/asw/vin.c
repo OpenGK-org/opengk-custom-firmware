@@ -23,7 +23,7 @@ void Set_Dc341_ec8(void) __asm__("SET_DC341_EC8");
 
 #define VIN(i) (*(const unsigned char _far *)_mkfp(0x3E1DU + (i), 0))
 
-void Reset_Dcdc2_eb0(void)
+void Reset_Cam_Edge_Diag(void)
 {
     ZS_U16(cam_1_edge_ctr_prev) = cam_1_edge_ctr;
     _putbit(0, lv_crk_tooth_err, 10);

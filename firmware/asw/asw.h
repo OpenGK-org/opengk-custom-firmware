@@ -85,7 +85,7 @@ void Calc_Seg_Timing(void) __asm__("CALC_SEG_TIMING");
 void Tail_f0b7bc8_bf8(void) __asm__("TAIL_F0B7BC8_BF8");
 
 /* crk.c */
-void Dec_Dc346_SegCtr(void) __asm__("DEC_DC346_SEGCTR");
+void Dec_Ctr_Seg_Cam_Lih(void) __asm__("DEC_CTR_SEG_CAM_LIH");
 void Diag_DTC_Crk(void) __asm__("DIAG_DTC_CRK");
 void Reset_Df627_d54(void) __asm__("RESET_DF627_D54");
 void Reset_Dfaae_b84(void) __asm__("RESET_DFAAE_B84");
@@ -185,7 +185,7 @@ void Diag_IGC_Dur(void) __asm__("DIAG_IGC_DUR");
 
 /* ivs.c */
 void Calc_AirPath_Sp(void) __asm__("CALC_AIRPATH_SP");
-void Reset_Dc5dc_b9c(void) __asm__("RESET_DC5DC_B9C");
+void Reset_IVS_Mdl(void) __asm__("RESET_IVS_MDL");
 
 /* knks.c */
 void Diag_Knks_Cond(void) __asm__("DIAG_KNKS_COND");
@@ -303,7 +303,7 @@ void Calc_TQ_Req_Tra(void) __asm__("CALC_TQ_REQ_TRA");
 void Init_TOil_Model(void) __asm__("INIT_TOIL_MODEL");
 
 /* vin.c */
-void Reset_Dcdc2_eb0(void) __asm__("RESET_DCDC2_EB0");
+void Reset_Cam_Edge_Diag(void) __asm__("RESET_CAM_EDGE_DIAG");
 void Reset_lv_crk_tooth_err_ece(void) __asm__("RESET_LV_CRK_TOOTH_ERR_ECE");
 void Set_Conf_VIN_Diag(unsigned r8 __attribute__((c166_regparam("R8"))))
     __asm__("SET_CONF_VIN_DIAG");

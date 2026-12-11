@@ -45,7 +45,7 @@ void Diag_CAN_BusOff(void)
             _putbit(0, can_fd9e, 6);
             if (!TST(U16(state_out_req), 0))
                 _putbit(1, P6, RELAY);
-            Reset_Dc2b4_028();
+            Reset_Rly_Main_Diag();
         }
         if (!TST(U16(lv_er_carb_b4), 13))
             return;
@@ -68,7 +68,7 @@ void Diag_CAN_BusOff(void)
         if (U8(pwl_dly_ctr) != 0)
             U8(pwl_dly_ctr)--;
         _putbit(0, U16(lv_er_carb_b4), 13);
-        Reset_Dc2b4_028();
+        Reset_Rly_Main_Diag();
         return;
     }
 
@@ -76,7 +76,7 @@ void Diag_CAN_BusOff(void)
         _putbit(1, can_fd9e, 6);
         if (!TST(U16(state_out_req), 0))
             _putbit(0, P6, RELAY);
-        Reset_Dc2b4_028();
+        Reset_Rly_Main_Diag();
     } else if (TST(P6, RELAY)) {
         _putbit(1, can_fd9e, 6);
         if (!TST(U16(state_out_req), 0))
@@ -87,7 +87,7 @@ void Diag_CAN_BusOff(void)
         _putbit(1, P6, RELAY);
     }
     if (TST(U16(state_out_req), 0) || !TST(can_fd58, 9) || U8(v_igk) <= c_v_igk_rly_main_diag) {
-        Reset_Dc2b4_028();
+        Reset_Rly_Main_Diag();
     } else if (DELAY != 0) {
         DELAY--;
     } else {
@@ -113,7 +113,7 @@ void Diag_CAN_BusOff(void)
     }
 }
 
-void Reset_Dc2b4_028(void)
+void Reset_Rly_Main_Diag(void)
 {
     DELAY = c_t_dly_rly_main_diag;
     TEST = c_t_rly_main_diag;

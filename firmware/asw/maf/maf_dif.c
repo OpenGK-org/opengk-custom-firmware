@@ -268,7 +268,7 @@ void Diag_MAF_TPS_Ratio_d1be(void)
     Reset_lv_ch_294();
     Reset_ti_ch_9f0();
     ClrBits_lv_carb_err_0ba();
-    Reset_Dc534_d9a();
+    Reset_ER_Std_Av();
     Reset_ti_er_ad_f4a();
     Reset_iga_er_ad_add_b4a();
     ClrBits_lv_ch_060();
@@ -315,7 +315,7 @@ void Diag_MAF_TPS_Ratio_d1be(void)
     Reset_LS_State_Group_1();
     Calc_FSD_OBD2_Ratio();
     Reset_WallFilm_TI();
-    Reset_Dcdc2_eb0();
+    Reset_Cam_Edge_Diag();
     IVVT_Reset_CamSp();
     Acq_TOIL();
     Reset_sum_maf_tps_plaus_diag_2_9f0();

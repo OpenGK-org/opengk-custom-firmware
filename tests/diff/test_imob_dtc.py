@@ -1,4 +1,4 @@
-"""asw/imob/imob_dd506bbbbbbb.c against the assembly it replaced
+"""asw/imob/imob_dtc.c against the assembly it replaced
 (imob_dd506bbbbbbb.a66).
 
 The counters and the answer byte are small or random, the flag words
@@ -15,7 +15,7 @@ REF = "5f8d2d2"     # last commit with the assembly version
 
 
 def inputs(rng):
-    v = {ram("diag_ca3c"): bytes([rng.choice((0, 1, 2, 3, rng.getrandbits(8)))]),
+    v = {ram("ctr_cmd_tries_imob"): bytes([rng.choice((0, 1, 2, 3, rng.getrandbits(8)))]),
          ram("imob_auth_state"): bytes([rng.choice((0, 1, 2, 3, 4, rng.getrandbits(8)))]),
          ram("ans_err_com_imob"): bytes([rng.choice((0, 0, 1, 2, 3, rng.getrandbits(8)))]),
          ram("smartra_cmd"): bytes([rng.choice((0, 1, 3, 4, 6, rng.getrandbits(8)))])}

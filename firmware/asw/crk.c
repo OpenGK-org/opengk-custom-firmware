@@ -107,7 +107,7 @@ void Set_lv_crk_tooth_err(void)
     }
 }
 
-void Dec_Dc346_SegCtr(void)
+void Dec_Ctr_Seg_Cam_Lih(void)
 {
     if (!TST(lv_pl, 2))
         ZS_U8(ctr_seg_cam_lih) = c_seg_cam_lih_diag;

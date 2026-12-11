@@ -24,5 +24,5 @@ def inputs(rng):
 
 TESTS = [
     Case("Calc_AirPath_Sp", inputs, returns=(), runs=2500),
-    Case("Reset_Dc5dc_b9c", returns=(), runs=100),
+    Case("Reset_IVS_Mdl", returns=(), runs=100),
 ]

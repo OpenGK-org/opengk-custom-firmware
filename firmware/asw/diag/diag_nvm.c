@@ -37,7 +37,7 @@
 
 void NVM_Save_s00c(void) __asm__("NVM_SAVE_S00C");
 void Store_TRT_NVM(void) __asm__("STORE_TRT_NVM");
-void Inc_Ctr_f896_NVM(void) __asm__("INC_CTR_F896_NVM");
+void Inc_Ctr_NVM_Saves(void) __asm__("INC_CTR_NVM_SAVES");
 void NVM_Save_s56a(void) __asm__("NVM_SAVE_S56A");
 void Calc_ECU_Diag_SF_2(void) __asm__("CALC_ECU_DIAG_SF_2");
 
@@ -69,10 +69,10 @@ void Store_TRT_NVM(void)
     trt_word -= 2;
 }
 
-void Inc_Ctr_f896_NVM(void)
+void Inc_Ctr_NVM_Saves(void)
 {
-    ZS_U32(diag_f896)++;
-    nvm_write(6, diag_f896__addr, 4);
+    ZS_U32(ctr_nvm_saves)++;
+    nvm_write(6, ctr_nvm_saves__addr, 4);
 }
 
 void NVM_Save_s56a(void)
@@ -85,16 +85,16 @@ void NVM_Save_s56a(void)
 void Calc_ECU_Diag_SF_2(void)
 {
     if (TST(can_fd58, 0)) {
-        ZS_U16(diag_f896) = NVM_U16(6);
-        ZS_U16(diag_f898) = NVM_U16(8);
+        ZS_U16(ctr_nvm_saves) = NVM_U16(6);
+        ZS_U16(ctr_nvm_saves_hi) = NVM_U16(8);
     } else {
-        ZS_U32(diag_f896) = 0;
+        ZS_U32(ctr_nvm_saves) = 0;
     }
     ZS_U16(nvm_blk_off) = ZS_U16(bl_cur_addr_lo);
     ZS_U16(nvm_blk_pag) = ZS_U16(bl_cur_addr_hi);
     ecu_diag_sf_word &= 0xFFBF;
     Store_TRT_NVM();
-    Inc_Ctr_f896_NVM();
+    Inc_Ctr_NVM_Saves();
     if (!(ZS_U8(lv_sched_diag_inh) & 1)) {
         NVM_Save_s1a8();
         NVM_Save_s1a4();

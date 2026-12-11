@@ -429,7 +429,7 @@ void _near DiagCP_St4(void)
     mv = dtp_mv;
     dtp_ofs += mv;
     dtp_sword = Sat_Sub_S16(dtp_sword, mv);
-    Delay_Dc397(dtp_sword);
+    Fill_DTP_Ring(dtp_sword);
     state_diagcp = 6;
     ctr_sum_dtp = 0;
     tot_dif_sig_bas = 0;

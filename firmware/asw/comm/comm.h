@@ -131,7 +131,7 @@ unsigned long Calc_CatHeat_State(void) __asm__("CALC_CATHEAT_STATE");
 void Diag_CAN_BusOff(void) __asm__("DIAG_CAN_BUSOFF");
 void Diag_Lam_Lim_d1cc(void) __asm__("DIAG_LAM_LIM_D1CC");
 unsigned Is_CCP_Active(void) __asm__("IS_CCP_ACTIVE");
-void Reset_Dc2b4_028(void) __asm__("RESET_DC2B4_028");
+void Reset_Rly_Main_Diag(void) __asm__("RESET_RLY_MAIN_DIAG");
 unsigned RetC_1_142(void) __asm__("RETC_1_142");
 unsigned RetC_1_14c(void) __asm__("RETC_1_14C");
 unsigned RetC_1_156(void) __asm__("RETC_1_156");

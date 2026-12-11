@@ -141,7 +141,7 @@ void Calc_CDN_Diag_MAF_Cond(void)
         Calc_TI_Cor_IVVT();
         Calc_ER_Std();
     }
-    Dec_Dc346_SegCtr();
+    Dec_Ctr_Seg_Cam_Lih();
     Diag_MAF_Dif_CH();
 }
 

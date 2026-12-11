@@ -39,7 +39,7 @@ def inputs(rng):
          ram("cam_1_edge_ctr"): w(ctr), ram("cam_1_edge_ctr_prev"): w(rng.choice((ctr - 1, ctr - 1, ctr, rng.getrandbits(16)))),
          ram("cam_1_level"): b(rng.choice((0, 1))), ram("cam_err_lih"): b(rng.choice((0, 0, 1))),
          ram("abc_cam"): b(rng.choice((0, 1, 2, mx - 1, mx, rng.getrandbits(8)))),
-         ram("ctr_seg_cam_lih"): b(rng.choice((0, 0, 1))), ram("diag_c345"): b(rng.getrandbits(3)),
+         ram("ctr_seg_cam_lih"): b(rng.choice((0, 0, 1))), ram("ctr_cam_diag_eng_stop"): b(rng.getrandbits(3)),
          ram("n_grd"): b(rng.randint(-20, 20)), ram("n_C93C"): w(rng.getrandbits(16)),
          ram("n_sp_is_max"): w(rng.getrandbits(14)), ram("dtc_test_result"): b(0),
          ram("state_fuel_req"): b(rng.getrandbits(8)),

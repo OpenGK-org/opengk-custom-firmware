@@ -14,7 +14,7 @@
 
 #define cmd     ZS_U8(smartra_cmd)
 #define result  ZS_U8(dtc_test_result)
-#define tries   ZS_U8(diag_ca3c)
+#define tries   ZS_U8(ctr_cmd_tries_imob)
 #define auth    ZS_U8(imob_auth_state)
 
 /* one ECU DTC: lv_ecu_err bit 'bit' from its status, the group's bit off

@@ -60,3 +60,11 @@ Diag_DTC_dd506bbbb Imob_Lih_Digit
 Diag_DTC_dd506bbbbb Imob_Lih_Press
 Diag_DTC_dd506bbbbbb Imob_Learn_Result
 Diag_DTC_dd506bbbbbbb Diag_DTC_Imob
+Dec_Dc346_SegCtr Dec_Ctr_Seg_Cam_Lih
+Delay_Dc397 Fill_DTP_Ring
+Reset_Dc2b4_028 Reset_Rly_Main_Diag
+Reset_Dc534_d9a Reset_ER_Std_Av
+Reset_Dc5dc_b9c Reset_IVS_Mdl
+Reset_Dc79e_8fa Reset_Lam_Dly_T_Dly_I
+Reset_Dcdc2_eb0 Reset_Cam_Edge_Diag
+Inc_Ctr_f896_NVM Inc_Ctr_NVM_Saves

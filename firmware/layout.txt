@@ -129,7 +129,7 @@ region B 0xB0000 0xC0000
     asw/sys/sys_er.c
     asw/imob/imob_bw.c
     asw/imob/imob_fail.c
-    asw/imob/imob_dd506bbbbbbb.c
+    asw/imob/imob_dtc.c
     asw/imob/imob_fmy.c
     asw/imob/imob_warn.c
     asw/imob/imob_smartra_4.c

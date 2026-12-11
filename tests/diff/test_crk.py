@@ -47,5 +47,5 @@ TESTS = [Case("Set_Dc341_CamErr", inputs, returns=(), runs=300),
          Case("Reset_Dfaae_b84", inputs, returns=(), runs=100),
          Case("Diag_DTC_Crk", inputs, returns=(), runs=8000),
          Case("Set_lv_crk_tooth_err", inputs, returns=(), runs=2000),
-         Case("Dec_Dc346_SegCtr", inputs, returns=(), runs=500),
+         Case("Dec_Ctr_Seg_Cam_Lih", inputs, returns=(), runs=500),
          Case("Reset_Df627_d54", inputs, returns=(), runs=200)]

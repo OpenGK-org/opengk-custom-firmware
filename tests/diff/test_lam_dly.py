@@ -72,5 +72,5 @@ def inputs(rng):
 TESTS = [Case("Calc_Cat_VLS_Diag", inputs, returns=(), runs=5000),
          Case("Calc_MAF_MMV_Dly", inputs, returns=(), runs=8000),
          Case("Filt_Lam_Dly_I_Ad", inputs, returns=(), runs=500),
-         Case("Reset_Dc79e_8fa", inputs, returns=(), runs=100),
+         Case("Reset_Lam_Dly_T_Dly_I", inputs, returns=(), runs=100),
          Case("Calc_Lam_Dly_CatFac", inputs, returns=(), runs=500)]

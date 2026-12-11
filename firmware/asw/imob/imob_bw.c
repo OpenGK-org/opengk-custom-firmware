@@ -105,7 +105,7 @@ static void reset(void)
     _putbit(0, BW, 3);
     _putbit(0, BW, 4);
     _putbit(0, FMY, 9);
-    U8(diag_ca3c) = 0;
+    U8(ctr_cmd_tries_imob) = 0;
     _putbit(0, BW, 11);
 }
 

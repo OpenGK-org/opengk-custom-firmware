@@ -5,7 +5,7 @@
  * air-mass spans over a sample count) and its DTC, the noise DTC, and the
  * pressure (dtp_sword, a 4-entry ring at 0F80EH, its mean dtp_mv by
  * Div_S32_Signed in R4:R5 and R10:R11, compiler issue 41). Replaces
- * dtp_cp.a66; Acq_DiagCP_Pressure and Delay_Dc397 are near (CALLA, RET).
+ * dtp_cp.a66; Acq_DiagCP_Pressure and Fill_DTP_Ring are near (CALLA, RET).
  * Callers read no registers afterwards beyond R6-R9 (tools/callers.py).
  */
 #include <c166.h>
@@ -36,7 +36,7 @@ void _near Acq_DiagCP_Pressure(void)
     } while (IDX != 0);
 }
 
-void _near Delay_Dc397(int p)
+void _near Fill_DTP_Ring(int p)
 {
     DTP_IDX = 4;
     do {

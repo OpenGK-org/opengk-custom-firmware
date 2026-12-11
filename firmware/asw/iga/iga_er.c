@@ -213,7 +213,7 @@ void Calc_ER_Std(void)
     }
 }
 
-void Reset_Dc534_d9a(void)
+void Reset_ER_Std_Av(void)
 {
     std_av_lo = 0;
     er_std_av_sword_1_ = 0;

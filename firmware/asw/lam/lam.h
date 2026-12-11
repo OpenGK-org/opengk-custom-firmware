@@ -24,7 +24,7 @@ void Calc_Cat_VLS_Diag(void) __asm__("CALC_CAT_VLS_DIAG");
 void Calc_Lam_Dly_CatFac(void) __asm__("CALC_LAM_DLY_CATFAC");
 void Calc_MAF_MMV_Dly(void) __asm__("CALC_MAF_MMV_DLY");
 void Filt_Lam_Dly_I_Ad(void) __asm__("FILT_LAM_DLY_I_AD");
-void Reset_Dc79e_8fa(void) __asm__("RESET_DC79E_8FA");
+void Reset_Lam_Dly_T_Dly_I(void) __asm__("RESET_LAM_DLY_T_DLY_I");
 
 /* lam_ls.c */
 void Calc_LS_Up_Amplitude(void) __asm__("CALC_LS_UP_AMPLITUDE");

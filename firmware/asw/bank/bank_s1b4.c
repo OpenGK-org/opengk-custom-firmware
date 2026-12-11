@@ -71,7 +71,7 @@ void LamAdapt_TI_NVM_Restore(void)
         fac_mmv = 0;
         cat_diag = 0;
         dly_ad = 0;
-        ZS_U16(g_c79e) = 0;
+        ZS_U16(lam_bank_1_lam_dly_t_dly_i_lo) = 0;
         dly_w = 0;
         return;
     }
@@ -97,7 +97,7 @@ void Reset_ctr_cold_st_b96(void)
     fac_mmv = 0;
     cat_diag = 0;
     dly_ad = 0;
-    ZS_U16(g_c79e) = 0;
+    ZS_U16(lam_bank_1_lam_dly_t_dly_i_lo) = 0;
     dly_w = 0;
 }
 
@@ -111,7 +111,7 @@ void Lam_Adapt_Init_NVM(void)
     if (conf_lam == 0) {
         cat_diag = 0;
         dly_ad = 0;
-        ZS_U16(g_c79e) = 0;
+        ZS_U16(lam_bank_1_lam_dly_t_dly_i_lo) = 0;
         dly_w = 0;
     } else if (conf_cat_eff == 1) {
         restore_cat_dly();

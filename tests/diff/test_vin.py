@@ -36,5 +36,5 @@ def inputs(rng):
 
 
 TESTS = [Case(f, inputs, returns=(), runs=r) for f, r in
-         (("Reset_Dcdc2_eb0", 300), ("Set_Dc341_ec8", 50), ("Reset_lv_crk_tooth_err_ece", 50),
+         (("Reset_Cam_Edge_Diag", 300), ("Set_Dc341_ec8", 50), ("Reset_lv_crk_tooth_err_ece", 50),
           ("Set_Conf_VIN_Diag", 3000))]

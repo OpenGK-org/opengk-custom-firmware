@@ -505,8 +505,8 @@ EXTERN  OBD_M01_PID31_DistSinceClear:NEAR, OBD_M01_PID32_EvapVaporPressure:NEAR,
 EXTERN  OBD_M01_PID3E_CatTemp_B2S1:NEAR, OBD_M01_PID40_SupportedPID_41_60:NEAR, OBD_M01_PID41_MonitorStatus_ThisCycle:NEAR, OBD_M01_PID42_CtrlModuleVoltage:NEAR
 EXTERN  OBD_M01_PID43_AbsoluteLoad:NEAR, OBD_M01_PID44_CmdEquivRatio:NEAR, OBD_M01_PID45_RelThrottlePos:NEAR, OBD_M01_PID46_AmbientAirTemp:NEAR
 EXTERN  OBD_M01_PID4D_TimeMILOn:NEAR, OBD_M01_PID4E_TimeSinceDTCClear:NEAR, OBD_Set_SysFlags:NEAR, ProgSession_StateMachine_VbGated:NEAR
-EXTERN  Reset_Adapt_Group:NEAR, Reset_Adapt_Group_2:NEAR, Reset_CAN_AsrAbs:NEAR, Reset_Dc2b4_028:NEAR
-EXTERN  Reset_Dc2b6_e9a:NEAR, Reset_Dcdc2_eb0:NEAR, Reset_Df4dd_6b4:NEAR, Reset_cp_norm_deac_state_d74:NEAR
+EXTERN  Reset_Adapt_Group:NEAR, Reset_Adapt_Group_2:NEAR, Reset_CAN_AsrAbs:NEAR, Reset_Rly_Main_Diag:NEAR
+EXTERN  Reset_Dc2b6_e9a:NEAR, Reset_Cam_Edge_Diag:NEAR, Reset_Df4dd_6b4:NEAR, Reset_cp_norm_deac_state_d74:NEAR
 EXTERN  Reset_fuel_flow_add_ad_cp_9be:NEAR, Reset_lv_diagcp_cdn_nok_1f8:NEAR, Reset_lv_err_maf_tps_ratio_2_110:NEAR, Reset_lv_fmy_imob_f86:NEAR
 EXTERN  Reset_sum_maf_tps_plaus_diag_2_9f0:NEAR, Reset_tco_rest_6ba:NEAR, Reset_trt_word_40c:NEAR, Reset_uVar1_980:NEAR
 EXTERN  RetC_5_4ba:NEAR, RetC_6_704:NEAR, RetC_fe_85e:NEAR, RetC_fe_936:NEAR
@@ -1337,7 +1337,7 @@ T_A11F8:
         DW      SOF Set_Dc341_ec8, SEG Set_Dc341_ec8          ; 0xA12AC
         DB      04DH,002H,012H,000H,040H,003H,040H,003H,040H,003H,04BH,0C2H,0ECH,0F4H,0A4H,0F4H
         DB      074H,0F5H
-        DW      SOF Reset_Dcdc2_eb0, SEG Reset_Dcdc2_eb0          ; 0xA12C2
+        DW      SOF Reset_Cam_Edge_Diag, SEG Reset_Cam_Edge_Diag          ; 0xA12C2
         DB      046H,002H,012H,000H,000H,000H,000H,000H,000H,000H
         DB      04BH,0C2H,02BH,0CCH,0A4H,0F4H,074H,0F5H
         DW      SOF Set_t_vs_min_diag_788, SEG Set_t_vs_min_diag_788          ; 0xA12D8
@@ -1571,7 +1571,7 @@ T_A11F8:
         DW      SOF Nop_da69e, SEG Nop_da69e          ; 0xA1960
         DB      06CH,002H,000H,000H,060H,005H,060H,005H,060H,005H,075H,0F5H
         DB      074H,0F5H,0A4H,0F4H,05AH,0C3H
-        DW      SOF Reset_Dc2b4_028, SEG Reset_Dc2b4_028          ; 0xA1976
+        DW      SOF Reset_Rly_Main_Diag, SEG Reset_Rly_Main_Diag          ; 0xA1976
         DB      06DH,002H,018H,000H,001H,0C0H
         DB      001H,0C0H,001H,0C0H,04BH,0C2H,02BH,0CCH,0A4H,0F4H,074H,0F5H
         DW      SOF Reset_CAN_AsrAbs, SEG Reset_CAN_AsrAbs          ; 0xA198C

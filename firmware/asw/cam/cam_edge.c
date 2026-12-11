@@ -98,14 +98,14 @@ void _near Diag_DTC_Cam(void)
            engine stops at most */
         if (cam_err_lih != 0 &&
             (U8(ctr_seg_cam_lih) != 0 || Sat_Add_U16_FFFF(c_n_cam_lih_diag, n_sp_is_max) >= n_C93C ||
-             (int)Abs_S16_Simple(n_grd) >= c_n_grd_cam_lih_diag || U8(diag_c345) >= c_cam_diag_eng_stop_max))
+             (int)Abs_S16_Simple(n_grd) >= c_n_grd_cam_lih_diag || U8(ctr_cam_diag_eng_stop) >= c_cam_diag_eng_stop_max))
             return;
         if (debounce == 0 || --debounce != 0)
             return;
         dtc();
         _putbit(1, lv_crk_tooth_err, 6);
         if (cam_err_lih != 0) {
-            U8(diag_c345)++;
+            U8(ctr_cam_diag_eng_stop)++;
             U8(lv_sched_diag_inh) |= 0x10;
         }
         return;

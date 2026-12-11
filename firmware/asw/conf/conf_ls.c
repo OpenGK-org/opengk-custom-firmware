@@ -54,7 +54,7 @@ void Reset_LS_State_Group_4(void)
         return;
     Reset_lam_bank_1_lam_up_ti_ad_ad_c6c();
     if (conf_cat_eff == 1)
-        Reset_Dc79e_8fa();
+        Reset_Lam_Dly_T_Dly_I();
 }
 
 void Reset_LS_State_Group_3(void)

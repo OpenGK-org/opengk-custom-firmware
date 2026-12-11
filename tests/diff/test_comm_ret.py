@@ -78,7 +78,7 @@ def flags(rng):
 
 
 TESTS = [Case("Diag_CAN_BusOff", bus_off, returns=("P6",), runs=10000),
-         Case("Reset_Dc2b4_028", bus_off, returns=(), runs=300),
+         Case("Reset_Rly_Main_Diag", bus_off, returns=(), runs=300),
          Case("Diag_Lam_Lim_d1cc", lam_lim, returns=(), runs=8000),
          Case("Calc_CatHeat_State", flags, returns=("R4", "R5"), runs=100),
          Case("Is_CCP_Active", flags, returns=("R4",), runs=500),

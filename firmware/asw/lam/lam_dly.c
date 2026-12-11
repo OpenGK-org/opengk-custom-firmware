@@ -146,9 +146,9 @@ void Filt_Lam_Dly_I_Ad(void)
         Interp_S16(lam_bank_1_lam_dly_t_dly_i_ad, lam_bank_1_lam_dly_t_dly_i_sword_1_, c_crlc_dly_ad);
 }
 
-void Reset_Dc79e_8fa(void)
+void Reset_Lam_Dly_T_Dly_I(void)
 {
-    ZS_U16(g_c79e) = 0;
+    ZS_U16(lam_bank_1_lam_dly_t_dly_i_lo) = 0;
     lam_bank_1_lam_dly_t_dly_i_sword_1_ = 0;
 }
 

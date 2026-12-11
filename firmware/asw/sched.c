@@ -68,7 +68,7 @@ void SMARTRA_Phase_Sync(void)
     if (lv_conf_mis & (1U << 2))
         ClrBits_lv_er_carb_b4_c7c();
     Reset_ISA();
-    Reset_Dc5dc_b9c();
+    Reset_IVS_Mdl();
     Reset_ar_red_bas_thr_ivs_522();
     Init_GearRatio();
     Init_ISC_State();

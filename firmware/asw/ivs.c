@@ -14,7 +14,7 @@
 #define IP_OPG_BAS_ISA  IP3D(0x45E6)    /* over n_C93C, ar_red_sp_isa */
 #define IP_OPG_CRLC     IP2D(0x45DE)    /* over maf_ratio_isa, byte */
 
-void Reset_Dc5dc_b9c(void)
+void Reset_IVS_Mdl(void)
 {
     opg_mdl = 0;
     opg_sp_mdl_isa = 0;

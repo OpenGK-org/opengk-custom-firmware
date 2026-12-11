@@ -113,7 +113,7 @@ void Set_Out_FuelReq_3(void)
     Clamp_IGC_Dur_Min_2();
     if (ZS_U8(dbc_rly_efp) <= 2)
         ZS_U8(dbc_rly_efp) = 2;
-    Reset_Dc2b4_028();
+    Reset_Rly_Main_Diag();
     Calc_IGC_Dur_Fault();
     Calc_MTV_Ctr();
     Acq_TOIL();

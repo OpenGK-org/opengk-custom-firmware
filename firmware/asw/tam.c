@@ -70,12 +70,12 @@ void Acq_TAM_2(void)
 
 void Calc_TAM_Min_DiagCP_9958(void)
 {
-    ZS_U8(diag_c265) = tam;
+    ZS_U8(tam_prev) = tam;
     Acq_TAM_2();
     if (TST(lv_err_pres_mwss, 10)) {
         if (tam < tam_min_diagcp)
             tam_min_diagcp = tam;
-    } else if (tam != ZS_U8(diag_c265)) {
+    } else if (tam != ZS_U8(tam_prev)) {
         _putbit(1, lv_err_pres_mwss, 11);
     }
 }

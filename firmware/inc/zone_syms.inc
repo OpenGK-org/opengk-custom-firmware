@@ -392,7 +392,7 @@ t_tam1                       EQU  0C262H
 t_tam2                       EQU  0C263H
 ;@a2l MEASUREMENT UBYTE conv=cv_degc_3 fmt=6.2
 tam_min_diagcp               EQU  0C264H
-diag_c265                    EQU  0C265H
+tam_prev                     EQU  0C265H
 ;@a2l MEASUREMENT SBYTE conv=cv_none_27 fmt=6.3
 ti_is                        EQU  0C266H
 ;@a2l MEASUREMENT SBYTE conv=cv_none_27 fmt=6.3
@@ -715,7 +715,7 @@ cam_fall_av                  EQU  0C342H
 cam_rise_av                  EQU  0C343H
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=3.0
 nr_pat_eng_rev               EQU  0C344H
-diag_c345                    EQU  0C345H
+ctr_cam_diag_eng_stop        EQU  0C345H
 ctr_seg_cam_lih              EQU  0C346H
 crank_tim_1                  EQU  0C347H
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=2.0
@@ -1584,7 +1584,7 @@ g_c78a                       EQU  0C78AH
 lam_bank_1_lam_dly_t_lam_dly EQU  0C794H
 ;@a2l MEASUREMENT SWORD conv=cv_ms_4 fmt=7.2
 lam_bank_1_lam_dly_t_dly_i_ad EQU  0C796H
-g_c79e                       EQU  0C79EH
+lam_bank_1_lam_dly_t_dly_i_lo EQU  0C79EH
 ;@a2l MEASUREMENT SWORD conv=cv_ms_4 fmt=7.2
 lam_bank_1_lam_dly_t_dly_i_sword_1_ EQU  0C7A0H
 ;@a2l MEASUREMENT UBYTE conv=cv_none_4 fmt=5.3
@@ -2115,7 +2115,7 @@ imob_data_ram_ctr_sdr_4_imob EQU  0CA34H
 smartra_lcg_seed             EQU  0CA36H
 smartra_lcg_const            EQU  0CA38H
 bw_imob_dflt                 EQU  0CA3AH
-diag_ca3c                    EQU  0CA3CH
+ctr_cmd_tries_imob           EQU  0CA3CH
 inj_cc_0                     EQU  0CA3EH
 imob_ca40                    EQU  0CA40H
 imob_ca42                    EQU  0CA42H
@@ -4394,8 +4394,8 @@ nvm_blk_off                  EQU  0F890H
 nvm_blk_pag                  EQU  0F892H
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=2.0
 conf_ad_rst                  EQU  0F894H
-diag_f896                    EQU  0F896H
-diag_f898                    EQU  0F898H
+ctr_nvm_saves                EQU  0F896H
+ctr_nvm_saves_hi             EQU  0F898H
 ;@a2l MEASUREMENT UWORD conv=cv_s_3 fmt=6.0
 t_ast_obd                    EQU  0F89AH
 lv_ti_f89c                   EQU  0F89CH

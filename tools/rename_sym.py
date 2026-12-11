@@ -33,7 +33,8 @@ def files():
 
 
 def word(name):
-    return re.compile(r"(?<![\w$])" + re.escape(name) + r"(?![\w$])")
+    # also the generated forms name__addr / name__near (zone_syms.h, cal.h)
+    return re.compile(r"(?<![\w$])" + re.escape(name) + r"(?=__addr\b|__near\b|(?![\w$]))")
 
 
 def main(argv):

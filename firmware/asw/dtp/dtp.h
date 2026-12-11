@@ -7,7 +7,7 @@
 
 /* dtp_cp.c */
 void _near Acq_DiagCP_Pressure(void) __asm__("ACQ_DIAGCP_PRESSURE");
-void _near Delay_Dc397(int p) __asm__("DELAY_DC397");
+void _near Fill_DTP_Ring(int p) __asm__("FILL_DTP_RING");
 void DiagCP_Acq_Dtp(void) __asm__("DIAGCP_ACQ_DTP");
 
 #endif

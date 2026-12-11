@@ -15,7 +15,7 @@ void Reset_Dc2d1_03a(void) __asm__("RESET_DC2D1_03A");
 void Calc_ER_Std(void) __asm__("CALC_ER_STD");
 void Calc_FacTqReqClu_Hys(void) __asm__("CALC_FACTQREQCLU_HYS");
 void Lookup_Dc204_Tco(void) __asm__("LOOKUP_DC204_TCO");
-void Reset_Dc534_d9a(void) __asm__("RESET_DC534_D9A");
+void Reset_ER_Std_Av(void) __asm__("RESET_ER_STD_AV");
 void Reset_iga_er_ad_add_b4a(void) __asm__("RESET_IGA_ER_AD_ADD_B4A");
 
 /* iga_ext.c */
