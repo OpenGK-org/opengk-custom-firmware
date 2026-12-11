@@ -108,7 +108,8 @@ Tail_rt_callfar_via_r5r4_f0e:
 
 ; ======== KWP_P3_Timeout_Check  (@0xdef28) ========
         ; ------------------------------------------------------------
-        ; Named by caller-context + body analysis (push to 100pct).
+        ; While a session runs: the application's hooks around it (0A0420H, 0A0424H, unless called from
+        ; the bootloader), and the session ended once kwp_timing_counter reaches its P3 timeout.
         ; ------------------------------------------------------------
 KWP_P3_Timeout_Check:
         JNB kwp_comms_flags.08H,L_DEF62

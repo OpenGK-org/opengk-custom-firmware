@@ -3457,7 +3457,7 @@ bl_exec_arm_magic            EQU  0E7BCH
 bl_exec_magic_b1             EQU  0E7BDH
 bl_exec_magic_b2             EQU  0E7BEH
 bl_exec_magic_b3             EQU  0E7BFH
-kwp_e7c3                     EQU  0E7C3H
+bl_entry_refused             EQU  0E7C3H
 st_eng_pwr                   EQU  0E7C5H
 imob_e7c6                    EQU  0E7C6H
 kwp_range_chk_ptr            EQU  0E7C8H

@@ -5,7 +5,7 @@ most runs, ssc_stg_echo 96H and ssc_rly_echo 0A6H in most (the measurement's
 evaluation), sched_flags2 random (bit 5 / bit 12: first pass or not),
 the feedback bytes and words random; XP2IC random (interrupts are off: the
 request stays pending) and compared after; for Diag_Output_SecAir and
-Reset_Relay_Diag R13-R15 too (FuelPump_Out_Init calls them, and its caller
+Reset_Relay_Diag R13-R15 too (Stop_All_Outputs calls them, and its caller
 passes R13-R15 on into the bootloader).
 """
 import os

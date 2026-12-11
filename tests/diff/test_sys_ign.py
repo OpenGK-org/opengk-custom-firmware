@@ -6,7 +6,7 @@ its direction and open-drain registers random before (interrupts are off:
 requests stay pending) and compared after; the coil (R12) 0, 1 or
 another, the delay (R13) 0, small, around 8000H or random; T1 stopped at
 a random count (the compare is T1 + R13). R13-R15 preserved for
-EngIgn_DisableOutputs (FuelPump_Out_Init's caller passes them to the
+EngIgn_DisableOutputs (Stop_All_Outputs's caller passes them to the
 bootloader).
 """
 import os

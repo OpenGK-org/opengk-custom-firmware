@@ -14,7 +14,7 @@
  * The PWM duties are the high word of a 16x16 product (`MULU`, MDH), as
  * the assembly computed them. All far; callers read nothing these leave
  * (tools/callers.py). Split from maf_s632.a66, which keeps
- * BL_Exit_ProgSession (an entry of the bootloader's table at 0A0440H,
+ * Prepare_BL_Entry (an entry of the bootloader's table at 0A0440H,
  * Phase 4).
  */
 #include <c166.h>

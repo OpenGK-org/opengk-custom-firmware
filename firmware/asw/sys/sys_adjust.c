@@ -7,7 +7,7 @@
  * P2.4 (CC4, the immobilizer's 493EH), each compare at its timer's count
  * plus the period less a duty of 0, and their interrupts),
  * IVVT_Hold_Adjust_2 (all of that switched off, the ports left at their
- * idle levels), FuelPump_Out_Init (waits up to 0BBH T1 counts for the
+ * idle levels), Stop_All_Outputs (waits up to 0BBH T1 counts for the
  * secondary air's output diagnosis to finish, twice around its reset,
  * then with interrupts off the ports' initialisation and every output
  * stopped), CC26INT_Imob_Reset (CC26's interrupt reset, interrupts on,
@@ -33,7 +33,7 @@
 #include "bits.h"
 
 void CC26INT_Imob_Reset(void) __asm__("CC26INT_IMOB_RESET");
-void FuelPump_Out_Init(void) __asm__("FUELPUMP_OUT_INIT");
+void Stop_All_Outputs(void) __asm__("STOP_ALL_OUTPUTS");
 void IVVT_Hold_Adjust(void) __asm__("IVVT_HOLD_ADJUST");
 void IVVT_Hold_Adjust_2(void) __asm__("IVVT_HOLD_ADJUST_2");
 void Reset_MIL_Req(void) __asm__("RESET_MIL_REQ");
@@ -60,7 +60,7 @@ static void wait_diag(void)
         ;
 }
 
-void FuelPump_Out_Init(void)
+void Stop_All_Outputs(void)
 {
     wait_diag();
     U16(state_out_diag) = 0;

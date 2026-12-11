@@ -16,7 +16,7 @@
  * set-up and reset) are gone.
  *
  * All far; callers read nothing they leave (tools/callers.py;
- * FuelPump_Out_Init's caller passes R13-R15 on to the bootloader:
+ * Stop_All_Outputs's caller passes R13-R15 on to the bootloader:
  * Reset_ADCIC_4da leaves them alone, the test checks it). Replaces
  * sys_adcic.a66, whose section was fixed at 0A3424H in the page-28H block
  * although only far calls by name reach it: it moves to region A.

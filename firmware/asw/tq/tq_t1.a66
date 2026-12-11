@@ -7,7 +7,7 @@ $INCLUDE (zone_syms.inc)
 
 PUBLIC  CCP_Main_Task, Sched_Main_Loop, Read_T1_Extended, Reset_CC26IC_f1a, Reset_CC26IC_f38, Reset_Df68f_9ac
 PUBLIC  Reset_T1_f44
-EXTERN  Add32_Carry:NEAR, CCP_Check_Checksum:NEAR, CCP_Cmd_Entry:NEAR, CCP_Init:NEAR
+EXTERN  Read_Far_U32_R10:NEAR, CCP_Check_Checksum:NEAR, CCP_Cmd_Entry:NEAR, CCP_Init:NEAR
 EXTERN  Calc_FCO:NEAR, Calc_IGA_ER_Adapt:NEAR, Calc_Lamb_ER_Adapt:NEAR, Calc_N_SP_Add_Cat:NEAR
 EXTERN  Calc_TRT_Word:NEAR, Compare_Buffers_Eq:NEAR, Diag_CRC16:NEAR, Diag_Output_SecAir:NEAR
 EXTERN  Div_Frac_U16_Q16:NEAR, EngIgn_DisableOutputs:NEAR, EngInj_DisableOutputs:NEAR, IVVT_Hold_Adjust:NEAR
@@ -299,7 +299,7 @@ L_A41A8:                 ; 0xa41a8
         MOV R3,#00H
         ADD R4,R2
         ADDC R5,R3
-        CALLS SEG Add32_Carry, SOF Add32_Carry
+        CALLS SEG Read_Far_U32_R10, SOF Read_Far_U32_R10
         MOV DPP0,#DATA16 00024H
         MOV R4,R10
         MOV R5,R11
@@ -648,7 +648,7 @@ L_A45BC:                 ; 0xa45bc
         ; ------------------------------------------------------------
         ADD R4,R2
         ADDC R5,R3
-        CALLS SEG Add32_Carry, SOF Add32_Carry
+        CALLS SEG Read_Far_U32_R10, SOF Read_Far_U32_R10
         MOV DPP0,#DATA16 00024H
         MOV R4,R10
         MOV R5,R11
@@ -805,7 +805,7 @@ L_A4792:                 ; 0xa4792
         MOV R3,#00H
         ADD R4,R2
         ADDC R5,R3
-        CALLS SEG Add32_Carry, SOF Add32_Carry
+        CALLS SEG Read_Far_U32_R10, SOF Read_Far_U32_R10
         MOV DPP0,#DATA16 00024H
         MOV R4,R10
         MOV R5,R11
@@ -894,7 +894,7 @@ L_A4894:                 ; 0xa4894
         MOV R3,#00H
         ADD R4,R2
         ADDC R5,R3
-        CALLS SEG Add32_Carry, SOF Add32_Carry
+        CALLS SEG Read_Far_U32_R10, SOF Read_Far_U32_R10
         MOV DPP0,#DATA16 00024H
         MOV R4,R10
         MOV R5,R11

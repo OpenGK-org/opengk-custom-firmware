@@ -18,7 +18,7 @@ the session 0, 5 or random, kwp_comms_flags bit 11 (a routine pending) and
 the unlocked levels random, the session's preconditions as page 0's tables
 say, crc_status random (bits 108H), 0E7C3H random; the routines run as
 above, the levels' flags (BL_Routine_ProgramLevelFlag) and, while the
-application runs, its BL_Exit_ProgSession (0A045EH) and page 0's 27AH
+application runs, its Prepare_BL_Entry (0A045EH) and page 0's 27AH
 (BL_download_service_loop: it would not return) are stubbed and watched;
 the MTOS loader's check runs on a random header (refused).
 """
@@ -97,7 +97,7 @@ def routine(rng):
 
 
 SID31 = ((WR, "R12", "R15", "bytes"), (WR, 0xE7BC, 4), ("BL_Flash_RunDriverAtAddr", 2),
-         ("BL_Routine_ProgramLevelFlag", 2), ("BL_Exit_ProgSession", 0), ("BL_download_service_loop", 0))
+         ("BL_Routine_ProgramLevelFlag", 2), ("Prepare_BL_Entry", 0), ("BL_download_service_loop", 0))
 W = dict(watch=((WR, "R12", "R15", "bytes"), (WR, 0xE7BC, 4), ("BL_Flash_RunDriverAtAddr", 2)),
          stubs=(WR, "BL_Flash_RunDriverAtAddr"))
 TESTS = [Case("BL_Routine_EraseOrInit", inputs, returns=("RL4",), runs=2000, near=True, **W),

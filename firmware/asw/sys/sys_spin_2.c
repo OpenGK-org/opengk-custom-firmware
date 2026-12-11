@@ -23,7 +23,7 @@
  * The two unlabeled, unreachable fragments after Init_Msk_Cyl_Tipr (an
  * injector channel's compare and reset, like Ctl_Ign_Output_CC6's) are
  * gone. All far; callers read nothing they leave (tools/callers.py lists
- * RH1 after Init_Msk_Cyl_Tipr, which it doesn't touch; FuelPump_Out_Init's
+ * RH1 after Init_Msk_Cyl_Tipr, which it doesn't touch; Stop_All_Outputs's
  * caller passes R13-R15 on to the bootloader: Init_ECU_Ports and
  * Stop_SSC_Outputs leave them alone, the test checks it). Replaces
  * sys_spin_2.a66, whose section was fixed at 0A3BBCH in the page-28H block

@@ -6,15 +6,15 @@ $INCLUDE (REG167.INC)
 $INCLUDE (zone_syms.inc)
 $INCLUDE (boot_syms.inc)
 
-PUBLIC  KWP_CommObj_SetPending, Nop_dfc02, Normalize_S32
+PUBLIC  KWP_CommObj_SetPending, Nop_dfc02, Pass_0_To_2
 
 S_MODE SECTION CODE
 
-; ======== Normalize_S32  (@0xdfb62) ========
+; ======== Pass_0_To_2  (@0xdfb62) ========
         ; ------------------------------------------------------------
-        ; Named by caller-context + body analysis (push to 100pct).
+        ; R13:R12 back in R5:R4 when it is 0, 1 or 2, else 0.
         ; ------------------------------------------------------------
-Normalize_S32:
+Pass_0_To_2:
         MOV R14,#00H
         MOV R15,#00H
         CMP R13,#00H

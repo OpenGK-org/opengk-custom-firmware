@@ -159,7 +159,7 @@ bl_exec_magic_b2       EQU  0E7BEH
 bl_exec_magic_b3       EQU  0E7BFH
 bl_prog_state          EQU  0E7C1H
 secacc_fail_count      EQU  0E7C2H
-kwp_e7c3               EQU  0E7C3H
+bl_entry_refused               EQU  0E7C3H
 bl_download_substate   EQU  0E7C4H
 st_eng_pwr  EQU  0E7C5H
 rst_cause              EQU  0E7FCH

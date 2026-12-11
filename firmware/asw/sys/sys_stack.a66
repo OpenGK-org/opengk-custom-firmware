@@ -23,7 +23,7 @@ c_clr_fmy                            EQU  090145H
 
 PUBLIC  Diag_IGA_Dif_Max_ER, Push_To_System_Stack
 EXTERN  BL_Set_ExecMagic_NVM:NEAR, CCP_Arm_BL_Exec:NEAR, Calc_Cam_Ref_Edges:NEAR, Calc_ER_Thd_Adapt:NEAR
-EXTERN  Calc_TPS_AD_MMV_IS:NEAR, FuelPump_Out_Init:NEAR, Init_IGA_Knk_Adapt:NEAR, OBD_Readiness_Grp4:NEAR
+EXTERN  Calc_TPS_AD_MMV_IS:NEAR, Stop_All_Outputs:NEAR, Init_IGA_Knk_Adapt:NEAR, OBD_Readiness_Grp4:NEAR
 EXTERN  Reset_Adaptive_LearnedValues:NEAR, Reset_CC10IC_514:NEAR, Reset_CC26IC_f1a:NEAR, Reset_TQ_Dif_IS_Ad:NEAR
 EXTERN  Reset_cppwm_ad_mem_ee0:NEAR, Reset_ctr_cold_st_b96:NEAR, Reset_iga_er_ad_mem_142:NEAR, Init_ADC:NEAR
 EXTERN  Set_maf_fac_alti_mmv_7a6:NEAR, Tail_f0c400c_918:NEAR
@@ -137,7 +137,7 @@ L_CFF3A:                 ; 0xcff3a
 L_CFF46:                 ; 0xcff46
         MOVB toil_stop,ZEROS
 L_CFF4A:                 ; 0xcff4a
-        CALLS SEG FuelPump_Out_Init, SOF FuelPump_Out_Init
+        CALLS SEG Stop_All_Outputs, SOF Stop_All_Outputs
         CALLS SEG Reset_CC10IC_514, SOF Reset_CC10IC_514
         BCLR lv_im_p6_p4.06H
         JB state_out_req.00H,L_CFF5A

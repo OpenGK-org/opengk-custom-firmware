@@ -182,3 +182,8 @@ Inc_Dfbb0_bf2_0294 T1INT_handler_0294
 Inc_Dfbb2_bf8_0308 T8INT_handler_0308
 Calc_CtrlModule_Voltage Div_U32_U32
 Div_S32_S16_b Div_U32_Wide
+FuelPump_Out_Init Stop_All_Outputs
+BL_Exit_ProgSession Prepare_BL_Entry
+Normalize_S32 Pass_0_To_2
+Add32_Carry Read_Far_U32_R10
+BL_Copy_Blocks Scan_Blocks_Not_Erased

@@ -4,7 +4,7 @@ EngInj_ArmOutputs and EngInj_DisableOutputs: the CAPCOM compares, modes and
 interrupt control registers, P2 and its direction and open-drain registers
 random before (interrupts are off: requests stay pending) and compared
 after; the state and counters random. R13-R15 preserved for Disable
-(FuelPump_Out_Init's caller passes them to the bootloader).
+(Stop_All_Outputs's caller passes them to the bootloader).
 """
 import os
 import sys

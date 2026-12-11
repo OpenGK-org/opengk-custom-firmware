@@ -45,7 +45,7 @@ def inputs(rng):
 TESTS = [Case(f, inputs, returns=SFRS, runs=300) for f in
          ("IVVT_Hold_Adjust", "IVVT_Hold_Adjust_2", "Reset_MIL_Req")]
 
-# FuelPump_Out_Init and CC26INT_Imob_Reset: the calls they make, in order
+# Stop_All_Outputs and CC26INT_Imob_Reset: the calls they make, in order
 # (the callees run as they are). T1 runs: the secondary air's diagnosis
 # sets ssc_req bit 14, and the second wait ends after 0BBH counts; the
 # bits 13/14 clear or set before.
@@ -73,5 +73,5 @@ def quiet(rng):
     return v
 
 
-TESTS += [Case("FuelPump_Out_Init", init, returns=(), watch=CALLS, runs=200, max_instructions=400_000),
+TESTS += [Case("Stop_All_Outputs", init, returns=(), watch=CALLS, runs=200, max_instructions=400_000),
           Case("CC26INT_Imob_Reset", quiet, returns=(), watch=CALLS, runs=100)]

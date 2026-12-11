@@ -13,7 +13,7 @@
  * Set_Ign_Output_CC6 (coil R12 0 or 1 off, its pin a low output).
  *
  * All far; callers read nothing they leave (tools/callers.py lists RH1
- * after the two coil functions, which they don't touch; FuelPump_Out_Init's
+ * after the two coil functions, which they don't touch; Stop_All_Outputs's
  * caller passes R13-R15 on to the bootloader: EngIgn_DisableOutputs leaves
  * them alone, the test checks it). Replaces sys_ign.a66, whose section was
  * fixed at 0A38EEH in the page-28H block although only far calls by name

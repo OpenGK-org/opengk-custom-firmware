@@ -13,7 +13,7 @@
  *
  * The assembly left ssc_req bit 12 or 13 in USR0 on the restart path;
  * no caller reads it. All far; callers read nothing they leave
- * (tools/callers.py; FuelPump_Out_Init calls Diag_Output_SecAir and
+ * (tools/callers.py; Stop_All_Outputs calls Diag_Output_SecAir and
  * Reset_Relay_Diag, and its caller passes R13-R15 on to the bootloader:
  * those two don't touch them, the test checks it). Replaces
  * diag_output.a66, whose section was fixed at 0A3750H in the page-28H

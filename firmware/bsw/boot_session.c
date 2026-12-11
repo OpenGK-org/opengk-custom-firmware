@@ -5,7 +5,7 @@
  * buffer's 8-byte copy.
  *
  * The programming state (0E7C1H): 1 entered, 2 downloading; its download
- * substate at 0E7C4H, the MTOS driver's state at 0C18DH, kwp_e7c3 at 0E7C3H.
+ * substate at 0E7C4H, the MTOS driver's state at 0C18DH, bl_entry_refused at 0E7C3H.
  *
  * Timer1_Init, Transfer_Finalize and RamMirror_Copy8 are near (RET); the
  * others far. KWP_Check_ServicePermission is also the application's (through

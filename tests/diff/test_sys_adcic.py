@@ -6,7 +6,7 @@ and the CAPCOM modes random before (interrupts are off: requests stay
 pending) and compared after, the variables random. Init_ADC
 converts the 16 channels, waiting on ADCON's busy bit with a T1 timeout:
 T1 runs (ADCON's start and busy bits clear before). R13-R15 preserved for
-Reset_ADCIC_4da (FuelPump_Out_Init's caller passes them to the
+Reset_ADCIC_4da (Stop_All_Outputs's caller passes them to the
 bootloader).
 """
 import os

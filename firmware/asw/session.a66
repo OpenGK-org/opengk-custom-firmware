@@ -1,13 +1,13 @@
 ; asw/session.a66
-; RSW call (external memory on CS2), timer delta and Add32_Carry (the other helpers are
+; RSW call (external memory on CS2), timer delta and Read_Far_U32_R10 (the other helpers are
 ; session_math.c).
 $MOD167
 $SEGMENTED
 $INCLUDE (REG167.INC)
 $INCLUDE (zone_syms.inc)
 
-PUBLIC  Add32_Carry, Calc_Timer_Delta, call_to_RSW_from_prog_zone
-EXTERN  FuelPump_Out_Init:NEAR
+PUBLIC  Read_Far_U32_R10, Calc_Timer_Delta, call_to_RSW_from_prog_zone
+EXTERN  Stop_All_Outputs:NEAR
 
 S_SESSION SECTION CODE
 
@@ -52,7 +52,7 @@ L_DFDB8:                 ; 0xdfdb8
         CMPB RL4,#00H
         JMPR cc_NE,L_DFDE2
         MOV ADDRSEL2_FE1A,R8
-        CALLS SEG FuelPump_Out_Init, SOF FuelPump_Out_Init
+        CALLS SEG Stop_All_Outputs, SOF Stop_All_Outputs
         BCLR PSW.0BH
         MOV ADDRSEL2,#DATA16 00821H
         MOV DPP0,DPP0_FE00
@@ -149,11 +149,11 @@ L_DFE8E:                 ; 0xdfe8e
         MOV R9,[R0+]
         RETS
 
-; ======== Add32_Carry  (@0xdfea6) ========
+; ======== Read_Far_U32_R10  (@0xdfea6) ========
         ; ------------------------------------------------------------
-        ; Named by caller-context + body analysis (push to 100pct).
+        ; The two words at the far address R5:R4 (the offset carried into the segment) into R10 and R11.
         ; ------------------------------------------------------------
-Add32_Carry:
+Read_Far_U32_R10:
         EXTS R5, #01H
         MOV R10,[R4]
         ADD R4,#02H

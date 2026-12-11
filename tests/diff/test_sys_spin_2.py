@@ -8,7 +8,7 @@ the flags random; the coding byte at 0A25EAH random. T1 runs (the two
 functions wait on it). The external output latch at 0A000H (CS3) can't
 be compared: the simulator doesn't read back what was written there, nor
 keep ODP4 (0F1CAH), so those writes are checked by reading the code only; R13-R15 preserved for Init_ECU_Ports and Stop_SSC_Outputs
-(FuelPump_Out_Init's caller passes them to the bootloader).
+(Stop_All_Outputs's caller passes them to the bootloader).
 """
 import os
 import sys

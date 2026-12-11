@@ -6,16 +6,18 @@ $SEGMENTED
 $INCLUDE (REG167.INC)
 $INCLUDE (zone_syms.inc)
 
-PUBLIC  BL_Exit_ProgSession
-EXTERN  FuelPump_Out_Init:NEAR
+PUBLIC  Prepare_BL_Entry
+EXTERN  Stop_All_Outputs:NEAR
 
 S_MAF_S632 SECTION CODE
 
-; ======== BL_Exit_ProgSession  (@0xde05a) ========
+; ======== Prepare_BL_Entry  (@0xde05a) ========
         ; ------------------------------------------------------------
-        ; Named by caller-context + body analysis (push to 100pct).
+        ; The bootloader may be entered with the engine idle (st_eng_pwr 0 or 5) and the diagnosis not
+        ; holding it off: bl_entry_refused cleared, ADDRSEL2 opened and every output stopped; else
+        ; bl_entry_refused set.
         ; ------------------------------------------------------------
-BL_Exit_ProgSession:
+Prepare_BL_Entry:
         MOVB RL4,st_eng_pwr
         JMPR cc_EQ,L_DE064
         CMPB RL4,#05H
@@ -24,13 +26,13 @@ L_DE064:                 ; 0xde064
         MOVB RL4,lv_sched_diag_inh
         ANDB RL4,#02H
         JMPR cc_NE,L_DE07A
-        MOVB kwp_e7c3,ZEROS
+        MOVB bl_entry_refused,ZEROS
         MOV ADDRSEL2,#DATA16 0FFF0H
-        CALLS SEG FuelPump_Out_Init, SOF FuelPump_Out_Init
+        CALLS SEG Stop_All_Outputs, SOF Stop_All_Outputs
         RETS
 L_DE07A:                 ; 0xde07a
         MOVB RL4,#01H
-        MOVB kwp_e7c3,RL4
+        MOVB bl_entry_refused,RL4
         RETS
 
 S_MAF_S632 ENDS

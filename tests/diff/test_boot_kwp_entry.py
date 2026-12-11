@@ -13,7 +13,7 @@ leftovers): the transport's segment submit and transmit data, the pending
 flag, the programming session's set-up, the service dispatch, entering
 programming, and the application's KWP_CommObj_SetPending (0A041CH);
 the pending flag's clear (it writes where random descriptors say). The
-application's handle lookup (0A0418H, Normalize_S32 by its label: a stub
+application's handle lookup (0A0418H, Pass_0_To_2 by its label: a stub
 would return its own address's low byte as the handle), the mailbox status
 (the mailboxes at 0C480H, the handle 0-2 under a random high byte) and the
 security grant run.

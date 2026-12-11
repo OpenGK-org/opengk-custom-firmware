@@ -8,7 +8,7 @@ crk_err_lih_req 0 or not, the flags random. The trap 60H Arm raises runs
 Trap_Crank_Restart, which leaves a code address (L_A7370 or L_A7A3A)
 in its bank's R4 at 0FBF2H: masked, as that code moves (so the trap itself
 isn't seen). R13-R15 preserved
-for Stop (FuelPump_Out_Init's caller passes them to the bootloader).
+for Stop (Stop_All_Outputs's caller passes them to the bootloader).
 """
 import os
 import sys

@@ -7,7 +7,7 @@ $INCLUDE (REG167.INC)
 $INCLUDE (zone_syms.inc)
 
 PUBLIC  BL_Arm_Exec_Magic, BL_Set_ExecMagic_2, BL_Set_ExecMagic_NVM, BL_Set_Mode_Status, Scan_Block_Bit0_Clear
-EXTERN  BL_Copy_Blocks:NEAR, BL_Validate_Setup:NEAR, Calc_ECU_Diag_SF_2:NEAR, Elevated_Eeprom_Clear__Routine:NEAR
+EXTERN  Scan_Blocks_Not_Erased:NEAR, BL_Validate_Setup:NEAR, Calc_ECU_Diag_SF_2:NEAR, Elevated_Eeprom_Clear__Routine:NEAR
 EXTERN  Elevated_Write_Routine_prg_zone_wrapper:NEAR, Push_To_System_Stack:NEAR, Scan_Block_Bit0_Set:NEAR
 EXTERN  xor_routine:NEAR
 
@@ -272,7 +272,7 @@ L_DE324:                 ; 0xde324
         MOV R13,#DATA16 04000H
         MOV R14,#00H
         MOV R15,#04H
-        CALLS SEG BL_Copy_Blocks, SOF BL_Copy_Blocks
+        CALLS SEG Scan_Blocks_Not_Erased, SOF Scan_Blocks_Not_Erased
         MOV R12,#DATA16 0F562H
         MOV R13,#04H
         CALLS SEG Scan_Block_Bit0_Clear, SOF Scan_Block_Bit0_Clear
@@ -299,7 +299,7 @@ L_DE36A:                 ; 0xde36a
         MOV R13,#DATA16 06000H
         MOV R14,#00H
         MOV R15,#04H
-        CALLS SEG BL_Copy_Blocks, SOF BL_Copy_Blocks
+        CALLS SEG Scan_Blocks_Not_Erased, SOF Scan_Blocks_Not_Erased
         MOV R12,#DATA16 0F566H
         MOV R13,#04H
         CALLS SEG Scan_Block_Bit0_Clear, SOF Scan_Block_Bit0_Clear
@@ -672,7 +672,7 @@ BL_Set_ExecMagic_2:
 
 ; ======== Scan_Block_Bit0_Clear  (@0xde720) ========
         ; ------------------------------------------------------------
-        ; Named by caller-context + body analysis (push to 100pct).
+        ; The index of the first of R13 bytes at R12 with bit 0 set, else R13.
         ; ------------------------------------------------------------
 Scan_Block_Bit0_Clear:
         MOV R14,#00H

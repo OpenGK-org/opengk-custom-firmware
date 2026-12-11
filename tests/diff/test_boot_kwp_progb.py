@@ -9,7 +9,7 @@ their three arguments. 0FAH: page 0's reference header (3FE8H, patched
 random in both images) copied to 0C00CH or one byte off, "MT", "M" and another byte, or random, a
 range of 0-64 bytes at 0C100H (linear 0C004H/0C008H) or an empty one, the
 expected CRC (0C000H) the range's or not; the loader's entry at 0C014H
-sets bit 14 of 0FD0AH and returns (a mark the call leaves in RAM), the application's hook (0A047AH, FUELPUMP_OUT_INIT by its label)
+sets bit 14 of 0FD0AH and returns (a mark the call leaves in RAM), the application's hook (0A047AH, STOP_ALL_OUTPUTS by its label)
 stubbed and watched.
 """
 import os
@@ -93,4 +93,4 @@ TESTS = [Case("KWP_BL_SID_10_StartDiagSession_progB", start, returns=(), runs=30
          Case("KWP_BL_SID_20_StopDiagSession_progB", stop, returns=(), runs=1000,
               watch=(("BL_Sub_8C778", 3), ("BL_Kline_SetBaudrate_Wrapper", 3))),
          Case("BL_Routine_VerifyAndRunMTOS", mtos, returns=("RL4",), runs=1500,
-              watch=(("FUELPUMP_OUT_INIT", 0),), stubs=("FUELPUMP_OUT_INIT",))]
+              watch=(("STOP_ALL_OUTPUTS", 0),), stubs=("STOP_ALL_OUTPUTS",))]

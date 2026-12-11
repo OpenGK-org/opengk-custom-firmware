@@ -21,10 +21,10 @@
  *
  * Reset_CC28IC_e22 (CC28's interrupt, an extended SFR, and its mode in
  * CCM7) and Output_CC12_P2_12_Disable (CC12's interrupt and mode in CCM3,
- * P2.12 low): FuelPump_Out_Init calls them on its way into the bootloader
+ * P2.12 low): Stop_All_Outputs calls them on its way into the bootloader
  * (session.a66, CALLS 008H,02018H), which tools/callers.py assumes reads
  * R12-R15: these don't touch R13-R15 (checked in the generated code), nor
- * does anything FuelPump_Out_Init calls after them that is C.
+ * does anything Stop_All_Outputs calls after them that is C.
  *
  * All far; callers read nothing these leave (tools/callers.py). Replaces
  * sys_combustion.a66.

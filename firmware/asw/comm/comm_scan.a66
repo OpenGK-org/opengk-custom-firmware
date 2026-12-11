@@ -7,7 +7,7 @@ $INCLUDE (REG167.INC)
 $INCLUDE (zone_syms.inc)
 $INCLUDE (boot_syms.inc)
 
-PUBLIC  BL_Copy_Blocks, BL_Scan_Validate_Blocks, BL_Validate_Setup, Compare_Array_Bytes, Elevated_Eeprom_Clear__Routine, Elevated_Write_Routine_prg_zone_wrapper
+PUBLIC  Scan_Blocks_Not_Erased, BL_Scan_Validate_Blocks, BL_Validate_Setup, Compare_Array_Bytes, Elevated_Eeprom_Clear__Routine, Elevated_Write_Routine_prg_zone_wrapper
 PUBLIC  KWP_Set_Buffer, Nop_dec94, Reset_kwp_req_ptr_c98, Scan_Block_Bit0_Set, Scan_Block_NotErased, Scan_Block_NotErased_E73A
 EXTERN  Push_To_System_Stack:NEAR, xor_routine:NEAR
 PUBLIC  L_DEC96
@@ -23,7 +23,7 @@ L_DE73C:                 ; 0xde73c
 
 ; ======== Scan_Block_NotErased  (@0xde740) ========
         ; ------------------------------------------------------------
-        ; Named by caller-context + body analysis (push to 100pct).
+        ; A step of the blank check: the word at R12 in page R13 against 0FFFFH, R14 the result so far.
         ; ------------------------------------------------------------
 Scan_Block_NotErased:
         EXTP R13, #01H
@@ -38,7 +38,7 @@ L_DE74E:                 ; 0xde74e
 
 ; ======== Scan_Block_Bit0_Set  (@0xde752) ========
         ; ------------------------------------------------------------
-        ; Named by caller-context + body analysis (push to 100pct).
+        ; The index of the first of R13 bytes at R12 with bit 0 clear, else R13.
         ; ------------------------------------------------------------
 Scan_Block_Bit0_Set:
         MOV R14,#00H
@@ -426,7 +426,9 @@ L_DEADA:                 ; 0xdeada
 
 ; ======== BL_Validate_Setup  (@0xdeaf0) ========
         ; ------------------------------------------------------------
-        ; Named by caller-context + body analysis (push to 100pct).
+        ; At start: the calibration blocks' header words (page 1, 3800H, +7F8H) kept, the two areas at
+        ; 4000H and 6000H (four blocks each, status bytes at 0F562H/0F566H) scanned and the newest
+        ; valid block chosen (lv_ecu_stat bits 4, 7, 8).
         ; ------------------------------------------------------------
 BL_Validate_Setup:
         MOV [-R0],R9
@@ -518,11 +520,12 @@ L_DEBD8:                 ; 0xdebd8
         MOV R9,[R0+]
         RETS
 
-; ======== BL_Copy_Blocks  (@0xdebe0) ========
+; ======== Scan_Blocks_Not_Erased  (@0xdebe0) ========
         ; ------------------------------------------------------------
-        ; Named by caller-context + body analysis (push to 100pct).
+        ; For each of R15 blocks of 800H from the linear address R14:R13: its status byte at R12 + n
+        ; cleared, then bit 0 set when Scan_Block_NotErased_E73A returns 0 for it.
         ; ------------------------------------------------------------
-BL_Copy_Blocks:
+Scan_Blocks_Not_Erased:
         MOV [-R0],R15
         MOV [-R0],R14
         MOV [-R0],R13
@@ -646,7 +649,7 @@ KWP_Set_Buffer:
 
 ; ======== Compare_Array_Bytes  (@0xdecf2) ========
         ; ------------------------------------------------------------
-        ; Named by caller-context + body analysis (push to 100pct).
+        ; RL4 1 when the RL12 bytes at R13 and at R14 are equal, else 0.
         ; ------------------------------------------------------------
 Compare_Array_Bytes:
         MOV [-R0],R7
