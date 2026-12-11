@@ -132,3 +132,7 @@ SignByBit7_fe0f Mul_Q8_S8
 caseD_f0 CC12INT_handler_0280
 caseD_ee SpinHalt_a03c0
 Reset_Dc2d1_03a Init_IGA_St_Ramp
+SMARTRA_auth_begin Imob_Ign_On
+SMARTRA_auth_post_update Imob_Ign_Off
+SMARTRA_Phase_Sync Ign_On_Init
+write_eeprom_ti_co_is Ign_Off_Save

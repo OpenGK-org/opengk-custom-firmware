@@ -61,8 +61,8 @@ def inputs(rng):
 
 
 TESTS = [Case("Imob_DTC_update_comms", inputs, returns=(), runs=1000),
-         Case("SMARTRA_auth_begin", inputs, returns=(), runs=4000),
-         Case("SMARTRA_auth_post_update", inputs, returns=(), runs=4000),
+         Case("Imob_Ign_On", inputs, returns=(), runs=4000),
+         Case("Imob_Ign_Off", inputs, returns=(), runs=4000),
          Case("Imob_Update_WarnLamp", inputs, returns=(), runs=2000),
          Case("Imob_WarnLamp_Dly", inputs, returns=(), runs=1000),
          Case("Imob_SetFmy_2", inputs, returns=(), runs=3000),

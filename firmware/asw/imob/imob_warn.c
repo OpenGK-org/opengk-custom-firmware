@@ -1,7 +1,8 @@
 /*
- * Immobiliser: the communication DTC (record 0D530H), the SMARTRA
- * authentication start and its bookkeeping afterwards (the SDR event
- * counters, the fast-key window, the security delay), the warning lamp
+ * Immobiliser: the communication DTC (record 0D530H), what it does when
+ * the ignition comes on and goes off (Imob_Ign_On/Off: the authentication's
+ * start, the limp-home code's turn times, the SDR event counters, the
+ * fast-key window, the security delay), the warning lamp
  * request and its delay, the PWM output while the lamp test runs, and the
  * ignition delay that holds injection off. Replaces imob_warn.a66.
  * Imob_SetFmy_2's PWM value is the high word of a product by 0 or FF5CH,
@@ -41,15 +42,15 @@ void Imob_DTC_update_comms(void)
         U16(dtc_ncpl_5_) &= 0xFFFE;
 }
 
-void SMARTRA_auth_begin(void)
+void Imob_Ign_On(void)
 {
     if (!TST(lv_conf_mis, 8))
         return;
     if (U8(imob_sdr_ctr) == 1) {
-        U8(imob_c296) = U8(ctr_t_lih_imob);
+        U8(t_off_lih_imob) = U8(ctr_t_lih_imob);
         _putbit(1, lv_er_carb_b4, 0);
         _putbit(0, fmy, 15);
-        U8(imob_c297) = 0;
+        U8(t_on_lih_imob) = 0;
         U8(ctr_t_lih_imob) = 0;
     } else {
         U8(state_lih_imob) = 0;
@@ -94,14 +95,14 @@ void SMARTRA_auth_begin(void)
     U8(imob_resp_ready) = c_max_dly_act_imob;
 }
 
-void SMARTRA_auth_post_update(void)
+void Imob_Ign_Off(void)
 {
     if (!TST(lv_conf_mis, 8))
         return;
-    U8(imob_c297) = U8(ctr_t_lih_imob);
+    U8(t_on_lih_imob) = U8(ctr_t_lih_imob);
     _putbit(1, fmy, 15);
     _putbit(0, lv_er_carb_b4, 0);
-    U8(imob_c296) = 0;
+    U8(t_off_lih_imob) = 0;
     U8(ctr_t_lih_imob) = 0;
     _putbit(0, bw, 4);
     _putbit(0, fmy, 9);

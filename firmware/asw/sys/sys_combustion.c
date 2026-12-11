@@ -228,7 +228,7 @@ void ProgSession_StateMachine_VbGated(void)
         _putbit(0, lv_ecu_stat, 12);
         if (IGN) {
             _putbit(0, lv_ecu_stat, 9);
-            write_eeprom_ti_co_is();
+            Ign_Off_Save();
         }
         Clr_Diag_fd62_RetStatus();
     } else {
@@ -243,7 +243,7 @@ void ProgSession_StateMachine_VbGated(void)
         }
         if (!IGN) {
             _putbit(1, lv_ecu_stat, 9);
-            SMARTRA_Phase_Sync();
+            Ign_On_Init();
         }
         vb_sub();
     }

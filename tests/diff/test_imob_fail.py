@@ -3,8 +3,8 @@ imob_smartra.a66).
 
 Imob_CmdFail_WarnLamp (far, from the task table). The RAM state 0-5 or
 random; in state 1 an error bit set and limp-home off in most runs, the
-code entry's step 0-6 or random, its timers (imob_c296, imob_c297) around
-the calibrated windows, the press and digit counters (ctr_press_lih_imob 0-10,
+code entry's step 0-6 or random, its timers (t_off_lih_imob, t_on_lih_imob) around
+the calibrated windows, the press and digit counters (ctr_turn_lih_imob 0-10,
 ctr_digit_lih_imob 0-4), the code equal to the stored one or not, the wrong-code
 counter 0-3 or 0FFh; the flag words random; the limp-home timer 0 or not;
 the security wait's inputs either way, the speed and engine speed around
@@ -49,8 +49,8 @@ def inputs(rng):
     v[ram("lv_ecu_stat")] = w(rng.getrandbits(16) & ~0x4000)
     v[ram("imob_sdr_ctr")] = b(rng.choice((1, 1, 4, rng.getrandbits(8))))
     t96, t97 = rng.getrandbits(8), rng.getrandbits(8)
-    v[ram("imob_c296")] = b(t96)
-    v[ram("imob_c297")] = b(t97)
+    v[ram("t_off_lih_imob")] = b(t96)
+    v[ram("t_on_lih_imob")] = b(t97)
     for k in ("c_dly_lih_min_1_imob", "c_dly_lih_min_3_imob", "c_dly_lih_max_3_imob"):
         c[cal(k)] = b(near(rng, t97))
     for k in ("c_dly_lih_min_2_imob", "c_dly_lih_max_2_imob", "c_dly_lih_min_4_imob", "c_dly_lih_max_4_imob"):
@@ -58,7 +58,7 @@ def inputs(rng):
     for k in ("c_dly_lih_5_imob", "c_dly_lih_imob", "c_dly_lock_imob", "c_dly_secu_a_imob",
               "c_max_dly_act_imob"):
         c[cal(k)] = b(rng.getrandbits(8))
-    v[ram("ctr_press_lih_imob")] = b(rng.choice((0, 1, 8, 9, 10, rng.getrandbits(8))))
+    v[ram("ctr_turn_lih_imob")] = b(rng.choice((0, 1, 8, 9, 10, rng.getrandbits(8))))
     v[ram("ctr_digit_lih_imob")] = b(rng.choice((0, 2, 3, 4, rng.getrandbits(8))))
     code = rng.getrandbits(16)
     v[ram("pin_lih_imob")] = w(code)

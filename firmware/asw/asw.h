@@ -243,9 +243,9 @@ void Reset_state_rbm_tco_stuck_rng_0e2(void) __asm__("RESET_STATE_RBM_TCO_STUCK_
 /* sched.c */
 unsigned char Clr_Diag_fd62_RetStatus(void) __asm__("CLR_DIAG_FD62_RETSTATUS");
 void FuelPump_Out_6(void) __asm__("FUELPUMP_OUT_6");
-void SMARTRA_Phase_Sync(void) __asm__("SMARTRA_PHASE_SYNC");
+void Ign_On_Init(void) __asm__("IGN_ON_INIT");
 void vb_sub(void) __asm__("VB_SUB");
-void write_eeprom_ti_co_is(void) __asm__("WRITE_EEPROM_TI_CO_IS");
+void Ign_Off_Save(void) __asm__("IGN_OFF_SAVE");
 
 /* session.a66 */
 unsigned char call_to_RSW_from_prog_zone(unsigned char mode) __asm__("CALL_TO_RSW_FROM_PROG_ZONE");

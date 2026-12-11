@@ -39,7 +39,7 @@ void SMARTRA_runtime_auth_sm(void) __asm__("SMARTRA_RUNTIME_AUTH_SM");
 /* imob_warn.c */
 void Imob_DTC_update_comms(void) __asm__("IMOB_DTC_UPDATE_COMMS");
 void Imob_Update_WarnLamp(unsigned code) __asm__("IMOB_UPDATE_WARNLAMP");
-void SMARTRA_auth_begin(void) __asm__("SMARTRA_AUTH_BEGIN");
-void SMARTRA_auth_post_update(void) __asm__("SMARTRA_AUTH_POST_UPDATE");
+void Imob_Ign_On(void) __asm__("IMOB_IGN_ON");
+void Imob_Ign_Off(void) __asm__("IMOB_IGN_OFF");
 
 #endif

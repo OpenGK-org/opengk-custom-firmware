@@ -446,11 +446,11 @@ ctr_ack_imob                 EQU  0C28FH
 ctr_dly_secu_2_imob          EQU  0C290H
 imob_resp_ready              EQU  0C291H
 ctr_key_fast_imob            EQU  0C292H
-ctr_press_lih_imob           EQU  0C293H
+ctr_turn_lih_imob            EQU  0C293H
 ctr_digit_lih_imob           EQU  0C294H
 ctr_t_lih_imob               EQU  0C295H
-imob_c296                    EQU  0C296H
-imob_c297                    EQU  0C297H
+t_off_lih_imob               EQU  0C296H
+t_on_lih_imob                EQU  0C297H
 ctr_dly_secu_a_imob          EQU  0C298H
 t_ign_dly_imob               EQU  0C299H
 smartra_send_req             EQU  0C29AH

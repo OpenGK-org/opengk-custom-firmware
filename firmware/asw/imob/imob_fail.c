@@ -6,9 +6,10 @@
  * state (0 the reset, 1 the limp-home code entry, 2 the learn result, 3/4
  * the run-time check, others the family DTC). In state 1 with an error
  * (lv_ecu_err bit 15, imob_bw bit 11, lv_fmy_imob bit 11) and limp-home
- * not yet active, one step of the code entry by state_lih_imob: 0 its start,
- * 1 the pedal's first press, 2 a digit, 3 a press counted, 4 the pause
- * after a digit, 5 the code checked (lv_fmy_imob bit 1 the limp-home
+ * not yet active, one step of the code entry by state_lih_imob, the code
+ * keyed in with the ignition (Imob_Ign_On/Off time the turns: t_on_lih_imob
+ * on, t_off_lih_imob off): 0 its start, 1 the first turn on, 2 a digit,
+ * 3 a turn counted, 4 the pause after a turn, 5 the code checked (lv_fmy_imob bit 1 the limp-home
  * active, three wrong codes lock it). Then the warning lamp, the end of
  * limp-home, the security wait's start and the security speed; then the
  * run-time command state machine (smartra_cmd 0-7) with its retries.
@@ -142,13 +143,13 @@ static void lih_timer(unsigned char t)
     U16(tmr_imob_lamp) = 1;
 }
 
-/* step 0: the entry starts (the pedal released) */
+/* step 0: the entry starts (the ignition on) */
 void _near Imob_Lih_Start(void)
 {
     if (!TST(lv_ecu_stat, 9))
         return;
     U16(pin_lih_imob) = 0;
-    U8(ctr_press_lih_imob) = 0;
+    U8(ctr_turn_lih_imob) = 0;
     U8(ctr_digit_lih_imob) = 0;
     _putbit(0, FMY, 15);
     _putbit(0, CARB, 0);
@@ -158,12 +159,12 @@ void _near Imob_Lih_Start(void)
     STEP = 1;
 }
 
-/* step 1: the first press, long enough */
+/* step 1: the first turn on, long enough */
 void _near Imob_Lih_First_Press(void)
 {
     if (!TST(FMY, 15) || U8(imob_sdr_ctr) != 1)
         return;
-    if (U8(imob_c297) > c_dly_lih_min_1_imob) {
+    if (U8(t_on_lih_imob) > c_dly_lih_min_1_imob) {
         STEP = 4;
         _putbit(0, FMY, 15);
     } else {
@@ -171,34 +172,34 @@ void _near Imob_Lih_First_Press(void)
     }
 }
 
-/* step 4: the pause after a press: a digit's end, or the next press */
+/* step 4: the ignition off after a turn: a digit's end, or the next turn */
 void _near Imob_Lih_Pause(void)
 {
     if (!TST(CARB, 0))
         return;
-    if (U8(imob_c296) <= c_dly_lih_min_4_imob) {
+    if (U8(t_off_lih_imob) <= c_dly_lih_min_4_imob) {
         STEP = 0;
-    } else if (U8(imob_c296) < c_dly_lih_max_4_imob) {
+    } else if (U8(t_off_lih_imob) < c_dly_lih_max_4_imob) {
         STEP = 3;
         _putbit(0, FMY, 6);
         lih_timer(c_dly_lih_max_3_imob);
         _putbit(0, CARB, 0);
     } else {
-        STEP = U8(ctr_press_lih_imob) != 0 ? 2 : 0;
+        STEP = U8(ctr_turn_lih_imob) != 0 ? 2 : 0;
     }
 }
 
-/* step 2: a digit (the presses counted) into the code; four digits end it */
+/* step 2: a digit (the turns counted) into the code; four digits end it */
 void _near Imob_Lih_Digit(void)
 {
     if (!TST(CARB, 0))
         return;
     U8(ctr_digit_lih_imob)++;
-    U16(pin_lih_imob) = U16(pin_lih_imob) << 4 | U8(ctr_press_lih_imob);
-    U8(ctr_press_lih_imob) = 0;
+    U16(pin_lih_imob) = U16(pin_lih_imob) << 4 | U8(ctr_turn_lih_imob);
+    U8(ctr_turn_lih_imob) = 0;
     if (U8(ctr_digit_lih_imob) > 3) {
         STEP = 5;
-    } else if (U8(imob_c296) > c_dly_lih_min_2_imob && U8(imob_c296) < c_dly_lih_max_2_imob) {
+    } else if (U8(t_off_lih_imob) > c_dly_lih_min_2_imob && U8(t_off_lih_imob) < c_dly_lih_max_2_imob) {
         STEP = 3;
         _putbit(0, CARB, 0);
         _putbit(0, FMY, 6);
@@ -208,18 +209,18 @@ void _near Imob_Lih_Digit(void)
     }
 }
 
-/* step 3: a press counted (up to nine), the lamp's answer */
+/* step 3: a turn on counted (up to nine), the lamp's answer */
 void _near Imob_Lih_Press(void)
 {
     if (!TST(FMY, 15))
         return;
-    if (U8(imob_c297) > c_dly_lih_min_3_imob && U8(imob_c297) < c_dly_lih_max_3_imob) {
-        U8(ctr_press_lih_imob)++;
-        if (U8(ctr_press_lih_imob) < 10) {
+    if (U8(t_on_lih_imob) > c_dly_lih_min_3_imob && U8(t_on_lih_imob) < c_dly_lih_max_3_imob) {
+        U8(ctr_turn_lih_imob)++;
+        if (U8(ctr_turn_lih_imob) < 10) {
             STEP = 4;
             Imob_Update_WarnLamp(c_dly_lih_max_4_imob / 10U + 2);
         } else {
-            U8(ctr_press_lih_imob) = 0;
+            U8(ctr_turn_lih_imob) = 0;
             STEP = 2;
             Imob_Update_WarnLamp(c_dly_lih_max_2_imob / 10U + 2);
         }

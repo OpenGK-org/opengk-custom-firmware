@@ -1,6 +1,9 @@
 /*
  * Scheduler steps: the fuel pump output, the battery-voltage window for
- * diagnosis (sched_flags2 bit 14), the SMARTRA phase sync, saving ti_co_is.
+ * diagnosis (sched_flags2 bit 14), what the ignition's edges start
+ * (Ign_On_Init: the injection pattern, the SMARTRA exchange, the
+ * immobilizer's key-on step and the controllers' resets; Ign_Off_Save:
+ * ti_co_is kept, the immobilizer's key-off step, the bootloader's magic).
  * Replaces sched.a66. lv_sched_diag_inh bit 0 holds diagnosis off.
  * Callers read no registers afterwards (tools/callers.py), though
  * Clr_Diag_fd62_RetStatus still returns that bit in RL4.
@@ -51,7 +54,7 @@ unsigned char Clr_Diag_fd62_RetStatus(void)
     return diag_inh;
 }
 
-void SMARTRA_Phase_Sync(void)
+void Ign_On_Init(void)
 {
     Check_VIN_Programmed();
     if (diag_inh)
@@ -64,7 +67,7 @@ void SMARTRA_Phase_Sync(void)
     _putbit(0, lv_err_com_resp_imob, 0);
     ZS_U16(smartra_byte_timer) = 0;
     ZS_U8(smartra_comms_phase) = 1;
-    SMARTRA_auth_begin();
+    Imob_Ign_On();
     if (lv_conf_mis & (1U << 2))
         ClrBits_lv_er_carb_b4_c7c();
     Reset_ISA();
@@ -78,12 +81,12 @@ void SMARTRA_Phase_Sync(void)
     ClrBits_Dfd66_a1a();
 }
 
-void write_eeprom_ti_co_is(void)
+void Ign_Off_Save(void)
 {
     if (!diag_inh) {
         Calc_Inj_Pattern();
         ti_co_is = (int)ZS_U16(lv_ti_c97a);
-        SMARTRA_auth_post_update();
+        Imob_Ign_Off();
     }
     BL_Set_ExecMagic_Full_2();
 }
