@@ -150,7 +150,7 @@ lv_im_p8_p7                  DEFA 0FDA0H
 dtc_cond_s1                  DEFA 0FDA2H
 dtc_cond_s2                  DEFA 0FDA4H
 dtc_cond_s3                  DEFA 0FDA6H
-diag_fda8                    DEFA 0FDA8H
+stg_diag_msk                 DEFA 0FDA8H
 ; ssc_req: the SSC's requests, the highest pending one under xp2_req_mask
 ; served by the XP2 interrupt (sys_call.a66), and its devices' busy bits
 ssc_req                      DEFA 0FDAAH
@@ -4726,13 +4726,13 @@ ivvt_epwm_duty               EQU  0FBA0H
 ivvt_epwm_div                EQU  0FBA2H
 dtc_mil_req                  EQU  0FBA4H
 dtc_cond_s_any               EQU  0FBA6H
-diag_fba8                    EQU  0FBA8H
-diag_fbaa                    EQU  0FBAAH
+stg_diag_msk_z1              EQU  0FBA8H
+stg_diag_msk_z2              EQU  0FBAAH
 xp2_req_mask                 EQU  0FBACH
 g_fbae                       EQU  0FBAEH
 t1_hi                        EQU  0FBB0H
 t8_hi                        EQU  0FBB2H
-diag_fbbc                    EQU  0FBBCH
+dtc_rly_cond_any             EQU  0FBBCH
 ssc_out_word                 EQU  0FBBEH
 ssc_out_word_prev            EQU  0FBC0H
 ctr_maf_tick                 EQU  0FBC2H

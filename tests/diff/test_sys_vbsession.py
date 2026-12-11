@@ -61,7 +61,7 @@ def session(rng):
 
 
 def iv(rng):
-    v = {ram(n): w(rng.getrandbits(16)) for n in ("diag_fbaa", "diag_fba8", "dtc_cond_s1", "dtc_cond_s2",
+    v = {ram(n): w(rng.getrandbits(16)) for n in ("stg_diag_msk_z2", "stg_diag_msk_z1", "dtc_cond_s1", "dtc_cond_s2",
                                                   "dtc_cond_s3")}
     for n in ("msk_cyl_inj_diag", "diag_iv", "msk_cyl_inj", "iv_diag_mis"):
         v[ram(n)] = b(rng.getrandbits(8))

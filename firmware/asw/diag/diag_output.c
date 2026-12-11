@@ -5,7 +5,8 @@
  * the measurement restarts; otherwise, from the second pass on, the
  * feedback bytes ssc_stg_fb_0-2 as two bits per output, the short-circuit,
  * open-load and over-temperature conditions ORed into dtc_cond_s1-s3
- * where diag_fda8 and diag_fba8 agree; then the next measurement started:
+ * for the outputs stg_diag_msk selects now and a measurement ago
+ * (stg_diag_msk_z1; nothing clears its bits, so all of them); then the next measurement started:
  * ssc_stg_echo 69H, ssc_req bit 12 and XP2's request, a software interrupt),
  * Diag_Output_SecAir (the same for the relays: ssc_rly_fb against
  * ssc_out_word_prev into dtc_rly_cond1/2, ssc_rly_echo 59H/0A6H, ssc_req bit 14)
@@ -38,7 +39,7 @@ void Diag_Output_EGR(void)
         _putbit(1, sched_flags2, 4);
         _putbit(0, ssc_req, 4);
     } else {
-        unsigned fb = U16(diag_fda8);
+        unsigned fb = U16(stg_diag_msk);
 
         if (TST(sched_flags2, 5)) {
             unsigned a, b, c;
@@ -48,17 +49,17 @@ void Diag_Output_EGR(void)
             b = ((((unsigned)U8(ssc_stg_fb_1) << 7) | 0x007F) & 0x5555)
                 | (((unsigned)U8(ssc_stg_fb_2) | ((unsigned)U8(ssc_stg_fb_0) << 8)) & 0xAAAA);
             c = ~(a & b);
-            U16(dtc_cond_s1) |= c & a & (U16(diag_fda8) & U16(diag_fba8));
-            U16(dtc_cond_s2) |= ~(a | b) & (U16(diag_fda8) & U16(diag_fba8));
-            U16(dtc_cond_s3) |= c & b & (U16(diag_fda8) & U16(diag_fba8));
+            U16(dtc_cond_s1) |= c & a & (U16(stg_diag_msk) & U16(stg_diag_msk_z1));
+            U16(dtc_cond_s2) |= ~(a | b) & (U16(stg_diag_msk) & U16(stg_diag_msk_z1));
+            U16(dtc_cond_s3) |= c & b & (U16(stg_diag_msk) & U16(stg_diag_msk_z1));
         } else {
             _putbit(1, sched_flags2, 5);
         }
         U16(dtc_cond_s_any) = U16(dtc_cond_s1) | U16(dtc_cond_s2) | U16(dtc_cond_s3);
-        U16(diag_fbaa) = U16(diag_fba8);
-        U16(diag_fba8) = fb;
+        U16(stg_diag_msk_z2) = U16(stg_diag_msk_z1);
+        U16(stg_diag_msk_z1) = fb;
     }
-    U16(diag_fda8) = 0xFFFF;
+    U16(stg_diag_msk) = 0xFFFF;
     U8(ssc_stg_echo) = 0x69;
     _putbit(1, ssc_req, 12);
     START();
@@ -70,9 +71,9 @@ void Reset_Output_Stage_Diag(void)
     U16(dtc_cond_s2) = 0;
     U16(dtc_cond_s1) = 0;
     U16(dtc_cond_s3) = 0;
-    U16(diag_fda8) = 0xFFFF;
-    U16(diag_fba8) = 0xFFFF;
-    U16(diag_fbaa) = 0xFFFF;
+    U16(stg_diag_msk) = 0xFFFF;
+    U16(stg_diag_msk_z1) = 0xFFFF;
+    U16(stg_diag_msk_z2) = 0xFFFF;
     U8(ssc_stg_echo) = 0x96;
 }
 
@@ -89,7 +90,7 @@ void Diag_Output_SecAir(void)
 
         U16(dtc_rly_cond2) |= ~(U16(ssc_out_word_prev) | r) & 0xFF00;
         U16(dtc_rly_cond1) |= U16(ssc_out_word_prev) & r & 0xFF00;
-        U16(diag_fbbc) = U16(dtc_rly_cond1) | U16(dtc_rly_cond2);
+        U16(dtc_rly_cond_any) = U16(dtc_rly_cond1) | U16(dtc_rly_cond2);
     } else {
         _putbit(1, sched_flags2, 12);
     }

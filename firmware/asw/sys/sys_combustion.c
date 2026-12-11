@@ -65,7 +65,7 @@ void Diag_IV_Combustion(void)
     for (k = 0; k < 4; k++) {
         if (!(m & (1U << k)))
             continue;
-        if (U16(diag_fbaa) & U16(diag_fba8) & IV_MASK[k])
+        if (U16(stg_diag_msk_z2) & U16(stg_diag_msk_z1) & IV_MASK[k])
             U8(diag_iv) |= (unsigned char)(1U << k);
         U8(msk_cyl_inj) &= (unsigned char)~(1U << k);
     }
