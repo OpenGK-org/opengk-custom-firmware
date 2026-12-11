@@ -22,7 +22,7 @@
    bit 5 (macros: _putbit's bit number is a constant) */
 #define AFTER_D5F4() do { \
         _putbit(TST(dtc_status_work, 6), lv_can_bus_off_err, 14); \
-        if (ZS_U8(g_d5fe) & 0x20) grp_can &= 0xBFFF; } while (0)
+        if (ZS_U8(dtc_done_ad_mec_ref_ivvt) & 0x20) grp_can &= 0xBFFF; } while (0)
 #define AFTER_D602() do { \
         _putbit(TST(dtc_status_work, 6), lv_can_bus_off_err, 15); \
         if (ZS_U8(lv_ivvt_d60c) & 0x20) grp_can &= 0x7FFF; } while (0)
@@ -40,7 +40,7 @@ void Diag_IVVT_CamDif_Inci(void)
     ctr_cam_sp_chg = 0;
     ivvt_in_1_struct_diag_mec_inci_ivvt_lv_inh_rbm_cam_dif_ivvt = 0;
     ivvt_in_1_struct_diag_mec_inci_ivvt_lv_inh_diag_cam_dif_ivvt = 1;
-    ZS_U8(lv_ivvt_d5f5) = 1;
+    ZS_U8(dtc_abc_ad_mec_ref_ivvt) = 1;
     DTC_Update_Debounced(0xD5F4, 0x5A42, c_abc_inc_ad_mec_ref_ivvt, c_abc_max_ad_mec_ref_ivvt);
     AFTER_D5F4();
     ZS_U8(lv_ivvt_d603) = 1;

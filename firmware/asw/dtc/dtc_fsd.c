@@ -34,7 +34,7 @@ void Diag_DTC_dd1be(void)
 {
     if (TST(lv_inh_fsd_cp, 8))
         result = 8;
-    UPDATE(DTC_Update_Immediate, 0xD1BE, 0x53A4, lam_err, 1, g_d1c8, grp_lam, 0xFFFD);
+    UPDATE(DTC_Update_Immediate, 0xD1BE, 0x53A4, lam_err, 1, dtc_done_tco_lam, grp_lam, 0xFFFD);
 }
 
 void Diag_Cat_Eff_SetDTC(void)
@@ -62,7 +62,7 @@ void Diag_CP_FSD_SetDTC(void)
     } else if ((grp_lam & 0x200) || TST(lam_err, 9) || (grp_cp & 8) || TST(cps_err, 3)) {
         return;
     }
-    UPDATE(DTC_Update_Immediate, 0xD23C, 0x546A, lam_err, 10, diag_d246, grp_lam, 0xFBFF);
+    UPDATE(DTC_Update_Immediate, 0xD23C, 0x546A, lam_err, 10, dtc_done_p0140, grp_lam, 0xFBFF);
 }
 
 void Diag_DTC_dd282(void)
@@ -71,7 +71,7 @@ void Diag_DTC_dd282(void)
         result = 2;
     if (held)
         return;
-    UPDATE(DTC_Update_Immediate, 0xD282, 0x54D8, lam_err, 15, diag_d28c, grp_lam, 0x7FFF);
+    UPDATE(DTC_Update_Immediate, 0xD282, 0x54D8, lam_err, 15, dtc_done_cat_eff, grp_lam, 0x7FFF);
     if (ZS_U8(sum_obd_diag_ram_sum_cat_eff_1_diag) != 0xFF)
         ZS_U8(sum_obd_diag_ram_sum_cat_eff_1_diag)++;
 }
@@ -89,7 +89,7 @@ void Diag_DTC_dd290(void)
     if (TST(lv_act_diagcps, 10))
         result = 8;
     if (!held)
-        UPDATE(DTC_Update_Immediate, 0xD290, 0x54EE, cps_err, 0, g_d29a, grp_cp, 0xFFFE);
+        UPDATE(DTC_Update_Immediate, 0xD290, 0x54EE, cps_err, 0, dtc_done_p1134, grp_cp, 0xFFFE);
 }
 
 void Diag_DTC_dd266(void)
@@ -116,6 +116,6 @@ void Diag_DTC_dd2c8(void)
         result = 2;
     if (held)
         return;
-    UPDATE(DTC_Update_Immediate, 0xD2C8, 0x5546, cps_err, 4, diag_d2d2, grp_cp, 0xFFEF);
+    UPDATE(DTC_Update_Immediate, 0xD2C8, 0x5546, cps_err, 4, dtc_done_fsd, grp_cp, 0xFFEF);
     DTC_Status_Proc_3(0x24);
 }

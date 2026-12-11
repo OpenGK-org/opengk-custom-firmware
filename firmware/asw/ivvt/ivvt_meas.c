@@ -67,7 +67,7 @@ static void dtc(unsigned char res)
     ZS_U8(dtc_test_result) = res;
     DTC_Update_Immediate(0xD610, 0x5A6E);
     _putbit(TST(dtc_status_work, 6), lv_acp_err, 0);
-    if (ZS_U8(g_d61a) & 0x20)
+    if (ZS_U8(dtc_done_p0016) & 0x20)
         ZS_U16(diag_f86e) &= 0xFFFE;
 }
 

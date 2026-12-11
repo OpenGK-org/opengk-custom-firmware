@@ -60,7 +60,7 @@ def inputs(rng):
          ram("can_fd58"): w(rng.getrandbits(16) | (0x200 if rng.random() < 0.85 else 0)),
          ram("sched_flags2"): w(rng.getrandbits(16) | (0x4000 if rng.random() < 0.85 else 0)),
          ram("g_cdce"): w(pick(rng, 0, 0, 1)), ram("lv_tco_c356"): b(pick(rng, 0, 0, 1)),
-         ram("g_c355"): b(pick(rng, 0, 1, 2)), ram("g_d15d"): b(pick(rng, 0)),
+         ram("g_c355"): b(pick(rng, 0, 1, 2)), ram("dtc_abc_tia"): b(pick(rng, 0)),
          ram("tia_min_tia_plaus_diag"): b(rng.choice((tia, tia + 1, rng.getrandbits(8)))),
          ram("tia_max_tia_plaus_diag"): b(rng.choice((tia, tia - 1, rng.getrandbits(8)))),
          "cal": c}

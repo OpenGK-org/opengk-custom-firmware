@@ -53,7 +53,7 @@ void OBD_Build_DTC_List(void)
     if (TST(obd_rdy_cont, 0)) {
         for (i = 0; i < 4; i++) {
             unsigned char a = U8(0xD69FU + 8U * i), b = U8(0xD6BFU + 8U * i), c = U8(0xD6DFU + 8U * i);
-            unsigned char d = ZS_U8(diag_d4b0);
+            unsigned char d = ZS_U8(dtc_trip_mis);
 
             if (a == 0 && b == 0 && c == 0 && d == 0) {
                 ok = 1;

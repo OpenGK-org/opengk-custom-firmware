@@ -220,7 +220,7 @@ void Diag_DTC_dd23c(void)
             !TST(lv_cps_err, 3)) {
             DTC_Update_Immediate(0xD23C, 0x546A);
             _putbit(TST(dtc_status_work, 6), lv_lam_lim_1_err, 10);
-            if (ZS_U8(diag_d246) & 0x20)
+            if (ZS_U8(dtc_done_p0140) & 0x20)
                 ZS_U16(diag_f864) &= 0xFBFF;
         }
     }

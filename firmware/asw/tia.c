@@ -55,7 +55,7 @@ static void tia_dtc(void)
 {
     DTC_Update_Debounced(0xD15C, 0x530A, c_abc_inc_tia, c_abc_max_tia);
     _putbit(TST(dtc_status_work, 6), lv_cam_err, 10);
-    if (ZS_U8(g_d166) & 0x20)
+    if (ZS_U8(dtc_done_tia) & 0x20)
         ZS_U16(dtc_grp_maf_dif) &= 0xFBFF;
 }
 
@@ -99,7 +99,7 @@ void _near Acq_TIA_Mes(void)
             }
         }
     }
-    _putbit(ZS_U8(g_d15d) != 0, ISA, 15);
+    _putbit(ZS_U8(dtc_abc_tia) != 0, ISA, 15);
     /* the substitute value */
     if (TST(lv_cam_err, 10)) {
         if (any_err() || tco >= c_tco_diag)

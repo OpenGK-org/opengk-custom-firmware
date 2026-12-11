@@ -24,7 +24,7 @@ void Diag_DTC_dd140(void)
     result = TST(lv_err_pres_mwss, 3) ? 4 : 0;
     DTC_Update_Debounced_OBD(0xD140, 0x52DE, c_abc_inc_mwss, c_abc_max_mwss);
     _putbit(TST(dtc_status_work, 6), lv_cam_err, 8);
-    if (ZS_U8(diag_d14a) & 0x20)
+    if (ZS_U8(dtc_done_mwss) & 0x20)
         grp &= 0xFEFF;
     if (TST(lv_cam_err, 8))
         result = 4;
@@ -32,7 +32,7 @@ void Diag_DTC_dd140(void)
         result = 0;
     DTC_Update_Immediate(0xD14E, 0x52F4);
     _putbit(TST(dtc_status_work, 6), lv_cam_err, 9);
-    if (ZS_U8(diag_d158) & 0x20)
+    if (ZS_U8(dtc_done_vs) & 0x20)
         grp &= 0xFDFF;
 }
 

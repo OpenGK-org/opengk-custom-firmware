@@ -73,10 +73,10 @@ static void clr_f872(unsigned mask)
 
 void Set_lv_cps_err(void)
 {
-    ZS_U8(lv_cps_d2c9) = 1;
+    ZS_U8(dtc_abc_fsd) = 1;
     DTC_Update_Immediate(0xD2C8, 0x5546);
     _putbit(TST(dtc_status_work, 6), lv_cps_err, 4);
-    if (ZS_U8(diag_d2d2) & 0x20)
+    if (ZS_U8(dtc_done_fsd) & 0x20)
         ZS_U16(dtc_st_grp_cp) &= 0xFFEF;
 }
 

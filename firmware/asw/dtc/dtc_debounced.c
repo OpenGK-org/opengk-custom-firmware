@@ -7,8 +7,8 @@
  * after-start state, 2/3 confirmed), +0BH the readiness counter, +0CH the
  * 2-bit trip counter, +0DH the first result. The descriptor is 22 bytes
  * in the table at 522EH (page 28H); its index selects the pending bit at
- * 0F854H and the activation words (+2/+4/+6 by the result's bits 1/2) for
- * the freeze-frame lists. Replaces dtc_debounced.a66. Callers read no
+ * 0F854H, and +2/+4/+6 hold the DTC's codes (BCD: 0123H is P0123) by the
+ * result's bits 1/2, for dtc_act when a fault is recorded. Replaces dtc_debounced.a66. Callers read no
  * registers afterwards beyond R6-R9 (tools/callers.py; the RH1 and RH4
  * found after DTC_Update_Debounced are BL_Set_ExecMagic_NVM's and C
  * callers' own loads).

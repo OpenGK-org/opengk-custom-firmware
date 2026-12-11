@@ -208,14 +208,14 @@ static void plaus(int fault)
     result = fault ? 8 : 0;
     DTC_Update_Debounced_OBD(0xD132, 0x52C8, 1, 1);
     _putbit(TST(dtc_status_work, 6), lv_cam_err, 7);
-    if (ZS_U8(g_d13c) & 0x20)
+    if (ZS_U8(dtc_done_vs_plaus) & 0x20)
         GRP &= 0xFF7F;
     if (!fault && (TST(lv_cam_err, 8) || (GRP & 0x100)))
         return;
     result = fault ? 8 : 0;
     DTC_Update_Immediate(0xD14E, 0x52F4);
     _putbit(TST(dtc_status_work, 6), lv_cam_err, 9);
-    if (ZS_U8(diag_d158) & 0x20)
+    if (ZS_U8(dtc_done_vs) & 0x20)
         GRP &= 0xFDFF;
 }
 

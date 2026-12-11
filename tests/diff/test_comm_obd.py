@@ -1,7 +1,7 @@
 """asw/comm/comm_obd.c against the assembly it replaced (comm_obd.a66).
 
 Each function (far). OBD_Build_DTC_List: obd_rdy_cont bits 0/1, each
-group list's counter (+5) and diag_d4b0 0, 3 or random, the grouped
+group list's counter (+5) and dtc_trip_mis 0, 3 or random, the grouped
 DTCs' records (the table at 5AF8H: 1FH, 24H, 47H-4AH) with bit 4 or not,
 the trip-done words random. Calc_TAst_OBD: the counters at and around
 their limits, obd_sf bits 10-12/14/15 and can_fd58 bit 9 in all
@@ -37,7 +37,7 @@ def b(x):
 
 def lists(rng):
     v = {ram("obd_rdy_cont"): w(rng.getrandbits(16) | rng.choice((0, 1, 2, 3, 3))),
-         ram("diag_d4b0"): b(rng.choice((0, 0, 3, rng.getrandbits(8))))}
+         ram("dtc_trip_mis"): b(rng.choice((0, 0, 3, rng.getrandbits(8))))}
     for base in (0xD69A, 0xD6BA, 0xD6DA, 0xD6FA):
         v[base] = bytes(rng.getrandbits(8) if j % 8 != 5 else rng.choice((0, 0, 0, 3, rng.getrandbits(8)))
                         for j in range(32 if base != 0xD6FA else 16))

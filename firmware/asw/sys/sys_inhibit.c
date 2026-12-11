@@ -147,7 +147,7 @@ void Calc_Cat_Diag_Inhibit_2(void)
             ANY(lv_can_bus_off_err, B(14) | B(15)) || ANY(lv_diag_trip_avl_ivvt, B(5) | B(3) | B(4));
         _putbit(c, INH, 12);
         _putbit(c || ANY(LAM, B(7) | B(5) | B(6) | B(8) | B(9) | B(12) | B(14) | B(13)) ||
-                ANY(CPS, B(3) | B(2) | B(4)) || DONE(dtc_done_o2_0) || DONE(g_d29a), INH, 3);
+                ANY(CPS, B(3) | B(2) | B(4)) || DONE(dtc_done_o2_0) || DONE(dtc_done_p1134), INH, 3);
     }
     if (CAT_EFF && TST(lv_pl, 9))
         _putbit(!TST(FD58, 12) || TST(INH, 3), INH, 2);

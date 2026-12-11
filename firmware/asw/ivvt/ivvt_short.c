@@ -79,7 +79,7 @@ void Diag_IVVT_ShortTrip(void)
     if (TST(trip, 9) && TST(lv_cam_ad_di_ivvt, 5))
         _putbit(0, trip, 9);
 
-    _putbit(ZS_U8(diag_c340) != 0 || ZS_U8(crank_tim_0) != 0 || ZS_U8(lv_ivvt_d62d) != 0 ||
-            ZS_U8(lv_ivvt_d5f5) != 0 || ZS_U8(lv_ivvt_d61f) != 0,
+    _putbit(ZS_U8(diag_c340) != 0 || ZS_U8(crank_tim_0) != 0 || ZS_U8(dtc_abc_slv_ivvt) != 0 ||
+            ZS_U8(dtc_abc_ad_mec_ref_ivvt) != 0 || ZS_U8(dtc_abc_cam_dif_ivvt) != 0,
             trip, 8);
 }

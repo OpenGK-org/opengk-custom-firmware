@@ -45,7 +45,7 @@ def inputs(rng):
     v[ram("conf_cat_eff")] = b(rng.choice((1, 1, 0, 2)))
     v[ram("conf_cp")] = b(rng.choice((0, 1, 1)))
     v[ram("can_fd58")] = w(rng.getrandbits(16))
-    for n in ("dtc_done_o2h_0", "dtc_done_o2_0", "dtc_done_o2_1", "dtc_done_o2_2", "g_d29a"):
+    for n in ("dtc_done_o2h_0", "dtc_done_o2_0", "dtc_done_o2_1", "dtc_done_o2_2", "dtc_done_p1134"):
         v[ram(n)] = b(rng.getrandbits(8) & ~rng.choice((0x10, 0x10, 0)))
     v[ram("lv_cat_diag_inh_1")] = w(rng.getrandbits(16))
     v[ram("lv_inh_int_puc_1")] = w(rng.getrandbits(16))

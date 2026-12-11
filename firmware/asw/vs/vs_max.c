@@ -22,7 +22,7 @@ static void dtc_d194(void)
 {
     DTC_Update_Imm_V2(0xD194, 0x5362);
     _putbit(TST(dtc_status_work, 6), lv_cam_err, 14);
-    if (ZS_U8(g_d19e) & 0x20)
+    if (ZS_U8(dtc_done_tia_tco) & 0x20)
         grp &= 0xBFFF;
 }
 

@@ -93,7 +93,7 @@ void Diag_IVVT_Trip_d62c(void)
     _putbit(0, trip, 1);
     _putbit(1, trip, 0);
     t_dly_diag_ivvt = 0;
-    ZS_U8(lv_ivvt_d62d) = 1;
+    ZS_U8(dtc_abc_slv_ivvt) = 1;
     dtc();
     _putbit(0, trip, 3);
     _putbit(0, trip, 4);
@@ -114,7 +114,7 @@ _Bool Diag_DTC_dd62c(unsigned char code)
         dtc();
         /* which fault the stored DTC holds: bits 3, 4, 5 */
         if (TST(lv_acp_err, 2)) {
-            d = ZS_U8(diag_d62c);
+            d = ZS_U8(dtc_rec_slv_ivvt);
             _putbit((d & 1) != 0, trip, 3);
             _putbit((d & 3) == 2, trip, 4);
             _putbit((d & 3) == 0, trip, 5);
@@ -123,7 +123,7 @@ _Bool Diag_DTC_dd62c(unsigned char code)
             _putbit(0, trip, 4);
             _putbit(0, trip, 5);
         }
-        _putbit((ZS_U8(diag_d62c) & 2) && ZS_U8(lv_ivvt_d62d) >= c_abc_min_slv_ivvt_scg_lih &&
+        _putbit((ZS_U8(dtc_rec_slv_ivvt) & 2) && ZS_U8(dtc_abc_slv_ivvt) >= c_abc_min_slv_ivvt_scg_lih &&
                 tco >= c_tco_min_slv_ivvt_scg_lih && vs <= c_vs_max_slv_ivvt_scg_lih, trip, 2);
     }
     return TST(lv_acp_err, 2);

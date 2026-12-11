@@ -59,7 +59,7 @@ void _near Delay_Dc397(int p)
     } while (0)
 #define SOV() do { \
         DTC_Update_Debounced(0xD362, 0x5638, c_abc_inc_sov_mecha, c_abc_max_sov_mecha); \
-        DONE(15, g_d36c, 0x7FFF); \
+        DONE(15, dtc_done_sov_mecha, 0x7FFF); \
     } while (0)
 
 /* the pressure's mean over the last 10 samples, its range and the valve */

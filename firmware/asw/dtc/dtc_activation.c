@@ -6,8 +6,9 @@
  * (bit 5 the readiness), +0Ch the activation, +0Dh the first result. The
  * descriptor is 22 bytes in the table at 522EH (page 28H); its index
  * selects the bit at 0F854H to clear when the test passes, and its
- * activation words (+2/+4/+6 by the result's bits 1 and 2) for the
- * freeze-frame lists at 0C3DBH and 0C441H when a new fault is recorded.
+ * words +2/+4/+6 are the DTC's codes (BCD: 0123H is P0123), chosen by the
+ * result's bits 1 and 2: a new fault's id goes into the freeze-frame lists
+ * at 0C3DBH and 0C441H and its code into dtc_act and dtc_act_shadow.
  * Replaces dtc_activation.a66. Callers read no registers afterwards
  * (tools/callers.py).
  */
@@ -29,8 +30,8 @@ void DTC_Calc_Activation(unsigned char *rec, const unsigned char *desc) __asm__(
 #define MIL_REC ((unsigned char *)dtc_st_ecu_mil__addr)
 #define MIL_DESC ((const unsigned char *)0x57F0U)
 
-/* the descriptor's activation word for the fault id, by the result */
-static unsigned act(unsigned char id)
+/* the descriptor's DTC code for the fault id, by the result */
+static unsigned dtc_code(unsigned char id)
 {
     unsigned a = 0x5230U + 22U * id;
 
@@ -41,13 +42,13 @@ static unsigned act(unsigned char id)
     return W(a);
 }
 
-/* a new fault: its id into both lists, the activation words, the counts */
+/* a new fault: its id into both lists, its code into dtc_act (and the shadow's) */
 static void record(unsigned char id)
 {
     FF(fmy_f_anz) = id;
     SFF(fmy_s_f_anz) = FF(fmy_f_anz);
-    dtc_act_shadow = act(SFF(fmy_s_f_anz));
-    dtc_act = act(FF(fmy_f_anz));
+    dtc_act_shadow = dtc_code(SFF(fmy_s_f_anz));
+    dtc_act = dtc_code(FF(fmy_f_anz));
 }
 
 static void copy_env(unsigned char *rec, const unsigned char *desc)

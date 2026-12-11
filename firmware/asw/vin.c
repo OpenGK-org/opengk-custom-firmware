@@ -58,11 +58,11 @@ void Set_Conf_VIN_Diag(unsigned r8 __attribute__((c166_regparam("R8"))))
     }
     if (!TST(lv_crk_tooth_err, 11)) {
         ZS_U8(dtc_test_result) = 8;
-        ZS_U8(diag_d494) = 3;
-        ZS_U8(diag_d492) = 0x2C;
+        ZS_U8(dtc_trip_vin) = 3;
+        ZS_U8(dtc_done_vin) = 0x2C;
         DTC_Update_Immediate(0xD488, 0x5806);
         _putbit(TST(dtc_status_work, 6), lv_ecu_err, 4);
-        if (ZS_U8(diag_d492) & 0x20)
+        if (ZS_U8(dtc_done_vin) & 0x20)
             ZS_U16(dtc_st_grp_ecu) &= 0xFFEF;
     } else if (TST(lv_ecu_err, 4)) {
         _putbit(0, lv_ecu_err, 4);

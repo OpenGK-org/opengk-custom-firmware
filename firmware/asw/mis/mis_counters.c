@@ -88,15 +88,15 @@ void Init_Misfire_Counters(void)
     U8(inh_iv_mis) = 0;
     inj_mask(0);
     U8(mis_nr_off_iv) = 0;
-    U8(g_d4b3) = 1;
+    U8(dtc_abc_mis_cyl0) = 1;
     CYL_DTC(0, dtc_flg_mis_cyl0);
-    U8(g_d4c1) = 1;
+    U8(dtc_abc_mis_cyl1) = 1;
     CYL_DTC(1, dtc_flg_mis_cyl1);
-    U8(g_d4cf) = 1;
+    U8(dtc_abc_mis_cyl2) = 1;
     CYL_DTC(2, dtc_flg_mis_cyl2);
     U16(mis_a_3_) = 0;
     U16(mis_b_3_) = 0;
-    U8(g_d4dd) = 1;
+    U8(dtc_abc_mis_cyl3) = 1;
     CYL_DTC(3, dtc_flg_mis_cyl3);
     U8(igc_diag_mis) = 0;
     U8(iv_diag_mis) = 0;
@@ -297,7 +297,7 @@ void Diag_DTC_dd496(void)
         result = 1;
     DTC_Update_Debounced(0xD496, 0x581C, c_abc_inc_t_seg_diag, c_abc_max_t_seg_diag);
     _putbit(TST(dtc_status_work, 6), lv_ecu_err, 5);
-    if (U8(diag_d4a0) & 0x20)
+    if (U8(dtc_done_t_seg) & 0x20)
         U16(dtc_st_grp_ecu) &= 0xFFDF;
 }
 
@@ -310,6 +310,6 @@ void Diag_DTC_dd4a4(void)
         result = 1;
     DTC_Update_Immediate(0xD4A4, 0x5832);
     _putbit(TST(dtc_status_work, 6), lv_ecu_err, 6);
-    if (U8(diag_d4ae) & 0x20)
+    if (U8(dtc_done_mis) & 0x20)
         U16(dtc_st_grp_ecu) &= 0xFFBF;
 }

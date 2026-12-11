@@ -308,7 +308,7 @@ void Diag_MAF_TPS_Ratio_d1be(void)
         _putbit(0, lv_pl, 11);
         DTC_Update_Immediate(0xD1BE, 0x53A4);
         _putbit(TST(dtc_status_work, 6), lv_lam_lim_1_err, 1);
-        if (B(g_d1c8) & 0x20)
+        if (B(dtc_done_tco_lam) & 0x20)
             W(diag_f864) &= 0xFFFD;
     }
     W(tmr_tia_tco_diag) = 0;
