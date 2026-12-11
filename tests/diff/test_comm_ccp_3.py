@@ -1,7 +1,7 @@
 """asw/comm/comm_ccp_3.c against the assembly it replaced (comm_ccp_3.a66).
 
 Each function (far), the CCP callees as they are. The state machines
-(ccp_session_state, ccp_d750, ccp_d752 each 0, 10H, 20H, 30H or random):
+(ccp_session_state, ccp_parse_state, ccp_flags_state each 0, 10H, 20H, 30H or random):
 a message in RAM, its code and parameter bytes from the ones they look
 for (2AH/16H/2DH/2FH/22H/14H/15H/30H; 3, 50H, 64H-67H, 6EH-70H, 8CH,
 96H, the code flash's constant at 0A2432H) or random; the retry limit at
@@ -31,7 +31,7 @@ def w(x):
 
 def states(rng):
     v = {}
-    for n in ("ccp_session_state", "ccp_d750", "ccp_d752"):
+    for n in ("ccp_session_state", "ccp_parse_state", "ccp_flags_state"):
         v[ram(n)] = w(rng.choice((0, 0x10, 0x20, 0x30, 0x20, rng.getrandbits(16))))
     v[ram("ccp_engine_flags")] = w(rng.getrandbits(16))
     v[0xC508] = bytes(rng.choice((0xFF, 0x65, 0x64, rng.getrandbits(8))) for _ in range(4))

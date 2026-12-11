@@ -5,8 +5,8 @@
  * connected, 20H unlocked, 30H the session's end: the slave's responses
  * 16H/2AH/2DH/2FH, the seed/key bytes at 0C508H + n and their
  * thresholds through Check_Threshold_a6580, the code flash's constants
- * at 0A2430H-0A2432H through DPP1), the response parser (ccp_d750) and
- * the engine flags' state machine (ccp_d752: 14H/15H call the DAQ list's
+ * at 0A2430H-0A2432H through DPP1), the response parser (ccp_parse_state) and
+ * the engine flags' state machine (ccp_flags_state: 14H/15H call the DAQ list's
  * callback from the code flash's table at 63CCH + 12 k, a far pointer, as
  * Push_To_System_Stack did with R5:R4), the session's timeout (L_A64C6,
  * an entry of the CAN layer's callback table) and the command's
@@ -58,13 +58,13 @@ void Move_xFF_items__from_PTR_R12_to_PTR_R13_5F1C(unsigned char *dst, const unsi
 
 void CCP_Reset_State(void)
 {
-    U16(ccp_d750) = 0;
-    U16(ccp_d752) = 0;
+    U16(ccp_parse_state) = 0;
+    U16(ccp_flags_state) = 0;
     STATE = 0;
     FLAGS &= ~((1U << 10) | (1U << 11) | (1U << 12));
     U16(ccp_d756) = 0;
-    U8(ccp_c506) = 0;
-    U8(ccp_c505) = 0;
+    U8(ccp_ctr_flags_err) = 0;
+    U8(ccp_ctr_parse_err) = 0;
     ERR = 0;
     Tail_f0a6818_5b8();
 }
@@ -73,8 +73,8 @@ void CCP_Cmd_Entry(unsigned which)
 {
     if (which > 1)
         return;
-    U8(ccp_d770) = which == 0 ? 0x2C : 0x2D;
-    CCP_Cmd_StateMachine(AT(ccp_d770));
+    U8(ccp_msg_entry) = which == 0 ? 0x2C : 0x2D;
+    CCP_Cmd_StateMachine(AT(ccp_msg_entry));
 }
 
 /* unlocked: the key accepted */
@@ -97,8 +97,8 @@ void CCP_Cmd_StateMachine(unsigned char *m)
             ERR++;
             break;
         }
-        U8(ccp_d74c) = 0x1D;
-        CCP_Resp_Dispatch(AT(ccp_d74c));
+        U8(ccp_msg_resp) = 0x1D;
+        CCP_Resp_Dispatch(AT(ccp_msg_resp));
         CCP_Submit_Cmd(0x6F);
         U8(ccp_c50f) = 0;
         U8(ccp_c50b) = 0;
@@ -237,30 +237,30 @@ void CCP_Cmd_StateMachine(unsigned char *m)
 
 void CCP_Parse_Cmd(unsigned char *m)
 {
-    if (U16(ccp_d750) == 0) {
+    if (U16(ccp_parse_state) == 0) {
         if (m[0] == 0x22 && m[2] == 0x6F)
-            U16(ccp_d750) = 0x20;
+            U16(ccp_parse_state) = 0x20;
         else
-            U8(ccp_c505)++;
+            U8(ccp_ctr_parse_err)++;
         return;
     }
-    if (U16(ccp_d750) != 0x20) {
-        U8(ccp_c505)++;
+    if (U16(ccp_parse_state) != 0x20) {
+        U8(ccp_ctr_parse_err)++;
         return;
     }
     switch (m[0]) {
     case 0x22:
         if (m[2] == 0x6E)
-            U16(ccp_d750) = 0;
+            U16(ccp_parse_state) = 0;
         else if (m[2] != 0x70 && m[2] != 0x6F)
-            U8(ccp_c505)++;
+            U8(ccp_ctr_parse_err)++;
         break;
     case 0x2F:
     case 0x2B:
     case 0x23:
         break;
     default:
-        U8(ccp_c505)++;
+        U8(ccp_ctr_parse_err)++;
         break;
     }
 }
@@ -274,13 +274,13 @@ static void flags_on(void)
 
 void CCP_Set_EngineFlags(unsigned char *m)
 {
-    switch (U16(ccp_d752)) {
+    switch (U16(ccp_flags_state)) {
     case 0:
         if (m[0] == 0x22 && m[2] == 0x6F) {
             flags_on();
-            U16(ccp_d752) = 0x20;
+            U16(ccp_flags_state) = 0x20;
         } else {
-            U8(ccp_c506)++;
+            U8(ccp_ctr_flags_err)++;
         }
         break;
     case 0x20:
@@ -288,12 +288,12 @@ void CCP_Set_EngineFlags(unsigned char *m)
         case 0x22:
             if (m[2] == 0x6E) {
                 _putbit(0, FLAGS, 11);
-                U16(ccp_d752) = 0;
+                U16(ccp_flags_state) = 0;
             } else if (m[2] == 0x70) {
                 _putbit(0, FLAGS, 11);
-                U16(ccp_d752) = 0x30;
+                U16(ccp_flags_state) = 0x30;
             } else {
-                U8(ccp_c506)++;
+                U8(ccp_ctr_flags_err)++;
             }
             break;
         case 0x15:
@@ -305,27 +305,27 @@ void CCP_Set_EngineFlags(unsigned char *m)
                 KWP_Build_NegResponse();
                 CCP_Svc_Prog_DAQ((unsigned char *)ccp_svc_cmd__addr);
             } else {
-                U8(ccp_c506)++;
+                U8(ccp_ctr_flags_err)++;
             }
             break;
         default:                                    /* 2FH too */
-            U8(ccp_c506)++;
+            U8(ccp_ctr_flags_err)++;
             break;
         }
         break;
     case 0x30:
         if (m[0] == 0x22 && m[2] == 0x6E) {
-            U16(ccp_d752) = 0;
+            U16(ccp_flags_state) = 0;
         } else if (m[0] == 0x22 && m[2] == 0x6F) {
             flags_on();
             Init_CommObj_States();
-            U16(ccp_d752) = 0x20;
+            U16(ccp_flags_state) = 0x20;
         } else {
-            U8(ccp_c506)++;
+            U8(ccp_ctr_flags_err)++;
         }
         break;
     default:
-        U8(ccp_c506)++;
+        U8(ccp_ctr_flags_err)++;
         break;
     }
 }
@@ -339,16 +339,16 @@ void L_A64C6(void)
         return;
     }
     _putbit(0, FLAGS, 12);
-    U8(ccp_d74c) = 0x1F;
-    CCP_Resp_Dispatch(AT(ccp_d74c));
+    U8(ccp_msg_resp) = 0x1F;
+    CCP_Resp_Dispatch(AT(ccp_msg_resp));
 }
 
 void CCP_Submit_Cmd(unsigned char cmd)
 {
-    U8(ccp_d76c) = 0x22;
-    U8(ccp_d76e) = cmd;
-    CCP_Set_EngineFlags(AT(ccp_d76c));
-    U8(ccp_d760) = 0x22;
-    U8(ccp_d762) = cmd;
-    CCP_Parse_Cmd(AT(ccp_d760));
+    U8(ccp_msg_submit_flags) = 0x22;
+    U8(ccp_msg_submit_flags_2) = cmd;
+    CCP_Set_EngineFlags(AT(ccp_msg_submit_flags));
+    U8(ccp_msg_submit_parse) = 0x22;
+    U8(ccp_msg_submit_parse_2) = cmd;
+    CCP_Parse_Cmd(AT(ccp_msg_submit_parse));
 }

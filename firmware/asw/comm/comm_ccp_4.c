@@ -39,8 +39,8 @@ void CCP_Session_Ctl(void)
 
 void CCP_Session_Ctl_2(void)
 {
-    ZS_U8(ccp_d74c) = 0x1E;
-    CCP_Resp_Dispatch((unsigned char *)ccp_d74c__addr);
+    ZS_U8(ccp_msg_resp) = 0x1E;
+    CCP_Resp_Dispatch((unsigned char *)ccp_msg_resp__addr);
     _putbit(0, ccp_engine_flags, 10);
     CCP_Submit_Cmd(0x6E);
     if (ccp_engine_flags & (1U << 14)) {
@@ -60,6 +60,6 @@ void CCP_Set_Flags_2(void)
 {
     Check_Threshold_a6580(CTR);
     _putbit(0, ccp_engine_flags, 14);
-    ZS_U8(ccp_d760) = 0x23;
-    CCP_Parse_Cmd((unsigned char *)ccp_d760__addr);
+    ZS_U8(ccp_msg_submit_parse) = 0x23;
+    CCP_Parse_Cmd((unsigned char *)ccp_msg_submit_parse__addr);
 }

@@ -5,7 +5,7 @@ R12 at the counter 0C50FH or another RAM byte, the code flash's step
 and limit (0A2433H/0A2434H) patched in most runs, the counter around
 the limit less the step (both signs of the difference).
 The session functions: ccp_engine_flags random, the parser's state
-(ccp_d750) 0 or 20H in most runs, so the message parsed matters.
+(ccp_parse_state) 0 or 20H in most runs, so the message parsed matters.
 """
 import os
 import sys
@@ -22,7 +22,7 @@ STEP, LIMIT = 0xA2433, 0xA2434
 def flags(rng):
     return {ram("ccp_engine_flags"): rng.getrandbits(16).to_bytes(2, "little"),
             0xC50F: bytes([rng.getrandbits(8)]),
-            ram("ccp_d750"): rng.choice((0, 0x20, 0x20, rng.getrandbits(16))).to_bytes(2, "little")}
+            ram("ccp_parse_state"): rng.choice((0, 0x20, 0x20, rng.getrandbits(16))).to_bytes(2, "little")}
 
 
 def thd(rng):
