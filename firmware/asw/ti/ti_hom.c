@@ -77,12 +77,12 @@ void Calc_AST_Enrich(void)
     Get_IP_Byte_Y_Axis(CAL_AT(sstm_tkw_4_4), tco);
     Get_IP_Byte_X_Axis(CAL_AT(sst_tkw_st_ti_tkw_wl), tco_st);
     if (TST(lv_conf_mis, 10))
-        B(lv_ti_f490) = Get_IP_Byte_3D_Table(CAL_AT(ip_ti_tco_wup_at__tco__tco_st));
+        B(ti_tco_wup) = Get_IP_Byte_3D_Table(CAL_AT(ip_ti_tco_wup_at__tco__tco_st));
     else
-        B(lv_ti_f490) = Get_IP_Byte_3D_Table(CAL_AT(ip_ti_tco_wup__tco__tco_st));
+        B(ti_tco_wup) = Get_IP_Byte_3D_Table(CAL_AT(ip_ti_tco_wup__tco__tco_st));
     Get_IP_Byte_Y_Axis(CAL_AT(ldp_tco_ip_ti_tco_wup_asr), tco);
     Get_IP_Byte_X_Axis(CAL_AT(ldp_tco_st_ip_ti_tco_wup_asr), tco_st);
-    B(lv_ti_f491) = Get_IP_Byte_3D_Table(CAL_AT(ip_ti_tco_wup_asr__tco__tco_st));
+    B(ti_tco_wup_asr) = Get_IP_Byte_3D_Table(CAL_AT(ip_ti_tco_wup_asr__tco__tco_st));
     if (!TST(lv_maf_trim, 2)) {
         W(maf_wf_init) = 0;
         return;

@@ -657,7 +657,7 @@ tco_prev_idle                EQU  0C325H
 ;@a2l MEASUREMENT UBYTE conv=cv_none_5 fmt=7.2
 fac_int_teg_maf_sa           EQU  0C326H
 teg_fac_tmp                  EQU  0C327H
-lv_ti_c328                   EQU  0C328H
+ti_deac_cst                  EQU  0C328H
 ti_fac_not_cat               EQU  0C329H
 lv_tq_c32a                   EQU  0C32AH
 lv_lam_c32b                  EQU  0C32BH
@@ -3565,11 +3565,11 @@ state_iv_mis                 EQU  0F48CH
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=3.0
 ctr_cold_st                  EQU  0F48DH
 maf_as_base                  EQU  0F48EH
-lv_ti_f48f                   EQU  0F48FH
-lv_ti_f490                   EQU  0F490H
-lv_ti_f491                   EQU  0F491H
-lv_ti_f492                   EQU  0F492H
-lv_ti_f493                   EQU  0F493H
+ti_deac_cast                 EQU  0F48FH
+ti_tco_wup                   EQU  0F490H
+ti_tco_wup_asr               EQU  0F491H
+ti_ast_rest                  EQU  0F492H
+ti_st_rest                   EQU  0F493H
 lv_lam_f494                  EQU  0F494H
 lv_lam_f495                  EQU  0F495H
 ;@a2l MEASUREMENT UBYTE conv=cv_s_4 fmt=4.2
@@ -4155,7 +4155,7 @@ ti_wup                       EQU  0F732H
 ;@a2l MEASUREMENT UWORD conv=cv_none_24 fmt=7.4
 ti_cast                      EQU  0F734H
 maf_wf_init                  EQU  0F736H
-lv_ti_f738                   EQU  0F738H
+ti_cst                       EQU  0F738H
 ;@a2l MEASUREMENT UWORD conv=cv_pct fmt=5.2
 tpspwm                       EQU  0F73AH
 lv_tq_f73c                   EQU  0F73CH
