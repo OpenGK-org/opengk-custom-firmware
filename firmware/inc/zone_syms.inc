@@ -208,14 +208,14 @@ cks_crc_cal                  EQU  0C17EH
 bl_can2_rx_msgid             EQU  0C192H
 bl_can2_poll_result          EQU  0C194H
 bl_can2_rx_dlc               EQU  0C195H
-can_c196                     EQU  0C196H
+bl_can2_tx_dlc               EQU  0C196H
 bl_can2_channel              EQU  0C197H
 bl_can2_msgobj_idx           EQU  0C198H
 bl_can2_rx_dataword0         EQU  0C19AH
 bl_can2_rx_dataword1         EQU  0C19CH
-g_c19f                       EQU  0C19FH
-can_c1a0                     EQU  0C1A0H
-can_c1a1                     EQU  0C1A1H
+bl_can2_tx_pend              EQU  0C19FH
+bl_can2_bus_off              EQU  0C1A0H
+bl_can2_boff_reinit          EQU  0C1A1H
 ;@a2l MEASUREMENT SBYTE conv=cv_degcrk_2 fmt=6.3
 iga_er_ad_clc                EQU  0C200H
 ;@a2l MEASUREMENT SBYTE conv=cv_degcrk_2 fmt=6.3

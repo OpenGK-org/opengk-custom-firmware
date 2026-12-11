@@ -28,7 +28,7 @@ L_A58F6:                 ; 0xa58f6
         RETS
 L_A58FA:                 ; 0xa58fa  (pointer target)
         MOV [-R0],R9
-        MOVB RL4,can_c1a0
+        MOVB RL4,bl_can2_bus_off
         JMPR cc_NE,L_A598C
         MOV R4,bl_can2_msgobj_idx
         CMP R4,#06H
@@ -68,18 +68,18 @@ L_A594A:                 ; 0xa594a
         MOV R12,R9
         ADD R12,#07H
         MOV R13,bl_can2_rx_msgid
-        MOVBZ R14,can_c196
+        MOVBZ R14,bl_can2_tx_dlc
         ; ------------------------------------------------------------
         ; (unclassified) RAM/paged global @0xa595c [dpp]  W:{-}  R:{-}
         ; ------------------------------------------------------------
         CALLS SEG Move_xFF_items__from_PTR_R12_to_PTR_R13, SOF Move_xFF_items__from_PTR_R12_to_PTR_R13
-        MOVB RL4,can_c196
+        MOVB RL4,bl_can2_tx_dlc
         CMPB RL4,#DATA16 00008H
         JMPR cc_ULE,L_A5970
         MOVB RL5,#08H
-        MOVB can_c196,RL5
+        MOVB bl_can2_tx_dlc,RL5
 L_A5970:                 ; 0xa5970
-        MOVBZ R4,can_c196
+        MOVBZ R4,bl_can2_tx_dlc
         SHL R4,#04H
         MOV R5,R9
         ADD R5,#06H
@@ -89,14 +89,14 @@ L_A5970:                 ; 0xa5970
         MOV R4,#DATA16 067A5H
         MOV [R9],R4
         MOVB RL4,#01H
-        MOVB g_c19f,RL4
+        MOVB bl_can2_tx_pend,RL4
 L_A598C:                 ; 0xa598c
         MOV R9,[R0+]
         RETS
 L_A5990:                 ; 0xa5990  (pointer target)
         MOV [-R0],R9
         MOV [-R0],R8
-        MOVB RL4,can_c1a0
+        MOVB RL4,bl_can2_bus_off
         JMPR cc_NE,L_A5A38
         MOV R4,bl_can2_msgobj_idx
         CMP R4,#07H
@@ -201,13 +201,13 @@ L_A5A5A:                 ; 0xa5a5a  (pointer target)
         ; ------------------------------------------------------------
         ; (unclassified) RAM/paged global @0xa5a70 [dpp]  W:{-}  R:{-}
         ; ------------------------------------------------------------
-        MOVB can_c1a0,RL4
+        MOVB bl_can2_bus_off,RL4
         JMPR cc_UC,L_A5A7E
 L_A5A76:                 ; 0xa5a76
-        MOVB can_c1a0,ZEROS
-        MOVB can_c1a1,ZEROS
+        MOVB bl_can2_bus_off,ZEROS
+        MOVB bl_can2_boff_reinit,ZEROS
 L_A5A7E:                 ; 0xa5a7e
-        MOVB RL4,can_c1a0
+        MOVB RL4,bl_can2_bus_off
         JMPA cc_NE,L_A5B60
         MOV R4,bl_can2_msgobj_idx
         CMP R4,#06H
@@ -239,12 +239,12 @@ L_A5AC2:                 ; 0xa5ac2
         SHL R4,#04H
         ADD R9,R4
 L_A5ACE:                 ; 0xa5ace
-        MOVB RL4,g_c19f
+        MOVB RL4,bl_can2_tx_pend
         JMPR cc_EQ,L_A5B76
         MOV R4,[R9]
         AND R4,#DATA16 01000H
         JMPR cc_EQ,L_A5B76
-        MOVB g_c19f,ZEROS
+        MOVB bl_can2_tx_pend,ZEROS
         MOVB RL4,#01H
         MOVB bl_can2_poll_result,RL4
         JMPR cc_UC,L_A5B76
@@ -303,12 +303,12 @@ L_A5B4A:                 ; 0xa5b4a
         MOVB bl_can2_poll_result,RL4
         JMPR cc_UC,L_A5B76
 L_A5B60:                 ; 0xa5b60
-        MOVB RL4,can_c1a1
+        MOVB RL4,bl_can2_boff_reinit
         JMPR cc_NE,L_A5B76
         MOV R4,#DATA16 00041H
         MOV [R8],R4
         MOVB RL4,#01H
-        MOVB can_c1a1,RL4
+        MOVB bl_can2_boff_reinit,RL4
         CALLS SEG CCP_Rebuild_CanDaqObjects, SOF CCP_Rebuild_CanDaqObjects
 L_A5B76:                 ; 0xa5b76
         MOV R8,[R0+]

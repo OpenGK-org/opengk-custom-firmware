@@ -68,14 +68,14 @@ crc_cal_blk            EQU  0C191H
 bl_can2_rx_msgid       EQU  0C192H
 bl_can2_poll_result    EQU  0C194H
 bl_can2_rx_dlc         EQU  0C195H
-can_c196               EQU  0C196H
+bl_can2_tx_dlc         EQU  0C196H
 bl_can2_channel        EQU  0C197H
 bl_can2_msgobj_idx     EQU  0C198H
 bl_can2_rx_dataword0   EQU  0C19AH
 bl_can2_rx_dataword1   EQU  0C19CH
 can_c19e               EQU  0C19EH
-can_c1a0               EQU  0C1A0H
-can_c1a1               EQU  0C1A1H
+bl_can2_bus_off        EQU  0C1A0H
+bl_can2_boff_reinit    EQU  0C1A1H
 _commobj_mgr_ctrl      EQU  0C1A6H
 g_c1a8                 EQU  0C1A8H
 _commobj_mailbox_base  EQU  0C1AAH
