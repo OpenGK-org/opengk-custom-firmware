@@ -106,6 +106,11 @@ state_mtv                    DEFA 0FD5AH
 ; charging and cut, 5/6 coil B's); bits 12-15 the SMARTRA link's (12 a frame
 ; received, 13-15 its errors)
 smartra_comms_status         DEFA 0FD5CH
+; lv_err_com_resp_imob: the A2L names bit 0 (the immobilizer's response error,
+; also the SMARTRA receive's); the rest are other users' flags: 1 the SMARTRA
+; transmit's, 4 CC10/CC17's, 5-7 and 9-11 the ADC's and the CC26 interrupt's
+; (sys_call.a66, sys_adcint.a66), 8 the MAF accumulator's half, 12-15 the
+; crank and cam interrupts'
 ;@a2l MEASUREMENT UBYTE conv=cv_none_68 mask=0x1 "member of c_lv_err_com_resp_imob"
 lv_err_com_resp_imob         DEFA 0FD5EH
 ; ccp_engine_flags: two users. Bits 0-6 the crank interrupts' (sys_crank.a66,
