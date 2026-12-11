@@ -236,7 +236,7 @@ void KWP_BL_SID_3D_WriteMemoryByAddress(void)
     B(bl_exec_arm_magic__addr) = 0x53;
     B(bl_exec_magic_b1__addr) = 0xAC;
     if (fmt == 0x80) {
-        unsigned char s = B(bl_prog_session_state__addr);
+        unsigned char s = B(st_eng_pwr__addr);
 
         if (s == 0 || s == 5) {
             B(bl_exec_magic_b2__addr) = 0xCA;

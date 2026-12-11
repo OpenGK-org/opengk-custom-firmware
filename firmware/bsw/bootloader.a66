@@ -185,7 +185,7 @@ bl_prog_state          EQU  0E7C1H
 secacc_fail_count      EQU  0E7C2H
 kwp_e7c3               EQU  0E7C3H
 bl_download_substate   EQU  0E7C4H
-bl_prog_session_state  EQU  0E7C5H
+st_eng_pwr  EQU  0E7C5H
 rst_cause              EQU  0E7FCH
 rst_cause_inv          EQU  0E7FEH
 g_f200                 EQU  0F200H

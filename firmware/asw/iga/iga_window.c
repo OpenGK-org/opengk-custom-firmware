@@ -50,5 +50,5 @@ void Task_IV_Combustion(void)
     else
         Diag_IV_Combustion();
     Debounce_Port_Inputs();
-    ProgSession_StateMachine_VbGated();
+    Calc_Eng_Pwr_State();
 }

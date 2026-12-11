@@ -16,7 +16,7 @@ S_MAF_S632 SECTION CODE
         ; Named by caller-context + body analysis (push to 100pct).
         ; ------------------------------------------------------------
 BL_Exit_ProgSession:
-        MOVB RL4,bl_prog_session_state
+        MOVB RL4,st_eng_pwr
         JMPR cc_EQ,L_DE064
         CMPB RL4,#05H
         JMPR cc_NE,L_DE07A

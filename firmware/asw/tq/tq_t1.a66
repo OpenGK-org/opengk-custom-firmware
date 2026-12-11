@@ -1013,7 +1013,7 @@ CCP_Main_Task:
         BSET PSW.0BH
         CALLS SEG Reset_P3_4f0, SOF Reset_P3_4f0
         MOVB RL4,#05H
-        MOVB bl_prog_session_state,RL4
+        MOVB st_eng_pwr,RL4
         CALLS SEG Debounce_Port_Inputs, SOF Debounce_Port_Inputs
         CALLS SEG Calc_TRT_Word, SOF Calc_TRT_Word
         CALLS SEG EngIgn_DisableOutputs, SOF EngIgn_DisableOutputs

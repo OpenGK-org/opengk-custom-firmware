@@ -1,6 +1,6 @@
 """Part of asw/sys/sys_combustion.c against sys_combustion.a66, which it came from.
 
-ProgSession_StateMachine_VbGated: bl_prog_session_state 0-5 or random,
+Calc_Eng_Pwr_State: st_eng_pwr 0-5 or random,
 lv_sched_diag_inh 0, 1 or random, lv_ecu_stat random, the engine flags
 (stop_eng, run_eng, syn_eng) 0, 1 or random, the run-on delay t_dly_run_on 0, 1
 or random, the voltages (vb_avg, v_igk_avg: 4 x vb, v_igk) around the
@@ -45,7 +45,7 @@ def volt(rng, lim):
 def session(rng):
     j, o1, o2, mx = (rng.getrandbits(8) for _ in range(4))
     lims = (j, o1, o2, mx, 0x0E, 9)
-    return {ram("bl_prog_session_state"): b(rng.choice((0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, rng.getrandbits(8)))),
+    return {ram("st_eng_pwr"): b(rng.choice((0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, rng.getrandbits(8)))),
             ram("lv_sched_diag_inh"): b(rng.choice((0, 0, 1, rng.getrandbits(8)))),
             ram("lv_ecu_stat"): w(rng.getrandbits(16)), ram("sched_flags"): w(rng.getrandbits(16)),
             ram("sched_flags2"): w(rng.getrandbits(16)),
@@ -69,7 +69,7 @@ def iv(rng):
 
 
 # a callee stores the code address L_A7370 at 0FBF2H, which moves with the layout
-TESTS = [Case("ProgSession_StateMachine_VbGated", session, returns=(), runs=10000,
+TESTS = [Case("Calc_Eng_Pwr_State", session, returns=(), runs=10000,
               watch=tuple((c,) for c in CALLS),
               ram_mask=[(0xFBF2, 0xFBF4)]),
          Case("Diag_IV_Combustion", iv, returns=(), runs=5000)]

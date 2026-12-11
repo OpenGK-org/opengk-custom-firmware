@@ -456,8 +456,8 @@ EXTERN  KWP_SID18_ReadDTCByStatus:NEAR, KWP_SID21_ReadDataByLocalId:NEAR, KWP_SI
 EXTERN  KWP_SID35_RequestUpload:NEAR, KWP_SID3B_WriteDataByLocalId:NEAR, KWP_SIDBA_MfgReadDTC:NEAR, KWP_Tx_Setup:NEAR
 EXTERN  LS_Diag_Group_1:NEAR, LS_Diag_Group_2:NEAR, LS_Down_ReadyCheck:NEAR, L_A35DA:NEAR
 EXTERN  L_A35F6:NEAR, L_A35FA:NEAR, L_A3614:NEAR, L_A3624:NEAR
-EXTERN  L_A3636:NEAR, L_A4FC6:NEAR, L_A500C:NEAR, L_A50B2:NEAR
-EXTERN  L_A513E:NEAR, L_A519A:NEAR, L_A51DA:NEAR, L_A53AE:NEAR
+EXTERN  L_A3636:NEAR, Eng_St_Inh:NEAR, Eng_St_Ready:NEAR, Eng_St_Sync:NEAR
+EXTERN  Eng_St_Run:NEAR, Eng_St_Ign_Off:NEAR, Eng_St_Off:NEAR, L_A53AE:NEAR
 EXTERN  L_A64C6:NEAR, L_A65BE:NEAR, L_A6626:NEAR, L_A6632:NEAR
 EXTERN  L_A663A:NEAR, L_A6642:NEAR, L_A664A:NEAR, L_A8706:NEAR
 EXTERN  L_A87A0:NEAR, L_A87E6:NEAR, L_A88D0:NEAR, L_A8918:NEAR
@@ -504,7 +504,7 @@ EXTERN  OBD_M01_PID21_DistWithMILOn:NEAR, OBD_M01_PID2E_CommandedPurge:NEAR, OBD
 EXTERN  OBD_M01_PID31_DistSinceClear:NEAR, OBD_M01_PID32_EvapVaporPressure:NEAR, OBD_M01_PID33_BaroPressure:NEAR, OBD_M01_PID3C_CatTemp_B1S1:NEAR
 EXTERN  OBD_M01_PID3E_CatTemp_B2S1:NEAR, OBD_M01_PID40_SupportedPID_41_60:NEAR, OBD_M01_PID41_MonitorStatus_ThisCycle:NEAR, OBD_M01_PID42_CtrlModuleVoltage:NEAR
 EXTERN  OBD_M01_PID43_AbsoluteLoad:NEAR, OBD_M01_PID44_CmdEquivRatio:NEAR, OBD_M01_PID45_RelThrottlePos:NEAR, OBD_M01_PID46_AmbientAirTemp:NEAR
-EXTERN  OBD_M01_PID4D_TimeMILOn:NEAR, OBD_M01_PID4E_TimeSinceDTCClear:NEAR, OBD_Set_SysFlags:NEAR, ProgSession_StateMachine_VbGated:NEAR
+EXTERN  OBD_M01_PID4D_TimeMILOn:NEAR, OBD_M01_PID4E_TimeSinceDTCClear:NEAR, OBD_Set_SysFlags:NEAR, Calc_Eng_Pwr_State:NEAR
 EXTERN  Reset_Adapt_Group:NEAR, Reset_Adapt_Group_2:NEAR, Reset_CAN_AsrAbs:NEAR, Reset_Rly_Main_Diag:NEAR
 EXTERN  Reset_Dc2b6_e9a:NEAR, Reset_Cam_Edge_Diag:NEAR, Reset_Df4dd_6b4:NEAR, Reset_cp_norm_deac_state_d74:NEAR
 EXTERN  Reset_fuel_flow_add_ad_cp_9be:NEAR, Reset_lv_diagcp_cdn_nok_1f8:NEAR, Reset_lv_err_maf_tps_ratio_2_110:NEAR, Reset_lv_fmy_imob_f86:NEAR
@@ -1977,7 +1977,7 @@ T_A2158:
         DW      SOF CanPurge_Ctl_Entry, SEG CanPurge_Ctl_Entry          ; 0xA227C
         DW      SOF CanPurge_Calc_PWM_Prs, SEG CanPurge_Calc_PWM_Prs          ; 0xA2280
         DW      SOF CanPurgeSol_Adapt, SEG CanPurgeSol_Adapt          ; 0xA2284
-        DW      SOF ProgSession_StateMachine_VbGated, SEG ProgSession_StateMachine_VbGated          ; 0xA2288
+        DW      SOF Calc_Eng_Pwr_State, SEG Calc_Eng_Pwr_State          ; 0xA2288
         DW      SOF Calc_IGA_Adj_Knk, SEG Calc_IGA_Adj_Knk          ; 0xA228C
         DW      SOF Env_IGA_Adj_Knk, SEG Env_IGA_Adj_Knk          ; 0xA2290
         DW      SOF Calc_IGA_St, SEG Calc_IGA_St          ; 0xA2294
@@ -2030,12 +2030,12 @@ T_A2158:
 ; jump table of g_a4ef8 (asw/sys/sys_combustion.a66): entries are offsets in its 64 KB segment
 ;@jumptable g_a4ef8
 T_A234C:
-        DW      SOF L_A500C          ; 0xA234C
-        DW      SOF L_A50B2          ; 0xA234E
-        DW      SOF L_A513E          ; 0xA2350
-        DW      SOF L_A519A          ; 0xA2352
-        DW      SOF L_A51DA          ; 0xA2354
-        DW      SOF L_A4FC6          ; 0xA2356
+        DW      SOF Eng_St_Ready          ; 0xA234C
+        DW      SOF Eng_St_Sync          ; 0xA234E
+        DW      SOF Eng_St_Run          ; 0xA2350
+        DW      SOF Eng_St_Ign_Off          ; 0xA2352
+        DW      SOF Eng_St_Off          ; 0xA2354
+        DW      SOF Eng_St_Inh          ; 0xA2356
         DB      0FFH,07FH,0FFH,0BFH,0FFH,0DFH,0FFH,0EFH
         DB      0FFH,0F7H,0FFH,0FBH,0FFH,0FDH,0FFH,0FEH,07FH,0FFH,0BFH,0FFH,0DFH,0FFH,0EFH,0FFH
         DB      0F7H,0FFH,0FBH,0FFH,0FDH,0FFH,0FEH,0FFH,0D4H,020H,000H,000H,010H,0EEH,0ECH,063H

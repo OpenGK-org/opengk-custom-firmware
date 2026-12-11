@@ -18,7 +18,7 @@ call_to_RSW_from_prog_zone:
         MOV [-R0],R8
         MOV [-R0],R6
         MOVB RL6,#00H
-        MOVB RL4,bl_prog_session_state
+        MOVB RL4,st_eng_pwr
         JMPR cc_EQ,L_DFD84
         CMPB RL4,#05H
         JMPR cc_NE,L_DFDEE

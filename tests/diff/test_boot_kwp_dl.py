@@ -1,7 +1,7 @@
 """bsw/boot_kwp_dl.c against the assembly it replaced (bootloader.a66).
 
 The request in RAM at 0C600H (kwp_req_ptr), random; the session
-(bl_prog_session_state 0, 5 or random), the message length mostly what the
+(st_eng_pwr 0, 5 or random), the message length mostly what the
 service expects, bl_mode_status_flags random (bit 5: in the bootloader,
 bit 7: the write's result), the NRC, the exec words and magic random. The
 elevated write returns at once and is watched (R12-R15 and the bytes it

@@ -1,19 +1,21 @@
 /*
- * The injector outputs' diagnosis, the supply-voltage-gated session
- * manager, and the CC28 and CC12 outputs switched off.
+ * The injector outputs' diagnosis, the engine's power state machine, and
+ * the CC28 and CC12 outputs switched off.
  *
  * Diag_IV_Combustion: the output stages, secondary air and EGR checked,
  * each cylinder's injector fault taken from the stage words through the
  * masks at 6344H, the misfire inhibit bits from dtc_cond_s1-s3.
  *
- * ProgSession_StateMachine_VbGated: the battery and ignition voltages (vb,
+ * Calc_Eng_Pwr_State: the battery and ignition voltages (vb,
  * v_igk), the voltage windows in lv_ecu_stat (bit 10 a jump start, 11 and 12
- * the OBD windows, 9 the ignition on), then bl_prog_session_state 0-5 (0
- * running, 1 synchronising, 2 run-on, 3 the run-on delay t_dly_run_on, 4 off, 5
- * inhibited by the scheduler's diagnosis), which stops and re-arms the
- * injection, ignition and crank capture around a session and drives the
- * fuel pump. The session's `JMPI` table at 0A234CH (data_0xa0500.a66)
- * still lists its arms, near functions here (L_A500C ... L_A4FC6); the
+ * the OBD windows, 9 the ignition on), then st_eng_pwr 0-5 (0 the
+ * ignition on and the engine stopped, 1 synchronising, 2 running, 3 the
+ * ignition off with the engine still turning, for at most t_dly_run_on, 4
+ * off, 5 inhibited by the scheduler's diagnosis), which stops and re-arms
+ * the injection, ignition and crank capture and drives the fuel pump; the
+ * KWP and CCP programming wait for 0 or 5 (Is_Eng_Busy, the bootloader's
+ * checks). The `JMPI` table at 0A234CH (data_0xa0500.a66)
+ * still lists its arms, near functions here (Eng_St_Ready ... Eng_St_Inh); the
  * dispatcher is a switch and their shared tail (clearing sched_flags2 bit
  * 15) the end of it.
  *
@@ -38,16 +40,16 @@
 #include "asw/sys/sys.h"
 #include "bits.h"
 
-void _near L_A500C(void) __asm__("L_A500C");
-void _near L_A50B2(void) __asm__("L_A50B2");
-void _near L_A513E(void) __asm__("L_A513E");
-void _near L_A519A(void) __asm__("L_A519A");
-void _near L_A51DA(void) __asm__("L_A51DA");
-void _near L_A4FC6(void) __asm__("L_A4FC6");
+void _near Eng_St_Ready(void) __asm__("ENG_ST_READY");
+void _near Eng_St_Sync(void) __asm__("ENG_ST_SYNC");
+void _near Eng_St_Run(void) __asm__("ENG_ST_RUN");
+void _near Eng_St_Ign_Off(void) __asm__("ENG_ST_IGN_OFF");
+void _near Eng_St_Off(void) __asm__("ENG_ST_OFF");
+void _near Eng_St_Inh(void) __asm__("ENG_ST_INH");
 
 #define U8 ZS_U8
 #define U16 ZS_U16
-#define ST U8(bl_prog_session_state)
+#define ST U8(st_eng_pwr)
 #define INH U8(lv_sched_diag_inh)
 #define IGN TST(lv_ecu_stat, 9)
 #define IV_MASK ((const unsigned *)0x6344U)                 /* 0A2344H, page 28H (DPP1) */
@@ -94,8 +96,8 @@ static void rearm(void)
     EngCrank_ArmTimingCapture();
 }
 
-/* 0: running */
-void _near L_A500C(void)
+/* 0: the ignition on, the engine stopped */
+void _near Eng_St_Ready(void)
 {
     Set_Out_FuelReq_4();
     if (!IGN) {
@@ -122,7 +124,7 @@ void _near L_A500C(void)
 }
 
 /* 1: synchronising */
-void _near L_A50B2(void)
+void _near Eng_St_Sync(void)
 {
     Tail_f0c7b8c_d2c();
     if (!IGN) {
@@ -145,8 +147,8 @@ void _near L_A50B2(void)
     }
 }
 
-/* 2: the run-on */
-void _near L_A513E(void)
+/* 2: running */
+void _near Eng_St_Run(void)
 {
     if (INH != 0) {
         stop();
@@ -165,8 +167,8 @@ void _near L_A513E(void)
     }
 }
 
-/* 3: the run-on's delay */
-void _near L_A519A(void)
+/* 3: the ignition off, the engine still turning */
+void _near Eng_St_Ign_Off(void)
 {
     if (IGN) {
         Set_FuelPump_Latch_2();
@@ -179,7 +181,7 @@ void _near L_A519A(void)
 }
 
 /* 4: off */
-void _near L_A51DA(void)
+void _near Eng_St_Off(void)
 {
     Nop_e5d32();
     if (!IGN || TST(sched_flags, 0))
@@ -194,7 +196,7 @@ void _near L_A51DA(void)
 }
 
 /* 5: inhibited */
-void _near L_A4FC6(void)
+void _near Eng_St_Inh(void)
 {
     Nop_e5d34();
     if (!IGN) {
@@ -215,7 +217,7 @@ void _near L_A4FC6(void)
 #define OVER(x) (U8(vb) > (x) || U8(v_igk) > (x))
 #define WITHIN(lo, hi) (U8(vb) >= (lo) && U8(v_igk) >= (lo) && U8(vb) <= (hi) && U8(v_igk) <= (hi))
 
-void ProgSession_StateMachine_VbGated(void)
+void Calc_Eng_Pwr_State(void)
 {
     U8(vb) = (unsigned char)(U16(vb_avg) >> 2);
     U8(v_igk) = (unsigned char)(U16(v_igk_avg) >> 2);
@@ -248,12 +250,12 @@ void ProgSession_StateMachine_VbGated(void)
         vb_sub();
     }
     switch (ST) {
-    case 0: L_A500C(); break;
-    case 1: L_A50B2(); break;
-    case 2: L_A513E(); break;
-    case 3: L_A519A(); break;
-    case 4: L_A51DA(); break;
-    case 5: L_A4FC6(); break;
+    case 0: Eng_St_Ready(); break;
+    case 1: Eng_St_Sync(); break;
+    case 2: Eng_St_Run(); break;
+    case 3: Eng_St_Ign_Off(); break;
+    case 4: Eng_St_Off(); break;
+    case 5: Eng_St_Inh(); break;
     default:
         stop();
         FuelPump_Out_6();

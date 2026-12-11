@@ -91,7 +91,7 @@ lv_pl                        DEFA 0FD52H
 lv_maf_trim                  DEFA 0FD54H
 state_out_act                DEFA 0FD56H
 ; lv_ecu_stat: bits 0-8 the reprogramming request's and the flash block scan's
-; (comm_magic.a66, comm_scan.a66; bit 2 also diag_trt.c); 9 the ignition on (set and cleared by ProgSession_StateMachine_VbGated on bit 14's
+; (comm_magic.a66, comm_scan.a66; bit 2 also diag_trt.c); 9 the ignition on (set and cleared by Calc_Eng_Pwr_State on bit 14's
 ; edges); 10 a voltage over c_vb_min_jump; 11 and 12 both voltages in the OBD
 ; windows; 13 a low ignition reading seen and 14 the ignition voltage low
 ; (Calc_MAF_Base, adc_igk under 0C4H six times, over 0ECH three to clear);
@@ -3455,7 +3455,7 @@ bl_exec_magic_b1             EQU  0E7BDH
 bl_exec_magic_b2             EQU  0E7BEH
 bl_exec_magic_b3             EQU  0E7BFH
 kwp_e7c3                     EQU  0E7C3H
-bl_prog_session_state        EQU  0E7C5H
+st_eng_pwr                   EQU  0E7C5H
 imob_e7c6                    EQU  0E7C6H
 kwp_range_chk_ptr            EQU  0E7C8H
 bl_mem_len                   EQU  0E7CAH

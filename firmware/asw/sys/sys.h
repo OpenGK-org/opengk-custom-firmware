@@ -16,7 +16,7 @@ void EngCrank_StopTimingCapture(void) __asm__("ENGCRANK_STOPTIMINGCAPTURE");
 /* sys_combustion.c */
 void Diag_IV_Combustion(void) __asm__("DIAG_IV_COMBUSTION");
 void Output_CC12_P2_12_Disable(void) __asm__("OUTPUT_CC12_P2_12_DISABLE");
-void ProgSession_StateMachine_VbGated(void) __asm__("PROGSESSION_STATEMACHINE_VBGATED");
+void Calc_Eng_Pwr_State(void) __asm__("CALC_ENG_PWR_STATE");
 void Reset_CC28IC_e22(void) __asm__("RESET_CC28IC_E22");
 
 /* sys_conf.c */
@@ -74,7 +74,7 @@ void EngInj_DisableOutputs(void) __asm__("ENGINJ_DISABLEOUTPUTS");
 void BL_Set_ExecMagic_Full_2(void) __asm__("BL_SET_EXECMAGIC_FULL_2");
 
 /* sys_session_chk.c */
-unsigned char Is_BL_Prog_Session(void) __asm__("IS_BL_PROG_SESSION");
+unsigned char Is_Eng_Busy(void) __asm__("IS_ENG_BUSY");
 
 /* sys_smartra.c */
 void SMARTRA_clear_comms_timeout_flags(void) __asm__("SMARTRA_CLEAR_COMMS_TIMEOUT_FLAGS");

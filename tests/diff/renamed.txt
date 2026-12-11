@@ -136,3 +136,11 @@ SMARTRA_auth_begin Imob_Ign_On
 SMARTRA_auth_post_update Imob_Ign_Off
 SMARTRA_Phase_Sync Ign_On_Init
 write_eeprom_ti_co_is Ign_Off_Save
+ProgSession_StateMachine_VbGated Calc_Eng_Pwr_State
+Is_BL_Prog_Session Is_Eng_Busy
+L_A500C Eng_St_Ready
+L_A50B2 Eng_St_Sync
+L_A513E Eng_St_Run
+L_A519A Eng_St_Ign_Off
+L_A51DA Eng_St_Off
+L_A4FC6 Eng_St_Inh

@@ -832,7 +832,7 @@ void _near CCP_Action_Service(void)
     }
     switch (BUF) {
     case 0x12:
-        r = Is_BL_Prog_Session();
+        r = Is_Eng_Busy();
         U8(ccp_action_res) = r;
         if (r == 0)
             _putbit(1, lv_cp_act, 4);

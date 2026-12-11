@@ -50,7 +50,7 @@ typedef void (*fn0)(void);
 #define MSG_LEN   W(kwp_msg_len__addr)
 #define BUF_BASE  W(kwp_buf_base__addr)
 #define NRC       B(kwp_nrc__addr)
-#define SESSION   B(bl_prog_session_state__addr)
+#define SESSION   B(st_eng_pwr__addr)
 #define UNLOCKED  B(0xE65DU)
 #define KC(n)     _getbit(kwp_comms_flags, n)
 #define SET_KC(n) _putbit(1, kwp_comms_flags, n)
