@@ -9,8 +9,8 @@
 ; dur_igc_raw_0_..3_ for the cylinder (bit 15: the current never came). CC9INT_handler passes the
 ; segment's compare on to coil A or B (ign_cc9_coil, through the table at 65A2H); CC27INT_handler
 ; dispatches by the cylinder's dwell slot (ign_dwell_a, 0FA4EH) through the table at 65AAH.
-; T4INT_handler cuts a coil that has charged too long (within 177H T1 counts of its switch-on:
-; its bit 3 or 6 in smartra_comms_status, td_igc_cut).
+; T4INT_handler, T4 running while a coil charges, fires a coil whose switch-on was at most 177H T1
+; counts before (its bit 3 or 6 in smartra_comms_status set, td_igc_cut marked).
 $MOD167
 $SEGMENTED
 $INCLUDE (REG167.INC)
