@@ -25,7 +25,7 @@ void Set_lv_maf_puls(void)
     Reset_amp_mdl_026();
     map = amp;
     map_egr_drv1 = 0;
-    ZS_U16(lv_maf_cc6a) = 0;
+    ZS_U16(map_drv1_prev) = 0;
     map_drv1 = 0;
     _putbit(0, lv_maf_puls, 1);
     _putbit(0, lv_maf_puls, 2);
@@ -143,7 +143,7 @@ void Calc_AMP_Pred(void)
    the upstream and exhaust pressures, and the MAF corrections at each */
 void _near Calc_Map_Drv1(void)
 {
-    unsigned p = Sat_Add_S16_v2(map, Mul_Shift_S16(Sat_Add_S16(map_drv1, ZS_U16(lv_maf_cc6a)),
+    unsigned p = Sat_Add_S16_v2(map, Mul_Shift_S16(Sat_Add_S16(map_drv1, ZS_U16(map_drv1_prev)),
                                                      t_seg_av, 14));
 
     if (p >= prs_up_thr)

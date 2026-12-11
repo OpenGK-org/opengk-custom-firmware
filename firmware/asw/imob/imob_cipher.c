@@ -1,5 +1,5 @@
 /*
- * The SMARTRA cipher: a 48-bit shift register (imob_ca5e, ca60, ca62,
+ * The SMARTRA cipher: a 48-bit shift register (smartra_sr_hi, ca60, ca62,
  * high to low), its output bit the S-box at 48C8H (page 28H) indexed by
  * five 4-bit taps, each tap a bit of 9E34H or 8E66H. While loading
  * (lv_er_carb_b4 bit 2 clear) each clock feeds the next bit of the
@@ -18,12 +18,12 @@
 unsigned char SMARTRA_cipher_output_sbox(void) __asm__("SMARTRA_CIPHER_OUTPUT_SBOX");
 
 #define B(a) (*(const unsigned char *)(a))
-#define SR0 ZS_U16(imob_ca5e)            /* the register's high word */
-#define SR1 ZS_U16(imob_ca60)
-#define SR2 ZS_U16(imob_ca62)
-#define BIT_MASK ZS_U8(imob_c2a4)
-#define BYTE_IDX ZS_U8(imob_c2a5)
-#define OUT ZS_U8(imob_c2a6)
+#define SR0 ZS_U16(smartra_sr_hi)            /* the register's high word */
+#define SR1 ZS_U16(smartra_sr_mid)
+#define SR2 ZS_U16(smartra_sr_lo)
+#define BIT_MASK ZS_U8(smartra_key_bit)
+#define BYTE_IDX ZS_U8(smartra_key_byte)
+#define OUT ZS_U8(smartra_out)
 #define LOADED TST(lv_er_carb_b4, 2)
 #define BT(w, n) (((w) >> (n)) & 1U)
 #define NIB(w0, a, w1, b, w2, c, w3, d) \
@@ -36,11 +36,11 @@ void SMARTRA_load_response_compare(const unsigned char *key, const unsigned char
     ZS_U16(imob_ca66) = (unsigned)chal;
     ZS_U16(imob_ca64) = (unsigned)key;
     ZS_U8(imob_ca5f) = id[0];
-    ZS_U8(imob_ca5e) = id[1];
+    ZS_U8(smartra_sr_hi) = id[1];
     ZS_U8(imob_ca61) = id[2];
-    ZS_U8(imob_ca60) = id[3];
+    ZS_U8(smartra_sr_mid) = id[3];
     ZS_U8(imob_ca63) = key[4];
-    ZS_U8(imob_ca62) = key[5];
+    ZS_U8(smartra_sr_lo) = key[5];
     BIT_MASK = 0x80;
     BYTE_IDX = 0;
     _putbit(0, lv_er_carb_b4, 2);

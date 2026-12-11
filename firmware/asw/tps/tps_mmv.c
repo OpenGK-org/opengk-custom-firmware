@@ -1,5 +1,5 @@
 /*
- * Throttle idle position adaptation tps_ad_mmv_is (a word; lv_tps_f78f is
+ * Throttle idle position adaptation tps_ad_mmv_is (a word; tps_ad_mmv_is_byte_1_ is
  * its high byte, kept with the low byte in the NVM block at 1B0H, the
  * xor_routine sum at 1B2H). Replaces tps_mmv.a66. Both are accessed
  * through volatile pointers here, so the overlap is read as the assembly
@@ -18,7 +18,7 @@
 
 #define ad    (*(volatile unsigned *)tps_ad_mmv_is__addr)
 #define ad_lo (*(volatile unsigned char *)tps_ad_mmv_is__addr)
-#define ad_hi (*(volatile unsigned char *)lv_tps_f78f__addr)
+#define ad_hi (*(volatile unsigned char *)tps_ad_mmv_is_byte_1___addr)
 #define ad_old ZS_U16(lv_tps_f798)
 #define MAX_IS ((unsigned)c_tps_max_is << 8)
 

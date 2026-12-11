@@ -18,7 +18,7 @@ REF = "1e521a8"     # last commit with the assembly version
 WORDS = ("ar_red", "maf_mdl_con_1", "maf_fac_ofs", "lv_maf_cc36", "maf_fac_ofs_egr",
          "maf_fac_slop_egr", "maf_fac_slop", "eff_vol_slop", "t_seg_av", "maf_mdl_con_0",
          "prs_up_thr", "prs_ex", "eff_vol_ofs", "map_drv1", "map", "pq", "pq_egr", "n_C93C",
-         "maf_con_thr", "maf_con_egr", "maf_con_seg", "map_egr", "map_egr_drv1", "lv_maf_cc6a", "lv_pl")
+         "maf_con_thr", "maf_con_egr", "maf_con_seg", "map_egr", "map_egr_drv1", "map_drv1_prev", "lv_pl")
 
 
 def inputs(rng):

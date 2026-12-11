@@ -14,7 +14,7 @@
  * lv_fmy_imob bit 11), the fault memory's reset and DTC update; the event
  * log entry 3Bh with the one-shot scheduler request, while the send
  * request is at most 0Bh; and one cipher byte step (eight clock bits;
- * during send requests 4-7 and 8-11 the bit, imob_c2a6, inverted in the
+ * during send requests 4-7 and 8-11 the bit, smartra_out, inverted in the
  * first range, is shifted into the frame byte at 0C298H + the request,
  * which then counts on). The cipher clock (imob_cipher.c) reads no
  * registers on entry: callers.py's RH2/RH3/RH6 there are byte values
@@ -440,12 +440,12 @@ void SMARTRA_Cipher_Step(void)
         SMARTRA_cipher_clock_bit();
         if (REQ > 3 && REQ < 8) {
             BYTE <<= 1;
-            if (ZS_U8(imob_c2a6) != 1)
+            if (ZS_U8(smartra_out) != 1)
                 BYTE |= 1;
         }
         if (REQ > 7 && REQ < 12) {
             BYTE <<= 1;
-            if (ZS_U8(imob_c2a6) == 1)
+            if (ZS_U8(smartra_out) == 1)
                 BYTE |= 1;
         }
     }

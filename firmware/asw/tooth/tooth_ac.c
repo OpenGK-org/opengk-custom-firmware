@@ -146,7 +146,7 @@ void AcComp_AccIn_VS(void)
 
 void AcComp_AccIn_OffDelay(void)
 {
-    if (TST(lv_conf_mis, 13) && ZS_U8(lv_tps_f4b6) > c_tps_grd_accin_off && !TST(lv_ct, 0) &&
+    if (TST(lv_conf_mis, 13) && ZS_U8(tps_grd_abs) > c_tps_grd_accin_off && !TST(lv_ct, 0) &&
         vs < c_vs_accin_off && n_32 < c_n_accin_off && t_accin_off_dly == 0 &&
         AccInDelay_SetIfLonger(c_accin_dly_6)) {
         state_acc_dly = 8;

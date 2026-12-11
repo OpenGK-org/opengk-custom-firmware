@@ -9,8 +9,8 @@
 #include "asw/asw.h"
 #include "bits.h"
 
-#define nr_mpl_is ZS_U8(lv_tco_c20c)
-#define nr_mpl_st ZS_U8(lv_tco_c20b)
+#define NR_IS ZS_U8(nr_mpl_is)
+#define NR_ST ZS_U8(nr_mpl_st)
 
 #define IP_TD_BAS  IP3D(0x450C)     /* over vb, n_32 */
 #define IP_TD_MPL  IP2D(0x4518)     /* over vb */
@@ -40,8 +40,8 @@ void Calc_TD_Dwell_Base_2(void)
 void Lookup_Dc20c_Tco(void)
 {
     Get_IP_Byte_Y_Axis(CAL_AT(ldpm_tco_8), tco);
-    nr_mpl_is = Get_IP_Byte_2D_Table(CAL_AT(ip_nr_mpl_is__tco));
-    nr_mpl_st = Get_IP_Byte_2D_Table(CAL_AT(ip_nr_mpl_st__tco));
+    NR_IS = Get_IP_Byte_2D_Table(CAL_AT(ip_nr_mpl_is__tco));
+    NR_ST = Get_IP_Byte_2D_Table(CAL_AT(ip_nr_mpl_st__tco));
 }
 
 /* Multi-pulse ignition with the engine cold (below c_tco_max_mpl): at start
@@ -61,5 +61,5 @@ void Calc_MPL_IGA_ACT(void)
     td_mpl_bas = td(Get_IP_Word_2D_Table_DWord_YByte(IP_TD_MPL, vb));
     td_mpl_dly_bas = td(c_td_t_mpl);
     ign_mpl_crk_max = c_ign_mpl_crk_max;
-    ign_mpl_nr = (lv_cdn_diag_maf_dif_ch_int & BIT(14)) ? nr_mpl_is : nr_mpl_st;
+    ign_mpl_nr = (lv_cdn_diag_maf_dif_ch_int & BIT(14)) ? NR_IS : NR_ST;
 }

@@ -47,7 +47,7 @@ def inputs(rng):
          ram("t_accin_dly"): w(rng.choice((0, c["c_accin_dly_1"], c["c_accin_dly_6"], rng.getrandbits(16)))),
          ram("t_accin_off_dly"): w(rng.choice((0, 0, rng.getrandbits(16)))),
          ram("vs"): near8(rng.choice(("c_accin_vs_max", "c_vs_accin_off"))),
-         ram("n_32"): near8("c_n_accin_off"), ram("lv_tps_f4b6"): near8("c_tps_grd_accin_off"),
+         ram("n_32"): near8("c_n_accin_off"), ram("tps_grd_abs"): near8("c_tps_grd_accin_off"),
          ram("t_ast"): w(rng.choice((cw["c_acin_dly_4"] + rng.randint(-1, 1), rng.getrandbits(16)))),
          ram("amp_ad"): w(rng.choice((cw["c_amp_ad_accin_dly_4"] + rng.randint(-1, 1), rng.getrandbits(16)))),
          "cal": {**{cal(n): b(x) for n, x in c.items()}, **{cal(n): w(x) for n, x in cw.items()}}}

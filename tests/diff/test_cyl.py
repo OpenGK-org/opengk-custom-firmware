@@ -35,7 +35,7 @@ def inputs(rng):
          ram("gr_mt"): b(rng.getrandbits(3)),
          ram("n_grd"): b(rng.choice((grd, grd + 1, rng.getrandbits(8)))),
          ram("n_dif_cor"): w(rng.choice((dif, dif - 1, rng.getrandbits(16)))),
-         ram("lv_tps_f4b6"): b(rng.choice((tps, tps - 1, rng.getrandbits(8)))),
+         ram("tps_grd_abs"): b(rng.choice((tps, tps - 1, rng.getrandbits(8)))),
          ram("maf_word"): w(rng.choice((maf, maf - 1, rng.getrandbits(16)))),
          "cal": {cal("c_n_grd_min_sel_ris"): b(grd), cal("c_n_dif_max_sel_ris"): w(dif),
                  cal("c_tps_grd_max_sel_rpl"): b(tps), cal("c_maf_max_sel_rpl"): w(maf),

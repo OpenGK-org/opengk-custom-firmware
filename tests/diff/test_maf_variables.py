@@ -18,7 +18,7 @@ from difftest import Case                                      # noqa: E402
 REF = "3a92f15"     # last commit with the assembly version
 
 WORDS = ("maf_kgh_mes", "maf_mdl_mv", "maf_kgh", "eff_vol_slop", "map_fg_pred", "eff_vol_ofs",
-         "n_C93C", "maf_mes", "maf_mmv", "t_ast", "map_drv1", "lv_maf_cc6a", "t_seg_av", "map",
+         "n_C93C", "maf_mes", "maf_mmv", "t_ast", "map_drv1", "map_drv1_prev", "t_seg_av", "map",
          "prs_up_thr", "prs_ex", "amp")
 
 

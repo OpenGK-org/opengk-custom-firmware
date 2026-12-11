@@ -19,8 +19,8 @@
 #include "bits.h"
 
 #define avl lv_cam_ad_avl_nvmy_ivvt
-#define last ZS_U8(lv_ivvt_c2f5)        /* the previous measurement */
-#define last2 ZS_U8(lv_ivvt_c2f6)       /* the one before */
+#define last ZS_U8(cam_nvmy_mes_prev)        /* the previous measurement */
+#define last2 ZS_U8(cam_nvmy_mes_prev2)       /* the one before */
 #define EDGES_A ((unsigned *)0xF6B0U)   /* 16 edge words, twice */
 #define EDGES_B ((unsigned *)0xCABAU)
 

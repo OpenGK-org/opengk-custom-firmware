@@ -2,7 +2,7 @@
  * IVVT oil-control solenoid cleaning: a PWM sequence run a calibrated
  * number of cycles when the diagnosis asks for it. Replaces cle.a66.
  *
- * lv_ivvt_c215: cleaning requested; lv_act_cle_slv_ivvt bit 1: the start
+ * cle_req_ivvt: cleaning requested; lv_act_cle_slv_ivvt bit 1: the start
  * time is taken, bit 0: the PWM runs. The flag bits are written with
  * _putbit (BSET/BCLR), as in the assembly. L_AFFFE is an empty function
  * that sys_spin.a66's pointer table calls. Callers read no registers
@@ -17,7 +17,7 @@
 
 void L_AFFFE(void) __asm__("L_AFFFE");
 
-#define cle_req ZS_U8(lv_ivvt_c215)
+#define cle_req ZS_U8(cle_req_ivvt)
 #define IP_PWM_CLE IP2D(0x45A8)     /* over ctr_step_cle_slv_ivvt */
 
 void Set_ctr_cyc_cle_slv_ivvt_f22(void)

@@ -49,7 +49,7 @@ def inputs(rng):
          BANK + 0x106: w(rng.choice((4, 4, rng.getrandbits(16)))),
          ram("n_C93C"): w(rng.getrandbits(16)), ram("n_mmv_cat"): w(rng.getrandbits(16)),
          ram("maf_word"): w(rng.getrandbits(16)), ram("maf_mmv_cat"): w(rng.getrandbits(16)),
-         ram("maf_kgh"): w(rng.getrandbits(16)), ram("lv_tps_f4b6"): b(rng.getrandbits(8)),
+         ram("maf_kgh"): w(rng.getrandbits(16)), ram("tps_grd_abs"): b(rng.getrandbits(8)),
          ram("vs"): b(rng.getrandbits(8)), ram("n_32"): b(rng.getrandbits(8)), ram("tco"): b(rng.getrandbits(8)),
          ram("lv_cat_diag_cond"): b(rng.getrandbits(8)), ram("cl_mmv"): w(rng.getrandbits(16)),
          ram("cp_state"): w(rng.choice((5, rng.getrandbits(16)))), ram("lv_iga_cc2b"): b(rng.getrandbits(8)),

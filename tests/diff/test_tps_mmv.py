@@ -1,6 +1,6 @@
 """asw/tps/tps_mmv.c against the assembly it replaced (tps_mmv.a66).
 
-The adaptation word (its high byte lv_tps_f78f) and its last value near
+The adaptation word (its high byte tps_ad_mmv_is_byte_1_) and its last value near
 the calibrated maximum; the throttle near its idle limit; the NVM block
 (nvm_blk_off/f892) in RAM (page 3, 0D400H) with the two bytes at 1B0H and
 mostly their xor_routine sum at 1B2H (see test_mem_cppwm).

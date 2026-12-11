@@ -15,8 +15,8 @@
 void Queue_CatHeat_State(void) __asm__("QUEUE_CATHEAT_STATE");
 void Calc_CatHeat_State_2(void) __asm__("CALC_CATHEAT_STATE_2");
 
-#define t_ti   ZS_U16(lv_cat_f6fc)     /* heating time left, injection */
-#define t_iga  ZS_U16(lv_cat_f6fe)     /* heating time left, ignition */
+#define t_ti   ZS_U16(t_cat_ti)     /* heating time left, injection */
+#define t_iga  ZS_U16(t_cat_iga)     /* heating time left, ignition */
 #define ch_tmr ZS_U16(tmr_ch_state)
 
 void Reset_lv_ch_294(void)

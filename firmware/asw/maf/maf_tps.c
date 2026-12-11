@@ -4,7 +4,7 @@
  * throttle direction (bit 3), the ratio window (lv_amp_ad_rst bit 15),
  * the choice between the two plausibility monitors (bit 4) and the idle
  * actuator opening limit. Replaces maf_tps.a66. The assembly's BCMP/BMOV
- * PSW.V copies the OR of two bits. lv_tps_f78f is the high byte of
+ * PSW.V copies the OR of two bits. tps_ad_mmv_is_byte_1_ is the high byte of
  * tps_ad_mmv_is (volatile here, see tps_mmv.c). Callers read no registers
  * afterwards (tools/callers.py).
  */
@@ -19,7 +19,7 @@
 
 #define err2 lv_err_maf_tps_ratio_2
 #define amp lv_amp_ad_rst
-#define ad_hi (*(volatile unsigned char *)lv_tps_f78f__addr)
+#define ad_hi (*(volatile unsigned char *)tps_ad_mmv_is_byte_1___addr)
 #define cyc ZS_U8(lv_maf_c387)
 
 static void dtc_maf_range(void)

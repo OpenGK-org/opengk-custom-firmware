@@ -36,7 +36,7 @@ def inputs(rng):
         ram("lamb_er_ad_mem"): word(rng), ram("lamb_er_ad_clc"): word(rng),
         ram("lamb_er_ad_cor_dly_ctr"): rng.choice((0, 0, 1, rng.getrandbits(16))),
         ram("er_std_av_sword_1_"): word(rng), ram("lamb_er_ad_cor"): word(rng),
-        ram("lv_lam_c572"): word(rng), ram("maf_word"): word(rng), ram("n_32"): bytes([rng.getrandbits(8)]),
+        ram("lamb_er_ad_fac"): word(rng), ram("maf_word"): word(rng), ram("n_32"): bytes([rng.getrandbits(8)]),
         ram("tco"): bytes([rng.getrandbits(8)]),
         "cal": {cal("c_lamb_er_ad_bol"): bol.to_bytes(2, "little"), cal("c_lamb_er_ad_tol"): tol.to_bytes(2, "little"),
                 cal("c_lamb_er_ad_cor_dly"): rng.getrandbits(16).to_bytes(2, "little"),

@@ -149,7 +149,7 @@ void SeqFuelCut_CylSel(void)
         else
             select(c_nr_sel_cyl_2, 1);
     } else if (case_sel_cyl == 3) {
-        if (ZS_U8(lv_tps_f4b6) >= c_tps_grd_max_sel_rpl || maf_word >= c_maf_max_sel_rpl)
+        if (ZS_U8(tps_grd_abs) >= c_tps_grd_max_sel_rpl || maf_word >= c_maf_max_sel_rpl)
             stop_cut();
         else
             select(c_nr_sel_cyl_3, 1);

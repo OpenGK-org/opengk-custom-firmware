@@ -1,7 +1,7 @@
 """Part of asw/imob/imob_fmy.c against imob_smartra_3.a66, which it came from.
 
 The send request 0-13 or random (both bit ranges and their edges), the
-cipher state and imob_c2a6 random (the clock bit decides it), the frame
+cipher state and smartra_out random (the clock bit decides it), the frame
 bytes at 0C298H random.
 """
 import os
@@ -18,7 +18,7 @@ def inputs(rng):
     # the challenge and key pointers at RAM (random, they may point into
     # the stacks, which differ between the images)
     return {ram("smartra_send_req"): bytes([rng.choice(tuple(range(14)) + (rng.getrandbits(8),))]),
-            ram("imob_c2a6"): bytes([rng.choice((0, 1, 1, rng.getrandbits(8)))]),
+            ram("smartra_out"): bytes([rng.choice((0, 1, 1, rng.getrandbits(8)))]),
             ram("imob_ca64"): (0xE200).to_bytes(2, "little"), ram("imob_ca66"): (0xE210).to_bytes(2, "little")}
 
 

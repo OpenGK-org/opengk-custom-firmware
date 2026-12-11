@@ -101,7 +101,7 @@ void Calc_Cat_MMV(void)
     }
     /* little throttle activity: its gradients summed, decaying */
     if (c_tps_grd_sum_min <= c_tps_grd_sum_max && stable && TST(inh, 3)) {
-        s = Sat_Add_U16_FFFF(W(0x12E), ZS_U8(lv_tps_f4b6));
+        s = Sat_Add_U16_FFFF(W(0x12E), ZS_U8(tps_grd_abs));
         if (++B(0x12C) >= c_tps_grd_dec_sum) {
             B(0x12C) = 0;
             s = Sat_Sub_U16(s, c_tps_grd_dec);

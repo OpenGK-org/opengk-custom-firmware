@@ -23,7 +23,7 @@ def b(rng, base=None):
 def inputs(rng):
     t = b(rng)
     v = {ram("tps"): bytes([t])}
-    for n in ("lv_tps_f4b9", "lv_tps_f4ba", "lv_tps_f4bb", "lv_tps_f4bc", "tps_mes_diag", "tps_sub_diag"):
+    for n in ("tps_sam_1", "tps_sam_2", "tps_sam_3", "tps_sam_4", "tps_mes_diag", "tps_sub_diag"):
         v[ram(n)] = bytes([b(rng, t)])
     v[ram("n_32")] = bytes([b(rng)])
     for n in ("tps_ad_mmv_is", "lv_tps_fa7e", "tps_av", "n_C93C", "lam_bank_1_lam_up_lam_up_carrier"):

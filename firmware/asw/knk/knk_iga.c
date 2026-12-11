@@ -444,7 +444,7 @@ store:
     d = (unsigned char)Read_Byte_Far(CAL_AT(id_n_grd_max_knk__n));
     _putbit(Abs_S16_Simple(ZS_S8(n_grd)) >= d, AVL, 6);
     Get_Byte_Y_Axis(CAL_AT(sstm_n_6_4), U8(n_knk));
-    if ((unsigned char)Read_Byte_Far(CAL_AT(id_tps_grd_tra_knk__n)) < U8(lv_tps_f4b6) && TST(lv_err_tps_det, 3)) {
+    if ((unsigned char)Read_Byte_Far(CAL_AT(id_tps_grd_tra_knk__n)) < U8(tps_grd_abs) && TST(lv_err_tps_det, 3)) {
         Get_Byte_Y_Axis(CAL_AT(sstm_n_6_4), U8(n_knk));
         U8(t_tps_tra_knk) = (unsigned char)Read_Byte_Far(CAL_AT(id_cycnr_fac_tra_knk__n));
     }

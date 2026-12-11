@@ -96,7 +96,7 @@ void Calc_Mis_FadeOut_TPS(void)
     if (d != 0)
         d--;
     Get_IP_Byte_Y_Axis(CAL_AT(ldp_tps__tps_grd_max_er), tps);
-    if (Get_IP_Byte_2D_Table(CAL_AT(ip_tps_grd_max_er__tps)) < ZS_U8(lv_tps_f4b6) && d < c_tps_grd_dly_er)
+    if (Get_IP_Byte_2D_Table(CAL_AT(ip_tps_grd_max_er__tps)) < ZS_U8(tps_grd_abs) && d < c_tps_grd_dly_er)
         d = c_tps_grd_dly_er;
     if (TST(state_out_fault, 14) != TST(iga, 1)) {
         _putbit(TST(state_out_fault, 14), iga, 1);

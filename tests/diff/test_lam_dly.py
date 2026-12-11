@@ -53,7 +53,7 @@ def inputs(rng):
          BANK + 0x4C: w(word()), BANK + 0x50: w(word()), BANK + 0x54: w(word()),
          ram("maf_word"): w(maf), ram("maf_mmv_dly"): w(maf + rng.randint(-2 * mdyw, 2 * mdyw)),
          ram("n_C93C"): w(n), ram("n_mmv_dly"): w(n + rng.randint(-2 * ndyw, 2 * ndyw)),
-         ram("maf_kgh"): w(kgh), ram("lv_tps_f4b6"): b(rng.getrandbits(8)),
+         ram("maf_kgh"): w(kgh), ram("tps_grd_abs"): b(rng.getrandbits(8)),
          ram("cp_state"): w(rng.choice((4, 4, 0, 2))), ram("cl_mmv"): w(rng.getrandbits(16)),
          ram("tco"): b(rng.getrandbits(8)), ram("lv_cat_diag_cond"): b(rng.getrandbits(8)),
          ram("lv_inh_int_puc_1"): flags(rng, (4,), 0.2), ram("state_lam_ctl"): flags(rng, (0,)),

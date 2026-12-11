@@ -121,7 +121,7 @@ void Calc_MAF_MMV_Dly(void)
         _putbit(0, ctl2, 4);
         B(0x5C) = 0;
     } else {
-        sum = Sat_Add_U16_FFFF(W(0x5E), ZS_U8(lv_tps_f4b6));
+        sum = Sat_Add_U16_FFFF(W(0x5E), ZS_U8(tps_grd_abs));
         B(0x5C)++;
         if (B(0x5C) >= c_tps_grd_dec_dly_sum) {
             B(0x5C) = 0;

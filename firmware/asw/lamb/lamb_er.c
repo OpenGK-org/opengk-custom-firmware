@@ -11,7 +11,7 @@
 
 void Calc_Lamb_ER_Adapt(void) __asm__("CALC_LAMB_ER_ADAPT");
 
-#define fac   ZS_S16(lv_lam_c572)      /* the coolant temperature factor */
+#define fac   ZS_S16(lamb_er_ad_fac)      /* the coolant temperature factor */
 #define clc   lamb_er_ad_clc
 #define cor   lamb_er_ad_cor
 #define ctr   lamb_er_ad_cor_dly_ctr

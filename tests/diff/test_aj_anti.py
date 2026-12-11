@@ -31,8 +31,8 @@ def word(rng):
 def inputs(rng):
     nmax, nmin = rng.getrandbits(16), rng.getrandbits(16)
     v = {ram(n): w(word(rng)) for n in (
-        "tqi_fast", "tq_loss", "n_dif_ref_aj", "lv_tq_cd7c", "n_ref_aj_sword_1_", "lv_tq_cd8a", "lv_tq_cd8c",
-        "lv_tq_cd8e", "n_dif_ref_lpf_aj", "n_dif_aj", "n_C93C")}
+        "tqi_fast", "tq_loss", "n_dif_ref_aj", "n_ref_aj_lo", "n_ref_aj_sword_1_", "n_dif_ref_aj_x1", "n_dif_ref_aj_x2",
+        "n_dif_ref_lpf_aj_y1", "n_dif_ref_lpf_aj", "n_dif_aj", "n_C93C")}
     v.update({ram("gr_at"): b(rng.choice((0, 1, 4, 8, rng.getrandbits(8)))),
               ram("gr_mt"): b(rng.choice((0, 3, 7, 8, rng.getrandbits(8)))),
               ram("n_32"): b(rng.getrandbits(8)),

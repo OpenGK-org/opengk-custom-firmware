@@ -1,8 +1,8 @@
 /*
  * Anti-jerk control: the reference speed from the clutch torque and the
- * vehicle mass (n_ref_aj, 32 bits in lv_tq_cd7c / n_ref_aj_sword_1_), its
+ * vehicle mass (n_ref_aj, 32 bits in n_ref_aj_lo / n_ref_aj_sword_1_), its
  * difference from the engine speed band-pass filtered (a second-order
- * filter with c_fil_aj_*: n_dif_ref_lpf_aj and its history lv_tq_cd8a..
+ * filter with c_fil_aj_*: n_dif_ref_lpf_aj and its history n_dif_ref_aj_x1..
  * cd90), the torque intervention tq_dif_aj, and the activation logic
  * (lv_act_aj bits 1-5). Replaces aj_anti.a66. The assembly multiplied the
  * inverse mass (16 bits) by the sign-extended torque through mul32
@@ -50,18 +50,18 @@ void Calc_AntiJerk_Filt(void)
 {
     if (TST(lv_cdn_diag_maf_dif_ch_int, 11)) {
         n_dif_ref_aj = 0;
-        S16(lv_tq_cd8a) = 0;
+        S16(n_dif_ref_aj_x1) = 0;
         n_dif_ref_lpf_aj = 0;
-        S16(lv_tq_cd8e) = 0;
+        S16(n_dif_ref_lpf_aj_y1) = 0;
         return;
     }
     if (TST(aj, 2)) {
         n_ref_aj_sword_1_ = n_C93C;
-        S16(lv_tq_cd7c) = 0;
+        S16(n_ref_aj_lo) = 0;
         n_dif_ref_aj = 0;
-        S16(lv_tq_cd8a) = 0;
+        S16(n_dif_ref_aj_x1) = 0;
         n_dif_ref_lpf_aj = 0;
-        S16(lv_tq_cd8e) = 0;
+        S16(n_dif_ref_lpf_aj_y1) = 0;
     } else {
         int t, inter, x1, y1, y2;
         long n_ref, y;
@@ -72,27 +72,27 @@ void Calc_AntiJerk_Filt(void)
         t = Sat_Sub_S16(tq_fast_clu, tq_mdl_de_aj);
         n_ref = Asr_S32(mul_fac(by_gear(CAL_AT(id_fac_inv_veh_mass_at), CAL_AT(id_fac_inv_veh_mass_mt)), t), 5);
         n_ref = Sat_Add_S32(n_ref, (long)((unsigned long)(unsigned)n_ref_aj_sword_1_ << 16 |
-                                          ZS_U16(lv_tq_cd7c)));
-        ZS_U16(lv_tq_cd7c) = (unsigned)n_ref;
+                                          ZS_U16(n_ref_aj_lo)));
+        ZS_U16(n_ref_aj_lo) = (unsigned)n_ref;
         n_ref_aj_sword_1_ = (int)((unsigned long)n_ref >> 16);
 
-        S16(lv_tq_cd8c) = S16(lv_tq_cd8a);
-        S16(lv_tq_cd8a) = n_dif_ref_aj;
+        S16(n_dif_ref_aj_x2) = S16(n_dif_ref_aj_x1);
+        S16(n_dif_ref_aj_x1) = n_dif_ref_aj;
         inter = Sat_Sub_S16_Min(n_ref_aj_sword_1_, n_C93C);
         n_dif_ref_aj_inter = inter;
         n_dif_ref_aj = inter > 0x1FF ? 0x1FF : inter < -0x200 ? -0x200 : inter;
 
         /* the second-order filter: inputs n_dif_ref_aj and its last two,
            outputs the last two (y1, y2) */
-        y2 = S16(lv_tq_cd8e);
+        y2 = S16(n_dif_ref_lpf_aj_y1);
         y1 = n_dif_ref_lpf_aj;
-        S16(lv_tq_cd90) = y2;
-        S16(lv_tq_cd8e) = y1;
-        x1 = S16(lv_tq_cd8a);
+        S16(n_dif_ref_lpf_aj_y2) = y2;
+        S16(n_dif_ref_lpf_aj_y1) = y1;
+        x1 = S16(n_dif_ref_aj_x1);
         /* summed modulo 2^32 as the assembly's ADD/ADDC (no signed overflow) */
         y = (long)((unsigned long)((long)c_fil_aj_inp_0 * n_dif_ref_aj) +
                    (unsigned long)((long)c_fil_aj_inp_1 * x1) +
-                   (unsigned long)((long)c_fil_aj_inp_2 * S16(lv_tq_cd8c)) -
+                   (unsigned long)((long)c_fil_aj_inp_2 * S16(n_dif_ref_aj_x2)) -
                    (unsigned long)((long)c_fil_aj_out_1 * y1) - (unsigned long)((long)c_fil_aj_out_2 * y2));
         n_dif_ref_lpf_aj = clamp16(Asr_S32(y, 14));
     }

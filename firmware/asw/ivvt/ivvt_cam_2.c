@@ -10,8 +10,8 @@
 
 #define inh     ivvt_in_1_struct_ivvt_lv_inh_ivvt      /* IVVT inhibited */
 #define sp_add  ivvt_in_struct_sp_add_ivvt_cam_sp_add_ivvt
-#define add_is  ZS_U16(lv_ivvt_cbe4)    /* the additive at idle */
-#define add_pl  ZS_U16(lv_ivvt_cbe6)    /* the additive at part load */
+#define add_is  ZS_U16(cam_sp_add_ch_is_ivvt_in)    /* the additive at idle */
+#define add_pl  ZS_U16(cam_sp_add_ch_pl_ivvt_in)    /* the additive at part load */
 #define state   ZS_U16(state_ivvt)      /* (read as a word, as the assembly does) */
 
 #define IP_PV_MIN    IP2D(0x47B6)       /* over n_C93C, not interpolated */

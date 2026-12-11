@@ -1,8 +1,8 @@
 /*
  * Throttle position: the measured value against the idle adaptation, the
  * substitute after a fault, the averaged and segment values, the gradient
- * over four samples (lv_tps_f4b9-f4bc) and the full-load and pedal flags
- * in lv_err_tps_det. Replaces tps_sam.a66. lv_tps_f78f is the high byte
+ * over four samples (tps_sam_1-f4bc) and the full-load and pedal flags
+ * in lv_err_tps_det. Replaces tps_sam.a66. tps_ad_mmv_is_byte_1_ is the high byte
  * of tps_ad_mmv_is (both volatile here, see tps_mmv.c). Callers read no
  * registers afterwards (tools/callers.py).
  */
@@ -16,12 +16,12 @@
 
 #define det lv_err_tps_det
 #define ad    (*(volatile unsigned *)tps_ad_mmv_is__addr)
-#define ad_hi (*(volatile unsigned char *)lv_tps_f78f__addr)
-#define s1 ZS_U8(lv_tps_f4b9)
-#define s2 ZS_U8(lv_tps_f4ba)
-#define s3 ZS_U8(lv_tps_f4bb)
-#define s4 ZS_U8(lv_tps_f4bc)
-#define grd ZS_U8(lv_tps_f4b6)
+#define ad_hi (*(volatile unsigned char *)tps_ad_mmv_is_byte_1___addr)
+#define s1 ZS_U8(tps_sam_1)
+#define s2 ZS_U8(tps_sam_2)
+#define s3 ZS_U8(tps_sam_3)
+#define s4 ZS_U8(tps_sam_4)
+#define grd ZS_U8(tps_grd_abs)
 
 /* the measured position over the idle adaptation */
 static unsigned char measured(void)

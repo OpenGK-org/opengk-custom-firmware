@@ -36,7 +36,7 @@ def inputs(rng):
         ram("tco"): b(near(rng, tmax)), ram("tco_st"): b(near(rng, tmax)), ram("vb"): b(near(rng, rng.choice((vmax, wmax)))),
         ram("n_32"): b(near(rng, nmax)), ram("lv_pl"): flags(rng, (4,)),
         ram("lv_cdn_diag_maf_dif_ch_int"): flags(rng, (11, 14)),
-        ram("lv_tco_c20c"): b(rng.getrandbits(8)), ram("lv_tco_c20b"): b(rng.getrandbits(8)),
+        ram("nr_mpl_is"): b(rng.getrandbits(8)), ram("nr_mpl_st"): b(rng.getrandbits(8)),
         "cal": {cal("c_tco_max_mpl"): b(tmax), cal("c_vb_max_mpl"): b(vmax), cal("c_n_max_ign_mpl"): b(nmax),
                 cal("c_vb_wdt_max"): b(wmax), cal("c_ign_mpl_crk_max"): b(rng.getrandbits(8)),
                 cal("c_td_ini"): rng.getrandbits(16).to_bytes(2, "little"),

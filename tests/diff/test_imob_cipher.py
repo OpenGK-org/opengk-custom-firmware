@@ -30,11 +30,11 @@ def rnd(rng, n):
 
 
 def clock(rng):
-    return {ram("imob_ca5e"): rnd(rng, 6), ram("imob_ca64"): w(KEY), ram("imob_ca66"): w(CHAL),
+    return {ram("smartra_sr_hi"): rnd(rng, 6), ram("imob_ca64"): w(KEY), ram("imob_ca66"): w(CHAL),
             KEY: rnd(rng, 8), CHAL: rnd(rng, 8),
-            ram("imob_c2a4"): b(rng.choice((0x80, 0x40, 0x20, 0x10, 8, 4, 2, 1, 1, 0, rng.getrandbits(8)))),
-            ram("imob_c2a5"): b(rng.choice((0, 1, 2, 3, 3, rng.randint(4, 7)))),
-            ram("imob_c2a6"): b(rng.getrandbits(8)), ram("lv_er_carb_b4"): w(rng.getrandbits(16))}
+            ram("smartra_key_bit"): b(rng.choice((0x80, 0x40, 0x20, 0x10, 8, 4, 2, 1, 1, 0, rng.getrandbits(8)))),
+            ram("smartra_key_byte"): b(rng.choice((0, 1, 2, 3, 3, rng.randint(4, 7)))),
+            ram("smartra_out"): b(rng.getrandbits(8)), ram("lv_er_carb_b4"): w(rng.getrandbits(16))}
 
 
 def load(rng):

@@ -37,7 +37,7 @@ def inputs(rng):
     s = crc(data) if rng.random() < 0.8 else rng.getrandbits(16)
     f6d1 = rng.getrandbits(8)
     return {ram("p_ivvt_cam_m"): w(0xCADA), 0xCADA + 0x14: b(cam),
-            ram("lv_ivvt_c2f5"): near(), ram("lv_ivvt_c2f6"): near(),
+            ram("cam_nvmy_mes_prev"): near(), ram("cam_nvmy_mes_prev2"): near(),
             ram("cam_1_level"): b(rng.choice((0, 0, 1, rng.getrandbits(8)))),
             ram("cam_in_1_dif"): near(), ram("cam_in_2_dif"): near(),
             ram("ctr_cam_req_ad_ext"): b(rng.choice((0, 1, rng.getrandbits(8)))),
