@@ -29,11 +29,11 @@ void KWP_RxBuf_Reset_BySession(void) __asm__("?KWP_HELPER_DB92");
 
 #define B(a) (*(unsigned char *)(a))
 #define W(a) (*(unsigned *)(a))
-#define P3_LIMIT     W(0xE54CU)
-#define THR_A        B(0xE65EU)
-#define THR_B        B(0xE65FU)
-#define SESSION_IDX  B(0xE65CU)
-#define SESSION      B(0xE660U)
+#define P3_LIMIT     W(kwp_session_p3_timeout__addr)
+#define THR_A        B(kwp_timing_thr_a__addr)
+#define THR_B        B(kwp_timing_thr_b__addr)
+#define SESSION_IDX  B(kwp_session_type_idx__addr)
+#define SESSION      B(kwp_session_state__addr)
 #define RXBUF        0xE559U
 #define CHANNELS (*(const unsigned char _huge *)((unsigned long)W(0xE53EU) << 14 | (W(0xE53CU) & 0x3FFFU)))
 
@@ -73,8 +73,8 @@ void KWP_Rx_Buffers_Reset(void)
     W(kwp_req_ptr__addr) = RXBUF;
     W(kwp_buf_base__addr) = RXBUF;
     W(kwp_buf_limit__addr) = 0xFF;
-    W(0xE788U) = 0;                     /* kwp_req_arg0, kwp_req_arg1 */
-    W(0xE78AU) = 0;
+    W(kwp_req_arg0__addr) = 0;                     /* kwp_req_arg0, kwp_req_arg1 */
+    W(kwp_req_arg1__addr) = 0;
     kwp_prog_flags = 0;
     CommObj_ClearPendingFlagByHandle(0);
     CommObj_ClearPendingFlagByHandle(1);

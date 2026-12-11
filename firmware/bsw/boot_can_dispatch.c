@@ -29,8 +29,8 @@ typedef void (*fn2)(unsigned, unsigned);
 
 static void channel(unsigned co)
 {
-    B(0xC197U) = co >> 8;
-    W(0xC198U) = co & 0xFF;
+    B(bl_can2_channel__addr) = co >> 8;
+    W(bl_can2_msgobj_idx__addr) = co & 0xFF;
 }
 
 void BL_CAN2_Poll_Dispatch(unsigned co, unsigned char *out)
@@ -46,8 +46,8 @@ void BL_CAN2_Poll_Dispatch(unsigned co, unsigned char *out)
 void BL_CAN2_Tx_Dispatch(unsigned co, unsigned len, unsigned id)
 {
     channel(co);
-    W(0xC192U) = id;
-    B(0xC196U) = (unsigned char)len;
+    W(bl_can2_rx_msgid__addr) = id;
+    B(bl_can2_tx_dlc__addr) = (unsigned char)len;
     if (IN_BOOT)
         BL_CAN2_Tx_SetupMsgObj();
     else
@@ -57,13 +57,13 @@ void BL_CAN2_Tx_Dispatch(unsigned co, unsigned len, unsigned id)
 void BL_CAN2_Rx_Dispatch(unsigned co, unsigned id, unsigned *data, unsigned char *dlc)
 {
     channel(co);
-    W(0xC192U) = id;
+    W(bl_can2_rx_msgid__addr) = id;
     if (IN_BOOT)
         BL_CAN2_Rx_ReadMsgObj();
     else
         ((fn0)FN(0xA047EUL))();
-    data[1] = W(0xC19CU);
-    data[0] = W(0xC19AU);
+    data[1] = W(bl_can2_rx_dataword1__addr);
+    data[0] = W(bl_can2_rx_dataword0__addr);
     *dlc = B(0xC195U);
 }
 

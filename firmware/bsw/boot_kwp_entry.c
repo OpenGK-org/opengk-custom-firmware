@@ -51,19 +51,19 @@ typedef void (*fn4)(unsigned, unsigned, unsigned, unsigned);
 #define BUF_LIMIT W(kwp_buf_limit__addr)
 #define MSG_LEN   W(kwp_msg_len__addr)
 #define NRC       B(kwp_nrc__addr)
-#define TIMER     W(0xE54AU)            /* kwp_timing_counter */
-#define P3        W(0xE54CU)
-#define SID_BYTE  B(0xE558U)
-#define SUBFN     B(0xE559U)
-#define SESSION_IDX B(0xE65CU)
-#define THR_A     B(0xE65EU)
-#define THR_B     B(0xE65FU)
-#define STATE     B(0xE660U)            /* kwp_session_state */
-#define REC_FMT   B(0xE662U)
-#define ARG0      W(0xE788U)
-#define ARG1      W(0xE78AU)
+#define TIMER     W(kwp_timing_counter__addr)
+#define P3        W(kwp_session_p3_timeout__addr)
+#define SID_BYTE  B(bl_kwp_sid__addr)
+#define SUBFN     B(bl_kwp_subfn__addr)
+#define SESSION_IDX B(kwp_session_type_idx__addr)
+#define THR_A     B(kwp_timing_thr_a__addr)
+#define THR_B     B(kwp_timing_thr_b__addr)
+#define STATE     B(kwp_session_state__addr)
+#define REC_FMT   B(kwp_record_fmt__addr)
+#define ARG0      W(kwp_req_arg0__addr)
+#define ARG1      W(kwp_req_arg1__addr)
 #define HANDLE_RX B(0xE78EU)
-#define HANDLE_TX B(0xE78FU)
+#define HANDLE_TX B(kwp_commobj_handle_tx__addr)
 #define RXBUF     0xE559U
 
 #define COMMS(n)      _getbit(kwp_comms_flags, n)
@@ -285,8 +285,8 @@ void KWP_Response_Flush(unsigned close, unsigned r13)
             CLR_COMMS(13);
         }
     } else {
-        W(0xFD04U) = 0;                 /* kwp_prog_flags */
-        W(0xFD00U) = 0;                 /* kwp_comms_flags */
+        W(kwp_prog_flags__addr) = 0;
+        W(kwp_comms_flags__addr) = 0;
     }
     SET_COMMS(9);
     TIMER = 0;

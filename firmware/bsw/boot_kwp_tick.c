@@ -52,30 +52,30 @@ typedef unsigned long (*fn3l)(unsigned, unsigned, unsigned);
 #define BUF_BASE  W(kwp_buf_base__addr)
 #define MSG_LEN   W(kwp_msg_len__addr)
 #define NRC       B(kwp_nrc__addr)
-#define TIMER     W(0xE54AU)
-#define SID_BYTE  B(0xE558U)
-#define REC_FMT   B(0xE662U)
+#define TIMER     W(kwp_timing_counter__addr)
+#define SID_BYTE  B(bl_kwp_sid__addr)
+#define REC_FMT   B(kwp_record_fmt__addr)
 #define PCI       B(0xE76AU)            /* kwp_resp_pci_byte */
 #define RST_PREV  B(0xE76BU)            /* kwp_resp_state_timer_prev */
 #define RST       B(0xE76CU)
 #define TICK_A0   W(0xE76EU)
 #define TICK_A1   W(0xE770U)
-#define RELOAD_LO W(0xE772U)
-#define RELOAD_HI W(0xE774U)
+#define RELOAD_LO W(bl_kline_baud_reload_lo__addr)
+#define RELOAD_HI W(bl_kline_baud_reload_hi__addr)
 #define RESP_PTR  W(0xE77AU)            /* kwp_prog_resp_ptr */
 #define COPY_PTR  W(0xE77CU)
 #define REQ_RD    B(0xE77EU)
 #define REQ_WR    B(0xE77FU)
 #define PHASE     B(0xE780U)            /* kwp_resp_phase */
 #define PROG_LEN  B(0xE781U)            /* kwp_prog_msg_len */
-#define PROTO     B(0xE782U)            /* bl_kline_proto_state */
+#define PROTO     B(bl_kline_proto_state__addr)
 #define PROG_PHASE B(0xE785U)
 #define PROG_FMT  B(0xE786U)
 #define SUBSTATE  B(0xE783U)            /* bl_kline_proto_substate */
 #define DRIVER_RDY B(0xE784U)           /* bl_flash_driver_ready */
-#define THR_A     B(0xE65EU)            /* the P2 thresholds */
-#define THR_B     B(0xE65FU)
-#define P3        W(0xE54CU)
+#define THR_A     B(kwp_timing_thr_a__addr)            /* the P2 thresholds */
+#define THR_B     B(kwp_timing_thr_b__addr)
+#define P3        W(kwp_session_p3_timeout__addr)
 
 #define PC(n)      _getbit(bl_prog_comm_flags, n)
 #define SET_PC(n)  _putbit(1, bl_prog_comm_flags, n)
@@ -86,7 +86,7 @@ typedef unsigned long (*fn3l)(unsigned, unsigned, unsigned);
 
 static unsigned char session_type(void)
 {
-    unsigned off = HW(0x00614UL) + B(0xE65CU), page = HW(0x00616UL);
+    unsigned off = HW(0x00614UL) + B(kwp_session_type_idx__addr), page = HW(0x00616UL);
 
     return page_byte(page, off);
 }
@@ -303,7 +303,7 @@ void KWP_Session_Tick(unsigned a0, unsigned a1)
         if (PC(13))
             REQ = COPY_PTR;
         else {
-            W(0xFD00U) = 0;                 /* kwp_comms_flags */
+            W(kwp_comms_flags__addr) = 0;
             REQ = BUF_BASE;
             CLR_PC(15);
             SET_KC(9);

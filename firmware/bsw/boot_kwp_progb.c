@@ -41,17 +41,17 @@ typedef unsigned long (*fn3l)(unsigned, unsigned, unsigned);
 
 #define NRC       B(kwp_nrc__addr)
 #define DRIVER_RDY B(0xE784U)           /* bl_flash_driver_ready */
-#define RELOAD_LO W(0xE772U)            /* bl_kline_baud_reload */
-#define RELOAD_HI W(0xE774U)
+#define RELOAD_LO W(bl_kline_baud_reload_lo__addr)            /* bl_kline_baud_reload */
+#define RELOAD_HI W(bl_kline_baud_reload_hi__addr)
 #define CUR_LO    W(0xE776U)            /* bl_flash_cur_addr: the rate asked for */
 #define CUR_HI    W(0xE778U)
 #define REQ       W(kwp_req_ptr__addr)
 #define BUF_BASE  W(kwp_buf_base__addr)
 #define MSG_LEN   W(kwp_msg_len__addr)
-#define P3        W(0xE54CU)
-#define THR_A     B(0xE65EU)
-#define THR_B     B(0xE65FU)
-#define SESSION_IDX B(0xE65CU)
+#define P3        W(kwp_session_p3_timeout__addr)
+#define THR_A     B(kwp_timing_thr_a__addr)
+#define THR_B     B(kwp_timing_thr_b__addr)
+#define SESSION_IDX B(kwp_session_type_idx__addr)
 #define KC(n)     _getbit(kwp_comms_flags, n)
 #define SET_KC(n) _putbit(1, kwp_comms_flags, n)
 #define CLR_KC(n) _putbit(0, kwp_comms_flags, n)
@@ -185,15 +185,15 @@ void KWP_BL_SID_20_StopDiagSession_progB(void)
     if (!_getbit(kwp_comms_flags, 13)) {
         _putbit(0, kwp_comms_flags, 11);
         _putbit(0, bl_prog_comm_flags, 13);
-        W(0xE54CU) = 5000;              /* P3 */
-        B(0xE65FU) = 0x37;              /* P2 */
-        B(0xE65CU) = 0;                 /* kwp_session_type_idx */
+        W(kwp_session_p3_timeout__addr) = 5000;              /* P3 */
+        B(kwp_timing_thr_b__addr) = 0x37;              /* P2 */
+        B(kwp_session_type_idx__addr) = 0;
         KWP_SecAccess_GrantFromFlashFlags();
         _putbit(1, kwp_comms_flags, 13);
         NRC = 0;
         return;
     }
-    B(0xE65EU) = 0x19;
+    B(kwp_timing_thr_a__addr) = 0x19;
     (void)DRIVER_RDY;                   /* both branches the same */
     if (IN_BOOT)
         r = BL_Sub_8C778(0, 0x28A0, 0);

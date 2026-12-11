@@ -38,18 +38,18 @@ typedef void (*fn3)(unsigned, unsigned, unsigned);
 #define IN_BOOT _getbit(bl_mode_status_flags, 5)
 
 #define NRC       B(kwp_nrc__addr)
-#define REC_FMT   B(0xE662U)
+#define REC_FMT   B(kwp_record_fmt__addr)
 #define HANDLE_RX B(0xE78EU)
-#define HANDLE_TX B(0xE78FU)
+#define HANDLE_TX B(kwp_commobj_handle_tx__addr)
 #define MSG_LEN   W(kwp_msg_len__addr)
 #define BUF_BASE  W(kwp_buf_base__addr)
 #define BUF_LIMIT W(kwp_buf_limit__addr)
-#define TIMER     W(0xE54AU)
-#define P3        W(0xE54CU)
-#define THR_A     B(0xE65EU)
-#define STATE     B(0xE660U)
-#define ARG0      W(0xE788U)
-#define ARG1      W(0xE78AU)
+#define TIMER     W(kwp_timing_counter__addr)
+#define P3        W(kwp_session_p3_timeout__addr)
+#define THR_A     B(kwp_timing_thr_a__addr)
+#define STATE     B(kwp_session_state__addr)
+#define ARG0      W(kwp_req_arg0__addr)
+#define ARG1      W(kwp_req_arg1__addr)
 #define RESP_LEN  W(0xE78CU)            /* the response's length to send */
 #define COMMS(n)      _getbit(kwp_comms_flags, n)
 #define SET_COMMS(n)  _putbit(1, kwp_comms_flags, n)
@@ -67,27 +67,27 @@ void KWP_Init_ProgrammingSession(void)
         return;
     }
     _putbit(1, kwp_comms_flags, 9);
-    W(0xE54AU) = 0;                     /* kwp_timing_counter */
-    B(0xE660U) = 1;                     /* kwp_session_state */
-    W(0xFD00U) = 0;                     /* kwp_comms_flags */
+    W(kwp_timing_counter__addr) = 0;
+    B(kwp_session_state__addr) = 1;
+    W(kwp_comms_flags__addr) = 0;
     KWP_SecAccess_GrantFromFlashFlags();
-    B(0xE65CU) = 0;                     /* kwp_session_type_idx */
-    B(0xE765U) = 0;
-    B(0xE65EU) = 0x19;                  /* the P2 thresholds */
-    B(0xE65FU) = 0x37;
-    W(0xE54CU) = 5000;                  /* P3 */
+    B(kwp_session_type_idx__addr) = 0;
+    B(kwp_e765__addr) = 0;
+    B(kwp_timing_thr_a__addr) = 0x19;                  /* the P2 thresholds */
+    B(kwp_timing_thr_b__addr) = 0x37;
+    W(kwp_session_p3_timeout__addr) = 5000;                  /* P3 */
     W(kwp_req_ptr__addr) = 0xE559U;
     W(kwp_buf_base__addr) = 0xE559U;
     W(kwp_buf_limit__addr) = 0xFF;
-    W(0xE54EU) = 0;                     /* kwp_dyndef_len */
-    W(0xE7D4U) = 0xE65DU;               /* the memory request: the unlocked bits' and */
-    W(0xE7D6U) = kwp_nrc__addr;         /* the NRC's addresses, 3-byte addresses */
-    B(0xE7D2U) = 3;
+    W(kwp_dyndef_len__addr) = 0;
+    W(bl_mem_p_unlocked__addr) = 0xE65DU;               /* the memory request: the unlocked bits' and */
+    W(bl_mem_p_nrc__addr) = kwp_nrc__addr;         /* the NRC's addresses, 3-byte addresses */
+    B(bl_addr_size__addr) = 3;
     BL_EnterProgrammingSession();
     BL_Kline_InitBaud_Default();
     KWP_Rx_Buffers_Reset();
     _putbit(0, kwp_comms_flags, 8);
-    B(0xE660U) = 0;
+    B(kwp_session_state__addr) = 0;
 }
 
 /* channel 0: the programming session again; else the handles the
@@ -144,7 +144,7 @@ void KWP_ServiceTable_Dispatch(unsigned off, unsigned page, unsigned a0, unsigne
 /* the memory request's address (0E7CEH, 32 bits) */
 unsigned long KWP_Helper_ed26(void)
 {
-    return (unsigned long)W(0xE7D0U) << 16 | W(0xE7CEU);
+    return (unsigned long)W(bl_mem_addr_hi__addr) << 16 | W(bl_mem_addr__addr);
 }
 
 static void dispatch(void)

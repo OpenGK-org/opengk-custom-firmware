@@ -31,9 +31,9 @@ void KWP_Check_ServicePermission(unsigned off, unsigned page) __asm__("KWP_CHECK
 #define PROG_STATE   B(0xE7C1U)
 #define DL_SUBSTATE  B(0xE7C4U)
 #define MTOS_DRIVER  B(0xC18DU)
-#define E7C3         B(0xE7C3U)
-#define SESSION      B(0xE660U)         /* kwp_session_state */
-#define SESSION_IDX  B(0xE65CU)         /* kwp_session_type_idx */
+#define E7C3         B(bl_entry_refused__addr)
+#define SESSION      B(kwp_session_state__addr)
+#define SESSION_IDX  B(kwp_session_type_idx__addr)
 
 /* T1 free-running from 0, its interrupt off */
 void _near BL_Timer1_Init(void)

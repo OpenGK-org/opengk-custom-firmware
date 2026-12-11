@@ -54,12 +54,12 @@ typedef void (*fn0)(void);
 #define SRC_LO    W(0xE554U)            /* kwp_ecuid_src: the record */
 #define SRC_HI    W(0xE556U)
 #define REC_IDX   B(0xE664U)
-#define MEM_REQ   W(0xE7C8U)
-#define LEN_LO    W(0xE7CAU)
-#define LEN_HI    W(0xE7CCU)
-#define ADDR_LO   W(0xE7CEU)
-#define ADDR_HI   W(0xE7D0U)
-#define ASIZE     B(0xE7D2U)
+#define MEM_REQ   W(kwp_range_chk_ptr__addr)
+#define LEN_LO    W(bl_mem_len__addr)
+#define LEN_HI    W(bl_mem_len_hi__addr)
+#define ADDR_LO   W(bl_mem_addr__addr)
+#define ADDR_HI   W(bl_mem_addr_hi__addr)
+#define ASIZE     B(bl_addr_size__addr)
 
 struct limit {                          /* a region table: page:offset, count */
     unsigned off, page;

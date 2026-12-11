@@ -57,7 +57,7 @@ void calculate_crc16_checksum(const unsigned char _huge *p, unsigned *crc)
 #define NW(a)    (*(const unsigned *)(a))
 #define NL(a)    (*(const unsigned long *)(a))
 
-#define CRC_STATUS W(0xE7B6U)
+#define CRC_STATUS W(crc_status__addr)
 #define BOOT_ACC   0xC17CU
 #define ECU_ACC    0xC17AU
 #define CAL_ACC    0xC17EU

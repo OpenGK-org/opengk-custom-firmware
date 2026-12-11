@@ -40,7 +40,7 @@ typedef void (*fn0)(void);
 #define PROG_STATE  B(0xE7C1U)
 #define DL_SUBSTATE B(0xE7C4U)
 #define MTOS_STATE  B(0xC18DU)
-#define CRC_STATUS  W(0xE7B6U)
+#define CRC_STATUS  W(crc_status__addr)
 #define ARM  B(bl_exec_arm_magic__addr)
 #define ARM1 B(bl_exec_magic_b1__addr)
 #define ARM2 B(bl_exec_magic_b2__addr)
@@ -51,7 +51,7 @@ typedef void (*fn0)(void);
 #define BUF_BASE  W(kwp_buf_base__addr)
 #define NRC       B(kwp_nrc__addr)
 #define ENG_STATE   B(st_eng_pwr__addr)
-#define UNLOCKED  B(0xE65DU)
+#define UNLOCKED  B(secacc_unlocked_bits__addr)
 #define KC(n)     _getbit(kwp_comms_flags, n)
 #define SET_KC(n) _putbit(1, kwp_comms_flags, n)
 #define CLR_KC(n) _putbit(0, kwp_comms_flags, n)
@@ -162,7 +162,7 @@ unsigned _near BL_Routine_ComputeChecksum(void)
 /* the level unlocked and the session's preconditions */
 static int allowed(unsigned char level)
 {
-    return (UNLOCKED & level) && BL_CheckRoutinePreconditions(B(0xE65CU), 1, 1) != 0;
+    return (UNLOCKED & level) && BL_CheckRoutinePreconditions(B(kwp_session_type_idx__addr), 1, 1) != 0;
 }
 
 /* 78H responsePending: the routine runs on the next call */
@@ -194,7 +194,7 @@ void KWP_BL_SID_31_StartRoutineByAddress(void)
         }
         if (!IN_BOOT) {
             ((fn0)FN(0xA045EUL))();
-            if (B(0xE7C3U) != 0) {
+            if (B(bl_entry_refused__addr) != 0) {
                 CLR_KC(11);
                 NRC = 0x22;
             } else

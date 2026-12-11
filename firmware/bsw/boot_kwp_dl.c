@@ -35,8 +35,8 @@ unsigned char _near BL_Program_TransferBlock(unsigned char *src, unsigned len) _
 #define BUF_LIMIT W(kwp_buf_limit__addr)
 #define NRC       B(kwp_nrc__addr)
 #define ENG_STATE   B(st_eng_pwr__addr)
-#define SESSION_IDX B(0xE65CU)          /* kwp_session_type_idx */
-#define ASIZE     B(0xE7D2U)
+#define SESSION_IDX B(kwp_session_type_idx__addr)
+#define ASIZE     B(bl_addr_size__addr)
 #define PROG_STATE  B(0xE7C1U)
 #define DL_SUBSTATE B(0xE7C4U)
 #define MTOS_STATE  B(0xC18DU)          /* mtos_driver_state */

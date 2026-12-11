@@ -38,16 +38,16 @@ void Elevated_Write_Routine(void) __asm__("ELEVATED_WRITE_ROUTINE");
 
 #define B(a) (*(unsigned char *)(a))
 #define W(a) (*(unsigned *)(a))
-#define EXEC_LO      W(0xE7A0U)
-#define EXEC_HI      W(0xE7A2U)
-#define EXEC_SRC     W(0xE7A4U)
-#define EXEC_LEN     W(0xE7A6U)
+#define EXEC_LO      W(bl_exec_addr_lo__addr)
+#define EXEC_HI      W(bl_exec_addr_hi__addr)
+#define EXEC_SRC     W(bl_exec_src_ptr__addr)
+#define EXEC_LEN     W(bl_exec_len__addr)
 #define PROG_STATE   B(0xE7C1U)
 #define DL_SUBSTATE  B(0xE7C4U)
 #define MTOS_DRIVER  B(0xC18DU)
 #define SIZE_LO      W(0xE7B2U)
 #define SIZE_HI      W(0xE7B4U)
-#define PROG_SESSION B(0xE7C5U)
+#define PROG_SESSION B(st_eng_pwr__addr)
 
 unsigned char BL_Flash_Guard_Bank9_Pre_RetOk(void) { return 1; }
 unsigned char BL_Flash_Guard_Bank9_Post_RetOk(void) { return 1; }
@@ -171,10 +171,10 @@ extern const unsigned char _huge IMG_END[] __asm__("BL_FLASHDRIVER_RAMIMAGE_END"
 
 typedef void (*fn0)(void);
 #define FN(lin) (*(const unsigned long _huge *)(lin))
-#define ARM_MAGIC   B(0xE7BCU)
-#define MAGIC_B1    B(0xE7BDU)
-#define MAGIC_B2    B(0xE7BEU)
-#define MAGIC_B3    B(0xE7BFU)
+#define ARM_MAGIC   B(bl_exec_arm_magic__addr)
+#define MAGIC_B1    B(bl_exec_magic_b1__addr)
+#define MAGIC_B2    B(bl_exec_magic_b2__addr)
+#define MAGIC_B3    B(bl_exec_magic_b3__addr)
 #define DRV_RAM     ((unsigned char *)0xC000U)
 #define TAIL_RAM    ((unsigned char *)0xC160U)
 

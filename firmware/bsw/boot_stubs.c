@@ -87,7 +87,7 @@ void KWP_Disp_RespFlush_Ch0(void)
 
 void KWP_Disp_EnterProg_Ch1(void)
 {
-    B(0xE78FU) = 0;                     /* kwp_commobj_handle_tx */
+    B(kwp_commobj_handle_tx__addr) = 0;
     _putbit(0, kwp_prog_flags, 7);
     KWP_Enter_ProgrammingSession(1);
 }
@@ -102,7 +102,7 @@ void BL_CAN_Init_Mailboxes(void)
 /* the session's P3 time out (kwp_comms_flags bit 8: it counts) */
 void KWP_CheckSessionTimeout(void)
 {
-    if (_getbit(kwp_comms_flags, 8) && W(kwp_timing_counter__addr) >= W(0xE54CU))
+    if (_getbit(kwp_comms_flags, 8) && W(kwp_timing_counter__addr) >= W(kwp_session_p3_timeout__addr))
         KWP_Init_ProgrammingSession();
 }
 

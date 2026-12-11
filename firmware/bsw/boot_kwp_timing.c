@@ -27,9 +27,9 @@ void KWP_BL_SID_83_AccessTimingParameters(void) __asm__("KWP_BL_SID_83_ACCESSTIM
 #define OUT       (*(unsigned char **)kwp_buf_base__addr)
 #define MSG_LEN   W(kwp_msg_len__addr)
 #define NRC       B(kwp_nrc__addr)
-#define THR_A     B(0xE65EU)
-#define THR_B     B(0xE65FU)
-#define P3_LIMIT  W(0xE54CU)
+#define THR_A     B(kwp_timing_thr_a__addr)
+#define THR_B     B(kwp_timing_thr_b__addr)
+#define P3_LIMIT  W(kwp_session_p3_timeout__addr)
 #define GIVEN     12                    /* kwp_comms_flags */
 #define PENDING   13
 
@@ -38,7 +38,7 @@ static unsigned char session_type(void)
 {
     unsigned off = HW(0x00614UL), page = HW(0x00616UL);
 
-    off += B(0xE65CU);                  /* kwp_session_type_idx */
+    off += B(kwp_session_type_idx__addr);
     return page_byte(page, off);
 }
 
