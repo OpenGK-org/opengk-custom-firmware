@@ -23,19 +23,19 @@ void Calc_ISC_StateReq(void) __asm__("CALC_ISC_STATEREQ");
 #define STAND TST(cdn, 11)
 #define IDLE TST(cdn, 14)
 #define DT TST(lv_ch, 6)                        /* a gear engaged (drive) */
-#define N_GRD_FIL ZS_S16(lv_tq_c71a)            /* n_grd filtered, 8.8 */
-#define N_GRD_F8 ZS_S8(lv_tq_c231)
-#define P_D_NEW ZS_S16(lv_tq_c720)
-#define RAMP_T ZS_U16(lv_tq_c722)
+#define N_GRD_FIL ZS_S16(n_grd_fil_isc)            /* n_grd filtered, 8.8 */
+#define N_GRD_F8 ZS_S8(n_grd_fil_isc_hi)
+#define P_D_NEW ZS_S16(tq_dif_p_d_is_new)
+#define RAMP_T ZS_U16(t_ramp_i_is)
 #define I_PAS ZS_S16(tqi_dif_i_is)              /* the passive value */
-#define I_ACC ZS_S32(lv_tq_c72e)                /* 32-bit; high word st_tqi_dif_i_is */
-#define I_ACC_LO ZS_U16(lv_tq_c72e)
+#define I_ACC ZS_S32(st_tqi_dif_i_is_lo)                /* 32-bit; high word st_tqi_dif_i_is */
+#define I_ACC_LO ZS_U16(st_tqi_dif_i_is_lo)
 #define I_ST ZS_S16(st_tqi_dif_i_is)
-#define I_LIM ZS_S16(lv_tq_c72c)                /* the limit ramped to */
-#define I_TGT ZS_S16(lv_tq_c726)                /* the passive value ramped to */
+#define I_LIM ZS_S16(tq_dif_i_lim_is)                /* the limit ramped to */
+#define I_TGT ZS_S16(tq_dif_i_tgt_is)                /* the passive value ramped to */
 #define REQ_ACC ZS_S16(st_isc_req)
-#define PU_DLY ZS_U16(lv_isc_c734)
-#define N_DIF_OFS ZS_S16(lv_tq_c73c)
+#define PU_DLY ZS_U16(t_dly_isc_act_pu)
+#define N_DIF_OFS ZS_S16(n_dif_ofs_isc)
 #define HI8(x) ((unsigned char)((unsigned)(x) >> 8))
 #define SHL8(b) ((unsigned)(int)(b) << 8)
 #define OFS(x) ((unsigned)(x) + 0x8000U)

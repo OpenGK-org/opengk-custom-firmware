@@ -289,7 +289,7 @@ nr_sel_cyl                   EQU  0C22EH
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=1.0
 case_sel_cyl                 EQU  0C22FH
 lv_cyl_c230                  EQU  0C230H
-lv_tq_c231                   EQU  0C231H
+n_grd_fil_isc_hi             EQU  0C231H
 ;@a2l MEASUREMENT SBYTE conv=cv_rpm_per_s fmt=5.0
 n_grd_p_d_is                 EQU  0C232H
 ;@a2l MEASUREMENT UBYTE conv=cv_none_106
@@ -1493,31 +1493,31 @@ tq_dif_p_d_slow_is           EQU  0C714H
 tq_dif_p_d_fast_is           EQU  0C716H
 ;@a2l MEASUREMENT SWORD conv=cv_nm_2 fmt=7.2
 tq_dif_i_is                  EQU  0C718H
-lv_tq_c71a                   EQU  0C71AH
+n_grd_fil_isc                EQU  0C71AH
 ;@a2l MEASUREMENT SWORD conv=cv_nm_2 fmt=7.2
 tq_add_p_d_ramp              EQU  0C71CH
 ;@a2l MEASUREMENT SWORD conv=cv_nm_2 fmt=7.2
 tq_dif_p_d_is                EQU  0C71EH
-lv_tq_c720                   EQU  0C720H
-lv_tq_c722                   EQU  0C722H
+tq_dif_p_d_is_new            EQU  0C720H
+t_ramp_i_is                  EQU  0C722H
 tqi_dif_i_is                 EQU  0C724H
-lv_tq_c726                   EQU  0C726H
+tq_dif_i_tgt_is              EQU  0C726H
 ;@a2l MEASUREMENT SWORD conv=cv_nm_7 fmt=7.4
 tq_add_i_is                  EQU  0C728H
 ;@a2l MEASUREMENT SWORD conv=cv_nm_2 fmt=7.2
 tq_add_i_ramp                EQU  0C72AH
-lv_tq_c72c                   EQU  0C72CH
-lv_tq_c72e                   EQU  0C72EH
+tq_dif_i_lim_is              EQU  0C72CH
+st_tqi_dif_i_is_lo           EQU  0C72EH
 st_tqi_dif_i_is              EQU  0C730H
 st_isc_req                   EQU  0C732H
-lv_isc_c734                  EQU  0C734H
+t_dly_isc_act_pu             EQU  0C734H
 ;@a2l MEASUREMENT SWORD conv=cv_nm_2 fmt=7.2
 tq_add_is_bol                EQU  0C736H
 ;@a2l MEASUREMENT SWORD conv=cv_nm_2 fmt=7.2
 tq_dif_add_is_tol            EQU  0C738H
 ;@a2l MEASUREMENT SWORD conv=cv_rpm_3 fmt=6.0
 n_dif_pred                   EQU  0C73AH
-lv_tq_c73c                   EQU  0C73CH
+n_dif_ofs_isc                EQU  0C73CH
 ;@a2l MEASUREMENT SWORD conv=cv_rpm_3 fmt=6.0
 n_dif_ofs_pred               EQU  0C73EH
 ;@a2l MEASUREMENT UWORD conv=cv_rpm_3 fmt=4.0
