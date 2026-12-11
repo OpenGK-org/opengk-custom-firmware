@@ -37,7 +37,7 @@ def inputs(rng):
                           for _ in range(4)),
          0xC31C: bytes(rng.choice((cyc, cyc - 1, 5, 6, 0, rng.getrandbits(8))) & 0xFF for _ in range(4)),
          ram("maf_word"): w(rng.getrandbits(16)), ram("n_32"): b(rng.getrandbits(8)),
-         ram("crank_tim_6"): b(rng.choice((0, 0, 0, 1))), ram("cam_err_lih"): b(rng.choice((0, 0, 0, 1))),
+         ram("crk_lih_act"): b(rng.choice((0, 0, 0, 1))), ram("cam_err_lih"): b(rng.choice((0, 0, 0, 1))),
          ram("lv_knk_c2fa"): b(rng.choice((0, 0, 0, 1))),
          "cal": {cal("c_cycnr_knks_diag"): b(cyc), cal("c_dyw_min_knks_diag"): w(dyw),
                  cal("c_v_int_knks_diag"): w(vint), cal("c_nl_min_diag"): b(nlmin),

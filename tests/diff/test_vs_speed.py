@@ -67,7 +67,7 @@ def inputs(rng):
               ram("n_C93C"): w(rng.getrandbits(16)), ram("pat_inh_iv"): b(rng.choice((8, 8, 0, rng.getrandbits(8)))),
               ram("tmr_efp_vs"): w(rng.choice((0, 1, rng.getrandbits(16)))),
               ram("state_fuel_req"): b(rng.choice((0, 4, 5, rng.getrandbits(8)))),
-              ram("crank_tim_6"): b(rng.choice((0, 1))),
+              ram("crk_lih_act"): b(rng.choice((0, 1))),
               ram("dtc_rec_isa_1"): b(rng.getrandbits(8)), ram("dtc_rec_isa_2"): b(rng.getrandbits(8)),
               ram("state_th_diag"): w(rng.choice((0, 1, rng.getrandbits(16)))),
               ram("t_dly_er_rr"): w(rng.choice((0, 1, rng.getrandbits(16))))})

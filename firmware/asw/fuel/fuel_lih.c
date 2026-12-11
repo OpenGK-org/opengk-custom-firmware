@@ -59,8 +59,8 @@ void Calc_Crank_Err_LIH(void)
             unsigned char t = (unsigned char)(c_abc_max_crk >> 1);
 
             crk_err_lih_req = 0;
-            if (t < ZS_U8(crank_tim_0))
-                ZS_U8(crank_tim_0) = t;
+            if (t < ZS_U8(abc_crk))
+                ZS_U8(abc_crk) = t;
         }
         ecu_dtc();
         _putbit(0, lv_cdn_diag_maf_dif_ch_int, 12);

@@ -54,7 +54,7 @@ void Calc_IGA_Adj_Knk(void) __asm__("CALC_IGA_ADJ_KNK");
 /* the knock pulse or a crank/cam fault, as the assembly tested it twice */
 static _Bool degraded(void)
 {
-    return TST(lv_dur_igc_0_err, 8) || U8(crank_tim_6) != 0 || U8(cam_err_lih) != 0 || U8(lv_knk_c2fa) != 0;
+    return TST(lv_dur_igc_0_err, 8) || U8(crk_lih_act) != 0 || U8(cam_err_lih) != 0 || U8(lv_knk_c2fa) != 0;
 }
 
 void Init_Knock_State(void)
@@ -326,7 +326,7 @@ store:
     /* the adaptation map */
     Get_Byte_Y_Axis(CAL_AT(ldpm_n_iga_ad), U8(n_knk));
     bad = (lv_dur_igc_0_err & 0x1FF) != 0 || (lv_cam_err & 0x7C0F) != 0 || (lv_lam_lim_1_err & 0x2083) != 0 ||
-          U8(crank_tim_6) != 0 || U8(cam_err_lih) != 0 || (lv_diag_trip_avl_ivvt & 0x38) != 0;
+          U8(crk_lih_act) != 0 || U8(cam_err_lih) != 0 || (lv_diag_trip_avl_ivvt & 0x38) != 0;
     _putbit(bad, AVL, 15);
     if (!bad && c_swi_ad_knk == 0 && TST(AVL, 5) && !TST(AVL, 6) && !TST(AVL, 7) &&
         U8(dly_iga_adj_knk_diag) == 0 &&

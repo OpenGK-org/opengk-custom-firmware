@@ -16,7 +16,7 @@ S_SYS_S0 SECTION CODE
 CC14INT_handler:
         SCXT CP,#DATA16 0FBE4H
         NOP
-        CMPB ZEROS,crank_tim_6
+        CMPB ZEROS,crk_lih_act
         JMPA cc_EQ,L_A6FD6
         SCXT MDC,#DATA16 00000H
         PUSH MDH
@@ -224,7 +224,7 @@ L_A708A:                 ; 0xa708a
         POP MDC
         JMPA cc_UC,L_A7364
 L_A709C:                 ; 0xa709c
-        MOVB RL0,crank_tim_12
+        MOVB RL0,ctr_cam_edge_lih
         JMPR cc_NE,L_A70F4
         SUB cam_1_edge_ctr,ONES
         JB P2.0EH,L_A70B0
@@ -255,7 +255,7 @@ L_A70DE:                 ; 0xa70de
 L_A70E4:                 ; 0xa70e4
         MOV cam_edge_t_lo,R0
         MOV cam_edge_t_hi,R1
-        SUBB crank_tim_12,ONES
+        SUBB ctr_cam_edge_lih,ONES
         JMPA cc_UC,L_A7364
 L_A70F4:                 ; 0xa70f4
         SCXT MDC,#DATA16 00000H
@@ -324,7 +324,7 @@ L_A7184:                 ; 0xa7184
         JMPA cc_C,L_A731A
         CMP R0,#DATA16 0186AH
         JMPA cc_UGT,L_A731A
-        MOVB RL0,crank_tim_12
+        MOVB RL0,ctr_cam_edge_lih
         CMPB RL0,#01H
         JMPR cc_NE,L_A71C8
         MOV R0,#DATA16 00100H
@@ -343,16 +343,16 @@ L_A71DC:                 ; 0xa71dc
         CMP R0,#DATA16 00040H
         JMPA cc_C,L_A731A
         BSET ccp_engine_flags.02H
-        SUBB crank_tim_12,ONES
-        MOVB RL0,crank_tim_12
+        SUBB ctr_cam_edge_lih,ONES
+        MOVB RL0,ctr_cam_edge_lih
         CMPB RL0,#04H
         JMPR cc_UGT,L_A7206
         JMPA cc_C,L_A735E
         CMPB ZEROS,run_eng
         JMPA cc_NE,L_A735E
 L_A7206:                 ; 0xa7206
-        MOVB crank_tim_6,ONES
-        MOVB RL0,diag_f5cf
+        MOVB crk_lih_act,ONES
+        MOVB RL0,crk_lih_inh
         JMPR cc_EQ,L_A7256
         EXTR #01H
         BFLDL 0F170H,#0FFH,#00H
@@ -486,7 +486,7 @@ L_A7370:                 ; 0xa7370  (pointer target)
         BFLDL 0F170H,#080H,#00H
         ATOMIC #01H
         BFLDL 0F194H,#0C0H,#00H
-        MOVB crank_tim_12,ZEROS
+        MOVB ctr_cam_edge_lih,ZEROS
         MOV CC24,T8_F052
         ADD CC24,crank_tim_21
         BFLDL 0FF26H,#0FH,#0EH
@@ -502,7 +502,7 @@ L_A73AA:                 ; 0xa73aa
         BFLDL 0F170H,#080H,#00H
         ATOMIC #01H
         BFLDL 0F194H,#0C0H,#040H
-        MOVB crank_tim_12,ZEROS
+        MOVB ctr_cam_edge_lih,ZEROS
         EXTR #01H
         MOV T7,#DATA16 01000H
         MOV CC24,#DATA16 01001H
@@ -1247,7 +1247,7 @@ L_A7BDC:                 ; 0xa7bdc
         ATOMIC #01H
         BFLDL 0F188H,#080H,#080H
         JMPA cc_UC,L_A806E
-        CMPB ZEROS,crank_tim_6
+        CMPB ZEROS,crk_lih_act
         JMPR cc_EQ,L_A7BEE
         JMPR cc_UC,L_A7C28
 L_A7BEE:                 ; 0xa7bee
@@ -1274,7 +1274,7 @@ L_A7C0C:                 ; 0xa7c0c
         SHR R3,#01H
 L_A7C28:                 ; 0xa7c28
         JMPA cc_UC,Set_Output_CC24
-        CMPB ZEROS,crank_tim_6
+        CMPB ZEROS,crk_lih_act
         JMPR cc_EQ,L_A7C34
         JMPR cc_UC,L_A7C8C
 L_A7C34:                 ; 0xa7c34
@@ -1313,7 +1313,7 @@ L_A7C72:                 ; 0xa7c72
         BSET ccp_engine_flags.01H
 L_A7C8C:                 ; 0xa7c8c
         JMPA cc_UC,Set_Output_CC24
-        CMPB ZEROS,crank_tim_6
+        CMPB ZEROS,crk_lih_act
         JMPR cc_EQ,L_A7C98
         JMPR cc_UC,L_A7D56
 L_A7C98:                 ; 0xa7c98
@@ -1391,7 +1391,7 @@ L_A7D38:                 ; 0xa7d38
         BSET ccp_engine_flags.01H
 L_A7D56:                 ; 0xa7d56
         JMPA cc_UC,Set_Output_CC24
-        CMPB ZEROS,crank_tim_6
+        CMPB ZEROS,crk_lih_act
         JMPR cc_EQ,L_A7D62
         JMPR cc_UC,L_A7D7A
 L_A7D62:                 ; 0xa7d62
@@ -1409,7 +1409,7 @@ L_A7D7A:                 ; 0xa7d7a
         MOV T0,0FF1CH
         MOV T7_F050,ZEROS
         MOV R6,#DATA16 0645AH
-        CMPB ZEROS,crank_tim_6
+        CMPB ZEROS,crk_lih_act
         JMPR cc_EQ,L_A7D92
         JMPR cc_UC,L_A7DAA
 L_A7D92:                 ; 0xa7d92
@@ -1424,7 +1424,7 @@ L_A7DA4:                 ; 0xa7da4
         BCLR ccp_engine_flags.01H
 L_A7DAA:                 ; 0xa7daa
         JMPA cc_UC,Set_Output_CC24
-        CMPB ZEROS,crank_tim_6
+        CMPB ZEROS,crk_lih_act
         JMPR cc_EQ,L_A7DB6
         JMPR cc_UC,L_A7E40
 L_A7DB6:                 ; 0xa7db6
@@ -1480,7 +1480,7 @@ L_A7DFE:                 ; 0xa7dfe
         MOV seg_t_mes_bas,ONES
 L_A7E40:                 ; 0xa7e40
         JMPA cc_UC,Set_Output_CC24
-        CMPB ZEROS,crank_tim_6
+        CMPB ZEROS,crk_lih_act
         JMPA cc_NE,L_A7F7E
         MOV R0,CC15_FE9E
         JMPR cc_N,L_A7E60
@@ -1614,7 +1614,7 @@ L_A7F8E:                 ; 0xa7f8e
         MOV R0,seg_period_t5
         MOV seg_t_mes_bas,R0
         JMPR cc_UC,Set_Output_CC24
-        CMPB ZEROS,crank_tim_6
+        CMPB ZEROS,crk_lih_act
         JMPR cc_NE,L_A7FEC
         MOV R0,CAPREL_FE4A
         JMPR cc_N,L_A7FD2

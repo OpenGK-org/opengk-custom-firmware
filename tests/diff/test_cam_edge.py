@@ -35,7 +35,7 @@ def inputs(rng):
     pm = rng.choice((0xCADA, 0xCE00))
     v = {ram("p_ivvt_cam_m"): w(pm), pm + 8: w(0xF6D0), pm + 0x13: b(rng.getrandbits(8)),
          ram("cam_1_psn_av"): w((pos & 0xFF) << 4 | rng.getrandbits(4)),
-         ram("crank_tim_1"): b(rng.choice((0x78 - pos_c, 0x78 - neg_c, rng.getrandbits(8))) + rng.randint(-2, 2)),
+         ram("cam_1_tooth_prev"): b(rng.choice((0x78 - pos_c, 0x78 - neg_c, rng.getrandbits(8))) + rng.randint(-2, 2)),
          ram("cam_1_edge_ctr"): w(ctr), ram("cam_1_edge_ctr_prev"): w(rng.choice((ctr - 1, ctr - 1, ctr, rng.getrandbits(16)))),
          ram("cam_1_level"): b(rng.choice((0, 1))), ram("cam_err_lih"): b(rng.choice((0, 0, 1))),
          ram("abc_cam"): b(rng.choice((0, 1, 2, mx - 1, mx, rng.getrandbits(8)))),

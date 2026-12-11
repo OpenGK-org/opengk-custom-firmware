@@ -82,7 +82,7 @@ def inputs(rng):
     for n_, mask in (("lv_dur_igc_0_err", 0x1FF), ("lv_cam_err", 0x7C0F), ("lv_lam_lim_1_err", 0x2083),
                      ("lv_diag_trip_avl_ivvt", 0x38)):
         v[ram(n_)] = w(rng.getrandbits(16) & ~(mask if rng.random() < 0.85 else 0))
-    for n_ in ("crank_tim_6", "cam_err_lih", "lv_knk_c2fa"):
+    for n_ in ("crk_lih_act", "cam_err_lih", "lv_knk_c2fa"):
         v[ram(n_)] = b(0 if rng.random() < 0.85 else rng.getrandbits(8))
     # the NVM block: the gains at 5D2H, their sum at 5D6H
     v[ram("nvm_blk_off")] = w((BLK & 0x3FFF) | rng.choice((0, 0x4000, 0xC000)))
@@ -121,7 +121,7 @@ def clean(rng, v, c):
                      ("lv_diag_trip_avl_ivvt", 0x38), ("lv_cdn_diag_maf_dif_ch_int", 0x800), ("lv_pl", 0x10)):
         v[ram(n_)] = w(int.from_bytes(v[ram(n_)], "little") & ~mask)
     v[ram("can_fd58")] = w(int.from_bytes(v[ram("can_fd58")], "little") | 0x200)
-    for n_ in ("crank_tim_6", "cam_err_lih", "lv_knk_c2fa", "dly_iga_adj_knk_diag", "n_grd", "tps_grd_abs",
+    for n_ in ("crk_lih_act", "cam_err_lih", "lv_knk_c2fa", "dly_iga_adj_knk_diag", "n_grd", "tps_grd_abs",
                "t_tps_tra_knk"):
         v[ram(n_)] = b(0)
     v[ram("lv_cam_ad_avl_nvmy_ivvt")] = w(int.from_bytes(v[ram("lv_cam_ad_avl_nvmy_ivvt")], "little") & ~0xC0)
@@ -205,7 +205,7 @@ def targeted(rng, v, c, cyl, mode):
         e = rng.choice((-1, 0, 1))
         if rng.random() < 0.5:
             # degraded: the step down from the step's high byte
-            v[ram("crank_tim_6")] = b(1)
+            v[ram("crk_lih_act")] = b(1)
             v[ram("fac_iga_max_knk")] = b(0)
             setw(v, 0xCC02, cyl, ((s - 0x80 - j + e) & 0xFF) << 8 | rng.getrandbits(8))
         else:

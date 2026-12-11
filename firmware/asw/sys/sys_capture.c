@@ -38,8 +38,8 @@ void EngCrank_ArmTimingCapture(void)
     U8(syn_eng) = 0;
     U8(crk_tooth_det) = 0;
     _putbit(0, ccp_engine_flags, 5);
-    U8(crank_tim_6) = 0;
-    U8(crank_tim_12) = 0;
+    U8(crk_lih_act) = 0;
+    U8(ctr_cam_edge_lih) = 0;
     U16(cam_1_edge_ctr) = 0;
     _putbit(0, lv_err_com_resp_imob, 15);
     _putbit(0, lv_err_com_resp_imob, 13);

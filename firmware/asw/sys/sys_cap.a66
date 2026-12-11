@@ -926,7 +926,7 @@ CC8INT_handler:
         PUSH MDL
         MOVB RL2,syn_eng
         JMPA cc_EQ,L_A9E08
-        MOVB RL2,crank_tim_6
+        MOVB RL2,crk_lih_act
         JMPA cc_NE,L_A9D88
         MOVB RL2,lv_ti_f588
         JMPA cc_NE,L_A9D5C

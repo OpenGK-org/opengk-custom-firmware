@@ -708,7 +708,7 @@ nr_iv_scc_4                  EQU  0C33EH
 ;@a2l MEASUREMENT UBYTE conv=cv_none_93
 state_acc_dly                EQU  0C33FH
 abc_cam                      EQU  0C340H
-crank_tim_0                  EQU  0C341H
+abc_crk                      EQU  0C341H
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=3.0
 cam_fall_av                  EQU  0C342H
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=3.0
@@ -717,7 +717,7 @@ cam_rise_av                  EQU  0C343H
 nr_pat_eng_rev               EQU  0C344H
 ctr_cam_diag_eng_stop        EQU  0C345H
 ctr_seg_cam_lih              EQU  0C346H
-crank_tim_1                  EQU  0C347H
+cam_1_tooth_prev             EQU  0C347H
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=2.0
 conf_vin_diag                EQU  0C348H
 ;@a2l MEASUREMENT UBYTE conv=cv_rpm fmt=4.0
@@ -3954,10 +3954,10 @@ cam_err_lih                  EQU  0F5CCH
 first_vld_tooth              EQU  0F5CDH
 ;@a2l MEASUREMENT UBYTE conv=cv_none_68 mask=0x1
 crk_tooth_det                EQU  0F5CEH
-diag_f5cf                    EQU  0F5CFH
+crk_lih_inh                  EQU  0F5CFH
 ;@a2l MEASUREMENT UBYTE conv=cv_none_68 mask=0x1
 crk_err_lih_req              EQU  0F5D0H
-crank_tim_6                  EQU  0F5D1H
+crk_lih_act                  EQU  0F5D1H
 cam_fall_av_z                EQU  0F5D2H
 cam_rise_av_z                EQU  0F5D3H
 seg_nr_isr                   EQU  0F5D4H
@@ -3972,7 +3972,7 @@ crank_tim_8                  EQU  0F5D9H
 crank_tim_9                  EQU  0F5DAH
 crank_tim_10                 EQU  0F5DBH
 crank_tim_11                 EQU  0F5DCH
-crank_tim_12                 EQU  0F5DDH
+ctr_cam_edge_lih             EQU  0F5DDH
 capcom_6                     EQU  0F5E7H
 capcom_7                     EQU  0F5E8H
 capcom_8                     EQU  0F5E9H

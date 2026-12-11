@@ -32,7 +32,7 @@ void Reset_Cam_Edge_Diag(void)
 
 void Set_Dc341_ec8(void)
 {
-    ZS_U8(crank_tim_0) = 0;
+    ZS_U8(abc_crk) = 0;
 }
 
 void Reset_lv_crk_tooth_err_ece(void)

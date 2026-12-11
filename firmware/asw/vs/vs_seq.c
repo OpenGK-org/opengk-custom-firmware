@@ -160,7 +160,7 @@ void EngSpeedLimit_Coord(void)
         U8(state_fuel_req) &= 0xFB;
         fuel_req();
     }
-    U8(lv_vs_c34e) = U8(crank_tim_6) == 0 ? 0xFF : c_n_max_crk_lih;
+    U8(lv_vs_c34e) = U8(crk_lih_act) == 0 ? 0xFF : c_n_max_crk_lih;
     if (!TST(lv_ch, 6))
         n_max_tm = TST(abs_def, 4) ? c_n_max_at : c_n_max_mt;
     else

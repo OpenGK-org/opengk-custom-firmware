@@ -149,7 +149,7 @@ static unsigned char mirror_hi(unsigned char c)
 void _near Calc_Crank_Tooth_Pattern(void)
 {
     unsigned char pos = cam_1_psn_av >> 4;
-    unsigned char last = U8(crank_tim_1);
+    unsigned char last = U8(cam_1_tooth_prev);
     int rev =
         (pos <= mirror_hi(c_cam_1_edge_tooth_neg) && pos >= mirror_lo(c_cam_1_edge_tooth_neg) &&
          mirror_hi(c_cam_1_edge_tooth_pos) >= last && mirror_lo(c_cam_1_edge_tooth_pos) <= last) ||
@@ -158,7 +158,7 @@ void _near Calc_Crank_Tooth_Pattern(void)
 
     _putbit(rev, lv_crk_tooth_err, 9);
     nr_pat_eng_rev = rev ? 8 : 0;
-    U8(crank_tim_1) = pos;
+    U8(cam_1_tooth_prev) = pos;
 }
 
 void Set_Out_FuelReq(void)

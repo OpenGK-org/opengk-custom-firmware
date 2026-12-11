@@ -36,7 +36,7 @@ void Diag_Knks_Cond(void)
         TST(lv_pl, 2) || TST(lv_pl, 1)) {
         _putbit(0, err, 14);
         _putbit(1, err, 11);
-    } else if (ZS_U8(crank_tim_6) != 0 || cam_err_lih != 0 || ZS_U8(lv_knk_c2fa) != 0) {
+    } else if (ZS_U8(crk_lih_act) != 0 || cam_err_lih != 0 || ZS_U8(lv_knk_c2fa) != 0) {
         _putbit(0, err, 14);
         _putbit(1, err, 11);
         ZS_U16(g_f876) &= 0xFEFF;

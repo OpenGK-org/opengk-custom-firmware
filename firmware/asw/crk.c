@@ -1,6 +1,6 @@
 /*
  * Crank signal: the crank DTC (record 0D116H) with its debounce counter
- * crank_tim_0 (up on errors, down when clean, held near half on a cam
+ * abc_crk (up on errors, down when clean, held near half on a cam
  * fault), the limp-home request, the tooth-error flags (lv_crk_tooth_err
  * bits 6-10) and the cam segment counters. Replaces crk.a66. The
  * assembly's BMOVN PSW.6, PSW.3 after a byte load is a test for nonzero;
@@ -18,11 +18,11 @@
 void Set_lv_crk_tooth_err(void) __asm__("SET_LV_CRK_TOOTH_ERR");
 
 #define err lv_crk_tooth_err
-#define ctr ZS_U8(crank_tim_0)
-#define tim6 ZS_U8(crank_tim_6)
+#define ctr ZS_U8(abc_crk)
+#define lih_act ZS_U8(crk_lih_act)    /* running on the cam alone */
 #define tim18 ZS_U8(crank_tim_18)
 #define faaf ZS_U8(diag_faaf)
-#define lih ZS_U8(diag_f5cf)
+#define lih ZS_U8(crk_lih_inh)        /* running on the cam not allowed */
 
 void Set_Dc341_CamErr(void)
 {
@@ -75,7 +75,7 @@ void Diag_DTC_Crk(void)
         return;
     }
     lih = cam_err_lih != 0 || TST(lv_cam_err, 6) || !TST(lv_cam_ad_avl_nvmy_ivvt, 1) || lc_ena_crk_lih == 0;
-    if (tim6 != 0) {
+    if (lih_act != 0) {
         crk_err_lih_req = 1;
         ctr = c_abc_max_crk;
         _putbit(1, err, 7);
@@ -89,7 +89,7 @@ void Diag_DTC_Crk(void)
     } else if (ctr == 0) {
         dtc();
     }
-    _putbit(tim6 != 0 && lih == 0, err, 8);
+    _putbit(lih_act != 0 && lih == 0, err, 8);
 }
 
 void Set_lv_crk_tooth_err(void)
@@ -103,7 +103,7 @@ void Set_lv_crk_tooth_err(void)
     } else {
         _putbit(1, err, 10);
         Snapshot_Cam_Edge_Ctr();
-        ZS_U8(crank_tim_1) = cam_1_psn_av >> 4;
+        ZS_U8(cam_1_tooth_prev) = cam_1_psn_av >> 4;
     }
 }
 

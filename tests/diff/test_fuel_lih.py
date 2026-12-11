@@ -18,7 +18,7 @@ def inputs(rng):
     v = {ram("state_fuel_req"): bytes([rng.choice((0, 1, 2, 3, rng.getrandbits(8)))]),
          ram("first_vld_tooth"): bytes([rng.choice((0, 0, 1, rng.getrandbits(8)))]),
          ram("lv_sched_diag_inh"): bytes([rng.getrandbits(8)]),
-         ram("crank_tim_0"): bytes([rng.getrandbits(8)]),
+         ram("abc_crk"): bytes([rng.getrandbits(8)]),
          0xC3DB: bytes(rng.randrange(0, 0x60) for _ in range(5))}
     for n in ("state_out_fault", "state_out_req", "lv_ecu_err", "lv_cdn_diag_maf_dif_ch_int",
               "lv_iga_dif_max_er"):

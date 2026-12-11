@@ -18,7 +18,7 @@ S_SYS_SEGMENT SECTION CODE
 Acq_Crank_Segment:
         SCXT CP,#DATA16 0FBEAH
         NOP
-        CMPB ZEROS,crank_tim_6
+        CMPB ZEROS,crk_lih_act
         JMPA cc_NE,L_A81B6
         MOV R0,R3
         JB ccp_engine_flags.01H,L_A809E
@@ -221,7 +221,7 @@ T5INT_handler:
         SUB ctr_t5_ovf_still,ONES
         CMPB ZEROS,syn_eng
         JMPR cc_EQ,L_A82C8
-        CMPB ZEROS,crank_tim_6
+        CMPB ZEROS,crk_lih_act
         JMPR cc_NE,L_A82C2
         MOV R0,#00H
         JMPR cc_UC,L_A82D4
@@ -287,7 +287,7 @@ CC15INT_handler:
         ; ------------------------------------------------------------
 Get_Status_Marker_a8350:
         SCXT CP,#DATA16 0FBEAH
-        CMPB ZEROS,crank_tim_6
+        CMPB ZEROS,crk_lih_act
         JMPR cc_EQ,L_A8360
         MOV R4,#SOF L_A7A3A
         JMPR cc_UC,L_A8364
