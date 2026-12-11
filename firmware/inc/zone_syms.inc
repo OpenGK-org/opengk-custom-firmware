@@ -119,6 +119,11 @@ lv_err_com_resp_imob         DEFA 0FD5EH
 ; (7 and 8 SET_S_STATUS's STORE and RESUME with CAL unlocked, 9 a RESUME restored
 ; from NVM, 10-14 comm_ccp_4.c's session)
 ccp_engine_flags             DEFA 0FD60H
+; sched_flags2: flags of many users. 0 and 1 the events Task_Queue_Requests
+; queues (comm_cmd01.c), 3 the MIL request's SSC transfer, 4 and 5 the output
+; stage diagnosis's measurement, 6 the SSC busy, 7 the knock IC's echoed sum
+; wrong, 9 and 10 Diag_Output_Stage's, 11 and 12 the relay diagnosis's, 14 both
+; voltages in the diagnosis window (Calc_Diag_Vb_Window)
 sched_flags2                 DEFA 0FD62H
 sched_flags                  DEFA 0FD64H
 state_lam_ctl                DEFA 0FD66H
