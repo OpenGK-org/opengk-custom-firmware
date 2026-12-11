@@ -2,7 +2,7 @@
 
 p_ivvt_cam_m at a record at 0E200H whose +08H/+0AH point at two equal or
 different words (0E400H/0E402H), +0E2H/+0E7H/+21H 0 or not, the position
-at +14H/+17H around the target and band; Diag_DTC_dd610's record (R12) at
+at +14H/+17H around the target and band; Diag_DTC_P0016's record (R12) at
 0E300H pointing at two position bytes (0E310H/0E311H). The battery on its
 limit, state_ivvt 1, 2, 4 or random (as a word), the two checks'
 debounce increments and limits 0, 1 or random, the CAN group bits and
@@ -61,4 +61,4 @@ def inputs(rng):
 
 TESTS = [Case("Set_cam_dif_int_save_ivvt_in_1_07e", inputs, returns=(), runs=100),
          Case("Diag_IVVT_Elec_SetDTC", inputs, returns=(), runs=3000),
-         Case("Diag_DTC_dd610", inputs, returns=(), runs=5000)]
+         Case("Diag_DTC_P0016", inputs, returns=(), runs=5000)]

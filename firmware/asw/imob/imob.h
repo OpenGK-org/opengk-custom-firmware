@@ -16,8 +16,8 @@ void SMARTRA_load_response_compare(const unsigned char *key,
     __asm__("SMARTRA_LOAD_RESPONSE_COMPARE");
 
 /* imob_dd506bbbbbbb.c */
-void Diag_DTC_dd506bbbbbbb(void) __asm__("DIAG_DTC_DD506BBBBBBB");
-void Diag_DTC_dd522(void) __asm__("DIAG_DTC_DD522");
+void Diag_DTC_Imob(void) __asm__("DIAG_DTC_IMOB");
+void Diag_DTC_Imob_D(void) __asm__("DIAG_DTC_IMOB_D");
 void SMARTRA_cmd_Arm(void) __asm__("SMARTRA_CMD_ARM");
 void SMARTRA_cmd_Arm_2(void) __asm__("SMARTRA_CMD_ARM_2");
 

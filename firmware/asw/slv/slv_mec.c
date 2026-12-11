@@ -5,7 +5,7 @@
  * and the IVVT oil control valve diagnosis: the electrical fault code
  * from the output stages (DTC 0D62CH, with its short-to-ground limp-home
  * request, lv_diag_trip_avl_ivvt bit 2), the trip and the mechanical
- * evaluation. Diag_DTC_dd62c returns lv_acp_err bit 2 in USR0 (_Bool), as
+ * evaluation. Diag_DTC_SLV_IVVT returns lv_acp_err bit 2 in USR0 (_Bool), as
  * the assembly's BMOV PSW.6 did. Replaces slv_mec.a66. Callers read no
  * registers afterwards (tools/callers.py).
  */
@@ -17,7 +17,7 @@
 #include "asw/slv/slv.h"
 #include "bits.h"
 
-_Bool Diag_DTC_dd62c(unsigned char code) __asm__("DIAG_DTC_DD62C");
+_Bool Diag_DTC_SLV_IVVT(unsigned char code) __asm__("DIAG_DTC_SLV_IVVT");
 
 #define trip lv_diag_trip_avl_ivvt
 #define tra lv_iga_tra_knk
@@ -73,7 +73,7 @@ void Diag_IVVT_Elec_Slv(void)
     if (ZS_U8(dbc_slv_ivvt) != 0)
         ZS_U8(dbc_slv_ivvt)--;
     else
-        _putbit(Diag_DTC_dd62c(elec_code()), tra, 15);
+        _putbit(Diag_DTC_SLV_IVVT(elec_code()), tra, 15);
     dtc_cond_s1 &= 0x7FFF;
     dtc_cond_s2 &= 0x7FFF;
     dtc_cond_s3 &= 0x7FFF;
@@ -100,7 +100,7 @@ void Diag_IVVT_Trip_d62c(void)
     _putbit(0, trip, 5);
 }
 
-_Bool Diag_DTC_dd62c(unsigned char code)
+_Bool Diag_DTC_SLV_IVVT(unsigned char code)
 {
     if (code == 0) {
         _putbit(0, trip, 2);

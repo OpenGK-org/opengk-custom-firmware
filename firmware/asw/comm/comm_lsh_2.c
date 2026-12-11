@@ -101,7 +101,7 @@ void Calc_LSH_Up_OBD2_Temp(unsigned r9 __attribute__((c166_regparam("R9"))))
     ST(r) = 7;
     _putbit(W(r, 0x1A4) > c_frc_stc_lsh_up_obd2, lv_act_diagcps, 12);
     W(r, 0x1A6) = W(r, 0x1A4);
-    Diag_DTC_dd266();
+    Diag_DTC_O2H_0();
 }
 
 void Reset_state_rbm_lsh_up_obd2_864(void)

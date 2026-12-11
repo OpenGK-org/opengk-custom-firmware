@@ -124,7 +124,7 @@ void Set_Out_FuelReq_3(void)
     Init_GearRatio();
     Calc_ACP_State();
     Reset_RBM_Full();
-    Diag_DTC_dd108();
+    Diag_DTC_MAF_Dif_Ch();
     ZS_U8(state_fuel_req) &= 0xFE;
     if (ZS_U8(state_fuel_req) == 0) {
         _putbit(1, state_out_fault, 13);

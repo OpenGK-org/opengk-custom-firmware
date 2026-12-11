@@ -86,8 +86,8 @@ def inputs(rng):
     return v
 
 
-TESTS = [Case("Diag_DTC_dd2d6", inputs, returns=(), runs=8000),
-         Case("Diag_DTC_dd426", inputs, returns=(), runs=4000),
+TESTS = [Case("Diag_DTC_CPS", inputs, returns=(), runs=8000),
+         Case("Diag_DTC_ISA", inputs, returns=(), runs=4000),
          Case("Clamp_IGC_Dur_Min", inputs, returns=(), runs=300),
          Case("Clamp_IGC_Dur_Min_2", inputs, returns=(), runs=200),
          Case("Reset_Res_ISA", inputs, returns=(), runs=50)]

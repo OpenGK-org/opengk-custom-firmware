@@ -66,7 +66,7 @@ void Sched_Diag_Tasks(unsigned r8 __attribute__((c166_regparam("R8"))))
     Calc_Fcut_State();
     Set_lv_maf_trim_e31a();
     IVVT_Task_Group_2();
-    Diag_DTC_dd63a();
+    Diag_DTC_VB();
     Calc_MAF_Int_CH();
     Calc_TEG_Cor();
     Calc_TEG_Model();

@@ -205,7 +205,7 @@ void Calc_LS_Down_OBD2_PUC(void)
     ZS_U8(obd_c8cc) = 2;
 }
 
-void Diag_DTC_dd23c(void)
+void Diag_DTC_P0140(void)
 {
     if (conf_cat_eff != 1)
         return;

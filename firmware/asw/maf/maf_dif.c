@@ -76,7 +76,7 @@ static void dtc_d108(void)
         W(dtc_grp_maf_dif) &= 0xFFEF;
 }
 
-void Diag_DTC_dd108(void)
+void Diag_DTC_MAF_Dif_Ch(void)
 {
     B(dtc_test_result) = 0;
     dtc_d108();
@@ -295,7 +295,7 @@ void Diag_MAF_TPS_Ratio_d1be(void)
     t_ast = 0;
     if (!TST(can_fd58, 9)) {
         Calc_LS_Down_OBD2_PUC();
-        Diag_DTC_dd23c();
+        Diag_DTC_P0140();
         Calc_Cat_Eff_Ratio();
         if (TST(lv_conf_mis, 2)) {
             _putbit(0, lv_er_carb_b4, 3);

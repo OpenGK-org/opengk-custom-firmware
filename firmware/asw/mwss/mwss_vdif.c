@@ -19,7 +19,7 @@ void Calc_MWSS_Vdif(void) __asm__("CALC_MWSS_VDIF");
 #define result ZS_U8(dtc_test_result)
 #define grp    ZS_U16(dtc_grp_maf_dif)
 
-void Diag_DTC_dd140(void)
+void Diag_DTC_MWSS(void)
 {
     result = TST(lv_err_pres_mwss, 3) ? 4 : 0;
     DTC_Update_Debounced_OBD(0xD140, 0x52DE, c_abc_inc_mwss, c_abc_max_mwss);

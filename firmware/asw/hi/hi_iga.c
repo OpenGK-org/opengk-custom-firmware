@@ -261,7 +261,7 @@ void Task_AirPath_ISA(void)
 {
     Calc_AirPath_Sp();
     Calc_ISA_Opening_Start();
-    Diag_DTC_dd426();
+    Diag_DTC_ISA();
     Calc_ISA_PWL_State();
     Calc_ISA_CatHeat();
 }

@@ -14,7 +14,7 @@ void Reset_state_rbm_cam_dif_ivvt_in_654(void) __asm__("RESET_STATE_RBM_CAM_DIF_
 
 /* cam_edge.c */
 void _near Calc_Crank_Tooth_Pattern(void) __asm__("CALC_CRANK_TOOTH_PATTERN");
-void _near Diag_DTC_dd124(void) __asm__("DIAG_DTC_DD124");
+void _near Diag_DTC_Cam(void) __asm__("DIAG_DTC_CAM");
 void _near Snapshot_Cam_Edge_Ctr(void) __asm__("SNAPSHOT_CAM_EDGE_CTR");
 
 /* cam_nvmy.c */

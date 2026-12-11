@@ -1,7 +1,7 @@
 """asw/sw/sw_pump.c against the assembly it replaced (sw_pump.a66).
 
 The timers are often 0, the request byte 0/1/random, the flags random.
-The freeze-frame list (0C3DBH), read by Diag_DTC_dd116's freeze frame,
+The freeze-frame list (0C3DBH), read by Diag_DTC_Crk's freeze frame,
 stays below 60h entries of the DTC table (see comm_record).
 """
 import os

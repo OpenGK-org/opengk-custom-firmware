@@ -25,12 +25,12 @@ void DTC_Update_Status_MIL(unsigned rec, unsigned desc) __asm__("DTC_UPDATE_STAT
 /* dtc_fsd.c */
 void Diag_Cat_Eff_SetDTC(void) __asm__("DIAG_CAT_EFF_SETDTC");
 void Diag_CP_FSD_SetDTC(void) __asm__("DIAG_CP_FSD_SETDTC");
-void Diag_DTC_dd1be(void) __asm__("DIAG_DTC_DD1BE");
-void Diag_DTC_dd266(void) __asm__("DIAG_DTC_DD266");
-void Diag_DTC_dd274(void) __asm__("DIAG_DTC_DD274");
-void Diag_DTC_dd282(void) __asm__("DIAG_DTC_DD282");
-void Diag_DTC_dd290(void) __asm__("DIAG_DTC_DD290");
-void Diag_DTC_dd29e(void) __asm__("DIAG_DTC_DD29E");
-void Diag_DTC_dd2c8(void) __asm__("DIAG_DTC_DD2C8");
+void Diag_DTC_TCO_Lam(void) __asm__("DIAG_DTC_TCO_LAM");
+void Diag_DTC_O2H_0(void) __asm__("DIAG_DTC_O2H_0");
+void Diag_DTC_O2H_1(void) __asm__("DIAG_DTC_O2H_1");
+void Diag_DTC_Cat_Eff(void) __asm__("DIAG_DTC_CAT_EFF");
+void Diag_DTC_P1134(void) __asm__("DIAG_DTC_P1134");
+void Diag_DTC_O2_0(void) __asm__("DIAG_DTC_O2_0");
+void Diag_DTC_FSD(void) __asm__("DIAG_DTC_FSD");
 
 #endif

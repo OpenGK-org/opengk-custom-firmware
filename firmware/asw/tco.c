@@ -109,11 +109,11 @@ void Calc_FSD_Precond_2(void)
         _putbit(1, fsd, 9);
     } else if (lim < tco) {
         _putbit(0, fsd, 8);
-        Diag_DTC_dd1be();
+        Diag_DTC_TCO_Lam();
         _putbit(1, fsd, 9);
     } else if (lim < ZS_U8(tco_sub_byte_1_) && t_min == 0) {
         _putbit(1, fsd, 8);
-        Diag_DTC_dd1be();
+        Diag_DTC_TCO_Lam();
         _putbit(1, fsd, 9);
     } else {
         ZS_U16(tmr_fsd_precond) = 5;

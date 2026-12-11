@@ -27,7 +27,7 @@
             ZS_U16(dtc_st_grp_ecu) &= keep; \
     } while (0)
 
-void Diag_DTC_dd506bbbbbbb(void)
+void Diag_DTC_Imob(void)
 {
     result = 0;
     DTC(0xD506, 0x58CC, 13, dtc_done_imob_b, 0xDFFF);
@@ -65,7 +65,7 @@ void SMARTRA_cmd_Arm_2(void)
 }
 
 /* the communication fault: reported after three bad authentications */
-void Diag_DTC_dd522(void)
+void Diag_DTC_Imob_D(void)
 {
     if (TST(lv_fmy_imob, 0)) {
         if (TST(lv_fmy_imob, 10)) {

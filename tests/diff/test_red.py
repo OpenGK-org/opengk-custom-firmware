@@ -38,4 +38,4 @@ def inputs(rng):
 
 TESTS = [Case("Reset_fac_ch_red_fd6", inputs, returns=(), runs=50),
          Case("Calc_Fac_CH_Red", inputs, returns=(), runs=5000),
-         Case("Diag_DTC_dd63a", inputs, returns=(), runs=3000)]
+         Case("Diag_DTC_VB", inputs, returns=(), runs=3000)]

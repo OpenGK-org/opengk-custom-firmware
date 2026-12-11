@@ -33,13 +33,13 @@
 #include "evlog.h"
 
 void Imob_CmdFail_WarnLamp(void) __asm__("IMOB_CMDFAIL_WARNLAMP");
-void _near Diag_DTC_dd506(void) __asm__("DIAG_DTC_DD506");
-void _near Diag_DTC_dd506b(void) __asm__("DIAG_DTC_DD506B");
-void _near Diag_DTC_dd506bb(void) __asm__("DIAG_DTC_DD506BB");
-void _near Diag_DTC_dd506bbb(void) __asm__("DIAG_DTC_DD506BBB");
-void _near Diag_DTC_dd506bbbb(void) __asm__("DIAG_DTC_DD506BBBB");
-void _near Diag_DTC_dd506bbbbb(void) __asm__("DIAG_DTC_DD506BBBBB");
-void _near Diag_DTC_dd506bbbbbb(void) __asm__("DIAG_DTC_DD506BBBBBB");
+void _near Imob_State_Dispatch(void) __asm__("IMOB_STATE_DISPATCH");
+void _near Imob_Lih_Start(void) __asm__("IMOB_LIH_START");
+void _near Imob_Lih_First_Press(void) __asm__("IMOB_LIH_FIRST_PRESS");
+void _near Imob_Lih_Pause(void) __asm__("IMOB_LIH_PAUSE");
+void _near Imob_Lih_Digit(void) __asm__("IMOB_LIH_DIGIT");
+void _near Imob_Lih_Press(void) __asm__("IMOB_LIH_PRESS");
+void _near Imob_Learn_Result(void) __asm__("IMOB_LEARN_RESULT");
 void _near Imob_LockState(void) __asm__("IMOB_LOCKSTATE");
 void _near L_BCB50(void) __asm__("L_BCB50");
 void _near L_BCC10(void) __asm__("L_BCC10");
@@ -143,7 +143,7 @@ static void lih_timer(unsigned char t)
 }
 
 /* step 0: the entry starts (the pedal released) */
-void _near Diag_DTC_dd506b(void)
+void _near Imob_Lih_Start(void)
 {
     if (!TST(can_fd58, 9))
         return;
@@ -159,7 +159,7 @@ void _near Diag_DTC_dd506b(void)
 }
 
 /* step 1: the first press, long enough */
-void _near Diag_DTC_dd506bb(void)
+void _near Imob_Lih_First_Press(void)
 {
     if (!TST(FMY, 15) || U8(imob_sdr_ctr) != 1)
         return;
@@ -172,7 +172,7 @@ void _near Diag_DTC_dd506bb(void)
 }
 
 /* step 4: the pause after a press: a digit's end, or the next press */
-void _near Diag_DTC_dd506bbb(void)
+void _near Imob_Lih_Pause(void)
 {
     if (!TST(CARB, 0))
         return;
@@ -189,7 +189,7 @@ void _near Diag_DTC_dd506bbb(void)
 }
 
 /* step 2: a digit (the presses counted) into the code; four digits end it */
-void _near Diag_DTC_dd506bbbb(void)
+void _near Imob_Lih_Digit(void)
 {
     if (!TST(CARB, 0))
         return;
@@ -209,7 +209,7 @@ void _near Diag_DTC_dd506bbbb(void)
 }
 
 /* step 3: a press counted (up to nine), the lamp's answer */
-void _near Diag_DTC_dd506bbbbb(void)
+void _near Imob_Lih_Press(void)
 {
     if (!TST(FMY, 15))
         return;
@@ -310,10 +310,10 @@ void _near L_BCC10(void)
     case 0: L_BCF16(); break;
     case 1: SMARTRA_cmd_Init(); break;
     case 2: SMARTRA_cmd_RuntimeAuth(); break;
-    case 3: Diag_DTC_dd506bbbbbbb(); break;
+    case 3: Diag_DTC_Imob(); break;
     case 4: SMARTRA_cmd_Arm(); break;
     case 5: SMARTRA_cmd_Arm_2(); break;
-    case 6: Diag_DTC_dd522(); break;
+    case 6: Diag_DTC_Imob_D(); break;
     case 7: Imob_CommErr_DTC(); break;
     default: L_BCF10(); break;
     }
@@ -353,7 +353,7 @@ void _near L_BCB50(void)
 }
 
 /* state 2: the learn result */
-void _near Diag_DTC_dd506bbbbbb(void)
+void _near Imob_Learn_Result(void)
 {
     _putbit(0, FMY, 2);
     _putbit(0, FMY, 1);
@@ -378,24 +378,24 @@ void _near SMARTRA_runtime_cmd_sm(void)
 }
 
 /* states 1-4 */
-void _near Diag_DTC_dd506(void)
+void _near Imob_State_Dispatch(void)
 {
     switch (imob_data_ram_state_imob) {
     case 1:
         if ((TST(lv_ecu_err, 15) || TST(BW, 11) || TST(FMY, 11)) && !TST(FMY, 1)) {
             switch (STEP) {
-            case 0: Diag_DTC_dd506b(); break;
-            case 1: Diag_DTC_dd506bb(); break;
-            case 2: Diag_DTC_dd506bbbb(); break;
-            case 3: Diag_DTC_dd506bbbbb(); break;
-            case 4: Diag_DTC_dd506bbb(); break;
+            case 0: Imob_Lih_Start(); break;
+            case 1: Imob_Lih_First_Press(); break;
+            case 2: Imob_Lih_Digit(); break;
+            case 3: Imob_Lih_Press(); break;
+            case 4: Imob_Lih_Pause(); break;
             case 5: Imob_LockState(); break;
             default: break;
             }
         }
         L_BCB50();
         break;
-    case 2: Diag_DTC_dd506bbbbbb(); break;
+    case 2: Imob_Learn_Result(); break;
     case 3:
     case 4: SMARTRA_runtime_cmd_sm(); break;
     default: L_BCC10(); break;
@@ -409,5 +409,5 @@ void Imob_CmdFail_WarnLamp(void)
     else if (imob_data_ram_state_imob == 0)
         Reset_lv_fmy_imob_f86();
     else
-        Diag_DTC_dd506();
+        Imob_State_Dispatch();
 }

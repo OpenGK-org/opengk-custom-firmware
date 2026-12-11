@@ -2,9 +2,9 @@
  * IVVT: the oil-control valve's electrical DTC and the cam phaser's
  * response measurement.
  *
- * Diag_DTC_dd610: the electrical DTC (0D610H) from the two checks behind
+ * Diag_DTC_P0016: the electrical DTC (0D610H) from the two checks behind
  * it, the valve's driver (Diag_IVVT_SetDTC_d602, +0E7H in the cam record)
- * and the cam's mechanical position check (Diag_DTC_dd5f4, +0E2H: off its
+ * and the cam's mechanical position check (Diag_DTC_AD_Mec_Ref_IVVT, +0E2H: off its
  * reference in states 1 and 4, outside its target band in state 2), with
  * the battery voltage high enough; passed once neither check nor the CAN
  * group bits flag it. Its parameter (R12) is a record of two pointers to
@@ -27,7 +27,7 @@
  * pointers: +0 the position, +2 its end, +4 the target, +6 the time
  * limit (a word), +8 the reference. state_ivvt and state_trip_ivvt are
  * words, as the assembly reads them. ivvt_cam_3.c calls it and reads
- * nothing afterwards; Diag_DTC_dd610's callers neither
+ * nothing afterwards; Diag_DTC_P0016's callers neither
  * (tools/callers.py).
  * Replaces ivvt_elec.a66 and
  * ivvt_meas.a66.
@@ -96,7 +96,7 @@ void Diag_IVVT_Elec_SetDTC(void)
         dtc(8);
 }
 
-void Diag_DTC_dd610(const unsigned *rec)
+void Diag_DTC_P0016(const unsigned *rec)
 {
     unsigned m = ZS_U16(p_ivvt_cam_m);
     const unsigned char *tgt = (const unsigned char *)rec[0];
@@ -115,7 +115,7 @@ void Diag_DTC_dd610(const unsigned *rec)
                 r = 0x11;
         }
     }
-    B(m, 0xE2) = Diag_DTC_dd5f4(r);
+    B(m, 0xE2) = Diag_DTC_AD_Mec_Ref_IVVT(r);
     if (B(m, 0xE2) != 0)
         dtc(8);
     if (!(ZS_U16(dtc_st_grp_can) & 0x4000) && B(m, 0xE2) == 0 && !(ZS_U16(dtc_st_grp_can) & 0x8000) &&

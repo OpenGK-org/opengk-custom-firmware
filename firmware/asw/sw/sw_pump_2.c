@@ -55,7 +55,7 @@ void FuelPump_Out_2(void)
 
 void FuelCut_TrailThrottle(void)
 {
-    Diag_DTC_dd116();
+    Diag_DTC_Crk();
     EngState_TrailThrottle();
 }
 
@@ -75,7 +75,7 @@ void FuelPump_Out_4(void)
     Diag_MAF_TPS_Ratio_d1be();
     if ((state_out_fault & (1U << 13)) && efp_tmr == 0)
         efp_tmr = c_t_efp;
-    Diag_DTC_dd116();
+    Diag_DTC_Crk();
     Init_CC5_Output();
     stop_temps();
 }

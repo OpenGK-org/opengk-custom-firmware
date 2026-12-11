@@ -39,7 +39,7 @@ void c_t_max_ecu_sub(void)
 
 void Set_FuelPump_Latch(void)
 {
-    Diag_DTC_dd116();
+    Diag_DTC_Crk();
     efp_tmr = 0;
     ZS_U8(state_fuel_req) &= 0xFE;
     if (ZS_U8(state_fuel_req) == 0) {

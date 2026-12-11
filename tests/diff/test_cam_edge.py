@@ -59,7 +59,7 @@ def inputs(rng):
     return v
 
 
-TESTS = [Case("Diag_DTC_dd124", inputs, returns=(), runs=10000, near=True),
+TESTS = [Case("Diag_DTC_Cam", inputs, returns=(), runs=10000, near=True),
          Case("Snapshot_Cam_Edge_Ctr", inputs, returns=(), runs=100, near=True),
          Case("Calc_Crank_Tooth_Pattern", inputs, returns=(), runs=5000, near=True),
          Case("Set_Out_FuelReq", inputs, returns=(), runs=200)]

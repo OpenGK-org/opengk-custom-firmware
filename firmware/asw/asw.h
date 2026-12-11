@@ -86,7 +86,7 @@ void Tail_f0b7bc8_bf8(void) __asm__("TAIL_F0B7BC8_BF8");
 
 /* crk.c */
 void Dec_Dc346_SegCtr(void) __asm__("DEC_DC346_SEGCTR");
-void Diag_DTC_dd116(void) __asm__("DIAG_DTC_DD116");
+void Diag_DTC_Crk(void) __asm__("DIAG_DTC_CRK");
 void Reset_Df627_d54(void) __asm__("RESET_DF627_D54");
 void Reset_Dfaae_b84(void) __asm__("RESET_DFAAE_B84");
 void Set_Dc341_CamErr(void) __asm__("SET_DC341_CAMERR");
@@ -232,7 +232,7 @@ void Calc_ISA_PWL_State(void) __asm__("CALC_ISA_PWL_STATE");
 
 /* red.c */
 void Calc_Fac_CH_Red(void) __asm__("CALC_FAC_CH_RED");
-void Diag_DTC_dd63a(void) __asm__("DIAG_DTC_DD63A");
+void Diag_DTC_VB(void) __asm__("DIAG_DTC_VB");
 void Reset_fac_ch_red_fd6(void) __asm__("RESET_FAC_CH_RED_FD6");
 
 /* rng.c */

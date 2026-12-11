@@ -1,7 +1,7 @@
 /*
  * MWSS (manifold pressure) sensor plausibility: minimum, maximum and
  * difference of its voltage over c_nr_mwss_sample samples, against the
- * thresholds moving and standing; the DTC through Diag_DTC_dd140, and a
+ * thresholds moving and standing; the DTC through Diag_DTC_MWSS, and a
  * healing delay diag_f6d8 while it's reported. Replaces mwss_sample.a66.
  * Diag_MWSS is a pointer-table target; callers read no registers
  * afterwards (tools/callers.py).
@@ -45,11 +45,11 @@ void Diag_MWSS(void)
         if ((vs != 0 && v_dif_mwss_diag > c_v_thd_mwss) ||
             (vs == 0 && (v_min_mwss_diag < c_v_thd_min_mwss || v_max_mwss_diag > c_v_thd_max_mwss))) {
             _putbit(1, lv_err_pres_mwss, 3);
-            Diag_DTC_dd140();
+            Diag_DTC_MWSS();
         } else {
             _putbit(0, lv_err_pres_mwss, 3);
             if (!TST(lv_cam_err, 8))
-                Diag_DTC_dd140();
+                Diag_DTC_MWSS();
         }
         nr_mwss_diag_sample = c_nr_mwss_sample;
         v_max_mwss_diag = v_now;
@@ -64,7 +64,7 @@ void Diag_MWSS(void)
             t_heal--;
         } else {
             t_heal = c_t_mwss_min_cnl;
-            Diag_DTC_dd140();
+            Diag_DTC_MWSS();
         }
     }
 }

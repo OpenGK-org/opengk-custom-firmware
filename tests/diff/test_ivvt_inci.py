@@ -23,4 +23,4 @@ def inputs(rng):
 
 TESTS = [Case("Diag_IVVT_CamDif_Inci", inputs, returns=(), runs=1000)] + \
         [Case(f, inputs, returns=("USR0",), runs=2000)
-         for f in ("Diag_DTC_dd5f4", "Diag_IVVT_SetDTC_d602", "Diag_IVVT_SetDTC_d61e")]
+         for f in ("Diag_DTC_AD_Mec_Ref_IVVT", "Diag_IVVT_SetDTC_d602", "Diag_IVVT_SetDTC_d61e")]

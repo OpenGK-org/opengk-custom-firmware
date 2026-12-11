@@ -12,7 +12,7 @@ void Find_DTC_By_Status(unsigned code) __asm__("FIND_DTC_BY_STATUS");
 /* diag_dur.c */
 void Clamp_IGC_Dur_Min(void) __asm__("CLAMP_IGC_DUR_MIN");
 void Clamp_IGC_Dur_Min_2(void) __asm__("CLAMP_IGC_DUR_MIN_2");
-void Diag_DTC_dd426(void) __asm__("DIAG_DTC_DD426");
+void Diag_DTC_ISA(void) __asm__("DIAG_DTC_ISA");
 
 /* diag_nvm.c */
 unsigned _near Parse_Serial_Nibbles(void) __asm__("PARSE_SERIAL_NIBBLES");

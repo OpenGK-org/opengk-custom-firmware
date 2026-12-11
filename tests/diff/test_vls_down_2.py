@@ -98,4 +98,4 @@ def inputs(rng):
 TESTS = [Case("Diag_Cat_Eff_VlsDown", inputs, returns=(), runs=8000),
          Case("Diag_FSD_CP_VlsDown", inputs, returns=(), runs=8000),
          Case("Calc_LS_Down_OBD2_PUC", inputs, returns=(), runs=300),
-         Case("Diag_DTC_dd23c", inputs, returns=(), runs=2000)]
+         Case("Diag_DTC_P0140", inputs, returns=(), runs=2000)]

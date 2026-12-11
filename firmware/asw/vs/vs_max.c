@@ -57,7 +57,7 @@ void Init_TCO_Sub(void)
 
 /* after a stop warm enough and a start cold enough, a coolant temperature
    still high is stuck */
-void Diag_DTC_dd1a2(void)
+void Diag_DTC_TCO_Rat(void)
 {
     if (TST(lv_n_max_isa_err, 12) || toil_stop <= c_toil_stop_min_stuck_rng ||
         tco_stop <= c_tco_stop_min_stuck_rng || toil_mes >= c_toil_mes_max_stuck_rng ||

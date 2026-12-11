@@ -27,5 +27,5 @@ def inputs(rng):
 
 
 TESTS = [Case(f, inputs, returns=(), runs=r) for f, r in
-         (("Diag_DTC_dd140", 3000), ("Calc_MWSS_Vdif", 300), ("NVM_Save_s642", 300),
+         (("Diag_DTC_MWSS", 3000), ("Calc_MWSS_Vdif", 300), ("NVM_Save_s642", 300),
           ("Calc_MWSS_Vdif_2", 1000))]

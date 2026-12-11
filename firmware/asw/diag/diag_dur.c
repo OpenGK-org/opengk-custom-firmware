@@ -5,10 +5,10 @@
  * message, the fan and A/C relays. Each DTC waits out its debounce byte,
  * then takes its result from dtc_cond_s1/s2/s3 (1, 2, 4; unchanged when
  * none is set) or, for a relay, from dtc_rly_cond1/2 by the output state
- * (a short to battery also sets its bit in dtc_mil_req). Diag_DTC_dd426
+ * (a short to battery also sets its bit in dtc_mil_req). Diag_DTC_ISA
  * checks the idle actuator's duty against its window. Replaces
  * diag_dur.a66. Callers read no registers afterwards beyond R6-R9
- * (tools/callers.py; the RH1 after Diag_DTC_dd426 is
+ * (tools/callers.py; the RH1 after Diag_DTC_ISA is
  * BL_Set_ExecMagic_NVM's false find).
  */
 #include <c166.h>
@@ -19,7 +19,7 @@
 #include "asw/dtc/dtc.h"
 #include "bits.h"
 
-void Diag_DTC_dd2d6(void) __asm__("DIAG_DTC_DD2D6");
+void Diag_DTC_CPS(void) __asm__("DIAG_DTC_CPS");
 void Reset_Res_ISA(void) __asm__("RESET_RES_ISA");
 
 #define U8(n) ZS_U8(n)
@@ -258,7 +258,7 @@ static unsigned group3(void)
     return mil;
 }
 
-void Diag_DTC_dd2d6(void)
+void Diag_DTC_CPS(void)
 {
     unsigned mil = 0;
 
@@ -290,7 +290,7 @@ void Diag_DTC_dd2d6(void)
         } \
     } while (0)
 
-void Diag_DTC_dd426(void)
+void Diag_DTC_ISA(void)
 {
     if (TST(can_fd58, 9) && TST(can_fd58, 11)) {
         if (Get_IP_Word_2D_Table_DWord_YByte(IP2D(0x5094), vb) < isapwm_isa

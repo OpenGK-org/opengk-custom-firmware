@@ -93,7 +93,7 @@ static unsigned mux(unsigned char st)
     return 0;
 }
 
-void Diag_DTC_dd1da(void)
+void Diag_DTC_VLS_Up(void)
 {
     if (conf_lam == 0)
         return;
@@ -139,7 +139,7 @@ static void up_c(int proc)
         DTC_Status_Proc_3(0x17);
 }
 
-void Diag_DTC_dd212(void)
+void Diag_DTC_VLS_Up_C(void)
 {
     unsigned bank = ZS_U16(p_lam_bank1);
 
@@ -177,7 +177,7 @@ void Diag_DTC_dd212(void)
 
 /* the front sensor's short to ground (+110H = 1), to battery (2), open
    circuit (3) and the heater's closed loop (4) */
-void Diag_DTC_dd1dab(void)
+void Diag_DTC_VLS_Up_Circuit(void)
 {
     unsigned bank = ZS_U16(p_lam_bank1);
 
@@ -322,7 +322,7 @@ static void up_b(unsigned char result)
     done(0xD1E8, 0xFFEF);
 }
 
-void Diag_DTC_dd1f6(void)
+void Diag_DTC_VLS_Up_PUC(void)
 {
     unsigned bank = ZS_U16(p_lam_bank1);
 
@@ -351,7 +351,7 @@ void Diag_DTC_dd1f6(void)
     }
 }
 
-void Diag_DTC_dd204(void)
+void Diag_DTC_VLS_Up_Stk(void)
 {
     unsigned bank = ZS_U16(p_lam_bank1);
 
@@ -383,7 +383,7 @@ void Diag_DTC_dd204(void)
 
 /* the rear sensor's short to ground (+112H = 1), to battery (2) and open
    circuit (3) */
-void Diag_DTC_dd220(void)
+void Diag_DTC_VLS_Down(void)
 {
     unsigned bank = ZS_U16(p_lam_bank1);
     int r = Sat_Add_S16(SW(0x0A) >> 1, SW(0x1E));
@@ -484,7 +484,7 @@ void Diag_DTC_dd220(void)
     }
 }
 
-void Diag_DTC_dd22e(void)
+void Diag_DTC_VLS_Down_PUC(void)
 {
     unsigned bank = ZS_U16(p_lam_bank1);
 

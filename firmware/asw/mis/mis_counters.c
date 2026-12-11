@@ -272,7 +272,7 @@ void Calc_Mis_Rate_Err(void)
         _putbit(U8(mis_nr_off_iv) > 0, B4, 12);
         if (!ACT_OFF && ++U16(mis_nr_tdc_b) == 0x7D0)
             window_b();
-        Diag_DTC_dd4a4();
+        Diag_DTC_Mis();
     }
     _putbit((lv_cam_err & 0x006C) || (lv_dur_igc_0_err & 0x000F) || (lv_cps_err & 0x0060) || !TST(can_fd58, 12),
             B4, 6);
@@ -291,7 +291,7 @@ void Calc_Mis_Inh_IV(void)
     U8(mis_nr_off_iv) = 0;
 }
 
-void Diag_DTC_dd496(void)
+void Diag_DTC_T_Seg(void)
 {
     if (TST(lv_act_diagcps, 13))
         result = 1;
@@ -302,7 +302,7 @@ void Diag_DTC_dd496(void)
 }
 
 /* two or more cylinders misfiring */
-void Diag_DTC_dd4a4(void)
+void Diag_DTC_Mis(void)
 {
     unsigned char n = TST(lv_ecu_err, 7) + TST(lv_ecu_err, 8) + TST(lv_ecu_err, 9) + TST(lv_ecu_err, 10);
 

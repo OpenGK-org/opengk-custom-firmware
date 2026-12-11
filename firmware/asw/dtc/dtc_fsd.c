@@ -30,7 +30,7 @@
             grp &= keep; \
     } while (0)
 
-void Diag_DTC_dd1be(void)
+void Diag_DTC_TCO_Lam(void)
 {
     if (TST(lv_inh_fsd_cp, 8))
         result = 8;
@@ -65,7 +65,7 @@ void Diag_CP_FSD_SetDTC(void)
     UPDATE(DTC_Update_Immediate, 0xD23C, 0x546A, lam_err, 10, dtc_done_p0140, grp_lam, 0xFBFF);
 }
 
-void Diag_DTC_dd282(void)
+void Diag_DTC_Cat_Eff(void)
 {
     if (TST(lv_inh_fsd_cp, 2))
         result = 2;
@@ -76,7 +76,7 @@ void Diag_DTC_dd282(void)
         ZS_U8(sum_obd_diag_ram_sum_cat_eff_1_diag)++;
 }
 
-void Diag_DTC_dd29e(void)
+void Diag_DTC_O2_0(void)
 {
     if (TST(lv_act_diagcps, 9))
         result = 8;
@@ -84,7 +84,7 @@ void Diag_DTC_dd29e(void)
         UPDATE(DTC_Update_Immediate, 0xD29E, 0x5504, cps_err, 1, dtc_done_o2_0, grp_cp, 0xFFFD);
 }
 
-void Diag_DTC_dd290(void)
+void Diag_DTC_P1134(void)
 {
     if (TST(lv_act_diagcps, 10))
         result = 8;
@@ -92,7 +92,7 @@ void Diag_DTC_dd290(void)
         UPDATE(DTC_Update_Immediate, 0xD290, 0x54EE, cps_err, 0, dtc_done_p1134, grp_cp, 0xFFFE);
 }
 
-void Diag_DTC_dd266(void)
+void Diag_DTC_O2H_0(void)
 {
     if (TST(lv_act_diagcps, 12))
         result = 8;
@@ -100,7 +100,7 @@ void Diag_DTC_dd266(void)
         UPDATE(DTC_Update_Immediate, 0xD266, 0x54AC, lam_err, 13, dtc_done_o2h_0, grp_lam, 0xDFFF);
 }
 
-void Diag_DTC_dd274(void)
+void Diag_DTC_O2H_1(void)
 {
     if (TST(lv_err_pres_mwss, 2))
         result = 8;
@@ -108,7 +108,7 @@ void Diag_DTC_dd274(void)
         UPDATE(DTC_Update_Immediate, 0xD274, 0x54C2, lam_err, 14, dtc_done_o2h_1, grp_lam, 0xBFFF);
 }
 
-void Diag_DTC_dd2c8(void)
+void Diag_DTC_FSD(void)
 {
     if (TST(lv_inh_fsd_cp, 5))
         result = 1;

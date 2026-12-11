@@ -123,7 +123,7 @@ def inputs(rng):
 
 TESTS = [Case("Diag_MAF_Dif_CH", inputs, returns=(), runs=8000),
          Case("Calc_TQ_Loss_ECF", inputs, returns=(), runs=2000),
-         Case("Diag_DTC_dd108", inputs, returns=(), runs=300),
+         Case("Diag_DTC_MAF_Dif_Ch", inputs, returns=(), runs=300),
          Case("Calc_RBM_MAF_Dif_CH", inputs, returns=(), runs=2000),
          Case("Set_state_rbm_maf_dif_ch_204", inputs, returns=(), runs=100),
          Case("ClrBits_state_rbm_maf_dif_ch_20a", inputs, returns=(), runs=100),

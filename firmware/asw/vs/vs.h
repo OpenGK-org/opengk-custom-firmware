@@ -7,7 +7,7 @@
 
 /* vs_max.c */
 void Diag_Cam_N_Max_d194(void) __asm__("DIAG_CAM_N_MAX_D194");
-void Diag_DTC_dd1a2(void) __asm__("DIAG_DTC_DD1A2");
+void Diag_DTC_TCO_Rat(void) __asm__("DIAG_DTC_TCO_RAT");
 
 /* vs_seq.c */
 void Acq_TIA_TCO_Inputs(void) __asm__("ACQ_TIA_TCO_INPUTS");

@@ -420,9 +420,9 @@ EXTERN  CylSeq_Cyl2:NEAR, CylSeq_Cyl3:NEAR, CylSeq_Cyl4:NEAR, DiagCP_Collect_Sam
 EXTERN  DiagCP_Evap_Counters:NEAR, DiagCP_Precond:NEAR, DiagCP_St0_Precond:NEAR, DiagCP_St1:NEAR
 EXTERN  DiagCP_St2:NEAR, DiagCP_St3:NEAR, DiagCP_St4:NEAR, DiagCP_St5:NEAR
 EXTERN  DiagCP_St6:NEAR, DiagCP_St7_EvacLeakMeas:NEAR, DiagCP_St8:NEAR, DiagCP_St9_ModelEval:NEAR
-EXTERN  DiagCP_Task_Group:NEAR, DiagCP_VapCheck:NEAR, DiagCP_VapCheck_Fault:NEAR, Diag_DTC_dd2d6:NEAR
-EXTERN  Diag_DTC_dd506:NEAR, Diag_DTC_dd506b:NEAR, Diag_DTC_dd506bb:NEAR, Diag_DTC_dd506bbb:NEAR
-EXTERN  Diag_DTC_dd506bbbb:NEAR, Diag_DTC_dd506bbbbb:NEAR, Diag_DTC_dd506bbbbbbb:NEAR, Diag_DTC_dd522:NEAR
+EXTERN  DiagCP_Task_Group:NEAR, DiagCP_VapCheck:NEAR, DiagCP_VapCheck_Fault:NEAR, Diag_DTC_CPS:NEAR
+EXTERN  Imob_State_Dispatch:NEAR, Imob_Lih_Start:NEAR, Imob_Lih_First_Press:NEAR, Imob_Lih_Pause:NEAR
+EXTERN  Imob_Lih_Digit:NEAR, Imob_Lih_Press:NEAR, Diag_DTC_Imob:NEAR, Diag_DTC_Imob_D:NEAR
 EXTERN  Diag_IGA_Dif_Max_ER:NEAR, Diag_IGC_Duration:NEAR, Diag_IGC_Misfire:NEAR, Diag_MWSS:NEAR
 EXTERN  Diag_TPS_Det:NEAR, Diag_Thermostat:NEAR, Env_IGA_Adj_Knk:NEAR, IGC_Dur_Arm_0:NEAR
 EXTERN  IGC_Dur_Arm_1:NEAR, IGC_Dur_Arm_2:NEAR, IGC_Dur_Arm_3:NEAR, IGC_Dur_Arm_4:NEAR
@@ -831,19 +831,19 @@ T_A08F8:
 ;@jumptable Imob_CmdFail_WarnLamp
 T_A0902:
         DW      SOF Reset_lv_fmy_imob_f86          ; 0xA0902
-        DW      SOF Diag_DTC_dd506          ; 0xA0904
-        DW      SOF Diag_DTC_dd506          ; 0xA0906
-        DW      SOF Diag_DTC_dd506          ; 0xA0908
-        DW      SOF Diag_DTC_dd506          ; 0xA090A
+        DW      SOF Imob_State_Dispatch          ; 0xA0904
+        DW      SOF Imob_State_Dispatch          ; 0xA0906
+        DW      SOF Imob_State_Dispatch          ; 0xA0908
+        DW      SOF Imob_State_Dispatch          ; 0xA090A
 
-; jump table of Diag_DTC_dd506 (asw/imob/imob_fail.c, a switch now): entries are offsets in its 64 KB segment
-;@jumptable Diag_DTC_dd506
+; jump table of Imob_State_Dispatch (asw/imob/imob_fail.c, a switch now): entries are offsets in its 64 KB segment
+;@jumptable Imob_State_Dispatch
 T_A090C:
-        DW      SOF Diag_DTC_dd506b          ; 0xA090C
-        DW      SOF Diag_DTC_dd506bb          ; 0xA090E
-        DW      SOF Diag_DTC_dd506bbbb          ; 0xA0910
-        DW      SOF Diag_DTC_dd506bbbbb          ; 0xA0912
-        DW      SOF Diag_DTC_dd506bbb          ; 0xA0914
+        DW      SOF Imob_Lih_Start          ; 0xA090C
+        DW      SOF Imob_Lih_First_Press          ; 0xA090E
+        DW      SOF Imob_Lih_Digit          ; 0xA0910
+        DW      SOF Imob_Lih_Press          ; 0xA0912
+        DW      SOF Imob_Lih_Pause          ; 0xA0914
         DW      SOF Imob_LockState          ; 0xA0916
 
 ; jump table of SMARTRA_runtime_cmd_sm (asw/imob/imob_fail.c, a switch now): entries are offsets in its 64 KB segment
@@ -852,10 +852,10 @@ T_A0918:
         DW      SOF L_BCF16          ; 0xA0918
         DW      SOF SMARTRA_cmd_Init          ; 0xA091A
         DW      SOF SMARTRA_cmd_RuntimeAuth          ; 0xA091C
-        DW      SOF Diag_DTC_dd506bbbbbbb          ; 0xA091E
+        DW      SOF Diag_DTC_Imob          ; 0xA091E
         DW      SOF SMARTRA_cmd_Arm          ; 0xA0920
         DW      SOF SMARTRA_cmd_Arm_2          ; 0xA0922
-        DW      SOF Diag_DTC_dd522          ; 0xA0924
+        DW      SOF Diag_DTC_Imob_D          ; 0xA0924
         DW      SOF Imob_CommErr_DTC          ; 0xA0926
 
 ; jump table of SMARTRA_auth_protocol_sm (asw/imob/imob_fmy.c, a switch now): entries are offsets in its 64 KB segment
@@ -2005,7 +2005,7 @@ T_A2158:
         DW      SOF Tail_rt_callfar_via_r5r4_f0e, SEG Tail_rt_callfar_via_r5r4_f0e          ; 0xA22EC
         DW      SOF KWP_P3_Timeout_Check, SEG KWP_P3_Timeout_Check          ; 0xA22F0
         DW      SOF Tail_rt_callfar_via_r5r4_c98, SEG Tail_rt_callfar_via_r5r4_c98          ; 0xA22F4
-        DW      SOF Diag_DTC_dd2d6, SEG Diag_DTC_dd2d6          ; 0xA22F8
+        DW      SOF Diag_DTC_CPS, SEG Diag_DTC_CPS          ; 0xA22F8
         DW      SOF SMARTRA_comms_timeout_monitor, SEG SMARTRA_comms_timeout_monitor          ; 0xA22FC
         DW      SOF Imob_CmdFail_WarnLamp, SEG Imob_CmdFail_WarnLamp          ; 0xA2300
         DW      SOF SMARTRA_Cipher_Step, SEG SMARTRA_Cipher_Step          ; 0xA2304

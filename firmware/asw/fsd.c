@@ -42,7 +42,7 @@ static void report(void)
 {
     if (!TST(lv_cam_ad_di_ivvt, 9))
         Eval_DTC_Status(0x24);
-    Diag_DTC_dd2c8();
+    Diag_DTC_FSD();
 }
 
 static void monitor(unsigned bank)

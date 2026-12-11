@@ -27,6 +27,6 @@ def inputs(rng):
 
 
 TESTS = [Case(f, inputs, returns=(), runs=r) for f, r in
-         (("Diag_DTC_dd1be", 1000), ("Diag_Cat_Eff_SetDTC", 1000), ("Diag_CP_FSD_SetDTC", 4000),
-          ("Diag_DTC_dd282", 1000), ("Diag_DTC_dd29e", 1000), ("Diag_DTC_dd290", 1000),
-          ("Diag_DTC_dd266", 1000), ("Diag_DTC_dd274", 1000), ("Diag_DTC_dd2c8", 1000))]
+         (("Diag_DTC_TCO_Lam", 1000), ("Diag_Cat_Eff_SetDTC", 1000), ("Diag_CP_FSD_SetDTC", 4000),
+          ("Diag_DTC_Cat_Eff", 1000), ("Diag_DTC_O2_0", 1000), ("Diag_DTC_P1134", 1000),
+          ("Diag_DTC_O2H_0", 1000), ("Diag_DTC_O2H_1", 1000), ("Diag_DTC_FSD", 1000))]

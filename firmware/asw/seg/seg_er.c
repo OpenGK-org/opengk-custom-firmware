@@ -71,7 +71,7 @@ void Calc_ER_Seg_Nr(void)
     Calc_IV_Off_ER();
     if (seg_nr_er == 0) {
         Calc_ER_Thd_Adapt_2();
-        Diag_DTC_dd496();
+        Diag_DTC_T_Seg();
         _putbit(0, iga, 3);
     }
     SEG_T[seg_nr_er] = seg_t_mes;

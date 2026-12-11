@@ -119,7 +119,7 @@ void IVVT_Diag_Group(void)
     if (inhibited)
         return;
     cam_m = 0xCADA;
-    Diag_DTC_dd610(REC(0x4794));
+    Diag_DTC_P0016(REC(0x4794));
     cam_s = 0xCBCA;
     Calc_IVVT_PWM_Freq_2(REC(0x45B4));
 }

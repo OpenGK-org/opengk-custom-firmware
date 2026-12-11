@@ -235,7 +235,7 @@ void Diag_Cat_Eff_Main(void)
             B(0x130) = W(0x144) / W(0x142);
             if (W(0x142) > c_sum_min_cat_diag) {
                 _putbit(B(0x130) > c_cat_max_diag, inh, 2);
-                Diag_DTC_dd282();
+                Diag_DTC_Cat_Eff();
                 B(0x126) = B(0x130);
                 B(0x131) = 0xFF;
             }

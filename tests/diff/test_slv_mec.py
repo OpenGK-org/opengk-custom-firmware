@@ -2,9 +2,9 @@
 
 The pattern requests 0-8 or random, pat_inh_iv around them; the output
 stage flags (dtc_cond_s1..s3, lv_ivvt_fba6 bit 15) and the inhibits drawn
-so each fault code occurs; Diag_DTC_dd62c's code in R12 (0, 10h, 11h, 12h,
+so each fault code occurs; Diag_DTC_SLV_IVVT's code in R12 (0, 10h, 11h, 12h,
 14h or random), its delay around c_dly_diag_slv_ivvt, the stored fault
-byte and the limp-home limits around each other. Diag_DTC_dd62c's USR0
+byte and the limp-home limits around each other. Diag_DTC_SLV_IVVT's USR0
 result is compared. The DTC record runs as it is on random RAM.
 """
 import os
@@ -56,5 +56,5 @@ def inputs(rng):
 TESTS = [Case("Calc_Inj_Pattern", inputs, returns=(), runs=3000),
          Case("Diag_IVVT_Elec_Slv", inputs, returns=(), runs=5000),
          Case("Diag_IVVT_Trip_d62c", inputs, returns=(), runs=1000),
-         Case("Diag_DTC_dd62c", inputs, returns=("USR0",), runs=5000),
+         Case("Diag_DTC_SLV_IVVT", inputs, returns=("USR0",), runs=5000),
          Case("Diag_IVVT_Mec_Eval", inputs, returns=(), runs=3000)]

@@ -130,7 +130,7 @@ void Calc_LSH_Down_OBD2_Temp(void)
     ST(r) = 7;
     _putbit(W(r, 0x1B2) > c_frc_stc_lsh_down_obd2, lv_err_pres_mwss, 2);
     W(r, 0x1B4) = W(r, 0x1B2);
-    Diag_DTC_dd274();
+    Diag_DTC_O2H_1();
 }
 
 void Calc_RBM_LSH_Down_OBD2(void)

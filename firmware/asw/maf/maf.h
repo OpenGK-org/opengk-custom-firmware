@@ -9,7 +9,7 @@
 void Calc_RBM_MAF_Dif_CH(void) __asm__("CALC_RBM_MAF_DIF_CH");
 void Calc_TQ_Loss_ECF(void) __asm__("CALC_TQ_LOSS_ECF");
 void ClrBits_state_rbm_maf_dif_ch_20a(void) __asm__("CLRBITS_STATE_RBM_MAF_DIF_CH_20A");
-void Diag_DTC_dd108(void) __asm__("DIAG_DTC_DD108");
+void Diag_DTC_MAF_Dif_Ch(void) __asm__("DIAG_DTC_MAF_DIF_CH");
 void Diag_MAF_Dif_CH(void) __asm__("DIAG_MAF_DIF_CH");
 void Diag_MAF_TPS_Ratio_d1be(void) __asm__("DIAG_MAF_TPS_RATIO_D1BE");
 void Set_state_rbm_maf_dif_ch_204(void) __asm__("SET_STATE_RBM_MAF_DIF_CH_204");

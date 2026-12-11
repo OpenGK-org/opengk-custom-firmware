@@ -41,4 +41,4 @@ def inputs(rng):
 
 TESTS = [Case(f, inputs, returns=(), runs=r) for f, r in
          (("Diag_Cam_N_Max_d194", 1000), ("SetBits_lv_n_max_isa_err_e54", 50),
-          ("Set_lv_n_max_isa_err", 500), ("Init_TCO_Sub", 500), ("Diag_DTC_dd1a2", 5000))]
+          ("Set_lv_n_max_isa_err", 500), ("Init_TCO_Sub", 500), ("Diag_DTC_TCO_Rat", 5000))]

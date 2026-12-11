@@ -52,7 +52,7 @@ void Diag_IVVT_CamDif_Inci(void)
     ZS_U16(lv_ivvt_cbc6) = 0;
 }
 
-_Bool Diag_DTC_dd5f4(unsigned r)
+_Bool Diag_DTC_AD_Mec_Ref_IVVT(unsigned r)
 {
     if ((unsigned char)r != 0) {
         result = (r & 1) ? 8 : 0;

@@ -44,7 +44,7 @@ void Set_FuelPump_Latch_2(void)
     ZS_U16(tmr_efp) = 0;
     latch();
     ecu_dtc();
-    Diag_DTC_dd23c();
+    Diag_DTC_P0140();
 }
 
 void Calc_Crank_Err_LIH(void)
@@ -70,7 +70,7 @@ void Calc_Crank_Err_LIH(void)
 
 void Set_Out_FuelReq_4(void)
 {
-    Diag_DTC_dd116();
+    Diag_DTC_Crk();
     if (first_vld_tooth == 0)
         return;
     ZS_U16(tmr_efp) = 0;
@@ -79,7 +79,7 @@ void Set_Out_FuelReq_4(void)
 
 void Tail_f0c7b8c_d2c(void)
 {
-    Diag_DTC_dd116();
+    Diag_DTC_Crk();
 }
 
 void Nop_e5d32(void)

@@ -73,5 +73,5 @@ def inputs(rng):
 TESTS = [Case("Calc_Mis_Rate_Err", inputs, returns=(), runs=8000),
          Case("Init_Misfire_Counters", inputs, returns=(), runs=1000),
          Case("Calc_Mis_Inh_IV", inputs, returns=(), runs=500),
-         Case("Diag_DTC_dd496", inputs, returns=(), runs=1000),
-         Case("Diag_DTC_dd4a4", inputs, returns=(), runs=1000)]
+         Case("Diag_DTC_T_Seg", inputs, returns=(), runs=1000),
+         Case("Diag_DTC_Mis", inputs, returns=(), runs=1000)]

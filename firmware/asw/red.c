@@ -57,7 +57,7 @@ void Calc_Fac_CH_Red(void)
     fac_ch_red = (unsigned char)Sat_HiByte_ff((unsigned)((unsigned long)a * b >> 16) >> 2);
 }
 
-void Diag_DTC_dd63a(void)
+void Diag_DTC_VB(void)
 {
     if (!TST(can_fd58, 9) || TST(lv_cdn_diag_maf_dif_ch_int, 11) || TST(lv_pl, 4) ||
         TST(lv_can_bus_off_err, 4) || vs <= c_vs_min_vb_diag)

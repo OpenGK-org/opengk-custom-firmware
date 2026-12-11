@@ -5,7 +5,7 @@
  * (cam_rise_av/cam_fall_av, rounded), the debounce (abc_cam) and the
  * limp-home (cam_err_lih); the engine revolution recognised from the cam
  * position against the crank (lv_crk_tooth_err bit 9, nr_pat_eng_rev);
- * and the fuel request output. Replaces cam_edge.a66. Diag_DTC_dd124,
+ * and the fuel request output. Replaces cam_edge.a66. Diag_DTC_Cam,
  * Snapshot_Cam_Edge_Ctr and Calc_Crank_Tooth_Pattern are near (crk.c
  * calls them with CALLA); Set_Out_FuelReq is far (a far pointer table
  * names it). Callers read no registers afterwards (tools/callers.py).
@@ -73,7 +73,7 @@ static void check_edge(unsigned pm)
     }
 }
 
-void _near Diag_DTC_dd124(void)
+void _near Diag_DTC_Cam(void)
 {
     unsigned pm = ZS_U16(p_ivvt_cam_m);
     unsigned ctr;

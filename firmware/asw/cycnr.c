@@ -109,7 +109,7 @@ void DiagCP_SetActive(void)
         SB(0x17C) <= c_vls_cycnr_dif_min || SB(0x17C) >= c_vls_cycnr_dif_max)
         _putbit(1, act, 10);
     _putbit(1, state_cat_diag, 1);
-    Diag_DTC_dd290();
+    Diag_DTC_P1134();
 }
 
 /* a cycle time (x 100H) over the map's, / 4, at most 7FH */
@@ -164,7 +164,7 @@ void Set_lv_act_diagcps(void)
         SW(0x4A) > c_t_dly_i_ad_ls_frq_diag_max || SB(0x17B) > c_vls_cyc_dif_max || SB(0x17B) < c_vls_cyc_dif_min)
         _putbit(1, act, 9);
     _putbit(1, state_cat_diag, 0);
-    Diag_DTC_dd29e();
+    Diag_DTC_O2_0();
 }
 
 /* the check's run time in 10-call steps (lv_act_diagcps bit 11 when

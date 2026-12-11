@@ -77,7 +77,7 @@ void EngState_TrailThrottle(void)
     DiagCP_Precond();
     CanPurge_Reset_Gated();
     CanPurge_SetAct();
-    Diag_DTC_dd1da();
+    Diag_DTC_VLS_Up();
     Calc_FSD_Precond();
     exhaust_gas_sub();
     Reset_LS_State_Group_2();
@@ -205,7 +205,7 @@ static void start_done(void)
     OBD_Readiness_Grp3();
     IVVT_CamSp_Group();
     UpdBits_lv_iga_tra_knk_ce6();
-    Diag_DTC_dd1a2();
+    Diag_DTC_TCO_Rat();
     Calc_Mis_Ctr_Voltage();
 }
 

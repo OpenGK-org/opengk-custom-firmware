@@ -168,5 +168,5 @@ void OBD_Readiness_Grp4(void)
     }
     for (i = 0; i < 2; i++)
         GRP(LIST_D, i)[FLAGS] &= 0xCF;
-    Diag_DTC_dd4a4();
+    Diag_DTC_Mis();
 }

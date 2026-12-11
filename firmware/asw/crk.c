@@ -66,7 +66,7 @@ static void count(void)
     }
 }
 
-void Diag_DTC_dd116(void)
+void Diag_DTC_Crk(void)
 {
     if (!TST(can_fd58, 9) || TST(err, 9))
         return;
@@ -96,9 +96,9 @@ void Set_lv_crk_tooth_err(void)
 {
     if (TST(lv_cdn_diag_maf_dif_ch_int, 11))
         return;
-    Diag_DTC_dd116();
+    Diag_DTC_Crk();
     if (TST(err, 10)) {
-        Diag_DTC_dd124();
+        Diag_DTC_Cam();
         Calc_Crank_Tooth_Pattern();
     } else {
         _putbit(1, err, 10);

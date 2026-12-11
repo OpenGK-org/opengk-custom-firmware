@@ -145,8 +145,8 @@ void LS_Diag_Group_1(unsigned r8 RP("R8"), unsigned r9 RP("R9"))
         return;
     Calc_LS_Down_Sig();
     if (U8(div_ls_diag_10b) == 0) {
-        Diag_DTC_dd220();
-        Diag_DTC_dd22e();
+        Diag_DTC_VLS_Down();
+        Diag_DTC_VLS_Down_PUC();
     }
     Diag_Cat_Eff_VlsDown();
     Diag_FSD_CP_VlsDown();
@@ -172,12 +172,12 @@ void LS_Diag_Group_2(unsigned r6 RP("R6"), unsigned r7 RP("R7"), unsigned r8 RP(
 
     Calc_LS_Up_Amplitude();
     if (U8(div_ls_diag_10b) == 0) {
-        Diag_DTC_dd1dab();
-        Diag_DTC_dd1f6();
-        Diag_DTC_dd212();
+        Diag_DTC_VLS_Up_Circuit();
+        Diag_DTC_VLS_Up_PUC();
+        Diag_DTC_VLS_Up_C();
     }
     if (U8(div_ls_diag_100) == 0) {
-        Diag_DTC_dd204();
+        Diag_DTC_VLS_Up_Stk();
         Calc_LSH_Up_OBD2_Temp(r9);
         Check_CatStruct_Stub();
         Calc_RBM_VLS_Up_Plaus();

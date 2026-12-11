@@ -43,13 +43,13 @@ void IVVT_MesStep_b(void) __asm__("IVVT_MESSTEP_B");
 void Nop_aef6c(const unsigned *p) __asm__("NOP_AEF6C");
 
 /* ivvt_inci.c */
-_Bool Diag_DTC_dd5f4(unsigned r) __asm__("DIAG_DTC_DD5F4");
+_Bool Diag_DTC_AD_Mec_Ref_IVVT(unsigned r) __asm__("DIAG_DTC_AD_MEC_REF_IVVT");
 void Diag_IVVT_CamDif_Inci(void) __asm__("DIAG_IVVT_CAMDIF_INCI");
 _Bool Diag_IVVT_SetDTC_d602(unsigned r) __asm__("DIAG_IVVT_SETDTC_D602");
 _Bool Diag_IVVT_SetDTC_d61e(unsigned r) __asm__("DIAG_IVVT_SETDTC_D61E");
 
 /* ivvt_meas.c */
-void Diag_DTC_dd610(const unsigned *rec) __asm__("DIAG_DTC_DD610");
+void Diag_DTC_P0016(const unsigned *rec) __asm__("DIAG_DTC_P0016");
 void Diag_IVVT_Elec_SetDTC(void) __asm__("DIAG_IVVT_ELEC_SETDTC");
 void IVVT_CamMeas_Dispatch(const unsigned *rec) __asm__("IVVT_CAMMEAS_DISPATCH");
 void Set_cam_dif_int_save_ivvt_in_1_07e(void) __asm__("SET_CAM_DIF_INT_SAVE_IVVT_IN_1_07E");
