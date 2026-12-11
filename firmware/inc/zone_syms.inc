@@ -3026,7 +3026,7 @@ er_seg_t2                    EQU  0D05AH
 er_seg_t4                    EQU  0D05EH
 er_seg_t5                    EQU  0D060H
 er_seg_t6                    EQU  0D062H
-g_d066                       EQU  0D066H
+seg_t_mes_er_0_              EQU  0D066H
 ;@a2l MEASUREMENT SWORD conv=cv_us fmt=6.0
 drv2_mmv_er                  EQU  0D06EH
 ;@a2l MEASUREMENT ULONG conv=cv_none_73 fmt=10.0

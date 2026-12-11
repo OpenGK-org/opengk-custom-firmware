@@ -77,7 +77,7 @@ def thd2(rng):
     c[cal("c_seg_t_ad_crlc_er")] = w(rng.choice((0, 0x8000, 0xFFFF, rng.getrandbits(16))))
     lim = (mx << 6) & 0xFFFF
     v = {ram("lv_act_diagcps"): w(rng.getrandbits(16) | (0x4000 if rng.random() < 0.85 else 0)),
-         ram("seg_t_mes"): w(rng.getrandbits(16)), ram("g_d066"): w(rng.choice((0x100, 0x8000,
+         ram("seg_t_mes"): w(rng.getrandbits(16)), ram("seg_t_mes_er_0_"): w(rng.choice((0x100, 0x8000,
                                                                                rng.getrandbits(16)))),
          0xD068: bytes(rng.getrandbits(8) for _ in range(6)),
          0xF81A: b"".join(w(rng.choice((lim, -lim, lim - 1, s16(rng)))) for _ in range(3)),

@@ -84,16 +84,16 @@ void _near Calc_ER_Thd_Adapt_2(void)
     if (!TST(ACT, 14))
         return;
     k = c_seg_t_ad_crlc_er;
-    d0 = Sat_Sub_S16_v2(seg_t_mes, ZS_U16(g_d066));
+    d0 = Sat_Sub_S16_v2(seg_t_mes, ZS_U16(seg_t_mes_er_0_));
     lim = (int)(c_crk_dif_max_er << 6);
     nlim = (int)(0U - (unsigned)lim);           /* NEG */
     _putbit(0, ACT, 13);
     for (i = 1; i <= 3; i++) {
         int p = Mul_Div_S16(i, (int)d0, 4);
-        int x = Sat_Sub_S16((int)Sat_Sub_S16_v2(((unsigned *)0xD066U)[i], ZS_U16(g_d066)), p);
+        int x = Sat_Sub_S16((int)Sat_Sub_S16_v2(((unsigned *)0xD066U)[i], ZS_U16(seg_t_mes_er_0_)), p);
         int *c = (int *)0xF81AU + (i - 1);
 
-        x = Div_Q16_Round(Shl6_Sat_S16(x), ZS_U16(g_d066));
+        x = Div_Q16_Round(Shl6_Sat_S16(x), ZS_U16(seg_t_mes_er_0_));
         x = Interp_S16(*c, x, k);
         if (x <= nlim) {
             _putbit(1, ACT, 13);
