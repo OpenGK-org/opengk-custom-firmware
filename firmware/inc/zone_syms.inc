@@ -538,8 +538,8 @@ iga_bas_cor_knk_add          EQU  0C2CEH
 iga_mv_knk_fil               EQU  0C2CFH
 ;@a2l MEASUREMENT UBYTE conv=cv_degcrk_7 fmt=5.1
 iga_bas_cor_knk_fil          EQU  0C2D0H
-lv_iga_c2d1                  EQU  0C2D1H
-lv_iga_c2d2                  EQU  0C2D2H
+iga_st_ramp                  EQU  0C2D1H
+iga_st_ramp_dec              EQU  0C2D2H
 ;@a2l MEASUREMENT UBYTE conv=cv_degcrk_7 fmt=5.1
 iga_0                        EQU  0C2D3H
 ;@a2l MEASUREMENT UBYTE conv=cv_degcrk_7 fmt=5.1
@@ -548,7 +548,7 @@ iga_1                        EQU  0C2D4H
 iga_2                        EQU  0C2D5H
 ;@a2l MEASUREMENT UBYTE conv=cv_degcrk_7 fmt=5.1
 iga_3                        EQU  0C2D6H
-lv_iga_c2d7                  EQU  0C2D7H
+div_eff_iga                  EQU  0C2D7H
 ;@a2l MEASUREMENT UBYTE conv=cv_degcrk_7 fmt=5.1
 iga_bas_cor                  EQU  0C2D8H
 ;@a2l MEASUREMENT UBYTE conv=cv_degcrk_11 fmt=5.1
@@ -2193,7 +2193,7 @@ eff_iga_bas_cor              EQU  0CAA0H
 eff_iga_min                  EQU  0CAA2H
 ;@a2l MEASUREMENT UWORD conv=cv_none_19 fmt=7.5
 eff_iga_bas_cor_knk_fil      EQU  0CAA4H
-lv_iga_caa6                  EQU  0CAA6H
+iga_st_ramp_x10              EQU  0CAA6H
 ;@a2l MEASUREMENT UWORD conv=cv_none_19 fmt=7.5
 eff_iga_sp                   EQU  0CAA8H
 ;@a2l MEASUREMENT UWORD conv=cv_none_19 fmt=7.5
@@ -3553,11 +3553,11 @@ lv_cyl_f393                  EQU  0F393H
 maf_add_isa                  EQU  0F394H
 ;@a2l MEASUREMENT UBYTE conv=cv_degcrk_6 fmt=6.2
 iga_ad2_knk                  EQU  0F485H
-lv_knk_f486                  EQU  0F486H
-lv_iga_f487                  EQU  0F487H
-lv_iga_f488                  EQU  0F488H
-lv_iga_f489                  EQU  0F489H
-lv_iga_f48a                  EQU  0F48AH
+iga_mv_adj_knk_s             EQU  0F486H
+iga_adj_knk_s_0_             EQU  0F487H
+iga_adj_knk_s_1_             EQU  0F488H
+iga_adj_knk_s_2_             EQU  0F489H
+iga_adj_knk_s_3_             EQU  0F48AH
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=3.0
 state_iv                     EQU  0F48BH
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=3.0
@@ -4530,8 +4530,8 @@ v_igk_acc                    EQU  0F9BEH
 div_vb_avg                   EQU  0F9C0H
 vb_acc                       EQU  0F9C2H
 mtv_pos_sr                   EQU  0F9C4H
-g_f9c6                       EQU  0F9C6H
-lv_ivvt_f9c8                 EQU  0F9C8H
+lshpwm_up_cmp                EQU  0F9C6H
+lshpwm_down_cmp              EQU  0F9C8H
 cps_pwm_base                 EQU  0F9D4H
 cps_pwm_cmp                  EQU  0F9D6H
 maf_pwm_base                 EQU  0F9D8H

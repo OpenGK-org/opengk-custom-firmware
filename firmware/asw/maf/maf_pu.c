@@ -175,7 +175,7 @@ static void start_done(void)
     CatHeat_Coord();
     Calc_ER_Adapt_State();
     Tail_Calc_N_SP_Add_Cat_b92();
-    Reset_Dc2d1_03a();
+    Init_IGA_St_Ramp();
     LS_Up_OBD2_Freq_Gated();
     AcComp_AccIn_Alt();
     if (!TST(obd_sf, 13)) {

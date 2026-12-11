@@ -14,7 +14,7 @@ void Queue_LSH_Down(void) __asm__("QUEUE_LSH_DOWN");
 #define state     lsh_up_bank_1_state_lsh_up
 #define v_efc     lsh_up_bank_1_v_efc_lsh_up
 #define pwm       lsh_up_bank_1_lshpwm_up
-#define pwm_share ZS_U16(g_f9c6)    /* the duty as a share of 493EH */
+#define pwm_share ZS_U16(lshpwm_up_cmp)    /* the duty as a share of 493EH */
 
 static void set_share(void)
 {

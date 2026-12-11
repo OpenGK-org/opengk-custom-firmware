@@ -7,7 +7,7 @@
  * 3 towards the speed and air mass map by at most c_lsh_down_lgrd, 4 the
  * map times the integral factor plus c_lshpwm_down_as, the same ramp,
  * 5 the minimum); on the calls of the second half the duty to the PWM
- * register's value (lv_ivvt_f9c8).
+ * register's value (lshpwm_down_cmp).
  *
  * The integral factor (fac_lshpwm_down_ctl) saturating at its limits sets
  * lv_cam_ad_di_ivvt bit 11, which the next state-4 call consumes: held
@@ -185,7 +185,7 @@ void Task_LSH_Down(void)
         }
         L_B6500();
         if (TST(DI, 12))
-            ZS_U16(lv_ivvt_f9c8) = (unsigned)(((unsigned long)((unsigned)PWM << 8) * 0x493EU) >> 16);
+            ZS_U16(lshpwm_down_cmp) = (unsigned)(((unsigned long)((unsigned)PWM << 8) * 0x493EU) >> 16);
     }
     _putbit(!TST(DI, 12), DI, 12);
 }

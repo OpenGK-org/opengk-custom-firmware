@@ -241,9 +241,9 @@ CC19INT_handler:
         JMPI cc_UC,[R1]
 L_ABE46:                 ; 0xabe46  (pointer target)
         MOV R4,CC19_FE66
-        MOV R2,lv_ivvt_f9c8
+        MOV R2,lshpwm_down_cmp
         MOV R3,#DATA16 0493EH
-        SUB R3,g_f9c6
+        SUB R3,lshpwm_up_cmp
         CMP R2,R3
         JMPR cc_UGT,L_ABE5E
         BCLR state_mtv.02H

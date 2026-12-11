@@ -9,7 +9,7 @@
 void Calc_EFF_IGA(void) __asm__("CALC_EFF_IGA");
 void Calc_IGA_Av(void) __asm__("CALC_IGA_AV");
 void ClrBits_lv_ch_060(void) __asm__("CLRBITS_LV_CH_060");
-void Reset_Dc2d1_03a(void) __asm__("RESET_DC2D1_03A");
+void Init_IGA_St_Ramp(void) __asm__("INIT_IGA_ST_RAMP");
 
 /* iga_er.c */
 void Calc_ER_Std(void) __asm__("CALC_ER_STD");

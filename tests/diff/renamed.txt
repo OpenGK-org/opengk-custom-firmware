@@ -131,3 +131,4 @@ subtract_r12_r13_negate_if_not_rets_r4 Abs_Dif_Wrap
 SignByBit7_fe0f Mul_Q8_S8
 caseD_f0 CC12INT_handler_0280
 caseD_ee SpinHalt_a03c0
+Reset_Dc2d1_03a Init_IGA_St_Ramp

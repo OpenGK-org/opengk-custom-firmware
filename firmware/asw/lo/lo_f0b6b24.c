@@ -52,5 +52,5 @@ void _near Set_LSH_Up_PWM(void)
     r = Div_Ratio_U8_Sat((unsigned)v_efc * v_efc, (unsigned)vb * vb) & 0xFF;
     lshpwm_up = (unsigned char)Mul_S16_Q7_Sat(r, c_fac_v_efc_lsh_up_as);
     lshpwm_up = (unsigned char)Add_Clamp_U8(lshpwm_up, (unsigned)(int)c_lshpwm_as);
-    ZS_U16(g_f9c6) = (unsigned)((unsigned long)((unsigned)lshpwm_up << 8) * 0x493E >> 16);
+    ZS_U16(lshpwm_up_cmp) = (unsigned)((unsigned long)((unsigned)lshpwm_up << 8) * 0x493E >> 16);
 }

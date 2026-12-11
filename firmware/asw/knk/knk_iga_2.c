@@ -72,9 +72,9 @@ void Store_IGA_Knk_Ad_NVM(void)
 
 void Env_IGA_Adj_Knk(void)
 {
-    ZS_U8(lv_iga_f487) = iga_adj_knk_0_ - 0x80;
-    ZS_U8(lv_iga_f488) = iga_adj_knk_1_ - 0x80;
-    ZS_U8(lv_iga_f489) = iga_adj_knk_2_ - 0x80;
-    ZS_U8(lv_iga_f48a) = iga_adj_knk_3_ - 0x80;
-    ZS_U8(lv_knk_f486) = iga_mv_adj_knk - 0x80;
+    ZS_U8(iga_adj_knk_s_0_) = iga_adj_knk_0_ - 0x80;
+    ZS_U8(iga_adj_knk_s_1_) = iga_adj_knk_1_ - 0x80;
+    ZS_U8(iga_adj_knk_s_2_) = iga_adj_knk_2_ - 0x80;
+    ZS_U8(iga_adj_knk_s_3_) = iga_adj_knk_3_ - 0x80;
+    ZS_U8(iga_mv_adj_knk_s) = iga_mv_adj_knk - 0x80;
 }

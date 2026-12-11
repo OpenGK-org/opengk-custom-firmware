@@ -5,7 +5,7 @@
  * c_iga_as, the knock retard at 0F487H..0F48AH; the sum before the knock
  * retard as iga_0..3), held between iga_min and iga_sp_max_1 where the
  * offset is 0; the manual angle (lc_iga_man_act) or, during the start
- * (lv_ch bit 15), the start angle and its ramp (lv_iga_c2d1) instead.
+ * (lv_ch bit 15), the start angle and its ramp (iga_st_ramp) instead.
  * Calc_EFF_IGA runs the angle chain and turns the angle differences into
  * efficiencies through the table at 498AH. Replaces iga_av.a66; L_C0028 is
  * Calc_IGA_Av's tail (the two table words that once named it, at 0A0CE2H
@@ -29,10 +29,10 @@ void Calc_IGA_Av_Gen(void) __asm__("CALC_IGA_AV_GEN");
 #define AV ((unsigned char *)iga_av_0__addr)            /* iga_av_0..3 */
 #define INV ((unsigned char *)iga_er_seg__addr)         /* their complements */
 #define RAW ((unsigned char *)iga_0__addr)              /* iga_0..3 */
-#define KNK ((signed char *)lv_iga_f487__addr)          /* knock retard */
+#define KNK ((signed char *)iga_adj_knk_s_0___addr)          /* knock retard */
 #define AS ((const signed char *)&c_iga_as_0)
-#define c2d1 ZS_U8(lv_iga_c2d1)
-#define c2d7 ZS_U8(lv_iga_c2d7)
+#define st_ramp ZS_U8(iga_st_ramp)
+#define step ZS_U8(div_eff_iga)                 /* the angle chain's steps, 0-9 */
 #define EFF(d) Get_IP_Word_2D_Table_DWord_YByte(IP2D(0x498A), (unsigned char)(d))
 
 /* every cylinder at v */
@@ -68,11 +68,11 @@ void L_C0028(void)
     _putbit(lc_iga_st_ena != 0, lv_iga_tra_knk, 0);
 }
 
-void Reset_Dc2d1_03a(void)
+void Init_IGA_St_Ramp(void)
 {
-    c2d1 = iga_st;
-    ZS_U16(lv_iga_caa6) = Mul_U16_Sat16(iga_st, 10);
-    ZS_U8(lv_iga_c2d2) = Get_IP_Byte_2D_Table_DWord_YByte(IP2D(0x4992), tco);
+    st_ramp = iga_st;
+    ZS_U16(iga_st_ramp_x10) = Mul_U16_Sat16(iga_st, 10);
+    ZS_U8(iga_st_ramp_dec) = Get_IP_Byte_2D_Table_DWord_YByte(IP2D(0x4992), tco);
 }
 
 void ClrBits_lv_ch_060(void)
@@ -115,25 +115,25 @@ void Calc_IGA_AV_CYL(void)
         return;
     /* after the start: no less than its angle, ramped down */
     set_sp_max();
-    ZS_U16(lv_iga_caa6) = Sat_Sub_U16(ZS_U16(lv_iga_caa6), ZS_U8(lv_iga_c2d2));
-    c2d1 = Div_U32_U16_Round(ZS_U16(lv_iga_caa6), 10);
+    ZS_U16(iga_st_ramp_x10) = Sat_Sub_U16(ZS_U16(iga_st_ramp_x10), ZS_U8(iga_st_ramp_dec));
+    st_ramp = Div_U32_U16_Round(ZS_U16(iga_st_ramp_x10), 10);
     if (lc_iga_man_act != 0) {
-        if (c_iga_man > c2d1) {
+        if (c_iga_man > st_ramp) {
             _putbit(0, lv_ch, 15);
             all(c_iga_man);
         } else {
-            all(c2d1);
+            all(st_ramp);
         }
         return;
     }
     for (i = 0; i < 4; i++) {
         unsigned char v = angle(i);
 
-        if (v > c2d1) {
+        if (v > st_ramp) {
             _putbit(0, lv_ch, 15);
             AV[i] = v;
         } else {
-            AV[i] = c2d1;
+            AV[i] = st_ramp;
         }
         sum += AV[i];
         INV[i] = ~AV[i];
@@ -170,7 +170,7 @@ void Calc_EFF_IGA(void)
     Nop_cb6c8();
     Calc_VO_Sp();
     Calc_iga_bas_amp_cor();
-    c = c2d7;
+    c = step;
     if (c == 0 || c == 2 || c == 4 || c == 6 || c == 8)
         Calc_IGA_Temp_Cor();
     Calc_IGA_Bas_Cor();
@@ -181,13 +181,13 @@ void Calc_EFF_IGA(void)
             eff_iga_min = 0x8000;
             eff_iga_bas_cor = 0x8000;
         } else {
-            iga_bas_cor_knk_add = Add_Clamp_U8(iga_bas_cor, ZS_S8(lv_knk_f486));
+            iga_bas_cor_knk_add = Add_Clamp_U8(iga_bas_cor, ZS_S8(iga_mv_adj_knk_s));
             iga_dif_bas = Sat_Sub_U8(iga_ref_cor, iga_bas_cor_knk_add);
             eff_iga_bas_cor = EFF(iga_dif_bas);
             eff_iga_min = EFF(iga_dif_min);
         }
     }
-    if (c2d7 == 0)
+    if (step == 0)
         Calc_IGA_Min_TEG();
     Calc_EFF_IGA_SP();
     Calc_IGA_Dif_Min_Ext_Lim();
@@ -201,7 +201,7 @@ void Calc_EFF_IGA(void)
             iga_dif_av = Sat_Sub_U8(iga_ref_cor, iga_av_mv);
             eff_iga_av = EFF(iga_dif_av);
             /* the knock retard's filter, by c_crlc_iga_knk */
-            k = Sat_Sub_S16((int)((unsigned)ZS_S8(lv_knk_f486) << 8), (int)((unsigned)iga_mv_knk_fil << 8)) >> 8;
+            k = Sat_Sub_S16((int)((unsigned)ZS_S8(iga_mv_adj_knk_s) << 8), (int)((unsigned)iga_mv_knk_fil << 8)) >> 8;
             iga_mv_knk_fil = Sat_Add_S8(iga_mv_knk_fil, (signed char)Mul_Q8_S8((signed char)k, c_crlc_iga_knk));
             iga_bas_cor_knk_fil = Add_Clamp_U8(iga_bas_cor, iga_mv_knk_fil);
             iga_dif_bas_knk_fil = Sat_Sub_U8(iga_ref_cor, iga_bas_cor_knk_fil);
@@ -210,6 +210,6 @@ void Calc_EFF_IGA(void)
     }
     Calc_MPL_IGA_ACT();
     Calc_TD_Dwell_Base_2();
-    if (++c2d7 >= 10)
-        c2d7 = 0;
+    if (++step >= 10)
+        step = 0;
 }

@@ -14,7 +14,7 @@ void Queue_LS_Down_ReadyCheck(void) __asm__("QUEUE_LS_DOWN_READYCHECK");
 #define t_lim      lam_bank_1_lsh_down_struct_t_lshpwm_down_lim
 #define pwm        lam_bank_1_lsh_down_struct_lshpwm_down
 #define fac_ctl    lam_bank_1_lsh_down_struct_fac_lshpwm_down_ctl
-#define pwm_share  ZS_U16(lv_ivvt_f9c8)    /* the duty as a share of 493EH */
+#define pwm_share  ZS_U16(lshpwm_down_cmp)    /* the duty as a share of 493EH */
 
 static void set_share(void)
 {
