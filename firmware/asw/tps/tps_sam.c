@@ -44,8 +44,8 @@ void Calc_TPS_ErrSubst(void)
     _putbit(0, det, 13);
     _putbit(0, det, 12);
     ctr_tps_noise = 0;
-    ZS_U16(lv_tps_cdd4) = 0;
-    ZS_U16(lv_tps_cdd2) = 0;
+    ZS_U16(t_tps_noise_3) = 0;
+    ZS_U16(t_tps_noise_2) = 0;
     t_tps_noise_1 = 0;
     ZS_U8(tps_mes_prev) = (unsigned char)((ZS_U16(adc_tps) & 0x03FF) >> 2);
     Acq_TPS_Mes_Mon();

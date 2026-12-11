@@ -27,8 +27,8 @@ unsigned _near Acq_VehicleSpeed(unsigned char *p) __asm__("ACQ_VEHICLESPEED");
 #define result ZS_U8(dtc_test_result)
 #define DET lv_err_tps_det
 #define GRP ZS_U16(dtc_ncpl_0_)
-#define NOISE_T2 ZS_U16(lv_tps_cdd2)
-#define NOISE_T4 ZS_U16(lv_tps_cdd4)
+#define NOISE_T2 ZS_U16(t_tps_noise_2)       /* from c_t_tps_noise_2 */
+#define NOISE_T4 ZS_U16(t_tps_noise_3)       /* from c_t_tps_noise_3 */
 #define TMP_LO ZS_U16(tmp32_lo)
 #define TMP_HI ZS_U16(tmp32_hi)
 #define NUM_LO ZS_U16(vs_div_num_lo)

@@ -2695,8 +2695,8 @@ rate_rbm_tco_stuck_rng       EQU  0CDCCH
 t_tco_min_tia_plaus          EQU  0CDCEH
 ;@a2l MEASUREMENT UWORD conv=cv_none_92 fmt=7.5
 rate_rbm_tia_plaus           EQU  0CDD0H
-lv_tps_cdd2                  EQU  0CDD2H
-lv_tps_cdd4                  EQU  0CDD4H
+t_tps_noise_2                EQU  0CDD2H
+t_tps_noise_3                EQU  0CDD4H
 ;@a2l MEASUREMENT SWORD conv=cv_v_2 fmt=5.4
 tps_mes_dif                  EQU  0CDD6H
 vs_fac                       EQU  0CDD8H
