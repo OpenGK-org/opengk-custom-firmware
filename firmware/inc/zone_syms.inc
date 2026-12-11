@@ -149,7 +149,6 @@ dtc_rly_cond2                DEFA 0FDAEH
 can_sched_flags0             DEFA 0FDB0H
 can_sched_flags2             DEFA 0FDB2H
 can_sched_flags1             DEFA 0FDB4H
-g_fdc0                       DEFA 0FDC0H
 inj_cc_13                    DEFA 0FDFEH
 
 ; --- named RAM/XRAM/cal data (16-bit operand values) ---
@@ -825,14 +824,14 @@ state_rbm_leak_small         EQU  0C394H
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=2.0
 state_rbm_leak_large         EQU  0C395H
 g_c396                       EQU  0C396H
-g_c397                       EQU  0C397H
+idx_dtp_ring                 EQU  0C397H
 ;@a2l MEASUREMENT UBYTE conv=cv_none_72
 cdn_state_diagcp             EQU  0C398H
-g_c399                       EQU  0C399H
-g_c39a                       EQU  0C39AH
+ctr_prs_dyn_ok_diagcp        EQU  0C399H
+ctr_dtp_rec_diagcp           EQU  0C39AH
 ;@a2l MEASUREMENT UBYTE conv=cv_l fmt=6.2
 diagcp_vol_cor               EQU  0C39BH
-g_c39c                       EQU  0C39CH
+abc_cps_mecha                EQU  0C39CH
 ;@a2l MEASUREMENT UBYTE conv=cv_km_per_h fmt=4.2
 vs_dtp_max_diag              EQU  0C39DH
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=3.0
@@ -2901,7 +2900,7 @@ lam_mv_1_diagcp              EQU  0CFB4H
 ti_add_ad_diagcp             EQU  0CFB6H
 ;@a2l MEASUREMENT UWORD conv=cv_v_5 fmt=5.3
 v_dtp_mes                    EQU  0CFB8H
-g_cfba                       EQU  0CFBAH
+dtp_sword_old                EQU  0CFBAH
 ;@a2l MEASUREMENT UWORD conv=cv_v_5 fmt=5.3
 v_dtp_dif_diag               EQU  0CFBCH
 ;@a2l MEASUREMENT UWORD conv=cv_kg_per_h fmt=6.4
@@ -2912,18 +2911,16 @@ t_ast_evap_rbm               EQU  0CFC0H
 v_dtp                        EQU  0CFC2H
 ;@a2l MEASUREMENT SWORD conv=cv_hpa_2 fmt=8.3
 dtp_mv                       EQU  0CFC4H
-g_cfc6                       EQU  0CFC6H
-g_cfc8                       EQU  0CFC8H
+dtp_sum_ring                 EQU  0CFC6H
 ;@a2l MEASUREMENT SWORD conv=cv_hpa_2 fmt=8.3
 dtp_ofs                      EQU  0CFCAH
 ;@a2l MEASUREMENT SWORD conv=cv_hpa_2 fmt=8.3
 dtp_mv_dyw                   EQU  0CFCCH
 ;@a2l MEASUREMENT SWORD conv=cv_hpa_2 fmt=8.3
 dtp_dif_dyw                  EQU  0CFCEH
-g_cfd0                       EQU  0CFD0H
-g_cfd2                       EQU  0CFD2H
-g_cfd4                       EQU  0CFD4H
-g_cfd6                       EQU  0CFD6H
+dtp_max_prs_dyn              EQU  0CFD0H
+dtp_min_prs_dyn              EQU  0CFD2H
+dtp_sum_diagcp               EQU  0CFD4H
 ;@a2l MEASUREMENT SWORD conv=cv_hpa_2 fmt=8.3
 dtp_cor                      EQU  0CFD8H
 ;@a2l MEASUREMENT SWORD conv=cv_hpa_2 fmt=8.3
@@ -2934,7 +2931,7 @@ dtp_dif_act_grd_diagcp       EQU  0CFDCH
 t_dtp_grd_diagcp             EQU  0CFDEH
 ;@a2l MEASUREMENT SWORD conv=cv_hpa_per_s_3 fmt=8.3
 dtp_grd                      EQU  0CFE0H
-g_cfe2                       EQU  0CFE2H
+dtp_mv_old_evac              EQU  0CFE2H
 ;@a2l MEASUREMENT UWORD conv=cv_mg_per_stk_2 fmt=4.0
 maf_mmv_diagcp               EQU  0CFE4H
 ;@a2l MEASUREMENT SWORD conv=cv_hpa_2 fmt=8.3
@@ -2951,17 +2948,15 @@ dtp_evac_slop_mmv_min        EQU  0CFEEH
 dtp_evac_slop_mmv_dif        EQU  0CFF0H
 ;@a2l MEASUREMENT SWORD conv=cv_hpa_per_s fmt=8.3
 dtp_slop                     EQU  0CFF2H
-g_cff4                       EQU  0CFF4H
+dtp_mv_per_sword_old         EQU  0CFF4H
 ;@a2l MEASUREMENT UWORD conv=cv_none fmt=5.0
 ctr_sum_dtp                  EQU  0CFF6H
 ;@a2l MEASUREMENT UWORD conv=cv_none fmt=5.0
 tot_sum_dtp                  EQU  0CFF8H
 ;@a2l MEASUREMENT SLONG conv=cv_none_110 fmt=12.2
 tot_dif_sig_bas              EQU  0CFFAH
-g_cffc                       EQU  0CFFCH
 ;@a2l MEASUREMENT SLONG conv=cv_none_110 fmt=12.2
 tot_dif_sig_diag             EQU  0CFFEH
-g_d000                       EQU  0D000H
 ;@a2l MEASUREMENT UWORD conv=cv_none_18 fmt=8.5
 diagcp_mdl_bas               EQU  0D002H
 ;@a2l MEASUREMENT UWORD conv=cv_none_18 fmt=8.5
@@ -3021,7 +3016,7 @@ dtp_mv_mod_6_sword           EQU  0D038H
 dtp_sword                    EQU  0D03AH
 ;@a2l MEASUREMENT SBYTE conv=cv_hpa_9 fmt=8.3
 dtp_sbyte_1_                 EQU  0D03BH
-g_d03c                       EQU  0D03CH
+dtp_mv_evac_end              EQU  0D03CH
 ;@a2l MEASUREMENT UWORD conv=cv_none_92 fmt=7.5
 rate_rbm_vls_up_plaus        EQU  0D03EH
 ;@a2l MEASUREMENT UWORD conv=cv_none_92 fmt=7.5
@@ -3177,21 +3172,21 @@ diag_d2d2                    EQU  0D2D2H
 dtc_st_cps                   EQU  0D2E0H
 dtc_done_m06_cp_cps          EQU  0D2E4H
 dtc_done_cp_4                EQU  0D2EEH
-g_d2fc                       EQU  0D2FCH
-g_d301                       EQU  0D301H
-diag_d30a                    EQU  0D30AH
-diag_d318                    EQU  0D318H
+dtc_done_dtp_sens            EQU  0D2FCH
+dtc_abc_dtp_con              EQU  0D301H
+dtc_done_dtp_con             EQU  0D30AH
+dtc_done_dtp_noise           EQU  0D318H
 dtc_done_m06_cp_dia2         EQU  0D31CH
 dtc_done_cp_0                EQU  0D326H
-g_d328                       EQU  0D328H
+dtc_trip_cp_0                EQU  0D328H
 dtc_done_m06_cp_dia          EQU  0D32AH
 dtc_done_cp_1                EQU  0D334H
-g_d336                       EQU  0D336H
+dtc_trip_cp_1                EQU  0D336H
 dtc_done_m06_cp_dtp          EQU  0D338H
 dtc_done_cp_2                EQU  0D342H
-g_d344                       EQU  0D344H
+dtc_trip_cp_2                EQU  0D344H
 dtc_done_cp_3                EQU  0D350H
-g_d352                       EQU  0D352H
+dtc_trip_cp_3                EQU  0D352H
 dtc_st_sov                   EQU  0D35EH
 g_d36c                       EQU  0D36CH
 dtc_st_inj_cyl0              EQU  0D370H
@@ -3978,7 +3973,6 @@ crank_tim_9                  EQU  0F5DAH
 crank_tim_10                 EQU  0F5DBH
 crank_tim_11                 EQU  0F5DCH
 crank_tim_12                 EQU  0F5DDH
-g_f5e6                       EQU  0F5E6H
 capcom_6                     EQU  0F5E7H
 capcom_7                     EQU  0F5E8H
 capcom_8                     EQU  0F5E9H

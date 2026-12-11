@@ -88,11 +88,12 @@ void _near DiagCP_SetFaultState(unsigned char r) __asm__("DIAGCP_SETFAULTSTATE")
 #define CAT    ZS_U16(lv_cat_f874)
 #define STEP_TMR   ZS_U16(tmr_step_diagcp)
 #define SUMDIA sum_obd_diag_ram_sum_diagcp
-/* the leak DTCs: record, DTC table entry, the bit for lv_cps_err and the group */
+/* the leak DTCs: record, DTC table entry, the bit for lv_cps_err and the group;
+   TRIP the record's trip counter (+0CH, dtc_debounced.c) */
 #define REC(k)  (0xD31CU + 14U * (k))
 #define DTC(k)  (0x55CAU + 0x16U * (k))
 #define LEAK_BIT(k) (0x400U << (k))
-#define STAT(k) (*(volatile unsigned char *)(REC(k) + 12U))     /* g_d328 ... g_d352 */
+#define TRIP(k) (*(volatile unsigned char *)(REC(k) + 12U))     /* dtc_trip_cp_0 ... _3 */
 #define OTHERS(k) (0x3C00U & ~LEAK_BIT(k))
 
 /* event 33h into the ring at 0F64EH (32 entries; full drops the oldest) */
@@ -112,7 +113,7 @@ static _Bool any_fault(void)
            TST(lv_cam_err, 0) || TST(lv_cam_err, 1) || TST(lv_lam_lim_1_err, 3) ||
            TST(lv_lam_lim_1_err, 5) || TST(lv_lam_lim_1_err, 6) || TST(lv_lam_lim_1_err, 13) ||
            TST(lv_lam_lim_1_err, 7) || TST(lv_lam_lim_1_err, 11) || TST(lv_cps_err, 4) ||
-           TST(lv_cps_err, 7) || ZS_U8(g_d301) != 0 || TST(lv_cps_err, 5) || TST(lv_cps_err, 15) ||
+           TST(lv_cps_err, 7) || ZS_U8(dtc_abc_dtp_con) != 0 || TST(lv_cps_err, 5) || TST(lv_cps_err, 15) ||
            TST(lv_cps_err, 14) || TST(lv_cam_err, 2) || TST(lv_cam_err, 3) ||
            (lv_dur_igc_0_err & 0xFF) != 0 || TST(lv_er_carb_b4, 4);
 }
@@ -187,13 +188,13 @@ void _near DiagCP_CDN_Check(void)
         _putbit(1, NOK, 2);
     t_diagcp = 0;
     intr_state_diagcp = 0;
-    ZS_U8(g_c39a) = 0;
-    ZS_U8(g_c399) = 0;
+    ZS_U8(ctr_dtp_rec_diagcp) = 0;
+    ZS_U8(ctr_prs_dyn_ok_diagcp) = 0;
     dtp_mv_per_sword = 0;
     t_dtp_grd_diagcp = 0;
     _putbit(0, NOK, 1);
     ZS_U16(tmr_dly_eol_diagcp) = 0;
-    ZS_U8(g_c39c) = 0;
+    ZS_U8(abc_cps_mecha) = 0;
     _putbit(1, RATIO2, 10);
     state_diagcp = 1;
 }
@@ -287,18 +288,18 @@ static void maf_base(unsigned k)
 /* the pressure summed for its mean over a step (until the timer ends) */
 static void sum_dtp(void)
 {
-    ZS_S32(g_cfd4) += dtp_sword;
+    ZS_S32(dtp_sum_diagcp) += dtp_sword;
     ctr_sum_dtp++;
 }
 
 /* the step's mean (dtp_mv_per_sword) and, from the second step, its slope */
 static _Bool slope(unsigned char t)
 {
-    ZS_S16(g_cff4) = dtp_mv_per_sword;
-    dtp_mv_per_sword = Div_S32_S16_Round(ZS_S32(g_cfd4), (int)ctr_sum_dtp);
-    if (ZS_U8(g_c39a) < 2)
+    ZS_S16(dtp_mv_per_sword_old) = dtp_mv_per_sword;
+    dtp_mv_per_sword = Div_S32_S16_Round(ZS_S32(dtp_sum_diagcp), (int)ctr_sum_dtp);
+    if (ZS_U8(ctr_dtp_rec_diagcp) < 2)
         return 0;
-    dtp_slop = Div_S16_Round_Sat(Sat_Sub_S16(dtp_mv_per_sword, ZS_S16(g_cff4)), (unsigned)t - 1);
+    dtp_slop = Div_S16_Round_Sat(Sat_Sub_S16(dtp_mv_per_sword, ZS_S16(dtp_mv_per_sword_old)), (unsigned)t - 1);
     return 1;
 }
 
@@ -306,23 +307,23 @@ static _Bool slope(unsigned char t)
 void _near DiagCP_St0_Precond(void)
 {
     if (idle()) {
-        ZS_S16(g_cfd0) = dtp_sword;
-        ZS_S16(g_cfd2) = dtp_sword;
-        ZS_U8(g_c399)++;
-        ZS_U8(g_c39a)++;
+        ZS_S16(dtp_max_prs_dyn) = dtp_sword;
+        ZS_S16(dtp_min_prs_dyn) = dtp_sword;
+        ZS_U8(ctr_prs_dyn_ok_diagcp)++;
+        ZS_U8(ctr_dtp_rec_diagcp)++;
         _putbit(1, ACT, 7);
         _putbit(1, ACT, 6);
         ctr_sum_dtp = 0;
-        ZS_S32(g_cfd4) = 0;
+        ZS_S32(dtp_sum_diagcp) = 0;
         start(c_t_1_dif_diagcp);
         return;
     }
     if (!TST(RATIO2, 9)) {
-        if (dtp_sword > ZS_S16(g_cfd0))
-            ZS_S16(g_cfd0) = dtp_sword;
-        else if (dtp_sword < ZS_S16(g_cfd2))
-            ZS_S16(g_cfd2) = dtp_sword;
-        dtp_dif_prs_dyn_sword = Sat_Sub_S16(ZS_S16(g_cfd0), ZS_S16(g_cfd2));
+        if (dtp_sword > ZS_S16(dtp_max_prs_dyn))
+            ZS_S16(dtp_max_prs_dyn) = dtp_sword;
+        else if (dtp_sword < ZS_S16(dtp_min_prs_dyn))
+            ZS_S16(dtp_min_prs_dyn) = dtp_sword;
+        dtp_dif_prs_dyn_sword = Sat_Sub_S16(ZS_S16(dtp_max_prs_dyn), ZS_S16(dtp_min_prs_dyn));
         if (dtp_dif_prs_dyn_sword > c_dtp_dif_max_diagcp) {
             _putbit(0, ACT, 7);
             intr_state_diagcp |= 0x20;
@@ -336,8 +337,8 @@ void _near DiagCP_St0_Precond(void)
     if ((int)Abs_S16_Simple(dtp_slop) >= c_dtp_slop_max)
         _putbit(0, ACT, 6);
     if (TST(ACT, 7) && TST(ACT, 6)) {
-        if (ZS_U8(g_c39a) < c_max_prs_dyn_diagcp || ZS_U8(g_c399) == c_min_prs_dyn_diagcp) {
-            if (ZS_U8(g_c399) < c_min_prs_dyn_diagcp)
+        if (ZS_U8(ctr_dtp_rec_diagcp) < c_max_prs_dyn_diagcp || ZS_U8(ctr_prs_dyn_ok_diagcp) == c_min_prs_dyn_diagcp) {
+            if (ZS_U8(ctr_prs_dyn_ok_diagcp) < c_min_prs_dyn_diagcp)
                 return;
             intr_state_diagcp &= 0xFFDF;
             state_diagcp = 2;
@@ -347,8 +348,8 @@ void _near DiagCP_St0_Precond(void)
         }
         return;
     }
-    ZS_U8(g_c399) = 0;
-    if (ZS_U8(g_c39a) >= c_max_prs_dyn_diagcp)
+    ZS_U8(ctr_prs_dyn_ok_diagcp) = 0;
+    if (ZS_U8(ctr_dtp_rec_diagcp) >= c_max_prs_dyn_diagcp)
         DiagCP_Noise_Abort();
 }
 
@@ -450,15 +451,15 @@ void _near DiagCP_St5(void)
         tot_dif_sig_bas = Calc_DiagCP_Dtp(dtp_cor, ctr_sum_dtp, tot_dif_sig_bas);
         ctr_sum_dtp++;
         if (dtp_dif_cor_sword >= c_dtp_dif_cps_diagcp) {
-            if (ZS_U8(g_c39c) != 0)
-                ZS_U8(g_c39c)--;
+            if (ZS_U8(abc_cps_mecha) != 0)
+                ZS_U8(abc_cps_mecha)--;
             return;
         }
-        n = (unsigned char)Sat_Add_U8(ZS_U8(g_c39c), c_abc_inc_cps_mecha);
-        ZS_U8(g_c39c) = n;
+        n = (unsigned char)Sat_Add_U8(ZS_U8(abc_cps_mecha), c_abc_inc_cps_mecha);
+        ZS_U8(abc_cps_mecha) = n;
         if (n < c_abc_max_cps_mecha)
             return;
-        ZS_U8(g_c39c) = c_abc_max_cps_mecha;
+        ZS_U8(abc_cps_mecha) = c_abc_max_cps_mecha;
         dtp_dif_cor_mod_6_sword = dtp_mv;
         ZS_U8(dtc_test_result) = 8;
         upd(0xD2E4, 0x5572, 0x40);
@@ -507,17 +508,17 @@ static void evac_leak(void)
 {
     leak8(2);
     intr_state_diagcp |= 0x2000;
-    if (STAT(2) == 3) {
+    if (TRIP(2) == 3) {
         both(LEAK_BIT(1));
         both(LEAK_BIT(0));
     }
-    if (STAT(3) != 0) {
+    if (TRIP(3) != 0) {
         leak8(3);
         both(OTHERS(3));
     } else {
         both(LEAK_BIT(3));
     }
-    if (STAT(1) != 0) {
+    if (TRIP(1) != 0) {
         leak8(1);
         both(OTHERS(1));
     } else {
@@ -528,7 +529,7 @@ static void evac_leak(void)
 /* the evacuation's end with a leak: the counter, the state 12 */
 static void evac_end(void)
 {
-    if (STAT(0) != 0) {
+    if (TRIP(0) != 0) {
         leak8(0);
         both(OTHERS(0));
     } else {
@@ -575,11 +576,11 @@ static void evac_inc(void)
         dtp_mv_ref = 0;
         return;
     }
-    if (!TST(RATIO2, 12) && Sat_Sub_S16(dtp_mv, ZS_S16(g_cfe2)) >= c_dtp_mv_evac_dif &&
+    if (!TST(RATIO2, 12) && Sat_Sub_S16(dtp_mv, ZS_S16(dtp_mv_old_evac)) >= c_dtp_mv_evac_dif &&
         dtp_mv >= c_dtp_mv_evac_thd) {
         if (t_dly_dtp_evac_inc == 0) {
             t_dly_dtp_evac_inc = c_t_dtp_mv_evac_inc;
-            dtp_mv_ref = ZS_S16(g_cfe2);
+            dtp_mv_ref = ZS_S16(dtp_mv_old_evac);
             _putbit(1, RATIO2, 12);
             _putbit(0, NOK, 3);
         }
@@ -619,7 +620,7 @@ void _near DiagCP_St7_EvacLeakMeas(void)
         _putbit(0, RATIO2, 12);
         dtp_mv_ref = 0;
         t_dly_dtp_evac_inc = 0;
-        ZS_S16(g_cfe2) = dtp_mv;
+        ZS_S16(dtp_mv_old_evac) = dtp_mv;
         dtp_evac_mmv = dtp_sword;
         dtp_evac_slop = 0;
         dtp_evac_slop_mmv = 0;
@@ -633,7 +634,7 @@ void _near DiagCP_St7_EvacLeakMeas(void)
     if (t_dtp_grd_diagcp < c_t_dtp_grd_diagcp)
         evac_grd();
     evac_inc();
-    ZS_S16(g_cfe2) = dtp_mv;
+    ZS_S16(dtp_mv_old_evac) = dtp_mv;
     if (TST(NOK, 6)) {
         Calc_DiagCP_Evac_Slop();
     } else {
@@ -647,17 +648,17 @@ void _near DiagCP_St7_EvacLeakMeas(void)
         } else {
             leak8(3);
             intr_state_diagcp |= 0x2000;
-            if (STAT(3) == 3) {
+            if (TRIP(3) == 3) {
                 both(LEAK_BIT(1));
                 both(LEAK_BIT(0));
             }
-            if (STAT(2) != 0) {
+            if (TRIP(2) != 0) {
                 leak8(2);
                 both(OTHERS(2));
             } else {
                 both(LEAK_BIT(2));
             }
-            if (STAT(1) != 0) {
+            if (TRIP(1) != 0) {
                 leak8(1);
                 both(OTHERS(1));
             } else {
@@ -684,7 +685,7 @@ void _near DiagCP_St7_EvacLeakMeas(void)
         evac_end();
         return;
     }
-    ZS_S16(g_d03c) = dtp_mv;
+    ZS_S16(dtp_mv_evac_end) = dtp_mv;
     leak(3);
     M06 &= ~LEAK_BIT(3);
     flow_sp_cps_ext = 0;
@@ -692,7 +693,7 @@ void _near DiagCP_St7_EvacLeakMeas(void)
     stop();
     _putbit(1, ACT, 0);
     state_diagcp = 9;
-    ZS_U8(g_c39a) = 0;
+    ZS_U8(ctr_dtp_rec_diagcp) = 0;
     dtp_mv_per_sword = dtp_mv;
 }
 
@@ -720,11 +721,11 @@ void _near DiagCP_St8(void)
         tot_sum_dtp = (unsigned)c_t_2_diagcp << 1;
         return;
     }
-    if (ZS_U8(g_c39a) >= c_max_dtp_rec_diagcp) {
+    if (ZS_U8(ctr_dtp_rec_diagcp) >= c_max_dtp_rec_diagcp) {
         diagcp_ar = 0;
         diagcp_dia = 0;
         diagcp_dia_mod_6 = 0;
-        dtp_mv_mod_6_sword = ZS_S16(g_d03c);
+        dtp_mv_mod_6_sword = ZS_S16(dtp_mv_evac_end);
         leak(1);
         leak(0);
         leak(2);
@@ -737,7 +738,7 @@ void _near DiagCP_St8(void)
     if (idle()) {
         _putbit(1, ACT, 6);
         ctr_sum_dtp = 0;
-        ZS_S32(g_cfd4) = 0;
+        ZS_S32(dtp_sum_diagcp) = 0;
         start(c_t_2_dif_diagcp);
         return;
     }
@@ -746,7 +747,7 @@ void _near DiagCP_St8(void)
         return;
     }
     stop();
-    ZS_U8(g_c39a)++;
+    ZS_U8(ctr_dtp_rec_diagcp)++;
     if (!slope(c_t_2_dif_diagcp))
         return;
     if (dtp_slop >= c_dtp_slop_min)
@@ -779,7 +780,7 @@ void _near DiagCP_St9_ModelEval(void)
         state_diagcp = 15;
         return;
     }
-    dtp_mv_mod_6_sword = ZS_S16(g_d03c);
+    dtp_mv_mod_6_sword = ZS_S16(dtp_mv_evac_end);
     _putbit(0, NOK, 7);
     if (diagcp_dia <= c_diagcp_dia_min) {
         diagcp_dia_mod_6 = diagcp_dia;
@@ -798,14 +799,14 @@ void _near DiagCP_St9_ModelEval(void)
             diagcp_dia_mod_6 = diagcp_dia;
             leak8(1);
             intr_state_diagcp |= 0x2000;
-            if (STAT(1) == 3)
+            if (TRIP(1) == 3)
                 both(OTHERS(1));
-            if (STAT(2) != 0) {
+            if (TRIP(2) != 0) {
                 leak8(2);
                 both(LEAK_BIT(1));
                 both(LEAK_BIT(0));
             }
-            if (STAT(0) != 0)
+            if (TRIP(0) != 0)
                 leak8(0);
             else
                 both(LEAK_BIT(0));
@@ -816,14 +817,14 @@ void _near DiagCP_St9_ModelEval(void)
             diagcp_dia_mod_6 = diagcp_dia;
             leak8(0);
             intr_state_diagcp |= 0x2000;
-            if (STAT(0) == 3)
+            if (TRIP(0) == 3)
                 both(OTHERS(0));
-            if (STAT(2) != 0) {
+            if (TRIP(2) != 0) {
                 leak8(2);
                 both(LEAK_BIT(1));
                 both(LEAK_BIT(0));
             }
-            if (STAT(1) != 0)
+            if (TRIP(1) != 0)
                 leak8(1);
             else
                 both(LEAK_BIT(1));
@@ -918,13 +919,13 @@ void _near DiagCP_VapCheck_Fault(void)
                 diagcp_dia_mod_6 = diagcp_dia;
                 leak8(0);
                 intr_state_diagcp |= 0x2000;
-                if (STAT(0) == 3)
+                if (TRIP(0) == 3)
                     both(OTHERS(0));
-                if (STAT(2) != 0) {
+                if (TRIP(2) != 0) {
                     leak8(2);
                     both(OTHERS(2));
                 }
-                if (STAT(1) != 0) {
+                if (TRIP(1) != 0) {
                     leak8(1);
                     both(OTHERS(1));
                 } else {
@@ -1103,7 +1104,7 @@ unsigned long _near DiagCP_Calc_DtpDyw(unsigned lim)
 {
     unsigned char r;
 
-    dtp_mv_dyw = (dtp_sword >> 1) + ((int)ZS_U16(g_cfba) >> 1);
+    dtp_mv_dyw = (dtp_sword >> 1) + ((int)ZS_U16(dtp_sword_old) >> 1);
     dtp_dif_dyw = Sat_Sub_S16(dtp_mv_dyw, dtp_sword);
     if (Abs_S16(dtp_dif_dyw) < lim) {
         _putbit(1, RATIO2, 15);

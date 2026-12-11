@@ -47,7 +47,7 @@ def dyw(rng):
     p = rng.randint(-0x8000, 0x7FFF)
     q = rng.choice((p + rng.randint(-40, 40), rng.randint(-0x8000, 0x7FFF)))
     step = abs(((q >> 1) + (p >> 1)) - p)
-    return {ram("dtp_sword"): w(p), ram("g_cfba"): w(q),
+    return {ram("dtp_sword"): w(p), ram("dtp_sword_old"): w(q),
             "R12": rng.choice((step, step + 1, step - 1, rng.getrandbits(16))) & 0xFFFF,
             ram("lv_err_maf_tps_ratio_2"): w(rng.getrandbits(16))}
 

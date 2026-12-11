@@ -22,7 +22,7 @@ void DiagCP_SetDTC_d300(unsigned which, unsigned fault) __asm__("DIAGCP_SETDTC_D
 #define RING ((unsigned *)0xF7EEU)
 #define DTP_RING ((int *)0xF80EU)
 #define IDX ZS_U8(idx_cp_prs_ring)
-#define DTP_IDX ZS_U8(g_c397)
+#define DTP_IDX ZS_U8(idx_dtp_ring)
 #define result ZS_U8(dtc_test_result)
 #define GRP ZS_U16(dtc_st_grp_cp)
 #define F874 ZS_U16(lv_cat_f874)
@@ -55,7 +55,7 @@ void _near Delay_Dc397(int p)
     } while (0)
 #define SENSOR() do { \
         DTC_Update_Debounced(0xD2F2, 0x5588, c_abc_inc_dtp_sens, c_abc_max_dtp_sens); \
-        DONE(7, g_d2fc, 0xFF7F); \
+        DONE(7, dtc_done_dtp_sens, 0xFF7F); \
     } while (0)
 #define SOV() do { \
         DTC_Update_Debounced(0xD362, 0x5638, c_abc_inc_sov_mecha, c_abc_max_sov_mecha); \
@@ -164,7 +164,7 @@ void DiagCP_Acq_Dtp(void)
         DiagCP_SetDTC_d300(1, 1);
         cdn_dtp_noise_state_diag = 4;
     }
-    ZS_S16(g_cfba) = dtp_sword;
+    ZS_S16(dtp_sword_old) = dtp_sword;
     Get_IP_Word_Y_Axis(CAL_AT(ldp_v_dtp_ip_dtp), v_dtp);
     dtp_sword = Sat_Sub_S16((int)(Get_IP_Word_2D_Table(CAL_AT(ip_dtp__v_dtp)) + 0x8000U), dtp_ofs);
     DTP_RING[DTP_IDX] = dtp_sword;
@@ -175,17 +175,17 @@ void DiagCP_Acq_Dtp(void)
         i--;
         sum += DTP_RING[i];
     } while (i != 0);
-    ZS_S32(g_cfc6) = sum;
+    ZS_S32(dtp_sum_ring) = sum;
     dtp_mv = (int)Div_S32_Signed(sum, 4);
 }
 
 #define CON() do { \
         DTC_Update_Debounced(0xD300, 0x559E, c_abc_inc_dtp_con, c_abc_max_dtp_con); \
-        DONE(8, diag_d30a, 0xFEFF); \
+        DONE(8, dtc_done_dtp_con, 0xFEFF); \
     } while (0)
 #define NOISE() do { \
         DTC_Update_Immediate(0xD30E, 0x55B4); \
-        DONE(9, diag_d318, 0xFDFF); \
+        DONE(9, dtc_done_dtp_noise, 0xFDFF); \
     } while (0)
 
 /* which 0: the plausibility DTC, 1: the noise DTC (debounced here) */

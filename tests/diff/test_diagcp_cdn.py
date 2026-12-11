@@ -40,14 +40,14 @@ def inputs(rng):
         # no fault, or one
         for n in FAULTS:
             v[ram(n)] = w(0)
-        v[ram("g_d301")] = b(0)
+        v[ram("dtc_abc_dtp_con")] = b(0)
         r = rng.random()
         if r < 0.3:
             v[ram(rng.choice(FAULTS))] = w(1 << rng.randint(0, 15))
         elif r < 0.4:
-            v[ram("g_d301")] = b(1)
+            v[ram("dtc_abc_dtp_con")] = b(1)
     else:
-        v[ram("g_d301")] = b(rng.choice((0, 1)))
+        v[ram("dtc_abc_dtp_con")] = b(rng.choice((0, 1)))
     for k, n, bits in (("c_tam_min_diagcp", "tam_min_diagcp", 8), ("c_cl_mmv_max_eol", "cl_mmv_diagcp", 16),
                        ("c_vs_max_diagcp", "vs_rr", 8), ("c_cl_mmv_pl_diagcp", "cl_mmv", 16),
                        ("c_rel_flow_min_cp_diagcp", "rel_flow_cps", 16),
@@ -91,7 +91,7 @@ def inputs(rng):
         # its limit
         for n in FAULTS:
             v[ram(n)] = w(0)
-        v[ram("g_d301")] = b(0)
+        v[ram("dtc_abc_dtp_con")] = b(0)
         for n, clr, st in (("lv_cdn_diag_maf_dif_ch_int", 0x800, 0), ("lv_pl", 0x10, 0),
                            ("lv_err_maf_tps_ratio_2", 0x400, 0), ("lv_cp_set_close", 0x40, 0),
                            ("lv_diagcp_cdn_nok", 0x3, 0), ("can_fd58", 0, 0x1000), ("lv_err_pres_mwss", 0x800, 0)):

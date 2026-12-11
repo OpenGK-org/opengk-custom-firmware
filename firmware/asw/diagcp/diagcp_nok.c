@@ -74,7 +74,7 @@ void DiagCP_Precond(void)
         eol_state_diagcp = 0;
         t_pl_diagcp = c_t_1_pl_diagcp;
         _putbit(0, nok, 0);
-        ZS_U16(g_cff4) = 0;
+        ZS_U16(dtp_mv_per_sword_old) = 0;
         dtp_mv_per_sword = 0;
         _putbit(0, nok, 2);
     }

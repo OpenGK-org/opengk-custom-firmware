@@ -33,7 +33,7 @@ def inputs(rng):
     near = lambda x, d=2: (x + rng.randint(-d, d)) & 0xFFFF   # noqa: E731
     vdtp = rng.choice((mean, rng.getrandbits(10)))
     v = {0xF7EE: b"".join(w(x) for x in ring), 0xF80E: b"".join(w(rng.getrandbits(16)) for _ in range(4)),
-         ram("idx_cp_prs_ring"): b(rng.randint(0, 15)), ram("g_c397"): b(rng.randint(0, 3)),
+         ram("idx_cp_prs_ring"): b(rng.randint(0, 15)), ram("idx_dtp_ring"): b(rng.randint(0, 3)),
          ram("adc_cp_prs"): w(rng.getrandbits(16)),
          ram("conf_diagcp"): b(rng.choice((0, 1, 1, 1))),
          ram("can_fd58"): w(rng.getrandbits(16) & ~0x4000 | (0x1000 if rng.random() < 0.8 else 0)),
@@ -84,5 +84,5 @@ def setdtc(rng):
 TESTS = [Case("DiagCP_Acq_Dtp", inputs, returns=(), runs=8000),
          Case("DiagCP_SetDTC_d300", setdtc, returns=(), runs=3000),
          Case("Acq_DiagCP_Pressure", inputs, returns=(), near=True, runs=200),
-         Case("Delay_Dc397", lambda rng: {"R12": rng.getrandbits(16), ram("g_c397"): b(rng.getrandbits(8))},
+         Case("Delay_Dc397", lambda rng: {"R12": rng.getrandbits(16), ram("idx_dtp_ring"): b(rng.getrandbits(8))},
               returns=(), near=True, runs=200)]
