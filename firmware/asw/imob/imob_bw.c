@@ -151,7 +151,7 @@ void Imob_Init(void)
 
     _putbit(0, FMY, 2);
     _putbit(0, FMY, 1);
-    U8(diag_c283) = 0;
+    U8(state_lih_imob) = 0;
     U8(imob_new_key0) = 0;
     U8(imob_new_key1) = 0;
     U8(imob_new_key2) = 0;

@@ -32,7 +32,7 @@ def b(x):
 def memories(rng):
     return {ram("kwp_c360"): b(rng.choice((0, 0, 1, 1, 2, rng.getrandbits(8)))),
             ram("fmy_f_anz"): b(rng.randint(0, 5)), ram("fmy_s_f_anz"): b(rng.randint(0, 5)),
-            ram("diag_c35f"): b(rng.randint(0, 5)),
+            ram("nr_dtc_stored"): b(rng.randint(0, 5)),
             0xC3DB: bytes(rng.randint(0, 0x65) for _ in range(8)),
             0xC441: bytes(rng.randint(0, 0x65) for _ in range(8)),
             # the second fault memory's ids (0CE8CH + 2 i) and the index list Get_DTC_Record_1

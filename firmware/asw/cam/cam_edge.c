@@ -2,7 +2,7 @@
  * Cam edge diagnosis (record 0D124H): the edge counted once per
  * revolution and at the tooth position for the cam level (c_cam_1_edge_
  * tooth_pos/neg +/- c_cam_dyw_diag), the edge averages it then updates
- * (cam_rise_av/cam_fall_av, rounded), the debounce (diag_c340) and the
+ * (cam_rise_av/cam_fall_av, rounded), the debounce (abc_cam) and the
  * limp-home (cam_err_lih); the engine revolution recognised from the cam
  * position against the crank (lv_crk_tooth_err bit 9, nr_pat_eng_rev);
  * and the fuel request output. Replaces cam_edge.a66. Diag_DTC_dd124,
@@ -23,7 +23,7 @@ void Set_Out_FuelReq(void) __asm__("SET_OUT_FUELREQ");
 
 #define U8(n) ZS_U8(n)
 #define result U8(dtc_test_result)
-#define debounce U8(diag_c340)
+#define debounce U8(abc_cam)
 
 /* pos within c +/- w (byte arithmetic, saturating) */
 static int within(unsigned char pos, unsigned char c, unsigned char w)
@@ -87,17 +87,17 @@ void _near Diag_DTC_dd124(void)
         TST(lv_crk_tooth_err, 9))
         return;
     ctr = cam_1_edge_ctr;
-    if (ctr == ZS_U16(diag_cdc2) + 1)
+    if (ctr == ZS_U16(cam_1_edge_ctr_prev) + 1)
         check_edge(pm);
     else
         result = 4;
-    ZS_U16(diag_cdc2) = ctr;
+    ZS_U16(cam_1_edge_ctr_prev) = ctr;
 
     if (result == 0) {
         /* healing: in limp-home only at a steady speed above idle, a few
            engine stops at most */
         if (cam_err_lih != 0 &&
-            (U8(diag_c346) != 0 || Sat_Add_U16_FFFF(c_n_cam_lih_diag, n_sp_is_max) >= n_C93C ||
+            (U8(ctr_seg_cam_lih) != 0 || Sat_Add_U16_FFFF(c_n_cam_lih_diag, n_sp_is_max) >= n_C93C ||
              (int)Abs_S16_Simple(n_grd) >= c_n_grd_cam_lih_diag || U8(diag_c345) >= c_cam_diag_eng_stop_max))
             return;
         if (debounce == 0 || --debounce != 0)
@@ -130,7 +130,7 @@ void _near Diag_DTC_dd124(void)
 
 void _near Snapshot_Cam_Edge_Ctr(void)
 {
-    ZS_U16(diag_cdc2) = cam_1_edge_ctr;
+    ZS_U16(cam_1_edge_ctr_prev) = cam_1_edge_ctr;
 }
 
 /* 78H - (c -/+ c_cam_eng_rev): the window mirrored about the revolution */

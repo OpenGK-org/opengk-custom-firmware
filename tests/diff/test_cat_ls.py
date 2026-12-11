@@ -38,7 +38,7 @@ def inputs(rng):
          ram("conf_lam"): b(rng.choice((1, 1, 0))),
          "R6": rng.getrandbits(16), "R7": rng.getrandbits(16), "R8": rng.getrandbits(16),
          "R9": rng.getrandbits(16), "cal": c}
-    for n in ("diag_c240", "diag_c241", "diag_c242", "diag_c243"):
+    for n in ("div_ls_diag_10a", "div_ls_diag_2", "div_ls_diag_10b", "div_ls_diag_100"):
         v[ram(n)] = b(rng.choice((0, 0, 1, rng.getrandbits(8))))
     for n in ("lv_inh_int_puc_1", "lv_pl", "state_cat_diag", "lv_inh_fsd_cp", "state_lam_ctl",
               "lv_cam_ad_di_ivvt", "state_lam_ctl2", "ls_down_cur_carrier"):

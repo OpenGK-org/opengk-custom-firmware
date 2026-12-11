@@ -2,7 +2,7 @@
 
 The near functions are called near. p_ivvt_cam_m at the intake cam
 structure (0CADAH, see test_ivvt_cam_3) or elsewhere in RAM (0CE00H);
-its edge pointer (+8) at 0F6D0H. The edge counter one past diag_cdc2 or
+its edge pointer (+8) at 0F6D0H. The edge counter one past cam_1_edge_ctr_prev or
 not; the cam position around the tooth windows (set in calibration), the
 level and limp-home 0/1; the debounce around 0, 1 and its maximum; the
 healing conditions around their limits. The DTC record runs as it is on
@@ -36,10 +36,10 @@ def inputs(rng):
     v = {ram("p_ivvt_cam_m"): w(pm), pm + 8: w(0xF6D0), pm + 0x13: b(rng.getrandbits(8)),
          ram("cam_1_psn_av"): w((pos & 0xFF) << 4 | rng.getrandbits(4)),
          ram("crank_tim_1"): b(rng.choice((0x78 - pos_c, 0x78 - neg_c, rng.getrandbits(8))) + rng.randint(-2, 2)),
-         ram("cam_1_edge_ctr"): w(ctr), ram("diag_cdc2"): w(rng.choice((ctr - 1, ctr - 1, ctr, rng.getrandbits(16)))),
+         ram("cam_1_edge_ctr"): w(ctr), ram("cam_1_edge_ctr_prev"): w(rng.choice((ctr - 1, ctr - 1, ctr, rng.getrandbits(16)))),
          ram("cam_1_level"): b(rng.choice((0, 1))), ram("cam_err_lih"): b(rng.choice((0, 0, 1))),
-         ram("diag_c340"): b(rng.choice((0, 1, 2, mx - 1, mx, rng.getrandbits(8)))),
-         ram("diag_c346"): b(rng.choice((0, 0, 1))), ram("diag_c345"): b(rng.getrandbits(3)),
+         ram("abc_cam"): b(rng.choice((0, 1, 2, mx - 1, mx, rng.getrandbits(8)))),
+         ram("ctr_seg_cam_lih"): b(rng.choice((0, 0, 1))), ram("diag_c345"): b(rng.getrandbits(3)),
          ram("n_grd"): b(rng.randint(-20, 20)), ram("n_C93C"): w(rng.getrandbits(16)),
          ram("n_sp_is_max"): w(rng.getrandbits(14)), ram("dtc_test_result"): b(0),
          ram("state_fuel_req"): b(rng.getrandbits(8)),

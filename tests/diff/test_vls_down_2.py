@@ -60,7 +60,7 @@ def inputs(rng):
                                        rng.getrandbits(16)))),
          ram("maf_kgh_min_puc"): w(rng.getrandbits(16)),
          ram("maf_int_pue"): w(near(cw["c_maf_int_vls_down_pue"], 100)),
-         ram("diag_c240"): b(rng.choice((0, 0, 1))),
+         ram("div_ls_diag_10a"): b(rng.choice((0, 0, 1))),
          ram("conf_cat_eff"): b(rng.choice((1, 1, 0))),
          "cal": {**{cal(n): w(x) for n, x in cw.items()}, **{cal(n): b(x) for n, x in cb.items()}}}
     for n in ("state_cat_diag", "lv_inh_fsd_cp", "lv_pl", "lv_err_pres_mwss", "lv_cam_ad_di_ivvt", "dtc_grp_lam",

@@ -45,7 +45,7 @@ void NVM_Restore_s3da(void)
         for (j = 0; j < 14; j++)
             rec[j] = NVM_U8(0x3E4 + 14U * i + j);
     }
-    ZS_U8(diag_c35f) = NVM_U8(0x470);
+    ZS_U8(nr_dtc_stored) = NVM_U8(0x470);
 }
 
 /* a record's age word, big-endian at +0/+1 (its +8/+9 in the shadow) */

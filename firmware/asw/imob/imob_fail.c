@@ -6,7 +6,7 @@
  * state (0 the reset, 1 the limp-home code entry, 2 the learn result, 3/4
  * the run-time check, others the family DTC). In state 1 with an error
  * (lv_ecu_err bit 15, imob_bw bit 11, lv_fmy_imob bit 11) and limp-home
- * not yet active, one step of the code entry by diag_c283: 0 its start,
+ * not yet active, one step of the code entry by state_lih_imob: 0 its start,
  * 1 the pedal's first press, 2 a digit, 3 a press counted, 4 the pause
  * after a digit, 5 the code checked (lv_fmy_imob bit 1 the limp-home
  * active, three wrong codes lock it). Then the warning lamp, the end of
@@ -56,7 +56,7 @@ void Queue_Imob_Comms_Check(void) __asm__("QUEUE_IMOB_COMMS_CHECK");
 #define FMY  lv_fmy_imob
 #define BW   imob_bw
 #define CARB lv_er_carb_b4
-#define STEP U8(diag_c283)
+#define STEP U8(state_lih_imob)
 #define CMD  U8(smartra_cmd)
 
 static void log_event(unsigned char e)

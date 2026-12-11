@@ -39,7 +39,7 @@ unsigned char KWP_GetDTCRecordByStatus(unsigned char *out, unsigned filter, unsi
     if (U8(kwp_c360) == 0)
         n = f == 0 ? U8(fmy_f_anz) : U8(fmy_s_f_anz);
     else if (U8(kwp_c360) == 1)
-        n = U8(diag_c35f);
+        n = U8(nr_dtc_stored);
     if (i == 0xFF)
         return n;
     if (U8(kwp_c360) == 0)

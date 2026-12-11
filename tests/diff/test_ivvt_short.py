@@ -20,7 +20,7 @@ CAL = ("c_cam_hys_ad_ivvt", "c_cam_ini_in", "c_ctr_max_cam_sp_chg", "c_n_max_tri
        "c_n_min_trip_ivvt", "c_toil_max_diag_cam_dif_ivvt", "c_toil_max_trip_ivvt",
        "c_toil_min_diag_cam_dif_ivvt", "c_toil_min_trip_ivvt", "lc_diag_trip_ext_req_st_ivvt")
 BYTES = ("toil", "n_32", "ctr_cam_sp_chg", "ivvt_in_struct_sp_ivvt_cam_sp_ivvt")
-ZERO_MOSTLY = ("diag_c340", "crank_tim_0", "dtc_abc_slv_ivvt", "dtc_abc_ad_mec_ref_ivvt", "dtc_abc_cam_dif_ivvt",
+ZERO_MOSTLY = ("abc_cam", "crank_tim_0", "dtc_abc_slv_ivvt", "dtc_abc_ad_mec_ref_ivvt", "dtc_abc_cam_dif_ivvt",
                "ivvt_in_1_struct_diag_mec_ivvt_lv_end_psn_act_diag_ivvt",
                "ivvt_in_1_struct_hpwm_de_ad_ivvt_lv_adh_end_ivvt")
 

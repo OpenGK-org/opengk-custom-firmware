@@ -8,7 +8,7 @@
  * where diag_fda8 and diag_fba8 agree; then the next measurement started:
  * diag_f583 69H, capcom_12 bit 12 and XP2's request, a software interrupt),
  * Diag_Output_SecAir (the same for the relays: diag_f581 against
- * diag_fbc0 into dtc_rly_cond1/2, diag_f580 59H/0A6H, capcom_12 bit 14)
+ * ssc_out_word_prev into dtc_rly_cond1/2, diag_f580 59H/0A6H, capcom_12 bit 14)
  * and their resets Reset_Dfd62_830 and Reset_Dfd62_8ca.
  *
  * The assembly left capcom_12 bit 12 or 13 in USR0 on the restart path;
@@ -87,8 +87,8 @@ void Diag_Output_SecAir(void)
     } else if (TST(sched_flags2, 12)) {
         unsigned r = (unsigned)U8(diag_f581) << 8;
 
-        U16(dtc_rly_cond2) |= ~(U16(diag_fbc0) | r) & 0xFF00;
-        U16(dtc_rly_cond1) |= U16(diag_fbc0) & r & 0xFF00;
+        U16(dtc_rly_cond2) |= ~(U16(ssc_out_word_prev) | r) & 0xFF00;
+        U16(dtc_rly_cond1) |= U16(ssc_out_word_prev) & r & 0xFF00;
         U16(diag_fbbc) = U16(dtc_rly_cond1) | U16(dtc_rly_cond2);
     } else {
         _putbit(1, sched_flags2, 12);
@@ -104,6 +104,6 @@ void Reset_Dfd62_8ca(void)
     U16(dtc_rly_cond2) = 0;
     U16(dtc_rly_cond1) = 0;
     U16(ssc_out_word) = U16(state_out_diag);
-    U16(diag_fbc0) = U16(state_out_diag);
+    U16(ssc_out_word_prev) = U16(state_out_diag);
     U8(diag_f580) = 0xA6;
 }

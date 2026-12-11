@@ -42,9 +42,9 @@ void NVM_Save_s3da(void)
         nvm_write(0x3DA + i, (unsigned)&SH_ST(i), 1);
         nvm_write(0x3E4 + 14 * i, (unsigned)&SHADOW[14 * SH_IDX(i)], 14);
         if (SH_ST(i) != 0xFF)
-            B(diag_c35f) = i + 1;
+            B(nr_dtc_stored) = i + 1;
     }
-    nvm_write(0x470, ADDR(diag_c35f), 1);
+    nvm_write(0x470, ADDR(nr_dtc_stored), 1);
     sum = nvm_sum(0x3DA, 0x98);
     nvm_write(0x472, (unsigned)&sum, 2);
 }
@@ -170,7 +170,7 @@ void Init_DTC_Shadow_Table(void)
 {
     unsigned i, j;
 
-    B(diag_c35f) = 0;
+    B(nr_dtc_stored) = 0;
     for (i = 0; i < 10; i++) {
         SH_IDX(i) = i;
         SH_ST(i) = 0xFF;

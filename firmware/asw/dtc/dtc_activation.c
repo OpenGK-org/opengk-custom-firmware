@@ -93,7 +93,7 @@ static void update(unsigned char *rec, const unsigned char *desc, int activation
             dtc_status_work = (desc[0] & 0x10) | result | 0x20;
             rec[0x0D] = result;
             rec[9] = trt_word;
-            rec[8] = ZS_U8(diag_f87f);
+            rec[8] = ZS_U8(trt_word_hi);
         }
         dtc_status_work |= 0x40;
         if ((dtc_status_work & 0x0F) != result)
@@ -152,7 +152,7 @@ void DTC_Calc_Activation_MIL(unsigned mask)
         rec[4] = B(W(0x57F8U));
         rec[5] = B(W(0x57FAU));
         rec[9] = trt_word;
-        rec[8] = ZS_U8(diag_f87f);
+        rec[8] = ZS_U8(trt_word_hi);
         fmy_f_anz++;
         fmy_s_f_anz++;
         dtc_status_work = (MIL_DESC[0] & 0x10) | 0x28;

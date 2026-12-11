@@ -56,7 +56,7 @@ def inputs(rng):
          0xCE00: bytes(rng.getrandbits(8) for _ in range(140))
          + b"".join(bytes([rng.choice((rng.randrange(10), rng.randrange(10), rng.getrandbits(8))),
                            rng.choice((0xFF, rng.getrandbits(8)))]) for _ in range(10)),
-         ram("diag_c35f"): b(rng.getrandbits(8)), ram("g_c362"): b(rng.getrandbits(8)),
+         ram("nr_dtc_stored"): b(rng.getrandbits(8)), ram("g_c362"): b(rng.getrandbits(8)),
          "cal": {cal("c_crk_dif_max_er"): w(crk), cal("c_amp_ini"): w(amp)}}
     for n in WORDS:
         v[ram(n)] = w(rng.choice((0, rng.getrandbits(16), rng.getrandbits(16))))

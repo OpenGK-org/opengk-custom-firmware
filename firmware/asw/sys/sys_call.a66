@@ -86,7 +86,7 @@ L_AB552:                 ; 0xab552
         MOV R0,R2
 L_AB554:                 ; 0xab554
         MOV R1,ssc_out_word
-        MOV diag_fbc0,R1
+        MOV ssc_out_word_prev,R1
         MOV ssc_out_word,R0
         MOVB ssc_tx_buf,RL0
         MOVB ssc_tx_buf,RH0
@@ -119,7 +119,7 @@ L_AB57C:                 ; 0xab57c  (pointer target)
         CPL R0
         MOV xp2_req_mask,R0
         MOV R0,ssc_out_word
-        MOV diag_fbc0,R0
+        MOV ssc_out_word_prev,R0
         MOV R0,R2
         MOV ssc_out_word,R0
         MOVB ssc_tx_buf,RL0

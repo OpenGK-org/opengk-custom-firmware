@@ -52,7 +52,7 @@ void SMARTRA_auth_begin(void)
         U8(imob_c297) = 0;
         U8(imob_c295) = 0;
     } else {
-        U8(diag_c283) = 0;
+        U8(state_lih_imob) = 0;
     }
     if (TST(fmy, 1))
         _putbit(0, bw, 2);

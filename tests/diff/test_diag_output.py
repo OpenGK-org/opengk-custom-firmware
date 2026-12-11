@@ -38,7 +38,7 @@ def inputs(rng):
     for n in ("diag_f581", "diag_f584", "diag_f585", "diag_f586"):
         v[ram(n)] = b(rng.getrandbits(8))
     for n in ("diag_fda8", "diag_fba8", "diag_fbaa", "dtc_cond_s1", "dtc_cond_s2", "dtc_cond_s3", "lv_ivvt_fba6",
-              "dtc_rly_cond1", "dtc_rly_cond2", "diag_fbc0", "diag_fbbc", "ssc_out_word", "state_out_diag"):
+              "dtc_rly_cond1", "dtc_rly_cond2", "ssc_out_word_prev", "diag_fbbc", "ssc_out_word", "state_out_diag"):
         v[ram(n)] = w(rng.choice((0, 0xFFFF, rng.getrandbits(16))))
     return v
 

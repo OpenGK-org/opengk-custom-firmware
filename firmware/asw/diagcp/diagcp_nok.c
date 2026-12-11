@@ -107,5 +107,5 @@ void DiagCP_Collect_Samples(void)
 void DiagCP_Collect_Reset(void)
 {
     DiagCP_Collect_Samples();
-    ZS_U8(diag_c39f) = 0;
+    ZS_U8(abc_dtp_noise) = 0;
 }

@@ -31,7 +31,7 @@ def common(rng, rec):
          ram("dtc_test_result"): b(rng.choice((0, 0, 1, 2, 4, 6, 8, rng.getrandbits(8)))),
          ram("fmy_f_anz"): b(rng.randint(0, 5)), ram("fmy_s_f_anz"): b(rng.randint(0, 5)),
          ram("obd_sf"): w(rng.getrandbits(16)), ram("trt_word"): w(rng.getrandbits(16)),
-         ram("diag_f87f"): b(rng.getrandbits(8)),
+         ram("trt_word_hi"): b(rng.getrandbits(8)),
          0xF854: bytes(rng.getrandbits(8) for _ in range(10))}
     if rng.random() < 0.3:
         v[rec + 2] = b(rng.choice((0xFE, 0xFF)))

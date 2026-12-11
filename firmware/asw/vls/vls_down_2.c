@@ -169,7 +169,7 @@ void Diag_FSD_CP_VlsDown(void)
             return;
         }
         W(0x198) = umax(VLS, W(0x198));
-        if (!TST(lv_cam_ad_di_ivvt, 9) && ZS_U8(diag_c240) == 0)
+        if (!TST(lv_cam_ad_di_ivvt, 9) && ZS_U8(div_ls_diag_10a) == 0)
             maf_int_pue = Sat_Add_U16_FFFF(maf_int_pue, Mul_U16_Hi(maf_kgh, 0x7F8));
         if (W(0x198) >= c_vls_down_pue_diag_min)
             pue_seen(bank, 0);

@@ -139,18 +139,18 @@ void Set_lv_cam_ad_di_ivvt_b5d8(void)
 
 void LS_Diag_Group_1(unsigned r8 RP("R8"), unsigned r9 RP("R9"))
 {
-    if (U8(diag_c242) == 0)
+    if (U8(div_ls_diag_10b) == 0)
         Calc_MAF_MMV_Dly();
     if (U8(conf_cat_eff) != 1)
         return;
     Calc_LS_Down_Sig();
-    if (U8(diag_c242) == 0) {
+    if (U8(div_ls_diag_10b) == 0) {
         Diag_DTC_dd220();
         Diag_DTC_dd22e();
     }
     Diag_Cat_Eff_VlsDown();
     Diag_FSD_CP_VlsDown();
-    if (U8(diag_c243) == 0) {
+    if (U8(div_ls_diag_100) == 0) {
         Calc_LSH_Down_OBD2_Temp();
         Calc_RBM_LSH_Down_OBD2();
         Calc_RBM_LS_Down_Swt();
@@ -158,7 +158,7 @@ void LS_Diag_Group_1(unsigned r8 RP("R8"), unsigned r9 RP("R9"))
     }
     Calc_Inh_FSD_CP();
     Calc_Cat_Temp_Dly();
-    if (U8(diag_c242) == 0)
+    if (U8(div_ls_diag_10b) == 0)
         Calc_Cat_VLS_Diag();
     Diag_LS_Down_Response(r8, r9);
 }
@@ -171,12 +171,12 @@ void LS_Diag_Group_2(unsigned r6 RP("R6"), unsigned r7 RP("R7"), unsigned r8 RP(
     unsigned r9 = ZS_U16(p_lam_bank1);
 
     Calc_LS_Up_Amplitude();
-    if (U8(diag_c242) == 0) {
+    if (U8(div_ls_diag_10b) == 0) {
         Diag_DTC_dd1dab();
         Diag_DTC_dd1f6();
         Diag_DTC_dd212();
     }
-    if (U8(diag_c243) == 0) {
+    if (U8(div_ls_diag_100) == 0) {
         Diag_DTC_dd204();
         Calc_LSH_Up_OBD2_Temp(r9);
         Check_CatStruct_Stub();
@@ -192,12 +192,12 @@ void LS_Diag_Group_2(unsigned r6 RP("R6"), unsigned r7 RP("R7"), unsigned r8 RP(
         Diag_Cat_Eff_Main();
     }
     Diag_LS_Up_Response(r8, r9);
-    if (U8(diag_c242) == 0 && !TST(lv_cam_ad_di_ivvt, 9))
+    if (U8(div_ls_diag_10b) == 0 && !TST(lv_cam_ad_di_ivvt, 9))
         Calc_DynWatch_DYW();
     Calc_Lam_Ctl_Limits(r7);
     Calc_TI_AD_ADD_MMV(r6);
-    COUNT(diag_c240, 9);
-    COUNT(diag_c241, 1);
-    COUNT(diag_c242, 9);
-    COUNT(diag_c243, 0x63);
+    COUNT(div_ls_diag_10a, 9);
+    COUNT(div_ls_diag_2, 1);
+    COUNT(div_ls_diag_10b, 9);
+    COUNT(div_ls_diag_100, 0x63);
 }

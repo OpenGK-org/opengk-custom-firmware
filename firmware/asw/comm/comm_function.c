@@ -329,7 +329,7 @@ void _near KWP_App_SID_18_case(unsigned char *p)
             U8(ctr_imob_nvm_2)++;
     }
     NRC = 0x10;
-    U8(diag_c283) = 0;
+    U8(state_lih_imob) = 0;
 }
 
 void _near KWP_App_SID_19_case(unsigned char *p)

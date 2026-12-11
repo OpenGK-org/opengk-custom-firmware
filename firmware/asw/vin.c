@@ -25,9 +25,9 @@ void Set_Dc341_ec8(void) __asm__("SET_DC341_EC8");
 
 void Reset_Dcdc2_eb0(void)
 {
-    ZS_U16(diag_cdc2) = cam_1_edge_ctr;
+    ZS_U16(cam_1_edge_ctr_prev) = cam_1_edge_ctr;
     _putbit(0, lv_crk_tooth_err, 10);
-    ZS_U8(diag_c340) = (unsigned char)((c_abc_max_cam >> 1) + 1);
+    ZS_U8(abc_cam) = (unsigned char)((c_abc_max_cam >> 1) + 1);
 }
 
 void Set_Dc341_ec8(void)

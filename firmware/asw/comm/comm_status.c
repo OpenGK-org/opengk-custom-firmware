@@ -95,7 +95,7 @@ unsigned char KWP_CountDTCByStatus(unsigned char *out, unsigned mask,
     *out++ = r9[9];
     *out++ = U8(kwp_d665);
     *out++ = U8(kwp_d664);
-    *out++ = U8(diag_f87f);
+    *out++ = U8(trt_word_hi);
     *out++ = (unsigned char)ZS_U16(trt_word);
     s = r9[0x0C] & 3;
     if (r9[0x0A] & 0x04)

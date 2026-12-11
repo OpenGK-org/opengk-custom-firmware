@@ -17,7 +17,7 @@
 #define DTC_IDX(i) (((unsigned char *)0xCE8DU)[2 * (i)])
 #define DTC_REC(i) ((unsigned char *)0xCE00U + 14 * (i))
 #define DTC_TAB   ((const unsigned *)0x5230U)     /* the descriptors' codes, 0BH words an entry */
-#define stored    ZS_U8(diag_c35f)                /* number of stored DTCs */
+#define stored    ZS_U8(nr_dtc_stored)                /* number of stored DTCs */
 
 /* the entry whose index byte is code's low byte (the first one) is
    removed: the ones after it move up until a free one, the last one used

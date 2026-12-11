@@ -32,7 +32,7 @@ def inputs(rng):
          ram("crank_tim_6"): b(rng.choice((0, 0, 0, 1, rng.getrandbits(8)))),
          ram("crank_tim_18"): w(rng.choice((0, 0, 1, 2, rng.getrandbits(16)))),
          ram("diag_faaf"): b(rng.choice((0, 0, 1, 2, rng.getrandbits(8)))),
-         ram("diag_c346"): b(rng.choice((0, 1, rng.getrandbits(8)))),
+         ram("ctr_seg_cam_lih"): b(rng.choice((0, 1, rng.getrandbits(8)))),
          ram("cam_err_lih"): b(rng.choice((0, 0, rng.getrandbits(8)))),
          ram("crk_tooth_det"): b(rng.choice((0, rng.getrandbits(8)))),
          "cal": {cal("c_abc_max_crk"): b(mx), cal("c_abc_inc_crk"): b(rng.choice((0, 1, rng.getrandbits(8)))),

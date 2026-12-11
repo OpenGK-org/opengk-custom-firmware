@@ -334,10 +334,10 @@ lv_cam_ad_avl_dc_ivvt        EQU  0C23CH
 state_ivvt_cammeas           EQU  0C23DH
 ;@a2l MEASUREMENT UBYTE conv=cv_s fmt=4.1
 t_dly_n_maf_dyw              EQU  0C23FH
-diag_c240                    EQU  0C240H
-diag_c241                    EQU  0C241H
-diag_c242                    EQU  0C242H
-diag_c243                    EQU  0C243H
+div_ls_diag_10a              EQU  0C240H
+div_ls_diag_2                EQU  0C241H
+div_ls_diag_10b              EQU  0C242H
+div_ls_diag_100              EQU  0C243H
 g_c244                       EQU  0C244H
 ;@a2l MEASUREMENT UBYTE conv=cv_degc_3 fmt=6.2
 temp_ls_ini                  EQU  0C245H
@@ -448,7 +448,7 @@ iga_er_ad_mem                EQU  0C280H
 er_ad_state_lst              EQU  0C281H
 ;@a2l MEASUREMENT UBYTE conv=cv_none_89
 key_state_imob               EQU  0C282H
-diag_c283                    EQU  0C283H
+state_lih_imob               EQU  0C283H
 smartra_cmd                  EQU  0C284H
 smartra_proto_step           EQU  0C285H
 imob_c286                    EQU  0C286H
@@ -707,7 +707,7 @@ nr_iv_scc_3                  EQU  0C33DH
 nr_iv_scc_4                  EQU  0C33EH
 ;@a2l MEASUREMENT UBYTE conv=cv_none_93
 state_acc_dly                EQU  0C33FH
-diag_c340                    EQU  0C340H
+abc_cam                      EQU  0C340H
 crank_tim_0                  EQU  0C341H
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=3.0
 cam_fall_av                  EQU  0C342H
@@ -716,7 +716,7 @@ cam_rise_av                  EQU  0C343H
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=3.0
 nr_pat_eng_rev               EQU  0C344H
 diag_c345                    EQU  0C345H
-diag_c346                    EQU  0C346H
+ctr_seg_cam_lih              EQU  0C346H
 crank_tim_1                  EQU  0C347H
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=2.0
 conf_vin_diag                EQU  0C348H
@@ -753,7 +753,7 @@ crk_vs_n_ratio_osc           EQU  0C35BH
 vs_max                       EQU  0C35CH
 vs_cap_ctr0                  EQU  0C35DH
 vs_cap_ctr1                  EQU  0C35EH
-diag_c35f                    EQU  0C35FH
+nr_dtc_stored                EQU  0C35FH
 kwp_c360                     EQU  0C360H
 ;@a2l MEASUREMENT UBYTE conv=cv_none_5 fmt=5.3
 cat_diag_clc_1_backup        EQU  0C361H
@@ -836,7 +836,7 @@ abc_cps_mecha                EQU  0C39CH
 vs_dtp_max_diag              EQU  0C39DH
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=3.0
 nr_dtp_con_diag_sample       EQU  0C39EH
-diag_c39f                    EQU  0C39FH
+abc_dtp_noise                EQU  0C39FH
 ;@a2l MEASUREMENT UBYTE conv=cv_s_7 fmt=5.2
 t_vap_chk                    EQU  0C3A0H
 ;@a2l MEASUREMENT UBYTE conv=cv_s_7 fmt=5.2
@@ -2465,7 +2465,7 @@ amp_mdl_dif_p                EQU  0CCAAH
 amp_mdl_dif                  EQU  0CCACH
 ;@a2l MEASUREMENT UWORD conv=cv_none fmt=5.0
 seg_ctr_amp_ad_pl            EQU  0CCAEH
-g_ccb0                       EQU  0CCB0H
+seg_ctr_amp_ad               EQU  0CCB0H
 ;@a2l MEASUREMENT UWORD conv=cv_cm2 fmt=7.4
 ar_red_bas_mmv               EQU  0CCB2H
 ;@a2l MEASUREMENT UWORD conv=cv_kg_per_h_2 fmt=7.2
@@ -2700,7 +2700,7 @@ t_accin_off_dly              EQU  0CDBCH
 ;@a2l MEASUREMENT UWORD conv=cv_s_4 fmt=6.2
 t_gs_act_dly                 EQU  0CDBEH
 diag_cdc0                    EQU  0CDC0H
-diag_cdc2                    EQU  0CDC2H
+cam_1_edge_ctr_prev          EQU  0CDC2H
 lv_vs_cdc4                   EQU  0CDC4H
 ;@a2l MEASUREMENT UWORD conv=cv_rpm_3 fmt=4.0
 n_max_vs_max                 EQU  0CDC6H
@@ -2710,7 +2710,7 @@ vs_ratio                     EQU  0CDC8H
 rate_rbm_tco_stuck           EQU  0CDCAH
 ;@a2l MEASUREMENT UWORD conv=cv_none_92 fmt=7.5
 rate_rbm_tco_stuck_rng       EQU  0CDCCH
-g_cdce                       EQU  0CDCEH
+t_tco_min_tia_plaus          EQU  0CDCEH
 ;@a2l MEASUREMENT UWORD conv=cv_none_92 fmt=7.5
 rate_rbm_tia_plaus           EQU  0CDD0H
 lv_tps_cdd2                  EQU  0CDD2H
@@ -4384,7 +4384,7 @@ lv_iga_f878                  EQU  0F878H
 dtc_grp_toil                 EQU  0F87AH
 ;@a2l MEASUREMENT UWORD conv=cv_h fmt=6.1
 trt_word                     EQU  0F87EH
-diag_f87f                    EQU  0F87FH
+trt_word_hi                  EQU  0F87FH
 ;@a2l MEASUREMENT UWORD conv=cv_none fmt=5.0
 dtc_act                      EQU  0F880H
 ;@a2l MEASUREMENT UWORD conv=cv_none fmt=5.0
@@ -4705,7 +4705,7 @@ t1_hi                        EQU  0FBB0H
 t8_hi                        EQU  0FBB2H
 diag_fbbc                    EQU  0FBBCH
 ssc_out_word                 EQU  0FBBEH
-diag_fbc0                    EQU  0FBC0H
+ssc_out_word_prev            EQU  0FBC0H
 ctr_maf_tick                 EQU  0FBC2H
 g_fbdc                       EQU  0FBDCH
 ctr_cpu_idle                 EQU  0FBDEH

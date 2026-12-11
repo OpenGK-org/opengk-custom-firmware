@@ -200,14 +200,14 @@ void DiagCP_SetDTC_d300(unsigned which, unsigned fault)
         break;
     case 1:
         if (f == 0) {
-            ZS_U8(diag_c39f) = 0;
+            ZS_U8(abc_dtp_noise) = 0;
             result = 0;
             NOISE();
         } else {
-            ZS_U8(diag_c39f) = Sat_Add_U8(ZS_U8(diag_c39f), c_abc_inc_dtp_noise);
-            if (ZS_U8(diag_c39f) >= c_abc_max_dtp_noise)
-                ZS_U8(diag_c39f) = c_abc_max_dtp_noise;
-            if (ZS_U8(diag_c39f) == c_abc_max_dtp_noise) {
+            ZS_U8(abc_dtp_noise) = Sat_Add_U8(ZS_U8(abc_dtp_noise), c_abc_inc_dtp_noise);
+            if (ZS_U8(abc_dtp_noise) >= c_abc_max_dtp_noise)
+                ZS_U8(abc_dtp_noise) = c_abc_max_dtp_noise;
+            if (ZS_U8(abc_dtp_noise) == c_abc_max_dtp_noise) {
                 result = 8;
                 NOISE();
             }

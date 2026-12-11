@@ -59,7 +59,7 @@ def inputs(rng):
          ram("tia_st"): b(st), ram("t_ast"): w(tast),
          ram("can_fd58"): w(rng.getrandbits(16) | (0x200 if rng.random() < 0.85 else 0)),
          ram("sched_flags2"): w(rng.getrandbits(16) | (0x4000 if rng.random() < 0.85 else 0)),
-         ram("g_cdce"): w(pick(rng, 0, 0, 1)), ram("lv_tco_c356"): b(pick(rng, 0, 0, 1)),
+         ram("t_tco_min_tia_plaus"): w(pick(rng, 0, 0, 1)), ram("lv_tco_c356"): b(pick(rng, 0, 0, 1)),
          ram("g_c355"): b(pick(rng, 0, 1, 2)), ram("dtc_abc_tia"): b(pick(rng, 0)),
          ram("tia_min_tia_plaus_diag"): b(rng.choice((tia, tia + 1, rng.getrandbits(8)))),
          ram("tia_max_tia_plaus_diag"): b(rng.choice((tia, tia - 1, rng.getrandbits(8)))),
@@ -71,7 +71,7 @@ def inputs(rng):
         # coolant risen past its threshold
         v[ram("lv_cam_err")] = w(rng.getrandbits(16) & ~0x7580)
         v[ram("lv_lam_lim_1_err")] = w(rng.getrandbits(16) & ~3)
-        v[ram("g_cdce")] = w(0)
+        v[ram("t_tco_min_tia_plaus")] = w(0)
         v[ram("lv_tco_c356")] = b(0)
         # t_ast on its limit, tco - tco_st on its threshold (c - 40h)
         tast = rng.getrandbits(16)

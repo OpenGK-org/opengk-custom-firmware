@@ -110,16 +110,16 @@ void Set_lv_crk_tooth_err(void)
 void Dec_Dc346_SegCtr(void)
 {
     if (!TST(lv_pl, 2))
-        ZS_U8(diag_c346) = c_seg_cam_lih_diag;
-    else if (ZS_U8(diag_c346) != 0)
-        ZS_U8(diag_c346)--;
+        ZS_U8(ctr_seg_cam_lih) = c_seg_cam_lih_diag;
+    else if (ZS_U8(ctr_seg_cam_lih) != 0)
+        ZS_U8(ctr_seg_cam_lih)--;
 }
 
 void Reset_Df627_d54(void)
 {
     ZS_U8(lv_sched_diag_inh) &= 0xEF;
-    ZS_U8(diag_c346) = c_seg_cam_lih_diag;
-    ZS_U8(diag_c340) = (c_abc_max_cam >> 1) + 1;
+    ZS_U8(ctr_seg_cam_lih) = c_seg_cam_lih_diag;
+    ZS_U8(abc_cam) = (c_abc_max_cam >> 1) + 1;
     _putbit(0, err, 10);
     _putbit(0, err, 6);
     ZS_U8(cam_fall_av_z) = cam_fall_av;

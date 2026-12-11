@@ -139,18 +139,18 @@ void Calc_AMP_Adapt(void)
         seg_ctr_amp_ad_pl = 0;
         if (TST(close, 14)) {                   /* full load: by the model's integral */
             if (n_32 > c_n_amp_ad_min && n_32 < c_n_amp_ad_max && !TST(rst, 14) && !TST(rst, 6)) {
-                if (++W(g_ccb0) == c_seg_ctr_amp_ad) {
+                if (++W(seg_ctr_amp_ad) == c_seg_ctr_amp_ad) {
                     amp_ad_dif = Read_MD_Signed(amp_mdl_dif_i_mmv, c_amp_ad_cor_crlc);
-                    W(g_ccb0) = 0;
+                    W(seg_ctr_amp_ad) = 0;
                 } else {
                     amp_ad_dif = 0;
                 }
             } else {
                 amp_ad_dif = 0;
-                W(g_ccb0) = 0;
+                W(seg_ctr_amp_ad) = 0;
             }
         } else {                                /* by the lambda controller */
-            W(g_ccb0) = 0;
+            W(seg_ctr_amp_ad) = 0;
             if (!TST(rst, 6) && tco > c_tco_thd_amp_ad && (lam_bank_1_lam_up_lam_up_carrier & 1) &&
                 TST(lv_cam_ad_di_ivvt, 8) && TST(state_lam_ctl, 5) && !TST(lv_inh_fsd_cp, 5)) {
                 if (SW(lv_cp_cf90) < c_ti_lam_maf_puls_min)
@@ -164,7 +164,7 @@ void Calc_AMP_Adapt(void)
             }
         }
     } else {
-        W(g_ccb0) = 0;
+        W(seg_ctr_amp_ad) = 0;
         if (TST(rst, 6)) {
             amp_ad_dif = 0;
             seg_ctr_amp_ad_pl = 0;

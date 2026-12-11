@@ -47,7 +47,7 @@ def rec_inputs(rng):
          ram("fmy_f_anz"): b(rng.randint(0, 5)), ram("fmy_s_f_anz"): b(rng.randint(0, 5)),
          ram("obd_sf"): w(rng.getrandbits(16)), ram("lv_ast"): w(rng.getrandbits(16)),
          ram("lv_conf_mis"): w(rng.getrandbits(16)), ram("trt_word"): w(rng.getrandbits(16)),
-         ram("diag_f87f"): b(rng.getrandbits(8)), 0xF854: bytes(rng.getrandbits(8) for _ in range(10))}
+         ram("trt_word_hi"): b(rng.getrandbits(8)), 0xF854: bytes(rng.getrandbits(8) for _ in range(10))}
     return v
 
 

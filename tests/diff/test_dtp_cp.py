@@ -49,7 +49,7 @@ def inputs(rng):
          ram("maf_cps_min_diag"): w(rng.getrandbits(16)),
          ram("nr_dtp_con_diag_sample"): b(rng.choice((0, 0, 1, rng.getrandbits(8)))),
          ram("cdn_dtp_noise_state_diag"): b(rng.choice((0, 1, 2, 3, 4))),
-         ram("tam"): b(rng.getrandbits(8)), ram("diag_c39f"): b(rng.getrandbits(8)),
+         ram("tam"): b(rng.getrandbits(8)), ram("abc_dtp_noise"): b(rng.getrandbits(8)),
          ram("dtp_sword"): w(rng.getrandbits(16)), ram("dtp_ofs"): w(rng.getrandbits(16)),
          "cal": {cal("c_v_dtp_max_diag"): w(near(mean)), cal("c_v_dtp_min_sov"): w(near(mean)),
                  cal("c_v_dtp_min_diag"): w(near(mean)), cal("c_t_v_dtp_mes"): b(rng.choice((0, 1, 5))),

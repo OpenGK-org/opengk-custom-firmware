@@ -183,7 +183,7 @@ void DTC_Update_Debounced(unsigned rec_addr, unsigned desc_addr, unsigned inc, u
                 ST = (desc[0] & 0x10) | result;
                 rec[0] = ST;
                 rec[9] = trt_word;
-                rec[8] = ZS_U8(diag_f87f);
+                rec[8] = ZS_U8(trt_word_hi);
             }
             ctr += in;
             if (ctr >= mx) {                    /* debounced */
@@ -244,7 +244,7 @@ void DTC_Update_Debounced_OBD(unsigned rec_addr, unsigned desc_addr, unsigned in
             ST = (desc[0] & 0x10) | result;
             rec[0] = ST;
             rec[9] = trt_word;
-            rec[8] = ZS_U8(diag_f87f);
+            rec[8] = ZS_U8(trt_word_hi);
         }
         ctr += in;
         if (ctr >= mx) {
@@ -295,7 +295,7 @@ void DTC_Update_Imm_V2(unsigned rec_addr, unsigned desc_addr)
             copy_env(rec, desc);
             ST = (desc[0] & 0x10) | result | 0x20;
             rec[9] = trt_word;
-            rec[8] = ZS_U8(diag_f87f);
+            rec[8] = ZS_U8(trt_word_hi);
         }
         ST |= 0x40;
         rec[0] = ST;
