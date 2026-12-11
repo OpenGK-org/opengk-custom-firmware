@@ -33,7 +33,7 @@ def inputs(rng):
         ram("cam_edge_t_lo"): rng.getrandbits(16), ram("cam_edge_t_hi"): rng.getrandbits(16),
         ram("cam_1_psn_av"): rng.choice((0x3BF, 0x3C0, 0x3C1, rng.getrandbits(11), rng.getrandbits(16))),
         ram("lv_cam_err"): flags(rng, (0, 1, 6)), ram("opg_av_isa"): rng.getrandbits(16), ram("tps"): b(rng),
-        ram("lv_cyl_f393"): b(rng), ram("maf_ivvt"): rng.getrandbits(16),
+        ram("maf_fac_tia"): b(rng), ram("maf_ivvt"): rng.getrandbits(16),
         ram("ivvt_in_1_struct_pos_ivvt_cam"): b(rng),
         "cal": {cal("c_cam_ref_cor_ivvt_in_1"): rng.getrandbits(16).to_bytes(2, "little"),
                 cal("c_crlc_maf_ivvt"): b(rng), cal("c_cam_op_in"): b(rng), cal("c_cam_op_ex"): b(rng),

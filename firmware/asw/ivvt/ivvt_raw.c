@@ -53,7 +53,7 @@ void Snapshot_MAF_IVVT(void)
     else
         m = Get_IP_Byte_3D_Table(CAL_AT(ip_maf_ivvt_1__n_32__tps));
     ZS_U16(maf_sub_ivvt) = Div_Frac_U16_Q16(Sat_Add_U16_FFFF(m, ZS_U8(maf_add_isa)) << 7,
-                                           (unsigned)ZS_U8(lv_cyl_f393) << 8);
+                                           (unsigned)ZS_U8(maf_fac_tia) << 8);
     maf_ivvt = Interp_U16(maf_ivvt, ZS_U16(maf_sub_ivvt), (unsigned)c_crlc_maf_ivvt << 8);
 }
 

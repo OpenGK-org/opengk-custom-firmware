@@ -4,7 +4,7 @@
  * slave is the intake's 0CBCAH, its byte at +68H cleared, then the hold
  * base for the intake structure 0CADAH) and Calc_IVVT_HPWM_Base (the oil
  * temperature's axis, then, unless the intake's control is inhibited, the
- * hold delay lv_ivvt_cbd8 from ip_t_dly_add_ivvt_in). Set_IVVT_PWM_State (the master
+ * hold delay t_dly_add_ivvt_in). Set_IVVT_PWM_State (the master
  * structure at p_ivvt_cam_m reset) and Ctl_IVVT_OCV_PWM (with the cam
  * control's parameter block at R12: +0/+2 the addresses of the set point
  * and actual bytes, +4 ... +1EH the tables as page offset and page). The
@@ -71,7 +71,7 @@ void Calc_IVVT_HPWM_Base(void)
 {
     Get_IP_Byte_Y_Axis(CAL_AT(ldpm_toil_1_ivvt), ZS_U8(toil));
     if (ZS_U8(ivvt_in_1_struct_ivvt_lv_inh_ivvt) == 0)
-        ZS_U8(lv_ivvt_cbd8) = Get_IP_Byte_2D_Table(CAL_AT(ip_t_dly_add_ivvt_in));
+        ZS_U8(t_dly_add_ivvt_in) = Get_IP_Byte_2D_Table(CAL_AT(ip_t_dly_add_ivvt_in));
 }
 
 static void clear(unsigned char *m)

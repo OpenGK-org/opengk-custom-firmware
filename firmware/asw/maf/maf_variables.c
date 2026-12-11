@@ -127,7 +127,7 @@ void Calc_MAF_Model_Const(void)
     Get_IP_Byte_Y_Axis(CAL_AT(ldpm_tia_maf_mdl_con_1), tia);
     maf_mdl_con_1 = Get_IP_Word_2D_Table(CAL_AT(ip_maf_mdl_con_1));
     Get_IP_Word_Y_Axis(CAL_AT(ldp_teg_egr_maf_egr_con_1), 0);
-    ZS_U16(lv_maf_cc36) = Get_IP_Word_2D_Table(CAL_AT(ip_maf_egr_con_1));
+    ZS_U16(maf_egr_con_1) = Get_IP_Word_2D_Table(CAL_AT(ip_maf_egr_con_1));
     ReducedArea_Adapt();
 }
 

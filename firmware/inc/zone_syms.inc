@@ -706,7 +706,7 @@ n_max_vs_0                   EQU  0C349H
 lv_vs_c34a                   EQU  0C34AH
 lv_vs_c34b                   EQU  0C34BH
 lv_vs_c34c                   EQU  0C34CH
-lv_vs_c34d                   EQU  0C34DH
+n_max_isa_err                EQU  0C34DH
 lv_vs_c34e                   EQU  0C34EH
 ;@a2l MEASUREMENT UBYTE conv=cv_rpm fmt=4.0
 n_max_tm                     EQU  0C34FH
@@ -2287,7 +2287,7 @@ ivvt_in_struct_sp_ivvt_cam_sp_dyw_ivvt EQU  0CBD5H
 ivvt_in_struct_sp_ivvt_lv_cam_sp_dyw_ivvt EQU  0CBD6H
 ;@a2l MEASUREMENT UBYTE conv=cv_none_68
 ivvt_in_struct_sp_ivvt_lv_tog_cam_sp EQU  0CBD7H
-lv_ivvt_cbd8                 EQU  0CBD8H
+t_dly_add_ivvt_in            EQU  0CBD8H
 ;@a2l MEASUREMENT UBYTE conv=cv_pct_2 fmt=6.3
 ivvt_in_struct_ctl_cam_ivvt_ivvtepwm EQU  0CBD9H
 ;@a2l MEASUREMENT UBYTE conv=cv_ms_3 fmt=4.0
@@ -2335,7 +2335,7 @@ maf_cyl                      EQU  0CC30H
 maf_cyl_stk                  EQU  0CC32H
 ;@a2l MEASUREMENT UWORD conv=cv_s_per_m fmt=9.7
 maf_mdl_con_1                EQU  0CC34H
-lv_maf_cc36                  EQU  0CC36H
+maf_egr_con_1                EQU  0CC36H
 ;@a2l MEASUREMENT UWORD conv=cv_none_35 fmt=6.4
 maf_fac_ofs_egr              EQU  0CC38H
 ;@a2l MEASUREMENT UWORD conv=cv_none_35 fmt=6.4
@@ -2431,9 +2431,9 @@ map_mdl                      EQU  0CC9AH
 ;@a2l MEASUREMENT SWORD conv=cv_pct fmt=5.3
 ar_red_dif_p_rel             EQU  0CC9CH
 ar_red_dif_i_rel_hld         EQU  0CC9EH
-lv_maf_cca0                  EQU  0CCA0H
-lv_maf_cca2                  EQU  0CCA2H
-lv_maf_cca4                  EQU  0CCA4H
+crlc_hfm                     EQU  0CCA0H
+ar_red_p_rel_1               EQU  0CCA2H
+ar_red_i_rel_1               EQU  0CCA4H
 ;@a2l MEASUREMENT SWORD conv=cv_hpa fmt=6.2
 amp_ad_dif                   EQU  0CCA6H
 ;@a2l MEASUREMENT UWORD conv=cv_hpa fmt=7.2
@@ -3548,7 +3548,7 @@ pat_inh_iv                   EQU  0F390H
 nr_pat                       EQU  0F391H
 ;@a2l MEASUREMENT UBYTE conv=cv_none_4 fmt=5.3
 fac_vvt_1                    EQU  0F392H
-lv_cyl_f393                  EQU  0F393H
+maf_fac_tia                  EQU  0F393H
 ;@a2l MEASUREMENT UBYTE conv=cv_mg_per_tdc_2 fmt=4.0
 maf_add_isa                  EQU  0F394H
 ;@a2l MEASUREMENT UBYTE conv=cv_degcrk_6 fmt=6.2

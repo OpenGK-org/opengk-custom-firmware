@@ -130,13 +130,13 @@ void EngSpeedLimit_Coord(void)
     if ((TST(lv_dur_igc_0_err, 13) && (U8(dtc_rec_isa_1) & 2)) || (TST(lv_dur_igc_0_err, 14) && (U8(dtc_rec_isa_2) & 5))) {
         _putbit(1, ISA, 0);
         if (TST(lv_cam_err, 0) || TST(lv_cam_err, 1)) {
-            U8(lv_vs_c34d) = c_n_max_isa_err;
+            U8(n_max_isa_err) = c_n_max_isa_err;
         } else {
             Get_IP_Byte_Y_Axis(CAL_AT(sst_dk_kf_nmax_diag_1), tps);
-            U8(lv_vs_c34d) = Get_IP_Byte_2D_Table(CAL_AT(ip_n_max_isa_err__tps));
+            U8(n_max_isa_err) = Get_IP_Byte_2D_Table(CAL_AT(ip_n_max_isa_err__tps));
         }
     } else {
-        U8(lv_vs_c34d) = 0xFF;
+        U8(n_max_isa_err) = 0xFF;
         _putbit(0, ISA, 0);
     }
     /* the speed ratio */
@@ -172,8 +172,8 @@ void EngSpeedLimit_Coord(void)
     if (b < a)
         a = b;
     d = n_max_vs_max >> 5;
-    if ((unsigned char)d > U8(lv_vs_c34d))
-        d = U8(lv_vs_c34d);
+    if ((unsigned char)d > U8(n_max_isa_err))
+        d = U8(n_max_isa_err);
     e = min8(U8(lv_vs_c34e), n_max_tm);
     if (e < d)
         d = e;

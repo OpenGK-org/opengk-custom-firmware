@@ -42,7 +42,7 @@ int _near Scale_By_TSegAv(unsigned fac, int x, unsigned shift)
 
 void Calc_MAF_Mdl(void)
 {
-    unsigned m = Interp_U16(maf_mdl, maf_thr, W(lv_maf_cca0));
+    unsigned m = Interp_U16(maf_mdl, maf_thr, W(crlc_hfm));
     unsigned mv = (m >> 1) + (maf_mdl >> 1);
 
     maf_mdl_mv = mv;
@@ -71,9 +71,9 @@ void Calc_AR_Red(void)
     } else {
         if (!TST(rst, 0)) {
             ar_red_dif_i_rel = Clamp_S16(Sat_Add_S16(ar_red_dif_i_rel,
-                                                     Scale_By_TSegAv(W(lv_maf_cca4), maf_mdl_dif, 8)),
+                                                     Scale_By_TSegAv(W(ar_red_i_rel_1), maf_mdl_dif, 8)),
                                          c_ar_red_dif_i_rel_min, c_ar_red_dif_i_rel_max);
-            ar_red_dif_p_rel = Mul_Shift_S16(maf_mdl_dif, W(lv_maf_cca2), 8);
+            ar_red_dif_p_rel = Mul_Shift_S16(maf_mdl_dif, W(ar_red_p_rel_1), 8);
         } else {
             ar_red_dif_p_rel = 0;
         }
@@ -252,14 +252,14 @@ void Calc_HFM_TimeConst(void)
     r = Div_Frac_U16_Q16(t_seg_av >> 1, Get_IP_Word_2D_Table(CAL_AT(ip_t_1_hfm__maf_kgh)));
     W(lv_maf_cc96) = r;
     Get_IP_Word_Y_Axis(CAL_AT(ldp_t_seg_t_1_ratio_crlc_hfm), r);
-    W(lv_maf_cca0) = Get_IP_Word_2D_Table(CAL_AT(ip_crlc_hfm__t_seg_t_1_ratio));
-    W(lv_maf_cca2) = 0;
-    W(lv_maf_cca4) = 0;
+    W(crlc_hfm) = Get_IP_Word_2D_Table(CAL_AT(ip_crlc_hfm__t_seg_t_1_ratio));
+    W(ar_red_p_rel_1) = 0;
+    W(ar_red_i_rel_1) = 0;
     if (TST(close, 14)) {
         Get_IP_Byte_Y_Axis(CAL_AT(ldpm_n_32__ar_red), n_32);
         Get_IP_Word_X_Axis(CAL_AT(ldpm_pq__ar_red), pq);
-        W(lv_maf_cca2) = Get_IP_Word_3D_Table(CAL_AT(ip_ar_red_p_rel_1__n__pq));
-        W(lv_maf_cca4) = Get_IP_Word_3D_Table(CAL_AT(ip_ar_red_i_rel_1__n__pq));
+        W(ar_red_p_rel_1) = Get_IP_Word_3D_Table(CAL_AT(ip_ar_red_p_rel_1__n__pq));
+        W(ar_red_i_rel_1) = Get_IP_Word_3D_Table(CAL_AT(ip_ar_red_i_rel_1__n__pq));
     }
 }
 

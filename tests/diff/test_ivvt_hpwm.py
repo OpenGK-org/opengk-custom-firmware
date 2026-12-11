@@ -21,7 +21,7 @@ def inputs(rng):
     return {ram("p_ivvt_cam_m"): m.to_bytes(2, "little"),
             ram("p_ivvt_cam_s"): rng.choice((0xCBCA, 0xCBCA, 0xCADA, rng.getrandbits(16))).to_bytes(2, "little"),
             m: bytes(rng.getrandbits(8) for _ in range(0x6A)),
-            ram("toil"): bytes([rng.getrandbits(8)]), ram("lv_ivvt_cbd8"): bytes([rng.getrandbits(8)]),
+            ram("toil"): bytes([rng.getrandbits(8)]), ram("t_dly_add_ivvt_in"): bytes([rng.getrandbits(8)]),
             ram("ivvt_in_1_struct_ivvt_lv_inh_ivvt"): bytes([rng.choice((0, 0, 1, rng.getrandbits(8)))])}
 
 

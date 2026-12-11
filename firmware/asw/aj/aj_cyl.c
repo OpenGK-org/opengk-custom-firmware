@@ -46,5 +46,5 @@ void CylCalc_Group_3(void)
 {
     Calc_WallFilm_Seg_2();
     Get_IP_Byte_Y_Axis(CAL_AT(ldp_tia_ip_maf_fac_tia), tia);
-    ZS_U8(lv_cyl_f393) = Get_IP_Byte_2D_Table(CAL_AT(ip_maf_fac_tia__tia));
+    ZS_U8(maf_fac_tia) = Get_IP_Byte_2D_Table(CAL_AT(ip_maf_fac_tia__tia));
 }

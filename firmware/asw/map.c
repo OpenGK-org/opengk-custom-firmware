@@ -33,7 +33,7 @@ void _near Acq_AMP_Mes(void)
 
     thr_con = Mul_U16_Hi(ar_red, maf_mdl_con_1);
     o_thr = Mul_Shift_U16_Sat(thr_con, maf_fac_ofs, 11);
-    egr_con = Mul_U16_Hi(0, ZS_U16(lv_maf_cc36));
+    egr_con = Mul_U16_Hi(0, ZS_U16(maf_egr_con_1));
     o_egr = Mul_Shift_U16_Sat(egr_con, maf_fac_ofs_egr, 11);
     s_egr = Mul_Shift_U16_Sat(egr_con, maf_fac_slop_egr, 11);
     slop = Sat_Add3_U16(Mul_Shift_U16_Sat(thr_con, maf_fac_slop, 11), s_egr, eff_vol_slop);
