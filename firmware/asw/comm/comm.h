@@ -165,4 +165,12 @@ unsigned char KWP_GetDTCRecordByStatus(unsigned char *out,
 /* comm_status.c */
 unsigned char DTC_Status_Proc_4(const unsigned char *rec) __asm__("DTC_STATUS_PROC_4");
 
+/* comm_io_ctl.c */
+unsigned char KWP_IO_Inj_Inhibit(unsigned id, const unsigned char *d)
+    __asm__("KWP_IO_INJ_INHIBIT");
+unsigned char KWP_IO_Output_Test(unsigned id, const unsigned char *d)
+    __asm__("KWP_IO_OUTPUT_TEST");
+unsigned char KWP_IO_Reset_Config(unsigned id, const unsigned char *d)
+    __asm__("KWP_IO_RESET_CONFIG");
+
 #endif

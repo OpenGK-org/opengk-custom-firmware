@@ -13,6 +13,7 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "rt.h"
+#include "asw/comm/comm.h"
 #include "asw/tcu/tcu.h"
 #include "asw/ti/ti.h"
 #include "asw/tps/tps.h"
@@ -60,7 +61,7 @@
         return OK; \
     } while (0)
 
-unsigned char KWP_App_Handler_0e4644(unsigned id, const unsigned char *d)
+unsigned char KWP_IO_Inj_Inhibit(unsigned id, const unsigned char *d)
 {
     unsigned char c;
 
@@ -158,7 +159,7 @@ static unsigned char outputs(unsigned char id, const unsigned char *d)
     }
 }
 
-unsigned char KWP_App_Handler_0e46bc(unsigned id, const unsigned char *d)
+unsigned char KWP_IO_Output_Test(unsigned id, const unsigned char *d)
 {
     unsigned char i = id, r;
 
@@ -257,7 +258,7 @@ unsigned char KWP_App_Handler_0e46bc(unsigned id, const unsigned char *d)
         return OK; \
     } while (0)
 
-unsigned char KWP_App_Handler_0e4d00(unsigned id, const unsigned char *d)
+unsigned char KWP_IO_Reset_Config(unsigned id, const unsigned char *d)
 {
     switch ((unsigned char)id) {
     case 0x90:

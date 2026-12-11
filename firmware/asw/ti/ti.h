@@ -18,14 +18,6 @@ void Calc_TI_ADD_DLY_VB(void) __asm__("CALC_TI_ADD_DLY_VB");
 void Calc_TI_Hom_Base(void) __asm__("CALC_TI_HOM_BASE");
 void Calc_TI_Pos_WallFilm(void) __asm__("CALC_TI_POS_WALLFILM");
 
-/* ti_maf.c */
-unsigned char KWP_App_Handler_0e4644(unsigned id, const unsigned char *d)
-    __asm__("KWP_APP_HANDLER_0E4644");
-unsigned char KWP_App_Handler_0e46bc(unsigned id, const unsigned char *d)
-    __asm__("KWP_APP_HANDLER_0E46BC");
-unsigned char KWP_App_Handler_0e4d00(unsigned id, const unsigned char *d)
-    __asm__("KWP_APP_HANDLER_0E4D00");
-
 /* ti_vo.c */
 void Calc_Fac_WF_VO(void) __asm__("CALC_FAC_WF_VO");
 void Calc_FAC_WF_VO_Fdout(void) __asm__("CALC_FAC_WF_VO_FDOUT");

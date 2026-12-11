@@ -1,4 +1,4 @@
-"""asw/ti/ti_maf.c against the assembly it replaced (ti_maf.a66).
+"""asw/comm/comm_io_ctl.c against the assembly it replaced (ti_maf.a66).
 
 The identifier each handler knows, or a random one; the data byte (at
 0CE00H) 0, 1, FFh or random; the message length 3, 4 or random; the
@@ -17,11 +17,11 @@ from difftest import Case                                      # noqa: E402
 REF = "80afb04"     # last commit with the assembly version
 
 DATA = 0xCE00
-IDS = {"KWP_App_Handler_0e4644": (0x95, 0x96),
-       "KWP_App_Handler_0e46bc": (0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x1A, 0x1B, 0x1C, 0x20, 0x23, 0x24,
+IDS = {"KWP_IO_Inj_Inhibit": (0x95, 0x96),
+       "KWP_IO_Output_Test": (0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x1A, 0x1B, 0x1C, 0x20, 0x23, 0x24,
                                   0x31, 0x32, 0x39, 0x3A, 0x3B, 0x3C, 0x70, 0x71, 0x72, 0x73, 0x74, 0x79, 0x7A,
                                   0x8E, 0x8F, 0x90, 0x91, 0xA0),
-       "KWP_App_Handler_0e4d00": (0x90, 0x91, 0x40, 0x41, 0x42)}
+       "KWP_IO_Reset_Config": (0x90, 0x91, 0x40, 0x41, 0x42)}
 
 
 def w(x):
@@ -68,7 +68,7 @@ def inputs(fn):
              ram("imob_inj_cut"): b(rng.getrandbits(8)),
              "cal": {cal("c_tco_min_co_is"): b(tmin), cal("c_tco_min_n_asa"): b(tmin),
                      cal("c_conf_vs"): b(rng.choice((0, 1, 2)))}}
-        if fn == "KWP_App_Handler_0e46bc" and rng.random() < 0.2:
+        if fn == "KWP_IO_Output_Test" and rng.random() < 0.2:
             # the idle injection offset, its conditions met
             v.update({"R12": 0x90, ram("kwp_msg_len"): w(4), ram("lv_ecu_stat"): w(0x200),
                       ram("lv_cdn_diag_maf_dif_ch_int"): w(0x4000), ram("lv_conf_mis"): w(0),
@@ -81,4 +81,4 @@ def inputs(fn):
 
 
 TESTS = [Case(fn, inputs(fn), returns=("RL4",), runs=r) for fn, r in
-         (("KWP_App_Handler_0e4644", 2000), ("KWP_App_Handler_0e46bc", 8000), ("KWP_App_Handler_0e4d00", 3000))]
+         (("KWP_IO_Inj_Inhibit", 2000), ("KWP_IO_Output_Test", 8000), ("KWP_IO_Reset_Config", 3000))]

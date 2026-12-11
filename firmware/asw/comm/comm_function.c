@@ -21,6 +21,7 @@
 #include "zone_syms.h"
 #include "cal.h"
 #include "asw/asw.h"
+#include "asw/comm/comm.h"
 #include "asw/imob/imob.h"
 #include "asw/ti/ti.h"
 #include "bits.h"
@@ -70,17 +71,17 @@ void _near KWP_App_SubFn_4_case(unsigned char id)
 
 void _near KWP_App_SubFn_6_case(unsigned char id)
 {
-    NRC = KWP_App_Handler_0e4644(id, REQ);
+    NRC = KWP_IO_Inj_Inhibit(id, REQ);
 }
 
 void _near KWP_App_SubFn_7_case(unsigned char id)
 {
-    NRC = KWP_App_Handler_0e46bc(id, REQ);
+    NRC = KWP_IO_Output_Test(id, REQ);
 }
 
 void _near KWP_App_SubFn_8_case(unsigned char id)
 {
-    NRC = KWP_App_Handler_0e4d00(id, REQ);
+    NRC = KWP_IO_Reset_Config(id, REQ);
 }
 
 void _near KWP_App_SubFn_reject_NRC12(void)

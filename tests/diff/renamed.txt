@@ -311,3 +311,6 @@ Reset_cVar1_bb2 Calc_IGA_Min_Tco_Cor
 Reset__ctr_km_mil_on_166 Reset_Dist_MIL_On
 Reset_Dc788_c76 Save_TI_Ad_Add_Mmv
 Reset_Df748_14e Init_TQ_GS_Run
+KWP_App_Handler_0e4644 KWP_IO_Inj_Inhibit
+KWP_App_Handler_0e46bc KWP_IO_Output_Test
+KWP_App_Handler_0e4d00 KWP_IO_Reset_Config
