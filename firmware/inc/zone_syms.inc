@@ -3838,13 +3838,18 @@ capcom_1                     EQU  0F57CH
 capcom_2                     EQU  0F57DH
 capcom_3                     EQU  0F57EH
 capcom_4                     EQU  0F57FH
-diag_f580                    EQU  0F580H
-diag_f581                    EQU  0F581H
+; the SSC's receive bytes, each block written from its top down so that the
+; command's echo comes last (sys_call.a66): the relay driver's (command 0A6H,
+; out_latch bit 4) echo and feedback byte, the output stage driver's (96H,
+; bit 3) echo and three feedback bytes; the diagnoses write 59H/69H over an
+; echo while a measurement is under way
+ssc_rly_echo                 EQU  0F580H
+ssc_rly_fb                   EQU  0F581H
 ssc_tx_buf                   EQU  0F582H
-diag_f583                    EQU  0F583H
-diag_f584                    EQU  0F584H
-diag_f585                    EQU  0F585H
-diag_f586                    EQU  0F586H
+ssc_stg_echo                 EQU  0F583H
+ssc_stg_fb_0                 EQU  0F584H
+ssc_stg_fb_1                 EQU  0F585H
+ssc_stg_fb_2                 EQU  0F586H
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=3.0
 prev_state_iv                EQU  0F587H
 lv_ti_f588                   EQU  0F588H

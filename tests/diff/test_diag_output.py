@@ -1,7 +1,7 @@
 """asw/diag/diag_output.c against diag_output.a66.
 
 Each function (far). capcom_12's busy bits (4/12, 5/6/13/14) clear in
-most runs, diag_f583 96H and diag_f580 0A6H in most (the measurement's
+most runs, ssc_stg_echo 96H and ssc_rly_echo 0A6H in most (the measurement's
 evaluation), sched_flags2 random (bit 5 / bit 12: first pass or not),
 the feedback bytes and words random; XP2IC random (interrupts are off: the
 request stays pending) and compared after; for Diag_Output_SecAir and
@@ -31,11 +31,11 @@ def inputs(rng):
     if rng.random() < 0.7:
         c12 &= ~0x7070
     v = {ram("capcom_12"): w(c12), ram("sched_flags2"): w(rng.getrandbits(16)),
-         ram("diag_f583"): b(rng.choice((0x96, 0x96, 0x96, 0x69, rng.getrandbits(8)))),
-         ram("diag_f580"): b(rng.choice((0xA6, 0xA6, 0xA6, 0x59, rng.getrandbits(8)))),
+         ram("ssc_stg_echo"): b(rng.choice((0x96, 0x96, 0x96, 0x69, rng.getrandbits(8)))),
+         ram("ssc_rly_echo"): b(rng.choice((0xA6, 0xA6, 0xA6, 0x59, rng.getrandbits(8)))),
          "XP2IC": rng.getrandbits(16),
          "R13": rng.getrandbits(16), "R14": rng.getrandbits(16), "R15": rng.getrandbits(16)}
-    for n in ("diag_f581", "diag_f584", "diag_f585", "diag_f586"):
+    for n in ("ssc_rly_fb", "ssc_stg_fb_0", "ssc_stg_fb_1", "ssc_stg_fb_2"):
         v[ram(n)] = b(rng.getrandbits(8))
     for n in ("diag_fda8", "diag_fba8", "diag_fbaa", "dtc_cond_s1", "dtc_cond_s2", "dtc_cond_s3", "lv_ivvt_fba6",
               "dtc_rly_cond1", "dtc_rly_cond2", "ssc_out_word_prev", "diag_fbbc", "ssc_out_word", "state_out_diag"):

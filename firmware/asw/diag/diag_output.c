@@ -1,14 +1,14 @@
 /*
  * The EGR and secondary air output stages' diagnosis, run from the task
  * and completed by the output interrupts (capcom_12's busy bits):
- * Diag_Output_EGR (while a measurement is pending or diag_f583 isn't 96H,
+ * Diag_Output_EGR (while a measurement is pending or ssc_stg_echo isn't 96H,
  * the measurement restarts; otherwise, from the second pass on, the
- * feedback bytes diag_f584-f586 as two bits per output, the short-circuit,
+ * feedback bytes ssc_stg_fb_0-2 as two bits per output, the short-circuit,
  * open-load and over-temperature conditions ORed into dtc_cond_s1-s3
  * where diag_fda8 and diag_fba8 agree; then the next measurement started:
- * diag_f583 69H, capcom_12 bit 12 and XP2's request, a software interrupt),
- * Diag_Output_SecAir (the same for the relays: diag_f581 against
- * ssc_out_word_prev into dtc_rly_cond1/2, diag_f580 59H/0A6H, capcom_12 bit 14)
+ * ssc_stg_echo 69H, capcom_12 bit 12 and XP2's request, a software interrupt),
+ * Diag_Output_SecAir (the same for the relays: ssc_rly_fb against
+ * ssc_out_word_prev into dtc_rly_cond1/2, ssc_rly_echo 59H/0A6H, capcom_12 bit 14)
  * and their resets Reset_Dfd62_830 and Reset_Dfd62_8ca.
  *
  * The assembly left capcom_12 bit 12 or 13 in USR0 on the restart path;
@@ -33,7 +33,7 @@
 
 void Diag_Output_EGR(void)
 {
-    if (TST(capcom_12, 4) || TST(capcom_12, 12) || U8(diag_f583) != 0x96) {
+    if (TST(capcom_12, 4) || TST(capcom_12, 12) || U8(ssc_stg_echo) != 0x96) {
         _putbit(0, sched_flags2, 5);
         _putbit(1, sched_flags2, 4);
         _putbit(0, capcom_12, 4);
@@ -43,10 +43,10 @@ void Diag_Output_EGR(void)
         if (TST(sched_flags2, 5)) {
             unsigned a, b, c;
 
-            a = ((((unsigned)U8(diag_f585) << 8) | 0x00FF) & 0x5555)
-                | ((((unsigned)U8(diag_f586) << 1) | ((unsigned)U8(diag_f584) << 9)) & 0xAAAA);
-            b = ((((unsigned)U8(diag_f585) << 7) | 0x007F) & 0x5555)
-                | (((unsigned)U8(diag_f586) | ((unsigned)U8(diag_f584) << 8)) & 0xAAAA);
+            a = ((((unsigned)U8(ssc_stg_fb_1) << 8) | 0x00FF) & 0x5555)
+                | ((((unsigned)U8(ssc_stg_fb_2) << 1) | ((unsigned)U8(ssc_stg_fb_0) << 9)) & 0xAAAA);
+            b = ((((unsigned)U8(ssc_stg_fb_1) << 7) | 0x007F) & 0x5555)
+                | (((unsigned)U8(ssc_stg_fb_2) | ((unsigned)U8(ssc_stg_fb_0) << 8)) & 0xAAAA);
             c = ~(a & b);
             U16(dtc_cond_s1) |= c & a & (U16(diag_fda8) & U16(diag_fba8));
             U16(dtc_cond_s2) |= ~(a | b) & (U16(diag_fda8) & U16(diag_fba8));
@@ -59,7 +59,7 @@ void Diag_Output_EGR(void)
         U16(diag_fba8) = fb;
     }
     U16(diag_fda8) = 0xFFFF;
-    U8(diag_f583) = 0x69;
+    U8(ssc_stg_echo) = 0x69;
     _putbit(1, capcom_12, 12);
     START();
 }
@@ -73,19 +73,19 @@ void Reset_Dfd62_830(void)
     U16(diag_fda8) = 0xFFFF;
     U16(diag_fba8) = 0xFFFF;
     U16(diag_fbaa) = 0xFFFF;
-    U8(diag_f583) = 0x96;
+    U8(ssc_stg_echo) = 0x96;
 }
 
 void Diag_Output_SecAir(void)
 {
     if (TST(capcom_12, 6) || TST(capcom_12, 14) || TST(capcom_12, 5) || TST(capcom_12, 13)
-        || U8(diag_f580) != 0xA6) {
+        || U8(ssc_rly_echo) != 0xA6) {
         _putbit(0, sched_flags2, 12);
         _putbit(1, sched_flags2, 11);
         _putbit(0, capcom_12, 6);
         _putbit(0, capcom_12, 5);
     } else if (TST(sched_flags2, 12)) {
-        unsigned r = (unsigned)U8(diag_f581) << 8;
+        unsigned r = (unsigned)U8(ssc_rly_fb) << 8;
 
         U16(dtc_rly_cond2) |= ~(U16(ssc_out_word_prev) | r) & 0xFF00;
         U16(dtc_rly_cond1) |= U16(ssc_out_word_prev) & r & 0xFF00;
@@ -93,7 +93,7 @@ void Diag_Output_SecAir(void)
     } else {
         _putbit(1, sched_flags2, 12);
     }
-    U8(diag_f580) = 0x59;
+    U8(ssc_rly_echo) = 0x59;
     _putbit(1, capcom_12, 14);
     START();
 }
@@ -105,5 +105,5 @@ void Reset_Dfd62_8ca(void)
     U16(dtc_rly_cond1) = 0;
     U16(ssc_out_word) = U16(state_out_diag);
     U16(ssc_out_word_prev) = U16(state_out_diag);
-    U8(diag_f580) = 0xA6;
+    U8(ssc_rly_echo) = 0xA6;
 }
