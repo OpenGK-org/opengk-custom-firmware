@@ -123,7 +123,7 @@ unsigned char KWP_App_Read_DataBlock_By_RecordId(unsigned char *req)
         ok = RESULTS(NRDY_2(0x02), dtc_done_m06_o2up);
         p = test(p, -1, 0x01, 0x0A, ok, volts(c_vls_afl), 0, 0xFFFF);
         p = test(p, id, 0x02, 0x0A, ok, volts(c_vls_afr), 0, 0xFFFF);
-        p = test(p, id, 0x82, 0x84, ok, ok ? cyc(ZS_S8(obd_c8c7)) : 0, ok ? cyc(c_vls_cyc_dif_min) : 0,
+        p = test(p, id, 0x82, 0x84, ok, ok ? cyc(ZS_S8(lam_bank_1_ls_up_obd2_struct_vls_cyc_dif_mod_6)) : 0, ok ? cyc(c_vls_cyc_dif_min) : 0,
                  ok ? cyc(c_vls_cyc_dif_max) : 0);
         p = test(p, id, 0x87, 0x20, ok, REC[0x17A] * 4U, 0, c_vls_cyc_afr_ratio_mv_max * 4U);
         test(p, id, 0x88, 0x20, ok, REC[0x179] * 4U, 0, c_vls_cyc_afl_ratio_mv_max * 4U);

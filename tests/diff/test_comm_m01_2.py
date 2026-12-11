@@ -45,7 +45,7 @@ def inputs(rng):
          ram("dtc_nrdy_2_"): w(rng.choice((0, 0xFFFF, rng.getrandbits(16)))),
          ram("dtc_nrdy_1_"): w(rng.choice((0, 0xFFFF, rng.getrandbits(16)))),
          ram("dtc_nrdy_4_"): w(rng.choice((0, 0xFFFF, rng.getrandbits(16)))),
-         ram("obd_c8c7"): b(rng.getrandbits(8))}
+         ram("lam_bank_1_ls_up_obd2_struct_vls_cyc_dif_mod_6"): b(rng.getrandbits(8))}
     for n in DONE:
         v[ram(n)] = b(rng.getrandbits(8) | rng.choice((0x20, 0, 0)))
     d = rng.getrandbits(16)

@@ -1794,9 +1794,9 @@ lam_bank_1_ls_up_obd2_struct_t_vls_cyc_afr_sum_max EQU  0C8C0H
 ;@a2l MEASUREMENT UWORD conv=cv_s fmt=6.1
 lam_bank_1_ls_up_obd2_struct_t_ls_frq_diag EQU  0C8C2H
 obd_c8c4                     EQU  0C8C4H
-obd_c8c5                     EQU  0C8C5H
-obd_c8c6                     EQU  0C8C6H
-obd_c8c7                     EQU  0C8C7H
+lam_bank_1_ls_up_obd2_struct_vls_cycnr_afl_ratio_mv_mod_6 EQU  0C8C5H
+lam_bank_1_ls_up_obd2_struct_vls_cycnr_afr_ratio_mv_mod_6 EQU  0C8C6H
+lam_bank_1_ls_up_obd2_struct_vls_cyc_dif_mod_6 EQU  0C8C7H
 ;@a2l MEASUREMENT UWORD conv=cv_none fmt=5.0
 lam_bank_1_ls_down_obd2_struct_ls_down_obd2_carrier EQU  0C8CAH
 obd_c8cc                     EQU  0C8CCH
@@ -1837,7 +1837,7 @@ lam_bank_1_lsh_up_obd2_struct_pow_int_lsh_up_obd2 EQU  0C8ECH
 lam_bank_1_lsh_up_obd2_struct_tcc_stc_lsh_up_obd2 EQU  0C8EEH
 ;@a2l MEASUREMENT UWORD conv=cv_none fmt=4.0
 lam_bank_1_lsh_up_obd2_struct_frc_stc_lsh_up_obd2 EQU  0C8F0H
-obd_c8f2                     EQU  0C8F2H
+lam_bank_1_lsh_up_obd2_struct_frc_stc_lsh_up_obd2_mod_6 EQU  0C8F2H
 ;@a2l MEASUREMENT UBYTE conv=cv_none_103
 lam_bank_1_lsh_up_obd2_struct_state_lsh_up_obd2 EQU  0C8F4H
 obd_c8f6                     EQU  0C8F6H
@@ -1849,7 +1849,7 @@ lam_bank_1_lsh_down_obd2_struct_pow_int_lsh_down_obd2 EQU  0C8FAH
 lam_bank_1_lsh_down_obd2_struct_tcc_stc_lsh_down_obd2 EQU  0C8FCH
 ;@a2l MEASUREMENT UWORD conv=cv_none fmt=4.0
 lam_bank_1_lsh_down_obd2_struct_frc_stc_lsh_down_obd2 EQU  0C8FEH
-obd_c900                     EQU  0C900H
+lam_bank_1_lsh_down_obd2_struct_frc_stc_lsh_down_obd2_mod_6 EQU  0C900H
 ;@a2l MEASUREMENT UBYTE conv=cv_none_103
 lam_bank_1_lsh_down_obd2_struct_state_lsh_down_obd2 EQU  0C902H
 obd_c904                     EQU  0C904H

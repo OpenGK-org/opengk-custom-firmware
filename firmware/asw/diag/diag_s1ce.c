@@ -25,16 +25,16 @@ void NVM_Restore_s1ce_MisCtr(void)
         Calc_LS_Down_OBD2_Mod6();
         return;
     }
-    V8(obd_c8c7) = NVM_U8(0x1CE);
-    V8(obd_c8c6) = NVM_U8(0x1CF);
-    V8(obd_c8c5) = NVM_U8(0x1D0);
+    V8(lam_bank_1_ls_up_obd2_struct_vls_cyc_dif_mod_6) = NVM_U8(0x1CE);
+    V8(lam_bank_1_ls_up_obd2_struct_vls_cycnr_afr_ratio_mv_mod_6) = NVM_U8(0x1CF);
+    V8(lam_bank_1_ls_up_obd2_struct_vls_cycnr_afl_ratio_mv_mod_6) = NVM_U8(0x1D0);
     V8(lam_bank_1_ls_down_obd2_struct_cycnr_ratio_vls_down_mod_6) = NVM_U8(0x1D1);
     V16(lam_bank_1_ls_down_obd2_struct_vls_diag_pue_ls_down_mod_6) = NVM_U16(0x1D2);
     V16(dtp_mv_mod_6_sword) = NVM_U16(0x1D4);
     V8(diagcp_dia_mod_6) = NVM_U8(0x1D6);
     V16(dtp_dif_cor_mod_6_sword) = NVM_U16(0x1D8);
-    V16(obd_c8f2) = NVM_U16(0x1DE);
-    V16(obd_c900) = NVM_U16(0x1E0);
+    V16(lam_bank_1_lsh_up_obd2_struct_frc_stc_lsh_up_obd2_mod_6) = NVM_U16(0x1DE);
+    V16(lam_bank_1_lsh_down_obd2_struct_frc_stc_lsh_down_obd2_mod_6) = NVM_U16(0x1E0);
     V16(ctr_mis_tot_nvmy) = NVM_U16(0x1E2);
     V16(ctr_mis_tot_hi) = NVM_U16(0x1E4);
     V16(ctr_mis_tot_dc) = NVM_U16(0x1E6);
@@ -49,16 +49,16 @@ void NVM_Save_s1ce_MisCtr(void)
     volatile unsigned sum;
     unsigned char i;
 
-    nvm_write(0x1CE, obd_c8c7__addr, 1);
-    nvm_write(0x1CF, obd_c8c6__addr, 1);
-    nvm_write(0x1D0, obd_c8c5__addr, 1);
+    nvm_write(0x1CE, lam_bank_1_ls_up_obd2_struct_vls_cyc_dif_mod_6__addr, 1);
+    nvm_write(0x1CF, lam_bank_1_ls_up_obd2_struct_vls_cycnr_afr_ratio_mv_mod_6__addr, 1);
+    nvm_write(0x1D0, lam_bank_1_ls_up_obd2_struct_vls_cycnr_afl_ratio_mv_mod_6__addr, 1);
     nvm_write(0x1D1, lam_bank_1_ls_down_obd2_struct_cycnr_ratio_vls_down_mod_6__addr, 1);
     nvm_write(0x1D2, lam_bank_1_ls_down_obd2_struct_vls_diag_pue_ls_down_mod_6__addr, 2);
     nvm_write(0x1D4, dtp_mv_mod_6_sword__addr, 2);
     nvm_write(0x1D6, diagcp_dia_mod_6__addr, 1);
     nvm_write(0x1D8, dtp_dif_cor_mod_6_sword__addr, 2);
-    nvm_write(0x1DE, obd_c8f2__addr, 2);
-    nvm_write(0x1E0, obd_c900__addr, 2);
+    nvm_write(0x1DE, lam_bank_1_lsh_up_obd2_struct_frc_stc_lsh_up_obd2_mod_6__addr, 2);
+    nvm_write(0x1E0, lam_bank_1_lsh_down_obd2_struct_frc_stc_lsh_down_obd2_mod_6__addr, 2);
     nvm_write(0x1E2, ctr_mis_tot_nvmy__addr, 4);
     nvm_write(0x1E6, ctr_mis_tot_dc__addr, 2);
     for (i = 0; i < 4; i++) {
@@ -73,17 +73,17 @@ void Calc_LS_Down_OBD2_Mod6(void)
 {
     unsigned char i;
 
-    V8(obd_c8c7) = 0;
-    V8(obd_c8c6) = 0;
-    V8(obd_c8c5) = 0;
+    V8(lam_bank_1_ls_up_obd2_struct_vls_cyc_dif_mod_6) = 0;
+    V8(lam_bank_1_ls_up_obd2_struct_vls_cycnr_afr_ratio_mv_mod_6) = 0;
+    V8(lam_bank_1_ls_up_obd2_struct_vls_cycnr_afl_ratio_mv_mod_6) = 0;
     V8(lam_bank_1_ls_down_obd2_struct_cycnr_ratio_vls_down_mod_6) = 0;
     V16(lam_bank_1_ls_down_obd2_struct_vls_diag_pue_ls_down_mod_6) = 0x3FF;
     lam_bank_1_cat_eff_struct_cat_diag = 0;
     V16(dtp_mv_mod_6_sword) = 0x8000;
     V8(diagcp_dia_mod_6) = 0;
     V16(dtp_dif_cor_mod_6_sword) = 0;
-    V16(obd_c8f2) = 0;
-    V16(obd_c900) = 0;
+    V16(lam_bank_1_lsh_up_obd2_struct_frc_stc_lsh_up_obd2_mod_6) = 0;
+    V16(lam_bank_1_lsh_down_obd2_struct_frc_stc_lsh_down_obd2_mod_6) = 0;
     V16(ctr_mis_tot_nvmy) = 0;
     V16(ctr_mis_tot_hi) = 0;
     V16(ctr_mis_tot_dc) = 0;
