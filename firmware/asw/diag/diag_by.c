@@ -5,11 +5,10 @@
  *
  * The list has 10 entries: a pair of bytes each at CE8DH (the first is the
  * DTC's index in the DTC table, FFh for a free entry) and a 14-byte record
- * each at CE00H. Count_DTC_By_Status reads a "DTC table" of 16H-byte
- * entries with three codes each from 5230H through DPP1 (page 28H, 0A5230H):
- * in this image, as in the OEM's, that address holds the code of
- * sys/sys_output.c (Reset_ODP7_230), not a table, so the codes it
- * compares are instruction bytes. Kept as it is; to look at separately.
+ * each at CE00H. Count_DTC_By_Status finds the entry whose DTC has the
+ * code asked for: 5230H through DPP1 (28H) is 0A1230H, the DTC descriptors
+ * at 0A122EH (22 bytes each) from their +2, so an entry's three words are
+ * the descriptor's codes (BCD: 0123H is P0123; dtc_activation.c).
  */
 #include "zone_syms.h"
 #include "asw/diag/diag.h"
@@ -17,7 +16,7 @@
 #define N_DTC     10
 #define DTC_IDX(i) (((unsigned char *)0xCE8DU)[2 * (i)])
 #define DTC_REC(i) ((unsigned char *)0xCE00U + 14 * (i))
-#define DTC_TAB   ((const unsigned *)0x5230U)     /* 0BH words an entry */
+#define DTC_TAB   ((const unsigned *)0x5230U)     /* the descriptors' codes, 0BH words an entry */
 #define stored    ZS_U8(diag_c35f)                /* number of stored DTCs */
 
 /* the entry whose index byte is code's low byte (the first one) is
