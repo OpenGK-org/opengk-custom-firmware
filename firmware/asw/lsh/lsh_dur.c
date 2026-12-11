@@ -64,7 +64,7 @@ void _near IGC_Dur_Arm_0(void)
 {
     if (vb <= c_vb_prot_max) {
         T = 0;
-        V = ZS_U8(lv_iga_c246);
+        V = ZS_U8(v_efc_lsh_up_ini);
         STATE = 1;
     }
     L_B68E2();

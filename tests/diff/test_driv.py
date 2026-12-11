@@ -17,7 +17,7 @@ WORDS = ("n_C93C", "pv_av_h", "n_fil_driv", "fac_slop_driv", "eff_iga_bas_cor",
          "eff_lamb_bas_cor", "maf_min_cor", "tq_loss_req_clu", "tq_min_clu", "tq_max_clu",
          "tqi_bas", "tq_loss", "maf_max_cor", "eff_tot_bas", "fac_tq_req_tqi_bas",
          "lv_act_cle_slv_ivvt", "abs_def", "lv_err_tps_det")
-BYTES = ("toil", "tco", "lv_ivvt_c21c", "vs", "n_32", "tmag_ivvt")
+BYTES = ("toil", "tco", "tmag_ivvt_idx", "vs", "n_32", "tmag_ivvt")
 EDGES = (0, 1, 0x7FFF, 0x8000, 0x8001, 0xFFFF, 0x4000, 0xC000)
 CAL_W = ("c_fac_slop_driv_dec", "c_fac_slop_driv_inc", "c_fac_tq_req_tqi_bas_min",
          "c_fac_tqi_min_maf", "c_pv_thd_fac_tq_req_red", "c_pv_thd_fac_tq_req_tps_lih",

@@ -43,7 +43,7 @@ void Calc_LSH_Up_Init(void)
     temp_ls_ini = t;
     Get_IP_Byte_Y_Axis(CAL_AT(ldp_temp_ls_ini_v_efc_lsh_ini), t);
     v = Get_IP_Byte_2D_Table(CAL_AT(ip_v_efc_lsh_up_ini__temp_ls_ini));
-    ZS_U8(lv_iga_c246) = v;
+    ZS_U8(v_efc_lsh_up_ini) = v;
     v_efc = v;
     state = 1;
     ZS_U16(tmr_lsh_up_loop) = 1;

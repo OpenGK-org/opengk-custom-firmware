@@ -47,7 +47,7 @@ void Calc_MAF_Mdl(void)
 
     maf_mdl_mv = mv;
     maf_mdl = m;
-    maf_mdl_dif = W(lv_maf_cc26) - mv;
+    maf_mdl_dif = W(maf_kgh_mes_sam) - mv;
 }
 
 void Calc_AR_Red(void)

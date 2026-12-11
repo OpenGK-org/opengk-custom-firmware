@@ -39,7 +39,7 @@ def inputs(rng):
          0xC3A2: bytes(rng.choice((0xFE, 0xFF, rng.getrandbits(8))) for _ in range(14)),
          ram("state_diagcp"): b(rng.choice((0, 9, 0x0A, 0x0B, 0x0C, 0x0D, rng.getrandbits(8)))),
          ram("t_is"): w(rng.choice((tis, tis + 1, rng.getrandbits(16)))),
-         ram("lv_cp_d030"): w(rng.choice((tis, tis + 1, rng.getrandbits(16)))),
+         ram("t_is_prev"): w(rng.choice((tis, tis + 1, rng.getrandbits(16)))),
          ram("tam"): b(rng.choice((tmin, tmin + 1, tmax, tmax - 1, rng.getrandbits(8)))),
          ram("tco"): b(rng.getrandbits(8)), ram("t_ast"): w(rng.getrandbits(16)),
          ram("t_pl_diagcp"): w(rng.choice((0, 1, rng.getrandbits(16)))),

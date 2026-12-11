@@ -14,7 +14,7 @@
 #include "asw/asw.h"
 #include "bits.h"
 
-#define ivvt_c21c ZS_U8(lv_ivvt_c21c)
+#define tmag_idx ZS_U8(tmag_ivvt_idx)
 
 /* descriptors in page 28H */
 #define IP_TMAG_IVVT       IP3D(0x45F2)  /* over toil, tco */
@@ -31,16 +31,16 @@ void Calc_TMag_IVVT(void)
 
 /* the same; bit 9 of lv_act_cle_slv_ivvt is set when tmag_ivvt moved to
    another breakpoint of the magnet temperature axis (kept in
-   lv_ivvt_c21c), cleared otherwise */
+   tmag_ivvt_idx), cleared otherwise */
 void Calc_TMag_IVVT_Slv(void)
 {
     tmag_ivvt = Get_IP_Byte_3D_Table_DWord_XByte_YByte(IP_TMAG_IVVT, toil, tco);
     if (TST(lv_act_cle_slv_ivvt, 9))
         _putbit(0, lv_act_cle_slv_ivvt, 9);
     Get_IP_Byte_Y_Axis(CAL_AT(ldpm_tmag_ivvt_1_ivvt), tmag_ivvt);
-    if (ZS_U8(ip_idx) != ivvt_c21c) {
+    if (ZS_U8(ip_idx) != tmag_idx) {
         _putbit(1, lv_act_cle_slv_ivvt, 9);
-        ivvt_c21c = ZS_U8(ip_idx);
+        tmag_idx = ZS_U8(ip_idx);
     }
 }
 

@@ -258,7 +258,7 @@ pv_av                        EQU  0C219H
 crlc_opg_sp_mdl_isa          EQU  0C21AH
 ;@a2l MEASUREMENT UBYTE conv=cv_degc_6 fmt=3.0
 tmag_ivvt                    EQU  0C21BH
-lv_ivvt_c21c                 EQU  0C21CH
+tmag_ivvt_idx                EQU  0C21CH
 ;@a2l MEASUREMENT UBYTE conv=cv_kpa fmt=7.2
 acp                          EQU  0C21DH
 ;@a2l MEASUREMENT UBYTE conv=cv_none_94
@@ -325,7 +325,7 @@ div_ls_diag_100              EQU  0C243H
 g_c244                       EQU  0C244H
 ;@a2l MEASUREMENT UBYTE conv=cv_degc_3 fmt=6.2
 temp_ls_ini                  EQU  0C245H
-lv_iga_c246                  EQU  0C246H
+v_efc_lsh_up_ini             EQU  0C246H
 t_lshpwm_up_fast_vb_cor      EQU  0C247H
 ctr_mtv_restart              EQU  0C249H
 mtv_req                      EQU  0C24AH
@@ -2322,7 +2322,7 @@ maf_kgh_mes                  EQU  0CC20H
 maf_kgh_mes_bas              EQU  0CC22H
 ;@a2l MEASUREMENT UWORD conv=cv_mg_per_stk_2 fmt=6.2
 maf_mes                      EQU  0CC24H
-lv_maf_cc26                  EQU  0CC26H
+maf_kgh_mes_sam              EQU  0CC26H
 ;@a2l MEASUREMENT UWORD conv=cv_mg_per_stk_2 fmt=7.2
 maf_puls                     EQU  0CC28H
 ;@a2l MEASUREMENT UWORD conv=cv_mg_per_stk_2 fmt=7.2
@@ -2985,7 +2985,7 @@ rate_rbm_cps_mecha           EQU  0D02AH
 rate_rbm_leak_small          EQU  0D02CH
 ;@a2l MEASUREMENT UWORD conv=cv_none_92 fmt=7.5
 rate_rbm_leak_large          EQU  0D02EH
-lv_cp_d030                   EQU  0D030H
+t_is_prev                    EQU  0D030H
 ;@a2l MEASUREMENT SWORD conv=cv_hpa_2 fmt=8.3
 dtp_dif_cor_sword            EQU  0D032H
 ;@a2l MEASUREMENT SWORD conv=cv_hpa_2 fmt=8.3
@@ -3608,7 +3608,7 @@ tia_mes                      EQU  0F4ACH
 tia_st                       EQU  0F4ADH
 ;@a2l MEASUREMENT UBYTE conv=cv_v_2 fmt=4.2
 v_tia                        EQU  0F4AEH
-lv_cyl_f4af                  EQU  0F4AFH
+step_vs_seq                  EQU  0F4AFH
 tco_sub_state                EQU  0F4B0H
 ;@a2l MEASUREMENT UBYTE conv=cv_s_5 fmt=5.1
 t_dly_tco_sub                EQU  0F4B1H

@@ -58,7 +58,7 @@ void DiagCP_Evap_Counters(void)
 {
     if (!TST(obd_sf, 13))
         goto done;
-    if (t_is < ZS_U16(lv_cp_d030))
+    if (t_is < ZS_U16(t_is_prev))
         _putbit(state_diagcp == 0x0B, nok, 11);
     if (state_diagcp == 0x0D || t_is <= c_t_is_rbm || tam <= c_tam_min_evap_rbm || tam >= c_tam_max_evap_rbm) {
         _putbit(0, nok, 12);
@@ -98,5 +98,5 @@ void DiagCP_Evap_Counters(void)
             count(INTR_14);
     }
 done:
-    ZS_U16(lv_cp_d030) = t_is;
+    ZS_U16(t_is_prev) = t_is;
 }

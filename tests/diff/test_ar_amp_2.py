@@ -44,7 +44,7 @@ def inputs(rng):
          ram("t_ast"): w(rng.choice((tast, tast - 1, rng.getrandbits(16)))),
          ram("maf_mdl"): w(rng.getrandbits(16)), ram("maf_thr"): w(rng.getrandbits(16)),
          ram("crlc_hfm"): w(rng.getrandbits(16)), ram("ar_red_p_rel_1"): w(rng.getrandbits(16)),
-         ram("ar_red_i_rel_1"): w(rng.choice((0, rng.getrandbits(16)))), ram("lv_maf_cc26"): w(rng.getrandbits(16)),
+         ram("ar_red_i_rel_1"): w(rng.choice((0, rng.getrandbits(16)))), ram("maf_kgh_mes_sam"): w(rng.getrandbits(16)),
          ram("maf_mdl_dif"): w(sword(rng)), ram("t_seg_av"): w(rng.getrandbits(16)),
          ram("ar_red_dif_i_rel"): w(sword(rng)), ram("ar_red_dif_p_rel"): w(sword(rng)),
          ram("ar_red_ad_fac"): w(sword(rng)), ram("ar_red_ad_add"): w(sword(rng)),

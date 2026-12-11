@@ -62,7 +62,7 @@ void Acq_MAF_Mes(void)
     else
         AVERAGE(maf_acc2_lo, maf_acc2_hi, maf_acc2_cnt);
     Calc_MAF_Kgh_Fac();
-    ZS_U16(lv_maf_cc26) = maf_kgh_mes;
+    ZS_U16(maf_kgh_mes_sam) = maf_kgh_mes;
     maf_kgh_mes = Mul_Frac_Sat_x2(maf_kgh_mes_bas, maf_kgh_mes_fac);
     maf_mes = MulDiv_U16_Round_Sat(maf_kgh_mes, 0xC000, n_C93C << 2);
     maf_puls = MulDiv_U16_Round_Sat(maf_max - maf_min, 0xC000, n_C93C << 2);

@@ -3,7 +3,7 @@
  * sequence.
  *
  * Diag_TPS_Det: the coolant sensor's raw value and sum for its mean (every
- * call), then one task per call in turn (lv_cyl_f4af 0-4): the
+ * call), then one task per call in turn (step_vs_seq 0-4): the
  * temperature sensors with the throttle detection and the warm-up bits,
  * or one of the four per-cylinder calculation groups. The assembly
  * dispatched through the table at 4C7EH (data_0xa0500.a66) into near arms
@@ -43,7 +43,7 @@ void _near CylSeq_Cyl3(void) __asm__("CYLSEQ_CYL3");
 void _near CylSeq_Cyl4(void) __asm__("CYLSEQ_CYL4");
 void Set_Out_FuelReq_2(void) __asm__("SET_OUT_FUELREQ_2");
 
-#define STEP ZS_U8(lv_cyl_f4af)
+#define STEP ZS_U8(step_vs_seq)
 #define ISA lv_n_max_isa_err
 #define CRK lv_crk_tooth_err
 #define U8(n)  ZS_U8(n)
