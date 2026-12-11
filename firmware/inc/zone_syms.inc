@@ -97,6 +97,9 @@ state_out_act                DEFA 0FD56H
 ; (Calc_MAF_Base, adc_igk under 0C4H six times, over 0ECH three to clear);
 ; 15 the MTV position switch
 lv_ecu_stat                  DEFA 0FD58H
+; state_mtv: bits 0-1 the MTV's (sys_mtv.c, sys_call.a66), bit 2 comm_pwm3.a66's,
+; bits 3-15 the injector interrupts' channel states (sys_cap.a66, sys_ti.a66,
+; sys_outputs.c)
 state_mtv                    DEFA 0FD5AH
 ; smartra_comms_status: two users. Bits 1-9 the ignition interrupts' coil
 ; states (sys_t4.a66, sys_ign.c: 1 the coil pair dbl_igc selects, 2/3 coil A
