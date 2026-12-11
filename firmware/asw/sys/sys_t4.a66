@@ -1355,7 +1355,7 @@ CC9INT_handler:
         ATOMIC #01H
         BFLDH PSW_FF10,#0F0H,#090H
         NOP
-        MOVBZ R0,imob_f5b5
+        MOVBZ R0,ign_cc9_coil
         MOVB RL1,#00H
         SHL R0,#01H
         MOV R0,[R0+#065A2H]

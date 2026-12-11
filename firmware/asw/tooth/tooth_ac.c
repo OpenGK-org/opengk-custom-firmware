@@ -18,7 +18,7 @@
 
 #define err lv_crk_tooth_err
 #define aj lv_act_aj
-#define ac_conf ZS_U8(g_f99d)
+#define ac_conf ZS_U8(conf_ac_nvm)
 
 void Set_lv_conf_mis(void)
 {
@@ -35,7 +35,7 @@ void Set_lv_conf_mis(void)
 
 void NVM_Save_s640(void)
 {
-    nvm_write(0x640, g_f99d__addr, 1);
+    nvm_write(0x640, conf_ac_nvm__addr, 1);
 }
 
 /* a change is deferred (bit 1) while traction control asks, or while one

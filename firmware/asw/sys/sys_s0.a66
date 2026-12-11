@@ -1685,7 +1685,7 @@ L_A8048:                 ; 0xa8048
         JMPR cc_NE,L_A805A
         JMPR cc_UC,L_A8064
 L_A805A:                 ; 0xa805a
-        MOVB imob_f5b5,RL0
+        MOVB ign_cc9_coil,RL0
         ATOMIC #01H
         BFLDL 0F18AH,#080H,#080H
 L_A8064:                 ; 0xa8064

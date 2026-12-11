@@ -3918,7 +3918,7 @@ ign_mpl_ctr_a                EQU  0F5AFH
 ign_mpl_ctr_b                EQU  0F5B0H
 ign_dwell_a                  EQU  0F5B3H
 ign_dwell_b                  EQU  0F5B4H
-imob_f5b5                    EQU  0F5B5H
+ign_cc9_coil                 EQU  0F5B5H
 igc_on_msk                   EQU  0F5B6H
 ctr_fco_pulse                EQU  0F5B7H
 smartra_comms_phase          EQU  0F5B8H
@@ -4515,7 +4515,7 @@ conf_cat_eff                 EQU  0F998H
 conf_cp                      EQU  0F999H
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=2.0
 conf_diagcp                  EQU  0F99AH
-g_f99d                       EQU  0F99DH
+conf_ac_nvm                  EQU  0F99DH
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=2.0
 conf_vs                      EQU  0F99FH
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=2.0
