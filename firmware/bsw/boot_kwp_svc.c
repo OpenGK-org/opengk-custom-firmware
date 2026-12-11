@@ -26,7 +26,7 @@ void KWP_BL_SID_11_ECUReset(void) __asm__("KWP_BL_SID_11_ECURESET");
 #define LEN    W(kwp_msg_len__addr)
 #define NRC    B(kwp_nrc__addr)
 #define FMT    B(kwp_record_fmt__addr)
-#define PROG_SESSION B(0xE7C5U)         /* st_eng_pwr */
+#define ENG_STATE B(0xE7C5U)         /* st_eng_pwr */
 
 /* EFH 8FH: the key bytes */
 void KWP_BL_SID_81_StartCommunication(void)
@@ -76,7 +76,7 @@ void KWP_BL_SID_28_29_CommunicationControl(void)
 /* 11 01 arms the reset (bit 13) and answers; called again, it resets */
 void KWP_BL_SID_11_ECUReset(void)
 {
-    if (!_getbit(bl_mode_status_flags, 5) && PROG_SESSION != 0 && PROG_SESSION != 5) {
+    if (!_getbit(bl_mode_status_flags, 5) && ENG_STATE != 0 && ENG_STATE != 5) {
         NRC = 0x22;
         return;
     }

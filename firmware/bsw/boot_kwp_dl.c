@@ -12,7 +12,7 @@
  * offset, then bank and the block counter's byte) and remaining size
  * (0E7B2H, 32 bits) are words over the byte variables the request sets.
  *
- * Sessions: st_eng_pwr 0 or 5. All far but the transfer's block
+ * The engine's state (st_eng_pwr) 0 or 5: idle. All far but the transfer's block
  * write (near, CALLA, RL4); callers read nothing else.
  */
 #include <c166.h>
@@ -34,7 +34,7 @@ unsigned char _near BL_Program_TransferBlock(unsigned char *src, unsigned len) _
 #define MSG_LEN   W(kwp_msg_len__addr)
 #define BUF_LIMIT W(kwp_buf_limit__addr)
 #define NRC       B(kwp_nrc__addr)
-#define SESSION   B(st_eng_pwr__addr)
+#define ENG_STATE   B(st_eng_pwr__addr)
 #define SESSION_IDX B(0xE65CU)          /* kwp_session_type_idx */
 #define ASIZE     B(0xE7D2U)
 #define PROG_STATE  B(0xE7C1U)
@@ -58,7 +58,7 @@ unsigned char _near BL_Program_TransferBlock(unsigned char *src, unsigned len) _
 
 static int prog_session(void)
 {
-    unsigned char s = SESSION;
+    unsigned char s = ENG_STATE;
 
     return s == 0 || s == 5;
 }

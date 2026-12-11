@@ -50,7 +50,7 @@ typedef void (*fn0)(void);
 #define MSG_LEN   W(kwp_msg_len__addr)
 #define BUF_BASE  W(kwp_buf_base__addr)
 #define NRC       B(kwp_nrc__addr)
-#define SESSION   B(st_eng_pwr__addr)
+#define ENG_STATE   B(st_eng_pwr__addr)
 #define UNLOCKED  B(0xE65DU)
 #define KC(n)     _getbit(kwp_comms_flags, n)
 #define SET_KC(n) _putbit(1, kwp_comms_flags, n)
@@ -178,7 +178,7 @@ void KWP_BL_SID_31_StartRoutineByAddress(void)
     unsigned r;
     unsigned char s;
 
-    if (!((MSG_LEN == 2 && (SESSION == 0 || SESSION == 5)) || KC(11))) {
+    if (!((MSG_LEN == 2 && (ENG_STATE == 0 || ENG_STATE == 5)) || KC(11))) {
         NRC = 0x22;
         return;
     }
