@@ -26,7 +26,7 @@ void _near CPS_CPPWM_Control(void) __asm__("CPS_CPPWM_CONTROL");
 void CanPurgeSol_Adapt(unsigned r9 __attribute__((c166_regparam("R9")))) __asm__("CANPURGESOL_ADAPT");
 
 #define U16(n) ZS_U16(n)
-#define MULT(a, b, c) multipied_r12_r13_UGT_r14_rets_r4(a, b, c)
+#define MULT(a, b, c) MulDiv_U16_Round_Sat(a, b, c)
 
 void _near CanPurge_Reset(void)
 {

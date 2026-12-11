@@ -107,7 +107,7 @@ void _near Calc_ER_Thd_Adapt_2(void)
     if (TST(IGA, 0))
         return;
     fac_thd_ad_er = Sat_Sub_U16(fac_thd_ad_er,
-                                multipied_r12_r13_UGT_r14_rets_r4((unsigned)c_crk_dif_max_er << 2, k, 0xBFBA));
+                                MulDiv_U16_Round_Sat((unsigned)c_crk_dif_max_er << 2, k, 0xBFBA));
     if (fac_thd_ad_er == 0)
         _putbit(1, IGA, 0);
 }
@@ -132,9 +132,9 @@ void _near Calc_Mis_Detect_Cond(void)
             if (r == seg_nr)
                 continue;
             if (r != 0)
-                d = (u8)subtract_r12_r13_negate_if_not_rets_r4(SNAP[r], SNAP[r - 1]);
+                d = (u8)Abs_Dif_Wrap(SNAP[r], SNAP[r - 1]);
             else
-                d = (u8)subtract_r12_r13_negate_if_not_rets_r4(SNAP[0], SNAP[3]);
+                d = (u8)Abs_Dif_Wrap(SNAP[0], SNAP[3]);
             if (mx < d)
                 mx = d;
         }

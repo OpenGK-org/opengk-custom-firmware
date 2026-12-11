@@ -79,6 +79,6 @@ void _near DiagCP_Calc_ClMmv(void)
     }
     cl_mmv_diagcp = Mul_Frac_Sat_x2((lv_fcut_fast & (1U << 10)) ? cl_mmv_norm_purge_end : cl_mmv,
                                     c_fac_ti_diagcp);
-    ti_add_ad_diagcp = multipied_r12_r13_UGT_r14_rets_r4(
+    ti_add_ad_diagcp = MulDiv_U16_Round_Sat(
         Mul_Shift_U16_Sat32(maf_cps_dly, cl_mmv_diagcp, 13) >> 4, c_iv_cp >> 5, n_C93C);
 }

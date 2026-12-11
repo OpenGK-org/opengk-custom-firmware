@@ -83,9 +83,9 @@ static void fac_min_maf(void)
     tq_min_clu_maf = Sat_Add_S16(tqi_min_maf, tq_loss_req_clu);
     m = (unsigned)Max0_S16(Sat_Sub_S16(tq_min_clu_maf, tq_min_clu));
     d = (unsigned)Max0_S16(Sat_Sub_S16(tq_max_clu, tq_min_clu));
-    fac_tq_req_min_maf_1 = multipied_r12_r13_UGT_r14_rets_r4(m, 0x8000, d);
+    fac_tq_req_min_maf_1 = MulDiv_U16_Round_Sat(m, 0x8000, d);
     d = c_pv_thd_fac_tq_req_red > 1 ? c_pv_thd_fac_tq_req_red : 1;
-    f = Min_U16(0x8000, multipied_r12_r13_UGT_r14_rets_r4(pv_av_h, 0x8000, d));
+    f = Min_U16(0x8000, MulDiv_U16_Round_Sat(pv_av_h, 0x8000, d));
     fac_tq_req_min_maf = Mul_Q15_Sat(f, fac_tq_req_min_maf_1);
 }
 

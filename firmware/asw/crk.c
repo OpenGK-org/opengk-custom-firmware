@@ -54,7 +54,7 @@ static void count(void)
         if (errors)
             ctr = Sat_Add_U8(ctr, 1);
     } else if (faaf == 0 && tim18 == 0) {
-        ctr = sub_r12_13_ret_r4(ctr, 1);
+        ctr = Sat_Sub_U8(ctr, 1);
     } else if (errors) {
         ctr = Sat_Add_U8(ctr, c_abc_inc_crk != 0 ? c_abc_inc_crk : 1);
     }

@@ -405,7 +405,7 @@ unsigned char _near OBD_M01_PID0E_TimingAdvance(unsigned char *p)
 {
     unsigned char a = ZS_U8(ign_cc_3) < 0x17 ? 0x17 : ZS_U8(ign_cc_3);
 
-    p[0] = (unsigned char)Sat_Sub_U16(0x110, (unsigned char)Ret_Const_fe0f(a, 0xC0));
+    p[0] = (unsigned char)Sat_Sub_U16(0x110, (unsigned char)Mul_Q8_U8(a, 0xC0));
     return 1;
 }
 

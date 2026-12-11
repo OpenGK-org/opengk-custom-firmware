@@ -28,7 +28,7 @@ void Set_lv_act_aj(void)
     if (!(lv_act_aj & (1U << 15))) {
         if (tco > c_tco_5_cfa)
             _putbit(1, lv_act_aj, 15);
-    } else if ((unsigned char)sub_r12_13_ret_r4(c_tco_5_cfa, c_accout_tco_hys) > tco) {
+    } else if ((unsigned char)Sat_Sub_U8(c_tco_5_cfa, c_accout_tco_hys) > tco) {
         _putbit(0, lv_act_aj, 15);
     }
 }

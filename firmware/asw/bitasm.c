@@ -22,7 +22,7 @@
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define BIT(c, n) ((unsigned)((c) != 0) << (n))
-#define MULT(a, b, c) multipied_r12_r13_UGT_r14_rets_r4(a, b, c)
+#define MULT(a, b, c) MulDiv_U16_Round_Sat(a, b, c)
 
 /* page 28H: the descriptors */
 #define LID_LEN(i) (((const unsigned char *)0x6100U)[i])
@@ -238,7 +238,7 @@ void KWP_SID21_ResolveLID_Descriptor(unsigned char lid)
         U8(kwp_m_lam_dly_t) = Mul_S16_Hi(lam_bank_1_lam_dly_t_lam_dly, 0x7FFF) >> 8;
         U8(kwp_m_lam_dly_i) = Mul_S16_Hi(lam_bank_1_lam_dly_t_dly_i_sword_1_, 0x7FFF) >> 8;
         U8(kwp_m_n_sp_is) = Sat_HiByte_ff(Div_U32_U16_Round((unsigned long)n_sp_is * 0x330U, 0x1FE0));
-        U8(kwp_m_vs) = Ret_Const_fe0f(vs, 0xCC);
+        U8(kwp_m_vs) = Mul_Q8_U8(vs, 0xCC);
         desc(10);
         break;
     }

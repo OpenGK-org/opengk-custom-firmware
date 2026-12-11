@@ -173,7 +173,7 @@ void Calc_Cam_Sp_Ctl(void)
                 if (inh == 0) {
                     v = (unsigned char)Get_Byte_3D_Table_DWord_XWord_YWord(
                         IP_SP_GRD, n_C93C, (unsigned)maf_ivvt_grd + 0x8000U);
-                    r = (unsigned char)Max_U16(sp_afs, (unsigned char)sub_r12_13_ret_r4(sp_clc, v));
+                    r = (unsigned char)Max_U16(sp_afs, (unsigned char)Sat_Sub_U8(sp_clc, v));
                     if (add_on != 0)
                         r = lim_ff(Sat_Add_S16_v2(r, ivvt_in_struct_sp_add_ivvt_cam_sp_add_ivvt));
                     else
@@ -197,20 +197,20 @@ void Calc_Cam_Sp_Ctl(void)
         }
         if (inh == 0) {
             if (st_act == 3 ||
-                (unsigned char)subtract_r12_r13_negate_if_not_rets_r4(sp, sp_clc) > c_cam_sp_dif_max_ivvt)
+                (unsigned char)Abs_Dif_Wrap(sp, sp_clc) > c_cam_sp_dif_max_ivvt)
                 r = (unsigned char)Clamp_U16_v2(
-                    sp_clc, (unsigned char)sub_r12_13_ret_r4(c_cam_ini_in, c_cam_adj_rng_max_in),
+                    sp_clc, (unsigned char)Sat_Sub_U8(c_cam_ini_in, c_cam_adj_rng_max_in),
                     c_cam_ini_in);
             else
                 r = sp;
-            if (r > (unsigned char)sub_r12_13_ret_r4(c_cam_ini_in, c_cam_sp_hys_neut_ivvt_in))
+            if (r > (unsigned char)Sat_Sub_U8(c_cam_ini_in, c_cam_sp_hys_neut_ivvt_in))
                 sp = c_cam_ini_in;
             else
                 sp = r;
         }
     }
     if (st == 2 && inh == 0) {
-        if ((unsigned char)subtract_r12_r13_negate_if_not_rets_r4(sp_dyw, sp) > c_cam_sp_dif_adh_ivvt) {
+        if ((unsigned char)Abs_Dif_Wrap(sp_dyw, sp) > c_cam_sp_dif_adh_ivvt) {
             lv_dyw = 0;
             sp_dyw = sp;
         } else {

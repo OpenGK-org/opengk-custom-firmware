@@ -73,7 +73,7 @@ void Calc_IGA_Dif_Min_Ext_Lim(void)
     for (k = 0; k < 4; k++)
         if (m >= IGA_EXT_REQ[k])
             m = IGA_EXT_REQ[k];
-    r = Sub_Floor0_S16((unsigned char)sub_r12_13_ret_r4(iga_ref_cor, iga_bas_cor),
+    r = Sub_Floor0_S16((unsigned char)Sat_Sub_U8(iga_ref_cor, iga_bas_cor),
                        (unsigned)(int)m);
     iga_dif_min_ext_lim_max = r >= 0xFF ? 0xFF : (unsigned char)r;
     iga_dif_min_ext_lim = iga_dif_min_teg_bas > iga_dif_min_ext_lim_max
@@ -130,5 +130,5 @@ void Calc_IGA_Min(void)
         iga_dif_min = clamp_u8(iga_ref_cor - (a + 0x3F));
     if (iga_dif_min >= iga_dif_min_ext_lim)
         iga_dif_min = iga_dif_min_ext_lim;
-    iga_min = (unsigned char)sub_r12_13_ret_r4(iga_ref_cor, iga_dif_min);
+    iga_min = (unsigned char)Sat_Sub_U8(iga_ref_cor, iga_dif_min);
 }

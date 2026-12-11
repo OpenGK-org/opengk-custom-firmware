@@ -124,3 +124,8 @@ RetC_1_142 CCP_Key_Ok_Daq
 RetC_1_14c CCP_Key_Ok_Pgm
 RetC_1_156 CCP_Cal_Page_Ok
 Find_FlashCmd_Index CCP_Find_DAQ_List
+multipied_r12_r13_UGT_r14_rets_r4 MulDiv_U16_Round_Sat
+Ret_Const_fe0f Mul_Q8_U8
+sub_r12_13_ret_r4 Sat_Sub_U8
+subtract_r12_r13_negate_if_not_rets_r4 Abs_Dif_Wrap
+SignByBit7_fe0f Mul_Q8_S8

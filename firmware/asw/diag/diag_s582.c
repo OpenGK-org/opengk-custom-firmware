@@ -27,7 +27,7 @@
 static int moved(unsigned char ref, unsigned char other, unsigned char tol, unsigned char ini,
                  unsigned char pending)
 {
-    if (ref < (unsigned char)sub_r12_13_ret_r4(ini, c_cam_hys_ref_ivvt) ||
+    if (ref < (unsigned char)Sat_Sub_U8(ini, c_cam_hys_ref_ivvt) ||
         ref > (unsigned char)Sat_Add_U8(ini, c_cam_hys_ref_ivvt))
         return 1;
     return pending != 0 && other != ref && tol != 0;

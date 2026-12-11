@@ -159,7 +159,7 @@ void Calc_N_SP_IS_Sel(void)
         _putbit(0, puls, 9);
         _putbit(0, puls, 8);
     } else {
-        a = subtract_r12_r13_negate_if_not_rets_r4(tco, ZS_U8(tco_prev_idle));
+        a = Abs_Dif_Wrap(tco, ZS_U8(tco_prev_idle));
         if (a >= c_tco_hys_n_sp_is_dif)
             _putbit(1, puls, 8);
         W(t_hys_n_sp_dif)++;
@@ -189,7 +189,7 @@ void Calc_N_SP_IS_Sel(void)
     }
     m = Sat_Add_U16_FFFF(m, W(lv_lam_f756));
     Get_IP_Byte_Y_Axis(CAL_AT(ldp_tco_ip_fac_n_sp_is), tco);
-    a = Ret_Const_fe0f(n_sp_is_adj_asa, Get_IP_Byte_2D_Table(CAL_AT(ip_fac_n_sp_is__tco)));
+    a = Mul_Q8_U8(n_sp_is_adj_asa, Get_IP_Byte_2D_Table(CAL_AT(ip_fac_n_sp_is__tco)));
     n_sp_is = Sat_Add_U16_FFFF(m, a);
     n_sp_is_ratio = Div_Frac_U16_Q16(n_C93C, n_sp_is << 3);
 out:

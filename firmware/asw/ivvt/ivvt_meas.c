@@ -105,7 +105,7 @@ void Diag_DTC_P0016(const unsigned *rec)
     if (enabled()) {
         r = 0x10;
         if ((ST == 1 || ST == 4) &&
-            (unsigned char)subtract_r12_r13_negate_if_not_rets_r4(B(m, 0x17), *tgt) > c_cam_hys_ref_ivvt) {
+            (unsigned char)Abs_Dif_Wrap(B(m, 0x17), *tgt) > c_cam_hys_ref_ivvt) {
             r = 0x11;
         } else if (ST == 2) {
             unsigned char lo = Max0_S16((int)*tgt - (int)*(const unsigned char *)rec[1] -
@@ -162,7 +162,7 @@ u8 _near IVVT_CamMeas_St1_WaitMove(const unsigned *rec, unsigned m, unsigned s)
 {
     if (timed_out(rec, m))
         W(m, 0xE0) = 4;
-    else if (B(m, 0x14) >= (u8)sub_r12_13_ret_r4(POS(rec), c_cam_hys_ad_ivvt))
+    else if (B(m, 0x14) >= (u8)Sat_Sub_U8(POS(rec), c_cam_hys_ad_ivvt))
         next(m, s, TGT(rec), 2);
     return 0;
 }
@@ -181,7 +181,7 @@ u8 _near IVVT_CamMeas_St3_Confirm(const unsigned *rec, unsigned m, unsigned s)
     (void)s;
     if (timed_out(rec, m)) {
         W(m, 0xE0) = 4;
-    } else if (B(m, 0x14) >= (u8)sub_r12_13_ret_r4(POS(rec), c_cam_hys_ad_ivvt)) {
+    } else if (B(m, 0x14) >= (u8)Sat_Sub_U8(POS(rec), c_cam_hys_ad_ivvt)) {
         W(m, 0xE0) = 5;
         return 0x30;
     }
@@ -210,7 +210,7 @@ static u8 cam_dif(unsigned m, unsigned s)
     u8 band = B(s, 4);
 
     if (B(m, 0x14) > (u8)Sat_Add_U8(band, c_cam_hys_int_rst_diag_ivvt) ||
-        B(m, 0x14) < (u8)sub_r12_13_ret_r4(band, c_cam_hys_int_rst_diag_ivvt)) {
+        B(m, 0x14) < (u8)Sat_Sub_U8(band, c_cam_hys_int_rst_diag_ivvt)) {
         W(m, 0xD8) = Sat_Add_U16_FFFF(W(m, 0xD8), Abs_S16(MulDiv_S16_Sat((int)W(m, 0x3A), t_seg_av, 0x400)));
     } else {
         W(m, 0xD8) = 0;
@@ -239,7 +239,7 @@ void IVVT_CamMeas_Dispatch(const unsigned *rec)
             B(m, 0xE4) = 1;
         }
         /* the time spent inside the band (to 1770h) */
-        CAMMEAS = (u8)sub_r12_13_ret_r4(POS(rec), REF(rec));
+        CAMMEAS = (u8)Sat_Sub_U8(POS(rec), REF(rec));
         if (B(s, 4) > CAMMEAS) {
             if (W(s, 0x14) < 0x1770)
                 W(s, 0x14)++;
@@ -270,7 +270,7 @@ void IVVT_CamMeas_Dispatch(const unsigned *rec)
     B(m, 0xE5) = Set_IVVT_Trip_Avl(r);
     if (ST == 2) {
         /* the end stop: at the end position within its hysteresis */
-        u8 e = (u8)sub_r12_13_ret_r4(POS(rec), END(rec));
+        u8 e = (u8)Sat_Sub_U8(POS(rec), END(rec));
 
         CAMMEAS = e;
         if (B(s, 4) < e || B(m, 0x14) < e) {

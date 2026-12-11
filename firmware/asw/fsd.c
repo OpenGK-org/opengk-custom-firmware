@@ -34,7 +34,7 @@
 static unsigned stop_dec(void)
 {
     Get_Byte_Y_Axis(CAL_AT(ldp_toil_max__stop_dec_fsd), toil_max);
-    return sub_r12_13_ret_r4(ctr_stop_fsd, (unsigned char)Read_Byte_Far(CAL_AT(id_stop_dec_fsd__toil_max)));
+    return Sat_Sub_U8(ctr_stop_fsd, (unsigned char)Read_Byte_Far(CAL_AT(id_stop_dec_fsd__toil_max)));
 }
 
 /* a fault found (lean or rich): its DTC */

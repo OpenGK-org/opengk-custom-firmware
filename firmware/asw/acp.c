@@ -31,7 +31,7 @@ void Calc_ACP_State(void)
 /* the stage's lower switch point less its hysteresis is above acp */
 static int below(unsigned char cfa, unsigned char hys)
 {
-    return (unsigned char)sub_r12_13_ret_r4(cfa, hys) > acp;
+    return (unsigned char)Sat_Sub_U8(cfa, hys) > acp;
 }
 
 void Calc_ACP(void)
@@ -45,8 +45,8 @@ void Calc_ACP(void)
     else
         acp = Get_IP_Byte_2D_Table_DWord_YWord(IP2D(0x469E), v_acp_mes);
 
-    d = prev < acp ? (unsigned char)sub_r12_13_ret_r4(acp, prev)
-                   : (unsigned char)sub_r12_13_ret_r4(prev, acp);
+    d = prev < acp ? (unsigned char)Sat_Sub_U8(acp, prev)
+                   : (unsigned char)Sat_Sub_U8(prev, acp);
     if (!TST(lv_fcut_fast, 5) && d > c_acp_grd_max) {
         acp = prev;
         _putbit(1, lv_fcut_fast, 5);

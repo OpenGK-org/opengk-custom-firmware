@@ -47,7 +47,7 @@ void AcComp_PressureCutoff(void)
     if (!TST(err, 4)) {
         if (acp > c_acp_max_rly_accout_off)
             cut(4);
-    } else if ((unsigned char)sub_r12_13_ret_r4(c_acp_max_rly_accout_off, c_acp_max_hys) < acp) {
+    } else if ((unsigned char)Sat_Sub_U8(c_acp_max_rly_accout_off, c_acp_max_hys) < acp) {
         AccInDelay_SetIfLonger(1);
     } else {
         _putbit(0, err, 4);
@@ -113,7 +113,7 @@ static void out_on(void)
 void AcComp_StartCond(void)
 {
     if (TST(lv_conf_mis, 13) && tam > c_tam_min_acc_st && vb > c_vb_min_acc_st &&
-        (unsigned char)sub_r12_13_ret_r4(tco, tam) < c_hys_tam_acc_st && c_t_accout_st_act != 0) {
+        (unsigned char)Sat_Sub_U8(tco, tam) < c_hys_tam_acc_st && c_t_accout_st_act != 0) {
         _putbit(1, lv_act_aj, 13);
         _putbit(1, lv_act_aj, 14);
         out_on();

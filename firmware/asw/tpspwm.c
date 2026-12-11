@@ -28,8 +28,8 @@ static void calc_tps_pwm(void)
     } else if (lv_ct & BIT(0)) {
         tpspwm = 0x0CCC;
     } else {
-        d = sub_r12_13_ret_r4(c_tps_wot_tpspwm, c_tps_is_out) & 0xFF;
-        n = sub_r12_13_ret_r4(tps, c_tps_is_out) & 0xFF;
+        d = Sat_Sub_U8(c_tps_wot_tpspwm, c_tps_is_out) & 0xFF;
+        n = Sat_Sub_U8(tps, c_tps_is_out) & 0xFF;
         tpspwm = Mul_U16_Hi(Div_Frac_U16_Q16(n, d), 0xDC29) + 0x0CCC;
     }
     PW2 = (unsigned)((unsigned long)(PP2 + 1) * tpspwm >> 16);

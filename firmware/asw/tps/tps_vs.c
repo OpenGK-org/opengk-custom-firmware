@@ -48,7 +48,7 @@ void Acq_TPS_Mes_Mon(void)
         result = 1;
     } else if (Abs_Diff_U16(raw, tps_mes_10_diag) <= c_tps_hys) {
         _putbit(0, DET, 11);
-    } else if ((unsigned char)subtract_r12_r13_negate_if_not_rets_r4(tps_mes, tps_mes_diag) < c_tps_grd_max
+    } else if ((unsigned char)Abs_Dif_Wrap(tps_mes, tps_mes_diag) < c_tps_grd_max
                || TST(DET, 11)) {
         _putbit(0, DET, 11);
         tps_mes_10_diag = raw;
@@ -195,7 +195,7 @@ void Calc_VS(void)
 static int learns(unsigned char v, unsigned char last)
 {
     return v > c_vs_min_learn
-           && (unsigned char)subtract_r12_r13_negate_if_not_rets_r4(v, last) < c_vs_dif_max_learn;
+           && (unsigned char)Abs_Dif_Wrap(v, last) < c_vs_dif_max_learn;
 }
 
 #define T_LEARN ZS_U16(t_vs_min_learn)
@@ -286,7 +286,7 @@ void Calc_VS_ConfLearn(void)
     if (TST(lv_cdn_diag_vs_plaus, 1))
         _putbit(1, lv_cdn_diag_vs_plaus, 0);
     if (!CONF10 && !(lv_cam_err & 0x01A0) && vs != 0)
-        crk_vs_n_ratio_osc = multipied_r12_r13_UGT_r14_rets_r4((unsigned)vs << 8, 0x13EC, n_C93C) >> 8;
+        crk_vs_n_ratio_osc = MulDiv_U16_Round_Sat((unsigned)vs << 8, 0x13EC, n_C93C) >> 8;
     else
         crk_vs_n_ratio_osc = 0;
 }

@@ -78,7 +78,7 @@ static void to(unsigned s, unsigned t)
 /* the oil below its minimum less the hysteresis */
 static int oil_cold(void)
 {
-    return (unsigned char)sub_r12_13_ret_r4(c_toil_min_ivvt, c_toil_hys_ivvt) > toil;
+    return (unsigned char)Sat_Sub_U8(c_toil_min_ivvt, c_toil_hys_ivvt) > toil;
 }
 
 static int vb_out(void)
@@ -110,7 +110,7 @@ void IVVT_State_Transition(void)
             to(0, 0x0E);
         else if (!TST(lv_dc_rbm, 15))
             to(4, 0x0C);
-        else if ((unsigned char)sub_r12_13_ret_r4(
+        else if ((unsigned char)Sat_Sub_U8(
                      Get_IP_Byte_2D_Table_DWord_YByte(IP_TOIL_RED, n_32), c_toil_hys_ivvt) > toil)
             to(2, 0x0B);
         break;

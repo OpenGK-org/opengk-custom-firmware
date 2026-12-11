@@ -151,7 +151,7 @@ unsigned Tail_Div_Ratio_U8_Sat_89e(unsigned a)
 /* a temperature byte to the OBD's (+40 C) */
 unsigned OBD_Scale_Temp(unsigned t)
 {
-    return sub_r12_13_ret_r4((unsigned char)Mul_S16_Q7_Sat((unsigned char)t, 0x60), 8);
+    return Sat_Sub_U8((unsigned char)Mul_S16_Q7_Sat((unsigned char)t, 0x60), 8);
 }
 
 /* a fuel trim (signed, 8000H = 0) to the OBD's (80H = 0) */

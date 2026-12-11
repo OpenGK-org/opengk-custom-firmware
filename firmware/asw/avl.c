@@ -14,7 +14,7 @@
    speed), rounded */
 static unsigned maf_of(unsigned p)
 {
-    return multipied_r12_r13_UGT_r14_rets_r4(Sat_Sub_U16(p, eff_vol_ofs), 0xC000, n_C93C << 2);
+    return MulDiv_U16_Round_Sat(Sat_Sub_U16(p, eff_vol_ofs), 0xC000, n_C93C << 2);
 }
 
 /* the same for r * x >> 16 */
@@ -40,7 +40,7 @@ void Calc_AR_Red_Avl(void)
                                     ar_red_ad_add);
     fac_1_pq_min = MulDiv_U16(maf_mdl_con_1, ar_red_min_avl, (unsigned)slop7, (unsigned)(slop7 >> 16));
     fac_1_pq_max = MulDiv_U16(maf_mdl_con_1, ar_red_max_avl, (unsigned)slop7, (unsigned)(slop7 >> 16));
-    r = multipied_r12_r13_UGT_r14_rets_r4(eff_vol_slop, prs_up_thr_ivs, 0x800);
+    r = MulDiv_U16_Round_Sat(eff_vol_slop, prs_up_thr_ivs, 0x800);
     fac_2_pq = Div_Frac_U16_Q16(eff_vol_ofs, r);
     pq_min_avl = Get_IP_Word_3D_Table_DWord_XWord_YWord(IP_PQ_AVL, fac_1_pq_min, fac_2_pq);
     pq_max_avl = Get_IP_Word_3D_Table_DWord_XWord_YWord(IP_PQ_AVL, fac_1_pq_max, fac_2_pq);
@@ -52,5 +52,5 @@ void Calc_AR_Red_Avl(void)
 /* the total MAF maximum for the maximum pressure */
 void Calc_MAF_Max_Tot(void)
 {
-    maf_max_tot = maf_of(multipied_r12_r13_UGT_r14_rets_r4(prs_up_thr_max, eff_vol_slop, 0x800));
+    maf_max_tot = maf_of(MulDiv_U16_Round_Sat(prs_up_thr_max, eff_vol_slop, 0x800));
 }

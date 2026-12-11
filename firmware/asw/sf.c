@@ -30,7 +30,7 @@ void DTC_Process_StatusByte(unsigned char *d, const unsigned char *s)
     d[4] |= 0x40;
     if ((int)s[2] - (int)s[0] > 0x17) {
         d[0] = (unsigned char)Sat_Add_U8(s[0], 0x0D);
-        d[2] = (unsigned char)sub_r12_13_ret_r4(s[2], 0x0A);
+        d[2] = (unsigned char)Sat_Sub_U8(s[2], 0x0A);
     } else {
         unsigned char m = (unsigned char)(((unsigned)s[0] + s[2]) >> 1);
         d[0] = m;

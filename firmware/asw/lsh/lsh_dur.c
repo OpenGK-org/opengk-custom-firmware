@@ -104,7 +104,7 @@ void _near L_B69AC(void)
 
 void _near IGC_Dur_Arm_5(void)
 {
-    V = (unsigned char)sub_r12_13_ret_r4(V, c_dec_v_efc);
+    V = (unsigned char)Sat_Sub_U8(V, c_dec_v_efc);
 }
 
 void _near IGC_Dur_Arm_6(void)

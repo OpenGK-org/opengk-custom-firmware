@@ -44,7 +44,7 @@ void Init_TOil_Model(void)
     unsigned char t;
 
     TOIL = 0;
-    t = sub_r12_13_ret_r4((unsigned char)Ret_Const_fe0f(tco_st, 0xC0), 8);
+    t = Sat_Sub_U8((unsigned char)Mul_Q8_U8(tco_st, 0xC0), 8);
     toil_mdl_byte_3_ = t < c_toil_mdl_ini ? t : c_toil_mdl_ini;
 }
 

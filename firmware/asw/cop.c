@@ -121,9 +121,9 @@ static void decide(void)
         /* on: off again above the speed less hysteresis, or with the
            ignition early or the air mass above the minimum less hysteresis */
         axes_n_iga();
-        if ((unsigned char)sub_r12_13_ret_r4(c_vs_min_cop, c_vs_hys_cop) > vs &&
+        if ((unsigned char)Sat_Sub_U8(c_vs_min_cop, c_vs_hys_cop) > vs &&
             (iga_cop > c_iga_min_cop ||
-             (unsigned char)sub_r12_13_ret_r4(cop_maf_min(), c_maf_min_hys_cop) > maf_cyl)) {
+             (unsigned char)Sat_Sub_U8(cop_maf_min(), c_maf_min_hys_cop) > maf_cyl)) {
             _putbit(0, er, 13);
             _putbit(1, er, 12);
         }

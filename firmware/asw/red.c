@@ -26,8 +26,8 @@ void Reset_fac_ch_red_fd6(void)
 /* x down by the gradient, not below min */
 static unsigned char ramp_down(unsigned char x, unsigned char min)
 {
-    if ((unsigned char)sub_r12_13_ret_r4(x, c_fac_ch_red_lgrd) > min)
-        return (unsigned char)sub_r12_13_ret_r4(x, c_fac_ch_red_lgrd);
+    if ((unsigned char)Sat_Sub_U8(x, c_fac_ch_red_lgrd) > min)
+        return (unsigned char)Sat_Sub_U8(x, c_fac_ch_red_lgrd);
     return min;
 }
 

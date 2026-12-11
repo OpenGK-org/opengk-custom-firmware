@@ -51,6 +51,6 @@ void Calc_IGA_Min_TEG(void)
         return;
     d = iga_dif_min < iga_dif_min_teg_bas ? iga_dif_min : iga_dif_min_teg_bas;
     iga_dif_min_teg = d;
-    iga_min_teg = (unsigned char)sub_r12_13_ret_r4(iga_ref_cor, d);
+    iga_min_teg = (unsigned char)Sat_Sub_U8(iga_ref_cor, d);
     eff_iga_min_teg = Get_IP_Word_2D_Table_DWord_YByte(IP_EFF_IGA_MIN_TEG, iga_dif_min_teg);
 }

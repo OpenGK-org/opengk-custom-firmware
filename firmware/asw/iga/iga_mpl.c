@@ -87,7 +87,7 @@ void Calc_IGA_Tra_Knk(void)
             Get_Byte_X_Axis(CAL_AT(sst_lm_tab_zw_inst_kr), ZS_U8(maf_word_byte_1_));
             r = (signed char)(by_conf(CAL_AT(id_iga_tra_knk_at__n__maf),
                                       CAL_AT(id_iga_tra_knk__n__maf)) - 0x80);
-            r = (signed char)SignByBit7_fe0f((unsigned)(int)r, knk_fac);
+            r = (signed char)Mul_Q8_S8((unsigned)(int)r, knk_fac);
             Get_Byte_Y_Axis(CAL_AT(sst_n_tab_zw_wetl), n_32);
             Get_Byte_X_Axis(CAL_AT(sstm_tkw_1_4), tco);
             m = 0;
@@ -169,5 +169,5 @@ void Calc_EFF_IGA_SP(void)
         return;
     }
     iga_dif_sp = Get_IP_Byte_2D_Table_DWord_YWord(IP_IGA_DIF_SP, eff_iga_sp);
-    iga_sp = (unsigned char)sub_r12_13_ret_r4(iga_ref_cor, iga_dif_sp);
+    iga_sp = (unsigned char)Sat_Sub_U8(iga_ref_cor, iga_dif_sp);
 }

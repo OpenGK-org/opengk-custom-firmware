@@ -77,9 +77,9 @@ void _near Set_lv_cam_ad_di_ivvt_b64f(void)
 /* the duty towards d by at most c_lsh_down_lgrd; 1 when it got there */
 static _Bool ramp(unsigned char d)
 {
-    if ((unsigned char)subtract_r12_r13_negate_if_not_rets_r4(d, PWM) > c_lsh_down_lgrd) {
+    if ((unsigned char)Abs_Dif_Wrap(d, PWM) > c_lsh_down_lgrd) {
         if (PWM > d)
-            PWM = (unsigned char)sub_r12_13_ret_r4(PWM, c_lsh_down_lgrd);
+            PWM = (unsigned char)Sat_Sub_U8(PWM, c_lsh_down_lgrd);
         else
             PWM = (unsigned char)Sat_Add_U8(PWM, c_lsh_down_lgrd);
         return 0;

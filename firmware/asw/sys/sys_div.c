@@ -119,7 +119,7 @@ unsigned Div_Frac_U16_Q16(unsigned a, unsigned b)
 }
 
 /* a * b / c, rounded half up; FFFFh when it doesn't fit in 16 bits */
-unsigned multipied_r12_r13_UGT_r14_rets_r4(unsigned a, unsigned b, unsigned c)
+unsigned MulDiv_U16_Round_Sat(unsigned a, unsigned b, unsigned c)
 {
     unsigned long p = (unsigned long)a * b;
     unsigned q;

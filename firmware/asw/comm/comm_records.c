@@ -94,7 +94,7 @@ unsigned char KWP_ReadRecord_Fmt2(unsigned char *req, unsigned r13)
         if (!FRAME)
             return 0xFE;
         a = U8(obd_ff_iga) < 0x17 ? 0x17 : U8(obd_ff_iga);
-        return byte(p, (unsigned char)Sat_Sub_U16(0x110, (unsigned char)Ret_Const_fe0f(a, 0xC0)));
+        return byte(p, (unsigned char)Sat_Sub_U16(0x110, (unsigned char)Mul_Q8_U8(a, 0xC0)));
     }
     case 0x0F:
         return FRAME ? byte(p, OBD_Scale_Temp(U8(obd_ff_tia))) : 0xFE;

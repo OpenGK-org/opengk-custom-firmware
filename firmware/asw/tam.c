@@ -55,7 +55,7 @@ void Acq_TAM_2(void)
         if (t_tam2 >= c_t_tam2) {
             t_tam1 = 0;
         } else if (t_tam1 >= c_t_tam1) {
-            tam = (unsigned char)sub_r12_13_ret_r4(tia, c_tam_ofs);
+            tam = (unsigned char)Sat_Sub_U8(tia, c_tam_ofs);
             t_tam1 = 0;
         }
         t_tam2 = 0;

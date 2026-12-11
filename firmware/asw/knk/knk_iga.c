@@ -225,7 +225,7 @@ void Calc_IGA_Adj_Knk(void)
     bad = degraded();
     _putbit(bad, AVL, 13);
     if (bad)
-        max = (unsigned)(int)(signed char)SignByBit7_fe0f((unsigned)(int)ZS_S8(iga_adj_knk_max_diag),
+        max = (unsigned)(int)(signed char)Mul_Q8_S8((unsigned)(int)ZS_S8(iga_adj_knk_max_diag),
                                                           U8(fac_iga_max_knk)) << 8;
     else
         max = (unsigned)(int)ZS_S8(iga_adj_knk_max_diag) << 8;

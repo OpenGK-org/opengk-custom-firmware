@@ -227,7 +227,7 @@ unsigned char KWP_App_Handler_0e46bc(unsigned id, const unsigned char *d)
         if (!TESTER || !IDLE || tco <= c_tco_min_n_asa)
             return COND;
         if (*d == 0)
-            n_sp_is_adj_asa = sub_r12_13_ret_r4(n_sp_is_adj_asa, 1);
+            n_sp_is_adj_asa = Sat_Sub_U8(n_sp_is_adj_asa, 1);
         else
             n_sp_is_adj_asa = Sat_Add_U8(n_sp_is_adj_asa, 1);
         return OK;

@@ -143,10 +143,10 @@ void Calc_TqConverter(void)
     Get_IP_Byte_Y_Axis(CAL_AT(ldp_n_ratio_conv_fac_tq_conv), n_ratio_conv);
     b = (unsigned)Get_IP_Byte_3D_Table_DWord_XByte_YByte(IP_FAC_TQ_TRA, t_tq_conv_tra,
                                                          toil_gb_inter) << 8;
-    q = multipied_r12_r13_UGT_r14_rets_r4(n_sp_is, n_sp_is, 0x40);
+    q = MulDiv_U16_Round_Sat(n_sp_is, n_sp_is, 0x40);
     q = Mul_Q15_Sat(Get_IP_Word_2D_Table(CAL_AT(ip_fac_tq_conv)), q);
     q = Sat_Add_S16_v2(Mul_U16_Hi(f, q), tq_dif_is_ad_conv);
-    q = multipied_r12_r13_UGT_r14_rets_r4(q, b, 0x6400);
+    q = MulDiv_U16_Round_Sat(q, b, 0x6400);
     st_conv = (int)q < 0 ? 0 : (int)q;
 
     switch (conv_sm) {

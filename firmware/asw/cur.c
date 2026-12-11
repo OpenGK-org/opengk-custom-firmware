@@ -189,7 +189,7 @@ static inline void response(const int dn, unsigned r8, unsigned r9, unsigned ban
             unsigned dv = r8 - r9;
             unsigned x = Sat_Sub_U16(0x3DB, Sat_Add_U16_FFFF(r8, Mul_Shift_U16_Sat32(dv, 0x7B9, 14)));
 
-            W(RES) = multipied_r12_r13_UGT_r14_rets_r4(0x15E0, dv, x);
+            W(RES) = MulDiv_U16_Round_Sat(0x15E0, dv, x);
         } else {
             W(RES) = 0;
         }

@@ -26,7 +26,7 @@ static unsigned ratio(const struct rbm_ctr *c)
 {
     if (c->cdn == 0)
         return 0xFFFF;
-    return multipied_r12_r13_UGT_r14_rets_r4(c->comp, 0x2004, c->cdn);
+    return MulDiv_U16_Round_Sat(c->comp, 0x2004, c->cdn);
 }
 
 /* a word to dst, big-endian */

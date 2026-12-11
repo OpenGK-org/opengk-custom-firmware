@@ -272,7 +272,7 @@ unsigned char KWP_ReadFreezeFrameRecord(unsigned char *out, unsigned rec)
             *out++ = 0;
     }
     a = U8(obd_ff_iga) < 0x17 ? 0x17 : U8(obd_ff_iga);
-    *out++ = (unsigned char)Sat_Sub_U16(0x110, (unsigned char)Ret_Const_fe0f(a, 0xC0));
+    *out++ = (unsigned char)Sat_Sub_U16(0x110, (unsigned char)Mul_Q8_U8(a, 0xC0));
     *out++ = OBD_Scale_Temp(U8(obd_ff_tia));
     w = Read_MulDiv_MD(U16(obd_ff_maf), 0xDE);
     *out++ = (unsigned char)(w >> 8);

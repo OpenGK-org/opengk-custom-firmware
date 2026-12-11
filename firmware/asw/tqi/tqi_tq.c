@@ -45,7 +45,7 @@ int Calc_TQ_Add_Coord(void)
     tq_add_max = Max0_S16(Sat_Sub_S16(tqi_add_max, slow));
     maf_add_max = Get_IP_Word_3D_Table_DWord_XWord_YByte(IP_MAF_ADD_MAX, n_32,
                                                          (unsigned)tqi_add_max);
-    maf_kgh_add_max = multipied_r12_r13_UGT_r14_rets_r4(maf_add_max, n_C93C << 2, 0xC000);
+    maf_kgh_add_max = MulDiv_U16_Round_Sat(maf_add_max, n_C93C << 2, 0xC000);
 
     /* the catalyst-heating reserve */
     if (lc_inh_tq_add_ch != 0)

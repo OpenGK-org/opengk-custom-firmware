@@ -71,9 +71,9 @@ void IVVT_OCV_Meas_1(const unsigned *rec, unsigned r6 __attribute__((c166_regpar
         /* the start: the cam within the hysteresis of its target, still */
         if (ZS_U16(p_ivvt_cam_s) == 0xCBCA)
             rl6 = B(0x65);
-        if (B(0x14) > (unsigned char)sub_r12_13_ret_r4(*(const unsigned char *)rec[0], c_cam_hys_ad_ivvt) ||
+        if (B(0x14) > (unsigned char)Sat_Sub_U8(*(const unsigned char *)rec[0], c_cam_hys_ad_ivvt) ||
             rl6 == 0) {
-            unsigned char x = Sat_Add_U8((unsigned char)sub_r12_13_ret_r4(*(const unsigned char *)rec[0],
+            unsigned char x = Sat_Add_U8((unsigned char)Sat_Sub_U8(*(const unsigned char *)rec[0],
                                                                           *(const unsigned char *)rec[1]),
                                          c_cam_hys_ad_ivvt);
 

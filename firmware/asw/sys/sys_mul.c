@@ -222,7 +222,7 @@ unsigned Ramp_S16_Q5(unsigned a, unsigned b, unsigned c)
 
 /* RL4: bits 8-15 of the product of a and b, negated when bit 7 of a is set
    (and a negated first) */
-unsigned SignByBit7_fe0f(unsigned a, unsigned b)
+unsigned Mul_Q8_S8(unsigned a, unsigned b)
 {
     if (a & 0x80)
         return 0U - (unsigned)((ul)(0U - a) * b >> 8);
@@ -420,7 +420,7 @@ unsigned Mul_S8_Q7_Sat(unsigned a, unsigned b)
 }
 
 /* RL4: bits 8-15 of the product of a and b */
-unsigned Ret_Const_fe0f(unsigned a, unsigned b)
+unsigned Mul_Q8_U8(unsigned a, unsigned b)
 {
     return a * b >> 8;
 }
@@ -664,7 +664,7 @@ unsigned Abs_Diff_S16(int a, int b)
 }
 
 /* RL4: a - b, 0 when b > a */
-unsigned sub_r12_13_ret_r4(unsigned a, unsigned b)
+unsigned Sat_Sub_U8(unsigned a, unsigned b)
 {
     return a < b ? 0 : a - b;
 }
@@ -693,7 +693,7 @@ unsigned Sat_Sub_S8(unsigned a, unsigned b)
 }
 
 /* a - b, negated when bit 15 of it is set */
-unsigned subtract_r12_r13_negate_if_not_rets_r4(unsigned a, unsigned b)
+unsigned Abs_Dif_Wrap(unsigned a, unsigned b)
 {
     unsigned r = a - b;
 

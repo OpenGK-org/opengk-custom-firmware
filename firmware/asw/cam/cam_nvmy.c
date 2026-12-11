@@ -26,7 +26,7 @@
 
 static unsigned char dif(unsigned char a, unsigned char b)
 {
-    unsigned char d = subtract_r12_r13_negate_if_not_rets_r4(a, b);
+    unsigned char d = Abs_Dif_Wrap(a, b);
 
     return d >= 0xA0 ? 0xA0 : d;
 }

@@ -153,8 +153,8 @@ void _near Acq_TIA_Mes(void)
     }
     ZS_U8(t_vs_tia_plaus) = 0;
     r = 0;
-    if ((unsigned char)subtract_r12_r13_negate_if_not_rets_r4(tia, tia_st) < c_tia_plaus_diag) {
-        unsigned char spread = subtract_r12_r13_negate_if_not_rets_r4(tia_max_tia_plaus_diag,
+    if ((unsigned char)Abs_Dif_Wrap(tia, tia_st) < c_tia_plaus_diag) {
+        unsigned char spread = Abs_Dif_Wrap(tia_max_tia_plaus_diag,
                                                                       tia_min_tia_plaus_diag);
 
         if (spread < Get_IP_Byte_2D_Table_DWord_YByte((const struct ip2d *)0x4C6EU, tia_st))

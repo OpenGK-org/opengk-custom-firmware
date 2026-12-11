@@ -182,7 +182,7 @@ void Calc_EFF_IGA(void)
             eff_iga_bas_cor = 0x8000;
         } else {
             iga_bas_cor_knk_add = Add_Clamp_U8(iga_bas_cor, ZS_S8(lv_knk_f486));
-            iga_dif_bas = sub_r12_13_ret_r4(iga_ref_cor, iga_bas_cor_knk_add);
+            iga_dif_bas = Sat_Sub_U8(iga_ref_cor, iga_bas_cor_knk_add);
             eff_iga_bas_cor = EFF(iga_dif_bas);
             eff_iga_min = EFF(iga_dif_min);
         }
@@ -198,13 +198,13 @@ void Calc_EFF_IGA(void)
             eff_iga_bas_cor_knk_fil = 0x8000;
             eff_iga_av = 0x8000;
         } else {
-            iga_dif_av = sub_r12_13_ret_r4(iga_ref_cor, iga_av_mv);
+            iga_dif_av = Sat_Sub_U8(iga_ref_cor, iga_av_mv);
             eff_iga_av = EFF(iga_dif_av);
             /* the knock retard's filter, by c_crlc_iga_knk */
             k = Sat_Sub_S16((int)((unsigned)ZS_S8(lv_knk_f486) << 8), (int)((unsigned)iga_mv_knk_fil << 8)) >> 8;
-            iga_mv_knk_fil = Sat_Add_S8(iga_mv_knk_fil, (signed char)SignByBit7_fe0f((signed char)k, c_crlc_iga_knk));
+            iga_mv_knk_fil = Sat_Add_S8(iga_mv_knk_fil, (signed char)Mul_Q8_S8((signed char)k, c_crlc_iga_knk));
             iga_bas_cor_knk_fil = Add_Clamp_U8(iga_bas_cor, iga_mv_knk_fil);
-            iga_dif_bas_knk_fil = sub_r12_13_ret_r4(iga_ref_cor, iga_bas_cor_knk_fil);
+            iga_dif_bas_knk_fil = Sat_Sub_U8(iga_ref_cor, iga_bas_cor_knk_fil);
             eff_iga_bas_cor_knk_fil = EFF(iga_dif_bas_knk_fil);
         }
     }

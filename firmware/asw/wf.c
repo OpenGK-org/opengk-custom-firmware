@@ -206,7 +206,7 @@ void Calc_TI_ADD_WF(void)
     else
         kf = Get_IP_Byte_2D_Table(CAL_AT(ip_ti_crlc_neg_fast_wf__tco));
     if (TST(cdn, 14))
-        kf = sub_r12_13_ret_r4(kf, c_ti_crlc_fast_wf_is);
+        kf = Sat_Sub_U8(kf, c_ti_crlc_fast_wf_is);
     ACC_F = filter(ACC_F, 8, ti_dif_fast_pu_wf, kf);
     if (TST(lv_carb_err, 3))
         k = Get_IP_Byte_2D_Table(CAL_AT(ip_ti_crlc_pos_slow_wf__tco));

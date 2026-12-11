@@ -78,7 +78,7 @@ static u8 clamp(int x)
 /* half the raw position's step since the last call */
 static u8 raw_grd(unsigned m)
 {
-    return (u8)((u8)subtract_r12_r13_negate_if_not_rets_r4(B(m, 0x1B), B(m, 0x02)) >> 1);
+    return (u8)((u8)Abs_Dif_Wrap(B(m, 0x1B), B(m, 0x02)) >> 1);
 }
 
 static void out(unsigned m, unsigned s)
@@ -170,7 +170,7 @@ void _near Set_lv_cam_ad_di_ivvt(const unsigned *rec, unsigned m, unsigned s)
     out(m, s);
     ok = 1;
     if (INH == 0)
-        ok = (u8)sub_r12_13_ret_r4(c_cam_ini_in, c_cam_hys_ad_ivvt) < ivvt_in_struct_sp_ivvt_cam_sp_ivvt;
+        ok = (u8)Sat_Sub_U8(c_cam_ini_in, c_cam_hys_ad_ivvt) < ivvt_in_struct_sp_ivvt_cam_sp_ivvt;
     if (c_t_min_ref_req_ivvt > 0 && !TST(lv_err_tps_det, 2) && ok &&
         (tco >= tco_thd(IDX - 0x40) || tco <= tco_thd(Clamp_S16_SignedLimit(IDX - 0x42, (int)0xFFC0))) &&
         !TST(DI, 1) && !TST(lv_diag_trip_avl_ivvt, 8)) {
@@ -191,7 +191,7 @@ void _near Set_lv_cam_ad_di_ivvt(const unsigned *rec, unsigned m, unsigned s)
     }
     if (B(m, 0x03) != 0 &&
         (TST(lv_cam_ad_avl_nvmy_ivvt, 0) ||
-         ((u8)((u8)subtract_r12_r13_negate_if_not_rets_r4(B(m, 0x19), B(m, 0x14)) >> 1) <= c_cam_grd_ad_max_ivvt &&
+         ((u8)((u8)Abs_Dif_Wrap(B(m, 0x19), B(m, 0x14)) >> 1) <= c_cam_grd_ad_max_ivvt &&
           (W(m, 0x34) == 1 || W(m, 0x34) == 2))))
         integrate(m, (s8)Sat_Sub_S8(B(m, 0x18), B(m, 0x14)), c_crlc_cam_ad_ivvt);
     if (s == 0xCBCA)
@@ -209,7 +209,7 @@ static void learn(const unsigned *rec, unsigned m, u8 lim)
         B(m, 0x16) = B(m, 0x02);
     }
     if (B(m, 0x1F) <= lim) {
-        if ((u8)subtract_r12_r13_negate_if_not_rets_r4(B(m, 0x16), B(m, 0x02)) > BAND(rec)) {
+        if ((u8)Abs_Dif_Wrap(B(m, 0x16), B(m, 0x02)) > BAND(rec)) {
             B(m, 0x15) = 0;
             B(m, 0x1F) = 0;
         } else {
@@ -223,7 +223,7 @@ static void learn(const unsigned *rec, unsigned m, u8 lim)
         }
     }
     if (B(m, 0x1F) >= lim) {
-        if (MAPH(m) < (u8)sub_r12_13_ret_r4(REF(rec), c_cam_hys_ref_ivvt) ||
+        if (MAPH(m) < (u8)Sat_Sub_U8(REF(rec), c_cam_hys_ref_ivvt) ||
             MAPH(m) > (u8)Sat_Add_U8(REF(rec), c_cam_hys_ref_ivvt))
             W(m, 0x0E) = MAPH(m) > REF(rec) ? 0U - c_cam_hys_ref_ivvt : c_cam_hys_ref_ivvt;
         else
@@ -232,7 +232,7 @@ static void learn(const unsigned *rec, unsigned m, u8 lim)
     was = B(m, 0x21);
     if (B(m, 0x1F) >= lim) {
         if (*(u8 *)W(m, 0x22) != 0) {
-            if ((u8)subtract_r12_r13_negate_if_not_rets_r4(*(u8 *)(W(m, 0x0A) + 1), MAPH(m)) < COPY(rec))
+            if ((u8)Abs_Dif_Wrap(*(u8 *)(W(m, 0x0A) + 1), MAPH(m)) < COPY(rec))
                 *(unsigned *)W(m, 0x0A) = MAP(m);
             B(m, 0x21) = 1;
         } else if (COPY(rec) != 0) {
@@ -279,7 +279,7 @@ static void adapt(unsigned m, u8 lim)
     } else if (TRAN == 5) {
         _putbit(0, DI, 0);
         if (tco <= tco_thd(Clamp_S16_SignedLimit(IDX - 0x42, (int)0xFFC0)))
-            IDX = (u8)sub_r12_13_ret_r4(IDX, 2);
+            IDX = (u8)Sat_Sub_U8(IDX, 2);
     }
 }
 
@@ -304,7 +304,7 @@ void _near Calc_Cam_Ad_IVVT(const unsigned *rec, unsigned m, unsigned s)
         }
         out(m, s);
         if (TRAN == 5) {
-            lo = (u8)sub_r12_13_ret_r4(REF(rec), c_cam_hys_ad_ivvt);
+            lo = (u8)Sat_Sub_U8(REF(rec), c_cam_hys_ad_ivvt);
             if (B(s, 0x04) < lo || (B(m, 0x15) == 0 && B(m, 0x03) == 0) || raw_grd(m) >= c_cam_raw_grd_max_ivvt) {
                 _putbit(1, DI, 1);
                 _putbit(0, DI, 0);

@@ -28,7 +28,7 @@ void Set_Out_FuelReq(void) __asm__("SET_OUT_FUELREQ");
 /* pos within c +/- w (byte arithmetic, saturating) */
 static int within(unsigned char pos, unsigned char c, unsigned char w)
 {
-    return pos >= (unsigned char)sub_r12_13_ret_r4(c, w) && pos <= (unsigned char)Sat_Add_U8(c, w);
+    return pos >= (unsigned char)Sat_Sub_U8(c, w) && pos <= (unsigned char)Sat_Add_U8(c, w);
 }
 
 /* an edge average from a position: 0 below the reference correction,
@@ -136,12 +136,12 @@ void _near Snapshot_Cam_Edge_Ctr(void)
 /* 78H - (c -/+ c_cam_eng_rev): the window mirrored about the revolution */
 static unsigned char mirror_lo(unsigned char c)
 {
-    return sub_r12_13_ret_r4(0x78, (unsigned char)Sat_Add_U8(c, c_cam_eng_rev));
+    return Sat_Sub_U8(0x78, (unsigned char)Sat_Add_U8(c, c_cam_eng_rev));
 }
 
 static unsigned char mirror_hi(unsigned char c)
 {
-    return sub_r12_13_ret_r4(0x78, (unsigned char)sub_r12_13_ret_r4(c, c_cam_eng_rev));
+    return Sat_Sub_U8(0x78, (unsigned char)Sat_Sub_U8(c, c_cam_eng_rev));
 }
 
 /* the cam position now and at the last revolution in the two edges'

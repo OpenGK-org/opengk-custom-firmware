@@ -34,7 +34,7 @@ void Diag_MWSS(void)
         v_max_mwss_diag = x;
     else if (v_now < v_min_mwss_diag)
         v_min_mwss_diag = v_now;
-    d = (unsigned char)sub_r12_13_ret_r4(v_max_mwss_diag, v_min_mwss_diag);
+    d = (unsigned char)Sat_Sub_U8(v_max_mwss_diag, v_min_mwss_diag);
     v_dif_mwss_diag = d;
     if (d > v_dif_max_mwss_diag)
         v_dif_max_mwss_diag = d;

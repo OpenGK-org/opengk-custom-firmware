@@ -105,7 +105,7 @@ void Diag_MAF_TPS_Ratio(void)
     _putbit(TST(err2, 2) && sum_maf_tps_plaus_diag_1 == 0 &&
             Abs_S16(maf_mdl_dif) > Get_IP_Word_2D_Table_DWord_YByte(IP2D(0x5012), n_32),
             err2, 0);
-    _putbit(TST(amp, 15) && (unsigned char)sub_r12_13_ret_r4(ZS_U8(tps_mes), ad_hi) > c_tps_max_ratio,
+    _putbit(TST(amp, 15) && (unsigned char)Sat_Sub_U8(ZS_U8(tps_mes), ad_hi) > c_tps_max_ratio,
             err2, 1);
 
     if (TST(err2, 4)) {

@@ -105,7 +105,7 @@ void IVVT_OCV_Meas_2(const unsigned *p)
     if (TST(lv_cdn_diag_maf_dif_ch_int, 11))
         return;
     if (ZS_U16(state_ivvt) == 2) {
-        if (TST(lv_ct, 15) && B(s + 4) <= (unsigned char)sub_r12_13_ret_r4(B(p[0]), B(p[1]))) {
+        if (TST(lv_ct, 15) && B(s + 4) <= (unsigned char)Sat_Sub_U8(B(p[0]), B(p[1]))) {
             unsigned h;
             unsigned x;
 

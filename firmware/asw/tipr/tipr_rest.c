@@ -23,7 +23,7 @@ void Calc_TI_St_Rest(void)
 
     alti = Lookup_Alti_Cor_MMV();
     Get_IP_Byte_Y_Axis(CAL_AT(sstm_tkw_1_5), tco);
-    if (tco_rest < 0xFF && (unsigned char)sub_r12_13_ret_r4(tco_rest, c_tco_dif_max_rest) <= tco) {
+    if (tco_rest < 0xFF && (unsigned char)Sat_Sub_U8(tco_rest, c_tco_dif_max_rest) <= tco) {
         /* a warm restart: the coolant hardly cooled since the stop */
         _putbit(1, trim, 5);
         fac = (unsigned)Get_IP_Byte_2D_Table(CAL_AT(ip_ti_st_rest__tco)) << 8;

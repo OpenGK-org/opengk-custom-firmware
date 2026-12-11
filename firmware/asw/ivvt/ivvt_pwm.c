@@ -300,7 +300,7 @@ void Ctl_IVVT_OCV_PWM(const unsigned *c)
     }
 
     /* the delay's correction */
-    if (W(0x40) != 0 && SB(4) <= (unsigned char)sub_r12_13_ret_r4(SET_PT, ACT_PT)) {
+    if (W(0x40) != 0 && SB(4) <= (unsigned char)Sat_Sub_U8(SET_PT, ACT_PT)) {
         Get_IP_Byte_Y_Axis(CAL_AT(ldpm_cam_mdl_dif_ivvt), (unsigned char)ABS(SW(0x40)));
         Get_IP_Byte_X_Axis(CAL_AT(ldpm_dly_ivvt_1_ivvt), B(0x6B));
         r = Get_IP_Byte_3D_Table(TAB(0x04));
@@ -402,7 +402,7 @@ void Ctl_IVVT_OCV_PWM(const unsigned *c)
         goto out;
     }
     r = Sat_Sub_U16(ABS(SW(0x3C)), W(0x56));
-    if (B(0x14) > (unsigned char)sub_r12_13_ret_r4(SET_PT, ACT_PT) && B(0x5F) == SET_PT) {
+    if (B(0x14) > (unsigned char)Sat_Sub_U8(SET_PT, ACT_PT) && B(0x5F) == SET_PT) {
         Get_IP_Byte_Y_Axis(CAL_AT(ldpm_tmag_ivvt_2_ivvt), U8(tmag_ivvt));
         Get_IP_Byte_X_Axis(CAL_AT(ldpm_vb_ivvtpwm), U8(vb));
         W(0x52) = Mul_U16_Sat16(Sat_Add_U16_FFFF(r, Get_IP_Byte_3D_Table(TAB(0x1C))), 0x75);

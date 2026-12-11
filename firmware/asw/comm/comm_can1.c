@@ -99,7 +99,7 @@ void CAN1_Init(void)
 /* a received torque byte to the request (x 320 tq_stnd / 256), at most 7FFFH */
 static unsigned rx_torque(unsigned char v)
 {
-    unsigned r = multipied_r12_r13_UGT_r14_rets_r4(v, STND320, 0x100);
+    unsigned r = MulDiv_U16_Round_Sat(v, STND320, 0x100);
 
     U16(can1_tq_scale_tmp) = r;
     return r < 0x7FFF ? r : 0x7FFF;
@@ -112,7 +112,7 @@ static unsigned char tx_torque(int t)
 
     if (t <= 0)
         return 0;
-    r = multipied_r12_r13_UGT_r14_rets_r4((unsigned)t, 0x100, STND320);
+    r = MulDiv_U16_Round_Sat((unsigned)t, 0x100, STND320);
     U16(can1_tq_scale_tmp) = r;
     return r < 0xFF ? (unsigned char)r : 0xFF;
 }
@@ -452,7 +452,7 @@ static void tx_status_frame(void)
     } else if (TST(U16(lv_ct), 0)) {
         U8(tps_can) = 0x20;
     } else {
-        unsigned d = (unsigned char)sub_r12_13_ret_r4(U8(tps), c_tps_is_out);
+        unsigned d = (unsigned char)Sat_Sub_U8(U8(tps), c_tps_is_out);
 
         U8(tps_can) = (unsigned char)(Div_Ratio_U8_Sat(d * 0xD5U, (unsigned)c_tps_max_can << 8) + 0x20);
     }

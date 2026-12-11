@@ -174,7 +174,7 @@ void Diag_Cat_Eff_Main(void)
             unsigned char t = ZS_U8(lv_cat_diag_cond);
 
             if (B(0x131) != 0) {                /* the catalyst temperature leaving its window */
-                if (t < (unsigned char)sub_r12_13_ret_r4(c_temp_min_cat, c_temp_hys_cat) ||
+                if (t < (unsigned char)Sat_Sub_U8(c_temp_min_cat, c_temp_hys_cat) ||
                     t > (unsigned char)Sat_Add_U8(c_temp_max_cat, c_temp_hys_cat)) {
                     restart(bank, 0);
                     _putbit(0, cat, 5);

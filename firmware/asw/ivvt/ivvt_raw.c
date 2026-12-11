@@ -47,7 +47,7 @@ void Snapshot_MAF_IVVT(void)
     a = Get_IP_Byte_3D_Table(CAL_AT(ip_maf_add_isapwm__n_32__isapwm));
     Get_IP_Byte_X_Axis(CAL_AT(ldpm_tps_ip_maf_ivvt), tps);
     f = Get_IP_Byte_3D_Table(CAL_AT(ip_maf_tps_fac__n_32__tps));
-    ZS_U8(maf_add_isa) = (unsigned char)Ret_Const_fe0f(a, f);
+    ZS_U8(maf_add_isa) = (unsigned char)Mul_Q8_U8(a, f);
     if (lv_cam_err & (BIT(0) | BIT(1)))
         m = Get_IP_Byte_2D_Table(CAL_AT(ip_maf_ivvt_2__n_32));
     else

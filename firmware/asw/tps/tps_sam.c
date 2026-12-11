@@ -26,7 +26,7 @@
 /* the measured position over the idle adaptation */
 static unsigned char measured(void)
 {
-    return (unsigned char)sub_r12_13_ret_r4(tps_mes_diag, ad_hi);
+    return (unsigned char)Sat_Sub_U8(tps_mes_diag, ad_hi);
 }
 
 /* the raw value over the adaptation, 10 bits << 4 */
@@ -115,7 +115,7 @@ void Calc_TPS_GRD_SAM(void)
                 AcComp_AccIn_VS();
                 _putbit(1, det, 6);
             }
-        } else if ((unsigned char)sub_r12_13_ret_r4(fl, c_tps_hys_fl) > tps) {
+        } else if ((unsigned char)Sat_Sub_U8(fl, c_tps_hys_fl) > tps) {
             _putbit(0, det, 6);
         }
         _putbit(TST(det, 6) && n_32 >= c_n_min_fl && TST(det, 0) &&

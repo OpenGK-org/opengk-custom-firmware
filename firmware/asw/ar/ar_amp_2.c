@@ -115,7 +115,7 @@ static void amp_part_load(void)
     seg_ctr_amp_ad_pl = 0;
     a = Mul_U16_Hi(Mul_U16_Hi(maf_mdl_con_1 << 1, maf_fac_ofs), ar_red_bas_mmv << 1);
     e = Div_U32_U16_Round((unsigned long)maf_kgh_mmv << 8, a);
-    e = Sat_Add_U16_FFFF(e, multipied_r12_r13_UGT_r14_rets_r4(maf_fac_slop, map, maf_fac_ofs));
+    e = Sat_Add_U16_FFFF(e, MulDiv_U16_Round_Sat(maf_fac_slop, map, maf_fac_ofs));
     amp_estim = e;
     if (e > Sat_Add_U16_FFFF(amp_ad, c_amp_ad_pl_hys))
         amp_ad_dif = c_amp_ad_dif_pos;

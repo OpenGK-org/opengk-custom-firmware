@@ -94,7 +94,7 @@ void Calc_IVVT_CamAd_Hold(const unsigned *p)
                 MB(0xBB) = 1;
         }
         if (SB(0x0C) != 0 && Abs_S16(MW(0x3A)) <= c_cam_hys_adh_ivvt && MB(0xE6) == 0
-            && SB(4) < (unsigned char)sub_r12_13_ret_r4(B(p[0]), B(p[1]))) {
+            && SB(4) < (unsigned char)Sat_Sub_U8(B(p[0]), B(p[1]))) {
             if (MB(0xBB) != 0) {                /* (re)start a measurement */
                 if (MB(0xBA) != 0) {
                     MB(0xBA) = 0;
@@ -122,7 +122,7 @@ void Calc_IVVT_CamAd_Hold(const unsigned *p)
         }
         CYC_MIN = Get_IP_Word_3D_Table_DWord_XByte_YByte(IP3D(0x4554), n_32, toil);
         if (MB(0xBA) == 0 && MW(0xAC) >= CYC_MIN) {
-            if ((unsigned char)subtract_r12_r13_negate_if_not_rets_r4(MB(0x14), SB(4)) <= 2
+            if ((unsigned char)Abs_Dif_Wrap(MB(0x14), SB(4)) <= 2
                 || (MW(0x3A) >> 15) != (MW(0xB2) >> 15)) {
                 /* settled or crossed: the result */
                 unsigned t = Get_IP_Word_2D_Table_DWord_YWord(IP2D(0x4560), MW(0x3A) + 0xA0);
@@ -209,7 +209,7 @@ static void response(unsigned m, unsigned s)
         else
             T_RESP = t1 - t0;
         q = Calc_CtrlModule_Voltage(
-            MulAdd_U32_Sat(0x0002DC6CUL, (unsigned char)subtract_r12_r13_negate_if_not_rets_r4(MB(0x14), MB(0xD0))),
+            MulAdd_U32_Sat(0x0002DC6CUL, (unsigned char)Abs_Dif_Wrap(MB(0x14), MB(0xD0))),
             T_RESP);
         r7 = (unsigned char)Sat_HiByte_ff(Sel_Ovf_U16((unsigned)q, (unsigned)(q >> 16)));
     }
@@ -256,14 +256,14 @@ void Calc_IVVT_HPWM_Adapt(const unsigned *p)
 
         if (s == INTAKE_S)
             r7 = MB(0x65);
-        if (MB(0x14) <= (unsigned char)sub_r12_13_ret_r4(B(p[0]), c_cam_hys_ad_ivvt) && r7 != 0) {
+        if (MB(0x14) <= (unsigned char)Sat_Sub_U8(B(p[0]), c_cam_hys_ad_ivvt) && r7 != 0) {
             ok = 1;
         } else {
             unsigned char u = Sat_Add_U8(B(p[1]), c_cam_hys_ad_ivvt);
 
-            ok = MB(0x14) >= (unsigned char)sub_r12_13_ret_r4(B(p[0]), u) && r7 == 0;
+            ok = MB(0x14) >= (unsigned char)Sat_Sub_U8(B(p[0]), u) && r7 == 0;
         }
-        if (ok && SB(4) <= (unsigned char)sub_r12_13_ret_r4(B(p[0]), c_cam_hys_ad_ivvt)) {
+        if (ok && SB(4) <= (unsigned char)Sat_Sub_U8(B(p[0]), c_cam_hys_ad_ivvt)) {
             if (MB(0xCF) < 0xFF)
                 MB(0xCF)++;
         } else {

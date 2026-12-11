@@ -45,7 +45,7 @@ void _near Set_cp_state_68c(void) __asm__("SET_CP_STATE_68C");
 
 #define fast lv_fcut_fast
 #define U16(n) ZS_U16(n)
-#define MULT(a, b, c) multipied_r12_r13_UGT_r14_rets_r4(a, b, c)
+#define MULT(a, b, c) MulDiv_U16_Round_Sat(a, b, c)
 
 /* the delay of the purge's lambda effect: the air mass's time constant
    / 400h plus c_t_dly_cp_cl */
@@ -278,7 +278,7 @@ void _near CanPurge_Calc_Flow(void)
 void _near CanPurge_Calc_LamDif(void)
 {
     if (ZS_S16(lv_cp_cf10) > 0)
-        rel_flow_cps = multipied_r12_r13_UGT_r14_rets_r4(ZS_U16(lv_cp_cf10), 0x40, Mul_U16_Hi(maf_cyl, cl_mmv));
+        rel_flow_cps = MulDiv_U16_Round_Sat(ZS_U16(lv_cp_cf10), 0x40, Mul_U16_Hi(maf_cyl, cl_mmv));
     else
         rel_flow_cps = 0;
     Calc_MAF_Cyl_Delay();

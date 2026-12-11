@@ -51,7 +51,7 @@ void Calc_TQ_Loss_ECF(void)
         return;
     }
     Get_IP_Byte_Y_Axis(CAL_AT(ldpm_state_cfa), state_cfa);
-    m = multipied_r12_r13_UGT_r14_rets_r4((unsigned char)Read_Byte_Far(CAL_AT(id_pow_loss_ecf)), 0x17DF, n_C93C);
+    m = MulDiv_U16_Round_Sat((unsigned char)Read_Byte_Far(CAL_AT(id_pow_loss_ecf)), 0x17DF, n_C93C);
     if (m > 0x7FFF)
         m = 0x7FFF;
     t = -(int)m;

@@ -15,7 +15,7 @@
    140H / 100H, rounded, at most 7FFFh; also left at can1_tq_scale_tmp */
 static __attribute__((noinline)) unsigned tq_scale(unsigned q)
 {
-    unsigned t = multipied_r12_r13_UGT_r14_rets_r4(q, tq_stnd * 0x140U, 0x100);
+    unsigned t = MulDiv_U16_Round_Sat(q, tq_stnd * 0x140U, 0x100);
 
     ZS_U16(can1_tq_scale_tmp) = t;
     return t < 0x7FFF ? t : 0x7FFF;

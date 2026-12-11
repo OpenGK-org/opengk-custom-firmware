@@ -84,12 +84,12 @@ static void spreads(void)
         toil_mes_min_diag = toil_mes;
     else if (toil_mes > toil_mes_max_diag)
         toil_mes_max_diag = toil_mes;
-    toil_mes_dif_diag = sub_r12_13_ret_r4(toil_mes_max_diag, toil_mes_min_diag);
+    toil_mes_dif_diag = Sat_Sub_U8(toil_mes_max_diag, toil_mes_min_diag);
     if (mdl < toil_mdl_min_diag)
         toil_mdl_min_diag = mdl;
     else if (mdl > toil_mdl_max_diag)
         toil_mdl_max_diag = mdl;
-    toil_mdl_dif_diag = sub_r12_13_ret_r4(toil_mdl_max_diag, toil_mdl_min_diag);
+    toil_mdl_dif_diag = Sat_Sub_U8(toil_mdl_max_diag, toil_mdl_min_diag);
 }
 
 static void stuck(void)

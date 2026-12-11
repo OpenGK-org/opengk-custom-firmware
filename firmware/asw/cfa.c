@@ -58,13 +58,13 @@ static void vs_state(void)
     } else if (vs > c_vs_3_cfa) {
         vs_state_cfa = 2;
     } else if (vs_state_cfa == 2) {
-        if ((unsigned char)sub_r12_13_ret_r4(c_vs_3_cfa, c_vs_hys_2_cfa) > vs)
+        if ((unsigned char)Sat_Sub_U8(c_vs_3_cfa, c_vs_hys_2_cfa) > vs)
             vs_state_cfa = 1;
     } else {
         unsigned char th = TST(lv_im_p8_p7, 15) ? c_vs_1_cfa : c_vs_2_cfa;
 
         if (vs_state_cfa == 1) {
-            if ((unsigned char)sub_r12_13_ret_r4(th, c_vs_hys_1_cfa) > vs)
+            if ((unsigned char)Sat_Sub_U8(th, c_vs_hys_1_cfa) > vs)
                 vs_state_cfa = 0;
         } else if (th < vs) {
             vs_state_cfa = 1;
@@ -166,7 +166,7 @@ static unsigned char stage(void)
     }
     /* a lower stage only once the coolant has fallen by c_tco_hys_cfa */
     if (state_cfa_new < state_cfa_1 && tco_hys_cfa == 0)
-        tco_hys_cfa = sub_r12_13_ret_r4(tco, c_tco_hys_cfa);
+        tco_hys_cfa = Sat_Sub_U8(tco, c_tco_hys_cfa);
     if (tco < tco_hys_cfa) {
         state_cfa_1 = state_cfa_new;
         tco_hys_cfa = 0;

@@ -44,7 +44,7 @@ void _near Acq_AMP_Mes(void)
         o_thr = Mul_Shift_U16_Sat(o_thr, prs_up_thr, 15);
         num = Sat_Add3_U16(Mul_Shift_U16_Sat(o_egr, prs_ex, 15), o_thr, eff_vol_ofs >> 4);
         d = Mul_U16_Hi(half, slop) + 0x800;
-        p = multipied_r12_r13_UGT_r14_rets_r4(num, half, d) >> 1;
+        p = MulDiv_U16_Round_Sat(num, half, d) >> 1;
         p = Sat_Add_S16_v2(p, MulDiv_Round_S16(
             0x801, (int)Sat_Add_U16(map, (unsigned)Mul_Shift_S16(map_drv1, t_seg_av, 14)), d));
         if (p >= Mul_U16_Hi(c_pq_thd, prs_up_thr) && !TST(lv_pl, 4))
@@ -56,11 +56,11 @@ void _near Acq_AMP_Mes(void)
         num = Sat_Add3_U16(Mul_Shift_U16_Sat(prs_ex, Mul_U16_Hi(egr_con, maf_fac_ofs_egr), 14),
                            o_thr, eff_vol_ofs >> 8);
         d = Mul_Shift_U16_Sat(half, slop, 13) + 0x200;
-        p = multipied_r12_r13_UGT_r14_rets_r4(num, half << 1, d);
+        p = MulDiv_U16_Round_Sat(num, half << 1, d);
         p = Sat_Add_S16_v2(p, MulDiv_Round_S16(
             0x200, (int)Sat_Add_U16(map, (unsigned)Mul_Shift_S16(map_drv1, t_seg_av, 14)), d));
         if (p >= Mul_U16_Hi(c_pq_thd, prs_up_thr) && !TST(lv_pl, 4))
-            p = multipied_r12_r13_UGT_r14_rets_r4(num, 0x4001, slop);
+            p = MulDiv_U16_Round_Sat(num, 0x4001, slop);
     }
     d = prs_up_thr;
     if (p >= d)
@@ -73,7 +73,7 @@ void _near Acq_AMP_Mes(void)
 /* the cylinder flow per stroke at map */
 static unsigned per_stroke(unsigned m)
 {
-    return multipied_r12_r13_UGT_r14_rets_r4(m, 0xC000, n_C93C << 2);
+    return MulDiv_U16_Round_Sat(m, 0xC000, n_C93C << 2);
 }
 
 /* The cylinder, EGR and throttle flows at the modelled pressure, the
@@ -99,7 +99,7 @@ void _near Calc_AirCharge_Model(void)
         map_drv1 = 0;
     }
     t = Mul_U16_Hi(eff_vol_slop, seg_con) + 0x800;
-    map_egr = multipied_r12_r13_UGT_r14_rets_r4(Mul_U16_Hi(seg_con, maf_egr) + map_egr, 0x801, t);
+    map_egr = MulDiv_U16_Round_Sat(Mul_U16_Hi(seg_con, maf_egr) + map_egr, 0x801, t);
     map_fg = map - map_egr;
     if (pq <= c_pq_thd)
         e = Mul_S16_Hi((int)((maf_egr - Mul_Shift_U16_Sat(map_egr, eff_vol_slop, 11)) << 1),

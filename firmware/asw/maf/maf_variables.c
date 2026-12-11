@@ -34,7 +34,7 @@ void Set_lv_maf_puls(void)
 /* a flow per stroke to the flow per hour at the engine speed */
 static unsigned per_hour(unsigned x)
 {
-    return multipied_r12_r13_UGT_r14_rets_r4(x, 0xC000, n_C93C << 2);
+    return MulDiv_U16_Round_Sat(x, 0xC000, n_C93C << 2);
 }
 
 /* the flow from the volumetric efficiency line at the predicted pressure */

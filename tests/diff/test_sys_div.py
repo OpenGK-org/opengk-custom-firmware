@@ -157,7 +157,7 @@ TESTS = [
     Case("Div_Q16_Round", signed(q16(0x7FFF)), returns=W, runs=N),
     Case("Div_S32_S16_Round", div_s32, returns=W, runs=N),
     Case("Div_Frac_U16_Q16", q16(0xFFFF), returns=W, runs=N),
-    Case("multipied_r12_r13_UGT_r14_rets_r4", mul_div, returns=W, runs=N),
+    Case("MulDiv_U16_Round_Sat", mul_div, returns=W, runs=N),
     Case("Div_S16_Round_Sat", div_s16, returns=W, runs=N),
     Case("Div_Ratio_U8_Sat", q16(0xFF80), returns=B, runs=N),
     Case("Div_U32_U16_Round", div_u32, returns=W, runs=N),

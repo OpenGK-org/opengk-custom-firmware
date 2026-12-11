@@ -36,7 +36,7 @@ void Diag_IVVT_ShortTrip(void)
     n_max_cam = Get_IP_Byte_2D_Table(CAL_AT(ip_n_max_diag_cam_dif_ivvt));
 
     if (ctr_cam_sp_chg < c_ctr_max_cam_sp_chg) {
-        if ((unsigned char)sub_r12_13_ret_r4(c_cam_ini_in, c_cam_hys_ad_ivvt) >
+        if ((unsigned char)Sat_Sub_U8(c_cam_ini_in, c_cam_hys_ad_ivvt) >
             ivvt_in_struct_sp_ivvt_cam_sp_ivvt) {
             _putbit(1, trip, 12);
         } else if (TST(trip, 12)) {
