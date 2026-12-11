@@ -34,6 +34,6 @@ def inputs(rng):
 
 
 TESTS = [Case(f, inputs, returns=(), runs=r) for f, r in
-         (("FuelPump_Out_6", 500), ("vb_sub", 3000), ("Clr_Diag_fd62_RetStatus", 200),
+         (("FuelPump_Out_6", 500), ("Calc_Diag_Vb_Window", 3000), ("Clr_Diag_fd62_RetStatus", 200),
           ("Ign_On_Init", 500), ("Ign_Off_Save", 500))] + \
         [Case("Clr_Diag_fd62_RetStatus", inputs, returns=("RL4",), runs=200)]

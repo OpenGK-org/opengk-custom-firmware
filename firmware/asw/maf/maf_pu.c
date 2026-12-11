@@ -78,7 +78,7 @@ void EngState_TrailThrottle(void)
     CanPurge_SetAct();
     Diag_DTC_VLS_Up();
     Calc_FSD_Precond();
-    exhaust_gas_sub();
+    Reset_TEG_Mdl();
     Reset_LS_State_Group_2();
     Calc_TQFR_St();
     Reset_TI_CH();

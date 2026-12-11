@@ -6,7 +6,7 @@
 #define ASW_SW_SW_H
 
 /* sw_pump.c */
-void c_t_max_ecu_sub(void) __asm__("C_T_MAX_ECU_SUB");
+void Start_Tmr_Max_ECU(void) __asm__("START_TMR_MAX_ECU");
 void Ctl_FuelPump(void) __asm__("CTL_FUELPUMP");
 void Set_FuelPump_Latch(void) __asm__("SET_FUELPUMP_LATCH");
 void Tail_f0a52cc_b26(void) __asm__("TAIL_F0A52CC_B26");

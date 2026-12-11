@@ -22,7 +22,7 @@ static void arm_run_on(void)
         efp_tmr = c_t_efp;
 }
 
-void c_t_max_ecu_sub(void)
+void Start_Tmr_Max_ECU(void)
 {
     Output_CC5_P2_5_Enable();
     Output_CC12_P2_12_Disable();

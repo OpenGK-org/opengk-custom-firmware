@@ -40,7 +40,7 @@ void FuelPump_Out_6(void)
     Set_TCO_Stop();
 }
 
-void vb_sub(void)
+void Calc_Diag_Vb_Window(void)
 {
     if (diag_inh)
         return;

@@ -102,7 +102,7 @@ void _near Eng_St_Ready(void)
     Set_Out_FuelReq_4();
     if (!IGN) {
         stop();
-        c_t_max_ecu_sub();
+        Start_Tmr_Max_ECU();
         ST = 4;
     } else if (INH != 0) {
         stop();
@@ -202,7 +202,7 @@ void _near Eng_St_Inh(void)
     if (!IGN) {
         EngInj_DisableOutputs();
         EngIgn_DisableOutputs();
-        c_t_max_ecu_sub();
+        Start_Tmr_Max_ECU();
         ST = 4;
     } else if (INH == 0) {
         EngInj_DisableOutputs();
@@ -247,7 +247,7 @@ void Calc_Eng_Pwr_State(void)
             _putbit(1, lv_ecu_stat, 9);
             Ign_On_Init();
         }
-        vb_sub();
+        Calc_Diag_Vb_Window();
     }
     switch (ST) {
     case 0: Eng_St_Ready(); break;

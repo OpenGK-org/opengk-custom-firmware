@@ -244,7 +244,7 @@ void Reset_state_rbm_tco_stuck_rng_0e2(void) __asm__("RESET_STATE_RBM_TCO_STUCK_
 unsigned char Clr_Diag_fd62_RetStatus(void) __asm__("CLR_DIAG_FD62_RETSTATUS");
 void FuelPump_Out_6(void) __asm__("FUELPUMP_OUT_6");
 void Ign_On_Init(void) __asm__("IGN_ON_INIT");
-void vb_sub(void) __asm__("VB_SUB");
+void Calc_Diag_Vb_Window(void) __asm__("CALC_DIAG_VB_WINDOW");
 void Ign_Off_Save(void) __asm__("IGN_OFF_SAVE");
 
 /* session.a66 */

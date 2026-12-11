@@ -62,7 +62,7 @@ void Reset_ctr_cold_st_3c2(void)
     teg_down_subt_st = 0;
 }
 
-void exhaust_gas_sub(void)
+void Reset_TEG_Mdl(void)
 {
     int_teg_maf = 0;
     _putbit(0, puls, 15);

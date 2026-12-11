@@ -144,3 +144,6 @@ L_A513E Eng_St_Run
 L_A519A Eng_St_Ign_Off
 L_A51DA Eng_St_Off
 L_A4FC6 Eng_St_Inh
+c_t_max_ecu_sub Start_Tmr_Max_ECU
+vb_sub Calc_Diag_Vb_Window
+exhaust_gas_sub Reset_TEG_Mdl
