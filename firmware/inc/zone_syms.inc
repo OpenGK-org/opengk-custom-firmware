@@ -3262,8 +3262,8 @@ dtc_done_slv_ivvt            EQU  0D636H
 dtc_done_vb_low              EQU  0D644H
 dtc_done_vb_high             EQU  0D652H
 dtc_done_acp                 EQU  0D660H
-kwp_d664                     EQU  0D664H
-kwp_d665                     EQU  0D665H
+trt_word_dtc_clr             EQU  0D664H
+trt_word_dtc_clr_byte_1_     EQU  0D665H
 obd_d672                     EQU  0D672H
 obd_d673                     EQU  0D673H
 obd_d674                     EQU  0D674H

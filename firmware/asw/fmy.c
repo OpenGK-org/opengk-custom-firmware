@@ -115,12 +115,12 @@ void NVM_Restore_s210(void)
     unsigned k;
 
     if (TST(lv_ecu_stat, 2) || nvm_sum(0x210, 0x1C8) != NVM_U16(0x3D8)) {
-        ZS_U16(kwp_d664) = trt_word;            /* none (or a bad) copy */
+        ZS_U16(trt_word_dtc_clr) = trt_word;            /* none (or a bad) copy */
         return;
     }
     fmy_f_anz = NVM_U8(0x210) > MAX_F ? MAX_F : NVM_U8(0x210);
     fmy_s_f_anz = fmy_f_anz;
-    ZS_U16(kwp_d664) = NVM_U16(0x3D4);
+    ZS_U16(trt_word_dtc_clr) = NVM_U16(0x3D4);
     for (k = 0; k < fmy_f_anz; k++) {
         unsigned char *e;
         unsigned char b;
@@ -145,7 +145,7 @@ void NVM_Save_s210(void)
     CNT = fmy_f_anz > MAX_F ? MAX_F : fmy_f_anz;
     nvm_write(0x210, tmp32_lo__addr, 1);
     nvm_write(0x211, 0xC3DB, CNT);
-    nvm_write(0x3D4, kwp_d664__addr, 2);
+    nvm_write(0x3D4, trt_word_dtc_clr__addr, 2);
     for (i = 0; i < CNT; i++)
         nvm_write(0x22F + 14U * i, (unsigned)ENTRY(FF[i]), 14);
     nvm_write(0x3D6, 0xF852, 2);

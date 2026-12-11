@@ -50,7 +50,7 @@ unsigned char Reset_Adaptive_LearnedValues(void)
     }
     for (i = 0; i < 7; i++)
         FLAGS[i] = 0;
-    ZS_U16(kwp_d664) = trt_word;
+    ZS_U16(trt_word_dtc_clr) = trt_word;
     Reset_OBD_Readiness_Group();
     Calc_LS_Down_OBD2_Mod6();
     Reset_OBD_Stat();
