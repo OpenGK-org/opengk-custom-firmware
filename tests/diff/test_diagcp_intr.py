@@ -131,7 +131,7 @@ def inputs(rng, focus=None):
     for k in range(4):
         v[0xD31C + 14 * k + 12] = b(rng.choice((0, 0, 3, rng.getrandbits(8))))
         v[0xD31C + 14 * k + 10] = b(rng.getrandbits(8))
-    for k in ("dtc_ncpl_2_", "obd_mode06_avail", "dtc_nena_2_"):
+    for k in ("dtc_ncpl_2_", "dtc_nrdy_2_", "dtc_nena_2_"):
         v[ram(k)] = w(rng.getrandbits(16))
     v[ram("sum_obd_diag_ram_sum_diagcp")] = w(rng.choice((0xFFFF, 0xFFFE, rng.getrandbits(16))))
     # the volume and diameter windows

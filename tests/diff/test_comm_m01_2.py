@@ -42,9 +42,9 @@ def inputs(rng):
          ram("conf_lam"): b(rng.choice((0, 1, 1))), ram("conf_cat_eff"): b(rng.choice((0, 1, 1, 2))),
          ram("conf_diagcp"): b(rng.choice((0, 1, 1))),
          ram("p_lam_bank1"): w(REC), REC + 0x100: bytes(rng.getrandbits(8) for _ in range(0xD0)),
-         ram("obd_mode06_avail"): w(rng.choice((0, 0xFFFF, rng.getrandbits(16)))),
-         ram("obd_mode06_avail2"): w(rng.choice((0, 0xFFFF, rng.getrandbits(16)))),
-         ram("dtc_mil_grp"): w(rng.choice((0, 0xFFFF, rng.getrandbits(16)))),
+         ram("dtc_nrdy_2_"): w(rng.choice((0, 0xFFFF, rng.getrandbits(16)))),
+         ram("dtc_nrdy_1_"): w(rng.choice((0, 0xFFFF, rng.getrandbits(16)))),
+         ram("dtc_nrdy_4_"): w(rng.choice((0, 0xFFFF, rng.getrandbits(16)))),
          ram("obd_c8c7"): b(rng.getrandbits(8))}
     for n in DONE:
         v[ram(n)] = b(rng.getrandbits(8) | rng.choice((0x20, 0, 0)))

@@ -3289,8 +3289,8 @@ obd_ff_tia                   EQU  0D696H
 obd_ff_tps_raw               EQU  0D697H
 obd_ff_mon_id                EQU  0D698H
 obd_ff_src                   EQU  0D699H
-obd_rdy_complete             EQU  0D70CH
-obd_rdy_support              EQU  0D70EH
+dtc_nrdy_dc_1_               EQU  0D70CH
+dtc_nrdy_dc_2_               EQU  0D70EH
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=3.0
 sum_obd_diag_ram_sum_cat_eff_1_diag EQU  0D718H
 ;@a2l MEASUREMENT UWORD conv=cv_none fmt=5.0
@@ -4356,10 +4356,14 @@ ctr_bol_st                   EQU  0F850H
 ecu_diag_sf_word             EQU  0F852H
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=3.0
 ecu_diag_sf_byte_1_          EQU  0F853H
-obd_mode06_avail2            EQU  0F856H
-obd_mode06_avail             EQU  0F858H
-dtc_mil_grp                  EQU  0F85CH
-can_f85e                     EQU  0F85EH
+; dtc_nrdy_ (0F854H-0F860H): a bitmap over the DTC indices like dtc_ncpl_, a
+; test not ready since the DTCs were cleared; dtc_nrdy_dc_ (0D70AH-0D716H) all
+; set on a clear and its copy once ready_dc_ctr reaches c_sum_dc_ready (cod.c's
+; READY, READY_DC)
+dtc_nrdy_1_                  EQU  0F856H
+dtc_nrdy_2_                  EQU  0F858H
+dtc_nrdy_4_                  EQU  0F85CH
+dtc_nrdy_5_                  EQU  0F85EH
 ; two bitmaps over the DTC indices (cod.c), bit i & 15 of word i >> 4, all
 ; set at key-off and when the DTCs are cleared (Init_Fault_Table_1):
 ; dtc_ncpl_ a test not completed (cleared when its record is done, bit 20H

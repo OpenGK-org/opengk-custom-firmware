@@ -84,7 +84,7 @@ void _near DiagCP_SetFaultState(unsigned char r) __asm__("DIAGCP_SETFAULTSTATE")
 #define NOK    lv_diagcp_cdn_nok
 #define ACT    lv_act_diagcps
 #define NCPL    ZS_U16(dtc_ncpl_2_)
-#define M06    ZS_U16(obd_mode06_avail)
+#define M06    ZS_U16(dtc_nrdy_2_)
 #define NENA    ZS_U16(dtc_nena_2_)
 #define STEP_TMR   ZS_U16(tmr_step_diagcp)
 #define SUMDIA sum_obd_diag_ram_sum_diagcp

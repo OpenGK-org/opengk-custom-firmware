@@ -138,7 +138,7 @@ void DTC_Calc_Activation_MIL(unsigned mask)
         rec[0x0A] |= 0x20;
     if (!(ecu_diag_sf_word & mask)) {
         if (rec[0x0A] & 0x20)
-            ZS_U16(dtc_mil_grp) &= 0xFFF7;
+            ZS_U16(dtc_nrdy_4_) &= 0xFFF7;
         if (TST(dtc_status_work, 6)) {
             if (ecu_diag_sf_word == 0)
                 dtc_status_work = (dtc_status_work & ~0x40U) | 0x80;

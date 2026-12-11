@@ -293,7 +293,7 @@ out:
     if (!CAM && (NCPL & 0x0008) && B(0x120) == 0x0E) {
         NCPL &= 0xFFF7;
         if (!TST(lim, 3))
-            ZS_U16(obd_mode06_avail2) &= 0xFFF7;
+            ZS_U16(dtc_nrdy_1_) &= 0xFFF7;
     }
 }
 
@@ -480,7 +480,7 @@ void Diag_DTC_VLS_Down(void)
     if (!CAM && (NCPL & 0x0100) && B(0x121) == 0x0E) {
         NCPL &= 0xFEFF;
         if (!TST(lim, 8))
-            ZS_U16(obd_mode06_avail2) &= 0xFEFF;
+            ZS_U16(dtc_nrdy_1_) &= 0xFEFF;
     }
 }
 

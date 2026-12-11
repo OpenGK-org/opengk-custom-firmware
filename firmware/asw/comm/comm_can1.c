@@ -165,7 +165,7 @@ static void rx_tcu(void)
                 if (U8(tcu_obd) & 4) {
                     U8(dtc_done_p0700) = 0x24;
                     OBD_Readiness_Grp2(0x58);
-                    U16(can_f85e) &= 0xFEFF;
+                    U16(dtc_nrdy_5_) &= 0xFEFF;
                     U8(can_tcu_obd_status) |= 0x22;
                     U8(can_tcu_obd_status) &= 0xBF;
                 }

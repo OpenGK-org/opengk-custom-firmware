@@ -9,9 +9,9 @@
  *
  * Each test is 9 bytes: the id (but the first, whose id byte is the
  * request's), the test and unit and scaling ids, then the value, its
- * minimum and maximum (big-endian words), all 0 when the monitor is
- * available (obd_mode06_avail/_avail2, dtc_mil_grp) but hasn't completed
- * in this cycle (its done byte's bit 5). p_lam_bank1's record holds some
+ * minimum and maximum (big-endian words), all 0 when the monitor isn't
+ * ready since the DTCs were cleared (its bit in dtc_nrdy_1_, _2_, _4_ set)
+ * and hasn't completed in this cycle (its done byte's bit 5). p_lam_bank1's record holds some
  * values.
  *
  * Far, called from comm_process.c, which reads only RL4 afterwards
@@ -29,8 +29,8 @@
 #define U16(n) ZS_U16(n)
 #define REC ((const unsigned char *)ZS_U16(p_lam_bank1))
 #define RECW(k) (*(const unsigned *)(REC + (k)))
-#define AVAIL(mask) ((U16(obd_mode06_avail) & (mask)) != 0)
-#define AVAIL2(mask) ((U16(obd_mode06_avail2) & (mask)) != 0)
+#define NRDY_2(mask) ((U16(dtc_nrdy_2_) & (mask)) != 0)
+#define NRDY_1(mask) ((U16(dtc_nrdy_1_) & (mask)) != 0)
 #define DONE(n) ((U8(n) & 0x20) != 0)
 /* a test's results: none while its monitor is available and not done */
 #define RESULTS(avail, done) (!(avail) || DONE(done))
@@ -89,7 +89,7 @@ static unsigned dia(unsigned char x)
 static unsigned char misfire(unsigned char *p, unsigned char id, unsigned grp, unsigned char st,
                              unsigned ctr, unsigned mmv)
 {
-    _Bool ok = !(U16(dtc_mil_grp) & grp) || (st & 0x20);
+    _Bool ok = !(U16(dtc_nrdy_4_) & grp) || (st & 0x20);
 
     p = test(p, -1, 0x0C, 0x24, ok, ctr, 0, 0xFFFF);
     test(p, id, 0x0B, 0x24, ok, mmv, 0, 0xFFFF);
@@ -120,7 +120,7 @@ unsigned char KWP_App_Read_DataBlock_By_RecordId(unsigned char *req)
     case 0x01:                                      /* the upstream O2 sensor */
         if (U8(conf_lam) == 0)
             return 0xFE;
-        ok = RESULTS(AVAIL(0x02), dtc_done_m06_o2up);
+        ok = RESULTS(NRDY_2(0x02), dtc_done_m06_o2up);
         p = test(p, -1, 0x01, 0x0A, ok, volts(c_vls_afl), 0, 0xFFFF);
         p = test(p, id, 0x02, 0x0A, ok, volts(c_vls_afr), 0, 0xFFFF);
         p = test(p, id, 0x82, 0x84, ok, ok ? cyc(ZS_S8(obd_c8c7)) : 0, ok ? cyc(c_vls_cyc_dif_min) : 0,
@@ -131,61 +131,61 @@ unsigned char KWP_App_Read_DataBlock_By_RecordId(unsigned char *req)
     case 0x02:                                      /* the catalyst, the downstream sensor */
         if (U8(conf_cat_eff) != 1)
             return 0xFE;
-        p = test(p, -1, 0x85, 0x20, RESULTS(AVAIL(0x04), dtc_done_m06_cat), REC[0x18F] * 2U, 0,
+        p = test(p, -1, 0x85, 0x20, RESULTS(NRDY_2(0x04), dtc_done_m06_cat), REC[0x18F] * 2U, 0,
                  c_cycnr_vls_down_max * 2U);
-        test(p, id, 0x86, 0x0A, RESULTS(AVAIL(0x08), dtc_done_m06_o2dn), volts(RECW(0x196)),
+        test(p, id, 0x86, 0x0A, RESULTS(NRDY_2(0x08), dtc_done_m06_o2dn), volts(RECW(0x196)),
              volts(c_vls_down_pue_diag_min), 0xFFFF);
         return 0x12;
     case 0x21:                                      /* the catalyst's rate */
         if (!TST(lv_conf_mis, 1))
             return 0xFE;
-        test(p, -1, 0xB4, 0x03, RESULTS(AVAIL2(0x8000), dtc_done_m06_misrate), (REC[0x126] * 25U) >> 4, 0,
+        test(p, -1, 0xB4, 0x03, RESULTS(NRDY_1(0x8000), dtc_done_m06_misrate), (REC[0x126] * 25U) >> 4, 0,
              (c_cat_max_diag * 25U) >> 4);
         return 9;
     case 0x39:                                      /* the EVAP leak */
     case 0x3A:
         if (U8(conf_diagcp) == 0)
             return 0xFE;
-        ok = RESULTS(AVAIL(0x1000), dtc_done_m06_cp_dtp) && ZS_S16(dtp_mv_mod_6_sword) < c_dtp_dif_min_diagcp;
+        ok = RESULTS(NRDY_2(0x1000), dtc_done_m06_cp_dtp) && ZS_S16(dtp_mv_mod_6_sword) < c_dtp_dif_min_diagcp;
         test(p, -1, 0xA2, 0xFE, ok, (unsigned)(ZS_S16(dtp_mv_mod_6_sword) / 2), 0xC000,
              (unsigned)(c_dtp_dif_diagcp / 2));
         return 9;
     case 0x3B:
         if (U8(conf_diagcp) == 0)
             return 0xFE;
-        test(p, -1, 0xA2, 0x03, RESULTS(AVAIL(0x0800), dtc_done_m06_cp_dia), dia(U8(diagcp_dia_mod_6)), 0,
+        test(p, -1, 0xA2, 0x03, RESULTS(NRDY_2(0x0800), dtc_done_m06_cp_dia), dia(U8(diagcp_dia_mod_6)), 0,
              dia(c_diagcp_dia_max));
         return 9;
     case 0x3C:
         if (U8(conf_diagcp) == 0)
             return 0xFE;
-        ok = RESULTS(AVAIL(0x0400), dtc_done_m06_cp_dia2) && U8(diagcp_dia_mod_6) < c_diagcp_dia_max;
+        ok = RESULTS(NRDY_2(0x0400), dtc_done_m06_cp_dia2) && U8(diagcp_dia_mod_6) < c_diagcp_dia_max;
         test(p, -1, 0xA2, 0x03, ok, dia(U8(diagcp_dia_mod_6)), 0, dia(c_diagcp_dia_min));
         return 9;
     case 0x3D:
         if (U8(conf_diagcp) == 0)
             return 0xFE;
-        test(p, -1, 0xA8, 0xFE, RESULTS(AVAIL(0x0040), dtc_done_m06_cp_cps),
+        test(p, -1, 0xA8, 0xFE, RESULTS(NRDY_2(0x0040), dtc_done_m06_cp_cps),
              (unsigned)(ZS_S16(dtp_dif_cor_mod_6_sword) / 2), (unsigned)(c_dtp_dif_cps_diagcp / 2), 0x4000);
         return 9;
     case 0x41:                                      /* the O2 heaters */
-        test(p, -1, 0xB0, 0x24, RESULTS(AVAIL2(0x2000), dtc_done_m06_lsh_up), RECW(0x1A6), 0,
+        test(p, -1, 0xB0, 0x24, RESULTS(NRDY_1(0x2000), dtc_done_m06_lsh_up), RECW(0x1A6), 0,
              c_frc_stc_lsh_up_obd2);
         return 9;
     case 0x42:
-        test(p, -1, 0xB0, 0x24, RESULTS(AVAIL2(0x4000), dtc_done_m06_lsh_down), RECW(0x1B4), 0,
+        test(p, -1, 0xB0, 0x24, RESULTS(NRDY_1(0x4000), dtc_done_m06_lsh_down), RECW(0x1B4), 0,
              c_frc_stc_lsh_down_obd2);
         return 9;
     case 0x81:                                      /* the fuel system */
-        ok = RESULTS(AVAIL(0x0010), dtc_done_m06_fsd);
+        ok = RESULTS(NRDY_2(0x0010), dtc_done_m06_fsd);
         p = test(p, -1, 0xF0, 0x11, ok, RECW(0x1BE) / 5U, 0, c_t_sum_max_max_fsd / 5U);
         test(p, id, 0xF1, 0x11, ok, RECW(0x1C0) / 5U, 0, c_t_sum_min_max_fsd / 5U);
         return 0x12;
     case 0xA1:                                      /* the misfires */
-        ok = !((U16(dtc_mil_grp) & 0x0080) && !DONE(dtc_st_mis_cyl0)) &&
-             !((U16(dtc_mil_grp) & 0x0100) && !DONE(dtc_st_mis_cyl1)) &&
-             !((U16(dtc_mil_grp) & 0x0200) && !DONE(dtc_st_mis_cyl2)) &&
-             !((U16(dtc_mil_grp) & 0x0400) && !DONE(dtc_st_mis_cyl3));
+        ok = !((U16(dtc_nrdy_4_) & 0x0080) && !DONE(dtc_st_mis_cyl0)) &&
+             !((U16(dtc_nrdy_4_) & 0x0100) && !DONE(dtc_st_mis_cyl1)) &&
+             !((U16(dtc_nrdy_4_) & 0x0200) && !DONE(dtc_st_mis_cyl2)) &&
+             !((U16(dtc_nrdy_4_) & 0x0400) && !DONE(dtc_st_mis_cyl3));
         test(p, -1, 0x0C, 0x24, ok, U16(ctr_mis_tot_dc), 0, 0xFFFF);
         return 9;
     case 0xA2:

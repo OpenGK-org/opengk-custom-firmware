@@ -235,17 +235,17 @@ unsigned char _near OBD_M01_PID01_MonitorStatus_SinceClear(unsigned char *p)
 
     b = 0;
     if (TST(MIS, 1)) {
-        if (U16(obd_rdy_complete) & 0x8000)
+        if (U16(dtc_nrdy_dc_1_) & 0x8000)
             b = 1;
         if (!DONE4(dtc_done_o2_0) && !DONE4(dtc_done_o2_1) && !DONE4(dtc_done_o2_2) &&
             !DONE4(dtc_done_vls_up_puc) && !DONE4(dtc_done_vls_up_stk) && !DONE4(dtc_done_vls_down_puc) &&
-            ((U16(obd_rdy_support) & 0x000E) || (U16(obd_rdy_complete) & 0x0260)))
+            ((U16(dtc_nrdy_dc_2_) & 0x000E) || (U16(dtc_nrdy_dc_1_) & 0x0260)))
             b |= 0x20;
-        if (!DONE4(dtc_done_o2h_0) && !DONE4(dtc_done_o2h_1) && (U16(obd_rdy_complete) & 0x6000))
+        if (!DONE4(dtc_done_o2h_0) && !DONE4(dtc_done_o2h_1) && (U16(dtc_nrdy_dc_1_) & 0x6000))
             b |= 0x40;
     }
     if (DIAGCP && !DONE4(dtc_done_cp_0) && !DONE4(dtc_done_cp_1) && !DONE4(dtc_done_cp_2) &&
-        !DONE4(dtc_done_cp_3) && !DONE4(dtc_done_cp_4) && (U16(obd_rdy_support) & 0x3C40))
+        !DONE4(dtc_done_cp_3) && !DONE4(dtc_done_cp_4) && (U16(dtc_nrdy_dc_2_) & 0x3C40))
         b |= 4;
     *p = b;
     return 4;
