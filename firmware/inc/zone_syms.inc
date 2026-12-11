@@ -1650,7 +1650,7 @@ g_c806                       EQU  0C806H
 g_c808                       EQU  0C808H
 ;@a2l MEASUREMENT UWORD conv=cv_none fmt=5.0
 lam_bank_1_ls_cur_struct_ls_cur_carrier EQU  0C80AH
-g_c80c                       EQU  0C80CH
+lam_bank_1_ls_cur_struct_state_r_up_ls EQU  0C80CH
 ;@a2l MEASUREMENT UBYTE conv=cv_none_57 fmt=5.2
 lam_bank_1_ls_cur_struct_fac_t_drv1_vls_up_abs EQU  0C80EH
 ;@a2l MEASUREMENT UBYTE conv=cv_none_58 fmt=5.2
@@ -1662,7 +1662,7 @@ lam_bank_1_ls_cur_struct_r_up_ls EQU  0C812H
 diag_c813                    EQU  0C813H
 ;@a2l MEASUREMENT UWORD conv=cv_ohm fmt=5.0
 lam_bank_1_ls_cur_struct_r_up_ls_mes EQU  0C814H
-g_c816                       EQU  0C816H
+lam_bank_1_ls_cur_struct_r_up_ls_mes_prev EQU  0C816H
 ;@a2l MEASUREMENT UWORD conv=cv_s_4 fmt=6.2
 lam_bank_1_ls_cur_struct_t_sample_r_up_ls EQU  0C818H
 ;@a2l MEASUREMENT SWORD conv=cv_v_per_10ms fmt=6.3
@@ -1677,11 +1677,11 @@ lam_bank_1_ls_cur_struct_ttip_ls_up_mes_tol EQU  0C820H
 lam_bank_1_ls_cur_struct_ttip_ls_up_mes_bol EQU  0C822H
 ;@a2l MEASUREMENT SWORD conv=cv_degc_8 fmt=7.1
 lam_bank_1_ls_cur_struct_ttip_ls_up_mes_tol_mmv EQU  0C824H
-g_c826                       EQU  0C826H
+lam_bank_1_ls_cur_struct_ttip_ls_up_mes_tol_mmv_prev EQU  0C826H
 ;@a2l MEASUREMENT SWORD conv=cv_degc_8 fmt=7.1
 lam_bank_1_ls_cur_struct_ttip_ls_up_mes_bol_mmv EQU  0C828H
-g_c82a                       EQU  0C82AH
-g_c82c                       EQU  0C82CH
+lam_bank_1_ls_cur_struct_ttip_ls_up_mes_bol_mmv_prev EQU  0C82AH
+lam_bank_1_ls_cur_struct_state_r_down_ls EQU  0C82CH
 ;@a2l MEASUREMENT UBYTE conv=cv_none_57 fmt=5.2
 lam_bank_1_ls_cur_struct_fac_t_drv1_vls_down_abs EQU  0C82EH
 ;@a2l MEASUREMENT UBYTE conv=cv_none_58 fmt=5.2
@@ -1693,7 +1693,7 @@ lam_bank_1_ls_cur_struct_r_down_ls EQU  0C834H
 diag_c835                    EQU  0C835H
 ;@a2l MEASUREMENT UWORD conv=cv_ohm fmt=5.0
 lam_bank_1_ls_cur_struct_r_down_ls_mes EQU  0C836H
-g_c838                       EQU  0C838H
+lam_bank_1_ls_cur_struct_r_down_ls_mes_prev EQU  0C838H
 ;@a2l MEASUREMENT UWORD conv=cv_s_4 fmt=6.2
 lam_bank_1_ls_cur_struct_t_sample_r_down_ls EQU  0C83AH
 ;@a2l MEASUREMENT SWORD conv=cv_v_per_10ms fmt=6.3
@@ -1708,12 +1708,12 @@ lam_bank_1_ls_cur_struct_ttip_ls_down_mes_tol EQU  0C842H
 lam_bank_1_ls_cur_struct_ttip_ls_down_mes_bol EQU  0C844H
 ;@a2l MEASUREMENT SWORD conv=cv_degc_8 fmt=7.1
 lam_bank_1_ls_cur_struct_ttip_ls_down_mes_tol_mmv EQU  0C846H
-g_c848                       EQU  0C848H
+lam_bank_1_ls_cur_struct_ttip_ls_down_mes_tol_mmv_prev EQU  0C848H
 ;@a2l MEASUREMENT SWORD conv=cv_degc_8 fmt=7.1
 lam_bank_1_ls_cur_struct_ttip_ls_down_mes_bol_mmv EQU  0C84AH
-g_c84c                       EQU  0C84CH
-g_c84e                       EQU  0C84EH
-g_c850                       EQU  0C850H
+lam_bank_1_ls_cur_struct_ttip_ls_down_mes_bol_mmv_prev EQU  0C84CH
+lam_bank_1_ls_cur_struct_t_cur_off_ls_up EQU  0C84EH
+lam_bank_1_ls_cur_struct_t_cur_off_ls_down EQU  0C850H
 ;@a2l MEASUREMENT UWORD conv=cv_none_102
 lam_bank_1_lsh_down_struct_state_lsh_down EQU  0C852H
 ;@a2l MEASUREMENT UBYTE conv=cv_pct_2 fmt=5.2

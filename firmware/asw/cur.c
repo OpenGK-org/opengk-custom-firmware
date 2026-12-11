@@ -48,13 +48,15 @@
 #define CTR    S(0xCC, 0xEE)    /* time since the last evaluation */
 #define THMAX  S(0xCE, 0xF0)
 #define THMIN  S(0xD0, 0xF2)
-#define T0     S(0xD2, 0xF4)    /* the temperatures */
-#define T1     S(0xD4, 0xF6)
-#define T2     S(0xD6, 0xF8)
-#define BOL    S(0xD8, 0xFA)
-#define BOLP   S(0xDA, 0xFC)
-#define TOL    S(0xDC, 0xFE)
-#define TOLP   S(0xDE, 0x100)
+/* the temperatures: ttip_ls_*_mes, _mes_tol and _mes_bol, the last two
+   filtered (_mes_tol_mmv, _mes_bol_mmv) and those before the filter step */
+#define TMES   S(0xD2, 0xF4)
+#define TTOL   S(0xD4, 0xF6)
+#define TBOL   S(0xD6, 0xF8)
+#define TOLM   S(0xD8, 0xFA)
+#define TOLM_P S(0xDA, 0xFC)
+#define BOLM   S(0xDC, 0xFE)
+#define BOLM_P S(0xDE, 0x100)
 #define TMR    S(0x102, 0x104)  /* the current-off time */
 
 /* diag_fd68's bits: up 6-10, down 11-15 */
@@ -198,32 +200,32 @@ static inline void response(const int dn, unsigned r8, unsigned r9, unsigned ban
                        Get_IP_Word_2D_Table(CAL_AT(ip_ttip_ls_down)))                  \
                     : (Get_IP_Word_Y_Axis(CAL_AT(ldp_r_up_ls_ip_ttip_ls_up), (x)),     \
                        Get_IP_Word_2D_Table(CAL_AT(ip_ttip_ls_up))))
-            W(T0) = TTIP(W(RES));
+            W(TMES) = TTIP(W(RES));
             r = Read_MulDiv_MD(W(RES), (unsigned char)(0xFF - S(c_fac_err_neg_r_up_ls, c_fac_err_neg_r_down_ls)));
-            W(T1) = TTIP(r);
+            W(TTOL) = TTIP(r);
             r = Mul_Frac_Sat_x2(W(RES),
                                 (unsigned char)((S(c_fac_err_pos_r_up_ls, c_fac_err_pos_r_down_ls) + 0xFFU) / 2U));
-            W(T2) = TTIP(r);
+            W(TBOL) = TTIP(r);
 #undef TTIP
             if (W(RES) >= W(RESP))
                 k = S(c_crlc_ttip_fall_r_up_ls, c_crlc_ttip_fall_r_down_ls);
             else
                 k = S(c_crlc_ttip_rise_r_up_ls, c_crlc_ttip_rise_r_down_ls);
             r = Read_MulDiv_MD(W(CTR), (unsigned char)k);
-            W(BOLP) = W(BOL);
-            W(TOLP) = W(TOL);
+            W(TOLM_P) = W(TOLM);
+            W(BOLM_P) = W(BOLM);
             if (r > 0x63) {
-                W(BOL) = W(T1);
-                W(TOL) = W(T2);
+                W(TOLM) = W(TTOL);
+                W(BOLM) = W(TBOL);
             } else {
                 unsigned f = (r << 8) / 100U;
 
-                SW(BOL) = Interp_S16(SW(BOL), SW(T1), f << 8);
-                SW(TOL) = Interp_S16(SW(TOL), SW(T2), f << 8);
+                SW(TOLM) = Interp_S16(SW(TOLM), SW(TTOL), f << 8);
+                SW(BOLM) = Interp_S16(SW(BOLM), SW(TBOL), f << 8);
             }
-            if (SW(T0) > SW(BOL) || SW(T0) < SW(TOL)) {
-                W(BOL) = W(BOLP);
-                W(TOL) = W(TOLP);
+            if (SW(TMES) > SW(TOLM) || SW(TMES) < SW(BOLM)) {
+                W(TOLM) = W(TOLM_P);
+                W(BOLM) = W(BOLM_P);
             } else {
                 W(RLS) = W(RES);
                 W(CYC)++;
@@ -298,14 +300,14 @@ void Calc_LS_Cur_Up(void)
     lam_bank_1_ls_cur_struct_ls_cur_carrier = 0;
     ZS_U8(diag_f5c1) = c_t_cur_dly_ls_up;
     ZS_U8(diag_f5c0) = c_t_cur_on_ls_up;
-    ZS_U16(g_c84e) = c_t_cur_off_ls_up;
-    ZS_U16(g_c80c) = 0;
+    ZS_U16(lam_bank_1_ls_cur_struct_t_cur_off_ls_up) = c_t_cur_off_ls_up;
+    ZS_U16(lam_bank_1_ls_cur_struct_state_r_up_ls) = 0;
     lam_bank_1_ls_cur_struct_drv1_vls_up_mmv_thd_min = 0;
     lam_bank_1_ls_cur_struct_drv1_vls_up_mmv_thd_max = 0;
     lam_bank_1_ls_cur_struct_ctr_cycnr_r_up_ls = 0;
-    ZS_U16(g_c82a) = 0;
+    ZS_U16(lam_bank_1_ls_cur_struct_ttip_ls_up_mes_bol_mmv_prev) = 0;
     lam_bank_1_ls_cur_struct_ttip_ls_up_mes_bol_mmv = 0;
-    ZS_U16(g_c826) = 0;
+    ZS_U16(lam_bank_1_ls_cur_struct_ttip_ls_up_mes_tol_mmv_prev) = 0;
     lam_bank_1_ls_cur_struct_ttip_ls_up_mes_tol_mmv = 0;
     lam_bank_1_ls_cur_struct_ttip_ls_up_mes_bol = 0;
     lam_bank_1_ls_cur_struct_ttip_ls_up_mes_tol = 0;
@@ -313,7 +315,7 @@ void Calc_LS_Cur_Up(void)
     lam_bank_1_ls_cur_struct_fac_t_drv1_vls_up_mmv = 0;
     lam_bank_1_ls_cur_struct_fac_t_drv1_vls_up_abs = 0;
     lam_bank_1_ls_cur_struct_t_sample_r_up_ls = 0xFFFF;
-    ZS_U16(g_c816) = 0xFFFF;
+    ZS_U16(lam_bank_1_ls_cur_struct_r_up_ls_mes_prev) = 0xFFFF;
     lam_bank_1_ls_cur_struct_r_up_ls_mes = 0xFFFF;
     lam_bank_1_ls_cur_struct_r_up_ls = 0xFFFF;
 }
@@ -328,14 +330,14 @@ void Calc_LS_Cur_Down(void)
     lam_bank_1_ls_cur_struct_ls_cur_carrier = 0;
     ZS_U8(diag_f5c5) = c_t_cur_dly_ls_down;
     ZS_U8(diag_f5c4) = c_t_cur_on_ls_down;
-    ZS_U16(g_c850) = c_t_cur_off_ls_down;
-    ZS_U16(g_c82c) = 0;
+    ZS_U16(lam_bank_1_ls_cur_struct_t_cur_off_ls_down) = c_t_cur_off_ls_down;
+    ZS_U16(lam_bank_1_ls_cur_struct_state_r_down_ls) = 0;
     lam_bank_1_ls_cur_struct_drv1_vls_down_mmv_thd_min = 0;
     lam_bank_1_ls_cur_struct_drv1_vls_down_mmv_thd_max = 0;
     lam_bank_1_ls_cur_struct_ctr_cycnr_r_down_ls = 0;
-    ZS_U16(g_c84c) = 0;
+    ZS_U16(lam_bank_1_ls_cur_struct_ttip_ls_down_mes_bol_mmv_prev) = 0;
     lam_bank_1_ls_cur_struct_ttip_ls_down_mes_bol_mmv = 0;
-    ZS_U16(g_c848) = 0;
+    ZS_U16(lam_bank_1_ls_cur_struct_ttip_ls_down_mes_tol_mmv_prev) = 0;
     lam_bank_1_ls_cur_struct_ttip_ls_down_mes_tol_mmv = 0;
     lam_bank_1_ls_cur_struct_ttip_ls_down_mes_bol = 0;
     lam_bank_1_ls_cur_struct_ttip_ls_down_mes_tol = 0;
@@ -343,7 +345,7 @@ void Calc_LS_Cur_Down(void)
     lam_bank_1_ls_cur_struct_fac_t_drv1_vls_down_mmv = 0;
     lam_bank_1_ls_cur_struct_fac_t_drv1_vls_down_abs = 0;
     lam_bank_1_ls_cur_struct_t_sample_r_down_ls = 0xFFFF;
-    ZS_U16(g_c838) = 0xFFFF;
+    ZS_U16(lam_bank_1_ls_cur_struct_r_down_ls_mes_prev) = 0xFFFF;
     lam_bank_1_ls_cur_struct_r_down_ls_mes = 0xFFFF;
     lam_bank_1_ls_cur_struct_r_down_ls = 0xFFFF;
 }
