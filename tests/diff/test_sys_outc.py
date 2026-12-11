@@ -22,7 +22,7 @@ def w(x):
 
 def sfrs(rng):
     v = {n: rng.getrandbits(16) for n in ("CC13IC", "CCM3", "CC5", "CC5IC", "CCM1")}
-    v.update({ram("g_f5f1"): bytes([rng.getrandbits(8)]), ram("capcom_10"): bytes([rng.getrandbits(8)]),
+    v.update({ram("vs2_rd"): bytes([rng.getrandbits(8)]), ram("vs2_wr"): bytes([rng.getrandbits(8)]),
               0xF60C: bytes(rng.getrandbits(8) for _ in range(8))})
     return v
 

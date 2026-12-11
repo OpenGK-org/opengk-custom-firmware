@@ -137,19 +137,19 @@ Read_T1_Extended:
         MOV R4,T1_FE52
         JMPR cc_N,L_A4032
         ATOMIC #02H
-        MOV R5,ign_cc_mode
+        MOV R5,t1_hi
         JNB XP3IC.07H,L_A404A
         ADD R5,#01H
         JMPR cc_UC,L_A404A
 L_A4032:                 ; 0xa4032
-        MOV R5,ign_cc_mode
+        MOV R5,t1_hi
         CMP ONES,T1_FE52
         JMPR cc_NN,L_A404A
         ATOMIC #02H
         JNB T1IC.07H,L_A4044
         JMPR cc_UC,L_A404A
 L_A4044:                 ; 0xa4044
-        MOV R5,ign_cc_mode
+        MOV R5,t1_hi
         SUB R5,#01H
 L_A404A:                 ; 0xa404a
         MOV [R12+#02H],R5

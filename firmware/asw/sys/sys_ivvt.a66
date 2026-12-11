@@ -32,19 +32,19 @@ L_AB34C:                 ; 0xab34c  (pointer target)
         MOV R0,CC16_FE60
         JMPR cc_N,L_AB372
         EXTR #02H
-        MOV R1,g_fbb2
+        MOV R1,t8_hi
         JNB T8IC.07H,L_AB38A
         ADD R1,#01H
         JMPR cc_UC,L_AB38A
 L_AB372:                 ; 0xab372
-        MOV R1,g_fbb2
+        MOV R1,t8_hi
         CMP ONES,T8_F052
         JMPR cc_NN,L_AB38A
         EXTR #02H
         JNB T8IC.07H,L_AB384
         JMPR cc_UC,L_AB38A
 L_AB384:                 ; 0xab384
-        MOV R1,g_fbb2
+        MOV R1,t8_hi
         SUB R1,#01H
 L_AB38A:                 ; 0xab38a
         MOV t_stop_adj_ivvt_in_1,R0
@@ -136,19 +136,19 @@ L_AB44E:                 ; 0xab44e
         MOV R0,CC16_FE60
         JMPR cc_N,L_AB46C
         EXTR #02H
-        MOV R1,g_fbb2
+        MOV R1,t8_hi
         JNB T8IC.07H,L_AB484
         ADD R1,#01H
         JMPR cc_UC,L_AB484
 L_AB46C:                 ; 0xab46c
-        MOV R1,g_fbb2
+        MOV R1,t8_hi
         CMP ONES,T8_F052
         JMPR cc_NN,L_AB484
         EXTR #02H
         JNB T8IC.07H,L_AB47E
         JMPR cc_UC,L_AB484
 L_AB47E:                 ; 0xab47e
-        MOV R1,g_fbb2
+        MOV R1,t8_hi
         SUB R1,#01H
 L_AB484:                 ; 0xab484
         MOV t_stop_adj_ivvt_in_1,R0

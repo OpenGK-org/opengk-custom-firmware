@@ -8,7 +8,7 @@
  * Nop_a535e (a word stored with its check value: the word - 6393H) and
  * Compare_Buffers_Eq (USR0 set when they differ, which tq_t1 reads).
  *
- * Reset_ODP7_230 (P7.6 push-pull input, the request byte g_f5eb from
+ * Reset_ODP7_230 (P7.6 push-pull input, the edges per capture, vs1_div, from
  * R12, CC30's interrupt 53H, CCM7's channel 30 mode 0AH), Reset_CC30IC_24e
  * (CC30's interrupt and mode off), Reset_ODP2_262 (P2.13 the same, CC13's
  * interrupt 52H, CCM3's channel 13 mode 0AH), Set_Output_CC29 (CC29 off,
@@ -39,8 +39,8 @@ void Reset_CC13IC_27e(void)
 {
     _bfld(CC13IC, 0xFF, 0x00);
     _bfld(CCM3, 0xF0, 0x00);
-    ZS_U8(g_f5f1) = 0;
-    ZS_U8(capcom_10) = 0;
+    ZS_U8(vs2_rd) = 0;
+    ZS_U8(vs2_wr) = 0;
 }
 
 void Init_CC5_Output(void)
@@ -86,8 +86,8 @@ void Reset_ODP7_230(unsigned char r)
 {
     _putbit(0, ODP7, 6);
     _putbit(0, DP7, 6);
-    U8(g_f5eb) = r;
-    U8(g_f5ea) = 1;
+    U8(vs1_div) = r;
+    U8(vs1_div_ctr) = 1;
     _bfld(CC30IC, 0xFF, 0x53);
     _bfld(CCM7, 0x0F00, 0x0A00);
 }
@@ -96,16 +96,16 @@ void Reset_CC30IC_24e(void)
 {
     _bfld(CC30IC, 0xFF, 0);
     _bfld(CCM7, 0x0F00, 0);
-    U8(g_f5ed) = 0;
-    U8(capcom_9) = 0;
+    U8(vs1_rd) = 0;
+    U8(vs1_wr) = 0;
 }
 
 void Reset_ODP2_262(unsigned char r)
 {
     _putbit(0, ODP2, 13);
     _putbit(0, DP2, 13);
-    U8(g_f5ef) = r;
-    U8(g_f5ee) = 1;
+    U8(vs2_div) = r;
+    U8(vs2_div_ctr) = 1;
     _bfld(CC13IC, 0xFF, 0x52);
     _bfld(CCM3, 0xF0, 0xA0);
 }

@@ -1,7 +1,7 @@
 /*
  * Interrupt handlers that count or acknowledge only: Inc_Dfbb0_bf2 and
- * Inc_Dfbb2_bf8 (T1's and another timer's overflows, counted in
- * ign_cc_mode, the high word Read_T1_Extended puts above T1, and g_fbb2),
+ * Inc_Dfbb2_bf8 (T1's and T8's overflows, counted in t1_hi and t8_hi,
+ * the high words Read_T1_Extended and the capture handlers put above them),
  * and Reset_CC28IC_f26 (CC28's request cleared and its mode's low bits off,
  * capcom_12 bit 13 set and XP2's request raised with its interrupt
  * enabled: the output diagnosis' software interrupt). Reached through the
@@ -20,12 +20,12 @@ void Reset_CC28IC_f26(void) __asm__("RESET_CC28IC_F26");
 
 void _interrupt(-1) Inc_Dfbb0_bf2(void)
 {
-    ZS_U16(ign_cc_mode)++;
+    ZS_U16(t1_hi)++;
 }
 
 void _interrupt(-1) Inc_Dfbb2_bf8(void)
 {
-    ZS_U16(g_fbb2)++;
+    ZS_U16(t8_hi)++;
 }
 
 void _interrupt(-1) Reset_CC28IC_f26(void)

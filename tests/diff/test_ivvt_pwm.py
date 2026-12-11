@@ -101,7 +101,7 @@ def inputs(rng):
          ram("ivvt_hld_edge"): b(rng.choice((0, 0, 1, rng.getrandbits(8)))), ram("hld_adj_ivvt_in_1"): b(hld),
          ram("ivvtepwm_frq"): w(rng.choice((0, 1, 2, 97, 1933, rng.randint(2, 2000), rng.getrandbits(16)))),
          ram("ivvt_in_struct_ctl_cam_ivvt_ivvtepwm"): b(rng.choice((0xFF, 0, rng.getrandbits(8)))),
-         ram("ign_cc_mode"): w(icm), 0xFF50: w(0), "T1": t1, "XP3IC": 0,
+         ram("t1_hi"): w(icm), 0xFF50: w(0), "T1": t1, "XP3IC": 0,
          ram("ivvt_epwm_frq"): w(rng.getrandbits(16)), ram("t_stop_adj_ivvt_in_1"): w(rng.getrandbits(16)),
          "CC16IC": rng.getrandbits(16), "CCM4": rng.getrandbits(16),
          "cal": {0x9012E: b(sp), 0x90135: b(rng.getrandbits(8)),

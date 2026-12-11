@@ -37,19 +37,19 @@ L_A6E8E:                 ; 0xa6e8e
         MOV R0,CC14_FE9C
         JMPR cc_N,L_A6EAC
         ATOMIC #02H
-        MOV R1,ign_cc_mode
+        MOV R1,t1_hi
         JNB XP3IC.07H,L_A6EC4
         ADD R1,#01H
         JMPR cc_UC,L_A6EC4
 L_A6EAC:                 ; 0xa6eac
-        MOV R1,ign_cc_mode
+        MOV R1,t1_hi
         CMP ONES,T1_FE52
         JMPR cc_NN,L_A6EC4
         ATOMIC #02H
         JNB T1IC.07H,L_A6EBE
         JMPR cc_UC,L_A6EC4
 L_A6EBE:                 ; 0xa6ebe
-        MOV R1,ign_cc_mode
+        MOV R1,t1_hi
         SUB R1,#01H
 L_A6EC4:                 ; 0xa6ec4
         MOV 0FE0EH,R0
@@ -161,19 +161,19 @@ L_A6FEE:                 ; 0xa6fee
         MOV R0,CC14_FE9C
         JMPR cc_N,L_A700A
         ATOMIC #02H
-        MOV R1,ign_cc_mode
+        MOV R1,t1_hi
         JNB XP3IC.07H,L_A7022
         ADD R1,#01H
         JMPR cc_UC,L_A7022
 L_A700A:                 ; 0xa700a
-        MOV R1,ign_cc_mode
+        MOV R1,t1_hi
         CMP ONES,T1_FE52
         JMPR cc_NN,L_A7022
         ATOMIC #02H
         JNB T1IC.07H,L_A701C
         JMPR cc_UC,L_A7022
 L_A701C:                 ; 0xa701c
-        MOV R1,ign_cc_mode
+        MOV R1,t1_hi
         SUB R1,#01H
 L_A7022:                 ; 0xa7022
         MOV crank_tim_14,R0
@@ -238,19 +238,19 @@ L_A70B4:                 ; 0xa70b4
         MOV R0,CC14_FE9C
         JMPR cc_N,L_A70CC
         ATOMIC #02H
-        MOV R1,ign_cc_mode
+        MOV R1,t1_hi
         JNB XP3IC.07H,L_A70E4
         ADD R1,#01H
         JMPR cc_UC,L_A70E4
 L_A70CC:                 ; 0xa70cc
-        MOV R1,ign_cc_mode
+        MOV R1,t1_hi
         CMP ONES,T1_FE52
         JMPR cc_NN,L_A70E4
         ATOMIC #02H
         JNB T1IC.07H,L_A70DE
         JMPR cc_UC,L_A70E4
 L_A70DE:                 ; 0xa70de
-        MOV R1,ign_cc_mode
+        MOV R1,t1_hi
         SUB R1,#01H
 L_A70E4:                 ; 0xa70e4
         MOV crank_tim_14,R0
@@ -276,19 +276,19 @@ L_A711A:                 ; 0xa711a
         MOV R0,CC14_FE9C
         JMPR cc_N,L_A7136
         ATOMIC #02H
-        MOV R1,ign_cc_mode
+        MOV R1,t1_hi
         JNB XP3IC.07H,L_A714E
         ADD R1,#01H
         JMPR cc_UC,L_A714E
 L_A7136:                 ; 0xa7136
-        MOV R1,ign_cc_mode
+        MOV R1,t1_hi
         CMP ONES,T1_FE52
         JMPR cc_NN,L_A714E
         ATOMIC #02H
         JNB T1IC.07H,L_A7148
         JMPR cc_UC,L_A714E
 L_A7148:                 ; 0xa7148
-        MOV R1,ign_cc_mode
+        MOV R1,t1_hi
         SUB R1,#01H
 L_A714E:                 ; 0xa714e
         MOV 0FE0EH,R0
@@ -1485,19 +1485,19 @@ L_A7E40:                 ; 0xa7e40
         MOV R0,CC15_FE9E
         JMPR cc_N,L_A7E60
         ATOMIC #02H
-        MOV R1,ign_cc_mode
+        MOV R1,t1_hi
         JNB XP3IC.07H,L_A7E78
         ADD R1,#01H
         JMPR cc_UC,L_A7E78
 L_A7E60:                 ; 0xa7e60
-        MOV R1,ign_cc_mode
+        MOV R1,t1_hi
         CMP ONES,T1_FE52
         JMPR cc_NN,L_A7E78
         ATOMIC #02H
         JNB T1IC.07H,L_A7E72
         JMPR cc_UC,L_A7E78
 L_A7E72:                 ; 0xa7e72
-        MOV R1,ign_cc_mode
+        MOV R1,t1_hi
         SUB R1,#01H
 L_A7E78:                 ; 0xa7e78
         JNB ccp_engine_flags.03H,L_A7EF0

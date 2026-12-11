@@ -27,8 +27,8 @@ def inputs(rng):
     v = {"R12": rng.getrandbits(16), "T78CON": 0, "T8": rng.getrandbits(16)}
     for n in SFRS:
         v[n] = rng.getrandbits(16)
-    for n in ("g_f5ea", "g_f5eb", "g_f5ed", "g_f5ee", "g_f5ef", "capcom_0", "capcom_1", "capcom_2",
-              "capcom_3", "capcom_4", "capcom_5", "capcom_9"):
+    for n in ("vs1_div_ctr", "vs1_div", "vs1_rd", "vs2_div_ctr", "vs2_div", "capcom_0", "capcom_1", "capcom_2",
+              "capcom_3", "capcom_4", "capcom_5", "vs1_wr"):
         v[ram(n)] = b(rng.getrandbits(8))
     v[ram("sched_flags2")] = rng.getrandbits(16).to_bytes(2, "little")
     v[ram("capcom_12")] = rng.getrandbits(16).to_bytes(2, "little")

@@ -1,6 +1,11 @@
 ; asw/comm/comm_pwm3.a66
-; Capture/compare (CCx) interrupt handlers. The counting and acknowledging ones (Inc_Dfbb0_bf2,
-; Inc_Dfbb2_bf8, Reset_CC28IC_f26) are C since 2026-12-06 (comm_pwm3_rst.c).
+; Capture/compare (CCx) interrupt handlers. CC30INT_handler and CC13INT_handler capture the vehicle
+; speed inputs 1 (P7.6, on T8) and 2 (P2.13, on T1): every vs1_div/vs2_div-th edge they add the
+; edges to the pulse counter and put the period since the last capture (32 bits, the timer with
+; t8_hi/t1_hi above it) into the 16-entry ring at 0FB08H/0FB4EH at vs1_wr/vs2_wr. Their
+; measuring structures (vs1_state, 0CDE0H; vs2_state, 0CDECH) are described in tps_vs.c.
+; The counting and acknowledging ones (Inc_Dfbb0_bf2, Inc_Dfbb2_bf8, Reset_CC28IC_f26) are C
+; since 2026-12-06 (comm_pwm3_rst.c).
 $MOD167
 $SEGMENTED
 $INCLUDE (REG167.INC)
@@ -74,45 +79,45 @@ L_ABC84:                 ; 0xabc84
 
 ; ======== CC30INT_handler  (@0xabc88) ========
 CC30INT_handler:
-        ADDB g_f5ea,ONES
+        ADDB vs1_div_ctr,ONES
         JMPR cc_NE,L_ABCFC
         SCXT CP,#DATA16 0FC5AH
         NOP
-        MOVBZ R0,g_f5eb
-        MOVB g_f5ea,RL0
-        ADD g_fb06,R0
-        MOVBZ R0,capcom_9
+        MOVBZ R0,vs1_div
+        MOVB vs1_div_ctr,RL0
+        ADD vs1_pulses,R0
+        MOVBZ R0,vs1_wr
         SHL R0,#02H
         MOV R2,CC30_FE7C
         JMPR cc_N,L_ABCBA
         EXTR #02H
-        MOV R3,g_fbb2
+        MOV R3,t8_hi
         JNB T8IC.07H,L_ABCD2
         ADD R3,#01H
         JMPR cc_UC,L_ABCD2
 L_ABCBA:                 ; 0xabcba
-        MOV R3,g_fbb2
+        MOV R3,t8_hi
         CMP ONES,T8_F052
         JMPR cc_NN,L_ABCD2
         EXTR #02H
         JNB T8IC.07H,L_ABCCC
         JMPR cc_UC,L_ABCD2
 L_ABCCC:                 ; 0xabccc
-        MOV R3,g_fbb2
+        MOV R3,t8_hi
         SUB R3,#01H
 L_ABCD2:                 ; 0xabcd2
         MOV R1,R2
-        SUB R1,g_fb48
-        MOV g_fb48,R2
+        SUB R1,vs1_cap_lo
+        MOV vs1_cap_lo,R2
         MOV [R0+#0FB08H],R1
         MOV R1,R3
-        SUBC R1,g_fb4a
-        MOV g_fb4a,R3
+        SUBC R1,vs1_cap_hi
+        MOV vs1_cap_hi,R3
         MOV [R0+#0FB0AH],R1
         SHR R0,#02H
         ADD R0,#01H
         AND R0,#DATA16 0000FH
-        MOVB capcom_9,RL0
+        MOVB vs1_wr,RL0
         POP CP
 L_ABCFC:                 ; 0xabcfc
         EXTR #01H
@@ -121,45 +126,45 @@ L_ABCFC:                 ; 0xabcfc
 
 ; ======== CC13INT_handler  (@0xabd04) ========
 CC13INT_handler:
-        ADDB g_f5ee,ONES
+        ADDB vs2_div_ctr,ONES
         JMPR cc_NE,L_ABD78
         SCXT CP,#DATA16 0FC62H
         NOP
-        MOVBZ R0,g_f5ef
-        MOVB g_f5ee,RL0
-        ADD g_fb4c,R0
-        MOVBZ R0,capcom_10
+        MOVBZ R0,vs2_div
+        MOVB vs2_div_ctr,RL0
+        ADD vs2_pulses,R0
+        MOVBZ R0,vs2_wr
         SHL R0,#02H
         MOV R2,CC13_FE9A
         JMPR cc_N,L_ABD36
         ATOMIC #02H
-        MOV R3,ign_cc_mode
+        MOV R3,t1_hi
         JNB XP3IC.07H,L_ABD4E
         ADD R3,#01H
         JMPR cc_UC,L_ABD4E
 L_ABD36:                 ; 0xabd36
-        MOV R3,ign_cc_mode
+        MOV R3,t1_hi
         CMP ONES,T1_FE52
         JMPR cc_NN,L_ABD4E
         ATOMIC #02H
         JNB T1IC.07H,L_ABD48
         JMPR cc_UC,L_ABD4E
 L_ABD48:                 ; 0xabd48
-        MOV R3,ign_cc_mode
+        MOV R3,t1_hi
         SUB R3,#01H
 L_ABD4E:                 ; 0xabd4e
         MOV R1,R2
-        SUB R1,g_fb8e
-        MOV g_fb8e,R2
+        SUB R1,vs2_cap_lo
+        MOV vs2_cap_lo,R2
         MOV [R0+#0FB4EH],R1
         MOV R1,R3
-        SUBC R1,g_fb90
-        MOV g_fb90,R3
+        SUBC R1,vs2_cap_hi
+        MOV vs2_cap_hi,R3
         MOV [R0+#0FB50H],R1
         SHR R0,#02H
         ADD R0,#01H
         AND R0,#DATA16 0000FH
-        MOVB capcom_10,RL0
+        MOVB vs2_wr,RL0
         POP CP
 L_ABD78:                 ; 0xabd78
         ATOMIC #01H

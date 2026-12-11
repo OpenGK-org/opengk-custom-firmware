@@ -20,7 +20,7 @@ SFRS = ("CC28IC", "CCM7", "XP2IC", "SSCTIC")
 
 def inputs(rng):
     v = {n: rng.getrandbits(16) for n in SFRS}
-    for n in ("ign_cc_mode", "g_fbb2", "capcom_12"):
+    for n in ("t1_hi", "t8_hi", "capcom_12"):
         v[ram(n)] = rng.choice((0xFFFF, rng.getrandbits(16))).to_bytes(2, "little")
     for i in range(1, 16):
         v["R%d" % i] = rng.getrandbits(16)

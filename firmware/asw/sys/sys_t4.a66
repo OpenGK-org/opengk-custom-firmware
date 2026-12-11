@@ -385,19 +385,19 @@ L_AA854:                 ; 0xaa854  (pointer target)
         MOV R1,T1_FE52
         JMPR cc_N,L_AA874
         ATOMIC #02H
-        MOV R8,ign_cc_mode
+        MOV R8,t1_hi
         JNB XP3IC.07H,L_AA88C
         ADD R8,#01H
         JMPR cc_UC,L_AA88C
 L_AA874:                 ; 0xaa874
-        MOV R8,ign_cc_mode
+        MOV R8,t1_hi
         CMP ONES,T1_FE52
         JMPR cc_NN,L_AA88C
         ATOMIC #02H
         JNB T1IC.07H,L_AA886
         JMPR cc_UC,L_AA88C
 L_AA886:                 ; 0xaa886
-        MOV R8,ign_cc_mode
+        MOV R8,t1_hi
         SUB R8,#01H
 L_AA88C:                 ; 0xaa88c
         SUB R1,ign_cc_13
@@ -535,19 +535,19 @@ L_AA9DA:                 ; 0xaa9da
         MOV R8,T1_FE52
         JMPR cc_N,L_AA9F8
         ATOMIC #02H
-        MOV R0,ign_cc_mode
+        MOV R0,t1_hi
         JNB XP3IC.07H,L_AAA10
         ADD R0,#01H
         JMPR cc_UC,L_AAA10
 L_AA9F8:                 ; 0xaa9f8
-        MOV R0,ign_cc_mode
+        MOV R0,t1_hi
         CMP ONES,T1_FE52
         JMPR cc_NN,L_AAA10
         ATOMIC #02H
         JNB T1IC.07H,L_AAA0A
         JMPR cc_UC,L_AAA10
 L_AAA0A:                 ; 0xaaa0a
-        MOV R0,ign_cc_mode
+        MOV R0,t1_hi
         SUB R0,#01H
 L_AAA10:                 ; 0xaaa10
         MOV ign_cc_13,R8
@@ -1055,19 +1055,19 @@ L_AAEFA:                 ; 0xaaefa  (pointer target)
         MOV R1,T1_FE52
         JMPR cc_N,L_AAF1A
         ATOMIC #02H
-        MOV R8,ign_cc_mode
+        MOV R8,t1_hi
         JNB XP3IC.07H,L_AAF32
         ADD R8,#01H
         JMPR cc_UC,L_AAF32
 L_AAF1A:                 ; 0xaaf1a
-        MOV R8,ign_cc_mode
+        MOV R8,t1_hi
         CMP ONES,T1_FE52
         JMPR cc_NN,L_AAF32
         ATOMIC #02H
         JNB T1IC.07H,L_AAF2C
         JMPR cc_UC,L_AAF32
 L_AAF2C:                 ; 0xaaf2c
-        MOV R8,ign_cc_mode
+        MOV R8,t1_hi
         SUB R8,#01H
 L_AAF32:                 ; 0xaaf32
         SUB R1,ign_cc_13
@@ -1205,19 +1205,19 @@ L_AB080:                 ; 0xab080
         MOV R8,T1_FE52
         JMPR cc_N,L_AB09E
         ATOMIC #02H
-        MOV R0,ign_cc_mode
+        MOV R0,t1_hi
         JNB XP3IC.07H,L_AB0B6
         ADD R0,#01H
         JMPR cc_UC,L_AB0B6
 L_AB09E:                 ; 0xab09e
-        MOV R0,ign_cc_mode
+        MOV R0,t1_hi
         CMP ONES,T1_FE52
         JMPR cc_NN,L_AB0B6
         ATOMIC #02H
         JNB T1IC.07H,L_AB0B0
         JMPR cc_UC,L_AB0B6
 L_AB0B0:                 ; 0xab0b0
-        MOV R0,ign_cc_mode
+        MOV R0,t1_hi
         SUB R0,#01H
 L_AB0B6:                 ; 0xab0b6
         MOV ign_cc_13,R8
