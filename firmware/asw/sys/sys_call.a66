@@ -115,7 +115,7 @@ L_AB57C:                 ; 0xab57c  (pointer target)
         MOV DPP0:out_latch_ext,R0
         POP CP
         NOP
-        MOV R0,g_fbae
+        MOV R0,xp2_req_mask_inv
         CPL R0
         MOV xp2_req_mask,R0
         MOV R0,ssc_out_word

@@ -4729,7 +4729,7 @@ dtc_cond_s_any               EQU  0FBA6H
 stg_diag_msk_z1              EQU  0FBA8H
 stg_diag_msk_z2              EQU  0FBAAH
 xp2_req_mask                 EQU  0FBACH
-g_fbae                       EQU  0FBAEH
+xp2_req_mask_inv             EQU  0FBAEH
 t1_hi                        EQU  0FBB0H
 t8_hi                        EQU  0FBB2H
 dtc_rly_cond_any             EQU  0FBBCH
