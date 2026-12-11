@@ -6,9 +6,12 @@ Replaces whole words in firmware/ (.c .h .a66 .inc .txt), tests/diff/*.py,
 tools/*.py, README.md and docs/ except the two logs (c-migration.md,
 compiler-issues.md), which keep the names they were written with. A
 renamed line in zone_syms.inc keeps its keyword's column. A function's
-upper-case link name (__asm__("OLD")) is renamed with it, and a renamed
+upper-case link name (__asm__("OLD")) is renamed with it where a C
+declaration spells it (an assembly-only label has none), and a renamed
 code label is added to tests/diff/renamed.txt, so the differential tests
-find it in reference images built before the rename.
+find it in reference images built before the rename. Assembly equates
+outside zone_syms.inc (bootloader.a66, boot_low.a66) keep their text but
+not their column: realign them by hand.
 
 Refuses (and changes nothing) if a new name is in use already or an old
 one isn't found. Rebuild afterwards: the image and the A2L must not change.
