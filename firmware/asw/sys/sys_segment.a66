@@ -132,7 +132,7 @@ L_A81B6:                 ; 0xa81b6
         BCLR ccp_engine_flags.05H
         MOV CAPREL,cam_tooth_t
         MOV T6,CAPREL_FE4A
-        MOVBZ R10,crank_tim_11
+        MOVBZ R10,cam_teeth_next
         OR R10,#00H
         MOV PECC4_FEC8,R10
         BSET T6CON.06H

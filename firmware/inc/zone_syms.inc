@@ -3981,7 +3981,7 @@ tooth_nr_cam                 EQU  0F5D8H
 crk_vld_tooth_n              EQU  0F5D9H
 crank_tim_9                  EQU  0F5DAH
 crank_tim_10                 EQU  0F5DBH
-crank_tim_11                 EQU  0F5DCH
+cam_teeth_next               EQU  0F5DCH
 ctr_cam_edge_lih             EQU  0F5DDH
 ; channel 14's samples at four crank angles (sys_adcint.a66): the CC22
 ; interrupt keeps the next ones due (adc_ang_next, mask) and their distance in

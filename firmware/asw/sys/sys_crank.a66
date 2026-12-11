@@ -75,7 +75,7 @@ L_A6EFA:                 ; 0xa6efa
         MOV cam_tooth_t,MDL
         NEGB RL0
         ADDB RL0,#DATA16 00078H
-        MOVB crank_tim_11,RL0
+        MOVB cam_teeth_next,RL0
         MOV R0,#DATA16 0001EH
         MOV R1,0FE0EH
         MULU R0,R1
@@ -100,7 +100,7 @@ L_A6F3C:                 ; 0xa6f3c
         MOVBZ R0,PECC4_FEC8
         JMPR cc_NE,L_A6F62
         MOV CAPREL,cam_tooth_t
-        MOVBZ R2,crank_tim_11
+        MOVBZ R2,cam_teeth_next
         OR R2,#00H
         MOV PECC4_FEC8,R2
         JMPR cc_UC,L_A6F78
@@ -109,7 +109,7 @@ L_A6F62:                 ; 0xa6f62
         BSET ccp_engine_flags.05H
         MOV R1,#DATA16 00016H
         MULU R0,R1
-        MOVBZ R0,crank_tim_11
+        MOVBZ R0,cam_teeth_next
         DIVLU R0
         SUB cam_tooth_t,MDL
 L_A6F78:                 ; 0xa6f78
@@ -314,7 +314,7 @@ L_A7184:                 ; 0xa7184
         MOV cam_tooth_t,MDL
         NEGB RL0
         ADDB RL0,#DATA16 00078H
-        MOVB crank_tim_11,RL0
+        MOVB cam_teeth_next,RL0
         MOV R0,#DATA16 0001EH
         MOV R1,0FE0EH
         MULU R0,R1
@@ -425,7 +425,7 @@ L_A72B4:                 ; 0xa72b4
         MOV SRCP4_FCF0,R0
         MOV R0,#DATA16 0FE9EH
         MOV DSTP4_FCF2,R0
-        MOVBZ R0,crank_tim_11
+        MOVBZ R0,cam_teeth_next
         OR R0,#00H
         MOV PECC4_FEC8,R0
         MOV T6CON,#DATA16 08085H
