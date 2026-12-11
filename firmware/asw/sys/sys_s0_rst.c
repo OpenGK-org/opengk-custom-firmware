@@ -9,7 +9,8 @@
  *
  * Interrupt functions without a vector of their own (`_interrupt(-1)`),
  * which use no general register (checked by tools/cc.py: the interrupted
- * R0 may be another handler's scratch). Split from sys_s0.a66.
+ * R0 may be another handler's scratch). Split from sys_s0.a66 (now
+ * sys_crank.a66, the crank and cam interrupts).
  */
 #include <c166.h>
 #include <reg167.h>

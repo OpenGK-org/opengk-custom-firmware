@@ -4659,7 +4659,7 @@ maf_max                      EQU  0FA9AH
 ;@a2l MEASUREMENT UWORD conv=cv_kg_per_h_7 fmt=7.2
 maf_min                      EQU  0FA9CH
 adc_req_prio                 EQU  0FA9EH
-; Crank and cam timing (sys_s0.a66, sys_segment.a66). T1 runs at 24 MHz/128
+; Crank and cam timing (sys_crank.a66, sys_segment.a66). T1 runs at 24 MHz/128
 ; (187.5 kHz), t1_hi counting its overflows; t5_hi does the same for T5. T0 and
 ; T7 count the crank teeth, and a segment is 30 teeth (180 degrees of crank).
 ; Stored here:

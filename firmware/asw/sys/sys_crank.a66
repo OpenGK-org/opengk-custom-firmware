@@ -1,5 +1,6 @@
-; asw/sys/sys_s0.a66
-; CC14 interrupt and CC24 output setup. The serial port's interrupt-control resets are C since
+; asw/sys/sys_crank.a66
+; The crank and cam interrupts: CC14 (the cam edges, the cam-only start), CC24's tooth chain and
+; the segment period. The serial port's interrupt-control resets, once here, are C since
 ; 2026-12-06 (sys_s0_rst.c).
 $MOD167
 $SEGMENTED
@@ -10,7 +11,7 @@ PUBLIC  L_A7370, L_A7A3A
 PUBLIC  CC14INT_handler, CallVia_368, Set_Output_CC24
 PUBLIC  Meas_Seg_Period_T5
 
-S_SYS_S0 SECTION CODE
+S_SYS_CRANK SECTION CODE
 
 ; ======== CC14INT_handler  (@0xa6e5a) ========
 CC14INT_handler:
@@ -1709,5 +1710,5 @@ L_A807C:                 ; 0xa807c
         POP CP
         RETI
 
-S_SYS_S0 ENDS
+S_SYS_CRANK ENDS
         END
