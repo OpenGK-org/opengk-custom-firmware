@@ -101,6 +101,11 @@ state_mtv                    DEFA 0FD5AH
 smartra_comms_status         DEFA 0FD5CH
 ;@a2l MEASUREMENT UBYTE conv=cv_none_68 mask=0x1 "member of c_lv_err_com_resp_imob"
 lv_err_com_resp_imob         DEFA 0FD5EH
+; ccp_engine_flags: two users. Bits 0-6 the crank interrupts' (sys_crank.a66,
+; sys_segment.a66, sys_capture.c: 3 the first segment after the start, 5 the
+; cam start's PEC re-arm pending, 6 the engine in sync); bits 7-14 the CCP's
+; (7 and 8 SET_S_STATUS's STORE and RESUME with CAL unlocked, 9 a RESUME restored
+; from NVM, 10-14 comm_ccp_4.c's session)
 ccp_engine_flags             DEFA 0FD60H
 sched_flags2                 DEFA 0FD62H
 sched_flags                  DEFA 0FD64H
