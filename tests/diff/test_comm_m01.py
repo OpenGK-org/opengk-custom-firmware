@@ -49,7 +49,7 @@ def inputs(rng):
         v[ram(n)] = b(rng.choice((0, 1, 1, 2)))
     for n in ("obd_sf", "lv_pl", "obd_rdy_cont", "lv_cdn_diag_maf_dif_ch_int", "lv_cam_err", "lv_inh_int_puc_1"):
         v[ram(n)] = w(rng.getrandbits(16))
-    for n in ("lv_cps_err", "lv_lam_lim_1_err", "diag_f864", "dtc_st_grp_cp", "obd_rdy_complete", "obd_rdy_support"):
+    for n in ("lv_cps_err", "lv_lam_lim_1_err", "dtc_grp_lam", "dtc_st_grp_cp", "obd_rdy_complete", "obd_rdy_support"):
         v[ram(n)] = w(sparse(rng))
     for n in ("dtc_done_o2_0", "dtc_done_o2_1", "dtc_done_o2_2", "dtc_done_vls_up_puc", "dtc_done_vls_up_stk",
               "dtc_done_vls_down_puc", "dtc_done_o2h_0", "dtc_done_o2h_1", "dtc_done_cp_0", "dtc_done_cp_1",

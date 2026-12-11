@@ -4,7 +4,7 @@ The fault lists (0C3DBH, 0C441H) hold 0-5 distinct DTC ids (below 44h),
 the second a permutation of the first (the deletion searches it); the
 entries (0D0D0H + 14 id) random with their status bits in all
 combinations and the warm-up counter 1, 2 or random. Find_Fmy_Slot gets a
-stored code or another, R8 a stored slot. The NVM block (diag_f890/f892)
+stored code or another, R8 a stored slot. The NVM block (nvm_blk_off/f892)
 is in RAM (page 3, 0E000H) with a count (mostly 0-5, sometimes past 1Eh),
 ids below 44h and mostly a valid xor_routine sum (see test_mem_cppwm).
 The saves' recorded source address (bl_exec_src_ptr) and the sum it
@@ -47,7 +47,7 @@ def inputs(rng, nmin=0):
     v = {ram("fmy_f_anz"): b(n), ram("fmy_s_f_anz"): b(n), 0xC3DB: bytes(ids), 0xC441: bytes(perm + ids[n:]),
          ram("lv_pl"): w(rng.getrandbits(16) | (0x800 if rng.random() < 0.8 else 0)),
          ram("lv_conf_mis"): w(rng.getrandbits(16)), ram("can_fd58"): w(rng.getrandbits(16) & ~0x4000),
-         ram("diag_f890"): w((BLK & 0x3FFF) | rng.choice((0, 0x4000, 0xC000))), ram("diag_f892"): w(3),
+         ram("nvm_blk_off"): w((BLK & 0x3FFF) | rng.choice((0, 0x4000, 0xC000))), ram("nvm_blk_pag"): w(3),
          "cal": {cal("c_conf_mil_fmy"): b(rng.randint(0, 5))}}
     for i in ids[:6]:
         v[0xD0D0 + 14 * i] = entry(rng)

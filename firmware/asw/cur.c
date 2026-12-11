@@ -59,14 +59,14 @@
 #define BOLM_P S(0xDE, 0x100)
 #define TMR    S(0x102, 0x104)  /* the current-off time */
 
-/* diag_fd68's bits: up 6-10, down 11-15 */
+/* ls_down_cur_carrier's bits: up 6-10, down 11-15 */
 #define F_OK   S(6, 11)
 #define F_IDLE S(7, 12)
 #define F_RNG  S(8, 13)
 #define F_CHK  S(9, 14)
 #define F_ON   S(10, 15)
 
-#define fd68 diag_fd68
+#define fd68 ls_down_cur_carrier
 
 static void response(const int dn, unsigned r8, unsigned r9, unsigned bank, _Bool off)
     __attribute__((always_inline));
@@ -287,7 +287,7 @@ void Diag_LS_Down_Response(unsigned r8 __attribute__((c166_regparam("R8"))),
 {
     unsigned bank = ZS_U16(p_lam_bank1);
     _Bool off = TST(lv_cdn_diag_maf_dif_ch_int, 11) || !TST(lv_pl, 9) || TST(lv_inh_int_puc_1, 8) ||
-                !TST(diag_fd68, 2) || ZS_U16(maf_kgh) >= c_maf_kgh_r_down_ls || W(0xA0) >= W(0x9E) ||
+                !TST(ls_down_cur_carrier, 2) || ZS_U16(maf_kgh) >= c_maf_kgh_r_down_ls || W(0xA0) >= W(0x9E) ||
                 W(0x106) != 4 ||
                 (ZS_U16(temp_cat_word) <= c_temp_cur_on_ls_down &&
                  (TST(lv_cam_ad_di_ivvt, 9) || TST(lv_lam_lim_1_err, 12)));

@@ -7,7 +7,7 @@
  * (Set_lv_cps_err) and the DTC refresh of all of them (dd1da). Per DTC
  * record (0D1DAH ...): its update, lv_lam_lim_1_err's bit from
  * dtc_status_work bit 6, and when its done byte (record + 0AH) has bit 5,
- * the DTC's bit in diag_f864 cleared. The structure's +120H/+121H collect
+ * the DTC's bit in dtc_grp_lam cleared. The structure's +120H/+121H collect
  * which checks ran (0EH: all three). Replaces vls_struct.a66. Callers
  * read no registers afterwards (tools/callers.py).
  */
@@ -28,7 +28,7 @@
 #define ctl state_lam_ctl
 #define puc lv_inh_int_puc_1
 #define lim lv_lam_lim_1_err
-#define F864 ZS_U16(diag_f864)
+#define F864 ZS_U16(dtc_grp_lam)
 #define F872 ZS_U16(g_f872)
 #define RESULT ZS_U8(dtc_test_result)
 
@@ -42,7 +42,7 @@
 #define DOWN_PUC 0xD22E, 0x5454
 #define DOWN_B 0xD23C, 0x546A
 
-/* the DTC's bit in diag_f864 cleared when its record is done */
+/* the DTC's bit in dtc_grp_lam cleared when its record is done */
 static void done(unsigned rec, unsigned mask)
 {
     if (*(unsigned char *)(rec + 10) & 0x20)
@@ -388,7 +388,7 @@ void Diag_DTC_dd220(void)
     unsigned bank = ZS_U16(p_lam_bank1);
     int r = Sat_Add_S16(SW(0x0A) >> 1, SW(0x1E));
 
-    if (!TST(ctl, 0) || !TST(diag_fd68, 0) || TST(state_cat_diag, 13) ||
+    if (!TST(ctl, 0) || !TST(ls_down_cur_carrier, 0) || TST(state_cat_diag, 13) ||
         ZS_U8(lv_cat_diag_cond) <= c_lam_temp_min_cat_dly || r <= SW(0x12) >> 1 || r >= SW(0x14) >> 1) {
         B(0x116) = 0;
         B(0x117) = 0;
@@ -445,7 +445,7 @@ void Diag_DTC_dd220(void)
         clr_f872(0xFEFF);
     }
 
-    if (!TST(diag_fd68, 0) || W(0x106) != 4 ||
+    if (!TST(ls_down_cur_carrier, 0) || W(0x106) != 4 ||
         (temp_cat_word <= c_temp_cat_down_ls_ready && (CAM || TST(lim, 12)))) {
         B(0x115) = 0;
     } else if (TST(puc, 14)) {
@@ -488,7 +488,7 @@ void Diag_DTC_dd22e(void)
 {
     unsigned bank = ZS_U16(p_lam_bank1);
 
-    if (!TST(lv_pl, 2) || !TST(diag_fd68, 0) || W(0x66) <= c_maf_int_min_vls_down_diag ||
+    if (!TST(lv_pl, 2) || !TST(ls_down_cur_carrier, 0) || W(0x66) <= c_maf_int_min_vls_down_diag ||
         W(0x66) >= c_maf_int_max_vls_down_diag || W(0x106) != 4)
         return;
     if (TST(lv_cat_diag_inh_1, 0) || CAM || TST(lim, 8) ||

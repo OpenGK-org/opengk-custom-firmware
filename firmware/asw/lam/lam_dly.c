@@ -27,7 +27,7 @@
    window and the catalyst warm and steady */
 static int window_ok(unsigned bank)
 {
-    return !TST(lv_inh_int_puc_1, 4) && TST(state_lam_ctl, 0) && TST(diag_fd68, 0) && TST(ctl2, 1) &&
+    return !TST(lv_inh_int_puc_1, 4) && TST(state_lam_ctl, 0) && TST(ls_down_cur_carrier, 0) && TST(ctl2, 1) &&
            W(0x106) == 4 && tco > c_ti_tco_ad_min && ZS_U8(lv_cat_diag_cond) > c_lam_temp_min_cat_dly &&
            B(0x126) < c_cat_diag_max_dly && (cp_state != 4 || cl_mmv < c_cl_mmv_max_dly);
 }

@@ -73,7 +73,7 @@ void Reset_LS_State_Group_3(void)
 
 void Reset_Dfd68_03e(void)
 {
-    _putbit(0, diag_fd68, 0);
+    _putbit(0, ls_down_cur_carrier, 0);
     ZS_U8(g_c244) = 0;
     _putbit(0, lv_cam_ad_di_ivvt, 10);
     lam_bank_1_ls_down_struct_ls_down_carrier = 0;

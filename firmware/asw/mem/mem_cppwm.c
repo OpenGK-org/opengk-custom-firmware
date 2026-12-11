@@ -1,6 +1,6 @@
 /*
  * The purge flow adaptation memory (cppwm_ad_mem, flow_cor_cps_old) from
- * the NVM block (page offset diag_f890, page diag_f892) at 1FAH, checked
+ * the NVM block (page offset nvm_blk_off, page nvm_blk_pag) at 1FAH, checked
  * against the xor_routine sum at 1FEH. Replaces mem_cppwm.a66. Callers
  * read no registers afterwards (tools/callers.py).
  */
@@ -11,8 +11,8 @@
 #include "nvm.h"
 #include "bits.h"
 
-#define nvm_off ZS_U16(diag_f890)
-#define nvm_pag ZS_U16(diag_f892)
+#define nvm_off ZS_U16(nvm_blk_off)
+#define nvm_pag ZS_U16(nvm_blk_pag)
 #define NVM(k)  (*(const unsigned _far *)_mkfp(nvm_off + (k), nvm_pag))
 
 void CanPurge_Adapt_Flow(void)

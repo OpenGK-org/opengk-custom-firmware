@@ -434,7 +434,7 @@ void _near Acq_TCO_Mes(void)
         DTC_Update_Debounced(0xD1B0, 0x538E, c_abc_inc_tco_grd_diag, c_abc_max_tco_grd_diag);
         _putbit(TST(dtc_status_work, 6), LAM, 0);
         if (ZS_U8(dtc_done_tco_grd) & 0x20)
-            ZS_U16(diag_f864) &= 0xFFFE;
+            ZS_U16(dtc_grp_lam) &= 0xFFFE;
     }
     if (eng_state < 2) {
         /* the start values */

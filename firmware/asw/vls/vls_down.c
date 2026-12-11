@@ -1,7 +1,7 @@
 /*
  * Rear O2 sensor (bank 1): init, the signal voltage with its six-sample
  * gradient ring and the tracking upper/lower envelopes, and the readiness
- * check (lv_cam_ad_di_ivvt bit 10, diag_fd68). The signal code works
+ * check (lv_cam_ad_di_ivvt bit 10, ls_down_cur_carrier). The signal code works
  * through p_lam_bank1, read once on entry as the assembly kept it in R7;
  * the init and readiness check use the structure's own names. Replaces
  * vls_down.a66. Callers read no registers afterwards (tools/callers.py).
@@ -39,7 +39,7 @@ void LS_Down_ReadyCheck(void) __asm__("LS_DOWN_READYCHECK");
 
 static void reset(void)
 {
-    _putbit(0, diag_fd68, 0);
+    _putbit(0, ls_down_cur_carrier, 0);
     ctr = 0;
     _putbit(0, lv_cam_ad_di_ivvt, 10);
     lam_bank_1_ls_down_struct_ls_down_carrier = 0;
@@ -81,7 +81,7 @@ static void envelopes(unsigned bank)
 {
     unsigned crlc, d;
 
-    _putbit(1, diag_fd68, 2);
+    _putbit(1, ls_down_cur_carrier, 2);
     crlc = W(VLS) < W(TOL) ? c_vls_down_crlc : c_vls_down_crlc_off;
     W(MIN) = Interp_U16(W(MIN), W(VLS) << 6, crlc);
     if (W(VLS) > W(BOL)) {
@@ -100,14 +100,14 @@ static void envelopes(unsigned bank)
     if (d <= W(HYS) << 1) {
         unsigned mid;
 
-        _putbit(1, diag_fd68, 1);
+        _putbit(1, ls_down_cur_carrier, 1);
         mid = Sat_Add_U16_FFFF(W(MAX), W(MIN)) >> 7;
         W(TOL) = mid;
         W(BOL) = mid;
         W(MAX) = Sat_Add_U16_FFFF(W(BOL) << 6, W(HYS));
         W(MIN) = Sat_Sub_U16(W(TOL) << 6, W(HYS));
     } else {
-        _putbit(0, diag_fd68, 1);
+        _putbit(0, ls_down_cur_carrier, 1);
         W(BOL) = Sat_Sub_U16(W(MAX), W(HYS)) >> 6;
         W(TOL) = Sat_Add_U16_FFFF(W(MIN), W(HYS)) >> 6;
     }
@@ -131,15 +131,15 @@ void Calc_LS_Down_Sig(void)
     grd = Sat_Sub_S16_v2(W(VLS), W(LAST)) << 6;
     W(LAST) = W(VLS);
     if (*(unsigned char *)(bank + IDX) > 5) {
-        _putbit(1, diag_fd68, 3);
+        _putbit(1, ls_down_cur_carrier, 3);
         *(unsigned char *)(bank + IDX) = 0;
     }
     slot = (unsigned *)(bank + RING) + *(unsigned char *)(bank + IDX);
-    if (TST(diag_fd68, 3))
+    if (TST(ls_down_cur_carrier, 3))
         W(SUM) -= *slot;
     *slot = grd;
     W(SUM) += grd;
-    if (TST(diag_fd68, 3))
+    if (TST(ls_down_cur_carrier, 3))
         SW(GRD) = SW(SUM) / 6;
     (*(unsigned char *)(bank + IDX))++;
 
@@ -154,7 +154,7 @@ void Calc_LS_Down_Sig(void)
     if (TST(lv_pl, 2)) {
         /* after start: wait c_t_dly_puc_end_vls_down calls */
         W(DLY) = c_t_dly_puc_end_vls_down;
-        _putbit(0, diag_fd68, 2);
+        _putbit(0, ls_down_cur_carrier, 2);
         W(GRD_MIN) = 0;
     } else if (W(DLY) != 0) {
         W(DLY)--;
@@ -166,7 +166,7 @@ void Calc_LS_Down_Sig(void)
 void LS_Down_ReadyCheck(void)
 {
     if (TST(lv_cdn_diag_maf_dif_ch_int, 11)) {
-        _putbit(0, diag_fd68, 0);
+        _putbit(0, ls_down_cur_carrier, 0);
         ctr = 0;
         _putbit(0, lv_cam_ad_di_ivvt, 10);
     } else if (TST(lv_pl, 9)) {
@@ -179,7 +179,7 @@ void LS_Down_ReadyCheck(void)
         unsigned v = lam_bank_1_ls_down_struct_vls_down;
 
         if (v > c_vls_afr_ready || v < c_vls_afl_ready || temp_cat_word > c_temp_cat_down_ls_ready) {
-            _putbit(1, diag_fd68, 0);
+            _putbit(1, ls_down_cur_carrier, 0);
             lam_bank_1_ls_down_struct_ls_down_carrier |= 1;
         }
     }

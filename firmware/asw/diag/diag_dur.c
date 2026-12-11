@@ -183,7 +183,7 @@ static void group2(void)
                     else if (TST(dtc_cond_s3, 9))
                         result = 4;
                     UPDATE(0xD24A, 0x5480, c_abc_inc_lsh_up, c_abc_max_lsh_up, lv_lam_lim_1_err, 11,
-                           dtc_st_lsh_up, diag_f864, 0xF7FF);
+                           dtc_st_lsh_up, dtc_grp_lam, 0xF7FF);
                 }
             }
             if (i == 0 && !(U8(dtc_st_lsh_down) & 0x10) && conf_cat_eff == 1 && down[0x108] > c_pwm_lsh_down_min
@@ -199,7 +199,7 @@ static void group2(void)
                     else if (TST(dtc_cond_s3, 11))
                         result = 4;
                     UPDATE(0xD258, 0x5496, c_abc_inc_lsh_down, c_abc_max_lsh_down, lv_lam_lim_1_err, 12,
-                           dtc_st_lsh_down, diag_f864, 0xEFFF);
+                           dtc_st_lsh_down, dtc_grp_lam, 0xEFFF);
                 }
             }
         }

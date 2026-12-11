@@ -2,7 +2,7 @@
 
 Manual gearbox mostly (abs_def bit 4 clear), the clutch-switch options
 (lc_dt_cs_use, lc_gr_mt_cs_use, lc_clu_swi_hw) 0 or 1; the gear, the last
-answers (g_c2c3, g_c2c4) and the counters on and next to the calibrated
+answers (gr_sub_prev, gr_mt_last) and the counters on and next to the calibrated
 delays (set small), the speeds and the vehicle speed around their
 limits, the gradient on both sides of 0 and its limits, the speed
 difference to the reference and its change around the limits (from the
@@ -31,7 +31,7 @@ def inputs(rng):
     gear = lambda: rng.choice((0, 1, 2, 3, 4, 5, rng.getrandbits(8)))  # noqa: E731
     vsmin = rng.getrandbits(8)
     grd = rng.randint(-128, 127)
-    v = {ram("gr_mt"): b(gear()), ram("gr_sub"): b(gear()), ram("g_c2c3"): b(gear()), ram("g_c2c4"): b(gear()),
+    v = {ram("gr_mt"): b(gear()), ram("gr_sub"): b(gear()), ram("gr_sub_prev"): b(gear()), ram("gr_mt_last"): b(gear()),
          ram("g_c2ba"): b(gear()), ram("gear"): b(gear()),
          ram("t_plaus_gr"): b(rng.choice(dly + [rng.getrandbits(8)])),
          ram("t_not_plaus_gr"): b(rng.choice(dly + [rng.getrandbits(8)])),

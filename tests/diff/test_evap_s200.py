@@ -1,6 +1,6 @@
 """asw/evap/evap_s200.c against the assembly it replaced (evap_s200.a66).
 
-The NVM block (diag_f890/f892) is in RAM (page 3, 0D400H; the offset's bits
+The NVM block (nvm_blk_off/f892) is in RAM (page 3, 0D400H; the offset's bits
 14/15 either way): 14 counter bytes at 200H mostly with their xor_routine
 sum at 20EH (see test_mem_cppwm); the reset switch 0 or 1. The save compares
 every elevated write (watch, with the sum in its stack word; bl_exec_src_ptr
@@ -34,7 +34,7 @@ def inputs(rng):
     data = bytes(rng.getrandbits(8) for _ in range(14))
     s = crc(data) if rng.random() < 0.8 else rng.getrandbits(16)
     tis, tmin, tmax = rng.getrandbits(16), rng.getrandbits(8), rng.getrandbits(8)
-    v = {ram("diag_f890"): w((BLK & 0x3FFF) | rng.choice((0, 0x4000, 0xC000))), ram("diag_f892"): w(3),
+    v = {ram("nvm_blk_off"): w((BLK & 0x3FFF) | rng.choice((0, 0x4000, 0xC000))), ram("nvm_blk_pag"): w(3),
          BLK + 0x200: data + w(s),
          0xC3A2: bytes(rng.choice((0xFE, 0xFF, rng.getrandbits(8))) for _ in range(14)),
          ram("state_diagcp"): b(rng.choice((0, 9, 0x0A, 0x0B, 0x0C, 0x0D, rng.getrandbits(8)))),

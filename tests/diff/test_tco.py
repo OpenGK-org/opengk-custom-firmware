@@ -27,7 +27,7 @@ def inputs(rng):
     for n in ("tco", "tco_st", "tia_st", "tco_sub_byte_1_", "state_rbm_tco_plaus", "conf_cat_eff"):
         v[ram(n)] = bytes([b(rng)])
     for n in ("obd_sf", "lv_cam_err", "lv_lam_lim_1_err", "lv_inh_fsd_cp", "sched_flags2",
-              "lv_cdn_diag_maf_dif_ch_int", "lv_pl", "diag_f864"):
+              "lv_cdn_diag_maf_dif_ch_int", "lv_pl", "dtc_grp_lam"):
         x = rng.getrandbits(16)
         if n in ("lv_cam_err", "lv_lam_lim_1_err") and rng.random() < 0.6:
             x &= rng.getrandbits(16) & rng.getrandbits(16)

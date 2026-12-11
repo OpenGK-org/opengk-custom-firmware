@@ -1,6 +1,6 @@
 """asw/diag/diag_s1ce.c against the assembly it replaced (diag_s1ce.a66).
 
-The NVM block (diag_f890/f892) is in RAM (page 3, 0D400H; the offset's
+The NVM block (nvm_blk_off/f892) is in RAM (page 3, 0D400H; the offset's
 bits 14/15 either way): 2AH bytes at 1CEH mostly with their xor_routine
 sum at 1F8H (see test_mem_cppwm); can_fd58 bit 2 random. The save's
 recorded source address (bl_exec_src_ptr) is left out (the C's stack frame
@@ -23,8 +23,8 @@ BLK = 0xD400
 def inputs(rng):
     data = bytes(rng.getrandbits(8) for _ in range(0x2A))
     s = crc(data) if rng.random() < 0.8 else rng.getrandbits(16)
-    return {ram("diag_f890"): ((BLK & 0x3FFF) | rng.choice((0, 0x4000, 0xC000))).to_bytes(2, "little"),
-            ram("diag_f892"): (3).to_bytes(2, "little"),
+    return {ram("nvm_blk_off"): ((BLK & 0x3FFF) | rng.choice((0, 0x4000, 0xC000))).to_bytes(2, "little"),
+            ram("nvm_blk_pag"): (3).to_bytes(2, "little"),
             BLK + 0x1CE: data + s.to_bytes(2, "little"),
             ram("can_fd58"): rng.getrandbits(16).to_bytes(2, "little")}
 

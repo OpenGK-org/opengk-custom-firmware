@@ -126,7 +126,7 @@ void Calc_RBM_TCO_Plaus(void)
 
     if (!TST(obd_sf, 13))
         return;
-    if (!(st & 1) && !(ZS_U16(diag_f864) & 2))
+    if (!(st & 1) && !(ZS_U16(dtc_grp_lam) & 2))
         st |= 1;
     if (!(st & 2) && sensor_err())
         st |= 2;

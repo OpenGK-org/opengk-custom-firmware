@@ -1,6 +1,6 @@
 /*
  * The CO/idle injection-time adaptation ti_co_is, kept in the NVM block
- * (page offset diag_f890, page diag_f892) at 63EH. Replaces co.a66.
+ * (page offset nvm_blk_off, page nvm_blk_pag) at 63EH. Replaces co.a66.
  * Callers read no registers afterwards (tools/callers.py).
  */
 #include <c166.h>
@@ -12,8 +12,8 @@
 
 void Reset_Dc97a_c38(void) __asm__("RESET_DC97A_C38");
 
-#define nvm_off ZS_U16(diag_f890)
-#define nvm_pag ZS_U16(diag_f892)
+#define nvm_off ZS_U16(nvm_blk_off)
+#define nvm_pag ZS_U16(nvm_blk_pag)
 #define ti_mem  ZS_U16(lv_ti_c97a)
 
 void Calc_TI_CO_IS(void)

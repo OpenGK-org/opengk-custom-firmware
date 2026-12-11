@@ -90,8 +90,8 @@ void Calc_ECU_Diag_SF_2(void)
     } else {
         ZS_U32(diag_f896) = 0;
     }
-    ZS_U16(diag_f890) = ZS_U16(bl_cur_addr_lo);
-    ZS_U16(diag_f892) = ZS_U16(bl_cur_addr_hi);
+    ZS_U16(nvm_blk_off) = ZS_U16(bl_cur_addr_lo);
+    ZS_U16(nvm_blk_pag) = ZS_U16(bl_cur_addr_hi);
     ecu_diag_sf_word &= 0xFFBF;
     Store_TRT_NVM();
     Inc_Ctr_f896_NVM();

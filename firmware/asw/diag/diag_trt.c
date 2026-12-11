@@ -36,11 +36,11 @@ void Calc_TRT_Word(void)
 {
     BL_Arm_Exec_Magic(0x5C, 0x28);
     if (TST(can_fd58, 0)) {
-        ZS_U16(diag_f890) = ZS_U16(bl_cur_addr_lo);
-        ZS_U16(diag_f892) = ZS_U16(bl_cur_addr_hi);
+        ZS_U16(nvm_blk_off) = ZS_U16(bl_cur_addr_lo);
+        ZS_U16(nvm_blk_pag) = ZS_U16(bl_cur_addr_hi);
     } else {
-        ZS_U16(diag_f890) = 0;
-        ZS_U16(diag_f892) = 1;
+        ZS_U16(nvm_blk_off) = 0;
+        ZS_U16(nvm_blk_pag) = 1;
     }
     NVM_Restore_s00c();
     _putbit(TST(lv_im_acin, 3), lv_pl, 13);

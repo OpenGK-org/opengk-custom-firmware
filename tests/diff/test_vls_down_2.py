@@ -63,8 +63,8 @@ def inputs(rng):
          ram("diag_c240"): b(rng.choice((0, 0, 1))),
          ram("conf_cat_eff"): b(rng.choice((1, 1, 0))),
          "cal": {**{cal(n): w(x) for n, x in cw.items()}, **{cal(n): b(x) for n, x in cb.items()}}}
-    for n in ("state_cat_diag", "lv_inh_fsd_cp", "lv_pl", "lv_err_pres_mwss", "lv_cam_ad_di_ivvt", "diag_f864",
-              "lv_lam_lim_1_err", "dtc_st_grp_cp", "lv_cps_err", "diag_fd68", "state_lam_ctl", "state_lam_ctl2"):
+    for n in ("state_cat_diag", "lv_inh_fsd_cp", "lv_pl", "lv_err_pres_mwss", "lv_cam_ad_di_ivvt", "dtc_grp_lam",
+              "lv_lam_lim_1_err", "dtc_st_grp_cp", "lv_cps_err", "ls_down_cur_carrier", "state_lam_ctl", "state_lam_ctl2"):
         v[ram(n)] = w(rng.getrandbits(16))
     if rng.random() < 0.7:
         v[ram("state_cat_diag")] = w(int.from_bytes(v[ram("state_cat_diag")], "little") & ~0x100)
@@ -72,7 +72,7 @@ def inputs(rng):
         v[ram("lv_pl")] = w(int.from_bytes(v[ram("lv_pl")], "little") | 4)
     if rng.random() < 0.8:
         # Diag_Cat_Eff_Ena's conditions met, so the state machines run
-        v[ram("diag_fd68")] = w(int.from_bytes(v[ram("diag_fd68")], "little") | 1)
+        v[ram("ls_down_cur_carrier")] = w(int.from_bytes(v[ram("ls_down_cur_carrier")], "little") | 1)
         v[BANK + 0x106] = w(4)
         v[ram("tco")] = b(rng.randint(1, 255))
         v[ram("vs")] = b(rng.getrandbits(8))

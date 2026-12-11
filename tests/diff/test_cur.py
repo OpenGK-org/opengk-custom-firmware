@@ -74,7 +74,7 @@ def inputs(rng):
          ram("lv_cdn_diag_maf_dif_ch_int"): w(rng.getrandbits(16) & ~(0x800 if rng.random() < 0.9 else 0)),
          ram("lv_pl"): w(rng.getrandbits(16) & ~4 | (0x200 if rng.random() < 0.9 else 0)),
          ram("lv_inh_int_puc_1"): w(rng.getrandbits(16) & ~(0x180 if rng.random() < 0.9 else 0)),
-         ram("diag_fd68"): w(rng.getrandbits(16) | (4 if rng.random() < 0.9 else 0)),
+         ram("ls_down_cur_carrier"): w(rng.getrandbits(16) | (4 if rng.random() < 0.9 else 0)),
          ram("state_lam_ctl2"): w(rng.getrandbits(16)),
          ram("lv_cam_ad_di_ivvt"): w(rng.getrandbits(16)),
          ram("lv_lam_lim_1_err"): w(rng.getrandbits(16)),
@@ -121,7 +121,7 @@ def inputs(rng):
         # state 0 at the range test, the signal (x64) on one of its bounds:
         # the lower envelope plus the tolerance or minus the other one
         s = bytearray(v[BANK])
-        fd68 = int.from_bytes(v[ram("diag_fd68")], "little")
+        fd68 = int.from_bytes(v[ram("ls_down_cur_carrier")], "little")
         for side, sig, lo, hi, mx, mn, stt, grd, gmin, absv, bit in (
                 ("up", 0x6A, 0x72, 0x74, 0x76, 0x78, 0xC0, 0x7C, 0x7E, 0x80, 6),
                 ("down", 0x96, 0x9A, 0x9C, 0x9E, 0xA0, 0xE0, 0xA4, 0xA6, 0xA8, 11)):
@@ -142,7 +142,7 @@ def inputs(rng):
             c[cal("c_drv1_vls_%s_abs_max" % side)] = w(k)
             s[absv:absv + 2] = w(k + rng.choice((-1, 0, 1)))
         v[BANK] = bytes(s)
-        v[ram("diag_fd68")] = w(fd68 & ~2 | 4)
+        v[ram("ls_down_cur_carrier")] = w(fd68 & ~2 | 4)
         v[ram("state_lam_ctl2")] = w(int.from_bytes(v[ram("state_lam_ctl2")], "little") & ~0x1000)
     return v
 

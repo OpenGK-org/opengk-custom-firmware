@@ -17,7 +17,7 @@ REF = "19bc2d6"     # last commit with the assembly version
 def inputs(rng):
     v = {ram("sum_obd_diag_ram_sum_cat_eff_1_diag"): bytes([rng.choice((0, 0xFE, 0xFF, rng.getrandbits(8)))])}
     for n in ("lv_inh_fsd_cp", "lv_act_diagcps", "lv_err_pres_mwss", "lv_lam_lim_1_err", "lv_cps_err",
-              "dtc_st_grp_cp", "diag_f864"):
+              "dtc_st_grp_cp", "dtc_grp_lam"):
         v[ram(n)] = rng.getrandbits(16).to_bytes(2, "little")
     h = rng.getrandbits(16)
     if rng.random() < 0.7:

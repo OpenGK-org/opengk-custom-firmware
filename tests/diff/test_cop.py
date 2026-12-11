@@ -5,7 +5,7 @@ lv_pl bits 0/2/4 drawn so every state runs; speed, air mass, coolant and
 ignition around their limits (the limits set in calibration). The ECU
 self-diagnosis: the calibration's identification bytes (90008H) equal to
 the program's (0A0056H) or one of them changed, and the byte at 0A004CH
-A8h or not. The NVM block (diag_f890/f892) in RAM at 0D400H for
+A8h or not. The NVM block (nvm_blk_off/f892) in RAM at 0D400H for
 Set_Conf_VS's conf_vs (as test_diag_trt); it runs its callees on random
 RAM. Sched_Diag_Tasks isn't run: on random RAM one of its 39 callees runs
 into the bootloader (08835AH). Its calls, in order, and the two
@@ -63,7 +63,7 @@ def inputs(rng):
          ram("tco_st"): b(rng.getrandbits(8)),
          ram("ti_cop"): w(rng.choice((0, 1, 0x7F0, 0x800, rng.getrandbits(12), rng.getrandbits(16)))),
          ram("lv_conf_mis"): w(rng.getrandbits(16)), ram("can_fd58"): w(rng.getrandbits(16)),
-         ram("diag_f890"): w(BLK & 0x3FFF), ram("diag_f892"): w(3),
+         ram("nvm_blk_off"): w(BLK & 0x3FFF), ram("nvm_blk_pag"): w(3),
          BLK + 0x641: b(rng.getrandbits(8)),
          "cal": {cal("c_vs_min_cop"): b(vmin), cal("c_vs_hys_cop"): b(vhys),
                  cal("c_iga_min_cop"): b(imin), cal("c_maf_min_hys_cop"): b(mhys),

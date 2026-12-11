@@ -99,7 +99,7 @@ ccp_engine_flags             DEFA 0FD60H
 sched_flags2                 DEFA 0FD62H
 sched_flags                  DEFA 0FD64H
 state_lam_ctl                DEFA 0FD66H
-diag_fd68                    DEFA 0FD68H
+ls_down_cur_carrier          DEFA 0FD68H
 state_lam_ctl2               DEFA 0FD6AH
 state_cat_diag               DEFA 0FD6CH
 ;@a2l MEASUREMENT UWORD conv=cv_none
@@ -465,8 +465,8 @@ imob_c28f                    EQU  0C28FH
 imob_c290                    EQU  0C290H
 imob_resp_ready              EQU  0C291H
 imob_c292                    EQU  0C292H
-diag_c293                    EQU  0C293H
-diag_c294                    EQU  0C294H
+ctr_press_lih_imob           EQU  0C293H
+ctr_digit_lih_imob           EQU  0C294H
 imob_c295                    EQU  0C295H
 imob_c296                    EQU  0C296H
 imob_c297                    EQU  0C297H
@@ -531,8 +531,8 @@ t_plaus_gr                   EQU  0C2C0H
 t_not_plaus_gr               EQU  0C2C1H
 ;@a2l MEASUREMENT UBYTE conv=cv_s_4 fmt=4.2
 t_gr_chg_lim                 EQU  0C2C2H
-g_c2c3                       EQU  0C2C3H
-g_c2c4                       EQU  0C2C4H
+gr_sub_prev                  EQU  0C2C3H
+gr_mt_last                   EQU  0C2C4H
 ;@a2l MEASUREMENT UBYTE conv=cv_degcrk_7 fmt=5.1
 iga_av_mv                    EQU  0C2C5H
 ;@a2l MEASUREMENT UBYTE conv=cv_degcrk_11 fmt=5.1
@@ -1974,7 +1974,7 @@ t_vs_max_th_diag             EQU  0C976H
 ;@a2l MEASUREMENT SWORD conv=cv_ms fmt=7.2
 ti_co_is                     EQU  0C978H
 lv_ti_c97a                   EQU  0C97AH
-g_c97c                       EQU  0C97CH
+v_toil_adc                   EQU  0C97CH
 ;@a2l MEASUREMENT UWORD conv=cv_none_92 fmt=7.5
 rate_rbm_toil_stuck          EQU  0C97EH
 g_c980                       EQU  0C980H
@@ -2121,7 +2121,7 @@ imob_ca40                    EQU  0CA40H
 imob_ca42                    EQU  0CA42H
 imob_ca44                    EQU  0CA44H
 lv_lam_ca46                  EQU  0CA46H
-diag_ca48                    EQU  0CA48H
+pin_lih_imob                 EQU  0CA48H
 imob_resp_len                EQU  0CA4AH
 imob_resp_seed               EQU  0CA4BH
 imob_resp_b0                 EQU  0CA4CH
@@ -4370,7 +4370,7 @@ obd_mode06_avail             EQU  0F858H
 dtc_mil_grp                  EQU  0F85CH
 can_f85e                     EQU  0F85EH
 dtc_grp_maf_dif              EQU  0F862H
-diag_f864                    EQU  0F864H
+dtc_grp_lam                  EQU  0F864H
 dtc_st_grp_cp                EQU  0F866H
 dtc_st_grp_igc               EQU  0F868H
 dtc_st_grp_ecu               EQU  0F86AH
@@ -4390,8 +4390,8 @@ dtc_act                      EQU  0F880H
 ;@a2l MEASUREMENT UWORD conv=cv_none fmt=5.0
 dtc_act_shadow               EQU  0F882H
 ctr_wdt_service              EQU  0F88EH
-diag_f890                    EQU  0F890H
-diag_f892                    EQU  0F892H
+nvm_blk_off                  EQU  0F890H
+nvm_blk_pag                  EQU  0F892H
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=2.0
 conf_ad_rst                  EQU  0F894H
 diag_f896                    EQU  0F896H
@@ -4623,7 +4623,7 @@ maf_raw                      EQU  0FA6AH
 adc_maf_st                   EQU  0FA6CH
 adc_vls_down                 EQU  0FA70H
 lv_maf_fa72                  EQU  0FA72H
-g_fa76                       EQU  0FA76H
+adc_toil                     EQU  0FA76H
 adc_vls_up                   EQU  0FA78H
 adc_cp_prs                   EQU  0FA7AH
 lv_tps_fa7e                  EQU  0FA7EH

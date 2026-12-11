@@ -23,7 +23,7 @@ void Calc_RBM_VLS_Up_Plaus(void)
 {
     if (!(obd_sf & BIT(13)))
         return;
-    if (!(state & BIT(0)) && !(ZS_U16(diag_f864) & BIT(4)))
+    if (!(state & BIT(0)) && !(ZS_U16(dtc_grp_lam) & BIT(4)))
         state |= BIT(0);
     if (!(state & BIT(1)) &&
         ((lv_cat_diag_inh_1 & BIT(5)) || (lv_dur_igc_0_err & (BIT(0) | BIT(1) | BIT(2) | BIT(3))) ||

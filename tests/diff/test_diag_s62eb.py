@@ -1,6 +1,6 @@
 """asw/diag/diag_s62eb.c against the assembly it replaced (diag_s62eb.a66).
 
-The NVM block (diag_f890/f892) is in RAM (page 3, 0D400H): the stop
+The NVM block (nvm_blk_off/f892) is in RAM (page 3, 0D400H): the stop
 temperatures at 62EH and at 630H mostly their xor_routine sum (see
 test_mem_cppwm). NVM_Save_s62eb's recorded source address
 (bl_exec_src_ptr) and the sum it points at are compared (the
@@ -20,8 +20,8 @@ BLK = 0xD400
 
 
 def inputs(rng):
-    v = {ram("diag_f890"): ((BLK & 0x3FFF) | rng.choice((0, 0x4000, 0xC000))).to_bytes(2, "little"),
-         ram("diag_f892"): (3).to_bytes(2, "little")}
+    v = {ram("nvm_blk_off"): ((BLK & 0x3FFF) | rng.choice((0, 0x4000, 0xC000))).to_bytes(2, "little"),
+         ram("nvm_blk_pag"): (3).to_bytes(2, "little")}
     data = bytes(rng.getrandbits(8) for _ in range(2))
     s = crc(data) if rng.random() < 0.7 else rng.getrandbits(16)
     v[BLK + 0x62E] = data + s.to_bytes(2, "little")

@@ -1,6 +1,6 @@
 /*
  * The NVM adaptation block, for C callers: its page offset and page are in
- * diag_f890/diag_f892. A read is EXTP with the offset as it is (_mkfp); a
+ * nvm_blk_off/nvm_blk_pag. A read is EXTP with the offset as it is (_mkfp); a
  * write goes through the bootloader's elevated write, by linear address,
  * which the assembly built as (offset + k) | page << 14 (low word, an OR,
  * not an add) and page >> 2 (high word). xor_routine (comm_scan.a66) is a
@@ -16,8 +16,8 @@ void Elevated_Write_Routine_prg_zone_wrapper(unsigned lo, unsigned hi, unsigned 
     __asm__("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER");
 unsigned xor_routine(unsigned pof, unsigned pag, unsigned n) __asm__("XOR_ROUTINE");
 
-#define NVM_OFF ZS_U16(diag_f890)
-#define NVM_PAG ZS_U16(diag_f892)
+#define NVM_OFF ZS_U16(nvm_blk_off)
+#define NVM_PAG ZS_U16(nvm_blk_pag)
 #define NVM_U16(k) (*(const unsigned _far *)_mkfp(NVM_OFF + (k), NVM_PAG))
 #define NVM_U8(k)  (*(const unsigned char _far *)_mkfp(NVM_OFF + (k), NVM_PAG))
 

@@ -2,7 +2,7 @@
 
 The adaptation word (its high byte lv_tps_f78f) and its last value near
 the calibrated maximum; the throttle near its idle limit; the NVM block
-(diag_f890/f892) in RAM (page 3, 0D400H) with the two bytes at 1B0H and
+(nvm_blk_off/f892) in RAM (page 3, 0D400H) with the two bytes at 1B0H and
 mostly their xor_routine sum at 1B2H (see test_mem_cppwm).
 NVM_Save_s1b0's recorded source address (bl_exec_src_ptr) and the sum
 it points at are compared.
@@ -25,8 +25,8 @@ def b(rng):
 
 
 def inputs(rng):
-    v = {ram("diag_f890"): ((BLK & 0x3FFF) | rng.choice((0, 0x4000, 0xC000))).to_bytes(2, "little"),
-         ram("diag_f892"): (3).to_bytes(2, "little"),
+    v = {ram("nvm_blk_off"): ((BLK & 0x3FFF) | rng.choice((0, 0x4000, 0xC000))).to_bytes(2, "little"),
+         ram("nvm_blk_pag"): (3).to_bytes(2, "little"),
          ram("conf_ad_rst"): bytes([rng.choice((0, 1, rng.getrandbits(8)))]),
          ram("tps_ad_mmv_is"): bytes([rng.getrandbits(8), b(rng)]),
          ram("lv_tps_f798"): rng.getrandbits(16).to_bytes(2, "little"),

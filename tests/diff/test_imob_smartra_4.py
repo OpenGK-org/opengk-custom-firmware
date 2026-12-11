@@ -1,7 +1,7 @@
 """asw/imob/imob_smartra_4.c against the assembly it replaced
 (imob_smartra_4.a66).
 
-The NVM block pointer (diag_f890/f892) is random; the elevated write only
+The NVM block pointer (nvm_blk_off/f892) is random; the elevated write only
 records its arguments (compared as RAM) before calling the bootloader.
 """
 import os
@@ -15,8 +15,8 @@ REF = "677d150"     # last commit with the assembly version
 
 
 def inputs(rng):
-    return {ram("diag_f890"): rng.getrandbits(16).to_bytes(2, "little"),
-            ram("diag_f892"): rng.getrandbits(16).to_bytes(2, "little"),
+    return {ram("nvm_blk_off"): rng.getrandbits(16).to_bytes(2, "little"),
+            ram("nvm_blk_pag"): rng.getrandbits(16).to_bytes(2, "little"),
             ram("lv_conf_mis"): rng.getrandbits(16).to_bytes(2, "little"),
             ram("can_fd58"): 0}
 

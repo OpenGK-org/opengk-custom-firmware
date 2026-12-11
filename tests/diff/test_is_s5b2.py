@@ -1,6 +1,6 @@
 """asw/is/is_s5b2.c against the assembly it replaced (is_s5b2.a66).
 
-The NVM block (diag_f890/f892) is in RAM (page 3, 0D400H): 12h bytes at
+The NVM block (nvm_blk_off/f892) is in RAM (page 3, 0D400H): 12h bytes at
 5B2H and at 5C4H mostly their xor_routine sum (see test_mem_cppwm).
 NVM_Save_s5b2's recorded source address (bl_exec_src_ptr) and the sum
 it points at are compared. The idle speeds are random with limits.
@@ -23,8 +23,8 @@ def w(rng):
 
 
 def inputs(rng):
-    v = {ram("diag_f890"): ((BLK & 0x3FFF) | rng.choice((0, 0x4000, 0xC000))).to_bytes(2, "little"),
-         ram("diag_f892"): (3).to_bytes(2, "little"),
+    v = {ram("nvm_blk_off"): ((BLK & 0x3FFF) | rng.choice((0, 0x4000, 0xC000))).to_bytes(2, "little"),
+         ram("nvm_blk_pag"): (3).to_bytes(2, "little"),
          ram("conf_ad_rst"): bytes([rng.choice((0, 1, rng.getrandbits(8)))]),
          ram("n_sp_is"): w(rng), ram("n_dif_mmv"): w(rng)}
     data = bytes(rng.getrandbits(8) for _ in range(0x12))

@@ -1,6 +1,6 @@
 """asw/tcu/tcu_s5aa.c against the assembly it replaced (tcu_s5aa.a66).
 
-The NVM block (diag_f890/f892) is in RAM (page 3, 0D400H): the flag bytes
+The NVM block (nvm_blk_off/f892) is in RAM (page 3, 0D400H): the flag bytes
 at 5AAH and 5AEH (often 40h/10h, or another value) with mostly their
 xor_routine sums after them (see test_mem_cppwm). The saves' recorded
 source address (bl_exec_src_ptr) is left out (the C's stack frame is not
@@ -26,8 +26,8 @@ def rec(rng, good):
 
 
 def inputs(rng):
-    v = {ram("diag_f890"): ((BLK & 0x3FFF) | rng.choice((0, 0x4000, 0xC000))).to_bytes(2, "little"),
-         ram("diag_f892"): (3).to_bytes(2, "little"),
+    v = {ram("nvm_blk_off"): ((BLK & 0x3FFF) | rng.choice((0, 0x4000, 0xC000))).to_bytes(2, "little"),
+         ram("nvm_blk_pag"): (3).to_bytes(2, "little"),
          BLK + 0x5AA: rec(rng, 0x40), BLK + 0x5AE: rec(rng, 0x10)}
     for n in ("can_fd58", "lv_conf_mis", "abs_def", "lv_asr_req"):
         x = rng.getrandbits(16)

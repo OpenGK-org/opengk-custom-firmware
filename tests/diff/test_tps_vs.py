@@ -102,5 +102,5 @@ TESTS = [Case("Acq_TPS_Mes_Mon", inputs, returns=(), runs=6000),
          Case("Calc_VS_ConfLearn", inputs, returns=(), runs=8000),
          Case("Acq_VehicleSpeed", acq, returns=("RL4",), near=True, runs=4000),
          Case("Set_t_vs_min_diag_788", inputs, returns=(), runs=50),
-         Case("NVM_Save_s641", lambda rng: {ram("diag_f890"): w(0x2000), ram("diag_f892"): w(3)},
+         Case("NVM_Save_s641", lambda rng: {ram("nvm_blk_off"): w(0x2000), ram("nvm_blk_pag"): w(3)},
               returns=(), runs=50, watch=W)]

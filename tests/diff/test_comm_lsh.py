@@ -70,7 +70,7 @@ def temp(rng):
             ram("lv_pl"): w(rng.getrandbits(16) & (~0x10 if ok else 0xFFFF)),
             ram("lv_cdn_diag_maf_dif_ch_int"): w(rng.getrandbits(16) & (~0x800 if ok else 0xFFFF)),
             ram("lv_cat_diag_inh_1"): w(rng.getrandbits(16) & (~0x800 if ok else 0xFFFF)),
-            ram("diag_fd68"): w(rng.getrandbits(16) | (1 if ok else 0)),
+            ram("ls_down_cur_carrier"): w(rng.getrandbits(16) | (1 if ok else 0)),
             ram("lv_err_pres_mwss"): w(rng.getrandbits(16)), "cal": c}
 
 
@@ -91,7 +91,7 @@ def ena(rng):
     c[cal("c_vs_max_cat")] = b(near(rng, v))
     c[cal("c_temp_cat_min_ls_down_diag")] = b(near(rng, k))
     return {ram("p_lam_bank1"): w(REC), REC + 0x106: w(rng.choice((4, 4, 4, rng.getrandbits(16)))),
-            ram("diag_fd68"): w(rng.getrandbits(16) | (1 if rng.random() < 0.8 else 0)),
+            ram("ls_down_cur_carrier"): w(rng.getrandbits(16) | (1 if rng.random() < 0.8 else 0)),
             ram("tco"): b(t), ram("vs"): b(v), ram("lv_cat_diag_cond"): b(k),
             ram("lv_cat_diag_inh_1"): w(rng.getrandbits(16)),
             ram("can_fd58"): w(rng.getrandbits(16) & ~0x4000),

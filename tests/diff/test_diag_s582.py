@@ -1,6 +1,6 @@
 """asw/diag/diag_s582.c against the assembly it replaced (diag_s582.a66).
 
-The NVM block (diag_f890/f892) is in RAM (page 3, 0D400H; the offset's
+The NVM block (nvm_blk_off/f892) is in RAM (page 3, 0D400H; the offset's
 bits 14/15 either way), its 26h bytes at 582H random. The cam reference's
 high byte (g_f6d1) around the initial one (c_cam_ini_in) +/-
 c_cam_hys_ref_ivvt, the other byte equal or not, the pending flag and
@@ -29,8 +29,8 @@ def b(x):
 def inputs(rng):
     ini, hys = rng.getrandbits(8), rng.getrandbits(5)
     ref = rng.choice((ini, ini + hys, ini + hys + 1, ini - hys, ini - hys - 1, rng.getrandbits(8))) & 0xFF
-    return {ram("diag_f890"): ((BLK & 0x3FFF) | rng.choice((0, 0x4000, 0xC000))).to_bytes(2, "little"),
-            ram("diag_f892"): (3).to_bytes(2, "little"),
+    return {ram("nvm_blk_off"): ((BLK & 0x3FFF) | rng.choice((0, 0x4000, 0xC000))).to_bytes(2, "little"),
+            ram("nvm_blk_pag"): (3).to_bytes(2, "little"),
             BLK + 0x582: bytes(rng.getrandbits(8) for _ in range(0x26)),
             ram("g_f6d1"): b(ref), ram("g_f6d3"): b(rng.choice((ref, rng.getrandbits(8)))),
             ram("lv_cam_ad_save_in_1"): b(rng.choice((0, 1, rng.getrandbits(8)))),

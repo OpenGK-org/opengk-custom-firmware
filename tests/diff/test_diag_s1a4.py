@@ -1,6 +1,6 @@
 """asw/diag/diag_s1a4.c against the assembly it replaced (diag_s1a4.a66).
 
-The NVM block (diag_f890/f892) is in RAM (page 3, 0D400H): the factor at
+The NVM block (nvm_blk_off/f892) is in RAM (page 3, 0D400H): the factor at
 1A4H and at 1A6H mostly its xor_routine sum (see test_mem_cppwm), else
 random. NVM_Save_s1a4 passes the address of its stack word to the
 elevated write, which records it in bl_exec_src_ptr (0E7A4H). The
@@ -21,8 +21,8 @@ BLK = 0xD400
 
 
 def inputs(rng):
-    v = {ram("diag_f890"): ((BLK & 0x3FFF) | rng.choice((0, 0x4000, 0xC000))).to_bytes(2, "little"),
-         ram("diag_f892"): (3).to_bytes(2, "little")}
+    v = {ram("nvm_blk_off"): ((BLK & 0x3FFF) | rng.choice((0, 0x4000, 0xC000))).to_bytes(2, "little"),
+         ram("nvm_blk_pag"): (3).to_bytes(2, "little")}
     data = bytes(rng.getrandbits(8) for _ in range(2))
     s = crc(data) if rng.random() < 0.7 else rng.getrandbits(16)
     v[BLK + 0x1A4] = data + s.to_bytes(2, "little")

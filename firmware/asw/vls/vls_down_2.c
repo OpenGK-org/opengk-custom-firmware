@@ -216,12 +216,12 @@ void Diag_DTC_dd23c(void)
         _putbit(TST(dtc_status_work, 6), lv_cps_err, 3);
         if (ZS_U8(dtc_done_o2_2) & 0x20)
             ZS_U16(dtc_st_grp_cp) &= 0xFFF7;
-        if (!(ZS_U16(diag_f864) & 0x200) && !TST(lv_lam_lim_1_err, 9) && !(ZS_U16(dtc_st_grp_cp) & 8) &&
+        if (!(ZS_U16(dtc_grp_lam) & 0x200) && !TST(lv_lam_lim_1_err, 9) && !(ZS_U16(dtc_st_grp_cp) & 8) &&
             !TST(lv_cps_err, 3)) {
             DTC_Update_Immediate(0xD23C, 0x546A);
             _putbit(TST(dtc_status_work, 6), lv_lam_lim_1_err, 10);
             if (ZS_U8(dtc_done_p0140) & 0x20)
-                ZS_U16(diag_f864) &= 0xFBFF;
+                ZS_U16(dtc_grp_lam) &= 0xFBFF;
         }
     }
     _putbit(0, inh, 11);

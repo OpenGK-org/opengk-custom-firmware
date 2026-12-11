@@ -1,6 +1,6 @@
 """asw/diag/diag_s3da.c against the assembly it replaced (diag_s3da.a66).
 
-NVM_Restore_s3da: the NVM block at 0E000H (page 3; diag_f890's offset with
+NVM_Restore_s3da: the NVM block at 0E000H (page 3; nvm_blk_off's offset with
 or without the page bits), its 98h bytes from 3DAH with their checksum at
 472H right in most runs, can_fd58 bit 2 and c_clr_fmy_backup 0 in most.
 Diag_VS_Plaus: fmy_f_anz 0-5, the fault memory's ids below 60h (the
@@ -33,7 +33,7 @@ def b(x):
 
 def inputs(rng):
     v = mirror(rng)
-    v.update({ram("diag_f890"): w((BLK & 0x3FFF) | rng.choice((0, 0x4000, 0xC000))), ram("diag_f892"): w(3),
+    v.update({ram("nvm_blk_off"): w((BLK & 0x3FFF) | rng.choice((0, 0x4000, 0xC000))), ram("nvm_blk_pag"): w(3),
          ram("can_fd58"): w(rng.getrandbits(16) & ~(4 if rng.random() < 0.8 else 0)),
          ram("fmy_f_anz"): b(rng.randint(0, 5)),
          "R12": rng.getrandbits(16), "R13": rng.getrandbits(16),

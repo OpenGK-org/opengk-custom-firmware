@@ -1,6 +1,6 @@
 """asw/mwss/mwss_vdif.c against the assembly it replaced (mwss_vdif.a66).
 
-The NVM block pointer (diag_f890/f892) points into RAM (page 3, 0D400H)
+The NVM block pointer (nvm_blk_off/f892) points into RAM (page 3, 0D400H)
 for the read, anywhere for the write (its arguments are compared as RAM);
 the DTC records run on random RAM with the freeze-frame list (0C3DBH)
 below 60h entries of the DTC table (see comm_record).
@@ -18,8 +18,8 @@ BLK = 0xD400
 
 
 def inputs(rng):
-    v = {ram("diag_f890"): ((BLK & 0x3FFF) | rng.choice((0, 0xC000))).to_bytes(2, "little"),
-         ram("diag_f892"): (3).to_bytes(2, "little"),
+    v = {ram("nvm_blk_off"): ((BLK & 0x3FFF) | rng.choice((0, 0xC000))).to_bytes(2, "little"),
+         ram("nvm_blk_pag"): (3).to_bytes(2, "little"),
          0xC3DB: bytes(rng.randrange(0, 0x60) for _ in range(5))}
     for n in ("can_fd58", "lv_err_pres_mwss", "lv_cam_err"):
         v[ram(n)] = rng.getrandbits(16).to_bytes(2, "little")

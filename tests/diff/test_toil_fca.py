@@ -53,7 +53,7 @@ def inputs(rng):
          ram("tco_st"): near(rng.choice(("c_tco_st_max_toil_stuck_diag", "c_tco_st_min_toil_plaus_l"))),
          ram("tco_sub_byte_1_"): near("c_tco_th_open"), ram("tco_mes"): near("c_tco_th_open"),
          ram("t_ast"): w(rng.getrandbits(16)),
-         ram("g_fa76"): w(rng.getrandbits(16)),
+         ram("adc_toil"): w(rng.getrandbits(16)),
          "cal": {cal(n): b(x) for n, x in lim.items()}}
     for n in ("toil_mes_max_diag", "toil_mes_min_diag", "toil_mdl_max_diag", "toil_mdl_min_diag",
               "toil", "g_c26f", "dtc_toil_sub"):

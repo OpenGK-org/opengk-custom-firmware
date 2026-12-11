@@ -1,6 +1,6 @@
 """asw/diag/diag_s4c2.c against the assembly it replaced (diag_s4c2.a66).
 
-The NVM block (diag_f890/f892) is in RAM at 0E000H (page 3, clear of the
+The NVM block (nvm_blk_off/f892) is in RAM at 0E000H (page 3, clear of the
 freeze frames at 0D676H..0D719H; the offset's bits 14/15 either way):
 the readiness and frame block 4C2H..567H mostly with its xor_routine sum
 at 568H (see test_mem_cppwm), its frames' byte 4 with bit 6 set or not,
@@ -54,7 +54,7 @@ def inputs(rng):
     blk[0x564 - 0x4C2] = rng.choice((0x58, ids[0], rng.randrange(0x60)))
     blk[0x566 - 0x4C2] = rng.choice((0x10, 0x50, rng.getrandbits(8)))
     s = crc(bytes(blk)) if rng.random() < 0.8 else rng.getrandbits(16)
-    v = {ram("diag_f890"): w((BLK & 0x3FFF) | rng.choice((0, 0x4000, 0xC000))), ram("diag_f892"): w(3),
+    v = {ram("nvm_blk_off"): w((BLK & 0x3FFF) | rng.choice((0, 0x4000, 0xC000))), ram("nvm_blk_pag"): w(3),
          BLK + 0x210: b(n) + bytes(ids),
          BLK + 0x4C2: bytes(blk) + w(s),
          BLK + 0x5DC: rng.randbytes(0x52),

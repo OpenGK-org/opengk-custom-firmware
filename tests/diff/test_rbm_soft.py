@@ -46,7 +46,7 @@ def inputs(rng):
          ram("t_ast"): w(rng.choice((cw["c_dly_ast_rbm"], cw["c_dly_ast_rbm"] - 1, rng.getrandbits(16)))),
          ram("ctr_igk_cyc_rbm"): w(ctr()), ram("ctr_cdn_obd_rbm"): w(ctr()),
          ram("cnt_prescale_rbm"): b(rng.choice((8, 9, 10, rng.getrandbits(8)))),
-         ram("diag_f890"): w((0xE000 & 0x3FFF) | rng.choice((0, 0x4000, 0xC000))), ram("diag_f892"): w(3),
+         ram("nvm_blk_off"): w((0xE000 & 0x3FFF) | rng.choice((0, 0x4000, 0xC000))), ram("nvm_blk_pag"): w(3),
          "cal": {**{cal(n): w(x) for n, x in cw.items()}, cal("c_tam_min_rbm"): b(tam),
                  cal("c_pv_av_is_rbm"): b(rng.getrandbits(8))}}
     for n in ("obd_sf", "lv_dc_rbm", "lv_cat_diag_inh_1", "lv_cdn_diag_maf_dif_ch_int"):

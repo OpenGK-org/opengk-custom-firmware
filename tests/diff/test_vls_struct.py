@@ -90,8 +90,8 @@ def inputs(rng):
     for rec in (0xD1DA, 0xD1E8, 0xD1F6, 0xD204, 0xD212, 0xD220, 0xD22E, 0xD23C, 0xD2C8):
         v[rec + 10] = b(rng.choice((0x20, 0, rng.getrandbits(8))))
     for n in ("can_fd58", "state_lam_ctl", "state_lam_ctl2", "lv_cps_err", "lv_cam_ad_di_ivvt", "lv_lam_lim_1_err",
-              "lv_inh_fsd_cp", "lv_inh_int_puc_1", "lv_cp_set_close", "diag_f864", "g_f872", "obd_mode06_avail2",
-              "lv_pl", "diag_fd68", "state_cat_diag", "lv_cat_diag_inh_1", "dtc_st_grp_cp"):
+              "lv_inh_fsd_cp", "lv_inh_int_puc_1", "lv_cp_set_close", "dtc_grp_lam", "g_f872", "obd_mode06_avail2",
+              "lv_pl", "ls_down_cur_carrier", "state_cat_diag", "lv_cat_diag_inh_1", "dtc_st_grp_cp"):
         v[ram(n)] = w(rng.getrandbits(16))
     if rng.random() < 0.8:
         v[ram("lv_cam_ad_di_ivvt")] = w(int.from_bytes(v[ram("lv_cam_ad_di_ivvt")], "little") & ~0x200)
@@ -102,7 +102,7 @@ def inputs(rng):
         # the gates of the power-up-cut and stuck checks (dd1f6, dd204, dd22e) open
         v[ram("lv_pl")] = w(int.from_bytes(v[ram("lv_pl")], "little") | 4)
         v[ram("state_lam_ctl2")] = w(int.from_bytes(v[ram("state_lam_ctl2")], "little") | 0x2100)
-        v[ram("diag_fd68")] = w(int.from_bytes(v[ram("diag_fd68")], "little") | 1)
+        v[ram("ls_down_cur_carrier")] = w(int.from_bytes(v[ram("ls_down_cur_carrier")], "little") | 1)
         v[ram("lv_cam_ad_di_ivvt")] = w(int.from_bytes(v[ram("lv_cam_ad_di_ivvt")], "little") & ~0x200)
         v[ram("lsh_up_bank_1_state_lsh_up")] = w(4)
         v[BANK + 0x106] = w(4)
@@ -120,7 +120,7 @@ def inputs(rng):
     if r < 0.2:
         # dd220 down to its short-to-ground check, the resistance on its limit
         v[ram("state_lam_ctl")] = flag("state_lam_ctl", 1)
-        v[ram("diag_fd68")] = flag("diag_fd68", 1)
+        v[ram("ls_down_cur_carrier")] = flag("ls_down_cur_carrier", 1)
         v[ram("state_cat_diag")] = flag("state_cat_diag", 0, 0x2000)
         v[ram("lv_inh_int_puc_1")] = flag("lv_inh_int_puc_1", 0, 0x8000)
         v[ram("lv_cat_diag_cond")] = b(0xFF)

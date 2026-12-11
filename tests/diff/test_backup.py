@@ -1,6 +1,6 @@
 """asw/backup.c against the assembly it replaced (backup.a66).
 
-The NVM block (diag_f890/f892) is in RAM (page 3, 0D400H; the offset's bits 14/15
+The NVM block (nvm_blk_off/f892) is in RAM (page 3, 0D400H; the offset's bits 14/15
 either way): the adaptation backup at 474H..4A1H mostly with its xor_routine sum at
 4A2H (see test_mem_cppwm), the knock gains' flags at 5D2H 0 or not, the reset
 request random. The adaptations and their backups random or on their initial values
@@ -42,7 +42,7 @@ def inputs(rng):
     data = bytes(rng.getrandbits(8) for _ in range(0x2E))
     s = crc(data) if rng.random() < 0.8 else rng.getrandbits(16)
     crk, amp = rng.getrandbits(12), rng.getrandbits(16)
-    v = {**mirror(rng), ram("diag_f890"): w((BLK & 0x3FFF) | rng.choice((0, 0x4000, 0xC000))), ram("diag_f892"): w(3),
+    v = {**mirror(rng), ram("nvm_blk_off"): w((BLK & 0x3FFF) | rng.choice((0, 0x4000, 0xC000))), ram("nvm_blk_pag"): w(3),
          BLK + 0x474: data + w(s),
          BLK + 0x5D2: bytes(rng.choice((0, 0, rng.getrandbits(8))) for _ in range(4)),
          BLK + 0x3DA: bytes(rng.getrandbits(8) for _ in range(0x98)),

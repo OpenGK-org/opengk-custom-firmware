@@ -40,7 +40,7 @@ def inputs(rng):
     cw = {n: rng.getrandbits(16) for n in ("c_acin_dly_4", "c_amp_ad_accin_dly_4")}
     cw["c_t_accin_off_dly"] = rng.choice((0, rng.getrandbits(16)))
     near8 = lambda n: b(c[n] + rng.randint(-1, 1) if rng.random() < 0.7 else rng.getrandbits(8))  # noqa: E731
-    v = {ram("diag_f890"): w(BLK & 0x3FFF), ram("diag_f892"): w(3),
+    v = {ram("nvm_blk_off"): w(BLK & 0x3FFF), ram("nvm_blk_pag"): w(3),
          BLK + 0x640: b(rng.choice((0, 0, 1, rng.getrandbits(8)))),
          ram("lv_conf_mis"): flags(rng, (13,)),
          ram("state_acc_dly"): b(rng.choice((0, 0, 1, 2, 2, rng.getrandbits(8)))),

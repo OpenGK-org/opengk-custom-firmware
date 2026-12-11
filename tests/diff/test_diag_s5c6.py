@@ -2,7 +2,7 @@
 
 p_vs_meas points to a RAM record (0D600H) whose +4 points to the pulse
 counter (0D610H); the state byte 0/1/random, the OBD and configuration
-flags random. The NVM block (diag_f890/f892) is in RAM (page 3, 0D400H)
+flags random. The NVM block (nvm_blk_off/f892) is in RAM (page 3, 0D400H)
 with six bytes at 5C6H and mostly their xor_routine sum at 5CCH (see
 test_mem_cppwm). The saves' recorded source address (bl_exec_src_ptr) is
 left out (the C's stack frame is not the assembly's); the sum in the
@@ -22,8 +22,8 @@ BLK = 0xD400
 
 
 def inputs(rng):
-    v = {ram("diag_f890"): ((BLK & 0x3FFF) | rng.choice((0, 0x4000, 0xC000))).to_bytes(2, "little"),
-         ram("diag_f892"): (3).to_bytes(2, "little"),
+    v = {ram("nvm_blk_off"): ((BLK & 0x3FFF) | rng.choice((0, 0x4000, 0xC000))).to_bytes(2, "little"),
+         ram("nvm_blk_pag"): (3).to_bytes(2, "little"),
          ram("p_vs_meas"): (0xD600).to_bytes(2, "little"), 0xD604: (0xD610).to_bytes(2, "little"),
          0xD610: rng.getrandbits(16).to_bytes(2, "little"),
          ram("g_c223"): bytes([rng.choice((0, 1, 1, rng.getrandbits(8)))]),

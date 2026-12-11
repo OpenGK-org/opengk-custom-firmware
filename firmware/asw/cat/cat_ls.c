@@ -117,8 +117,8 @@ void Set_lv_cam_ad_di_ivvt_b5d8(void)
         unsigned b = 0xC74C;
 
         W(0x06) = state_lam_ctl;
-        W(0x94) = diag_fd68 & 0x001F;
-        W(0xBE) = diag_fd68 & 0xFFE0;
+        W(0x94) = ls_down_cur_carrier & 0x001F;
+        W(0xBE) = ls_down_cur_carrier & 0xFFE0;
         W(0x46) = state_lam_ctl2 & 0x003F;
         W(0x68) = state_lam_ctl2 & 0xFFC0;
         W(0x148) = CAT & 0x0003;

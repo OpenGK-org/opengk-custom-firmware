@@ -25,9 +25,9 @@
 
 void Acq_TOIL_2(void)
 {
-    ZS_U16(g_c97c) = ZS_U16(g_fa76) & 0x3FF;
-    v_toil = ZS_U16(g_c97c) >> 2;
-    Get_IP_Word_Y_Axis(CAL_AT(ldp_v_toil__ip_toil), ZS_U16(g_c97c));
+    ZS_U16(v_toil_adc) = ZS_U16(adc_toil) & 0x3FF;
+    v_toil = ZS_U16(v_toil_adc) >> 2;
+    Get_IP_Word_Y_Axis(CAL_AT(ldp_v_toil__ip_toil), ZS_U16(v_toil_adc));
     toil_mes = Get_IP_Byte_2D_Table(CAL_AT(ip_toil__v_toil));
     if (mdl > peak)
         peak = mdl;

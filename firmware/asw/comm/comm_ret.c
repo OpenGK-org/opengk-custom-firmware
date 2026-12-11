@@ -150,7 +150,7 @@ void Diag_Lam_Lim_d1cc(void)
     DTC_Update_Immediate(0xD1CC, 0x53BA);
     _putbit(TST(dtc_status_work, 6), U16(lv_lam_lim_1_err), 2);
     if (U8(lv_lam_d1d6) & 0x20)
-        U16(diag_f864) &= 0xFFFB;
+        U16(dtc_grp_lam) &= 0xFFFB;
 }
 
 unsigned long Calc_CatHeat_State(void)

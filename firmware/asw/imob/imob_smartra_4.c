@@ -1,7 +1,7 @@
 /*
  * SMARTRA immobiliser: wipe the learnt keys, save the key data to the NVM
  * block (three copies of the 36h bytes at 0CA08H, at 102H, 138H and 16EH
- * of the block at page offset diag_f890, page diag_f892). Replaces
+ * of the block at page offset nvm_blk_off, page nvm_blk_pag). Replaces
  * imob_smartra_4.a66. Callers read no registers afterwards
  * (tools/callers.py).
  */
@@ -34,9 +34,9 @@ void SMARTRA_disable(void)
 /* the block's word k as a linear address, as the assembly builds it */
 static void save(unsigned k)
 {
-    unsigned pag = ZS_U16(diag_f892);
+    unsigned pag = ZS_U16(nvm_blk_pag);
 
-    Elevated_Write_Routine_prg_zone_wrapper((ZS_U16(diag_f890) + k) | pag << 14, pag >> 2, 0xCA08,
+    Elevated_Write_Routine_prg_zone_wrapper((ZS_U16(nvm_blk_off) + k) | pag << 14, pag >> 2, 0xCA08,
                                             0x36);
 }
 

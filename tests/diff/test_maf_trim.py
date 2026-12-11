@@ -1,6 +1,6 @@
 """asw/maf/maf_trim.c against the assembly it was split from (maf_s632.a66).
 
-NVM_Restore_s632/NVM_Save_s632: the NVM block (diag_f890/f892) in RAM
+NVM_Restore_s632/NVM_Save_s632: the NVM block (nvm_blk_off/f892) in RAM
 (page 3, 0D400H) as test_comm_s63a has it: the record at 632H-637H random
 or plausible, its xor_routine sum at 638H mostly right; can_fd58 bit 2
 set in some runs; the saves' elevated writes recorded by address and
@@ -39,7 +39,7 @@ def b(x):
 
 
 def nvm(rng):
-    v = {ram("diag_f890"): w((BLK & 0x3FFF) | rng.choice((0, 0x4000, 0xC000))), ram("diag_f892"): w(3)}
+    v = {ram("nvm_blk_off"): w((BLK & 0x3FFF) | rng.choice((0, 0x4000, 0xC000))), ram("nvm_blk_pag"): w(3)}
     data = bytes((rng.choice((0, 1, rng.getrandbits(8))), rng.choice((0, 0xFF, rng.getrandbits(8))),
                   rng.getrandbits(8), rng.getrandbits(8), rng.choice((0x80, rng.getrandbits(8))), rng.getrandbits(8)))
     s = crc(data) if rng.random() < 0.7 else rng.getrandbits(16)

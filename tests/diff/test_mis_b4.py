@@ -1,6 +1,6 @@
 """asw/mis/mis_b4.c against the assembly it replaced (mis_b4.a66).
 
-The NVM block (diag_f890/f892) is in RAM (page 3, 0D400H): the flag byte
+The NVM block (nvm_blk_off/f892) is in RAM (page 3, 0D400H): the flag byte
 at 578H (often 0) and at 57AH mostly its xor_routine sum (see
 test_mem_cppwm); t_ast around 300, the flags random. NVM_Save_s578's
 recorded source address (bl_exec_src_ptr) is left out (the C's stack
@@ -20,8 +20,8 @@ BLK = 0xD400
 
 
 def inputs(rng):
-    v = {ram("diag_f890"): ((BLK & 0x3FFF) | rng.choice((0, 0x4000, 0xC000))).to_bytes(2, "little"),
-         ram("diag_f892"): (3).to_bytes(2, "little"),
+    v = {ram("nvm_blk_off"): ((BLK & 0x3FFF) | rng.choice((0, 0x4000, 0xC000))).to_bytes(2, "little"),
+         ram("nvm_blk_pag"): (3).to_bytes(2, "little"),
          ram("t_ast"): rng.choice((299, 300, 0, 0xFFFF, rng.getrandbits(16))).to_bytes(2, "little")}
     data = bytes(rng.choice((0, 0, 1, rng.getrandbits(8))) for _ in range(2))
     s = crc(data) if rng.random() < 0.7 else rng.getrandbits(16)

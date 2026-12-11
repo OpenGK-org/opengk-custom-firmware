@@ -57,7 +57,7 @@ def inputs(rng):
          ram("cp_state"): w(rng.choice((4, 4, 0, 2))), ram("cl_mmv"): w(rng.getrandbits(16)),
          ram("tco"): b(rng.getrandbits(8)), ram("lv_cat_diag_cond"): b(rng.getrandbits(8)),
          ram("lv_inh_int_puc_1"): flags(rng, (4,), 0.2), ram("state_lam_ctl"): flags(rng, (0,)),
-         ram("diag_fd68"): flags(rng, (0,)), ram("state_lam_ctl2"): w(rng.getrandbits(16)),
+         ram("ls_down_cur_carrier"): flags(rng, (0,)), ram("state_lam_ctl2"): w(rng.getrandbits(16)),
          ram("obd_sf"): flags(rng, (13,)), ram("lv_cam_ad_di_ivvt"): flags(rng, (9,), 0.3),
          ram("state_cat_diag"): w(rng.getrandbits(16)),
          "cal": {cal("c_lam_mv_dyw_dly"): w(dyw), cal("c_maf_dyw_dly"): w(mdyw), cal("c_n_dyw_dly"): w(ndyw),

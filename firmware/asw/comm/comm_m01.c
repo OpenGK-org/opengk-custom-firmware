@@ -262,15 +262,15 @@ unsigned char _near OBD_M01_PID41_MonitorStatus_ThisCycle(unsigned char *p)
     *p++ = supported();
     *p++ = supported_c();
     if (TST(MIS, 1)) {
-        if (U16(diag_f864) & 0x8000)
+        if (U16(dtc_grp_lam) & 0x8000)
             b = 1;
         if (!(OPEN(lv_cps_err, 1, dtc_st_grp_cp, 0x02) || OPEN(lv_cps_err, 2, dtc_st_grp_cp, 0x04) ||
-              OPEN(lv_cps_err, 3, dtc_st_grp_cp, 0x08) || OPEN(lv_lam_lim_1_err, 5, diag_f864, 0x20) ||
-              OPEN(lv_lam_lim_1_err, 6, diag_f864, 0x40) || OPEN(lv_lam_lim_1_err, 9, diag_f864, 0x200)) &&
-            ((U16(dtc_st_grp_cp) & 0x000E) || (U16(diag_f864) & 0x0260)))
+              OPEN(lv_cps_err, 3, dtc_st_grp_cp, 0x08) || OPEN(lv_lam_lim_1_err, 5, dtc_grp_lam, 0x20) ||
+              OPEN(lv_lam_lim_1_err, 6, dtc_grp_lam, 0x40) || OPEN(lv_lam_lim_1_err, 9, dtc_grp_lam, 0x200)) &&
+            ((U16(dtc_st_grp_cp) & 0x000E) || (U16(dtc_grp_lam) & 0x0260)))
             b |= 0x20;
-        if (!(OPEN(lv_lam_lim_1_err, 13, diag_f864, 0x2000) || OPEN(lv_lam_lim_1_err, 14, diag_f864, 0x4000)) &&
-            (U16(diag_f864) & 0x6000))
+        if (!(OPEN(lv_lam_lim_1_err, 13, dtc_grp_lam, 0x2000) || OPEN(lv_lam_lim_1_err, 14, dtc_grp_lam, 0x4000)) &&
+            (U16(dtc_grp_lam) & 0x6000))
             b |= 0x40;
     }
     if (DIAGCP &&

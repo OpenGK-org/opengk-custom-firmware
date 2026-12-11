@@ -1,6 +1,6 @@
 """asw/comm/comm_s63a.c against the assembly it replaced (comm_s63a.a66).
 
-The NVM block (diag_f890/f892) is in RAM (page 3, 0D400H): the request
+The NVM block (nvm_blk_off/f892) is in RAM (page 3, 0D400H): the request
 and its retry count at 63AH/63BH (0, 3 or random) and at 63CH mostly
 their xor_routine sum (see test_mem_cppwm); can_fd58 bit 2 set in some
 runs. NVM_Save_s63a: each elevated write's address, length and data
@@ -21,8 +21,8 @@ BLK = 0xD400
 
 
 def inputs(rng):
-    v = {ram("diag_f890"): ((BLK & 0x3FFF) | rng.choice((0, 0x4000, 0xC000))).to_bytes(2, "little"),
-         ram("diag_f892"): (3).to_bytes(2, "little")}
+    v = {ram("nvm_blk_off"): ((BLK & 0x3FFF) | rng.choice((0, 0x4000, 0xC000))).to_bytes(2, "little"),
+         ram("nvm_blk_pag"): (3).to_bytes(2, "little")}
     data = bytes((rng.choice((0, 1, rng.getrandbits(8))), rng.choice((0, 2, 3, 4, 0xFF, rng.getrandbits(8)))))
     s = crc(data) if rng.random() < 0.7 else rng.getrandbits(16)
     v[BLK + 0x63A] = data + s.to_bytes(2, "little")

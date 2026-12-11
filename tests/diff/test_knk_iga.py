@@ -85,8 +85,8 @@ def inputs(rng):
     for n_ in ("crank_tim_6", "cam_err_lih", "lv_knk_c2fa"):
         v[ram(n_)] = b(0 if rng.random() < 0.85 else rng.getrandbits(8))
     # the NVM block: the gains at 5D2H, their sum at 5D6H
-    v[ram("diag_f890")] = w((BLK & 0x3FFF) | rng.choice((0, 0x4000, 0xC000)))
-    v[ram("diag_f892")] = w(3)
+    v[ram("nvm_blk_off")] = w((BLK & 0x3FFF) | rng.choice((0, 0x4000, 0xC000)))
+    v[ram("nvm_blk_pag")] = w(3)
     g = bytes(rng.getrandbits(8) for _ in range(4))
     v[BLK + 0x5D2] = g + w(crc(g) if rng.random() < 0.8 else rng.getrandbits(16))
     c = v["cal"]

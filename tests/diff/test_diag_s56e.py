@@ -1,6 +1,6 @@
 """asw/diag/diag_s56e.c against the assembly it replaced (diag_s56e.a66).
 
-The NVM block (diag_f890/f892) is in RAM (page 3, 0D400H): the bytes at
+The NVM block (nvm_blk_off/f892) is in RAM (page 3, 0D400H): the bytes at
 56EH and 574H and after each mostly their xor_routine sum (see
 test_mem_cppwm).
 """
@@ -18,8 +18,8 @@ BLK = 0xD400
 
 
 def inputs(rng):
-    v = {ram("diag_f890"): ((BLK & 0x3FFF) | rng.choice((0, 0x4000, 0xC000))).to_bytes(2, "little"),
-         ram("diag_f892"): (3).to_bytes(2, "little")}
+    v = {ram("nvm_blk_off"): ((BLK & 0x3FFF) | rng.choice((0, 0x4000, 0xC000))).to_bytes(2, "little"),
+         ram("nvm_blk_pag"): (3).to_bytes(2, "little")}
     a = bytes(rng.getrandbits(8) for _ in range(4))
     b = bytes(rng.getrandbits(8) for _ in range(2))
     sa = crc(a) if rng.random() < 0.7 else rng.getrandbits(16)

@@ -19,8 +19,8 @@ REF = "4e98b67"     # last commit with the assembly version
 
 def inputs(rng):
     v = {ram("tco"): bytes([rng.choice((0, 0x40, 0x60, 0x80, 0xA0, 0xFF, rng.getrandbits(8)))]),
-         ram("diag_f890"): rng.getrandbits(16).to_bytes(2, "little"),
-         ram("diag_f892"): rng.getrandbits(16).to_bytes(2, "little")}
+         ram("nvm_blk_off"): rng.getrandbits(16).to_bytes(2, "little"),
+         ram("nvm_blk_pag"): rng.getrandbits(16).to_bytes(2, "little")}
     c = {}
     for n in ("c_tco_min_ad2_knk", "c_tco_max_ad2_knk", "c_iga_ad1_inc_knk"):
         if rng.random() < 0.4:
@@ -35,8 +35,8 @@ BLK = 0xD400
 
 def nvm(rng):
     """the NVM block in RAM (page 3, 0D400H; the offset's bits 14/15 either way), the gains at 5D2H random"""
-    return {ram("diag_f890"): ((BLK & 0x3FFF) | rng.choice((0, 0x4000, 0xC000))).to_bytes(2, "little"),
-            ram("diag_f892"): (3).to_bytes(2, "little"),
+    return {ram("nvm_blk_off"): ((BLK & 0x3FFF) | rng.choice((0, 0x4000, 0xC000))).to_bytes(2, "little"),
+            ram("nvm_blk_pag"): (3).to_bytes(2, "little"),
             BLK + 0x5D2: bytes(rng.getrandbits(8) for _ in range(4))}
 
 

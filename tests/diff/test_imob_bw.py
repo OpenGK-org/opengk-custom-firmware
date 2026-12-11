@@ -1,6 +1,6 @@
 """asw/imob/imob_bw.c against the assembly it replaced (imob_bw.a66).
 
-The NVM block at 0E000H (page 3; diag_f890's offset with or without the
+The NVM block at 0E000H (page 3; nvm_blk_off's offset with or without the
 page bits) with its three key copies at 102H, 138H and 16EH: all erased
 (FFh), equal, or with bytes differing in one copy, two or all three. The
 key table they vote into (0CA08H-0CA3CH) holds the block signature, the
@@ -35,7 +35,7 @@ def b(x):
 
 def inputs(rng):
     c = {}
-    v = {ram("diag_f890"): w((BLK & 0x3FFF) | rng.choice((0, 0x4000, 0xC000))), ram("diag_f892"): w(3)}
+    v = {ram("nvm_blk_off"): w((BLK & 0x3FFF) | rng.choice((0, 0x4000, 0xC000))), ram("nvm_blk_pag"): w(3)}
     # the values the comparisons meet: the security check's speeds against
     # their limits, the defaults against the NVM copy's counters
     vs, n = rng.getrandbits(8), rng.getrandbits(8)

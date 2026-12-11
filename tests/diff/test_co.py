@@ -1,6 +1,6 @@
 """asw/co.c against the assembly it replaced (co.a66).
 
-The NVM block pointer (page offset diag_f890, page diag_f892) points into
+The NVM block pointer (page offset nvm_blk_off, page nvm_blk_pag) points into
 RAM (page 3, the block at 0D400H; the offset's top bits vary, EXTP
 ignores them) where the adaptation word is random; the flag words are
 random. (A read from a random flash page stops the simulator.)
@@ -20,8 +20,8 @@ BLK = 0xD400
 def inputs(rng):
     v = {}
     off, pag = (BLK & 0x3FFF) | rng.choice((0, 0x4000, 0xC000)), 3
-    v[ram("diag_f890")] = off.to_bytes(2, "little")
-    v[ram("diag_f892")] = pag.to_bytes(2, "little")
+    v[ram("nvm_blk_off")] = off.to_bytes(2, "little")
+    v[ram("nvm_blk_pag")] = pag.to_bytes(2, "little")
     v[BLK + 0x63E] = rng.getrandbits(16).to_bytes(2, "little")
     for n in ("lv_conf_mis", "can_fd58"):
         v[ram(n)] = (rng.getrandbits(16) & rng.getrandbits(16)).to_bytes(2, "little")

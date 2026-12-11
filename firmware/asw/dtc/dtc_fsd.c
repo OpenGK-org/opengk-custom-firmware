@@ -18,7 +18,7 @@
 #define lam_err (*(volatile unsigned *)lv_lam_lim_1_err__addr)
 #define cps_err (*(volatile unsigned *)lv_cps_err__addr)
 #define grp_cp ZS_U16(dtc_st_grp_cp)
-#define grp_lam ZS_U16(diag_f864)
+#define grp_lam ZS_U16(dtc_grp_lam)
 
 /* the record's update, its status into err.bit, its group bit cleared
    (grp &= keep) when the done byte has bit 5 (a macro: _putbit's bit

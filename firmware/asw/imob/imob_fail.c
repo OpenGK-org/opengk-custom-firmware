@@ -147,9 +147,9 @@ void _near Diag_DTC_dd506b(void)
 {
     if (!TST(can_fd58, 9))
         return;
-    U16(diag_ca48) = 0;
-    U8(diag_c293) = 0;
-    U8(diag_c294) = 0;
+    U16(pin_lih_imob) = 0;
+    U8(ctr_press_lih_imob) = 0;
+    U8(ctr_digit_lih_imob) = 0;
     _putbit(0, FMY, 15);
     _putbit(0, CARB, 0);
     U8(imob_c295) = 0;
@@ -184,7 +184,7 @@ void _near Diag_DTC_dd506bbb(void)
         lih_timer(c_dly_lih_max_3_imob);
         _putbit(0, CARB, 0);
     } else {
-        STEP = U8(diag_c293) != 0 ? 2 : 0;
+        STEP = U8(ctr_press_lih_imob) != 0 ? 2 : 0;
     }
 }
 
@@ -193,10 +193,10 @@ void _near Diag_DTC_dd506bbbb(void)
 {
     if (!TST(CARB, 0))
         return;
-    U8(diag_c294)++;
-    U16(diag_ca48) = U16(diag_ca48) << 4 | U8(diag_c293);
-    U8(diag_c293) = 0;
-    if (U8(diag_c294) > 3) {
+    U8(ctr_digit_lih_imob)++;
+    U16(pin_lih_imob) = U16(pin_lih_imob) << 4 | U8(ctr_press_lih_imob);
+    U8(ctr_press_lih_imob) = 0;
+    if (U8(ctr_digit_lih_imob) > 3) {
         STEP = 5;
     } else if (U8(imob_c296) > c_dly_lih_min_2_imob && U8(imob_c296) < c_dly_lih_max_2_imob) {
         STEP = 3;
@@ -214,12 +214,12 @@ void _near Diag_DTC_dd506bbbbb(void)
     if (!TST(FMY, 15))
         return;
     if (U8(imob_c297) > c_dly_lih_min_3_imob && U8(imob_c297) < c_dly_lih_max_3_imob) {
-        U8(diag_c293)++;
-        if (U8(diag_c293) < 10) {
+        U8(ctr_press_lih_imob)++;
+        if (U8(ctr_press_lih_imob) < 10) {
             STEP = 4;
             Imob_Update_WarnLamp(c_dly_lih_max_4_imob / 10U + 2);
         } else {
-            U8(diag_c293) = 0;
+            U8(ctr_press_lih_imob) = 0;
             STEP = 2;
             Imob_Update_WarnLamp(c_dly_lih_max_2_imob / 10U + 2);
         }
@@ -238,7 +238,7 @@ void _near Imob_LockState(void)
 {
     _putbit(0, FMY, 15);
     _putbit(0, CARB, 0);
-    if (U8(ctr_imob_nvm_2) < 3 && U16(diag_ca48) == U16(imob_sdr_b5)) {
+    if (U8(ctr_imob_nvm_2) < 3 && U16(pin_lih_imob) == U16(imob_sdr_b5)) {
         _putbit(1, FMY, 1);
         _putbit(0, FMY, 2);
         _putbit(0, FMY, 7);

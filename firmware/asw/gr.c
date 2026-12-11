@@ -3,7 +3,7 @@
  * TCU's gear): the speed/vehicle-speed ratio (n_vs_ratio, filtered by
  * speed and gear), the gear it gives (gr_sub) accepted as gr_mt after
  * c_gear_dly_n calls of the same answer (sooner from neutral: t_plaus_gr,
- * t_not_plaus_gr; the last answer in g_c2c3, the last gear in g_c2c4),
+ * t_not_plaus_gr; the last answer in gr_sub_prev, the last gear in gr_mt_last),
  * held while the speed gradient changes direction (lv_ch bits 12-14);
  * and whether the drive train is engaged (lv_ch bit 6: the clutch switch,
  * or the speed rise after a shift (bits 10/11), the throttle, the speed
@@ -164,7 +164,7 @@ void DriveTrain_Engaged(void)
 
 void Init_GearRatio(void)
 {
-    B(g_c2c3) = 0;
+    B(gr_sub_prev) = 0;
     _putbit(0, lv_ch, 14);
     _putbit(0, lv_ch, 13);
     t_not_plaus_gr = 0;
@@ -174,7 +174,7 @@ void Init_GearRatio(void)
     gr_sub = 0;
     gear = 0;
     n_vs_ratio = 0;
-    B(g_c2c4) = 0;
+    B(gr_mt_last) = 0;
     gr_mt = 0;
     _putbit(1, lv_ch, 12);
 }
@@ -184,7 +184,7 @@ void Init_GearRatio(void)
 static void accept(unsigned char dly, unsigned char dly0, int last_gear)
 {
     if (gr_sub != 0) {
-        if (B(g_c2c3) == 0) {
+        if (B(gr_sub_prev) == 0) {
             t_not_plaus_gr = 0;
             t_plaus_gr++;
             if (dly != 0)
@@ -194,11 +194,11 @@ static void accept(unsigned char dly, unsigned char dly0, int last_gear)
             return;
         }
         if (last_gear)
-            B(g_c2c4) = gr_sub;
+            B(gr_mt_last) = gr_sub;
         gr_mt = gr_sub;
         t_plaus_gr = 0;
     } else {
-        if (B(g_c2c3) != 0) {
+        if (B(gr_sub_prev) != 0) {
             t_plaus_gr = 0;
             t_not_plaus_gr++;
             if (dly0 != 0)
@@ -220,13 +220,13 @@ void GearRatio_Detect(void)
         gr_at = 0;
         gr_mt = 0;
         n_vs_ratio_fil = 0;
-        B(g_c2c3) = 0;
-        B(g_c2c4) = 5;
+        B(gr_sub_prev) = 0;
+        B(gr_mt_last) = 5;
         return;
     }
     if (TST(abs_def, 4)) {                      /* automatic: the TCU's gear */
         gr_mt = 0;
-        B(g_c2c4) = 5;
+        B(gr_mt_last) = 5;
         n_vs_ratio_fil = 0;
         gr_at = B(can_gear_tcu);
         gear = B(can_gear_tcu);
@@ -234,16 +234,16 @@ void GearRatio_Detect(void)
     }
     if (TST(lv_cam_err, 7) || vs_word == 0) {
         if (vs_word == 0)
-            B(g_c2c4) = 0;
+            B(gr_mt_last) = 0;
         n_vs_ratio = 0xFFFF;
         n_vs_ratio_fil = 0xFFFF;
         gr_mt = 0;
-        B(g_c2c3) = 0;
+        B(gr_sub_prev) = 0;
         gr_sub = 0;
     } else if ((n_vs_ratio = Div_Frac_U16_Q16(n_C93C >> 1, vs_word)) == 0xFFFF) {
         n_vs_ratio_fil = 0xFFFF;
         gr_mt = 0;
-        B(g_c2c3) = 0;
+        B(gr_sub_prev) = 0;
         gr_sub = 0;
     } else {
         if (lc_gr_mt_cs_use != 0) {             /* with the clutch switch: open, no gear */
@@ -287,7 +287,7 @@ void GearRatio_Detect(void)
             } else {
                 if (TST(lv_ch, 12)) {
                     gr_sub = Get_Byte_2D_Table_DWord_YWord(IP2D(0x496E), n_vs_ratio_fil);
-                    if (gr_sub == B(g_c2c4) && gr_mt == 0)
+                    if (gr_sub == B(gr_mt_last) && gr_mt == 0)
                         gr_sub = Get_Byte_2D_Table_DWord_YWord(IP2D(0x4976), n_vs_ratio_fil);
                 } else {
                     gr_sub = Get_Byte_2D_Table_DWord_YWord(IP2D(0x4976), n_vs_ratio_fil);
@@ -295,7 +295,7 @@ void GearRatio_Detect(void)
                 accept(c_gear_dly_3, c_gear_dly_4, 1);
             }
         }
-        B(g_c2c3) = gr_sub;
+        B(gr_sub_prev) = gr_sub;
     }
     gr_at = 0;
     gear = gr_mt;

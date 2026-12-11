@@ -1,6 +1,6 @@
 """asw/diag/diag_nvm.c against the assembly it replaced (diag_nvm.a66).
 
-The NVM block (diag_f890/f892) is in RAM (page 3, 0D400H), as in
+The NVM block (nvm_blk_off/f892) is in RAM (page 3, 0D400H), as in
 test_diag_s5c6. The elevated write only records its arguments
 (bl_exec_*), the last call's; the saves that write a sum from a word on
 the user stack record a source address that differs in C (the C's stack
@@ -32,8 +32,8 @@ def w(x):
 
 
 def inputs(rng):
-    v = {ram("diag_f890"): w((BLK & 0x3FFF) | rng.choice((0, 0x4000, 0xC000))),
-         ram("diag_f892"): w(3),
+    v = {ram("nvm_blk_off"): w((BLK & 0x3FFF) | rng.choice((0, 0x4000, 0xC000))),
+         ram("nvm_blk_pag"): w(3),
          ram("trt_word"): w(rng.choice((0, 0xFFFE, 0xFFFF, rng.getrandbits(16)))),
          ram("diag_f896"): w(rng.choice((0xFFFF, 0xFFFE, rng.getrandbits(16)))),
          ram("diag_f898"): w(rng.choice((0xFFFF, 0, rng.getrandbits(16)))),

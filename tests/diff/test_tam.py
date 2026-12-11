@@ -2,7 +2,7 @@
 
 The temperatures near each other and the clamps (11h, B8h), the timers
 near the calibrated counts, the speed near its minimum; the NVM block
-(diag_f890/f892) in RAM (page 3, 0D400H) with a random byte at 643H.
+(nvm_blk_off/f892) in RAM (page 3, 0D400H) with a random byte at 643H.
 """
 import os
 import sys
@@ -21,8 +21,8 @@ def b(rng):
 
 
 def inputs(rng):
-    v = {ram("diag_f890"): ((BLK & 0x3FFF) | rng.choice((0, 0x4000, 0xC000))).to_bytes(2, "little"),
-         ram("diag_f892"): (3).to_bytes(2, "little"), BLK + 0x643: bytes([b(rng)])}
+    v = {ram("nvm_blk_off"): ((BLK & 0x3FFF) | rng.choice((0, 0x4000, 0xC000))).to_bytes(2, "little"),
+         ram("nvm_blk_pag"): (3).to_bytes(2, "little"), BLK + 0x643: bytes([b(rng)])}
     for n in ("tam", "tia", "tco", "t_tam1", "t_tam2", "vs", "tam_min_diagcp", "nr_pat"):
         v[ram(n)] = bytes([b(rng)])
     for n in ("can_fd58", "lv_cdn_diag_maf_dif_ch_int", "lv_pl", "lv_err_pres_mwss", "lv_maf_puls",

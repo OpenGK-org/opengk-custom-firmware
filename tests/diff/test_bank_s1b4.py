@@ -1,6 +1,6 @@
 """asw/bank/bank_s1b4.c against the assembly it replaced (bank_s1b4.a66).
 
-The NVM block (diag_f890/f892) is in RAM (page 3, 0D400H), as in
+The NVM block (nvm_blk_off/f892) is in RAM (page 3, 0D400H), as in
 test_diag_s5c6: 12 bytes at 1B4H, mostly with their xor_routine sum at
 1C0H, the offset and factor words drawn around their calibrated limits.
 conf_lam, conf_cat_eff and conf_ad_rst 0, 1, 2 or random; can_fd58 bit 2
@@ -33,8 +33,8 @@ def inputs(rng):
             bytes(rng.getrandbits(8) for _ in range(8)))
     s = crc(data) if rng.random() < 0.8 else rng.getrandbits(16)
     small = lambda: bytes([rng.choice((0, 1, 1, 2, rng.getrandbits(8)))])  # noqa: E731
-    return {ram("diag_f890"): w((BLK & 0x3FFF) | rng.choice((0, 0x4000, 0xC000))),
-            ram("diag_f892"): w(3),
+    return {ram("nvm_blk_off"): w((BLK & 0x3FFF) | rng.choice((0, 0x4000, 0xC000))),
+            ram("nvm_blk_pag"): w(3),
             BLK + 0x1B4: data + w(s),
             ram("conf_lam"): small(), ram("conf_cat_eff"): small(), ram("conf_ad_rst"): small(),
             ram("can_fd58"): w(rng.getrandbits(16)), ram("lv_pl"): w(rng.getrandbits(16)),

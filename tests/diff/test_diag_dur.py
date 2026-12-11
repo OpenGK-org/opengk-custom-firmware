@@ -25,7 +25,7 @@ DBC = ("dbc_isa_1", "dbc_isa_2", "dbc_slv_ivvt", "dbc_cps", "dbc_mil_imob", "dbc
        "dbc_rly_efp")
 WORDS = ("dtc_cond_s1", "dtc_cond_s2", "dtc_cond_s3", "dtc_rly_cond1", "dtc_rly_cond2", "state_out_fault",
          "lv_conf_mis", "lv_pl", "lv_cdn_diag_maf_dif_ch_int", "lv_fmy_imob", "lv_can_bus_off_err",
-         "dtc_st_grp_cp", "dtc_st_grp_igc", "dtc_st_grp_ecu", "dtc_st_grp_can", "diag_f864", "dtc_mil_req",
+         "dtc_st_grp_cp", "dtc_st_grp_igc", "dtc_st_grp_ecu", "dtc_st_grp_can", "dtc_grp_lam", "dtc_mil_req",
          "lv_cps_err", "lv_dur_igc_0_err", "lv_ecu_err", "lv_lam_lim_1_err")
 BYTES = ("dtc_cond_rly_efp", "dtc_cond_mil", "dtc_cond_fan_l", "dtc_cond_fan_h", "dtc_cond_rly_ac", "dtc_st_cps",
          "dtc_st_sov", "dtc_st_igc0", "dtc_st_igc1", "dtc_st_igc2", "dtc_st_igc3", "dtc_st_rly_efp", "dtc_st_mil",

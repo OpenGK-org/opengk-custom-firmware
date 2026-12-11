@@ -1,6 +1,6 @@
 """asw/diag/diag_trt.c against the assembly it replaced (diag_trt.a66).
 
-The NVM block (diag_f890/f892) is in RAM (page 3, 0D400H): the three run
+The NVM block (nvm_blk_off/f892) is in RAM (page 3, 0D400H): the three run
 time copies at 0/2/4 mostly in step, the serial number at 00AH mostly the
 calibration header's (0A0050H..53H, low nibbles) with its xor_routine sum
 at 00CH, and the two bytes at 56AH mostly with their sum at 56CH (see
@@ -37,8 +37,8 @@ def summed(rng, data):
 
 
 def inputs(rng):
-    v = {ram("diag_f890"): ((BLK & 0x3FFF) | rng.choice((0, 0x4000, 0xC000))).to_bytes(2, "little"),
-         ram("diag_f892"): (3).to_bytes(2, "little")}
+    v = {ram("nvm_blk_off"): ((BLK & 0x3FFF) | rng.choice((0, 0x4000, 0xC000))).to_bytes(2, "little"),
+         ram("nvm_blk_pag"): (3).to_bytes(2, "little")}
     w0 = rng.getrandbits(16)
     w2 = rng.choice(((w0 + 1) & 0xFFFF, rng.getrandbits(16)))
     w4 = rng.choice(((w0 + 2) & 0xFFFF, (w2 + 1) & 0xFFFF, rng.getrandbits(16)))
