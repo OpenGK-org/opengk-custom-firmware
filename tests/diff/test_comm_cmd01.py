@@ -138,7 +138,7 @@ def svc(rng):
 
 def init(rng):
     v = queues(rng)
-    v.update({ram("ccp_e79e"): w(rng.getrandbits(16)), ram("ccp_resume"): b(rng.choice((0, 1, rng.getrandbits(8)))),
+    v.update({ram("bl_selftest"): w(rng.getrandbits(16)), ram("ccp_resume"): b(rng.choice((0, 1, rng.getrandbits(8)))),
               0xE50C: bytes(rng.choice((0, 1, 3, rng.getrandbits(8))) for _ in range(48))})
     return v
 

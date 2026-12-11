@@ -136,7 +136,7 @@ kwp_commobj_handle_rx  EQU  0E78EH
 kwp_commobj_handle_tx  EQU  0E78FH
 secacc_penalty_delay   EQU  0E79AH
 secacc_lockout_flags   EQU  0E79DH
-ccp_e79e               EQU  0E79EH
+bl_selftest               EQU  0E79EH
 bl_exec_addr_lo        EQU  0E7A0H
 bl_exec_addr_hi        EQU  0E7A2H
 bl_exec_src_ptr        EQU  0E7A4H
@@ -152,7 +152,7 @@ bl_op_size_lo          EQU  0E7B2H
 kwp_e7b3               EQU  0E7B3H
 bl_op_size_hi          EQU  0E7B4H
 kwp_e7b5               EQU  0E7B5H
-g_e7b8                 EQU  0E7B8H
+bl_selftest_2          EQU  0E7B8H
 bl_exec_arm_magic      EQU  0E7BCH
 bl_exec_magic_b1       EQU  0E7BDH
 bl_exec_magic_b2       EQU  0E7BEH
@@ -654,8 +654,8 @@ L_82C8:              ; 0x882c8
         JMPR cc_UGT,L_82C8
         JMPR cc_UC,L_82B2
 L_82D0:              ; 0x882d0
-        MOV ccp_e79e,R15
-        MOV g_e7b8,R15
+        MOV bl_selftest,R15
+        MOV bl_selftest_2,R15
         MOV R1,#00H
         MOV R2,#00H
         MOV R3,#00H

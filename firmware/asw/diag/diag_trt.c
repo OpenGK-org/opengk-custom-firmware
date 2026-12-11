@@ -45,7 +45,7 @@ void Calc_TRT_Word(void)
     NVM_Restore_s00c();
     _putbit(TST(lv_im_acin, 3), lv_pl, 13);
     NVM_Restore_s210();
-    ecu_diag_sf_word = (ecu_diag_sf_word & 0xFFE0) | (ZS_U16(ccp_e79e) & 0x1F);
+    ecu_diag_sf_word = (ecu_diag_sf_word & 0xFFE0) | (ZS_U16(bl_selftest) & 0x1F);
     NVM_Restore_s3da();
     Backup_ER_Adapt_Seg();
     Calc_ECU_Diag_SF();

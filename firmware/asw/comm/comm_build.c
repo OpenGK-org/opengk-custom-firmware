@@ -198,6 +198,6 @@ void KWP_Build_NegResponse(void)
 
 void CCP_Check_Checksum(void)
 {
-    if (!(U16(ccp_e79e) & 0x4000))
+    if (!(U16(bl_selftest) & 0x4000))
         CCP_Calc_Checksum();
 }

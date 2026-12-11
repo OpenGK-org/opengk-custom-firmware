@@ -3446,7 +3446,10 @@ bl_kline_proto_state         EQU  0E782H
 kwp_req_arg0                 EQU  0E788H
 kwp_req_arg1                 EQU  0E78AH
 kwp_commobj_handle_tx        EQU  0E78FH
-ccp_e79e                     EQU  0E79EH
+; bl_selftest: the bootloader's start-up checks (bit 0 a watchdog reset, 4 the RAM
+; test, 15 the program zone's or the stack's check), over what its register test
+; leaves; bits 0-4 go to ecu_diag_sf_word, bit 14 denies the CCP's CAL resource
+bl_selftest                  EQU  0E79EH
 bl_exec_addr_lo              EQU  0E7A0H
 bl_exec_addr_hi              EQU  0E7A2H
 bl_exec_src_ptr              EQU  0E7A4H

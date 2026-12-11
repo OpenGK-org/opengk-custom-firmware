@@ -7,7 +7,7 @@ in RAM below 0D800H: random ones reach the stacks and the code flash,
 which differ between the images), the count 0-10, ccp_engine_flags bit
 11 set in most runs, the CAN objects' states (0E02AH on, +0BH) 3, 5 or
 random. The callbacks and the negative response: the messages and flags
-random. CCP_Check_Checksum: ccp_e79e bit 14 set in most runs; the checksum's
+random. CCP_Check_Checksum: bl_selftest bit 14 set in most runs; the checksum's
 call recorded (its copy goes outside the compared RAM).
 L_A6632, L_A663A and L_A6642 aren't run: each passes its object number
 to the bootloader's transport layer (CommObj_Tp_TxStateMachine at
@@ -53,7 +53,7 @@ def dto(rng):
 
 def flags(rng):
     return {ram("ccp_engine_flags"): w(rng.getrandbits(16)),
-            ram("ccp_e79e"): w(rng.getrandbits(16) | rng.choice((0x4000, 0x4000, 0x4000, 0)))}
+            ram("bl_selftest"): w(rng.getrandbits(16) | rng.choice((0x4000, 0x4000, 0x4000, 0)))}
 
 
 TESTS = [Case("CCP_DAQ_BuildDTO", dto, returns=("RL4",), runs=5000),

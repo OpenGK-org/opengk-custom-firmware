@@ -74,7 +74,7 @@ def lam_lim(rng):
 
 
 def flags(rng):
-    return {ram("lv_ch"): w(rng.getrandbits(16)), ram("ccp_e79e"): w(rng.getrandbits(16))}
+    return {ram("lv_ch"): w(rng.getrandbits(16)), ram("bl_selftest"): w(rng.getrandbits(16))}
 
 
 TESTS = [Case("Diag_CAN_BusOff", bus_off, returns=("P6",), runs=10000),

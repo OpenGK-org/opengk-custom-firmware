@@ -123,7 +123,7 @@ void CCP_Start(void)
 {
     unsigned char i;
 
-    U8(ccp_res_avail) = (U16(ccp_e79e) & 0x4000) ? 2 : 0x43;
+    U8(ccp_res_avail) = (U16(bl_selftest) & 0x4000) ? 2 : 0x43;
     if (U8(ccp_resume) != 0) {
         U8(ccp_s_status) = 4;
         for (i = 0; i < 6; i++)

@@ -6,7 +6,7 @@
  * (Diag_Lam_Lim_d1cc, DTC 0D1CCH: the faults that inhibit it, then the
  * coolant temperature against its minimum once the thermostat's diagnosis
  * runs), and the CCP's helpers: the seed (a constant, 54454544H; it sets
- * lv_ch bit 2), the key checks for CAL (unless ccp_e79e bit 14), DAQ and
+ * lv_ch bit 2), the key checks for CAL (unless bl_selftest bit 14), DAQ and
  * PGM and SELECT_CAL_PAGE's (always 1), ADDRSEL2's setting on CAL's unlock.
  *
  * All far. Callers read R4 (R4:R5 CCP_Seed's, which the
@@ -162,7 +162,7 @@ unsigned long CCP_Seed(void)
 
 unsigned CCP_Key_Ok_Cal(void)
 {
-    return (U16(ccp_e79e) & 0x4000) == 0;
+    return (U16(bl_selftest) & 0x4000) == 0;
 }
 
 unsigned CCP_Key_Ok_Daq(void)
