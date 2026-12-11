@@ -65,8 +65,8 @@ void Diag_VS_Purge_Cond(void)
 /* the MAF set point, and its high byte */
 void Calc_maf_sp_hb(void)
 {
-    W(lv_maf_f7c4) = maf_sp;
-    maf_sp_hb = ZS_U8(lv_maf_f7c5);
+    W(maf_sp_sam) = maf_sp;
+    maf_sp_hb = ZS_U8(maf_sp_sam_byte_1_);
 }
 
 static void nop(void)

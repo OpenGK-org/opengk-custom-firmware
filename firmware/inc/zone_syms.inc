@@ -930,7 +930,7 @@ carb_cod_vls_up_1_puc        EQU  0C4B1H
 carb_cod_vls_up_1_stk        EQU  0C4B2H
 ;@a2l MEASUREMENT UBYTE conv=cv_none_70
 carb_cod_vls_up_1_plaus      EQU  0C4B3H
-lv_maf_c4b4                  EQU  0C4B4H
+carb_cod_p1134               EQU  0C4B4H
 ;@a2l MEASUREMENT UBYTE conv=cv_none_70
 carb_cod_vls_frq_1           EQU  0C4B5H
 ;@a2l MEASUREMENT UBYTE conv=cv_none_69
@@ -2367,7 +2367,7 @@ map_fg                       EQU  0CC4EH
 map                          EQU  0CC50H
 ;@a2l MEASUREMENT SWORD conv=cv_hpa_per_ms_2 fmt=7.3
 map_drv1                     EQU  0CC52H
-lv_maf_cc54                  EQU  0CC54H
+maf_kgh_prev                 EQU  0CC54H
 ;@a2l MEASUREMENT UWORD conv=cv_kg_per_h_2 fmt=7.2
 maf_kgh                      EQU  0CC56H
 ;@a2l MEASUREMENT SWORD conv=cv_mg_per_stk_8 fmt=5.2
@@ -4280,8 +4280,8 @@ cam_ref_ivvt_in_1_backup     EQU  0F7BEH
 cam_ad_ivvt_in_1_backup      EQU  0F7C0H
 cp_vsdiag_lim                EQU  0F7C2H
 cp_vsdiag_lim_byte_1_        EQU  0F7C3H
-lv_maf_f7c4                  EQU  0F7C4H
-lv_maf_f7c5                  EQU  0F7C5H
+maf_sp_sam                   EQU  0F7C4H
+maf_sp_sam_byte_1_           EQU  0F7C5H
 lamb_sp_cp                   EQU  0F7C6H
 cp_vsdiag_acc0               EQU  0F7C8H
 cp_vsdiag_acc1               EQU  0F7CAH

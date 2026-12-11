@@ -80,7 +80,7 @@ void Calc_MAF_Variables(void)
     unsigned sel = TST(lv_cp_set_close, 14) ? maf_kgh_mes : maf_mdl_mv;
     unsigned last;
 
-    ZS_U16(lv_maf_cc54) = maf_kgh;
+    ZS_U16(maf_kgh_prev) = maf_kgh;
     maf_kgh = sel;
     Calc_Prs_Up_Thr();
     Calc_MAF_Mdl();

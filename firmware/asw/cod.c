@@ -73,7 +73,7 @@ void Diag_Coding_MAF_TPS_Plaus(void)
     STATUS(carb_cod_vls_up_1_puc, 0x15);
     STATUS(carb_cod_vls_up_1_stk, 0x16);
     STATUS(carb_cod_vls_up_1_plaus, 0x14);
-    STATUS(lv_maf_c4b4, 0x20);
+    STATUS(carb_cod_p1134, 0x20);
     STATUS(carb_cod_vls_frq_1, 0x21);
     STATUS(carb_cod_vls_down_1, 0x18);
     STATUS(carb_cod_vls_down_1_puc, 0x19);
