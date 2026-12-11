@@ -108,7 +108,7 @@ void _near Calc_AirCharge_Model(void)
         e = 0;
     maf_fg_cyl = Sat_Sub_U16(Mul_Shift_U16_Sat32(eff_vol_slop, map_fg, 11), eff_vol_ofs);
     maf_fg_cyl_stk = per_stroke(maf_fg_cyl);
-    f = Mul_Frac_U16_Sat(t_seg_av, (unsigned)ZS_U8(g_c322) << 5);
+    f = Mul_Frac_U16_Sat(t_seg_av, (unsigned)ZS_U8(pred_fac) << 5);
     map_egr_pred = (unsigned)Mul_S16_Hi((int)((unsigned)map_egr_drv1 + (unsigned)e), f) + map_egr;
     map_egr_drv1 = e;
     t = Sat_Add_S16_v2(map, Mul_S16_Hi(Sat_Add_S16(map_drv1, drv1_z), f));

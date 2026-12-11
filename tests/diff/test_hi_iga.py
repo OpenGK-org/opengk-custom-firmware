@@ -7,7 +7,7 @@ test_ti_hom), the timers stopped, conf_vs 0-2 (above 2, Calc_VS_ConfLearn
 reads both speed sensors) and its structure (p_vs_meas, 0CDECH) with its
 pointers into RAM (+6, +8 the capture bytes, +0AH a 16-word ring; random,
 Acq_VehicleSpeed writes anywhere). The rings' indices 0-1FH, equal or next
-to each other (a full ring); the counters (lv_iga_f4c8, g_f4c9, g_f4ca,
+to each other (a full ring); the counters (lv_iga_f4c8, ctr_task_tq_conv, t_cpu_load_max_dly,
 cycnr_hys_pu, t_pl_diagcp) on 0, 1 or random; the flags random.
 """
 import os
@@ -38,7 +38,7 @@ def inputs(rng):
          ram("seg_nr"): b(rng.randrange(4)),
          ram("idx_knk_load_zone"): b(rng.choice((0, 1, 2, 3, rng.getrandbits(8)))),
          ram("lv_iga_f4c8"): b(rng.choice((0, 1, rng.getrandbits(8)))),
-         ram("g_f4c9"): b(rng.getrandbits(8)), ram("g_f4ca"): b(rng.choice((0, 1, rng.getrandbits(8)))),
+         ram("ctr_task_tq_conv"): b(rng.getrandbits(8)), ram("t_cpu_load_max_dly"): b(rng.choice((0, 1, rng.getrandbits(8)))),
          ram("cycnr_hys_pu"): w(rng.choice((0, 1, 2, rng.getrandbits(16)))),
          ram("t_pl_diagcp"): w(rng.choice((0, 1, rng.getrandbits(16)))),
          ram("cp_state"): w(rng.choice((4, 5, rng.getrandbits(16)))),

@@ -144,14 +144,14 @@ void _near Acq_TIA_Mes(void)
         tia_max_tia_plaus_diag = tia;
 
     if (!TST(ISA, 5) || vs >= c_vs_tia_plaus) {
-        ZS_U8(g_c355) = c_t_vs_tia_plaus;
+        ZS_U8(t_vs_tia_plaus) = c_t_vs_tia_plaus;
         return;
     }
-    if (ZS_U8(g_c355) > 1) {
-        ZS_U8(g_c355)--;
+    if (ZS_U8(t_vs_tia_plaus) > 1) {
+        ZS_U8(t_vs_tia_plaus)--;
         return;
     }
-    ZS_U8(g_c355) = 0;
+    ZS_U8(t_vs_tia_plaus) = 0;
     r = 0;
     if ((unsigned char)subtract_r12_r13_negate_if_not_rets_r4(tia, tia_st) < c_tia_plaus_diag) {
         unsigned char spread = subtract_r12_r13_negate_if_not_rets_r4(tia_max_tia_plaus_diag,

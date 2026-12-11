@@ -1,14 +1,14 @@
 /*
  * The manifold tuning valve (MTV): its variant flag (lv_conf_mtv bit 3,
- * c_conf_mtv), the requested position (g_c24a: c_mtv_req 1 the whole
+ * c_conf_mtv), the requested position (mtv_req: c_mtv_req 1 the whole
  * travel, else 0; lv_inh_fsd_cp bit 0), and its state machine
  * (Calc_Fac_MTV, a task of the table at 0A22A4H): 0 the initialisation
  * (the motor driven to its end stop on P8.4, released when the position
  * switch P3.1 settles: the position from P3.1 and P6.5 in mtv_pos_sr),
  * 1 waiting for a new request, 2 and 3 driving towards it (P8.2 the
- * direction), each with its hold and operate timers g_c938/g_c93a; the
+ * direction), each with its hold and operate timers t_mtv_hold/t_mtv_operate; the
  * travel counted in mtv_ctr, fac_mtv its fraction of c_mtv_ctr_max, the
- * restarts in g_c249.
+ * restarts in ctr_mtv_restart.
  *
  * The motor's image bits in imob_fda0 (4: on, 2: the direction) are
  * written with the port bits, as the assembly did. All far; callers read
@@ -29,11 +29,11 @@ void Calc_Fac_MTV(void) __asm__("CALC_FAC_MTV");
 #define P6 ZS_SFR16(P6_FFCC)
 #define P8 (*(volatile unsigned *)0xFFD4U)
 #define SWITCH TST(P3, 1)                               /* the position switch */
-#define HOLD U16(g_c938)
-#define OPERATE U16(g_c93a)
+#define HOLD U16(t_mtv_hold)
+#define OPERATE U16(t_mtv_operate)
 #define ST U8(st_mtv)
 #define THD U8(thd_mtv)
-#define REQ U8(g_c24a)
+#define REQ U8(mtv_req)
 #define MAX c_mtv_ctr_max
 
 /* the motor: on (bit 4) and its direction (bit 2), image and port */
@@ -75,7 +75,7 @@ void Calc_Fac_MTV(void)
     if (!TST(lv_conf_mtv, 3))
         return;
     if (c > MAX) {
-        U8(g_c249)++;
+        U8(ctr_mtv_restart)++;
         Calc_MTV_Ctr();
     } else {
         U16(fac_mtv) = Div_Frac_U16_Q16(c, MAX);
@@ -148,7 +148,7 @@ void Calc_Fac_MTV(void)
     case 2:                                             /* driving down */
         if (OPERATE == 0) {
             Calc_MTV_Ctr();
-            U8(g_c249)++;
+            U8(ctr_mtv_restart)++;
             return;
         }
         if (U8(vb) > c_vb_min_mtv)
@@ -175,7 +175,7 @@ void Calc_Fac_MTV(void)
     case 3:                                             /* driving up */
         if (OPERATE == 0) {
             Calc_MTV_Ctr();
-            U8(g_c249)++;
+            U8(ctr_mtv_restart)++;
             return;
         }
         if (U8(vb) > c_vb_min_mtv)

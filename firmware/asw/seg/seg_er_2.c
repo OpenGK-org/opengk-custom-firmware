@@ -64,12 +64,12 @@ void _near Calc_IV_Off_ER(void)
         return;
     if (TST(lv_pl, 2) && !TST(IGA, 2) && ZS_U8(iv_off_er) == 0x0F && n_32 < c_n_seg_t_ad_max_er &&
         n_32 > c_n_seg_t_ad_min_er && Abs_S16(drv1_er) < c_seg_t_ad_cor_drv1_max_er &&
-        !TST(lv_er_carb_b4, 4) && !TST(lv_er_carb_b4, 6) && ZS_U8(g_c3b8) == 0) {
+        !TST(lv_er_carb_b4, 4) && !TST(lv_er_carb_b4, 6) && ZS_U8(t_seg_ad_dly) == 0) {
         _putbit(1, ACT, 14);
         return;
     }
     if (TST(ACT, 14))
-        ZS_U8(g_c3b8) = c_t_seg_ad_dly;
+        ZS_U8(t_seg_ad_dly) = c_t_seg_ad_dly;
     _putbit(0, ACT, 14);
     _putbit(1, IGA, 3);
 }
@@ -227,7 +227,7 @@ void _near Calc_ER_Av_Seg(void)
         Get_IP_Word_Y_Axis(CAL_AT(ldpm_n__thd_er), ZS_U16(mis_crank_seg));
         Get_IP_Word_X_Axis(CAL_AT(ldpm_maf__thd_er), ZS_U16(mis_maf_in));
         th = (int)(AT ? Get_IP_Word_3D_Table(CAL_AT(ip_thd_er_at)) : Get_IP_Word_3D_Table(CAL_AT(ip_thd_er_mt)));
-        th = Mul_S16_Q9_Sat(th, ZS_U8(g_c3b5));
+        th = Mul_S16_Q9_Sat(th, ZS_U8(fac_thd_er_tco_ch));
         if (!TST(IGA, 0))
             th = Sat_Sub_S16_Min(th, (int)Mul_U16_Hi(seg_t_cor, fac_thd_ad_er));
         if (ZS_U8(mis_er_cfg) != 0x0F) {

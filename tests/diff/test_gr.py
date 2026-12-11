@@ -32,7 +32,7 @@ def inputs(rng):
     vsmin = rng.getrandbits(8)
     grd = rng.randint(-128, 127)
     v = {ram("gr_mt"): b(gear()), ram("gr_sub"): b(gear()), ram("gr_sub_prev"): b(gear()), ram("gr_mt_last"): b(gear()),
-         ram("g_c2ba"): b(gear()), ram("gear"): b(gear()),
+         ram("gr_mt_prev"): b(gear()), ram("gear"): b(gear()),
          ram("t_plaus_gr"): b(rng.choice(dly + [rng.getrandbits(8)])),
          ram("t_not_plaus_gr"): b(rng.choice(dly + [rng.getrandbits(8)])),
          ram("t_gr_chg_lim"): b(rng.choice(dly + [rng.getrandbits(8)])),
@@ -48,7 +48,7 @@ def inputs(rng):
          ram("maf_word"): w(rng.getrandbits(16)), ram("toil"): b(rng.getrandbits(8)),
          ram("tqi_req_driv"): w(rng.getrandbits(16)),
          ram("n_dif_ref_lpf_aj"): w(rng.choice((rng.randint(-300, 300), rng.getrandbits(16)))),
-         ram("g_ca92"): w(rng.choice((rng.randint(-300, 300), rng.getrandbits(16)))),
+         ram("n_dif_ref_lpf_aj_prev"): w(rng.choice((rng.randint(-300, 300), rng.getrandbits(16)))),
          ram("n_vs_ratio_fil"): w(rng.getrandbits(16)), ram("n_gear_shift_beg"): w(rng.getrandbits(16)),
          ram("can_gear_tcu"): b(rng.getrandbits(8)),
          "cal": {cal("c_gear_dly_1"): b(dly[0]), cal("c_gear_dly_2"): b(dly[1]), cal("c_gear_dly_3"): b(dly[2]),

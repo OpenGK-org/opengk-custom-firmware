@@ -1,7 +1,7 @@
 /*
  * Distance with the MIL on (ctr_km_mil_on: the high word of a 32-bit
  * count of speed pulses over vs_fac), kept in the NVM block at 5C6H with
- * its state byte g_c223 (1: counting) at 5CAH and the xor_routine sum at
+ * its state byte state_km_mil_on (1: counting) at 5CAH and the xor_routine sum at
  * 5CCH; also the purge adaptation save of 1FAH. Replaces diag_s5c6.a66.
  * The saves write the sum from a word on the user stack, which the
  * elevated write only records (bl_exec_src_ptr); where the C keeps it
@@ -15,9 +15,9 @@
 #include "asw/diag/diag.h"
 #include "bits.h"
 
-#define state ZS_U8(g_c223)
-#define dist ZS_U32(g_c6fa)
-#define last ZS_U16(g_c700)
+#define state ZS_U8(state_km_mil_on)
+#define dist ZS_U32(dist_mil_on)
+#define last ZS_U16(vs_pulses_mil_on_last)
 /* the speed pulse counter: p_vs_meas -> its record, +4 -> the counter */
 #define PULSES (**(unsigned **)(ZS_U16(p_vs_meas) + 4))
 
@@ -62,7 +62,7 @@ void Calc_Fcut_State(void)
     } else {
         _putbit(0, lv_fcut_fast, 15);
     }
-    ctr_km_mil_on = ZS_U16(g_c6fc);
+    ctr_km_mil_on = ZS_U16(dist_mil_on_hi);
 }
 
 void NVM_Restore_s5c6(void)
@@ -71,9 +71,9 @@ void NVM_Restore_s5c6(void)
         Reset__ctr_km_mil_on_166();
         return;
     }
-    ZS_U16(g_c6fa) = NVM_U16(0x5C6);
-    ZS_U16(g_c6fc) = NVM_U16(0x5C8);
-    ctr_km_mil_on = ZS_U16(g_c6fc);
+    ZS_U16(dist_mil_on) = NVM_U16(0x5C6);
+    ZS_U16(dist_mil_on_hi) = NVM_U16(0x5C8);
+    ctr_km_mil_on = ZS_U16(dist_mil_on_hi);
     state = NVM_U8(0x5CA);
     _putbit(0, lv_fcut_fast, 15);
 }
@@ -88,8 +88,8 @@ void NVM_Save_s5c6(void)
 void Reset__ctr_km_mil_on_166(void)
 {
     ctr_km_mil_on = 0;
-    ZS_U16(g_c6fa) = 0;
-    ZS_U16(g_c6fc) = 0;
+    ZS_U16(dist_mil_on) = 0;
+    ZS_U16(dist_mil_on_hi) = 0;
     state = 1;
     _putbit(0, lv_fcut_fast, 15);
 }

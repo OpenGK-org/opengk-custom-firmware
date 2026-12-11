@@ -7,7 +7,7 @@
  * time, at least 1 up or -1 down. lv_carb_err bit 0 a transient running,
  * 1 the speed gradient past its threshold in range 2, 2 the last idle flag
  * in range 1. And the oil temperature model (toil_mdl, 32 bits with
- * g_c980). Replaces tra.a66. Callers read no registers afterwards
+ * toil_mdl_lo). Replaces tra.a66. Callers read no registers afterwards
  * (tools/callers.py).
  */
 #include <c166.h>
@@ -22,7 +22,7 @@ void Calc_TQ_Tra_Ramp(void) __asm__("CALC_TQ_TRA_RAMP");
 #define cdn lv_cdn_diag_maf_dif_ch_int
 #define STATE ZS_U16(tq_req_tra_state)
 #define RANGE ZS_U16(tq_range)
-#define TOIL ZS_U32(g_c980)                             /* high word toil_mdl */
+#define TOIL ZS_U32(toil_mdl_lo)                             /* high word toil_mdl */
 #define CLU tq_req_tra_clu
 #define OLD tq_req_tra_old_clu
 #define STEP ZS_S16(st_tq_tra_ramp)

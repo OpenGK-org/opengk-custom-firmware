@@ -6,7 +6,7 @@
  * Per segment (seg_nr_er) at 0C538H the scaled roughness, at 0C540H its
  * filtered value (a long), at 0C550H the deviation and at 0C558H
  * (er_std_0_..3_) the weighted deviation. The average er_std_av is the
- * long g_c534 (low word) : er_std_av_sword_1_. lv_ct bits: 0 the clutch
+ * long er_std_av_lo (low word) : er_std_av_sword_1_. lv_ct bits: 0 the clutch
  * request below the idle threshold, 1 the adaptation learns, 2 at its
  * limit, 3 it runs, 4/5 the roughness disturbed, 6 initialised. The flag
  * bits are written with _putbit (BSET/BCLR). Callers read no registers
@@ -23,8 +23,8 @@ void Calc_IGA_ER_Adapt(void) __asm__("CALC_IGA_ER_ADAPT");
 
 #define ct lv_ct
 #define tco_fac  ZS_U8(lv_tco_c204)
-#define std_av_lo ZS_U16(g_c534)
-#define std_av    ZS_U32(g_c534)        /* er_std_av_sword_1_ : g_c534 */
+#define std_av_lo ZS_U16(er_std_av_lo)
+#define std_av    ZS_U32(er_std_av_lo)        /* er_std_av_sword_1_ : er_std_av_lo */
 #define ER_RAW  ((int *)0xC538U)        /* per segment */
 #define ER_FIL  ((unsigned long *)0xC540U)
 #define ER_DEV  ((int *)0xC550U)

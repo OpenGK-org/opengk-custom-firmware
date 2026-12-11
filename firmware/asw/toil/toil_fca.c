@@ -19,7 +19,7 @@
 #define bus lv_can_bus_off_err
 #define mwss lv_err_pres_mwss
 #define mdl toil_mdl_byte_3_
-#define peak ZS_U8(g_c26f)
+#define peak ZS_U8(toil_mdl_max)
 #define result ZS_U8(dtc_test_result)
 #define grp_can ZS_U16(dtc_st_grp_can)
 

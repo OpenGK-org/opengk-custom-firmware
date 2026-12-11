@@ -83,7 +83,7 @@ void Calc_ER_Seg_Nr(void)
 
 void Lookup_Dc3b5_TqAddCh(void)
 {
-    ZS_U8(g_c3b5) = Get_IP_Byte_3D_Table_DWord_XWord_YByte(IP3D(TST(abs_def, 4) ? 0x5088 : 0x507C), tco,
+    ZS_U8(fac_thd_er_tco_ch) = Get_IP_Byte_3D_Table_DWord_XWord_YByte(IP3D(TST(abs_def, 4) ? 0x5088 : 0x507C), tco,
                                                           (unsigned)tq_add_ch + 0x8000U);
 }
 
@@ -108,8 +108,8 @@ void Calc_Mis_FadeOut_TPS(void)
 
 void Dec_Dc3b8(void)
 {
-    if (ZS_U8(g_c3b8) != 0)
-        ZS_U8(g_c3b8)--;
+    if (ZS_U8(t_seg_ad_dly) != 0)
+        ZS_U8(t_seg_ad_dly)--;
 }
 
 /* each cylinder's average: (9 * average + new count) / 10 */

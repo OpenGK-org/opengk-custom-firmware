@@ -54,7 +54,7 @@ def inputs(rng):
          ram("amp_ad"): w(rng.getrandbits(16)), ram("amp"): w(rng.getrandbits(16)),
          ram("seg_ctr_amp_ad"): w(rng.choice((seg, seg - 1, rng.getrandbits(16)))),
          ram("seg_ctr_amp_ad_pl"): w(rng.choice((segpl - 1, 0, rng.getrandbits(16)))),
-         ram("g_cc9e"): w(sword(rng)), ram("lv_cp_cf90"): w(sword(rng)),
+         ram("ar_red_dif_i_rel_hld"): w(sword(rng)), ram("lv_cp_cf90"): w(sword(rng)),
          ram("tco"): b(rng.getrandbits(8)), ram("lam_bank_1_lam_up_lam_up_carrier"): w(rng.getrandbits(16)),
          ram("maf_kgh"): w(rng.getrandbits(16)), ram("maf_kgh_mmv"): w(rng.getrandbits(16)),
          ram("ar_red_bas_mmv"): w(rng.getrandbits(16)), ram("map_drv1"): w(sword(rng)),

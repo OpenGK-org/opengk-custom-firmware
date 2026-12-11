@@ -52,7 +52,7 @@ void Calc_AirPath_Sp(void)
     ar_red_sp_isa = Sat_Sub_U16(ar_red_sp, ar_red_bas_thr_ivs);
     opg_sp_mdl_bas_isa = Get_IP_Word_3D_Table_DWord_XWord_YWord(IP_OPG_BAS_ISA, n_C93C, ar_red_sp_isa);
     maf_ratio_isa = Div_Frac_U16_Q16(maf_min_cor, maf_max_cor);
-    ZS_U8(g_c21a) = Get_IP_Byte_2D_Table_DWord_YWord(IP_OPG_CRLC, maf_ratio_isa);
-    opg_mdl = Interp_U16(opg_mdl, opg_sp_mdl_bas_isa, (unsigned)ZS_U8(g_c21a) << 8);
+    ZS_U8(crlc_opg_sp_mdl_isa) = Get_IP_Byte_2D_Table_DWord_YWord(IP_OPG_CRLC, maf_ratio_isa);
+    opg_mdl = Interp_U16(opg_mdl, opg_sp_mdl_bas_isa, (unsigned)ZS_U8(crlc_opg_sp_mdl_isa) << 8);
     opg_sp_mdl_isa = opg_mdl < opg_sp_lim_isa ? opg_mdl : opg_sp_lim_isa;
 }

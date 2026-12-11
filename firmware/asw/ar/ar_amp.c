@@ -6,17 +6,17 @@
 #include "cal.h"
 #include "asw/ar/ar.h"
 
-#define g_cc92 ZS_S16(g_cc92)       /* ar_red_ad_add, stored by Reset_Dcc92_06e */
-#define g_cc94 ZS_S16(g_cc94)       /* ar_red_ad_fac, the same */
+#define ADD_PREV ZS_S16(ar_red_ad_add_prev)     /* ar_red_ad_add, stored by Reset_Dcc92_06e */
+#define FAC_PREV ZS_S16(ar_red_ad_fac_prev)     /* ar_red_ad_fac, the same */
 
 /* adapted ambient pressure back to its calibrated start, adaptations cleared */
 void Reset_amp_ad_00c(void)
 {
     amp_ad = c_amp_ini;
     ar_red_ad_add = 0;
-    g_cc92 = 0;
+    ADD_PREV = 0;
     ar_red_ad_fac = 0;
-    g_cc94 = 0;
+    FAC_PREV = 0;
 }
 
 /* the pressure models restarted from the adapted ambient pressure */
@@ -40,14 +40,14 @@ void Reset_amp_mdl_026(void)
    Reset_Dcc92_06e (each halved first, rounding towards minus infinity) */
 void Reset_ar_red_ad_add_048(void)
 {
-    ar_red_ad_add = (ar_red_ad_add >> 1) + (g_cc92 >> 1);
-    ar_red_ad_fac = (ar_red_ad_fac >> 1) + (g_cc94 >> 1);
+    ar_red_ad_add = (ar_red_ad_add >> 1) + (ADD_PREV >> 1);
+    ar_red_ad_fac = (ar_red_ad_fac >> 1) + (FAC_PREV >> 1);
 }
 
 void Reset_Dcc92_06e(void)
 {
-    g_cc92 = ar_red_ad_add;
-    g_cc94 = ar_red_ad_fac;
+    ADD_PREV = ar_red_ad_add;
+    FAC_PREV = ar_red_ad_fac;
 }
 
 void Nop_c4080(void)

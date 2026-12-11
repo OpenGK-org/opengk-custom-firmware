@@ -66,7 +66,7 @@ def iv_off(rng):
             ram("iv_off_er"): b(0x0F if ok or rng.random() < 0.5 else rng.getrandbits(8)),
             ram("n_32"): b(n), ram("drv1_er"): w(d),
             ram("lv_er_carb_b4"): w(rng.getrandbits(16) & (~0x50 if ok else 0xFFFF)),
-            ram("g_c3b8"): b(0 if ok else rng.choice((0, 1, rng.getrandbits(8)))),
+            ram("t_seg_ad_dly"): b(0 if ok else rng.choice((0, 1, rng.getrandbits(8)))),
             ram("lv_act_diagcps"): w(rng.getrandbits(16)), "cal": c}
 
 
@@ -166,7 +166,7 @@ def av_seg(rng):
          ram("lv_act_diagcps"): w(rng.getrandbits(16)),
          ram("lv_iga_dif_max_er"): w(rng.getrandbits(16)),
          ram("mis_crank_seg"): w(rng.getrandbits(16)), ram("mis_maf_in"): w(rng.getrandbits(16)),
-         ram("g_c3b5"): b(rng.choice((0x80, rng.getrandbits(8)))),
+         ram("fac_thd_er_tco_ch"): b(rng.choice((0x80, rng.getrandbits(8)))),
          ram("fac_thd_ad_er"): w(rng.choice((0, rng.getrandbits(16)))),
          ram("mis_er_cfg"): b(rng.choice((0x0F, rng.getrandbits(8)))),
          ram("mis_er_cyl_bit"): b(rng.choice((1, 2, 4, 8))),

@@ -91,7 +91,7 @@ void DriveTrain_Engaged(void)
             t_dt_trans = 0;
         }
     } else if (TST(lv_ch, 6)) {                 /* engaged: open on a shift */
-        int open = B(g_c2ba) != 0 && gr_mt != B(g_c2ba) &&
+        int open = B(gr_mt_prev) != 0 && gr_mt != B(gr_mt_prev) &&
                    (((unsigned)c_n_32_gr_max << 5) < n_C93C || tqi_req_driv < c_tqi_req_driv_gr_min);
 
         if (!open && pv_av < c_pv_av_dt_close_max) {
@@ -126,7 +126,7 @@ void DriveTrain_Engaged(void)
                 else
                     t_dt_trans++;
             } else {
-                d = Sat_Sub_S16(n_dif_ref_lpf_aj, ZS_S16(g_ca92));
+                d = Sat_Sub_S16(n_dif_ref_lpf_aj, ZS_S16(n_dif_ref_lpf_aj_prev));
                 if (pv_av > c_pv_av_dt_open_2_min &&
                     (((int)r < n_dif_ref_lpf_aj && d < c_n_dif_ref_lpf_aj_grd_max) ||
                      ((int)(0U - r) > n_dif_ref_lpf_aj && d > c_n_dif_ref_lpf_aj_grd_min)))
@@ -158,8 +158,8 @@ void DriveTrain_Engaged(void)
         }
         _putbit(TST(lv_pl, 2), lv_ch, 8);
     }
-    W(g_ca92) = n_dif_ref_lpf_aj;
-    B(g_c2ba) = gr_mt;
+    W(n_dif_ref_lpf_aj_prev) = n_dif_ref_lpf_aj;
+    B(gr_mt_prev) = gr_mt;
 }
 
 void Init_GearRatio(void)

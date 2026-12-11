@@ -27,7 +27,7 @@ def inputs(rng):
         w = rng.choice((0, 1, 0xFFFF, 0x8000, 0x7FFF)) if rng.random() < 0.15 else \
             rng.getrandbits(rng.choice((6, 10, 13, 16)))
         v[ram(n)] = w.to_bytes(2, "little")
-    v[ram("g_c322")] = bytes([rng.getrandbits(8)])
+    v[ram("pred_fac")] = bytes([rng.getrandbits(8)])
     if rng.random() < 0.4:
         v["cal"] = {cal("c_pq_thd"): rng.choice((0, 0x8000, 0xF000, 0xFFFF, rng.getrandbits(16))).to_bytes(2, "little")}
     return v

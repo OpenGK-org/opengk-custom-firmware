@@ -40,7 +40,7 @@ def inputs(rng):
          ram("gr_at"): b(rng.choice((1, 1, rng.getrandbits(8)))), ram("gr_mt"): b(rng.getrandbits(8)),
          ram("vs"): b(rng.getrandbits(8)), ram("tia"): b(rng.getrandbits(8)), ram("tco"): b(rng.getrandbits(8)),
          ram("amp"): w(rng.getrandbits(16)), ram("tps"): b(rng.getrandbits(8)), ram("tco_st"): b(rng.getrandbits(8)),
-         ram("lv_iga_cc2b"): b(rng.getrandbits(8)), ram("g_c980"): rng.randbytes(4),
+         ram("lv_iga_cc2b"): b(rng.getrandbits(8)), ram("toil_mdl_lo"): rng.randbytes(4),
          "cal": {cal("c_tq_tra_thd_up_1"): w(up1), cal("c_tq_tra_thd_up_2"): w(up2),
                  cal("c_tq_tra_thd_down_1"): w(dn1), cal("c_tq_tra_thd_down_2"): w(dn2),
                  cal("c_n_grd_thd_neg"): b(rng.choice((grd, grd + 1, rng.getrandbits(8)))),

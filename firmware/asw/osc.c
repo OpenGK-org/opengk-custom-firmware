@@ -6,7 +6,7 @@
  * 9/10) and the roughness adaptation state and memory (bits 11-14).
  * Replaces osc.a66. Calc_ER_Adapt_Precond and Check_ER_Adapt_State return
  * in USR0 (_Bool). drv0_er is a 32-bit value (drv0_er, er_drv0_carry)
- * whose sign change since the last call (g_ca02/g_ca04) restarts the sum.
+ * whose sign change since the last call (drv0_er_prev/er_drv0_carry_prev) restarts the sum.
  * Callers read no registers afterwards (tools/callers.py).
  */
 #include <c166.h>
@@ -161,7 +161,7 @@ void Calc_Drv0_Er_Osc(void)
         drv0_er_thd_osc_sam = 0xFFFF;
         crk_seg_sum_frq_osc = 0;
     } else {
-        if ((ZS_U16(er_drv0_carry) ^ ZS_U16(g_ca04)) & 0x8000) {
+        if ((ZS_U16(er_drv0_carry) ^ ZS_U16(er_drv0_carry_prev)) & 0x8000) {
             Get_IP_Byte_Y_Axis(CAL_AT(ldp_n_32_crk_seg_min_frq_osc), n_32);
             crk_seg_sum_frq_osc = Get_IP_Byte_2D_Table(CAL_AT(ip_crk_seg_min_frq_osc__n_32));
             drv0_er_sum_osc = abs_er();
@@ -173,20 +173,20 @@ void Calc_Drv0_Er_Osc(void)
         drv0_er_thd_osc_sam = THD(seg_nr_er);
         if (crk_seg_sum_frq_osc != 0 && drv0_er_sum_osc > drv0_er_thd_osc_sam && TST(carb, 10)) {
             _putbit(1, carb, 9);
-            ZS_U8(g_c27d) = c_crk_seg_act_osc;
+            ZS_U8(ctr_crk_seg_act_osc) = c_crk_seg_act_osc;
         }
         Get_IP_Byte_Y_Axis(CAL_AT(ldp_n_32_drv0_er_thd_osc), n_32);
         Get_IP_Word_X_Axis(CAL_AT(ldp_maf_drv0_er_thd_osc), maf_word);
         THD(seg_nr_er) = Get_IP_Word_3D_Table(CAL_AT(ip_drv0_er_thd_osc__n_32__maf));
     }
     if (TST(carb, 9)) {
-        if (ZS_U8(g_c27d) != 0)
-            ZS_U8(g_c27d)--;
+        if (ZS_U8(ctr_crk_seg_act_osc) != 0)
+            ZS_U8(ctr_crk_seg_act_osc)--;
         else
             _putbit(0, carb, 9);
     }
-    ZS_U16(g_ca02) = ZS_U16(drv0_er);
-    ZS_U16(g_ca04) = ZS_U16(er_drv0_carry);
+    ZS_U16(drv0_er_prev) = ZS_U16(drv0_er);
+    ZS_U16(er_drv0_carry_prev) = ZS_U16(er_drv0_carry);
 }
 
 void Calc_ER_Adapt_Mem(void)

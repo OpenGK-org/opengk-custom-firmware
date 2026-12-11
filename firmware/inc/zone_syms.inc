@@ -271,7 +271,7 @@ n_grd_fil                    EQU  0C217H
 n_grd_fil_fil                EQU  0C218H
 ;@a2l MEASUREMENT UBYTE conv=cv_pct_2 fmt=4.1
 pv_av                        EQU  0C219H
-g_c21a                       EQU  0C21AH
+crlc_opg_sp_mdl_isa          EQU  0C21AH
 ;@a2l MEASUREMENT UBYTE conv=cv_degc_6 fmt=3.0
 tmag_ivvt                    EQU  0C21BH
 lv_ivvt_c21c                 EQU  0C21CH
@@ -285,7 +285,7 @@ lam_sum_cp                   EQU  0C220H
 lam_p_sum_cp                 EQU  0C221H
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=4.0
 cps_ad_step_ctr              EQU  0C222H
-g_c223                       EQU  0C223H
+state_km_mil_on              EQU  0C223H
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=3.0
 state_dc_rbm                 EQU  0C225H
 cnt_prescale_rbm             EQU  0C226H
@@ -342,9 +342,9 @@ g_c244                       EQU  0C244H
 ;@a2l MEASUREMENT UBYTE conv=cv_degc_3 fmt=6.2
 temp_ls_ini                  EQU  0C245H
 lv_iga_c246                  EQU  0C246H
-g_c247                       EQU  0C247H
-g_c249                       EQU  0C249H
-g_c24a                       EQU  0C24AH
+t_lshpwm_up_fast_vb_cor      EQU  0C247H
+ctr_mtv_restart              EQU  0C249H
+mtv_req                      EQU  0C24AH
 ;@a2l MEASUREMENT UBYTE conv=cv_rpm fmt=4.0
 n_32                         EQU  0C24BH
 ;@a2l MEASUREMENT SBYTE conv=cv_rpm_per_s fmt=5.0
@@ -410,7 +410,7 @@ toil_max                     EQU  0C26CH
 toil_mes                     EQU  0C26DH
 ;@a2l MEASUREMENT UBYTE conv=cv_degc_6 fmt=3.0
 toil_stop                    EQU  0C26EH
-g_c26f                       EQU  0C26FH
+toil_mdl_max                 EQU  0C26FH
 ;@a2l MEASUREMENT UBYTE conv=cv_degc_5 fmt=3.0
 toil_mes_dif_diag            EQU  0C270H
 ;@a2l MEASUREMENT UBYTE conv=cv_degc_5 fmt=3.0
@@ -437,7 +437,7 @@ fac_ch_red_cor               EQU  0C27AH
 fac_ch_red_acin              EQU  0C27BH
 ;@a2l MEASUREMENT UBYTE conv=cv_none_2 fmt=6.4
 fac_wf_vo_fdout              EQU  0C27CH
-g_c27d                       EQU  0C27DH
+ctr_crk_seg_act_osc          EQU  0C27DH
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=3.0
 crk_seg_sum_frq_osc          EQU  0C27EH
 ;@a2l MEASUREMENT UBYTE conv=cv_none_82
@@ -514,7 +514,7 @@ g_c2b6                       EQU  0C2B6H
 state_fuel_req               EQU  0C2B8H
 ;@a2l MEASUREMENT UBYTE conv=cv_s_4 fmt=4.2
 t_dt_trans                   EQU  0C2B9H
-g_c2ba                       EQU  0C2BAH
+gr_mt_prev                   EQU  0C2BAH
 ;@a2l MEASUREMENT UBYTE conv=cv_s_4 fmt=4.2
 t_n_rise_gear_shift          EQU  0C2BBH
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=3.0
@@ -667,7 +667,7 @@ lv_maf_c31f                  EQU  0C31FH
 maf_fac_alti_mmv             EQU  0C320H
 ;@a2l MEASUREMENT UBYTE conv=cv_mg_per_stk fmt=4.0
 maf_alti_cor                 EQU  0C321H
-g_c322                       EQU  0C322H
+pred_fac                     EQU  0C322H
 ;@a2l MEASUREMENT UBYTE conv=cv_v_3 fmt=5.2
 vb_mmv                       EQU  0C323H
 ;@a2l MEASUREMENT UBYTE conv=cv_rpm fmt=4.0
@@ -677,7 +677,7 @@ tco_prev_idle                EQU  0C325H
 fac_int_teg_maf_sa           EQU  0C326H
 teg_fac_tmp                  EQU  0C327H
 lv_ti_c328                   EQU  0C328H
-g_c329                       EQU  0C329H
+ti_fac_not_cat               EQU  0C329H
 lv_tq_c32a                   EQU  0C32AH
 lv_lam_c32b                  EQU  0C32BH
 ;@a2l MEASUREMENT UBYTE conv=cv_none_2 fmt=5.3
@@ -739,7 +739,7 @@ tia_max_tia_plaus_diag       EQU  0C352H
 state_rbm_tco_stuck          EQU  0C353H
 ;@a2l MEASUREMENT UBYTE conv=cv_none_3 fmt=1.0
 state_rbm_tco_stuck_rng      EQU  0C354H
-g_c355                       EQU  0C355H
+t_vs_tia_plaus               EQU  0C355H
 lv_tco_c356                  EQU  0C356H
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=4.0
 ctr_tps_noise                EQU  0C357H
@@ -879,10 +879,10 @@ state_rbm_lsh_up_obd2        EQU  0C3B2H
 er_igc_dur_iv_sum            EQU  0C3B3H
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=2.0 mask=0xF
 mis_state_er                 EQU  0C3B4H
-g_c3b5                       EQU  0C3B5H
+fac_thd_er_tco_ch            EQU  0C3B5H
 mis_iga_dif_ctr              EQU  0C3B6H
 mis_segt_inh                 EQU  0C3B7H
-g_c3b8                       EQU  0C3B8H
+t_seg_ad_dly                 EQU  0C3B8H
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=3.0
 iv_off_er                    EQU  0C3B9H
 mis_er_cfg                   EQU  0C3BEH
@@ -1087,7 +1087,7 @@ conf_acp                     EQU  0C52FH
 div_acp_avg                  EQU  0C530H
 ;@a2l MEASUREMENT UWORD conv=cv_none fmt=5.0
 iga_er_ad_cor_dly_ctr        EQU  0C532H
-g_c534                       EQU  0C534H
+er_std_av_lo                 EQU  0C534H
 ;@a2l MEASUREMENT SWORD conv=cv_1_per_s2 fmt=7.2
 er_std_av_sword_1_           EQU  0C536H
 ;@a2l MEASUREMENT SWORD conv=cv_1_per_s2 fmt=7.2
@@ -1169,7 +1169,7 @@ n_dif_max_lim                EQU  0C5A8H
 tq_n_max_inp_i               EQU  0C5AAH
 ;@a2l MEASUREMENT SLONG conv=cv_nm_8 fmt=12.7
 tq_n_max_dif_i               EQU  0C5ACH
-g_c5ae                       EQU  0C5AEH
+tq_n_max_dif_i_hi            EQU  0C5AEH
 ;@a2l MEASUREMENT SWORD conv=cv_nm_2 fmt=7.2
 tq_n_max_dif_p               EQU  0C5B0H
 ;@a2l MEASUREMENT SWORD conv=cv_nm_2 fmt=7.2
@@ -1484,11 +1484,11 @@ cppwm_add_ad                 EQU  0C6F4H
 t_cps_ad                     EQU  0C6F6H
 ;@a2l MEASUREMENT UWORD conv=cv_km fmt=6.0
 ctr_km_mil_on                EQU  0C6F8H
-g_c6fa                       EQU  0C6FAH
-g_c6fc                       EQU  0C6FCH
+dist_mil_on                  EQU  0C6FAH
+dist_mil_on_hi               EQU  0C6FCH
 ;@a2l MEASUREMENT UWORD conv=cv_km fmt=5.0
 vs_pulse_nr                  EQU  0C6FEH
-g_c700                       EQU  0C700H
+vs_pulses_mil_on_last        EQU  0C700H
 ;@a2l MEASUREMENT UWORD conv=cv_none fmt=5.0
 ctr_igk_cyc_rbm              EQU  0C702H
 ;@a2l MEASUREMENT UWORD conv=cv_none fmt=5.0
@@ -1923,8 +1923,8 @@ pq_min_avl                   EQU  0C932H
 pq_max_avl                   EQU  0C934H
 ;@a2l MEASUREMENT UWORD conv=cv_none_16 fmt=5.3
 fac_mtv                      EQU  0C936H
-g_c938                       EQU  0C938H
-g_c93a                       EQU  0C93AH
+t_mtv_hold                   EQU  0C938H
+t_mtv_operate                EQU  0C93AH
 ;@a2l MEASUREMENT UWORD conv=cv_rpm_3 fmt=4.0 name=n
 n_C93C                       EQU  0C93CH
 ;@a2l MEASUREMENT UWORD conv=cv_ms fmt=7.3
@@ -1977,7 +1977,7 @@ lv_ti_c97a                   EQU  0C97AH
 v_toil_adc                   EQU  0C97CH
 ;@a2l MEASUREMENT UWORD conv=cv_none_92 fmt=7.5
 rate_rbm_toil_stuck          EQU  0C97EH
-g_c980                       EQU  0C980H
+toil_mdl_lo                  EQU  0C980H
 toil_mdl                     EQU  0C982H
 ;@a2l MEASUREMENT UBYTE conv=cv_degc_6 fmt=3.0
 toil_mdl_byte_3_             EQU  0C983H
@@ -2069,8 +2069,8 @@ crk_mis_seg_max_osc          EQU  0C9F4H
 drv0_er_sum_osc              EQU  0C9F6H
 ;@a2l MEASUREMENT UWORD conv=cv_us fmt=5.0
 drv0_er_thd_osc_sam          EQU  0CA00H
-g_ca02                       EQU  0CA02H
-g_ca04                       EQU  0CA04H
+drv0_er_prev                 EQU  0CA02H
+er_drv0_carry_prev           EQU  0CA04H
 ;@a2l MEASUREMENT SWORD conv=cv_none_24 fmt=5.2
 lamb_er_ad_mem               EQU  0CA06H
 imob_eeprom_block_sig        EQU  0CA08H
@@ -2194,7 +2194,7 @@ mis_nr_tdc_er_lw             EQU  0CA8CH
 mis_nr_tdc_er_hw             EQU  0CA8EH
 ;@a2l MEASUREMENT UWORD conv=cv_pct fmt=6.2
 cpu_load_max_word            EQU  0CA90H
-g_ca92                       EQU  0CA92H
+n_dif_ref_lpf_aj_prev        EQU  0CA92H
 ;@a2l MEASUREMENT UWORD conv=cv_rpm_3 fmt=4.0
 n_gear_shift_beg             EQU  0CA94H
 ;@a2l MEASUREMENT UWORD conv=cv_s_4 fmt=6.2
@@ -2442,8 +2442,8 @@ amp_mdl                      EQU  0CC8CH
 amp_mdl_dif_i                EQU  0CC8EH
 ;@a2l MEASUREMENT SWORD conv=cv_hpa fmt=6.2
 amp_mdl_dif_i_mmv            EQU  0CC90H
-g_cc92                       EQU  0CC92H
-g_cc94                       EQU  0CC94H
+ar_red_ad_add_prev           EQU  0CC92H
+ar_red_ad_fac_prev           EQU  0CC94H
 lv_maf_cc96                  EQU  0CC96H
 ;@a2l MEASUREMENT UWORD conv=cv_kg_per_h_2 fmt=7.2
 maf_mdl                      EQU  0CC98H
@@ -2451,7 +2451,7 @@ maf_mdl                      EQU  0CC98H
 map_mdl                      EQU  0CC9AH
 ;@a2l MEASUREMENT SWORD conv=cv_pct fmt=5.3
 ar_red_dif_p_rel             EQU  0CC9CH
-g_cc9e                       EQU  0CC9EH
+ar_red_dif_i_rel_hld         EQU  0CC9EH
 lv_maf_cca0                  EQU  0CCA0H
 lv_maf_cca2                  EQU  0CCA2H
 lv_maf_cca4                  EQU  0CCA4H
@@ -3652,8 +3652,8 @@ maf_hb                       EQU  0F4C6H
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=3.0
 pwl_dly_ctr                  EQU  0F4C7H
 lv_iga_f4c8                  EQU  0F4C8H
-g_f4c9                       EQU  0F4C9H
-g_f4ca                       EQU  0F4CAH
+ctr_task_tq_conv             EQU  0F4C9H
+t_cpu_load_max_dly           EQU  0F4CAH
 ;@a2l MEASUREMENT UBYTE conv=cv_degc_11 fmt=3.0
 toil_gb                      EQU  0F4CBH
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=2.0

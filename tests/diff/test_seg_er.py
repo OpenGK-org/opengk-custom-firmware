@@ -22,7 +22,7 @@ REF = "bda0256"     # last commit with the assembly version
 def inputs(rng):
     v = {ram("g_c250"): bytes([rng.randrange(4)]), ram("seg_nr"): bytes([rng.randrange(4)]),
          ram("mis_segt_inh"): bytes([rng.choice((0, 1, rng.getrandbits(8)))]),
-         ram("g_c3b8"): bytes([rng.choice((0, 1, rng.getrandbits(8)))]),
+         ram("t_seg_ad_dly"): bytes([rng.choice((0, 1, rng.getrandbits(8)))]),
          ram("mis_maf_dif_dly"): rng.choice((0, 1, 5, rng.getrandbits(16))).to_bytes(2, "little"),
          ram("can_fd58"): 0, ram("idx_cp_prs_ring"): bytes([rng.randrange(16)]),
          ram("fmy_f_anz"): bytes([rng.randrange(6)]), ram("crc_status"): 0}

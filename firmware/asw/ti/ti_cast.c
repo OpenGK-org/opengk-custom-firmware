@@ -148,11 +148,11 @@ void Calc_TIB(void)
 
     if (!TST(lv_conf_mis, 0)) {                 /* without catalyst */
         Get_IP_Byte_Y_Axis(CAL_AT(sst_tkw_kf_ti_katv_fak), tco);
-        B(g_c329) = Get_IP_Byte_2D_Table(CAL_AT(ip_ti_fac_not_cat__tco));
+        B(ti_fac_not_cat) = Get_IP_Byte_2D_Table(CAL_AT(ip_ti_fac_not_cat__tco));
         Get_IP_Byte_Y_Axis(CAL_AT(sst_n_kf_ti_katv), n_32);
         Get_IP_Byte_X_Axis(CAL_AT(sst_lm_kf_ti_katv), B(lv_iga_cc2b));
         k = Get_IP_Byte_3D_Table(CAL_AT(ip_ti_not_cat__n__maf));
-        tib = Mul_Frac_Sat_x2(Mul_Frac_Sat_x2(base, B(g_c329)), k);
+        tib = Mul_Frac_Sat_x2(Mul_Frac_Sat_x2(base, B(ti_fac_not_cat)), k);
         return;
     }
     if (!TST(lv_cdn_diag_maf_dif_ch_int, 14)) {

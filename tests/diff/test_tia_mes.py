@@ -5,7 +5,7 @@ the range limits, around tia by the gradient limit, or random. The
 condition words random (each bit half the time), the session and
 scheduler bits set in most runs, the plausibility timers 0, 1 or random,
 tco - tco_st on its threshold, t_ast and t_is on theirs, vs on both speed
-limits, the counter g_c355 0, 1, 2 or random, tia's spread on the
+limits, the counter t_vs_tia_plaus 0, 1, 2 or random, tia's spread on the
 plausibility thresholds.
 """
 import os
@@ -60,7 +60,7 @@ def inputs(rng):
          ram("can_fd58"): w(rng.getrandbits(16) | (0x200 if rng.random() < 0.85 else 0)),
          ram("sched_flags2"): w(rng.getrandbits(16) | (0x4000 if rng.random() < 0.85 else 0)),
          ram("t_tco_min_tia_plaus"): w(pick(rng, 0, 0, 1)), ram("lv_tco_c356"): b(pick(rng, 0, 0, 1)),
-         ram("g_c355"): b(pick(rng, 0, 1, 2)), ram("dtc_abc_tia"): b(pick(rng, 0)),
+         ram("t_vs_tia_plaus"): b(pick(rng, 0, 1, 2)), ram("dtc_abc_tia"): b(pick(rng, 0)),
          ram("tia_min_tia_plaus_diag"): b(rng.choice((tia, tia + 1, rng.getrandbits(8)))),
          ram("tia_max_tia_plaus_diag"): b(rng.choice((tia, tia - 1, rng.getrandbits(8)))),
          "cal": c}

@@ -33,9 +33,9 @@ void Queue_LSH_Up_Loop(void)
    run out yet (the counter wraps below 0) */
 void Queue_LSH_Up_PWM(void)
 {
-    unsigned char c = ZS_U8(g_c247);
+    unsigned char c = ZS_U8(t_lshpwm_up_fast_vb_cor);
 
-    ZS_U8(g_c247) = c - 1;
+    ZS_U8(t_lshpwm_up_fast_vb_cor) = c - 1;
     if (!c)
         return;
     ZS_U16(tmr_lsh_up_pwm) = 1;

@@ -26,7 +26,7 @@ def inputs(rng):
          ram("nvm_blk_pag"): (3).to_bytes(2, "little"),
          ram("p_vs_meas"): (0xD600).to_bytes(2, "little"), 0xD604: (0xD610).to_bytes(2, "little"),
          0xD610: rng.getrandbits(16).to_bytes(2, "little"),
-         ram("g_c223"): bytes([rng.choice((0, 1, 1, rng.getrandbits(8)))]),
+         ram("state_km_mil_on"): bytes([rng.choice((0, 1, 1, rng.getrandbits(8)))]),
          ram("conf_vs"): bytes([rng.choice((0, 3, rng.getrandbits(8)))]),
          ram("conf_cp"): bytes([rng.choice((0, 1))]),
          ram("vs_fac"): rng.choice((0, 1, 1000, rng.getrandbits(16))).to_bytes(2, "little")}

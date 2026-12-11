@@ -14,7 +14,7 @@ from difftest import Case                                      # noqa: E402
 
 REF = "1e521a8"     # last commit with the assembly version
 
-WORDS = ("fac_tq_req_clu", "iga_er_ad_cor_dly_ctr", "er_std_av_sword_1_", "g_c534", "maf_word",
+WORDS = ("fac_tq_req_clu", "iga_er_ad_cor_dly_ctr", "er_std_av_sword_1_", "er_std_av_lo", "maf_word",
          "lamb_er_ad_mem", "er_av", "drv1_er", "drv1_er_stnd", "drv1_er_seg_dly_ctr",
          "lv_lam_fd2c", "lv_ct", "lv_carb_err", "lv_err_tps_det", "lv_act_diagcps",
          "lv_cdn_diag_maf_dif_ch_int")

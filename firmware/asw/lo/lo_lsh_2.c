@@ -49,7 +49,7 @@ void Calc_LSH_Up_Init(void)
     ZS_U16(tmr_lsh_up_loop) = 1;
     evlog(0x16);
     if (c_t_lshpwm_up_fast_vb_cor) {
-        ZS_U8(g_c247) = c_t_lshpwm_up_fast_vb_cor;
+        ZS_U8(t_lshpwm_up_fast_vb_cor) = c_t_lshpwm_up_fast_vb_cor;
         ZS_U16(tmr_lsh_up_pwm) = 1;
     }
 }

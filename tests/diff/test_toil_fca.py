@@ -56,7 +56,7 @@ def inputs(rng):
          ram("adc_toil"): w(rng.getrandbits(16)),
          "cal": {cal(n): b(x) for n, x in lim.items()}}
     for n in ("toil_mes_max_diag", "toil_mes_min_diag", "toil_mdl_max_diag", "toil_mdl_min_diag",
-              "toil", "g_c26f", "dtc_toil_sub"):
+              "toil", "toil_mdl_max", "dtc_toil_sub"):
         v[ram(n)] = b(rng.choice((0, 0xFF, rng.getrandbits(8))))
     return v
 

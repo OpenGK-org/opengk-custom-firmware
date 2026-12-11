@@ -268,23 +268,23 @@ void Task_AirPath_ISA(void)
 
 void Task_TqConverter(void)
 {
-    if (B(g_f4c9) & 1) {                        /* every other call */
+    if (B(ctr_task_tq_conv) & 1) {                        /* every other call */
         Calc_TqConverter();
         Calc_TQ_DIF_I_IS();
         Calc_FuelFlow_Add_CP();
-        if ((B(g_f4c9) & 3) == 3)
+        if ((B(ctr_task_tq_conv) & 3) == 3)
             Calc_TQI_Min_Pu();
     }
-    B(g_f4c9)++;
+    B(ctr_task_tq_conv)++;
 }
 
 void Calc_CPU_Load(void)
 {
     if (crc_status & 0x0842) {                  /* the checksum running: start again */
         cpu_load_max_word = 0;
-        B(g_f4ca) = 0x1E;
-    } else if (B(g_f4ca) != 0) {
-        B(g_f4ca)--;
+        B(t_cpu_load_max_dly) = 0x1E;
+    } else if (B(t_cpu_load_max_dly) != 0) {
+        B(t_cpu_load_max_dly)--;
     } else if (cpu_load > cpu_load_max_word) {
         cpu_load_max_word = cpu_load;
     }

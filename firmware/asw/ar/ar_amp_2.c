@@ -267,11 +267,11 @@ void Calc_AMP_Mdl_Dif_I(void)
 {
     amp_mdl_dif_i_mmv = Interp_S16(amp_mdl_dif_i_mmv, amp_mdl_dif_i >> 3, (unsigned)c_crlc_amp_mdl_dif_i_mmv << 8);
     if (!TST(rst, 14)) {
-        W(g_cc9e) = ar_red_dif_i_rel;
+        W(ar_red_dif_i_rel_hld) = ar_red_dif_i_rel;
         ar_red_dif_i_rel_mmv = Interp_S16(ar_red_dif_i_rel_mmv, ar_red_dif_i_rel,
                                           (unsigned)c_crlc_ar_red_dif_i_rel_mmv << 8);
     } else if (ar_red_dif_i_rel > 0) {
-        ar_red_dif_i_rel_mmv = Interp_S16(ar_red_dif_i_rel_mmv, SW(g_cc9e), (unsigned)c_crlc_ar_red_dif_i_rel_mmv << 8);
+        ar_red_dif_i_rel_mmv = Interp_S16(ar_red_dif_i_rel_mmv, SW(ar_red_dif_i_rel_hld), (unsigned)c_crlc_ar_red_dif_i_rel_mmv << 8);
     } else {
         ar_red_dif_i_rel_mmv = 0;
     }

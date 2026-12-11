@@ -38,7 +38,7 @@ void Acq_TOIL(void)
     toil_mes = t;
     toil = t;
     toil_max = t;
-    ZS_U8(g_c26f) = 0;
+    ZS_U8(toil_mdl_max) = 0;
 }
 
 void Set_TOIL_Stop(void)

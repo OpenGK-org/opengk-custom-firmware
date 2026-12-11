@@ -40,9 +40,9 @@ def inputs(rng):
          ram("crk_mis_seg_max_osc"): w(rng.choice((0, 1, rng.getrandbits(16)))),
          ram("n_32"): b(rng.choice((nmax, nmax - 1, rng.getrandbits(8)))),
          ram("crk_vs_n_ratio_osc"): b(rng.choice((ratio, ratio + 1, rng.getrandbits(8)))),
-         ram("drv0_er"): w(er), ram("er_drv0_carry"): w(er >> 16), ram("g_ca04"): w(last_hi),
+         ram("drv0_er"): w(er), ram("er_drv0_carry"): w(er >> 16), ram("er_drv0_carry_prev"): w(last_hi),
          ram("crk_seg_sum_frq_osc"): b(rng.choice((0, 1, rng.getrandbits(8)))),
-         ram("g_c27d"): b(rng.choice((0, 1, rng.getrandbits(8)))),
+         ram("ctr_crk_seg_act_osc"): b(rng.choice((0, 1, rng.getrandbits(8)))),
          ram("maf_word"): w(rng.getrandbits(16)),
          "cal": {cal("c_crk_n_max_osc"): b(nmax), cal("c_crk_vs_n_ratio_osc"): b(ratio)}}
     for n in ("lv_carb_err", "obd_sf", "lv_conf_mis", "can_fd58", "lv_cdn_diag_maf_dif_ch_int", "lv_er_carb_b4",
