@@ -22,13 +22,13 @@ void SMARTRA_disable(void)
         for (j = 0; j < 4; j++)
             KEYS[i * 4 + j] = 0xFF;
     ZS_U16(key_imob_1) = 0xFFFF;
-    ZS_U16(imob_ca50) = 0xFFFF;
+    ZS_U16(key_imob_1_hi) = 0xFFFF;
     ZS_U16(key_imob_2) = 0xFFFF;
-    ZS_U16(imob_ca54) = 0xFFFF;
+    ZS_U16(key_imob_2_hi) = 0xFFFF;
     ZS_U16(key_imob_3) = 0xFFFF;
-    ZS_U16(imob_ca58) = 0xFFFF;
+    ZS_U16(key_imob_3_hi) = 0xFFFF;
     ZS_U16(key_imob_4) = 0xFFFF;
-    ZS_U16(imob_ca5c) = 0xFFFF;
+    ZS_U16(key_imob_4_hi) = 0xFFFF;
 }
 
 /* the block's word k as a linear address, as the assembly builds it */

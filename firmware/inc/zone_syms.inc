@@ -462,10 +462,10 @@ imob_tx_src0                 EQU  0C29CH
 imob_tx_src1                 EQU  0C29DH
 imob_tx_src2                 EQU  0C29EH
 imob_tx_src3                 EQU  0C29FH
-imob_c2a0                    EQU  0C2A0H
-imob_c2a1                    EQU  0C2A1H
-imob_c2a2                    EQU  0C2A2H
-imob_c2a3                    EQU  0C2A3H
+imob_rx0                     EQU  0C2A0H
+imob_rx1                     EQU  0C2A1H
+imob_rx2                     EQU  0C2A2H
+imob_rx3                     EQU  0C2A3H
 smartra_key_bit              EQU  0C2A4H
 smartra_key_byte             EQU  0C2A5H
 smartra_out                  EQU  0C2A6H
@@ -2062,12 +2062,12 @@ imob_data_ram_ctr_lih_imob   EQU  0CA09H
 imob_auth_state              EQU  0CA0BH
 imob_key_table               EQU  0CA0CH
 imob_key_tab_c               EQU  0CA0EH
-imob_ca10                    EQU  0CA10H
-imob_ca12                    EQU  0CA12H
-imob_ca14                    EQU  0CA14H
-imob_ca16                    EQU  0CA16H
-imob_ca18                    EQU  0CA18H
-imob_ca1a                    EQU  0CA1AH
+imob_key_tab_2               EQU  0CA10H
+imob_key_tab_2_hi            EQU  0CA12H
+imob_key_tab_3               EQU  0CA14H
+imob_key_tab_3_hi            EQU  0CA16H
+imob_key_tab_4               EQU  0CA18H
+imob_key_tab_4_hi            EQU  0CA1AH
 ;@a2l MEASUREMENT UBYTE conv=cv_none_97
 imob_data_ram_state_imob     EQU  0CA1CH
 key_nr_learn_dflt_imob       EQU  0CA1DH
@@ -2078,8 +2078,8 @@ imob_sdr_b2                  EQU  0CA21H
 imob_sdr_b3                  EQU  0CA22H
 imob_sdr_b4                  EQU  0CA23H
 q_imob_resp_key              EQU  0CA24H
-imob_ca25                    EQU  0CA25H
-imob_ca26                    EQU  0CA26H
+imob_mac0                    EQU  0CA25H
+imob_mac1                    EQU  0CA26H
 imob_sdr_ctr                 EQU  0CA27H
 imob_sdr_b5                  EQU  0CA28H
 imob_learn_act               EQU  0CA2AH
@@ -2111,24 +2111,24 @@ imob_resp_b0                 EQU  0CA4CH
 imob_resp_b1                 EQU  0CA4DH
 ;@a2l MEASUREMENT ULONG conv=cv_none_73 fmt=10.0
 key_imob_1                   EQU  0CA4EH
-imob_ca50                    EQU  0CA50H
+key_imob_1_hi                EQU  0CA50H
 ;@a2l MEASUREMENT ULONG conv=cv_none_73 fmt=10.0
 key_imob_2                   EQU  0CA52H
-imob_ca54                    EQU  0CA54H
+key_imob_2_hi                EQU  0CA54H
 ;@a2l MEASUREMENT ULONG conv=cv_none_73 fmt=10.0
 key_imob_3                   EQU  0CA56H
-imob_ca58                    EQU  0CA58H
+key_imob_3_hi                EQU  0CA58H
 ;@a2l MEASUREMENT ULONG conv=cv_none_73 fmt=10.0
 key_imob_4                   EQU  0CA5AH
-imob_ca5c                    EQU  0CA5CH
+key_imob_4_hi                EQU  0CA5CH
 smartra_sr_hi                EQU  0CA5EH
-imob_ca5f                    EQU  0CA5FH
+smartra_sr_hi_byte_1_        EQU  0CA5FH
 smartra_sr_mid               EQU  0CA60H
-imob_ca61                    EQU  0CA61H
+smartra_sr_mid_byte_1_       EQU  0CA61H
 smartra_sr_lo                EQU  0CA62H
-imob_ca63                    EQU  0CA63H
-imob_ca64                    EQU  0CA64H
-imob_ca66                    EQU  0CA66H
+smartra_sr_lo_byte_1_        EQU  0CA63H
+p_cipher_key                 EQU  0CA64H
+p_cipher_chal                EQU  0CA66H
 ;@a2l MEASUREMENT UBYTE conv=cv_rpm fmt=4.0
 mis_a_win_n_32_unt                  EQU  0CA68H
 ;@a2l MEASUREMENT UBYTE conv=cv_mg_per_stk fmt=4.0

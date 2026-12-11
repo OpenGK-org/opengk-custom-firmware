@@ -33,13 +33,13 @@ unsigned char SMARTRA_cipher_output_sbox(void) __asm__("SMARTRA_CIPHER_OUTPUT_SB
 void SMARTRA_load_response_compare(const unsigned char *key, const unsigned char *id,
                                    const unsigned char *chal)
 {
-    ZS_U16(imob_ca66) = (unsigned)chal;
-    ZS_U16(imob_ca64) = (unsigned)key;
-    ZS_U8(imob_ca5f) = id[0];
+    ZS_U16(p_cipher_chal) = (unsigned)chal;
+    ZS_U16(p_cipher_key) = (unsigned)key;
+    ZS_U8(smartra_sr_hi_byte_1_) = id[0];
     ZS_U8(smartra_sr_hi) = id[1];
-    ZS_U8(imob_ca61) = id[2];
+    ZS_U8(smartra_sr_mid_byte_1_) = id[2];
     ZS_U8(smartra_sr_mid) = id[3];
-    ZS_U8(imob_ca63) = key[4];
+    ZS_U8(smartra_sr_lo_byte_1_) = key[4];
     ZS_U8(smartra_sr_lo) = key[5];
     BIT_MASK = 0x80;
     BYTE_IDX = 0;
@@ -75,7 +75,7 @@ void SMARTRA_cipher_clock_bit(void)
     SR2 <<= 1;
     if (!LOADED) {
         unsigned m = BIT_MASK;
-        unsigned x = (B(ZS_U16(imob_ca66) + BYTE_IDX) & m) ^ (B(ZS_U16(imob_ca64) + BYTE_IDX) & m);
+        unsigned x = (B(ZS_U16(p_cipher_chal) + BYTE_IDX) & m) ^ (B(ZS_U16(p_cipher_key) + BYTE_IDX) & m);
 
         if ((x != 0) != OUT)
             SR2 |= 1;

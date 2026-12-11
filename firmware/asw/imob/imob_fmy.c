@@ -222,8 +222,8 @@ void _near Imob_BuildResponse(void)
     U8(smartra_tx_c3) = 3;
     U8(smartra_tx_c4) = 0x0E;
     U8(smartra_tx_respkey) = U8(q_imob_resp_key);
-    U8(smartra_tx_mac0) = U8(imob_ca25);
-    U8(smartra_tx_mac1) = U8(imob_ca26);
+    U8(smartra_tx_mac0) = U8(imob_mac0);
+    U8(smartra_tx_mac1) = U8(imob_mac1);
     next(3);
 }
 
@@ -317,9 +317,9 @@ void _near SMARTRA_auth_step6_VerifyResp_arm(void)
         unexpected();
         return;
     }
-    if ((U8(imob_c2a0) ^ CODE) == 0x0E && (U8(imob_c2a1) ^ U8(smartra_tx_len)) == U8(q_imob_resp_key) &&
-        (U8(imob_c2a2) ^ U8(smartra_tx_seed)) == U8(imob_ca25) &&
-        (U8(imob_c2a3) ^ U8(smartra_tx_sdr0)) == U8(imob_ca26)) {
+    if ((U8(imob_rx0) ^ CODE) == 0x0E && (U8(imob_rx1) ^ U8(smartra_tx_len)) == U8(q_imob_resp_key) &&
+        (U8(imob_rx2) ^ U8(smartra_tx_seed)) == U8(imob_mac0) &&
+        (U8(imob_rx3) ^ U8(smartra_tx_sdr0)) == U8(imob_mac1)) {
         STEP = 7;
     } else {
         DONE = 4;
@@ -343,13 +343,13 @@ void _near SMARTRA_auth_step7_WriteKey_arm(void)
     k = (unsigned char *)(0xCA0CU + 4U * U8(imob_key_wr_idx));
     k[3] = U8(imob_new_key3);
     U16(key_imob_1) = U16(imob_key_table);
-    U16(imob_ca50) = U16(imob_key_tab_c);
-    U16(key_imob_2) = U16(imob_ca10);
-    U16(imob_ca54) = U16(imob_ca12);
-    U16(key_imob_3) = U16(imob_ca14);
-    U16(imob_ca58) = U16(imob_ca16);
-    U16(key_imob_4) = U16(imob_ca18);
-    U16(imob_ca5c) = U16(imob_ca1a);
+    U16(key_imob_1_hi) = U16(imob_key_tab_c);
+    U16(key_imob_2) = U16(imob_key_tab_2);
+    U16(key_imob_2_hi) = U16(imob_key_tab_2_hi);
+    U16(key_imob_3) = U16(imob_key_tab_3);
+    U16(key_imob_3_hi) = U16(imob_key_tab_3_hi);
+    U16(key_imob_4) = U16(imob_key_tab_4);
+    U16(key_imob_4_hi) = U16(imob_key_tab_4_hi);
     U8(dtc_test_result) = 0;
     DTC_B();
     DTC_A();

@@ -84,8 +84,8 @@ static void reset(void)
     U8(imob_sdr_b3) = 0;
     U8(imob_sdr_b4) = 0;
     U8(q_imob_resp_key) = 0;
-    U8(imob_ca25) = 0;
-    U8(imob_ca26) = 0;
+    U8(imob_mac0) = 0;
+    U8(imob_mac1) = 0;
     U16(imob_sdr_b5) = 0;
     U8(imob_sdr_ctr) = 5;
     U8(imob_learn_act) = 0;
@@ -222,13 +222,13 @@ void Imob_Init(void)
     }
     /* the learnt keys to their working copies */
     U16(key_imob_1) = U16(imob_key_table);
-    U16(imob_ca50) = U16(imob_key_tab_c);
-    U16(key_imob_2) = U16(imob_ca10);
-    U16(imob_ca54) = U16(imob_ca12);
-    U16(key_imob_3) = U16(imob_ca14);
-    U16(imob_ca58) = U16(imob_ca16);
-    U16(key_imob_4) = U16(imob_ca18);
-    U16(imob_ca5c) = U16(imob_ca1a);
+    U16(key_imob_1_hi) = U16(imob_key_tab_c);
+    U16(key_imob_2) = U16(imob_key_tab_2);
+    U16(key_imob_2_hi) = U16(imob_key_tab_2_hi);
+    U16(key_imob_3) = U16(imob_key_tab_3);
+    U16(key_imob_3_hi) = U16(imob_key_tab_3_hi);
+    U16(key_imob_4) = U16(imob_key_tab_4);
+    U16(key_imob_4_hi) = U16(imob_key_tab_4_hi);
     U16(tmr_imob_comms) = 1;
     U16(tmr_imob_ctl_data) = 1;
     U16(tmr_imob_state) = 1;

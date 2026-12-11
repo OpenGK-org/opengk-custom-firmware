@@ -90,7 +90,7 @@ def inputs(rng):
     for n, x in zip(FRAME, [typ] + body):
         v[ram(n)] = b(x)
     for i in range(4):
-        v[ram("imob_c2a0") + i] = b(c2a[i])
+        v[ram("imob_rx0") + i] = b(c2a[i])
     v[ram("q_imob_resp_key")] = bytes(exp[1:])
     v[ram("imob_data_ram_state_imob")] = b(pick(rng, 1, 1, 2, 2, 4))
     v[ram("key_state_imob")] = b(pick(rng, 0, 1, 2, 2, 3))

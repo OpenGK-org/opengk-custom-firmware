@@ -192,9 +192,9 @@ void _near SMARTRA_rt_VerifyResp(void)
         unexpected();
         return;
     }
-    if ((U8(imob_c2a0) ^ CODE) == 0x0E && (U8(imob_c2a1) ^ U8(smartra_tx_len)) == U8(q_imob_resp_key) &&
-        (U8(imob_c2a2) ^ U8(smartra_tx_seed)) == U8(imob_ca25) &&
-        (U8(imob_c2a3) ^ U8(smartra_tx_sdr0)) == U8(imob_ca26)) {
+    if ((U8(imob_rx0) ^ CODE) == 0x0E && (U8(imob_rx1) ^ U8(smartra_tx_len)) == U8(q_imob_resp_key) &&
+        (U8(imob_rx2) ^ U8(smartra_tx_seed)) == U8(imob_mac0) &&
+        (U8(imob_rx3) ^ U8(smartra_tx_sdr0)) == U8(imob_mac1)) {
         U8(smartra_cmd) = 3;
     } else {
         _putbit(1, lv_fmy_imob, 10);

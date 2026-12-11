@@ -19,7 +19,7 @@ def inputs(rng):
     # the stacks, which differ between the images)
     return {ram("smartra_send_req"): bytes([rng.choice(tuple(range(14)) + (rng.getrandbits(8),))]),
             ram("smartra_out"): bytes([rng.choice((0, 1, 1, rng.getrandbits(8)))]),
-            ram("imob_ca64"): (0xE200).to_bytes(2, "little"), ram("imob_ca66"): (0xE210).to_bytes(2, "little")}
+            ram("p_cipher_key"): (0xE200).to_bytes(2, "little"), ram("p_cipher_chal"): (0xE210).to_bytes(2, "little")}
 
 
 TESTS = [Case("SMARTRA_Cipher_Step", inputs, returns=(), runs=3000)]

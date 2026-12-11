@@ -357,7 +357,7 @@ void _near KWP_App_SID_19_case(unsigned char *p)
 
 /* ---- the SMARTRA seed ---- */
 
-#define SEED ((unsigned char *)q_imob_seed_material__addr)   /* 0CA1EH: 9 bytes, to imob_ca26 */
+#define SEED ((unsigned char *)q_imob_seed_material__addr)   /* 0CA1EH: 9 bytes, to imob_mac1 (0CA26H) */
 
 void _near KWP_App_SID_1A_case(unsigned char *p)
 {

@@ -351,8 +351,8 @@ void My_Feature(void)
   defining file includes that header too, so a declaration can't drift from its
   definition. Functions only the module uses are `static`.
 - **RAM names.** A name in `zone_syms.inc` with an `;@a2l` line above it is the
-  OEM's and is in the A2L; keep it. Names made of an address (`g_c396`,
-  `imob_ca25`, `lv_maf_cc54`) are placeholders from the disassembly: rename one
+  OEM's and is in the A2L; keep it. Names that end in an address (`g_xxxx`,
+  `imob_xxxx`, `lv_maf_xxxx`) are placeholders from the disassembly: rename one
   when its use shows what it is, with `tools/rename_sym.py OLD NEW` (it also renames
   a function's link name and lists a renamed function in `tests/diff/renamed.txt`
   for the reference images). The image and the A2L must not change. The conventions
@@ -365,8 +365,7 @@ void My_Feature(void)
   a value read from a calibration table or counted to a limit takes the
   calibration's name (`ti_deac_cst` from `ip_ti_deac_cst__cycnr__tco`,
   `ctr_dly_is_ad` up to `c_dly_is_ad`); words of an array are `<name>_0_` ...
-  as in the A2L. `rename_sym.py` renames words in this README too, so the
-  placeholder examples above need replacing when one of them gets its name.
+  as in the A2L.
 - **Calls.** The convention is TASKING Classic: arguments in R12-R15, the result in
   R4 (R4:R5), R6-R9 callee-saved, R0 the user stack. `_near` makes a function
   `CALLA`/`RET` (callers in the same 64 KB segment only); the rest are far.
