@@ -222,7 +222,7 @@ void Set_Conf_VS(void)
         _putbit(1, lv_conf_mis, 2);
     Calc_Conf_CP();
     DiagCP_Set_Config();
-    Set_lv_conf_mis();
+    Restore_Conf_AC();
     Set_Conf_ACP();
     NVM_Restore_s5aa();
     NVM_Restore_s5ae();

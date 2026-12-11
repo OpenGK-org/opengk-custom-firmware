@@ -151,5 +151,5 @@ def inputs(rng):
 TESTS = [Case(f, inputs, returns=(), runs=r) for f, r in
          (("Diag_DTC_VLS_Up_Circuit", 8000), ("Diag_DTC_VLS_Down", 8000), ("Diag_DTC_VLS_Up_C", 4000),
           ("Diag_DTC_VLS_Up_PUC", 3000), ("Diag_DTC_VLS_Up_Stk", 3000), ("Diag_DTC_VLS_Down_PUC", 3000),
-          ("Diag_DTC_VLS_Up", 1000), ("Set_lv_cps_err", 300), ("Check_fd66_Stub", 200),
+          ("Diag_DTC_VLS_Up", 1000), ("Start_DTC_FSD", 300), ("Check_fd66_Stub", 200),
           ("Check_CatStruct_Stub", 200))]

@@ -76,7 +76,7 @@ void Ign_On_Init(void)
     Init_GearRatio();
     Init_ISC_State();
     Reset_TI_IS();
-    Set_lv_cps_err();
+    Start_DTC_FSD();
     ClrBits_lv_asr_act_30e();
     Clr_Lam_Closed_Once();
 }

@@ -27,6 +27,6 @@ void Diag_DTC_VLS_Up_Stk(void) __asm__("DIAG_DTC_VLS_UP_STK");
 void Diag_DTC_VLS_Up_C(void) __asm__("DIAG_DTC_VLS_UP_C");
 void Diag_DTC_VLS_Down(void) __asm__("DIAG_DTC_VLS_DOWN");
 void Diag_DTC_VLS_Down_PUC(void) __asm__("DIAG_DTC_VLS_DOWN_PUC");
-void Set_lv_cps_err(void) __asm__("SET_LV_CPS_ERR");
+void Start_DTC_FSD(void) __asm__("START_DTC_FSD");
 
 #endif

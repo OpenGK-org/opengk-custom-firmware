@@ -523,7 +523,7 @@ EXTERN  Set_Out_FuelReq_2:NEAR, Set_Out_FuelReq_3:NEAR, Set_Out_Latch_B0:NEAR, S
 EXTERN  Set_Out_Latch_B12:NEAR, Set_Out_Latch_B2:NEAR, Set_Out_Latch_Clr:NEAR, Set_lv_act_aj_c7b0:NEAR
 EXTERN  Set_lv_cam_ad_di_ivvt:NEAR, Task_LSH_Down:NEAR, Set_lv_cam_ad_di_ivvt_b5d8:NEAR, Set_lv_cam_ad_di_ivvt_b64a:NEAR
 EXTERN  Set_lv_cam_ad_di_ivvt_b64b:NEAR, Set_lv_cdn_diag_maf_dif_ch_int:NEAR, Set_lv_cp_set_close_d050:NEAR, Set_lv_cp_set_close_d052:NEAR
-EXTERN  Set_lv_crk_tooth_err:NEAR, Set_lv_iga_dif_max_er:NEAR, Set_lv_iga_dif_max_er_d62d:NEAR, Set_lv_iga_dif_max_er_d62f:NEAR
+EXTERN  Set_lv_crk_tooth_err:NEAR, Task_Inputs_Act:NEAR, Task_TQ_Limits:NEAR, Task_TQ_Clu:NEAR
 EXTERN  Set_lv_maf_trim:NEAR, Set_lv_n_max_isa_err:NEAR, Set_t_vs_min_diag_788:NEAR, Task_LSH_Up_PWM:NEAR
 EXTERN  Tail_rt_callfar_via_r5r4_c98:NEAR, Tail_rt_callfar_via_r5r4_d22:NEAR, Tail_rt_callfar_via_r5r4_d36:NEAR, Tail_rt_callfar_via_r5r4_d4c:NEAR
 EXTERN  Tail_rt_callfar_via_r5r4_d7a:NEAR, Tail_rt_callfar_via_r5r4_e06:NEAR, Tail_rt_callfar_via_r5r4_e1a:NEAR, Tail_rt_callfar_via_r5r4_f0e:NEAR
@@ -1951,10 +1951,10 @@ T_A2158:
         DW      SOF Imob_State_Tick, SEG Imob_State_Tick          ; 0xA2214
         DW      SOF Calc_CDN_Diag_MAF_Cond, SEG Calc_CDN_Diag_MAF_Cond          ; 0xA2218
         DW      SOF Task_COP_IGA_TI, SEG Task_COP_IGA_TI          ; 0xA221C
-        DW      SOF Set_lv_iga_dif_max_er, SEG Set_lv_iga_dif_max_er          ; 0xA2220
+        DW      SOF Task_Inputs_Act, SEG Task_Inputs_Act          ; 0xA2220
         DW      SOF Task_Idle_Gear, SEG Task_Idle_Gear          ; 0xA2224
-        DW      SOF Set_lv_iga_dif_max_er_d62d, SEG Set_lv_iga_dif_max_er_d62d          ; 0xA2228
-        DW      SOF Set_lv_iga_dif_max_er_d62f, SEG Set_lv_iga_dif_max_er_d62f          ; 0xA222C
+        DW      SOF Task_TQ_Limits, SEG Task_TQ_Limits          ; 0xA2228
+        DW      SOF Task_TQ_Clu, SEG Task_TQ_Clu          ; 0xA222C
         DW      SOF Task_TQI_Coord, SEG Task_TQI_Coord          ; 0xA2230
         DW      SOF Task_TQ_Control, SEG Task_TQ_Control          ; 0xA2234
         DW      SOF Task_AirPath_ISA, SEG Task_AirPath_ISA          ; 0xA2238

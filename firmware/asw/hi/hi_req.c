@@ -63,7 +63,7 @@ void Set_Out_FuelReq_3(void)
     NVM_Restore_s632();
     Diag_VS_Purge_Cond();
     Reset_LS_State_Group_3();
-    Set_lv_cps_err();
+    Start_DTC_FSD();
     CanPurge_Deac_State();
     CanPurge_Set_TState();
     Tail_f0b28ec_99e();

@@ -187,3 +187,8 @@ BL_Exit_ProgSession Prepare_BL_Entry
 Normalize_S32 Pass_0_To_2
 Add32_Carry Read_Far_U32_R10
 BL_Copy_Blocks Scan_Blocks_Not_Erased
+Set_lv_iga_dif_max_er Task_Inputs_Act
+Set_lv_iga_dif_max_er_d62d Task_TQ_Limits
+Set_lv_iga_dif_max_er_d62f Task_TQ_Clu
+Set_lv_conf_mis Restore_Conf_AC
+Set_lv_cps_err Start_DTC_FSD

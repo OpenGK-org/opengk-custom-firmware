@@ -49,10 +49,10 @@ void Build_DAQ_SignalList(void) __asm__("BUILD_DAQ_SIGNALLIST");
 void Task_TI_Reset(void) __asm__("TASK_TI_RESET");
 void Calc_CDN_Diag_MAF_Cond(void) __asm__("CALC_CDN_DIAG_MAF_COND");
 void Task_COP_IGA_TI(void) __asm__("TASK_COP_IGA_TI");
-void Set_lv_iga_dif_max_er(void) __asm__("SET_LV_IGA_DIF_MAX_ER");
+void Task_Inputs_Act(void) __asm__("TASK_INPUTS_ACT");
 void Task_Idle_Gear(void) __asm__("TASK_IDLE_GEAR");
-void Set_lv_iga_dif_max_er_d62d(void) __asm__("SET_LV_IGA_DIF_MAX_ER_D62D");
-void Set_lv_iga_dif_max_er_d62f(void) __asm__("SET_LV_IGA_DIF_MAX_ER_D62F");
+void Task_TQ_Limits(void) __asm__("TASK_TQ_LIMITS");
+void Task_TQ_Clu(void) __asm__("TASK_TQ_CLU");
 void Task_TQI_Coord(void) __asm__("TASK_TQI_COORD");
 void Task_TQ_Control(void) __asm__("TASK_TQ_CONTROL");
 void Task_AirPath_ISA(void) __asm__("TASK_AIRPATH_ISA");
@@ -151,7 +151,7 @@ void Task_COP_IGA_TI(void)
         Calc_COP_IGA_TI();
 }
 
-void Set_lv_iga_dif_max_er(void)
+void Task_Inputs_Act(void)
 {
     _putbit(!TST(er, 7), er, 7);
     Calc_TI_ADD_DLY_VB();
@@ -196,7 +196,7 @@ void Task_Idle_Gear(void)
     Calc_TQ_Min_Clu();
 }
 
-void Set_lv_iga_dif_max_er_d62d(void)
+void Task_TQ_Limits(void)
 {
     _putbit(!TST(er, 8), er, 8);
     if (TST(er, 8)) {                           /* every other call */
@@ -212,7 +212,7 @@ void Set_lv_iga_dif_max_er_d62d(void)
     Calc_TQ_ADD_CP();
 }
 
-void Set_lv_iga_dif_max_er_d62f(void)
+void Task_TQ_Clu(void)
 {
     _putbit(!TST(er, 9), er, 9);
     Reset_Df748_14e();

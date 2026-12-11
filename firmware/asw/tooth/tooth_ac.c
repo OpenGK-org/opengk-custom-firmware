@@ -20,7 +20,7 @@
 #define aj lv_act_aj
 #define ac_conf ZS_U8(conf_ac_nvm)
 
-void Set_lv_conf_mis(void)
+void Restore_Conf_AC(void)
 {
     unsigned char v = NVM_U8(0x640);
 

@@ -4,7 +4,7 @@
  * ground / battery, open circuit by its internal resistance at +0C6H, the
  * heater's closed loop), its response in power-up cut (dd1f6) and when
  * stuck (dd204), the rear sensor's (dd220, dd22e), the CPS error
- * (Set_lv_cps_err) and the DTC refresh of all of them (dd1da). Per DTC
+ * (Start_DTC_FSD) and the DTC refresh of all of them (dd1da). Per DTC
  * record (0D1DAH ...): its update, lv_lam_lim_1_err's bit from
  * dtc_status_work bit 6, and when its done byte (record + 0AH) has bit 5,
  * the DTC's bit in dtc_ncpl_1_ cleared. The structure's +120H/+121H collect
@@ -71,7 +71,7 @@ static void clr_nena(unsigned mask)
         NENA &= mask;
 }
 
-void Set_lv_cps_err(void)
+void Start_DTC_FSD(void)
 {
     ZS_U8(dtc_abc_fsd) = 1;
     DTC_Update_Immediate(0xD2C8, 0x5546);
