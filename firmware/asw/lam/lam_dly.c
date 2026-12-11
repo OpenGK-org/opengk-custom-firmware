@@ -43,7 +43,7 @@ void Calc_Cat_VLS_Diag(void)
         if (dev > SW(0x12) >> 1 && dev < SW(0x14) >> 1) {
             if (TST(state_cat_diag, 13)) {
                 _putbit(1, ctl2, 2);
-                ClrBits_Dfd6a_afc((unsigned char *)bank);
+                Reset_Lam_Dly_P((unsigned char *)bank);
             } else if (TST(ctl2, 3)) {
                 Calc_Lam_Dly_PI((unsigned char *)bank);
             } else {
@@ -52,11 +52,11 @@ void Calc_Cat_VLS_Diag(void)
             }
         } else {
             _putbit(0, ctl2, 2);
-            ClrBits_Dfd6a_afc((unsigned char *)bank);
+            Reset_Lam_Dly_P((unsigned char *)bank);
         }
     } else {
         _putbit(0, ctl2, 2);
-        ClrBits_Dfd6a_afc((unsigned char *)bank);
+        Reset_Lam_Dly_P((unsigned char *)bank);
     }
     Get_IP_Byte_Y_Axis(CAL_AT(ldp_n_32_ip_fac_lam_dly), n_32);
     Get_IP_Byte_X_Axis(CAL_AT(ldp_maf_ip_fac_lam_dly), ZS_U8(maf_word_byte_1_));

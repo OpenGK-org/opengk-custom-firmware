@@ -12,12 +12,12 @@ void Calc_TI_AD_ADD_MMV(unsigned r6 __attribute__((c166_regparam("R6"))))
     __asm__("CALC_TI_AD_ADD_MMV");
 void CanPurge_Set_Close_2(void) __asm__("CANPURGE_SET_CLOSE_2");
 void Reset_Dc788_c76(void) __asm__("RESET_DC788_C76");
-void Reset_Dfd66_c88(void) __asm__("RESET_DFD66_C88");
+void Reset_Lam_Close(void) __asm__("RESET_LAM_CLOSE");
 void Reset_lam_bank_1_lam_up_ti_ad_ad_c6c(void) __asm__("RESET_LAM_BANK_1_LAM_UP_TI_AD_AD_C6C");
 
 /* lam_close_2.c */
 void CanPurge_Set_Close_3(void) __asm__("CANPURGE_SET_CLOSE_3");
-void ClrBits_Dfd66_a1a(void) __asm__("CLRBITS_DFD66_A1A");
+void Clr_Lam_Closed_Once(void) __asm__("CLR_LAM_CLOSED_ONCE");
 
 /* lam_dly.c */
 void Calc_Cat_VLS_Diag(void) __asm__("CALC_CAT_VLS_DIAG");
@@ -31,6 +31,6 @@ void Calc_LS_Up_Amplitude(void) __asm__("CALC_LS_UP_AMPLITUDE");
 void Calc_LS_Up_Switching(void) __asm__("CALC_LS_UP_SWITCHING");
 void CanPurge_Set_Close_4(void) __asm__("CANPURGE_SET_CLOSE_4");
 void Init_LS_Up_Struct(void) __asm__("INIT_LS_UP_STRUCT");
-void Reset_Dfd6a_070(void) __asm__("RESET_DFD6A_070");
+void Reset_LS_Up(void) __asm__("RESET_LS_UP");
 
 #endif

@@ -34,4 +34,4 @@ def inputs(rng):
 
 
 TESTS = [Case(f, inputs, returns=(), runs=r) for f, r in
-         (("Calc_ISA_PWL_State", 3000), ("Set_Df38d_c0e", 50), ("Calc_ISA_PWL", 5000))]
+         (("Calc_ISA_PWL_State", 3000), ("Set_PWL_State_3", 50), ("Calc_ISA_PWL", 5000))]

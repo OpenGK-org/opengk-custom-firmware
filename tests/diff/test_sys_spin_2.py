@@ -43,5 +43,5 @@ def inputs(rng):
 TESTS = [Case("Init_Msk_Cyl_Tipr", inputs, returns=SFRS, runs=200),
          Case("Debounce_Port_Inputs", inputs, returns=SFRS, runs=1000),
          Case("Init_ECU_Ports", inputs, returns=SFRS, preserves=BL, runs=300),
-         Case("Reset_Dfbae_e8e", inputs, returns=SFRS, runs=200),
+         Case("Init_SSC_Ints", inputs, returns=SFRS, runs=200),
          Case("Stop_SSC_Outputs", inputs, returns=SFRS, preserves=BL, runs=300)]

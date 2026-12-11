@@ -38,4 +38,4 @@ def inputs(rng):
 
 
 TESTS = [Case("CanPurge_Set_Close_3", inputs, returns=(), runs=6000),
-         Case("ClrBits_Dfd66_a1a", inputs, returns=(), runs=50)]
+         Case("Clr_Lam_Closed_Once", inputs, returns=(), runs=50)]

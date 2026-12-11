@@ -45,7 +45,7 @@ static void reset(void)
     lam_bank_1_ls_down_struct_ls_down_carrier = 0;
 }
 
-void Reset_Dfd68_050(void)
+void Reset_VLS_Down(void)
 {
     reset();
     ZS_U16(tmr_ls_down_ready) = 0;

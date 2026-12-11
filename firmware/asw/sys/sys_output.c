@@ -15,7 +15,7 @@
  * then P7.5 low, CC29 at T8's count and mode 0DH, its interrupt 0D0H,
  * as one ATOMIC sequence), Reset_CC29IC_2b4 (CC29 off, P7.5 a high
  * push-pull output), Output_CC5_P2_5_Enable (CC5 off, P2.5 a low
- * push-pull output) and Reset_Dfd62_338 (the output diagnosis' state,
+ * push-pull output) and Init_Knock_IC_Frame (the output diagnosis' state,
  * ssc_req bit 15 and XP2's request set, a software interrupt).
  *
  * The interrupt control and mode bytes are written with BFLDL. All far;
@@ -31,7 +31,7 @@
 
 void Store_With_Check(unsigned *val, unsigned *chk, unsigned v) __asm__("STORE_WITH_CHECK");
 _Bool Compare_Buffers_Eq(const unsigned *val, const unsigned *chk) __asm__("COMPARE_BUFFERS_EQ");
-void Reset_Dfd62_338(void) __asm__("RESET_DFD62_338");
+void Init_Knock_IC_Frame(void) __asm__("INIT_KNOCK_IC_FRAME");
 
 #define U8 ZS_U8
 
@@ -143,7 +143,7 @@ void Output_CC5_P2_5_Enable(void)
     _putbit(1, DP2, 5);
 }
 
-void Reset_Dfd62_338(void)
+void Init_Knock_IC_Frame(void)
 {
     _putbit(0, sched_flags2, 9);
     _putbit(0, sched_flags2, 10);

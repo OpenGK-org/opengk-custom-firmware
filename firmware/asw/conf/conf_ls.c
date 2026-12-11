@@ -15,17 +15,17 @@
 #include "asw/vls/vls.h"
 
 void Reset_LS_State_Group_4(void) __asm__("RESET_LS_STATE_GROUP_4");
-void Reset_Dfd68_03e(void) __asm__("RESET_DFD68_03E");
+void Reset_LS_Down_Carrier(void) __asm__("RESET_LS_DOWN_CARRIER");
 
 void Reset_LS_State_Group_1(void)
 {
     if (conf_lam == 0)
         return;
-    Reset_Dfd66_c88();
-    Reset_Dfd6a_070();
+    Reset_Lam_Close();
+    Reset_LS_Up();
     Calc_LSH_Up_State();
     if (conf_cat_eff == 1) {
-        Reset_Dfd68_050();
+        Reset_VLS_Down();
         Calc_LSH_Down_PWM();
     }
 }
@@ -61,8 +61,8 @@ void Reset_LS_State_Group_3(void)
 {
     if (conf_lam == 0)
         return;
-    Reset_Dfd68_03e();
-    Reset_Dfd66_c88();
+    Reset_LS_Down_Carrier();
+    Reset_Lam_Close();
     Calc_LSH_Up_PWM();
     Calc_LS_Cur_Up_2();
     if (conf_cat_eff == 1) {
@@ -71,7 +71,7 @@ void Reset_LS_State_Group_3(void)
     }
 }
 
-void Reset_Dfd68_03e(void)
+void Reset_LS_Down_Carrier(void)
 {
     _putbit(0, ls_down_cur_carrier, 0);
     ZS_U8(g_c244) = 0;

@@ -44,5 +44,5 @@ def inputs(rng):
 
 TESTS = [Case(f, inputs, returns=(), runs=r) for f, r in
          (("Reset_ign_mpl_crk_max_c7e", 20), ("Reset_mpl_iga_act_c8a", 50),
-          ("Calc_Inh_IGC", 1000), ("Calc_IGA_Tra_Knk", 6000), ("Lookup_Df389_Tia", 300),
+          ("Calc_Inh_IGC", 1000), ("Calc_IGA_Tra_Knk", 6000), ("Lookup_IGA_Tra_Fac", 300),
           ("Set_iga_sp_e36", 20), ("Calc_EFF_IGA_SP", 4000))]

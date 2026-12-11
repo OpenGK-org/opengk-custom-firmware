@@ -1,6 +1,6 @@
 """asw/dyw.c against the assembly it replaced (asw/dyw.a66).
 
-Calc_Lam_Dly_PI and ClrBits_Dfd6a_afc are near (lam_dly.a66 calls them
+Calc_Lam_Dly_PI and Reset_Lam_Dly_P are near (lam_dly.a66 calls them
 with CALLA), so the harness calls them near (Case.near), with R12 at a
 random lambda bank structure in RAM. The other inputs are the RAM
 variables and flag words, near the comparison edges, and the
@@ -52,9 +52,9 @@ def inputs(rng):
 
 
 TESTS = [
-    Case("Reset_Dc744_92e", inputs, returns=(), runs=50),
+    Case("Reset_Ctr_Ad_Dyw", inputs, returns=(), runs=50),
     Case("Calc_Lam_Dly_PI", inputs, returns=(), runs=5000, near=True),
-    Case("ClrBits_Dfd6a_afc", inputs, returns=(), runs=100, near=True),
+    Case("Reset_Lam_Dly_P", inputs, returns=(), runs=100, near=True),
     Case("Calc_DynWatch_DYW", inputs, returns=(), runs=4000),
     Case("Calc_Lam_MV_Dyw", inputs, returns=(), runs=1000),
 ]

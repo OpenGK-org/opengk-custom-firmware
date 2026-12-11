@@ -9,7 +9,7 @@
 void Calc_LS_Down_Sig(void) __asm__("CALC_LS_DOWN_SIG");
 void Init_LS_Down(void) __asm__("INIT_LS_DOWN");
 void Nop_b60cc(void) __asm__("NOP_B60CC");
-void Reset_Dfd68_050(void) __asm__("RESET_DFD68_050");
+void Reset_VLS_Down(void) __asm__("RESET_VLS_DOWN");
 
 /* vls_down_2.c */
 void Calc_LS_Down_OBD2_PUC(void) __asm__("CALC_LS_DOWN_OBD2_PUC");

@@ -2,7 +2,7 @@
  * Idle speed actuator opening ramp (piecewise linear): opg_sp_pwl_isa
  * steps by c_lgrd_isa_pwl down, then up, st_isa_pwl times.
  * lv_iga_tra_knk bit 6: ramp started, 7: pwl_dly_ctr counted, 8: going up.
- * Replaces pwl.a66. Set_Df38d_c0e is a pointer-table target; callers read
+ * Replaces pwl.a66. Set_PWL_State_3 is a pointer-table target; callers read
  * no registers afterwards (tools/callers.py).
  */
 #include <c166.h>
@@ -13,7 +13,7 @@
 #include "asw/sys/sys.h"
 #include "bits.h"
 
-void Set_Df38d_c0e(void) __asm__("SET_DF38D_C0E");
+void Set_PWL_State_3(void) __asm__("SET_PWL_STATE_3");
 void Calc_ISA_PWL(void) __asm__("CALC_ISA_PWL");
 
 #define st ZS_U8(st_isa_pwl)
@@ -42,7 +42,7 @@ void Calc_ISA_PWL_State(void)
     Calc_ISA_Opening_Sp();
 }
 
-void Set_Df38d_c0e(void)
+void Set_PWL_State_3(void)
 {
     st = 3;
 }

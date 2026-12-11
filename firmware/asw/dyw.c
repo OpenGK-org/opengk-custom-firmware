@@ -2,7 +2,7 @@
  * Steady-state detection (dynamic watch) and the lambda controller's
  * delay PI terms and dynamic flag. Replaces dyw.a66.
  *
- * Calc_Lam_Dly_PI and ClrBits_Dfd6a_afc are near (lam_dly.c calls them
+ * Calc_Lam_Dly_PI and Reset_Lam_Dly_P are near (lam_dly.c calls them
  * with CALLA) and take the lambda bank structure (lam_dly.c documents
  * it). The flag bits are written with _putbit (BSET/BCLR), as in the
  * assembly. Callers read no registers afterwards (tools/callers.py).
@@ -20,7 +20,7 @@
 #define ctl2 state_lam_ctl2
 #define di_ivvt lv_cam_ad_di_ivvt
 
-void Reset_Dc744_92e(void)
+void Reset_Ctr_Ad_Dyw(void)
 {
     lam_c744 = 0;
     _putbit(0, di_ivvt, 6);
@@ -82,7 +82,7 @@ void _near Calc_Lam_Dly_PI(unsigned char *b)
     }
 }
 
-void _near ClrBits_Dfd6a_afc(unsigned char *b)
+void _near Reset_Lam_Dly_P(unsigned char *b)
 {
     SW(b, 0x50) = 0;
     _putbit(0, ctl2, 0);

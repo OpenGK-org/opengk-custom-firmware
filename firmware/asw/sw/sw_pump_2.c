@@ -65,7 +65,7 @@ void FuelPump_Out_3(void)
     Diag_MAF_TPS_Ratio_d1be();
     efp_tmr = c_t_efp;
     Init_CC5_Output();
-    Reset_Dfaae_b84();
+    Reset_Crk_Sync_Err();
     stop_temps();
 }
 

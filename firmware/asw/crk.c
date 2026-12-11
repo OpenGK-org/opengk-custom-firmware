@@ -24,13 +24,13 @@ void Set_lv_crk_tooth_err(void) __asm__("SET_LV_CRK_TOOTH_ERR");
 #define err_hi ZS_U8(crk_sync_err_byte_1_)
 #define lih ZS_U8(crk_lih_inh)        /* running on the cam not allowed */
 
-void Set_Dc341_CamErr(void)
+void Set_Abc_Crk_Cam_Err(void)
 {
     if (TST(lv_cam_err, 5))
         ctr = c_abc_max_crk >> 1;
 }
 
-void Reset_Dfaae_b84(void)
+void Reset_Crk_Sync_Err(void)
 {
     ZS_U16(crk_sync_err) = 0;
     _putbit(0, err, 7);
@@ -115,7 +115,7 @@ void Dec_Ctr_Seg_Cam_Lih(void)
         ZS_U8(ctr_seg_cam_lih)--;
 }
 
-void Reset_Df627_d54(void)
+void Reset_Cam_Diag(void)
 {
     ZS_U8(lv_sched_diag_inh) &= 0xEF;
     ZS_U8(ctr_seg_cam_lih) = c_seg_cam_lih_diag;

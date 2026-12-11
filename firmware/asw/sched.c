@@ -78,7 +78,7 @@ void Ign_On_Init(void)
     Reset_TI_IS();
     Set_lv_cps_err();
     ClrBits_lv_asr_act_30e();
-    ClrBits_Dfd66_a1a();
+    Clr_Lam_Closed_Once();
 }
 
 void Ign_Off_Save(void)

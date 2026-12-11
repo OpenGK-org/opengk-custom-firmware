@@ -15,7 +15,7 @@ void Queue_Diag_Thermostat(void) __asm__("QUEUE_DIAG_THERMOSTAT");
 
 #define state state_rbm_th_det
 
-void Set_Df97e_702(void)
+void Start_Tmr_Thermostat(void)
 {
     ZS_U16(tmr_thermostat) = 5;
 }

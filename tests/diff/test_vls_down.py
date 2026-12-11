@@ -63,7 +63,7 @@ def inputs(rng):
     return v
 
 
-TESTS = [Case("Reset_Dfd68_050", inputs, returns=(), runs=200),
+TESTS = [Case("Reset_VLS_Down", inputs, returns=(), runs=200),
          Case("Init_LS_Down", inputs, returns=(), runs=300),
          Case("Nop_b60cc", inputs, returns=(), runs=20),
          Case("Calc_LS_Down_Sig", inputs, returns=(), runs=8000),

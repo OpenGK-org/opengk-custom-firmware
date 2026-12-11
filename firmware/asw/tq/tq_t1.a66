@@ -13,8 +13,8 @@ EXTERN  Calc_TRT_Word:NEAR, Compare_Buffers_Eq:NEAR, Diag_CRC16:NEAR, Diag_Outpu
 EXTERN  Div_Frac_U16_Q16:NEAR, EngIgn_DisableOutputs:NEAR, EngInj_DisableOutputs:NEAR, IVVT_Hold_Adjust:NEAR
 EXTERN  Init_ECU_Ports:NEAR, KWP_Session_Setup:NEAR, Store_With_Check:NEAR, Output_CC5_P2_5_Enable:NEAR
 EXTERN  Push_To_System_Stack:NEAR, Init_Msk_Cyl_Tipr:NEAR, Reset_CC10IC_514:NEAR, Reset_CC29IC_2b4:NEAR
-EXTERN  Reset_Dfba4_e0a:NEAR, Reset_Dfbae_e8e:NEAR, Reset_Dfd62_338:NEAR, Reset_Dfd62_830:NEAR
-EXTERN  Reset_Dfd62_8ca:NEAR, Reset_P3_4f0:NEAR, Init_ADC:NEAR, Debounce_Port_Inputs:NEAR
+EXTERN  Reset_MIL_Req:NEAR, Init_SSC_Ints:NEAR, Init_Knock_IC_Frame:NEAR, Reset_Output_Stage_Diag:NEAR
+EXTERN  Reset_Relay_Diag:NEAR, Reset_P3_4f0:NEAR, Init_ADC:NEAR, Debounce_Port_Inputs:NEAR
 EXTERN  Stop_SSC_Outputs:NEAR
 
 S_TQ_T1 SECTION CODE
@@ -1002,11 +1002,11 @@ CCP_Main_Task:
         CALLS SEG Reset_T1_f44, SOF Reset_T1_f44
         CALLS SEG Init_ADC, SOF Init_ADC
         CALLS SEG Stop_SSC_Outputs, SOF Stop_SSC_Outputs
-        CALLS SEG Reset_Dfbae_e8e, SOF Reset_Dfbae_e8e
-        CALLS SEG Reset_Dfba4_e0a, SOF Reset_Dfba4_e0a
-        CALLS SEG Reset_Dfd62_8ca, SOF Reset_Dfd62_8ca
-        CALLS SEG Reset_Dfd62_830, SOF Reset_Dfd62_830
-        CALLS SEG Reset_Dfd62_338, SOF Reset_Dfd62_338
+        CALLS SEG Init_SSC_Ints, SOF Init_SSC_Ints
+        CALLS SEG Reset_MIL_Req, SOF Reset_MIL_Req
+        CALLS SEG Reset_Relay_Diag, SOF Reset_Relay_Diag
+        CALLS SEG Reset_Output_Stage_Diag, SOF Reset_Output_Stage_Diag
+        CALLS SEG Init_Knock_IC_Frame, SOF Init_Knock_IC_Frame
         CALLS SEG Diag_Output_SecAir, SOF Diag_Output_SecAir
         CALLS SEG Reset_CC26IC_f1a, SOF Reset_CC26IC_f1a
         CALLS SEG Reset_CC10IC_514, SOF Reset_CC10IC_514
@@ -1030,7 +1030,7 @@ CCP_Main_Task:
 L_A4A38:                 ; 0xa4a38
         CALLS SEG Output_CC5_P2_5_Enable, SOF Output_CC5_P2_5_Enable
         CALLS SEG IVVT_Hold_Adjust, SOF IVVT_Hold_Adjust
-        CALLS SEG Reset_Dfba4_e0a, SOF Reset_Dfba4_e0a
+        CALLS SEG Reset_MIL_Req, SOF Reset_MIL_Req
         MOV R12,#00H
         CALLS SEG CCP_Cmd_Entry, SOF CCP_Cmd_Entry
         BSET can_sched_flags2.0CH

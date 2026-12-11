@@ -21,4 +21,4 @@ def inputs(rng):
 TESTS = [Case(f, inputs, returns=(), runs=r) for f, r in
          (("Reset_LS_State_Group_1", 1000), ("Reset_LS_State_Group_2", 1000),
           ("Reset_LS_State_Group_3", 1000), ("Reset_LS_State_Group_4", 500),
-          ("Reset_Dfd68_03e", 100))]
+          ("Reset_LS_Down_Carrier", 100))]

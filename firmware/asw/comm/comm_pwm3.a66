@@ -4,7 +4,7 @@
 ; edges to the pulse counter and put the period since the last capture (32 bits, the timer with
 ; t8_hi/t1_hi above it) into the 16-entry ring at 0FB08H/0FB4EH at vs1_wr/vs2_wr. Their
 ; measuring structures (vs1_state, 0CDE0H; vs2_state, 0CDECH) are described in tps_vs.c.
-; The counting and acknowledging ones (Inc_Dfbb0_bf2, Inc_Dfbb2_bf8, Reset_CC28IC_f26) are C
+; The counting and acknowledging ones (T1INT_handler, T8INT_handler, Reset_CC28IC_f26) are C
 ; since 2026-12-06 (comm_pwm3_rst.c).
 $MOD167
 $SEGMENTED

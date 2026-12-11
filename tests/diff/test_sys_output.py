@@ -37,4 +37,4 @@ def inputs(rng):
 
 TESTS = [Case(f, inputs, returns=SFRS, runs=300) for f in
          ("Reset_ODP7_230", "Reset_CC30IC_24e", "Reset_ODP2_262", "Set_Output_CC29", "Reset_CC29IC_2b4",
-          "Output_CC5_P2_5_Enable", "Reset_Dfd62_338")]
+          "Output_CC5_P2_5_Enable", "Init_Knock_IC_Frame")]

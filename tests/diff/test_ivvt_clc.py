@@ -49,4 +49,4 @@ def inputs(rng):
 
 TESTS = [Case(f, inputs, returns=(), runs=r) for f, r in
          (("Calc_Cam_Sp_Clc", 500), ("Calc_IVVT_CamSp_Clc_2", 200), ("Calc_Cam_Sp_Ctl", 8000),
-          ("Calc_IVVT_CamSp_Fac", 300), ("Set_Dcbd4_b06", 20))]
+          ("Calc_IVVT_CamSp_Fac", 300), ("Reset_Lgrd_On_IVVT", 20))]

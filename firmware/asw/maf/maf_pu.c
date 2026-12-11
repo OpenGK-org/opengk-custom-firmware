@@ -171,7 +171,7 @@ static void start_done(void)
     Lookup_TI_AST_CP();
     Calc_Ctr_Stop_FSD();
     Calc_Thermostat_Diag_State();
-    Set_Df97e_702();
+    Start_Tmr_Thermostat();
     CatHeat_Coord();
     Calc_ER_Adapt_State();
     Tail_Calc_N_SP_Add_Cat_b92();

@@ -14,7 +14,7 @@ void Init_IGA_St_Ramp(void) __asm__("INIT_IGA_ST_RAMP");
 /* iga_er.c */
 void Calc_ER_Std(void) __asm__("CALC_ER_STD");
 void Calc_FacTqReqClu_Hys(void) __asm__("CALC_FACTQREQCLU_HYS");
-void Lookup_Dc204_Tco(void) __asm__("LOOKUP_DC204_TCO");
+void Lookup_IGA_ER_Ad_Fac(void) __asm__("LOOKUP_IGA_ER_AD_FAC");
 void Reset_ER_Std_Av(void) __asm__("RESET_ER_STD_AV");
 void Reset_iga_er_ad_add_b4a(void) __asm__("RESET_IGA_ER_AD_ADD_B4A");
 
@@ -31,7 +31,7 @@ void Set_iga_bas_cor_a10(void) __asm__("SET_IGA_BAS_COR_A10");
 void Calc_EFF_IGA_SP(void) __asm__("CALC_EFF_IGA_SP");
 void Calc_IGA_Tra_Knk(void) __asm__("CALC_IGA_TRA_KNK");
 void Calc_Inh_IGC(void) __asm__("CALC_INH_IGC");
-void Lookup_Df389_Tia(void) __asm__("LOOKUP_DF389_TIA");
+void Lookup_IGA_Tra_Fac(void) __asm__("LOOKUP_IGA_TRA_FAC");
 void Reset_ign_mpl_crk_max_c7e(void) __asm__("RESET_IGN_MPL_CRK_MAX_C7E");
 void Reset_mpl_iga_act_c8a(void) __asm__("RESET_MPL_IGA_ACT_C8A");
 void Set_iga_sp_e36(void) __asm__("SET_IGA_SP_E36");

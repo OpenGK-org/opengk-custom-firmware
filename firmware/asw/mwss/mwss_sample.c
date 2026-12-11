@@ -69,7 +69,7 @@ void Diag_MWSS(void)
     }
 }
 
-void Reset_Df380_408(void)
+void Reset_MWSS_Diag(void)
 {
     unsigned char x = sample();
 

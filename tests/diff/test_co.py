@@ -29,4 +29,4 @@ def inputs(rng):
 
 
 TESTS = [Case(f, inputs, returns=(), runs=r) for f, r in
-         (("Calc_TI_CO_IS", 2000), ("NVM_Save_s63e", 500), ("Reset_Dc97a_c38", 50))]
+         (("Calc_TI_CO_IS", 2000), ("NVM_Save_s63e", 500), ("Reset_TI_CO_IS", 50))]

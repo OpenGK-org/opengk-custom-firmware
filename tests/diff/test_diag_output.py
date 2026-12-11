@@ -5,7 +5,7 @@ most runs, ssc_stg_echo 96H and ssc_rly_echo 0A6H in most (the measurement's
 evaluation), sched_flags2 random (bit 5 / bit 12: first pass or not),
 the feedback bytes and words random; XP2IC random (interrupts are off: the
 request stays pending) and compared after; for Diag_Output_SecAir and
-Reset_Dfd62_8ca R13-R15 too (FuelPump_Out_Init calls them, and its caller
+Reset_Relay_Diag R13-R15 too (FuelPump_Out_Init calls them, and its caller
 passes R13-R15 on into the bootloader).
 """
 import os
@@ -45,5 +45,5 @@ def inputs(rng):
 
 BL = ("R13", "R14", "R15")
 TESTS = [Case(f, inputs, returns=("XP2IC",), preserves=p, runs=r) for f, p, r in
-         (("Diag_Output_EGR", (), 2000), ("Reset_Dfd62_830", (), 200), ("Diag_Output_SecAir", BL, 2000),
-          ("Reset_Dfd62_8ca", BL, 200))]
+         (("Diag_Output_EGR", (), 2000), ("Reset_Output_Stage_Diag", (), 200), ("Diag_Output_SecAir", BL, 2000),
+          ("Reset_Relay_Diag", BL, 200))]

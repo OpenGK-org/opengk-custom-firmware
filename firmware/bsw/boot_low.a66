@@ -36,7 +36,7 @@ CC13INT_handler        EQU  00284H
 CC14INT_handler        EQU  00288H
 CC15INT_handler        EQU  0028CH
 SpinHalt_a0290         EQU  00290H
-Inc_Dfbb0_bf2          EQU  00294H
+T1INT_handler          EQU  00294H
 SpinHalt_a0298         EQU  00298H
 SpinHalt_a029c         EQU  0029CH
 T4INT_handler          EQU  002A0H
@@ -65,7 +65,7 @@ Calc_MAF_Base          EQU  002F8H
 CC27INT_handler        EQU  002FCH
 Reset_CC28IC_f26       EQU  00300H
 SpinHalt_a0304         EQU  00304H
-Inc_Dfbb2_bf8          EQU  00308H
+T8INT_handler          EQU  00308H
 CAN_push_message_into_buffer EQU  00314H
 XP2INT_handler         EQU  00318H
 SpinHalt_a031c         EQU  0031CH
@@ -171,7 +171,7 @@ BOOTLOW SECTION CODE AT 00000H
         JMPS 00AH,CC14INT_handler               ; trap 1Eh
         JMPS 00AH,CC15INT_handler               ; trap 1Fh
         JMPS 00AH,SpinHalt_a0290                ; trap 20h
-        JMPS 00AH,Inc_Dfbb0_bf2                 ; trap 21h
+        JMPS 00AH,T1INT_handler                 ; trap 21h
         JMPS 00AH,SpinHalt_a0298                ; trap 22h
         JMPS 00AH,SpinHalt_a029c                ; trap 23h
         JMPS 00AH,T4INT_handler                 ; trap 24h
@@ -200,7 +200,7 @@ BOOTLOW SECTION CODE AT 00000H
         JMPS 00AH,CC27INT_handler               ; trap 3Bh
         JMPS 00AH,Reset_CC28IC_f26              ; trap 3Ch
         JMPS 00AH,SpinHalt_a0304                ; trap 3Dh
-        JMPS 00AH,Inc_Dfbb2_bf8                 ; trap 3Eh
+        JMPS 00AH,T8INT_handler                 ; trap 3Eh
 
         ; data @0xfc (3 bytes)  ; trap 3Fh
         DB      0FAH,00AH,00CH

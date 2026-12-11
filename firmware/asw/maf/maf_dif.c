@@ -251,7 +251,7 @@ void Diag_MAF_TPS_Ratio_d1be(void)
     Set_lv_maf_puls();
     Init_Knock_State();
     Calc_TI_Hom_Base();
-    Reset_Df627_d54();
+    Reset_Cam_Diag();
     if (TST(lv_conf_mis, 2))
         W(tmr_mis_min_pu) = 0;
     B(state_fuel_req) &= 0xFD;
@@ -320,6 +320,6 @@ void Diag_MAF_TPS_Ratio_d1be(void)
     Acq_TOIL();
     Reset_sum_maf_tps_plaus_diag_2_9f0();
     ClrBits_lv_dc_rbm_5d0();
-    Reset_Dc744_92e();
+    Reset_Ctr_Ad_Dyw();
     Reset_T_Ast_OBD();
 }

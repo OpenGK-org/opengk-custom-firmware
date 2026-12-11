@@ -52,4 +52,4 @@ def inputs(rng):
 CKS = [(0xC17A, 0xC180), (0xCDC0, 0xCDC2)]
 
 TESTS = [Case("Diag_CRC16", inputs, returns=(), runs=2000, ram_mask=CKS),
-         Case("Reset_Dc2b6_e9a", inputs, returns=(), runs=100)]
+         Case("Init_CRC_Checks", inputs, returns=(), runs=100)]

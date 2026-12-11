@@ -6,7 +6,7 @@
 #define ASW_MWSS_MWSS_H
 
 /* mwss_sample.c */
-void Reset_Df380_408(void) __asm__("RESET_DF380_408");
+void Reset_MWSS_Diag(void) __asm__("RESET_MWSS_DIAG");
 
 /* mwss_vdif.c */
 void Calc_MWSS_Vdif_2(void) __asm__("CALC_MWSS_VDIF_2");

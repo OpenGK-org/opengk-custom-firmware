@@ -37,7 +37,7 @@ void Calc_TD_Dwell_Base_2(void)
 }
 
 /* the number of pulses at idle and at start for the coolant temperature */
-void Lookup_Dc20c_Tco(void)
+void Lookup_NR_MPL(void)
 {
     Get_IP_Byte_Y_Axis(CAL_AT(ldpm_tco_8), tco);
     NR_IS = Get_IP_Byte_2D_Table(CAL_AT(ip_nr_mpl_is__tco));

@@ -19,7 +19,7 @@
 #include "asw/ivvt/ivvt.h"
 #include "bits.h"
 
-void Set_Dcbd4_b06(void) __asm__("SET_DCBD4_B06");
+void Reset_Lgrd_On_IVVT(void) __asm__("RESET_LGRD_ON_IVVT");
 
 #define inh       ivvt_in_1_struct_ivvt_lv_inh_ivvt
 #define sp        ivvt_in_struct_sp_ivvt_cam_sp_ivvt
@@ -233,7 +233,7 @@ void Calc_IVVT_CamSp_Fac(void)
     }
 }
 
-void Set_Dcbd4_b06(void)
+void Reset_Lgrd_On_IVVT(void)
 {
     lgrd_on = 0;
 }

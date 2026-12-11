@@ -1,6 +1,6 @@
 /*
- * Interrupt handlers that count or acknowledge only: Inc_Dfbb0_bf2 and
- * Inc_Dfbb2_bf8 (T1's and T8's overflows, counted in t1_hi and t8_hi,
+ * Interrupt handlers that count or acknowledge only: T1INT_handler and
+ * T8INT_handler (T1's and T8's overflows, counted in t1_hi and t8_hi,
  * the high words Read_T1_Extended and the capture handlers put above them),
  * and Reset_CC28IC_f26 (CC28's request cleared and its mode's low bits off,
  * ssc_req bit 13 set and XP2's request raised with its interrupt
@@ -14,16 +14,16 @@
 #include <reg167.h>
 #include "zone_syms.h"
 
-void Inc_Dfbb0_bf2(void) __asm__("INC_DFBB0_BF2");
-void Inc_Dfbb2_bf8(void) __asm__("INC_DFBB2_BF8");
+void T1INT_handler(void) __asm__("T1INT_HANDLER");
+void T8INT_handler(void) __asm__("T8INT_HANDLER");
 void Reset_CC28IC_f26(void) __asm__("RESET_CC28IC_F26");
 
-void _interrupt(-1) Inc_Dfbb0_bf2(void)
+void _interrupt(-1) T1INT_handler(void)
 {
     ZS_U16(t1_hi)++;
 }
 
-void _interrupt(-1) Inc_Dfbb2_bf8(void)
+void _interrupt(-1) T8INT_handler(void)
 {
     ZS_U16(t8_hi)++;
 }

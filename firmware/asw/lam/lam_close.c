@@ -51,7 +51,7 @@ void Reset_Dc788_c76(void)
     ZS_U16(g_c78a) = lam_bank_1_lam_up_ti_ad_add_mmv;
 }
 
-void Reset_Dfd66_c88(void)
+void Reset_Lam_Close(void)
 {
     _putbit(0, ctl, 7);
     _putbit(0, ctl, 8);

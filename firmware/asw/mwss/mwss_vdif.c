@@ -38,7 +38,7 @@ void Diag_DTC_MWSS(void)
 
 void Calc_MWSS_Vdif(void)
 {
-    Reset_Df380_408();
+    Reset_MWSS_Diag();
     v_dif_max_mwss_diag = 0;
 }
 

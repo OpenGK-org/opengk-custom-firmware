@@ -51,5 +51,5 @@ TESTS = [
     Case("Calc_MPL_IGA_ACT", inputs, returns=(), runs=3000),
     Case("Calc_TD_Dwell_Base", inputs, returns=(), runs=500),
     Case("Calc_TD_Dwell_Base_2", inputs, returns=(), runs=1500),
-    Case("Lookup_Dc20c_Tco", inputs, returns=(), runs=500),
+    Case("Lookup_NR_MPL", inputs, returns=(), runs=500),
 ]

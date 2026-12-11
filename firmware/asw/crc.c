@@ -4,7 +4,7 @@
  *
  * The bootloader's handler, through its pointer at 27EH in page 0, runs
  * first (a far call through ___c166_icall, as Push_To_System_Stack did).
- * Reset_Dc2b6_e9a is a pointer-table target; callers read no registers
+ * Init_CRC_Checks is a pointer-table target; callers read no registers
  * afterwards (tools/callers.py).
  */
 #include <c166.h>
@@ -13,7 +13,7 @@
 #include "asw/dtc/dtc.h"
 
 void Diag_CRC16(void) __asm__("DIAG_CRC16");
-void Reset_Dc2b6_e9a(void) __asm__("RESET_DC2B6_E9A");
+void Init_CRC_Checks(void) __asm__("INIT_CRC_CHECKS");
 
 typedef void (*bl_fn)(void);
 
@@ -48,7 +48,7 @@ void Diag_CRC16(void)
     }
 }
 
-void Reset_Dc2b6_e9a(void)
+void Init_CRC_Checks(void)
 {
     ZS_U8(g_c2b6) = 0;
     ZS_U8(g_c2b5) = 0;

@@ -10,7 +10,7 @@
 #include "nvm.h"
 #include "bits.h"
 
-void Reset_Dc97a_c38(void) __asm__("RESET_DC97A_C38");
+void Reset_TI_CO_IS(void) __asm__("RESET_TI_CO_IS");
 
 #define nvm_off ZS_U16(nvm_blk_off)
 #define nvm_pag ZS_U16(nvm_blk_pag)
@@ -21,7 +21,7 @@ void Calc_TI_CO_IS(void)
     unsigned v;
 
     if (TST(lv_conf_mis, 0) || TST(lv_ecu_stat, 2)) {
-        Reset_Dc97a_c38();
+        Reset_TI_CO_IS();
         return;
     }
     v = *(const unsigned _far *)_mkfp(nvm_off + 0x63E, nvm_pag);
@@ -37,7 +37,7 @@ void NVM_Save_s63e(void)
     Elevated_Write_Routine_prg_zone_wrapper((nvm_off + 0x63E) | pag << 14, pag >> 2, 0xC97A, 2);
 }
 
-void Reset_Dc97a_c38(void)
+void Reset_TI_CO_IS(void)
 {
     ti_mem = 0;
     ti_co_is = 0;

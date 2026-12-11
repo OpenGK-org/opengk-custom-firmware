@@ -121,7 +121,7 @@ void Calc_IGA_Tra_Knk(void)
 }
 
 /* the intake-temperature factor of the transition retard */
-void Lookup_Df389_Tia(void)
+void Lookup_IGA_Tra_Fac(void)
 {
     Get_IP_Byte_Y_Axis(CAL_AT(sst_tal_tab_zw_inst_fak), tia);
     if (TST(lv_conf_mis, 10))

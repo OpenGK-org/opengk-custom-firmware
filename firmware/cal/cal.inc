@@ -27784,13 +27784,13 @@ ldp_n_32_ip_iga_er_ad_cor_fac    EQU  090C5AH   ; 9 byte(s)  axis: length byte +
 ldp_n_32_ip_iga_er_ad_cor_fac_pts        EQU  090C5BH   ; 1 byte(s)  [OpenGK inferred axis] ldp_n_32_ip_iga_er_ad_cor_fac_pts (from ip_iga_er_ad_cor_fac__maf__n_32)
 
 ; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90c63 [ram]  W:{-}  R:{Lookup_Dc204_Tco}
+; (likely) RAM/paged global @0x90c63 [ram]  W:{-}  R:{Lookup_IGA_ER_Ad_Fac}
 ; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_degc_3 input=tco "axis: TCO"
 ldp_tco_ip_iga_er_ad_fac              EQU  090C63H   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_iga_er_ad_fac__tco
 
 ; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x90c75 [ram]  W:{-}  R:{Lookup_Df389_Tia}
+; (unclassified) RAM/paged global @0x90c75 [ram]  W:{-}  R:{Lookup_IGA_Tra_Fac}
 ; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=4 conv=cv_degc_3 input=tia "axis: TIA"
 sst_tal_tab_zw_inst_fak                         EQU  090C75H   ; 5 byte(s)  axis: length byte + 4 breakpoints; used by ip_iga_tra_fac__tia, ip_iga_tra_fac_at__tia
@@ -28118,7 +28118,7 @@ ldp_vs_n_tur_conv_pts                    EQU  090DB1H   ; 1 byte(s)  [OpenGK inf
 ldp_n_32_nl_knk_ad                       EQU  090DB3H   ; 5 byte(s)  axis: length byte + 4 breakpoints; used by ip_nl_knk_ad
 
 ; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90db8 [ram]  W:{-}  R:{Lookup_Dc20c_Tco}
+; (likely) RAM/paged global @0x90db8 [ram]  W:{-}  R:{Lookup_NR_MPL}
 ; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_degc_3 input=tco "axis: TCO"
 ldpm_tco_8                         EQU  090DB8H   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_nr_mpl_is__tco, ip_nr_mpl_st__tco

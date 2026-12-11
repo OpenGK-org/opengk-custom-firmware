@@ -49,5 +49,5 @@ def inputs(rng):
 
 TESTS = [Case(f, inputs, returns=(), runs=r) for f, r in
          (("Reset_ar_red_bas_thr_ivs_522", 50), ("Reset_ar_red_bas_thr_530", 1000),
-          ("Calc_AR_Red_Bas_Thr", 500), ("Reset_Df7e6_57e", 50), ("Acq_MAF_Mes", 5000),
+          ("Calc_AR_Red_Bas_Thr", 500), ("Reset_MAF_Min_Max", 50), ("Acq_MAF_Mes", 5000),
           ("Detect_MAF_Puls", 6000))]

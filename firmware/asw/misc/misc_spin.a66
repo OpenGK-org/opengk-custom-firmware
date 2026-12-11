@@ -12,7 +12,7 @@ PUBLIC  CC13INT_handler_0284, CC14INT_handler_0288, CC15INT_handler_028C, CC16IN
 PUBLIC  CC1INT_Handler_0254, CC21INT_handler_02E4, CC22INT_handler_02E8, CC25INT_handler_02F4, CC27INT_handler_02FC, CC29INT_handler_0320
 PUBLIC  CC2INT_Handler_0258, CC30INT_handler_0324, CC3INT_Handler_025C, CC4INT_handler_0260, CC5INT_handler_0264, CC6INT_handler_0268
 PUBLIC  CC7INT_Handler_026C, CC8INT_handler_0270, CC9INT_handler_0274, CRINT_handler_02AC, Calc_MAF_Base_02F8, CallVia_368_02F0
-PUBLIC  CallVia_62e_02C8, CallVia_71e_02CC, EngOut_Scheduler_03AC, Trap_Crank_Restart_0390, Inc_Dfbb0_bf2_0294, Inc_Dfbb2_bf8_0308
+PUBLIC  CallVia_62e_02C8, CallVia_71e_02CC, EngOut_Scheduler_03AC, Trap_Crank_Restart_0390, T1INT_handler_0294, T8INT_handler_0308
 PUBLIC  Reset_CC28IC_f26_0300, Reset_S0EIC_e4e_02C0, Reset_S0TBIC_e40_032C, Reset_S0TIC_e34_02B8, SMARTRA_asc0_rx_isr_02BC, SetBits_SSCTIC_7aa_02C4
 PUBLIC  SpinHalt_a0214, SpinHalt_a021c, SpinHalt_a0224, SpinHalt_a022c, SpinHalt_a0230, SpinHalt_a0234
 PUBLIC  SpinHalt_a023c, SpinHalt_a0240, SpinHalt_a0244, SpinHalt_a0248, SpinHalt_a024c, SpinHalt_a0290
@@ -36,7 +36,7 @@ EXTERN  CC30INT_handler:NEAR, CC3INT_Handler:NEAR, CC4INT_handler:NEAR, CC5INT_h
 EXTERN  CC6INT_handler:NEAR, CC7INT_Handler:NEAR, CC8INT_handler:NEAR, CC9INT_handler:NEAR
 EXTERN  CRINT_handler:NEAR, Calc_MAF_Base:NEAR, CallVia_368:NEAR, CallVia_62e:NEAR
 EXTERN  CallVia_71e:NEAR, Ctl_PWM3_Output:NEAR, EngOut_Scheduler:NEAR, Trap_Crank_Restart:NEAR
-EXTERN  Inc_Dfbb0_bf2:NEAR, Inc_Dfbb2_bf8:NEAR, Reset_CC28IC_f26:NEAR, Reset_S0EIC_e4e:NEAR
+EXTERN  T1INT_handler:NEAR, T8INT_handler:NEAR, Reset_CC28IC_f26:NEAR, Reset_S0EIC_e4e:NEAR
 EXTERN  Reset_S0TBIC_e40:NEAR, Reset_S0TIC_e34:NEAR, SMARTRA_asc0_rx_isr:NEAR, SetBits_SSCTIC_7aa:NEAR
 EXTERN  T4INT_handler:NEAR, T5INT_handler:NEAR, XP2INT_handler:NEAR
 
@@ -158,9 +158,9 @@ CC15INT_handler_028C:
 SpinHalt_a0290:
         JMPS SEG SpinHalt_a0290, SOF SpinHalt_a0290
 
-; ======== Inc_Dfbb0_bf2  (@0xa0294) ========
-Inc_Dfbb0_bf2_0294:
-        JMPS SEG Inc_Dfbb0_bf2, SOF Inc_Dfbb0_bf2
+; ======== T1INT_handler  (@0xa0294) ========
+T1INT_handler_0294:
+        JMPS SEG T1INT_handler, SOF T1INT_handler
 
 ; ======== SpinHalt_a0298  (@0xa0298) ========
 SpinHalt_a0298:
@@ -274,9 +274,9 @@ Reset_CC28IC_f26_0300:
 SpinHalt_a0304:
         JMPS SEG SpinHalt_a0304, SOF SpinHalt_a0304
 
-; ======== Inc_Dfbb2_bf8  (@0xa0308) ========
-Inc_Dfbb2_bf8_0308:
-        JMPS SEG Inc_Dfbb2_bf8, SOF Inc_Dfbb2_bf8
+; ======== T8INT_handler  (@0xa0308) ========
+T8INT_handler_0308:
+        JMPS SEG T8INT_handler, SOF T8INT_handler
         JMPS SEG Ctl_PWM3_Output, SOF Ctl_PWM3_Output
 L_A0310:                 ; 0xa0310
         JMPS SEG L_A0310, SOF L_A0310

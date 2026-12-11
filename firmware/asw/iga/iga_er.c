@@ -135,7 +135,7 @@ void Calc_IGA_ER_Adapt(void)
         iga_er_ad_add = lim;
 }
 
-void Lookup_Dc204_Tco(void)
+void Lookup_IGA_ER_Ad_Fac(void)
 {
     Get_IP_Byte_Y_Axis(CAL_AT(ldp_tco_ip_iga_er_ad_fac), tco);
     tco_fac = Get_IP_Byte_2D_Table(CAL_AT(ip_iga_er_ad_fac__tco));

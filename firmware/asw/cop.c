@@ -50,7 +50,7 @@ void Sched_Diag_Tasks(unsigned r8 __attribute__((c166_regparam("R8"))))
     Calc_MAF_Trim_EOL();
     Calc_MAF_Model_Const();
     Calc_maf_fac_alti_mmv();
-    Lookup_Dc204_Tco();
+    Lookup_IGA_ER_Ad_Fac();
     Lookup_Lamb_ER_Ad_Fac();
     Learn_TPS_AdMmv_IS();
     Calc_FAC_WF_VO_Fdout();

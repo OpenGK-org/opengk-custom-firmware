@@ -26,7 +26,7 @@ void Calc_AR_Red_Bas_Thr(void) __asm__("CALC_AR_RED_BAS_THR");
 void Detect_MAF_Puls(void) __asm__("DETECT_MAF_PULS");
 void Reset_ar_red_bas_thr_530(void) __asm__("RESET_AR_RED_BAS_THR_530");
 void Reset_ar_red_bas_thr_ivs_522(void) __asm__("RESET_AR_RED_BAS_THR_IVS_522");
-void Reset_Df7e6_57e(void) __asm__("RESET_DF7E6_57E");
+void Reset_MAF_Min_Max(void) __asm__("RESET_MAF_MIN_MAX");
 
 /* maf_tps.c */
 void Diag_MAF_Sensor(void) __asm__("DIAG_MAF_SENSOR");

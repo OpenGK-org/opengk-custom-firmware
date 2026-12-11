@@ -9,12 +9,12 @@
  * ssc_stg_echo 69H, ssc_req bit 12 and XP2's request, a software interrupt),
  * Diag_Output_SecAir (the same for the relays: ssc_rly_fb against
  * ssc_out_word_prev into dtc_rly_cond1/2, ssc_rly_echo 59H/0A6H, ssc_req bit 14)
- * and their resets Reset_Dfd62_830 and Reset_Dfd62_8ca.
+ * and their resets Reset_Output_Stage_Diag and Reset_Relay_Diag.
  *
  * The assembly left ssc_req bit 12 or 13 in USR0 on the restart path;
  * no caller reads it. All far; callers read nothing they leave
  * (tools/callers.py; FuelPump_Out_Init calls Diag_Output_SecAir and
- * Reset_Dfd62_8ca, and its caller passes R13-R15 on to the bootloader:
+ * Reset_Relay_Diag, and its caller passes R13-R15 on to the bootloader:
  * those two don't touch them, the test checks it). Replaces
  * diag_output.a66, whose section was fixed at 0A3750H in the page-28H
  * block although only far calls by name reach it: it moves to region A.
@@ -64,7 +64,7 @@ void Diag_Output_EGR(void)
     START();
 }
 
-void Reset_Dfd62_830(void)
+void Reset_Output_Stage_Diag(void)
 {
     _putbit(0, sched_flags2, 5);
     U16(dtc_cond_s2) = 0;
@@ -98,7 +98,7 @@ void Diag_Output_SecAir(void)
     START();
 }
 
-void Reset_Dfd62_8ca(void)
+void Reset_Relay_Diag(void)
 {
     _putbit(0, sched_flags2, 12);
     U16(dtc_rly_cond2) = 0;

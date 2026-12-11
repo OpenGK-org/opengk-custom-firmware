@@ -5,7 +5,7 @@ flash), its lambda words, window limits and integral/sum fields drawn
 around the calibrated limits (set in calibration), the flag words random
 with the gates mostly open; the filtered speed and air mass near the
 measured ones so both steadiness results occur. Calc_Lam_Dly_PI and
-ClrBits_Dfd6a_afc (dyw.c, near) run as they are.
+Reset_Lam_Dly_P (dyw.c, near) run as they are.
 """
 import os
 import sys

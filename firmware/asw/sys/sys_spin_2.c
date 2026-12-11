@@ -8,7 +8,7 @@
  * 3 T1 counts later), Init_ECU_Ports (state_out_diag cleared, the ports'
  * levels and directions, the external output latch at 0A000H (page 2)
  * loaded with out_latch = 3BH, all open-drain registers cleared),
- * Reset_Dfbae_e8e (xp2_req_mask/g_fbae, the SSC's receive and error interrupts
+ * Init_SSC_Ints (xp2_req_mask/g_fbae, the SSC's receive and error interrupts
  * 69H/68H, XP2's 6AH) and Stop_SSC_Outputs (the SSC off and its interrupts
  * and XP2's cleared, P6.7 set, the latch written three times with
  * out_latch bits 4 and 3 set, 5 T1 counts, then P3.8 an input and
@@ -34,7 +34,7 @@
 #include "zone_syms.h"
 #include "asw/sys/sys.h"
 
-void Reset_Dfbae_e8e(void) __asm__("RESET_DFBAE_E8E");
+void Init_SSC_Ints(void) __asm__("INIT_SSC_INTS");
 
 #define U8 ZS_U8
 #define U16 ZS_U16
@@ -102,7 +102,7 @@ void Init_ECU_Ports(void)
     _bfld(ODP8, 0x00FF, 0);
 }
 
-void Reset_Dfbae_e8e(void)
+void Init_SSC_Ints(void)
 {
     U16(g_fbae) = 0x0FFF;
     U16(xp2_req_mask) = 0xF000;

@@ -55,7 +55,7 @@ void Init_LS_Up_Struct(void)
         ((unsigned *)0xC7D0)[i] = 0;
 }
 
-void Reset_Dfd6a_070(void)
+void Reset_LS_Up(void)
 {
     _putbit(0, ctl2, 8);
     _putbit(0, ctl2, 11);

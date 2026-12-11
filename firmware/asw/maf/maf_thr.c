@@ -42,7 +42,7 @@ void Calc_AR_Red_Bas_Thr(void)
     ar_red_bas_thr_ivs = Get_IP_Word_3D_Table_DWord_XWord_YWord(IP_AR_RED_THR, tps_av, n_C93C);
 }
 
-void Reset_Df7e6_57e(void)
+void Reset_MAF_Min_Max(void)
 {
     ZS_U16(g_f7e6) = 0x1B8A;
     maf_min = 0xFFFF;

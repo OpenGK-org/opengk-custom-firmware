@@ -53,7 +53,7 @@ void CAN_Init_Task(void)
 
 void Set_Out_FuelReq_3(void)
 {
-    Reset_Df7e6_57e();
+    Reset_MAF_Min_Max();
     Acq_TIA_TCO_Inputs();
     Diag_Cam_N_Max_d194();
     Init_N_SP_IS();
@@ -104,9 +104,9 @@ void Set_Out_FuelReq_3(void)
     ZS_U16(tmr_trt) = 0x168;
     ZS_U16(tmr_obd_sys_flags) = 1;
     Reset_state_cfa_is_92a();
-    Reset_Df380_408();
-    Reset_Dfd62_8ca();
-    Reset_Dfd62_830();
+    Reset_MWSS_Diag();
+    Reset_Relay_Diag();
+    Reset_Output_Stage_Diag();
     Init_Fault_Table_1();
     Init_Fault_Table_2();
     Clamp_IGC_Dur_Min();

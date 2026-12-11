@@ -71,7 +71,7 @@ void CanPurge_Set_Close_3(void)
     ZS_U8(lam_p_ctr_save) = lam_bank_1_lam_up_lam_p_ctr;
 }
 
-void ClrBits_Dfd66_a1a(void)
+void Clr_Lam_Closed_Once(void)
 {
     _putbit(0, state_lam_ctl, 6);
 }

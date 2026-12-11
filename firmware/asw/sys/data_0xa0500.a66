@@ -506,7 +506,7 @@ EXTERN  OBD_M01_PID3E_CatTemp_B2S1:NEAR, OBD_M01_PID40_SupportedPID_41_60:NEAR, 
 EXTERN  OBD_M01_PID43_AbsoluteLoad:NEAR, OBD_M01_PID44_CmdEquivRatio:NEAR, OBD_M01_PID45_RelThrottlePos:NEAR, OBD_M01_PID46_AmbientAirTemp:NEAR
 EXTERN  OBD_M01_PID4D_TimeMILOn:NEAR, OBD_M01_PID4E_TimeSinceDTCClear:NEAR, OBD_Set_SysFlags:NEAR, Calc_Eng_Pwr_State:NEAR
 EXTERN  Reset_Adapt_Group:NEAR, Reset_Adapt_Group_2:NEAR, Reset_CAN_AsrAbs:NEAR, Reset_Rly_Main_Diag:NEAR
-EXTERN  Reset_Dc2b6_e9a:NEAR, Reset_Cam_Edge_Diag:NEAR, Reset_Df4dd_6b4:NEAR, Reset_cp_norm_deac_state_d74:NEAR
+EXTERN  Init_CRC_Checks:NEAR, Reset_Cam_Edge_Diag:NEAR, Reset_Df4dd_6b4:NEAR, Reset_cp_norm_deac_state_d74:NEAR
 EXTERN  Reset_fuel_flow_add_ad_cp_9be:NEAR, Reset_lv_diagcp_cdn_nok_1f8:NEAR, Reset_lv_err_maf_tps_ratio_2_110:NEAR, Reset_lv_fmy_imob_f86:NEAR
 EXTERN  Reset_sum_maf_tps_plaus_diag_2_9f0:NEAR, Reset_tco_rest_6ba:NEAR, Reset_trt_word_40c:NEAR, Calc_Fuel_Flow_Add_Ad:NEAR
 EXTERN  RetC_5_4ba:NEAR, RetC_6_704:NEAR, RetC_fe_85e:NEAR, RetC_fe_936:NEAR
@@ -517,8 +517,8 @@ EXTERN  SMARTRA_proto_SendFrame5:NEAR, SMARTRA_rt_VerifyResp:NEAR, SMARTRA_rx_ck
 EXTERN  SMARTRA_rx_len:NEAR, SMARTRA_rx_payload:NEAR, SMARTRA_rx_sync:NEAR, SMARTRA_tx_cksum:NEAR
 EXTERN  SMARTRA_tx_len_8570:NEAR, SMARTRA_tx_payload:NEAR, SMARTRA_tx_payload_last:NEAR, SMARTRA_tx_sync:NEAR
 EXTERN  SMARTRA_tx_to_rx:NEAR, Sched_Diag_Tasks:NEAR, Sched_TempDiag_Task:NEAR, SetBits_lv_cam_ad_di_ivvt_066:NEAR
-EXTERN  SetBits_lv_cp_set_close_508:NEAR, SetBits_lv_n_max_isa_err_e54:NEAR, Set_AJ_Act_Max_End:NEAR, Set_Dc341_ec8:NEAR
-EXTERN  Set_Dcbd4_b06:NEAR, Set_Df38d_c0e:NEAR, Set_Out_AJ:NEAR, Set_Out_FuelReq:NEAR
+EXTERN  SetBits_lv_cp_set_close_508:NEAR, SetBits_lv_n_max_isa_err_e54:NEAR, Set_AJ_Act_Max_End:NEAR, Reset_Abc_Crk:NEAR
+EXTERN  Reset_Lgrd_On_IVVT:NEAR, Set_PWL_State_3:NEAR, Set_Out_AJ:NEAR, Set_Out_FuelReq:NEAR
 EXTERN  Set_Out_FuelReq_2:NEAR, Set_Out_FuelReq_3:NEAR, Set_Out_Latch_B0:NEAR, Set_Out_Latch_B1:NEAR
 EXTERN  Set_Out_Latch_B12:NEAR, Set_Out_Latch_B2:NEAR, Set_Out_Latch_Clr:NEAR, Set_lv_act_aj_c7b0:NEAR
 EXTERN  Set_lv_cam_ad_di_ivvt:NEAR, Task_LSH_Down:NEAR, Set_lv_cam_ad_di_ivvt_b5d8:NEAR, Set_lv_cam_ad_di_ivvt_b64a:NEAR
@@ -1334,7 +1334,7 @@ T_A11F8:
         DW      SOF Nop_da69e, SEG Nop_da69e          ; 0xA1296
         DB      061H,002H,012H,000H,035H,003H
         DB      035H,003H,035H,003H,04BH,0C2H,0ECH,0F4H,0A4H,0F4H,074H,0F5H
-        DW      SOF Set_Dc341_ec8, SEG Set_Dc341_ec8          ; 0xA12AC
+        DW      SOF Reset_Abc_Crk, SEG Reset_Abc_Crk          ; 0xA12AC
         DB      04DH,002H,012H,000H,040H,003H,040H,003H,040H,003H,04BH,0C2H,0ECH,0F4H,0A4H,0F4H
         DB      074H,0F5H
         DW      SOF Reset_Cam_Edge_Diag, SEG Reset_Cam_Edge_Diag          ; 0xA12C2
@@ -1520,7 +1520,7 @@ T_A11F8:
         DW      SOF Nop_da69e, SEG Nop_da69e          ; 0xA17EA
         DB      06BH,002H
         DB      012H,000H,005H,006H,005H,006H,005H,006H,07DH,0F7H,074H,0F5H,0B7H,0C2H,0B7H,0C2H
-        DW      SOF Reset_Dc2b6_e9a, SEG Reset_Dc2b6_e9a          ; 0xA1800
+        DW      SOF Init_CRC_Checks, SEG Init_CRC_Checks          ; 0xA1800
         DB      052H,002H,012H,000H,030H,006H,030H,006H,030H,006H,0ECH,0F4H
         DB      04BH,0C2H,0A4H,0F4H,074H,0F5H
         DW      SOF Nop_da69e, SEG Nop_da69e          ; 0xA1816
@@ -1915,7 +1915,7 @@ T_A2158:
         DW      SOF Reset_tco_rest_6ba, SEG Reset_tco_rest_6ba          ; 0xA2184
         DW      SOF Set_lv_maf_trim, SEG Set_lv_maf_trim          ; 0xA2188
         DW      SOF Queue_LSH_Up_PWM, SEG Queue_LSH_Up_PWM          ; 0xA218C
-        DW      SOF Set_Dcbd4_b06, SEG Set_Dcbd4_b06          ; 0xA2190
+        DW      SOF Reset_Lgrd_On_IVVT, SEG Reset_Lgrd_On_IVVT          ; 0xA2190
         DW      SOF Set_Out_FuelReq, SEG Set_Out_FuelReq          ; 0xA2194
         DW      SOF Calc_FSD_Precond_2, SEG Calc_FSD_Precond_2          ; 0xA2198
         DW      SOF Set_lv_cp_set_close_d050, SEG Set_lv_cp_set_close_d050          ; 0xA219C
@@ -1945,7 +1945,7 @@ T_A2158:
         DW      SOF Reset_trt_word_40c, SEG Reset_trt_word_40c          ; 0xA21FC
         DW      SOF Queue_LSH_Up_Loop, SEG Queue_LSH_Up_Loop          ; 0xA2200
         DW      SOF Set_lv_cp_set_close_d052, SEG Set_lv_cp_set_close_d052          ; 0xA2204
-        DW      SOF Set_Df38d_c0e, SEG Set_Df38d_c0e          ; 0xA2208
+        DW      SOF Set_PWL_State_3, SEG Set_PWL_State_3          ; 0xA2208
         DW      SOF Set_lv_cdn_diag_maf_dif_ch_int, SEG Set_lv_cdn_diag_maf_dif_ch_int          ; 0xA220C
         DW      SOF ClrBits_lv_diagcp_cdn_nok_116, SEG ClrBits_lv_diagcp_cdn_nok_116          ; 0xA2210
         DW      SOF Imob_State_Tick, SEG Imob_State_Tick          ; 0xA2214

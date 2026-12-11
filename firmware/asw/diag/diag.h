@@ -22,8 +22,8 @@ void Set_PL_Flags(void) __asm__("SET_PL_FLAGS");
 /* diag_output.c */
 void Diag_Output_EGR(void) __asm__("DIAG_OUTPUT_EGR");
 void Diag_Output_SecAir(void) __asm__("DIAG_OUTPUT_SECAIR");
-void Reset_Dfd62_830(void) __asm__("RESET_DFD62_830");
-void Reset_Dfd62_8ca(void) __asm__("RESET_DFD62_8CA");
+void Reset_Output_Stage_Diag(void) __asm__("RESET_OUTPUT_STAGE_DIAG");
+void Reset_Relay_Diag(void) __asm__("RESET_RELAY_DIAG");
 
 /* diag_s1a4.c */
 void NVM_Restore_s1a4(void) __asm__("NVM_RESTORE_S1A4");

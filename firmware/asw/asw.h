@@ -87,9 +87,9 @@ void Tail_f0b7bc8_bf8(void) __asm__("TAIL_F0B7BC8_BF8");
 /* crk.c */
 void Dec_Ctr_Seg_Cam_Lih(void) __asm__("DEC_CTR_SEG_CAM_LIH");
 void Diag_DTC_Crk(void) __asm__("DIAG_DTC_CRK");
-void Reset_Df627_d54(void) __asm__("RESET_DF627_D54");
-void Reset_Dfaae_b84(void) __asm__("RESET_DFAAE_B84");
-void Set_Dc341_CamErr(void) __asm__("SET_DC341_CAMERR");
+void Reset_Cam_Diag(void) __asm__("RESET_CAM_DIAG");
+void Reset_Crk_Sync_Err(void) __asm__("RESET_CRK_SYNC_ERR");
+void Set_Abc_Crk_Cam_Err(void) __asm__("SET_ABC_CRK_CAM_ERR");
 
 /* cur.c */
 void Calc_LS_Cur_Down(void) __asm__("CALC_LS_CUR_DOWN");
@@ -127,8 +127,8 @@ void Calc_TQI_Max(void) __asm__("CALC_TQI_MAX");
 void Calc_DynWatch_DYW(void) __asm__("CALC_DYNWATCH_DYW");
 void _near Calc_Lam_Dly_PI(unsigned char *b) __asm__("CALC_LAM_DLY_PI");
 void Calc_Lam_MV_Dyw(void) __asm__("CALC_LAM_MV_DYW");
-void _near ClrBits_Dfd6a_afc(unsigned char *b) __asm__("CLRBITS_DFD6A_AFC");
-void Reset_Dc744_92e(void) __asm__("RESET_DC744_92E");
+void _near Reset_Lam_Dly_P(unsigned char *b) __asm__("RESET_LAM_DLY_P");
+void Reset_Ctr_Ad_Dyw(void) __asm__("RESET_CTR_AD_DYW");
 
 /* evac.c */
 void _near Calc_DiagCP_Evac_Slop(void) __asm__("CALC_DIAGCP_EVAC_SLOP");
@@ -211,7 +211,7 @@ void Set_state_rbm_cps_mecha_34c(void) __asm__("SET_STATE_RBM_CPS_MECHA_34C");
 void Calc_MPL_IGA_ACT(void) __asm__("CALC_MPL_IGA_ACT");
 void Calc_TD_Dwell_Base(void) __asm__("CALC_TD_DWELL_BASE");
 void Calc_TD_Dwell_Base_2(void) __asm__("CALC_TD_DWELL_BASE_2");
-void Lookup_Dc20c_Tco(void) __asm__("LOOKUP_DC20C_TCO");
+void Lookup_NR_MPL(void) __asm__("LOOKUP_NR_MPL");
 
 /* noise.c */
 void Calc_RBM_DTP_Noise(void) __asm__("CALC_RBM_DTP_NOISE");

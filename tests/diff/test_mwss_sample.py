@@ -39,4 +39,4 @@ def inputs(rng):
 
 
 TESTS = [Case("Diag_MWSS", inputs, returns=(), runs=6000),
-         Case("Reset_Df380_408", inputs, returns=(), runs=300)]
+         Case("Reset_MWSS_Diag", inputs, returns=(), runs=300)]

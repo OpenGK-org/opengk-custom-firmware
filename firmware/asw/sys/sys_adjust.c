@@ -11,7 +11,7 @@
  * secondary air's output diagnosis to finish, twice around its reset,
  * then with interrupts off the ports' initialisation and every output
  * stopped), CC26INT_Imob_Reset (CC26's interrupt reset, interrupts on,
- * the immobilizer's communication error) and Reset_Dfba4_e0a (the MIL
+ * the immobilizer's communication error) and Reset_MIL_Req (the MIL
  * request cleared, CC28 re-armed: 63H).
  *
  * Where the assembly wrote an extended SFR with EXTR from its 16-bit
@@ -36,7 +36,7 @@ void CC26INT_Imob_Reset(void) __asm__("CC26INT_IMOB_RESET");
 void FuelPump_Out_Init(void) __asm__("FUELPUMP_OUT_INIT");
 void IVVT_Hold_Adjust(void) __asm__("IVVT_HOLD_ADJUST");
 void IVVT_Hold_Adjust_2(void) __asm__("IVVT_HOLD_ADJUST_2");
-void Reset_Dfba4_e0a(void) __asm__("RESET_DFBA4_E0A");
+void Reset_MIL_Req(void) __asm__("RESET_MIL_REQ");
 
 #define U8 ZS_U8
 #define U16 ZS_U16
@@ -64,7 +64,7 @@ void FuelPump_Out_Init(void)
 {
     wait_diag();
     U16(state_out_diag) = 0;
-    Reset_Dfd62_8ca();
+    Reset_Relay_Diag();
     Diag_Output_SecAir();
     wait_diag();
     _putbit(0, PSW, 11);
@@ -210,7 +210,7 @@ void IVVT_Hold_Adjust_2(void)
     _putbit(1, P2, 4);
 }
 
-void Reset_Dfba4_e0a(void)
+void Reset_MIL_Req(void)
 {
     U16(dtc_mil_req) = 0;
     _putbit(0, sched_flags2, 3);

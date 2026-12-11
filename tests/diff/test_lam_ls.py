@@ -82,5 +82,5 @@ TESTS = [Case("Calc_LS_Up_Amplitude", inputs, returns=(), runs=8000),
          Case("Queue_LS_Up_Carrier", inputs, returns=(), runs=500),
          Case("Acq_LS_Up_Voltage", inputs, returns=(), runs=200),
          Case("Init_LS_Up_Struct", inputs, returns=(), runs=200),
-         Case("Reset_Dfd6a_070", inputs, returns=(), runs=200),
+         Case("Reset_LS_Up", inputs, returns=(), runs=200),
          Case("CanPurge_Set_Close_4", inputs, returns=(), runs=300)]

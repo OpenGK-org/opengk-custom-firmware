@@ -7,7 +7,7 @@
  * at once; with it a reported one is cleared. Find_Fmy_Slot deletes the
  * slot in R8 when the code isn't listed: the assembly left it as it arrived
  * from the scheduler, so Set_Conf_VIN_Diag and Sched_Diag_Tasks (cop.c)
- * take it as a parameter and pass it on. Set_Dc341_ec8 is a pointer-table
+ * take it as a parameter and pass it on. Reset_Abc_Crk is a pointer-table
  * target; callers read no registers afterwards (tools/callers.py).
  */
 #include <c166.h>
@@ -19,7 +19,7 @@
 #include "asw/dtc/dtc.h"
 #include "bits.h"
 
-void Set_Dc341_ec8(void) __asm__("SET_DC341_EC8");
+void Reset_Abc_Crk(void) __asm__("RESET_ABC_CRK");
 
 #define VIN(i) (*(const unsigned char _far *)_mkfp(0x3E1DU + (i), 0))
 
@@ -30,7 +30,7 @@ void Reset_Cam_Edge_Diag(void)
     ZS_U8(abc_cam) = (unsigned char)((c_abc_max_cam >> 1) + 1);
 }
 
-void Set_Dc341_ec8(void)
+void Reset_Abc_Crk(void)
 {
     ZS_U8(abc_crk) = 0;
 }

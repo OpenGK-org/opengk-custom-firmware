@@ -228,5 +228,5 @@ void Calc_TEG_Model(void)
 
 void Tail_f0ae180_90e(void)
 {
-    Lookup_Dc20c_Tco();
+    Lookup_NR_MPL();
 }
