@@ -5,7 +5,7 @@ The fault list (0C3DBH) holds 0-5 DTC ids, mostly the grouped ones
 entries (0D0D0H + 14 id) and the four group lists random with the flag
 bits (6, 5, 4, 3, 2, 1) in all combinations, the counters 0-3 and the
 timers 0, 1 or random; the band (0D672H, 4 bytes) equal to an entry's in
-half the runs; obd_sf, crc_status, diag_c4ab (0-5) random. The routines
+half the runs; obd_sf, crc_status, mis_b4_obd_ctr_save (0-5) random. The routines
 called run as they are.
 """
 import os
@@ -52,7 +52,7 @@ def inputs(rng):
     v = {ram("fmy_f_anz"): b(n), 0xC3DB: bytes(ids + [0] * (5 - n)),
          0xD69A: entries(rng, 4), 0xD6BA: entries(rng, 4), 0xD6DA: entries(rng, 4), 0xD6FA: entries(rng, 2),
          ram("obd_sf"): w(rng.getrandbits(16)), ram("crc_status"): w(rng.getrandbits(16) & rng.getrandbits(16)),
-         ram("diag_c4ab"): b(rng.randint(0, 5))}
+         ram("mis_b4_obd_ctr_save"): b(rng.randint(0, 5))}
     for i in set(ids):
         r = bytearray(rng.getrandbits(8) for _ in range(14))
         r[0x0A] = flags(rng)

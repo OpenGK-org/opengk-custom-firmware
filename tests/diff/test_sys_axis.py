@@ -1,6 +1,6 @@
 """asw/sys/sys_axis.c against the assembly it replaced (sys_axis.a66).
 
-The searches leave their results in RAM (ip_idx, knk_idx_base, g_f518),
+The searches leave their results in RAM (ip_idx, ip_idx_x, ip_n_x),
 which the RAM comparison covers; Read_Table_Indexed returns R4.
 
 Two kinds of run:

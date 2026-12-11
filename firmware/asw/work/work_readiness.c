@@ -129,7 +129,7 @@ void OBD_Readiness_DTC(void)
             c = GRP(LIST_C, k);
             age(a, 0);
             age(b, 0);
-            if (ZS_U8(diag_c4ab) == 0 || ZS_U8(diag_c4ab) >= 4)
+            if (ZS_U8(mis_b4_obd_ctr_save) == 0 || ZS_U8(mis_b4_obd_ctr_save) >= 4)
                 age(c, 0);
             n = a[CTR] > b[CTR] ? a[CTR] : b[CTR];
             if (n < c[CTR])
@@ -147,7 +147,7 @@ void OBD_Readiness_DTC(void)
         }
     }
     _putbit(0, obd_sf, 13);
-    ZS_U8(diag_c4ab) = 0;
+    ZS_U8(mis_b4_obd_ctr_save) = 0;
 }
 
 void OBD_Readiness_Grp4(void)

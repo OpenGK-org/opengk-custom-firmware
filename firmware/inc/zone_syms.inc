@@ -910,7 +910,7 @@ mis_a_obd_ctr                EQU  0C4A8H
 can_tcu_obd_status           EQU  0C4A9H
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=3.0
 ready_dc_ctr                 EQU  0C4AAH
-diag_c4ab                    EQU  0C4ABH
+mis_b4_obd_ctr_save          EQU  0C4ABH
 ;@a2l MEASUREMENT UBYTE conv=cv_none_69
 carb_cod_knk_1               EQU  0C4ACH
 ;@a2l MEASUREMENT UBYTE conv=cv_none_69
@@ -2678,7 +2678,7 @@ t_accin_dly                  EQU  0CDBAH
 t_accin_off_dly              EQU  0CDBCH
 ;@a2l MEASUREMENT UWORD conv=cv_s_4 fmt=6.2
 t_gs_act_dly                 EQU  0CDBEH
-diag_cdc0                    EQU  0CDC0H
+cvn_cal                      EQU  0CDC0H
 cam_1_edge_ctr_prev          EQU  0CDC2H
 lv_vs_cdc4                   EQU  0CDC4H
 ;@a2l MEASUREMENT UWORD conv=cv_rpm_3 fmt=4.0
@@ -3762,8 +3762,8 @@ fco_nr                       EQU  0F514H
 ;@a2l MEASUREMENT UBYTE conv=cv_degcrk_16 fmt=3.0
 soi_ast                      EQU  0F515H
 ip_idx                       EQU  0F516H
-knk_idx_base                 EQU  0F517H
-g_f518                       EQU  0F518H
+ip_idx_x                     EQU  0F517H
+ip_n_x                       EQU  0F518H
 KWP_LID01_StagingBlock       EQU  0F520H
 kwp_lid1_id2                 EQU  0F521H
 kwp_lid1_id3                 EQU  0F522H
@@ -4415,7 +4415,7 @@ fco_rest_hi                  EQU  0F8B8H
 ti1                          EQU  0F8BAH
 lv_ti_f8bc                   EQU  0F8BCH
 ip_frac                      EQU  0F8BEH
-g_f8c0                       EQU  0F8C0H
+ip_frac_x                    EQU  0F8C0H
 kwp_m_maf_kgh                EQU  0F90AH
 kwp_m_maf_max                EQU  0F90CH
 kwp_m_maf_min                EQU  0F90EH

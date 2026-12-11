@@ -193,7 +193,7 @@ void Calc_IGA_Adj_Knk(void)
     /* the adaptation map cell of this cylinder and event */
     Get_Byte_Y_Axis(CAL_AT(ldpm_n_iga_ad), U8(n_knk));
     Get_Byte_X_Axis(CAL_AT(ldpm_maf_iga_ad), U8(maf_knk));
-    U8(idx_knk_event) = (unsigned char)(U8(ip_idx) * 6U + U8(knk_idx_base));
+    U8(idx_knk_event) = (unsigned char)(U8(ip_idx) * 6U + U8(ip_idx_x));
     p = BA(0xF395U + cyl * 60U + U8(idx_knk_event));
     if (EVT[cyl] != U8(idx_knk_event)) {
         U8(flags_knk_cyl_chg) |= (unsigned char)(1U << (cyl & 15));

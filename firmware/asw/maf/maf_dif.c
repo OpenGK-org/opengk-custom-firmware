@@ -299,7 +299,7 @@ void Diag_MAF_TPS_Ratio_d1be(void)
         Calc_Cat_Eff_Ratio();
         if (TST(lv_conf_mis, 2)) {
             _putbit(0, lv_er_carb_b4, 3);
-            B(diag_c4ab) = mis_b4_obd_ctr;
+            B(mis_b4_obd_ctr_save) = mis_b4_obd_ctr;
             Init_Misfire_Counters();
         }
         Init_Fault_Table_1();

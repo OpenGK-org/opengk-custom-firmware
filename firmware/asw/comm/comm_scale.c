@@ -4,7 +4,7 @@
  * length in RL4: 0FEH not supported, 0FFH off, lv_conf_mis bit 4) and its
  * types (00H the supported types, 02H the VIN from the calibration or,
  * with lv_maf_trim bit 0, from page 0 at 3E1DH, 04H the calibration id at
- * 9004CH, 06H the calibration verification number diag_cdc0, 08H the
+ * 9004CH, 06H the calibration verification number (cvn_cal), 08H the
  * in-use performance counters at 0C4D0H when OBD_Mode09_CountItems finds
  * none pending, else 0FDH); and the scalings the mode 01 PIDs use (fuel
  * system status, fuel trim, temperature, engine speed, load).
@@ -114,8 +114,8 @@ unsigned char _near RetC_6_704(unsigned char *p)
     p[0] = 1;
     p[1] = 0;
     p[2] = 0;
-    p[3] = (unsigned char)(ZS_U16(diag_cdc0) >> 8);
-    p[4] = (unsigned char)ZS_U16(diag_cdc0);
+    p[3] = (unsigned char)(ZS_U16(cvn_cal) >> 8);
+    p[4] = (unsigned char)ZS_U16(cvn_cal);
     return 6;
 }
 

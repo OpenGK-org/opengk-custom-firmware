@@ -2,7 +2,7 @@
 rt_ip.a66).
 
 The lookups read where the axis lookups left their inputs (ip_idx, ip_frac at
-0F516H/0F8BEH for Y, knk_idx_base, g_f518, g_f8c0 at 0F517H/0F518H/0F8C0H
+0F516H/0F8BEH for Y, ip_idx_x, ip_n_x, ip_frac_x at 0F517H/0F518H/0F8C0H
 for X); each run sets those and the table. Two kinds of run:
 
   - a random table in RAM at 0C400H (page 3, offset 0400H): 1 to 12 values

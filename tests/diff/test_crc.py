@@ -5,7 +5,7 @@ pointer at 27EH in page 0) runs as it is, called through ___c166_icall in
 the C. The freeze-frame list (0C3DBH) stays below 60h entries of the DTC
 table (see comm_record). Left out: the handler's checksums over flash
 (cks_crc_ecu, cks_crc_boot, cks_crc_cal at 0C17AH-0C17FH) and the copy
-of cks_crc_cal in diag_cdc0, since the two images' flash differs. The
+of cks_crc_cal in cvn_cal, since the two images' flash differs. The
 handler's program-flash check walks the block table in the image header
 (0A0010H: expected sum, block count, start/end addresses; 0A0496H: where
 the start value is), which differs between images as the code moves: the

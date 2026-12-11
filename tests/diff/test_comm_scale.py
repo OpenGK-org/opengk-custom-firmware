@@ -34,7 +34,7 @@ def svc(rng):
     c = {cal("c_kwp_io_vin_1"): bytes(rng.getrandbits(8) for _ in range(17))}
     v = {"R12": REQ, REQ: bytes([t]) + bytes(rng.getrandbits(8) for _ in range(3)),
          ram("lv_conf_mis"): w(rng.getrandbits(16) | rng.choice((0x10, 0x10, 0x10, 0))),
-         ram("lv_maf_trim"): w(rng.getrandbits(16)), ram("diag_cdc0"): w(rng.getrandbits(16)), "cal": c}
+         ram("lv_maf_trim"): w(rng.getrandbits(16)), ram("cvn_cal"): w(rng.getrandbits(16)), "cal": c}
     return v
 
 

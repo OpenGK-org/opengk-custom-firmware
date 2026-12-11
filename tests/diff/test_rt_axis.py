@@ -1,8 +1,8 @@
 """asw/rt/rt_axis.c against the assembly it replaced (rt_axis.a66, and
 Get_IP_Word_Y_Axis of rt_ip.a66).
 
-The functions leave their results in RAM (ip_idx, ip_frac, knk_idx_base,
-g_f518, g_f8c0), which the RAM comparison covers.
+The functions leave their results in RAM (ip_idx, ip_frac, ip_idx_x,
+ip_n_x, ip_frac_x), which the RAM comparison covers.
 
 Two kinds of run:
 

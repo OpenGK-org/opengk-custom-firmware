@@ -43,7 +43,7 @@ void Diag_CRC16(void)
     if (crc_status & 0x0100)
         report(0x0100, 0x0220, 0x0020, 0x0100);
     if (crc_status & 0x0008) {
-        ZS_U16(diag_cdc0) = cks_crc_cal;
+        ZS_U16(cvn_cal) = cks_crc_cal;
         report(0x0200, 0x0011, 0x0001, 0x0008);
     }
 }
