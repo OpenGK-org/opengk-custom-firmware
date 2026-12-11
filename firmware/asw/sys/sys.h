@@ -83,7 +83,7 @@ void SMARTRA_tx_begin(void) __asm__("SMARTRA_TX_BEGIN");
 
 /* sys_spin_2.c */
 void Init_ECU_Ports(void) __asm__("INIT_ECU_PORTS");
-void Read_Coding_Nibble(void) __asm__("READ_CODING_NIBBLE");
+void Init_Msk_Cyl_Tipr(void) __asm__("INIT_MSK_CYL_TIPR");
 void SpinHalt_a3d48(void) __asm__("SPINHALT_A3D48");
 void SpinHalt_a3eae(void) __asm__("SPINHALT_A3EAE");
 

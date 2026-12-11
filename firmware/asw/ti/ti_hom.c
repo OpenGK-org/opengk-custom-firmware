@@ -65,10 +65,10 @@ void Calc_TI_Hom_Base(void)
     _putbit(0, lv_iga_dif_max_er, 12);
     iga_cop = iga_bas_temp_cor + 0x80;
     fco_nr = 0;
-    W(lv_ti_f89c) = 0;
+    W(fco_word_0_) = 0;
     fco_word_1_ = 0;
-    W(lv_ti_f8b6) = 0;
-    W(lv_ti_f8b8) = 0;
+    W(fco_rest_lo) = 0;
+    W(fco_rest_hi) = 0;
 }
 
 void Calc_AST_Enrich(void)

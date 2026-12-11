@@ -59,15 +59,15 @@ void Diag_IV_Combustion(void)
     Diag_Output_Stage();
     Diag_Output_SecAir();
     Diag_Output_EGR();
-    m = U8(diag_f59a);
+    m = U8(msk_cyl_inj_diag);
     for (k = 0; k < 4; k++) {
         if (!(m & (1U << k)))
             continue;
         if (U16(diag_fbaa) & U16(diag_fba8) & IV_MASK[k])
             U8(diag_iv) |= (unsigned char)(1U << k);
-        U8(inj_cc_5) &= (unsigned char)~(1U << k);
+        U8(msk_cyl_inj) &= (unsigned char)~(1U << k);
     }
-    U8(diag_f59a) = U8(inj_cc_5);
+    U8(msk_cyl_inj_diag) = U8(msk_cyl_inj);
     if (TST(dtc_cond_s1, 1) || TST(U16(dtc_cond_s2), 1) || TST(U16(dtc_cond_s3), 1))
         r = 1;
     if (TST(dtc_cond_s1, 3) || TST(U16(dtc_cond_s2), 3) || TST(U16(dtc_cond_s3), 3))

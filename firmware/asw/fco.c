@@ -3,9 +3,10 @@
  * CC29 (one per 2710000h, at most 5 a call) and the manifold-fill recovery
  * time ti_rfu. Replaces fco.a66.
  *
- * The injection time counters are a pair of longs at 0FA28H, picked by
- * inj_cc_3 bit 0 and read again until inj_cc_3 holds still (the interrupt
- * writes them). The assembly's Calc_CtrlModule_Voltage (misc_div.a66)
+ * The injection interrupts add each injection's time to fco_ti_lo/hi and
+ * copy it to one of a pair of longs at 0FA28H (fco_sum, fco_sum2_lo/hi),
+ * the one fco_buf_sel bit 0 then picks; read again until fco_buf_sel holds
+ * still. The assembly's Calc_CtrlModule_Voltage (misc_div.a66)
  * divides by 2710000h exactly (floor). Lookup_Alti_Cor_MMV's callers read
  * RL4; the others' read no registers (tools/callers.py).
  */
@@ -21,10 +22,10 @@ void Set_lv_maf_trim(void) __asm__("SET_LV_MAF_TRIM");
 void Calc_FCO(void) __asm__("CALC_FCO");
 
 #define TI_CTR ((volatile unsigned long *)0xFA28U)
-#define inj (*(volatile unsigned char *)inj_cc_3__addr)
+#define inj (*(volatile unsigned char *)fco_buf_sel__addr)
 #define acc ZS_U32(fco_acc_lo)
-#define rest ZS_U32(lv_ti_f8b6)
-#define sum ZS_U32(lv_ti_f89c)
+#define rest ZS_U32(fco_rest_lo)
+#define sum ZS_U32(fco_word_0_)
 
 void Reset_tco_rest_6ba(void)
 {

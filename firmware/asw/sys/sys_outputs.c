@@ -108,12 +108,12 @@ void EngInj_DisableOutputs(void)
     CC25IC = 0;
     _bfld(CCM6, 0xF0, 0);
     CC8IC = 0;
-    U16(fco_cyl3) = 0;
-    U16(fco_cyl4) = 0;
-    U16(fco_cyl1) = 0;
-    U16(fco_cyl2) = 0;
+    U16(fco_ti_lo) = 0;
+    U16(fco_ti_hi) = 0;
+    U16(fco_sum2_lo) = 0;
+    U16(fco_sum2_hi) = 0;
     U16(fco_sum) = 0;
-    U16(fco_cyl0) = 0;
+    U16(fco_sum_hi) = 0;
     U16(fco_acc_lo) = 0;
     U16(fco_acc_hi) = 0;
 }

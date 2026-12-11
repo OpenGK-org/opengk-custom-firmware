@@ -12,7 +12,7 @@ EXTERN  Calc_FCO:NEAR, Calc_IGA_ER_Adapt:NEAR, Calc_Lamb_ER_Adapt:NEAR, Calc_N_S
 EXTERN  Calc_TRT_Word:NEAR, Compare_Buffers_Eq:NEAR, Diag_CRC16:NEAR, Diag_Output_SecAir:NEAR
 EXTERN  Div_Frac_U16_Q16:NEAR, EngIgn_DisableOutputs:NEAR, EngInj_DisableOutputs:NEAR, IVVT_Hold_Adjust:NEAR
 EXTERN  Init_ECU_Ports:NEAR, KWP_Session_Setup:NEAR, Nop_a535e:NEAR, Output_CC5_P2_5_Enable:NEAR
-EXTERN  Push_To_System_Stack:NEAR, Read_Coding_Nibble:NEAR, Reset_CC10IC_514:NEAR, Reset_CC29IC_2b4:NEAR
+EXTERN  Push_To_System_Stack:NEAR, Init_Msk_Cyl_Tipr:NEAR, Reset_CC10IC_514:NEAR, Reset_CC29IC_2b4:NEAR
 EXTERN  Reset_Dfba4_e0a:NEAR, Reset_Dfbae_e8e:NEAR, Reset_Dfd62_338:NEAR, Reset_Dfd62_830:NEAR
 EXTERN  Reset_Dfd62_8ca:NEAR, Reset_P3_4f0:NEAR, Set_lv_err_com_resp_imob:NEAR, SpinHalt_a3d48:NEAR
 EXTERN  SpinHalt_a3eae:NEAR
@@ -1026,7 +1026,7 @@ CCP_Main_Task:
         MOV R13,#DATA16 0E7EEH
         MOV R14,#DATA16 056A9H
         CALLS SEG Nop_a535e, SOF Nop_a535e
-        CALLS SEG Read_Coding_Nibble, SOF Read_Coding_Nibble
+        CALLS SEG Init_Msk_Cyl_Tipr, SOF Init_Msk_Cyl_Tipr
 L_A4A38:                 ; 0xa4a38
         CALLS SEG Output_CC5_P2_5_Enable, SOF Output_CC5_P2_5_Enable
         CALLS SEG IVVT_Hold_Adjust, SOF IVVT_Hold_Adjust

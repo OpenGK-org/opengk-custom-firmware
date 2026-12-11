@@ -34,13 +34,13 @@ def inputs(rng):
     for n in ("lv_im_acin", "lv_im_p6_p4", "lv_im_p8_p7", "out_latch", "state_out_diag", "sched_flags2",
               "ssc_req", "xp2_req_mask", "g_fbae"):
         v[ram(n)] = w(rng.getrandbits(16))
-    v[ram("inj_cc_1")] = bytes([rng.getrandbits(8)])
+    v[ram("msk_cyl_tipr")] = bytes([rng.getrandbits(8)])
     v[0xA25EA] = bytes([rng.getrandbits(8)])
     v.update({"R13": rng.getrandbits(16), "R14": rng.getrandbits(16), "R15": rng.getrandbits(16)})
     return v
 
 
-TESTS = [Case("Read_Coding_Nibble", inputs, returns=SFRS, runs=200),
+TESTS = [Case("Init_Msk_Cyl_Tipr", inputs, returns=SFRS, runs=200),
          Case("SpinHalt_a3d48", inputs, returns=SFRS, runs=1000),
          Case("Init_ECU_Ports", inputs, returns=SFRS, preserves=BL, runs=300),
          Case("Reset_Dfbae_e8e", inputs, returns=SFRS, runs=200),

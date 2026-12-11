@@ -1,7 +1,8 @@
 /*
- * The ports' power-on set-up and a few related routines: Read_Coding_Nibble
- * (inj_cc_1, the variant coding, from the complemented low nibble of the
- * byte at 0A25EAH), SpinHalt_a3d48 (despite its name a debounce: the bits
+ * The ports' power-on set-up and a few related routines: Init_Msk_Cyl_Tipr
+ * (msk_cyl_tipr, the cylinders still due the start's prime injection, from
+ * the complemented low nibble of the constant 0F0H at 0A25EAH: all four),
+ * SpinHalt_a3d48 (despite its name a debounce: the bits
  * of P3 (85AH), P4.7, P6.5 and P7.7 that differ from their images in
  * lv_im_acin, lv_im_p6_p4 and lv_im_p8_p7 are taken over if they still differ
  * 3 T1 counts later), Init_ECU_Ports (state_out_diag cleared, the ports'
@@ -19,10 +20,10 @@
  * which reg167.h and REG167.INC don't name). Under EXTR the assembly's
  * `BFLDH DP3_FFC6` is ODP3's high byte and `BFLDL 0FF96H` XP2IC.
  *
- * The two unlabeled, unreachable fragments after Read_Coding_Nibble (an
+ * The two unlabeled, unreachable fragments after Init_Msk_Cyl_Tipr (an
  * injector channel's compare and reset, like Ctl_Ign_Output_CC6's) are
  * gone. All far; callers read nothing they leave (tools/callers.py lists
- * RH1 after Read_Coding_Nibble, which it doesn't touch; FuelPump_Out_Init's
+ * RH1 after Init_Msk_Cyl_Tipr, which it doesn't touch; FuelPump_Out_Init's
  * caller passes R13-R15 on to the bootloader: Init_ECU_Ports and
  * SpinHalt_a3eae leave them alone, the test checks it). Replaces
  * sys_spin_2.a66, whose section was fixed at 0A3BBCH in the page-28H block
@@ -37,7 +38,7 @@ void Reset_Dfbae_e8e(void) __asm__("RESET_DFBAE_E8E");
 
 #define U8 ZS_U8
 #define U16 ZS_U16
-#define CODING (*(const unsigned char *)0x65EAU)                  /* 0A25EAH, page 28H (DPP1) */
+#define TIPR_CYL (*(const unsigned char *)0x65EAU)                  /* 0A25EAH, page 28H (DPP1): 0F0H */
 #define LATCH (*(volatile unsigned _far *)_mkfp(0x2000U, 2))       /* 0A000H, external */
 
 /* out_latch written to the latch, uninterrupted */
@@ -47,9 +48,9 @@ void Reset_Dfbae_e8e(void) __asm__("RESET_DFBAE_E8E");
                      "\tEXTP #02H, #01H\n"                              \
                      "\tMOV DPP0:0A000H, R4" ::: "r4", "memory")
 
-void Read_Coding_Nibble(void)
+void Init_Msk_Cyl_Tipr(void)
 {
-    U8(inj_cc_1) = ~CODING & 0x0F;
+    U8(msk_cyl_tipr) = ~TIPR_CYL & 0x0F;
 }
 
 /* bits of x (from a port) that differ from img, within mask */

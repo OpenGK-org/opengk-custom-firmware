@@ -31,7 +31,7 @@ void c_t_max_ecu_sub(void)
     else
         ZS_U16(tmr_max_ecu) = ZS_U8(imob_learn_act) == 1 ? c_t_max_ecu_imob : c_t_max_ecu;
     if (!diag_inh) {
-        Read_Coding_Nibble();
+        Init_Msk_Cyl_Tipr();
         arm_run_on();
         ZS_U16(tmr_trt) = 0;
     }

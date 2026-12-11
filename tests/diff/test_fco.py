@@ -24,9 +24,9 @@ def inputs(rng):
     ctr = [acc + rng.choice((0, 1, 0xBFFF, 0xC000, 0xFFFF, 0x10000, rng.randrange(0, 0x20000),
                              rng.getrandbits(32))) for _ in range(2)]
     v = {ram("fco_acc_lo"): L(acc), 0xFA28: L(ctr[0]) + L(ctr[1]),
-         ram("lv_ti_f8b6"): L(rng.choice((0, 0x02700000, 0x02710000, 0x0C350000, rng.getrandbits(32)))),
+         ram("fco_rest_lo"): L(rng.choice((0, 0x02700000, 0x02710000, 0x0C350000, rng.getrandbits(32)))),
          ram("ti_rfu"): rng.choice((0, 1, 0x100, rng.getrandbits(16))).to_bytes(2, "little"),
-         ram("inj_cc_3"): bytes([rng.getrandbits(8)]),
+         ram("fco_buf_sel"): bytes([rng.getrandbits(8)]),
          ram("pwl_dly_ctr"): bytes([rng.choice((0, 1, rng.getrandbits(8)))])}
     for n in ("amp", "map_fg_pred"):
         v[ram(n)] = rng.getrandbits(16).to_bytes(2, "little")

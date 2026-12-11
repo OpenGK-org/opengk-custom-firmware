@@ -3465,7 +3465,7 @@ bl_mem_addr_hi               EQU  0E7D0H
 bl_addr_size                 EQU  0E7D2H
 kwp_e7d4                     EQU  0E7D4H
 kwp_e7d6                     EQU  0E7D6H
-inj_cc_1                     EQU  0E7E0H
+msk_cyl_tipr                 EQU  0E7E0H
 ;@a2l MEASUREMENT UBYTE conv=cv_rpm fmt=4.0
 imob_data_ctl_n_32_imob      EQU  0E7E2H
 ;@a2l MEASUREMENT UBYTE conv=cv_km_per_h fmt=3.0
@@ -3882,11 +3882,11 @@ eoi_tipr                     EQU  0F593H
 msk_inj_cyl_ok               EQU  0F594H
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=3.0
 diag_iv                      EQU  0F595H
-inj_cc_3                     EQU  0F596H
-inj_cc_4                     EQU  0F597H
+fco_buf_sel                  EQU  0F596H
+fco_copy_busy                EQU  0F597H
 inj_arm_mask                 EQU  0F598H
-inj_cc_5                     EQU  0F599H
-diag_f59a                    EQU  0F59AH
+msk_cyl_inj                  EQU  0F599H
+msk_cyl_inj_diag             EQU  0F59AH
 inj_ic_cyl0                  EQU  0F59BH
 inj_ic_cyl1                  EQU  0F59CH
 inj_ic_cyl2                  EQU  0F59DH
@@ -4389,7 +4389,7 @@ ctr_nvm_saves                EQU  0F896H
 ctr_nvm_saves_hi             EQU  0F898H
 ;@a2l MEASUREMENT UWORD conv=cv_s_3 fmt=6.0
 t_ast_obd                    EQU  0F89AH
-lv_ti_f89c                   EQU  0F89CH
+fco_word_0_                  EQU  0F89CH
 ;@a2l MEASUREMENT UWORD conv=cv_ul fmt=8.2
 fco_word_1_                  EQU  0F89EH
 wf_sync_fac0                 EQU  0F8A0H
@@ -4409,8 +4409,8 @@ ti_as_min                    EQU  0F8B0H
 ti_cyl_sam                   EQU  0F8B2H
 ;@a2l MEASUREMENT UWORD conv=cv_hpa fmt=7.2
 amp_map_dif                  EQU  0F8B4H
-lv_ti_f8b6                   EQU  0F8B6H
-lv_ti_f8b8                   EQU  0F8B8H
+fco_rest_lo                  EQU  0F8B6H
+fco_rest_hi                  EQU  0F8B8H
 ;@a2l MEASUREMENT UWORD conv=cv_ms fmt=6.2
 ti1                          EQU  0F8BAH
 lv_ti_f8bc                   EQU  0F8BCH
@@ -4573,11 +4573,11 @@ fco_acc_lo                   EQU  0FA24H
 fco_acc_hi                   EQU  0FA26H
 ;@a2l MEASUREMENT ULONG conv=cv_us_4 fmt=11.0
 fco_sum                      EQU  0FA28H
-fco_cyl0                     EQU  0FA2AH
-fco_cyl1                     EQU  0FA2CH
-fco_cyl2                     EQU  0FA2EH
-fco_cyl3                     EQU  0FA30H
-fco_cyl4                     EQU  0FA32H
+fco_sum_hi                   EQU  0FA2AH
+fco_sum2_lo                  EQU  0FA2CH
+fco_sum2_hi                  EQU  0FA2EH
+fco_ti_lo                    EQU  0FA30H
+fco_ti_hi                    EQU  0FA32H
 inj_cc_11                    EQU  0FA34H
 inj_cc_12                    EQU  0FA36H
 ;@a2l MEASUREMENT UWORD conv=cv_none_19 fmt=8.6

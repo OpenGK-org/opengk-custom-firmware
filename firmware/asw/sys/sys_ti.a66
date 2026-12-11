@@ -35,27 +35,27 @@ L_A8706:                 ; 0xa8706  (pointer target)
         JMPR cc_NC,L_A8718
         MOV R4,0FF1EH
 L_A8718:                 ; 0xa8718
-        ADD fco_cyl3,R4
-        ADDC fco_cyl4,ZEROS
-        MOVB RL0,inj_cc_4
+        ADD fco_ti_lo,R4
+        ADDC fco_ti_hi,ZEROS
+        MOVB RL0,fco_copy_busy
         JMPR cc_NE,L_A875C
-        MOVB inj_cc_4,ONES
-        MOVB RL0,inj_cc_3
+        MOVB fco_copy_busy,ONES
+        MOVB RL0,fco_buf_sel
         ANDB RL0,#01H
         JMPR cc_NE,L_A8744
-        MOV R1,fco_cyl3
-        MOV fco_cyl1,R1
-        MOV R1,fco_cyl4
-        MOV fco_cyl2,R1
+        MOV R1,fco_ti_lo
+        MOV fco_sum2_lo,R1
+        MOV R1,fco_ti_hi
+        MOV fco_sum2_hi,R1
         JMPR cc_UC,L_A8754
 L_A8744:                 ; 0xa8744
-        MOV R1,fco_cyl3
+        MOV R1,fco_ti_lo
         MOV fco_sum,R1
-        MOV R1,fco_cyl4
-        MOV fco_cyl0,R1
+        MOV R1,fco_ti_hi
+        MOV fco_sum_hi,R1
 L_A8754:                 ; 0xa8754
-        SUBB inj_cc_3,ONES
-        MOVB inj_cc_4,ZEROS
+        SUBB fco_buf_sel,ONES
+        MOVB fco_copy_busy,ZEROS
 L_A875C:                 ; 0xa875c
         MOV R4,#00H
         BCLR state_mtv.05H
@@ -224,7 +224,7 @@ L_A88E6:                 ; 0xa88e6
         BSET CC0IC.07H
 L_A890E:                 ; 0xa890e
         MOVB RL0,#DATA16 000FEH
-        ANDB inj_cc_1,RL0
+        ANDB msk_cyl_tipr,RL0
         JMPR cc_UC,L_A89BE
 L_A8918:                 ; 0xa8918  (pointer target)
         BSET P2.00H
@@ -237,7 +237,7 @@ L_A8924:                 ; 0xa8924  (pointer target)
 L_A8928:                 ; 0xa8928  (pointer target)
         BSET P2.00H
         MOVB RL0,#01H
-        ORB inj_cc_5,RL0
+        ORB msk_cyl_inj,RL0
         JNB state_mtv.05H,L_A893E
         MOVB RL2,#00H
         MOVB inj_ic_cyl0,RL2
@@ -312,27 +312,27 @@ L_A89D8:                 ; 0xa89d8  (pointer target)
         JMPR cc_NC,L_A89EA
         MOV R5,0FF1EH
 L_A89EA:                 ; 0xa89ea
-        ADD fco_cyl3,R5
-        ADDC fco_cyl4,ZEROS
-        MOVB RL0,inj_cc_4
+        ADD fco_ti_lo,R5
+        ADDC fco_ti_hi,ZEROS
+        MOVB RL0,fco_copy_busy
         JMPR cc_NE,L_A8A2E
-        MOVB inj_cc_4,ONES
-        MOVB RL0,inj_cc_3
+        MOVB fco_copy_busy,ONES
+        MOVB RL0,fco_buf_sel
         ANDB RL0,#01H
         JMPR cc_NE,L_A8A16
-        MOV R1,fco_cyl3
-        MOV fco_cyl1,R1
-        MOV R1,fco_cyl4
-        MOV fco_cyl2,R1
+        MOV R1,fco_ti_lo
+        MOV fco_sum2_lo,R1
+        MOV R1,fco_ti_hi
+        MOV fco_sum2_hi,R1
         JMPR cc_UC,L_A8A26
 L_A8A16:                 ; 0xa8a16
-        MOV R1,fco_cyl3
+        MOV R1,fco_ti_lo
         MOV fco_sum,R1
-        MOV R1,fco_cyl4
-        MOV fco_cyl0,R1
+        MOV R1,fco_ti_hi
+        MOV fco_sum_hi,R1
 L_A8A26:                 ; 0xa8a26
-        SUBB inj_cc_3,ONES
-        MOVB inj_cc_4,ZEROS
+        SUBB fco_buf_sel,ONES
+        MOVB fco_copy_busy,ZEROS
 L_A8A2E:                 ; 0xa8a2e
         MOV R5,#00H
         BCLR state_mtv.08H
@@ -501,7 +501,7 @@ L_A8BB8:                 ; 0xa8bb8
         BSET CC1IC.07H
 L_A8BE0:                 ; 0xa8be0
         MOVB RL0,#DATA16 000FDH
-        ANDB inj_cc_1,RL0
+        ANDB msk_cyl_tipr,RL0
         JMPR cc_UC,L_A8C90
 L_A8BEA:                 ; 0xa8bea  (pointer target)
         BSET P2.01H
@@ -514,7 +514,7 @@ L_A8BF6:                 ; 0xa8bf6  (pointer target)
 L_A8BFA:                 ; 0xa8bfa  (pointer target)
         BSET P2.01H
         MOVB RL0,#02H
-        ORB inj_cc_5,RL0
+        ORB msk_cyl_inj,RL0
         JNB state_mtv.08H,L_A8C10
         MOVB RL2,#00H
         MOVB inj_ic_cyl1,RL2
@@ -589,27 +589,27 @@ L_A8CAA:                 ; 0xa8caa  (pointer target)
         JMPR cc_NC,L_A8CBC
         MOV R6,0FF1EH
 L_A8CBC:                 ; 0xa8cbc
-        ADD fco_cyl3,R6
-        ADDC fco_cyl4,ZEROS
-        MOVB RL0,inj_cc_4
+        ADD fco_ti_lo,R6
+        ADDC fco_ti_hi,ZEROS
+        MOVB RL0,fco_copy_busy
         JMPR cc_NE,L_A8D00
-        MOVB inj_cc_4,ONES
-        MOVB RL0,inj_cc_3
+        MOVB fco_copy_busy,ONES
+        MOVB RL0,fco_buf_sel
         ANDB RL0,#01H
         JMPR cc_NE,L_A8CE8
-        MOV R1,fco_cyl3
-        MOV fco_cyl1,R1
-        MOV R1,fco_cyl4
-        MOV fco_cyl2,R1
+        MOV R1,fco_ti_lo
+        MOV fco_sum2_lo,R1
+        MOV R1,fco_ti_hi
+        MOV fco_sum2_hi,R1
         JMPR cc_UC,L_A8CF8
 L_A8CE8:                 ; 0xa8ce8
-        MOV R1,fco_cyl3
+        MOV R1,fco_ti_lo
         MOV fco_sum,R1
-        MOV R1,fco_cyl4
-        MOV fco_cyl0,R1
+        MOV R1,fco_ti_hi
+        MOV fco_sum_hi,R1
 L_A8CF8:                 ; 0xa8cf8
-        SUBB inj_cc_3,ONES
-        MOVB inj_cc_4,ZEROS
+        SUBB fco_buf_sel,ONES
+        MOVB fco_copy_busy,ZEROS
 L_A8D00:                 ; 0xa8d00
         MOV R6,#00H
         BCLR state_mtv.0BH
@@ -778,7 +778,7 @@ L_A8E8A:                 ; 0xa8e8a
         BSET CC2IC.07H
 L_A8EB2:                 ; 0xa8eb2
         MOVB RL0,#DATA16 000FBH
-        ANDB inj_cc_1,RL0
+        ANDB msk_cyl_tipr,RL0
         JMPR cc_UC,L_A8F60
 L_A8EBC:                 ; 0xa8ebc  (pointer target)
         BSET P2.02H
@@ -791,7 +791,7 @@ L_A8EC8:                 ; 0xa8ec8  (pointer target)
 L_A8ECC:                 ; 0xa8ecc  (pointer target)
         BSET P2.02H
         MOVB RL0,#04H
-        ORB inj_cc_5,RL0
+        ORB msk_cyl_inj,RL0
         JNB state_mtv.0BH,L_A8EE2
         MOVB RL2,#00H
         MOVB inj_ic_cyl2,RL2
@@ -866,27 +866,27 @@ L_A8F7A:                 ; 0xa8f7a  (pointer target)
         JMPR cc_NC,L_A8F8C
         MOV R7,0FF1EH
 L_A8F8C:                 ; 0xa8f8c
-        ADD fco_cyl3,R7
-        ADDC fco_cyl4,ZEROS
-        MOVB RL0,inj_cc_4
+        ADD fco_ti_lo,R7
+        ADDC fco_ti_hi,ZEROS
+        MOVB RL0,fco_copy_busy
         JMPR cc_NE,L_A8FD0
-        MOVB inj_cc_4,ONES
-        MOVB RL0,inj_cc_3
+        MOVB fco_copy_busy,ONES
+        MOVB RL0,fco_buf_sel
         ANDB RL0,#01H
         JMPR cc_NE,L_A8FB8
-        MOV R1,fco_cyl3
-        MOV fco_cyl1,R1
-        MOV R1,fco_cyl4
-        MOV fco_cyl2,R1
+        MOV R1,fco_ti_lo
+        MOV fco_sum2_lo,R1
+        MOV R1,fco_ti_hi
+        MOV fco_sum2_hi,R1
         JMPR cc_UC,L_A8FC8
 L_A8FB8:                 ; 0xa8fb8
-        MOV R1,fco_cyl3
+        MOV R1,fco_ti_lo
         MOV fco_sum,R1
-        MOV R1,fco_cyl4
-        MOV fco_cyl0,R1
+        MOV R1,fco_ti_hi
+        MOV fco_sum_hi,R1
 L_A8FC8:                 ; 0xa8fc8
-        SUBB inj_cc_3,ONES
-        MOVB inj_cc_4,ZEROS
+        SUBB fco_buf_sel,ONES
+        MOVB fco_copy_busy,ZEROS
 L_A8FD0:                 ; 0xa8fd0
         MOV R7,#00H
         BCLR state_mtv.0EH
@@ -1055,7 +1055,7 @@ L_A915A:                 ; 0xa915a
         BSET CC3IC.07H
 L_A9182:                 ; 0xa9182
         MOVB RL0,#DATA16 000F7H
-        ANDB inj_cc_1,RL0
+        ANDB msk_cyl_tipr,RL0
         JMPR cc_UC,L_A9232
 L_A918C:                 ; 0xa918c  (pointer target)
         BSET P2.03H
@@ -1068,7 +1068,7 @@ L_A9198:                 ; 0xa9198  (pointer target)
 L_A919C:                 ; 0xa919c  (pointer target)
         BSET P2.03H
         MOVB RL0,#08H
-        ORB inj_cc_5,RL0
+        ORB msk_cyl_inj,RL0
         JNB state_mtv.0EH,L_A91B2
         MOVB RL2,#00H
         MOVB inj_ic_cyl3,RL2

@@ -47,7 +47,7 @@ void FuelPump_Out_2(void)
 {
     relay_on();
     max_ecu();
-    Read_Coding_Nibble();
+    Init_Msk_Cyl_Tipr();
     efp_tmr = c_t_efp;
     ZS_U16(tmr_trt) = 0;
     stop_temps();
@@ -89,7 +89,7 @@ void FuelPump_Out_5(void)
 {
     relay_on();
     max_ecu();
-    Read_Coding_Nibble();
+    Init_Msk_Cyl_Tipr();
     Diag_MAF_TPS_Ratio_d1be();
     ZS_U16(tmr_trt) = 0;
     stop_temps();

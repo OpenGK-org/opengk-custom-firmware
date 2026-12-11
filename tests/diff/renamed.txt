@@ -68,3 +68,4 @@ Reset_Dc5dc_b9c Reset_IVS_Mdl
 Reset_Dc79e_8fa Reset_Lam_Dly_T_Dly_I
 Reset_Dcdc2_eb0 Reset_Cam_Edge_Diag
 Inc_Ctr_f896_NVM Inc_Ctr_NVM_Saves
+Read_Coding_Nibble Init_Msk_Cyl_Tipr

@@ -1131,7 +1131,7 @@ L_A9D7C:                 ; 0xa9d7c
 L_A9D86:                 ; 0xa9d86
         JMPR cc_UC,L_A9DDC
 L_A9D88:                 ; 0xa9d88
-        MOVB inj_cc_1,ZEROS
+        MOVB msk_cyl_tipr,ZEROS
         BCLR state_mtv.06H
         MOV R4,#00H
         ATOMIC #01H
@@ -1187,14 +1187,14 @@ L_A9E08:                 ; 0xa9e08
 L_A9E10:                 ; 0xa9e10
         BCMP lv_err_com_resp_imob.0CH,lv_err_com_resp_imob.0CH
         JMPA cc_NC,L_AA0C4
-        CMPB ZEROS,inj_cc_1
+        CMPB ZEROS,msk_cyl_tipr
         JMPA cc_EQ,L_AA0C4
         CMP ZEROS,tipr_bas
         JMPA cc_EQ,L_AA0C4
         MOVBZ R3,crank_tim_7
         BMOV state_mtv.04H,lv_err_com_resp_imob.0DH
         BMOV R2.00H,P2.0EH
-        MOVBZ R0,inj_cc_1
+        MOVBZ R0,msk_cyl_tipr
         AND R0,#01H
         JMPR cc_EQ,L_A9ECE
         MOVB RL1,#0AH
@@ -1259,7 +1259,7 @@ L_A9ECE:                 ; 0xa9ece
         MOVB RL1,#DATA16 00012H
         MOVB inj_ic_cyl0,RL1
 L_A9ED6:                 ; 0xa9ed6
-        MOVBZ R0,inj_cc_1
+        MOVBZ R0,msk_cyl_tipr
         AND R0,#02H
         JMPR cc_EQ,L_A9F70
         MOVB RL1,#0AH
@@ -1324,7 +1324,7 @@ L_A9F70:                 ; 0xa9f70
         MOVB RL1,#DATA16 00012H
         MOVB inj_ic_cyl1,RL1
 L_A9F78:                 ; 0xa9f78
-        MOVBZ R0,inj_cc_1
+        MOVBZ R0,msk_cyl_tipr
         AND R0,#04H
         JMPR cc_EQ,L_AA012
         MOVB RL1,#0AH
@@ -1389,7 +1389,7 @@ L_AA012:                 ; 0xaa012
         MOVB RL1,#DATA16 00012H
         MOVB inj_ic_cyl2,RL1
 L_AA01A:                 ; 0xaa01a
-        MOVBZ R0,inj_cc_1
+        MOVBZ R0,msk_cyl_tipr
         AND R0,#DATA16 00008H
         JMPR cc_EQ,L_AA0B8
         MOVB RL1,#0AH
@@ -1456,7 +1456,7 @@ L_AA0B8:                 ; 0xaa0b8
 L_AA0C0:                 ; 0xaa0c0
         JMPA cc_UC,L_AA494
 L_AA0C4:                 ; 0xaa0c4
-        MOVB inj_cc_1,ZEROS
+        MOVB msk_cyl_tipr,ZEROS
         MOV R4,#00H
         ATOMIC #01H
         BFLDL 0F152H,#0FH,#00H
