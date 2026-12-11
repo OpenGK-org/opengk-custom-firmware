@@ -10,13 +10,13 @@
 
 #define state state_rbm_tco_stuck_rng
 
-void Reset_state_rbm_tco_stuck_rng_0e2(void)
+void Reset_state_rbm_tco_stuck_rng(void)
 {
     state = 0;
     rate_rbm_tco_stuck_rng = 0xFFFF;
 }
 
-void ClrBits_state_rbm_tco_stuck_rng_0ec(void)
+void ClrBits_state_rbm_tco_stuck_rng(void)
 {
     state &= ~BIT(1);
 }

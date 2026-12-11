@@ -43,5 +43,5 @@ def inputs(rng):
 
 TESTS = [Case(f, inputs, returns=(), runs=r) for f, r in
          (("Calc_TQ_Min_Clu", 4000), ("Init_TQ_Lamb_Defaults", 100), ("Reset_Df748_14e", 300),
-          ("Calc_TQI_Req_Driv", 1000), ("Reset_tqi_gs_slow_dec_196", 50),
+          ("Calc_TQI_Req_Driv", 1000), ("Reset_tqi_gs_slow_dec", 50),
           ("Calc_TQI_GS_FAST_DEC", 3000))]

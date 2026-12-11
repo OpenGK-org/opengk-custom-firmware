@@ -51,7 +51,7 @@ void Calc_TQI_AV_EMS(void)
     av_ems_prev = tqi_av_ems;
 }
 
-void Reset_t_acc_fast_862(void)
+void Reset_t_acc_fast(void)
 {
     t_acc_fast = 0xFF;
     t_acc_slow = 0xFF;

@@ -42,7 +42,7 @@ void _near IVVT_CamAd_Arm_2(const unsigned *rec, unsigned m, unsigned s) __asm__
 void _near IVVT_CamAd_Arm_3(const unsigned *rec, unsigned m, unsigned s) __asm__("IVVT_CAMAD_ARM_3");
 void _near Set_lv_cam_ad_di_ivvt(const unsigned *rec, unsigned m, unsigned s) __asm__("SET_LV_CAM_AD_DI_IVVT");
 void _near Calc_Cam_Ad_IVVT(const unsigned *rec, unsigned m, unsigned s) __asm__("CALC_CAM_AD_IVVT");
-void SetBits_lv_cam_ad_di_ivvt_066(void) __asm__("SETBITS_LV_CAM_AD_DI_IVVT_066");
+void SetBits_lv_cam_ad_di_ivvt(void) __asm__("SETBITS_LV_CAM_AD_DI_IVVT");
 
 #define B(p, k) (*(u8 *)((p) + (k)))
 #define W(p, k) (*(unsigned *)((p) + (k)))
@@ -57,7 +57,7 @@ void SetBits_lv_cam_ad_di_ivvt_066(void) __asm__("SETBITS_LV_CAM_AD_DI_IVVT_066"
 #define CTR     ivvt_in_1_struct_pos_ivvt_ctr_cam_ad_ivvt
 #define IDX     idx_cam_ad_ivvt
 
-void SetBits_lv_cam_ad_di_ivvt_066(void)
+void SetBits_lv_cam_ad_di_ivvt(void)
 {
     _putbit(1, lv_cam_ad_di_ivvt, 0);
 }

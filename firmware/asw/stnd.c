@@ -61,13 +61,13 @@ void Calc_Ratio_TQI_Max_Stnd(void)
     ratio_tqi_bas_max_stnd = 0x80;
     if ((TST(lv_pl, 12) && conf_ad_rst != 0) || TST(lv_ecu_stat, 2) ||
         NVM_U16(0x5DA) != nvm_sum(0x5D8, 2)) {
-        Set_ratio_tqi_bas_max_stnd_2_750();
+        Set_ratio_tqi_bas_max_stnd_2();
         return;
     }
     r2 = NVM_U16(0x5D8);
 }
 
-void Set_ratio_tqi_bas_max_stnd_2_750(void)
+void Set_ratio_tqi_bas_max_stnd_2(void)
 {
     r2 = 0x8000;
 }
@@ -81,7 +81,7 @@ void NVM_Save_s5d8(void)
     nvm_write(0x5DA, (unsigned)&sum, 2);
 }
 
-void Set_tqi_av_ems_7dc(void)
+void Set_tqi_av_ems(void)
 {
     tqi_av_ems = 0;
 }

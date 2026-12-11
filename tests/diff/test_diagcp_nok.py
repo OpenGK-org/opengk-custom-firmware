@@ -26,6 +26,6 @@ def inputs(rng):
 
 
 TESTS = [Case(f, inputs, returns=(), runs=r) for f, r in
-         (("Reset_lv_err_maf_tps_ratio_2_110", 50), ("ClrBits_lv_diagcp_cdn_nok_116", 50),
-          ("DiagCP_Set_Config", 2000), ("DiagCP_Precond", 1000), ("Reset_lv_diagcp_cdn_nok_1f8", 50),
+         (("Reset_lv_err_maf_tps_ratio_2_110", 50), ("ClrBits_lv_diagcp_cdn_nok", 50),
+          ("DiagCP_Set_Config", 2000), ("DiagCP_Precond", 1000), ("Reset_lv_diagcp_cdn_nok", 50),
           ("DiagCP_Collect_Samples", 1000), ("DiagCP_Collect_Reset", 500))]

@@ -16,7 +16,7 @@
 #define IP_IGA_DIF_MIN_TEG_BAS IP2D(0x49CE)    /* over teg_dyn_hys */
 #define IP_EFF_IGA_MIN_TEG     IP2D(0x49D6)    /* over iga_dif_min_teg */
 
-void Reset_iga_min_teg_6dc(void)
+void Reset_iga_min_teg(void)
 {
     iga_min_teg = 0;
     iga_dif_min_teg = 0xFF;

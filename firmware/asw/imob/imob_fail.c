@@ -408,7 +408,7 @@ void Imob_CmdFail_WarnLamp(void)
     if (imob_data_ram_state_imob > 4)
         Imob_DTC_Fmy();
     else if (imob_data_ram_state_imob == 0)
-        Reset_lv_fmy_imob_f86();
+        Reset_lv_fmy_imob();
     else
         Imob_State_Dispatch();
 }

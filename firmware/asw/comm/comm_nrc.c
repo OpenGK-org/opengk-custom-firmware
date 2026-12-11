@@ -13,18 +13,18 @@
 #include "zone_syms.h"
 #include "asw/dtc/dtc.h"
 
-void Set_kwp_nrc_052(void) __asm__("SET_KWP_NRC_052");
-void SetBits_kwp_comms_flags_05c(void) __asm__("SETBITS_KWP_COMMS_FLAGS_05C");
+void Set_kwp_nrc(void) __asm__("SET_KWP_NRC");
+void SetBits_kwp_comms_flags(void) __asm__("SETBITS_KWP_COMMS_FLAGS");
 void KWP_SID14_ClearDiagnosticInformation(void) __asm__("KWP_SID14_CLEARDIAGNOSTICINFORMATION");
 unsigned char Compare_r9_to_0xff00_return_rl6_xFE_xFD_or_xFF(unsigned group)
     __asm__("COMPARE_R9_TO_0XFF00_RETURN_RL6_XFE_XFD_OR_XFF");
 
-void Set_kwp_nrc_052(void)
+void Set_kwp_nrc(void)
 {
     ZS_U8(kwp_nrc) = 0x11;
 }
 
-void SetBits_kwp_comms_flags_05c(void)
+void SetBits_kwp_comms_flags(void)
 {
     _putbit(1, kwp_comms_flags, 10);
 }

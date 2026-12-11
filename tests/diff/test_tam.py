@@ -38,6 +38,6 @@ def inputs(rng):
 
 
 TESTS = [Case(f, inputs, returns=(), runs=r) for f, r in
-         (("Set_tam_874", 20), ("Acq_TAM", 1000), ("Acq_TAM_2", 6000), ("Calc_TAM_Min_DiagCP_9958", 3000),
+         (("Set_tam", 20), ("Acq_TAM", 1000), ("Acq_TAM_2", 6000), ("Calc_TAM_Min_DiagCP_9958", 3000),
           ("Restore_TAM_NVM", 1000), ("NVM_Save_s643", 200), ("Calc_tam_min_diagcp", 500),
           ("Calc_TEG_Cor", 2000), ("Calc_TI_FL", 1000))]

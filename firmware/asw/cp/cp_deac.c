@@ -60,7 +60,7 @@ void CanPurge_Ctl_Entry(void)
     }
 }
 
-void _near Reset_cp_norm_deac_state_d74(void)
+void _near Reset_cp_norm_deac_state(void)
 {
     cp_norm_deac_state = 0;
     ZS_U16(state_cp_ctl) = 0;
@@ -133,7 +133,7 @@ void _near CanPurge_Trans_Act(void)
 void _near CanPurge_Lookup_State(void)
 {
     switch ((unsigned)cp_state) {
-    case 0: Reset_cp_norm_deac_state_d74(); break;
+    case 0: Reset_cp_norm_deac_state(); break;
     case 1: CanPurge_Trans_Deac(); break;
     case 2: CanPurge_Trans_Act(); break;
     case 3: CanPurge_Calc_LamSum(); break;

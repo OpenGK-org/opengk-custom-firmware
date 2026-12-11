@@ -62,6 +62,6 @@ def inputs(rng):
 
 
 TESTS = [Case("Acq_TOIL_2", inputs, returns=(), runs=3000),
-         Case("Reset_toil_mes_max_diag_fca", inputs, returns=(), runs=200),
+         Case("Reset_toil_mes_max_diag", inputs, returns=(), runs=200),
          Case("Diag_TOIL", inputs, returns=(), runs=10000),
-         Case("Reset_state_rbm_toil_stuck_374", inputs, returns=(), runs=50)]
+         Case("Reset_state_rbm_toil_stuck", inputs, returns=(), runs=50)]

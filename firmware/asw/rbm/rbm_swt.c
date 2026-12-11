@@ -15,13 +15,13 @@
 /* bank 1's count of rear O2 sensor switches, in its structure */
 #define vls_down_sum (((const unsigned char *)ZS_U16(p_lam_bank1))[0x18A])
 
-void Reset_state_rbm_ls_down_swt_ef0(void)
+void Reset_state_rbm_ls_down_swt(void)
 {
     swt = 0;
     rate_rbm_ls_down_swt = 0xFFFF;
 }
 
-void ClrBits_state_rbm_ls_down_swt_efa(void)
+void ClrBits_state_rbm_ls_down_swt(void)
 {
     swt &= ~BIT(1);
 }
@@ -41,13 +41,13 @@ void Calc_RBM_LS_Down_Swt(void)
     rate_rbm_ls_down_swt = iumpr_rate(ctr_comp_rbm_ls_down_swt, ctr_cdn_rbm_ls_down_swt);
 }
 
-void Reset_state_rbm_vls_down_plaus_f8a(void)
+void Reset_state_rbm_vls_down_plaus(void)
 {
     plaus = 0;
     rate_rbm_vls_down_plaus = 0xFFFF;
 }
 
-void ClrBits_state_rbm_vls_down_plaus_f94(void)
+void ClrBits_state_rbm_vls_down_plaus(void)
 {
     plaus &= ~BIT(1);
 }

@@ -10,13 +10,13 @@
 
 #define state state_rbm_vls_up_frq
 
-void Reset_state_rbm_vls_up_frq_5bc(void)
+void Reset_state_rbm_vls_up_frq(void)
 {
     state = 0;
     rate_rbm_vls_up_frq = 0xFFFF;
 }
 
-void ClrBits_state_rbm_vls_up_frq_5c6(void)
+void ClrBits_state_rbm_vls_up_frq(void)
 {
     state &= ~BIT(1);
 }

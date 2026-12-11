@@ -48,5 +48,5 @@ def inputs(rng):
 
 
 TESTS = [Case(f, inputs, returns=(), runs=r) for f, r in
-         (("SetBits_lv_cp_set_close_508", 20), ("Set_lv_cp_set_close_d050", 200),
-          ("Set_lv_cp_set_close_d052", 200), ("Reset_eff_vol_slop_540", 50), ("Calc_Prs_Up_Thr", 5000))]
+         (("SetBits_lv_cp_set_close", 20), ("Set_lv_cp_set_close_d050", 200),
+          ("Set_lv_cp_set_close_d052", 200), ("Reset_eff_vol_slop", 50), ("Calc_Prs_Up_Thr", 5000))]

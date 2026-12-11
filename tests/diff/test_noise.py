@@ -41,6 +41,6 @@ def state(rng):
 
 TESTS = [
     Case("Calc_RBM_DTP_Noise", calc, returns=(), runs=3000),
-    Case("ClrBits_state_rbm_dtp_noise_2c8", state, returns=(), runs=300),
-    Case("Set_state_rbm_dtp_noise_2c2", state, returns=(), runs=300),
+    Case("ClrBits_state_rbm_dtp_noise", state, returns=(), runs=300),
+    Case("Set_state_rbm_dtp_noise", state, returns=(), runs=300),
 ]

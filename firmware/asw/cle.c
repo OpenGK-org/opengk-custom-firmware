@@ -20,7 +20,7 @@ void L_AFFFE(void) __asm__("L_AFFFE");
 #define cle_req ZS_U8(cle_req_ivvt)
 #define IP_PWM_CLE IP2D(0x45A8)     /* over ctr_step_cle_slv_ivvt */
 
-void Set_ctr_cyc_cle_slv_ivvt_f22(void)
+void Set_ctr_cyc_cle_slv_ivvt(void)
 {
     ctr_cyc_cle_slv_ivvt = 1;
 }

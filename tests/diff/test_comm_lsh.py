@@ -105,6 +105,6 @@ def flags(rng):
 TESTS = [Case("Calc_LSH_Down_OBD2_Temp", temp, returns=(), runs=6000),
          Case("Calc_RBM_LSH_Down_OBD2", rbm, returns=(), runs=2000),
          Case("Diag_Cat_Eff_Ena", ena, returns=("RL4",), near=True, runs=3000),
-         Case("Reset_temp_dif_lsh_down_obd2_08e", returns=(), runs=50),
-         Case("Reset_state_rbm_lsh_down_obd2_0ac", returns=(), runs=50),
-         Case("ClrBits_state_rbm_lsh_down_obd2_0b6", flags, returns=(), runs=100)]
+         Case("Reset_temp_dif_lsh_down_obd2", returns=(), runs=50),
+         Case("Reset_state_rbm_lsh_down_obd2", returns=(), runs=50),
+         Case("ClrBits_state_rbm_lsh_down_obd2", flags, returns=(), runs=100)]

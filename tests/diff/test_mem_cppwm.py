@@ -47,4 +47,4 @@ def inputs(rng):
 
 
 TESTS = [Case("CanPurge_Adapt_Flow", inputs, returns=(), runs=3000),
-         Case("Reset_cppwm_ad_mem_ee0", inputs, returns=(), runs=50)]
+         Case("Reset_cppwm_ad_mem", inputs, returns=(), runs=50)]

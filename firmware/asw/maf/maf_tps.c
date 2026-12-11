@@ -35,7 +35,7 @@ static void either_dtc(void)
     _putbit(TST(lv_cam_err, 3) || TST(lv_cam_err, 1), amp, 14);
 }
 
-void Reset_sum_maf_tps_plaus_diag_2_9f0(void)
+void Reset_sum_maf_tps_plaus_diag_2(void)
 {
     sum_maf_tps_plaus_diag_2 = 0;
     sum_maf_tps_plaus_diag_1 = 0;

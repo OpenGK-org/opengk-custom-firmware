@@ -15,7 +15,7 @@
 
 void Set_lv_inh_fsd_cp_b87e(void) __asm__("SET_LV_INH_FSD_CP_B87E");
 void Set_lv_inh_fsd_cp_b87f(void) __asm__("SET_LV_INH_FSD_CP_B87F");
-void ClrBits_lv_inh_fsd_cp_7f8(void) __asm__("CLRBITS_LV_INH_FSD_CP_7F8");
+void ClrBits_lv_inh_fsd_cp(void) __asm__("CLRBITS_LV_INH_FSD_CP");
 void Calc_FSD_Precond_2(void) __asm__("CALC_FSD_PRECOND_2");
 
 #define fsd lv_inh_fsd_cp
@@ -45,7 +45,7 @@ void Set_lv_inh_fsd_cp_b87f(void)
         _putbit(0, fsd, 9);
 }
 
-void ClrBits_lv_inh_fsd_cp_7f8(void)
+void ClrBits_lv_inh_fsd_cp(void)
 {
     _putbit(0, fsd, 9);
 }
@@ -73,13 +73,13 @@ void Calc_FSD_Precond(void)
     ZS_U16(tmr_fsd_precond) = 5;
 }
 
-void Reset_state_rbm_tco_plaus_86a(void)
+void Reset_state_rbm_tco_plaus(void)
 {
     st = 0;
     rate = 0xFFFF;
 }
 
-void ClrBits_state_rbm_tco_plaus_874(void)
+void ClrBits_state_rbm_tco_plaus(void)
 {
     st &= 0xFD;
 }

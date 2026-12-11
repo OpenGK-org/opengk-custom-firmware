@@ -15,6 +15,6 @@ void Calc_TIA_TCO_Plaus(void) __asm__("CALC_TIA_TCO_PLAUS");
 void Calc_VS_RR(void) __asm__("CALC_VS_RR");
 void Diag_TPS_Det(void) __asm__("DIAG_TPS_DET");
 void EngSpeedLimit_Coord(void) __asm__("ENGSPEEDLIMIT_COORD");
-void Reset_n_max_thd_49e(void) __asm__("RESET_N_MAX_THD_49E");
+void Reset_n_max_thd(void) __asm__("RESET_N_MAX_THD");
 
 #endif

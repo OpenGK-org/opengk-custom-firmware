@@ -54,5 +54,5 @@ def iga(rng):
 TESTS = [
     Case("Calc_TEG_Dyn_Hys", hys, returns=(), runs=3000),
     Case("Calc_IGA_Min_TEG", iga, returns=(), runs=3000),
-    Case("Reset_iga_min_teg_6dc", returns=(), runs=300),
+    Case("Reset_iga_min_teg", returns=(), runs=300),
 ]

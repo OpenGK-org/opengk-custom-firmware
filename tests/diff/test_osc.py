@@ -60,4 +60,4 @@ TESTS = [Case("OBD_Set_SysFlags", inputs, returns=(), runs=5000),
          Case("Calc_ER_Adapt_Mem", inputs, returns=(), runs=2000),
          Case("Calc_ER_Adapt_State", inputs, returns=(), runs=2000),
          Case("Queue_ER_Adapt_Mem", inputs, returns=(), runs=500),
-         Case("ClrBits_lv_carb_err_0ba", inputs, returns=(), runs=50)]
+         Case("ClrBits_lv_carb_err", inputs, returns=(), runs=50)]

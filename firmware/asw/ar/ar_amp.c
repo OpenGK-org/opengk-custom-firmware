@@ -10,7 +10,7 @@
 #define FAC_PREV ZS_S16(ar_red_ad_fac_prev)     /* ar_red_ad_fac, the same */
 
 /* adapted ambient pressure back to its calibrated start, adaptations cleared */
-void Reset_amp_ad_00c(void)
+void Reset_amp_ad(void)
 {
     amp_ad = c_amp_ini;
     ar_red_ad_add = 0;
@@ -20,7 +20,7 @@ void Reset_amp_ad_00c(void)
 }
 
 /* the pressure models restarted from the adapted ambient pressure */
-void Reset_amp_mdl_026(void)
+void Reset_amp_mdl(void)
 {
     unsigned int p = amp_ad;
 
@@ -38,7 +38,7 @@ void Reset_amp_mdl_026(void)
 
 /* each adaptation becomes the mean of its value and the one stored by
    Store_AR_Red_Ad_Prev (each halved first, rounding towards minus infinity) */
-void Reset_ar_red_ad_add_048(void)
+void Reset_ar_red_ad_add(void)
 {
     ar_red_ad_add = (ar_red_ad_add >> 1) + (ADD_PREV >> 1);
     ar_red_ad_fac = (ar_red_ad_fac >> 1) + (FAC_PREV >> 1);

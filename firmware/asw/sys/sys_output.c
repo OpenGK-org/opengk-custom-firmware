@@ -2,18 +2,18 @@
  * The CAPCOM outputs: their set-up and resets, the output stages'
  * feedback and a word with its check value. Replaces sys_output.a66.
  *
- * Reset_CC13IC_27e (CC13's interrupt and mode off), Init_CC5_Output (CC5's
+ * Reset_CC13IC (CC13's interrupt and mode off), Init_CC5_Output (CC5's
  * compare output set up with its table of angles at 0F60CH/0F610H),
  * Diag_Output_Stage (the output stages' feedback flags in sched_flags2),
  * Store_With_Check (a word stored with its check value: the word - 6393H) and
  * Compare_Buffers_Eq (USR0 set when they differ, which tq_t1 reads).
  *
- * Reset_ODP7_230 (P7.6 push-pull input, the edges per capture, vs1_div, from
- * R12, CC30's interrupt 53H, CCM7's channel 30 mode 0AH), Reset_CC30IC_24e
- * (CC30's interrupt and mode off), Reset_ODP2_262 (P2.13 the same, CC13's
+ * Reset_ODP7 (P7.6 push-pull input, the edges per capture, vs1_div, from
+ * R12, CC30's interrupt 53H, CCM7's channel 30 mode 0AH), Reset_CC30IC
+ * (CC30's interrupt and mode off), Reset_ODP2 (P2.13 the same, CC13's
  * interrupt 52H, CCM3's channel 13 mode 0AH), Set_Output_CC29 (CC29 off,
  * then P7.5 low, CC29 at T8's count and mode 0DH, its interrupt 0D0H,
- * as one ATOMIC sequence), Reset_CC29IC_2b4 (CC29 off, P7.5 a high
+ * as one ATOMIC sequence), Reset_CC29IC (CC29 off, P7.5 a high
  * push-pull output), Output_CC5_P2_5_Enable (CC5 off, P2.5 a low
  * push-pull output) and Init_Knock_IC_Frame (the output diagnosis' state,
  * ssc_req bit 15 and XP2's request set, a software interrupt).
@@ -35,7 +35,7 @@ void Init_Knock_IC_Frame(void) __asm__("INIT_KNOCK_IC_FRAME");
 
 #define U8 ZS_U8
 
-void Reset_CC13IC_27e(void)
+void Reset_CC13IC(void)
 {
     _bfld(CC13IC, 0xFF, 0x00);
     _bfld(CCM3, 0xF0, 0x00);
@@ -82,7 +82,7 @@ _Bool Compare_Buffers_Eq(const unsigned *val, const unsigned *chk)
     return *val != (unsigned)(*chk + 0x6393U);
 }
 
-void Reset_ODP7_230(unsigned char r)
+void Reset_ODP7(unsigned char r)
 {
     _putbit(0, ODP7, 6);
     _putbit(0, DP7, 6);
@@ -92,7 +92,7 @@ void Reset_ODP7_230(unsigned char r)
     _bfld(CCM7, 0x0F00, 0x0A00);
 }
 
-void Reset_CC30IC_24e(void)
+void Reset_CC30IC(void)
 {
     _bfld(CC30IC, 0xFF, 0);
     _bfld(CCM7, 0x0F00, 0);
@@ -100,7 +100,7 @@ void Reset_CC30IC_24e(void)
     U8(vs1_wr) = 0;
 }
 
-void Reset_ODP2_262(unsigned char r)
+void Reset_ODP2(unsigned char r)
 {
     _putbit(0, ODP2, 13);
     _putbit(0, DP2, 13);
@@ -124,7 +124,7 @@ void Set_Output_CC29(unsigned char r)
                      "\tBFLDL CC29IC, #0FFH, #0D0H" ::: "memory");
 }
 
-void Reset_CC29IC_2b4(void)
+void Reset_CC29IC(void)
 {
     _bfld(CC29IC, 0xFF, 0);
     _bfld(CCM7, 0xF0, 0);

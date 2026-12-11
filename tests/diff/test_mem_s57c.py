@@ -31,5 +31,5 @@ def inputs(rng):
 
 
 TESTS = [Case("Calc_ER_Adapt_Upd", inputs, returns=(), runs=3000),
-         Case("Reset_iga_er_ad_mem_142", inputs, returns=(), runs=50),
+         Case("Reset_iga_er_ad_mem", inputs, returns=(), runs=50),
          Case("NVM_Save_s57c", inputs, returns=(), runs=500, watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15", "bytes"),))]

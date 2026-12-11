@@ -23,13 +23,13 @@
 #define IP_IGA_DIF_SP IP2D(0x49BA)  /* over eff_iga_sp */
 #define IP_TQI_REF    IP3D(0x49C2)  /* over n_32, maf_tqi_ref */
 
-void Reset_ign_mpl_crk_max_c7e(void)
+void Reset_ign_mpl_crk_max(void)
 {
     ign_mpl_crk_max = 3;
     ign_mpl_nr = 0xFF;
 }
 
-void Reset_mpl_iga_act_c8a(void)
+void Reset_mpl_iga_act(void)
 {
     mpl_iga_act = 0;
     inh_igc = 0;
@@ -131,7 +131,7 @@ void Lookup_IGA_Tra_Fac(void)
         knk_fac = Get_IP_Byte_2D_Table(CAL_AT(ip_iga_tra_fac__tia));
 }
 
-void Set_iga_sp_e36(void)
+void Set_iga_sp(void)
 {
     iga_sp = 0xFF;
 }

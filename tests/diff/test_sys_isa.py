@@ -54,5 +54,5 @@ def isa(rng):
 
 
 TESTS = [Case("Reset_ISA", pwm, returns=("PW0", "PW1"), runs=500),
-         Case("UpdBits_lv_iga_tra_knk_ce6", returns=(), runs=50),
+         Case("UpdBits_lv_iga_tra_knk", returns=(), runs=50),
          Case("Calc_ISA_Opening_Sp", isa, returns=("PW0", "PW1"), runs=8000)]

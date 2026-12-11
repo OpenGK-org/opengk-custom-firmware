@@ -43,7 +43,7 @@ def cmp(rng):
     return {**ranges(rng), "R12": group(rng), ram("lv_ecu_stat"): w(rng.getrandbits(16) & ~0x4000)}
 
 
-TESTS = [Case("Set_kwp_nrc_052", returns=(), runs=50),
-         Case("SetBits_kwp_comms_flags_05c", returns=(), runs=50),
+TESTS = [Case("Set_kwp_nrc", returns=(), runs=50),
+         Case("SetBits_kwp_comms_flags", returns=(), runs=50),
          Case("KWP_SID14_ClearDiagnosticInformation", sid14, returns=(), runs=3000),
          Case("Compare_r9_to_0xff00_return_rl6_xFE_xFD_or_xFF", cmp, returns=("RL4",), runs=2000)]

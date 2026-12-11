@@ -35,7 +35,7 @@ void Reset_Abc_Crk(void)
     ZS_U8(abc_crk) = 0;
 }
 
-void Reset_lv_crk_tooth_err_ece(void)
+void Reset_lv_crk_tooth_err(void)
 {
     _putbit(0, lv_crk_tooth_err, 9);
     nr_pat_eng_rev = 0;

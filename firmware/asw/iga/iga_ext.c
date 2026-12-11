@@ -30,7 +30,7 @@ static unsigned char clamp_u8(unsigned v)
     return (unsigned char)v;
 }
 
-void Set_iga_bas_cor_a10(void)
+void Set_iga_bas_cor(void)
 {
     iga_bas_cor = 0x3F;
 }

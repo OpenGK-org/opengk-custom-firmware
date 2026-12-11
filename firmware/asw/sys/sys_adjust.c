@@ -77,8 +77,8 @@ void Stop_All_Outputs(void)
     Output_CC12_P2_12_Disable();
     Reset_CC28IC_e22();
     Stop_SSC_Outputs();
-    Reset_CC29IC_2b4();
-    Reset_ADCIC_4da();
+    Reset_CC29IC();
+    Reset_ADCIC();
     Reset_CC26IC_f38();
 }
 

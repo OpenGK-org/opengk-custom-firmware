@@ -86,7 +86,7 @@ void Calc_TRT_Word(void)
         if (TST(lv_pl, 12))
             Reset_Adaptive_LearnedValues();
         Restore_TAM_NVM();
-        Set_opg_sp_st_isa_7dc();
+        Set_opg_sp_st_isa();
         NVM_Restore_s62e();
         NVM_Restore_s62eb();
         NVM_Restore_s5ce();

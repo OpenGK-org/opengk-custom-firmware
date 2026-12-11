@@ -15,7 +15,7 @@
 
 #define b4 lv_er_carb_b4
 
-void ClrBits_lv_er_carb_b4_c7c(void)
+void ClrBits_lv_er_carb_b4(void)
 {
     _putbit(0, b4, 9);
 }

@@ -6,7 +6,7 @@
 #define ASW_MIS_MIS_H
 
 /* mis_b4.c */
-void ClrBits_lv_er_carb_b4_c7c(void) __asm__("CLRBITS_LV_ER_CARB_B4_C7C");
+void ClrBits_lv_er_carb_b4(void) __asm__("CLRBITS_LV_ER_CARB_B4");
 void NVM_Restore_s578(void) __asm__("NVM_RESTORE_S578");
 void NVM_Save_s578(void) __asm__("NVM_SAVE_S578");
 void Set_lv_er_carb_b4(void) __asm__("SET_LV_ER_CARB_B4");

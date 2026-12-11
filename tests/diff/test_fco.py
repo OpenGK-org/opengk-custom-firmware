@@ -36,5 +36,5 @@ def inputs(rng):
 
 
 TESTS = [Case(f, inputs, returns=r, runs=n) for f, r, n in
-         (("Reset_tco_rest_6ba", (), 50), ("Set_lv_maf_trim", (), 200),
+         (("Reset_tco_rest", (), 50), ("Set_lv_maf_trim", (), 200),
           ("Lookup_Alti_Cor_MMV", ("RL4",), 1000), ("Calc_FCO", (), 6000), ("Calc_TI_RFU", (), 1000))]

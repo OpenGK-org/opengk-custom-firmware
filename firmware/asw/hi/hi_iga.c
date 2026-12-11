@@ -108,7 +108,7 @@ void Task_TI_Reset(void)
 {
     Nop_c4080();
     Calc_TI_St_Rest();
-    Reset_lv_crk_tooth_err_ece();
+    Reset_lv_crk_tooth_err();
 }
 
 void Calc_CDN_Diag_MAF_Cond(void)
@@ -190,7 +190,7 @@ void Task_Idle_Gear(void)
     Calc_N_SP_IS_Sel();
     Calc_N_SP_IS_Cor();
     Calc_N_DIF();
-    Reset_pv_av_h_9d8();
+    Reset_pv_av_h();
     GearRatio_Detect();
     DriveTrain_Engaged();
     Calc_TQ_Min_Clu();

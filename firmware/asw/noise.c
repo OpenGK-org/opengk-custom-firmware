@@ -10,12 +10,12 @@
 
 #define state state_rbm_dtp_noise
 
-void Set_state_rbm_dtp_noise_2c2(void)
+void Set_state_rbm_dtp_noise(void)
 {
     state = 0;
 }
 
-void ClrBits_state_rbm_dtp_noise_2c8(void)
+void ClrBits_state_rbm_dtp_noise(void)
 {
     state &= ~BIT(1);
 }

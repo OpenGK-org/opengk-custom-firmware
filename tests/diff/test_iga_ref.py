@@ -31,5 +31,5 @@ TESTS = [
     Case("Calc_IGA_Ref_Cor", inputs, returns=(), runs=2000),
     Case("Calc_IGA_TempFac", inputs, returns=(), runs=1500),
     Case("Calc_IGA_Temp_Cor", inputs, returns=(), runs=2000),
-    Case("Set_iga_ref_cor_f66", returns=(), runs=100),
+    Case("Set_iga_ref_cor", returns=(), runs=100),
 ]

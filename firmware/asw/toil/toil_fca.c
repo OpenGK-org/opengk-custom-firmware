@@ -38,7 +38,7 @@ void Acq_TOIL_2(void)
     toil_max = peak;
 }
 
-void Reset_toil_mes_max_diag_fca(void)
+void Reset_toil_mes_max_diag(void)
 {
     toil_mes_max_diag = toil_mes;
     toil_mes_min_diag = toil_mes;
@@ -151,7 +151,7 @@ void Diag_TOIL(void)
         ncpl_5 &= 0xDFFF;
 }
 
-void Reset_state_rbm_toil_stuck_374(void)
+void Reset_state_rbm_toil_stuck(void)
 {
     state_rbm_toil_stuck = 0;
     rate_rbm_toil_stuck = 0xFFFF;

@@ -92,6 +92,6 @@ def flags(rng):
 
 TESTS = [Case("Calc_LSH_Up_OBD2_Temp", temp, returns=(), runs=6000),
          Case("Calc_RBM_LSH_Up_OBD2", rbm, returns=(), runs=2000),
-         Case("Reset_temp_dif_lsh_up_obd2_66c", returns=(), runs=50),
-         Case("Reset_state_rbm_lsh_up_obd2_864", returns=(), runs=50),
-         Case("ClrBits_state_rbm_lsh_up_obd2_86e", flags, returns=(), runs=100)]
+         Case("Reset_temp_dif_lsh_up_obd2", returns=(), runs=50),
+         Case("Reset_state_rbm_lsh_up_obd2", returns=(), runs=50),
+         Case("ClrBits_state_rbm_lsh_up_obd2", flags, returns=(), runs=100)]

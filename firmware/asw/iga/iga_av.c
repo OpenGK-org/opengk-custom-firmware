@@ -75,7 +75,7 @@ void Init_IGA_St_Ramp(void)
     ZS_U8(iga_st_ramp_dec) = Get_IP_Byte_2D_Table_DWord_YByte(IP2D(0x4992), tco);
 }
 
-void ClrBits_lv_ch_060(void)
+void ClrBits_lv_ch(void)
 {
     _putbit(0, lv_ch, 15);
 }

@@ -4,7 +4,7 @@
  *
  * Check_N_Window widens a 4-byte window (0 n low, 1 load low, 2 n high,
  * 3 load high) to n_32 and maf_word_byte_1_; an empty one (n high 0) starts at
- * them. Reset_trt_word_40c and Task_IV_Combustion are pointer-table
+ * them. Reset_trt_word and Task_IV_Combustion are pointer-table
  * targets. Callers read no registers afterwards (tools/callers.py).
  */
 #include <c166.h>
@@ -13,12 +13,12 @@
 #include "asw/iga/iga.h"
 #include "asw/sys/sys.h"
 
-void Reset_trt_word_40c(void) __asm__("RESET_TRT_WORD_40C");
+void Reset_trt_word(void) __asm__("RESET_TRT_WORD");
 void Task_IV_Combustion(void) __asm__("TASK_IV_COMBUSTION");
 
 #define load ZS_U8(maf_word_byte_1_)
 
-void Reset_trt_word_40c(void)
+void Reset_trt_word(void)
 {
     trt_word++;
     ZS_U16(tmr_trt) = 0x168;

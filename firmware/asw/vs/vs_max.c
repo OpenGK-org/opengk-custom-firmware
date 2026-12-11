@@ -12,7 +12,7 @@
 #include "asw/vs/vs.h"
 #include "bits.h"
 
-void SetBits_lv_n_max_isa_err_e54(void) __asm__("SETBITS_LV_N_MAX_ISA_ERR_E54");
+void SetBits_lv_n_max_isa_err(void) __asm__("SETBITS_LV_N_MAX_ISA_ERR");
 void Set_lv_n_max_isa_err(void) __asm__("SET_LV_N_MAX_ISA_ERR");
 void Init_TCO_Sub(void) __asm__("INIT_TCO_SUB");
 
@@ -32,7 +32,7 @@ void Diag_Cam_N_Max_d194(void)
     _putbit(0, lv_n_max_isa_err, 13);
 }
 
-void SetBits_lv_n_max_isa_err_e54(void)
+void SetBits_lv_n_max_isa_err(void)
 {
     _putbit(1, lv_n_max_isa_err, 4);
 }

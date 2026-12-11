@@ -31,7 +31,7 @@
 void _near Calc_FuelFlow_Add_CP_v2(void) __asm__("CALC_FUELFLOW_ADD_CP_V2");
 void _near Calc_FuelFlow_Add_CP_3(void) __asm__("CALC_FUELFLOW_ADD_CP_3");
 void _near Calc_Fuel_Flow_Add_Ad(void) __asm__("CALC_FUEL_FLOW_ADD_AD");
-void _near Reset_fuel_flow_add_ad_cp_9be(void) __asm__("RESET_FUEL_FLOW_ADD_AD_CP_9BE");
+void _near Reset_fuel_flow_add_ad_cp(void) __asm__("RESET_FUEL_FLOW_ADD_AD_CP");
 
 void Calc_Fcut_Fast(void)
 {
@@ -116,7 +116,7 @@ void _near Calc_Fuel_Flow_Add_Ad(void)
         Calc_FuelFlow_Lgrd(Mul_Shift_U16_Sat32(cl_mmv, maf_cps_dly_2_mmv, 13), fuel_flow_add_ad_dly);
 }
 
-void _near Reset_fuel_flow_add_ad_cp_9be(void)
+void _near Reset_fuel_flow_add_ad_cp(void)
 {
     fuel_flow_add_ad_cp = 0;
     fuel_flow_add_ad_dly = 0;
@@ -136,7 +136,7 @@ void Calc_FuelFlow_Add_CP(void)
     case 3: Calc_FuelFlow_Add_CP_3(); break;
     case 4:
     case 5: Calc_Fuel_Flow_Add_Ad(); break;
-    case 6: Reset_fuel_flow_add_ad_cp_9be(); break;
+    case 6: Reset_fuel_flow_add_ad_cp(); break;
     }
     ti_add_ad_cp_1 = MulDiv_U16_Round_Sat(fuel_flow_add_ad_cp >> 4, c_iv_cp >> 5, n_C93C);
 }

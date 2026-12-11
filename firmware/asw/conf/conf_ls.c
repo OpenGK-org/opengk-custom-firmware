@@ -37,13 +37,13 @@ void Reset_LS_State_Group_2(void)
     Init_LS_Up_Struct();
     Reset_Dc788_c76();
     Calc_LSH_Up_PWM();
-    Reset_temp_dif_lsh_up_obd2_66c();
+    Reset_temp_dif_lsh_up_obd2();
     Calc_LS_Cur_Up();
     if (conf_cat_eff == 1) {
         Calc_Lam_Dly_CatFac();
         Init_LS_Down();
         Calc_LSH_Down_Ctl();
-        Reset_temp_dif_lsh_down_obd2_08e();
+        Reset_temp_dif_lsh_down_obd2();
         Calc_LS_Cur_Down();
     }
 }
@@ -52,7 +52,7 @@ void Reset_LS_State_Group_4(void)
 {
     if (conf_lam == 0)
         return;
-    Reset_lam_bank_1_lam_up_ti_ad_ad_c6c();
+    Reset_lam_bank_1_lam_up_ti_ad_ad();
     if (conf_cat_eff == 1)
         Reset_Lam_Dly_T_Dly_I();
 }

@@ -13,7 +13,7 @@ void Calc_TI_AD_ADD_MMV(unsigned r6 __attribute__((c166_regparam("R6"))))
 void CanPurge_Set_Close_2(void) __asm__("CANPURGE_SET_CLOSE_2");
 void Reset_Dc788_c76(void) __asm__("RESET_DC788_C76");
 void Reset_Lam_Close(void) __asm__("RESET_LAM_CLOSE");
-void Reset_lam_bank_1_lam_up_ti_ad_ad_c6c(void) __asm__("RESET_LAM_BANK_1_LAM_UP_TI_AD_AD_C6C");
+void Reset_lam_bank_1_lam_up_ti_ad_ad(void) __asm__("RESET_LAM_BANK_1_LAM_UP_TI_AD_AD");
 
 /* lam_close_2.c */
 void CanPurge_Set_Close_3(void) __asm__("CANPURGE_SET_CLOSE_3");

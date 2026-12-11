@@ -6,7 +6,7 @@
 #define ASW_SYS_SYS_H
 
 /* sys_adcic.c */
-void Reset_ADCIC_4da(void) __asm__("RESET_ADCIC_4DA");
+void Reset_ADCIC(void) __asm__("RESET_ADCIC");
 void Init_ADC(void) __asm__("INIT_ADC");
 
 /* sys_capture.c */
@@ -48,7 +48,7 @@ void Set_Cat_Diag_Inh(void) __asm__("SET_CAT_DIAG_INH");
 /* sys_isa.c */
 void Calc_ISA_Opening_Sp(void) __asm__("CALC_ISA_OPENING_SP");
 void Reset_ISA(void) __asm__("RESET_ISA");
-void UpdBits_lv_iga_tra_knk_ce6(void) __asm__("UPDBITS_LV_IGA_TRA_KNK_CE6");
+void UpdBits_lv_iga_tra_knk(void) __asm__("UPDBITS_LV_IGA_TRA_KNK");
 
 /* sys_mtv.c */
 void Calc_MTV_Ctr(void) __asm__("CALC_MTV_CTR");
@@ -59,11 +59,11 @@ void Set_lv_inh_fsd_cp(void) __asm__("SET_LV_INH_FSD_CP");
 void Diag_Output_Stage(void) __asm__("DIAG_OUTPUT_STAGE");
 void Init_CC5_Output(void) __asm__("INIT_CC5_OUTPUT");
 void Output_CC5_P2_5_Enable(void) __asm__("OUTPUT_CC5_P2_5_ENABLE");
-void Reset_CC13IC_27e(void) __asm__("RESET_CC13IC_27E");
-void Reset_CC29IC_2b4(void) __asm__("RESET_CC29IC_2B4");
-void Reset_CC30IC_24e(void) __asm__("RESET_CC30IC_24E");
-void Reset_ODP2_262(unsigned char r) __asm__("RESET_ODP2_262");
-void Reset_ODP7_230(unsigned char r) __asm__("RESET_ODP7_230");
+void Reset_CC13IC(void) __asm__("RESET_CC13IC");
+void Reset_CC29IC(void) __asm__("RESET_CC29IC");
+void Reset_CC30IC(void) __asm__("RESET_CC30IC");
+void Reset_ODP2(unsigned char r) __asm__("RESET_ODP2");
+void Reset_ODP7(unsigned char r) __asm__("RESET_ODP7");
 void Set_Output_CC29(unsigned char r) __asm__("SET_OUTPUT_CC29");
 
 /* sys_outputs.c */

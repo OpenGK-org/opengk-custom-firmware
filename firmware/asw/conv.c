@@ -81,7 +81,7 @@ void Calc_TQ_Add_CH(void)
         tq_add_req_act_fil_ch = max0(Sat_Sub_S16_Min(tq_add_req_act_fil_ch, (int)c_tq_add_ch_lgrd));
 }
 
-void Reset_tq_conv_036(void)
+void Reset_tq_conv(void)
 {
     tq_conv = 0;
     t_tq_conv_tra = 0;

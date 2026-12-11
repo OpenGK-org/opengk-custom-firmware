@@ -231,7 +231,7 @@ void Calc_ER_Adapt_State(void)
     }
 }
 
-void ClrBits_lv_carb_err_0ba(void)
+void ClrBits_lv_carb_err(void)
 {
     _putbit(0, carb, 12);
     _putbit(0, carb, 11);

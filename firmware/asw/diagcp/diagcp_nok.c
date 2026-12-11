@@ -15,8 +15,8 @@
 #include "bits.h"
 
 void Reset_lv_err_maf_tps_ratio_2_110(void) __asm__("RESET_LV_ERR_MAF_TPS_RATIO_2_110");
-void ClrBits_lv_diagcp_cdn_nok_116(void) __asm__("CLRBITS_LV_DIAGCP_CDN_NOK_116");
-void Reset_lv_diagcp_cdn_nok_1f8(void) __asm__("RESET_LV_DIAGCP_CDN_NOK_1F8");
+void ClrBits_lv_diagcp_cdn_nok(void) __asm__("CLRBITS_LV_DIAGCP_CDN_NOK");
+void Reset_lv_diagcp_cdn_nok(void) __asm__("RESET_LV_DIAGCP_CDN_NOK");
 void DiagCP_Collect_Reset(void) __asm__("DIAGCP_COLLECT_RESET");
 
 #define err2 lv_err_maf_tps_ratio_2
@@ -29,7 +29,7 @@ void Reset_lv_err_maf_tps_ratio_2_110(void)
     _putbit(1, nok, 10);
 }
 
-void ClrBits_lv_diagcp_cdn_nok_116(void)
+void ClrBits_lv_diagcp_cdn_nok(void)
 {
     _putbit(0, nok, 1);
 }
@@ -82,7 +82,7 @@ void DiagCP_Precond(void)
     ZS_U16(tmr_dly_eol_diagcp) = 0;
 }
 
-void Reset_lv_diagcp_cdn_nok_1f8(void)
+void Reset_lv_diagcp_cdn_nok(void)
 {
     _putbit(1, nok, 4);
     ZS_U16(tmr_fac_slop_mmv_diagcp) = 0;

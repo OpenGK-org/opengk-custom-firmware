@@ -8,7 +8,7 @@
  * 5 keep bits 3, 2 and 4 of the last call. The I part is a long whose
  * high word is tq_n_max_dif_i_hi and low word tq_n_max_dif_i. The flag bits are
  * written with _putbit (BSET/BCLR). Callers read no registers afterwards,
- * except R4 of Reset_pv_av_h_9d8 (its high byte; tools/callers.py), which
+ * except R4 of Reset_pv_av_h (its high byte; tools/callers.py), which
  * returns pv_av_h / 4 as the assembly left it.
  */
 #include <c166.h>
@@ -124,7 +124,7 @@ void Calc_N_PRED_MAX_LIM(void)
         tqi_n_max = tqi_n_max_2;
 }
 
-unsigned Reset_pv_av_h_9d8(void)
+unsigned Reset_pv_av_h(void)
 {
     unsigned v = Get_IP_Word_2D_Table_DWord_YWord(IP_PV_AV, tps_av);
 

@@ -49,7 +49,7 @@ unsigned char _near Diag_Cat_Eff_Ena(void)
     return 0;
 }
 
-void Reset_temp_dif_lsh_down_obd2_08e(void)
+void Reset_temp_dif_lsh_down_obd2(void)
 {
     ZS_U16(temp_dif_lsh_down_obd2) = 0;
     ZS_U8(obd_c904) = 0;
@@ -60,13 +60,13 @@ void Reset_temp_dif_lsh_down_obd2_08e(void)
     U16(O(state_lsh_down_obd2)) = 0;
 }
 
-void Reset_state_rbm_lsh_down_obd2_0ac(void)
+void Reset_state_rbm_lsh_down_obd2(void)
 {
     ZS_U8(state_rbm_lsh_down_obd2) = 0;
     ZS_U16(rate_rbm_lsh_down_obd2) = 0xFFFF;
 }
 
-void ClrBits_state_rbm_lsh_down_obd2_0b6(void)
+void ClrBits_state_rbm_lsh_down_obd2(void)
 {
     ZS_U8(state_rbm_lsh_down_obd2) &= 0xFD;
 }

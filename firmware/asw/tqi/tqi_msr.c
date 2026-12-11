@@ -73,7 +73,7 @@ void Calc_TQI_Min_Pu(void)
     }
 }
 
-void Reset_tqi_req_slow_2d6(void)
+void Reset_tqi_req_slow(void)
 {
     tqi_req_slow = 0;
     tqi_req_fast = 0;
@@ -90,13 +90,13 @@ void Reset_tqi_req_slow_2d6(void)
     tq_msr_int = 0;
 }
 
-void Reset_tq_msr_int_306(void)
+void Reset_tq_msr_int(void)
 {
     tq_msr_int = 0;
     _putbit(0, asr, 10);
 }
 
-void ClrBits_lv_asr_act_30e(void)
+void ClrBits_lv_asr_act(void)
 {
     _putbit(0, asr, 11);
 }

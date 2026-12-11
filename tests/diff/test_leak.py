@@ -44,8 +44,8 @@ def state(kind):
 TESTS = [
     Case("Calc_RBM_Leak_Small", calc("small"), returns=(), runs=3000),
     Case("Calc_RBM_Leak_Large", calc("large"), returns=(), runs=3000),
-    Case("Set_state_rbm_leak_small_3d0", state("small"), returns=(), runs=100),
-    Case("ClrBits_state_rbm_leak_small_3d6", state("small"), returns=(), runs=100),
-    Case("Set_state_rbm_leak_large_46e", state("large"), returns=(), runs=100),
-    Case("ClrBits_state_rbm_leak_large_474", state("large"), returns=(), runs=100),
+    Case("Set_state_rbm_leak_small", state("small"), returns=(), runs=100),
+    Case("ClrBits_state_rbm_leak_small", state("small"), returns=(), runs=100),
+    Case("Set_state_rbm_leak_large", state("large"), returns=(), runs=100),
+    Case("ClrBits_state_rbm_leak_large", state("large"), returns=(), runs=100),
 ]

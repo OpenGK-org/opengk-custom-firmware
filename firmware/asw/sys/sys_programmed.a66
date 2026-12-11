@@ -7,7 +7,7 @@ $INCLUDE (REG167.INC)
 $INCLUDE (zone_syms.inc)
 
 PUBLIC  BL_Set_ExecMagic_Full_2
-EXTERN  CC26INT_Imob_Reset:NEAR, Push_To_System_Stack:NEAR, Reset_ADCIC_4da:NEAR
+EXTERN  CC26INT_Imob_Reset:NEAR, Push_To_System_Stack:NEAR, Reset_ADCIC:NEAR
 
 S_SYS_PROGRAMMED SECTION CODE
 
@@ -31,7 +31,7 @@ BL_Set_ExecMagic_Full_2:
         MOVB RL1,#DATA16 00035H
         MOVB bl_exec_magic_b3,RL1
         BCLR PSW.0BH
-        CALLS SEG Reset_ADCIC_4da, SOF Reset_ADCIC_4da
+        CALLS SEG Reset_ADCIC, SOF Reset_ADCIC
         MOV R4,#DATA16 03E1DH
         MOV R5,#DATA16 00000H
         MOV bl_exec_addr_lo,R4

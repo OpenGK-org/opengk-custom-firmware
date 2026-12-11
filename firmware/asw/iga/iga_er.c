@@ -141,7 +141,7 @@ void Lookup_IGA_ER_Ad_Fac(void)
     tco_fac = Get_IP_Byte_2D_Table(CAL_AT(ip_iga_er_ad_fac__tco));
 }
 
-void Reset_iga_er_ad_add_b4a(void)
+void Reset_iga_er_ad_add(void)
 {
     iga_er_ad_add = 0;
     iga_er_ad_cor_dly_ctr = 0;

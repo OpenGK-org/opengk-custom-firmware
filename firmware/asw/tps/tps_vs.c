@@ -20,7 +20,7 @@
 #include "asw/tps/tps.h"
 #include "bits.h"
 
-void Set_t_vs_min_diag_788(void) __asm__("SET_T_VS_MIN_DIAG_788");
+void Set_t_vs_min_diag(void) __asm__("SET_T_VS_MIN_DIAG");
 unsigned _near Acq_VehicleSpeed(unsigned char *p) __asm__("ACQ_VEHICLESPEED");
 
 #define W(a) (*(unsigned *)(a))
@@ -153,15 +153,15 @@ void Calc_VS(void)
     ZS_U16(p_vs2_rd) = 0xF5F1;
     ZS_U16(p_vs2_ring) = 0xFB4E;
     ZS_U16(p_vs2_pulses) = 0xFB4C;
-    Reset_CC30IC_24e();
-    Reset_CC13IC_27e();
+    Reset_CC30IC();
+    Reset_CC13IC();
     if (c_conf_vs == 0) {
         conf_vs = 0;
         vmin = c_vs_min_0;
         ZS_U8(vs_max) = c_vs_max_0;
         ZS_U16(vs_fac) = c_vs_fac_0;
         ZS_U16(vs_fac_div) = c_vs_fac_0;
-        Reset_ODP7_230(1);
+        Reset_ODP7(1);
     } else {
         vmin = c_vs_min_1_2;
         ZS_U8(vs_max) = c_vs_max_1_2;
@@ -170,13 +170,13 @@ void Calc_VS(void)
         if (conf_vs != 1 && conf_vs != 2) {
             conf_vs = 3;
             ZS_U16(t_vs_min_learn) = c_t_vs_min_learn;
-            Reset_ODP7_230(4);
-            Reset_ODP2_262(4);
+            Reset_ODP7(4);
+            Reset_ODP2(4);
         } else if (conf_vs == 2) {
             ZS_U16(p_vs_meas) = MEAS2;
-            Reset_ODP2_262(4);
+            Reset_ODP2(4);
         } else {
-            Reset_ODP7_230(4);
+            Reset_ODP7(4);
         }
     }
     prod = (unsigned long)vmin * ZS_U16(vs_fac_div);
@@ -234,7 +234,7 @@ void Calc_VS_ConfLearn(void)
         } else if (learns(v1, c1)) {
             if (T_LEARN == 0) {
                 conf_vs = 1;
-                Reset_CC13IC_27e();
+                Reset_CC13IC();
             } else {
                 T_LEARN--;
             }
@@ -242,7 +242,7 @@ void Calc_VS_ConfLearn(void)
             if (T_LEARN == 0) {
                 conf_vs = 2;
                 ZS_U16(p_vs_meas) = MEAS2;
-                Reset_CC30IC_24e();
+                Reset_CC30IC();
             } else {
                 T_LEARN--;
             }
@@ -291,7 +291,7 @@ void Calc_VS_ConfLearn(void)
         crk_vs_n_ratio_osc = 0;
 }
 
-void Set_t_vs_min_diag_788(void)
+void Set_t_vs_min_diag(void)
 {
     t_vs_min_diag = 0;
 }

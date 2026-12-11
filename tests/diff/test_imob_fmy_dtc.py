@@ -37,4 +37,4 @@ def inputs(rng):
 
 TESTS = [Case(fn, inputs, returns=(), runs=r) for fn, r in
          (("Imob_CommErr_DTC", 4000), ("L_BCF10", 1000), ("L_BCF16", 2000),
-          ("Reset_lv_fmy_imob_f86", 100), ("Imob_DTC_Fmy", 300))]
+          ("Reset_lv_fmy_imob", 100), ("Imob_DTC_Fmy", 300))]

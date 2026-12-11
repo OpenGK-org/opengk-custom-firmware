@@ -20,7 +20,7 @@ void CanPurge_Adapt_Flow(void)
     unsigned lo, hi, sum;
 
     if (conf_cp == 0 || (TST(lv_pl, 12) && conf_ad_rst != 0) || TST(lv_ecu_stat, 2)) {
-        Reset_cppwm_ad_mem_ee0();
+        Reset_cppwm_ad_mem();
         return;
     }
     /* the linear address, then back to page offset and page, as the assembly does */
@@ -28,14 +28,14 @@ void CanPurge_Adapt_Flow(void)
     hi = nvm_pag >> 2;
     sum = xor_routine(lo & 0x3FFF, hi << 2 | lo >> 14, 4);
     if (NVM(0x1FE) != sum) {
-        Reset_cppwm_ad_mem_ee0();
+        Reset_cppwm_ad_mem();
         return;
     }
     cppwm_ad_mem = NVM(0x1FA);
     flow_cor_cps_old = NVM(0x1FC);
 }
 
-void Reset_cppwm_ad_mem_ee0(void)
+void Reset_cppwm_ad_mem(void)
 {
     cppwm_ad_mem = 0;
     flow_cor_cps_old = 0;

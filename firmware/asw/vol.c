@@ -15,14 +15,14 @@
 #include "asw/maf/maf.h"
 #include "bits.h"
 
-void SetBits_lv_cp_set_close_508(void) __asm__("SETBITS_LV_CP_SET_CLOSE_508");
+void SetBits_lv_cp_set_close(void) __asm__("SETBITS_LV_CP_SET_CLOSE");
 void Set_lv_cp_set_close_d050(void) __asm__("SET_LV_CP_SET_CLOSE_D050");
 void Set_lv_cp_set_close_d052(void) __asm__("SET_LV_CP_SET_CLOSE_D052");
 
 #define close lv_cp_set_close
 #define amp_rst lv_amp_ad_rst
 
-void SetBits_lv_cp_set_close_508(void)
+void SetBits_lv_cp_set_close(void)
 {
     _putbit(1, close, 12);
 }
@@ -44,7 +44,7 @@ void Set_lv_cp_set_close_d052(void)
     ZS_U16(tmr_lsh_up_ready) = TST(close, 13) ? 0 : 1;
 }
 
-void Reset_eff_vol_slop_540(void)
+void Reset_eff_vol_slop(void)
 {
     _putbit(1, close, 14);
     eff_vol_slop = 0;
@@ -117,6 +117,6 @@ void Calc_Prs_Up_Thr(void)
     Get_IP_Word_Y_Axis(CAL_AT(ldp_maf_thr_ip_amp_dec), maf_thr);
     prs_up_thr = ref - Get_IP_Word_2D_Table(CAL_AT(ip_amp_dec));
     prs_up_thr_max = prs_up_thr;
-    Reset_ar_red_bas_thr_530();
+    Reset_ar_red_bas_thr();
     Calc_AMP_Mdl_Dif_I();
 }

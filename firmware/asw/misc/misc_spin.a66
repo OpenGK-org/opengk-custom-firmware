@@ -36,8 +36,8 @@ EXTERN  CC30INT_handler:NEAR, CC3INT_Handler:NEAR, CC4INT_handler:NEAR, CC5INT_h
 EXTERN  CC6INT_handler:NEAR, CC7INT_Handler:NEAR, CC8INT_handler:NEAR, CC9INT_handler:NEAR
 EXTERN  CRINT_handler:NEAR, Calc_MAF_Base:NEAR, CallVia_368:NEAR, CallVia_62e:NEAR
 EXTERN  CallVia_71e:NEAR, Ctl_PWM3_Output:NEAR, EngOut_Scheduler:NEAR, Trap_Crank_Restart:NEAR
-EXTERN  T1INT_handler:NEAR, T8INT_handler:NEAR, Reset_CC28IC_f26:NEAR, Reset_S0EIC_e4e:NEAR
-EXTERN  Reset_S0TBIC_e40:NEAR, Reset_S0TIC_e34:NEAR, SMARTRA_asc0_rx_isr:NEAR, SetBits_SSCTIC_7aa:NEAR
+EXTERN  T1INT_handler:NEAR, T8INT_handler:NEAR, Reset_CC28IC_f26:NEAR, Reset_S0EIC:NEAR
+EXTERN  Reset_S0TBIC:NEAR, Reset_S0TIC:NEAR, SMARTRA_asc0_rx_isr:NEAR, SetBits_SSCTIC:NEAR
 EXTERN  T4INT_handler:NEAR, T5INT_handler:NEAR, XP2INT_handler:NEAR
 
 S_A0214 SECTION CODE AT 0A0214H
@@ -194,21 +194,21 @@ ADCINT_handler_02B0:
 SpinHalt_a02b4:
         JMPS SEG SpinHalt_a02b4, SOF SpinHalt_a02b4
 
-; ======== Reset_S0TIC_e34  (@0xa02b8) ========
+; ======== Reset_S0TIC  (@0xa02b8) ========
 Reset_S0TIC_e34_02B8:
-        JMPS SEG Reset_S0TIC_e34, SOF Reset_S0TIC_e34
+        JMPS SEG Reset_S0TIC, SOF Reset_S0TIC
 
 ; ======== SMARTRA_asc0_rx_isr  (@0xa02bc) ========
 SMARTRA_asc0_rx_isr_02BC:
         JMPS SEG SMARTRA_asc0_rx_isr, SOF SMARTRA_asc0_rx_isr
 
-; ======== Reset_S0EIC_e4e  (@0xa02c0) ========
+; ======== Reset_S0EIC  (@0xa02c0) ========
 Reset_S0EIC_e4e_02C0:
-        JMPS SEG Reset_S0EIC_e4e, SOF Reset_S0EIC_e4e
+        JMPS SEG Reset_S0EIC, SOF Reset_S0EIC
 
-; ======== SetBits_SSCTIC_7aa  (@0xa02c4) ========
+; ======== SetBits_SSCTIC  (@0xa02c4) ========
 SetBits_SSCTIC_7aa_02C4:
-        JMPS SEG SetBits_SSCTIC_7aa, SOF SetBits_SSCTIC_7aa
+        JMPS SEG SetBits_SSCTIC, SOF SetBits_SSCTIC
 
 ; ======== CallVia_62e  (@0xa02c8) ========
 CallVia_62e_02C8:
@@ -305,9 +305,9 @@ CC30INT_handler_0324:
 SpinHalt_a0328:
         JMPS SEG SpinHalt_a0328, SOF SpinHalt_a0328
 
-; ======== Reset_S0TBIC_e40  (@0xa032c) ========
+; ======== Reset_S0TBIC  (@0xa032c) ========
 Reset_S0TBIC_e40_032C:
-        JMPS SEG Reset_S0TBIC_e40, SOF Reset_S0TBIC_e40
+        JMPS SEG Reset_S0TBIC, SOF Reset_S0TBIC
 
 ; ======== SpinHalt_a0330  (@0xa0330) ========
 SpinHalt_a0330:

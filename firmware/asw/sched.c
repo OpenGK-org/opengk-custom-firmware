@@ -69,15 +69,15 @@ void Ign_On_Init(void)
     ZS_U8(smartra_comms_phase) = 1;
     Imob_Ign_On();
     if (lv_conf_mis & (1U << 2))
-        ClrBits_lv_er_carb_b4_c7c();
+        ClrBits_lv_er_carb_b4();
     Reset_ISA();
     Reset_IVS_Mdl();
-    Reset_ar_red_bas_thr_ivs_522();
+    Reset_ar_red_bas_thr_ivs();
     Init_GearRatio();
     Init_ISC_State();
     Reset_TI_IS();
     Start_DTC_FSD();
-    ClrBits_lv_asr_act_30e();
+    ClrBits_lv_asr_act();
     Clr_Lam_Closed_Once();
 }
 

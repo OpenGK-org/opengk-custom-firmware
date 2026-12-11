@@ -22,5 +22,5 @@ def inputs(rng):
             ram("lv_cam_ad_di_ivvt"): w(rng.getrandbits(16))}
 
 
-TESTS = [Case("SetBits_lv_cam_ad_di_ivvt_066", inputs, returns=(), runs=100),
+TESTS = [Case("SetBits_lv_cam_ad_di_ivvt", inputs, returns=(), runs=100),
          Case("IVVT_Set_RamPtr_3", inputs, returns=(), runs=300)]

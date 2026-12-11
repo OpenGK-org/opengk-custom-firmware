@@ -77,7 +77,7 @@ static _Bool enabled(void)
     return vb >= c_vb_diag_ivvt && !TST(lv_diag_trip_avl_ivvt, 1) && !TST(lv_cam_ad_di_ivvt, 4);
 }
 
-void Set_cam_dif_int_save_ivvt_in_1_07e(void)
+void Set_cam_dif_int_save_ivvt_in_1(void)
 {
     cam_dif_int_save_ivvt_in_1 = 0;
 }

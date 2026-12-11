@@ -8,12 +8,12 @@
 #include "asw/asw.h"
 #include "bits.h"
 
-void Set_state_rbm_leak_small_3d0(void)
+void Set_state_rbm_leak_small(void)
 {
     state_rbm_leak_small = 0;
 }
 
-void ClrBits_state_rbm_leak_small_3d6(void)
+void ClrBits_state_rbm_leak_small(void)
 {
     state_rbm_leak_small &= ~BIT(1);
 }
@@ -38,12 +38,12 @@ void Calc_RBM_Leak_Small(void)
     rate_rbm_leak_small = iumpr_rate(ctr_comp_rbm_leak_small, ctr_cdn_rbm_leak_small);
 }
 
-void Set_state_rbm_leak_large_46e(void)
+void Set_state_rbm_leak_large(void)
 {
     state_rbm_leak_large = 0;
 }
 
-void ClrBits_state_rbm_leak_large_474(void)
+void ClrBits_state_rbm_leak_large(void)
 {
     state_rbm_leak_large &= ~BIT(1);
 }

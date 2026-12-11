@@ -180,7 +180,7 @@ unsigned CCP_Cal_Page_Ok(void)
     return 1;
 }
 
-void Set_ADDRSEL2_15a(void)
+void Set_ADDRSEL2(void)
 {
     ZS_SFR16(ADDRSEL2_FE1A) = 0x0904;
 }

@@ -48,5 +48,5 @@ def inputs(rng):
 
 
 TESTS = [Case(f, inputs, returns=(), runs=r) for f, r in
-         (("Calc_TQI_Sp", 6000), ("Calc_TQE", 2000), ("Set_eff_tot_bas_21e", 20),
+         (("Calc_TQI_Sp", 6000), ("Calc_TQE", 2000), ("Set_eff_tot_bas", 20),
           ("Calc_TQI_Ref_Bas", 2000))]

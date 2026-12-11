@@ -63,7 +63,7 @@ void EngState_TrailThrottle(void)
     state(1, 0x4000);
     Calc_TIA_TCO_Plaus();
     Init_TOil_Model();
-    Reset_toil_mes_max_diag_fca();
+    Reset_toil_mes_max_diag();
     if (tco < c_tco_min_puc_st) {
         ZS_U8(n_hys_pu) = c_n_hys_puc_st;
         ZS_U16(cycnr_hys_pu) = c_cycnr_hys_puc_st;
@@ -82,8 +82,8 @@ void EngState_TrailThrottle(void)
     Reset_LS_State_Group_2();
     Calc_TQFR_St();
     Reset_TI_CH();
-    Set_ti_er_ad_f5c();
-    Reset_n_max_thd_49e();
+    Set_ti_er_ad();
+    Reset_n_max_thd();
     AcComp_StartCond();
     Reset_Nr_IV_SCC();
 }
@@ -181,29 +181,29 @@ static void start_done(void)
     if (!TST(obd_sf, 13)) {
         Set_RBM_Cat_Diag_State();
         Reset_lv_err_maf_tps_ratio_2_24e();
-        Set_state_rbm_dtp_noise_2c2();
-        Set_state_rbm_cps_mecha_34c();
-        Set_state_rbm_leak_small_3d0();
-        Set_state_rbm_leak_large_46e();
-        Reset_state_rbm_lsh_up_obd2_864();
-        Reset_state_rbm_lsh_down_obd2_0ac();
-        Reset_state_rbm_cam_dif_ivvt_in_654();
-        Reset_state_rbm_tco_stuck_04a();
-        Reset_state_rbm_tco_stuck_rng_0e2();
-        Reset_state_rbm_tco_plaus_86a();
-        Reset_state_rbm_th_det_746();
-        Reset_state_rbm_vls_up_plaus_50e();
-        Reset_state_rbm_vls_up_frq_5bc();
-        Reset_state_rbm_ls_down_swt_ef0();
-        Reset_state_rbm_vls_down_plaus_f8a();
-        Reset_state_rbm_toil_stuck_374();
-        Set_state_rbm_maf_dif_ch_204();
-        Reset_state_rbm_tia_plaus_16e();
+        Set_state_rbm_dtp_noise();
+        Set_state_rbm_cps_mecha();
+        Set_state_rbm_leak_small();
+        Set_state_rbm_leak_large();
+        Reset_state_rbm_lsh_up_obd2();
+        Reset_state_rbm_lsh_down_obd2();
+        Reset_state_rbm_cam_dif_ivvt_in();
+        Reset_state_rbm_tco_stuck();
+        Reset_state_rbm_tco_stuck_rng();
+        Reset_state_rbm_tco_plaus();
+        Reset_state_rbm_th_det();
+        Reset_state_rbm_vls_up_plaus();
+        Reset_state_rbm_vls_up_frq();
+        Reset_state_rbm_ls_down_swt();
+        Reset_state_rbm_vls_down_plaus();
+        Reset_state_rbm_toil_stuck();
+        Set_state_rbm_maf_dif_ch();
+        Reset_state_rbm_tia_plaus();
         Reset_RBM_Soft();
     }
     OBD_Readiness_Grp3();
     IVVT_CamSp_Group();
-    UpdBits_lv_iga_tra_knk_ce6();
+    UpdBits_lv_iga_tra_knk();
     Diag_DTC_TCO_Rat();
     Calc_Mis_Ctr_Voltage();
 }

@@ -12,7 +12,7 @@ EXTERN  Prepare_BL_Entry:NEAR, BL_Set_Mode_Status:NEAR, CC26INT_Imob_Reset:NEAR,
 EXTERN  Stop_All_Outputs:NEAR, KWP_CommObj_SetPending:NEAR, KWP_Session_Setup:NEAR, KWP_Svc_Permission_Gate:NEAR
 EXTERN  L_A58FA:NEAR, L_A5990:NEAR, L_A5A5A:NEAR, L_AFFFE:NEAR
 EXTERN  L_DEC96:NEAR, Nop_dec94:NEAR, Nop_dfc02:NEAR, Nop_dfc04:NEAR
-EXTERN  Pass_0_To_2:NEAR, Reset_ADCIC_4da:NEAR, Init_ADC:NEAR
+EXTERN  Pass_0_To_2:NEAR, Reset_ADCIC:NEAR, Init_ADC:NEAR
 
 S_A040C SECTION CODE AT 0A040CH
 
@@ -46,7 +46,7 @@ SpinHalt_a040c:
         DW      SOF Prepare_BL_Entry, SEG Prepare_BL_Entry          ; 0xA045E
         DW      SOF Nop_dec94, SEG Nop_dec94          ; 0xA0462
         DW      SOF L_DEC96, SEG L_DEC96          ; 0xA0466
-        DW      SOF Reset_ADCIC_4da, SEG Reset_ADCIC_4da          ; 0xA046A
+        DW      SOF Reset_ADCIC, SEG Reset_ADCIC          ; 0xA046A
         DW      SOF Init_ADC, SEG Init_ADC          ; 0xA046E
         DW      SOF BL_Set_Mode_Status, SEG BL_Set_Mode_Status          ; 0xA0472
         DW      SOF CC26INT_Imob_Reset, SEG CC26INT_Imob_Reset          ; 0xA0476

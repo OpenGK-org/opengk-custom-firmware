@@ -14,7 +14,7 @@
 
 #define result ZS_U8(dtc_test_result)
 
-void Reset_fac_ch_red_fd6(void)
+void Reset_fac_ch_red(void)
 {
     fac_ch_red = 0x40;
     fac_ch_red_at = 0x40;

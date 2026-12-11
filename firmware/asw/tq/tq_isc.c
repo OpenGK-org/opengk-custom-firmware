@@ -355,7 +355,7 @@ void Calc_ISC_StateReq(void)
     }
 }
 
-void ClrBits_lv_dc_rbm_5d0(void)
+void ClrBits_lv_dc_rbm(void)
 {
     _putbit(0, lv_dc_rbm, 14);
 }

@@ -8,7 +8,7 @@
 /* acc.c */
 void Calc_TQ_Loss_Acc(void) __asm__("CALC_TQ_LOSS_ACC");
 void Calc_TQI_AV_EMS(void) __asm__("CALC_TQI_AV_EMS");
-void Reset_t_acc_fast_862(void) __asm__("RESET_T_ACC_FAST_862");
+void Reset_t_acc_fast(void) __asm__("RESET_T_ACC_FAST");
 
 /* acp.c */
 void Calc_ACP(void) __asm__("CALC_ACP");
@@ -45,16 +45,16 @@ unsigned char CCP_GetCalPageStatus_0x1c(unsigned char *cmd) __asm__("CCP_GETCALP
 
 /* cfa.c */
 void Calc_VS_STATE_CFA(void) __asm__("CALC_VS_STATE_CFA");
-void Reset_state_cfa_is_92a(void) __asm__("RESET_STATE_CFA_IS_92A");
+void Reset_state_cfa_is(void) __asm__("RESET_STATE_CFA_IS");
 
 /* ch.c */
 void Calc_MAF_Int_CH(void) __asm__("CALC_MAF_INT_CH");
 void CatHeat_Coord(void) __asm__("CATHEAT_COORD");
-void Reset_lv_ch_294(void) __asm__("RESET_LV_CH_294");
+void Reset_lv_ch(void) __asm__("RESET_LV_CH");
 
 /* cle.c */
 void IVVT_OCV_CleanSlv(void) __asm__("IVVT_OCV_CLEANSLV");
-void Set_ctr_cyc_cle_slv_ivvt_f22(void) __asm__("SET_CTR_CYC_CLE_SLV_IVVT_F22");
+void Set_ctr_cyc_cle_slv_ivvt(void) __asm__("SET_CTR_CYC_CLE_SLV_IVVT");
 
 /* co.c */
 void Calc_TI_CO_IS(void) __asm__("CALC_TI_CO_IS");
@@ -69,7 +69,7 @@ void Init_Fault_Table_2(void) __asm__("INIT_FAULT_TABLE_2");
 /* conv.c */
 void Calc_TQ_Add_CH(void) __asm__("CALC_TQ_ADD_CH");
 void Calc_TqConverter(void) __asm__("CALC_TQCONVERTER");
-void Reset_tq_conv_036(void) __asm__("RESET_TQ_CONV_036");
+void Reset_tq_conv(void) __asm__("RESET_TQ_CONV");
 
 /* cop.c */
 void Calc_COP_IGA_TI(void) __asm__("CALC_COP_IGA_TI");
@@ -145,7 +145,7 @@ unsigned char Lookup_Alti_Cor_MMV(void) __asm__("LOOKUP_ALTI_COR_MMV");
 
 /* fcut.c */
 void Calc_N_PRED_MAX_LIM(void) __asm__("CALC_N_PRED_MAX_LIM");
-unsigned Reset_pv_av_h_9d8(void) __asm__("RESET_PV_AV_H_9D8");
+unsigned Reset_pv_av_h(void) __asm__("RESET_PV_AV_H");
 void Set_TQI_N_Max(void) __asm__("SET_TQI_N_MAX");
 
 /* fmy.c */
@@ -159,8 +159,8 @@ void Set_Conf_MIL_FMY(void) __asm__("SET_CONF_MIL_FMY");
 
 /* frq.c */
 void Calc_RBM_VLS_Up_Frq(void) __asm__("CALC_RBM_VLS_UP_FRQ");
-void ClrBits_state_rbm_vls_up_frq_5c6(void) __asm__("CLRBITS_STATE_RBM_VLS_UP_FRQ_5C6");
-void Reset_state_rbm_vls_up_frq_5bc(void) __asm__("RESET_STATE_RBM_VLS_UP_FRQ_5BC");
+void ClrBits_state_rbm_vls_up_frq(void) __asm__("CLRBITS_STATE_RBM_VLS_UP_FRQ");
+void Reset_state_rbm_vls_up_frq(void) __asm__("RESET_STATE_RBM_VLS_UP_FRQ");
 
 /* fsd.c */
 void Calc_Ctr_Stop_FSD(void) __asm__("CALC_CTR_STOP_FSD");
@@ -193,10 +193,10 @@ void Diag_Knks_Cond(void) __asm__("DIAG_KNKS_COND");
 /* leak.c */
 void Calc_RBM_Leak_Large(void) __asm__("CALC_RBM_LEAK_LARGE");
 void Calc_RBM_Leak_Small(void) __asm__("CALC_RBM_LEAK_SMALL");
-void ClrBits_state_rbm_leak_large_474(void) __asm__("CLRBITS_STATE_RBM_LEAK_LARGE_474");
-void ClrBits_state_rbm_leak_small_3d6(void) __asm__("CLRBITS_STATE_RBM_LEAK_SMALL_3D6");
-void Set_state_rbm_leak_large_46e(void) __asm__("SET_STATE_RBM_LEAK_LARGE_46E");
-void Set_state_rbm_leak_small_3d0(void) __asm__("SET_STATE_RBM_LEAK_SMALL_3D0");
+void ClrBits_state_rbm_leak_large(void) __asm__("CLRBITS_STATE_RBM_LEAK_LARGE");
+void ClrBits_state_rbm_leak_small(void) __asm__("CLRBITS_STATE_RBM_LEAK_SMALL");
+void Set_state_rbm_leak_large(void) __asm__("SET_STATE_RBM_LEAK_LARGE");
+void Set_state_rbm_leak_small(void) __asm__("SET_STATE_RBM_LEAK_SMALL");
 
 /* map.c */
 void _near Acq_AMP_Mes(void) __asm__("ACQ_AMP_MES");
@@ -204,8 +204,8 @@ void _near Calc_AirCharge_Model(void) __asm__("CALC_AIRCHARGE_MODEL");
 
 /* mecha.c */
 void Calc_RBM_CPS_Mecha(void) __asm__("CALC_RBM_CPS_MECHA");
-void ClrBits_state_rbm_cps_mecha_352(void) __asm__("CLRBITS_STATE_RBM_CPS_MECHA_352");
-void Set_state_rbm_cps_mecha_34c(void) __asm__("SET_STATE_RBM_CPS_MECHA_34C");
+void ClrBits_state_rbm_cps_mecha(void) __asm__("CLRBITS_STATE_RBM_CPS_MECHA");
+void Set_state_rbm_cps_mecha(void) __asm__("SET_STATE_RBM_CPS_MECHA");
 
 /* mpl.c */
 void Calc_MPL_IGA_ACT(void) __asm__("CALC_MPL_IGA_ACT");
@@ -215,17 +215,17 @@ void Lookup_NR_MPL(void) __asm__("LOOKUP_NR_MPL");
 
 /* noise.c */
 void Calc_RBM_DTP_Noise(void) __asm__("CALC_RBM_DTP_NOISE");
-void ClrBits_state_rbm_dtp_noise_2c8(void) __asm__("CLRBITS_STATE_RBM_DTP_NOISE_2C8");
-void Set_state_rbm_dtp_noise_2c2(void) __asm__("SET_STATE_RBM_DTP_NOISE_2C2");
+void ClrBits_state_rbm_dtp_noise(void) __asm__("CLRBITS_STATE_RBM_DTP_NOISE");
+void Set_state_rbm_dtp_noise(void) __asm__("SET_STATE_RBM_DTP_NOISE");
 
 /* opg.c */
 void Calc_ISA_Opening_Start(void) __asm__("CALC_ISA_OPENING_START");
-void Set_opg_sp_st_isa_7dc(void) __asm__("SET_OPG_SP_ST_ISA_7DC");
+void Set_opg_sp_st_isa(void) __asm__("SET_OPG_SP_ST_ISA");
 
 /* osc.c */
 void Calc_Drv0_Er_Osc(void) __asm__("CALC_DRV0_ER_OSC");
 void Calc_ER_Adapt_State(void) __asm__("CALC_ER_ADAPT_STATE");
-void ClrBits_lv_carb_err_0ba(void) __asm__("CLRBITS_LV_CARB_ERR_0BA");
+void ClrBits_lv_carb_err(void) __asm__("CLRBITS_LV_CARB_ERR");
 
 /* pwl.c */
 void Calc_ISA_PWL_State(void) __asm__("CALC_ISA_PWL_STATE");
@@ -233,12 +233,12 @@ void Calc_ISA_PWL_State(void) __asm__("CALC_ISA_PWL_STATE");
 /* red.c */
 void Calc_Fac_CH_Red(void) __asm__("CALC_FAC_CH_RED");
 void Diag_DTC_VB(void) __asm__("DIAG_DTC_VB");
-void Reset_fac_ch_red_fd6(void) __asm__("RESET_FAC_CH_RED_FD6");
+void Reset_fac_ch_red(void) __asm__("RESET_FAC_CH_RED");
 
 /* rng.c */
 void Calc_RBM_TCO_Stuck_Rng(void) __asm__("CALC_RBM_TCO_STUCK_RNG");
-void ClrBits_state_rbm_tco_stuck_rng_0ec(void) __asm__("CLRBITS_STATE_RBM_TCO_STUCK_RNG_0EC");
-void Reset_state_rbm_tco_stuck_rng_0e2(void) __asm__("RESET_STATE_RBM_TCO_STUCK_RNG_0E2");
+void ClrBits_state_rbm_tco_stuck_rng(void) __asm__("CLRBITS_STATE_RBM_TCO_STUCK_RNG");
+void Reset_state_rbm_tco_stuck_rng(void) __asm__("RESET_STATE_RBM_TCO_STUCK_RNG");
 
 /* sched.c */
 unsigned char Clr_Diag_fd62_RetStatus(void) __asm__("CLR_DIAG_FD62_RETSTATUS");
@@ -264,8 +264,8 @@ _Bool Sort3_Bytes(const unsigned char *a, const unsigned char *b) __asm__("SORT3
 void Calc_Ratio_TQI_Bas_Stnd(void) __asm__("CALC_RATIO_TQI_BAS_STND");
 void Calc_Ratio_TQI_Max_Stnd(void) __asm__("CALC_RATIO_TQI_MAX_STND");
 void NVM_Save_s5d8(void) __asm__("NVM_SAVE_S5D8");
-void Set_ratio_tqi_bas_max_stnd_2_750(void) __asm__("SET_RATIO_TQI_BAS_MAX_STND_2_750");
-void Set_tqi_av_ems_7dc(void) __asm__("SET_TQI_AV_EMS_7DC");
+void Set_ratio_tqi_bas_max_stnd_2(void) __asm__("SET_RATIO_TQI_BAS_MAX_STND_2");
+void Set_tqi_av_ems(void) __asm__("SET_TQI_AV_EMS");
 
 /* tam.c */
 void Calc_tam_min_diagcp(void) __asm__("CALC_TAM_MIN_DIAGCP");
@@ -277,8 +277,8 @@ void Restore_TAM_NVM(void) __asm__("RESTORE_TAM_NVM");
 /* tco.c */
 void Calc_FSD_Precond(void) __asm__("CALC_FSD_PRECOND");
 void Calc_RBM_TCO_Plaus(void) __asm__("CALC_RBM_TCO_PLAUS");
-void ClrBits_state_rbm_tco_plaus_874(void) __asm__("CLRBITS_STATE_RBM_TCO_PLAUS_874");
-void Reset_state_rbm_tco_plaus_86a(void) __asm__("RESET_STATE_RBM_TCO_PLAUS_86A");
+void ClrBits_state_rbm_tco_plaus(void) __asm__("CLRBITS_STATE_RBM_TCO_PLAUS");
+void Reset_state_rbm_tco_plaus(void) __asm__("RESET_STATE_RBM_TCO_PLAUS");
 
 /* tia.c */
 void _near Acq_TCO_Mes(void) __asm__("ACQ_TCO_MES");
@@ -304,18 +304,18 @@ void Init_TOil_Model(void) __asm__("INIT_TOIL_MODEL");
 
 /* vin.c */
 void Reset_Cam_Edge_Diag(void) __asm__("RESET_CAM_EDGE_DIAG");
-void Reset_lv_crk_tooth_err_ece(void) __asm__("RESET_LV_CRK_TOOTH_ERR_ECE");
+void Reset_lv_crk_tooth_err(void) __asm__("RESET_LV_CRK_TOOTH_ERR");
 void Set_Conf_VIN_Diag(unsigned r8 __attribute__((c166_regparam("R8"))))
     __asm__("SET_CONF_VIN_DIAG");
 
 /* vo.c */
 void Calc_iga_bas_amp_cor(void) __asm__("CALC_IGA_BAS_AMP_COR");
 void Calc_VO_Sp(void) __asm__("CALC_VO_SP");
-void Set_iga_bas_amp_cor_73a(void) __asm__("SET_IGA_BAS_AMP_COR_73A");
+void Set_iga_bas_amp_cor(void) __asm__("SET_IGA_BAS_AMP_COR");
 
 /* vol.c */
 void Calc_Prs_Up_Thr(void) __asm__("CALC_PRS_UP_THR");
-void Reset_eff_vol_slop_540(void) __asm__("RESET_EFF_VOL_SLOP_540");
+void Reset_eff_vol_slop(void) __asm__("RESET_EFF_VOL_SLOP");
 
 /* wf.c */
 void Calc_TI_ADD_WF(void) __asm__("CALC_TI_ADD_WF");

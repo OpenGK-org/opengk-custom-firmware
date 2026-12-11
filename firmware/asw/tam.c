@@ -15,12 +15,12 @@
 #include "asw/asw.h"
 #include "bits.h"
 
-void Set_tam_874(void) __asm__("SET_TAM_874");
+void Set_tam(void) __asm__("SET_TAM");
 void Acq_TAM(void) __asm__("ACQ_TAM");
 void Acq_TAM_2(void) __asm__("ACQ_TAM_2");
 void Calc_TAM_Min_DiagCP_9958(void) __asm__("CALC_TAM_MIN_DIAGCP_9958");
 
-void Set_tam_874(void)
+void Set_tam(void)
 {
     tam = 0x5B;
 }
@@ -83,7 +83,7 @@ void Calc_TAM_Min_DiagCP_9958(void)
 void Restore_TAM_NVM(void)
 {
     if (TST(lv_pl, 12) || TST(lv_ecu_stat, 2))
-        Set_tam_874();
+        Set_tam();
     else
         tam = NVM_U8(0x643);
 }

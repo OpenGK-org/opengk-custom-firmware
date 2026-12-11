@@ -36,7 +36,7 @@ void Set_lv_cdn_diag_maf_dif_ch_int(void)
         pwl_dly_ctr--;
 }
 
-void Reset_state_cfa_is_92a(void)
+void Reset_state_cfa_is(void)
 {
     state_cfa_is = 0;
     state_cfa = 0;

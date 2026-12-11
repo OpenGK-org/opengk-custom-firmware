@@ -100,4 +100,4 @@ TESTS = [Case("Calc_TQ_DIF_P_D_IS", inputs, returns=(), runs=6000),
          Case("Calc_ISC_StateReq", inputs, returns=(), runs=4000),
          Case("Calc_TQ_Add_IS_Pred", inputs, returns=(), runs=4000),
          Case("Init_ISC_State", inputs, returns=(), runs=300),
-         Case("ClrBits_lv_dc_rbm_5d0", inputs, returns=(), runs=100)]
+         Case("ClrBits_lv_dc_rbm", inputs, returns=(), runs=100)]

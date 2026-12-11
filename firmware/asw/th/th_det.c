@@ -26,13 +26,13 @@ void Queue_Diag_Thermostat(void)
     evlog(0x3F);
 }
 
-void Reset_state_rbm_th_det_746(void)
+void Reset_state_rbm_th_det(void)
 {
     state = 0;
     rate_rbm_th_det = 0xFFFF;
 }
 
-void ClrBits_state_rbm_th_det_750(void)
+void ClrBits_state_rbm_th_det(void)
 {
     state &= ~BIT(1);
 }

@@ -1,7 +1,7 @@
 /*
  * The serial port's interrupt handlers that only acknowledge and pass on:
- * Reset_S0TIC_e34 (transmit, S0TIC), Reset_S0TBIC_e40 (transmit buffer,
- * S0TBIC, an extended SFR) and Reset_S0EIC_e4e (error, S0EIC): each clears
+ * Reset_S0TIC (transmit, S0TIC), Reset_S0TBIC (transmit buffer,
+ * S0TBIC, an extended SFR) and Reset_S0EIC (error, S0EIC): each clears
  * its request bit, ORs its CAN scheduler flag (bits 10, 11, 8) from
  * can_sched_flags0 into can_sched_flags1 and copies can_sched_flags2's
  * into can_sched_flags0. Reached through the page-28H trampolines
@@ -17,9 +17,9 @@
 #include "zone_syms.h"
 #include "bits.h"
 
-void Reset_S0TIC_e34(void) __asm__("RESET_S0TIC_E34");
-void Reset_S0TBIC_e40(void) __asm__("RESET_S0TBIC_E40");
-void Reset_S0EIC_e4e(void) __asm__("RESET_S0EIC_E4E");
+void Reset_S0TIC(void) __asm__("RESET_S0TIC");
+void Reset_S0TBIC(void) __asm__("RESET_S0TBIC");
+void Reset_S0EIC(void) __asm__("RESET_S0EIC");
 
 /* can_sched_flags1.n |= can_sched_flags0.n; can_sched_flags0.n = can_sched_flags2.n */
 #define PASS(n)                                                         \
@@ -29,19 +29,19 @@ void Reset_S0EIC_e4e(void) __asm__("RESET_S0EIC_E4E");
         _putbit(TST(can_sched_flags2, n), can_sched_flags0, n);         \
     } while (0)
 
-void _interrupt(-1) Reset_S0TIC_e34(void)
+void _interrupt(-1) Reset_S0TIC(void)
 {
     _putbit(0, S0TIC, 7);
     PASS(10);
 }
 
-void _interrupt(-1) Reset_S0TBIC_e40(void)
+void _interrupt(-1) Reset_S0TBIC(void)
 {
     _putbit(0, S0TBIC, 7);
     PASS(11);
 }
 
-void _interrupt(-1) Reset_S0EIC_e4e(void)
+void _interrupt(-1) Reset_S0EIC(void)
 {
     _putbit(0, S0EIC, 7);
     PASS(8);

@@ -24,9 +24,9 @@ c_clr_fmy                            EQU  090145H
 PUBLIC  Diag_IGA_Dif_Max_ER, Push_To_System_Stack
 EXTERN  BL_Set_ExecMagic_NVM:NEAR, CCP_Arm_BL_Exec:NEAR, Calc_Cam_Ref_Edges:NEAR, Calc_ER_Thd_Adapt:NEAR
 EXTERN  Calc_TPS_AD_MMV_IS:NEAR, Stop_All_Outputs:NEAR, Init_IGA_Knk_Adapt:NEAR, OBD_Readiness_Grp4:NEAR
-EXTERN  Reset_Adaptive_LearnedValues:NEAR, Reset_CC10IC_514:NEAR, Reset_CC26IC_f1a:NEAR, Reset_TQ_Dif_IS_Ad:NEAR
-EXTERN  Reset_cppwm_ad_mem_ee0:NEAR, Reset_ctr_cold_st_b96:NEAR, Reset_iga_er_ad_mem_142:NEAR, Init_ADC:NEAR
-EXTERN  Set_maf_fac_alti_mmv_7a6:NEAR, Tail_f0c400c_918:NEAR
+EXTERN  Reset_Adaptive_LearnedValues:NEAR, Reset_CC10IC:NEAR, Reset_CC26IC_f1a:NEAR, Reset_TQ_Dif_IS_Ad:NEAR
+EXTERN  Reset_cppwm_ad_mem:NEAR, Reset_ctr_cold_st_b96:NEAR, Reset_iga_er_ad_mem:NEAR, Init_ADC:NEAR
+EXTERN  Set_maf_fac_alti_mmv:NEAR, Tail_f0c400c_918:NEAR
 
 S_SYS_STACK SECTION CODE
 
@@ -56,7 +56,7 @@ L_CFE7E:                 ; 0xcfe7e
         JMPR cc_EQ,L_CFE92
 L_CFE8A:                 ; 0xcfe8a
         CALLS SEG Tail_f0c400c_918, SOF Tail_f0c400c_918
-        CALLS SEG Set_maf_fac_alti_mmv_7a6, SOF Set_maf_fac_alti_mmv_7a6
+        CALLS SEG Set_maf_fac_alti_mmv, SOF Set_maf_fac_alti_mmv
 L_CFE92:                 ; 0xcfe92
         MOVB RL4,DPP0:c_clr_ad_knk
         JMPR cc_NE,L_CFE9E
@@ -106,14 +106,14 @@ L_CFEF6:                 ; 0xcfef6
         MOVB RL5,DPP0:c_clr_ad_all
         JMPR cc_EQ,L_CFF06
 L_CFF02:                 ; 0xcff02
-        CALLS SEG Reset_iga_er_ad_mem_142, SOF Reset_iga_er_ad_mem_142
+        CALLS SEG Reset_iga_er_ad_mem, SOF Reset_iga_er_ad_mem
 L_CFF06:                 ; 0xcff06
         MOVB RL4,DPP0:c_clr_ad_cps
         JMPR cc_NE,L_CFF12
         MOVB RL5,DPP0:c_clr_ad_all
         JMPR cc_EQ,L_CFF16
 L_CFF12:                 ; 0xcff12
-        CALLS SEG Reset_cppwm_ad_mem_ee0, SOF Reset_cppwm_ad_mem_ee0
+        CALLS SEG Reset_cppwm_ad_mem, SOF Reset_cppwm_ad_mem
 L_CFF16:                 ; 0xcff16
         MOVB RL4,DPP0:c_clr_ad_knk
         JMPR cc_NE,L_CFF22
@@ -138,7 +138,7 @@ L_CFF46:                 ; 0xcff46
         MOVB toil_stop,ZEROS
 L_CFF4A:                 ; 0xcff4a
         CALLS SEG Stop_All_Outputs, SOF Stop_All_Outputs
-        CALLS SEG Reset_CC10IC_514, SOF Reset_CC10IC_514
+        CALLS SEG Reset_CC10IC, SOF Reset_CC10IC
         BCLR lv_im_p6_p4.06H
         JB state_out_req.00H,L_CFF5A
         BSET P6.06H

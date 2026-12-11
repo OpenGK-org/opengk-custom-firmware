@@ -85,4 +85,4 @@ TESTS = [Case("Diag_CAN_BusOff", bus_off, returns=("P6",), runs=10000),
          Case("CCP_Key_Ok_Daq", flags, returns=("R4",), runs=20),
          Case("CCP_Key_Ok_Pgm", flags, returns=("R4",), runs=20),
          Case("CCP_Cal_Page_Ok", flags, returns=("R4",), runs=20),
-         Case("Set_ADDRSEL2_15a", flags, returns=("ADDRSEL2",), runs=20)]
+         Case("Set_ADDRSEL2", flags, returns=("ADDRSEL2",), runs=20)]

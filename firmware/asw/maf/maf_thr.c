@@ -23,14 +23,14 @@
 #define IP_AR_RED_THR IP3D(0x4A26)
 #define IP_AR_RED_ISA IP3D(0x4A1A)
 
-void Reset_ar_red_bas_thr_ivs_522(void)
+void Reset_ar_red_bas_thr_ivs(void)
 {
     ar_red_bas_thr_ivs = 0;
     ar_red_bas_thr = 0;
     ar_red_bas = 0;
 }
 
-void Reset_ar_red_bas_thr_530(void)
+void Reset_ar_red_bas_thr(void)
 {
     ar_red_bas_thr = Get_IP_Word_3D_Table_DWord_XWord_YWord(IP_AR_RED_THR, tps_seg, n_C93C);
     ar_red_bas_isa = Get_IP_Word_3D_Table_DWord_XWord_YWord(IP_AR_RED_ISA, opg_av_isa, n_C93C);

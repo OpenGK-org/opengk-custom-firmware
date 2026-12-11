@@ -7,9 +7,9 @@
 
 /* ar_amp.c */
 void Nop_c4080(void) __asm__("NOP_C4080");
-void Reset_amp_ad_00c(void) __asm__("RESET_AMP_AD_00C");
-void Reset_amp_mdl_026(void) __asm__("RESET_AMP_MDL_026");
-void Reset_ar_red_ad_add_048(void) __asm__("RESET_AR_RED_AD_ADD_048");
+void Reset_amp_ad(void) __asm__("RESET_AMP_AD");
+void Reset_amp_mdl(void) __asm__("RESET_AMP_MDL");
+void Reset_ar_red_ad_add(void) __asm__("RESET_AR_RED_AD_ADD");
 void Store_AR_Red_Ad_Prev(void) __asm__("STORE_AR_RED_AD_PREV");
 
 /* ar_amp_2.c */

@@ -19,7 +19,7 @@ void Calc_CatHeat_State_2(void) __asm__("CALC_CATHEAT_STATE_2");
 #define t_iga  ZS_U16(t_cat_iga)     /* heating time left, ignition */
 #define ch_tmr ZS_U16(tmr_ch_state)
 
-void Reset_lv_ch_294(void)
+void Reset_lv_ch(void)
 {
     lv_ch &= ~BIT(3);
     lv_ch &= ~BIT(4);

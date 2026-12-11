@@ -17,13 +17,13 @@ static void nop(void)
 void Nop_c1650(void) __attribute__((alias("nop")));
 void Nop_c1652(void) __attribute__((alias("nop")));
 
-void Reset_state_rbm_cam_dif_ivvt_in_654(void)
+void Reset_state_rbm_cam_dif_ivvt_in(void)
 {
     state = 0;
     rate_rbm_cam_dif_ivvt_in = 0xFFFF;
 }
 
-void ClrBits_state_rbm_cam_dif_ivvt_in_65e(void)
+void ClrBits_state_rbm_cam_dif_ivvt_in(void)
 {
     state &= ~BIT(1);
 }

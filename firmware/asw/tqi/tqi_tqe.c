@@ -89,7 +89,7 @@ void Calc_TQE(void)
     tqe = Sat_Sub_S16(tq_av, tqe_dif);
 }
 
-void Set_eff_tot_bas_21e(void)
+void Set_eff_tot_bas(void)
 {
     eff_tot_bas = 0x8000;
 }

@@ -43,8 +43,8 @@ def state(rng):
 
 TESTS = [
     Case("Calc_RBM_Th_Det", calc, returns=(), runs=3000),
-    Case("ClrBits_state_rbm_th_det_750", state, returns=(), runs=300),
-    Case("Reset_state_rbm_th_det_746", state, returns=(), runs=300),
+    Case("ClrBits_state_rbm_th_det", state, returns=(), runs=300),
+    Case("Reset_state_rbm_th_det", state, returns=(), runs=300),
     Case("Start_Tmr_Thermostat", state, returns=(), runs=100),
     Case("Queue_Diag_Thermostat", lambda rng: {WR: bytes([rng.getrandbits(5)]), RD: bytes([rng.getrandbits(5)])} if rng.random() < 0.5 else {WR: bytes([w := rng.getrandbits(5)]), RD: bytes([(w + 1) & 31])}, returns=(), runs=1000),
 ]

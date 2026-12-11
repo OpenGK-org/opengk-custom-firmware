@@ -756,7 +756,7 @@ void _near CCP_Unlock(void)
     if (ok != 0) {
         MASK |= U8(ccp_seed_res);
         if (U8(ccp_seed_res) & 1)
-            Set_ADDRSEL2_15a();
+            Set_ADDRSEL2();
     }
     U8(ccp_dto_3) = MASK;
     STATUS = 4;

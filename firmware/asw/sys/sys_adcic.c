@@ -4,20 +4,20 @@
  * voltage averages and the channel check set up, the ADC's results read and
  * dropped (ADDAT, ADDAT2 twice), then each of the 16 channels converted
  * once into 0FA6AH, waiting up to 2EH T1 counts for each, channel 0CH next
- * and ADCIC 7AH), Reset_ADCIC_4da (ADCIC and ADCON cleared, twice as in the
- * assembly), Reset_P3_4f0 (P2.10 a low input, P3.12 a high open-drain
+ * and ADCIC 7AH), Reset_ADCIC (ADCIC and ADCON cleared, twice as in the
+ * assembly), Reset_P3 (P2.10 a low input, P3.12 a high open-drain
  * output, P2.9 a low push-pull output, CC10's interrupt 47H and its mode)
- * and Reset_CC10IC_514 (CC10 and CC17 off).
+ * and Reset_CC10IC (CC10 and CC17 off).
  *
  * Under EXTR the assembly's register-form operands are the ESFRs at the
  * same short address: `EXTR #1 / MOV maf_raw, ADDAT` reads ADDAT2, and
  * `EXTR #1 / BSET DP3.0CH` sets ODP3.12 (the BSET DP3.0CH after it DP3's).
- * The two unlabeled, unreachable fragments after Reset_CC10IC_514 (CC22's
+ * The two unlabeled, unreachable fragments after Reset_CC10IC (CC22's
  * set-up and reset) are gone.
  *
  * All far; callers read nothing they leave (tools/callers.py;
  * Stop_All_Outputs's caller passes R13-R15 on to the bootloader:
- * Reset_ADCIC_4da leaves them alone, the test checks it). Replaces
+ * Reset_ADCIC leaves them alone, the test checks it). Replaces
  * sys_adcic.a66, whose section was fixed at 0A3424H in the page-28H block
  * although only far calls by name reach it: it moves to region A.
  */
@@ -27,8 +27,8 @@
 #include "asw/sys/sys.h"
 #include "bits.h"
 
-void Reset_P3_4f0(void) __asm__("RESET_P3_4F0");
-void Reset_CC10IC_514(void) __asm__("RESET_CC10IC_514");
+void Reset_P3(void) __asm__("RESET_P3");
+void Reset_CC10IC(void) __asm__("RESET_CC10IC");
 
 #define U8 ZS_U8
 #define U16 ZS_U16
@@ -74,7 +74,7 @@ void Init_ADC(void)
     _bfld(ADCIC, 0xFF, 0x7A);
 }
 
-void Reset_ADCIC_4da(void)
+void Reset_ADCIC(void)
 {
     _bfld(ADCIC, 0xFF, 0);
     _bfld(ADCON, 0xFF00, 0);
@@ -83,7 +83,7 @@ void Reset_ADCIC_4da(void)
     _bfld(ADCON, 0x00FF, 0);
 }
 
-void Reset_P3_4f0(void)
+void Reset_P3(void)
 {
     _putbit(0, P2, 10);
     _putbit(0, ODP2, 10);
@@ -99,7 +99,7 @@ void Reset_P3_4f0(void)
     _bfld(CCM2, 0x0F00, 0x0A00);
 }
 
-void Reset_CC10IC_514(void)
+void Reset_CC10IC(void)
 {
     _bfld(CC10IC, 0xFF, 0);
     _bfld(CCM2, 0x0F00, 0);

@@ -7,10 +7,10 @@
 
 /* cam_dif.c */
 void Calc_RBM_CamDif_IVVT(void) __asm__("CALC_RBM_CAMDIF_IVVT");
-void ClrBits_state_rbm_cam_dif_ivvt_in_65e(void) __asm__("CLRBITS_STATE_RBM_CAM_DIF_IVVT_IN_65E");
+void ClrBits_state_rbm_cam_dif_ivvt_in(void) __asm__("CLRBITS_STATE_RBM_CAM_DIF_IVVT_IN");
 void Nop_c1650(void) __asm__("NOP_C1650");
 void Nop_c1652(void) __asm__("NOP_C1652");
-void Reset_state_rbm_cam_dif_ivvt_in_654(void) __asm__("RESET_STATE_RBM_CAM_DIF_IVVT_IN_654");
+void Reset_state_rbm_cam_dif_ivvt_in(void) __asm__("RESET_STATE_RBM_CAM_DIF_IVVT_IN");
 
 /* cam_edge.c */
 void _near Calc_Crank_Tooth_Pattern(void) __asm__("CALC_CRANK_TOOTH_PATTERN");

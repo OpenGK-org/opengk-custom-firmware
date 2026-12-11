@@ -60,5 +60,5 @@ def inputs(rng):
 
 
 TESTS = [Case("Set_lv_cdn_diag_maf_dif_ch_int", inputs, returns=(), runs=300),
-         Case("Reset_state_cfa_is_92a", inputs, returns=(), runs=100),
+         Case("Reset_state_cfa_is", inputs, returns=(), runs=100),
          Case("Calc_VS_STATE_CFA", inputs, returns=(), runs=10000)]

@@ -24,8 +24,8 @@ def state(rng):
 
 TESTS = [
     Case("Calc_RBM_CamDif_IVVT", calc, returns=(), runs=3000),
-    Case("ClrBits_state_rbm_cam_dif_ivvt_in_65e", state, returns=(), runs=300),
-    Case("Reset_state_rbm_cam_dif_ivvt_in_654", state, returns=(), runs=300),
+    Case("ClrBits_state_rbm_cam_dif_ivvt_in", state, returns=(), runs=300),
+    Case("Reset_state_rbm_cam_dif_ivvt_in", state, returns=(), runs=300),
     Case("Nop_c1650", state, returns=(), runs=50),
     Case("Nop_c1652", state, returns=(), runs=50),
 ]

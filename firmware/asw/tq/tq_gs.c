@@ -116,7 +116,7 @@ void Calc_TQI_Req_Driv(void)
     tqi_req_driv = d > 0 ? (unsigned)d : 0;
 }
 
-void Reset_tqi_gs_slow_dec_196(void)
+void Reset_tqi_gs_slow_dec(void)
 {
     tqi_gs_slow_dec = 0x7FFF;
     tqi_gs_fast_dec = 0x7FFF;

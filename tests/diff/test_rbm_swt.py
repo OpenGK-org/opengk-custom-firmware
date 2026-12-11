@@ -43,8 +43,8 @@ def state(kind):
 TESTS = [
     Case("Calc_RBM_LS_Down_Swt", calc("ls_down_swt"), returns=(), runs=3000),
     Case("Calc_RBM_VLS_Down_Plaus", calc("vls_down_plaus"), returns=(), runs=3000),
-    Case("Reset_state_rbm_ls_down_swt_ef0", state("ls_down_swt"), returns=(), runs=100),
-    Case("ClrBits_state_rbm_ls_down_swt_efa", state("ls_down_swt"), returns=(), runs=100),
-    Case("Reset_state_rbm_vls_down_plaus_f8a", state("vls_down_plaus"), returns=(), runs=100),
-    Case("ClrBits_state_rbm_vls_down_plaus_f94", state("vls_down_plaus"), returns=(), runs=100),
+    Case("Reset_state_rbm_ls_down_swt", state("ls_down_swt"), returns=(), runs=100),
+    Case("ClrBits_state_rbm_ls_down_swt", state("ls_down_swt"), returns=(), runs=100),
+    Case("Reset_state_rbm_vls_down_plaus", state("vls_down_plaus"), returns=(), runs=100),
+    Case("ClrBits_state_rbm_vls_down_plaus", state("vls_down_plaus"), returns=(), runs=100),
 ]

@@ -1,6 +1,6 @@
 """asw/sys/sys_output.c's functions without ESFR writes against sys_output.a66.
 
-Reset_CC13IC_27e and Init_CC5_Output: the SFRs they set (CC13IC, CCM3,
+Reset_CC13IC and Init_CC5_Output: the SFRs they set (CC13IC, CCM3,
 CC5, CC5IC, CCM1) random before and compared after. Diag_Output_Stage:
 sched_flags2 and ssc_req random. Store_With_Check and Compare_Buffers_Eq: the
 word and its check value in RAM, equal (with the offset 6393H) in some
@@ -37,7 +37,7 @@ def pair(rng):
     return {"R12": 0xE300, "R13": 0xE302, "R14": rng.getrandbits(16), 0xE300: w(a) + w(c)}
 
 
-TESTS = [Case("Reset_CC13IC_27e", sfrs, returns=("CC13IC", "CCM3"), runs=200),
+TESTS = [Case("Reset_CC13IC", sfrs, returns=("CC13IC", "CCM3"), runs=200),
          Case("Init_CC5_Output", sfrs, returns=("CC5", "CC5IC", "CCM1"), runs=200),
          Case("Diag_Output_Stage", flags, returns=(), runs=1000),
          Case("Store_With_Check", pair, returns=(), runs=300),

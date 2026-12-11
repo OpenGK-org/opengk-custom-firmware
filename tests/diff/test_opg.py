@@ -25,5 +25,5 @@ def inputs(rng):
 
 TESTS = [
     Case("Calc_ISA_Opening_Start", inputs, returns=(), runs=3000),
-    Case("Set_opg_sp_st_isa_7dc", returns=(), runs=100),
+    Case("Set_opg_sp_st_isa", returns=(), runs=100),
 ]

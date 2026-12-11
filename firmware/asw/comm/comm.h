@@ -61,18 +61,18 @@ unsigned Flash_Compare_Block(unsigned char *dst, const unsigned *blk)
 /* comm_lsh.c */
 void Calc_LSH_Down_OBD2_Temp(void) __asm__("CALC_LSH_DOWN_OBD2_TEMP");
 void Calc_RBM_LSH_Down_OBD2(void) __asm__("CALC_RBM_LSH_DOWN_OBD2");
-void ClrBits_state_rbm_lsh_down_obd2_0b6(void) __asm__("CLRBITS_STATE_RBM_LSH_DOWN_OBD2_0B6");
+void ClrBits_state_rbm_lsh_down_obd2(void) __asm__("CLRBITS_STATE_RBM_LSH_DOWN_OBD2");
 unsigned char _near Diag_Cat_Eff_Ena(void) __asm__("DIAG_CAT_EFF_ENA");
-void Reset_state_rbm_lsh_down_obd2_0ac(void) __asm__("RESET_STATE_RBM_LSH_DOWN_OBD2_0AC");
-void Reset_temp_dif_lsh_down_obd2_08e(void) __asm__("RESET_TEMP_DIF_LSH_DOWN_OBD2_08E");
+void Reset_state_rbm_lsh_down_obd2(void) __asm__("RESET_STATE_RBM_LSH_DOWN_OBD2");
+void Reset_temp_dif_lsh_down_obd2(void) __asm__("RESET_TEMP_DIF_LSH_DOWN_OBD2");
 
 /* comm_lsh_2.c */
 void Calc_LSH_Up_OBD2_Temp(unsigned r9 __attribute__((c166_regparam("R9"))))
     __asm__("CALC_LSH_UP_OBD2_TEMP");
 void Calc_RBM_LSH_Up_OBD2(void) __asm__("CALC_RBM_LSH_UP_OBD2");
-void ClrBits_state_rbm_lsh_up_obd2_86e(void) __asm__("CLRBITS_STATE_RBM_LSH_UP_OBD2_86E");
-void Reset_state_rbm_lsh_up_obd2_864(void) __asm__("RESET_STATE_RBM_LSH_UP_OBD2_864");
-void Reset_temp_dif_lsh_up_obd2_66c(void) __asm__("RESET_TEMP_DIF_LSH_UP_OBD2_66C");
+void ClrBits_state_rbm_lsh_up_obd2(void) __asm__("CLRBITS_STATE_RBM_LSH_UP_OBD2");
+void Reset_state_rbm_lsh_up_obd2(void) __asm__("RESET_STATE_RBM_LSH_UP_OBD2");
+void Reset_temp_dif_lsh_up_obd2(void) __asm__("RESET_TEMP_DIF_LSH_UP_OBD2");
 
 /* comm_m01.c */
 unsigned char KWP_OBD_Svc01_ReadPID(unsigned char *req) __asm__("KWP_OBD_SVC01_READPID");
@@ -135,7 +135,7 @@ void Reset_Rly_Main_Diag(void) __asm__("RESET_RLY_MAIN_DIAG");
 unsigned CCP_Key_Ok_Daq(void) __asm__("CCP_KEY_OK_DAQ");
 unsigned CCP_Key_Ok_Pgm(void) __asm__("CCP_KEY_OK_PGM");
 unsigned CCP_Cal_Page_Ok(void) __asm__("CCP_CAL_PAGE_OK");
-void Set_ADDRSEL2_15a(void) __asm__("SET_ADDRSEL2_15A");
+void Set_ADDRSEL2(void) __asm__("SET_ADDRSEL2");
 
 /* comm_s63a.c */
 void NVM_Restore_s63a(void) __asm__("NVM_RESTORE_S63A");

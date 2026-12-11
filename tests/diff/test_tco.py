@@ -36,7 +36,7 @@ def inputs(rng):
 
 
 TESTS = [Case(f, inputs, returns=(), runs=r) for f, r in
-         (("Set_lv_inh_fsd_cp_b87e", 200), ("Set_lv_inh_fsd_cp_b87f", 200), ("ClrBits_lv_inh_fsd_cp_7f8", 50),
-          ("Calc_FSD_Precond", 2000), ("Reset_state_rbm_tco_plaus_86a", 50),
-          ("ClrBits_state_rbm_tco_plaus_874", 50), ("Calc_FSD_Precond_2", 6000),
+         (("Set_lv_inh_fsd_cp_b87e", 200), ("Set_lv_inh_fsd_cp_b87f", 200), ("ClrBits_lv_inh_fsd_cp", 50),
+          ("Calc_FSD_Precond", 2000), ("Reset_state_rbm_tco_plaus", 50),
+          ("ClrBits_state_rbm_tco_plaus", 50), ("Calc_FSD_Precond_2", 6000),
           ("Calc_RBM_TCO_Plaus", 3000))]

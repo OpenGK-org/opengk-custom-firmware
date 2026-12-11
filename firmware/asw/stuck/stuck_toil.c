@@ -10,7 +10,7 @@
 
 #define state state_rbm_toil_stuck
 
-void ClrBits_state_rbm_toil_stuck_37e(void)
+void ClrBits_state_rbm_toil_stuck(void)
 {
     state &= ~BIT(1);
 }

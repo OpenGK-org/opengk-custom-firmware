@@ -18,7 +18,7 @@ void Calc_Lamb_ER_Adapt(void) __asm__("CALC_LAMB_ER_ADAPT");
 /* lv_ct: bit 9 adaptation running, 8 at a limit, 7 adapting (flags through
    _putbit) */
 
-void Reset_ti_er_ad_f4a(void)
+void Reset_ti_er_ad(void)
 {
     ti_er_ad = 0x8000;
     ctr = 0;
@@ -26,7 +26,7 @@ void Reset_ti_er_ad_f4a(void)
     _putbit(0, lv_ct, 8);
 }
 
-void Set_ti_er_ad_f5c(void)
+void Set_ti_er_ad(void)
 {
     ti_er_ad = 0x8000;
 }
@@ -44,7 +44,7 @@ void Calc_Lamb_ER_Adapt(void)
 
     if (!(lv_carb_err & BIT(14))) {
         _putbit(0, lv_ct, 9);
-        Reset_ti_er_ad_f4a();
+        Reset_ti_er_ad();
         return;
     }
     if (!(lv_ct & BIT(9))) {

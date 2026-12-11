@@ -118,7 +118,7 @@ def inputs(rng):
     return v
 
 
-TESTS = [Case("Reset_n_max_thd_49e", inputs, returns=(), runs=100),
+TESTS = [Case("Reset_n_max_thd", inputs, returns=(), runs=100),
          Case("EngSpeedLimit_Coord", inputs, returns=(), runs=6000),
          Case("Set_Out_FuelReq_2", inputs, returns=(), runs=300),
          Case("Calc_VS_RR", inputs, returns=(), runs=6000),

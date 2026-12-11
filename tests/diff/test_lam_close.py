@@ -132,6 +132,6 @@ TESTS = [Case("Calc_Lam_Ctl_Limits", inputs, returns=(), preserves=P, runs=8000)
          Case("Calc_TI_AD_ADD_MMV", inputs, returns=(), preserves=P, runs=8000),
          Case("Set_lv_cp_set_close", regulation, returns=(), near=True, runs=300),
          Case("CanPurge_Set_Close_2", inputs, returns=(), preserves=P, runs=2000),
-         Case("Reset_lam_bank_1_lam_up_ti_ad_ad_c6c", inputs, returns=(), runs=100),
+         Case("Reset_lam_bank_1_lam_up_ti_ad_ad", inputs, returns=(), runs=100),
          Case("Reset_Dc788_c76", inputs, returns=(), runs=100),
          Case("Reset_Lam_Close", inputs, returns=(), runs=100)]

@@ -53,6 +53,6 @@ def inputs(rng):
 
 
 TESTS = [Case(f, inputs, returns=(), runs=r) for f, r in
-         (("Calc_TQI_Min_Pu", 2000), ("Reset_tqi_req_slow_2d6", 50), ("Reset_tq_msr_int_306", 20),
-          ("ClrBits_lv_asr_act_30e", 20), ("Calc_TQI_ASR_FAST", 3000), ("Calc_TQI_MSR", 5000),
+         (("Calc_TQI_Min_Pu", 2000), ("Reset_tqi_req_slow", 50), ("Reset_tq_msr_int", 20),
+          ("ClrBits_lv_asr_act", 20), ("Calc_TQI_ASR_FAST", 3000), ("Calc_TQI_MSR", 5000),
           ("Calc_TQI_Req_MinMax", 4000))]

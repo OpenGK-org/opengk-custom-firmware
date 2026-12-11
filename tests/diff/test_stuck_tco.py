@@ -39,7 +39,7 @@ def state(rng):
 
 TESTS = [
     Case("Calc_RBM_TCO_Stuck", calc, returns=(), runs=3000),
-    Case("ClrBits_state_rbm_tco_stuck_054", state, returns=(), runs=300),
-    Case("Reset_state_rbm_tco_stuck_04a", state, returns=(), runs=300),
+    Case("ClrBits_state_rbm_tco_stuck", state, returns=(), runs=300),
+    Case("Reset_state_rbm_tco_stuck", state, returns=(), runs=300),
     Case("Set_lv_n_max_isa_err_c903", calc, returns=(), runs=1000),
 ]

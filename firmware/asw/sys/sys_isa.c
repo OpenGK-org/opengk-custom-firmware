@@ -46,7 +46,7 @@ void Reset_ISA(void)
     outputs(0);
 }
 
-void UpdBits_lv_iga_tra_knk_ce6(void)
+void UpdBits_lv_iga_tra_knk(void)
 {
     _putbit(1, KNK, 9);
     _putbit(0, KNK, 10);

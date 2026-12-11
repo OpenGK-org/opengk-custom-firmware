@@ -15,7 +15,7 @@
 #define IP_FAC_REF_VVT  IP2D(0x4738)
 #define IP_IGA_REF_VVT  IP3D(0x472C)
 
-void Set_iga_bas_amp_cor_73a(void)
+void Set_iga_bas_amp_cor(void)
 {
     iga_bas_amp_cor = 0;
 }

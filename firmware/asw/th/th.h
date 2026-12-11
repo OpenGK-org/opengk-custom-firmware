@@ -7,8 +7,8 @@
 
 /* th_det.c */
 void Calc_RBM_Th_Det(void) __asm__("CALC_RBM_TH_DET");
-void ClrBits_state_rbm_th_det_750(void) __asm__("CLRBITS_STATE_RBM_TH_DET_750");
-void Reset_state_rbm_th_det_746(void) __asm__("RESET_STATE_RBM_TH_DET_746");
+void ClrBits_state_rbm_th_det(void) __asm__("CLRBITS_STATE_RBM_TH_DET");
+void Reset_state_rbm_th_det(void) __asm__("RESET_STATE_RBM_TH_DET");
 void Start_Tmr_Thermostat(void) __asm__("START_TMR_THERMOSTAT");
 
 /* th_thermostat.c */

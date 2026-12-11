@@ -10,7 +10,7 @@
 
 #define state state_rbm_vls_up_plaus
 
-void Reset_state_rbm_vls_up_plaus_50e(void)
+void Reset_state_rbm_vls_up_plaus(void)
 {
     state = 0;
     rate_rbm_vls_up_plaus = 0xFFFF;
@@ -33,7 +33,7 @@ void Calc_RBM_VLS_Up_Plaus(void)
     rate_rbm_vls_up_plaus = iumpr_rate(ctr_comp_rbm_vls_up_plaus, ctr_cdn_rbm_vls_up_plaus);
 }
 
-void ClrBits_state_rbm_vls_up_plaus_5b2(void)
+void ClrBits_state_rbm_vls_up_plaus(void)
 {
     state &= ~BIT(1);
 }

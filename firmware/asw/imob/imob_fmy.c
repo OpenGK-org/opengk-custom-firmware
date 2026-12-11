@@ -138,7 +138,7 @@ void L_BCF10(void)
     L_BCF16();
 }
 
-void Reset_lv_fmy_imob_f86(void)
+void Reset_lv_fmy_imob(void)
 {
     _putbit(0, lv_fmy_imob, 2);
     _putbit(0, lv_fmy_imob, 1);

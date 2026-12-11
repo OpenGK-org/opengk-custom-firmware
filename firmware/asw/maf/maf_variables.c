@@ -22,7 +22,7 @@ void _near Calc_Map_Drv1(void) __asm__("CALC_MAP_DRV1");
 void Set_lv_maf_puls(void)
 {
     Calc_MAF_Model_Const();
-    Reset_amp_mdl_026();
+    Reset_amp_mdl();
     map = amp;
     map_egr_drv1 = 0;
     ZS_U16(map_drv1_prev) = 0;

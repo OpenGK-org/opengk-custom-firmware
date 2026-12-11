@@ -17,7 +17,7 @@
 #include "asw/asw.h"
 #include "asw/sys/sys.h"
 
-void Reset_tco_rest_6ba(void) __asm__("RESET_TCO_REST_6BA");
+void Reset_tco_rest(void) __asm__("RESET_TCO_REST");
 void Set_lv_maf_trim(void) __asm__("SET_LV_MAF_TRIM");
 void Calc_FCO(void) __asm__("CALC_FCO");
 
@@ -27,7 +27,7 @@ void Calc_FCO(void) __asm__("CALC_FCO");
 #define rest ZS_U32(fco_rest_lo)
 #define sum ZS_U32(fco_word_0_)
 
-void Reset_tco_rest_6ba(void)
+void Reset_tco_rest(void)
 {
     ZS_U8(tco_rest) = 0xFF;
     _putbit(0, ZS_U16(lv_maf_trim), 5);

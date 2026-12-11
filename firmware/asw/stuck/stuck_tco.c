@@ -22,13 +22,13 @@ void Set_lv_n_max_isa_err_c903(void)
             lv_n_max_isa_err, 12);
 }
 
-void Reset_state_rbm_tco_stuck_04a(void)
+void Reset_state_rbm_tco_stuck(void)
 {
     state = 0;
     rate_rbm_tco_stuck = 0xFFFF;
 }
 
-void ClrBits_state_rbm_tco_stuck_054(void)
+void ClrBits_state_rbm_tco_stuck(void)
 {
     state &= ~BIT(1);
 }

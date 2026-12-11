@@ -31,7 +31,7 @@
 #define O(n)   lam_bank_1_lsh_up_obd2_struct_##n
 #define U16(n) ZS_U16(n)                      /* expands O() first */
 
-void Reset_temp_dif_lsh_up_obd2_66c(void)
+void Reset_temp_dif_lsh_up_obd2(void)
 {
     ZS_U16(temp_dif_lsh_up_obd2) = 0;
     ZS_U8(obd_c8f6) = 0;
@@ -104,13 +104,13 @@ void Calc_LSH_Up_OBD2_Temp(unsigned r9 __attribute__((c166_regparam("R9"))))
     Diag_DTC_O2H_0();
 }
 
-void Reset_state_rbm_lsh_up_obd2_864(void)
+void Reset_state_rbm_lsh_up_obd2(void)
 {
     ZS_U8(state_rbm_lsh_up_obd2) = 0;
     ZS_U16(rate_rbm_lsh_up_obd2) = 0xFFFF;
 }
 
-void ClrBits_state_rbm_lsh_up_obd2_86e(void)
+void ClrBits_state_rbm_lsh_up_obd2(void)
 {
     ZS_U8(state_rbm_lsh_up_obd2) &= 0xFD;
 }

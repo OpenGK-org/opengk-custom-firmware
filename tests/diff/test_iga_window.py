@@ -33,6 +33,6 @@ def ff_list(rng):
 
 TESTS = [
     Case("Check_N_Window", window, returns=(), runs=3000),
-    Case("Reset_trt_word_40c", returns=(), runs=50),
+    Case("Reset_trt_word", returns=(), runs=50),
     Case("Task_IV_Combustion", ff_list, returns=(), runs=1000),
 ]

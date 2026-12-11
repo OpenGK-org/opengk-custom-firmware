@@ -47,6 +47,6 @@ def inputs(rng):
 TESTS = [
     Case("Calc_Lamb_ER_Adapt", inputs, returns=(), runs=3000),
     Case("Lookup_Lamb_ER_Ad_Fac", inputs, returns=(), runs=500),
-    Case("Reset_ti_er_ad_f4a", inputs, returns=(), runs=100),
-    Case("Set_ti_er_ad_f5c", returns=(), runs=100),
+    Case("Reset_ti_er_ad", inputs, returns=(), runs=100),
+    Case("Set_ti_er_ad", returns=(), runs=100),
 ]

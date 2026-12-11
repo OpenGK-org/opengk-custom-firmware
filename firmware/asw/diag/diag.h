@@ -28,7 +28,7 @@ void Reset_Relay_Diag(void) __asm__("RESET_RELAY_DIAG");
 /* diag_s1a4.c */
 void NVM_Restore_s1a4(void) __asm__("NVM_RESTORE_S1A4");
 void NVM_Save_s1a4(void) __asm__("NVM_SAVE_S1A4");
-void Set_maf_fac_alti_mmv_7a6(void) __asm__("SET_MAF_FAC_ALTI_MMV_7A6");
+void Set_maf_fac_alti_mmv(void) __asm__("SET_MAF_FAC_ALTI_MMV");
 
 /* diag_s1a8.c */
 void NVM_Restore_s1a8(void) __asm__("NVM_RESTORE_S1A8");

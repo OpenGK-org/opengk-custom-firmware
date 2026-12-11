@@ -14,6 +14,6 @@ void Tail_f0ae180_90e(void) __asm__("TAIL_F0AE180_90E");
 /* teg_min.c */
 void Calc_IGA_Min_TEG(void) __asm__("CALC_IGA_MIN_TEG");
 void Calc_TEG_Dyn_Hys(void) __asm__("CALC_TEG_DYN_HYS");
-void Reset_iga_min_teg_6dc(void) __asm__("RESET_IGA_MIN_TEG_6DC");
+void Reset_iga_min_teg(void) __asm__("RESET_IGA_MIN_TEG");
 
 #endif

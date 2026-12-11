@@ -6,7 +6,7 @@ and the CAPCOM modes random before (interrupts are off: requests stay
 pending) and compared after, the variables random. Init_ADC
 converts the 16 channels, waiting on ADCON's busy bit with a T1 timeout:
 T1 runs (ADCON's start and busy bits clear before). R13-R15 preserved for
-Reset_ADCIC_4da (Stop_All_Outputs's caller passes them to the
+Reset_ADCIC (Stop_All_Outputs's caller passes them to the
 bootloader).
 """
 import os
@@ -40,6 +40,6 @@ def inputs(rng):
 
 
 TESTS = [Case("Init_ADC", inputs, returns=SFRS, runs=200, max_instructions=400_000),
-         Case("Reset_ADCIC_4da", inputs, returns=SFRS, preserves=("R13", "R14", "R15"), runs=300),
-         Case("Reset_P3_4f0", inputs, returns=SFRS, runs=300),
-         Case("Reset_CC10IC_514", inputs, returns=SFRS, runs=300)]
+         Case("Reset_ADCIC", inputs, returns=SFRS, preserves=("R13", "R14", "R15"), runs=300),
+         Case("Reset_P3", inputs, returns=SFRS, runs=300),
+         Case("Reset_CC10IC", inputs, returns=SFRS, runs=300)]

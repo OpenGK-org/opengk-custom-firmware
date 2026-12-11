@@ -49,7 +49,7 @@ void Set_Out_FuelReq_2(void) __asm__("SET_OUT_FUELREQ_2");
 #define U8(n)  ZS_U8(n)
 #define U16(n) ZS_U16(n)
 
-void Reset_n_max_thd_49e(void)
+void Reset_n_max_thd(void)
 {
     n_max_thd = 0x1FE0;
     n_max_vs_0 = 0xFF;

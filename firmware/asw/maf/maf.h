@@ -8,11 +8,11 @@
 /* maf_dif.c */
 void Calc_RBM_MAF_Dif_CH(void) __asm__("CALC_RBM_MAF_DIF_CH");
 void Calc_TQ_Loss_ECF(void) __asm__("CALC_TQ_LOSS_ECF");
-void ClrBits_state_rbm_maf_dif_ch_20a(void) __asm__("CLRBITS_STATE_RBM_MAF_DIF_CH_20A");
+void ClrBits_state_rbm_maf_dif_ch(void) __asm__("CLRBITS_STATE_RBM_MAF_DIF_CH");
 void Diag_DTC_MAF_Dif_Ch(void) __asm__("DIAG_DTC_MAF_DIF_CH");
 void Diag_MAF_Dif_CH(void) __asm__("DIAG_MAF_DIF_CH");
 void Diag_MAF_TPS_Ratio_d1be(void) __asm__("DIAG_MAF_TPS_RATIO_D1BE");
-void Set_state_rbm_maf_dif_ch_204(void) __asm__("SET_STATE_RBM_MAF_DIF_CH_204");
+void Set_state_rbm_maf_dif_ch(void) __asm__("SET_STATE_RBM_MAF_DIF_CH");
 
 /* maf_pu.c */
 void Calc_MAF_Dif_CH_Cond(void) __asm__("CALC_MAF_DIF_CH_COND");
@@ -24,14 +24,14 @@ void EngState_TrailThrottle(void) __asm__("ENGSTATE_TRAILTHROTTLE");
 void Acq_MAF_Mes(void) __asm__("ACQ_MAF_MES");
 void Calc_AR_Red_Bas_Thr(void) __asm__("CALC_AR_RED_BAS_THR");
 void Detect_MAF_Puls(void) __asm__("DETECT_MAF_PULS");
-void Reset_ar_red_bas_thr_530(void) __asm__("RESET_AR_RED_BAS_THR_530");
-void Reset_ar_red_bas_thr_ivs_522(void) __asm__("RESET_AR_RED_BAS_THR_IVS_522");
+void Reset_ar_red_bas_thr(void) __asm__("RESET_AR_RED_BAS_THR");
+void Reset_ar_red_bas_thr_ivs(void) __asm__("RESET_AR_RED_BAS_THR_IVS");
 void Reset_MAF_Min_Max(void) __asm__("RESET_MAF_MIN_MAX");
 
 /* maf_tps.c */
 void Diag_MAF_Sensor(void) __asm__("DIAG_MAF_SENSOR");
 void Diag_MAF_TPS_Ratio(void) __asm__("DIAG_MAF_TPS_RATIO");
-void Reset_sum_maf_tps_plaus_diag_2_9f0(void) __asm__("RESET_SUM_MAF_TPS_PLAUS_DIAG_2_9F0");
+void Reset_sum_maf_tps_plaus_diag_2(void) __asm__("RESET_SUM_MAF_TPS_PLAUS_DIAG_2");
 
 /* maf_trim.c */
 void Calc_MAF_Trim_EOL(void) __asm__("CALC_MAF_TRIM_EOL");

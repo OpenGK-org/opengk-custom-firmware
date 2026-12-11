@@ -31,4 +31,4 @@ def inputs(rng):
 TESTS = [Case("CanPurge_Deac_State", inputs, returns=(), runs=300),
          Case("CanPurge_Reset_Gated", inputs, returns=(), runs=300),
          Case("CanPurge_Ctl_Entry", inputs, returns=(), runs=4000),
-         Case("Reset_cp_norm_deac_state_d74", inputs, returns=(), near=True, runs=100)]
+         Case("Reset_cp_norm_deac_state", inputs, returns=(), near=True, runs=100)]

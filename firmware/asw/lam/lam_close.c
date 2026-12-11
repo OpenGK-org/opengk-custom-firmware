@@ -39,7 +39,7 @@ void _near Set_lv_cp_set_close(unsigned bank) __asm__("SET_LV_CP_SET_CLOSE");
 #define ctl  state_lam_ctl
 #define ctl2 state_lam_ctl2
 
-void Reset_lam_bank_1_lam_up_ti_ad_ad_c6c(void)
+void Reset_lam_bank_1_lam_up_ti_ad_ad(void)
 {
     lam_bank_1_lam_up_ti_ad_add_mmv = 0;
     lam_bank_1_lam_up_ti_ad_fac_mmv = 0;

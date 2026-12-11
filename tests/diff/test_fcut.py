@@ -2,7 +2,7 @@
 
 The inputs are the RAM variables (speed, gradients, the limiter state,
 often at the edges), the flag words and the calibration; the maps are the
-image's. Reset_pv_av_h_9d8 returns R4 (its caller reads RH4).
+image's. Reset_pv_av_h returns R4 (its caller reads RH4).
 """
 import os
 import sys
@@ -46,4 +46,4 @@ def inputs(rng):
 
 TESTS = [Case("Set_TQI_N_Max", inputs, returns=(), runs=20),
          Case("Calc_N_PRED_MAX_LIM", inputs, returns=(), runs=8000),
-         Case("Reset_pv_av_h_9d8", inputs, returns=("R4",), runs=500)]
+         Case("Reset_pv_av_h", inputs, returns=("R4",), runs=500)]

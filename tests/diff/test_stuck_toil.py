@@ -35,6 +35,6 @@ def calc(rng):
 
 TESTS = [
     Case("Calc_RBM_TOil_Stuck", calc, returns=(), runs=3000),
-    Case("ClrBits_state_rbm_toil_stuck_37e", lambda rng: {STATE: bytes([rng.getrandbits(8)])},
+    Case("ClrBits_state_rbm_toil_stuck", lambda rng: {STATE: bytes([rng.getrandbits(8)])},
          returns=(), runs=300),
 ]

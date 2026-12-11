@@ -10,12 +10,12 @@
 
 #define state state_rbm_cps_mecha
 
-void Set_state_rbm_cps_mecha_34c(void)
+void Set_state_rbm_cps_mecha(void)
 {
     state = 0;
 }
 
-void ClrBits_state_rbm_cps_mecha_352(void)
+void ClrBits_state_rbm_cps_mecha(void)
 {
     state &= ~BIT(1);
 }

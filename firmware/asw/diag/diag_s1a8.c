@@ -29,14 +29,14 @@ void NVM_Restore_s1a8(void)
 
 void Tail_f0c400c_918(void)
 {
-    Reset_amp_ad_00c();
+    Reset_amp_ad();
 }
 
 void NVM_Save_s1a8(void)
 {
     volatile unsigned sum;
 
-    Reset_ar_red_ad_add_048();
+    Reset_ar_red_ad_add();
     nvm_write(0x1A8, 0xF728, 2);
     nvm_write(0x1AA, 0xF722, 2);
     nvm_write(0x1AC, 0xF724, 2);

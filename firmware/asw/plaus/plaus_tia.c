@@ -10,13 +10,13 @@
 
 #define state state_rbm_tia_plaus
 
-void Reset_state_rbm_tia_plaus_16e(void)
+void Reset_state_rbm_tia_plaus(void)
 {
     state = 0;
     rate_rbm_tia_plaus = 0xFFFF;
 }
 
-void ClrBits_state_rbm_tia_plaus_178(void)
+void ClrBits_state_rbm_tia_plaus(void)
 {
     state &= ~BIT(1);
 }

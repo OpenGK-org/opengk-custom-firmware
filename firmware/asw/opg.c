@@ -15,7 +15,7 @@
 #define IP_OPG_PV       IP2D(0x481C)    /* over pv_av */
 #define IP_OPG_SP_ST    IP3D(0x4838)    /* over n_C93C, opg_rel_st */
 
-void Set_opg_sp_st_isa_7dc(void)
+void Set_opg_sp_st_isa(void)
 {
     opg_sp_st_isa = 0;
 }

@@ -13,7 +13,7 @@ void Reset_Eff_Lamb(void) __asm__("RESET_EFF_LAMB");
 
 /* lamb_er.c */
 void Lookup_Lamb_ER_Ad_Fac(void) __asm__("LOOKUP_LAMB_ER_AD_FAC");
-void Reset_ti_er_ad_f4a(void) __asm__("RESET_TI_ER_AD_F4A");
-void Set_ti_er_ad_f5c(void) __asm__("SET_TI_ER_AD_F5C");
+void Reset_ti_er_ad(void) __asm__("RESET_TI_ER_AD");
+void Set_ti_er_ad(void) __asm__("SET_TI_ER_AD");
 
 #endif

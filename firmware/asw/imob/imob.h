@@ -26,7 +26,7 @@ void Imob_CommErr_DTC(void) __asm__("IMOB_COMMERR_DTC");
 void Imob_DTC_Fmy(void) __asm__("IMOB_DTC_FMY");
 void L_BCF10(void) __asm__("L_BCF10");
 void L_BCF16(void) __asm__("L_BCF16");
-void Reset_lv_fmy_imob_f86(void) __asm__("RESET_LV_FMY_IMOB_F86");
+void Reset_lv_fmy_imob(void) __asm__("RESET_LV_FMY_IMOB");
 
 /* imob_smartra_4.c */
 void SMARTRA_disable(void) __asm__("SMARTRA_DISABLE");

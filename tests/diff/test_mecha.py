@@ -39,6 +39,6 @@ def state(rng):
 
 TESTS = [
     Case("Calc_RBM_CPS_Mecha", calc, returns=(), runs=3000),
-    Case("ClrBits_state_rbm_cps_mecha_352", state, returns=(), runs=300),
-    Case("Set_state_rbm_cps_mecha_34c", state, returns=(), runs=300),
+    Case("ClrBits_state_rbm_cps_mecha", state, returns=(), runs=300),
+    Case("Set_state_rbm_cps_mecha", state, returns=(), runs=300),
 ]

@@ -197,12 +197,12 @@ out:
     W(maf_im_mdl_z) = maf_im_mdl;
 }
 
-void Set_state_rbm_maf_dif_ch_204(void)
+void Set_state_rbm_maf_dif_ch(void)
 {
     state_rbm_maf_dif_ch = 0;
 }
 
-void ClrBits_state_rbm_maf_dif_ch_20a(void)
+void ClrBits_state_rbm_maf_dif_ch(void)
 {
     state_rbm_maf_dif_ch &= 0xFD;
 }
@@ -265,16 +265,16 @@ void Diag_MAF_TPS_Ratio_d1be(void)
             _putbit(0, state_out_diag, 13);
     }
     _putbit(0, cdn, 13);
-    Reset_lv_ch_294();
+    Reset_lv_ch();
     Reset_ti_ch_9f0();
-    ClrBits_lv_carb_err_0ba();
+    ClrBits_lv_carb_err();
     Reset_ER_Std_Av();
-    Reset_ti_er_ad_f4a();
-    Reset_iga_er_ad_add_b4a();
-    ClrBits_lv_ch_060();
-    Reset_mpl_iga_act_c8a();
+    Reset_ti_er_ad();
+    Reset_iga_er_ad_add();
+    ClrBits_lv_ch();
+    Reset_mpl_iga_act();
     Calc_Eff_SCC_Av();
-    Reset_tq_msr_int_306();
+    Reset_tq_msr_int();
     if (conf_diagcp != 0) {
         if (!TST(state_out_req, 9))
             W(maf_pwm_cmp) = (unsigned)(((unsigned long)W(maf_pwm_base) * 0x20C) >> 16);
@@ -318,8 +318,8 @@ void Diag_MAF_TPS_Ratio_d1be(void)
     Reset_Cam_Edge_Diag();
     IVVT_Reset_CamSp();
     Acq_TOIL();
-    Reset_sum_maf_tps_plaus_diag_2_9f0();
-    ClrBits_lv_dc_rbm_5d0();
+    Reset_sum_maf_tps_plaus_diag_2();
+    ClrBits_lv_dc_rbm();
     Reset_Ctr_Ad_Dyw();
     Reset_T_Ast_OBD();
 }

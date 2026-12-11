@@ -15,7 +15,7 @@ unsigned CanPurge_SetAct_2(unsigned long addr, unsigned len, unsigned sel)
 void CanPurge_Deac_State(void) __asm__("CANPURGE_DEAC_STATE");
 void _near CanPurge_Lookup_State(void) __asm__("CANPURGE_LOOKUP_STATE");
 void CanPurge_Reset_Gated(void) __asm__("CANPURGE_RESET_GATED");
-void _near Reset_cp_norm_deac_state_d74(void) __asm__("RESET_CP_NORM_DEAC_STATE_D74");
+void _near Reset_cp_norm_deac_state(void) __asm__("RESET_CP_NORM_DEAC_STATE");
 
 /* cp_hb.c */
 void Calc_maf_sp_hb(void) __asm__("CALC_MAF_SP_HB");

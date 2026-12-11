@@ -47,17 +47,17 @@ unsigned char _near Reset_Adapt_Group(void)
     if (!IDLE_SESSION)
         return 0x22;
     Tail_f0c400c_918();
-    Set_maf_fac_alti_mmv_7a6();
+    Set_maf_fac_alti_mmv();
     Init_IGA_Knk_Adapt();
-    Set_ratio_tqi_bas_max_stnd_2_750();
+    Set_ratio_tqi_bas_max_stnd_2();
     Calc_TPS_AD_MMV_IS();
     if (conf_lam != 0)
         Reset_ctr_cold_st_b96();
-    Reset_cppwm_ad_mem_ee0();
+    Reset_cppwm_ad_mem();
     Reset_TQ_Dif_IS_Ad();
     if (TST(lv_conf_mis, 2))
         Calc_ER_Thd_Adapt();
-    Reset_iga_er_ad_mem_142();
+    Reset_iga_er_ad_mem();
     Calc_Cam_Ref_Edges();
     return 0;
 }
@@ -67,7 +67,7 @@ unsigned char _near Reset_Adapt_Group_2(void)
     if (!IDLE_SESSION)
         return 0x22;
     Tail_f0c400c_918();
-    Set_maf_fac_alti_mmv_7a6();
+    Set_maf_fac_alti_mmv();
     return 0;
 }
 
@@ -76,7 +76,7 @@ unsigned char _near KWP_Reset_Adapt_MafGate(void)
     if (!CL_SESSION)
         return 0x22;
     Init_IGA_Knk_Adapt();
-    Set_ratio_tqi_bas_max_stnd_2_750();
+    Set_ratio_tqi_bas_max_stnd_2();
     return 0;
 }
 
@@ -110,7 +110,7 @@ unsigned char _near KWP_Reset_IGA_ER_Mem(void)
 {
     if (!IDLE_SESSION)
         return 0x22;
-    Reset_iga_er_ad_mem_142();
+    Reset_iga_er_ad_mem();
     return 0;
 }
 
@@ -118,7 +118,7 @@ unsigned char _near KWP_Reset_CPPWM_AdMem(void)
 {
     if (!IDLE_SESSION)
         return 0x22;
-    Reset_cppwm_ad_mem_ee0();
+    Reset_cppwm_ad_mem();
     return 0;
 }
 

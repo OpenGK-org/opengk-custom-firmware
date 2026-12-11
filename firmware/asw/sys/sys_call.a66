@@ -1,6 +1,6 @@
 ; asw/sys/sys_call.a66
 ; XP2 interrupt handler, call-through helpers and MAF base air mass. The SSC transmit handler
-; (SetBits_SSCTIC_7aa) is C since 2026-12-06 (sys_call_rst.c).
+; (SetBits_SSCTIC) is C since 2026-12-06 (sys_call_rst.c).
 $MOD167
 $SEGMENTED
 $INCLUDE (REG167.INC)

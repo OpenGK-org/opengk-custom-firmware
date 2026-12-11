@@ -38,5 +38,5 @@ def inputs(rng):
 TESTS = [
     Case("Calc_VO_Sp", inputs, returns=(), runs=3000),
     Case("Calc_iga_bas_amp_cor", inputs, returns=(), runs=1000),
-    Case("Set_iga_bas_amp_cor_73a", returns=(), runs=100),
+    Case("Set_iga_bas_amp_cor", returns=(), runs=100),
 ]

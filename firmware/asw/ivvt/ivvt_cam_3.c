@@ -44,7 +44,7 @@ void IVVT_Task_Group_1(void)
     IVVT_Set_Inhibit();
     Calc_TMag_IVVT();
     Diag_IVVT_CamDif_Inci();
-    Set_ctr_cyc_cle_slv_ivvt_f22();
+    Set_ctr_cyc_cle_slv_ivvt();
     Calc_Cam_Sp_Add();
     Calc_Cam_Sp_Clc();
     if (inhibited)
@@ -71,7 +71,7 @@ void IVVT_Reset_CamSp(void)
 {
     rev = 0;
     dly = 0;
-    Reset_state_ivvt_4c0();
+    Reset_state_ivvt();
     Calc_IVVT_CamSp_Clc_2();
     if (inhibited)
         return;
@@ -89,7 +89,7 @@ void IVVT_Save_CamDif(void)
         IVVT_Set_RamPtr_1();
         IVVT_Set_RamPtrs(PTRS(0x4778));
     }
-    Set_cam_dif_int_save_ivvt_in_1_07e();
+    Set_cam_dif_int_save_ivvt_in_1();
 }
 
 void IVVT_Task_Group_2(void)

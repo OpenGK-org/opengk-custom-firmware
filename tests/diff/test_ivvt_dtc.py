@@ -59,6 +59,6 @@ def inputs(rng):
     return v
 
 
-TESTS = [Case("Set_cam_dif_int_save_ivvt_in_1_07e", inputs, returns=(), runs=100),
+TESTS = [Case("Set_cam_dif_int_save_ivvt_in_1", inputs, returns=(), runs=100),
          Case("Diag_IVVT_Elec_SetDTC", inputs, returns=(), runs=3000),
          Case("Diag_DTC_P0016", inputs, returns=(), runs=5000)]

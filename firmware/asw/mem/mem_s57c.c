@@ -17,7 +17,7 @@ void Calc_ER_Adapt_Upd(void)
 {
     if ((TST(lv_pl, 12) && conf_ad_rst != 0) || TST(lv_ecu_stat, 2) ||
         NVM_U16(0x580) != nvm_sum(0x57C, 4)) {
-        Reset_iga_er_ad_mem_142();
+        Reset_iga_er_ad_mem();
         return;
     }
     iga_er_ad_mem = (signed char)NVM_U8(0x57F);
@@ -25,7 +25,7 @@ void Calc_ER_Adapt_Upd(void)
     er_ad_state = NVM_U8(0x57E);
 }
 
-void Reset_iga_er_ad_mem_142(void)
+void Reset_iga_er_ad_mem(void)
 {
     iga_er_ad_mem = 0;
     lamb_er_ad_mem = 0;

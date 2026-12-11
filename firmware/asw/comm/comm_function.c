@@ -35,7 +35,7 @@ void _near KWP_App_SubFn_6_case(unsigned char id) __asm__("KWP_APP_SUBFN_6_CASE"
 void _near KWP_App_SubFn_7_case(unsigned char id) __asm__("KWP_APP_SUBFN_7_CASE");
 void _near KWP_App_SubFn_8_case(unsigned char id) __asm__("KWP_APP_SUBFN_8_CASE");
 void _near KWP_App_SubFn_reject_NRC12(void) __asm__("KWP_APP_SUBFN_REJECT_NRC12");
-void _near ClrBits_kwp_comms_flags_a80(void) __asm__("CLRBITS_KWP_COMMS_FLAGS_A80");
+void _near ClrBits_kwp_comms_flags(void) __asm__("CLRBITS_KWP_COMMS_FLAGS");
 void _near KWP_App_SID_reject_NRC11(void) __asm__("KWP_APP_SID_REJECT_NRC11");
 #define ARM(n) void _near KWP_App_SID_##n##_case(unsigned char *p) __asm__("KWP_APP_SID_" #n "_CASE");
 ARM(12) ARM(13) ARM(14) ARM(15) ARM(16) ARM(17) ARM(18) ARM(19)
@@ -114,7 +114,7 @@ static void tail(void)
     Imob_DTC_update_comms();
 }
 
-void _near ClrBits_kwp_comms_flags_a80(void)
+void _near ClrBits_kwp_comms_flags(void)
 {
     _putbit(0, kwp_comms_flags, 15);
 }
@@ -131,7 +131,7 @@ void KWP_SID31_StartRoutineByLocalId(void)
 
     _putbit(1, kwp_comms_flags, 15);
     if (!TST(bl_mode_status_flags, 4)) {
-        ClrBits_kwp_comms_flags_a80();
+        ClrBits_kwp_comms_flags();
         return;
     }
     switch ((unsigned char)(*p++ - 0x12)) {

@@ -52,7 +52,7 @@ _Bool Diag_IVVT_SetDTC_d61e(unsigned r) __asm__("DIAG_IVVT_SETDTC_D61E");
 void Diag_DTC_P0016(const unsigned *rec) __asm__("DIAG_DTC_P0016");
 void Diag_IVVT_Elec_SetDTC(void) __asm__("DIAG_IVVT_ELEC_SETDTC");
 void IVVT_CamMeas_Dispatch(const unsigned *rec) __asm__("IVVT_CAMMEAS_DISPATCH");
-void Set_cam_dif_int_save_ivvt_in_1_07e(void) __asm__("SET_CAM_DIF_INT_SAVE_IVVT_IN_1_07E");
+void Set_cam_dif_int_save_ivvt_in_1(void) __asm__("SET_CAM_DIF_INT_SAVE_IVVT_IN_1");
 
 /* ivvt_ocv.c */
 void Calc_IVVT_Delay(void) __asm__("CALC_IVVT_DELAY");
@@ -91,7 +91,7 @@ _Bool Set_IVVT_Trip_Avl(unsigned r12) __asm__("SET_IVVT_TRIP_AVL");
 void IdleSpeedAdapt_Cond(void) __asm__("IDLESPEEDADAPT_COND");
 void IVVT_Set_Inhibit(void) __asm__("IVVT_SET_INHIBIT");
 void IVVT_State_Transition(void) __asm__("IVVT_STATE_TRANSITION");
-void Reset_state_ivvt_4c0(void) __asm__("RESET_STATE_IVVT_4C0");
+void Reset_state_ivvt(void) __asm__("RESET_STATE_IVVT");
 void Start_Tmr_IVVT_Toil(void) __asm__("START_TMR_IVVT_TOIL");
 
 #endif

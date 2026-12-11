@@ -24,7 +24,7 @@ static signed char mul8(signed char a, signed char f)
     return (signed char)(Mul_S16_Q15_Round((int)((unsigned)(int)a << 8), (int)((unsigned)(int)f << 8)) >> 8);
 }
 
-void Set_iga_ref_cor_f66(void)
+void Set_iga_ref_cor(void)
 {
     iga_ref_cor = 0x3F;
 }

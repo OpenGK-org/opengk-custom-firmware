@@ -61,7 +61,7 @@ void Start_Tmr_IVVT_Toil(void)
     ivvt_dly = c_sum_cyc_cam_diag_ivvt;
 }
 
-void Reset_state_ivvt_4c0(void)
+void Reset_state_ivvt(void)
 {
     st = 0;
     st_tran = 0;

@@ -56,6 +56,6 @@ def inputs(rng):
     return v
 
 
-TESTS = [Case("Reset_sum_maf_tps_plaus_diag_2_9f0", inputs, returns=(), runs=200),
+TESTS = [Case("Reset_sum_maf_tps_plaus_diag_2", inputs, returns=(), runs=200),
          Case("Diag_MAF_Sensor", inputs, returns=(), runs=3000),
          Case("Diag_MAF_TPS_Ratio", inputs, returns=(), runs=6000)]

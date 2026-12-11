@@ -18,7 +18,7 @@
 #include "asw/teg/teg.h"
 #include "bits.h"
 
-void Set_ctr_cold_st_3bc(void) __asm__("SET_CTR_COLD_ST_3BC");
+void Set_ctr_cold_st(void) __asm__("SET_CTR_COLD_ST");
       /* mpl.c */
 
 #define puls lv_maf_puls
@@ -50,7 +50,7 @@ void Set_ctr_cold_st_3bc(void) __asm__("SET_CTR_COLD_ST_3BC");
 #define IP_CRLC_UP_DEC_S IP2D(0x4B1E)
 #define IP_EXO_S        IP3D(0x4B3E)    /* over teg_load_idx, n_32 */
 
-void Set_ctr_cold_st_3bc(void)
+void Set_ctr_cold_st(void)
 {
     ctr_cold_st = 0;
 }

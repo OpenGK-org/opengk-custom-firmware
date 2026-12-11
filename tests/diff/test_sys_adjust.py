@@ -52,7 +52,7 @@ TESTS = [Case(f, inputs, returns=SFRS, runs=300) for f in
 CALLS = tuple((n,) for n in (
     "Reset_Relay_Diag", "Diag_Output_SecAir", "Init_ECU_Ports", "EngInj_DisableOutputs", "EngIgn_DisableOutputs",
     "EngCrank_StopTimingCapture", "IVVT_Hold_Adjust_2", "Output_CC5_P2_5_Enable", "Output_CC12_P2_12_Disable",
-    "Reset_CC28IC_e22", "Stop_SSC_Outputs", "Reset_CC29IC_2b4", "Reset_ADCIC_4da", "Reset_CC26IC_f38",
+    "Reset_CC28IC_e22", "Stop_SSC_Outputs", "Reset_CC29IC", "Reset_ADCIC", "Reset_CC26IC_f38",
     "Reset_CC26IC_f1a", "Init_ADC"))
 
 
