@@ -47,8 +47,8 @@ unsigned char CCP_Daq_StartStop_0x0c(unsigned char *cmd) __asm__("CCP_DAQ_STARTS
 #define DESC 0x6378U                                        /* 0A2378H (DPP1), 10 bytes each */
 #define DAQ_PTR ((unsigned *)0xE18AU)
 #define BITS ((const unsigned *)0x6358U)                    /* 0A2358H, page 28H (DPP1) */
-#define PROG ((unsigned char *)ccp_e156__addr)
-#define RESP ((unsigned char *)ccp_e164__addr)
+#define PROG ((unsigned char *)ccp_req_daq__addr)
+#define RESP ((unsigned char *)ccp_req_resp__addr)
 
 void CCP_DAQ_Security(void)
 {
@@ -91,10 +91,10 @@ unsigned char CCP_Daq_SetPtr_0x0b(unsigned char *cmd)
 {
     unsigned char i;
 
-    U8(ccp_e156) = 0x10;
+    U8(ccp_req_daq) = 0x10;
     i = CCP_Lookup_DaqObject_Idx((unsigned *)(cmd + 4));
-    U16(ccp_e158) = DAQ_PTR[i];
-    U8(ccp_e15a) = 3;
+    U16(ccp_req_daq_ptr) = DAQ_PTR[i];
+    U8(ccp_req_daq_len) = 3;
     CCP_Svc_Prog_DAQ(PROG);
     MASK();
     if (*(unsigned *)(cmd + 4) == 0)
@@ -111,16 +111,16 @@ unsigned char CCP_Daq_Prepare_0x0a(unsigned char *cmd)
 
     if (!TST(sched_flags2, 2)) {
         _putbit(1, sched_flags2, 2);
-        U8(ccp_e164) = 0x0E;
+        U8(ccp_req_resp) = 0x0E;
         CCP_Resp_Dispatch(RESP);
     }
     i = CCP_Lookup_DaqObject_Idx((unsigned *)(cmd + 6));
-    U8(ccp_e156) = 0x0F;
+    U8(ccp_req_daq) = 0x0F;
     d = DAQ_PTR[i];
     obj = (volatile unsigned char *)*(unsigned *)(d + 4);
-    U16(ccp_e158) = d;
-    U8(ccp_e15a) = obj[6] >> 4;
-    Move_xFF_items__from_PTR_R12_to_PTR_R13((unsigned char *)ccp_e156__addr + 5, (const unsigned char *)obj + 7, 8);
+    U16(ccp_req_daq_ptr) = d;
+    U8(ccp_req_daq_len) = obj[6] >> 4;
+    Move_xFF_items__from_PTR_R12_to_PTR_R13((unsigned char *)ccp_req_daq__addr + 5, (const unsigned char *)obj + 7, 8);
     if (i == 0x0E) {
         U16(ccp_fafc) = ((volatile unsigned *)obj)[1];
         CCP_Svc_Prog_DAQ(PROG);
@@ -138,7 +138,7 @@ unsigned char CCP_Daq_Prepare_0x0a(unsigned char *cmd)
 
 unsigned char CCP_Daq_StartStop_0x0c(unsigned char *cmd)
 {
-    U8(ccp_e164) = 0x11;
+    U8(ccp_req_resp) = 0x11;
     MASK();
     if (cmd[2] & 4) {
         U8(ccp_daq_enable_flag) = 3;

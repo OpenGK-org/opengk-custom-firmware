@@ -116,26 +116,26 @@ unsigned char CCP_Svc_Prog_DAQ(unsigned char *m)
     case 0x26: {
         unsigned char *q;
 
-        U8(ccp_e1a8) = 0x13;
-        U16(ccp_e1aa) = DESC(m[2]);
-        U8(ccp_e1ac) = m[3];
-        U16(ccp_e1ae) = W(m + 4);
+        U8(ccp_req_sec) = 0x13;
+        U16(ccp_req_sec_desc) = DESC(m[2]);
+        U8(ccp_req_sec_len) = m[3];
+        U16(ccp_req_sec_ptr) = W(m + 4);
         q = (unsigned char *)W(m + 4);
         if (q[2] == 1) {
-            W(W(m + 4) + 0x0C) = W(U16(ccp_e1aa));
-            W(W(m + 4) + 0x0E) = W(U16(ccp_e1aa) + 2);
+            W(W(m + 4) + 0x0C) = W(U16(ccp_req_sec_desc));
+            W(W(m + 4) + 0x0E) = W(U16(ccp_req_sec_desc) + 2);
         }
-        r = CCP_Svc_Conn_Security(AT(ccp_e1a8), 0);
+        r = CCP_Svc_Conn_Security(AT(ccp_req_sec), 0);
         break;
     }
     case 0x27:
         k = m[2];
         LIST_ST(k) = 4;
-        U8(ccp_e1a8) = 0x12;
-        U16(ccp_e1aa) = DESC(k);
-        U8(ccp_e1ac) = m[3];
+        U8(ccp_req_sec) = 0x12;
+        U16(ccp_req_sec_desc) = DESC(k);
+        U8(ccp_req_sec_len) = m[3];
         move((unsigned char *)0xE1ADU, m + 4, m[3]);
-        r = CCP_Svc_Conn_Security(AT(ccp_e1a8), 0);
+        r = CCP_Svc_Conn_Security(AT(ccp_req_sec), 0);
         break;
     case 0x28:
         k = m[2];
