@@ -1,7 +1,7 @@
 """asw/comm/comm_status.c against the assembly it replaced (comm_status.a66).
 
 KWP_SID17_ReadStatusOfDTC (far): the request's length 3 or not, its mask
-(a DTC code) one of the calibration's in most runs, 0, FF00H or random; kwp_c360 0, 1 or else (then the DTC is
+(a DTC code) one of the calibration's in most runs, 0, FF00H or random; kwp_dtc_mem_sel 0, 1 or else (then the DTC is
 the index R6 brings, within the calibrated DTCs here, and the record is
 the response buffer); the fault memories' ids and index lists within the
 calibrated DTCs (beyond, the codes come from the code tables, which
@@ -38,7 +38,7 @@ def sid17(rng):
             ram("kwp_req_ptr"): w(REQ), ram("kwp_buf_base"): w(BUF),
             REQ: m.to_bytes(2, "big"), BUF: bytes(rng.getrandbits(8) for _ in range(24)),
             ram("kwp_msg_len"): w(rng.choice((3, 3, 3, 2, 4))),
-            ram("kwp_c360"): b(rng.choice((0, 1, 2, rng.getrandbits(8)))),
+            ram("kwp_dtc_mem_sel"): b(rng.choice((0, 1, 2, rng.getrandbits(8)))),
             ram("fmy_f_anz"): b(rng.randint(0, 5)), ram("fmy_s_f_anz"): b(rng.randint(0, 5)),
             0xC3DB: bytes(rng.randint(0, 0x65) for _ in range(8)),
             0xCE8C: bytes(rng.randint(0, 0x65) if j % 2 == 1 else rng.randint(0, 9) for j in range(0x14)),

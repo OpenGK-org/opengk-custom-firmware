@@ -297,12 +297,12 @@ unsigned char Calc_Inh_IV_AS(unsigned char lid)
     case 0x91:
         if (!TST(lv_ecu_stat, 9) || !TST(lv_cdn_diag_maf_dif_ch_int, 14) || tco <= c_tco_min_n_asa)
             return 0x22;
-        n_sp_is_adj_asa = U8(kwp_f38f);
+        n_sp_is_adj_asa = U8(n_sp_is_adj_asa_save);
         return 0;
     case 0xA0:
         if (!TST(lv_ecu_stat, 9))
             return 0x22;
-        U8(kwp_c360) = 0;
+        U8(kwp_dtc_mem_sel) = 0;
         return 0;
     default:        /* 60h, 80h and the rest */
         return 0x31;
@@ -411,9 +411,9 @@ unsigned KWP_App_IOControl_By_LocalId(unsigned char lid, unsigned char *out)
         break;
     case 0xA0:
         LEN(3) CAN
-        if (U8(kwp_c360) == 0)
+        if (U8(kwp_dtc_mem_sel) == 0)
             *out = 0;
-        else if (U8(kwp_c360) == 1)
+        else if (U8(kwp_dtc_mem_sel) == 1)
             *out = 1;
         break;
     default:        /* 8Eh and the rest */

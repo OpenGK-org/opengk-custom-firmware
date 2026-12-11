@@ -45,7 +45,7 @@ void CAN_Init_Task(void)
 {
     if (TST(lv_conf_mis, 9))
         CAN1_Init();
-    KWP_Init_Resp();
+    CCP_Start();
     if (ZS_U8(lv_sched_diag_inh) & 1)
         return;
     evlog_hi(0x0E);

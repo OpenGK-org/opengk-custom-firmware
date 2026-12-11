@@ -441,14 +441,14 @@ EXTERN  KWP_App_SID_1B_case:NEAR, KWP_App_SID_1C_case:NEAR, KWP_App_SID_1D_case:
 EXTERN  KWP_App_SID_20_case:NEAR, KWP_App_SID_21_case:NEAR, KWP_App_SID_reject_NRC11:NEAR, KWP_App_SubFn_0_case:NEAR
 EXTERN  KWP_App_SubFn_1_case:NEAR, KWP_App_SubFn_4_case:NEAR, KWP_App_SubFn_6_case:NEAR, KWP_App_SubFn_7_case:NEAR
 EXTERN  KWP_App_SubFn_8_case:NEAR, KWP_App_SubFn_reject_NRC12:NEAR, KWP_App_SubFunction_Dispatcher:NEAR, KWP_Build_ECUID_Response:NEAR
-EXTERN  KWP_Build_VIN_Response:NEAR, KWP_Comms_Tick:NEAR, KWP_Flash_Cmd01_SessionChk:NEAR, KWP_Flash_Cmd02_SetDownloadAddr:NEAR
-EXTERN  KWP_Flash_Cmd03_arm:NEAR, KWP_Flash_Cmd04_arm:NEAR, KWP_Flash_Cmd05_arm:NEAR, KWP_Flash_Cmd06_arm:NEAR
-EXTERN  KWP_Flash_Cmd07_arm:NEAR, KWP_Flash_Cmd08_arm:NEAR, KWP_Flash_Cmd09_arm:NEAR, KWP_Flash_Cmd12_arm:NEAR
-EXTERN  KWP_Flash_Cmd13_arm:NEAR, KWP_Flash_Cmd14_arm:NEAR, KWP_Flash_Cmd15_arm:NEAR, KWP_Flash_Cmd16_arm:NEAR
-EXTERN  KWP_Flash_Cmd17_arm:NEAR, KWP_Flash_Cmd18_arm:NEAR, KWP_Flash_Cmd19_arm:NEAR, KWP_Flash_Cmd20_arm:NEAR
-EXTERN  KWP_Flash_Cmd21_arm:NEAR, KWP_Flash_Cmd22_arm:NEAR, KWP_Flash_Cmd23_arm:NEAR, KWP_Flash_Cmd24_arm:NEAR
-EXTERN  KWP_Flash_Cmd25_arm:NEAR, KWP_Flash_Cmd27_arm:NEAR, KWP_Flash_Cmd32_arm:NEAR, KWP_Flash_Cmd33_RoutineCtrl_ProgErase:NEAR
-EXTERN  KWP_Flash_Cmd34_arm:NEAR, KWP_Flash_Cmd35_arm:NEAR, KWP_Flash_Svc_Default:NEAR, KWP_Flash_Svc_Dispatch:NEAR
+EXTERN  KWP_Build_VIN_Response:NEAR, KWP_Comms_Tick:NEAR, CCP_Connect:NEAR, CCP_Set_MTA:NEAR
+EXTERN  CCP_Dnload:NEAR, CCP_Upload:NEAR, CCP_Test:NEAR, CCP_Start_Stop:NEAR
+EXTERN  CCP_Disconnect:NEAR, CCP_Start_Stop_All:NEAR, CCP_Get_Active_Cal_Page:NEAR, CCP_Set_S_Status:NEAR
+EXTERN  CCP_Get_S_Status:NEAR, CCP_Build_Chksum:NEAR, CCP_Short_Up:NEAR, CCP_Clear_Memory:NEAR
+EXTERN  CCP_Select_Cal_Page:NEAR, CCP_Get_Seed:NEAR, CCP_Unlock:NEAR, CCP_Get_DAQ_Size:NEAR
+EXTERN  CCP_Set_DAQ_Ptr:NEAR, CCP_Write_DAQ:NEAR, CCP_Exchange_ID:NEAR, CCP_Program:NEAR
+EXTERN  CCP_Move:NEAR, CCP_Get_Version:NEAR, CCP_Diag_Service:NEAR, CCP_Action_Service:NEAR
+EXTERN  CCP_Program_6:NEAR, CCP_Dnload_6:NEAR, CCP_Unknown_Cmd:NEAR, CCP_Dispatch:NEAR
 EXTERN  KWP_P3_Timeout_Check:NEAR, KWP_Reset_Adapt_LamGate:NEAR, KWP_Reset_Adapt_MafGate:NEAR, KWP_Reset_Adapt_PlGate:NEAR
 EXTERN  KWP_Reset_CPPWM_AdMem:NEAR, KWP_Reset_Cam_Edges:NEAR, KWP_Reset_ER_Adapt:NEAR, KWP_Reset_IGA_ER_Mem:NEAR
 EXTERN  KWP_Reset_TPS_AdMmv:NEAR, KWP_SID12_ReadFreezeFrameData:NEAR, KWP_SID14_ClearDiagnosticInformation:NEAR, KWP_SID17_ReadStatusOfDTC:NEAR
@@ -1161,44 +1161,44 @@ T_A0C88:
         DB      080H,000H,00CH,0E5H,030H,000H,0B6H,0E1H,004H,000H,0BAH,0E1H,002H,000H,000H,000H
         DB      000H,000H,001H,002H,003H,004H,01EH,01FH
 
-; jump table of KWP_Flash_Svc_Dispatch (asw/comm/comm_cmd01.a66): entries are offsets in its 64 KB segment
-;@jumptable KWP_Flash_Svc_Dispatch
+; jump table of CCP_Dispatch (asw/comm/comm_cmd01.a66): entries are offsets in its 64 KB segment
+;@jumptable CCP_Dispatch
 T_A0FA8:
-        DW      SOF KWP_Flash_Cmd01_SessionChk          ; 0xA0FA8
-        DW      SOF KWP_Flash_Cmd02_SetDownloadAddr          ; 0xA0FAA
-        DW      SOF KWP_Flash_Cmd03_arm          ; 0xA0FAC
-        DW      SOF KWP_Flash_Cmd04_arm          ; 0xA0FAE
-        DW      SOF KWP_Flash_Cmd05_arm          ; 0xA0FB0
-        DW      SOF KWP_Flash_Cmd06_arm          ; 0xA0FB2
-        DW      SOF KWP_Flash_Cmd07_arm          ; 0xA0FB4
-        DW      SOF KWP_Flash_Cmd08_arm          ; 0xA0FB6
-        DW      SOF KWP_Flash_Cmd09_arm          ; 0xA0FB8
-        DW      SOF KWP_Flash_Svc_Default          ; 0xA0FBA
-        DW      SOF KWP_Flash_Svc_Default          ; 0xA0FBC
-        DW      SOF KWP_Flash_Cmd12_arm          ; 0xA0FBE
-        DW      SOF KWP_Flash_Cmd13_arm          ; 0xA0FC0
-        DW      SOF KWP_Flash_Cmd14_arm          ; 0xA0FC2
-        DW      SOF KWP_Flash_Cmd15_arm          ; 0xA0FC4
-        DW      SOF KWP_Flash_Cmd16_arm          ; 0xA0FC6
-        DW      SOF KWP_Flash_Cmd17_arm          ; 0xA0FC8
-        DW      SOF KWP_Flash_Cmd18_arm          ; 0xA0FCA
-        DW      SOF KWP_Flash_Cmd19_arm          ; 0xA0FCC
-        DW      SOF KWP_Flash_Cmd20_arm          ; 0xA0FCE
-        DW      SOF KWP_Flash_Cmd21_arm          ; 0xA0FD0
-        DW      SOF KWP_Flash_Cmd22_arm          ; 0xA0FD2
-        DW      SOF KWP_Flash_Cmd23_arm          ; 0xA0FD4
-        DW      SOF KWP_Flash_Cmd24_arm          ; 0xA0FD6
-        DW      SOF KWP_Flash_Cmd25_arm          ; 0xA0FD8
-        DW      SOF KWP_Flash_Svc_Default          ; 0xA0FDA
-        DW      SOF KWP_Flash_Cmd27_arm          ; 0xA0FDC
-        DW      SOF KWP_Flash_Svc_Default          ; 0xA0FDE
-        DW      SOF KWP_Flash_Svc_Default          ; 0xA0FE0
-        DW      SOF KWP_Flash_Svc_Default          ; 0xA0FE2
-        DW      SOF KWP_Flash_Svc_Default          ; 0xA0FE4
-        DW      SOF KWP_Flash_Cmd32_arm          ; 0xA0FE6
-        DW      SOF KWP_Flash_Cmd33_RoutineCtrl_ProgErase          ; 0xA0FE8
-        DW      SOF KWP_Flash_Cmd34_arm          ; 0xA0FEA
-        DW      SOF KWP_Flash_Cmd35_arm          ; 0xA0FEC
+        DW      SOF CCP_Connect          ; 0xA0FA8
+        DW      SOF CCP_Set_MTA          ; 0xA0FAA
+        DW      SOF CCP_Dnload          ; 0xA0FAC
+        DW      SOF CCP_Upload          ; 0xA0FAE
+        DW      SOF CCP_Test          ; 0xA0FB0
+        DW      SOF CCP_Start_Stop          ; 0xA0FB2
+        DW      SOF CCP_Disconnect          ; 0xA0FB4
+        DW      SOF CCP_Start_Stop_All          ; 0xA0FB6
+        DW      SOF CCP_Get_Active_Cal_Page          ; 0xA0FB8
+        DW      SOF CCP_Unknown_Cmd          ; 0xA0FBA
+        DW      SOF CCP_Unknown_Cmd          ; 0xA0FBC
+        DW      SOF CCP_Set_S_Status          ; 0xA0FBE
+        DW      SOF CCP_Get_S_Status          ; 0xA0FC0
+        DW      SOF CCP_Build_Chksum          ; 0xA0FC2
+        DW      SOF CCP_Short_Up          ; 0xA0FC4
+        DW      SOF CCP_Clear_Memory          ; 0xA0FC6
+        DW      SOF CCP_Select_Cal_Page          ; 0xA0FC8
+        DW      SOF CCP_Get_Seed          ; 0xA0FCA
+        DW      SOF CCP_Unlock          ; 0xA0FCC
+        DW      SOF CCP_Get_DAQ_Size          ; 0xA0FCE
+        DW      SOF CCP_Set_DAQ_Ptr          ; 0xA0FD0
+        DW      SOF CCP_Write_DAQ          ; 0xA0FD2
+        DW      SOF CCP_Exchange_ID          ; 0xA0FD4
+        DW      SOF CCP_Program          ; 0xA0FD6
+        DW      SOF CCP_Move          ; 0xA0FD8
+        DW      SOF CCP_Unknown_Cmd          ; 0xA0FDA
+        DW      SOF CCP_Get_Version          ; 0xA0FDC
+        DW      SOF CCP_Unknown_Cmd          ; 0xA0FDE
+        DW      SOF CCP_Unknown_Cmd          ; 0xA0FE0
+        DW      SOF CCP_Unknown_Cmd          ; 0xA0FE2
+        DW      SOF CCP_Unknown_Cmd          ; 0xA0FE4
+        DW      SOF CCP_Diag_Service          ; 0xA0FE6
+        DW      SOF CCP_Action_Service          ; 0xA0FE8
+        DW      SOF CCP_Program_6          ; 0xA0FEA
+        DW      SOF CCP_Dnload_6          ; 0xA0FEC
         DW      POF ip_t_min_ls__tco_st, PAG ip_t_min_ls__tco_st          ; 0xA0FEE
         DW      POF ldp_tco_st_ip_t_min_ls__tco_st, PAG ldp_tco_st_ip_t_min_ls__tco_st          ; 0xA0FF2
         DW      POF ip_maf_kgh_mes_fac, PAG ip_maf_kgh_mes_fac          ; 0xA0FF6
@@ -1986,7 +1986,7 @@ T_A2158:
         DW      SOF Calc_TI_Inj_SOI_EOI, SEG Calc_TI_Inj_SOI_EOI          ; 0xA22A0
         DW      SOF Calc_Fac_MTV, SEG Calc_Fac_MTV          ; 0xA22A4
         DW      SOF L_A64C6, SEG L_A64C6          ; 0xA22A8
-        DW      SOF KWP_Flash_Svc_Dispatch, SEG KWP_Flash_Svc_Dispatch          ; 0xA22AC
+        DW      SOF CCP_Dispatch, SEG CCP_Dispatch          ; 0xA22AC
         DW      SOF L_A664A, SEG L_A664A          ; 0xA22B0
         DW      SOF CCP_DAQ_Task_A, SEG CCP_DAQ_Task_A          ; 0xA22B4
         DW      SOF CCP_DAQ_Task_B, SEG CCP_DAQ_Task_B          ; 0xA22B8

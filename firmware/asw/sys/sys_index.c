@@ -1,6 +1,6 @@
 /*
- * Helpers of the flash services (comm_flash_2/6): a command's index in
- * the six-entry table at 4FA2H (6 when absent), a far address (segment
+ * Helpers of the CCP (comm_cmd01.c): a DAQ list's index in the six-entry
+ * table at 4FA2H (6 when absent), a far address (segment
  * offset R12, segment R13, the caller's stacked words) as the near address
  * through whichever DPP holds its page (DPP0 first; 0 when none does),
  * and a word pair stored at a segment and offset (the second word at
@@ -15,7 +15,7 @@
 #define CMDS ((const unsigned char *)0x4FA2U)          /* page 28H, DPP1 */
 #define DPP ((volatile unsigned *)0xFE00U)             /* DPP0-DPP3 */
 
-unsigned Find_FlashCmd_Index(unsigned id)
+unsigned CCP_Find_DAQ_List(unsigned id)
 {
     unsigned i;
 

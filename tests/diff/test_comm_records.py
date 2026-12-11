@@ -4,10 +4,10 @@ services of comm_m01_2.a66).
 Each function (far), the DTC and freeze-frame routines as they are; the
 length in RL4. KWP_ReadRecord_Fmt2: the request in RAM, its PID one of
 the freeze frame's or random, frame 0 in most runs, R13 random (passed
-on to Get_DTC_Record_2, which returns it when kwp_c360 is neither 0 nor
+on to Get_DTC_Record_2, which returns it when kwp_dtc_mem_sel is neither 0 nor
 1), the frame stored (obd_sf bit 4) or not, its fields random, its DTC
 0FFH or within the calibrated ones, as are the ids of the second fault
-memory's index list (kwp_c360 1). KWP_ReadRecord_Single: mode 3, 7 or
+memory's index list (kwp_dtc_mem_sel 1). KWP_ReadRecord_Single: mode 3, 7 or
 random (R13's high byte random in some runs), the fault memory's ids
 within the calibrated DTCs and their records' status and trip counter
 around the conditions. KWP_ClearLearnedValues: the flags random, the adaptive reset's ring index
@@ -37,7 +37,7 @@ def b(x):
 
 def common(rng):
     return {ram("lv_conf_mis"): w(rng.getrandbits(16) | rng.choice((0x10, 0x10, 0x10, 0))),
-            ram("kwp_c360"): b(rng.choice((0, 1, 2, rng.getrandbits(8)))),
+            ram("kwp_dtc_mem_sel"): b(rng.choice((0, 1, 2, rng.getrandbits(8)))),
             ram("conf_cp"): b(rng.choice((0, 1))), ram("conf_diagcp"): b(rng.choice((0, 1)))}
 
 
@@ -51,7 +51,7 @@ def fmt2(rng):
               ram("obd_ff_mon_id"): b(rng.choice((0xFF, rng.randint(0, 0x65), rng.randint(0, 0x65)))),
               ram("obd_ff_iga"): b(rng.choice((0x16, 0x17, 0x18, rng.getrandbits(8)))),
               ram("obd_ff_lamb_sp"): w(rng.choice((0x7FF, 0x800, rng.getrandbits(16)))),
-              # kwp_c360 1: the DTC by the second fault memory's index list (0CE8DH, an id every
+              # kwp_dtc_mem_sel 1: the DTC by the second fault memory's index list (0CE8DH, an id every
               # 2 bytes), within the calibrated DTCs as well
               0xCE8D: bytes(rng.randint(0, 0x65) if j % 2 == 0 else rng.getrandbits(8) for j in range(0xCC))})
     return v

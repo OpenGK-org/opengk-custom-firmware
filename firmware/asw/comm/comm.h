@@ -51,7 +51,7 @@ void CCP_Calc_Checksum(void) __asm__("CCP_CALC_CHECKSUM");
 void CCP_Checksum_Gate(void) __asm__("CCP_CHECKSUM_GATE");
 
 /* comm_cmd01.c */
-void KWP_Init_Resp(void) __asm__("KWP_INIT_RESP");
+void CCP_Start(void) __asm__("CCP_START");
 
 /* comm_daq.c */
 void Advance_Buffer_Ptr(unsigned char *p, unsigned n, unsigned odt) __asm__("ADVANCE_BUFFER_PTR");
@@ -127,14 +127,14 @@ unsigned char KWP_ReadRecord_Single(unsigned char *p, unsigned mode)
     __asm__("KWP_READRECORD_SINGLE");
 
 /* comm_ret.c */
-unsigned long Calc_CatHeat_State(void) __asm__("CALC_CATHEAT_STATE");
+unsigned long CCP_Seed(void) __asm__("CCP_SEED");
 void Diag_CAN_BusOff(void) __asm__("DIAG_CAN_BUSOFF");
 void Diag_Lam_Lim_d1cc(void) __asm__("DIAG_LAM_LIM_D1CC");
-unsigned Is_CCP_Active(void) __asm__("IS_CCP_ACTIVE");
+unsigned CCP_Key_Ok_Cal(void) __asm__("CCP_KEY_OK_CAL");
 void Reset_Rly_Main_Diag(void) __asm__("RESET_RLY_MAIN_DIAG");
-unsigned RetC_1_142(void) __asm__("RETC_1_142");
-unsigned RetC_1_14c(void) __asm__("RETC_1_14C");
-unsigned RetC_1_156(void) __asm__("RETC_1_156");
+unsigned CCP_Key_Ok_Daq(void) __asm__("CCP_KEY_OK_DAQ");
+unsigned CCP_Key_Ok_Pgm(void) __asm__("CCP_KEY_OK_PGM");
+unsigned CCP_Cal_Page_Ok(void) __asm__("CCP_CAL_PAGE_OK");
 void Set_ADDRSEL2_15a(void) __asm__("SET_ADDRSEL2_15A");
 
 /* comm_s63a.c */

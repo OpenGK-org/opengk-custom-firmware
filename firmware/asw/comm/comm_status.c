@@ -5,7 +5,7 @@
  * state; NRC 79H a wrong length, 12H a wrong mask, 31H none.
  *
  * KWP_CountDTCByStatus takes the DTC from Count_DTC_By_Status(_2) when
- * kwp_c360 is 0 or 1; else it uses the index left in RL6 and the record
+ * kwp_dtc_mem_sel is 0 or 1; else it uses the index left in RL6 and the record
  * left in R9 by its caller, and Get_DTC_Record_1 returns the R13 it got,
  * the mask. These are its parameters here (`c166_regparam`), and
  * KWP_SID17_ReadStatusOfDTC, an entry of the SID table, passes on the R6
@@ -67,9 +67,9 @@ unsigned char KWP_CountDTCByStatus(unsigned char *out, unsigned mask,
     unsigned char k = (unsigned char)r6, s;
     unsigned w;
 
-    if (U8(kwp_c360) == 0)
+    if (U8(kwp_dtc_mem_sel) == 0)
         k = Count_DTC_By_Status_2(mask);
-    else if (U8(kwp_c360) == 1)
+    else if (U8(kwp_dtc_mem_sel) == 1)
         k = Count_DTC_By_Status(mask);
     if (k == 0xFF)
         return 0xFF;
@@ -77,10 +77,10 @@ unsigned char KWP_CountDTCByStatus(unsigned char *out, unsigned mask,
     *out++ = (unsigned char)(w >> 8);
     w = Get_DTC_Record_1(k, mask);
     *out++ = (unsigned char)w;
-    if (U8(kwp_c360) == 0) {
+    if (U8(kwp_dtc_mem_sel) == 0) {
         r9 = (const unsigned char *)0xD0D0U + 14U * k;
         *out++ = DTC_Status_Proc_4(r9);
-    } else if (U8(kwp_c360) == 1) {
+    } else if (U8(kwp_dtc_mem_sel) == 1) {
         r9 = (const unsigned char *)0xCE00U + 14U * k;
         *out++ = DTC_Status_Proc_4(r9);
     }

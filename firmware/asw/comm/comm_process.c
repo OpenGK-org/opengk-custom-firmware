@@ -16,7 +16,7 @@
  * (the section was pinned at 0A2DDAH; nothing else refers to it). Registers
  * the assembly passed on without setting are `c166_regparam` parameters:
  * KWP_SIDBA_MfgReadDTC's R6 (the count KWP_GetDTCRecordByStatus returns
- * when kwp_c360 is neither 0 nor 1), and the R13 that
+ * when kwp_dtc_mem_sel is neither 0 nor 1), and the R13 that
  * KWP_App_Process_Records_0a2ffc passes to KWP_ReadRecord_Fmt2 (then
  * Get_DTC_Record_2's result): the assembly passed the R13 the previous
  * call left for the second PID on, this passes its own each time.

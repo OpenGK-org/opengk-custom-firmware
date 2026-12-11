@@ -6,7 +6,7 @@
  * length, 12H a wrong filter, 31H another group.
  *
  * KWP_GetDTCRecordByStatus takes the count and the DTC from the fault
- * memory kwp_c360 selects (0, 1); else it uses the count left in RL6 and
+ * memory kwp_dtc_mem_sel selects (0, 1); else it uses the count left in RL6 and
  * the DTC left in RL7 by its caller, and Get_DTC_Record_1 returns the R13
  * it got, the filter. These are its parameters here (`c166_regparam`):
  * KWP_SID18_ReadDTCByStatus passes the filter it keeps in R6 and its
@@ -36,15 +36,15 @@ unsigned char KWP_GetDTCRecordByStatus(unsigned char *out, unsigned filter, unsi
 
     if (f != 0 && f != 3 && f != 5)
         return 0xFF;
-    if (U8(kwp_c360) == 0)
+    if (U8(kwp_dtc_mem_sel) == 0)
         n = f == 0 ? U8(fmy_f_anz) : U8(fmy_s_f_anz);
-    else if (U8(kwp_c360) == 1)
+    else if (U8(kwp_dtc_mem_sel) == 1)
         n = U8(nr_dtc_stored);
     if (i == 0xFF)
         return n;
-    if (U8(kwp_c360) == 0)
+    if (U8(kwp_dtc_mem_sel) == 0)
         k = f == 0 ? LIST_A[i] : LIST_S[i];
-    else if (U8(kwp_c360) == 1)
+    else if (U8(kwp_dtc_mem_sel) == 1)
         k = LIST_B[2U * i];
     if (n == 0)
         return 0;
@@ -52,9 +52,9 @@ unsigned char KWP_GetDTCRecordByStatus(unsigned char *out, unsigned filter, unsi
     out[0] = (unsigned char)(w >> 8);
     w = Get_DTC_Record_1(k, filter);
     out[1] = (unsigned char)w;
-    if (U8(kwp_c360) == 0)
+    if (U8(kwp_dtc_mem_sel) == 0)
         out[2] = DTC_Status_Proc_4((const unsigned char *)0xD0D0U + 14U * k);
-    else if (U8(kwp_c360) == 1)
+    else if (U8(kwp_dtc_mem_sel) == 1)
         out[2] = DTC_Status_Proc_4((const unsigned char *)0xCE00U + 14U * LIST_B[2U * i]);
     return n;
 }

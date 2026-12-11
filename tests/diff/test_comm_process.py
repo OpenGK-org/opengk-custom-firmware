@@ -5,10 +5,10 @@ drawn as their own tests draw them (test_comm_sid18, test_comm_m01,
 test_comm_records, test_comm_m01_2, test_comm_scale); the request at
 0E300H through kwp_req_ptr, its length around the accepted ones.
 KWP_SIDBA_MfgReadDTC: the selector 0 or random, the group 0, FF00H or
-other, the count in R6 (kwp_c360 neither 0 nor 1) and the buffer's limit
+other, the count in R6 (kwp_dtc_mem_sel neither 0 nor 1) and the buffer's limit
 short in some runs. KWP_SID12_ReadFreezeFrameData: the record FFH, 0 or
 random, the frame counter around its wrap, kwp_comms_flags random.
-KWP_App_Process_Records_0a2ffc: modes 01/02, up to 6 PIDs; kwp_c360 0 or
+KWP_App_Process_Records_0a2ffc: modes 01/02, up to 6 PIDs; kwp_dtc_mem_sel 0 or
 1 for mode 02, where the assembly passed on the R13 KWP_ReadRecord_Fmt2
 left. KWP_App_Process_Records_0a31b0: modes 06/09, up to 6 ids.
 """
@@ -86,7 +86,7 @@ def records_12(rng):
     n = rng.choice((1, 2, 3, 4, 5, 6, 7, 8))
     if fmt == 2:
         f = recs.fmt2(rng)
-        f[ram("kwp_c360")] = b(rng.choice((0, 1)))
+        f[ram("kwp_dtc_mem_sel")] = b(rng.choice((0, 1)))
         body = []
         for _ in range(4):
             body += [rng.choice(recs.PIDS + (rng.getrandbits(8),)), rng.choice((0, 0, 0, 1))]

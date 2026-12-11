@@ -2,12 +2,12 @@
 
 KWP_SID18_ReadDTCByStatus (far): the request's length 4 or not, its
 filter one of 00H-03H, FAH, FBH or random, its group 0, FF00H or random;
-kwp_c360 0, 1 or else; the counts 0-5 and the fault memories' ids within
+kwp_dtc_mem_sel 0, 1 or else; the counts 0-5 and the fault memories' ids within
 the calibrated DTCs (beyond, the codes come from the code tables, which
 differ between the images); the buffer's limit small enough to cut the
 list short.
 KWP_GetDTCRecordByStatus (far): a filter 0-6 or random, an index or FFH,
-the count in R6 and the DTC in R7 for kwp_c360 neither 0 nor 1; RL4.
+the count in R6 and the DTC in R7 for kwp_dtc_mem_sel neither 0 nor 1; RL4.
 """
 import os
 import sys
@@ -30,7 +30,7 @@ def b(x):
 
 
 def memories(rng):
-    return {ram("kwp_c360"): b(rng.choice((0, 0, 1, 1, 2, rng.getrandbits(8)))),
+    return {ram("kwp_dtc_mem_sel"): b(rng.choice((0, 0, 1, 1, 2, rng.getrandbits(8)))),
             ram("fmy_f_anz"): b(rng.randint(0, 5)), ram("fmy_s_f_anz"): b(rng.randint(0, 5)),
             ram("nr_dtc_stored"): b(rng.randint(0, 5)),
             0xC3DB: bytes(rng.randint(0, 0x65) for _ in range(8)),

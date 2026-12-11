@@ -6,8 +6,8 @@
  * The DTC table is the one diag_by.c reads: 0BH words an entry at 5230H
  * through DPP1, the first three words the codes for a status (low nibble)
  * of 1 or 8, of 2, and of anything else. The fault memory has 14-byte
- * entries; with kwp_c360 = 1 the entry's own DTC index is at 0CE8DH, two
- * bytes an entry. With kwp_c360 neither 0 nor 1 the record functions
+ * entries; with kwp_dtc_mem_sel = 1 the entry's own DTC index is at 0CE8DH, two
+ * bytes an entry. With kwp_dtc_mem_sel neither 0 nor 1 the record functions
  * return what came in R13, as the assembly (which left R13 alone); the
  * callers read R4 (tools/callers.py). The byte arguments come as words
  * (only their low byte counts, as in the assembly).
@@ -40,9 +40,9 @@ static unsigned dtc_code(unsigned char k, unsigned char s)
 unsigned Get_DTC_Record_1(unsigned i, unsigned r13)
 {
     i &= 0xFF;
-    if (ZS_U8(kwp_c360) == 0)
+    if (ZS_U8(kwp_dtc_mem_sel) == 0)
         return dtc_code(i, FM_A[14U * i]);
-    if (ZS_U8(kwp_c360) == 1)
+    if (ZS_U8(kwp_dtc_mem_sel) == 1)
         return dtc_code(FM_B_IDX[2U * i], FM_B[14U * i]);
     return r13;
 }
@@ -51,9 +51,9 @@ unsigned Get_DTC_Record_1(unsigned i, unsigned r13)
 unsigned Get_DTC_Record_2(unsigned i, unsigned r13)
 {
     i &= 0xFF;
-    if (ZS_U8(kwp_c360) == 0)
+    if (ZS_U8(kwp_dtc_mem_sel) == 0)
         return dtc_code(i, FM_A[14U * i + 0x0D]);
-    if (ZS_U8(kwp_c360) == 1)
+    if (ZS_U8(kwp_dtc_mem_sel) == 1)
         return dtc_code(FM_B_IDX[2U * i], FM_B[14U * i + 0x0D]);
     return r13;
 }

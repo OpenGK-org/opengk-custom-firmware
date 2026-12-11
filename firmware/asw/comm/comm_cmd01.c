@@ -1,27 +1,35 @@
 /*
- * The KWP flash-reprogramming services: the response's start
- * (KWP_Init_Resp), the service dispatcher (the command kwp_cmd_id,
- * 01H-23H, once the programming session is entered, kwp_c36b 1; before
- * that only 01H and 05H, the session check) and its 35 commands, which
- * answer through kwp_resp_status (3 done, 4-8 with data), the response
- * bytes and kwp_nrc_D78B (31H security, 32H request, 33H region, 36H
- * not supported, 11H/22H state), and end in the shared tail (L_CC708:
- * the response's echo and pad, the event 26H queued); the download
- * address (kwp_dl_addr low and kwp_dl_count high word of a linear
- * address, written through EXTS), the DAQ lists' configuration (0E50CH
- * + 8 k, the code flash's table at 4F56H + 6 k), the CRC, the programming
- * routines (33H: the bootloader's program zone), the scheduler's event
- * queues (Task_Queue_Requests).
+ * The CCP (CAN Calibration Protocol 2.1) slave: CCP_Start (at start-up:
+ * the resources available, ccp_res_avail; after a RESUME the DAQ lists
+ * restarted and the event message FEH/20H sent) and CCP_Dispatch, the
+ * command processor for the CRO the CAN layer copied to ccp_cro_cmd ..
+ * ccp_cro_7 (its length ccp_cro_dlc). Before CONNECT (01H, station address
+ * 0001H; ccp_connected) only CONNECT and TEST answer; then the commands
+ * 01H-23H, each checking the CRO's length (31H too short) and, where it
+ * needs one, the resource unlocked in ccp_prot_mask (CAL 01H, DAQ 02H,
+ * PGM 40H; 33H access denied), 32H a parameter out of range, 36H a command
+ * not supported (CLEAR_MEMORY, PROGRAM, MOVE, DIAG_SERVICE, PROGRAM_6),
+ * 30H an unknown one. The DTO is ccp_dto_pid (FFH) .. ccp_dto_7, its
+ * length ccp_dto_dlc (3 the return code and counter, up to 8 with data),
+ * sent by the event 26H the shared tail queues (L_CC708). MTA0 is
+ * ccp_mta0_lo/hi (a linear address, written through EXTS), MTA1
+ * ccp_mta1_lo/hi; the DAQ lists' state at 0E50CH + 8 k, their ODTs from
+ * the code flash's table at 4F56H + 6 k, SET_DAQ_PTR's pointer in
+ * ccp_daq_ptr_list/_odt/_elem; GET_SEED's seed is a constant (CCP_Seed)
+ * and UNLOCK takes any key; ACTION_SERVICE 12H-15H runs the programming
+ * routines (the bootloader's program zone). Task_Queue_Requests queues the
+ * scheduler's pending events.
  *
- * The dispatcher is a far entry of the KWP SID tables and becomes a
- * switch; the commands, which the table at 0A0FA8H still lists by
+ * CCP_Dispatch is task 25H of the scheduler's table (0A22ACH) and becomes
+ * a switch; the commands, which the table at 0A0FA8H still lists by
  * offset, are near functions using their own frame where the assembly
  * used the dispatcher's 8 bytes. All far otherwise. Callers read nothing
- * afterwards (tools/callers.py; Cmd33's "R13-R15 on entry" is
- * call_to_RSW_from_prog_zone's far call into the RSW window at 082018H,
- * which the tool can't follow and which only runs when the external RSW
- * EEPROM's signature matches). Replaces comm_cmd01.a66, comm_flash.a66
- * and comm_flash_2.a66 to comm_flash_8.a66.
+ * afterwards (tools/callers.py; CCP_Action_Service's "R13-R15 on entry"
+ * is call_to_RSW_from_prog_zone's far call into the RSW window at
+ * 082018H, which the tool can't follow and which only runs when the
+ * external RSW EEPROM's signature matches). Replaces comm_cmd01.a66,
+ * comm_flash.a66 and comm_flash_2.a66 to comm_flash_8.a66, which named
+ * it the KWP flash services.
  */
 #include <c166.h>
 #include "zone_syms.h"
@@ -31,42 +39,64 @@
 #include "asw/sys/sys.h"
 #include "bits.h"
 
-void KWP_Flash_Svc_Dispatch(void) __asm__("KWP_FLASH_SVC_DISPATCH");
+void CCP_Dispatch(void) __asm__("CCP_DISPATCH");
 void Task_Queue_Requests(void) __asm__("TASK_QUEUE_REQUESTS");
-void _near KWP_Flash_Svc_Default(void) __asm__("KWP_FLASH_SVC_DEFAULT");
-void _near KWP_Flash_Cmd01_SessionChk(void) __asm__("KWP_FLASH_CMD01_SESSIONCHK");
-void _near KWP_Flash_Cmd02_SetDownloadAddr(void) __asm__("KWP_FLASH_CMD02_SETDOWNLOADADDR");
-void _near KWP_Flash_Cmd33_RoutineCtrl_ProgErase(void) __asm__("KWP_FLASH_CMD33_ROUTINECTRL_PROGERASE");
-#define ARM(n) void _near KWP_Flash_Cmd##n##_arm(void) __asm__("KWP_FLASH_CMD" #n "_ARM");
-ARM(03) ARM(04) ARM(05) ARM(06) ARM(07) ARM(08) ARM(09) ARM(12) ARM(13) ARM(14) ARM(15) ARM(16)
-ARM(17) ARM(18) ARM(19) ARM(20) ARM(21) ARM(22) ARM(23) ARM(24) ARM(25) ARM(27) ARM(32) ARM(34)
-ARM(35)
+void _near CCP_Unknown_Cmd(void) __asm__("CCP_UNKNOWN_CMD");
+void _near CCP_Connect(void) __asm__("CCP_CONNECT");
+void _near CCP_Set_MTA(void) __asm__("CCP_SET_MTA");
+void _near CCP_Action_Service(void) __asm__("CCP_ACTION_SERVICE");
+#define CMD(n, l) void _near n(void) __asm__(l);
+CMD(CCP_Dnload, "CCP_DNLOAD")
+CMD(CCP_Upload, "CCP_UPLOAD")
+CMD(CCP_Test, "CCP_TEST")
+CMD(CCP_Start_Stop, "CCP_START_STOP")
+CMD(CCP_Disconnect, "CCP_DISCONNECT")
+CMD(CCP_Start_Stop_All, "CCP_START_STOP_ALL")
+CMD(CCP_Get_Active_Cal_Page, "CCP_GET_ACTIVE_CAL_PAGE")
+CMD(CCP_Set_S_Status, "CCP_SET_S_STATUS")
+CMD(CCP_Get_S_Status, "CCP_GET_S_STATUS")
+CMD(CCP_Build_Chksum, "CCP_BUILD_CHKSUM")
+CMD(CCP_Short_Up, "CCP_SHORT_UP")
+CMD(CCP_Clear_Memory, "CCP_CLEAR_MEMORY")
+CMD(CCP_Select_Cal_Page, "CCP_SELECT_CAL_PAGE")
+CMD(CCP_Get_Seed, "CCP_GET_SEED")
+CMD(CCP_Unlock, "CCP_UNLOCK")
+CMD(CCP_Get_DAQ_Size, "CCP_GET_DAQ_SIZE")
+CMD(CCP_Set_DAQ_Ptr, "CCP_SET_DAQ_PTR")
+CMD(CCP_Write_DAQ, "CCP_WRITE_DAQ")
+CMD(CCP_Exchange_ID, "CCP_EXCHANGE_ID")
+CMD(CCP_Program, "CCP_PROGRAM")
+CMD(CCP_Move, "CCP_MOVE")
+CMD(CCP_Get_Version, "CCP_GET_VERSION")
+CMD(CCP_Diag_Service, "CCP_DIAG_SERVICE")
+CMD(CCP_Program_6, "CCP_PROGRAM_6")
+CMD(CCP_Dnload_6, "CCP_DNLOAD_6")
 
 #define U8(n) ZS_U8(n)
 #define U16(n) ZS_U16(n)
 #define B(a) (*(unsigned char *)(a))
 #define W(a) (*(unsigned *)(a))
-#define SEC U8(kwp_sec_level)
-#define NRC U8(kwp_nrc_D78B)
-#define STATUS U8(kwp_resp_status)
-#define MASK U8(kwp_dl_mask)
-#define BUF U8(kwp_dl_buf)
-#define D1 U8(kwp_dl_data1)
-#define D2 U8(kwp_dl_data2)
-#define D3 U8(kwp_dl_data3)
-#define D4 U8(kwp_dl_data4)
-#define D5 U8(kwp_dl_data5)
+#define DLC U8(ccp_cro_dlc)
+#define NRC U8(ccp_dto_err)
+#define STATUS U8(ccp_dto_dlc)
+#define MASK U8(ccp_prot_mask)
+#define BUF U8(ccp_cro_2)
+#define D1 U8(ccp_cro_3)
+#define D2 U8(ccp_cro_4)
+#define D3 U8(ccp_cro_5)
+#define D4 U8(ccp_cro_6)
+#define D5 U8(ccp_cro_7)
 #define LIST(k) B(0xE50CU + 8U * (k))
 #define ODT_BASE(k) (*(const unsigned *)(0x4F56U + 6U * (k)))  /* page 28H, DPP1 */
 #define ODT_N(k) (*(const unsigned char *)(0x4F58U + 6U * (k)))
 #define ODT_FIRST(k) (*(const unsigned char *)(0x4F59U + 6U * (k)))
 
-/* the download address, a linear address in two words */
-#define DL ((unsigned long)U16(kwp_dl_count) << 16 | U16(kwp_dl_addr))
+/* MTA0, a linear address in two words */
+#define DL ((unsigned long)U16(ccp_mta0_hi) << 16 | U16(ccp_mta0_lo))
 static void set_dl(unsigned long a)
 {
-    U16(kwp_dl_addr) = (unsigned)a;
-    U16(kwp_dl_count) = (unsigned)(a >> 16);
+    U16(ccp_mta0_lo) = (unsigned)a;
+    U16(ccp_mta0_hi) = (unsigned)(a >> 16);
 }
 #define AT(a) (*(unsigned char _huge *)(a))
 
@@ -89,25 +119,25 @@ static inline __attribute__((always_inline)) void queue(unsigned char *q, unsign
 #define QUEUE_HI(e) queue((unsigned char *)0xF62EU, (unsigned char *)tq_hi_wr__addr, \
                           (unsigned char *)tq_hi_rd__addr, e, 1U << 1)
 
-void KWP_Init_Resp(void)
+void CCP_Start(void)
 {
     unsigned char i;
 
-    U8(kwp_c368) = (U16(ccp_e79e) & 0x4000) ? 2 : 0x43;
-    if (U8(kwp_c365) != 0) {
-        U8(kwp_c36c) = 4;
+    U8(ccp_res_avail) = (U16(ccp_e79e) & 0x4000) ? 2 : 0x43;
+    if (U8(ccp_resume) != 0) {
+        U8(ccp_s_status) = 4;
         for (i = 0; i < 6; i++)
             if (LIST(i) == 3)
                 LIST(i) = 1;
         STATUS = 3;
-        U8(kwp_resp_pad) = 0xFE;
+        U8(ccp_dto_pid) = 0xFE;
         NRC = 0x20;
-        U8(kwp_resp_cmd_echo) = 0;
-        U8(kwp_resp_cnt_hi) = 0x55;
-        U8(kwp_resp_cnt_lo) = 0x55;
-        U8(kwp_resp_addr_hi) = 0x55;
-        U8(kwp_resp_addr_lo) = 0x55;
-        U8(kwp_resp_status2) = 0x55;
+        U8(ccp_dto_ctr) = 0;
+        U8(ccp_dto_7) = 0x55;
+        U8(ccp_dto_6) = 0x55;
+        U8(ccp_dto_5) = 0x55;
+        U8(ccp_dto_4) = 0x55;
+        U8(ccp_dto_3) = 0x55;
         if (!TST(kwp_prog_flags, 8))
             QUEUE_HI(0x26);
     }
@@ -120,21 +150,21 @@ static void tail(void)
 {
     if (NRC != 0)
         STATUS = 3;
-    U8(kwp_resp_pad) = 0xFF;
-    U8(kwp_resp_cmd_echo) = U8(kwp_cmd_param);
+    U8(ccp_dto_pid) = 0xFF;
+    U8(ccp_dto_ctr) = U8(ccp_cro_ctr);
     if (STATUS != 0 && !TST(kwp_prog_flags, 8))
         QUEUE_LO(0x26);
 }
 
-void _near KWP_Flash_Svc_Default(void)
+void _near CCP_Unknown_Cmd(void)
 {
     NRC = 0x30;
 }
 
-/* the session request: data1:buf 0001H */
-#define SESSION_REQ (((unsigned)D1 << 8 | BUF) == 1)
+/* CONNECT's and TEST's station address: 0001H */
+#define STATION_OK (((unsigned)D1 << 8 | BUF) == 1)
 
-void KWP_Flash_Svc_Dispatch(void)
+void CCP_Dispatch(void)
 {
     unsigned char i;
 
@@ -142,50 +172,50 @@ void KWP_Flash_Svc_Dispatch(void)
         B(0xD78DU + i) = 0x55;
     STATUS = 0;
     NRC = 0;
-    if (U8(kwp_c36b) == 0) {
-        if (U8(kwp_cmd_id) == 1) {
-            if (SEC >= 4 && SESSION_REQ) {
+    if (U8(ccp_connected) == 0) {
+        if (U8(ccp_cro_cmd) == 1) {
+            if (DLC >= 4 && STATION_OK) {
                 STATUS = 3;
-                U8(kwp_c36b) = 1;
+                U8(ccp_connected) = 1;
             }
-        } else if (U8(kwp_cmd_id) == 5) {
-            if (SEC >= 4 && SESSION_REQ)
+        } else if (U8(ccp_cro_cmd) == 5) {
+            if (DLC >= 4 && STATION_OK)
                 STATUS = 3;
         }
         tail();
         return;
     }
-    if (U8(kwp_c36b) == 1) {
-        switch ((unsigned char)(U8(kwp_cmd_id) - 1)) {
-        case 0x00: KWP_Flash_Cmd01_SessionChk(); break;
-        case 0x01: KWP_Flash_Cmd02_SetDownloadAddr(); break;
-        case 0x02: KWP_Flash_Cmd03_arm(); break;
-        case 0x03: KWP_Flash_Cmd04_arm(); break;
-        case 0x04: KWP_Flash_Cmd05_arm(); break;
-        case 0x05: KWP_Flash_Cmd06_arm(); break;
-        case 0x06: KWP_Flash_Cmd07_arm(); break;
-        case 0x07: KWP_Flash_Cmd08_arm(); break;
-        case 0x08: KWP_Flash_Cmd09_arm(); break;
-        case 0x0B: KWP_Flash_Cmd12_arm(); break;
-        case 0x0C: KWP_Flash_Cmd13_arm(); break;
-        case 0x0D: KWP_Flash_Cmd14_arm(); break;
-        case 0x0E: KWP_Flash_Cmd15_arm(); break;
-        case 0x0F: KWP_Flash_Cmd16_arm(); break;
-        case 0x10: KWP_Flash_Cmd17_arm(); break;
-        case 0x11: KWP_Flash_Cmd18_arm(); break;
-        case 0x12: KWP_Flash_Cmd19_arm(); break;
-        case 0x13: KWP_Flash_Cmd20_arm(); break;
-        case 0x14: KWP_Flash_Cmd21_arm(); break;
-        case 0x15: KWP_Flash_Cmd22_arm(); break;
-        case 0x16: KWP_Flash_Cmd23_arm(); break;
-        case 0x17: KWP_Flash_Cmd24_arm(); break;
-        case 0x18: KWP_Flash_Cmd25_arm(); break;
-        case 0x1A: KWP_Flash_Cmd27_arm(); break;
-        case 0x1F: KWP_Flash_Cmd32_arm(); break;
-        case 0x20: KWP_Flash_Cmd33_RoutineCtrl_ProgErase(); break;
-        case 0x21: KWP_Flash_Cmd34_arm(); break;
-        case 0x22: KWP_Flash_Cmd35_arm(); break;
-        default: KWP_Flash_Svc_Default(); break;
+    if (U8(ccp_connected) == 1) {
+        switch ((unsigned char)(U8(ccp_cro_cmd) - 1)) {
+        case 0x00: CCP_Connect(); break;
+        case 0x01: CCP_Set_MTA(); break;
+        case 0x02: CCP_Dnload(); break;
+        case 0x03: CCP_Upload(); break;
+        case 0x04: CCP_Test(); break;
+        case 0x05: CCP_Start_Stop(); break;
+        case 0x06: CCP_Disconnect(); break;
+        case 0x07: CCP_Start_Stop_All(); break;
+        case 0x08: CCP_Get_Active_Cal_Page(); break;
+        case 0x0B: CCP_Set_S_Status(); break;
+        case 0x0C: CCP_Get_S_Status(); break;
+        case 0x0D: CCP_Build_Chksum(); break;
+        case 0x0E: CCP_Short_Up(); break;
+        case 0x0F: CCP_Clear_Memory(); break;
+        case 0x10: CCP_Select_Cal_Page(); break;
+        case 0x11: CCP_Get_Seed(); break;
+        case 0x12: CCP_Unlock(); break;
+        case 0x13: CCP_Get_DAQ_Size(); break;
+        case 0x14: CCP_Set_DAQ_Ptr(); break;
+        case 0x15: CCP_Write_DAQ(); break;
+        case 0x16: CCP_Exchange_ID(); break;
+        case 0x17: CCP_Program(); break;
+        case 0x18: CCP_Move(); break;
+        case 0x1A: CCP_Get_Version(); break;
+        case 0x1F: CCP_Diag_Service(); break;
+        case 0x20: CCP_Action_Service(); break;
+        case 0x21: CCP_Program_6(); break;
+        case 0x22: CCP_Dnload_6(); break;
+        default: CCP_Unknown_Cmd(); break;
         }
     }
     tail();
@@ -205,29 +235,29 @@ void Task_Queue_Requests(void)
 
 /* ---- the session ---- */
 
-void _near KWP_Flash_Cmd01_SessionChk(void)
+void _near CCP_Connect(void)
 {
-    if (SEC < 4)
+    if (DLC < 4)
         return;
-    if (SESSION_REQ)
+    if (STATION_OK)
         STATUS = 3;
     else
-        U8(kwp_c36b) = 0;
+        U8(ccp_connected) = 0;
 }
 
-void _near KWP_Flash_Cmd05_arm(void)
+void _near CCP_Test(void)
 {
-    if (SEC >= 4 && SESSION_REQ)
+    if (DLC >= 4 && STATION_OK)
         STATUS = 3;
 }
 
 /* ---- the download ---- */
 
-void _near KWP_Flash_Cmd02_SetDownloadAddr(void)
+void _near CCP_Set_MTA(void)
 {
     unsigned long v;
 
-    if (SEC < 8) {
+    if (DLC < 8) {
         NRC = 0x31;
         return;
     }
@@ -239,8 +269,8 @@ void _near KWP_Flash_Cmd02_SetDownloadAddr(void)
     if (BUF == 0) {
         set_dl(v);
     } else {
-        U16(kwp_dl_len) = (unsigned)v;
-        U16(kwp_cf08) = (unsigned)(v >> 16);
+        U16(ccp_mta1_lo) = (unsigned)v;
+        U16(ccp_mta1_hi) = (unsigned)(v >> 16);
     }
     STATUS = 3;
 }
@@ -259,19 +289,19 @@ static void dl_answer(void)
 {
     if (NRC != 0)
         return;
-    U8(kwp_resp_status2) = 0;
-    U8(kwp_resp_cnt_hi) = U8(kwp_cf05);
-    U8(kwp_resp_cnt_lo) = (unsigned char)U16(kwp_dl_count);
-    U8(kwp_resp_addr_hi) = U8(kwp_cf03);
-    U8(kwp_resp_addr_lo) = (unsigned char)U16(kwp_dl_addr);
+    U8(ccp_dto_3) = 0;
+    U8(ccp_dto_7) = U8(ccp_mta0_hi_byte_1_);
+    U8(ccp_dto_6) = (unsigned char)U16(ccp_mta0_hi);
+    U8(ccp_dto_5) = U8(ccp_mta0_lo_byte_1_);
+    U8(ccp_dto_4) = (unsigned char)U16(ccp_mta0_lo);
     STATUS = 8;
 }
 
-void _near KWP_Flash_Cmd03_arm(void)
+void _near CCP_Dnload(void)
 {
     unsigned n = BUF, i;
 
-    if ((int)SEC < (int)(BUF + 2)) {
+    if ((int)DLC < (int)(BUF + 2)) {
         NRC = 0x31;
         return;
     }
@@ -288,7 +318,7 @@ void _near KWP_Flash_Cmd03_arm(void)
                 NRC = 0x32;
             }
         } else {
-            if ((U16(kwp_dl_addr) & 1) || (n & 1)) {
+            if ((U16(ccp_mta0_lo) & 1) || (n & 1)) {
                 for (i = 1; i <= n; i++) {
                     unsigned long a = DL;
 
@@ -296,7 +326,7 @@ void _near KWP_Flash_Cmd03_arm(void)
                     AT(a) = B(0xD782U + i);
                 }
             } else if (n == 4) {
-                Write_Far_U32(U16(kwp_dl_addr), U16(kwp_dl_count), (unsigned)D2 << 8 | D1, (unsigned)D4 << 8 | D3);
+                Write_Far_U32(U16(ccp_mta0_lo), U16(ccp_mta0_hi), (unsigned)D2 << 8 | D1, (unsigned)D4 << 8 | D3);
                 set_dl(DL + 4);
             } else {
                 for (i = 1; i <= n; i += 2) {
@@ -310,11 +340,11 @@ void _near KWP_Flash_Cmd03_arm(void)
     dl_answer();
 }
 
-void _near KWP_Flash_Cmd35_arm(void)
+void _near CCP_Dnload_6(void)
 {
     unsigned char r;
 
-    if (SEC != 8) {
+    if (DLC != 8) {
         NRC = 0x31;
         return;
     }
@@ -355,11 +385,11 @@ static void upload(unsigned long a, unsigned char n, _Bool keep)
         set_dl(a);
 }
 
-void _near KWP_Flash_Cmd04_arm(void)
+void _near CCP_Upload(void)
 {
     unsigned char r;
 
-    if (SEC < 3) {
+    if (DLC < 3) {
         NRC = 0x31;
         return;
     }
@@ -376,11 +406,11 @@ void _near KWP_Flash_Cmd04_arm(void)
     STATUS = BUF + 3;
 }
 
-void _near KWP_Flash_Cmd15_arm(void)
+void _near CCP_Short_Up(void)
 {
     unsigned char r;
 
-    if (SEC != 8) {
+    if (DLC != 8) {
         NRC = 0x31;
         return;
     }
@@ -397,12 +427,12 @@ void _near KWP_Flash_Cmd15_arm(void)
     STATUS = BUF + 3;
 }
 
-void _near KWP_Flash_Cmd14_arm(void)
+void _near CCP_Build_Chksum(void)
 {
     unsigned long n = BUF_3;
     unsigned crc;
 
-    if (SEC < 6) {
+    if (DLC < 6) {
         NRC = 0x31;
         return;
     }
@@ -415,20 +445,20 @@ void _near KWP_Flash_Cmd14_arm(void)
         return;
     }
     crc = Calc_CRC16_Flash(DL, (unsigned)n);
-    U8(kwp_resp_status2) = 2;
-    U8(kwp_resp_addr_lo) = (unsigned char)crc;
-    U8(kwp_resp_addr_hi) = (unsigned char)(crc >> 8);
+    U8(ccp_dto_3) = 2;
+    U8(ccp_dto_4) = (unsigned char)crc;
+    U8(ccp_dto_5) = (unsigned char)(crc >> 8);
     STATUS = 6;
 }
 
 /* ---- the DAQ lists ---- */
 
-void _near KWP_Flash_Cmd06_arm(void)
+void _near CCP_Start_Stop(void)
 {
     unsigned char k, b = BUF;
     unsigned odt;
 
-    if (SEC < 8) {
+    if (DLC < 8) {
         NRC = 0x31;
         return;
     }
@@ -436,7 +466,7 @@ void _near KWP_Flash_Cmd06_arm(void)
         NRC = 0x33;
         return;
     }
-    k = (unsigned char)Find_FlashCmd_Index(D1);
+    k = (unsigned char)CCP_Find_DAQ_List(D1);
     odt = (unsigned)D5 << 8 | D4;
     if (b != 0 && (b > 2 || D1 != D3 || ODT_N(k) < D2 || odt == 0)) {
         NRC = 0x32;
@@ -446,7 +476,7 @@ void _near KWP_Flash_Cmd06_arm(void)
         NRC = 0x33;
         return;
     }
-    if (!(U16(kwp_e1ba) & (1U << k))) {
+    if (!(U16(ccp_daq_size_msk) & (1U << k))) {
         NRC = 0x22;
         return;
     }
@@ -466,11 +496,11 @@ void _near KWP_Flash_Cmd06_arm(void)
     STATUS = 3;
 }
 
-void _near KWP_Flash_Cmd07_arm(void)
+void _near CCP_Disconnect(void)
 {
     unsigned char i;
 
-    if (SEC < 6) {
+    if (DLC < 6) {
         NRC = 0x31;
         return;
     }
@@ -484,15 +514,15 @@ void _near KWP_Flash_Cmd07_arm(void)
         for (i = 0; i < 6; i++)
             LIST(i) = LIST(i) == 1 ? 3 : 0;
     }
-    U8(kwp_c36b) = 0;
+    U8(ccp_connected) = 0;
     STATUS = 3;
 }
 
-void _near KWP_Flash_Cmd08_arm(void)
+void _near CCP_Start_Stop_All(void)
 {
     unsigned char i;
 
-    if (SEC < 3) {
+    if (DLC < 3) {
         NRC = 0x31;
         return;
     }
@@ -513,11 +543,11 @@ void _near KWP_Flash_Cmd08_arm(void)
     STATUS = 3;
 }
 
-void _near KWP_Flash_Cmd20_arm(void)
+void _near CCP_Get_DAQ_Size(void)
 {
     unsigned char k;
 
-    if (SEC < 8) {
+    if (DLC < 8) {
         NRC = 0x31;
         return;
     }
@@ -525,25 +555,25 @@ void _near KWP_Flash_Cmd20_arm(void)
         NRC = 0x33;
         return;
     }
-    k = (unsigned char)Find_FlashCmd_Index(BUF);
+    k = (unsigned char)CCP_Find_DAQ_List(BUF);
     if (k >= 6) {
-        U8(kwp_resp_addr_lo) = 0;
-        U8(kwp_resp_status2) = 0;
+        U8(ccp_dto_4) = 0;
+        U8(ccp_dto_3) = 0;
     } else {
         LIST(k) = 0;
         Advance_Buffer_Ptr((unsigned char *)ODT_BASE(k), ODT_N(k), ODT_FIRST(k));
-        U16(kwp_e1ba) |= 1U << k;
-        U8(kwp_resp_status2) = ODT_N(k);
-        U8(kwp_resp_addr_lo) = ODT_FIRST(k);
+        U16(ccp_daq_size_msk) |= 1U << k;
+        U8(ccp_dto_3) = ODT_N(k);
+        U8(ccp_dto_4) = ODT_FIRST(k);
     }
     STATUS = 5;
 }
 
-void _near KWP_Flash_Cmd21_arm(void)
+void _near CCP_Set_DAQ_Ptr(void)
 {
     unsigned char k;
 
-    if (SEC < 5) {
+    if (DLC < 5) {
         NRC = 0x31;
         return;
     }
@@ -551,7 +581,7 @@ void _near KWP_Flash_Cmd21_arm(void)
         NRC = 0x33;
         return;
     }
-    k = (unsigned char)Find_FlashCmd_Index(BUF);
+    k = (unsigned char)CCP_Find_DAQ_List(BUF);
     if (k >= 6 || D2 >= 7 || ODT_N(k) < D1) {
         NRC = 0x32;
         return;
@@ -560,19 +590,19 @@ void _near KWP_Flash_Cmd21_arm(void)
         NRC = 0x11;
         return;
     }
-    U8(kwp_c36d) = k;
-    U8(kwp_c36e) = D1;
-    U8(kwp_c36f) = D2;
+    U8(ccp_daq_ptr_list) = k;
+    U8(ccp_daq_ptr_odt) = D1;
+    U8(ccp_daq_ptr_elem) = D2;
     STATUS = 3;
 }
 
-void _near KWP_Flash_Cmd22_arm(void)
+void _near CCP_Write_DAQ(void)
 {
     unsigned char n = BUF, i;
     unsigned p;
     unsigned char *e;
 
-    if (SEC < 8) {
+    if (DLC < 8) {
         NRC = 0x31;
         return;
     }
@@ -581,50 +611,50 @@ void _near KWP_Flash_Cmd22_arm(void)
         return;
     }
     p = Resolve_Paged_Addr((unsigned)DATA2_5, (unsigned)(DATA2_5 >> 16));
-    if (p == 0 || D1 != 0 || U8(kwp_c36f) >= 7 || (n != 1 && n != 2 && n != 4)) {
+    if (p == 0 || D1 != 0 || U8(ccp_daq_ptr_elem) >= 7 || (n != 1 && n != 2 && n != 4)) {
         NRC = 0x32;
         return;
     }
-    if (LIST(U8(kwp_c36d)) != 0) {
+    if (LIST(U8(ccp_daq_ptr_list)) != 0) {
         NRC = 0x11;
         return;
     }
-    e = (unsigned char *)(ODT_BASE(U8(kwp_c36d)) + 16U * U8(kwp_c36e));
-    if ((e[0] >> 4) != U8(kwp_c36f) || (e[0] & 15) + n > 7) {
+    e = (unsigned char *)(ODT_BASE(U8(ccp_daq_ptr_list)) + 16U * U8(ccp_daq_ptr_odt));
+    if ((e[0] >> 4) != U8(ccp_daq_ptr_elem) || (e[0] & 15) + n > 7) {
         NRC = 0x32;
         return;
     }
     for (i = 0; i < n; i++)
         W(e + 2 + 2 * ((e[0] & 15) + i)) = p + i;
     e[0] += 0x10 + n;
-    U8(kwp_c36f)++;
+    U8(ccp_daq_ptr_elem)++;
     STATUS = 3;
 }
 
 /* ---- the programming state ---- */
 
-void _near KWP_Flash_Cmd09_arm(void)
+void _near CCP_Get_Active_Cal_Page(void)
 {
     unsigned long v;
 
-    if (SEC < 2) {
+    if (DLC < 2) {
         NRC = 0x31;
         return;
     }
     v = RetC_90000_160();
-    U8(kwp_resp_status2) = 0;
-    U8(kwp_resp_cnt_hi) = (unsigned char)(v >> 24);
-    U8(kwp_resp_cnt_lo) = (unsigned char)(v >> 16);
-    U8(kwp_resp_addr_hi) = (unsigned char)(v >> 8);
-    U8(kwp_resp_addr_lo) = (unsigned char)v;
+    U8(ccp_dto_3) = 0;
+    U8(ccp_dto_7) = (unsigned char)(v >> 24);
+    U8(ccp_dto_6) = (unsigned char)(v >> 16);
+    U8(ccp_dto_5) = (unsigned char)(v >> 8);
+    U8(ccp_dto_4) = (unsigned char)v;
     STATUS = 8;
 }
 
-void _near KWP_Flash_Cmd12_arm(void)
+void _near CCP_Set_S_Status(void)
 {
     unsigned char b = BUF;
 
-    if (SEC < 3) {
+    if (DLC < 3) {
         NRC = 0x31;
         return;
     }
@@ -632,163 +662,163 @@ void _near KWP_Flash_Cmd12_arm(void)
         NRC = 0x32;
         return;
     }
-    U8(kwp_c36c) = b;
+    U8(ccp_s_status) = b;
     _putbit((b & 0x40) && (MASK & 1), ccp_engine_flags, 7);
     if ((b & 4) && (MASK & 1)) {
         _putbit(1, ccp_engine_flags, 8);
-        U8(kwp_c365) = 1;
-        U8(kwp_c366) = 0;
+        U8(ccp_resume) = 1;
+        U8(ccp_resume_tries) = 0;
     } else {
         _putbit(0, ccp_engine_flags, 8);
-        U8(kwp_c366) = 0;
-        U8(kwp_c365) = 0;
+        U8(ccp_resume_tries) = 0;
+        U8(ccp_resume) = 0;
     }
     STATUS = 3;
 }
 
-void _near KWP_Flash_Cmd13_arm(void)
+void _near CCP_Get_S_Status(void)
 {
-    if (SEC < 2) {
+    if (DLC < 2) {
         NRC = 0x31;
         return;
     }
-    U8(kwp_resp_status2) = U8(kwp_c36c);
-    U8(kwp_resp_addr_lo) = 0;
+    U8(ccp_dto_3) = U8(ccp_s_status);
+    U8(ccp_dto_4) = 0;
     STATUS = 5;
 }
 
-void _near KWP_Flash_Cmd17_arm(void)
+void _near CCP_Select_Cal_Page(void)
 {
-    if (SEC < 2) {
+    if (DLC < 2) {
         NRC = 0x31;
         return;
     }
-    if (!(MASK & 1) || RetC_1_156() == 0) {
+    if (!(MASK & 1) || CCP_Cal_Page_Ok() == 0) {
         NRC = 0x33;
         return;
     }
     STATUS = 3;
 }
 
-void _near KWP_Flash_Cmd18_arm(void)
+void _near CCP_Get_Seed(void)
 {
     unsigned char b = BUF;
 
-    if (SEC < 2) {
+    if (DLC < 2) {
         NRC = 0x31;
         return;
     }
-    U8(kwp_c369) = 0;
+    U8(ccp_seed_res) = 0;
     if (b & (b - 1)) {                              /* more than one bit */
         NRC = 0x32;
         return;
     }
-    if (!(U8(kwp_c368) & b)) {
+    if (!(U8(ccp_res_avail) & b)) {
         NRC = 0x36;
         return;
     }
     if (MASK & b) {
-        U8(kwp_resp_status2) = 0;
-        U16(kwp_cec2) = 0;
-        U16(kwp_cec4) = 0;
+        U8(ccp_dto_3) = 0;
+        U16(ccp_seed_lo) = 0;
+        U16(ccp_seed_hi) = 0;
     } else {
         unsigned long v;
 
-        U8(kwp_resp_status2) = 1;
-        v = Calc_CatHeat_State();
-        U16(kwp_cec2) = (unsigned)v;
-        U16(kwp_cec4) = (unsigned)(v >> 16);
+        U8(ccp_dto_3) = 1;
+        v = CCP_Seed();
+        U16(ccp_seed_lo) = (unsigned)v;
+        U16(ccp_seed_hi) = (unsigned)(v >> 16);
     }
-    U8(kwp_c369) = b;
-    U8(kwp_resp_addr_lo) = (unsigned char)U16(kwp_cec2);
-    U8(kwp_resp_addr_hi) = U8(kwp_cec3);
-    U8(kwp_resp_cnt_lo) = (unsigned char)U16(kwp_cec4);
-    U8(kwp_resp_cnt_hi) = U8(kwp_cec5);
+    U8(ccp_seed_res) = b;
+    U8(ccp_dto_4) = (unsigned char)U16(ccp_seed_lo);
+    U8(ccp_dto_5) = U8(ccp_seed_lo_byte_1_);
+    U8(ccp_dto_6) = (unsigned char)U16(ccp_seed_hi);
+    U8(ccp_dto_7) = U8(ccp_seed_hi_byte_1_);
     STATUS = 8;
 }
 
-void _near KWP_Flash_Cmd19_arm(void)
+void _near CCP_Unlock(void)
 {
     unsigned ok;
 
-    if (SEC < 6) {
+    if (DLC < 6) {
         NRC = 0x31;
         return;
     }
-    /* the assembly passed kwp_cec2, kwp_cec4 and the request's 32-bit value
+    /* the assembly passed ccp_seed_lo, ccp_seed_hi and the request's 32-bit value
        in R12-R15; none of the three checks reads them */
-    switch (U8(kwp_c369)) {
-    case 1: ok = Is_CCP_Active(); break;
-    case 2: ok = RetC_1_142(); break;
-    case 0x40: ok = RetC_1_14c(); break;
+    switch (U8(ccp_seed_res)) {
+    case 1: ok = CCP_Key_Ok_Cal(); break;
+    case 2: ok = CCP_Key_Ok_Daq(); break;
+    case 0x40: ok = CCP_Key_Ok_Pgm(); break;
     default: ok = 0; break;
     }
     if (ok != 0) {
-        MASK |= U8(kwp_c369);
-        if (U8(kwp_c369) & 1)
+        MASK |= U8(ccp_seed_res);
+        if (U8(ccp_seed_res) & 1)
             Set_ADDRSEL2_15a();
     }
-    U8(kwp_resp_status2) = MASK;
+    U8(ccp_dto_3) = MASK;
     STATUS = 4;
 }
 
-void _near KWP_Flash_Cmd23_arm(void)
+void _near CCP_Exchange_ID(void)
 {
-    if (SEC < 2) {
+    if (DLC < 2) {
         NRC = 0x31;
         return;
     }
     set_dl(0xCEC6);
-    U8(kwp_resp_status2) = (unsigned char)Flash_Compare_Block((unsigned char *)0xCEC6U, (const unsigned *)0x4C98U);
-    U8(kwp_resp_addr_lo) = 0xD7;
-    U8(kwp_resp_addr_hi) = U8(kwp_c368);
-    U8(kwp_resp_cnt_lo) = MASK ^ U8(kwp_c368);
+    U8(ccp_dto_3) = (unsigned char)Flash_Compare_Block((unsigned char *)0xCEC6U, (const unsigned *)0x4C98U);
+    U8(ccp_dto_4) = 0xD7;
+    U8(ccp_dto_5) = U8(ccp_res_avail);
+    U8(ccp_dto_6) = MASK ^ U8(ccp_res_avail);
     STATUS = 5;
 }
 
-void _near KWP_Flash_Cmd27_arm(void)
+void _near CCP_Get_Version(void)
 {
-    if (SEC < 4) {
+    if (DLC < 4) {
         NRC = 0x31;
         return;
     }
-    U8(kwp_resp_status2) = 2;
-    U8(kwp_resp_addr_lo) = 1;
+    U8(ccp_dto_3) = 2;
+    U8(ccp_dto_4) = 1;
     STATUS = 4;
 }
 
-void _near KWP_Flash_Cmd16_arm(void)
+void _near CCP_Clear_Memory(void)
 {
     NRC = 0x36;
 }
 
-void _near KWP_Flash_Cmd24_arm(void)
+void _near CCP_Program(void)
 {
     NRC = 0x36;
 }
 
-void _near KWP_Flash_Cmd25_arm(void)
+void _near CCP_Move(void)
 {
     NRC = 0x36;
 }
 
-void _near KWP_Flash_Cmd32_arm(void)
+void _near CCP_Diag_Service(void)
 {
     NRC = 0x36;
 }
 
-void _near KWP_Flash_Cmd34_arm(void)
+void _near CCP_Program_6(void)
 {
     NRC = 0x36;
 }
 
 /* ---- the programming routines ---- */
 
-void _near KWP_Flash_Cmd33_RoutineCtrl_ProgErase(void)
+void _near CCP_Action_Service(void)
 {
     unsigned char r;
 
-    if (SEC < 4) {
+    if (DLC < 4) {
         NRC = 0x31;
         return;
     }
@@ -803,12 +833,12 @@ void _near KWP_Flash_Cmd33_RoutineCtrl_ProgErase(void)
     switch (BUF) {
     case 0x12:
         r = Is_BL_Prog_Session();
-        U8(kwp_c367) = r;
+        U8(ccp_action_res) = r;
         if (r == 0)
             _putbit(1, lv_cp_act, 4);
-        set_dl(kwp_c367__addr);
-        U8(kwp_resp_status2) = 1;
-        U8(kwp_resp_addr_lo) = 0xD1;
+        set_dl(ccp_action_res__addr);
+        U8(ccp_dto_3) = 1;
+        U8(ccp_dto_4) = 0xD1;
         break;
     case 0x13:
         if (!TST(lv_cp_act, 4)) {
@@ -816,24 +846,24 @@ void _near KWP_Flash_Cmd33_RoutineCtrl_ProgErase(void)
             return;
         }
         _putbit(1, lv_cp_act, 3);
-        U8(kwp_resp_status2) = 0;
-        U8(kwp_resp_addr_lo) = 0;
+        U8(ccp_dto_3) = 0;
+        U8(ccp_dto_4) = 0;
         break;
     case 0x14:
         if (!(TST(lv_cp_act, 4) && TST(lv_cp_act, 3))) {
             NRC = 0x32;
             return;
         }
-        U8(kwp_c367) = call_to_RSW_from_prog_zone(U8(kwp_cmd_param));
+        U8(ccp_action_res) = call_to_RSW_from_prog_zone(U8(ccp_cro_ctr));
         _putbit(0, lv_cp_act, 3);
-        set_dl(kwp_c367__addr);
-        U8(kwp_resp_status2) = 1;
-        U8(kwp_resp_addr_lo) = 0xD2;
+        set_dl(ccp_action_res__addr);
+        U8(ccp_dto_3) = 1;
+        U8(ccp_dto_4) = 0xD2;
         break;
     default:
         set_dl(0xCEC6);
-        U8(kwp_resp_status2) = (unsigned char)Flash_Compare_Block((unsigned char *)0xCEC6U, (const unsigned *)0x4CCEU);
-        U8(kwp_resp_addr_lo) = 0xD3;
+        U8(ccp_dto_3) = (unsigned char)Flash_Compare_Block((unsigned char *)0xCEC6U, (const unsigned *)0x4CCEU);
+        U8(ccp_dto_4) = 0xD3;
         break;
     }
     STATUS = 5;

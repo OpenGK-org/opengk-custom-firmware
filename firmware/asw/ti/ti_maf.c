@@ -235,9 +235,9 @@ unsigned char KWP_App_Handler_0e46bc(unsigned id, const unsigned char *d)
         if (!TESTER)
             return COND;
         if (*d == 0)
-            ZS_U8(kwp_c360) = 0;
+            ZS_U8(kwp_dtc_mem_sel) = 0;
         else if (*d == 1)
-            ZS_U8(kwp_c360) = 1;
+            ZS_U8(kwp_dtc_mem_sel) = 1;
         return OK;
     default:
         return RANGE;
@@ -274,7 +274,7 @@ unsigned char KWP_App_Handler_0e4d00(unsigned id, const unsigned char *d)
             return LEN;
         if (!TESTER || !IDLE || tco <= c_tco_min_n_asa)
             return COND;
-        ZS_U8(kwp_f38f) = n_sp_is_adj_asa;
+        ZS_U8(n_sp_is_adj_asa_save) = n_sp_is_adj_asa;
         return OK;
     case 0x40:
         DO_REQ(Reset_lv_conf_mis_69a());

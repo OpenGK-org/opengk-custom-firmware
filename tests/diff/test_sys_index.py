@@ -1,6 +1,6 @@
 """asw/sys/sys_index.c against the assembly it replaced (sys_index.a66).
 
-Each function (far). Find_FlashCmd_Index: the table (0A0FA2H, page 28H)
+Each function (far). CCP_Find_DAQ_List: the table (0A0FA2H, page 28H)
 patched in some runs with the id at a random place or absent, the id
 random or one of the table's. Resolve_Paged_Addr: the address's page
 one of the application's DPPs' or random, the offset random. Write_Far_U32:
@@ -40,6 +40,6 @@ def store(rng):
             "R14": rng.getrandbits(16), "R15": rng.getrandbits(16)}
 
 
-TESTS = [Case("Find_FlashCmd_Index", find, returns=("R4",), runs=3000),
+TESTS = [Case("CCP_Find_DAQ_List", find, returns=("R4",), runs=3000),
          Case("Resolve_Paged_Addr", resolve, returns=("R4",), runs=3000),
          Case("Write_Far_U32", store, returns=(), runs=500)]

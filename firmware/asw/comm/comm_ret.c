@@ -5,10 +5,11 @@
  * against the calibration, lv_can_bus_off_err bit 4), the lambda limit's
  * (Diag_Lam_Lim_d1cc, DTC 0D1CCH: the faults that inhibit it, then the
  * coolant temperature against its minimum once the thermostat's diagnosis
- * runs), the catalyst-heating flag, the CCP check and the constant helpers
- * the flash services ask, and ADDRSEL2's setting for the flash routines.
+ * runs), and the CCP's helpers: the seed (a constant, 54454544H; it sets
+ * lv_ch bit 2), the key checks for CAL (unless ccp_e79e bit 14), DAQ and
+ * PGM and SELECT_CAL_PAGE's (always 1), ADDRSEL2's setting on CAL's unlock.
  *
- * All far. Callers read R4 (R4:R5 Calc_CatHeat_State's, which the
+ * All far. Callers read R4 (R4:R5 CCP_Seed's, which the
  * assembly left as 54454544H) or nothing (tools/callers.py). Replaces
  * comm_ret.a66.
  */
@@ -153,28 +154,28 @@ void Diag_Lam_Lim_d1cc(void)
         U16(dtc_ncpl_1_) &= 0xFFFB;
 }
 
-unsigned long Calc_CatHeat_State(void)
+unsigned long CCP_Seed(void)
 {
     _putbit(1, lv_ch, 2);
     return 0x54454544UL;
 }
 
-unsigned Is_CCP_Active(void)
+unsigned CCP_Key_Ok_Cal(void)
 {
     return (U16(ccp_e79e) & 0x4000) == 0;
 }
 
-unsigned RetC_1_142(void)
+unsigned CCP_Key_Ok_Daq(void)
 {
     return 1;
 }
 
-unsigned RetC_1_14c(void)
+unsigned CCP_Key_Ok_Pgm(void)
 {
     return 1;
 }
 
-unsigned RetC_1_156(void)
+unsigned CCP_Cal_Page_Ok(void)
 {
     return 1;
 }

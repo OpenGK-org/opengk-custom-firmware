@@ -35,7 +35,7 @@ void EngIgn_DisableOutputs(void) __asm__("ENGIGN_DISABLEOUTPUTS");
 void Set_Ign_Output_CC6(unsigned r12) __asm__("SET_IGN_OUTPUT_CC6");
 
 /* sys_index.c */
-unsigned Find_FlashCmd_Index(unsigned id) __asm__("FIND_FLASHCMD_INDEX");
+unsigned CCP_Find_DAQ_List(unsigned id) __asm__("CCP_FIND_DAQ_LIST");
 void Write_Far_U32(unsigned sof, unsigned seg, unsigned lo, unsigned hi) __asm__("WRITE_FAR_U32");
 unsigned Resolve_Paged_Addr(unsigned sof, unsigned seg) __asm__("RESOLVE_PAGED_ADDR");
 

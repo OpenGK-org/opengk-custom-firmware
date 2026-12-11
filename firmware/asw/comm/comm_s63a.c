@@ -1,6 +1,6 @@
 /*
- * The NVM block's bytes at 63AH/63BH (kwp_c365, kwp_c366: a pending
- * request and its retry count) with their xor_routine sum at 63CH: the
+ * The NVM block's bytes at 63AH/63BH (ccp_resume, ccp_resume_tries: the
+ * CCP's RESUME request, SET_S_STATUS bit 2, and its retry count) with their xor_routine sum at 63CH: the
  * restore (cleared when lv_ecu_stat bit 2 is set or the sum is wrong; a
  * pending request sets ccp_engine_flags bit 9 and counts its retries, the
  * third clears it) and the save; and the constant 90000H (R4:R5).
@@ -14,8 +14,8 @@
 #include "asw/comm/comm.h"
 #include "bits.h"
 
-#define req ZS_U8(kwp_c365)
-#define tries ZS_U8(kwp_c366)
+#define req ZS_U8(ccp_resume)
+#define tries ZS_U8(ccp_resume_tries)
 
 unsigned long RetC_90000_160(void)
 {
@@ -47,8 +47,8 @@ void NVM_Save_s63a(void)
 {
     volatile unsigned sum;
 
-    nvm_write(0x63A, kwp_c365__addr, 1);
-    nvm_write(0x63B, kwp_c366__addr, 1);
+    nvm_write(0x63A, ccp_resume__addr, 1);
+    nvm_write(0x63B, ccp_resume_tries__addr, 1);
     sum = nvm_sum(0x63A, 2);
     nvm_write(0x63C, (unsigned)&sum, 2);
 }

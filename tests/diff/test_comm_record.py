@@ -4,7 +4,7 @@ The fault memories (0D0D0H, 0CE00H, the index bytes at 0CE8DH) and the
 freeze-frame list (0C3DBH) are random RAM, with status nibbles 1, 2, 8 and
 others. The DTC indexes stay below 60h: the "table" at 5230H (page 28H) is
 code (see diag/diag_by.c), and past that the two images differ, as code
-moved. kwp_c360 is 0, 1 or another byte (R13 then comes back).
+moved. kwp_dtc_mem_sel is 0, 1 or another byte (R13 then comes back).
 """
 import os
 import sys
@@ -23,7 +23,7 @@ def status(rng):
 
 
 def records(rng):
-    v = {ram("kwp_c360"): bytes([rng.choice((0, 0, 1, 1, 2, rng.getrandbits(8)))])}
+    v = {ram("kwp_dtc_mem_sel"): bytes([rng.choice((0, 0, 1, 1, 2, rng.getrandbits(8)))])}
     i = rng.choice((rng.randrange(0, 12), rng.randrange(0, 0x60)))
     k = rng.randrange(0, 0x60)
     for base in (0xD0D0, 0xCE00):

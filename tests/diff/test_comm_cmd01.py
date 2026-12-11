@@ -1,19 +1,18 @@
 """asw/comm/comm_cmd01.c against the assembly it replaced (comm_cmd01.a66,
 comm_flash.a66, comm_flash_2.a66 ... comm_flash_8.a66).
 
-KWP_Flash_Svc_Dispatch (far): the session (kwp_c36b) 1 in most runs, 0
-or random; the command 01H-23H or random; the security level 0-8 around
-each command's; the request bytes (dl_buf, data1-data5 at 0D782H) small,
+CCP_Dispatch (far): ccp_connected 1 in most runs, 0 or random; the
+command 01H-23H or random; the CRO's length 0-8 around each command's; the request bytes (dl_buf, data1-data5 at 0D782H) small,
 0 or random, shaped per command in some runs: the download address
-(kwp_dl_addr/kwp_dl_count, a linear address) in the regions of the code
+(ccp_mta0_lo/ccp_mta0_hi, a linear address) in the regions of the code
 flash's tables at 4CF2H/4D1AH, in RAM where the writes are compared
 (0CED4H-0CED7H for a download; any of the RAM ranges for an upload) or
 the calibration, or anywhere the images agree (the calibration, RAM; not
 the bootloader since it is being rewritten, Phase 4); the region mask's bits, lv_cp_act's, the DAQ
-lists' states and their ODTs, the CCP calls' state (kwp_c369, kwp_c368)
+lists' states and their ODTs, the CCP calls' state (ccp_seed_res, ccp_res_avail)
 random or the values looked for. The callees (the region and CRC
 checks, Interp_Scale_Buffer, the bootloader's session check) as they
-are. KWP_Init_Resp and Task_Queue_Requests (far): their flags random, the
+are. CCP_Start and Task_Queue_Requests (far): their flags random, the
 event queues full or not. Interp_Scale_Buffer's calls are recorded:
 it writes the flash, which isn't compared. The word at 0A0CE2H (the
 identification record's page) is patched to the original's 28H in both
@@ -106,25 +105,25 @@ def svc(rng):
     if c36b == 0 and rng.random() < 0.7:            # before the session: 01H/05H, the session request
         cmd = rng.choice((1, 5))
         req[0], req[1] = rng.choice(((1, 0), (1, 0), (0, 1), (2, 0)))
-    v.update({ram("kwp_c36b"): b(c36b),
-              ram("kwp_cmd_id"): b(cmd),
-              ram("kwp_sec_level"): b(rng.choice((lvl, lvl, lvl - 1, lvl + 1, 8, rng.randint(0, 9)))),
+    v.update({ram("ccp_connected"): b(c36b),
+              ram("ccp_cro_cmd"): b(cmd),
+              ram("ccp_cro_dlc"): b(rng.choice((lvl, lvl, lvl - 1, lvl + 1, 8, rng.randint(0, 9)))),
               REQ: bytes(req),
-              ram("kwp_dl_addr"): w(a), ram("kwp_dl_count"): w(a >> 16),
-              ram("kwp_dl_mask"): b(rng.choice((0xFF, 0x43, 0x41, 0x02, 0x40, rng.getrandbits(8)))),
+              ram("ccp_mta0_lo"): w(a), ram("ccp_mta0_hi"): w(a >> 16),
+              ram("ccp_prot_mask"): b(rng.choice((0xFF, 0x43, 0x41, 0x02, 0x40, rng.getrandbits(8)))),
               ram("lv_cp_act"): w(rng.getrandbits(16)),
               ram("ccp_engine_flags"): w(rng.getrandbits(16)),
-              ram("kwp_e1ba"): w(rng.choice((0x3F, rng.getrandbits(16)))),
-              ram("kwp_c369"): b(rng.choice((1, 2, 0x40, 0, rng.getrandbits(8)))),
-              ram("kwp_c368"): b(rng.choice((0x43, 2, 0xFF, rng.getrandbits(8)))),
-              ram("kwp_c36d"): b(rng.randint(0, 5)), ram("kwp_c36e"): b(rng.randint(0, 8)),
-              ram("kwp_c36f"): b(rng.choice((0, 1, 2, 6, 7, rng.getrandbits(8)))),
+              ram("ccp_daq_size_msk"): w(rng.choice((0x3F, rng.getrandbits(16)))),
+              ram("ccp_seed_res"): b(rng.choice((1, 2, 0x40, 0, rng.getrandbits(8)))),
+              ram("ccp_res_avail"): b(rng.choice((0x43, 2, 0xFF, rng.getrandbits(8)))),
+              ram("ccp_daq_ptr_list"): b(rng.randint(0, 5)), ram("ccp_daq_ptr_odt"): b(rng.randint(0, 8)),
+              ram("ccp_daq_ptr_elem"): b(rng.choice((0, 1, 2, 6, 7, rng.getrandbits(8)))),
               0xE50C: lists, 0xE1BC: odts})
     if cmd == 22 and rng.random() < 0.6:            # the ODT entry the request extends, full or not
         k, f = rng.randrange(6), rng.randint(0, 7)
         e = rng.randrange(ODT_N[k])
         n = req[0]
-        v[ram("kwp_c36d")], v[ram("kwp_c36e")], v[ram("kwp_c36f")] = b(k), b(e), b(f)
+        v[ram("ccp_daq_ptr_list")], v[ram("ccp_daq_ptr_odt")], v[ram("ccp_daq_ptr_elem")] = b(k), b(e), b(f)
         lists = bytearray(lists)
         lists[8 * k] = 0
         v[0xE50C] = bytes(lists)
@@ -139,7 +138,7 @@ def svc(rng):
 
 def init(rng):
     v = queues(rng)
-    v.update({ram("ccp_e79e"): w(rng.getrandbits(16)), ram("kwp_c365"): b(rng.choice((0, 1, rng.getrandbits(8)))),
+    v.update({ram("ccp_e79e"): w(rng.getrandbits(16)), ram("ccp_resume"): b(rng.choice((0, 1, rng.getrandbits(8)))),
               0xE50C: bytes(rng.choice((0, 1, 3, rng.getrandbits(8))) for _ in range(48))})
     return v
 
@@ -150,6 +149,6 @@ def log(rng):
     return v
 
 
-TESTS = [Case("KWP_Flash_Svc_Dispatch", svc, returns=(), runs=20000, watch=("INTERP_SCALE_BUFFER",)),
-         Case("KWP_Init_Resp", init, returns=(), runs=1000),
+TESTS = [Case("CCP_Dispatch", svc, returns=(), runs=20000, watch=("INTERP_SCALE_BUFFER",)),
+         Case("CCP_Start", init, returns=(), runs=1000),
          Case("Task_Queue_Requests", log, returns=(), runs=500)]

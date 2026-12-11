@@ -10,7 +10,7 @@
  * CAN message objects' states reset; the negative response; the
  * checksum when the session asks for it; and the CAN layer's callbacks
  * (L_A65BE ... L_A664A, entries of the tables at 0A22B0H-0A2408H): the
- * KWP request copied from the CCP message at 0D740H, the scheduler
+ * CRO copied from the received message at 0D740H for CCP_Dispatch, the scheduler
  * flags, the transport layer's receive and send, the CCP connect.
  *
  * All far. Callers read nothing afterwards beyond R6-R9 and RL4
@@ -63,15 +63,15 @@ void L_A65BE(void)
     U8(ccp_svc_cmd) = 0x28;
     U8(ccp_svc_param) = 0;
     CCP_Svc_Prog_DAQ(MSG);
-    U8(kwp_sec_level) = U8(ccp_svc_sec_level);
-    U8(kwp_cmd_id) = U8(ccp_svc_arg);
-    U8(kwp_cmd_param) = U8(ccp_svc_cmd_param);
-    U8(kwp_dl_buf) = U8(ccp_svc_dl_buf);
-    U8(kwp_dl_data1) = U8(ccp_svc_dl_data1);
-    U8(kwp_dl_data2) = U8(ccp_svc_dl_data2);
-    U8(kwp_dl_data3) = U8(ccp_svc_dl_data3);
-    U8(kwp_dl_data4) = U8(ccp_svc_dl_data4);
-    U8(kwp_dl_data5) = U8(ccp_svc_dl_data5);
+    U8(ccp_cro_dlc) = U8(ccp_rx_dlc);
+    U8(ccp_cro_cmd) = U8(ccp_rx_0);
+    U8(ccp_cro_ctr) = U8(ccp_rx_1);
+    U8(ccp_cro_2) = U8(ccp_rx_2);
+    U8(ccp_cro_3) = U8(ccp_rx_3);
+    U8(ccp_cro_4) = U8(ccp_rx_4);
+    U8(ccp_cro_5) = U8(ccp_rx_5);
+    U8(ccp_cro_6) = U8(ccp_rx_6);
+    U8(ccp_cro_7) = U8(ccp_rx_7);
     sched(0);
 }
 
@@ -118,7 +118,7 @@ unsigned char CCP_DAQ_BuildDTO(const unsigned char *odt, unsigned k, unsigned n)
     if (cnt != 0) {
         U8(ccp_svc_cmd) = 0x26;
         U8(ccp_svc_param) = DAQ(k, 3);
-        U16(ccp_svc_arg) = obj;
+        U16(ccp_rx_0) = obj;
         for (o = obj; cnt != 0 && n != 0; o += 12, cnt--) {
             unsigned char *d;
             const unsigned *a;
@@ -159,7 +159,7 @@ unsigned char CCP_DAQ_BuildDTO(const unsigned char *odt, unsigned k, unsigned n)
         U8(ccp_dto_err11) = 5;
         U8(ccp_svc_cmd) = 0x26;
         U8(ccp_svc_param) = 3;
-        U16(ccp_svc_arg) = ccp_dto_err0__addr;
+        U16(ccp_rx_0) = ccp_dto_err0__addr;
         CCP_Svc_Prog_DAQ(MSG);
     }
     return (unsigned char)n;
@@ -182,17 +182,17 @@ void KWP_Build_NegResponse(void)
 {
     U8(ccp_svc_cmd) = 0x26;
     U8(ccp_svc_param) = 3;
-    U16(ccp_svc_arg) = kwp_nrsp0__addr;
+    U16(ccp_rx_0) = kwp_nrsp0__addr;
     U16(kwp_nrsp0) = 0;
     U8(kwp_nrsp_len) = 1;
-    U8(kwp_nrsp_pad) = U8(kwp_resp_pad);
-    U8(kwp_nrsp_nrc) = U8(kwp_nrc_D78B);
-    U8(kwp_nrsp_cmd) = U8(kwp_resp_cmd_echo);
-    U8(kwp_nrsp_status) = U8(kwp_resp_status2);
-    U8(kwp_nrsp_addr_lo) = U8(kwp_resp_addr_lo);
-    U8(kwp_nrsp_addr_hi) = U8(kwp_resp_addr_hi);
-    U8(kwp_nrsp_cnt_lo) = U8(kwp_resp_cnt_lo);
-    U8(kwp_nrsp_cnt_hi) = U8(kwp_resp_cnt_hi);
+    U8(kwp_nrsp_pad) = U8(ccp_dto_pid);
+    U8(kwp_nrsp_nrc) = U8(ccp_dto_err);
+    U8(kwp_nrsp_cmd) = U8(ccp_dto_ctr);
+    U8(kwp_nrsp_status) = U8(ccp_dto_3);
+    U8(kwp_nrsp_addr_lo) = U8(ccp_dto_4);
+    U8(kwp_nrsp_addr_hi) = U8(ccp_dto_5);
+    U8(kwp_nrsp_cnt_lo) = U8(ccp_dto_6);
+    U8(kwp_nrsp_cnt_hi) = U8(ccp_dto_7);
     U8(kwp_nrsp_end) = 5;
 }
 
