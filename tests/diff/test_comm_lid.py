@@ -1,4 +1,4 @@
-"""asw/bitasm.c against the assembly it replaced (bitasm.a66).
+"""asw/comm/comm_lid.c against the assembly it replaced (bitasm.a66).
 
 SID 21h's local identifiers: each supported one (and random ones), LID
 90h's index 0-6; the status bits random, the values scaled from random

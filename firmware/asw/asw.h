@@ -30,7 +30,7 @@ void Backup_ER_Adapt_Seg(void) __asm__("BACKUP_ER_ADAPT_SEG");
 void Init_DTC_Shadow_Table(void) __asm__("INIT_DTC_SHADOW_TABLE");
 void NVM_Save_s3da(void) __asm__("NVM_SAVE_S3DA");
 
-/* bitasm.c */
+/* comm/comm_lid.c */
 unsigned char Calc_Inh_IV_AS(unsigned char lid) __asm__("CALC_INH_IV_AS");
 unsigned KWP_App_IOControl_By_LocalId(unsigned char lid, unsigned char *out)
     __asm__("KWP_APP_IOCONTROL_BY_LOCALID");
