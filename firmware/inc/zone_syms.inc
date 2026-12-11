@@ -2363,7 +2363,7 @@ maf_kgh                      EQU  0CC56H
 maf_dif                      EQU  0CC58H
 ;@a2l MEASUREMENT UWORD conv=cv_mg_per_stk_2 fmt=6.2
 maf_mmv                      EQU  0CC5AH
-lv_maf_cc5b                  EQU  0CC5BH
+maf_mmv_byte_1_              EQU  0CC5BH
 ;@a2l MEASUREMENT SWORD conv=cv_hpa_per_ms_2 fmt=7.3
 map_egr_drv1                 EQU  0CC5CH
 ;@a2l MEASUREMENT UWORD conv=cv_hpa fmt=7.2
@@ -2998,7 +2998,7 @@ temp_dif_lsh_up_obd2         EQU  0D042H
 rate_rbm_lsh_up_obd2         EQU  0D044H
 mis_crank_seg                EQU  0D046H
 mis_maf_in                   EQU  0D048H
-diag_d049                    EQU  0D049H
+mis_maf_in_byte_1_           EQU  0D049H
 ;@a2l MEASUREMENT SWORD conv=cv_us fmt=6.0
 er_av                        EQU  0D04AH
 ;@a2l MEASUREMENT SWORD conv=cv_us fmt=6.0
@@ -4054,13 +4054,13 @@ obd_f6ae                     EQU  0F6AEH
 obd_f6af                     EQU  0F6AFH
 ;@a2l MEASUREMENT UWORD conv=cv_degcrk_20 fmt=7.3
 cam_ref_ivvt_in_1            EQU  0F6D0H
-g_f6d1                       EQU  0F6D1H
+cam_ref_ivvt_in_1_byte_1_    EQU  0F6D1H
 ;@a2l MEASUREMENT UWORD conv=cv_degcrk_20 fmt=7.3
 cam_ref_ivvt_in_lst_1        EQU  0F6D2H
-g_f6d3                       EQU  0F6D3H
+cam_ref_ivvt_in_lst_1_byte_1_ EQU  0F6D3H
 ;@a2l MEASUREMENT SWORD conv=cv_degcrk_18 fmt=7.3
 cam_ad_ivvt_in_1             EQU  0F6D4H
-g_f6d5                       EQU  0F6D5H
+cam_ad_ivvt_in_1_byte_1_     EQU  0F6D5H
 ;@a2l MEASUREMENT UWORD conv=cv_degcrk_s_2
 cam_dif_int_save_ivvt_in_1   EQU  0F6D6H
 diag_f6d8                    EQU  0F6D8H
@@ -4328,7 +4328,7 @@ t_pu                         EQU  0F84AH
 ;@a2l MEASUREMENT UWORD conv=cv_s_4 fmt=6.2
 t_min_pu                     EQU  0F84CH
 maf_mmv_dif                  EQU  0F84EH
-lv_maf_f84f                  EQU  0F84FH
+maf_mmv_dif_byte_1_          EQU  0F84FH
 ctr_bol_st                   EQU  0F850H
 ;@a2l MEASUREMENT UWORD conv=cv_none fmt=5.0
 ecu_diag_sf_word             EQU  0F852H

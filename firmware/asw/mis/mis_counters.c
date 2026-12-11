@@ -255,7 +255,7 @@ void Calc_Mis_Rate_Err(void)
             unsigned char f, s;
 
             Get_IP_Byte_Y_Axis(CAL_AT(sst_n_kf_wf_auss_a), U16(mis_crank_seg) >> 5);
-            Get_IP_Byte_X_Axis(CAL_AT(sst_lm_kf_wf_auss_a), U8(diag_d049));
+            Get_IP_Byte_X_Axis(CAL_AT(sst_lm_kf_wf_auss_a), U8(mis_maf_in_byte_1_));
             f = Get_IP_Byte_3D_Table(CAL_AT(ip_mis_a_fac__n__maf));
             s = U8(seg_nr_er);
             CNT_A[s] += f;

@@ -260,7 +260,7 @@ void _near Calc_ER_Av_Seg(void)
 static u8 fac(unsigned off, unsigned pag)
 {
     Get_Byte_Y_Axis(CAL_AT(ldpm_n_32__fac_er), ZS_U16(mis_crank_seg) >> 5);
-    Get_Byte_X_Axis(CAL_AT(ldpm_maf_hb__fac_er), ZS_U8(diag_d049));
+    Get_Byte_X_Axis(CAL_AT(ldpm_maf_hb__fac_er), ZS_U8(mis_maf_in_byte_1_));
     return (u8)Read_Byte_Far_Scaled(off, pag);
 }
 

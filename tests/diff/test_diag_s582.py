@@ -2,7 +2,7 @@
 
 The NVM block (nvm_blk_off/f892) is in RAM (page 3, 0D400H; the offset's
 bits 14/15 either way), its 26h bytes at 582H random. The cam reference's
-high byte (g_f6d1) around the initial one (c_cam_ini_in) +/-
+high byte (cam_ref_ivvt_in_1_byte_1_) around the initial one (c_cam_ini_in) +/-
 c_cam_hys_ref_ivvt, the other byte equal or not, the pending flag and
 tolerance 0 or not, so both sets of copies are saved. Every elevated
 write is compared (watch), the sum's bytes too; the recorded source
@@ -32,7 +32,7 @@ def inputs(rng):
     return {ram("nvm_blk_off"): ((BLK & 0x3FFF) | rng.choice((0, 0x4000, 0xC000))).to_bytes(2, "little"),
             ram("nvm_blk_pag"): (3).to_bytes(2, "little"),
             BLK + 0x582: bytes(rng.getrandbits(8) for _ in range(0x26)),
-            ram("g_f6d1"): b(ref), ram("g_f6d3"): b(rng.choice((ref, rng.getrandbits(8)))),
+            ram("cam_ref_ivvt_in_1_byte_1_"): b(ref), ram("cam_ref_ivvt_in_lst_1_byte_1_"): b(rng.choice((ref, rng.getrandbits(8)))),
             ram("lv_cam_ad_save_in_1"): b(rng.choice((0, 1, rng.getrandbits(8)))),
             ram("lv_cam_ad_avl_nvmy_ivvt"): rng.getrandbits(16).to_bytes(2, "little"),
             "cal": {cal("c_cam_ini_in"): b(ini), cal("c_cam_hys_ref_ivvt"): b(hys),

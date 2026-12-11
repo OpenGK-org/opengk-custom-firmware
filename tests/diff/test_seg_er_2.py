@@ -185,7 +185,7 @@ def diag_iv(rng):
     return {ram("mis_er_cyl_bit"): b(rng.choice((1, 2, 4, 8))), ram("mis_state_er"): b(rng.getrandbits(8)),
             ram("igc_diag_mis"): b(rng.choice((0x0F, rng.getrandbits(8)))),
             ram("iv_diag_mis"): b(rng.getrandbits(8)), ram("mis_crank_seg"): w(rng.getrandbits(16)),
-            ram("diag_d049"): b(rng.getrandbits(8))}
+            ram("mis_maf_in_byte_1_"): b(rng.getrandbits(8))}
 
 
 TESTS = [Case("Mul_Div_S16", muldiv, returns=("R4",), near=True, runs=3000),

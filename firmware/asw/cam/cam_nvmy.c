@@ -98,8 +98,8 @@ void Restore_Cam_Ad_NVM(void)
     }
     lv_cam_ad_save_in_1 = NVM_U8(0x5A6);
     ZS_U8(cam_ad_save_nvm) = NVM_U8(0x5A6);
-    cam_rise_av = edge(Sat_Add_U16_FFFF(ZS_U8(g_f6d1), 0xA0 - (int)ZS_S8(g_f6d5)));
-    cam_fall_av = edge(Sat_Add_U16_FFFF(ZS_U8(g_f6d1), 0x460));
+    cam_rise_av = edge(Sat_Add_U16_FFFF(ZS_U8(cam_ref_ivvt_in_1_byte_1_), 0xA0 - (int)ZS_S8(cam_ad_ivvt_in_1_byte_1_)));
+    cam_fall_av = edge(Sat_Add_U16_FFFF(ZS_U8(cam_ref_ivvt_in_1_byte_1_), 0x460));
     ZS_U8(cam_fall_av_z) = cam_fall_av;
     ZS_U8(cam_rise_av_z) = cam_rise_av;
 }

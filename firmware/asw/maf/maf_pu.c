@@ -5,8 +5,7 @@
  * start tolerance are reached), part load (0), power up (1, its timer
  * t_pu against t_min_pu), power-up cut (2) and idle (cdn bit 14), with the
  * minimum speed for leaving idle (n_min_pl_cond), and the idle time t_is
- * at standstill. Replaces maf_pu.a66. lv_maf_f84f and lv_maf_cc5b are the
- * high bytes of maf_mmv_dif and maf_mmv. Callers read no registers
+ * at standstill. Replaces maf_pu.a66. Callers read no registers
  * afterwards (tools/callers.py).
  */
 #include <c166.h>
@@ -247,8 +246,8 @@ void Calc_MAF_Dif_CH_Cond(void)
         }
         ZS_U16(maf_mmv_dif) = Sat_Sub_U16(maf_mmv, maf_word);
         Get_IP_Byte_Y_Axis(CAL_AT(sst_n_kf_lm_gmw_s), n_32);
-        if (TST(lv_err_tps_det, 7) && tco > c_tco_min_pu && ZS_U8(lv_maf_f84f) > c_maf_mmv_dif_min_pu &&
-            Get_IP_Byte_2D_Table(CAL_AT(ip_maf_mmv_min_pu__n)) < ZS_U8(lv_maf_cc5b) &&
+        if (TST(lv_err_tps_det, 7) && tco > c_tco_min_pu && ZS_U8(maf_mmv_dif_byte_1_) > c_maf_mmv_dif_min_pu &&
+            Get_IP_Byte_2D_Table(CAL_AT(ip_maf_mmv_min_pu__n)) < ZS_U8(maf_mmv_byte_1_) &&
             (n_32 >= c_n_min_lgrd_pu || n_grd > c_n_grd_min_pu))
             _putbit(1, lv_pl, 6);
         _putbit(0, lv_pl, 0);

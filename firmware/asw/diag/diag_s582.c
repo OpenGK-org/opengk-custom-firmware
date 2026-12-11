@@ -36,7 +36,7 @@ static int moved(unsigned char ref, unsigned char other, unsigned char tol, unsi
 void NVM_Save_s582_CamAd(void)
 {
     volatile unsigned sum;
-    int m = moved(ZS_U8(g_f6d1), ZS_U8(g_f6d3), c_tol_tooth_off_cam_in, c_cam_ini_in, lv_cam_ad_save_in_1);
+    int m = moved(ZS_U8(cam_ref_ivvt_in_1_byte_1_), ZS_U8(cam_ref_ivvt_in_lst_1_byte_1_), c_tol_tooth_off_cam_in, c_cam_ini_in, lv_cam_ad_save_in_1);
 
     _putbit(m, lv_cam_ad_avl_nvmy_ivvt, 3);
     if (!m) {

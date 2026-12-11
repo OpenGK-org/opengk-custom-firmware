@@ -5,8 +5,8 @@ it (see test_ivvt_cam_3); the measurement at +14H and the previous two
 near each other so the differences fall on both sides of the limits (set
 in calibration), the request counter 0, 1 or random. The NVM block
 (nvm_blk_off/f892) in RAM at 0D400H (the offset's bits 14/15 either way):
-26H bytes at 582H mostly with their xor_routine sum at 5A8H; g_f6d1,
-g_f6d5 and the reference correction drawn so both edge averages meet 0.
+26H bytes at 582H mostly with their xor_routine sum at 5A8H; cam_ref_ivvt_in_1_byte_1_,
+cam_ad_ivvt_in_1_byte_1_ and the reference correction drawn so both edge averages meet 0.
 Calc_Cam_Ref_Edges and the reset path run IVVT_Save_CamDif as it is.
 """
 import os
@@ -43,7 +43,7 @@ def inputs(rng):
             ram("ctr_cam_req_ad_ext"): b(rng.choice((0, 1, rng.getrandbits(8)))),
             ram("nvm_blk_off"): w((BLK & 0x3FFF) | rng.choice((0, 0x4000, 0xC000))), ram("nvm_blk_pag"): w(3),
             BLK + 0x582: data + w(s),
-            ram("g_f6d1"): b(f6d1), ram("g_f6d5"): b(rng.getrandbits(8)),
+            ram("cam_ref_ivvt_in_1_byte_1_"): b(f6d1), ram("cam_ad_ivvt_in_1_byte_1_"): b(rng.getrandbits(8)),
             ram("conf_ad_rst"): b(rng.choice((0, 0, 1))),
             ram("lv_pl"): w(rng.getrandbits(16)), ram("can_fd58"): w(rng.getrandbits(16) & ~4),
             ram("lv_cam_ad_avl_nvmy_ivvt"): w(rng.getrandbits(16)), ram("lv_dc_rbm"): w(rng.getrandbits(16)),
