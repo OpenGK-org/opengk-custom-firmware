@@ -8,7 +8,7 @@ $INCLUDE (REG167.INC)
 $INCLUDE (zone_syms.inc)
 
 PUBLIC  L_A7370, L_A7A3A
-PUBLIC  CC14INT_handler, CallVia_368, Set_Output_CC24
+PUBLIC  CC14INT_handler, CC24INT_handler, Set_Output_CC24
 PUBLIC  Meas_Seg_Period_T5
 
 S_SYS_CRANK SECTION CODE
@@ -473,8 +473,8 @@ L_A7364:                 ; 0xa7364
         POP CP
         RETI
 
-; ======== CallVia_368  (@0xa7368) ========
-CallVia_368:
+; ======== CC24INT_handler  (@0xa7368) ========
+CC24INT_handler:
         SCXT CP,#DATA16 0FBEAH
         NOP
         JMPI cc_UC,[R4]                    ;@reloc-ok bank code pointer, set symbolically

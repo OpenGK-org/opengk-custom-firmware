@@ -49,8 +49,8 @@ Reset_S0TIC        EQU  002B8H
 SMARTRA_asc0_rx_isr    EQU  002BCH
 Reset_S0EIC        EQU  002C0H
 SetBits_SSCTIC     EQU  002C4H
-CallVia_62e            EQU  002C8H
-CallVia_71e            EQU  002CCH
+SSCRINT_handler        EQU  002C8H
+SSCEINT_handler        EQU  002CCH
 CC16INT_handler        EQU  002D0H
 CC17INT_handler        EQU  002D4H
 SpinHalt_a02d8         EQU  002D8H
@@ -59,7 +59,7 @@ SpinHalt_a02e0         EQU  002E0H
 CC21INT_handler        EQU  002E4H
 CC22INT_handler        EQU  002E8H
 SpinHalt_a02ec         EQU  002ECH
-CallVia_368            EQU  002F0H
+CC24INT_handler        EQU  002F0H
 CC25INT_handler        EQU  002F4H
 Calc_MAF_Base          EQU  002F8H
 CC27INT_handler        EQU  002FCH
@@ -184,8 +184,8 @@ BOOTLOW SECTION CODE AT 00000H
         JMPS 00AH,SMARTRA_asc0_rx_isr           ; trap 2Bh
         JMPS 00AH,Reset_S0EIC               ; trap 2Ch
         JMPS 00AH,SetBits_SSCTIC            ; trap 2Dh
-        JMPS 00AH,CallVia_62e                   ; trap 2Eh
-        JMPS 00AH,CallVia_71e                   ; trap 2Fh
+        JMPS 00AH,SSCRINT_handler               ; trap 2Eh
+        JMPS 00AH,SSCEINT_handler               ; trap 2Fh
         JMPS 00AH,CC16INT_handler               ; trap 30h
         JMPS 00AH,CC17INT_handler               ; trap 31h
         JMPS 00AH,SpinHalt_a02d8                ; trap 32h
@@ -194,7 +194,7 @@ BOOTLOW SECTION CODE AT 00000H
         JMPS 00AH,CC21INT_handler               ; trap 35h
         JMPS 00AH,CC22INT_handler               ; trap 36h
         JMPS 00AH,SpinHalt_a02ec                ; trap 37h
-        JMPS 00AH,CallVia_368                   ; trap 38h
+        JMPS 00AH,CC24INT_handler               ; trap 38h
         JMPS 00AH,CC25INT_handler               ; trap 39h
         JMPS 00AH,Calc_MAF_Base                 ; trap 3Ah
         JMPS 00AH,CC27INT_handler               ; trap 3Bh

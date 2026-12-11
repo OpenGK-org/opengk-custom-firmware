@@ -2257,16 +2257,16 @@ T_A25B4:
         DW      SOF L_AB57C          ; 0xA25B8
         DW      SOF L_AB5E6          ; 0xA25BA
 
-; jump table of CallVia_62e (asw/sys/sys_call.a66): entries are offsets in its 64 KB segment
-;@jumptable CallVia_62e
+; jump table of SSCRINT_handler (asw/sys/sys_call.a66): entries are offsets in its 64 KB segment
+;@jumptable SSCRINT_handler
 T_A25BC:
         DW      SOF L_AB63A          ; 0xA25BC
         DW      SOF L_AB660          ; 0xA25BE
         DW      SOF L_AB6B4          ; 0xA25C0
         DW      SOF L_AB6E8          ; 0xA25C2
 
-; jump table of CallVia_71e (asw/sys/sys_call.a66): entries are offsets in its 64 KB segment
-;@jumptable CallVia_71e
+; jump table of SSCEINT_handler (asw/sys/sys_call.a66): entries are offsets in its 64 KB segment
+;@jumptable SSCEINT_handler
 T_A25C4:
         DW      SOF L_AB72A          ; 0xA25C4
         DW      SOF L_AB73A          ; 0xA25C6

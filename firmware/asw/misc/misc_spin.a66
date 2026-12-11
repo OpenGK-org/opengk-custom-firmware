@@ -11,8 +11,8 @@ PUBLIC  ADCINT_handler_02B0, Acq_Crank_Segment_02A8, CAN_push_message_into_buffe
 PUBLIC  CC13INT_handler_0284, CC14INT_handler_0288, CC15INT_handler_028C, CC16INT_handler_02D0, CC17INT_handler_02D4, CC19INT_handler_02DC
 PUBLIC  CC1INT_Handler_0254, CC21INT_handler_02E4, CC22INT_handler_02E8, CC25INT_handler_02F4, CC27INT_handler_02FC, CC29INT_handler_0320
 PUBLIC  CC2INT_Handler_0258, CC30INT_handler_0324, CC3INT_Handler_025C, CC4INT_handler_0260, CC5INT_handler_0264, CC6INT_handler_0268
-PUBLIC  CC7INT_Handler_026C, CC8INT_handler_0270, CC9INT_handler_0274, CRINT_handler_02AC, Calc_MAF_Base_02F8, CallVia_368_02F0
-PUBLIC  CallVia_62e_02C8, CallVia_71e_02CC, EngOut_Scheduler_03AC, Trap_Crank_Restart_0390, T1INT_handler_0294, T8INT_handler_0308
+PUBLIC  CC7INT_Handler_026C, CC8INT_handler_0270, CC9INT_handler_0274, CRINT_handler_02AC, Calc_MAF_Base_02F8, CC24INT_handler_02F0
+PUBLIC  SSCRINT_handler_02C8, SSCEINT_handler_02CC, EngOut_Scheduler_03AC, Trap_Crank_Restart_0390, T1INT_handler_0294, T8INT_handler_0308
 PUBLIC  Reset_CC28IC_f26_0300, Reset_S0EIC_e4e_02C0, Reset_S0TBIC_e40_032C, Reset_S0TIC_e34_02B8, SMARTRA_asc0_rx_isr_02BC, SetBits_SSCTIC_7aa_02C4
 PUBLIC  SpinHalt_a0214, SpinHalt_a021c, SpinHalt_a0224, SpinHalt_a022c, SpinHalt_a0230, SpinHalt_a0234
 PUBLIC  SpinHalt_a023c, SpinHalt_a0240, SpinHalt_a0244, SpinHalt_a0248, SpinHalt_a024c, SpinHalt_a0290
@@ -34,8 +34,8 @@ EXTERN  CC19INT_handler:NEAR, CC1INT_Handler:NEAR, CC21INT_handler:NEAR, CC22INT
 EXTERN  CC25INT_handler:NEAR, CC27INT_handler:NEAR, CC29INT_handler:NEAR, CC2INT_Handler:NEAR
 EXTERN  CC30INT_handler:NEAR, CC3INT_Handler:NEAR, CC4INT_handler:NEAR, CC5INT_handler:NEAR
 EXTERN  CC6INT_handler:NEAR, CC7INT_Handler:NEAR, CC8INT_handler:NEAR, CC9INT_handler:NEAR
-EXTERN  CRINT_handler:NEAR, Calc_MAF_Base:NEAR, CallVia_368:NEAR, CallVia_62e:NEAR
-EXTERN  CallVia_71e:NEAR, Ctl_PWM3_Output:NEAR, EngOut_Scheduler:NEAR, Trap_Crank_Restart:NEAR
+EXTERN  CRINT_handler:NEAR, Calc_MAF_Base:NEAR, CC24INT_handler:NEAR, SSCRINT_handler:NEAR
+EXTERN  SSCEINT_handler:NEAR, Ctl_PWM3_Output:NEAR, EngOut_Scheduler:NEAR, Trap_Crank_Restart:NEAR
 EXTERN  T1INT_handler:NEAR, T8INT_handler:NEAR, Reset_CC28IC_f26:NEAR, Reset_S0EIC:NEAR
 EXTERN  Reset_S0TBIC:NEAR, Reset_S0TIC:NEAR, SMARTRA_asc0_rx_isr:NEAR, SetBits_SSCTIC:NEAR
 EXTERN  T4INT_handler:NEAR, T5INT_handler:NEAR, XP2INT_handler:NEAR
@@ -210,13 +210,13 @@ Reset_S0EIC_e4e_02C0:
 SetBits_SSCTIC_7aa_02C4:
         JMPS SEG SetBits_SSCTIC, SOF SetBits_SSCTIC
 
-; ======== CallVia_62e  (@0xa02c8) ========
-CallVia_62e_02C8:
-        JMPS SEG CallVia_62e, SOF CallVia_62e
+; ======== SSCRINT_handler  (@0xa02c8) ========
+SSCRINT_handler_02C8:
+        JMPS SEG SSCRINT_handler, SOF SSCRINT_handler
 
-; ======== CallVia_71e  (@0xa02cc) ========
-CallVia_71e_02CC:
-        JMPS SEG CallVia_71e, SOF CallVia_71e
+; ======== SSCEINT_handler  (@0xa02cc) ========
+SSCEINT_handler_02CC:
+        JMPS SEG SSCEINT_handler, SOF SSCEINT_handler
 
 ; ======== CC16INT_handler  (@0xa02d0) ========
 CC16INT_handler_02D0:
@@ -250,9 +250,9 @@ CC22INT_handler_02E8:
 SpinHalt_a02ec:
         JMPS SEG SpinHalt_a02ec, SOF SpinHalt_a02ec
 
-; ======== CallVia_368  (@0xa02f0) ========
-CallVia_368_02F0:
-        JMPS SEG CallVia_368, SOF CallVia_368
+; ======== CC24INT_handler  (@0xa02f0) ========
+CC24INT_handler_02F0:
+        JMPS SEG CC24INT_handler, SOF CC24INT_handler
 
 ; ======== CC25INT_handler  (@0xa02f4) ========
 CC25INT_handler_02F4:

@@ -316,3 +316,9 @@ KWP_App_Handler_0e46bc KWP_IO_Output_Test
 KWP_App_Handler_0e4d00 KWP_IO_Reset_Config
 Delay_Loop_da664 Delay_Loop
 Check_Threshold_a6580 Check_Threshold
+CallVia_368 CC24INT_handler
+CallVia_368_02F0 CC24INT_handler_02F0
+CallVia_62e SSCRINT_handler
+CallVia_71e SSCEINT_handler
+CallVia_62e_02C8 SSCRINT_handler_02C8
+CallVia_71e_02CC SSCEINT_handler_02CC

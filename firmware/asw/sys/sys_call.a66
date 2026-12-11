@@ -6,7 +6,7 @@ $SEGMENTED
 $INCLUDE (REG167.INC)
 $INCLUDE (zone_syms.inc)
 
-PUBLIC  Calc_MAF_Base, CallVia_62e, CallVia_71e, XP2INT_handler
+PUBLIC  Calc_MAF_Base, SSCRINT_handler, SSCEINT_handler, XP2INT_handler
 PUBLIC  L_AB4B8, L_AB4F4, L_AB57C, L_AB5E6, L_AB63A, L_AB660
 PUBLIC  L_AB6B4, L_AB6E8, L_AB72A, L_AB73A, L_AB75C, L_AB77E
 PUBLIC  L_ABA32, L_ABA4E, L_ABA7E, L_ABAA0, L_ABAD0, L_ABB00
@@ -160,8 +160,8 @@ L_AB62A:                 ; 0xab62a
         POP CP
         RETI
 
-; ======== CallVia_62e  (@0xab62e) ========
-CallVia_62e:
+; ======== SSCRINT_handler  (@0xab62e) ========
+SSCRINT_handler:
         SCXT CP,#DATA16 0FC44H
         NOP
         MOV R0,[R5+#065BCH]
@@ -266,8 +266,8 @@ L_AB71A:                 ; 0xab71a
         POP CP
         RETI
 
-; ======== CallVia_71e  (@0xab71e) ========
-CallVia_71e:
+; ======== SSCEINT_handler  (@0xab71e) ========
+SSCEINT_handler:
         SCXT CP,#DATA16 0FC44H
         NOP
         MOV R0,[R5+#065C4H]
