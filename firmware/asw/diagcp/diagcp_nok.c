@@ -54,7 +54,7 @@ void DiagCP_Precond(void)
 {
     if (conf_diagcp != 0) {
         if (!TST(state_out_req, 9))
-            ZS_U16(lv_maf_f9da) = (unsigned)((unsigned long)ZS_U16(maf_pwm_base) * 0x20CU >> 16);
+            ZS_U16(maf_pwm_cmp) = (unsigned)((unsigned long)ZS_U16(maf_pwm_base) * 0x20CU >> 16);
         _putbit(0, err2, 5);
         state_diagcp = 0x0D;
         t_diagcp = 0;

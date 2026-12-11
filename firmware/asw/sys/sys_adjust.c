@@ -161,8 +161,8 @@ void IVVT_Hold_Adjust(void)
     _putbit(1, P8, 5);
     _putbit(1, DP8, 5);
     U16(maf_pwm_base) = 0x493E;
-    U16(lv_maf_f9da) = SCALE(U16(maf_pwm_base), 0);
-    CC21 = U16(maf_pwm_base) - U16(lv_maf_f9da) + T8;
+    U16(maf_pwm_cmp) = SCALE(U16(maf_pwm_base), 0);
+    CC21 = U16(maf_pwm_base) - U16(maf_pwm_cmp) + T8;
     _bfld(CCM5, 0xF0, 0xD0);
     _bfld(CC21IC, 0xFF, 0x4F);
     _bfld(CC4IC, 0xFF, 0);

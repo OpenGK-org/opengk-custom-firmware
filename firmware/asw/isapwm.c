@@ -71,7 +71,7 @@ static void dtc_high(void)
 {
     DTC_Update_Debounced(0xD450, 0x57AE, c_abc_inc_isapwm_h, c_abc_max_isapwm_h);
     _putbit(TST(dtc_status_work, 6), lv_ecu_err, 0);
-    if (ZS_U8(lv_iga_d45a) & 0x20)
+    if (ZS_U8(dtc_done_isapwm_h) & 0x20)
         ZS_U16(dtc_st_grp_ecu) &= 0xFFFE;
 }
 
@@ -79,7 +79,7 @@ static void dtc_low(void)
 {
     DTC_Update_Debounced(0xD442, 0x5798, c_abc_inc_isapwm_l, c_abc_max_isapwm_l);
     _putbit(TST(dtc_status_work, 6), lv_dur_igc_0_err, 15);
-    if (ZS_U8(lv_iga_d44c) & 0x20)
+    if (ZS_U8(dtc_done_isapwm_l) & 0x20)
         ZS_U16(dtc_st_grp_igc) &= 0x7FFF;
 }
 

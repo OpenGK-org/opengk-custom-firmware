@@ -25,10 +25,10 @@
         if (ZS_U8(dtc_done_ad_mec_ref_ivvt) & 0x20) grp_can &= 0xBFFF; } while (0)
 #define AFTER_D602() do { \
         _putbit(TST(dtc_status_work, 6), lv_can_bus_off_err, 15); \
-        if (ZS_U8(lv_ivvt_d60c) & 0x20) grp_can &= 0x7FFF; } while (0)
+        if (ZS_U8(dtc_done_tooth_off_ivvt) & 0x20) grp_can &= 0x7FFF; } while (0)
 #define AFTER_D61E() do { \
         _putbit(TST(dtc_status_work, 6), lv_acp_err, 1); \
-        if (ZS_U8(lv_ivvt_d628) & 0x20) grp_acp &= 0xFFFD; } while (0)
+        if (ZS_U8(dtc_done_cam_dif_ivvt) & 0x20) grp_acp &= 0xFFFD; } while (0)
 
 void Diag_IVVT_CamDif_Inci(void)
 {
@@ -43,7 +43,7 @@ void Diag_IVVT_CamDif_Inci(void)
     ZS_U8(dtc_abc_ad_mec_ref_ivvt) = 1;
     DTC_Update_Debounced(0xD5F4, 0x5A42, c_abc_inc_ad_mec_ref_ivvt, c_abc_max_ad_mec_ref_ivvt);
     AFTER_D5F4();
-    ZS_U8(lv_ivvt_d603) = 1;
+    ZS_U8(dtc_abc_tooth_off_ivvt) = 1;
     DTC_Update_Debounced(0xD602, 0x5A58, c_abc_inc_tooth_off_ivvt, c_abc_max_tooth_off_ivvt);
     AFTER_D602();
     DTC_Update_Immediate(0xD61E, 0x5A84);

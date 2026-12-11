@@ -277,7 +277,7 @@ void Diag_MAF_TPS_Ratio_d1be(void)
     Reset_tq_msr_int_306();
     if (conf_diagcp != 0) {
         if (!TST(state_out_req, 9))
-            W(lv_maf_f9da) = (unsigned)(((unsigned long)W(maf_pwm_base) * 0x20C) >> 16);
+            W(maf_pwm_cmp) = (unsigned)(((unsigned long)W(maf_pwm_base) * 0x20C) >> 16);
         _putbit(0, lv_err_maf_tps_ratio_2, 5);
         state_diagcp = 0x0D;
         t_diagcp = 0;

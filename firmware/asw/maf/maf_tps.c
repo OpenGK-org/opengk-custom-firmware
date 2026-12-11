@@ -26,7 +26,7 @@ static void dtc_maf_range(void)
 {
     DTC_Update_Debounced(0xD0EC, 0x525A, c_abc_inc_maf, c_abc_max_maf);
     _putbit(TST(dtc_status_work, 6), lv_cam_err, 2);
-    if (ZS_U8(lv_maf_d0f6) & 0x20)
+    if (ZS_U8(dtc_done_maf) & 0x20)
         ZS_U16(dtc_grp_maf_dif) &= 0xFFFB;
 }
 
@@ -64,7 +64,7 @@ void Diag_MAF_Sensor(void)
             dtc_maf_range();
         }
     }
-    _putbit(ZS_U8(lv_maf_d0ed) != 0, amp, 11);
+    _putbit(ZS_U8(dtc_abc_maf) != 0, amp, 11);
 }
 
 /* the cylinder charge against the full-load MAF over the ratio limits

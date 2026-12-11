@@ -379,7 +379,7 @@ CC21INT_handler:
         SCXT CP,#DATA16 0FC7EH
         NOP
         JB P8.05H,L_ABFB0
-        MOV R1,lv_maf_f9da
+        MOV R1,maf_pwm_cmp
         MOV R0,CC21_FE6A
         ADD CC21_FE6A,R1
         NEG R0

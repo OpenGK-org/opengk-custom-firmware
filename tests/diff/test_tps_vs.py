@@ -57,7 +57,7 @@ def inputs(rng):
          ram("ctr_tps_noise"): b(rng.choice((0, 1, 2, 3, rng.getrandbits(8)))),
          ram("lv_tps_cdd2"): w(rng.choice((0, 1, 2, rng.getrandbits(16)))),
          ram("lv_tps_cdd4"): w(rng.choice((0, 1, 2, rng.getrandbits(16)))),
-         ram("lv_tps_d0d1"): b(rng.choice((0, 1))), ram("lv_amp_ad_rst"): w(rng.getrandbits(16)),
+         ram("dtc_abc_tps_mes"): b(rng.choice((0, 1))), ram("lv_amp_ad_rst"): w(rng.getrandbits(16)),
          ram("lv_err_maf_tps_ratio_2"): w(rng.getrandbits(16)), ram("n_32"): b(rng.getrandbits(8)),
          ram("conf_vs"): b(rng.choice((0, 1, 2, 3, 3, 4))), ram("vs"): b(rng.choice((0, 0, rng.getrandbits(8)))),
          ram("p_vs_meas"): w(rng.choice(MEAS)), ram("vs_cap_ctr0"): b(rng.getrandbits(8)),

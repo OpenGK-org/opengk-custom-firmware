@@ -64,7 +64,7 @@ void Acq_TPS_Mes_Mon(void)
     } else {
         result = 0;
     }
-    _putbit(ZS_U8(lv_tps_d0d1) != 0, DET, 4);
+    _putbit(ZS_U8(dtc_abc_tps_mes) != 0, DET, 4);
     tps_mes_dif = Sat_Sub_S16_v2(tps_mes, ZS_U8(lv_tps_c359));
     _putbit(n_32 < c_n_max_tps_noise && !(lv_cam_err & 0x000F), DET, 14);
     /* noise: a jump up and back down within c_t_tps_noise_1 */

@@ -292,12 +292,12 @@ void Calc_MAF_Trim_State(void)
             m = TST(ACT, 8) ? 0x020C : 0xFDF3;
             TOGGLE(ACT, 8);
         }
-        U16(lv_maf_f9da) = mulhi(U16(maf_pwm_base), m);
+        U16(maf_pwm_cmp) = mulhi(U16(maf_pwm_base), m);
     } else {
         if (TST(U16(lv_err_maf_tps_ratio_2), 5))
-            U16(lv_maf_f9da) = mulhi(U16(maf_pwm_base), 0xFDF3);
+            U16(maf_pwm_cmp) = mulhi(U16(maf_pwm_base), 0xFDF3);
         else
-            U16(lv_maf_f9da) = mulhi(U16(maf_pwm_base), 0x020C);
+            U16(maf_pwm_cmp) = mulhi(U16(maf_pwm_base), 0x020C);
         _putbit(0, ACT, 8);
     }
 

@@ -33,7 +33,7 @@ static void bus_off_dtc(void)
 {
     DTC_Update_Debounced(0xD568, 0x5966, 1, 1);
     _putbit(TST(dtc_status_work, 6), U16(lv_can_bus_off_err), 4);
-    if (U8(can_d572) & 0x20)
+    if (U8(dtc_done_p0560) & 0x20)
         U16(dtc_st_grp_can) &= 0xFFEF;
 }
 
@@ -62,7 +62,7 @@ void Diag_CAN_BusOff(void)
         if (COUNT >= c_t_thd_rly_main_diag) {
             U8(dtc_test_result) = 1;
             bus_off_dtc();
-        } else if (!(U8(can_d568) & 2)) {
+        } else if (!(U8(dtc_rec_p0560) & 2)) {
             bus_off_dtc();
         }
         if (U8(pwl_dly_ctr) != 0)
@@ -99,7 +99,7 @@ void Diag_CAN_BusOff(void)
             if (COUNT >= c_t_thd_rly_main_diag) {
                 U8(dtc_test_result) = 2;
                 bus_off_dtc();
-            } else if (!(U8(can_d568) & 1)) {
+            } else if (!(U8(dtc_rec_p0560) & 1)) {
                 bus_off_dtc();
             }
             TEST = c_t_rly_main_diag;
@@ -109,7 +109,7 @@ void Diag_CAN_BusOff(void)
     if (!TST(U16(lv_er_carb_b4), 13)) {
         U8(pwl_dly_ctr)++;
         _putbit(1, U16(lv_er_carb_b4), 13);
-        U8(can_d572) |= 0x20;
+        U8(dtc_done_p0560) |= 0x20;
     }
 }
 
@@ -149,7 +149,7 @@ void Diag_Lam_Lim_d1cc(void)
         U8(dtc_test_result) = 8;
     DTC_Update_Immediate(0xD1CC, 0x53BA);
     _putbit(TST(dtc_status_work, 6), U16(lv_lam_lim_1_err), 2);
-    if (U8(lv_lam_d1d6) & 0x20)
+    if (U8(dtc_done_p0128) & 0x20)
         U16(dtc_grp_lam) &= 0xFFFB;
 }
 

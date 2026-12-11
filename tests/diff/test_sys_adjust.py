@@ -34,7 +34,7 @@ def inputs(rng):
         v[n] = rng.getrandbits(16)
     v["PWMCON0"] = rng.getrandbits(16) & 0x0FF0                  # the timers stopped, no requests
     v["PWMCON1"] = rng.getrandbits(16)
-    for n in ("cps_pwm_base", "cps_pwm_cmp", "maf_pwm_base", "lv_maf_f9da", "imob_pwm_base", "imob_f9de",
+    for n in ("cps_pwm_base", "cps_pwm_cmp", "maf_pwm_base", "maf_pwm_cmp", "imob_pwm_base", "imob_f9de",
               "ivvt_hpwm_frq_z", "ivvt_hpwm_div", "dtc_mil_req", "sched_flags2"):
         v[ram(n)] = w(rng.getrandbits(16))
     for n in ("ivvt_hpwm_rdy", "hld_adj_ivvt_in_1"):

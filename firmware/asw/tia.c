@@ -163,7 +163,7 @@ void _near Acq_TIA_Mes(void)
     ZS_U8(dtc_test_result) = r;
     DTC_Update_Debounced(0xD16A, 0x5320, c_abc_inc_tia_plaus_diag, c_abc_max_tia_plaus_diag);
     _putbit(TST(dtc_status_work, 6), lv_cam_err, 11);
-    if (ZS_U8(lv_tco_d174) & 0x20)
+    if (ZS_U8(dtc_done_tia_plaus_diag) & 0x20)
         ZS_U16(dtc_grp_maf_dif) &= 0xF7FF;
     if (!TST(ISA, 11) && ((unsigned char)Div_Ratio_U8_Sat(c_abc_max_tia_plaus_diag, c_abc_inc_tia_plaus_diag) >> 1))
         _putbit(1, ISA, 11);

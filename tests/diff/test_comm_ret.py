@@ -46,7 +46,7 @@ def bus_off(rng):
               ram("can_c2b3"): b(rng.choice((thd, thd - 1, thd + 1, rng.getrandbits(8)))),
               ram("vb"): b(rng.choice((vb, vb - 1, vb + 1, rng.getrandbits(8)))),
               ram("v_igk"): b(rng.choice((vi, vi - 1, vi + 1, rng.getrandbits(8)))),
-              ram("can_d568"): b(rng.getrandbits(8)), ram("can_d572"): b(rng.getrandbits(8)),
+              ram("dtc_rec_p0560"): b(rng.getrandbits(8)), ram("dtc_done_p0560"): b(rng.getrandbits(8)),
               "cal": {cal("c_vb_rly_main_diag"): b(vb), cal("c_v_igk_rly_main_diag"): b(vi),
                       cal("c_t_thd_rly_main_diag"): b(thd),
                       cal("c_t_rly_main_diag"): b(rng.getrandbits(8)),
@@ -66,7 +66,7 @@ def lam_lim(rng):
         v[ram(n)] = w(rng.getrandbits(16) | rng.choice((0x10, 0x10, 0)))
     v.update({ram("state_th_diag"): w(rng.choice((1, 1, 1, 0, 2, rng.getrandbits(16)))),
               ram("tco_st"): b(rng.getrandbits(8)), ram("tco_mes"): b(rng.getrandbits(8)),
-              ram("lv_lam_d1d6"): b(rng.getrandbits(8)),
+              ram("dtc_done_p0128"): b(rng.getrandbits(8)),
               # the two minimum tables (equal as calibrated) drawn apart
               "cal": {cal("ip_tco_lam_min__tco_st"): bytes(rng.getrandbits(8) for _ in range(6)),
                       cal("ip_tco_lam_min_is__tco_st"): bytes(rng.getrandbits(8) for _ in range(6))}})

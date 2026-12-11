@@ -121,7 +121,7 @@ static void tcu_dtc(void)
 {
     DTC_Update_Debounced(0xD584, 0x5992, c_abc_inc_timeout_tcu1, c_abc_max_timeout_tcu1);
     _putbit(TST(dtc_status_work, 6), ERR, 6);
-    if (U8(can_d58e) & 0x20)
+    if (U8(dtc_done_timeout_tcu1) & 0x20)
         U16(dtc_st_grp_can) &= 0xFFBF;
 }
 
@@ -129,7 +129,7 @@ static void tcs_dtc(void)
 {
     DTC_Update_Debounced(0xD592, 0x59A8, c_abc_inc_timeout_tcs1, c_abc_max_timeout_tcs1);
     _putbit(TST(dtc_status_work, 6), ERR, 7);
-    if (U8(can_d59c) & 0x20)
+    if (U8(dtc_done_timeout_tcs1) & 0x20)
         U16(dtc_st_grp_can) &= 0xFF7F;
 }
 
@@ -163,7 +163,7 @@ static void rx_tcu(void)
         if (f < 3) {
             if (f == 1 || f == 2) {
                 if (U8(tcu_obd) & 4) {
-                    U8(can_d5aa) = 0x24;
+                    U8(dtc_done_p0700) = 0x24;
                     OBD_Readiness_Grp2(0x58);
                     U16(can_f85e) &= 0xFEFF;
                     U8(can_tcu_obd_status) |= 0x22;
@@ -176,7 +176,7 @@ static void rx_tcu(void)
             }
             DTC_Update_Immediate(0xD5A0, 0x59BE);
             _putbit(TST(dtc_status_work, 6), ERR, 8);
-            if (U8(can_d5aa) & 0x20)
+            if (U8(dtc_done_p0700) & 0x20)
                 U16(dtc_st_grp_can) &= 0xFEFF;
         }
     } else {
@@ -568,7 +568,7 @@ void CAN1_Periodic_Task(void)
         if (TST(ASR, 11)) {
             DTC_Update_Debounced(0xD576, 0x597C, c_abc_inc_can_bus_off, c_abc_max_can_bus_off);
             _putbit(TST(dtc_status_work, 6), ERR, 5);
-            if (U8(can_d580) & 0x20)
+            if (U8(dtc_done_can_bus_off) & 0x20)
                 U16(dtc_st_grp_can) &= 0xFFDF;
             if (TST(ERR, 5))
                 _putbit(1, ASR, 10);

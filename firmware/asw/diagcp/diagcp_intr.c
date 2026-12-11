@@ -282,7 +282,7 @@ static _Bool dyw(unsigned lim)
 static void maf_base(unsigned k)
 {
     if (!TST(state_out_req, 9))
-        ZS_U16(lv_maf_f9da) = (unsigned)(((unsigned long)ZS_U16(maf_pwm_base) * k) >> 16);
+        ZS_U16(maf_pwm_cmp) = (unsigned)(((unsigned long)ZS_U16(maf_pwm_base) * k) >> 16);
 }
 
 /* the pressure summed for its mean over a step (until the timer ends) */
@@ -1062,7 +1062,7 @@ static void idle_flags(void)
 void _near DiagCP_SetFaultState(unsigned char r)
 {
     if (!TST(state_out_req, 9))
-        ZS_U16(lv_maf_f9da) = (unsigned)(((unsigned long)ZS_U16(maf_pwm_base) * 0x20CU) >> 16);
+        ZS_U16(maf_pwm_cmp) = (unsigned)(((unsigned long)ZS_U16(maf_pwm_base) * 0x20CU) >> 16);
     _putbit(0, RATIO2, 5);
     if (cl_mmv < c_cl_mmv_pl_diagcp && rel_flow_cps > c_rel_flow_min_cp_diagcp)
         t_pl_diagcp = c_t_1_pl_diagcp;

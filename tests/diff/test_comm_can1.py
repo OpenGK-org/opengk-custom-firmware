@@ -29,8 +29,8 @@ WORDS = ("lv_asr_req", "lv_asr_act", "lv_act_aj", "abs_def", "lv_conf_mis", "can
          "kwp_bitasm_scratch", "tqi_av", "tqi_av_ems", "tq_loss", "tqi_asr_req", "tqi_gs_req", "n_C93C",
          "fco_word_1_", "ctr_igk_cyc_rbm", "ctr_cdn_obd_rbm", "n_tur_conv", "tqi_msr_req", "tqi_asr_slw_req",
          "can1_tq_scale_tmp")
-BYTES = ("tqi_tcu_can", "tqi_tcs_can", "tqi_msr_can", "tq_intv_rel_err", "state_tq_intv", "can_d580", "can_d58e",
-         "can_d59c", "can_d5aa", "dtc_test_result", "vb", "n_32", "tar_gc", "can_gear_tcu", "swi_cc",
+BYTES = ("tqi_tcu_can", "tqi_tcs_can", "tqi_msr_can", "tq_intv_rel_err", "state_tq_intv", "dtc_done_can_bus_off", "dtc_done_timeout_tcu1",
+         "dtc_done_timeout_tcs1", "dtc_done_p0700", "dtc_test_result", "vb", "n_32", "tar_gc", "can_gear_tcu", "swi_cc",
          "g_sel_disp", "f_tcu", "tcu_obd", "can_tcu_obd_status", "toil_gb", "wheel", "tqi_slw_tcs_can",
          "wheel_fl_tcs", "wheel_fr_tcs", "wheel_rl_tcs", "wheel_rr_tcs", "tqi_acor_can", "tqi_can", "tqfr_can",
          "vs", "ratio_tqi_bas_max_stnd", "can_ratio_tx", "can_statusmux_byte", "obd_ff_src", "tco",

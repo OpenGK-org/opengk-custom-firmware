@@ -29,7 +29,7 @@ static void dtc_maf(void)
 {
     DTC_Update_Immediate(0xD0DE, 0x5244);
     _putbit(TST(dtc_status_work, 6), lv_cam_err, 1);
-    if (ZS_U8(obd_d0e8) & 0x20)
+    if (ZS_U8(dtc_done_p0121) & 0x20)
         grp &= 0xFFFD;
 }
 
@@ -37,7 +37,7 @@ static void dtc_tps(void)
 {
     DTC_Update_Immediate(0xD0FA, 0x5270);
     _putbit(TST(dtc_status_work, 6), lv_cam_err, 3);
-    if (ZS_U8(lv_maf_d104) & 0x20)
+    if (ZS_U8(dtc_done_p0101) & 0x20)
         grp &= 0xFFF7;
 }
 

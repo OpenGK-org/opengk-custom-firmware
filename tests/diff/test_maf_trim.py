@@ -79,7 +79,7 @@ def state(rng):
     for n in ("state_out_req", "state_out_act", "state_out_diag", "state_out_fault", "can_fd58", "can_fd9e",
               "lv_cdn_diag_maf_dif_ch_int", "lv_conf_mis", "td_bas", "isapwm_isa", "ivvt_hpwm_div",
               "ivvt_hpwm_cmp_hold", "ivvt_hpwm_cmp", "ivvt_in_1_struct_hpwm_ivvt_ivvtpwm", "cps_pwm_base",
-              "cps_pwm_cmp", "cppwm_cps", "maf_pwm_base", "lv_maf_f9da", "lv_err_maf_tps_ratio_2",
+              "cps_pwm_cmp", "cppwm_cps", "maf_pwm_base", "maf_pwm_cmp", "lv_err_maf_tps_ratio_2",
               "imob_pwm_base", "imob_f9de", "lv_fmy_imob"):
         v[ram(n)] = w(rng.getrandbits(16))
     for n in ("inh_iv_as", "inh_iv_mis", "lv_iga_c2ea", "imob_c286", "msk_inj_cyl_ok", "div_out_cps_diag",
