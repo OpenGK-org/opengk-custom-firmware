@@ -68,10 +68,10 @@ L_A80D2:                 ; 0xa80d2
         MOVB first_vld_tooth,ZEROS
         MOVB stop_eng,ONES
         BCLR ccp_engine_flags.06H
-        MOV crank_tim_16,ONES
-        MOV crank_tim_17,ONES
+        MOV seg_period_lo,ONES
+        MOV seg_period_hi,ONES
         BCLR lv_err_com_resp_imob.0EH
-        MOV crank_tim_27,ONES
+        MOV seg_period_t5,ONES
         MOV seg_t_mes_bas,ONES
         JMPR cc_UC,L_A81A4
 L_A811E:                 ; 0xa811e
@@ -106,10 +106,10 @@ L_A8146:                 ; 0xa8146
         MOVB first_vld_tooth,ZEROS
         MOVB stop_eng,ONES
         BCLR ccp_engine_flags.06H
-        MOV crank_tim_16,ONES
-        MOV crank_tim_17,ONES
+        MOV seg_period_lo,ONES
+        MOV seg_period_hi,ONES
         BCLR lv_err_com_resp_imob.0EH
-        MOV crank_tim_27,ONES
+        MOV seg_period_t5,ONES
         MOV seg_t_mes_bas,ONES
         JMPR cc_UC,L_A81A4
 L_A8194:                 ; 0xa8194
@@ -130,7 +130,7 @@ L_A81B6:                 ; 0xa81b6
         BCLR T6CON.06H
         JNB ccp_engine_flags.05H,L_A81D2
         BCLR ccp_engine_flags.05H
-        MOV CAPREL,crank_tim_20
+        MOV CAPREL,cam_tooth_t
         MOV T6,CAPREL_FE4A
         MOVBZ R10,crank_tim_11
         OR R10,#00H
@@ -165,10 +165,10 @@ CRINT_handler:
         MOVB first_vld_tooth,ZEROS
         MOVB stop_eng,ONES
         BCLR ccp_engine_flags.06H
-        MOV crank_tim_16,ONES
-        MOV crank_tim_17,ONES
+        MOV seg_period_lo,ONES
+        MOV seg_period_hi,ONES
         BCLR lv_err_com_resp_imob.0EH
-        MOV crank_tim_27,ONES
+        MOV seg_period_t5,ONES
         MOV seg_t_mes_bas,ONES
         JMPR cc_UC,L_A8294
 L_A822E:                 ; 0xa822e
@@ -178,10 +178,10 @@ L_A822E:                 ; 0xa822e
         SUB R0,R1
         CMP R0,#DATA16 00016H
         JMPR cc_NC,L_A8248
-        MOV R0,crank_tim_19
+        MOV R0,crk_tooth_t
         JMPR cc_UC,L_A824C
 L_A8248:                 ; 0xa8248
-        MOV crank_tim_19,R0
+        MOV crk_tooth_t,R0
 L_A824C:                 ; 0xa824c
         CMP R0,#DATA16 0186AH
         JMPR cc_ULE,L_A8294
@@ -201,10 +201,10 @@ L_A824C:                 ; 0xa824c
         MOVB first_vld_tooth,ZEROS
         MOVB stop_eng,ONES
         BCLR ccp_engine_flags.06H
-        MOV crank_tim_16,ONES
-        MOV crank_tim_17,ONES
+        MOV seg_period_lo,ONES
+        MOV seg_period_hi,ONES
         BCLR lv_err_com_resp_imob.0EH
-        MOV crank_tim_27,ONES
+        MOV seg_period_t5,ONES
         MOV seg_t_mes_bas,ONES
 L_A8294:                 ; 0xa8294
         POP CP
@@ -213,12 +213,12 @@ L_A8294:                 ; 0xa8294
 ; ======== T5INT_handler  (@0xa8298) ========
 T5INT_handler:
         SCXT CP,#DATA16 0F226H
-        SUB crank_tim_24,ONES
+        SUB t5_hi,ONES
         JBC ccp_engine_flags.02H,L_A831E
         MOV R0,T7_F050
-        CMP R0,crank_tim_23
+        CMP R0,t7_mark
         JMPR cc_NE,L_A831E
-        SUB crank_tim_22,ONES
+        SUB ctr_t5_ovf_still,ONES
         CMPB ZEROS,syn_eng
         JMPR cc_EQ,L_A82C8
         CMPB ZEROS,crank_tim_6
@@ -235,7 +235,7 @@ L_A82C8:                 ; 0xa82c8
 L_A82D0:                 ; 0xa82d0
         MOV R0,#DATA16 00016H
 L_A82D4:                 ; 0xa82d4
-        CMP R0,crank_tim_22
+        CMP R0,ctr_t5_ovf_still
         JMPR cc_NC,L_A8328
         EXTR #01H
         BFLDL 0F170H,#0FFH,#00H
@@ -253,16 +253,16 @@ L_A82D4:                 ; 0xa82d4
         MOVB first_vld_tooth,ZEROS
         MOVB stop_eng,ONES
         BCLR ccp_engine_flags.06H
-        MOV crank_tim_16,ONES
-        MOV crank_tim_17,ONES
+        MOV seg_period_lo,ONES
+        MOV seg_period_hi,ONES
         BCLR lv_err_com_resp_imob.0EH
-        MOV crank_tim_27,ONES
+        MOV seg_period_t5,ONES
         MOV seg_t_mes_bas,ONES
         JMPR cc_UC,L_A8328
 L_A831E:                 ; 0xa831e
         EXTR #01H
-        MOV crank_tim_23,T0
-        MOV crank_tim_22,ZEROS
+        MOV t7_mark,T0
+        MOV ctr_t5_ovf_still,ZEROS
 L_A8328:                 ; 0xa8328
         POP CP
         RETI
@@ -274,9 +274,9 @@ CC15INT_handler:
         MOV R10,#DATA16 0FAB4H
         MOV DSTP7_FCFE,R10
         MOV R10,#DATA16 0FAD4H
-        MOV g_fab0,[R10]
+        MOV crk_cap_prev2,[R10]
         ADD R10,#02H
-        MOV g_fab2,[R10]
+        MOV crk_cap_prev1,[R10]
         MOV PECC7,#DATA16 00212H
         POP CP
         RETI

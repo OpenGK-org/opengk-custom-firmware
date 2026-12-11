@@ -90,9 +90,9 @@ void EngCrank_StopTimingCapture(void)
     U8(first_vld_tooth) = 0;
     U8(stop_eng) = 0xFF;
     _putbit(0, ccp_engine_flags, 6);
-    U16(crank_tim_16) = 0xFFFF;
-    U16(crank_tim_17) = 0xFFFF;
+    U16(seg_period_lo) = 0xFFFF;
+    U16(seg_period_hi) = 0xFFFF;
     _putbit(0, lv_err_com_resp_imob, 14);
-    U16(crank_tim_27) = 0xFFFF;
+    U16(seg_period_t5) = 0xFFFF;
     U16(seg_t_mes_bas) = 0xFFFF;
 }

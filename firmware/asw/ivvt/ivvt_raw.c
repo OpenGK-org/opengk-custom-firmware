@@ -24,8 +24,8 @@ void Acq_Cam_Raw(void)
     Get_IP_Byte_Y_Axis(CAL_AT(ldp_n_32_ip_cam_cor), n_32);
     cor = Get_IP_Word_2D_Table(CAL_AT(ip_cam_cor_n_32)) + 0x8000U;
     ivvt_in_1_struct_raw_ivvt_lv_cam_level_save_ivvt = ZS_U8(cam_1_level) != 0;
-    /* the 32-bit capture time (crank_tim_14, _15) */
-    ivvt_in_1_struct_raw_ivvt_cam_psn_cap_save_ivvt = ZS_U32(crank_tim_14);
+    /* the 32-bit capture time (cam_edge_t_lo, _hi) */
+    ivvt_in_1_struct_raw_ivvt_cam_psn_cap_save_ivvt = ZS_U32(cam_edge_t_lo);
     p = ZS_U16(cam_1_psn_av);
     if (p > 0x3C0)
         p -= 0x3C0;

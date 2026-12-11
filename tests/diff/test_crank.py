@@ -1,6 +1,6 @@
 """asw/crank.c against the assembly it replaced (crank.a66).
 
-The segment number (imob_f5d4) is 0-3 (the table at 65EFH, page 28H, has
+The segment number (seg_nr_isr) is 0-3 (the table at 65EFH, page 28H, has
 a row per segment); the 32-bit capture is small, around C000h, or with a
 high word (each bit length); the segment times random with zeros and
 FFFFh.
@@ -23,9 +23,9 @@ def inputs(rng):
         tim = rng.choice((0xBFFF, 0xC000, 0, 1, 0xFFFF))
     else:
         tim = rng.randrange(0x10000, 1 << rng.randrange(17, 33))
-    v = {ram("imob_f5d4"): bytes([rng.randrange(4)]),
-         ram("crank_tim_16"): (tim & 0xFFFF).to_bytes(2, "little"),
-         ram("crank_tim_17"): (tim >> 16).to_bytes(2, "little"),
+    v = {ram("seg_nr_isr"): bytes([rng.randrange(4)]),
+         ram("seg_period_lo"): (tim & 0xFFFF).to_bytes(2, "little"),
+         ram("seg_period_hi"): (tim >> 16).to_bytes(2, "little"),
          0xC940: b"".join(rng.choice((0, 0xFFFF, rng.randrange(1, 0x2000),
                                       rng.getrandbits(16))).to_bytes(2, "little") for _ in range(4))}
     return v

@@ -30,7 +30,7 @@ def flags(rng, bits, p=0.2):
 def inputs(rng):
     return {
         ram("n_32"): b(rng), ram("cam_1_level"): bytes([rng.choice((0, 1, rng.getrandbits(8)))]),
-        ram("crank_tim_14"): rng.getrandbits(16), ram("crank_tim_15"): rng.getrandbits(16),
+        ram("cam_edge_t_lo"): rng.getrandbits(16), ram("cam_edge_t_hi"): rng.getrandbits(16),
         ram("cam_1_psn_av"): rng.choice((0x3BF, 0x3C0, 0x3C1, rng.getrandbits(11), rng.getrandbits(16))),
         ram("lv_cam_err"): flags(rng, (0, 1, 6)), ram("opg_av_isa"): rng.getrandbits(16), ram("tps"): b(rng),
         ram("lv_cyl_f393"): b(rng), ram("maf_ivvt"): rng.getrandbits(16),

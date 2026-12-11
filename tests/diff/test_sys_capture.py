@@ -34,8 +34,8 @@ def inputs(rng):
     v["T5CON"] &= ~0x0040
     v["T6CON"] &= ~0x0040
     v["PECC7"] = 0
-    for n in ("ccp_engine_flags", "lv_err_com_resp_imob", "crank_tim_16", "crank_tim_17", "crank_tim_21",
-              "crank_tim_27", "crank_tim_28", "seg_t_mes_bas", "cam_1_edge_ctr", "SRCP7_FCFC", "DSTP7_FCFE"):
+    for n in ("ccp_engine_flags", "lv_err_com_resp_imob", "seg_period_lo", "seg_period_hi", "crank_tim_21",
+              "seg_period_t5", "crank_tim_28", "seg_t_mes_bas", "cam_1_edge_ctr", "SRCP7_FCFC", "DSTP7_FCFE"):
         v[ram(n)] = w(rng.getrandbits(16))
     for n in ("stop_eng", "first_vld_tooth", "run_eng", "syn_eng", "crk_tooth_det", "crank_tim_6",
               "crank_tim_7", "crank_tim_8", "crank_tim_12", "cam_err_lih"):

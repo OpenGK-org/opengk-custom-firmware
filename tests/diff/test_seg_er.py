@@ -1,6 +1,6 @@
 """asw/seg/seg_er.c against the assembly it replaced (seg_er.a66).
 
-The segment index (g_c250) is 0-3; the misfire chain runs as it is on
+The segment index (seg_nr_prev) is 0-3; the misfire chain runs as it is on
 random RAM, with can_fd58 0, the cp ring index 0-15, the freeze-frame
 count 0-5 and crc_status 0 (see test_sw_pump_2, test_hi_req). The delays
 sit near the calibrated ones, the counters random. seg_nr is a cylinder
@@ -20,7 +20,7 @@ REF = "bda0256"     # last commit with the assembly version
 
 
 def inputs(rng):
-    v = {ram("g_c250"): bytes([rng.randrange(4)]), ram("seg_nr"): bytes([rng.randrange(4)]),
+    v = {ram("seg_nr_prev"): bytes([rng.randrange(4)]), ram("seg_nr"): bytes([rng.randrange(4)]),
          ram("mis_segt_inh"): bytes([rng.choice((0, 1, rng.getrandbits(8)))]),
          ram("t_seg_ad_dly"): bytes([rng.choice((0, 1, rng.getrandbits(8)))]),
          ram("mis_maf_dif_dly"): rng.choice((0, 1, 5, rng.getrandbits(16))).to_bytes(2, "little"),

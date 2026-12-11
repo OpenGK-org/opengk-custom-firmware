@@ -14,11 +14,13 @@
 void Calc_N_Grd(void) __asm__("CALC_N_GRD");
 
 #define SEG_T ((unsigned *)0xC940U)            /* per segment, 4 */
+/* 01 02 03 00 01 02: from segment s, the next (s + 1), the one after and the
+   previous (s - 1) */
 #define SEG_TAB ((const unsigned char *)0x65EFU)
-#define tim_lo ZS_U16(crank_tim_16)
-#define tim_hi ZS_U16(crank_tim_17)
-#define t_sum ZS_U16(g_c948)
-#define t_sum2 ZS_U16(g_c94a)
+#define tim_lo ZS_U16(seg_period_lo)
+#define tim_hi ZS_U16(seg_period_hi)
+#define t_sum ZS_U16(t_seg_rev)                /* this segment and the one before */
+#define t_sum2 ZS_U16(t_seg_rev_prev)          /* the two before */
 
 void Calc_N_Grd(void)
 {
@@ -31,7 +33,7 @@ void Calc_N_Grd(void)
     t_seg_av = 0xFFFF;
     t_sum2 = 0xFFFF;
     t_sum = 0xFFFF;
-    ZS_U8(g_c24d) = 0;
+    ZS_U8(n_grd_prev) = 0;
     n_grd = 0;
 }
 
@@ -42,14 +44,14 @@ void Tail_f0b7bc8_bf8(void)
 
 void Calc_Seg_Timing(void)
 {
-    unsigned char s = ZS_U8(imob_f5d4);
+    unsigned char s = ZS_U8(seg_nr_isr);
     unsigned t, half;
     int d;
 
     seg_nr = s;
     ZS_U8(idx_knk_load_zone) = SEG_TAB[s];
     ZS_U8(ctr_cyl_knk) = SEG_TAB[s + 1];
-    ZS_U8(g_c250) = SEG_TAB[s + 2];
+    ZS_U8(seg_nr_prev) = SEG_TAB[s + 2];
 
     if (tim_hi != 0) {
         /* both scaled down until the period fits 16 bits */
@@ -66,9 +68,9 @@ void Calc_Seg_Timing(void)
     t_seg_av = t;
     n_32 = n_C93C < 0x1FE0 ? (unsigned char)(n_C93C >> 5) : 0xFF;
 
-    ZS_U8(g_c24d) = (unsigned char)n_grd;
-    t_sum = Sat_Add_U16_FFFF(t, SEG_T[ZS_U8(g_c250)]);
-    t_sum2 = Sat_Add_U16_FFFF(SEG_T[ZS_U8(g_c250)], SEG_T[ZS_U8(ctr_cyl_knk)]);
+    ZS_U8(n_grd_prev) = (unsigned char)n_grd;
+    t_sum = Sat_Add_U16_FFFF(t, SEG_T[ZS_U8(seg_nr_prev)]);
+    t_sum2 = Sat_Add_U16_FFFF(SEG_T[ZS_U8(seg_nr_prev)], SEG_T[ZS_U8(ctr_cyl_knk)]);
     half = (t_sum >> 1) + (t_sum2 >> 1);
     d = (int)Sat_Sub_S16_v2(t_sum2, t_sum);
     n_grd = (signed char)Clamp_S16(

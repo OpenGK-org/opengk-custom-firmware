@@ -349,10 +349,10 @@ mtv_req                      EQU  0C24AH
 n_32                         EQU  0C24BH
 ;@a2l MEASUREMENT SBYTE conv=cv_rpm_per_s fmt=5.0
 n_grd                        EQU  0C24CH
-g_c24d                       EQU  0C24DH
+n_grd_prev                   EQU  0C24DH
 idx_knk_load_zone            EQU  0C24EH
 ctr_cyl_knk                  EQU  0C24FH
-g_c250                       EQU  0C250H
+seg_nr_prev                  EQU  0C250H
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=2.0
 seg_nr                       EQU  0C251H
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=2.0
@@ -1929,8 +1929,8 @@ t_mtv_operate                EQU  0C93AH
 n_C93C                       EQU  0C93CH
 ;@a2l MEASUREMENT UWORD conv=cv_ms fmt=7.3
 t_seg_av                     EQU  0C93EH
-g_c948                       EQU  0C948H
-g_c94a                       EQU  0C94AH
+t_seg_rev                    EQU  0C948H
+t_seg_rev_prev               EQU  0C94AH
 ;@a2l MEASUREMENT UWORD conv=cv_rpm_3 fmt=4.0
 n_mmv_cat                    EQU  0C94CH
 ;@a2l MEASUREMENT UWORD conv=cv_mg_per_tdc fmt=6.2
@@ -3960,7 +3960,7 @@ crk_err_lih_req              EQU  0F5D0H
 crank_tim_6                  EQU  0F5D1H
 cam_fall_av_z                EQU  0F5D2H
 cam_rise_av_z                EQU  0F5D3H
-imob_f5d4                    EQU  0F5D4H
+seg_nr_isr                   EQU  0F5D4H
 ;@a2l MEASUREMENT UBYTE conv=cv_none_68 mask=0x1
 stop_eng                     EQU  0F5D5H
 ;@a2l MEASUREMENT UBYTE conv=cv_none_68 mask=0x1
@@ -4645,34 +4645,49 @@ maf_max                      EQU  0FA9AH
 ;@a2l MEASUREMENT UWORD conv=cv_kg_per_h_7 fmt=7.2
 maf_min                      EQU  0FA9CH
 capcom_11                    EQU  0FA9EH
-crank_tim_14                 EQU  0FAA0H
-crank_tim_15                 EQU  0FAA2H
+; Crank and cam timing (sys_s0.a66, sys_segment.a66). T1 runs at 24 MHz/128
+; (187.5 kHz), t1_hi counting its overflows; t5_hi does the same for T5. T0 and
+; T7 count the crank teeth, and a segment is 30 teeth (180 degrees of crank).
+; Stored here:
+;  - cam_edge_t_*: the 32-bit T1 time of the last cam edge.
+;  - seg_edge_t1_*: the 32-bit T1 time of the last segment edge.
+;  - seg_period_*: the segment period in T1 ticks, all ones when stopped.
+;  - seg_period_cam_*: an estimate of the segment period from the cam
+;    (30 * cam_tooth_t), used before the crank is in sync.
+;  - seg_period_t5: the segment period in T5 ticks.
+; PEC channel 7 copies CC24's tooth captures into the ring at 0FAB4H.
+; crk_cap_prev2 and crk_cap_prev1 are the two captures before the ring's first
+; word, and crk_tooth_t is the last tooth period. T5's interrupt counts the
+; overflows with T7 unchanged since t7_mark (ctr_t5_ovf_still); too many is a
+; stall.
+cam_edge_t_lo                EQU  0FAA0H
+cam_edge_t_hi                EQU  0FAA2H
 ;@a2l MEASUREMENT UWORD conv=cv_degcrk_2 fmt=5.1
 cam_1_psn_av                 EQU  0FAA4H
-crank_tim_16                 EQU  0FAA6H
-crank_tim_17                 EQU  0FAA8H
+seg_period_lo                EQU  0FAA6H
+seg_period_hi                EQU  0FAA8H
 ;@a2l MEASUREMENT UWORD conv=cv_us_6 fmt=5.0
 seg_t_mes_bas                EQU  0FAAAH
 ;@a2l MEASUREMENT UWORD conv=cv_none fmt=5.0
 cam_1_edge_ctr               EQU  0FAACH
 crank_tim_18                 EQU  0FAAEH
 diag_faaf                    EQU  0FAAFH
-g_fab0                       EQU  0FAB0H
-g_fab2                       EQU  0FAB2H
-crank_tim_19                 EQU  0FAD8H
-crank_tim_20                 EQU  0FADAH
+crk_cap_prev2                EQU  0FAB0H
+crk_cap_prev1                EQU  0FAB2H
+crk_tooth_t                  EQU  0FAD8H
+cam_tooth_t                  EQU  0FADAH
 crank_tim_21                 EQU  0FADCH
-g_fade                       EQU  0FADEH
-g_fae0                       EQU  0FAE0H
-crank_tim_22                 EQU  0FAE2H
-crank_tim_23                 EQU  0FAE4H
-crank_tim_24                 EQU  0FAE6H
-crank_tim_25                 EQU  0FAE8H
-g_fae9                       EQU  0FAE9H
-crank_tim_26                 EQU  0FAEAH
-imob_faec                    EQU  0FAECH
-imob_faee                    EQU  0FAEEH
-crank_tim_27                 EQU  0FAF0H
+seg_edge_t1_lo               EQU  0FADEH
+seg_edge_t1_hi               EQU  0FAE0H
+ctr_t5_ovf_still             EQU  0FAE2H
+t7_mark                      EQU  0FAE4H
+t5_hi                        EQU  0FAE6H
+seg_period_cam_lo            EQU  0FAE8H
+seg_period_cam_lo_byte_1_    EQU  0FAE9H
+seg_period_cam_hi            EQU  0FAEAH
+seg_edge_t5_lo               EQU  0FAECH
+seg_edge_t5_hi               EQU  0FAEEH
+seg_period_t5                EQU  0FAF0H
 crank_tim_28                 EQU  0FAF2H
 can_tx_retry                 EQU  0FAF4H
 can_tx_status                EQU  0FAF6H

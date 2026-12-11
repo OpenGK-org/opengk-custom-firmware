@@ -52,10 +52,10 @@ L_AA4F6:                 ; 0xaa4f6  (pointer target)
         SUB R0,R1
         CMP R0,#DATA16 00016H
         JMPR cc_NC,L_AA510
-        MOV R0,crank_tim_19
+        MOV R0,crk_tooth_t
         JMPR cc_UC,L_AA514
 L_AA510:                 ; 0xaa510
-        MOV crank_tim_19,R0
+        MOV crk_tooth_t,R0
 L_AA514:                 ; 0xaa514
         MOV R2,td_igc
         CMP R2,#DATA16 0249FH
@@ -133,10 +133,10 @@ L_AA5C4:                 ; 0xaa5c4  (pointer target)
         SUB R0,R1
         CMP R0,#DATA16 00016H
         JMPR cc_NC,L_AA5DE
-        MOV R0,crank_tim_19
+        MOV R0,crk_tooth_t
         JMPR cc_UC,L_AA5E2
 L_AA5DE:                 ; 0xaa5de
-        MOV crank_tim_19,R0
+        MOV crk_tooth_t,R0
 L_AA5E2:                 ; 0xaa5e2
         MOV R1,td_igc
         CMP R1,#DATA16 0249FH
@@ -205,10 +205,10 @@ L_AA66E:                 ; 0xaa66e
         SUB R3,R0
         CMP R3,#DATA16 00016H
         JMPR cc_NC,L_AA696
-        MOV R3,crank_tim_19
+        MOV R3,crk_tooth_t
         JMPR cc_UC,L_AA69A
 L_AA696:                 ; 0xaa696
-        MOV crank_tim_19,R3
+        MOV crk_tooth_t,R3
 L_AA69A:                 ; 0xaa69a
         MOV R6,td_igc
         MOV R0,#DATA16 01E00H
@@ -345,10 +345,10 @@ L_AA7D6:                 ; 0xaa7d6
         SUB R3,R1
         CMP R3,#DATA16 00016H
         JMPR cc_NC,L_AA80A
-        MOV R3,crank_tim_19
+        MOV R3,crk_tooth_t
         JMPR cc_UC,L_AA80E
 L_AA80A:                 ; 0xaa80a
-        MOV crank_tim_19,R3
+        MOV crk_tooth_t,R3
 L_AA80E:                 ; 0xaa80e
         MOV R0,#DATA16 01E00H
         MULU R0,R3
@@ -455,10 +455,10 @@ L_AA8FA:                 ; 0xaa8fa
         SUB R2,R0
         CMP R2,#DATA16 00016H
         JMPR cc_NC,L_AA91E
-        MOV R2,crank_tim_19
+        MOV R2,crk_tooth_t
         JMPR cc_UC,L_AA922
 L_AA91E:                 ; 0xaa91e
-        MOV crank_tim_19,R2
+        MOV crk_tooth_t,R2
 L_AA922:                 ; 0xaa922
         MULU R1,R2
         CMP MDH,#DATA16 000FFH
@@ -722,10 +722,10 @@ L_AAB9C:                 ; 0xaab9c  (pointer target)
         SUB R0,R1
         CMP R0,#DATA16 00016H
         JMPR cc_NC,L_AABB6
-        MOV R0,crank_tim_19
+        MOV R0,crk_tooth_t
         JMPR cc_UC,L_AABBA
 L_AABB6:                 ; 0xaabb6
-        MOV crank_tim_19,R0
+        MOV crk_tooth_t,R0
 L_AABBA:                 ; 0xaabba
         MOV R2,td_igc
         CMP R2,#DATA16 0249FH
@@ -803,10 +803,10 @@ L_AAC6A:                 ; 0xaac6a  (pointer target)
         SUB R0,R1
         CMP R0,#DATA16 00016H
         JMPR cc_NC,L_AAC84
-        MOV R0,crank_tim_19
+        MOV R0,crk_tooth_t
         JMPR cc_UC,L_AAC88
 L_AAC84:                 ; 0xaac84
-        MOV crank_tim_19,R0
+        MOV crk_tooth_t,R0
 L_AAC88:                 ; 0xaac88
         MOV R1,td_igc
         CMP R1,#DATA16 0249FH
@@ -875,10 +875,10 @@ L_AAD14:                 ; 0xaad14
         SUB R3,R0
         CMP R3,#DATA16 00016H
         JMPR cc_NC,L_AAD3C
-        MOV R3,crank_tim_19
+        MOV R3,crk_tooth_t
         JMPR cc_UC,L_AAD40
 L_AAD3C:                 ; 0xaad3c
-        MOV crank_tim_19,R3
+        MOV crk_tooth_t,R3
 L_AAD40:                 ; 0xaad40
         MOV R7,td_igc
         MOV R0,#DATA16 01E00H
@@ -1015,10 +1015,10 @@ L_AAE7C:                 ; 0xaae7c
         SUB R3,R1
         CMP R3,#DATA16 00016H
         JMPR cc_NC,L_AAEB0
-        MOV R3,crank_tim_19
+        MOV R3,crk_tooth_t
         JMPR cc_UC,L_AAEB4
 L_AAEB0:                 ; 0xaaeb0
-        MOV crank_tim_19,R3
+        MOV crk_tooth_t,R3
 L_AAEB4:                 ; 0xaaeb4
         MOV R0,#DATA16 01E00H
         MULU R0,R3
@@ -1125,10 +1125,10 @@ L_AAFA0:                 ; 0xaafa0
         SUB R2,R0
         CMP R2,#DATA16 00016H
         JMPR cc_NC,L_AAFC4
-        MOV R2,crank_tim_19
+        MOV R2,crk_tooth_t
         JMPR cc_UC,L_AAFC8
 L_AAFC4:                 ; 0xaafc4
-        MOV crank_tim_19,R2
+        MOV crk_tooth_t,R2
 L_AAFC8:                 ; 0xaafc8
         MULU R1,R2
         CMP MDH,#DATA16 000FFH

@@ -57,7 +57,7 @@ void Calc_ER_Seg_Nr(void)
 
     if (inh != 0)
         inh--;
-    s = ZS_U8(g_c250);
+    s = ZS_U8(seg_nr_prev);
     seg_nr_er = s;
     cyl_bit = (unsigned char)(1U << (s & 15));
     ZS_U16(mis_crank_seg) = SEG_N[seg_nr_er];

@@ -32,8 +32,8 @@ L_A6E8A:                 ; 0xa6e8a
         MOVB cam_1_level,ONES
 L_A6E8E:                 ; 0xa6e8e
         BCLR T6CON.06H
-        MOVB RL2,g_fae9
-        MOVB RH2,crank_tim_26
+        MOVB RL2,seg_period_cam_lo_byte_1_
+        MOVB RH2,seg_period_cam_hi
         MOV R0,CC14_FE9C
         JMPR cc_N,L_A6EAC
         ATOMIC #02H
@@ -53,11 +53,11 @@ L_A6EBE:                 ; 0xa6ebe
         SUB R1,#01H
 L_A6EC4:                 ; 0xa6ec4
         MOV 0FE0EH,R0
-        SUB MDL,crank_tim_14
+        SUB MDL,cam_edge_t_lo
         MOV MDH_FE0C,R1
-        SUBC MDH,crank_tim_15
-        MOV crank_tim_14,R0
-        MOV crank_tim_15,R1
+        SUBC MDH,cam_edge_t_hi
+        MOV cam_edge_t_lo,R0
+        MOV cam_edge_t_hi,R1
         MOVBZ R0,cam_1_level
         JMPR cc_EQ,L_A6EEC
         MOVBZ R0,cam_rise_av_z
@@ -71,22 +71,22 @@ L_A6EF4:                 ; 0xa6ef4
         ADDB RL0,#DATA16 00078H
 L_A6EFA:                 ; 0xa6efa
         DIVLU R0
-        MOV crank_tim_20,MDL
+        MOV cam_tooth_t,MDL
         NEGB RL0
         ADDB RL0,#DATA16 00078H
         MOVB crank_tim_11,RL0
         MOV R0,#DATA16 0001EH
         MOV R1,0FE0EH
         MULU R0,R1
-        MOV crank_tim_25,MDL
-        MOV crank_tim_26,MDH
-        MOV R0,crank_tim_20
+        MOV seg_period_cam_lo,MDL
+        MOV seg_period_cam_hi,MDH
+        MOV R0,cam_tooth_t
         CMP R0,#DATA16 00016H
         JMPR cc_C,L_A6F88
         CMP R0,#DATA16 0186AH
         JMPR cc_UGT,L_A6F88
-        MOV MDL,crank_tim_25
-        MOV MDH,crank_tim_26
+        MOV MDL,seg_period_cam_lo
+        MOV MDH,seg_period_cam_hi
         DIVLU R2
         JMPR cc_NV,L_A6F3C
         MOV MDL,0FF1EH
@@ -98,7 +98,7 @@ L_A6F3C:                 ; 0xa6f3c
         JMPR cc_C,L_A6F88
         MOVBZ R0,PECC4_FEC8
         JMPR cc_NE,L_A6F62
-        MOV CAPREL,crank_tim_20
+        MOV CAPREL,cam_tooth_t
         MOVBZ R2,crank_tim_11
         OR R2,#00H
         MOV PECC4_FEC8,R2
@@ -110,10 +110,10 @@ L_A6F62:                 ; 0xa6f62
         MULU R0,R1
         MOVBZ R0,crank_tim_11
         DIVLU R0
-        SUB crank_tim_20,MDL
+        SUB cam_tooth_t,MDL
 L_A6F78:                 ; 0xa6f78
-        MOV R0,crank_tim_20
-        MOV crank_tim_19,R0
+        MOV R0,cam_tooth_t
+        MOV crk_tooth_t,R0
         MOV T6,CAPREL_FE4A
         BSET T6CON.06H
         JMPR cc_UC,L_A6FCC
@@ -134,10 +134,10 @@ L_A6F88:                 ; 0xa6f88
         MOVB first_vld_tooth,ZEROS
         MOVB stop_eng,ONES
         BCLR ccp_engine_flags.06H
-        MOV crank_tim_16,ONES
-        MOV crank_tim_17,ONES
+        MOV seg_period_lo,ONES
+        MOV seg_period_hi,ONES
         BCLR lv_err_com_resp_imob.0EH
-        MOV crank_tim_27,ONES
+        MOV seg_period_t5,ONES
         MOV seg_t_mes_bas,ONES
         JMPR cc_UC,L_A6FCC
 L_A6FCC:                 ; 0xa6fcc
@@ -176,18 +176,18 @@ L_A701C:                 ; 0xa701c
         MOV R1,t1_hi
         SUB R1,#01H
 L_A7022:                 ; 0xa7022
-        MOV crank_tim_14,R0
-        MOV crank_tim_15,R1
+        MOV cam_edge_t_lo,R0
+        MOV cam_edge_t_hi,R1
         MOV R1,DSTP7_FCFE
         MOV R2,[R1+#0FFFCH]
         MOV R1,[R1+#0FFFEH]
         SUB R1,R2
         CMP R1,#DATA16 00016H
         JMPR cc_NC,L_A7044
-        MOV R1,crank_tim_19
+        MOV R1,crk_tooth_t
         JMPR cc_UC,L_A7048
 L_A7044:                 ; 0xa7044
-        MOV crank_tim_19,R1
+        MOV crk_tooth_t,R1
 L_A7048:                 ; 0xa7048
         MOV R2,T0_FE50
         SUB R0,CC15_FE9E
@@ -253,8 +253,8 @@ L_A70DE:                 ; 0xa70de
         MOV R1,t1_hi
         SUB R1,#01H
 L_A70E4:                 ; 0xa70e4
-        MOV crank_tim_14,R0
-        MOV crank_tim_15,R1
+        MOV cam_edge_t_lo,R0
+        MOV cam_edge_t_hi,R1
         SUBB crank_tim_12,ONES
         JMPA cc_UC,L_A7364
 L_A70F4:                 ; 0xa70f4
@@ -271,8 +271,8 @@ L_A70F4:                 ; 0xa70f4
 L_A7116:                 ; 0xa7116
         MOVB cam_1_level,ONES
 L_A711A:                 ; 0xa711a
-        MOVB RL2,g_fae9
-        MOVB RH2,crank_tim_26
+        MOVB RL2,seg_period_cam_lo_byte_1_
+        MOVB RH2,seg_period_cam_hi
         MOV R0,CC14_FE9C
         JMPR cc_N,L_A7136
         ATOMIC #02H
@@ -292,11 +292,11 @@ L_A7148:                 ; 0xa7148
         SUB R1,#01H
 L_A714E:                 ; 0xa714e
         MOV 0FE0EH,R0
-        SUB MDL,crank_tim_14
+        SUB MDL,cam_edge_t_lo
         MOV MDH_FE0C,R1
-        SUBC MDH,crank_tim_15
-        MOV crank_tim_14,R0
-        MOV crank_tim_15,R1
+        SUBC MDH,cam_edge_t_hi
+        MOV cam_edge_t_lo,R0
+        MOV cam_edge_t_hi,R1
         MOVBZ R0,cam_1_level
         JMPR cc_EQ,L_A7176
         MOVBZ R0,cam_rise_av_z
@@ -310,16 +310,16 @@ L_A717E:                 ; 0xa717e
         ADDB RL0,#DATA16 00078H
 L_A7184:                 ; 0xa7184
         DIVLU R0
-        MOV crank_tim_20,MDL
+        MOV cam_tooth_t,MDL
         NEGB RL0
         ADDB RL0,#DATA16 00078H
         MOVB crank_tim_11,RL0
         MOV R0,#DATA16 0001EH
         MOV R1,0FE0EH
         MULU R0,R1
-        MOV crank_tim_25,MDL
-        MOV crank_tim_26,MDH
-        MOV R0,crank_tim_20
+        MOV seg_period_cam_lo,MDL
+        MOV seg_period_cam_hi,MDH
+        MOV R0,cam_tooth_t
         CMP R0,#DATA16 00016H
         JMPA cc_C,L_A731A
         CMP R0,#DATA16 0186AH
@@ -330,8 +330,8 @@ L_A7184:                 ; 0xa7184
         MOV R0,#DATA16 00100H
         JMPR cc_UC,L_A71DC
 L_A71C8:                 ; 0xa71c8
-        MOV MDL,crank_tim_25
-        MOV MDH,crank_tim_26
+        MOV MDL,seg_period_cam_lo
+        MOV MDH,seg_period_cam_hi
         DIVLU R2
         JMPR cc_NV,L_A71D8
         MOV MDL,0FF1EH
@@ -370,10 +370,10 @@ L_A7206:                 ; 0xa7206
         MOVB first_vld_tooth,ZEROS
         MOVB stop_eng,ONES
         BCLR ccp_engine_flags.06H
-        MOV crank_tim_16,ONES
-        MOV crank_tim_17,ONES
+        MOV seg_period_lo,ONES
+        MOV seg_period_hi,ONES
         BCLR lv_err_com_resp_imob.0EH
-        MOV crank_tim_27,ONES
+        MOV seg_period_t5,ONES
         MOV seg_t_mes_bas,ONES
         JMPA cc_UC,L_A735E
 L_A7256:                 ; 0xa7256
@@ -417,9 +417,9 @@ L_A72B4:                 ; 0xa72b4
         BFLDL 0F170H,#0FFH,#072H
         BFLDL 0FF26H,#0FH,#05H
         BFLDL 0FF68H,#0FFH,#07CH
-        MOV CAPREL,crank_tim_20
+        MOV CAPREL,cam_tooth_t
         MOV T6,CAPREL_FE4A
-        MOV crank_tim_19,CAPREL
+        MOV crk_tooth_t,CAPREL
         MOV R0,#DATA16 0FE52H
         MOV SRCP4_FCF0,R0
         MOV R0,#DATA16 0FE9EH
@@ -458,10 +458,10 @@ L_A731A:                 ; 0xa731a
         MOVB first_vld_tooth,ZEROS
         MOVB stop_eng,ONES
         BCLR ccp_engine_flags.06H
-        MOV crank_tim_16,ONES
-        MOV crank_tim_17,ONES
+        MOV seg_period_lo,ONES
+        MOV seg_period_hi,ONES
         BCLR lv_err_com_resp_imob.0EH
-        MOV crank_tim_27,ONES
+        MOV seg_period_t5,ONES
         MOV seg_t_mes_bas,ONES
         JMPR cc_UC,L_A735E
 L_A735E:                 ; 0xa735e
@@ -537,7 +537,7 @@ L_A7414:                 ; 0xa7414
         MOVB crank_tim_7,RL0
 L_A7420:                 ; 0xa7420
         SUBB crank_tim_7,ONES
-        MOV crank_tim_19,R5
+        MOV crk_tooth_t,R5
         MOV R3,R5
         MOV R1,R5
         MOVBZ R2,crank_tim_8
@@ -581,10 +581,10 @@ L_A7476:                 ; 0xa7476
         MOVB first_vld_tooth,ZEROS
         MOVB stop_eng,ONES
         BCLR ccp_engine_flags.06H
-        MOV crank_tim_16,ONES
-        MOV crank_tim_17,ONES
+        MOV seg_period_lo,ONES
+        MOV seg_period_hi,ONES
         BCLR lv_err_com_resp_imob.0EH
-        MOV crank_tim_27,ONES
+        MOV seg_period_t5,ONES
         MOV seg_t_mes_bas,ONES
 L_A74B8:                 ; 0xa74b8
         JMPA cc_UC,L_A806E
@@ -620,7 +620,7 @@ L_A74FE:                 ; 0xa74fe
         JMPR cc_C,L_A7580
         SHL R6,#01H
         BMOV R6.00H,P2.0EH
-        MOV crank_tim_19,R5
+        MOV crk_tooth_t,R5
         BCMP R6.00H,R6.01H
         JMPR cc_NN,L_A753A
         BSET lv_err_com_resp_imob.0DH
@@ -724,10 +724,10 @@ L_A760A:                 ; 0xa760a
         MOVB first_vld_tooth,ZEROS
         MOVB stop_eng,ONES
         BCLR ccp_engine_flags.06H
-        MOV crank_tim_16,ONES
-        MOV crank_tim_17,ONES
+        MOV seg_period_lo,ONES
+        MOV seg_period_hi,ONES
         BCLR lv_err_com_resp_imob.0EH
-        MOV crank_tim_27,ONES
+        MOV seg_period_t5,ONES
         MOV seg_t_mes_bas,ONES
 L_A764C:                 ; 0xa764c
         POP MDL
@@ -789,12 +789,12 @@ L_A76C8:                 ; 0xa76c8
         CMP R6,crank_tim_28
         JMPA cc_NE,L_A77E8
         MOVB RL0,#01H
-        MOVB imob_f5d4,RL0
+        MOVB seg_nr_isr,RL0
         MOV R0,CC15_FE9E
-        MOV g_fab2,R0
+        MOV crk_cap_prev1,R0
         SUB R0,R3
-        MOV g_fab0,R0
-        MOV crank_tim_19,R3
+        MOV crk_cap_prev2,R0
+        MOV crk_tooth_t,R3
         MOV R7,R3
         MOV R6,#DATA16 0647EH
         MOV R0,[R6+]
@@ -881,12 +881,12 @@ L_A77E8:                 ; 0xa77e8
         CMP R6,crank_tim_28
         JMPR cc_NE,L_A78DE
         MOVB RL0,#03H
-        MOVB imob_f5d4,RL0
+        MOVB seg_nr_isr,RL0
         MOV R0,CC15_FE9E
-        MOV g_fab2,R0
+        MOV crk_cap_prev1,R0
         SUB R0,R3
-        MOV g_fab0,R0
-        MOV crank_tim_19,R3
+        MOV crk_cap_prev2,R0
+        MOV crk_tooth_t,R3
         MOV R7,R3
         MOV R6,#DATA16 0645AH
         MOV R0,[R6+]
@@ -984,10 +984,10 @@ L_A78DE:                 ; 0xa78de
         MOVB first_vld_tooth,ZEROS
         MOVB stop_eng,ONES
         BCLR ccp_engine_flags.06H
-        MOV crank_tim_16,ONES
-        MOV crank_tim_17,ONES
+        MOV seg_period_lo,ONES
+        MOV seg_period_hi,ONES
         BCLR lv_err_com_resp_imob.0EH
-        MOV crank_tim_27,ONES
+        MOV seg_period_t5,ONES
         MOV seg_t_mes_bas,ONES
         JMPR cc_UC,L_A7928
 L_A7922:                 ; 0xa7922
@@ -1012,10 +1012,10 @@ L_A792C:                 ; 0xa792c
         MOVB first_vld_tooth,ZEROS
         MOVB stop_eng,ONES
         BCLR ccp_engine_flags.06H
-        MOV crank_tim_16,ONES
-        MOV crank_tim_17,ONES
+        MOV seg_period_lo,ONES
+        MOV seg_period_hi,ONES
         BCLR lv_err_com_resp_imob.0EH
-        MOV crank_tim_27,ONES
+        MOV seg_period_t5,ONES
         MOV seg_t_mes_bas,ONES
         JMPR cc_UC,L_A7A30
 L_A7970:                 ; 0xa7970
@@ -1025,7 +1025,7 @@ L_A7970:                 ; 0xa7970
         JMPR cc_UGT,L_A799A
         CMP R7,#DATA16 00080H
         JMPR cc_C,L_A799A
-        MOV crank_tim_19,R5
+        MOV crk_tooth_t,R5
         MOV R8,CC15_FE9E
         ATOMIC #01H
         BFLDL 0F188H,#080H,#080H
@@ -1064,10 +1064,10 @@ L_A79C4:                 ; 0xa79c4
         MOVB first_vld_tooth,ZEROS
         MOVB stop_eng,ONES
         BCLR ccp_engine_flags.06H
-        MOV crank_tim_16,ONES
-        MOV crank_tim_17,ONES
+        MOV seg_period_lo,ONES
+        MOV seg_period_hi,ONES
         BCLR lv_err_com_resp_imob.0EH
-        MOV crank_tim_27,ONES
+        MOV seg_period_t5,ONES
         MOV seg_t_mes_bas,ONES
         JMPR cc_UC,L_A7A30
 L_A7A08:                 ; 0xa7a08
@@ -1096,9 +1096,9 @@ L_A7A3A:                 ; 0xa7a3a  (pointer target)
         JMPR cc_UC,L_A7B0E
 L_A7A46:                 ; 0xa7a46
         MOVB RL0,#03H
-        MOVB imob_f5d4,RL0
-        MOV g_fab2,ZEROS
-        MOV g_fab0,ZEROS
+        MOVB seg_nr_isr,RL0
+        MOV crk_cap_prev1,ZEROS
+        MOV crk_cap_prev2,ZEROS
         MOV R6,#DATA16 0645AH
         MOV R0,[R6+]
         MOV CC24_FE70,R0
@@ -1171,9 +1171,9 @@ L_A7B08:                 ; 0xa7b08
         JMPR cc_UC,L_A7BDC
 L_A7B0E:                 ; 0xa7b0e
         MOVB RL0,#01H
-        MOVB imob_f5d4,RL0
-        MOV g_fab2,ZEROS
-        MOV g_fab0,ZEROS
+        MOVB seg_nr_isr,RL0
+        MOV crk_cap_prev1,ZEROS
+        MOV crk_cap_prev2,ZEROS
         MOV R6,#DATA16 0647EH
         MOV R0,[R6+]
         MOV CC24_FE70,R0
@@ -1257,10 +1257,10 @@ L_A7BEE:                 ; 0xa7bee
         SUB R7,R0
         CMP R7,#DATA16 00016H
         JMPR cc_NC,L_A7C08
-        MOV R7,crank_tim_19
+        MOV R7,crk_tooth_t
         JMPR cc_UC,L_A7C0C
 L_A7C08:                 ; 0xa7c08
-        MOV crank_tim_19,R7
+        MOV crk_tooth_t,R7
 L_A7C0C:                 ; 0xa7c0c
         MOV R8,CC15_FE9E
         BCLR ccp_engine_flags.00H
@@ -1285,10 +1285,10 @@ L_A7C34:                 ; 0xa7c34
         SUB R7,R0
         CMP R7,#DATA16 00016H
         JMPR cc_NC,L_A7C52
-        MOV R7,crank_tim_19
+        MOV R7,crk_tooth_t
         JMPR cc_UC,L_A7C56
 L_A7C52:                 ; 0xa7c52
-        MOV crank_tim_19,R7
+        MOV crk_tooth_t,R7
 L_A7C56:                 ; 0xa7c56
         MOV R8,CC15_FE9E
         BCLR T6CON.06H
@@ -1324,10 +1324,10 @@ L_A7C98:                 ; 0xa7c98
         SUB R3,R0
         CMP R3,#DATA16 00016H
         JMPR cc_NC,L_A7CB6
-        MOV R3,crank_tim_19
+        MOV R3,crk_tooth_t
         JMPR cc_UC,L_A7CBA
 L_A7CB6:                 ; 0xa7cb6
-        MOV crank_tim_19,R3
+        MOV crk_tooth_t,R3
 L_A7CBA:                 ; 0xa7cba
         MOV R8,CC15_FE9E
         BCLR T78CON.06H
@@ -1473,10 +1473,10 @@ L_A7DFE:                 ; 0xa7dfe
         MOVB first_vld_tooth,ZEROS
         MOVB stop_eng,ONES
         BCLR ccp_engine_flags.06H
-        MOV crank_tim_16,ONES
-        MOV crank_tim_17,ONES
+        MOV seg_period_lo,ONES
+        MOV seg_period_hi,ONES
         BCLR lv_err_com_resp_imob.0EH
-        MOV crank_tim_27,ONES
+        MOV seg_period_t5,ONES
         MOV seg_t_mes_bas,ONES
 L_A7E40:                 ; 0xa7e40
         JMPA cc_UC,Set_Output_CC24
@@ -1502,8 +1502,8 @@ L_A7E72:                 ; 0xa7e72
 L_A7E78:                 ; 0xa7e78
         JNB ccp_engine_flags.03H,L_A7EF0
         BCLR ccp_engine_flags.03H
-        MOV g_fade,R0
-        MOV g_fae0,R1
+        MOV seg_edge_t1_lo,R0
+        MOV seg_edge_t1_hi,R1
         SCXT MDC,#DATA16 00000H
         PUSH MDH
         PUSH MDL
@@ -1513,17 +1513,17 @@ L_A7E78:                 ; 0xa7e78
         SUB R0,R1
         CMP R0,#DATA16 00016H
         JMPR cc_NC,L_A7EA8
-        MOV R0,crank_tim_19
+        MOV R0,crk_tooth_t
         JMPR cc_UC,L_A7EAC
 L_A7EA8:                 ; 0xa7ea8
-        MOV crank_tim_19,R0
+        MOV crk_tooth_t,R0
 L_A7EAC:                 ; 0xa7eac
         MOV R1,#DATA16 0001EH
         MULU R0,R1
         MOV R5,0FE0EH
         MOV R0,MDH_FE0C
-        MOV crank_tim_16,R5
-        MOV crank_tim_17,R0
+        MOV seg_period_lo,R5
+        MOV seg_period_hi,R0
         CMP R0,0FF1CH
         JMPR cc_NE,L_A7ED6
         MOV R1,R5
@@ -1533,11 +1533,11 @@ L_A7EAC:                 ; 0xa7eac
         SHL R1,#02H
         JMPR cc_UC,L_A7EE0
 L_A7ED6:                 ; 0xa7ed6
-        MOV crank_tim_27,ONES
+        MOV seg_period_t5,ONES
         MOV seg_t_mes_bas,ONES
         JMPR cc_UC,L_A7EE8
 L_A7EE0:                 ; 0xa7ee0
-        MOV crank_tim_27,R1
+        MOV seg_period_t5,R1
         MOV seg_t_mes_bas,R1
 L_A7EE8:                 ; 0xa7ee8
         POP MDL
@@ -1546,13 +1546,13 @@ L_A7EE8:                 ; 0xa7ee8
         JMPR cc_UC,L_A7F0C
 L_A7EF0:                 ; 0xa7ef0
         MOV R5,R0
-        SUB R5,g_fade
-        MOV g_fade,R0
+        SUB R5,seg_edge_t1_lo
+        MOV seg_edge_t1_lo,R0
         MOV R0,R1
-        SUBC R0,g_fae0
-        MOV g_fae0,R1
-        MOV crank_tim_16,R5
-        MOV crank_tim_17,R0
+        SUBC R0,seg_edge_t1_hi
+        MOV seg_edge_t1_hi,R1
+        MOV seg_period_lo,R5
+        MOV seg_period_hi,R0
 L_A7F0C:                 ; 0xa7f0c
         CMP R0,#00H
         JMPR cc_C,L_A7F72
@@ -1586,10 +1586,10 @@ L_A7F2E:                 ; 0xa7f2e
         MOVB first_vld_tooth,ZEROS
         MOVB stop_eng,ONES
         BCLR ccp_engine_flags.06H
-        MOV crank_tim_16,ONES
-        MOV crank_tim_17,ONES
+        MOV seg_period_lo,ONES
+        MOV seg_period_hi,ONES
         BCLR lv_err_com_resp_imob.0EH
-        MOV crank_tim_27,ONES
+        MOV seg_period_t5,ONES
         MOV seg_t_mes_bas,ONES
         JMPR cc_UC,L_A7F8E
 L_A7F72:                 ; 0xa7f72
@@ -1598,20 +1598,20 @@ L_A7F72:                 ; 0xa7f72
         BFLDL 0FF6AH,#0FFH,#00H
         JMPR cc_UC,L_A7F8E
 L_A7F7E:                 ; 0xa7f7e
-        MOV R0,crank_tim_25
-        MOV crank_tim_16,R0
-        MOV R0,crank_tim_26
-        MOV crank_tim_17,R0
+        MOV R0,seg_period_cam_lo
+        MOV seg_period_lo,R0
+        MOV R0,seg_period_cam_hi
+        MOV seg_period_hi,R0
 L_A7F8E:                 ; 0xa7f8e
         BMOVN lv_err_com_resp_imob.08H,lv_err_com_resp_imob.08H
-        MOVBZ R0,imob_f5d4
+        MOVBZ R0,seg_nr_isr
         EXTP #03H, #01H
         MOVB DPP0:cyl_id_sam_trig,RL0
         MOVB RL0,[R0+#065EFH]
-        MOVB imob_f5d4,RL0
+        MOVB seg_nr_isr,RL0
         BOR can_sched_flags1.0FH,can_sched_flags0.0FH
         BMOV can_sched_flags0.0FH,can_sched_flags2.0FH
-        MOV R0,crank_tim_27
+        MOV R0,seg_period_t5
         MOV seg_t_mes_bas,R0
         JMPR cc_UC,Set_Output_CC24
         CMPB ZEROS,crank_tim_6
@@ -1619,19 +1619,19 @@ L_A7F8E:                 ; 0xa7f8e
         MOV R0,CAPREL_FE4A
         JMPR cc_N,L_A7FD2
         ATOMIC #02H
-        MOV R1,crank_tim_24
+        MOV R1,t5_hi
         JNB CC19IC.07H,L_A7FEA
         ADD R1,#01H
         JMPR cc_UC,L_A7FEA
 L_A7FD2:                 ; 0xa7fd2
-        MOV R1,crank_tim_24
+        MOV R1,t5_hi
         CMP ONES,T5_FE46
         JMPR cc_NN,L_A7FEA
         ATOMIC #02H
         JNB T5IC.07H,L_A7FE4
         JMPR cc_UC,L_A7FEA
 L_A7FE4:                 ; 0xa7fe4
-        MOV R1,crank_tim_24
+        MOV R1,t5_hi
         SUB R1,#01H
 L_A7FEA:                 ; 0xa7fea
         JMPR cc_UC,L_A8018
@@ -1639,7 +1639,7 @@ L_A7FEC:                 ; 0xa7fec
         MOV R0,T5_FE46
         JMPR cc_N,Set_lv_err_com_resp_imob_a800
         ATOMIC #02H
-        MOV R1,crank_tim_24
+        MOV R1,t5_hi
         JNB CC19IC.07H,L_A8018
         ADD R1,#01H
         JMPR cc_UC,L_A8018
@@ -1649,35 +1649,35 @@ L_A7FEC:                 ; 0xa7fec
         ; Named from single dominant output signal (auto-derived, lower confidence than hand-verified).
         ; ------------------------------------------------------------
 Set_lv_err_com_resp_imob_a800:
-        MOV R1,crank_tim_24
+        MOV R1,t5_hi
         CMP ONES,T5_FE46
         JMPR cc_NN,L_A8018
         ATOMIC #02H
         JNB T5IC.07H,L_A8012
         JMPR cc_UC,L_A8018
 L_A8012:                 ; 0xa8012
-        MOV R1,crank_tim_24
+        MOV R1,t5_hi
         SUB R1,#01H
 L_A8018:                 ; 0xa8018
         JB lv_err_com_resp_imob.0EH,L_A8028
         BSET lv_err_com_resp_imob.0EH
-        MOV imob_faec,R0
-        MOV imob_faee,R1
+        MOV seg_edge_t5_lo,R0
+        MOV seg_edge_t5_hi,R1
         JMPR cc_UC,L_A8048
 L_A8028:                 ; 0xa8028
         MOV R5,R0
-        SUB R5,imob_faec
-        MOV imob_faec,R0
+        SUB R5,seg_edge_t5_lo
+        MOV seg_edge_t5_lo,R0
         MOV R0,R1
-        SUBC R0,imob_faee
-        MOV imob_faee,R1
+        SUBC R0,seg_edge_t5_hi
+        MOV seg_edge_t5_hi,R1
         CMP R0,#00H
         JMPR cc_EQ,L_A8044
         MOV R5,0FF1EH
 L_A8044:                 ; 0xa8044
-        MOV crank_tim_27,R5
+        MOV seg_period_t5,R5
 L_A8048:                 ; 0xa8048
-        MOVBZ R0,imob_f5d4
+        MOVBZ R0,seg_nr_isr
         MOVB RL0,[R0+#065A6H]
         MOVB RL1,[R0+#0F5ADH]
         CMPB RL1,#00H

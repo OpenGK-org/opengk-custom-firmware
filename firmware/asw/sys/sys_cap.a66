@@ -966,7 +966,7 @@ L_A9BE8:                 ; 0xa9be8
         MOVBZ R1,eoi_tipr
         SUB R0,R1
         JMPR cc_N,L_A9C04
-        MOV R1,crank_tim_19
+        MOV R1,crk_tooth_t
         MULU R0,R1
         CMP MDH,0FF1CH
         JMPR cc_NE,L_A9C02
@@ -1011,7 +1011,7 @@ L_A9C5A:                 ; 0xa9c5a
         MOVBZ R1,eoi_tipr
         SUB R0,R1
         JMPR cc_N,L_A9C76
-        MOV R1,crank_tim_19
+        MOV R1,crk_tooth_t
         MULU R0,R1
         CMP MDH,0FF1CH
         JMPR cc_NE,L_A9C74
@@ -1056,7 +1056,7 @@ L_A9CCC:                 ; 0xa9ccc
         MOVBZ R1,eoi_tipr
         SUB R0,R1
         JMPR cc_N,L_A9CE8
-        MOV R1,crank_tim_19
+        MOV R1,crk_tooth_t
         MULU R0,R1
         CMP MDH,0FF1CH
         JMPR cc_NE,L_A9CE6
@@ -1101,7 +1101,7 @@ L_A9D3E:                 ; 0xa9d3e
         MOVBZ R1,eoi_tipr
         SUB R0,R1
         JMPR cc_N,L_A9D5A
-        MOV R1,crank_tim_19
+        MOV R1,crk_tooth_t
         MULU R0,R1
         CMP MDH,0FF1CH
         JMPR cc_NE,L_A9D58
@@ -1521,7 +1521,7 @@ L_AA162:                 ; 0xaa162
         JMPR cc_SGE,L_AA172
         ADD R0,#DATA16 00078H
 L_AA172:                 ; 0xaa172
-        MOV R1,crank_tim_19
+        MOV R1,crk_tooth_t
         MULU R0,R1
         CMP MDH,0FF1CH
         JMPR cc_NE,L_AA184
@@ -1610,7 +1610,7 @@ L_AA23E:                 ; 0xaa23e
         JMPR cc_SGE,L_AA24E
         ADD R0,#DATA16 00078H
 L_AA24E:                 ; 0xaa24e
-        MOV R1,crank_tim_19
+        MOV R1,crk_tooth_t
         MULU R0,R1
         CMP MDH,0FF1CH
         JMPR cc_NE,L_AA260
@@ -1699,7 +1699,7 @@ L_AA31A:                 ; 0xaa31a
         JMPR cc_SGE,L_AA32A
         ADD R0,#DATA16 00078H
 L_AA32A:                 ; 0xaa32a
-        MOV R1,crank_tim_19
+        MOV R1,crk_tooth_t
         MULU R0,R1
         CMP MDH,0FF1CH
         JMPR cc_NE,L_AA33C
@@ -1788,7 +1788,7 @@ L_AA3F6:                 ; 0xaa3f6
         JMPR cc_SGE,L_AA406
         ADD R0,#DATA16 00078H
 L_AA406:                 ; 0xaa406
-        MOV R1,crank_tim_19
+        MOV R1,crk_tooth_t
         MULU R0,R1
         CMP MDH,0FF1CH
         JMPR cc_NE,L_AA418
