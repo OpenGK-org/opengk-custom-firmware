@@ -7,7 +7,7 @@ NAK (15h with 04h or not), the "MIKR" signature, a key starting FF FF FF,
 or random, with one bit off in some runs. The four key
 slots at 0CA0CH erased, equal to the frame's key, one byte off, or
 random; the RAM state 1, 2, 4 or random, the key state 0-3; the fast-key
-gate's inputs (imob_bw bit 4, imob_ca2a, lv_fmy_imob bit 9, the counter
+gate's inputs (imob_bw bit 4, imob_learn_act, lv_fmy_imob bit 9, the counter
 on its limit 20h) either way; the send timer on its limits 7/8 and
 0Bh/0Ch; the response bytes matching the expected ones (c2a0-c2a3 XOR
 0Eh, ca24-ca26) all, all but one, or random; the event ring's indexes
@@ -84,7 +84,7 @@ def inputs(rng):
     v[ram("q_imob_resp_key")] = bytes(exp[1:])
     v[ram("imob_data_ram_state_imob")] = b(pick(rng, 1, 1, 2, 2, 4))
     v[ram("key_state_imob")] = b(pick(rng, 0, 1, 2, 2, 3))
-    v[ram("imob_ca2a")] = b(pick(rng, 0, 0))
+    v[ram("imob_learn_act")] = b(pick(rng, 0, 0))
     v[ram("imob_data_ram_ctr_key_fast_imob")] = b(pick(rng, 0, 0x1F, 0x20, 0x21))
     v[ram("smartra_send_req")] = b(pick(rng, 7, 8, 0x0B, 0x0C))
     for n in ("imob_bw", "lv_fmy_imob", "lv_err_com_resp_imob", "sched_flags"):

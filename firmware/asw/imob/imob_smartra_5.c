@@ -158,7 +158,7 @@ void _near Imob_ValidateKey(void)
         return;
     }
     /* learning: count a fast key while allowed */
-    if (imob_data_ram_state_imob == 2 && key_state_imob == 2 && !TST(imob_bw, 4) && U8(imob_ca2a) == 0 &&
+    if (imob_data_ram_state_imob == 2 && key_state_imob == 2 && !TST(imob_bw, 4) && U8(imob_learn_act) == 0 &&
         TST(lv_fmy_imob, 9) && imob_data_ram_ctr_key_fast_imob < 0x20) {
         _putbit(1, imob_bw, 4);
         imob_data_ram_ctr_key_fast_imob++;

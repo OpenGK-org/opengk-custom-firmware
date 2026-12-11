@@ -65,7 +65,7 @@ def inputs(fn):
              ram("ti_co_is"): w(rng.choice((0, -0x200, -0x1FE, -0x1FC, 0x1FC, 0x1FA, 0x1F8, -0x8000, 0x7FFF,
                                             rng.getrandbits(16)))),
              ram("n_sp_is_adj_asa"): b(rng.choice((0, 0xFF, rng.getrandbits(8)))),
-             ram("imob_c286"): b(rng.getrandbits(8)),
+             ram("imob_inj_cut"): b(rng.getrandbits(8)),
              "cal": {cal("c_tco_min_co_is"): b(tmin), cal("c_tco_min_n_asa"): b(tmin),
                      cal("c_conf_vs"): b(rng.choice((0, 1, 2)))}}
         if fn == "KWP_App_Handler_0e46bc" and rng.random() < 0.2:

@@ -413,7 +413,7 @@ CC4INT_handler:
         BFLDL 0FF54H,#07H,#00H
         JBC R2.00H,L_AC00A
         BSET R2.00H
-        MOV R1,imob_f9de
+        MOV R1,imob_pwm_cmp
         MOV R0,CC4_FE88
         ADD CC4_FE88,R1
         BFLDL 0FF54H,#07H,#06H

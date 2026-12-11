@@ -85,14 +85,14 @@ void KWP_SID21_ResolveLID_Descriptor(unsigned char lid)
         SCRATCH(kwp_lid1_stat0, 0x45 | BIT(TST(lv_conf_mis, 8), 1));
         SCRATCH(kwp_lid1_stat1, BIT(conf_lam, 1));
         v = BIT(TST(abs_def, 4), 0) | BIT(TST(lv_asr_act, 1), 1) | BIT(TST(lv_ch, 6), 2) |
-            BIT(TST(imob_fda0, 15), 3) | BIT(TST(lv_im_acin, 4), 4);
+            BIT(TST(lv_im_p8_p7, 15), 3) | BIT(TST(lv_im_acin, 4), 4);
         SCRATCH(kwp_lid1_stat2, v);
         v = BIT(TST(state_out_fault, 14), 1) | BIT(TST(state_out_fault, 10), 3) |
             BIT(TST(state_out_fault, 9), 4) | BIT(TST(can_fd58, 9), 6) | BIT(TST(lv_pl, 13), 7);
         v |= BIT(TST(obd_sf, 14), 0);
         SCRATCH(kwp_lid1_stat3, v);
         v = BIT(TST(lv_ct, 0), 0) | BIT(TST(lv_err_tps_det, 2), 1) | BIT(TST(lv_pl, 2), 2) |
-            BIT(TST(lv_pl, 4), 3) | BIT(TST(state_out_fault, 13), 4) | BIT(TST(can_fd9e, 6), 5);
+            BIT(TST(lv_pl, 4), 3) | BIT(TST(state_out_fault, 13), 4) | BIT(TST(lv_im_p6_p4, 6), 5);
         syn = syn_eng;
         v |= BIT(syn, 6);
         SCRATCH(kwp_lid1_stat4, v);
@@ -188,7 +188,7 @@ void KWP_SID21_ResolveLID_Descriptor(unsigned char lid)
             BIT(TST(lv_pl, 12), 6);
         BYTE(kwp_lid91_stat0, v);
         BYTE(kwp_lid91_stat1, BIT(TST(abs_def, 2), 0));
-        v = BIT(TST(lv_im_acin, 4), 0) | BIT(TST(imob_fda0, 15), 1) | BIT(TST(state_out_fault, 14), 2) |
+        v = BIT(TST(lv_im_acin, 4), 0) | BIT(TST(lv_im_p8_p7, 15), 1) | BIT(TST(state_out_fault, 14), 2) |
             BIT(TST(lv_im_acin, 6), 3);
         BYTE(kwp_lid91_stat2, v);
         SCRATCH(kwp_lid91_stat3, BIT(lam_bank_1_lam_up_lam_up_carrier & 1, 0));
@@ -214,12 +214,12 @@ void KWP_SID21_ResolveLID_Descriptor(unsigned char lid)
 
         IDS(kwp_lidf1_id1, kwp_lidf1_id2, kwp_lidf1_id3, kwp_lidf1_id4,
             c_sd_f1_b_1, c_sd_f1_b_2, c_sd_f1_b_3, c_sd_f1_b_4);
-        v = BIT(TST(abs_def, 4), 0) | BIT(TST(abs_def, 2), 1) | BIT(TST(imob_fda0, 15), 2) |
+        v = BIT(TST(abs_def, 4), 0) | BIT(TST(abs_def, 2), 1) | BIT(TST(lv_im_p8_p7, 15), 2) |
             BIT(TST(lv_im_acin, 4), 3) | BIT(TST(obd_sf, 14), 4) | BIT(TST(state_out_fault, 14), 5) |
             BIT(TST(can_fd58, 9), 6) | BIT(TST(lv_ct, 0), 7);
         BYTE(kwp_lidf1_stat0, v);
         v = BIT(TST(lv_err_tps_det, 2), 0) | BIT(TST(lv_pl, 2), 1) | BIT(TST(state_out_fault, 13), 2) |
-            BIT(TST(can_fd9e, 6), 3) | BIT(TST(state_lam_ctl, 0), 4) |
+            BIT(TST(lv_im_p6_p4, 6), 3) | BIT(TST(state_lam_ctl, 0), 4) |
             BIT(TST(lv_cam_ad_avl_nvmy_ivvt, 11), 6) | BIT(run_eng, 7);
         BYTE(kwp_lidf1_stat1, v);
         U16(kwp_m_maf_kgh) = Div_U32_U16_Round((unsigned long)maf_kgh * 0x4FFFU, 0xFFFF);
@@ -271,7 +271,7 @@ unsigned char Calc_Inh_IV_AS(unsigned char lid)
         soi_as = c_soi_as;
         if (!TST(lv_maf_trim, 9)) {
             inh_iv_as = c_inh_iv_as;
-            U8(msk_inj_cyl_ok) = c_inh_iv_as | U8(imob_c286);
+            U8(msk_inj_cyl_ok) = c_inh_iv_as | U8(imob_inj_cut);
         }
         return 0;
     case 0x8E:

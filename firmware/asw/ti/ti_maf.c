@@ -199,7 +199,7 @@ unsigned char KWP_App_Handler_0e46bc(unsigned id, const unsigned char *d)
         _putbit(1, lv_asr_req, 3);
         _putbit(0, lv_maf_trim, 9);
         inh_iv_as = *d;
-        ZS_U8(msk_inj_cyl_ok) = inh_iv_as | ZS_U8(imob_c286);
+        ZS_U8(msk_inj_cyl_ok) = inh_iv_as | ZS_U8(imob_inj_cut);
         return OK;
     case 0x8F:
         if (!TESTER)

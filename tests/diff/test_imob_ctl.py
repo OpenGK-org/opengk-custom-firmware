@@ -32,11 +32,11 @@ def inputs(rng):
     v = {ram("imob_data_ram_state_imob"): b(pick(rng, 1, 2, 2, 4, 4)),
          ram("tq_mid_wr"): b(wr), ram("tq_mid_rd"): b(rng.choice(((wr + 1) & 31, (wr + 2) & 31, wr))),
          ram("n_32"): b(pick(rng, 0, 0)),
-         ram("imob_c290"): b(rng.choice((d, d - 1, d + 1, rng.getrandbits(8)))),
+         ram("ctr_dly_secu_2_imob"): b(rng.choice((d, d - 1, d + 1, rng.getrandbits(8)))),
          "cal": {cal("c_dly_secu_2_imob"): b(d), cal("c_max_dly_act_imob"): b(rng.getrandbits(8))}}
-    for n in ("imob_c292", "imob_resp_ready", "imob_c295", "imob_c298"):
+    for n in ("ctr_key_fast_imob", "imob_resp_ready", "ctr_t_lih_imob", "ctr_dly_secu_a_imob"):
         v[ram(n)] = b(pick(rng, 0, 1, 0xFE, 0xFF))
-    for n in ("imob_ca40", "imob_ca42"):
+    for n in ("ctr_dly_lock_imob", "ctr_dly_lih_imob"):
         v[ram(n)] = w(pick(rng, 0, 1, bits=16))
     for n in ("lv_cam_err", "imob_bw", "lv_fmy_imob", "lv_er_carb_b4", "lv_cdn_diag_maf_dif_ch_int", "can_fd58"):
         v[ram(n)] = w(rng.getrandbits(16))

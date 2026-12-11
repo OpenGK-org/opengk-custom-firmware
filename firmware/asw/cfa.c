@@ -61,7 +61,7 @@ static void vs_state(void)
         if ((unsigned char)sub_r12_13_ret_r4(c_vs_3_cfa, c_vs_hys_2_cfa) > vs)
             vs_state_cfa = 1;
     } else {
-        unsigned char th = TST(imob_fda0, 15) ? c_vs_1_cfa : c_vs_2_cfa;
+        unsigned char th = TST(lv_im_p8_p7, 15) ? c_vs_1_cfa : c_vs_2_cfa;
 
         if (vs_state_cfa == 1) {
             if ((unsigned char)sub_r12_13_ret_r4(th, c_vs_hys_1_cfa) > vs)

@@ -40,7 +40,7 @@ Diag_IGA_Dif_Max_ER:
         BSET lv_iga_dif_max_er.06H
         MOVB RL4,pwl_dly_ctr
         JMPR cc_EQ,L_CFE6E
-        MOVB RL5,imob_ca2a
+        MOVB RL5,imob_learn_act
         CMPB RL5,#01H
         JMPA cc_NE,L_CFFF0
 L_CFE6E:                 ; 0xcfe6e
@@ -139,7 +139,7 @@ L_CFF46:                 ; 0xcff46
 L_CFF4A:                 ; 0xcff4a
         CALLS SEG FuelPump_Out_Init, SOF FuelPump_Out_Init
         CALLS SEG Reset_CC10IC_514, SOF Reset_CC10IC_514
-        BCLR can_fd9e.06H
+        BCLR lv_im_p6_p4.06H
         JB state_out_req.00H,L_CFF5A
         BSET P6.06H
 L_CFF5A:                 ; 0xcff5a
@@ -177,7 +177,7 @@ L_CFFA0:                 ; 0xcffa0
         MOV R4,out_latch
         EXTP #02H, #01H
         MOV DPP0:out_latch_ext,R4
-        BCLR can_fd9e.0DH
+        BCLR lv_im_p6_p4.0DH
         BCLR P4.05H
         MOV R9,T1_FE52
         JMPR cc_UC,L_CFFD0

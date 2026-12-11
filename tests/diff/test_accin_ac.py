@@ -16,9 +16,9 @@ REF = "8f70c01"     # last commit with the assembly version
 def inputs(rng):
     t = rng.choice((0, 1, 2, 5, 0xFFFF, rng.randrange(0, 50), rng.getrandbits(16)))
     v = {ram("t_accin_dly"): t.to_bytes(2, "little")}
-    for n in ("lv_act_aj", "state_out_req", "imob_fda0", "lv_im_acin", "lv_crk_tooth_err"):
+    for n in ("lv_act_aj", "state_out_req", "lv_im_p8_p7", "lv_im_acin", "lv_crk_tooth_err"):
         x = rng.getrandbits(16)
-        if n in ("lv_im_acin", "imob_fda0"):
+        if n in ("lv_im_acin", "lv_im_p8_p7"):
             x |= rng.getrandbits(16)
         else:
             x &= rng.getrandbits(16)

@@ -113,7 +113,7 @@ void Diag_IGC_Duration(void)
     if (TST(lv_dur_igc_0_err, 4) + TST(lv_dur_igc_0_err, 5) + TST(lv_dur_igc_0_err, 6) +
         TST(lv_dur_igc_0_err, 7) >= 3)
         off = 0;
-    U8(msk_inj_cyl_ok) = inh_iv_as | (TST(lv_conf_mis, 2) ? inh_iv_mis : off) | U8(imob_c286);
+    U8(msk_inj_cyl_ok) = inh_iv_as | (TST(lv_conf_mis, 2) ? inh_iv_mis : off) | U8(imob_inj_cut);
 }
 
 void Diag_IGC_Misfire(void)

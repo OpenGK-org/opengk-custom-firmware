@@ -51,7 +51,7 @@ def inputs(rng):
          "cal": dict({cal(n): b(x) for n, x in c.items()}, **{})}
     v["cal"][cal("c_t_off_cfa_st")] = w(toff)
     for n in ("lv_cdn_diag_maf_dif_ch_int", "lv_cam_err", "lv_lam_lim_1_err", "lv_acp_err", "lv_im_acin",
-              "imob_fda0", "lv_act_cle_slv_ivvt", "state_out_fault", "state_out_req", "state_out_diag"):
+              "lv_im_p8_p7", "lv_act_cle_slv_ivvt", "state_out_fault", "state_out_req", "state_out_diag"):
         v[ram(n)] = w(rng.getrandbits(16))
     if rng.random() < 0.6:
         for n in ("lv_cam_err", "lv_lam_lim_1_err", "lv_acp_err"):

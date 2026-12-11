@@ -41,7 +41,7 @@ def inputs(rng):
          "cal": {cal("c_mtv_ctr_max"): b(mx), cal("c_vb_min_mtv"): b(vb),
                  cal("c_conf_mtv"): b(rng.choice((0, 1, rng.getrandbits(8)))),
                  cal("c_mtv_req"): b(rng.choice((0, 1, 1, rng.getrandbits(8))))}}
-    for n in ("lv_cam_ad_di_ivvt", "imob_fda0", "state_mtv", "can_fd58", "lv_inh_fsd_cp", "fac_mtv",
+    for n in ("lv_cam_ad_di_ivvt", "lv_im_p8_p7", "state_mtv", "can_fd58", "lv_inh_fsd_cp", "fac_mtv",
               "mtv_pos_sr"):
         v[ram(n)] = w(rng.getrandbits(16))
     for n in ("c_t_mtv_hld", "c_t_mtv_hld_end", "c_t_mtv_ini", "c_t_mtv_ini_hld", "c_t_mtv_operate_max"):

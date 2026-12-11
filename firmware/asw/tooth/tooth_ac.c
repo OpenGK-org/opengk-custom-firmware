@@ -90,7 +90,7 @@ static void request_off(void)
 void AcComp_AccIn_Ctl(void)
 {
     if (!TST(lv_conf_mis, 13)) {
-        if (TST(lv_im_acin, 4) || TST(imob_fda0, 15)) {
+        if (TST(lv_im_acin, 4) || TST(lv_im_p8_p7, 15)) {
             ac_conf = 1;
             _putbit(1, lv_conf_mis, 13);
         }
@@ -103,7 +103,7 @@ void AcComp_AccIn_Ctl(void)
             t_accin_dly = 0;
             state_acc_dly = 0;
         }
-        if (TST(lv_im_acin, 4) && TST(imob_fda0, 15) && !TST(aj, 15) && !TST(err, 4) && !TST(err, 5))
+        if (TST(lv_im_acin, 4) && TST(lv_im_p8_p7, 15) && !TST(aj, 15) && !TST(err, 4) && !TST(err, 5))
             request_on();
         else
             request_off();

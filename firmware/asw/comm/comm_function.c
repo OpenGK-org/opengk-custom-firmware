@@ -171,7 +171,7 @@ static void lock(void)
     U8(lv_crank_c289) = U8(imob_sdr_ctr);
     U8(imob_sdr_ctr) = 4;
     Imob_Update_WarnLamp(c_dly_lock_imob * 60U + 2);
-    U16(imob_ca40) = c_dly_lock_imob * 60U;
+    U16(ctr_dly_lock_imob) = c_dly_lock_imob * 60U;
 }
 
 /* the answer to a request byte 2 (0F0H), else the request refused */
@@ -312,7 +312,7 @@ void _near KWP_App_SID_18_case(unsigned char *p)
             _putbit(1, lv_fmy_imob, 1);
             U8(imob_data_ram_ctr_lih_imob)++;
             _putbit(0, lv_fmy_imob, 7);
-            U16(imob_ca42) = c_dly_lih_imob;
+            U16(ctr_dly_lih_imob) = c_dly_lih_imob;
             Imob_Update_WarnLamp(c_dly_lih_imob / 5U + 2);
         }
         U8(ctr_imob_nvm_2) = 0;
@@ -415,32 +415,32 @@ static void learn(unsigned char *p, unsigned char k)
 
     if (!TST(imob_bw, 10)) {
         NRC = 0x10;
-        U8(imob_ca2a) = 0;
+        U8(imob_learn_act) = 0;
         return;
     }
     _putbit(0, imob_bw, 10);
     busy = TST(kwp_comms_flags, 11);
     if (LEN != 3 && !busy) {
         bad_len();
-        U8(imob_ca2a) = 0;
+        U8(imob_learn_act) = 0;
         return;
     }
     if (U8(n_32) != 0 ||
         (k == 0 ? (STATE != 1 && STATE != 2 && STATE != 3)
                 : (STATE != 1 || U8(imob_data_ctl_key_nr_learn_imob) != k))) {
         NRC = 0x10;
-        U8(imob_ca2a) = 0;
+        U8(imob_learn_act) = 0;
         return;
     }
     if (p[0] != 1 && !busy) {
         answer(p);
-        U8(imob_ca2a) = 0;
+        U8(imob_learn_act) = 0;
         return;
     }
     if (!busy) {
         /* the SMARTRA write started */
         if (k != 3)
-            U8(imob_ca2a) = 1;
+            U8(imob_learn_act) = 1;
         U8(imob_key_wr_idx) = k;
         if (k == 0)
             SMARTRA_disable();
@@ -483,7 +483,7 @@ static void learn(unsigned char *p, unsigned char k)
     case 3:
         NRC = 0x90;
         if (k == 3)
-            U8(imob_ca2a) = 1;
+            U8(imob_learn_act) = 1;
         _putbit(1, imob_bw, 10);
         break;
     default:

@@ -55,7 +55,7 @@ _Bool AccInDelay_SetIfLonger(unsigned v)
     if (t_accin_dly == 0)
         ZS_U16(tmr_accin_dly) = 1;
     t_accin_dly = v;
-    if (TST(imob_fda0, 15)) {
+    if (TST(lv_im_p8_p7, 15)) {
         if (!TST(lv_act_aj, 14)) {
             _putbit(0, state_out_fault, 14);
             if (!TST(state_out_req, 2))

@@ -17,7 +17,7 @@ REF = "677d150"     # last commit with the assembly version
 def inputs(rng):
     v = {ram("tmr_efp"): rng.choice((0, 0, 1, rng.getrandbits(16))).to_bytes(2, "little"),
          ram("state_fuel_req"): bytes([rng.choice((0, 1, 2, 3, rng.getrandbits(8)))]),
-         ram("imob_ca2a"): bytes([rng.choice((0, 1, rng.getrandbits(8)))]),
+         ram("imob_learn_act"): bytes([rng.choice((0, 1, rng.getrandbits(8)))]),
          ram("lv_sched_diag_inh"): bytes([rng.getrandbits(8)]),
          0xC3DB: bytes(rng.randrange(0, 0x60) for _ in range(5))}
     for n in ("state_out_fault", "state_out_req"):

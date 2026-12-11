@@ -10,7 +10,7 @@
  * travel counted in mtv_ctr, fac_mtv its fraction of c_mtv_ctr_max, the
  * restarts in ctr_mtv_restart.
  *
- * The motor's image bits in imob_fda0 (4: on, 2: the direction) are
+ * The motor's image bits in lv_im_p8_p7 (4: on, 2: the direction) are
  * written with the port bits, as the assembly did. All far; callers read
  * RL6 (saved) or nothing (tools/callers.py). Replaces sys_mtv.a66.
  */
@@ -39,18 +39,18 @@ void Calc_Fac_MTV(void) __asm__("CALC_FAC_MTV");
 /* the motor: on (bit 4) and its direction (bit 2), image and port */
 #define MOTOR(on, dir)                                  \
     do {                                                \
-        _putbit(dir, imob_fda0, 2);                     \
+        _putbit(dir, lv_im_p8_p7, 2);                     \
         _putbit(dir, P8, 2);                            \
-        _putbit(on, imob_fda0, 4);                      \
+        _putbit(on, lv_im_p8_p7, 4);                      \
         _putbit(on, P8, 4);                             \
     } while (0)
 
 /* off: on first, then the direction, as the assembly cleared them */
 #define MOTOR_OFF()                                     \
     do {                                                \
-        _putbit(0, imob_fda0, 4);                       \
+        _putbit(0, lv_im_p8_p7, 4);                       \
         _putbit(0, P8, 4);                              \
-        _putbit(0, imob_fda0, 2);                       \
+        _putbit(0, lv_im_p8_p7, 2);                       \
         _putbit(0, P8, 2);                              \
     } while (0)
 

@@ -51,7 +51,7 @@ def bus_off(rng):
                       cal("c_t_thd_rly_main_diag"): b(thd),
                       cal("c_t_rly_main_diag"): b(rng.getrandbits(8)),
                       cal("c_t_dly_rly_main_diag"): b(rng.getrandbits(8))}})
-    for n in ("can_fd58", "lv_iga_dif_max_er", "can_fd9e", "state_out_req", "lv_er_carb_b4", "dtc_rly_cond1",
+    for n in ("can_fd58", "lv_iga_dif_max_er", "lv_im_p6_p4", "state_out_req", "lv_er_carb_b4", "dtc_rly_cond1",
               "dtc_rly_cond2", "lv_can_bus_off_err", "dtc_st_grp_can"):
         v[ram(n)] = w(rng.getrandbits(16))
     return v

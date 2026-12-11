@@ -208,7 +208,7 @@ void Calc_MAF_Trim_State(void)
             _putbit(1, REQ, 0);
         }
     } else {
-        _putbit(!TST(can_fd9e, 6), P6, 6);
+        _putbit(!TST(lv_im_p6_p4, 6), P6, 6);
     }
     _putbit(TST(REQ, 0), ACT, 7);
     LAMP(TST(REQ, 6), 12);
@@ -230,7 +230,7 @@ void Calc_MAF_Trim_State(void)
         }
     }
     U8(msk_inj_cyl_ok) = U8(inh_iv_as) | (TST(lv_conf_mis, 2) ? U8(inh_iv_mis) : U8(lv_iga_c2ea)) |
-                         U8(imob_c286);
+                         U8(imob_inj_cut);
 
     /* the ignition stages */
     if (TST(LMT, 10)) {
@@ -304,10 +304,10 @@ void Calc_MAF_Trim_State(void)
     /* the immobilizer's PWM */
     if (TST(REQ, 10)) {
         _putbit(1, LMT, 8);
-        U16(imob_f9de) = mulhi(U16(imob_pwm_base), TST(ACT, 9) ? 0 : 0xFF5C);
+        U16(imob_pwm_cmp) = mulhi(U16(imob_pwm_base), TST(ACT, 9) ? 0 : 0xFF5C);
         TOGGLE(ACT, 9);
     } else if (TST(ACT, 10)) {
-        U16(imob_f9de) = mulhi(U16(imob_pwm_base), TST(U16(lv_fmy_imob), 8) ? 0xFF5C : 0);
+        U16(imob_pwm_cmp) = mulhi(U16(imob_pwm_base), TST(U16(lv_fmy_imob), 8) ? 0xFF5C : 0);
         _putbit(0, ACT, 9);
     }
     _putbit(TST(REQ, 10), ACT, 10);

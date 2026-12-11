@@ -20,7 +20,7 @@ WORDS = ("lv_cdn_diag_maf_dif_ch_int", "lv_act_diagcps", "lv_carb_err", "lv_er_c
          "lv_cam_err", "lv_dur_igc_0_err", "lv_cps_err", "can_fd58", "lv_diag_trip_avl_ivvt", "lv_ecu_err",
          "dtc_st_grp_ecu", "mis_nr_tdc_er", "mis_nr_tdc_er_hi", "mis_crank_seg", "mis_nr_a_inside_ftp")
 BYTES = ("er_igc_dur_iv_sum", "diag_d049", "n_32", "lv_iga_cc2b", "ctr_mis_a", "ctr_mis_b", "mis_a_obd_ctr",
-         "mis_b4_obd_ctr", "ctr_mis_b_startup", "inh_iv_mis", "inh_iv_as", "lv_iga_c2ea", "imob_c286",
+         "mis_b4_obd_ctr", "ctr_mis_b_startup", "inh_iv_mis", "inh_iv_as", "lv_iga_c2ea", "imob_inj_cut",
          "mis_nr_off_iv", "mis_nr_puc", "dtc_st_inj_cyl0", "dtc_st_inj_cyl1", "dtc_st_inj_cyl2", "dtc_st_inj_cyl3",
          "dtc_st_mis_cyl0", "dtc_st_mis_cyl1", "dtc_st_mis_cyl2", "dtc_st_mis_cyl3", "dtc_done_t_seg", "dtc_done_mis",
          "mis_a_win_n_32_unt", "mis_a_win_n_32_ob", "mis_b_win_n_32_unt", "mis_b_win_n_32_ob")

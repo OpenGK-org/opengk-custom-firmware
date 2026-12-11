@@ -3,7 +3,7 @@
  * (inj_cc_1, the variant coding, from the complemented low nibble of the
  * byte at 0A25EAH), SpinHalt_a3d48 (despite its name a debounce: the bits
  * of P3 (85AH), P4.7, P6.5 and P7.7 that differ from their images in
- * lv_im_acin, can_fd9e and imob_fda0 are taken over if they still differ
+ * lv_im_acin, lv_im_p6_p4 and lv_im_p8_p7 are taken over if they still differ
  * 3 T1 counts later), Init_ECU_Ports (state_out_diag cleared, the ports'
  * levels and directions, the external output latch at 0A000H (page 2)
  * loaded with out_latch = 3BH, all open-drain registers cleared),
@@ -58,9 +58,9 @@ void Read_Coding_Nibble(void)
 void SpinHalt_a3d48(void)
 {
     unsigned p3 = DIFF(P3, U16(lv_im_acin), 0x085A);
-    unsigned char p4 = DIFF((U16(can_fd9e) >> 8) & 0xFF, P4, 0x80);
-    unsigned char p6 = DIFF(U16(can_fd9e) & 0xFF, P6, 0x20);
-    unsigned p7 = DIFF((U16(imob_fda0) >> 8) & 0xFF, P7, 0x80);
+    unsigned char p4 = DIFF((U16(lv_im_p6_p4) >> 8) & 0xFF, P4, 0x80);
+    unsigned char p6 = DIFF(U16(lv_im_p6_p4) & 0xFF, P6, 0x20);
+    unsigned p7 = DIFF((U16(lv_im_p8_p7) >> 8) & 0xFF, P7, 0x80);
     unsigned t0 = T1;
 
     while ((unsigned)(T1 - t0) < 3)
@@ -68,11 +68,11 @@ void SpinHalt_a3d48(void)
     if (p3 != 0)
         U16(lv_im_acin) ^= DIFF(P3, U16(lv_im_acin), p3 & 0x085A);
     if (p4 != 0)
-        U16(can_fd9e) ^= DIFF((U16(can_fd9e) >> 8) & 0xFF, P4, p4 & 0x80) << 8;
+        U16(lv_im_p6_p4) ^= DIFF((U16(lv_im_p6_p4) >> 8) & 0xFF, P4, p4 & 0x80) << 8;
     if (p6 != 0)
-        U16(can_fd9e) ^= DIFF(U16(can_fd9e) & 0xFF, P6, p6 & 0x20);
+        U16(lv_im_p6_p4) ^= DIFF(U16(lv_im_p6_p4) & 0xFF, P6, p6 & 0x20);
     if ((unsigned char)p7 != 0)
-        U16(imob_fda0) ^= DIFF((U16(imob_fda0) >> 8) & 0xFF, P7, (unsigned char)p7 & 0x80) << 8;
+        U16(lv_im_p8_p7) ^= DIFF((U16(lv_im_p8_p7) >> 8) & 0xFF, P7, (unsigned char)p7 & 0x80) << 8;
 }
 
 void Init_ECU_Ports(void)

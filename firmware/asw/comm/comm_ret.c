@@ -41,8 +41,8 @@ void Diag_CAN_BusOff(void)
 {
     if (!TST(can_fd58, 9) && TST(U16(lv_iga_dif_max_er), 6) && U8(pwl_dly_ctr) <= 1) {
         /* the ignition off, the bus off: the relay held while the delay runs */
-        if (TST(can_fd9e, 6)) {
-            _putbit(0, can_fd9e, 6);
+        if (TST(lv_im_p6_p4, 6)) {
+            _putbit(0, lv_im_p6_p4, 6);
             if (!TST(U16(state_out_req), 0))
                 _putbit(1, P6, RELAY);
             Reset_Rly_Main_Diag();
@@ -72,13 +72,13 @@ void Diag_CAN_BusOff(void)
         return;
     }
 
-    if (!TST(can_fd9e, 6)) {
-        _putbit(1, can_fd9e, 6);
+    if (!TST(lv_im_p6_p4, 6)) {
+        _putbit(1, lv_im_p6_p4, 6);
         if (!TST(U16(state_out_req), 0))
             _putbit(0, P6, RELAY);
         Reset_Rly_Main_Diag();
     } else if (TST(P6, RELAY)) {
-        _putbit(1, can_fd9e, 6);
+        _putbit(1, lv_im_p6_p4, 6);
         if (!TST(U16(state_out_req), 0))
             _putbit(0, P6, RELAY);
     } else if (TST(U16(dtc_rly_cond2), 15) || TST(dtc_rly_cond1, 15)) {

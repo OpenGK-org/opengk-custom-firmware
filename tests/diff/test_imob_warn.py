@@ -2,7 +2,7 @@
 
 The immobiliser flag words random with the gates (lv_conf_mis bit 8,
 imob_bw bit 8, can_fd58 bit 9, ...) mostly open; the states and counters
-drawn at and around their tested values (imob_ca44 0/1/2, the lamp delay
+drawn at and around their tested values (ctr_lamp_imob 0/1/2, the lamp delay
 0/1, the ignition delay 0/1, the fast-key byte around its window, the
 lamp counter at 0 and FFh). Imob_Update_WarnLamp's code in R12: 0, small,
 around lv_lam_ca46, or random. The DTC record runs as it is on random RAM.
@@ -42,10 +42,10 @@ def inputs(rng):
          ram("lv_cdn_diag_maf_dif_ch_int"): flags(rng, (11,), 0.8),
          ram("state_out_req"): flags(rng, (10,), 0.3),
          ram("imob_sdr_ctr"): b(rng.choice((1, 1, 0, rng.getrandbits(8)))),
-         ram("imob_ca44"): w(rng.choice((0, 1, 2, 3, rng.getrandbits(16)))),
+         ram("ctr_lamp_imob"): w(rng.choice((0, 1, 2, 3, rng.getrandbits(16)))),
          ram("imob_data_ram_state_imob"): b(rng.choice((1, 2, 3, rng.getrandbits(8)))),
-         ram("imob_c292"): b(rng.choice((0, lo, lo + 1, hi, hi - 1, rng.getrandbits(8)))),
-         ram("imob_ca2a"): b(rng.choice((0, 1, rng.getrandbits(8)))),
+         ram("ctr_key_fast_imob"): b(rng.choice((0, lo, lo + 1, hi, hi - 1, rng.getrandbits(8)))),
+         ram("imob_learn_act"): b(rng.choice((0, 1, rng.getrandbits(8)))),
          ram("ans_err_com_imob"): b(rng.choice((0, 0, rng.getrandbits(8)))),
          ram("key_state_imob"): b(rng.choice((2, 2, rng.getrandbits(8)))),
          ram("smartra_cmd"): b(rng.choice((0, 0, rng.getrandbits(8)))),

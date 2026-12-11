@@ -46,43 +46,43 @@ void SMARTRA_auth_begin(void)
     if (!TST(lv_conf_mis, 8))
         return;
     if (U8(imob_sdr_ctr) == 1) {
-        U8(imob_c296) = U8(imob_c295);
+        U8(imob_c296) = U8(ctr_t_lih_imob);
         _putbit(1, lv_er_carb_b4, 0);
         _putbit(0, fmy, 15);
         U8(imob_c297) = 0;
-        U8(imob_c295) = 0;
+        U8(ctr_t_lih_imob) = 0;
     } else {
         U8(state_lih_imob) = 0;
     }
     if (TST(fmy, 1))
         _putbit(0, bw, 2);
-    U8(imob_c298) = c_dly_secu_a_imob;
+    U8(ctr_dly_secu_a_imob) = c_dly_secu_a_imob;
     _putbit(0, fmy, 13);
     if ((TST(lv_ecu_err, 15) || TST(bw, 11) || TST(lv_im_acin, 3)) && !TST(fmy, 12) && !TST(bw, 2))
         _putbit(1, bw, 9);
-    if (U16(imob_ca44) != 0)
+    if (U16(ctr_lamp_imob) != 0)
         U16(tmr_imob_lamp) = 1;
 
     /* a key turned again within the fast-key window */
-    if (imob_data_ram_state_imob == 2 && U8(imob_c292) != 0) {
-        if (U8(imob_c292) > c_key_fast_min2_imob && U8(imob_c292) < c_key_fast_max2_imob)
+    if (imob_data_ram_state_imob == 2 && U8(ctr_key_fast_imob) != 0) {
+        if (U8(ctr_key_fast_imob) > c_key_fast_min2_imob && U8(ctr_key_fast_imob) < c_key_fast_max2_imob)
             _putbit(1, fmy, 9);
-        U8(imob_c292) = 0;
+        U8(ctr_key_fast_imob) = 0;
     }
 
     _putbit(0, fmy, 10);
     ans_err_com_imob = 0;
     _putbit(0, fmy, 11);
-    U8(imob_c28f) = c_max_ack_imob;
+    U8(ctr_ack_imob) = c_max_ack_imob;
     U8(imob_new_key0) = 0;
     U8(imob_new_key1) = 0;
     U8(imob_new_key2) = 0;
     U8(imob_new_key3) = 0;
     _putbit(0, fmy, 0);
     _putbit(0, lv_carb_err, 15);
-    if (U8(imob_ca2a) == 1) {
+    if (U8(imob_learn_act) == 1) {
         Imob_Update_WarnLamp(0);
-        U8(imob_ca2a) = 0;
+        U8(imob_learn_act) = 0;
         U8(smartra_cmd) = 0;
         _putbit(1, bw, 8);
     } else {
@@ -98,18 +98,18 @@ void SMARTRA_auth_post_update(void)
 {
     if (!TST(lv_conf_mis, 8))
         return;
-    U8(imob_c297) = U8(imob_c295);
+    U8(imob_c297) = U8(ctr_t_lih_imob);
     _putbit(1, fmy, 15);
     _putbit(0, lv_er_carb_b4, 0);
     U8(imob_c296) = 0;
-    U8(imob_c295) = 0;
+    U8(ctr_t_lih_imob) = 0;
     _putbit(0, bw, 4);
     _putbit(0, fmy, 9);
-    if (imob_data_ram_state_imob == 2 && U8(imob_ca2a) == 0) {
-        if (U8(imob_c292) > c_key_fast_max1_imob) {
-            U8(imob_c292) = 0xFF;
+    if (imob_data_ram_state_imob == 2 && U8(imob_learn_act) == 0) {
+        if (U8(ctr_key_fast_imob) > c_key_fast_max1_imob) {
+            U8(ctr_key_fast_imob) = 0xFF;
         } else {
-            U8(imob_c292) = 0;
+            U8(ctr_key_fast_imob) = 0;
             Imob_Update_WarnLamp(c_key_fast_max2_imob / 10U + 2);
         }
     }
@@ -124,9 +124,9 @@ void SMARTRA_auth_post_update(void)
         imob_data_ram_ctr_sdr_4_imob++;
 
     _putbit(0, fmy, 12);
-    if (imob_data_ram_state_imob == 1 && TST(bw, 1) && U8(imob_ca2a) == 0) {
+    if (imob_data_ram_state_imob == 1 && TST(bw, 1) && U8(imob_learn_act) == 0) {
         _putbit(1, bw, 2);
-        U8(imob_c290) = 0;
+        U8(ctr_dly_secu_2_imob) = 0;
         Imob_Update_WarnLamp(c_dly_secu_2_imob + 2U);
     } else {
         _putbit(1, bw, 8);
@@ -168,18 +168,18 @@ void Imob_WarnLamp_Dly(void)
 static void pwm(int on)
 {
     if (!TST(state_out_req, 10))
-        U16(imob_f9de) = on ? (unsigned)(((unsigned long)U16(imob_pwm_base) * 0xFF5CU) >> 16) : 0;
+        U16(imob_pwm_cmp) = on ? (unsigned)(((unsigned long)U16(imob_pwm_base) * 0xFF5CU) >> 16) : 0;
     _putbit(on, fmy, 8);
 }
 
-/* the lamp test: imob_ca44 calls, blinking with fmy bit 6 */
+/* the lamp test: ctr_lamp_imob calls, blinking with fmy bit 6 */
 void Imob_SetFmy_2(void)
 {
-    unsigned n = U16(imob_ca44);
+    unsigned n = U16(ctr_lamp_imob);
 
     if (n != 0 && TST(can_fd58, 9) && TST(lv_cdn_diag_maf_dif_ch_int, 11)) {
         pwm(!(TST(fmy, 6) && (n & 1)));
-        U16(imob_ca44)--;
+        U16(ctr_lamp_imob)--;
         U16(tmr_imob_lamp) = 5;
     } else {
         pwm(0);
@@ -191,11 +191,11 @@ void Imob_Ign_Delay(void)
     U16(tmr_imob_ign_dly) = 1;
     if (!TST(bw, 8)) {
         U8(t_ign_dly_imob) = c_ign_dly_imob;
-        U8(imob_c286) = 0;
+        U8(imob_inj_cut) = 0;
         U8(lv_sched_diag_inh) &= 0xFD;
         return;
     }
-    U8(imob_c286) = 0x0F;
+    U8(imob_inj_cut) = 0x0F;
     if (TST(lv_conf_mis, 2))
         U8(msk_inj_cyl_ok) = inh_iv_as | inh_iv_mis | 0x0F;
     else

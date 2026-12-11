@@ -32,7 +32,7 @@ void AcComp_AccIn_Tick(void)
         return;
     }
     state_acc_dly = 0;
-    if (TST(lv_im_acin, 4) && TST(imob_fda0, 15) && !TST(lv_act_aj, 15) &&
+    if (TST(lv_im_acin, 4) && TST(lv_im_p8_p7, 15) && !TST(lv_act_aj, 15) &&
         !TST(lv_crk_tooth_err, 4) && !TST(lv_crk_tooth_err, 5)) {
         _putbit(1, lv_act_aj, 12);
         Get_IP_Byte_Y_Axis(CAL_AT(ldpm_n_32__accin_dly), n_32);

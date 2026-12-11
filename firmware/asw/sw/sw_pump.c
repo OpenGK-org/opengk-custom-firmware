@@ -29,7 +29,7 @@ void c_t_max_ecu_sub(void)
     if (diag_inh)
         ZS_U16(tmr_max_ecu) = 1;
     else
-        ZS_U16(tmr_max_ecu) = ZS_U8(imob_ca2a) == 1 ? c_t_max_ecu_imob : c_t_max_ecu;
+        ZS_U16(tmr_max_ecu) = ZS_U8(imob_learn_act) == 1 ? c_t_max_ecu_imob : c_t_max_ecu;
     if (!diag_inh) {
         Read_Coding_Nibble();
         arm_run_on();

@@ -60,7 +60,7 @@ void SMARTRA_flush_RX_buffers(void)
     _putbit(0, ODP3, 10);
     _putbit(1, DP3, 10);
     _putbit(1, P3, 10);
-    _putbit(0, imob_fda0, 6);
+    _putbit(0, lv_im_p8_p7, 6);
     _putbit(1, P8, 6);
     S0BG = 0x009B;
     S0CON = 0x8019;
@@ -75,7 +75,7 @@ void SMARTRA_tx_begin(void)
     U8(smartra_comms_phase) = 3;
     _putbit(0, ERR, 2);
     _putbit(1, ERR, 3);
-    _putbit(1, imob_fda0, 6);
+    _putbit(1, lv_im_p8_p7, 6);
     _putbit(0, P8, 6);
     Push_To_System_Stack(0x0344, 0, 0, 0, BL_TX);
     _putbit(1, ST, 12);

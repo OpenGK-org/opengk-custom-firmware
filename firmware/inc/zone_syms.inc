@@ -137,8 +137,10 @@ state_out_fault              DEFA 0FD96H
 state_out_req                DEFA 0FD98H
 ;@a2l MEASUREMENT UBYTE conv=cv_none_68 mask=0x10 "member of c_lv_im_acin_lv_im_prs_acc"
 lv_im_acin                   DEFA 0FD9CH
-can_fd9e                     DEFA 0FD9EH
-imob_fda0                    DEFA 0FDA0H
+; port images: lv_im_acin P3's, lv_im_p6_p4 P6's (low byte) and P4's,
+; lv_im_p8_p7 P8's and P7's (bit 15 P7.7, debounced by SpinHalt_a3d48)
+lv_im_p6_p4                  DEFA 0FD9EH
+lv_im_p8_p7                  DEFA 0FDA0H
 dtc_cond_s1                  DEFA 0FDA2H
 dtc_cond_s2                  DEFA 0FDA4H
 dtc_cond_s3                  DEFA 0FDA6H
@@ -451,7 +453,7 @@ key_state_imob               EQU  0C282H
 state_lih_imob               EQU  0C283H
 smartra_cmd                  EQU  0C284H
 smartra_proto_step           EQU  0C285H
-imob_c286                    EQU  0C286H
+imob_inj_cut                 EQU  0C286H
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=3.0
 ans_err_com_imob             EQU  0C287H
 imob_key_wr_idx              EQU  0C288H
@@ -461,16 +463,16 @@ imob_new_key0                EQU  0C28BH
 imob_new_key1                EQU  0C28CH
 imob_new_key2                EQU  0C28DH
 imob_new_key3                EQU  0C28EH
-imob_c28f                    EQU  0C28FH
-imob_c290                    EQU  0C290H
+ctr_ack_imob                 EQU  0C28FH
+ctr_dly_secu_2_imob          EQU  0C290H
 imob_resp_ready              EQU  0C291H
-imob_c292                    EQU  0C292H
+ctr_key_fast_imob            EQU  0C292H
 ctr_press_lih_imob           EQU  0C293H
 ctr_digit_lih_imob           EQU  0C294H
-imob_c295                    EQU  0C295H
+ctr_t_lih_imob               EQU  0C295H
 imob_c296                    EQU  0C296H
 imob_c297                    EQU  0C297H
-imob_c298                    EQU  0C298H
+ctr_dly_secu_a_imob          EQU  0C298H
 t_ign_dly_imob               EQU  0C299H
 smartra_send_req             EQU  0C29AH
 smartra_send_state           EQU  0C29BH
@@ -2099,7 +2101,7 @@ imob_ca25                    EQU  0CA25H
 imob_ca26                    EQU  0CA26H
 imob_sdr_ctr                 EQU  0CA27H
 imob_sdr_b5                  EQU  0CA28H
-imob_ca2a                    EQU  0CA2AH
+imob_learn_act               EQU  0CA2AH
 ctr_dflt_imob_1              EQU  0CA2BH
 ctr_dflt_imob_2              EQU  0CA2CH
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=3.0
@@ -2117,9 +2119,9 @@ smartra_lcg_const            EQU  0CA38H
 bw_imob_dflt                 EQU  0CA3AH
 ctr_cmd_tries_imob           EQU  0CA3CH
 inj_cc_0                     EQU  0CA3EH
-imob_ca40                    EQU  0CA40H
-imob_ca42                    EQU  0CA42H
-imob_ca44                    EQU  0CA44H
+ctr_dly_lock_imob            EQU  0CA40H
+ctr_dly_lih_imob             EQU  0CA42H
+ctr_lamp_imob                EQU  0CA44H
 lv_lam_ca46                  EQU  0CA46H
 pin_lih_imob                 EQU  0CA48H
 imob_resp_len                EQU  0CA4AH
@@ -4537,7 +4539,7 @@ cps_pwm_cmp                  EQU  0F9D6H
 maf_pwm_base                 EQU  0F9D8H
 maf_pwm_cmp                  EQU  0F9DAH
 imob_pwm_base                EQU  0F9DCH
-imob_f9de                    EQU  0F9DEH
+imob_pwm_cmp                 EQU  0F9DEH
 ;@a2l MEASUREMENT UWORD conv=cv_ms_15 fmt=6.2
 tipr_bas                     EQU  0F9E0H
 ti_inj_min_pw                EQU  0F9E2H

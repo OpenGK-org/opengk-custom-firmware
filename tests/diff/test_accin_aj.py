@@ -20,7 +20,7 @@ def w(rng):
 def inputs(rng):
     v = {ram("t_accin_dly"): w(rng).to_bytes(2, "little"),
          ram("t_accin_off_dly"): w(rng).to_bytes(2, "little")}
-    for n in ("lv_act_aj", "state_out_req", "imob_fda0", "lv_cdn_diag_maf_dif_ch_int"):
+    for n in ("lv_act_aj", "state_out_req", "lv_im_p8_p7", "lv_cdn_diag_maf_dif_ch_int"):
         v[ram(n)] = rng.getrandbits(16).to_bytes(2, "little")
     t = int.from_bytes(v[ram("t_accin_dly")], "little")
     v["R12"] = rng.choice((0, t, (t + 1) & 0xFFFF, (t - 1) & 0xFFFF, w(rng)))

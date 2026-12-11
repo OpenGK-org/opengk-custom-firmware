@@ -60,7 +60,7 @@ void _near Imob_SetFmy(void)
 void _near Imob_BW_Update_2(void)
 {
     _putbit(0, BW, 8);
-    U8(imob_ca2a) = 0;
+    U8(imob_learn_act) = 0;
     Imob_DTC_update_comms();
 }
 
@@ -88,7 +88,7 @@ static void reset(void)
     U8(imob_ca26) = 0;
     U16(imob_sdr_b5) = 0;
     U8(imob_sdr_ctr) = 5;
-    U8(imob_ca2a) = 0;
+    U8(imob_learn_act) = 0;
     imob_data_ram_ctr_lih_imob = 0;
     U8(ctr_dflt_imob_1) = 0;
     U8(ctr_imob_nvm_1) = 0;
@@ -160,7 +160,7 @@ void Imob_Init(void)
     U8(t_ign_dly_imob) = c_ign_dly_imob;
     _putbit(0, FMY, 14);
     if (!TST(state_out_req, 10))
-        U16(imob_f9de) = 0;         /* imob_pwm_base * 0, high word */
+        U16(imob_pwm_cmp) = 0;         /* imob_pwm_base * 0, high word */
     _putbit(0, FMY, 8);
     key_state_imob = 0;
     U8(smartra_proto_step) = 1;

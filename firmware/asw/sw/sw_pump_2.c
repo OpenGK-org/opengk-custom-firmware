@@ -28,7 +28,7 @@ static void max_ecu(void)
     if (ZS_U8(lv_sched_diag_inh) & 1)
         ZS_U16(tmr_max_ecu) = 1;
     else
-        ZS_U16(tmr_max_ecu) = ZS_U8(imob_ca2a) == 1 ? c_t_max_ecu_imob : c_t_max_ecu;
+        ZS_U16(tmr_max_ecu) = ZS_U8(imob_learn_act) == 1 ? c_t_max_ecu_imob : c_t_max_ecu;
 }
 
 static void stop_temps(void)
