@@ -4061,16 +4061,16 @@ tq_dif_is_ad_conv            EQU  0F696H
 tq_dif_is_ad_acc             EQU  0F698H
 ;@a2l MEASUREMENT SLONG conv=cv_nm_8 fmt=12.7
 tq_dif_is_ad_inter           EQU  0F69AH
-lv_tq_f69c                   EQU  0F69CH
+tq_dif_is_ad_inter_hi        EQU  0F69CH
 ;@a2l MEASUREMENT SLONG conv=cv_nm_8 fmt=12.7
 tq_dif_is_ad_acc_1_inter     EQU  0F69EH
-lv_tq_f6a0                   EQU  0F6A0H
+tq_dif_is_ad_acc_1_inter_hi  EQU  0F6A0H
 ;@a2l MEASUREMENT SLONG conv=cv_nm_8 fmt=12.7
 tq_dif_is_ad_acc_conv_inter  EQU  0F6A2H
-lv_tq_f6a4                   EQU  0F6A4H
+tq_dif_is_ad_acc_conv_inter_hi EQU  0F6A4H
 ;@a2l MEASUREMENT SLONG conv=cv_nm_8 fmt=12.7
 tq_dif_is_ad_conv_inter      EQU  0F6A6H
-lv_tq_f6a8                   EQU  0F6A8H
+tq_dif_is_ad_conv_inter_hi   EQU  0F6A8H
 ;@a2l MEASUREMENT UWORD conv=cv_pct_4 fmt=6.3
 cppwm_ad_mem                 EQU  0F6AAH
 ;@a2l MEASUREMENT UWORD conv=cv_kg_per_h fmt=6.4

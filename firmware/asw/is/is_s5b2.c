@@ -48,9 +48,9 @@ void Restore_TQ_Dif_IS_Ad(void)
     ZS_U16(tq_dif_is_ad_conv) = NVM_U16(0x5B4);
     ZS_U16(tq_dif_is_ad_acc) = NVM_U16(0x5B6);
     ZS_U16(tq_dif_is_ad_inter) = NVM_U16(0x5B8);
-    ZS_U16(lv_tq_f69c) = NVM_U16(0x5BA);
+    ZS_U16(tq_dif_is_ad_inter_hi) = NVM_U16(0x5BA);
     ZS_U16(tq_dif_is_ad_acc_1_inter) = NVM_U16(0x5BC);
-    ZS_U16(lv_tq_f6a0) = NVM_U16(0x5BE);
+    ZS_U16(tq_dif_is_ad_acc_1_inter_hi) = NVM_U16(0x5BE);
     ZS_U16(tq_dif_is_ad_acc_conv_inter) = NVM_U16(0x5C0);
-    ZS_U16(lv_tq_f6a4) = NVM_U16(0x5C2);
+    ZS_U16(tq_dif_is_ad_acc_conv_inter_hi) = NVM_U16(0x5C2);
 }
