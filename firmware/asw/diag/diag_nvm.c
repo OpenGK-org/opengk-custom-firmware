@@ -78,7 +78,7 @@ void Inc_Ctr_NVM_Saves(void)
 void NVM_Save_s56a(void)
 {
     nvm_write(0x56A, tco_rest__addr, 1);
-    nvm_write(0x56B, lv_ti_f4a6__addr, 1);
+    nvm_write(0x56B, tco_last__addr, 1);
     save_sum(0x56A, 2);
 }
 

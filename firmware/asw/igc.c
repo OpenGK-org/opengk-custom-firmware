@@ -4,7 +4,7 @@
  * reached the current), its byte copy (0C2E6H + c), the DTCs (records
  * 0D3A8H + 0EH c) against the minimum for speed and load, the misfire
  * coils (igc_diag_mis) or, without misfire detection, the cylinders taken
- * out of injection (lv_iga_c2ea, all back if three or more fail) and the
+ * out of injection (msk_cyl_igc_off, all back if three or more fail) and the
  * injection mask. Replaces igc.a66. A variable shift keeps the count's low
  * 4 bits (SHL Rw, Rw). Callers read no registers afterwards
  * (tools/callers.py).
@@ -24,8 +24,8 @@ void Diag_IGC_Misfire(void) __asm__("DIAG_IGC_MISFIRE");
 #define DUR(c) (*(unsigned *)(0xF700U + 2U * (c)))
 #define DUR8(c) (*(unsigned char *)(0xC2E6U + (c)))
 #define BIT(c) (1U << ((c) & 15U))
-#define hold U8(lv_iga_c2e5)
-#define off U8(lv_iga_c2ea)
+#define hold U8(dly_igc_diag)
+#define off U8(msk_cyl_igc_off)
 
 /* the DTC of cylinder k (0-3): its status into lv_dur_igc_0_err bit 4+k */
 static void dtc(unsigned k)

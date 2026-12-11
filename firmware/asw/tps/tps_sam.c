@@ -47,7 +47,7 @@ void Calc_TPS_ErrSubst(void)
     ZS_U16(lv_tps_cdd4) = 0;
     ZS_U16(lv_tps_cdd2) = 0;
     t_tps_noise_1 = 0;
-    ZS_U8(lv_tps_c359) = (unsigned char)((ZS_U16(adc_tps) & 0x03FF) >> 2);
+    ZS_U8(tps_mes_prev) = (unsigned char)((ZS_U16(adc_tps) & 0x03FF) >> 2);
     Acq_TPS_Mes_Mon();
     tps = measured();
     s4 = tps;

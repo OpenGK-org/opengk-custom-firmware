@@ -168,13 +168,13 @@ void Set_lv_iga_dif_max_er(void)
     Calc_Cat_Diag_Inhibit_2();
     if (TST(lv_conf_mis, 2) && (conf_vs == 1 || conf_vs == 2))
         Calc_VS_RR();
-    if (B(lv_iga_f4c8) == 0) {                  /* every fourth call */
+    if (B(div_hi_iga) == 0) {                  /* every fourth call */
         AcComp_AccIn_Ctl();
         AcComp_PressureCutoff();
         Calc_VS_STATE_CFA();
-        B(lv_iga_f4c8) = 3;
+        B(div_hi_iga) = 3;
     } else {
-        B(lv_iga_f4c8)--;
+        B(div_hi_iga)--;
     }
     Calc_GS_Act_Delay();
     IVVT_MesStep_Tick();

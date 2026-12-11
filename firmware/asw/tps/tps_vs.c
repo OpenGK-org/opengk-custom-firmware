@@ -65,7 +65,7 @@ void Acq_TPS_Mes_Mon(void)
         result = 0;
     }
     _putbit(ZS_U8(dtc_abc_tps_mes) != 0, DET, 4);
-    tps_mes_dif = Sat_Sub_S16_v2(tps_mes, ZS_U8(lv_tps_c359));
+    tps_mes_dif = Sat_Sub_S16_v2(tps_mes, ZS_U8(tps_mes_prev));
     _putbit(n_32 < c_n_max_tps_noise && !(lv_cam_err & 0x000F), DET, 14);
     /* noise: a jump up and back down within c_t_tps_noise_1 */
     if (TST(DET, 14) && (int)c_tps_mes_pos_dif < tps_mes_dif) {
@@ -107,7 +107,7 @@ void Acq_TPS_Mes_Mon(void)
     } else {
         _putbit(0, DET, 10);
     }
-    ZS_U8(lv_tps_c359) = tps_mes;
+    ZS_U8(tps_mes_prev) = tps_mes;
     _putbit(TST(DET, 4) || TST(lv_amp_ad_rst, 13) || TST(lv_err_maf_tps_ratio_2, 1) || TST(DET, 10), DET, 5);
     Get_IP_Word_Y_Axis(CAL_AT(ldp_n_ip_maf_max_isa), n_C93C);
     maf_tps_diag = Sat_Sub_U16(maf_kgh, Mul_U16_Hi(Get_IP_Word_2D_Table(CAL_AT(ip_maf_max_isa__n)), opg_av_isa));

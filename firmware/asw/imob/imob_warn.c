@@ -135,13 +135,13 @@ void Imob_Ign_Off(void)
     _putbit(0, fmy, 13);
 }
 
-/* the lamp on for a code (the longest kept in lv_lam_ca46) or off;
+/* the lamp on for a code (the longest kept in imob_lamp_code) or off;
    pwl_dly_ctr counts the requests that hold it */
 void Imob_Update_WarnLamp(unsigned code)
 {
     if (code != 0) {
-        if (code > U16(lv_lam_ca46))
-            U16(lv_lam_ca46) = code;
+        if (code > U16(imob_lamp_code))
+            U16(imob_lamp_code) = code;
         _putbit(1, bw, 3);
         if (!TST(fmy, 3)) {
             pwl_dly_ctr++;
@@ -159,10 +159,10 @@ void Imob_Update_WarnLamp(unsigned code)
 
 void Imob_WarnLamp_Dly(void)
 {
-    if (U16(lv_lam_ca46) == 0)
+    if (U16(imob_lamp_code) == 0)
         Imob_Update_WarnLamp(0);
     else
-        U16(lv_lam_ca46)--;
+        U16(imob_lamp_code)--;
 }
 
 /* the lamp output's PWM: base x FF5CH / 10000H on, 0 off */
@@ -200,7 +200,7 @@ void Imob_Ign_Delay(void)
     if (TST(lv_conf_mis, 2))
         U8(msk_inj_cyl_ok) = inh_iv_as | inh_iv_mis | 0x0F;
     else
-        U8(msk_inj_cyl_ok) = inh_iv_as | U8(lv_iga_c2ea) | 0x0F;
+        U8(msk_inj_cyl_ok) = inh_iv_as | U8(msk_cyl_igc_off) | 0x0F;
     if (U8(t_ign_dly_imob) != 0)
         U8(t_ign_dly_imob)--;
     else if (imob_data_ram_state_imob != 3)

@@ -103,7 +103,7 @@ void Imob_State_Tick(void)
             U8(ctr_imob_nvm_1) = 0;
             U8(ctr_imob_nvm_2) = 0;
             imob_data_ram_state_imob = 1;
-            U8(imob_sdr_ctr) = U8(lv_crank_c289);
+            U8(imob_sdr_ctr) = U8(imob_sdr_ctr_save);
             U8(smartra_cmd) = 1;
             U8(imob_resp_ready) = c_max_dly_act_imob;
         } else {
@@ -250,7 +250,7 @@ void _near Imob_LockState(void)
         _putbit(0, FMY, 1);
         if (U8(ctr_imob_nvm_2) >= 2) {
             imob_data_ram_state_imob = 4;
-            U8(lv_crank_c289) = U8(imob_sdr_ctr);
+            U8(imob_sdr_ctr_save) = U8(imob_sdr_ctr);
             U8(imob_sdr_ctr) = 4;
             Imob_Update_WarnLamp(c_dly_lock_imob * 60U + 2);
             U16(ctr_dly_lock_imob) = c_dly_lock_imob * 60U;

@@ -30,7 +30,7 @@ def inputs(rng):
     dur = lambda: w(rng.choice((0, 0x8000, 0x7FE, 0x7FF, 0x800, rng.getrandbits(12), rng.getrandbits(16))))  # noqa: E731
     v = {ram("ctr_cyl_knk"): b(rng.choice((0, 1, 2, 3, 0, 1, 2, 3, rng.getrandbits(8)))),
          0xFA42: b"".join(raw() for _ in range(4)), 0xF700: b"".join(dur() for _ in range(4)),
-         ram("lv_iga_c2e5"): b(rng.choice((0, 0, 0, 1, rng.getrandbits(8)))),
+         ram("dly_igc_diag"): b(rng.choice((0, 0, 0, 1, rng.getrandbits(8)))),
          ram("n_32"): b(rng.choice((nmax, nmax - 1, rng.getrandbits(8)))),
          ram("tco"): b(rng.choice((tmin, tmin - 1, rng.getrandbits(8), 0xFF))),
          ram("lv_inj_pattern"): w(rng.choice((0, 0, 0, rng.getrandbits(16)))),
@@ -38,7 +38,7 @@ def inputs(rng):
          ram("mpl_iga_act"): b(rng.choice((0, 0, 0, 1))),
          ram("lv_ecu_stat"): w(rng.getrandbits(16) | (0x800 if rng.random() < 0.85 else 0)),
          "cal": {cal("c_igc_dur_n_max_diag"): b(nmax), cal("c_tco_igc_dur_min"): b(tmin)}}
-    for n in ("lv_conf_mis", "lv_dur_igc_0_err", "lv_iga_c2ea", "igc_diag_mis", "maf_word_byte_1_", "inh_iv_as",
+    for n in ("lv_conf_mis", "lv_dur_igc_0_err", "msk_cyl_igc_off", "igc_diag_mis", "maf_word_byte_1_", "inh_iv_as",
               "inh_iv_mis", "imob_inj_cut"):
         v[ram(n)] = rng.getrandbits(16).to_bytes(2, "little") if n in ("lv_conf_mis", "lv_dur_igc_0_err") else \
             b(rng.getrandbits(8))

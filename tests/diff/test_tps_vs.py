@@ -52,7 +52,7 @@ def inputs(rng):
          ram("tps_mes_10_diag"): w(raw + rng.randint(-20, 20)), ram("tps_mes_diag"): b((raw >> 2) + rng.randint(-5, 5)),
          ram("lv_err_tps_det"): w(rng.getrandbits(16)), ram("sched_flags2"): w(rng.getrandbits(16)),
          ram("lv_cam_err"): w(rng.getrandbits(16) & ~(0x1AF if rng.random() < 0.6 else 0)),
-         ram("dtc_test_result"): b(rng.choice((0, 1, 2, 8))), ram("lv_tps_c359"): b(rng.getrandbits(8)),
+         ram("dtc_test_result"): b(rng.choice((0, 1, 2, 8))), ram("tps_mes_prev"): b(rng.getrandbits(8)),
          ram("t_tps_noise_1"): b(rng.choice((0, 1, 2, 0xFE, 0xFF, rng.getrandbits(8)))),
          ram("ctr_tps_noise"): b(rng.choice((0, 1, 2, 3, rng.getrandbits(8)))),
          ram("lv_tps_cdd2"): w(rng.choice((0, 1, 2, rng.getrandbits(16)))),

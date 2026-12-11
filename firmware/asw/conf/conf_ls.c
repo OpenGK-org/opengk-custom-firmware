@@ -77,5 +77,5 @@ void Reset_Dfd68_03e(void)
     ZS_U8(g_c244) = 0;
     _putbit(0, lv_cam_ad_di_ivvt, 10);
     lam_bank_1_ls_down_struct_ls_down_carrier = 0;
-    ZS_U16(lv_lam_c744) = 0;
+    ZS_U16(ctr_ad_dyw) = 0;
 }

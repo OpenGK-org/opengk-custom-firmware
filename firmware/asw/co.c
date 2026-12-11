@@ -14,7 +14,7 @@ void Reset_Dc97a_c38(void) __asm__("RESET_DC97A_C38");
 
 #define nvm_off ZS_U16(nvm_blk_off)
 #define nvm_pag ZS_U16(nvm_blk_pag)
-#define ti_mem  ZS_U16(lv_ti_c97a)
+#define ti_mem  ZS_U16(ti_co_is_save)
 
 void Calc_TI_CO_IS(void)
 {

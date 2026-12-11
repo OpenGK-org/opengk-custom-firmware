@@ -267,7 +267,7 @@ unsigned char KWP_App_Handler_0e4d00(unsigned id, const unsigned char *d)
             return LEN;
         if (!TESTER)
             return COND;
-        ZS_U16(lv_ti_c97a) = ti_co_is;
+        ZS_U16(ti_co_is_save) = ti_co_is;
         return OK;
     case 0x91:
         if (MSG_LEN != 3)

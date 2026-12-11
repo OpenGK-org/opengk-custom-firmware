@@ -1,7 +1,7 @@
 """asw/slv/slv_mec.c against the assembly it replaced (slv_mec.a66).
 
 The pattern requests 0-8 or random, pat_inh_iv around them; the output
-stage flags (dtc_cond_s1..s3, lv_ivvt_fba6 bit 15) and the inhibits drawn
+stage flags (dtc_cond_s1..s3, dtc_cond_s_any bit 15) and the inhibits drawn
 so each fault code occurs; Diag_DTC_SLV_IVVT's code in R12 (0, 10h, 11h, 12h,
 14h or random), its delay around c_dly_diag_slv_ivvt, the stored fault
 byte and the limp-home limits around each other. Diag_DTC_SLV_IVVT's USR0
@@ -47,7 +47,7 @@ def inputs(rng):
               "ivvt_in_1_struct_diag_mec_ivvt_lv_err_cam_dif_ivvt",
               "ivvt_in_1_struct_diag_mec_ivvt_lv_err_tooth_off"):
         v[ram(n)] = b(rng.choice((0, 0, 0, 1)))
-    for n in ("lv_ecu_stat", "lv_pl", "lv_iga_tra_knk", "lv_diag_trip_avl_ivvt", "lv_ivvt_fba6", "dtc_cond_s1",
+    for n in ("lv_ecu_stat", "lv_pl", "lv_iga_tra_knk", "lv_diag_trip_avl_ivvt", "dtc_cond_s_any", "dtc_cond_s1",
               "dtc_cond_s2", "dtc_cond_s3", "lv_acp_err", "lv_cam_err", "lv_cdn_diag_maf_dif_ch_int"):
         v[ram(n)] = w(rng.getrandbits(16))
     return v

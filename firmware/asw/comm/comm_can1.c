@@ -68,7 +68,7 @@ void Calc_TI_AS(void)
         if (!TST(U16(lv_maf_trim), 9)) {
             U8(inh_iv_as) = c_inh_iv_as;
             U8(msk_inj_cyl_ok) = TST(lv_conf_mis, 2) ? U8(inh_iv_as) | U8(inh_iv_mis) | U8(imob_inj_cut)
-                                                     : c_inh_iv_as | U8(lv_iga_c2ea) | U8(imob_inj_cut);
+                                                     : c_inh_iv_as | U8(msk_cyl_igc_off) | U8(imob_inj_cut);
         }
     }
     if (!TST(U16(lv_iga_dif_max_er), 15))

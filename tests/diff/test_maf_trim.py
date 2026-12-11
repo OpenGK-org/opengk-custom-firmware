@@ -82,7 +82,7 @@ def state(rng):
               "cps_pwm_cmp", "cppwm_cps", "maf_pwm_base", "maf_pwm_cmp", "lv_err_maf_tps_ratio_2",
               "imob_pwm_base", "imob_pwm_cmp", "lv_fmy_imob"):
         v[ram(n)] = w(rng.getrandbits(16))
-    for n in ("inh_iv_as", "inh_iv_mis", "lv_iga_c2ea", "imob_inj_cut", "msk_inj_cyl_ok", "div_out_cps_diag",
+    for n in ("inh_iv_as", "inh_iv_mis", "msk_cyl_igc_off", "imob_inj_cut", "msk_inj_cyl_ok", "div_out_cps_diag",
               "div_out_fan_diag", "ivvt_hpwm_rdy", "ivvt_hpwm_rng", "hld_adj_ivvt_in_1", "lv_sched_diag_inh"):
         v[ram(n)] = b(rng.choice((0, 0, rng.getrandbits(8))))
     return v

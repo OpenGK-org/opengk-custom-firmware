@@ -16,7 +16,7 @@
 
 #define W(p, o) (*(unsigned *)((p) + (o)))
 #define SW(p, o) (*(int *)((p) + (o)))
-#define lam_c744 ZS_U16(lv_lam_c744)
+#define lam_c744 ZS_U16(ctr_ad_dyw)
 #define ctl2 state_lam_ctl2
 #define di_ivvt lv_cam_ad_di_ivvt
 
@@ -38,7 +38,7 @@ static void dly_axis(unsigned char *b)
    the air-mass and speed window, and the I term (long 52H, its high word
    limited) inside the I window; when the difference is not above 0
    (and bit 9 of lv_cam_ad_di_ivvt is clear) the adaptation counter
-   lv_lam_c744 counts and sets bit 6 past its threshold. Before that the
+   ctr_ad_dyw counts and sets bit 6 past its threshold. Before that the
    air mass integrates. */
 void _near Calc_Lam_Dly_PI(unsigned char *b)
 {

@@ -229,7 +229,7 @@ void Calc_MAF_Trim_State(void)
             U8(inh_iv_as) = 0;
         }
     }
-    U8(msk_inj_cyl_ok) = U8(inh_iv_as) | (TST(lv_conf_mis, 2) ? U8(inh_iv_mis) : U8(lv_iga_c2ea)) |
+    U8(msk_inj_cyl_ok) = U8(inh_iv_as) | (TST(lv_conf_mis, 2) ? U8(inh_iv_mis) : U8(msk_cyl_igc_off)) |
                          U8(imob_inj_cut);
 
     /* the ignition stages */

@@ -201,7 +201,7 @@ secacc_hyundai_autogrant_fuse EQU  03E00H
 secacc_siemens_autogrant_fuse EQU  03FBEH
 out_latch_ext                EQU  0A000H
 g_c000                       EQU  0C000H
-lv_crank_c162                EQU  0C162H
+pin_new_kwp_imob             EQU  0C162H
 c_p3_max_kwp                 EQU  0C164H
 ;@a2l MEASUREMENT UWORD conv=cv_none fmt=5.0
 cks_crc_cal                  EQU  0C17EH
@@ -439,7 +439,7 @@ imob_inj_cut                 EQU  0C286H
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=3.0
 ans_err_com_imob             EQU  0C287H
 imob_key_wr_idx              EQU  0C288H
-lv_crank_c289                EQU  0C289H
+imob_sdr_ctr_save            EQU  0C289H
 imob_key_wr_done             EQU  0C28AH
 imob_new_key0                EQU  0C28BH
 imob_new_key1                EQU  0C28CH
@@ -577,8 +577,8 @@ iga_dif_min_teg              EQU  0C2E2H
 iga_dif_min_teg_bas          EQU  0C2E3H
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=3.0
 igc_diag_mis                 EQU  0C2E4H
-lv_iga_c2e5                  EQU  0C2E5H
-lv_iga_c2ea                  EQU  0C2EAH
+dly_igc_diag                 EQU  0C2E5H
+msk_cyl_igc_off              EQU  0C2EAH
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=4.0
 t_dly_diag_ivvt              EQU  0C2EBH
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=2.0
@@ -729,7 +729,7 @@ t_vs_min_tia_plaus           EQU  0C356H
 ctr_tps_noise                EQU  0C357H
 ;@a2l MEASUREMENT UBYTE conv=cv_s_4 fmt=4.2
 t_tps_noise_1                EQU  0C358H
-lv_tps_c359                  EQU  0C359H
+tps_mes_prev                 EQU  0C359H
 ;@a2l MEASUREMENT UBYTE conv=cv_km_per_h fmt=3.0
 vs                           EQU  0C35AH
 ;@a2l MEASUREMENT UBYTE conv=cv_km_per_h_per_rpm fmt=6.4
@@ -1527,7 +1527,7 @@ n_dif_ofs_pred               EQU  0C73EH
 n_mmv_dly                    EQU  0C740H
 ;@a2l MEASUREMENT UWORD conv=cv_mg_per_tdc fmt=6.2
 maf_mmv_dly                  EQU  0C742H
-lv_lam_c744                  EQU  0C744H
+ctr_ad_dyw                   EQU  0C744H
 ;@a2l MEASUREMENT UWORD conv=cv_rpm_3 fmt=4.0
 n_mmv_dyw                    EQU  0C746H
 ;@a2l MEASUREMENT UWORD conv=cv_mg_per_tdc fmt=7.2
@@ -1956,7 +1956,7 @@ t_vs_min_th_diag             EQU  0C974H
 t_vs_max_th_diag             EQU  0C976H
 ;@a2l MEASUREMENT SWORD conv=cv_ms fmt=7.2
 ti_co_is                     EQU  0C978H
-lv_ti_c97a                   EQU  0C97AH
+ti_co_is_save                EQU  0C97AH
 v_toil_adc                   EQU  0C97CH
 ;@a2l MEASUREMENT UWORD conv=cv_none_92 fmt=7.5
 rate_rbm_toil_stuck          EQU  0C97EH
@@ -2103,7 +2103,7 @@ pin_kwp_imob                 EQU  0CA3EH
 ctr_dly_lock_imob            EQU  0CA40H
 ctr_dly_lih_imob             EQU  0CA42H
 ctr_lamp_imob                EQU  0CA44H
-lv_lam_ca46                  EQU  0CA46H
+imob_lamp_code               EQU  0CA46H
 pin_lih_imob                 EQU  0CA48H
 imob_resp_len                EQU  0CA4AH
 imob_resp_seed               EQU  0CA4BH
@@ -3588,7 +3588,7 @@ idx_vs_rr                    EQU  0F4A3H
 ;@a2l MEASUREMENT UBYTE conv=cv_degc_3 fmt=6.2
 tco                          EQU  0F4A4H
 tco_eng_start                EQU  0F4A5H
-lv_ti_f4a6                   EQU  0F4A6H
+tco_last                     EQU  0F4A6H
 ;@a2l MEASUREMENT UBYTE conv=cv_degc_3 fmt=6.2
 tco_mes                      EQU  0F4A7H
 ;@a2l MEASUREMENT UBYTE conv=cv_degc_3 fmt=6.2
@@ -3635,7 +3635,7 @@ maf_kgh_mes_fac              EQU  0F4C5H
 maf_hb                       EQU  0F4C6H
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=3.0
 pwl_dly_ctr                  EQU  0F4C7H
-lv_iga_f4c8                  EQU  0F4C8H
+div_hi_iga                   EQU  0F4C8H
 ctr_task_tq_conv             EQU  0F4C9H
 t_cpu_load_max_dly           EQU  0F4CAH
 ;@a2l MEASUREMENT UBYTE conv=cv_degc_11 fmt=3.0
@@ -4722,7 +4722,7 @@ ivvt_epwm_sum                EQU  0FB9EH
 ivvt_epwm_duty               EQU  0FBA0H
 ivvt_epwm_div                EQU  0FBA2H
 dtc_mil_req                  EQU  0FBA4H
-lv_ivvt_fba6                 EQU  0FBA6H
+dtc_cond_s_any               EQU  0FBA6H
 diag_fba8                    EQU  0FBA8H
 diag_fbaa                    EQU  0FBAAH
 xp2_req_mask                 EQU  0FBACH

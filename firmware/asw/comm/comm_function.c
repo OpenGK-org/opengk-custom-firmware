@@ -168,7 +168,7 @@ static void bad_len(void)
 static void lock(void)
 {
     STATE = 4;
-    U8(lv_crank_c289) = U8(imob_sdr_ctr);
+    U8(imob_sdr_ctr_save) = U8(imob_sdr_ctr);
     U8(imob_sdr_ctr) = 4;
     Imob_Update_WarnLamp(c_dly_lock_imob * 60U + 2);
     U16(ctr_dly_lock_imob) = c_dly_lock_imob * 60U;
@@ -288,7 +288,7 @@ void _near KWP_App_SID_17_case(unsigned char *p)
         NRC = 0x10;
         return;
     }
-    U16(lv_crank_c162) = (unsigned)p[0] << 8 | p[1];
+    U16(pin_new_kwp_imob) = (unsigned)p[0] << 8 | p[1];
     NRC = 0;
 }
 
@@ -340,7 +340,7 @@ void _near KWP_App_SID_19_case(unsigned char *p)
     }
     if (U8(n_32) == 0 && (TST(lv_carb_err, 15) || TST(imob_bw, 10) || U8(imob_sdr_ctr) == 2)) {
         if (p[0] == 1) {
-            U16(imob_sdr_b5) = U16(lv_crank_c162);
+            U16(imob_sdr_b5) = U16(pin_new_kwp_imob);
             U8(imob_sdr_ctr) = 1;
             p[0] = 1;
             LEN = 3;

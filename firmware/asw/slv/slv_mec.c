@@ -49,12 +49,12 @@ void Calc_Inj_Pattern(void)
 }
 
 /* the output stages' fault code: 10h, | 1/2/4 by the first stage that
-   reports (dtc_cond_s1..s3 bit 15) when lv_ivvt_fba6 says one does */
+   reports (dtc_cond_s1..s3 bit 15) when dtc_cond_s_any says one does */
 static unsigned char elec_code(void)
 {
     if (vb <= c_vb_diag_ivvt || TST(trip, 0) || ivvt_in_1_struct_ctl_ivvt_lv_inh_ctl_diag_slv_ivvt != 0)
         return 0;
-    if (!TST(ZS_U16(lv_ivvt_fba6), 15))
+    if (!TST(ZS_U16(dtc_cond_s_any), 15))
         return 0x10;
     if (TST(dtc_cond_s1, 15))
         return 0x11;
@@ -77,7 +77,7 @@ void Diag_IVVT_Elec_Slv(void)
     dtc_cond_s1 &= 0x7FFF;
     dtc_cond_s2 &= 0x7FFF;
     dtc_cond_s3 &= 0x7FFF;
-    ZS_U16(lv_ivvt_fba6) &= 0x7FFF;
+    ZS_U16(dtc_cond_s_any) &= 0x7FFF;
 }
 
 static void dtc(void)

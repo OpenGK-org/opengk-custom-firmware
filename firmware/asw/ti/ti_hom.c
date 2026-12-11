@@ -41,7 +41,7 @@ void Calc_TI_Hom_Base(void)
         W(tmr_max_rest) = 0;
         tco_rest = tco;
     }
-    B(lv_ti_f4a6) = tco;
+    B(tco_last) = tco;
     ti_cyl_sam = 0;
     ti1 = 0;
     ti_hom_bas_1 = 0;

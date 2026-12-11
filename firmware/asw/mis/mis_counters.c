@@ -51,7 +51,7 @@ static void inj_mask(int with)
     if (TST(lv_conf_mis, 2))
         U8(msk_inj_cyl_ok) = inh_iv_as | (with ? U8(inh_iv_mis) : 0) | U8(imob_inj_cut);
     else
-        U8(msk_inj_cyl_ok) = inh_iv_as | U8(lv_iga_c2ea) | U8(imob_inj_cut);
+        U8(msk_inj_cyl_ok) = inh_iv_as | U8(msk_cyl_igc_off) | U8(imob_inj_cut);
 }
 
 void Init_Misfire_Counters(void)

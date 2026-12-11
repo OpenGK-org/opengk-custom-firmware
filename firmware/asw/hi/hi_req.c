@@ -96,7 +96,7 @@ void Set_Out_FuelReq_3(void)
         Init_Misfire_Counters();
         ClrBits_lv_er_carb_b4_c7c();
     }
-    ZS_U8(lv_iga_c2e5) = 0x14;
+    ZS_U8(dly_igc_diag) = 0x14;
     Tail_f0c5ec6_f48();
     Calc_TPS_ErrSubst();
     Calc_Fac_WF_VO_Fdout_B95A();

@@ -8,7 +8,7 @@ n_32 0 in most, imob_bw bit 10 and kwp_comms_flags bit 11 in all
 combinations, the key being learnt 0-4, the SMARTRA write's result 0-5,
 the counters at and around their limits, the seed (all of it or but one byte) and
 the PIN matching the request in some runs, the warning lamp's delay
-(lv_lam_ca46) 0 in half, the event queue full or not; the callees as
+(imob_lamp_code) 0 in half, the event queue full or not; the callees as
 they are. KWP_App_SubFunction_Dispatcher (far): the local id random,
 the sub-function 0-9 or random, the length 3 or not, the handlers as
 they are.
@@ -66,7 +66,7 @@ def sid31(rng):
             ram("ctr_imob_nvm_2"): b(rng.choice((0, 1, 2, 3, 0xFF))),
             ram("imob_data_ram_ctr_lih_imob"): b(lih),
             ram("q_imob_seed_material"): seed, ram("imob_sdr_b5"): w(pin),
-            ram("lv_lam_ca46"): w(rng.choice((0, rng.getrandbits(16)))),
+            ram("imob_lamp_code"): w(rng.choice((0, rng.getrandbits(16)))),
             ram("tq_mid_wr"): b(wr), ram("tq_mid_rd"): b(rng.choice(((wr + 1) & 0x1F, rng.getrandbits(5)))),
             "cal": c}
 

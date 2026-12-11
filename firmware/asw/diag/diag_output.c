@@ -54,7 +54,7 @@ void Diag_Output_EGR(void)
         } else {
             _putbit(1, sched_flags2, 5);
         }
-        U16(lv_ivvt_fba6) = U16(dtc_cond_s1) | U16(dtc_cond_s2) | U16(dtc_cond_s3);
+        U16(dtc_cond_s_any) = U16(dtc_cond_s1) | U16(dtc_cond_s2) | U16(dtc_cond_s3);
         U16(diag_fbaa) = U16(diag_fba8);
         U16(diag_fba8) = fb;
     }

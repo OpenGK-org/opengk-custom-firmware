@@ -5,7 +5,7 @@ imob_bw bit 8, lv_ecu_stat bit 9, ...) mostly open; the states and counters
 drawn at and around their tested values (ctr_lamp_imob 0/1/2, the lamp delay
 0/1, the ignition delay 0/1, the fast-key byte around its window, the
 lamp counter at 0 and FFh). Imob_Update_WarnLamp's code in R12: 0, small,
-around lv_lam_ca46, or random. The DTC record runs as it is on random RAM.
+around imob_lamp_code, or random. The DTC record runs as it is on random RAM.
 """
 import os
 import sys
@@ -49,7 +49,7 @@ def inputs(rng):
          ram("ans_err_com_imob"): b(rng.choice((0, 0, rng.getrandbits(8)))),
          ram("key_state_imob"): b(rng.choice((2, 2, rng.getrandbits(8)))),
          ram("smartra_cmd"): b(rng.choice((0, 0, rng.getrandbits(8)))),
-         ram("lv_lam_ca46"): w(ca46),
+         ram("imob_lamp_code"): w(ca46),
          ram("pwl_dly_ctr"): b(rng.choice((0, 1, 0xFF, rng.getrandbits(8)))),
          ram("t_ign_dly_imob"): b(rng.choice((0, 0, 1, rng.getrandbits(8)))),
          "R12": rng.choice((0, 0, 1, 7, ca46, ca46 + 1, rng.getrandbits(16))) & 0xFFFF,

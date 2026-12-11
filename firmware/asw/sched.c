@@ -85,7 +85,7 @@ void Ign_Off_Save(void)
 {
     if (!diag_inh) {
         Calc_Inj_Pattern();
-        ti_co_is = (int)ZS_U16(lv_ti_c97a);
+        ti_co_is = (int)ZS_U16(ti_co_is_save);
         Imob_Ign_Off();
     }
     BL_Set_ExecMagic_Full_2();

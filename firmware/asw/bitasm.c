@@ -292,7 +292,7 @@ unsigned char Calc_Inh_IV_AS(unsigned char lid)
             return 0x31;
         if (!TST(lv_ecu_stat, 9))
             return 0x22;
-        ti_co_is = ZS_S16(lv_ti_c97a);
+        ti_co_is = ZS_S16(ti_co_is_save);
         return 0;
     case 0x91:
         if (!TST(lv_ecu_stat, 9) || !TST(lv_cdn_diag_maf_dif_ch_int, 14) || tco <= c_tco_min_n_asa)

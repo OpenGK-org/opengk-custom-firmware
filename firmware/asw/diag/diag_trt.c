@@ -134,9 +134,9 @@ void NVM_Restore_s56a(void)
 {
     if (!TST(lv_pl, 12) && !TST(lv_ecu_stat, 2) && nvm_sum(0x56A, 2) == NVM_U16(0x56C)) {
         tco_rest = NVM_U8(0x56A);
-        ZS_U8(lv_ti_f4a6) = NVM_U8(0x56B);
+        ZS_U8(tco_last) = NVM_U8(0x56B);
     } else {
         tco_rest = 0xFF;
-        ZS_U8(lv_ti_f4a6) = 0;
+        ZS_U8(tco_last) = 0;
     }
 }

@@ -79,7 +79,7 @@ def inputs(rng):
     v[ram("smartra_comms_status")] = w(rng.getrandbits(16))
     v[ram("lv_err_com_resp_imob")] = w(rng.getrandbits(16))
     v[ram("state_out_req")] = w(rng.getrandbits(16))
-    v[ram("lv_lam_ca46")] = w(rng.choice((0, rng.getrandbits(16))))     # the lamp's longest request
+    v[ram("imob_lamp_code")] = w(rng.choice((0, rng.getrandbits(16))))     # the lamp's longest request
     v["cal"] = c
     return v
 
