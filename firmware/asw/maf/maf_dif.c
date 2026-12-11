@@ -321,5 +321,5 @@ void Diag_MAF_TPS_Ratio_d1be(void)
     Reset_sum_maf_tps_plaus_diag_2_9f0();
     ClrBits_lv_dc_rbm_5d0();
     Reset_Dc744_92e();
-    Set__t_ast_obd_ee2();
+    Reset_T_Ast_OBD();
 }

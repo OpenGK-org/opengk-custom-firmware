@@ -27,7 +27,7 @@
 #define GROUP ((const unsigned char *)0x5AF8U)           /* page 28H, DPP1 */
 #define DONE(i) (*(unsigned *)(0xD70AU + 2U * (i)))
 
-void Set_lv_maf_trim_e2d7(void)
+void Set_Conf_KWP_IO_VIN(void)
 {
     _putbit(c_conf_kwp_io_vin != 0, lv_maf_trim, 0);
 }
@@ -87,39 +87,39 @@ void OBD_Build_DTC_List(void)
     }
 }
 
-void Set__t_ast_obd_ee2(void)
+void Reset_T_Ast_OBD(void)
 {
     ZS_U16(t_ast_obd) = 0;
 }
 
 static void mil_start(void)
 {
-    ZS_U8(obd_c4f2) = 0;
+    ZS_U8(div_t_act_mil) = 0;
     ZS_U16(t_act_mil) = 0;
-    ZS_U8(obd_c4f3) = 1;
+    ZS_U8(lv_t_act_mil_run) = 1;
 }
 
 void Calc_TAst_OBD(void)
 {
     if (TST(lv_pl, 9) && ZS_U16(t_ast_obd) < 0xFFFF)
         ZS_U16(t_ast_obd)++;
-    if (ZS_U8(obd_c4f4) >= 0x3B) {
+    if (ZS_U8(div_t_dtc_clr) >= 0x3B) {
         if (ZS_U16(t_dtc_clr) < 0xFFFF)
             ZS_U16(t_dtc_clr)++;
-        ZS_U8(obd_c4f4) = 0;
+        ZS_U8(div_t_dtc_clr) = 0;
     } else {
-        ZS_U8(obd_c4f4)++;
+        ZS_U8(div_t_dtc_clr)++;
     }
     if (!TST(lv_ecu_stat, 9) || !TST(obd_sf, 10))
         return;
     if ((obd_sf & 0xC000) && !TST(obd_sf, 12)) {
-        if (ZS_U8(obd_c4f3) != 1) {
+        if (ZS_U8(lv_t_act_mil_run) != 1) {
             mil_start();
             return;
         }
-        if (++ZS_U8(obd_c4f2) <= 0x3B)
+        if (++ZS_U8(div_t_act_mil) <= 0x3B)
             return;
-        ZS_U8(obd_c4f2) = 0;
+        ZS_U8(div_t_act_mil) = 0;
         if (ZS_U16(t_act_mil) < 0xFFFF)
             ZS_U16(t_act_mil)++;
         return;
@@ -129,21 +129,21 @@ void Calc_TAst_OBD(void)
         return;
     }
     if (!TST(obd_sf, 12))
-        ZS_U8(obd_c4f3) = 0;
+        ZS_U8(lv_t_act_mil_run) = 0;
 }
 
 void Reset_OBD_Stat(void)
 {
     ZS_U8(ctr_wup_dtc_clr) = 0;
-    ZS_U16(obd_d720) = 0;
-    ZS_U16(obd_d722) = 0;
+    ZS_U16(dist_dtc_clr_lo) = 0;
+    ZS_U16(dist_dtc_clr_hi) = 0;
     ZS_U16(dist_dtc_clr) = 0;
     _putbit(0, lv_maf_trim, 1);
     ZS_U16(t_dtc_clr) = 0;
-    ZS_U8(obd_c4f4) = 0;
+    ZS_U8(div_t_dtc_clr) = 0;
     ZS_U16(t_act_mil) = 0;
-    ZS_U8(obd_c4f2) = 0;
-    ZS_U8(obd_c4f3) = 1;
+    ZS_U8(div_t_act_mil) = 0;
+    ZS_U8(lv_t_act_mil_run) = 1;
 }
 
 void Restore_OBD_Stat(void)
@@ -153,11 +153,11 @@ void Restore_OBD_Stat(void)
         return;
     }
     ZS_U8(ctr_wup_dtc_clr) = NVM_U8(0x1CA);
-    ZS_U16(obd_d720) = NVM_U16(0x1C2);
-    ZS_U16(obd_d722) = NVM_U16(0x1C4);
-    ZS_U16(dist_dtc_clr) = ZS_U16(obd_d722);
+    ZS_U16(dist_dtc_clr_lo) = NVM_U16(0x1C2);
+    ZS_U16(dist_dtc_clr_hi) = NVM_U16(0x1C4);
+    ZS_U16(dist_dtc_clr) = ZS_U16(dist_dtc_clr_hi);
     ZS_U16(t_act_mil) = NVM_U16(0x1C6);
-    ZS_U8(obd_c4f3) = NVM_U8(0x1CB);
+    ZS_U8(lv_t_act_mil_run) = NVM_U8(0x1CB);
     ZS_U16(t_dtc_clr) = NVM_U16(0x1C8);
 }
 
@@ -166,9 +166,9 @@ void NVM_Save_s1c2(void)
     volatile unsigned sum;
 
     nvm_write(0x1CA, ctr_wup_dtc_clr__addr, 1);
-    nvm_write(0x1C2, obd_d720__addr, 4);
+    nvm_write(0x1C2, dist_dtc_clr_lo__addr, 4);
     nvm_write(0x1C6, t_act_mil__addr, 2);
-    nvm_write(0x1CB, obd_c4f3__addr, 1);
+    nvm_write(0x1CB, lv_t_act_mil_run__addr, 1);
     nvm_write(0x1C8, t_dtc_clr__addr, 2);
     sum = nvm_sum(0x1C2, 0x0A);
     nvm_write(0x1CC, (unsigned)&sum, 2);
@@ -183,23 +183,23 @@ void Inc_Ctr_Wup_DTC_Clr(void)
 /* the speed sensor's pulse count, through its measurement record */
 #define PULSES (*(unsigned *)((unsigned *)ZS_U16(p_vs_meas))[2])
 
-void Set_lv_maf_trim_e31a(void)
+void Calc_Dist_DTC_Clr(void)
 {
     if (!TST(lv_ecu_stat, 9) || ZS_U8(conf_vs) == 3) {
         _putbit(0, lv_maf_trim, 1);
     } else if (!TST(lv_maf_trim, 1)) {
-        ZS_U16(lv_maf_d726) = PULSES;
+        ZS_U16(vs_pulses_prev) = PULSES;
         _putbit(1, lv_maf_trim, 1);
     } else {
-        unsigned pulses = PULSES, d = pulses - ZS_U16(lv_maf_d726);
+        unsigned pulses = PULSES, d = pulses - ZS_U16(vs_pulses_prev);
         unsigned long dist;
 
-        ZS_U16(lv_maf_d724) = d;
-        ZS_U16(lv_maf_d726) = pulses;
-        dist = Sat_Add_U32((unsigned long)ZS_U16(obd_d722) << 16 | ZS_U16(obd_d720),
+        ZS_U16(vs_pulses_dif) = d;
+        ZS_U16(vs_pulses_prev) = pulses;
+        dist = Sat_Add_U32((unsigned long)ZS_U16(dist_dtc_clr_hi) << 16 | ZS_U16(dist_dtc_clr_lo),
                            Div_U32_U16_Round32((unsigned long)d << 16, ZS_U16(vs_fac)));
-        ZS_U16(obd_d720) = (unsigned)dist;
-        ZS_U16(obd_d722) = (unsigned)(dist >> 16);
+        ZS_U16(dist_dtc_clr_lo) = (unsigned)dist;
+        ZS_U16(dist_dtc_clr_hi) = (unsigned)(dist >> 16);
     }
-    ZS_U16(dist_dtc_clr) = ZS_U16(obd_d722);
+    ZS_U16(dist_dtc_clr) = ZS_U16(dist_dtc_clr_hi);
 }

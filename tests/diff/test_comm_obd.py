@@ -10,7 +10,7 @@ combinations. Restore_OBD_Stat: the NVM block (nvm_blk_off/f892) in RAM
 sum (see test_mem_cppwm). NVM_Save_s1c2: each elevated write's address,
 length and data recorded, and the sum's xor_routine call; the recorded
 source address (bl_exec_src_ptr) and the sum it points at compared.
-Set_lv_maf_trim_e31a: p_vs_meas at a record in RAM whose +4 points at
+Calc_Dist_DTC_Clr: p_vs_meas at a record in RAM whose +4 points at
 the pulse count, the distance near its saturation, vs_fac not 0.
 """
 import os
@@ -54,11 +54,11 @@ def near_max(rng, bits=16):
 
 def tast(rng):
     return {ram("lv_pl"): w(rng.getrandbits(16)), ram("t_ast_obd"): w(near_max(rng)),
-            ram("obd_c4f4"): b(rng.choice((0x3A, 0x3B, 0x3C, 0, rng.getrandbits(8)))),
+            ram("div_t_dtc_clr"): b(rng.choice((0x3A, 0x3B, 0x3C, 0, rng.getrandbits(8)))),
             ram("t_dtc_clr"): w(near_max(rng)), ram("lv_ecu_stat"): w(rng.getrandbits(16) | rng.choice((0x200, 0x200, 0))),
             ram("obd_sf"): w(rng.getrandbits(16) | rng.choice((0x400, 0x400, 0))),
-            ram("obd_c4f3"): b(rng.choice((1, 1, 0, rng.getrandbits(8)))),
-            ram("obd_c4f2"): b(rng.choice((0x3A, 0x3B, 0x3C, 0, rng.getrandbits(8)))),
+            ram("lv_t_act_mil_run"): b(rng.choice((1, 1, 0, rng.getrandbits(8)))),
+            ram("div_t_act_mil"): b(rng.choice((0x3A, 0x3B, 0x3C, 0, rng.getrandbits(8)))),
             ram("t_act_mil"): w(near_max(rng))}
 
 
@@ -76,9 +76,9 @@ def dist(rng):
     return {ram("lv_ecu_stat"): w(rng.getrandbits(16) | rng.choice((0x200, 0x200, 0))),
             ram("conf_vs"): b(rng.choice((0, 1, 2, 3))), ram("lv_maf_trim"): w(rng.getrandbits(16)),
             ram("p_vs_meas"): w(0xE300), 0xE304: w(0xE320), 0xE320: w(p),
-            ram("lv_maf_d726"): w(rng.choice((p, p - 1, p - 100, rng.getrandbits(16)))),
+            ram("vs_pulses_prev"): w(rng.choice((p, p - 1, p - 100, rng.getrandbits(16)))),
             ram("vs_fac"): w(rng.choice((1, 0x100, rng.getrandbits(16) | 1))),
-            ram("obd_d720"): w(near_max(rng)), ram("obd_d722"): w(near_max(rng))}
+            ram("dist_dtc_clr_lo"): w(near_max(rng)), ram("dist_dtc_clr_hi"): w(near_max(rng))}
 
 
 def conf(rng):
@@ -90,14 +90,14 @@ def ctr(rng):
     return {ram("ctr_wup_dtc_clr"): b(rng.choice((0xFF, 0xFE, rng.getrandbits(8))))}
 
 
-TESTS = [Case("Set_lv_maf_trim_e2d7", conf, returns=(), runs=200),
+TESTS = [Case("Set_Conf_KWP_IO_VIN", conf, returns=(), runs=200),
          Case("Set_lv_pl", conf, returns=(), runs=200),
          Case("OBD_Build_DTC_List", lists, returns=(), runs=6000),
-         Case("Set__t_ast_obd_ee2", returns=(), runs=20),
+         Case("Reset_T_Ast_OBD", returns=(), runs=20),
          Case("Calc_TAst_OBD", tast, returns=(), runs=6000),
          Case("Restore_OBD_Stat", nvm, returns=(), runs=2000),
          Case("Reset_OBD_Stat", returns=(), runs=50),
          Case("NVM_Save_s1c2", nvm, returns=(), runs=300,
               watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15", "bytes"), "XOR_ROUTINE")),
          Case("Inc_Ctr_Wup_DTC_Clr", ctr, returns=(), runs=200),
-         Case("Set_lv_maf_trim_e31a", dist, returns=(), runs=4000)]
+         Case("Calc_Dist_DTC_Clr", dist, returns=(), runs=4000)]

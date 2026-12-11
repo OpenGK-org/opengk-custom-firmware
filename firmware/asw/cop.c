@@ -64,7 +64,7 @@ void Sched_Diag_Tasks(unsigned r8 __attribute__((c166_regparam("R8"))))
     Calc_lamb_sp();
     Calc_MAF_Trim_State();
     Calc_Fcut_State();
-    Set_lv_maf_trim_e31a();
+    Calc_Dist_DTC_Clr();
     IVVT_Task_Group_2();
     Diag_DTC_VB();
     Calc_MAF_Int_CH();
@@ -233,7 +233,7 @@ void Set_Conf_VS(void)
     Set_PL_Flags();
     Calc_MAF_Dif_CH_Upd();
     Set_Conf_MTV();
-    Set_lv_maf_trim_e2d7();
+    Set_Conf_KWP_IO_VIN();
     Set_lv_pl();
     Set_Conf_Ad_Rst();
 }

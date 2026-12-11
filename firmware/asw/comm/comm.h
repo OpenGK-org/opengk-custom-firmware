@@ -91,9 +91,9 @@ void NVM_Save_s1c2(void) __asm__("NVM_SAVE_S1C2");
 void OBD_Build_DTC_List(void) __asm__("OBD_BUILD_DTC_LIST");
 void Reset_OBD_Stat(void) __asm__("RESET_OBD_STAT");
 void Restore_OBD_Stat(void) __asm__("RESTORE_OBD_STAT");
-void Set__t_ast_obd_ee2(void) __asm__("SET__T_AST_OBD_EE2");
-void Set_lv_maf_trim_e2d7(void) __asm__("SET_LV_MAF_TRIM_E2D7");
-void Set_lv_maf_trim_e31a(void) __asm__("SET_LV_MAF_TRIM_E31A");
+void Reset_T_Ast_OBD(void) __asm__("RESET_T_AST_OBD");
+void Set_Conf_KWP_IO_VIN(void) __asm__("SET_CONF_KWP_IO_VIN");
+void Calc_Dist_DTC_Clr(void) __asm__("CALC_DIST_DTC_CLR");
 void Set_lv_pl(void) __asm__("SET_LV_PL");
 
 /* comm_obd2.c */

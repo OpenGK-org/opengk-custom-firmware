@@ -1015,9 +1015,9 @@ obd_m09_b31                  EQU  0C4EFH
 obd_m09_count                EQU  0C4F0H
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=3.0
 ctr_wup_dtc_clr              EQU  0C4F1H
-obd_c4f2                     EQU  0C4F2H
-obd_c4f3                     EQU  0C4F3H
-obd_c4f4                     EQU  0C4F4H
+div_t_act_mil                EQU  0C4F2H
+lv_t_act_mil_run             EQU  0C4F3H
+div_t_dtc_clr                EQU  0C4F4H
 ;@a2l MEASUREMENT UBYTE conv=cv_none_10 fmt=7.5
 fac_maf_trim                 EQU  0C4F5H
 ;@a2l MEASUREMENT UBYTE conv=cv_none_105
@@ -3299,10 +3299,10 @@ ctr_mis_a                    EQU  0D71CH
 ctr_mis_b                    EQU  0D71DH
 ;@a2l MEASUREMENT UWORD conv=cv_km fmt=6.0
 dist_dtc_clr                 EQU  0D71EH
-obd_d720                     EQU  0D720H
-obd_d722                     EQU  0D722H
-lv_maf_d724                  EQU  0D724H
-lv_maf_d726                  EQU  0D726H
+dist_dtc_clr_lo              EQU  0D720H
+dist_dtc_clr_hi              EQU  0D722H
+vs_pulses_dif                EQU  0D724H
+vs_pulses_prev               EQU  0D726H
 ;@a2l MEASUREMENT UWORD conv=cv_m fmt=5.0
 t_act_mil                    EQU  0D728H
 ;@a2l MEASUREMENT UWORD conv=cv_m fmt=5.0

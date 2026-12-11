@@ -147,3 +147,6 @@ L_A4FC6 Eng_St_Inh
 c_t_max_ecu_sub Start_Tmr_Max_ECU
 vb_sub Calc_Diag_Vb_Window
 exhaust_gas_sub Reset_TEG_Mdl
+Set_lv_maf_trim_e31a Calc_Dist_DTC_Clr
+Set_lv_maf_trim_e2d7 Set_Conf_KWP_IO_VIN
+Set__t_ast_obd_ee2 Reset_T_Ast_OBD
