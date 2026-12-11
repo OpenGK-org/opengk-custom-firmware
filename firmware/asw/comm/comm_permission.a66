@@ -96,7 +96,7 @@ Tail_rt_callfar_via_r5r4_c98:
 
 ; ======== KWP_Copy_Resp_Buffer  (@0xdfcaa) ========
         ; ------------------------------------------------------------
-        ; OEM (verified): KWP response buffer copy/format helper (param_1 = source buffer ptr).
+        ; OEM (verified): KWP response buffer copy/format helper (R12 the source buffer).
         ; ------------------------------------------------------------
 KWP_Copy_Resp_Buffer:
         MOV [-R0],R9

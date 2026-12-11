@@ -131,7 +131,7 @@ L_A4012:                 ; 0xa4012
 ; ======== Read_T1_Extended  (@0xa401e) ========
         ; ------------------------------------------------------------
         ; Seg-A ISR helper (verified by SFR/CCP usage): Read extended 32-bit timer T1 + overflow counter
-        ; DAT_00fbb0 (atomic, T1IC-safe).
+        ; t1_hi (atomic, T1IC-safe).
         ; ------------------------------------------------------------
 Read_T1_Extended:
         MOV R4,T1_FE52

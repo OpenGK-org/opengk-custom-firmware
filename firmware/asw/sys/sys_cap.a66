@@ -22,8 +22,8 @@ CC25INT_handler:
         JMPI cc_UC,[R3]                    ;@reloc-ok bank code pointer, set symbolically
 
 ; ======== CapCom_CC0_Ch0_Drv  (@0xa9240) ========
-        ; CAPCOM output-compare channel driver, CHANNEL 0 (CC0/CC0IC, P2.0, accumulator DAT_00fa12->fa0a,
-        ; state byte DAT_00f59b, fd5a bits 0x40/0x80). One of a 4-channel near-identical cluster (per
+        ; CAPCOM output-compare channel driver, CHANNEL 0 (CC0/CC0IC, P2.0, accumulator ti_wf_cyl0->ti_dur_cyl0,
+        ; state byte inj_ic_cyl0, fd5a bits 0x40/0x80). One of a 4-channel near-identical cluster (per
         ; cylinder/output): Ch0=0xa9240(CC0), Ch1=0xa9316(CC1,P2.1,fa14,f59c),
         ; Ch2=0xa93ec(CC2,P2.2,fa16,f59d), Ch3=0xa94bc(CC3,P2.3,fa18,f59e). Each ends in RET -> GENUINE
         ; independent functions (NOT tco_sub-style switch-arms), just unnamed. Named by unambiguous HW
@@ -281,8 +281,8 @@ L_A94B6:                 ; 0xa94b6
         JMPR cc_UC,L_A958E
 
 ; ======== CapCom_CC3_Ch3_Drv_ImobGated  (@0xa94bc) ========
-        ; CAPCOM output-compare channel driver, CHANNEL 3 (CC3/CC3IC, P2.3, accumulator DAT_00fa18->fa10,
-        ; state byte DAT_00f59e). SECURITY NOTE: unlike Ch0-2 (which gate the accumulator on fd5a bits), this
+        ; CAPCOM output-compare channel driver, CHANNEL 3 (CC3/CC3IC, P2.3, accumulator ti_wf_cyl3->ti_dur_cyl3,
+        ; state byte inj_ic_cyl3). SECURITY NOTE: unlike Ch0-2 (which gate the accumulator on fd5a bits), this
         ; channel gates on smartra_comms_status&1 -- i.e. the immobilizer comms state directly
         ; enables/disables this output. Part of the 4-channel CapCom cluster (see 0xa9240).
 CapCom_CC3_Ch3_Drv_ImobGated:

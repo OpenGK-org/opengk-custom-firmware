@@ -25,7 +25,7 @@ S_SYS_TX SECTION CODE
         ; ------------------------------------------------------------
         ; ASC0 S0 receive ISR for the SMARTRA single-wire immo line = the frame assembler/transmitter.
         ; Structure (now recovered):
-        ;   0xa853c: if DAT_00fd5e.1 set -> short path (latch fdb0/b2/b4 bit-capture), reti.
+        ;   0xa853c: if lv_err_com_resp_imob.1 set -> short path (latch fdb0/b2/b4 bit-capture), reti.
         ;   0xa854e: DISPATCH - r0 = sub-phase byte @0xf5ba; r0 = *(jumptable @0x64be)[r0]; jmpi [r0].
         ;   The jump table @0x64be is DPP-mapped RAM, POPULATED AT RUNTIME, so it reads 0xFF in the
         ;   static image - THIS is why auto-analysis emits a bogus 256-way switch and leaves the per-phase

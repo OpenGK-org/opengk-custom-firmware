@@ -11,7 +11,7 @@ S_MISC_DIV SECTION CODE
 
 ; ======== Div_S32_Signed  (@0xdfee4) ========
         ; Div_S32_Signed(): compiler runtime. Signed 32/32 divide, dividend r5:r4, divisor r11:r10; magnitude
-        ; via inline long-div or FUN_0dff64, sign applied to result. Returns signed quotient.
+        ; via inline long-div or Div_S32_S16_b, sign applied to result. Returns signed quotient.
 Div_S32_Signed:
         SUB R0,#02H
         MOV [R0],0FF1CH

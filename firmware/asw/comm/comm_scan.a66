@@ -60,10 +60,10 @@ L_DE768:                 ; 0xde768
 
 ; ======== BL_Scan_Validate_Blocks  (@0xde76c) ========
         ; ------------------------------------------------------------
-        ; OEM (verified): Flash/calibration BLOCK SCANNER+VALIDATOR: iterates param_4 blocks of 0x800,
+        ; OEM (verified): Flash/calibration BLOCK SCANNER+VALIDATOR: iterates R15 blocks of 0x800,
         ; verifies xor_routine checksum vs stored (block+0x7f6/0x7fe), checks program/erase markers
         ; 0x383c/0x7c3e (block+0x7f2), selects newest-valid by version counters (f9a6..f9b8); sets per-block
-        ; status bits + DAT_00fd58 valid/newest flags. (Startup cal-block selection; GKFlasher-relevant.)
+        ; status bits + lv_ecu_stat valid/newest flags. (Startup cal-block selection; GKFlasher-relevant.)
         ; ------------------------------------------------------------
 BL_Scan_Validate_Blocks:
         MOV [-R0],R15

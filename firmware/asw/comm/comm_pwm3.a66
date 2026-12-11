@@ -449,7 +449,7 @@ L_AC030:                 ; 0xac030
 ; ======== Ctl_PWM3_Output  (@0xac034) ========
         ; ------------------------------------------------------------
         ; Seg-A ISR helper (verified by SFR/CCP usage): PWM channel-3 output control (PWMCON0/PT3/PP3/PW3)
-        ; gated by DAT_00f5f2.
+        ; gated by ivvt_hpwm_rdy.
         ; ------------------------------------------------------------
 Ctl_PWM3_Output:
         SCXT CP,#DATA16 0FC88H

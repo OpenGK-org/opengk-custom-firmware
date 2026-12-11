@@ -1893,10 +1893,10 @@ T_A2138:
 ; jump table of SMARTRA_comms_timeout_monitor (asw/sys/sys_smartra.c): entries are offsets in its 64 KB segment
 ;@jumptable SMARTRA_comms_timeout_monitor
 T_A2158:
-        ; SMARTRA immobilizer comms-phase jump table (near 0x6158). Index = DAT_00f5b8 - 1 (phases 1..6), used
+        ; SMARTRA immobilizer comms-phase jump table (near 0x6158). Index = smartra_comms_phase - 1 (phases 1..6), used
         ; by the ASC0/SMARTRA
         ; state machine @ 0a35c0. Phase handlers at 0a35da/0a35f6/0a35fa/0a3614/0a3624/0a3636 check elapsed
-        ; time (DAT_00fa5c) and
+        ; time (smartra_byte_timer) and
         ; flush RX (SMARTRA_flush_RX_buffers). This is the SMARTRA side of the ASC0 line shared with KWP2000.
         DW      SOF L_A35DA          ; 0xA2158
         DW      SOF L_A35F6          ; 0xA215A

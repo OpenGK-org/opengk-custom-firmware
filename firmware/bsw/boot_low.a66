@@ -31,7 +31,7 @@ CC8INT_handler         EQU  00270H
 CC9INT_handler         EQU  00274H
 CC10INT_handler        EQU  00278H
 CC11INT_handler        EQU  0027CH
-caseD_f0               EQU  00280H
+CC12INT_handler        EQU  00280H
 CC13INT_handler        EQU  00284H
 CC14INT_handler        EQU  00288H
 CC15INT_handler        EQU  0028CH
@@ -109,7 +109,7 @@ SpinHalt_a03b0         EQU  003B0H
 SpinHalt_a03b4         EQU  003B4H
 SpinHalt_a03b8         EQU  003B8H
 SpinHalt_a03bc         EQU  003BCH
-caseD_ee               EQU  003C0H
+SpinHalt_a03c0         EQU  003C0H
 SpinHalt_a03c4         EQU  003C4H
 SpinHalt_a03c8         EQU  003C8H
 SpinHalt_a03cc         EQU  003CCH
@@ -166,7 +166,7 @@ BOOTLOW SECTION CODE AT 00000H
         JMPS 00AH,CC9INT_handler                ; trap 19h
         JMPS 00AH,CC10INT_handler               ; trap 1Ah
         JMPS 00AH,CC11INT_handler               ; trap 1Bh
-        JMPS 00AH,caseD_f0                      ; trap 1Ch
+        JMPS 00AH,CC12INT_handler               ; trap 1Ch
         JMPS 00AH,CC13INT_handler               ; trap 1Dh
         JMPS 00AH,CC14INT_handler               ; trap 1Eh
         JMPS 00AH,CC15INT_handler               ; trap 1Fh
@@ -264,7 +264,7 @@ BOOTLOW SECTION CODE AT 00000H
         JMPS 00AH,SpinHalt_a03b4                ; trap 69h
         JMPS 00AH,SpinHalt_a03b8                ; trap 6Ah
         JMPS 00AH,SpinHalt_a03bc                ; trap 6Bh
-        JMPS 00AH,caseD_ee                      ; trap 6Ch
+        JMPS 00AH,SpinHalt_a03c0                ; trap 6Ch
         JMPS 00AH,SpinHalt_a03c4                ; trap 6Dh
         JMPS 00AH,SpinHalt_a03c8                ; trap 6Eh
         JMPS 00AH,SpinHalt_a03cc                ; trap 6Fh

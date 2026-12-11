@@ -26,7 +26,7 @@ PUBLIC  SpinHalt_a03a0, SpinHalt_a03a4, SpinHalt_a03a8, SpinHalt_a03b0, SpinHalt
 PUBLIC  SpinHalt_a03bc, SpinHalt_a03c4, SpinHalt_a03c8, SpinHalt_a03cc, SpinHalt_a03d0, SpinHalt_a03d4
 PUBLIC  SpinHalt_a03d8, SpinHalt_a03dc, SpinHalt_a03e0, SpinHalt_a03e4, SpinHalt_a03e8, SpinHalt_a03ec
 PUBLIC  SpinHalt_a03f0, SpinHalt_a03f4, SpinHalt_a03f8, SpinHalt_a03fc, SpinHalt_a0400, SpinHalt_a0404
-PUBLIC  SpinHalt_a0408, T4INT_handler_02A0, T5INT_handler_02A4, XP2INT_handler_0318, caseD_ee, caseD_f0
+PUBLIC  SpinHalt_a0408, T4INT_handler_02A0, T5INT_handler_02A4, XP2INT_handler_0318, SpinHalt_a03c0, CC12INT_handler_0280
 EXTERN  ADCINT_handler:NEAR, Acq_Crank_Segment:NEAR, CAN_push_message_into_buffer:NEAR, CC0INT_Handler:NEAR
 EXTERN  CC10INT_handler:NEAR, CC11INT_handler:NEAR, CC12INT_handler:NEAR, CC13INT_handler:NEAR
 EXTERN  CC14INT_handler:NEAR, CC15INT_handler:NEAR, CC16INT_handler:NEAR, CC17INT_handler:NEAR
@@ -138,8 +138,8 @@ CC10INT_handler_0278:
 CC11INT_handler_027C:
         JMPS SEG CC11INT_handler, SOF CC11INT_handler
 
-; ======== caseD_f0  (@0xa0280) ========
-caseD_f0:
+; ======== CC12INT_handler  (@0xa0280) ========
+CC12INT_handler_0280:
         JMPS SEG CC12INT_handler, SOF CC12INT_handler
 
 ; ======== CC13INT_handler  (@0xa0284) ========
@@ -453,9 +453,9 @@ SpinHalt_a03b8:
 SpinHalt_a03bc:
         JMPS SEG SpinHalt_a03bc, SOF SpinHalt_a03bc
 
-; ======== caseD_ee  (@0xa03c0) ========
-caseD_ee:
-        JMPS SEG caseD_ee, SOF caseD_ee
+; ======== SpinHalt_a03c0  (@0xa03c0) ========
+SpinHalt_a03c0:
+        JMPS SEG SpinHalt_a03c0, SOF SpinHalt_a03c0
 
 ; ======== SpinHalt_a03c4  (@0xa03c4) ========
 SpinHalt_a03c4:
