@@ -17,7 +17,7 @@ rt_read_dword_far_r5r4 EQU  02006H
 q_rt_udiv32            EQU  02014H
 g_c000                 EQU  0C000H
 MTOS_RamEntry          EQU  0C014H
-bl_drv_tail                 EQU  0C160H
+bl_drv_tail            EQU  0C160H
 
 ; --- bit-addressable RAM words ---
 kwp_comms_flags        DEFA 0FD00H
@@ -49,11 +49,11 @@ crc_boot_crc_init      EQU  03FE6H
 bl_3ff0                EQU  03FF0H
 bl_3ff2                EQU  03FF2H
 bl_4454                EQU  04454H
-bl_div_5ms                 EQU  0C166H
-bl_div_10ms                 EQU  0C168H
-bl_div_200ms                 EQU  0C16AH
-bl_div_2s                 EQU  0C16CH
-bl_t1_ms_mark                 EQU  0C16EH
+bl_div_5ms             EQU  0C166H
+bl_div_10ms            EQU  0C168H
+bl_div_200ms           EQU  0C16AH
+bl_div_2s              EQU  0C16CH
+bl_t1_ms_mark          EQU  0C16EH
 g_c170                 EQU  0C170H
 adc_c176               EQU  0C176H
 adc_c178               EQU  0C178H
@@ -136,14 +136,14 @@ kwp_commobj_handle_rx  EQU  0E78EH
 kwp_commobj_handle_tx  EQU  0E78FH
 secacc_penalty_delay   EQU  0E79AH
 secacc_lockout_flags   EQU  0E79DH
-bl_selftest               EQU  0E79EH
+bl_selftest            EQU  0E79EH
 bl_exec_addr_lo        EQU  0E7A0H
 bl_exec_addr_hi        EQU  0E7A2H
 bl_exec_src_ptr        EQU  0E7A4H
 bl_exec_len            EQU  0E7A6H
-bl_erase_ms                 EQU  0E7A8H
-bl_tail_t1_mark                 EQU  0E7AAH
-bl_tail_period                 EQU  0E7ACH
+bl_erase_ms            EQU  0E7A8H
+bl_tail_t1_mark        EQU  0E7AAH
+bl_tail_period         EQU  0E7ACH
 bl_op_addr_lo          EQU  0E7AEH
 bl_op_addr_mid         EQU  0E7AFH
 bl_op_addr_bank        EQU  0E7B0H
@@ -159,9 +159,9 @@ bl_exec_magic_b2       EQU  0E7BEH
 bl_exec_magic_b3       EQU  0E7BFH
 bl_prog_state          EQU  0E7C1H
 secacc_fail_count      EQU  0E7C2H
-bl_entry_refused               EQU  0E7C3H
+bl_entry_refused       EQU  0E7C3H
 bl_download_substate   EQU  0E7C4H
-st_eng_pwr  EQU  0E7C5H
+st_eng_pwr             EQU  0E7C5H
 rst_cause              EQU  0E7FCH
 rst_cause_inv          EQU  0E7FEH
 g_f200                 EQU  0F200H
