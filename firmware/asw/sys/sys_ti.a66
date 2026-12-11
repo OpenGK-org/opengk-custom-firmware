@@ -1,5 +1,14 @@
 ; asw/sys/sys_ti.a66
 ; Injector capture/compare interrupts (CC0-CC3).
+;
+; Each injector's interrupt (P2.0-P2.3) is a state machine: inj_ic_cyl0..3 holds the step, which
+; picks the code through the handler's table at 0A24D6H, 0A24EAH, ... (one word per even step).
+; Step 0 adds the injection just ended to the time sum (fco_ti_lo/hi, copied into fco_sum or
+; fco_sum2 under fco_buf_sel) and sets the compare at the injection's start angle (soi); step 2
+; follows the injection pattern (inj_pat_bit against inj_pat_act) to skip or inject; step 4 opens
+; the injector unless msk_inj_cyl_ok cuts the cylinder, for the base time plus the cylinder's
+; wall-film term (ti_wf_cyl0..3); steps 6 and 8 close it and mark it in msk_cyl_inj. The start's
+; prime injection (msk_cyl_tipr) is sys_cap.a66's.
 $MOD167
 $SEGMENTED
 $INCLUDE (REG167.INC)
