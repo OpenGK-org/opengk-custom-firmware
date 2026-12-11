@@ -1,4 +1,4 @@
-"""asw/lo/lo_f0b6b24.c against the assembly it replaced (lo_f0b6b24.a66).
+"""asw/lo/lo_lsh_up_pwm.c against the assembly it replaced (lo_f0b6b24.a66).
 
 The heater duty with the voltages random, equal or near each other (the
 ratio saturates), the calibrated factor and offset random (written into

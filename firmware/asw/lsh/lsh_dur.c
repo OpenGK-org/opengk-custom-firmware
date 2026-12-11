@@ -12,7 +12,7 @@
  * the shared tail, keeping the record in R9; that kept it in assembly.
  * Here both dispatches are switches over near arms; the tables still hold
  * their offsets (nothing jumps through them now), so this stays at
- * lsh_dur.a66's place in the layout, in the segment of lo_f0b6b24.c
+ * lsh_dur.a66's place in the layout, in the segment of lo_lsh_up_pwm.c
  * (Set_LSH_Up_PWM, called near). Called from the task table (far);
  * nothing reads registers afterwards. Replaces lsh_dur.a66.
  */

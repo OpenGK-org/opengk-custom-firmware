@@ -5,7 +5,7 @@
 #ifndef ASW_LO_LO_H
 #define ASW_LO_LO_H
 
-/* lo_f0b6b24.c */
+/* lo_lsh_up_pwm.c */
 void _near Set_LSH_Up_PWM(void) __asm__("SET_LSH_UP_PWM");
 
 /* lo_lsh.c */
