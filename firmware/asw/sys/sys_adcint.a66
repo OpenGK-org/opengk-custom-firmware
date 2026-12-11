@@ -1,5 +1,14 @@
 ; asw/sys/sys_adcint.a66
 ; ADC and capture/compare (CC10, CC17, CC22) interrupt handlers.
+;
+; ADCINT_handler stores each conversion at 0FA6AH + 2 x its channel and starts the next: a
+; priority request first (adc_req_prio, its channel from the table at 64AEH), else the next of the
+; scan list at 64A1H (adc_ch_sel; at its end lv_err_com_resp_imob bit 9 marks the ADC idle). A
+; channel 14 result that answers an angle request goes to the cylinder's word at 0FAFEH (counted
+; at 0F5E2H) for every bit in adc_ang_pend. CC22INT_handler fires at those angles: it moves the
+; samples due (adc_ang_next) into adc_ang_pend, requests channel 14 (adc_req_prio bit 12) and finds
+; the next ones from the four angles (the table at 4500H, page 28H, plus 0F5DEH + i) and their distance in teeth
+; (adc_ang_dist). CC10INT_handler and CC17INT_handler drive P3.12 and P2.9.
 $MOD167
 $SEGMENTED
 $INCLUDE (REG167.INC)
