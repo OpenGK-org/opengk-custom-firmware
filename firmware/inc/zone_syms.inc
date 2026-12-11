@@ -98,6 +98,10 @@ state_out_act                DEFA 0FD56H
 ; 15 the MTV position switch
 lv_ecu_stat                  DEFA 0FD58H
 state_mtv                    DEFA 0FD5AH
+; smartra_comms_status: two users. Bits 1-9 the ignition interrupts' coil
+; states (sys_t4.a66, sys_ign.c: 1 the coil pair dbl_igc selects, 2/3 coil A
+; charging and cut, 5/6 coil B's); bits 12-15 the SMARTRA link's (12 a frame
+; received, 13-15 its errors)
 smartra_comms_status         DEFA 0FD5CH
 ;@a2l MEASUREMENT UBYTE conv=cv_none_68 mask=0x1 "member of c_lv_err_com_resp_imob"
 lv_err_com_resp_imob         DEFA 0FD5EH
