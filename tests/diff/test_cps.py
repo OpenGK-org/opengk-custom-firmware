@@ -38,8 +38,8 @@ def inputs(rng):
         v[ram(n)] = w(rng.getrandbits(16))
     for n in ("rel_flow_cps", "cppwm", "amp", "map", "maf_cyl", "flow_sp_cps_ext", "cp_flow_lim",
               "cppwm_add_ad", "rel_flow_cps_av", "rel_flow_cps_dly", "rel_flow_cps_dly_mmv", "maf_cps_dly",
-              "maf_cps_dly_2", "maf_cps_dly_2_mmv", "lv_cp_c6de", "lv_cp_c6e2", "lv_cp_c6e4", "lv_cp_c6e8",
-              "lv_cp_c6ec", "cps_pwm_base", "flow_cor_cps", "flow_cor_cps_old", "cl_mmv", "t_cps_ad",
+              "maf_cps_dly_2", "maf_cps_dly_2_mmv", "maf_cps_dly_z1", "maf_cps_dly_2_z1", "rel_flow_cps_av_z2", "rel_flow_cps_dly_z1",
+              "rel_flow_cps_av_z1", "cps_pwm_base", "flow_cor_cps", "flow_cor_cps_old", "cl_mmv", "t_cps_ad",
               "cppwm_ad_mem", "prs_cps"):
         v[ram(n)] = w(rng.choice((0, rng.getrandbits(16), rng.getrandbits(rng.choice((4, 8, 12))))))
     v[ram("conf_cp")] = b(rng.choice((0, 1, 1, rng.getrandbits(8))))

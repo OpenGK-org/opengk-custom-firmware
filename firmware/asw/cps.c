@@ -109,15 +109,15 @@ void Init_CPS_CPPWM(void)
     flow_cor_cps = 0;
     maf_cps = 0;
     maf_cps_dly = 0;
-    U16(lv_cp_c6de) = 0;
+    U16(maf_cps_dly_z1) = 0;
     maf_cps_dly_2 = 0;
-    U16(lv_cp_c6e2) = 0;
+    U16(maf_cps_dly_2_z1) = 0;
     maf_cps_dly_2_mmv = 0;
     rel_flow_cps_av = 0;
-    U16(lv_cp_c6ec) = 0;
-    U16(lv_cp_c6e4) = 0;
+    U16(rel_flow_cps_av_z1) = 0;
+    U16(rel_flow_cps_av_z2) = 0;
     rel_flow_cps_dly = 0;
-    U16(lv_cp_c6e8) = 0;
+    U16(rel_flow_cps_dly_z1) = 0;
     rel_flow_cps_dly_mmv = 0;
 }
 
@@ -148,23 +148,23 @@ void _near CanPurge_Calc_PWM(void)
     Get_IP_Word_Y_Axis(CAL_AT(ldpm_prs_cps_ip_cppwm), prs_cps + 0x8000U);
     x = Div_Frac_U16_Q16(Get_IP_Word_2D_Table(CAL_AT(ip_maf_cps__prs_cps)) >> 1, (unsigned)f << 8);
     maf_cps = x < flow_sp_cps ? x : flow_sp_cps;
-    U16(lv_cp_c6e4) = U16(lv_cp_c6ec);
-    U16(lv_cp_c6ec) = rel_flow_cps_av;
+    U16(rel_flow_cps_av_z2) = U16(rel_flow_cps_av_z1);
+    U16(rel_flow_cps_av_z1) = rel_flow_cps_av;
     rel_flow_cps_av = MULT(maf_cps, 0x100, maf_cyl);
     Get_IP_Byte_Y_Axis(CAL_AT(ldp_vb_ip_cppwm_vb_add), vb);
     cppwm = Sat_Add_S16_v2(cppwm_sp, Get_IP_Word_2D_Table(CAL_AT(ip_cppwm_vb_add__vb)) - 0x4000);
 }
 
 /* the delay's coefficients from its time constant t: t^2/2^2 * 4CCCh,
-   the two gains, into c6ee-c6f2 */
+   the two gains (t_dly_cps, t_dly_cps_sq, t_dly_cps_den kept) */
 static void coeffs(unsigned t, unsigned *k1, unsigned *k2)
 {
-    U16(lv_cp_c6ee) = t;
-    U16(lv_cp_c6f0) = MULT(t >> 1, t >> 1, 0x4CCC);
-    U16(lv_cp_c6f2) = Sat_Add_U16_FFFF((U16(lv_cp_c6ee) >> 7) + 1, U16(lv_cp_c6f0));
-    *k1 = Div_Frac_U16_Q16(Sat_Add_S16_v2(U16(lv_cp_c6f0), Sat_Sub_S16_v2(1, U16(lv_cp_c6ee) >> 7)),
-                           U16(lv_cp_c6f2));
-    *k2 = Div_Q16_Round(Sat_Sub_S16_v2(1, U16(lv_cp_c6f0)), U16(lv_cp_c6f2) << 1);
+    U16(t_dly_cps) = t;
+    U16(t_dly_cps_sq) = MULT(t >> 1, t >> 1, 0x4CCC);
+    U16(t_dly_cps_den) = Sat_Add_U16_FFFF((U16(t_dly_cps) >> 7) + 1, U16(t_dly_cps_sq));
+    *k1 = Div_Frac_U16_Q16(Sat_Add_S16_v2(U16(t_dly_cps_sq), Sat_Sub_S16_v2(1, U16(t_dly_cps) >> 7)),
+                           U16(t_dly_cps_den));
+    *k2 = Div_Q16_Round(Sat_Sub_S16_v2(1, U16(t_dly_cps_sq)), U16(t_dly_cps_den) << 1);
 }
 
 void _near CPS_CPPWM_Control(void)
@@ -174,24 +174,24 @@ void _near CPS_CPPWM_Control(void)
     /* the relative flow, delayed by the engine speed's time constant */
     Get_IP_Byte_Y_Axis(CAL_AT(ldp_n_32_ip_t_dly_cppwm), n_32);
     coeffs(Get_IP_Word_2D_Table(CAL_AT(ip_t_dly_cppwm__n_32)), &k1, &k2);
-    a = Mul_S16_Hi(Sat_Sub_S16_v2(rel_flow_cps_av, U16(lv_cp_c6e8)), k1);
-    b = Mul_Q14_Sat_S16(Sat_Sub_S16_v2(U16(lv_cp_c6ec), rel_flow_cps_dly), k2);
-    U16(lv_cp_c6e8) = rel_flow_cps_dly;
-    rel_flow_cps_dly = Sat_Add_S16_v2(U16(lv_cp_c6e4), Sat_Add_S16(a, b));
+    a = Mul_S16_Hi(Sat_Sub_S16_v2(rel_flow_cps_av, U16(rel_flow_cps_dly_z1)), k1);
+    b = Mul_Q14_Sat_S16(Sat_Sub_S16_v2(U16(rel_flow_cps_av_z1), rel_flow_cps_dly), k2);
+    U16(rel_flow_cps_dly_z1) = rel_flow_cps_dly;
+    rel_flow_cps_dly = Sat_Add_S16_v2(U16(rel_flow_cps_av_z2), Sat_Add_S16(a, b));
     rel_flow_cps_dly_mmv = Interp_U16(rel_flow_cps_dly_mmv, rel_flow_cps_dly,
                                       Get_IP_Word_2D_Table(CAL_AT(ip_rel_flow_cps_dly_crlc__n_32)));
-    U16(lv_cp_c6dc) = U16(lv_cp_c6de);
-    U16(lv_cp_c6de) = maf_cps_dly;
+    U16(maf_cps_dly_z2) = U16(maf_cps_dly_z1);
+    U16(maf_cps_dly_z1) = maf_cps_dly;
     y = Mul_Shift_U16_Sat32(rel_flow_cps_dly_mmv, maf_cyl, 8);
     maf_cps_dly = y < maf_cps ? y : maf_cps;
 
     /* the purge air mass, delayed by the air mass's time constant */
     Get_IP_Word_Y_Axis(CAL_AT(ldpm_maf_cyl_ip_rel_flow_inc_cp), maf_cyl);
     coeffs(Get_IP_Word_2D_Table(CAL_AT(ip_t_dly_cp__maf_cyl)), &k1, &k2);
-    a = Mul_S16_Hi(Sat_Sub_S16_v2(maf_cps_dly, U16(lv_cp_c6e2)), k1);
-    b = Mul_Q14_Sat_S16(Sat_Sub_S16_v2(U16(lv_cp_c6de), maf_cps_dly_2), k2);
-    U16(lv_cp_c6e2) = maf_cps_dly_2;
-    maf_cps_dly_2 = Sat_Add_S16_v2(U16(lv_cp_c6dc), Sat_Add_S16(a, b));
+    a = Mul_S16_Hi(Sat_Sub_S16_v2(maf_cps_dly, U16(maf_cps_dly_2_z1)), k1);
+    b = Mul_Q14_Sat_S16(Sat_Sub_S16_v2(U16(maf_cps_dly_z1), maf_cps_dly_2), k2);
+    U16(maf_cps_dly_2_z1) = maf_cps_dly_2;
+    maf_cps_dly_2 = Sat_Add_S16_v2(U16(maf_cps_dly_z2), Sat_Add_S16(a, b));
     maf_cps_dly_2_mmv = Interp_U16(maf_cps_dly_2_mmv, maf_cps_dly_2, c_maf_cps_dly_crlc);
 }
 

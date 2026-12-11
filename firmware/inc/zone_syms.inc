@@ -1443,21 +1443,21 @@ flow_sp_cps                  EQU  0C6D6H
 prs_cps                      EQU  0C6D8H
 ;@a2l MEASUREMENT UWORD conv=cv_pct_4 fmt=6.3
 cppwm_sp                     EQU  0C6DAH
-lv_cp_c6dc                   EQU  0C6DCH
-lv_cp_c6de                   EQU  0C6DEH
+maf_cps_dly_z2               EQU  0C6DCH
+maf_cps_dly_z1               EQU  0C6DEH
 ;@a2l MEASUREMENT UWORD conv=cv_kg_per_h fmt=6.4
 maf_cps_dly_2                EQU  0C6E0H
-lv_cp_c6e2                   EQU  0C6E2H
-lv_cp_c6e4                   EQU  0C6E4H
+maf_cps_dly_2_z1             EQU  0C6E2H
+rel_flow_cps_av_z2           EQU  0C6E4H
 ;@a2l MEASUREMENT UWORD conv=cv_none_16 fmt=7.5
 rel_flow_cps_dly             EQU  0C6E6H
-lv_cp_c6e8                   EQU  0C6E8H
+rel_flow_cps_dly_z1          EQU  0C6E8H
 ;@a2l MEASUREMENT UWORD conv=cv_none_16 fmt=7.5
 rel_flow_cps_av              EQU  0C6EAH
-lv_cp_c6ec                   EQU  0C6ECH
-lv_cp_c6ee                   EQU  0C6EEH
-lv_cp_c6f0                   EQU  0C6F0H
-lv_cp_c6f2                   EQU  0C6F2H
+rel_flow_cps_av_z1           EQU  0C6ECH
+t_dly_cps                    EQU  0C6EEH
+t_dly_cps_sq                 EQU  0C6F0H
+t_dly_cps_den                EQU  0C6F2H
 ;@a2l MEASUREMENT UWORD conv=cv_pct_4 fmt=6.3
 cppwm_add_ad                 EQU  0C6F4H
 ;@a2l MEASUREMENT UWORD conv=cv_s fmt=6.1
