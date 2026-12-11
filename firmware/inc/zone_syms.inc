@@ -1064,8 +1064,8 @@ ccp_c50b                     EQU  0C50BH
 ccp_c50e                     EQU  0C50EH
 ccp_c50f                     EQU  0C50FH
 ccp_security_err_cnt         EQU  0C510H
-ccp_c511                     EQU  0C511H
-ccp_c51a                     EQU  0C51AH
+ccp_ctr_svc_unknown          EQU  0C511H
+ccp_ctr_resp_unknown         EQU  0C51AH
 smartra_frame_buf            EQU  0C51BH
 smartra_tx_cmd               EQU  0C51CH
 smartra_tx_len               EQU  0C51DH
@@ -3373,14 +3373,14 @@ ccp_dto_5                    EQU  0D78FH
 ccp_dto_6                    EQU  0D790H
 ccp_dto_7                    EQU  0D791H
 ccp_dto_dlc                  EQU  0D792H
-ccp_d794                     EQU  0D794H
-ccp_d796                     EQU  0D796H
+ccp_msg_flags                EQU  0D794H
+ccp_msg_flags_2              EQU  0D796H
 ccp_prog_state_D798          EQU  0D798H
-ccp_d7b8                     EQU  0D7B8H
-ccp_d7ba                     EQU  0D7BAH
-ccp_d7bc                     EQU  0D7BCH
-ccp_d7be                     EQU  0D7BEH
-ccp_d7c0                     EQU  0D7C0H
+ccp_msg_conn                 EQU  0D7B8H
+ccp_msg_conn_2               EQU  0D7BAH
+ccp_msg_daq                  EQU  0D7BCH
+ccp_msg_cmd                  EQU  0D7BEH
+ccp_msg_cmd_2                EQU  0D7C0H
 ; Logging-only pressure estimates in the unused tail of application RAM.
 ; Reserved 0xD7F0..0xD7F5; outside CCP state, inside startup RAM initialization.
 ;@a2l MEASUREMENT UWORD conv=cv_hpa fmt=7.1 "Estimated manifold absolute pressure; steady-state MAF model, logging only"

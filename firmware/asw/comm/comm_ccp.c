@@ -2,14 +2,14 @@
  * The CCP's start (CCP_Init), its response dispatch (the slave's
  * responses 0EH/11H to the command state machine, 1DH-20H to the
  * programming service and the connect/security service, others counted
- * in ccp_c51a), the connect/security service's entry for the message at
+ * in ccp_ctr_resp_unknown), the connect/security service's entry for the message at
  * 0FAF4H (L_A53AE, an entry of the CAN layer's callback table), and the
  * programming/DAQ service: started by 17H, then 18H (restart), 26H/27H
  * (a DTO or a block to send for DAQ list m[2], its descriptor from the
  * code flash's table at 63D2H + 12 k), 28H/29H (a received block and the
  * list's state, 0C512H + k), 10H/0FH (a list's state or block set
  * through the request's descriptor, the engine flags told when it has
- * an address); anything else counted in ccp_c511. Its result (the
+ * an address); anything else counted in ccp_ctr_svc_unknown. Its result (the
  * connect/security service's, else 0) in RL4: that service returns RL6,
  * set on some of its paths only, so it gets the 0 the assembly had in
  * RL6 (a c166_regparam).
@@ -51,28 +51,28 @@ void CCP_Resp_Dispatch(unsigned char *m)
     switch (m[0]) {
     case 0x11:
     case 0x0E:
-        U8(ccp_d7be) = 0x16;
-        U8(ccp_d7c0) = m[0] == 0x11 ? m[2] : 0x50;
-        CCP_Cmd_StateMachine(AT(ccp_d7be));
+        U8(ccp_msg_cmd) = 0x16;
+        U8(ccp_msg_cmd_2) = m[0] == 0x11 ? m[2] : 0x50;
+        CCP_Cmd_StateMachine(AT(ccp_msg_cmd));
         break;
     case 0x1D:
     case 0x1E:
-        U8(ccp_d7bc) = m[0] == 0x1D ? 0x17 : 0x18;
-        CCP_Svc_Prog_DAQ(AT(ccp_d7bc));
-        U8(ccp_d7b8) = m[0] == 0x1D ? 0x1A : 0x1B;
-        CCP_Svc_Conn_Security(AT(ccp_d7b8), 0);
+        U8(ccp_msg_daq) = m[0] == 0x1D ? 0x17 : 0x18;
+        CCP_Svc_Prog_DAQ(AT(ccp_msg_daq));
+        U8(ccp_msg_conn) = m[0] == 0x1D ? 0x1A : 0x1B;
+        CCP_Svc_Conn_Security(AT(ccp_msg_conn), 0);
         break;
     case 0x1F:
-        U8(ccp_d7b8) = 0x19;
-        CCP_Svc_Conn_Security(AT(ccp_d7b8), 0);
+        U8(ccp_msg_conn) = 0x19;
+        CCP_Svc_Conn_Security(AT(ccp_msg_conn), 0);
         break;
     case 0x20:
-        U8(ccp_d7b8) = 0x1C;
-        CCP_Svc_Conn_Security(AT(ccp_d7b8), 0);
-        m[2] = U8(ccp_d7ba);
+        U8(ccp_msg_conn) = 0x1C;
+        CCP_Svc_Conn_Security(AT(ccp_msg_conn), 0);
+        m[2] = U8(ccp_msg_conn_2);
         break;
     default:
-        U8(ccp_c51a)++;
+        U8(ccp_ctr_resp_unknown)++;
         break;
     }
 }
@@ -89,9 +89,9 @@ static void tell(unsigned char *m, unsigned char k, unsigned char what)
 
     if (W(d + 4) == 0 && W(d + 6) == 0)
         return;
-    U8(ccp_d794) = what;
-    U8(ccp_d796) = k;
-    CCP_Set_EngineFlags(AT(ccp_d794));
+    U8(ccp_msg_flags) = what;
+    U8(ccp_msg_flags_2) = k;
+    CCP_Set_EngineFlags(AT(ccp_msg_flags));
 }
 
 unsigned char CCP_Svc_Prog_DAQ(unsigned char *m)
@@ -102,11 +102,11 @@ unsigned char CCP_Svc_Prog_DAQ(unsigned char *m)
         if (m[0] == 0x17)
             U16(ccp_prog_state_D798) = 0x20;
         else
-            U8(ccp_c511)++;
+            U8(ccp_ctr_svc_unknown)++;
         return 0;
     }
     if (U16(ccp_prog_state_D798) != 0x20) {
-        U8(ccp_c511)++;
+        U8(ccp_ctr_svc_unknown)++;
         return 0;
     }
     switch (m[0]) {
@@ -140,7 +140,7 @@ unsigned char CCP_Svc_Prog_DAQ(unsigned char *m)
     case 0x28:
         k = m[2];
         if (LIST_ST(k) == 0) {
-            U8(ccp_c511)++;
+            U8(ccp_ctr_svc_unknown)++;
             break;
         }
         LIST_ST(k) = 2;
@@ -163,7 +163,7 @@ unsigned char CCP_Svc_Prog_DAQ(unsigned char *m)
         tell(m, k, 0x14);
         break;
     default:
-        U8(ccp_c511)++;
+        U8(ccp_ctr_svc_unknown)++;
         break;
     }
     return r;
