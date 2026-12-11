@@ -38,7 +38,7 @@ def inputs(rng):
               "seg_period_t5", "crank_tim_28", "seg_t_mes_bas", "cam_1_edge_ctr", "SRCP7_FCFC", "DSTP7_FCFE"):
         v[ram(n)] = w(rng.getrandbits(16))
     for n in ("stop_eng", "first_vld_tooth", "run_eng", "syn_eng", "crk_tooth_det", "crk_lih_act",
-              "crank_tim_7", "crank_tim_8", "ctr_cam_edge_lih", "cam_err_lih"):
+              "tooth_nr_cam", "crk_vld_tooth_n", "ctr_cam_edge_lih", "cam_err_lih"):
         v[ram(n)] = bytes([rng.getrandbits(8)])
     v[ram("crk_err_lih_req")] = bytes([rng.choice((0, 0, 1, rng.getrandbits(8)))])
     v.update({"R13": rng.getrandbits(16), "R14": rng.getrandbits(16), "R15": rng.getrandbits(16)})

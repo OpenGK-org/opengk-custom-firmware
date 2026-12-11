@@ -1191,7 +1191,7 @@ L_A9E10:                 ; 0xa9e10
         JMPA cc_EQ,L_AA0C4
         CMP ZEROS,tipr_bas
         JMPA cc_EQ,L_AA0C4
-        MOVBZ R3,crank_tim_7
+        MOVBZ R3,tooth_nr_cam
         BMOV state_mtv.04H,lv_err_com_resp_imob.0DH
         BMOV R2.00H,P2.0EH
         MOVBZ R0,msk_cyl_tipr
@@ -1241,7 +1241,7 @@ L_A9E92:                 ; 0xa9e92
         SUB R0,#DATA16 00078H
 L_A9EA4:                 ; 0xa9ea4
         MOV CC0_FE80,R0
-        MOVBZ R0,crank_tim_7
+        MOVBZ R0,tooth_nr_cam
         CMP R0,CC0_FE80
         JMPR cc_NE,L_A9ED6
         BSET CC0IC.07H
@@ -1306,7 +1306,7 @@ L_A9F34:                 ; 0xa9f34
         SUB R0,#DATA16 00078H
 L_A9F46:                 ; 0xa9f46
         MOV CC1_FE82,R0
-        MOVBZ R0,crank_tim_7
+        MOVBZ R0,tooth_nr_cam
         CMP R0,CC1_FE82
         JMPR cc_NE,L_A9F78
         BSET CC1IC.07H
@@ -1371,7 +1371,7 @@ L_A9FD6:                 ; 0xa9fd6
         SUB R0,#DATA16 00078H
 L_A9FE8:                 ; 0xa9fe8
         MOV CC2_FE84,R0
-        MOVBZ R0,crank_tim_7
+        MOVBZ R0,tooth_nr_cam
         CMP R0,CC2_FE84
         JMPR cc_NE,L_AA01A
         BSET CC2IC.07H
@@ -1436,7 +1436,7 @@ L_AA07C:                 ; 0xaa07c
         SUB R0,#DATA16 00078H
 L_AA08E:                 ; 0xaa08e
         MOV CC3_FE86,R0
-        MOVBZ R0,crank_tim_7
+        MOVBZ R0,tooth_nr_cam
         CMP R0,CC3_FE86
         JMPR cc_NE,L_AA0C0
         BSET CC3IC.07H
@@ -1501,13 +1501,13 @@ L_AA114:                 ; 0xaa114
         SUB R0,#DATA16 00078H
 L_AA13E:                 ; 0xaa13e
         MOV CC0_FE80,R0
-        MOVBZ R0,crank_tim_7
+        MOVBZ R0,tooth_nr_cam
         SUB R0,#DATA16 0006EH
         CMP R0,#00H
         JMPR cc_SGE,L_AA152
         ADD R0,#DATA16 00078H
 L_AA152:                 ; 0xaa152
-        MOVBZ R1,crank_tim_7
+        MOVBZ R1,tooth_nr_cam
         SUB R1,CC0_FE80
         CMP R1,#00H
         JMPR cc_SGE,L_AA162
@@ -1531,7 +1531,7 @@ L_AA184:                 ; 0xaa184
         BSET CC0IC.07H
         JMPR cc_UC,L_AA1F8
 L_AA188:                 ; 0xaa188
-        MOVBZ R0,crank_tim_7
+        MOVBZ R0,tooth_nr_cam
         SUB R0,R3
         CMP R0,#00H
         JMPR cc_SGE,L_AA196
@@ -1554,7 +1554,7 @@ L_AA1AC:                 ; 0xaa1ac
         CMPB RL2,#DATA16 00012H
         JMPR cc_NE,L_AA1F8
 L_AA1BC:                 ; 0xaa1bc
-        MOVBZ R0,crank_tim_7
+        MOVBZ R0,tooth_nr_cam
         SUB R0,R3
         CMP R0,#00H
         JMPR cc_SGE,L_AA1CA
@@ -1590,13 +1590,13 @@ L_AA1F8:                 ; 0xaa1f8
         SUB R0,#DATA16 00078H
 L_AA21A:                 ; 0xaa21a
         MOV CC1_FE82,R0
-        MOVBZ R0,crank_tim_7
+        MOVBZ R0,tooth_nr_cam
         SUB R0,#DATA16 00014H
         CMP R0,#00H
         JMPR cc_SGE,L_AA22E
         ADD R0,#DATA16 00078H
 L_AA22E:                 ; 0xaa22e
-        MOVBZ R1,crank_tim_7
+        MOVBZ R1,tooth_nr_cam
         SUB R1,CC1_FE82
         CMP R1,#00H
         JMPR cc_SGE,L_AA23E
@@ -1620,7 +1620,7 @@ L_AA260:                 ; 0xaa260
         BSET CC1IC.07H
         JMPR cc_UC,L_AA2D4
 L_AA264:                 ; 0xaa264
-        MOVBZ R0,crank_tim_7
+        MOVBZ R0,tooth_nr_cam
         SUB R0,R3
         CMP R0,#00H
         JMPR cc_SGE,L_AA272
@@ -1643,7 +1643,7 @@ L_AA288:                 ; 0xaa288
         CMPB RL2,#DATA16 00012H
         JMPR cc_NE,L_AA2D4
 L_AA298:                 ; 0xaa298
-        MOVBZ R0,crank_tim_7
+        MOVBZ R0,tooth_nr_cam
         SUB R0,R3
         CMP R0,#00H
         JMPR cc_SGE,L_AA2A6
@@ -1679,13 +1679,13 @@ L_AA2D4:                 ; 0xaa2d4
         SUB R0,#DATA16 00078H
 L_AA2F6:                 ; 0xaa2f6
         MOV CC2_FE84,R0
-        MOVBZ R0,crank_tim_7
+        MOVBZ R0,tooth_nr_cam
         SUB R0,#DATA16 00032H
         CMP R0,#00H
         JMPR cc_SGE,L_AA30A
         ADD R0,#DATA16 00078H
 L_AA30A:                 ; 0xaa30a
-        MOVBZ R1,crank_tim_7
+        MOVBZ R1,tooth_nr_cam
         SUB R1,CC2_FE84
         CMP R1,#00H
         JMPR cc_SGE,L_AA31A
@@ -1709,7 +1709,7 @@ L_AA33C:                 ; 0xaa33c
         BSET CC2IC.07H
         JMPR cc_UC,L_AA3B0
 L_AA340:                 ; 0xaa340
-        MOVBZ R0,crank_tim_7
+        MOVBZ R0,tooth_nr_cam
         SUB R0,R3
         CMP R0,#00H
         JMPR cc_SGE,L_AA34E
@@ -1732,7 +1732,7 @@ L_AA364:                 ; 0xaa364
         CMPB RL2,#DATA16 00012H
         JMPR cc_NE,L_AA3B0
 L_AA374:                 ; 0xaa374
-        MOVBZ R0,crank_tim_7
+        MOVBZ R0,tooth_nr_cam
         SUB R0,R3
         CMP R0,#00H
         JMPR cc_SGE,L_AA382
@@ -1768,13 +1768,13 @@ L_AA3B0:                 ; 0xaa3b0
         SUB R0,#DATA16 00078H
 L_AA3D2:                 ; 0xaa3d2
         MOV CC3_FE86,R0
-        MOVBZ R0,crank_tim_7
+        MOVBZ R0,tooth_nr_cam
         SUB R0,#DATA16 00050H
         CMP R0,#00H
         JMPR cc_SGE,L_AA3E6
         ADD R0,#DATA16 00078H
 L_AA3E6:                 ; 0xaa3e6
-        MOVBZ R1,crank_tim_7
+        MOVBZ R1,tooth_nr_cam
         SUB R1,CC3_FE86
         CMP R1,#00H
         JMPR cc_SGE,L_AA3F6
@@ -1798,7 +1798,7 @@ L_AA418:                 ; 0xaa418
         BSET CC3IC.07H
         JMPR cc_UC,L_AA48C
 L_AA41C:                 ; 0xaa41c
-        MOVBZ R0,crank_tim_7
+        MOVBZ R0,tooth_nr_cam
         SUB R0,R3
         CMP R0,#00H
         JMPR cc_SGE,L_AA42A
@@ -1821,7 +1821,7 @@ L_AA440:                 ; 0xaa440
         CMPB RL2,#DATA16 00012H
         JMPR cc_NE,L_AA48C
 L_AA450:                 ; 0xaa450
-        MOVBZ R0,crank_tim_7
+        MOVBZ R0,tooth_nr_cam
         SUB R0,R3
         CMP R0,#00H
         JMPR cc_SGE,L_AA45E
@@ -1845,7 +1845,7 @@ L_AA46C:                 ; 0xaa46c
         ANDB inj_arm_mask,RL2
         BSET CC3IC.07H
 L_AA48C:                 ; 0xaa48c
-        MOVBZ R3,crank_tim_7
+        MOVBZ R3,tooth_nr_cam
         BMOV state_mtv.04H,lv_err_com_resp_imob.0DH
 L_AA494:                 ; 0xaa494
         POP MDL

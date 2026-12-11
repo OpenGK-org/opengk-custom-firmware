@@ -49,8 +49,8 @@ void EngCrank_ArmTimingCapture(void)
     U8(cam_err_lih) = 0;
     U16(crank_tim_28) = 3;
     U16(crank_tim_21) = LV_CRANK_906E2;
-    U8(crank_tim_8) = c_crk_vld_tooth - 1;
-    U8(crank_tim_7) = 0;
+    U8(crk_vld_tooth_n) = c_crk_vld_tooth - 1;
+    U8(tooth_nr_cam) = 0;
     _int166(0x60);
     ZS_SFR16(SRCP7_FCFC) = 0xFE9E;
     ZS_SFR16(DSTP7_FCFE) = 0xFAB4;

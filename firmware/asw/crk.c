@@ -20,8 +20,8 @@ void Set_lv_crk_tooth_err(void) __asm__("SET_LV_CRK_TOOTH_ERR");
 #define err lv_crk_tooth_err
 #define ctr ZS_U8(abc_crk)
 #define lih_act ZS_U8(crk_lih_act)    /* running on the cam alone */
-#define tim18 ZS_U8(crank_tim_18)
-#define faaf ZS_U8(diag_faaf)
+#define err_lo ZS_U8(crk_sync_err)          /* the crank handlers' sync errors, both bytes */
+#define err_hi ZS_U8(crk_sync_err_byte_1_)
 #define lih ZS_U8(crk_lih_inh)        /* running on the cam not allowed */
 
 void Set_Dc341_CamErr(void)
@@ -32,7 +32,7 @@ void Set_Dc341_CamErr(void)
 
 void Reset_Dfaae_b84(void)
 {
-    ZS_U16(crank_tim_18) = 0;
+    ZS_U16(crk_sync_err) = 0;
     _putbit(0, err, 7);
 }
 
@@ -48,18 +48,18 @@ static void dtc(void)
    c_abc_inc_crk (or one) on an error, down by one when clean */
 static void count(void)
 {
-    int errors = faaf >= 2 || tim18 >= 2;
+    int errors = err_hi >= 2 || err_lo >= 2;
 
     if (TST(lv_cdn_diag_maf_dif_ch_int, 11) || TST(lv_pl, 4)) {
         if (errors)
             ctr = Sat_Add_U8(ctr, 1);
-    } else if (faaf == 0 && tim18 == 0) {
+    } else if (err_hi == 0 && err_lo == 0) {
         ctr = Sat_Sub_U8(ctr, 1);
     } else if (errors) {
         ctr = Sat_Add_U8(ctr, c_abc_inc_crk != 0 ? c_abc_inc_crk : 1);
     }
-    if (faaf != 0 || tim18 != 0) {
-        ZS_U16(crank_tim_18) = 0;
+    if (err_hi != 0 || err_lo != 0) {
+        ZS_U16(crk_sync_err) = 0;
         _putbit(1, err, 7);
     } else {
         _putbit(0, err, 7);

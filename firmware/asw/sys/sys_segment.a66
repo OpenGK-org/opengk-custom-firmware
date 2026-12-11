@@ -51,7 +51,7 @@ L_A80CC:                 ; 0xa80cc
 L_A80D2:                 ; 0xa80d2
         CMPB RH2,#02H
         JMPR cc_ULE,L_A811E
-        MOV crank_tim_18,R2
+        MOV crk_sync_err,R2
         EXTR #01H
         BFLDL 0F170H,#0FFH,#00H
         BFLDL 0FF68H,#0FFH,#00H
@@ -148,7 +148,7 @@ CRINT_handler:
         ADDB RH2,#01H
         CMPB RH2,#02H
         JMPR cc_ULE,L_A8294
-        MOV crank_tim_18,R2
+        MOV crk_sync_err,R2
         EXTR #01H
         BFLDL 0F170H,#0FFH,#00H
         BFLDL 0FF68H,#0FFH,#00H

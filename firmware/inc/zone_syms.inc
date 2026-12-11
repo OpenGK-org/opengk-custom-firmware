@@ -3954,8 +3954,8 @@ stop_eng                     EQU  0F5D5H
 run_eng                      EQU  0F5D6H
 ;@a2l MEASUREMENT UBYTE conv=cv_none_68 mask=0x1
 syn_eng                      EQU  0F5D7H
-crank_tim_7                  EQU  0F5D8H
-crank_tim_8                  EQU  0F5D9H
+tooth_nr_cam                 EQU  0F5D8H
+crk_vld_tooth_n              EQU  0F5D9H
 crank_tim_9                  EQU  0F5DAH
 crank_tim_10                 EQU  0F5DBH
 crank_tim_11                 EQU  0F5DCH
@@ -4678,8 +4678,8 @@ seg_period_hi                EQU  0FAA8H
 seg_t_mes_bas                EQU  0FAAAH
 ;@a2l MEASUREMENT UWORD conv=cv_none fmt=5.0
 cam_1_edge_ctr               EQU  0FAACH
-crank_tim_18                 EQU  0FAAEH
-diag_faaf                    EQU  0FAAFH
+crk_sync_err                 EQU  0FAAEH
+crk_sync_err_byte_1_         EQU  0FAAFH
 crk_cap_prev2                EQU  0FAB0H
 crk_cap_prev1                EQU  0FAB2H
 crk_tooth_t                  EQU  0FAD8H

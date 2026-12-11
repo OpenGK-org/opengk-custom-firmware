@@ -1,7 +1,7 @@
 """asw/crk.c against the assembly it replaced (crk.a66).
 
 The gates (lv_ecu_stat bit 9, sched_flags2 bit 14) mostly open; the error
-counters (diag_faaf, crank_tim_18: 0, 1, 2 or random), the debounce
+counters (crk_sync_err_byte_1_, crk_sync_err: 0, 1, 2 or random), the debounce
 counter around 0 and c_abc_max_crk, crk_lih_act mostly 0; the flag words
 random. The DTC record and the near callees of Set_lv_crk_tooth_err run as
 they are on random RAM.
@@ -30,8 +30,8 @@ def inputs(rng):
     v = {ram("lv_ecu_stat"): gate(9), ram("sched_flags2"): gate(14),
          ram("abc_crk"): b(rng.choice((0, 1, mx, mx - 1, mx + 1, rng.getrandbits(8)))),
          ram("crk_lih_act"): b(rng.choice((0, 0, 0, 1, rng.getrandbits(8)))),
-         ram("crank_tim_18"): w(rng.choice((0, 0, 1, 2, rng.getrandbits(16)))),
-         ram("diag_faaf"): b(rng.choice((0, 0, 1, 2, rng.getrandbits(8)))),
+         ram("crk_sync_err"): w(rng.choice((0, 0, 1, 2, rng.getrandbits(16)))),
+         ram("crk_sync_err_byte_1_"): b(rng.choice((0, 0, 1, 2, rng.getrandbits(8)))),
          ram("ctr_seg_cam_lih"): b(rng.choice((0, 1, rng.getrandbits(8)))),
          ram("cam_err_lih"): b(rng.choice((0, 0, rng.getrandbits(8)))),
          ram("crk_tooth_det"): b(rng.choice((0, rng.getrandbits(8)))),
