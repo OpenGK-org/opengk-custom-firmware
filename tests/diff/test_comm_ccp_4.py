@@ -1,6 +1,6 @@
 """asw/comm/comm_ccp_4.c against the assembly it replaced (comm_ccp_4.a66).
 
-Each function (far), the CCP callees as they are. Check_Threshold_a6580:
+Each function (far), the CCP callees as they are. Check_Threshold:
 R12 at the counter 0C50FH or another RAM byte, the code flash's step
 and limit (0A2433H/0A2434H) patched in most runs, the counter around
 the limit less the step (both signs of the difference).
@@ -42,5 +42,5 @@ def thd(rng):
 TESTS = [Case("Init_KeyBuf_c508", returns=(), runs=50),
          Case("CCP_Session_Ctl", flags, returns=(), runs=500),
          Case("CCP_Session_Ctl_2", flags, returns=(), runs=1000),
-         Case("Check_Threshold_a6580", thd, returns=(), runs=3000),
+         Case("Check_Threshold", thd, returns=(), runs=3000),
          Case("CCP_Set_Flags_2", flags, returns=(), runs=1000)]

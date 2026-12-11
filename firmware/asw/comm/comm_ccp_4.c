@@ -44,13 +44,13 @@ void CCP_Session_Ctl_2(void)
     _putbit(0, ccp_engine_flags, 10);
     CCP_Submit_Cmd(0x6E);
     if (ccp_engine_flags & (1U << 14)) {
-        Check_Threshold_a6580(CTR);
+        Check_Threshold(CTR);
         _putbit(0, ccp_engine_flags, 14);
     }
     ZS_U16(ccp_session_state) = 0;
 }
 
-void Check_Threshold_a6580(unsigned char *p)
+void Check_Threshold(unsigned char *p)
 {
     if ((int)*p <= (int)((unsigned)LIMIT - STEP))
         *p += STEP;
@@ -58,7 +58,7 @@ void Check_Threshold_a6580(unsigned char *p)
 
 void CCP_Set_Flags_2(void)
 {
-    Check_Threshold_a6580(CTR);
+    Check_Threshold(CTR);
     _putbit(0, ccp_engine_flags, 14);
     ZS_U8(ccp_msg_submit_parse) = 0x23;
     CCP_Parse_Cmd((unsigned char *)ccp_msg_submit_parse__addr);

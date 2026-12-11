@@ -68,7 +68,7 @@ unsigned Read_FreezeFrame_2(unsigned i)
 
 /* buf[from + 1 .. n - 1] one byte down (from counts in a byte), then 0 to
    buf[n - 1]: an entry taken out of a list of n */
-void Delay_Loop_da664(unsigned char *buf, unsigned n, unsigned from)
+void Delay_Loop(unsigned char *buf, unsigned n, unsigned from)
 {
     unsigned char i;
 

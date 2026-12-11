@@ -51,6 +51,6 @@ TESTS = [
     Case("Get_DTC_Record_1", records, returns=("R4",), runs=3000),
     Case("Get_DTC_Record_2", records, returns=("R4",), runs=3000),
     Case("Read_FreezeFrame_2", records, returns=("R4",), runs=2000),
-    Case("Delay_Loop_da664", shift, returns=(), runs=2000),
+    Case("Delay_Loop", shift, returns=(), runs=2000),
     Case("Nop_da69e", lambda rng: {}, returns=(), runs=10),
 ]

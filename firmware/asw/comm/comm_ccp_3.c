@@ -4,7 +4,7 @@
  * disconnect 2DH), the command state machine (ccp_session_state 0, 10H
  * connected, 20H unlocked, 30H the session's end: the slave's responses
  * 16H/2AH/2DH/2FH, the seed/key bytes at 0C508H + n and their
- * thresholds through Check_Threshold_a6580, the code flash's constants
+ * thresholds through Check_Threshold, the code flash's constants
  * at 0A2430H-0A2432H through DPP1), the response parser (ccp_parse_state) and
  * the engine flags' state machine (ccp_flags_state: 14H/15H call the DAQ list's
  * callback from the code flash's table at 63CCH + 12 k, a far pointer, as
@@ -126,7 +126,7 @@ void CCP_Cmd_StateMachine(unsigned char *m)
             } else if (m[3] == 0x65) {
                 if (KEY(k) == 0xFF) {
                     KEY(k) = 0x65;
-                    Check_Threshold_a6580((unsigned char *)0xC50CU + k);
+                    Check_Threshold((unsigned char *)0xC50CU + k);
                 }
             } else {
                 ERR++;
@@ -178,7 +178,7 @@ void CCP_Cmd_StateMachine(unsigned char *m)
                 } else if (m[3] == 0x66) {
                     if (U8(ccp_c50a) != 0x66 && ++U8(ccp_c50e) >= C2430(1)) {
                         U8(ccp_c50a) = 0x66;
-                        Check_Threshold_a6580((unsigned char *)0xC50BU);
+                        Check_Threshold((unsigned char *)0xC50BU);
                     }
                 } else {
                     ERR++;
@@ -190,7 +190,7 @@ void CCP_Cmd_StateMachine(unsigned char *m)
             } else if (m[3] == 0x65) {
                 if (KEY(k) != 0x65) {
                     KEY(k) = 0x65;
-                    Check_Threshold_a6580((unsigned char *)0xC50CU + k);
+                    Check_Threshold((unsigned char *)0xC50CU + k);
                 }
             } else {
                 ERR++;
@@ -213,7 +213,7 @@ void CCP_Cmd_StateMachine(unsigned char *m)
             break;
         case 0x2D:
             _putbit(0, FLAGS, 14);
-            Check_Threshold_a6580((unsigned char *)0xC50FU);
+            Check_Threshold((unsigned char *)0xC50FU);
             CCP_Session_Ctl_2();
             break;
         case 0x2F:

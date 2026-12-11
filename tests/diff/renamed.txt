@@ -314,3 +314,5 @@ Reset_Df748_14e Init_TQ_GS_Run
 KWP_App_Handler_0e4644 KWP_IO_Inj_Inhibit
 KWP_App_Handler_0e46bc KWP_IO_Output_Test
 KWP_App_Handler_0e4d00 KWP_IO_Reset_Config
+Delay_Loop_da664 Delay_Loop
+Check_Threshold_a6580 Check_Threshold

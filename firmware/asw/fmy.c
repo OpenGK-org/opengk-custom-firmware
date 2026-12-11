@@ -39,9 +39,9 @@ static void delete_slot(unsigned char i, unsigned char *e)
         e[k] = 0;
     for (j = 0; ENTRY(SFF[j]) != e; j++)
         ;
-    Delay_Loop_da664(FF, fmy_f_anz, i);
+    Delay_Loop(FF, fmy_f_anz, i);
     fmy_f_anz--;
-    Delay_Loop_da664(SFF, fmy_s_f_anz, j);
+    Delay_Loop(SFF, fmy_s_f_anz, j);
     fmy_s_f_anz--;
 }
 

@@ -43,7 +43,7 @@ void Move_xFF_items__from_PTR_R12_to_PTR_R13(unsigned char *dst,
 void CCP_Session_Ctl(void) __asm__("CCP_SESSION_CTL");
 void CCP_Session_Ctl_2(void) __asm__("CCP_SESSION_CTL_2");
 void CCP_Set_Flags_2(void) __asm__("CCP_SET_FLAGS_2");
-void Check_Threshold_a6580(unsigned char *p) __asm__("CHECK_THRESHOLD_A6580");
+void Check_Threshold(unsigned char *p) __asm__("CHECK_THRESHOLD");
 void Init_KeyBuf_c508(void) __asm__("INIT_KEYBUF_C508");
 
 /* comm_ccp_5.a66 */
@@ -115,7 +115,7 @@ void OBD_Readiness_Grp3(void) __asm__("OBD_READINESS_GRP3");
 void Reset_OBD_Readiness_Group(void) __asm__("RESET_OBD_READINESS_GROUP");
 
 /* comm_record.c */
-void Delay_Loop_da664(unsigned char *buf, unsigned n, unsigned from) __asm__("DELAY_LOOP_DA664");
+void Delay_Loop(unsigned char *buf, unsigned n, unsigned from) __asm__("DELAY_LOOP");
 unsigned Get_DTC_Record_1(unsigned i, unsigned r13) __asm__("GET_DTC_RECORD_1");
 unsigned Get_DTC_Record_2(unsigned i, unsigned r13) __asm__("GET_DTC_RECORD_2");
 unsigned Read_FreezeFrame_2(unsigned i) __asm__("READ_FREEZEFRAME_2");
