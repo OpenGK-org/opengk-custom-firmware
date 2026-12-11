@@ -48,6 +48,9 @@ lv_cam_ad_avl_nvmy_ivvt      DEFA 0FD26H
 lv_maf_puls                  DEFA 0FD28H
 ;@a2l MEASUREMENT UBYTE conv=cv_none_68 mask=0x4 "member of c_lv_wup_lv_ti_ast_lv_ast_lv_tq_min_clu"
 lv_ast                       DEFA 0FD2AH
+; lv_lam_fd2c: bit 15 the catalyst heating (lv_ch bit 3, from ch.c and tq_gs.c);
+; bits 4 and 7-14 (fuel_flow.c, iga_er.c, gr.c, scc_eff.c, tq_req.c read them)
+; are only ever cleared here, so they stay 0 in this variant
 lv_lam_fd2c                  DEFA 0FD2CH
 ;@a2l MEASUREMENT UBYTE conv=cv_none_68 mask=0x80 "member of c_lv_gs_ena_lv_tqi_bol_set_lv_tq_inc_lv_tq_fast_ena_lv_tq_iga_ena_lv_asr_act"
 lv_asr_act                   DEFA 0FD2EH
