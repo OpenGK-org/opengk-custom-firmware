@@ -49,7 +49,7 @@ void CAN1_Periodic_Task(void) __asm__("CAN1_PERIODIC_TASK");
 #define PROG TST(U16(kwp_prog_flags), 8)
 #define STND320 ((unsigned)U8(tq_stnd) * 320U)              /* the standard torque, x 5 << 6 */
 /* the received frame (0F83CH on) and the one sent (0F832H on) */
-#define RX1 U8(can_f83d)
+#define RX1 U8(can1_rx_b1)
 #define RX(n) U8(can1_rx_b##n)
 #define TXB(n) U8(can1_tx_b##n)
 /* the ABS frame's timeout, an unnamed calibration byte at 090242H (DPP0) */
@@ -375,13 +375,13 @@ static void tx_torque_frame(void)
     U8(tqi_acor_can) = tx_torque((int)U16(tqi_av));
     TXB(1) = U8(tqi_acor_can);
     v = U16(n_C93C) > 0x3FFF ? 0xFFFF : U16(n_C93C) << 2;
-    U8(can_f835) = (unsigned char)v;
+    U8(can1_tx_b2) = (unsigned char)v;
     TXB(3) = (unsigned char)(v >> 8);
     U8(tqi_can) = tx_torque((int)U16(tqi_av_ems));
     TXB(4) = U8(tqi_can);
     U8(tqfr_can) = tx_torque((int)(0U - U16(tq_loss)));       /* NEG */
     TXB(5) = U8(tqfr_can);
-    U8(can_f839) = TST(U16(lv_cam_err), 7) || TST(U16(lv_cam_err), 8) ? 0xFF : U8(vs);
+    U8(can1_tx_b6) = TST(U16(lv_cam_err), 7) || TST(U16(lv_cam_err), 8) ? 0xFF : U8(vs);
     U8(can_ratio_tx) = U8(ratio_tqi_bas_max_stnd);
     TXB(7) = U8(can_ratio_tx);
     CAN1_Tx_SendObject(0x0D);
@@ -438,7 +438,7 @@ static void tx_status_frame(void)
         TXB(1) = 0xFF;
     else
         TXB(1) = U8(tco);
-    U8(can_f835) = U8(maf_fac_alti_mmv);
+    U8(can1_tx_b2) = U8(maf_fac_alti_mmv);
     SCR = 0;
     _putbit(TST(U16(lv_pl), 12), SCR, 0);
     _putbit(TST(U16(lv_cdn_diag_maf_dif_ch_int), 11), SCR, 1);
@@ -457,7 +457,7 @@ static void tx_status_frame(void)
         U8(tps_can) = (unsigned char)(Div_Ratio_U8_Sat(d * 0xD5U, (unsigned)c_tps_max_can << 8) + 0x20);
     }
     TXB(5) = U8(tps_can);
-    U8(can_f839) = 0xFF;
+    U8(can1_tx_b6) = 0xFF;
     U16(can1_tx_b7) = 0;
     CAN1_Tx_SendObject(0x0C);
 }
@@ -500,7 +500,7 @@ static void tx_obd_frame(void)
     U8(can1_tx_dlc) = 0x88;
     TXB(0) = 0;
     TXB(1) = 0;
-    U8(can_f835) = TST(U16(lv_cam_err), 10) ? 0xFF : U8(tia);
+    U8(can1_tx_b2) = TST(U16(lv_cam_err), 10) ? 0xFF : U8(tia);
     SCR = 0;
     SCR = U8(state_dc_rbm) & 0x7F;
     if (TST(U16(lv_cat_diag_inh_1), 14))
@@ -508,7 +508,7 @@ static void tx_obd_frame(void)
     TXB(3) = (unsigned char)SCR;
     TXB(4) = (unsigned char)U16(ctr_igk_cyc_rbm);
     TXB(5) = (unsigned char)(U16(ctr_igk_cyc_rbm) >> 8);
-    U8(can_f839) = (unsigned char)U16(ctr_cdn_obd_rbm);
+    U8(can1_tx_b6) = (unsigned char)U16(ctr_cdn_obd_rbm);
     TXB(7) = (unsigned char)(U16(ctr_cdn_obd_rbm) >> 8);
     CAN1_Tx_SendObject(0x0A);
 }

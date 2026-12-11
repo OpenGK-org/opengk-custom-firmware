@@ -4332,13 +4332,13 @@ can1_tq_scale_tmp            EQU  0F830H
 can1_tx_dlc                  EQU  0F832H
 can1_tx_b0                   EQU  0F833H
 can1_tx_b1                   EQU  0F834H
-can_f835                     EQU  0F835H
+can1_tx_b2                   EQU  0F835H
 can1_tx_b3                   EQU  0F836H
 can1_tx_b4                   EQU  0F837H
 can1_tx_b5                   EQU  0F838H
-can_f839                     EQU  0F839H
+can1_tx_b6                   EQU  0F839H
 can1_tx_b7                   EQU  0F83AH
-can_f83d                     EQU  0F83DH
+can1_rx_b1                   EQU  0F83DH
 can1_rx_b2                   EQU  0F83EH
 can1_rx_b3                   EQU  0F83FH
 can1_rx_b4                   EQU  0F840H
