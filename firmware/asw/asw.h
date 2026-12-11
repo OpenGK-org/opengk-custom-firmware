@@ -173,7 +173,7 @@ void DriveTrain_Engaged(void) __asm__("DRIVETRAIN_ENGAGED");
 void GearRatio_Detect(void) __asm__("GEARRATIO_DETECT");
 void Init_GearRatio(void) __asm__("INIT_GEARRATIO");
 
-/* int.c */
+/* comm/comm_adapt_reset.c */
 unsigned char KWP_io_adaptive_values_adjustment(unsigned char lid)
     __asm__("KWP_IO_ADAPTIVE_VALUES_ADJUSTMENT");
 

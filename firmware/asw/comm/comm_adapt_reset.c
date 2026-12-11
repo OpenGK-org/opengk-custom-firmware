@@ -1,6 +1,6 @@
 /*
  * KWP: the adaptation resets by local identifier (50h-5Ch), each gated on
- * the session (lv_ecu_stat bit 9) and the engine state, with its negative
+ * the ignition (lv_ecu_stat bit 9) and the engine state, with its negative
  * response code (22h conditions not met, 31h out of range) in RL4.
  *
  * The assembly dispatched through the table at 610CH (data_0xa0500.a66)
@@ -8,7 +8,8 @@
  * pushed, which kept it in assembly. Here the dispatcher is a switch and
  * each arm a near function returning its code; the table still holds the
  * arms' offsets (data, which nothing jumps through any more), so this
- * module stays where int.a66 was in the layout. Every caller zero-extends
+ * module stays where int.a66 was in the layout (as int.c until it was
+ * named for what it holds). Every caller zero-extends
  * the identifier (MOVBZ R12) and reads only RL4 (tools/callers.py).
  * Replaces int.a66.
  */

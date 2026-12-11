@@ -1,4 +1,4 @@
-"""asw/int.c against the assembly it replaced (int.a66).
+"""asw/comm/comm_adapt_reset.c against the assembly it replaced (int.a66).
 
 The dispatcher with every identifier 50h-5Ch and random ones (every
 caller zero-extends it), the session bit (lv_ecu_stat bit 9) set in most
