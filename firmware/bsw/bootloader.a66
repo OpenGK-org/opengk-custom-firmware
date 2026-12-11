@@ -27,30 +27,6 @@ out_latch              DEFA 0FD06H
 bl_mode_status_flags   DEFA 0FD0AH
 
 ; --- named RAM/XRAM data ---
-kwp_216                EQU  00216H
-kwp_218                EQU  00218H
-kwp_236                EQU  00236H
-kwp_238                EQU  00238H
-kwp_242                EQU  00242H
-kwp_244                EQU  00244H
-kwp_246                EQU  00246H
-kwp_248                EQU  00248H
-kwp_24a                EQU  0024AH
-kwp_24c                EQU  0024CH
-kwp_24e                EQU  0024EH
-kwp_250                EQU  00250H
-kwp_252                EQU  00252H
-kwp_254                EQU  00254H
-kwp_256                EQU  00256H
-kwp_258                EQU  00258H
-kwp_272                EQU  00272H
-kwp_274                EQU  00274H
-kwp_276                EQU  00276H
-kwp_278                EQU  00278H
-kwp_27a                EQU  0027AH
-kwp_27c                EQU  0027CH
-kwp_286                EQU  00286H
-kwp_288                EQU  00288H
 kwp_4c2                EQU  004C2H
 kwp_4c4                EQU  004C4H
 kwp_4c6                EQU  004C6H

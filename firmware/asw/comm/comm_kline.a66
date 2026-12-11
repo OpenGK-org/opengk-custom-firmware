@@ -40,8 +40,8 @@ L_DEE7E:                 ; 0xdee7e
         MOV R13,#DATA16 000F0H
         MOV R14,#00H
         EXTP #00H, #02H
-        MOV R4,kwp_24a
-        MOV R5,kwp_24c
+        MOV R4,bl_api_sub_8c778
+        MOV R5,bl_api_sub_8c778_seg
         CALLS SEG rt_callfar_via_r5r4, SOF rt_callfar_via_r5r4
 L_DEE94:                 ; 0xdee94
         MOV bl_kline_baud_reload_lo,R4
@@ -67,8 +67,8 @@ L_DEEC2:                 ; 0xdeec2
         MOV R13,bl_kline_baud_reload_lo
         MOV R14,bl_kline_baud_reload_hi
         EXTP #00H, #02H
-        MOV R4,kwp_24e
-        MOV R5,kwp_250
+        MOV R4,bl_api_set_baud
+        MOV R5,bl_api_set_baud_seg
         CALLS SEG rt_callfar_via_r5r4, SOF rt_callfar_via_r5r4
 L_DEEDA:                 ; 0xdeeda
         JNB bl_mode_status_flags.05H,L_DEEF0
@@ -90,8 +90,8 @@ L_DEEF8:                 ; 0xdeef8
 L_DEEFA:                 ; 0xdeefa
         MOV R13,#06H
         EXTP #00H, #02H
-        MOV R4,kwp_252
-        MOV R5,kwp_254
+        MOV R4,bl_api_rx_err_irq
+        MOV R5,bl_api_rx_err_irq_seg
         CALLS SEG rt_callfar_via_r5r4, SOF rt_callfar_via_r5r4
 L_DEF0C:                 ; 0xdef0c
         RETS
@@ -101,8 +101,8 @@ Tail_rt_callfar_via_r5r4_f0e:
         MOV R12,#DATA16 02A56H
         MOV R13,#DATA16 00028H
         EXTP #00H, #02H
-        MOV R4,g_232
-        MOV R5,g_234
+        MOV R4,bl_api_session_tick
+        MOV R5,bl_api_session_tick_seg
         CALLS SEG rt_callfar_via_r5r4, SOF rt_callfar_via_r5r4
         RETS
 
@@ -168,8 +168,8 @@ KWP_Session_Setup:
         EXTP #03H, #01H
         MOVB DPP0:bl_addr_size,RL4
         EXTP #00H, #02H
-        MOV R4,kwp_21a
-        MOV R5,kwp_21c
+        MOV R4,bl_api_enter_prog
+        MOV R5,bl_api_enter_prog_seg
         CALLS SEG rt_callfar_via_r5r4, SOF rt_callfar_via_r5r4
         CALLS SEG BL_KLine_ProtoInit, SOF BL_KLine_ProtoInit
         CALLS SEG KWP_Set_Buffer, SOF KWP_Set_Buffer

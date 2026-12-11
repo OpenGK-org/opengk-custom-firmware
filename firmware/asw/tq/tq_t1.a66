@@ -230,8 +230,8 @@ L_A40F2:                 ; 0xa40f2
 L_A40FA:                 ; 0xa40fa
         BCLR sched_flags.04H
         EXTP #00H, #02H
-        MOV R4,lv_isc_25e
-        MOV R5,lv_isc_260
+        MOV R4,bl_api_tp_dispatch
+        MOV R5,bl_api_tp_dispatch_seg
         CALLS SEG Push_To_System_Stack, SOF Push_To_System_Stack
         BSET lv_err_com_resp_imob.07H
         MOVB RL4,lv_sched_diag_inh
@@ -1044,16 +1044,16 @@ L_A4A38:                 ; 0xa4a38
         MOV R12,#DATA16 0286EH
         MOV R13,#DATA16 00028H
         EXTP #00H, #02H
-        MOV R4,ccp_25a
-        MOV R5,ccp_25c
+        MOV R4,bl_api_commobj_init
+        MOV R5,bl_api_commobj_init_seg
         CALLS SEG Push_To_System_Stack, SOF Push_To_System_Stack
         CALLS SEG KWP_Session_Setup, SOF KWP_Session_Setup
         MOV R4,#DATA16 0FFEEH
         MOV c_p3_max_kwp,R4
         MOV R12,#00H
         EXTP #00H, #02H
-        MOV R4,ccp_206
-        MOV R5,ccp_208
+        MOV R4,bl_api_set_penalty_dly
+        MOV R5,bl_api_set_penalty_dly_seg
         CALLS SEG Push_To_System_Stack, SOF Push_To_System_Stack
         BCLR sched_flags.04H
 L_A4A96:                 ; 0xa4a96

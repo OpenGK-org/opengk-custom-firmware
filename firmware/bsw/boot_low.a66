@@ -286,7 +286,8 @@ BOOTLOW SECTION CODE AT 00000H
         JMPS 00AH,SpinHalt_a040c                ; trap 7Fh
 
         ; ------------------------------------------------------------
-        ; RAM/paged global @0x200 [low]  W:{-}  R:{KWP_Response_Flush,KWP_Session_Tick}
+        ; The bootloader's entry table (0x202-0x28D): far pointers, offset then segment, the
+        ; application calls through with EXTP #0 (zone_syms.inc's bl_api_*).
         ; ------------------------------------------------------------
         ; data @0x200 (10 bytes)
         DB      00EH,0E3H

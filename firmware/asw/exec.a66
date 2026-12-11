@@ -66,8 +66,8 @@ L_A6B58:                 ; 0xa6b58
         MOV R2,#DATA16 0E558H
         MOV bl_exec_src_ptr,R2
         EXTP #00H, #02H
-        MOV R4,kwp_286
-        MOV R5,kwp_288
+        MOV R4,bl_api_write
+        MOV R5,bl_api_write_seg
         CALLS SEG Push_To_System_Stack, SOF Push_To_System_Stack
         MOV R4,R9
         MOV R5,#00H
@@ -104,8 +104,8 @@ L_A6BAE:                 ; 0xa6bae
         MOV R3,#DATA16 0E558H
         MOV bl_exec_src_ptr,R3
         EXTP #00H, #02H
-        MOV R4,kwp_286
-        MOV R5,kwp_288
+        MOV R4,bl_api_write
+        MOV R5,bl_api_write_seg
         CALLS SEG Push_To_System_Stack, SOF Push_To_System_Stack
 L_A6BFE:                 ; 0xa6bfe
         MOVB bl_exec_magic_b3,ZEROS
@@ -166,8 +166,8 @@ L_A6C74:                 ; 0xa6c74
         MOV R5,[R9]
         MOV bl_exec_src_ptr,R5
         EXTP #00H, #02H
-        MOV R4,kwp_286
-        MOV R5,kwp_288
+        MOV R4,bl_api_write
+        MOV R5,bl_api_write_seg
         CALLS SEG Push_To_System_Stack, SOF Push_To_System_Stack
         JNB bl_mode_status_flags.07H,L_A6CAE
         MOV R4,[R9+#02H]
@@ -194,8 +194,8 @@ L_A6CAE:                 ; 0xa6cae
         MOV R3,R0
         MOV bl_exec_src_ptr,R3
         EXTP #00H, #02H
-        MOV R4,kwp_286
-        MOV R5,kwp_288
+        MOV R4,bl_api_write
+        MOV R5,bl_api_write_seg
         CALLS SEG Push_To_System_Stack, SOF Push_To_System_Stack
         MOV R4,#DATA16 08002H
         MOV R5,#08H
@@ -207,8 +207,8 @@ L_A6CAE:                 ; 0xa6cae
         ADD R3,R0
         MOV bl_exec_src_ptr,R3
         EXTP #00H, #02H
-        MOV R4,kwp_286
-        MOV R5,kwp_288
+        MOV R4,bl_api_write
+        MOV R5,bl_api_write_seg
         CALLS SEG Push_To_System_Stack, SOF Push_To_System_Stack
 L_A6D18:                 ; 0xa6d18
         MOVB bl_exec_magic_b3,ZEROS

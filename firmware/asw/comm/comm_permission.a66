@@ -89,8 +89,8 @@ L_DFC8C:                 ; 0xdfc8c
 ; ======== Tail_rt_callfar_via_r5r4_c98  (@0xdfc98) ========
 Tail_rt_callfar_via_r5r4_c98:
         EXTP #00H, #02H
-        MOV R4,g_202
-        MOV R5,g_204
+        MOV R4,bl_api_penalty_tick
+        MOV R5,bl_api_penalty_tick_seg
         CALLS SEG rt_callfar_via_r5r4, SOF rt_callfar_via_r5r4
         RETS
 

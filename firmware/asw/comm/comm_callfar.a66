@@ -15,8 +15,8 @@ S_COMM_CALLFAR SECTION CODE
 Tail_rt_callfar_via_r5r4_d22:
         MOV R12,#00H
         EXTP #00H, #02H
-        MOV R4,g_222
-        MOV R5,g_224
+        MOV R4,bl_api_reset_rx
+        MOV R5,bl_api_reset_rx_seg
         CALLS SEG rt_callfar_via_r5r4, SOF rt_callfar_via_r5r4
         RETS
 
@@ -25,8 +25,8 @@ Tail_rt_callfar_via_r5r4_d36:
         MOV R12,#00H
         MOV R13,#00H
         EXTP #00H, #02H
-        MOV R4,g_21e
-        MOV R5,g_220
+        MOV R4,bl_api_resp_flush
+        MOV R5,bl_api_resp_flush_seg
         CALLS SEG rt_callfar_via_r5r4, SOF rt_callfar_via_r5r4
         RETS
 
@@ -34,8 +34,8 @@ Tail_rt_callfar_via_r5r4_d36:
 Tail_rt_callfar_via_r5r4_d4c:
         MOV R12,#01H
         EXTP #00H, #02H
-        MOV R4,g_226
-        MOV R5,g_228
+        MOV R4,bl_api_std_session
+        MOV R5,bl_api_std_session_seg
         CALLS SEG rt_callfar_via_r5r4, SOF rt_callfar_via_r5r4
         RETS
 
@@ -49,8 +49,8 @@ KWP_Tx_Setup:
         BCLR kwp_prog_flags.07H
         MOV R12,#01H
         EXTP #00H, #02H
-        MOV R4,kwp_22a
-        MOV R5,kwp_22c
+        MOV R4,bl_api_prog_session
+        MOV R5,bl_api_prog_session_seg
         CALLS SEG rt_callfar_via_r5r4, SOF rt_callfar_via_r5r4
         RETS
 
@@ -58,8 +58,8 @@ KWP_Tx_Setup:
 Tail_rt_callfar_via_r5r4_d7a:
         MOV R12,#01H
         EXTP #00H, #02H
-        MOV R4,g_222
-        MOV R5,g_224
+        MOV R4,bl_api_reset_rx
+        MOV R5,bl_api_reset_rx_seg
         CALLS SEG rt_callfar_via_r5r4, SOF rt_callfar_via_r5r4
         RETS
 
@@ -108,8 +108,8 @@ L_DEDE6:                 ; 0xdede6
         BSET kwp_prog_flags.07H
         MOV R12,#02H
         EXTP #00H, #02H
-        MOV R4,kwp_22a
-        MOV R5,kwp_22c
+        MOV R4,bl_api_prog_session
+        MOV R5,bl_api_prog_session_seg
         CALLS SEG rt_callfar_via_r5r4, SOF rt_callfar_via_r5r4
 L_DEE02:                 ; 0xdee02
         MOV R6,[R0+]
@@ -119,8 +119,8 @@ L_DEE02:                 ; 0xdee02
 Tail_rt_callfar_via_r5r4_e06:
         MOV R12,#02H
         EXTP #00H, #02H
-        MOV R4,g_222
-        MOV R5,g_224
+        MOV R4,bl_api_reset_rx
+        MOV R5,bl_api_reset_rx_seg
         CALLS SEG rt_callfar_via_r5r4, SOF rt_callfar_via_r5r4
         RETS
 
@@ -129,8 +129,8 @@ Tail_rt_callfar_via_r5r4_e1a:
         MOV R12,#DATA16 02A4AH
         MOV R13,#DATA16 00028H
         EXTP #00H, #02H
-        MOV R4,g_22e
-        MOV R5,g_230
+        MOV R4,bl_api_process_req
+        MOV R5,bl_api_process_req_seg
         CALLS SEG rt_callfar_via_r5r4, SOF rt_callfar_via_r5r4
         RETS
 

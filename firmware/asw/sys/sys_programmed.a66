@@ -41,8 +41,8 @@ BL_Set_ExecMagic_Full_2:
         MOV R3,#DATA16 00011H
         MOV bl_exec_len,R3
         EXTP #00H, #02H
-        MOV R4,kwp_286
-        MOV R5,kwp_288
+        MOV R4,bl_api_write
+        MOV R5,bl_api_write_seg
         CALLS SEG Push_To_System_Stack, SOF Push_To_System_Stack
         CALLS SEG CC26INT_Imob_Reset, SOF CC26INT_Imob_Reset
         MOVB bl_exec_magic_b3,ZEROS

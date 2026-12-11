@@ -90,8 +90,8 @@ L_A6942:                 ; 0xa6942
         MOV bl_exec_addr_lo,R4
         MOV bl_exec_addr_hi,R5
         EXTP #00H, #02H
-        MOV R4,ccp_282
-        MOV R5,ccp_284
+        MOV R4,bl_api_ram_driver
+        MOV R5,bl_api_ram_driver_seg
         CALLS SEG Push_To_System_Stack, SOF Push_To_System_Stack
         JNB bl_mode_status_flags.08H,L_A69D8
         JNB ccp_engine_flags.07H,L_A6990
@@ -112,8 +112,8 @@ L_A6990:                 ; 0xa6990
         MOV bl_exec_addr_lo,R4
         MOV bl_exec_addr_hi,R5
         EXTP #00H, #02H
-        MOV R4,ccp_282
-        MOV R5,ccp_284
+        MOV R4,bl_api_ram_driver
+        MOV R5,bl_api_ram_driver_seg
         CALLS SEG Push_To_System_Stack, SOF Push_To_System_Stack
         CALLS SEG BL_Set_ExecParams, SOF BL_Set_ExecParams
         BCLR ccp_engine_flags.08H
