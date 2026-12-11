@@ -20,7 +20,7 @@
 #include "bits.h"
 
 void Diag_DTC_dd2d6(void) __asm__("DIAG_DTC_DD2D6");
-void Reset_Df4c3_e20(void) __asm__("RESET_DF4C3_E20");
+void Reset_Res_ISA(void) __asm__("RESET_RES_ISA");
 
 #define U8(n) ZS_U8(n)
 #define result ZS_U8(dtc_test_result)
@@ -313,7 +313,7 @@ void Diag_DTC_dd426(void)
     _putbit(0, dtc_cond_s1, 10);
 }
 
-void Reset_Df4c3_e20(void)
+void Reset_Res_ISA(void)
 {
     U8(res_isa_1) = 0;
     U8(res_isa_2) = 0;

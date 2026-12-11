@@ -350,6 +350,18 @@ void My_Feature(void)
   (`custom/custom.h`: `void My_Feature(void) __asm__("MY_FEATURE");`), and the
   defining file includes that header too, so a declaration can't drift from its
   definition. Functions only the module uses are `static`.
+- **RAM names.** A name in `zone_syms.inc` with an `;@a2l` line above it is the
+  OEM's and is in the A2L; keep it. Names made of an address (`g_c39a`,
+  `imob_c296`, `lv_maf_cc36`) are placeholders from the disassembly: rename one
+  when its use shows what it is, with `tools/rename_sym.py OLD NEW` (it also renames
+  a function's link name and lists a renamed function in `tests/diff/renamed.txt`
+  for the reference images). The image and the A2L must not change. The conventions
+  so far: the software timers (0F93CH-0F994H) are `tmr_*`; a DTC record's fields are
+  `dtc_rec_`, `dtc_abc_` (+1, the debounce counter), `dtc_done_` (+0AH, the flags)
+  and `dtc_trip_` (+0CH) with the record's calibration name or its code
+  (`dtc_done_p0140`); a word's high byte is `<word>_byte_1_`, as in the A2L; a
+  value from the last call ends in `_prev`; the halves of a 32-bit value in `_lo`
+  and `_hi`.
 - **Calls.** The convention is TASKING Classic: arguments in R12-R15, the result in
   R4 (R4:R5), R6-R9 callee-saved, R0 the user stack. `_near` makes a function
   `CALLA`/`RET` (callers in the same 64 KB segment only); the rest are far.

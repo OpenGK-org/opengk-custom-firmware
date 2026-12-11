@@ -6,7 +6,7 @@
 #include "cal.h"
 #include "asw/ar/ar.h"
 
-#define ADD_PREV ZS_S16(ar_red_ad_add_prev)     /* ar_red_ad_add, stored by Reset_Dcc92_06e */
+#define ADD_PREV ZS_S16(ar_red_ad_add_prev)     /* ar_red_ad_add, stored by Store_AR_Red_Ad_Prev */
 #define FAC_PREV ZS_S16(ar_red_ad_fac_prev)     /* ar_red_ad_fac, the same */
 
 /* adapted ambient pressure back to its calibrated start, adaptations cleared */
@@ -37,14 +37,14 @@ void Reset_amp_mdl_026(void)
 }
 
 /* each adaptation becomes the mean of its value and the one stored by
-   Reset_Dcc92_06e (each halved first, rounding towards minus infinity) */
+   Store_AR_Red_Ad_Prev (each halved first, rounding towards minus infinity) */
 void Reset_ar_red_ad_add_048(void)
 {
     ar_red_ad_add = (ar_red_ad_add >> 1) + (ADD_PREV >> 1);
     ar_red_ad_fac = (ar_red_ad_fac >> 1) + (FAC_PREV >> 1);
 }
 
-void Reset_Dcc92_06e(void)
+void Store_AR_Red_Ad_Prev(void)
 {
     ADD_PREV = ar_red_ad_add;
     FAC_PREV = ar_red_ad_fac;

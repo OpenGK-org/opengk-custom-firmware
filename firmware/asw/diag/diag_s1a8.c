@@ -24,7 +24,7 @@ void NVM_Restore_s1a8(void)
         ZS_U16(ar_red_ad_add) = NVM_U16(0x1AA);
         ZS_U16(ar_red_ad_fac) = NVM_U16(0x1AC);
     }
-    Reset_Dcc92_06e();
+    Store_AR_Red_Ad_Prev();
 }
 
 void Tail_f0c400c_918(void)

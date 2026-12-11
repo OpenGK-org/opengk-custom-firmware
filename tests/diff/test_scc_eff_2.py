@@ -19,5 +19,5 @@ def inputs(rng):
 
 TESTS = [
     Case("Calc_Eff_SCC_Upd", inputs, returns=(), runs=3000),
-    Case("Reset_Dc33d_612", returns=(), runs=300),
+    Case("Reset_Nr_IV_SCC", returns=(), runs=300),
 ]

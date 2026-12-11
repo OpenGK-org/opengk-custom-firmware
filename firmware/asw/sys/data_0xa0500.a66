@@ -517,7 +517,7 @@ EXTERN  SMARTRA_proto_SendFrame5:NEAR, SMARTRA_rt_VerifyResp:NEAR, SMARTRA_rx_ck
 EXTERN  SMARTRA_rx_len:NEAR, SMARTRA_rx_payload:NEAR, SMARTRA_rx_sync:NEAR, SMARTRA_tx_cksum:NEAR
 EXTERN  SMARTRA_tx_len_8570:NEAR, SMARTRA_tx_payload:NEAR, SMARTRA_tx_payload_last:NEAR, SMARTRA_tx_sync:NEAR
 EXTERN  SMARTRA_tx_to_rx:NEAR, Sched_Diag_Tasks:NEAR, Sched_TempDiag_Task:NEAR, SetBits_lv_cam_ad_di_ivvt_066:NEAR
-EXTERN  SetBits_lv_cp_set_close_508:NEAR, SetBits_lv_n_max_isa_err_e54:NEAR, Set_Dc332_ef0:NEAR, Set_Dc341_ec8:NEAR
+EXTERN  SetBits_lv_cp_set_close_508:NEAR, SetBits_lv_n_max_isa_err_e54:NEAR, Set_AJ_Act_Max_End:NEAR, Set_Dc341_ec8:NEAR
 EXTERN  Set_Dcbd4_b06:NEAR, Set_Df38d_c0e:NEAR, Set_Out_AJ:NEAR, Set_Out_FuelReq:NEAR
 EXTERN  Set_Out_FuelReq_2:NEAR, Set_Out_FuelReq_3:NEAR, Set_Out_Latch_B0:NEAR, Set_Out_Latch_B1:NEAR
 EXTERN  Set_Out_Latch_B12:NEAR, Set_Out_Latch_B2:NEAR, Set_Out_Latch_Clr:NEAR, Set_lv_act_aj_c7b0:NEAR
@@ -1929,7 +1929,7 @@ T_A2158:
         DW      SOF Queue_OBD_Set_SysFlags, SEG Queue_OBD_Set_SysFlags          ; 0xA21BC
         DW      SOF Queue_CatHeat_State, SEG Queue_CatHeat_State          ; 0xA21C0
         DW      SOF Queue_ER_Adapt_Mem, SEG Queue_ER_Adapt_Mem          ; 0xA21C4
-        DW      SOF Set_Dc332_ef0, SEG Set_Dc332_ef0          ; 0xA21C8
+        DW      SOF Set_AJ_Act_Max_End, SEG Set_AJ_Act_Max_End          ; 0xA21C8
         DW      SOF Imob_Ctl_Data, SEG Imob_Ctl_Data          ; 0xA21CC
         DW      SOF Imob_Ign_Delay, SEG Imob_Ign_Delay          ; 0xA21D0
         DW      SOF Imob_SetFmy_2, SEG Imob_SetFmy_2          ; 0xA21D4

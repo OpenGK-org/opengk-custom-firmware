@@ -39,5 +39,5 @@ def inputs(rng):
 
 TESTS = [Case(f, inputs, returns=(), runs=r) for f, r in
          (("Calc_ER_Thd_Adapt", 100), ("Calc_ER_Seg_Ad", 200), ("Calc_ER_Seg_Nr", 2000),
-          ("Lookup_Dc3b5_TqAddCh", 1000), ("Calc_Mis_FadeOut_TPS", 4000), ("Dec_Dc3b8", 100),
+          ("Lookup_Fac_Thd_Er_Tco_Ch", 1000), ("Calc_Mis_FadeOut_TPS", 4000), ("Dec_T_Seg_Ad_Dly", 100),
           ("Calc_Mis_Ctr_Voltage", 1000))]

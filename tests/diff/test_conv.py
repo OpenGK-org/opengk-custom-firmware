@@ -48,5 +48,5 @@ def inputs(rng):
 
 
 TESTS = [Case(f, inputs, returns=(), runs=r) for f, r in
-         (("Set_Dc332_ef0", 20), ("Calc_TQ_Add_CH", 3000), ("Reset_tq_conv_036", 20),
+         (("Set_AJ_Act_Max_End", 20), ("Calc_TQ_Add_CH", 3000), ("Reset_tq_conv_036", 20),
           ("Calc_TqConverter", 8000))]

@@ -86,7 +86,7 @@ void EngState_TrailThrottle(void)
     Set_ti_er_ad_f5c();
     Reset_n_max_thd_49e();
     AcComp_StartCond();
-    Reset_Dc33d_612();
+    Reset_Nr_IV_SCC();
 }
 
 /* below the start speed: back to the start */

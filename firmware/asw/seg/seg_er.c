@@ -81,7 +81,7 @@ void Calc_ER_Seg_Nr(void)
         cfg &= (unsigned char)~cyl_bit;
 }
 
-void Lookup_Dc3b5_TqAddCh(void)
+void Lookup_Fac_Thd_Er_Tco_Ch(void)
 {
     ZS_U8(fac_thd_er_tco_ch) = Get_IP_Byte_3D_Table_DWord_XWord_YByte(IP3D(TST(abs_def, 4) ? 0x5088 : 0x507C), tco,
                                                           (unsigned)tq_add_ch + 0x8000U);
@@ -106,7 +106,7 @@ void Calc_Mis_FadeOut_TPS(void)
     dly = d;
 }
 
-void Dec_Dc3b8(void)
+void Dec_T_Seg_Ad_Dly(void)
 {
     if (ZS_U8(t_seg_ad_dly) != 0)
         ZS_U8(t_seg_ad_dly)--;

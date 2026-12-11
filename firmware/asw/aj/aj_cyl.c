@@ -20,7 +20,7 @@ void CylCalc_Group_1(void)
     Lookup_Df389_Tia();
     Calc_Fac_IGA_Max_Knk();
     if (lv_conf_mis & (1U << 2))
-        Lookup_Dc3b5_TqAddCh();
+        Lookup_Fac_Thd_Er_Tco_Ch();
 }
 
 void Set_lv_act_aj(void)

@@ -14,4 +14,4 @@ def cal(rng):
 
 TESTS = [Case(f, cal, returns=(), runs=300) for f in
          ("Reset_amp_ad_00c", "Reset_amp_mdl_026", "Reset_ar_red_ad_add_048",
-          "Reset_Dcc92_06e", "Nop_c4080")]
+          "Store_AR_Red_Ad_Prev", "Nop_c4080")]

@@ -12,6 +12,6 @@ void Reset_Eff_SCC(void) __asm__("RESET_EFF_SCC");
 
 /* scc_eff_2.c */
 void Calc_Eff_SCC_Upd(void) __asm__("CALC_EFF_SCC_UPD");
-void Reset_Dc33d_612(void) __asm__("RESET_DC33D_612");
+void Reset_Nr_IV_SCC(void) __asm__("RESET_NR_IV_SCC");
 
 #endif

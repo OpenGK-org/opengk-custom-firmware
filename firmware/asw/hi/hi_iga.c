@@ -300,7 +300,7 @@ void Calc_CPU_Load(void)
     Calc_Knk_Ad_Ast();
     DTC_Capture_FreezeFrame();
     if (TST(lv_conf_mis, 2)) {
-        Dec_Dc3b8();
+        Dec_T_Seg_Ad_Dly();
         Set_lv_er_carb_b4();
     }
     CanPurge_Set_Close();

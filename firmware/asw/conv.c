@@ -17,7 +17,7 @@
 #include "asw/asw.h"
 #include "bits.h"
 
-void Set_Dc332_ef0(void) __asm__("SET_DC332_EF0");
+void Set_AJ_Act_Max_End(void) __asm__("SET_AJ_ACT_MAX_END");
 
 #define aj lv_act_aj
 #define st_conv  ZS_S16(st_tq_conv)
@@ -42,7 +42,7 @@ static int max0(int a)
     return a > 0 ? a : 0;
 }
 
-void Set_Dc332_ef0(void)
+void Set_AJ_Act_Max_End(void)
 {
     ZS_U8(aj_act_max_end) = 1;
 }

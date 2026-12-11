@@ -11,8 +11,8 @@ void Calc_ER_Seg_Nr(void) __asm__("CALC_ER_SEG_NR");
 void Calc_ER_Thd_Adapt(void) __asm__("CALC_ER_THD_ADAPT");
 void Calc_Mis_Ctr_Voltage(void) __asm__("CALC_MIS_CTR_VOLTAGE");
 void Calc_Mis_FadeOut_TPS(void) __asm__("CALC_MIS_FADEOUT_TPS");
-void Dec_Dc3b8(void) __asm__("DEC_DC3B8");
-void Lookup_Dc3b5_TqAddCh(void) __asm__("LOOKUP_DC3B5_TQADDCH");
+void Dec_T_Seg_Ad_Dly(void) __asm__("DEC_T_SEG_AD_DLY");
+void Lookup_Fac_Thd_Er_Tco_Ch(void) __asm__("LOOKUP_FAC_THD_ER_TCO_CH");
 
 /* seg_er_2.c */
 void _near Calc_ER_Av_Seg(void) __asm__("CALC_ER_AV_SEG");

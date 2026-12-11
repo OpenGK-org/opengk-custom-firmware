@@ -16,7 +16,7 @@
 
 #define EFF_SCC_VALID (1U << 10)    /* lv_act_aj */
 
-void Reset_Dc33d_612(void)
+void Reset_Nr_IV_SCC(void)
 {
     hist3 = 0;
     hist2 = 0;

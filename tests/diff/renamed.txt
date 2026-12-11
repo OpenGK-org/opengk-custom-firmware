@@ -17,3 +17,9 @@ Log_Event_d03c8 Queue_LS_Up_Carrier
 Log_Event_fd62 Task_Queue_Requests
 Tail_f0b6b24_a9a Task_LSH_Up_PWM
 Set_lv_cam_ad_di_ivvt_6464 Task_LSH_Down
+Reset_Df4c3_e20 Reset_Res_ISA
+Set_Dc332_ef0 Set_AJ_Act_Max_End
+Lookup_Dc3b5_TqAddCh Lookup_Fac_Thd_Er_Tco_Ch
+Dec_Dc3b8 Dec_T_Seg_Ad_Dly
+Reset_Dcc92_06e Store_AR_Red_Ad_Prev
+Reset_Dc33d_612 Reset_Nr_IV_SCC
