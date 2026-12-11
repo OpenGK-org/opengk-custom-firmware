@@ -56,6 +56,6 @@ TESTS = [
     Case("CatHeat_Coord", inputs, returns=(), runs=2000),
     Case("Calc_CatHeat_State_2", inputs, returns=(), runs=3000),
     Case("Calc_MAF_Int_CH", inputs, returns=(), runs=2000),
-    Case("Log_Event_f96a", inputs, returns=(), runs=500),
+    Case("Queue_CatHeat_State", inputs, returns=(), runs=500),
     Case("Reset_lv_ch_294", inputs, returns=(), runs=100),
 ]

@@ -79,7 +79,7 @@ def inputs(rng):
 TESTS = [Case("Calc_LS_Up_Amplitude", inputs, returns=(), runs=8000),
          Case("Calc_LS_Up_Switching", inputs, returns=(), runs=4000),
          Case("Calc_LS_Up_Carrier", inputs, returns=(), runs=3000),
-         Case("Log_Event_d03c8", inputs, returns=(), runs=500),
+         Case("Queue_LS_Up_Carrier", inputs, returns=(), runs=500),
          Case("Acq_LS_Up_Voltage", inputs, returns=(), runs=200),
          Case("Init_LS_Up_Struct", inputs, returns=(), runs=200),
          Case("Reset_Dfd6a_070", inputs, returns=(), runs=200),

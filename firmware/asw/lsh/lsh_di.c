@@ -26,7 +26,7 @@
 #include "rt.h"
 #include "bits.h"
 
-void Set_lv_cam_ad_di_ivvt_6464(void) __asm__("SET_LV_CAM_AD_DI_IVVT_6464");
+void Task_LSH_Down(void) __asm__("TASK_LSH_DOWN");
 void _near Set_lv_cam_ad_di_ivvt_b64a(void) __asm__("SET_LV_CAM_AD_DI_IVVT_B64A");
 void _near Set_lv_cam_ad_di_ivvt_b64b(void) __asm__("SET_LV_CAM_AD_DI_IVVT_B64B");
 void _near Set_lv_cam_ad_di_ivvt_b64f(void) __asm__("SET_LV_CAM_AD_DI_IVVT_B64F");
@@ -168,7 +168,7 @@ void _near L_B6500(void)
     }
 }
 
-void Set_lv_cam_ad_di_ivvt_6464(void)
+void Task_LSH_Down(void)
 {
     if (TST(DI, 12) || conf_lam == 2) {
         if (vb > c_vb_lsh_max) {

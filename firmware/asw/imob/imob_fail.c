@@ -49,7 +49,7 @@ void _near SMARTRA_eval_comms_result(void) __asm__("SMARTRA_EVAL_COMMS_RESULT");
 void _near SMARTRA_cmd_RuntimeAuth(void) __asm__("SMARTRA_CMD_RUNTIMEAUTH");
 void Imob_Ctl_Data(void) __asm__("IMOB_CTL_DATA");
 void Imob_State_Tick(void) __asm__("IMOB_STATE_TICK");
-void Log_Event_f948(void) __asm__("LOG_EVENT_F948");
+void Queue_Imob_Comms_Check(void) __asm__("QUEUE_IMOB_COMMS_CHECK");
 
 #define U8(n)  ZS_U8(n)
 #define U16(n) ZS_U16(n)
@@ -128,7 +128,7 @@ void Imob_State_Tick(void)
     }
 }
 
-void Log_Event_f948(void)
+void Queue_Imob_Comms_Check(void)
 {
     U16(tmr_imob_comms) = 1;
     log_event(0x39);

@@ -139,7 +139,7 @@ void DiagCP_Task_Group(void)
     DiagCP_Calc_ClMmv();
 }
 
-void Log_Event_f94a(void)
+void Queue_DiagCP_Task_Group(void)
 {
     ZS_U16(tmr_diagcp_task) = 5;
     evlog_mid(0x32);

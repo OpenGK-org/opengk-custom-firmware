@@ -1,7 +1,7 @@
 /*
  * Thermostat detection rate-based monitor (IUMPR). Replaces th_det.a66.
- * Callers read no registers afterwards (tools/callers.py); Log_Event_f97e
- * is also called from the event table (evlog.h).
+ * Callers read no registers afterwards (tools/callers.py); Queue_Diag_Thermostat
+ * is also called from the timer table (evlog.h).
  */
 #include "zone_syms.h"
 #include "cal.h"
@@ -11,7 +11,7 @@
 #include "asw/th/th.h"
 #include "bits.h"
 
-void Log_Event_f97e(void) __asm__("LOG_EVENT_F97E");
+void Queue_Diag_Thermostat(void) __asm__("QUEUE_DIAG_THERMOSTAT");
 
 #define state state_rbm_th_det
 
@@ -20,7 +20,7 @@ void Set_Df97e_702(void)
     ZS_U16(tmr_thermostat) = 5;
 }
 
-void Log_Event_f97e(void)
+void Queue_Diag_Thermostat(void)
 {
     ZS_U16(tmr_thermostat) = 5;
     evlog(0x3F);

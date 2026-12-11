@@ -10,7 +10,7 @@
  * code (sys/data_0xa0500.a66). The same loop counts down the 45 software
  * timers (tmr_* at 0F93CH-0F994H, zone_syms.inc) and calls the function
  * at 0A2164H + 2 * (timer - 0F93CH) when one reaches 0. Many of those,
- * the Log_Event_* functions among them, re-arm their timer and queue a
+ * the Queue_* functions among them, re-arm their timer and queue a
  * task here.
  *
  * The loop keeps only R6 (a timer's index) across those calls. The full

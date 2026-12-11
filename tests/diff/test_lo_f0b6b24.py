@@ -30,7 +30,7 @@ def log(rng):
 
 TESTS = [
     Case("Set_LSH_Up_PWM", pwm, returns=(), runs=3000, near=True),
-    Case("Tail_f0b6b24_a9a", pwm, returns=(), runs=500),
-    Case("Log_Event_f98a", log, returns=(), runs=1000),
-    Case("Log_Event_f950_Dly", log, returns=(), runs=1000),
+    Case("Task_LSH_Up_PWM", pwm, returns=(), runs=500),
+    Case("Queue_LSH_Up_Loop", log, returns=(), runs=1000),
+    Case("Queue_LSH_Up_PWM", log, returns=(), runs=1000),
 ]

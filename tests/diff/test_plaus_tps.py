@@ -45,4 +45,4 @@ def inputs(rng):
 
 TESTS = [Case(f, inputs, returns=(), runs=r) for f, r in
          (("Diag_MAF_TPS_Plaus_1", 5000), ("Diag_MAF_TPS_Plaus_2", 5000), ("DiagCP_Task_Group", 1000),
-          ("Log_Event_f94a", 500))]
+          ("Queue_DiagCP_Task_Group", 500))]

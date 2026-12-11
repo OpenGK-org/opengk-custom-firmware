@@ -46,5 +46,5 @@ TESTS = [
     Case("ClrBits_state_rbm_th_det_750", state, returns=(), runs=300),
     Case("Reset_state_rbm_th_det_746", state, returns=(), runs=300),
     Case("Set_Df97e_702", state, returns=(), runs=100),
-    Case("Log_Event_f97e", lambda rng: {WR: bytes([rng.getrandbits(5)]), RD: bytes([rng.getrandbits(5)])} if rng.random() < 0.5 else {WR: bytes([w := rng.getrandbits(5)]), RD: bytes([(w + 1) & 31])}, returns=(), runs=1000),
+    Case("Queue_Diag_Thermostat", lambda rng: {WR: bytes([rng.getrandbits(5)]), RD: bytes([rng.getrandbits(5)])} if rng.random() < 0.5 else {WR: bytes([w := rng.getrandbits(5)]), RD: bytes([(w + 1) & 31])}, returns=(), runs=1000),
 ]

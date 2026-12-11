@@ -4457,8 +4457,10 @@ kwp_m_cam_ad                 EQU  0F936H
 kwp_m_cppwm2                 EQU  0F938H
 kwp_lid_desc_ptr             EQU  0F93AH
 ; The 45 software timers (0F93CH-0F994H): the background loop in
-; tq/tq_t1.a66 counts each non-zero one down and, when it reaches 0, calls
-; the function at 0A2164H + 2 * (timer - 0F93CH) (sys/data_0xa0500.a66).
+; tq/tq_t1.a66 counts each non-zero one down (0F93CH every 5 ms, 0F93EH-
+; 0F952H every 10 ms, 0F954H-0F984H every 100 ms, 0F986H-0F994H every 1 s)
+; and, when it reaches 0, calls the function at 0A2164H + 2 * (timer -
+; 0F93CH) (sys/data_0xa0500.a66).
 ; Each is named after what that function does or the task it queues.
 tmr_smartra_cipher           EQU  0F93CH
 tmr_accin_dly_2              EQU  0F93EH

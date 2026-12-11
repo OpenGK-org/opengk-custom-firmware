@@ -57,7 +57,7 @@ void _near SMARTRA_auth_step6_VerifyResp_arm(void) __asm__("SMARTRA_AUTH_STEP6_V
 void _near SMARTRA_auth_step7_WriteKey_arm(void) __asm__("SMARTRA_AUTH_STEP7_WRITEKEY_ARM");
 void _near Imob_CommErr_DTC_V2(void) __asm__("IMOB_COMMERR_DTC_V2");
 void _near L_BD656(void) __asm__("L_BD656");
-void Log_Event_f93c_Imob(void) __asm__("LOG_EVENT_F93C_IMOB");
+void Queue_SMARTRA_Cipher_Step(void) __asm__("QUEUE_SMARTRA_CIPHER_STEP");
 void SMARTRA_Cipher_Step(void) __asm__("SMARTRA_CIPHER_STEP");
 
 #define U8(n)  ZS_U8(n)
@@ -424,7 +424,7 @@ void SMARTRA_auth_protocol_sm(void)
         U8(ans_err_com_imob) = 2;
 }
 
-void Log_Event_f93c_Imob(void)
+void Queue_SMARTRA_Cipher_Step(void)
 {
     if (ZS_U8(smartra_send_req) > 0x0B)
         return;

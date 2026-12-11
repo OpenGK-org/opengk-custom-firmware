@@ -20,7 +20,7 @@ def inputs(rng):
 
 
 TESTS = [
-    Case("Log_Event_f95e", inputs, returns=(), runs=1000),
+    Case("Queue_LSH_Down", inputs, returns=(), runs=1000),
     Case("Calc_LSH_Up_Init", inputs, returns=(), runs=2000),
     Case("Calc_LSH_Up_State", inputs, returns=(), runs=200),
     Case("Calc_LSH_Up_PWM", inputs, returns=(), runs=200),

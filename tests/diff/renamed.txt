@@ -1,0 +1,19 @@
+# Labels renamed since the reference images were built: "old new" per line.
+# tools/difftest.py asks a reference image without the new label for the old one.
+Calc_CPU_Load_Idle Sched_Main_Loop
+Log_Event_f93c_Imob Queue_SMARTRA_Cipher_Step
+Log_Event_f948 Queue_Imob_Comms_Check
+Log_Event_f94a Queue_DiagCP_Task_Group
+Log_Event_f950_Dly Queue_LSH_Up_PWM
+Log_Event_f95e Queue_LSH_Down
+Log_Event_f62c Queue_LS_Down_ReadyCheck
+Log_Event_f62d_b Queue_OBD_Set_SysFlags
+Log_Event_f96a Queue_CatHeat_State
+Log_Event_f96c Queue_ER_Adapt_Mem
+Log_Event_f97a Queue_DiagCP_Evap_Counters
+Log_Event_f97e Queue_Diag_Thermostat
+Log_Event_f98a Queue_LSH_Up_Loop
+Log_Event_d03c8 Queue_LS_Up_Carrier
+Log_Event_fd62 Task_Queue_Requests
+Tail_f0b6b24_a9a Task_LSH_Up_PWM
+Set_lv_cam_ad_di_ivvt_6464 Task_LSH_Down

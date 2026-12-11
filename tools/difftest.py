@@ -69,6 +69,23 @@ from layout import ASW_DPP
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
+
+
+def _renames():
+    """tests/diff/renamed.txt: "old new" per line, the labels renamed since a
+    reference was built. A reference image without a label is asked for its
+    old name (and that one's, if it was renamed twice)."""
+    old = {}
+    path = os.path.join(REPO, "tests", "diff", "renamed.txt")
+    if os.path.exists(path):
+        for line in open(path):
+            f = line.split("#", 1)[0].split()
+            if len(f) == 2:
+                old[f[1].upper()] = f[0].upper()
+    return old
+
+
+RENAMED = _renames()
 BOOT_INSTRUCTIONS = 1_000_000      # well past the bus setup of the boot code
 
 # The RAM the application uses (C167CS on the 5WY19 board): XRAM2, XRAM1, and the
@@ -246,8 +263,11 @@ class Image:
         return ASW_DPP[a >> 14] << 14 | (a & 0x3FFF)
 
     def addr(self, name):
+        n = name.upper()
+        while n not in self.syms and n in RENAMED:
+            n = RENAMED[n]
         try:
-            return self.syms[name.upper()]
+            return self.syms[n]
         except KeyError:
             raise SystemExit("%s: no PUBLIC label %s" % (self.path, name))
 

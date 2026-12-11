@@ -96,7 +96,7 @@ void _near DiagCP_SetFaultState(unsigned char r) __asm__("DIAGCP_SETFAULTSTATE")
 #define OTHERS(k) (0x3C00U & ~LEAK_BIT(k))
 
 /* event 33h into the ring at 0F64EH (32 entries; full drops the oldest) */
-void Log_Event_f97a(void)
+void Queue_DiagCP_Evap_Counters(void)
 {
     ZS_U16(tmr_evap_ctr_diagcp) = 5;
     evlog_mid(0x33);

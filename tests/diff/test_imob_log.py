@@ -19,4 +19,4 @@ def inputs(rng):
             ram("tq_mid_wr"): bytes([wr]), ram("tq_mid_rd"): bytes([rng.choice(((wr + 1) & 31, wr, rng.getrandbits(5)))])}
 
 
-TESTS = [Case("Log_Event_f93c_Imob", inputs, returns=(), runs=500)]
+TESTS = [Case("Queue_SMARTRA_Cipher_Step", inputs, returns=(), runs=500)]

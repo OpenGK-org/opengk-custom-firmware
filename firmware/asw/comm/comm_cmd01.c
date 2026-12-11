@@ -11,7 +11,7 @@
  * address, written through EXTS), the DAQ lists' configuration (0E50CH
  * + 8 k, the code flash's table at 4F56H + 6 k), the CRC, the programming
  * routines (33H: the bootloader's program zone), the scheduler's event
- * queues (Log_Event_fd62).
+ * queues (Task_Queue_Requests).
  *
  * The dispatcher is a far entry of the KWP SID tables and becomes a
  * switch; the commands, which the table at 0A0FA8H still lists by
@@ -32,7 +32,7 @@
 #include "bits.h"
 
 void KWP_Flash_Svc_Dispatch(void) __asm__("KWP_FLASH_SVC_DISPATCH");
-void Log_Event_fd62(void) __asm__("LOG_EVENT_FD62");
+void Task_Queue_Requests(void) __asm__("TASK_QUEUE_REQUESTS");
 void _near KWP_Flash_Svc_Default(void) __asm__("KWP_FLASH_SVC_DEFAULT");
 void _near KWP_Flash_Cmd01_SessionChk(void) __asm__("KWP_FLASH_CMD01_SESSIONCHK");
 void _near KWP_Flash_Cmd02_SetDownloadAddr(void) __asm__("KWP_FLASH_CMD02_SETDOWNLOADADDR");
@@ -191,7 +191,7 @@ void KWP_Flash_Svc_Dispatch(void)
     tail();
 }
 
-void Log_Event_fd62(void)
+void Task_Queue_Requests(void)
 {
     if (TST(sched_flags2, 0)) {
         _putbit(0, sched_flags2, 0);

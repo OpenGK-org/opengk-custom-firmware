@@ -1,13 +1,13 @@
 /*
  * Rear O2 sensor heater: start, PWM and closed-loop control. Replaces
  * lo_lsh.a66. Callers read no registers afterwards (tools/callers.py);
- * Log_Event_f62c is called from the event table (evlog.h).
+ * Queue_LS_Down_ReadyCheck is called from the timer table (evlog.h).
  */
 #include "zone_syms.h"
 #include "evlog.h"
 #include "asw/lo/lo.h"
 
-void Log_Event_f62c(void) __asm__("LOG_EVENT_F62C");
+void Queue_LS_Down_ReadyCheck(void) __asm__("QUEUE_LS_DOWN_READYCHECK");
 
 #define state      lam_bank_1_lsh_down_struct_state_lsh_down
 #define t_prev     lam_bank_1_lsh_down_struct_t_lsh_down_prev
@@ -21,7 +21,7 @@ static void set_share(void)
     pwm_share = (unsigned)((unsigned long)((unsigned)pwm << 8) * 0x493E >> 16);
 }
 
-void Log_Event_f62c(void)
+void Queue_LS_Down_ReadyCheck(void)
 {
     evlog(0x18);
 }

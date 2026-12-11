@@ -15,7 +15,7 @@ unsigned char _near Lookup_DiagCP_Vol(unsigned ar) __asm__("LOOKUP_DIAGCP_VOL");
 /* diagcp_intr.c */
 void _near DiagCP_CDN_Check(void) __asm__("DIAGCP_CDN_CHECK");
 void DiagCP_State_Dispatch(void) __asm__("DIAGCP_STATE_DISPATCH");
-void Log_Event_f97a(void) __asm__("LOG_EVENT_F97A");
+void Queue_DiagCP_Evap_Counters(void) __asm__("QUEUE_DIAGCP_EVAP_COUNTERS");
 
 /* diagcp_nok.c */
 void DiagCP_Collect_Samples(void) __asm__("DIAGCP_COLLECT_SAMPLES");

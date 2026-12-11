@@ -67,8 +67,8 @@ void DiagCP_Precond(void)
         _putbit(0, lv_act_diagcps, 3);
         _putbit(0, err2, 10);
         intr_state_diagcp = 0;
-        Log_Event_f94a();
-        Log_Event_f97a();
+        Queue_DiagCP_Task_Group();
+        Queue_DiagCP_Evap_Counters();
         dtp_ofs = 0;
         state_diagcp = 0;
         eol_state_diagcp = 0;

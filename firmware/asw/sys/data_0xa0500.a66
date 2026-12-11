@@ -490,10 +490,10 @@ EXTERN  L_ABB64:NEAR, L_ABB86:NEAR, L_ABBB6:NEAR, L_ABBE6:NEAR
 EXTERN  L_ABE46:NEAR, L_ABEA8:NEAR, L_ABEE2:NEAR, L_AE6B2:NEAR
 EXTERN  L_B64D4:NEAR, L_B6500:NEAR, L_B68E2:NEAR, L_B6956:NEAR
 EXTERN  L_B69AC:NEAR, L_BCF16:NEAR, L_BD656:NEAR
-EXTERN  L_CD90C:NEAR, L_D3586:NEAR, Log_Event_d03c8:NEAR, Log_Event_f62c:NEAR
-EXTERN  Log_Event_f62d_b:NEAR, Log_Event_f93c_Imob:NEAR, Log_Event_f948:NEAR, Log_Event_f94a:NEAR
-EXTERN  Log_Event_f950_Dly:NEAR, Log_Event_f95e:NEAR, Log_Event_f96a:NEAR, Log_Event_f96c:NEAR
-EXTERN  Log_Event_f97a:NEAR, Log_Event_f97e:NEAR, Log_Event_f98a:NEAR, Log_Event_fd62:NEAR
+EXTERN  L_CD90C:NEAR, L_D3586:NEAR, Queue_LS_Up_Carrier:NEAR, Queue_LS_Down_ReadyCheck:NEAR
+EXTERN  Queue_OBD_Set_SysFlags:NEAR, Queue_SMARTRA_Cipher_Step:NEAR, Queue_Imob_Comms_Check:NEAR, Queue_DiagCP_Task_Group:NEAR
+EXTERN  Queue_LSH_Up_PWM:NEAR, Queue_LSH_Down:NEAR, Queue_CatHeat_State:NEAR, Queue_ER_Adapt_Mem:NEAR
+EXTERN  Queue_DiagCP_Evap_Counters:NEAR, Queue_Diag_Thermostat:NEAR, Queue_LSH_Up_Loop:NEAR, Task_Queue_Requests:NEAR
 EXTERN  Nop_da69e:NEAR, OBD_Build_Mode09_Status:NEAR, OBD_M01_PID00_SupportedPID_01_20:NEAR, OBD_M01_PID01_MonitorStatus_SinceClear:NEAR
 EXTERN  OBD_M01_PID03_FuelSystemStatus:NEAR, OBD_M01_PID04_CalcEngineLoad:NEAR, OBD_M01_PID05_CoolantTemp:NEAR, OBD_M01_PID06_STFT_B1:NEAR
 EXTERN  OBD_M01_PID07_LTFT_B1:NEAR, OBD_M01_PID0B_IntakeMAP_Unsupported:NEAR, OBD_M01_PID0C_EngineRPM:NEAR, OBD_M01_PID0D_VehicleSpeed:NEAR
@@ -521,10 +521,10 @@ EXTERN  SetBits_lv_cp_set_close_508:NEAR, SetBits_lv_n_max_isa_err_e54:NEAR, Set
 EXTERN  Set_Dcbd4_b06:NEAR, Set_Df38d_c0e:NEAR, Set_Out_AJ:NEAR, Set_Out_FuelReq:NEAR
 EXTERN  Set_Out_FuelReq_2:NEAR, Set_Out_FuelReq_3:NEAR, Set_Out_Latch_B0:NEAR, Set_Out_Latch_B1:NEAR
 EXTERN  Set_Out_Latch_B12:NEAR, Set_Out_Latch_B2:NEAR, Set_Out_Latch_Clr:NEAR, Set_lv_act_aj_c7b0:NEAR
-EXTERN  Set_lv_cam_ad_di_ivvt:NEAR, Set_lv_cam_ad_di_ivvt_6464:NEAR, Set_lv_cam_ad_di_ivvt_b5d8:NEAR, Set_lv_cam_ad_di_ivvt_b64a:NEAR
+EXTERN  Set_lv_cam_ad_di_ivvt:NEAR, Task_LSH_Down:NEAR, Set_lv_cam_ad_di_ivvt_b5d8:NEAR, Set_lv_cam_ad_di_ivvt_b64a:NEAR
 EXTERN  Set_lv_cam_ad_di_ivvt_b64b:NEAR, Set_lv_cdn_diag_maf_dif_ch_int:NEAR, Set_lv_cp_set_close_d050:NEAR, Set_lv_cp_set_close_d052:NEAR
 EXTERN  Set_lv_crk_tooth_err:NEAR, Set_lv_iga_dif_max_er:NEAR, Set_lv_iga_dif_max_er_d62d:NEAR, Set_lv_iga_dif_max_er_d62f:NEAR
-EXTERN  Set_lv_maf_trim:NEAR, Set_lv_n_max_isa_err:NEAR, Set_t_vs_min_diag_788:NEAR, Tail_f0b6b24_a9a:NEAR
+EXTERN  Set_lv_maf_trim:NEAR, Set_lv_n_max_isa_err:NEAR, Set_t_vs_min_diag_788:NEAR, Task_LSH_Up_PWM:NEAR
 EXTERN  Tail_rt_callfar_via_r5r4_c98:NEAR, Tail_rt_callfar_via_r5r4_d22:NEAR, Tail_rt_callfar_via_r5r4_d36:NEAR, Tail_rt_callfar_via_r5r4_d4c:NEAR
 EXTERN  Tail_rt_callfar_via_r5r4_d7a:NEAR, Tail_rt_callfar_via_r5r4_e06:NEAR, Tail_rt_callfar_via_r5r4_e1a:NEAR, Tail_rt_callfar_via_r5r4_f0e:NEAR
 EXTERN  Task_AirPath_ISA:NEAR, Task_COP_IGA_TI:NEAR, Task_IV_Combustion:NEAR, Task_Idle_Gear:NEAR
@@ -728,8 +728,8 @@ T_A079E:
         DW      POF id_pv_av_fl_ivvt, PAG id_pv_av_fl_ivvt          ; 0xA07B6
         DW      POF ldpm_n_1_ivvt, PAG ldpm_n_1_ivvt          ; 0xA07BA
 
-; jump table of Set_lv_cam_ad_di_ivvt_6464 (asw/lsh/lsh_di.c, a switch now): entries are offsets in its 64 KB segment
-;@jumptable Set_lv_cam_ad_di_ivvt_6464
+; jump table of Task_LSH_Down (asw/lsh/lsh_di.c, a switch now): entries are offsets in its 64 KB segment
+;@jumptable Task_LSH_Down
 T_A07BE:
         DW      SOF Set_lv_cam_ad_di_ivvt_b64a          ; 0xA07BE
         DW      SOF L_B64D4          ; 0xA07C0
@@ -1904,46 +1904,46 @@ T_A2158:
         DW      SOF L_A3614          ; 0xA215E
         DW      SOF L_A3624          ; 0xA2160
         DW      SOF L_A3636          ; 0xA2162
-        DW      SOF Log_Event_f93c_Imob, SEG Log_Event_f93c_Imob          ; 0xA2164
+        DW      SOF Queue_SMARTRA_Cipher_Step, SEG Queue_SMARTRA_Cipher_Step          ; 0xA2164
         DW      SOF Set_Out_AJ, SEG Set_Out_AJ          ; 0xA2168
         DW      SOF AcComp_AccIn_Dly5, SEG AcComp_AccIn_Dly5          ; 0xA216C
         DW      SOF Set_lv_act_aj_c7b0, SEG Set_lv_act_aj_c7b0          ; 0xA2170
         DW      SOF Clr_Out_AJ_2, SEG Clr_Out_AJ_2          ; 0xA2174
         DW      SOF Calc_Cyl_Select_Case, SEG Calc_Cyl_Select_Case          ; 0xA2178
-        DW      SOF Log_Event_f948, SEG Log_Event_f948          ; 0xA217C
-        DW      SOF Log_Event_f94a, SEG Log_Event_f94a          ; 0xA2180
+        DW      SOF Queue_Imob_Comms_Check, SEG Queue_Imob_Comms_Check          ; 0xA217C
+        DW      SOF Queue_DiagCP_Task_Group, SEG Queue_DiagCP_Task_Group          ; 0xA2180
         DW      SOF Reset_tco_rest_6ba, SEG Reset_tco_rest_6ba          ; 0xA2184
         DW      SOF Set_lv_maf_trim, SEG Set_lv_maf_trim          ; 0xA2188
-        DW      SOF Log_Event_f950_Dly, SEG Log_Event_f950_Dly          ; 0xA218C
+        DW      SOF Queue_LSH_Up_PWM, SEG Queue_LSH_Up_PWM          ; 0xA218C
         DW      SOF Set_Dcbd4_b06, SEG Set_Dcbd4_b06          ; 0xA2190
         DW      SOF Set_Out_FuelReq, SEG Set_Out_FuelReq          ; 0xA2194
         DW      SOF Calc_FSD_Precond_2, SEG Calc_FSD_Precond_2          ; 0xA2198
         DW      SOF Set_lv_cp_set_close_d050, SEG Set_lv_cp_set_close_d050          ; 0xA219C
-        DW      SOF Log_Event_d03c8, SEG Log_Event_d03c8          ; 0xA21A0
+        DW      SOF Queue_LS_Up_Carrier, SEG Queue_LS_Up_Carrier          ; 0xA21A0
         DW      SOF SetBits_lv_cp_set_close_508, SEG SetBits_lv_cp_set_close_508          ; 0xA21A4
-        DW      SOF Log_Event_f95e, SEG Log_Event_f95e          ; 0xA21A8
-        DW      SOF Log_Event_f62c, SEG Log_Event_f62c          ; 0xA21AC
+        DW      SOF Queue_LSH_Down, SEG Queue_LSH_Down          ; 0xA21A8
+        DW      SOF Queue_LS_Down_ReadyCheck, SEG Queue_LS_Down_ReadyCheck          ; 0xA21AC
         DW      SOF AcComp_AccIn_Tick, SEG AcComp_AccIn_Tick          ; 0xA21B0
         DW      SOF AcComp_OffDelay_Tick, SEG AcComp_OffDelay_Tick          ; 0xA21B4
         DW      SOF SetBits_lv_n_max_isa_err_e54, SEG SetBits_lv_n_max_isa_err_e54          ; 0xA21B8
-        DW      SOF Log_Event_f62d_b, SEG Log_Event_f62d_b          ; 0xA21BC
-        DW      SOF Log_Event_f96a, SEG Log_Event_f96a          ; 0xA21C0
-        DW      SOF Log_Event_f96c, SEG Log_Event_f96c          ; 0xA21C4
+        DW      SOF Queue_OBD_Set_SysFlags, SEG Queue_OBD_Set_SysFlags          ; 0xA21BC
+        DW      SOF Queue_CatHeat_State, SEG Queue_CatHeat_State          ; 0xA21C0
+        DW      SOF Queue_ER_Adapt_Mem, SEG Queue_ER_Adapt_Mem          ; 0xA21C4
         DW      SOF Set_Dc332_ef0, SEG Set_Dc332_ef0          ; 0xA21C8
         DW      SOF Imob_Ctl_Data, SEG Imob_Ctl_Data          ; 0xA21CC
         DW      SOF Imob_Ign_Delay, SEG Imob_Ign_Delay          ; 0xA21D0
         DW      SOF Imob_SetFmy_2, SEG Imob_SetFmy_2          ; 0xA21D4
         DW      SOF Reset_lv_diagcp_cdn_nok_1f8, SEG Reset_lv_diagcp_cdn_nok_1f8          ; 0xA21D8
         DW      SOF Reset_lv_err_maf_tps_ratio_2_110, SEG Reset_lv_err_maf_tps_ratio_2_110          ; 0xA21DC
-        DW      SOF Log_Event_f97a, SEG Log_Event_f97a          ; 0xA21E0
+        DW      SOF Queue_DiagCP_Evap_Counters, SEG Queue_DiagCP_Evap_Counters          ; 0xA21E0
         DW      SOF Calc_Mis_Inh_IV, SEG Calc_Mis_Inh_IV          ; 0xA21E4
-        DW      SOF Log_Event_f97e, SEG Log_Event_f97e          ; 0xA21E8
+        DW      SOF Queue_Diag_Thermostat, SEG Queue_Diag_Thermostat          ; 0xA21E8
         DW      SOF L_AE6B2, SEG L_AE6B2          ; 0xA21EC
         DW      SOF SetBits_lv_cam_ad_di_ivvt_066, SEG SetBits_lv_cam_ad_di_ivvt_066          ; 0xA21F0
         DW      SOF Set_Out_FuelReq_2, SEG Set_Out_FuelReq_2          ; 0xA21F4
         DW      SOF Diag_IGA_Dif_Max_ER, SEG Diag_IGA_Dif_Max_ER          ; 0xA21F8
         DW      SOF Reset_trt_word_40c, SEG Reset_trt_word_40c          ; 0xA21FC
-        DW      SOF Log_Event_f98a, SEG Log_Event_f98a          ; 0xA2200
+        DW      SOF Queue_LSH_Up_Loop, SEG Queue_LSH_Up_Loop          ; 0xA2200
         DW      SOF Set_lv_cp_set_close_d052, SEG Set_lv_cp_set_close_d052          ; 0xA2204
         DW      SOF Set_Df38d_c0e, SEG Set_Df38d_c0e          ; 0xA2208
         DW      SOF Set_lv_cdn_diag_maf_dif_ch_int, SEG Set_lv_cdn_diag_maf_dif_ch_int          ; 0xA220C
@@ -1970,9 +1970,9 @@ T_A2158:
         DW      SOF LS_Diag_Group_1, SEG LS_Diag_Group_1          ; 0xA2260
         DW      SOF LS_Diag_Group_2, SEG LS_Diag_Group_2          ; 0xA2264
         DW      SOF Calc_LS_Up_Carrier, SEG Calc_LS_Up_Carrier          ; 0xA2268
-        DW      SOF Set_lv_cam_ad_di_ivvt_6464, SEG Set_lv_cam_ad_di_ivvt_6464          ; 0xA226C
+        DW      SOF Task_LSH_Down, SEG Task_LSH_Down          ; 0xA226C
         DW      SOF Calc_LSH_Up_Loop, SEG Calc_LSH_Up_Loop          ; 0xA2270
-        DW      SOF Tail_f0b6b24_a9a, SEG Tail_f0b6b24_a9a          ; 0xA2274
+        DW      SOF Task_LSH_Up_PWM, SEG Task_LSH_Up_PWM          ; 0xA2274
         DW      SOF LS_Down_ReadyCheck, SEG LS_Down_ReadyCheck          ; 0xA2278
         DW      SOF CanPurge_Ctl_Entry, SEG CanPurge_Ctl_Entry          ; 0xA227C
         DW      SOF CanPurge_Calc_PWM_Prs, SEG CanPurge_Calc_PWM_Prs          ; 0xA2280
@@ -2018,7 +2018,7 @@ T_A2158:
         DW      SOF IVVT_MesStep_Start, SEG IVVT_MesStep_Start          ; 0xA2320
         DW      SOF Build_DAQ_SignalList, SEG Build_DAQ_SignalList          ; 0xA2324
         DW      SOF Task_TI_Reset, SEG Task_TI_Reset          ; 0xA2328
-        DW      SOF Log_Event_fd62, SEG Log_Event_fd62          ; 0xA232C
+        DW      SOF Task_Queue_Requests, SEG Task_Queue_Requests          ; 0xA232C
         DW      SOF L_A53AE, SEG L_A53AE          ; 0xA2330
         ; the bootloader's K-line handlers
         DW      SOF BL_Kline_OnTxBufIrq, SEG BL_Kline_OnTxBufIrq          ; 0xA2334

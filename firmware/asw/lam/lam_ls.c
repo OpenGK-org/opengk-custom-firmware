@@ -21,7 +21,7 @@
 
 void Acq_LS_Up_Voltage(void) __asm__("ACQ_LS_UP_VOLTAGE");
 void Calc_LS_Up_Carrier(void) __asm__("CALC_LS_UP_CARRIER");
-void Log_Event_d03c8(void) __asm__("LOG_EVENT_D03C8");
+void Queue_LS_Up_Carrier(void) __asm__("QUEUE_LS_UP_CARRIER");
 
 #define W(k) (*(unsigned *)(bank + (k)))
 #define SW(k) (*(int *)(bank + (k)))
@@ -178,7 +178,7 @@ void Calc_LS_Up_Carrier(void)
         ZS_U16(tmr_ls_tco_st) = 0;
 }
 
-void Log_Event_d03c8(void)
+void Queue_LS_Up_Carrier(void)
 {
     evlog(0x14);
     ZS_U16(tmr_ls_up_carrier) = 1;

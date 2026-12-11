@@ -1,9 +1,9 @@
 /*
- * Front O2 heater PWM output and two event log entries. Replaces
+ * Front O2 heater PWM output and the timers that queue its tasks. Replaces
  * lo_f0b6b24.a66. Set_LSH_Up_PWM is near (RET): lsh/lsh_dur.c calls it
- * with CALLA, in the same segment. The Log_Event_* functions and the tail
- * are called from the event table (evlog.h); callers read no registers
- * afterwards (tools/callers.py).
+ * with CALLA, in the same segment. The Queue_* functions are called from
+ * the timer table, Task_LSH_Up_PWM from the event table (evlog.h); callers
+ * read no registers afterwards (tools/callers.py).
  */
 #include "zone_syms.h"
 #include "cal.h"
@@ -11,19 +11,19 @@
 #include "evlog.h"
 #include "asw/lo/lo.h"
 
-void Tail_f0b6b24_a9a(void) __asm__("TAIL_F0B6B24_A9A");
-void Log_Event_f98a(void) __asm__("LOG_EVENT_F98A");
-void Log_Event_f950_Dly(void) __asm__("LOG_EVENT_F950_DLY");
+void Task_LSH_Up_PWM(void) __asm__("TASK_LSH_UP_PWM");
+void Queue_LSH_Up_Loop(void) __asm__("QUEUE_LSH_UP_LOOP");
+void Queue_LSH_Up_PWM(void) __asm__("QUEUE_LSH_UP_PWM");
 
 #define lshpwm_up lsh_up_bank_1_lshpwm_up
 #define v_efc     lsh_up_bank_1_v_efc_lsh_up
 
-void Tail_f0b6b24_a9a(void)
+void Task_LSH_Up_PWM(void)
 {
     Set_LSH_Up_PWM();
 }
 
-void Log_Event_f98a(void)
+void Queue_LSH_Up_Loop(void)
 {
     ZS_U16(tmr_lsh_up_loop) = 1;
     evlog(0x16);
@@ -31,7 +31,7 @@ void Log_Event_f98a(void)
 
 /* the event once the delay counter at C247H, counted down here, has not
    run out yet (the counter wraps below 0) */
-void Log_Event_f950_Dly(void)
+void Queue_LSH_Up_PWM(void)
 {
     unsigned char c = ZS_U8(g_c247);
 

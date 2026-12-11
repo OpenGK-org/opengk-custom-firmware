@@ -19,9 +19,9 @@
 #include "evlog.h"
 
 void OBD_Set_SysFlags(void) __asm__("OBD_SET_SYSFLAGS");
-void Log_Event_f62d_b(void) __asm__("LOG_EVENT_F62D_B");
+void Queue_OBD_Set_SysFlags(void) __asm__("QUEUE_OBD_SET_SYSFLAGS");
 void Calc_ER_Adapt_Mem(void) __asm__("CALC_ER_ADAPT_MEM");
-void Log_Event_f96c(void) __asm__("LOG_EVENT_F96C");
+void Queue_ER_Adapt_Mem(void) __asm__("QUEUE_ER_ADAPT_MEM");
 
 #define carb lv_carb_err
 #define FF(i) (*(unsigned char *)(0xC3DBU + (i)))                  /* the fault memory list */
@@ -114,13 +114,13 @@ static void enqueue(unsigned char ev)
     evlog(ev);
 }
 
-void Log_Event_f62d_b(void)
+void Queue_OBD_Set_SysFlags(void)
 {
     enqueue(0x2C);
     ZS_U16(tmr_obd_sys_flags) = 5;
 }
 
-void Log_Event_f96c(void)
+void Queue_ER_Adapt_Mem(void)
 {
     ZS_U16(tmr_er_adapt_mem) = 1;
     enqueue(0x2E);

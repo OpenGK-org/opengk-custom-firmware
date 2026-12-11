@@ -1,7 +1,7 @@
 /*
  * Catalyst heating: coordination, heating state and the MAF integral during
  * heating. Replaces ch.a66. Callers read no registers afterwards
- * (tools/callers.py); Log_Event_f96a is called from the event table
+ * (tools/callers.py); Queue_CatHeat_State is called from the timer table
  * (evlog.h).
  */
 #include <c166.h>
@@ -12,7 +12,7 @@
 #include "asw/asw.h"
 #include "bits.h"
 
-void Log_Event_f96a(void) __asm__("LOG_EVENT_F96A");
+void Queue_CatHeat_State(void) __asm__("QUEUE_CATHEAT_STATE");
 void Calc_CatHeat_State_2(void) __asm__("CALC_CATHEAT_STATE_2");
 
 #define t_ti   ZS_U16(lv_cat_f6fc)     /* heating time left, injection */
@@ -55,7 +55,7 @@ void CatHeat_Coord(void)
     ch_tmr = 1;
 }
 
-void Log_Event_f96a(void)
+void Queue_CatHeat_State(void)
 {
     ch_tmr = 1;
     evlog(0x2D);

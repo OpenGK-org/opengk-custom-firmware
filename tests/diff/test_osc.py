@@ -55,9 +55,9 @@ def inputs(rng):
 
 
 TESTS = [Case("OBD_Set_SysFlags", inputs, returns=(), runs=5000),
-         Case("Log_Event_f62d_b", inputs, returns=(), runs=500),
+         Case("Queue_OBD_Set_SysFlags", inputs, returns=(), runs=500),
          Case("Calc_Drv0_Er_Osc", inputs, returns=(), runs=6000),
          Case("Calc_ER_Adapt_Mem", inputs, returns=(), runs=2000),
          Case("Calc_ER_Adapt_State", inputs, returns=(), runs=2000),
-         Case("Log_Event_f96c", inputs, returns=(), runs=500),
+         Case("Queue_ER_Adapt_Mem", inputs, returns=(), runs=500),
          Case("ClrBits_lv_carb_err_0ba", inputs, returns=(), runs=50)]

@@ -13,7 +13,7 @@ the bootloader since it is being rewritten, Phase 4); the region mask's bits, lv
 lists' states and their ODTs, the CCP calls' state (kwp_c369, kwp_c368)
 random or the values looked for. The callees (the region and CRC
 checks, Interp_Scale_Buffer, the bootloader's session check) as they
-are. KWP_Init_Resp and Log_Event_fd62 (far): their flags random, the
+are. KWP_Init_Resp and Task_Queue_Requests (far): their flags random, the
 event queues full or not. Interp_Scale_Buffer's calls are recorded:
 it writes the flash, which isn't compared. The word at 0A0CE2H (the
 identification record's page) is patched to the original's 28H in both
@@ -152,4 +152,4 @@ def log(rng):
 
 TESTS = [Case("KWP_Flash_Svc_Dispatch", svc, returns=(), runs=20000, watch=("INTERP_SCALE_BUFFER",)),
          Case("KWP_Init_Resp", init, returns=(), runs=1000),
-         Case("Log_Event_fd62", log, returns=(), runs=500)]
+         Case("Task_Queue_Requests", log, returns=(), runs=500)]

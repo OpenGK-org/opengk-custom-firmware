@@ -209,10 +209,14 @@ L_A40EC:                 ; 0xa40ec
 
 ; ======== Sched_Main_Loop  (@0xa40ee) ========
         ; ------------------------------------------------------------
-        ; The scheduler's background loop; it never returns. On each tick (sched_flags bit 4) it
-        ; runs the tick's own work and queues its tasks, and counts down the software timers
-        ; (tmr_* at 0F93CH-0F994H, in four groups: 1, 11, 25 and 8), calling the function at
-        ; 0A2164H + 2 * (timer - 0F93CH) for each one that reaches 0. Between ticks it runs one
+        ; The scheduler's background loop; it never returns. The tick (sched_flags bit 4) is set
+        ; every fifth MAF sample (div_maf_tick, sys_call.a66), every 5 ms. On each tick it runs
+        ; that tick's work and queues its tasks, every 2nd (div_sched_fast, 10 ms), 20th
+        ; (div_sched_med, 100 ms) and 200th (div_sched_slow, 1 s) those of the slower levels, and
+        ; counts down the software timers of each level (tmr_* at 0F93CH-0F994H: 1 at 5 ms, 11 at
+        ; 10 ms, 25 at 100 ms, 8 at 1 s), calling the function at 0A2164H + 2 * (timer - 0F93CH)
+        ; for each one that reaches 0. The periods follow from the units: c_t_efp (0.1 s) arms a
+        ; 100 ms timer, and tmr_trt, re-armed with 360 at 1 s, counts trt_word in 0.1 h. Between ticks it runs one
         ; queued task at a time (the high ring first, then middle, then low) from the table at
         ; 0A2218H + 4 * code, or, with all three empty, counts ctr_cpu_idle (the CPU load) and
         ; steps Diag_CRC16. (Was named Calc_CPU_Load_Idle.)

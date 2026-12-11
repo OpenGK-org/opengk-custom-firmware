@@ -1,6 +1,6 @@
 """asw/lsh/lsh_di.c against the assembly it replaced (lsh_di.a66).
 
-Set_lv_cam_ad_di_ivvt_6464 (far, from the task table): lv_cam_ad_di_ivvt
+Task_LSH_Down (far, from the task table): lv_cam_ad_di_ivvt
 random (bit 12 the call's half, bit 11 the factor's saturation), conf_lam
 2 or not; the state word 0-6 or random; the battery around its limit, the
 catalyst temperature and the resistance around theirs; the preheat time
@@ -66,4 +66,4 @@ def inputs(rng):
             "cal": c}
 
 
-TESTS = [Case("Set_lv_cam_ad_di_ivvt_6464", inputs, returns=(), runs=6000)]
+TESTS = [Case("Task_LSH_Down", inputs, returns=(), runs=6000)]

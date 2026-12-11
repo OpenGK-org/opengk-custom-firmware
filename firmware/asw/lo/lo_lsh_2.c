@@ -1,7 +1,7 @@
 /*
  * Front O2 sensor heater: init, state and PWM. Replaces lo_lsh_2.a66.
- * Callers read no registers afterwards (tools/callers.py); Log_Event_f95e
- * is called from the event table (evlog.h).
+ * Callers read no registers afterwards (tools/callers.py); Queue_LSH_Down
+ * is called from the timer table (evlog.h).
  */
 #include "zone_syms.h"
 #include "cal.h"
@@ -9,7 +9,7 @@
 #include "evlog.h"
 #include "asw/lo/lo.h"
 
-void Log_Event_f95e(void) __asm__("LOG_EVENT_F95E");
+void Queue_LSH_Down(void) __asm__("QUEUE_LSH_DOWN");
 
 #define state     lsh_up_bank_1_state_lsh_up
 #define v_efc     lsh_up_bank_1_v_efc_lsh_up
@@ -21,7 +21,7 @@ static void set_share(void)
     pwm_share = (unsigned)((unsigned long)((unsigned)pwm << 8) * 0x493E >> 16);
 }
 
-void Log_Event_f95e(void)
+void Queue_LSH_Down(void)
 {
     ZS_U16(tmr_lsh_down) = 5;
     evlog(0x15);

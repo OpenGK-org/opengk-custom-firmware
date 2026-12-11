@@ -13,7 +13,7 @@ void Reset_state_rbm_tia_plaus_16e(void) __asm__("RESET_STATE_RBM_TIA_PLAUS_16E"
 /* plaus_tps.c */
 void Diag_MAF_TPS_Plaus_1(void) __asm__("DIAG_MAF_TPS_PLAUS_1");
 void Diag_MAF_TPS_Plaus_2(void) __asm__("DIAG_MAF_TPS_PLAUS_2");
-void Log_Event_f94a(void) __asm__("LOG_EVENT_F94A");
+void Queue_DiagCP_Task_Group(void) __asm__("QUEUE_DIAGCP_TASK_GROUP");
 
 /* plaus_vls.c */
 void Calc_RBM_VLS_Up_Plaus(void) __asm__("CALC_RBM_VLS_UP_PLAUS");

@@ -45,4 +45,4 @@ def inputs(rng):
 
 TESTS = [Case("Imob_Ctl_Data", inputs, returns=(), runs=3000),
          Case("Imob_State_Tick", inputs, returns=(), runs=4000),
-         Case("Log_Event_f948", inputs, returns=(), runs=300)]
+         Case("Queue_Imob_Comms_Check", inputs, returns=(), runs=300)]

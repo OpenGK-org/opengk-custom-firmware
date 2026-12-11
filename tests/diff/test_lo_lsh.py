@@ -15,7 +15,7 @@ def inputs(rng):
 
 
 TESTS = [
-    Case("Log_Event_f62c", inputs, returns=(), runs=1000),
+    Case("Queue_LS_Down_ReadyCheck", inputs, returns=(), runs=1000),
     Case("LSH_Down_Heater_Start", inputs, returns=(), runs=1000),
     Case("Calc_LSH_Down_PWM", inputs, returns=(), runs=200),
     Case("Calc_LSH_Down_Ctl", inputs, returns=(), runs=200),

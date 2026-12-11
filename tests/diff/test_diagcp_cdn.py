@@ -5,7 +5,7 @@ diagnosis state 0-12 or random, eol_state 1 or not, the purge state 0, 3,
 4 or random; the minimum air temperature, the EOL purge value, the
 vehicle speed, the times, the tank pressure and the purge values on their
 limits, and in a third of the runs every start condition met but one on
-its limit; the ring indexes of Log_Event_f97a 0-31, equal or one apart.
+its limit; the ring indexes of Queue_DiagCP_Evap_Counters 0-31, equal or one apart.
 """
 import os
 import sys
@@ -138,6 +138,6 @@ def inputs(rng):
     return v
 
 
-TESTS = [Case("Log_Event_f97a", inputs, returns=(), runs=300),
+TESTS = [Case("Queue_DiagCP_Evap_Counters", inputs, returns=(), runs=300),
          Case("DiagCP_IntrState", inputs, returns=("RL4",), near=True, runs=4000),
          Case("DiagCP_CDN_Check", inputs, returns=(), near=True, runs=8000)]
