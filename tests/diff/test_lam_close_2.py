@@ -1,7 +1,7 @@
 """asw/lam/lam_close_2.c against the assembly it replaced (lam_close_2.a66).
 
 p_lam_bank1 points to a RAM buffer (0D600H) with the delay at +24H often
-0/1 and the word at +0AH often negative; the stop time lv_cp_cf94 often
+0/1 and the word at +0AH often negative; the stop time t_lam_stop often
 0/1, ti_add_wf around the map's maxima; the flag words random.
 """
 import os
@@ -20,7 +20,7 @@ def inputs(rng):
     v = {ram("p_lam_bank1"): P.to_bytes(2, "little"),
          P + 0x0A: rng.choice((0x8000, 0xFFFF, 0, 5, rng.getrandbits(16))).to_bytes(2, "little"),
          P + 0x24: rng.choice((0, 1, 2, rng.getrandbits(16))).to_bytes(2, "little"),
-         ram("lv_cp_cf94"): rng.choice((0, 1, 2, rng.getrandbits(16))).to_bytes(2, "little"),
+         ram("t_lam_stop"): rng.choice((0, 1, 2, rng.getrandbits(16))).to_bytes(2, "little"),
          ram("ti_add_wf"): rng.choice((0, 0x8000, 0x7FFF, rng.randrange(0, 0x800),
                                        -rng.randrange(0, 0x800) & 0xFFFF,
                                        rng.getrandbits(16))).to_bytes(2, "little")}

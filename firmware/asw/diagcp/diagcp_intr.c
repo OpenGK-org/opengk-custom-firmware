@@ -171,7 +171,7 @@ void _near DiagCP_CDN_Check(void)
     }
     cdn_state_diagcp = DiagCP_IntrState();
     /* the end-of-line test starts at once */
-    if (!(eol_state_diagcp == 1 && cdn_state_diagcp == 0 && cp_state != 0 && t_ast > ZS_U16(lv_ti_cf16) &&
+    if (!(eol_state_diagcp == 1 && cdn_state_diagcp == 0 && cp_state != 0 && t_ast > ZS_U16(t_ast_min_cp) &&
           dtp_sword < c_dtp_max_diagcp && dtp_sword > c_dtp_min_diagcp)) {
         if (state_diagcp != 0 || cdn_state_diagcp != 0 || maf_fac_alti_mmv < c_maf_fac_alti_max_diagcp ||
             tco <= c_ti_tco_ad_min || t_ast < c_t_min_diagcp || t_pl_diagcp != 0 ||

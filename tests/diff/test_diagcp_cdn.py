@@ -64,7 +64,7 @@ def inputs(rng):
     tast = rng.getrandbits(16)
     v[ram("t_ast")] = w(tast)
     c[cal("c_t_min_diagcp")] = w(near(rng, tast))
-    v[ram("lv_ti_cf16")] = w(near(rng, tast))
+    v[ram("t_ast_min_cp")] = w(near(rng, tast))
     dtp = rng.randint(-0x400, 0x400)
     v[ram("dtp_sword")] = w(dtp)
     c[cal("c_dtp_max_diagcp")] = w(rng.choice((dtp, dtp + 1, dtp + 0x100, rng.getrandbits(16))))

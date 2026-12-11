@@ -54,7 +54,7 @@ def inputs(rng):
          ram("amp_ad"): w(rng.getrandbits(16)), ram("amp"): w(rng.getrandbits(16)),
          ram("seg_ctr_amp_ad"): w(rng.choice((seg, seg - 1, rng.getrandbits(16)))),
          ram("seg_ctr_amp_ad_pl"): w(rng.choice((segpl - 1, 0, rng.getrandbits(16)))),
-         ram("ar_red_dif_i_rel_hld"): w(sword(rng)), ram("lv_cp_cf90"): w(sword(rng)),
+         ram("ar_red_dif_i_rel_hld"): w(sword(rng)), ram("lam_mv_lpf_save"): w(sword(rng)),
          ram("tco"): b(rng.getrandbits(8)), ram("lam_bank_1_lam_up_lam_up_carrier"): w(rng.getrandbits(16)),
          ram("maf_kgh"): w(rng.getrandbits(16)), ram("maf_kgh_mmv"): w(rng.getrandbits(16)),
          ram("ar_red_bas_mmv"): w(rng.getrandbits(16)), ram("map_drv1"): w(sword(rng)),
@@ -90,7 +90,7 @@ def inputs(rng):
         v[ram("state_lam_ctl")] = w(int.from_bytes(v[ram("state_lam_ctl")], "little") | 0x20)
         v[ram("lv_inh_fsd_cp")] = w(int.from_bytes(v[ram("lv_inh_fsd_cp")], "little") & ~0x20)
         v["cal"].update({cal("c_ti_lam_maf_puls_min"): w(lo), cal("c_ti_lam_maf_puls_max"): w(hi)})
-        v[ram("lv_cp_cf90")] = w(rng.choice((lo, hi)) + rng.randint(-1, 1))
+        v[ram("lam_mv_lpf_save")] = w(rng.choice((lo, hi)) + rng.randint(-1, 1))
     return v
 
 

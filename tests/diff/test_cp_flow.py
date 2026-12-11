@@ -4,7 +4,7 @@ Calc_MAF_Cyl_Delay: the air mass, its delay states and filter random, the
 time constant curve constant in some runs. CanPurge_Calc_FuelFlow: the
 lambda deviation and filtered air mass random, the delay counter 0, 1 or
 random, the fuel flow negative in some runs, the purge air mass 0 or not,
-cl's limit on its value, the pressure and lv_cp_cf10 on their limits.
+cl's limit on its value, the pressure and cp_fuel_lim on their limits.
 """
 import os
 import sys
@@ -28,7 +28,7 @@ def inputs(rng):
     prs = rng.randint(-0x4000, 0x4000)
     v = {ram("lam_sum_cp"): b(rng.choice((0, 0, 1, rng.getrandbits(8)))),
          ram("maf_cps_dly_2_mmv"): w(rng.choice((0, rng.getrandbits(16), rng.getrandbits(8)))),
-         ram("prs_cps"): w(prs), ram("lv_cp_cf10"): w(rng.choice((0, 1, 0xFFFF, rng.getrandbits(16)))),
+         ram("prs_cps"): w(prs), ram("cp_fuel_lim"): w(rng.choice((0, 1, 0xFFFF, rng.getrandbits(16)))),
          ram("cp_state"): w(rng.choice((3, 4, rng.getrandbits(16)))),
          ram("lv_cam_ad_di_ivvt"): w(rng.getrandbits(16)),
          "cal": {cal("c_prs_max_3_cps"): w(rng.choice((prs, prs - 1, rng.getrandbits(16)))),

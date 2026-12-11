@@ -23,8 +23,8 @@ void _near CanPurge_Calc_Limits(void) __asm__("CANPURGE_CALC_LIMITS");
 
 #define act lv_cp_act
 #define carrier lam_bank_1_lam_up_lam_up_carrier
-#define t_ast_min ZS_U16(lv_ti_cf16)
-#define fuel_lim  ZS_U16(lv_cp_cf10)
+#define t_ast_min ZS_U16(t_ast_min_cp)
+#define fuel_lim  ZS_U16(cp_fuel_lim)
 #define flow_lim  ZS_U16(cp_flow_lim)
 #define flow      ZS_S16(cp_flow)
 

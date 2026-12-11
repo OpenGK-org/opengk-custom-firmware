@@ -6,7 +6,7 @@
  * delay (cycles), +0AH a signed word (negative: the wall-film check
  * applies). state_lam_ctl bit 10: delay over, bit 0: closed loop, bit 6:
  * closed once. lv_cp_set_close bit 9: wall film over its maximum (purge
- * closed), bit 10: its stop time lv_cp_cf94 taken. Callers read no
+ * closed), bit 10: its stop time t_lam_stop (ip_t_lam_stop__tco) taken. Callers read no
  * registers afterwards beyond R6-R8 (tools/callers.py).
  */
 #include <c166.h>
@@ -18,7 +18,7 @@
 #include "bits.h"
 
 #define close lv_cp_set_close
-#define t_stop ZS_U16(lv_cp_cf94)
+#define t_stop ZS_U16(t_lam_stop)
 
 /* |ti_add_wf| over the maximum at the coolant temperature (axis set) */
 static unsigned wf_max(void)
@@ -67,8 +67,8 @@ void CanPurge_Set_Close_3(void)
     } else {
         _putbit(0, state_lam_ctl, 0);
     }
-    ZS_U16(lv_cp_cf90) = (unsigned)lam_bank_1_lam_up_lam_mv_lpf;
-    ZS_U8(lv_cp_cf92) = lam_bank_1_lam_up_lam_p_ctr;
+    ZS_U16(lam_mv_lpf_save) = (unsigned)lam_bank_1_lam_up_lam_mv_lpf;
+    ZS_U8(lam_p_ctr_save) = lam_bank_1_lam_up_lam_p_ctr;
 }
 
 void ClrBits_Dfd66_a1a(void)

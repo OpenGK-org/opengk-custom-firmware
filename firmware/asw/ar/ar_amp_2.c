@@ -153,9 +153,9 @@ void Calc_AMP_Adapt(void)
             W(seg_ctr_amp_ad) = 0;
             if (!TST(rst, 6) && tco > c_tco_thd_amp_ad && (lam_bank_1_lam_up_lam_up_carrier & 1) &&
                 TST(lv_cam_ad_di_ivvt, 8) && TST(state_lam_ctl, 5) && !TST(lv_inh_fsd_cp, 5)) {
-                if (SW(lv_cp_cf90) < c_ti_lam_maf_puls_min)
+                if (SW(lam_mv_lpf_save) < c_ti_lam_maf_puls_min)
                     amp_ad_dif = c_amp_dif_ti_lam_neg;
-                else if (SW(lv_cp_cf90) > c_ti_lam_maf_puls_max)
+                else if (SW(lam_mv_lpf_save) > c_ti_lam_maf_puls_max)
                     amp_ad_dif = c_amp_dif_ti_lam_pos;
                 else
                     amp_ad_dif = 0;

@@ -15,7 +15,7 @@ from difftest import Case                                      # noqa: E402
 
 REF = "1e521a8"     # last commit with the assembly version
 
-WORDS = ("lv_ti_cf16", "t_ast", "t_cp", "t_cp_ad_1", "cl_mmv", "lv_cp_cf10", "cp_flow_lim",
+WORDS = ("t_ast_min_cp", "t_ast", "t_cp", "t_cp_ad_1", "cl_mmv", "cp_fuel_lim", "cp_flow_lim",
          "lam_bank_1_lam_up_ti_lam", "prs_cps", "cl_mmv_norm_purge_end",
          "lam_bank_1_lam_up_lam_up_carrier", "cp_flow", "lam_bank_1_lam_up_lam_mv")
 FLAGS = ("lv_cp_act", "lv_fcut_fast", "state_out_act", "lv_act_diagcps", "lv_cp_set_close",

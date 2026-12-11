@@ -5,7 +5,7 @@ CALLA, its table reached the arms with JMPI). cp_state 0-7 or random,
 cp_tra_state 0, 1, 3, 4, 12 or random; the flow around its limit, the
 requested value (cp_vsmdl_8, or the minimum's map when cp_vsmdl_7 is 0)
 and the steps (their curves constant in some runs); the purge's fuel flow
-around lv_cp_cf10; the lambda difference around the correction band (inverted in some runs) and
+around cp_fuel_lim; the lambda difference around the correction band (inverted in some runs) and
 the disturbance limit; the disturbance count around its maximum; cl_mmv
 around cl_mmv_old; the ramp's wait timer on its limit; lv_fcut_fast
 random.
@@ -62,8 +62,8 @@ def inputs(rng):
          ram("cp_vsmdl_7"): w(rng.choice((0, 0, rng.getrandbits(16)))),
          ram("cp_vsmdl_8"): w(rng.choice((rel, rel + up, rel - dn, rel + up + 1, rel - dn - 1,
                                           rng.getrandbits(16)))),
-         ram("lv_cp_cf10"): w(cf10), ram("fuel_flow_cp"): w(near(rng, cf10)),
-         ram("lv_cp_cf92"): b(cf92), ram("lam_p_sum_cp"): b(ps),
+         ram("cp_fuel_lim"): w(cf10), ram("fuel_flow_cp"): w(near(rng, cf10)),
+         ram("lam_p_ctr_save"): b(cf92), ram("lam_p_sum_cp"): b(ps),
          ram("lam_bank_1_lam_up_ti_lam"): w(lam), ram("cp_flow"): w(lam + off),
          ram("ti_lam_cp_mmv"): w(rng.choice((lam, rng.getrandbits(16)))),
          ram("cl_mmv"): w(cl), ram("cl_mmv_old"): w(near(rng, cl)),

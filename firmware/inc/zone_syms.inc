@@ -1420,9 +1420,9 @@ maf_cyl_old                  EQU  0C6BCH
 maf_cyl_old2                 EQU  0C6BEH
 ;@a2l MEASUREMENT SWORD conv=cv_kg_per_h_5 fmt=7.4
 fuel_flow_cp                 EQU  0C6C0H
-lv_maf_c6c2                  EQU  0C6C2H
-lv_maf_c6c4                  EQU  0C6C4H
-lv_maf_c6c6                  EQU  0C6C6H
+t_dly_maf_cyl                EQU  0C6C2H
+t_dly_maf_cyl_sq             EQU  0C6C4H
+t_dly_maf_cyl_den            EQU  0C6C6H
 ;@a2l MEASUREMENT UWORD conv=cv_pct_4 fmt=6.3
 cppwm                        EQU  0C6C8H
 ;@a2l MEASUREMENT UWORD conv=cv_pct_4 fmt=6.3
@@ -2754,11 +2754,11 @@ ccp_cf0a                     EQU  0CF0AH
 ;@a2l MEASUREMENT SWORD conv=cv_none_76
 cp_t_state                   EQU  0CF0CH
 cp_flow                      EQU  0CF0EH
-lv_cp_cf10                   EQU  0CF10H
+cp_fuel_lim                  EQU  0CF10H
 cp_flow_lim                  EQU  0CF12H
 ;@a2l MEASUREMENT UWORD conv=cv_s fmt=4.0
 t_cp                         EQU  0CF14H
-lv_ti_cf16                   EQU  0CF16H
+t_ast_min_cp                 EQU  0CF16H
 ;@a2l MEASUREMENT UWORD conv=cv_s fmt=4.0
 t_cp_ad_1                    EQU  0CF18H
 ;@a2l MEASUREMENT UWORD conv=cv_none fmt=5.0
@@ -2840,9 +2840,9 @@ ctr_cdn_rbm_tia_plaus        EQU  0CF88H
 ;@a2l MEASUREMENT UWORD conv=cv_s fmt=6.1
 t_dly_isapwm_diag            EQU  0CF8CH
 lv_iga_cf8e                  EQU  0CF8EH
-lv_cp_cf90                   EQU  0CF90H
-lv_cp_cf92                   EQU  0CF92H
-lv_cp_cf94                   EQU  0CF94H
+lam_mv_lpf_save              EQU  0CF90H
+lam_p_ctr_save               EQU  0CF92H
+t_lam_stop                   EQU  0CF94H
 ;@a2l MEASUREMENT UWORD conv=cv_none_21 fmt=6.3
 lamb_sp                      EQU  0CF96H
 ;@a2l MEASUREMENT UWORD conv=cv_pct fmt=5.2

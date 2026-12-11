@@ -231,7 +231,7 @@ void _near CanPurge_Calc_Flow_3(void)
 
 void _near CanPurge_Calc_Flow(void)
 {
-    if (!TST(fast, 12) && rel_flow_cps <= ZS_U16(cp_flow_lim) && fuel_flow_cp <= ZS_S16(lv_cp_cf10)) {
+    if (!TST(fast, 12) && rel_flow_cps <= ZS_U16(cp_flow_lim) && fuel_flow_cp <= ZS_S16(cp_fuel_lim)) {
         unsigned fac;
 
         Get_IP_Word_Y_Axis(CAL_AT(ldp_cl_mmv_ip_rel_flow_fac_cp), cl_mmv);
@@ -242,11 +242,11 @@ void _near CanPurge_Calc_Flow(void)
     } else {
         _putbit(1, fast, 12);
         if (lam_p_sum_cp == 0)
-            lam_p_sum_cp = ZS_U8(lv_cp_cf92);
+            lam_p_sum_cp = ZS_U8(lam_p_ctr_save);
         old_min();
     }
     lam_dif(Sat_Sub_S16(ZS_S16(cp_flow), lam_bank_1_lam_up_ti_lam));
-    if (TST(fast, 12) && (unsigned char)(ZS_U8(lv_cp_cf92) - lam_p_sum_cp) >= c_lam_p_ctr_max_cp) {
+    if (TST(fast, 12) && (unsigned char)(ZS_U8(lam_p_ctr_save) - lam_p_sum_cp) >= c_lam_p_ctr_max_cp) {
         /* the disturbance's count is up: its injection time if rich */
         if (lam_dif_cp > 0) {
             _putbit(1, fast, 6);
@@ -277,8 +277,8 @@ void _near CanPurge_Calc_Flow(void)
 
 void _near CanPurge_Calc_LamDif(void)
 {
-    if (ZS_S16(lv_cp_cf10) > 0)
-        rel_flow_cps = MulDiv_U16_Round_Sat(ZS_U16(lv_cp_cf10), 0x40, Mul_U16_Hi(maf_cyl, cl_mmv));
+    if (ZS_S16(cp_fuel_lim) > 0)
+        rel_flow_cps = MulDiv_U16_Round_Sat(ZS_U16(cp_fuel_lim), 0x40, Mul_U16_Hi(maf_cyl, cl_mmv));
     else
         rel_flow_cps = 0;
     Calc_MAF_Cyl_Delay();
@@ -333,13 +333,13 @@ void _near Calc_MAF_Cyl_Delay(void)
 
     Get_IP_Word_Y_Axis(CAL_AT(ldpm_maf_cyl_ip_rel_flow_inc_cp), maf_cyl);
     t = Get_IP_Word_2D_Table(CAL_AT(ip_t_dly_cp__maf_cyl));
-    U16(lv_maf_c6c2) = t;
-    U16(lv_maf_c6c4) = MULT(t >> 1, t >> 1, 0xC000);
-    U16(lv_maf_c6c6) = Sat_Add_U16_FFFF((U16(lv_maf_c6c2) >> 6) + 0x10, U16(lv_maf_c6c4));
-    k1 = Div_Frac_U16_Q16(Sat_Add_S16_v2(U16(lv_maf_c6c4), Sat_Sub_S16_v2(0x10, U16(lv_maf_c6c2) >> 6)),
-                          U16(lv_maf_c6c6));
+    U16(t_dly_maf_cyl) = t;
+    U16(t_dly_maf_cyl_sq) = MULT(t >> 1, t >> 1, 0xC000);
+    U16(t_dly_maf_cyl_den) = Sat_Add_U16_FFFF((U16(t_dly_maf_cyl) >> 6) + 0x10, U16(t_dly_maf_cyl_sq));
+    k1 = Div_Frac_U16_Q16(Sat_Add_S16_v2(U16(t_dly_maf_cyl_sq), Sat_Sub_S16_v2(0x10, U16(t_dly_maf_cyl) >> 6)),
+                          U16(t_dly_maf_cyl_den));
     a = Mul_S16_Hi(Sat_Sub_S16_v2(maf_cyl, maf_cyl_dly_old), k1);
-    k2 = Div_Q16_Round(Sat_Sub_S16_v2(0x10, U16(lv_maf_c6c4)), U16(lv_maf_c6c6) << 1);
+    k2 = Div_Q16_Round(Sat_Sub_S16_v2(0x10, U16(t_dly_maf_cyl_sq)), U16(t_dly_maf_cyl_den) << 1);
     b = Mul_Q14_Sat_S16(Sat_Sub_S16_v2(maf_cyl_old, maf_cyl_dly), k2);
     maf_cyl_dly_old = maf_cyl_dly;
     maf_cyl_dly = Sat_Add_S16_v2(maf_cyl_old2, Sat_Add_S16(a, b));
@@ -364,7 +364,7 @@ void _near CanPurge_Calc_FuelFlow(void)
         x = Div_Frac_U16_Q16(fuel_flow_cp >> 2, maf_cps_dly_2_mmv);
         cl = x < c_cl_max_cp ? x : c_cl_max_cp;
     }
-    if (TST(lv_cam_ad_di_ivvt, 8) && prs_cps > c_prs_max_3_cps && (int)U16(lv_cp_cf10) > 0) {
+    if (TST(lv_cam_ad_di_ivvt, 8) && prs_cps > c_prs_max_3_cps && (int)U16(cp_fuel_lim) > 0) {
         unsigned crlc;
 
         Get_IP_Byte_Y_Axis(CAL_AT(ldpm_n_32_ip_rel_flow_min_cps), n_32);
