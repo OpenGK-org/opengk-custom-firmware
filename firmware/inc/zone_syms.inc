@@ -3469,8 +3469,8 @@ bl_mem_len_hi                EQU  0E7CCH
 bl_mem_addr                  EQU  0E7CEH
 bl_mem_addr_hi               EQU  0E7D0H
 bl_addr_size                 EQU  0E7D2H
-kwp_e7d4                     EQU  0E7D4H
-kwp_e7d6                     EQU  0E7D6H
+bl_mem_p_unlocked            EQU  0E7D4H
+bl_mem_p_nrc                 EQU  0E7D6H
 msk_cyl_tipr                 EQU  0E7E0H
 ;@a2l MEASUREMENT UBYTE conv=cv_rpm fmt=4.0
 imob_data_ctl_n_32_imob      EQU  0E7E2H

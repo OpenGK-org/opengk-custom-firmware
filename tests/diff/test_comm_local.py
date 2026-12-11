@@ -53,9 +53,9 @@ def addr(rng, size):
 def common(rng):
     return {ram("kwp_nrc"): b(rng.getrandbits(8)), ram("kwp_lid_len"): b(rng.getrandbits(8)),
             ram("kwp_lid_desc_ptr"): w(rng.getrandbits(16)), ram("kwp_comms_flags"): w(rng.getrandbits(16)),
-            ram("kwp_buf_base"): w(BUF), ram("kwp_e7d6"): w(0xE661),
+            ram("kwp_buf_base"): w(BUF), ram("bl_mem_p_nrc"): w(0xE661),
             # the security bits the range check reads through 0E7D4H: in RAM
-            ram("kwp_e7d4"): w(0xE65D), ram("secacc_unlocked_bits"): b(rng.getrandbits(8)),
+            ram("bl_mem_p_unlocked"): w(0xE65D), ram("secacc_unlocked_bits"): b(rng.getrandbits(8)),
             ram("bl_addr_size"): b(rng.choice((1, 2, 3, 4))), ram("kwp_record_fmt"): b(rng.getrandbits(8)),
             # the region table's page and count as the original has them (the reference
             # commit still built 2AH there, from a word misread as a code pointer)

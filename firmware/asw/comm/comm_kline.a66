@@ -161,10 +161,10 @@ KWP_Session_Setup:
         MOV kwp_dyndef_len,ZEROS
         MOV R2,#DATA16 0E65DH
         EXTP #03H, #01H
-        MOV DPP0:kwp_e7d4,R2
+        MOV DPP0:bl_mem_p_unlocked,R2
         MOV R3,#DATA16 0E661H
         EXTP #03H, #01H
-        MOV DPP0:kwp_e7d6,R3
+        MOV DPP0:bl_mem_p_nrc,R3
         MOVB RL4,#03H
         EXTP #03H, #01H
         MOVB DPP0:bl_addr_size,RL4
