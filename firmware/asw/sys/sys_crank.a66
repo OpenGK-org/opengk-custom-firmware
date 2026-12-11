@@ -1,7 +1,25 @@
 ; asw/sys/sys_crank.a66
-; The crank and cam interrupts: CC14 (the cam edges, the cam-only start), CC24's tooth chain and
-; the segment period. The serial port's interrupt-control resets, once here, are C since
+; The crank and cam interrupts. The serial port's interrupt-control resets, once here, are C since
 ; 2026-12-06 (sys_s0_rst.c).
+;
+; CC14INT_handler, the cam edge (P2.14), works three ways. Running on the cam alone (crk_lih_act):
+; the cam edge's T1 time (cam_edge_t_*) and the teeth since the other edge give the tooth period
+; (cam_tooth_t) and the segment's (seg_period_cam_*), and the angle clock (T6, CAPREL, PEC 4 for
+; cam_teeth_next teeth) runs from them; a period outside 16H-186AH or a ratio to the last outside
+; 20H-800H (Q8) stops the engine. In sync (syn_eng): the cam position cam_1_psn_av from the tooth
+; count and the fraction of the tooth since CC15. Otherwise it counts cam edges (ctr_cam_edge_lih)
+; and, past four with the period plausible and crk_lih_inh clear, starts the engine on the cam.
+;
+; CC24INT_handler, the crank tooth compare, is a chain of continuations: each step leaves the
+; address of the next in R4 (in the handler's register bank, 0FBEAH) and the compare it waits for
+; in CC24 (Set_Output_CC24 takes both from the list at R6). Trap 60H (Trap_Crank_Restart) points it
+; at L_A7370 (the crank) or L_A7A3A (the cam-only start). The first steps measure tooth periods
+; (16H-186AH, crk_tooth_t), look for the gap by the ratio of successive periods (80H-200H a tooth,
+; 280H-380H the gap) over crk_vld_tooth_n valid teeth, and on finding it set the segment
+; (seg_nr_isr) and the capture ring's lead-in (crk_cap_prev1/2); then each segment edge takes the
+; segment period in T1 (seg_period_*, from seg_edge_t1_*) and in T5 (Meas_Seg_Period_T5), steps
+; seg_nr_isr through the table at 65EFH and arms the next compare. Every stop takes the same reset:
+; the capture and compare interrupts off, the timers stopped, stop_eng set, the periods all ones.
 $MOD167
 $SEGMENTED
 $INCLUDE (REG167.INC)
