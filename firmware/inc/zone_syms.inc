@@ -3264,10 +3264,10 @@ dtc_done_vb_high             EQU  0D652H
 dtc_done_acp                 EQU  0D660H
 trt_word_dtc_clr             EQU  0D664H
 trt_word_dtc_clr_byte_1_     EQU  0D665H
-obd_d672                     EQU  0D672H
-obd_d673                     EQU  0D673H
-obd_d674                     EQU  0D674H
-obd_d675                     EQU  0D675H
+obd_win_n_32_unt             EQU  0D672H
+obd_win_lm_unt               EQU  0D673H
+obd_win_n_32_ob              EQU  0D674H
+obd_win_lm_ob                EQU  0D675H
 obd_ff_rpm                   EQU  0D676H
 obd_ff_ti_lam                EQU  0D678H
 obd_ff_lam_ad                EQU  0D67AH
@@ -4078,8 +4078,8 @@ tq_dif_is_ad_conv_inter_hi   EQU  0F6A8H
 cppwm_ad_mem                 EQU  0F6AAH
 ;@a2l MEASUREMENT UWORD conv=cv_kg_per_h fmt=6.4
 flow_cor_cps_old             EQU  0F6ACH
-obd_f6ae                     EQU  0F6AEH
-obd_f6af                     EQU  0F6AFH
+rbm_swap_tmp                 EQU  0F6AEH
+rbm_swap_tmp_byte_1_         EQU  0F6AFH
 ;@a2l MEASUREMENT UWORD conv=cv_degcrk_20 fmt=7.3
 cam_ref_ivvt_in_1            EQU  0F6D0H
 cam_ref_ivvt_in_1_byte_1_    EQU  0F6D1H

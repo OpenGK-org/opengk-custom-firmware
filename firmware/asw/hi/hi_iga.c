@@ -131,7 +131,7 @@ void Calc_CDN_Diag_MAF_Cond(void)
         Calc_MAF_HB();
         if (!TST(lv_pl, 2) && W(cycnr_hys_pu) != 0 && --W(cycnr_hys_pu) == 0)
             B(n_hys_pu) = c_n_hys_min_puc;
-        Check_N_Window(&ZS_U8(obd_d672));
+        Check_N_Window(&ZS_U8(obd_win_n_32_unt));
         Calc_IGA_Tra_Knk();
         SeqFuelCut_CylSel();
         Calc_Inj_Pattern();

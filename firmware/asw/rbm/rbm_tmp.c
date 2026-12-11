@@ -78,7 +78,7 @@ unsigned char Calc_RBM_Ratio_Tmp(unsigned grp, unsigned char *dst)
     return 0;
 }
 
-/* the 32-byte mode 09 record: the two counters (through obd_f6ae, as the
+/* the 32-byte mode 09 record: the two counters (byte-swapped through rbm_swap_tmp, as the
    assembly), then the four groups at 4, 12, 20 and 28 */
 unsigned char OBD_Mode09_CountItems(unsigned char *dst)
 {
@@ -86,12 +86,12 @@ unsigned char OBD_Mode09_CountItems(unsigned char *dst)
 
     for (i = 0; i < 32; i++)
         dst[i] = 0;
-    ZS_U16(obd_f6ae) = ctr_cdn_obd_rbm;
-    dst[0] = ZS_U8(obd_f6af);
-    dst[1] = ZS_U8(obd_f6ae);
-    ZS_U16(obd_f6ae) = ctr_igk_cyc_rbm;
-    dst[2] = ZS_U8(obd_f6af);
-    dst[3] = ZS_U8(obd_f6ae);
+    ZS_U16(rbm_swap_tmp) = ctr_cdn_obd_rbm;
+    dst[0] = ZS_U8(rbm_swap_tmp_byte_1_);
+    dst[1] = ZS_U8(rbm_swap_tmp);
+    ZS_U16(rbm_swap_tmp) = ctr_igk_cyc_rbm;
+    dst[2] = ZS_U8(rbm_swap_tmp_byte_1_);
+    dst[3] = ZS_U8(rbm_swap_tmp);
     Calc_RBM_Ratio_Tmp(0, dst + 4);
     Calc_RBM_Ratio_Tmp(1, dst + 12);
     Calc_RBM_Ratio_Tmp(3, dst + 20);

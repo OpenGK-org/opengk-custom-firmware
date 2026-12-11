@@ -183,8 +183,8 @@ void OBD_Readiness_Grp3(void)
     if (ready_dc_ctr != 0xFF)
         ready_dc_ctr++;
     obd_sf &= 0xFFFC;
-    ZS_U8(obd_d672) = 0;
-    ZS_U8(obd_d673) = 0;
-    ZS_U8(obd_d674) = 0;
-    ZS_U8(obd_d675) = 0;
+    ZS_U8(obd_win_n_32_unt) = 0;
+    ZS_U8(obd_win_lm_unt) = 0;
+    ZS_U8(obd_win_n_32_ob) = 0;
+    ZS_U8(obd_win_lm_ob) = 0;
 }
