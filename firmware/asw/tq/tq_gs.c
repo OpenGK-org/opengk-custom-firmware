@@ -69,6 +69,9 @@ void Calc_TQ_Min_Clu(void)
         tq_min_clu = tq_st;
 }
 
+/* The defaults of words other modules read as inputs (iga_ref.c, knk_iga.c,
+   is_cat.c, scc_eff.c, tq_req.c, tqi_tq.c) that nothing else in this variant
+   writes: the lv_lam_ and lv_tq_ placeholders here stay at these values. */
 void Init_TQ_Lamb_Defaults(void)
 {
     ZS_U16(lv_lam_f74e) = 0x8000;
