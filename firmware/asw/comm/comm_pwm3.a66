@@ -6,6 +6,13 @@
 ; measuring structures (vs1_state, 0CDE0H; vs2_state, 0CDECH) are described in tps_vs.c.
 ; The counting and acknowledging ones (T1INT_handler, T8INT_handler, Reset_CC28IC_f26) are C
 ; since 2026-12-06 (comm_pwm3_rst.c).
+;
+; The software PWM outputs, each a compare that toggles its pin and re-arms itself by the period
+; less or plus the on-time: CC11 the purge solenoid (P2.11, cps_pwm_cmp), CC21 the MAF output's
+; (P8.5, maf_pwm_cmp, on T8), CC4 the immobilizer lamp (P2.4, imob_pwm_cmp), CC19 the two O2
+; heaters on P8.0/P8.1 (lshpwm_up_cmp, lshpwm_down_cmp, through the table at 65E4H). CC5 sends the
+; next cylinder's commands to the knock IC (knk_cyl_idx, knks_tx_0..4), CC29 the fuel consumption
+; output's pulses (P7.5, ctr_fco_pulse), CC12 the angle-based output on P2.12.
 $MOD167
 $SEGMENTED
 $INCLUDE (REG167.INC)
