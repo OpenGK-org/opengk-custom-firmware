@@ -2,7 +2,7 @@
 
 ProgSession_StateMachine_VbGated: bl_prog_session_state 0-5 or random,
 lv_sched_diag_inh 0, 1 or random, can_fd58 random, the engine flags
-(stop_eng, run_eng, syn_eng) 0, 1 or random, the run-on delay g_fbdc 0, 1
+(stop_eng, run_eng, syn_eng) 0, 1 or random, the run-on delay t_dly_run_on 0, 1
 or random, the voltages (maf_avg2, maf_avg: 4 x vb, v_igk) around the
 calibrated windows and the fixed ones (0EH, 9); the callees as they are,
 every call recorded in order (none takes arguments; the CP ring index and fault count in range
@@ -52,7 +52,7 @@ def session(rng):
             ram("stop_eng"): b(rng.choice((0, 0, 1, rng.getrandbits(8)))),
             ram("run_eng"): b(rng.choice((0, 1, 1, rng.getrandbits(8)))),
             ram("syn_eng"): b(rng.choice((0, 1, rng.getrandbits(8)))),
-            ram("g_fbdc"): w(rng.choice((0, 1, 2, rng.getrandbits(16)))),
+            ram("t_dly_run_on"): w(rng.choice((0, 1, 2, rng.getrandbits(16)))),
             ram("maf_avg2"): w(volt(rng, lims)), ram("maf_avg"): w(volt(rng, lims)),
             # callees reach DiagCP_Acq_Dtp and Calc_Fmy_Count, which need these in range
             ram("idx_cp_prs_ring"): b(rng.randrange(16)), ram("fmy_f_anz"): b(rng.randrange(6)),

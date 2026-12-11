@@ -9,7 +9,7 @@
  * ProgSession_StateMachine_VbGated: the battery and ignition voltages (vb,
  * v_igk), the voltage windows in can_fd58 (bit 10 a jump start, 11 and 12
  * the OBD windows, 9 the ignition on), then bl_prog_session_state 0-5 (0
- * running, 1 synchronising, 2 run-on, 3 the run-on delay g_fbdc, 4 off, 5
+ * running, 1 synchronising, 2 run-on, 3 the run-on delay t_dly_run_on, 4 off, 5
  * inhibited by the scheduler's diagnosis), which stops and re-arms the
  * injection, ignition and crank capture around a session and drives the
  * fuel pump. The session's `JMPI` table at 0A234CH (data_0xa0500.a66)
@@ -154,7 +154,7 @@ void _near L_A513E(void)
         ST = 5;
     } else if (!IGN) {
         Set_FuelPump_RunOn();
-        U16(g_fbdc) = 0xFFFF;
+        U16(t_dly_run_on) = 0xFFFF;
         ST = 3;
     } else if (U8(stop_eng) != 0) {
         EngInj_DisableOutputs();
@@ -171,7 +171,7 @@ void _near L_A519A(void)
     if (IGN) {
         Set_FuelPump_Latch_2();
         ST = 2;
-    } else if (U8(stop_eng) != 0 || U16(g_fbdc)-- == 0) {
+    } else if (U8(stop_eng) != 0 || U16(t_dly_run_on)-- == 0) {
         stop();
         FuelPump_Out_5();
         ST = 4;

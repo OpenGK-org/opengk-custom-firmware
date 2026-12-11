@@ -15,9 +15,9 @@
 #include "bits.h"
 
 #define ONE 0x8000U
-#define cdb0 ZS_U16(g_cdb0)
-#define cdb2 ZS_U16(g_cdb2)
-#define cdb4 ZS_U16(g_cdb4)
+#define PREV ZS_U16(eff_iga_min_teg_prev)     /* eff_iga_min_teg of the last call */
+#define DEC2 ZS_U16(eff_iga_min_teg_dec_2)    /* ramped down by c_min_dec_eff_iga_min_teg_2 */
+#define DEC1 ZS_U16(eff_iga_min_teg_dec_1)    /* ramped down by c_min_dec_eff_iga_min_teg_1 */
 
 void Reset_Eff_SCC(void)
 {
@@ -76,15 +76,15 @@ void Calc_Eff_SCC_Pattern(void)
     _putbit(scc_release(), lv_act_aj, 9);
 
     /* the minimum-efficiency target falls by two ramps */
-    if (cdb0 < eff_iga_min_teg) {
+    if (PREV < eff_iga_min_teg) {
         e = eff_iga_min_teg;
     } else {
-        cdb4 = Ramp_Down_U16(eff_iga_min_teg, cdb4, c_min_dec_eff_iga_min_teg_1);
-        e = Sat_Sub_U16(cdb4, eff_iga_min_teg) < c_hys_eff_iga_min_teg ? cdb4 : eff_iga_min_teg;
+        DEC1 = Ramp_Down_U16(eff_iga_min_teg, DEC1, c_min_dec_eff_iga_min_teg_1);
+        e = Sat_Sub_U16(DEC1, eff_iga_min_teg) < c_hys_eff_iga_min_teg ? DEC1 : eff_iga_min_teg;
     }
-    cdb2 = Ramp_Down_U16(e, cdb2, c_min_dec_eff_iga_min_teg_2);
-    cdb0 = eff_iga_min_teg;
-    e = Mul_Q15_Sat(Sat_Sub_U16(ONE, fac_iga_min_teg_iga_bas), cdb2);
+    DEC2 = Ramp_Down_U16(e, DEC2, c_min_dec_eff_iga_min_teg_2);
+    PREV = eff_iga_min_teg;
+    e = Mul_Q15_Sat(Sat_Sub_U16(ONE, fac_iga_min_teg_iga_bas), DEC2);
     eff_iga_min_scc = Sat_Add_U16_FFFF(Mul_Q15_Sat(eff_iga_bas_cor, fac_iga_min_teg_iga_bas), e);
     tqi_ref_iga_min_scc = Mul_Q15_Sat_Signed(
         tqi_ref, Mul_Q15_Sat(eff_lamb_bas_cor, Mul_Q15_Sat(eff_egr_hom, eff_iga_min_scc)));

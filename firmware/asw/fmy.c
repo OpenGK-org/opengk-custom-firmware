@@ -163,14 +163,14 @@ void DTC_Capture_FreezeFrame(void)
 {
     unsigned char i;
 
-    ZS_U8(amp_hb) = ZS_U8(diag_cc8b);
-    ZS_U8(cp_vsdiag_hb) = ZS_U8(diag_f7c3);
+    ZS_U8(amp_hb) = ZS_U8(amp_byte_1_);
+    ZS_U8(cp_vsdiag_hb) = ZS_U8(cp_vsdiag_lim_byte_1_);
     ZS_U8(teg_dyn_hb) = ZS_U16(teg_dyn) >> 7;
     ZS_U8(cppwm_hb) = ZS_U16(cppwm) >> 7;
-    ZS_U8(tco_sub_dif_diag_hb) = ZS_U8(diag_f781);
-    ZS_U8(isapwm_isa_hb) = ZS_U8(diag_cab1);
-    ZS_U8(opg_av_isa_hb) = ZS_U8(diag_cab3);
-    ZS_U8(ivvtpwm_in_1_hb) = ZS_U8(diag_cbaf);
+    ZS_U8(tco_sub_dif_diag_hb) = ZS_U8(tco_sub_dif_diag_byte_1_);
+    ZS_U8(isapwm_isa_hb) = ZS_U8(isapwm_isa_byte_1_);
+    ZS_U8(opg_av_isa_hb) = ZS_U8(opg_av_isa_byte_1_);
+    ZS_U8(ivvtpwm_in_1_hb) = ZS_U8(ivvt_in_1_struct_hpwm_ivvt_ivvtpwm_byte_1_);
     for (i = 0; i <= 3; i++) {                  /* the ignition durations */
         unsigned d = W(0xFA1AU + 2U * i);
         unsigned v = d > 0xBFFF ? 0xFFFF : (unsigned)((unsigned long)d * 0xAAAAU >> 15);
@@ -185,13 +185,13 @@ void DTC_Capture_FreezeFrame(void)
     ZS_U8(dtp_mv_hb) = ZS_U16(dtp_mv) >> 8;
     ZS_U8(lam_mv_1_hb) = ZS_U16(lam_bank_1_lam_up_lam_mv) >> 8;
     ZS_U8(ti_lam_1_hb) = ZS_U16(lam_bank_1_lam_up_ti_lam) >> 8;
-    ZS_U8(vls_mmv_min_1_hb) = ZS_U8(diag_c7c5);
-    ZS_U8(r_up_ls_1_hb) = ZS_U8(diag_c813);
+    ZS_U8(vls_mmv_min_1_hb) = ZS_U8(lam_bank_1_ls_up_vls_mmv_min_byte_1_);
+    ZS_U8(r_up_ls_1_hb) = ZS_U8(lam_bank_1_ls_cur_struct_r_up_ls_byte_1_);
     ZS_U8(r_up_ls_1_lb) = ZS_U8(lam_bank_1_ls_cur_struct_r_up_ls);
-    ZS_U8(r_down_ls_1_hb) = ZS_U8(diag_c835);
+    ZS_U8(r_down_ls_1_hb) = ZS_U8(lam_bank_1_ls_cur_struct_r_down_ls_byte_1_);
     ZS_U8(r_down_ls_1_lb) = ZS_U8(lam_bank_1_ls_cur_struct_r_down_ls);
-    ZS_U8(t_sum_min_fsd_1_hb) = ZS_U8(diag_c90d);
-    ZS_U8(t_sum_max_fsd_1_hb) = ZS_U8(diag_c90b);
+    ZS_U8(t_sum_min_fsd_1_hb) = ZS_U8(lam_bank_1_fsd_obd2_struct_t_sum_min_fsd_byte_1_);
+    ZS_U8(t_sum_max_fsd_1_hb) = ZS_U8(lam_bank_1_fsd_obd2_struct_t_sum_max_fsd_byte_1_);
     for (i = 0; i < 5; i++) {                   /* the stored faults' frames */
         if (i >= fmy_f_anz) {
             W(0xF884U + 2U * i) = 0;

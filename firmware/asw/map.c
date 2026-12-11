@@ -15,9 +15,9 @@
 #include "custom/custom.h"
 #include "bits.h"
 
-#define thr_con  ZS_U16(g_cc6e)        /* the throttle's flow constant */
-#define egr_con  ZS_U16(g_cc70)        /* the EGR valve's */
-#define seg_con  ZS_U16(g_cc6c)        /* the segment time's */
+#define thr_con  ZS_U16(maf_con_thr)        /* the throttle's flow constant */
+#define egr_con  ZS_U16(maf_con_egr)        /* the EGR valve's */
+#define seg_con  ZS_U16(maf_con_seg)        /* the segment time's */
 #define drv1_z   ZS_S16(lv_maf_cc6a)   /* map_drv1 of the last call */
 
 /* The steady-state manifold pressure where the throttle and EGR flows

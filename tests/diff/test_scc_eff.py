@@ -28,7 +28,7 @@ def w(rng):
 
 def inputs(rng):
     v = {}
-    for n in ("eff_scc_bas", "eff_scc_sp", "eff_scc_sp_hys", "lv_lam_f758", "g_cdb0", "g_cdb2", "g_cdb4",
+    for n in ("eff_scc_bas", "eff_scc_sp", "eff_scc_sp_hys", "lv_lam_f758", "eff_iga_min_teg_prev", "eff_iga_min_teg_dec_2", "eff_iga_min_teg_dec_1",
               "eff_iga_min_teg", "eff_iga_bas_cor", "eff_egr_hom", "eff_lamb_bas_cor", "tqi_ref",
               "tqi_req_fast"):
         v[ram(n)] = w(rng)
