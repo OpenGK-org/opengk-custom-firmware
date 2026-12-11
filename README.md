@@ -296,7 +296,9 @@ pinned version (3.4.2) into `build/tools/` and refuses it unless its SHA-256 mat
 CI runs the same check before packaging, so an invalid A2L never reaches a release.
 
 **CCP:** station 0x01, CRO 0x6A0, DTO 0x6A1, 500 kbit/s (from the CAN message-object
-table at 0xA2378, which also has DAQ IDs 0x6A2-0x6A4). DAQ lists and checksum
+table at 0xA2378, which also has DAQ IDs 0x6A2-0x6A4). The slave's command
+processor is `firmware/asw/comm/comm_cmd01.c` (`CCP_Dispatch`, one `CCP_<command>`
+per command of CCP 2.1), the DAQ lists' sending `comm_daq.c`. DAQ lists and checksum
 aren't described yet, so INCA measures by polling. **EPK:** at 0x90000, the
 `chassis` and `calibration` fields of `firmware/ids.txt` (`GK20G4GCOGC001`).
 
