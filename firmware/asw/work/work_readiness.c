@@ -62,18 +62,18 @@ static void age(unsigned char *e, int late)
     } else if (same_cycle(e)) {
         e[CTR] = 0;
         if (!TST(ST, 2)) {
-            Nop_db00c(e);
+            Clear_Rdy_Entry(e);
             ST = e[FLAGS];
         }
     } else if (late) {
         e[TMR]--;
         if (!TST(ST, 2) && e[TMR] == 0) {
-            Nop_db00c(e);
+            Clear_Rdy_Entry(e);
             ST = e[FLAGS];
         }
     } else if (!TST(ST, 2)) {
         if (--e[TMR] == 0) {
-            Nop_db00c(e);
+            Clear_Rdy_Entry(e);
             ST = e[FLAGS];
         }
     }

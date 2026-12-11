@@ -186,7 +186,7 @@ void Calc_IVVT_CamAd_Hold(const unsigned *p)
     MB(0xBD) = TST(lv_act_cle_slv_ivvt, 9);
 }
 
-void Nop_aef6c(const unsigned *p)
+void Set_IVVT_Cam_M_D0(const unsigned *p)
 {
     B(ZS_U16(p_ivvt_cam_m) + 0xD0) = B(p[0]);
 }

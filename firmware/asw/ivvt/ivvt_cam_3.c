@@ -53,7 +53,7 @@ void IVVT_Task_Group_1(void)
     IVVT_MesStep_d();
     IVVT_MesStep_c();
     IVVT_MesStep_a();
-    Nop_aef6c(REC(0x4574));
+    Set_IVVT_Cam_M_D0(REC(0x4574));
     Calc_IVVT_PWM_Freq(REC(0x45B4));
     IVVT_Set_RamPtr_2();
     Set_Idx_Cam_Ad(PTRS(0x4778));
@@ -62,7 +62,7 @@ void IVVT_Task_Group_1(void)
 
 void IVVT_CamSp_Group(void)
 {
-    Reset_uVar1_4a2();
+    Start_Tmr_IVVT_Toil();
     Nop_b4872();
     Calc_IVVT_CamSp_Add();
 }
@@ -79,7 +79,7 @@ void IVVT_Reset_CamSp(void)
     IVVT_MesStep_e();
     Set_IVVT_PWM_State();
     IVVT_MesStep_b();
-    Reset_sVar1_874();
+    Reset_Cam_Ad_IVVT();
 }
 
 void IVVT_Save_CamDif(void)

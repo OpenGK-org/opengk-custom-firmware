@@ -83,7 +83,7 @@ void Calc_MAF_Variables(void)
     ZS_U16(lv_maf_cc54) = maf_kgh;
     maf_kgh = sel;
     Calc_Prs_Up_Thr();
-    Reset_uVar1_082();
+    Calc_MAF_Mdl();
     Calc_AR_Red();
     Calc_AMP_Adapt();
     Calc_AMP_Model_PI();

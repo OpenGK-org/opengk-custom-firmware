@@ -100,7 +100,7 @@ TESTS = [Case("Calc_AMP_Adapt", inputs, returns=(), runs=8000),
          Case("ReducedArea_Adapt", inputs, returns=(), runs=4000),
          Case("Calc_HFM_TimeConst", inputs, returns=(), runs=1000),
          Case("Calc_AMP_Mdl_Dif_I", inputs, returns=(), runs=1000),
-         Case("Reset_uVar1_082", inputs, returns=(), runs=500),
+         Case("Calc_MAF_Mdl", inputs, returns=(), runs=500),
          Case("Scale_By_TSegAv", lambda rng: {"R12": rng.choice((0, rng.getrandbits(16))), "R13": sword(rng) & 0xFFFF,
                                               "R14": rng.choice((8, 12)), ram("t_seg_av"): w(rng.getrandbits(16))},
               near=True, runs=2000)]

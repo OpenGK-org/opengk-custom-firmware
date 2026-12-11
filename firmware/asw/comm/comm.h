@@ -109,7 +109,7 @@ void CCP_Rebuild_CanDaqObjects(void) __asm__("CCP_REBUILD_CANDAQOBJECTS");
 /* comm_readiness.c */
 void Clear_Fault_Slot(unsigned id) __asm__("CLEAR_FAULT_SLOT");
 unsigned char Get_DTC_StatusBits(unsigned id) __asm__("GET_DTC_STATUSBITS");
-void Nop_db00c(unsigned char *e) __asm__("NOP_DB00C");
+void Clear_Rdy_Entry(unsigned char *e) __asm__("CLEAR_RDY_ENTRY");
 void OBD_Readiness_Grp2(unsigned id) __asm__("OBD_READINESS_GRP2");
 void OBD_Readiness_Grp3(void) __asm__("OBD_READINESS_GRP3");
 void Reset_OBD_Readiness_Group(void) __asm__("RESET_OBD_READINESS_GROUP");

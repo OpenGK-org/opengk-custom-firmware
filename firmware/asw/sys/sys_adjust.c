@@ -76,7 +76,7 @@ void FuelPump_Out_Init(void)
     Output_CC5_P2_5_Enable();
     Output_CC12_P2_12_Disable();
     Reset_CC28IC_e22();
-    SpinHalt_a3eae();
+    Stop_SSC_Outputs();
     Reset_CC29IC_2b4();
     Reset_ADCIC_4da();
     Reset_CC26IC_f38();

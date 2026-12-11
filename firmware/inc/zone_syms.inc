@@ -144,7 +144,7 @@ state_out_req                DEFA 0FD98H
 ;@a2l MEASUREMENT UBYTE conv=cv_none_68 mask=0x10 "member of c_lv_im_acin_lv_im_prs_acc"
 lv_im_acin                   DEFA 0FD9CH
 ; port images: lv_im_acin P3's, lv_im_p6_p4 P6's (low byte) and P4's,
-; lv_im_p8_p7 P8's and P7's (bit 15 P7.7, debounced by SpinHalt_a3d48)
+; lv_im_p8_p7 P8's and P7's (bit 15 P7.7, debounced by Debounce_Port_Inputs)
 lv_im_p6_p4                  DEFA 0FD9EH
 lv_im_p8_p7                  DEFA 0FDA0H
 dtc_cond_s1                  DEFA 0FDA2H

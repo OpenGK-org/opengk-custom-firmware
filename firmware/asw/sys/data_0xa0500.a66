@@ -508,7 +508,7 @@ EXTERN  OBD_M01_PID4D_TimeMILOn:NEAR, OBD_M01_PID4E_TimeSinceDTCClear:NEAR, OBD_
 EXTERN  Reset_Adapt_Group:NEAR, Reset_Adapt_Group_2:NEAR, Reset_CAN_AsrAbs:NEAR, Reset_Rly_Main_Diag:NEAR
 EXTERN  Reset_Dc2b6_e9a:NEAR, Reset_Cam_Edge_Diag:NEAR, Reset_Df4dd_6b4:NEAR, Reset_cp_norm_deac_state_d74:NEAR
 EXTERN  Reset_fuel_flow_add_ad_cp_9be:NEAR, Reset_lv_diagcp_cdn_nok_1f8:NEAR, Reset_lv_err_maf_tps_ratio_2_110:NEAR, Reset_lv_fmy_imob_f86:NEAR
-EXTERN  Reset_sum_maf_tps_plaus_diag_2_9f0:NEAR, Reset_tco_rest_6ba:NEAR, Reset_trt_word_40c:NEAR, Reset_uVar1_980:NEAR
+EXTERN  Reset_sum_maf_tps_plaus_diag_2_9f0:NEAR, Reset_tco_rest_6ba:NEAR, Reset_trt_word_40c:NEAR, Calc_Fuel_Flow_Add_Ad:NEAR
 EXTERN  RetC_5_4ba:NEAR, RetC_6_704:NEAR, RetC_fe_85e:NEAR, RetC_fe_936:NEAR
 EXTERN  SMARTRA_Cipher_Step:NEAR, SMARTRA_Send_Frame:NEAR, SMARTRA_auth_protocol_sm:NEAR, SMARTRA_auth_step1_Init_arm:NEAR
 EXTERN  SMARTRA_auth_step6_VerifyResp_arm:NEAR, SMARTRA_auth_step7_WriteKey_arm:NEAR, SMARTRA_cmd_Arm:NEAR, SMARTRA_cmd_Arm_2:NEAR
@@ -637,8 +637,8 @@ T_A0692:
         DW      SOF Calc_FuelFlow_Add_CP_v2          ; 0xA0692
         DW      SOF Calc_FuelFlow_Add_CP_v2          ; 0xA0694
         DW      SOF Calc_FuelFlow_Add_CP_3          ; 0xA0696
-        DW      SOF Reset_uVar1_980          ; 0xA0698
-        DW      SOF Reset_uVar1_980          ; 0xA069A
+        DW      SOF Calc_Fuel_Flow_Add_Ad          ; 0xA0698
+        DW      SOF Calc_Fuel_Flow_Add_Ad          ; 0xA069A
         DW      SOF Reset_fuel_flow_add_ad_cp_9be          ; 0xA069C
         DW      POF ip_acp__v_acp_mes, PAG ip_acp__v_acp_mes          ; 0xA069E
         DW      POF ldp_v_acp_mes, PAG ldp_v_acp_mes          ; 0xA06A2

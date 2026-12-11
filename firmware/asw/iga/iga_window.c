@@ -49,6 +49,6 @@ void Task_IV_Combustion(void)
         _putbit(0, state_out_act, 14);
     else
         Diag_IV_Combustion();
-    SpinHalt_a3d48();
+    Debounce_Port_Inputs();
     ProgSession_StateMachine_VbGated();
 }

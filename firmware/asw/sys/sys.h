@@ -36,7 +36,7 @@ void Set_Ign_Output_CC6(unsigned r12) __asm__("SET_IGN_OUTPUT_CC6");
 
 /* sys_index.c */
 unsigned Find_FlashCmd_Index(unsigned id) __asm__("FIND_FLASHCMD_INDEX");
-void Nop_ccac2(unsigned sof, unsigned seg, unsigned lo, unsigned hi) __asm__("NOP_CCAC2");
+void Write_Far_U32(unsigned sof, unsigned seg, unsigned lo, unsigned hi) __asm__("WRITE_FAR_U32");
 unsigned Resolve_Paged_Addr(unsigned sof, unsigned seg) __asm__("RESOLVE_PAGED_ADDR");
 
 /* sys_inhibit.c */
@@ -84,8 +84,8 @@ void SMARTRA_tx_begin(void) __asm__("SMARTRA_TX_BEGIN");
 /* sys_spin_2.c */
 void Init_ECU_Ports(void) __asm__("INIT_ECU_PORTS");
 void Init_Msk_Cyl_Tipr(void) __asm__("INIT_MSK_CYL_TIPR");
-void SpinHalt_a3d48(void) __asm__("SPINHALT_A3D48");
-void SpinHalt_a3eae(void) __asm__("SPINHALT_A3EAE");
+void Debounce_Port_Inputs(void) __asm__("DEBOUNCE_PORT_INPUTS");
+void Stop_SSC_Outputs(void) __asm__("STOP_SSC_OUTPUTS");
 
 /* sys_stack.a66 */
 /* a far jump to target (R4:R5), whose arguments are a, b, c and d (R12-R15) */

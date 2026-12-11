@@ -12,7 +12,7 @@
 
 #define cam_m ZS_U16(p_ivvt_cam_m)
 
-void Reset_sVar1_874(void)
+void Reset_Cam_Ad_IVVT(void)
 {
     unsigned char *m = (unsigned char *)cam_m;
 

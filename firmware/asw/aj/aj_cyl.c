@@ -38,7 +38,7 @@ void CylCalc_Group_2(void)
     Calc_N_SP_IS_Base();
     Calc_IGA_TempFac();
     Reset_cVar1_bb2();
-    Reset_sVar1_7f6();
+    Calc_TQFR_Add();
     Calc_Lamb_Ref_Add_TCO();
 }
 

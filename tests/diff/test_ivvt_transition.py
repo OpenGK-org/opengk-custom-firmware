@@ -46,5 +46,5 @@ def inputs(rng):
 
 
 TESTS = [Case(f, inputs, returns=(), runs=r) for f, r in
-         (("IdleSpeedAdapt_Cond", 3000), ("IVVT_Set_Inhibit", 200), ("Reset_uVar1_4a2", 300),
+         (("IdleSpeedAdapt_Cond", 3000), ("IVVT_Set_Inhibit", 200), ("Start_Tmr_IVVT_Toil", 300),
           ("Reset_state_ivvt_4c0", 50), ("IVVT_State_Transition", 8000), ("L_AE6B2", 20))]

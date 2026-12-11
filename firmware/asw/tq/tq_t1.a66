@@ -11,11 +11,11 @@ EXTERN  Add32_Carry:NEAR, CCP_Check_Checksum:NEAR, CCP_Cmd_Entry:NEAR, CCP_Init:
 EXTERN  Calc_FCO:NEAR, Calc_IGA_ER_Adapt:NEAR, Calc_Lamb_ER_Adapt:NEAR, Calc_N_SP_Add_Cat:NEAR
 EXTERN  Calc_TRT_Word:NEAR, Compare_Buffers_Eq:NEAR, Diag_CRC16:NEAR, Diag_Output_SecAir:NEAR
 EXTERN  Div_Frac_U16_Q16:NEAR, EngIgn_DisableOutputs:NEAR, EngInj_DisableOutputs:NEAR, IVVT_Hold_Adjust:NEAR
-EXTERN  Init_ECU_Ports:NEAR, KWP_Session_Setup:NEAR, Nop_a535e:NEAR, Output_CC5_P2_5_Enable:NEAR
+EXTERN  Init_ECU_Ports:NEAR, KWP_Session_Setup:NEAR, Store_With_Check:NEAR, Output_CC5_P2_5_Enable:NEAR
 EXTERN  Push_To_System_Stack:NEAR, Init_Msk_Cyl_Tipr:NEAR, Reset_CC10IC_514:NEAR, Reset_CC29IC_2b4:NEAR
 EXTERN  Reset_Dfba4_e0a:NEAR, Reset_Dfbae_e8e:NEAR, Reset_Dfd62_338:NEAR, Reset_Dfd62_830:NEAR
-EXTERN  Reset_Dfd62_8ca:NEAR, Reset_P3_4f0:NEAR, Set_lv_err_com_resp_imob:NEAR, SpinHalt_a3d48:NEAR
-EXTERN  SpinHalt_a3eae:NEAR
+EXTERN  Reset_Dfd62_8ca:NEAR, Reset_P3_4f0:NEAR, Set_lv_err_com_resp_imob:NEAR, Debounce_Port_Inputs:NEAR
+EXTERN  Stop_SSC_Outputs:NEAR
 
 S_TQ_T1 SECTION CODE
 
@@ -1001,7 +1001,7 @@ CCP_Main_Task:
         CALLS SEG Init_ECU_Ports, SOF Init_ECU_Ports
         CALLS SEG Reset_T1_f44, SOF Reset_T1_f44
         CALLS SEG Set_lv_err_com_resp_imob, SOF Set_lv_err_com_resp_imob
-        CALLS SEG SpinHalt_a3eae, SOF SpinHalt_a3eae
+        CALLS SEG Stop_SSC_Outputs, SOF Stop_SSC_Outputs
         CALLS SEG Reset_Dfbae_e8e, SOF Reset_Dfbae_e8e
         CALLS SEG Reset_Dfba4_e0a, SOF Reset_Dfba4_e0a
         CALLS SEG Reset_Dfd62_8ca, SOF Reset_Dfd62_8ca
@@ -1014,7 +1014,7 @@ CCP_Main_Task:
         CALLS SEG Reset_P3_4f0, SOF Reset_P3_4f0
         MOVB RL4,#05H
         MOVB bl_prog_session_state,RL4
-        CALLS SEG SpinHalt_a3d48, SOF SpinHalt_a3d48
+        CALLS SEG Debounce_Port_Inputs, SOF Debounce_Port_Inputs
         CALLS SEG Calc_TRT_Word, SOF Calc_TRT_Word
         CALLS SEG EngIgn_DisableOutputs, SOF EngIgn_DisableOutputs
         CALLS SEG EngInj_DisableOutputs, SOF EngInj_DisableOutputs
@@ -1025,7 +1025,7 @@ CCP_Main_Task:
         MOV R12,#DATA16 0E7ECH
         MOV R13,#DATA16 0E7EEH
         MOV R14,#DATA16 056A9H
-        CALLS SEG Nop_a535e, SOF Nop_a535e
+        CALLS SEG Store_With_Check, SOF Store_With_Check
         CALLS SEG Init_Msk_Cyl_Tipr, SOF Init_Msk_Cyl_Tipr
 L_A4A38:                 ; 0xa4a38
         CALLS SEG Output_CC5_P2_5_Enable, SOF Output_CC5_P2_5_Enable

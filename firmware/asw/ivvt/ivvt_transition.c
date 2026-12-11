@@ -54,7 +54,7 @@ void IVVT_Set_Inhibit(void)
     ivvt_in_1_struct_ivvt_lv_inh_ivvt = c_cam_inh_ivvt == 1;
 }
 
-void Reset_uVar1_4a2(void)
+void Start_Tmr_IVVT_Toil(void)
 {
     ZS_U16(tmr_ivvt_toil) = (unsigned char)Get_Byte_2D_Table_DWord_YByte(IP_F980, toil);
     _putbit(0, lv_ct, 13);

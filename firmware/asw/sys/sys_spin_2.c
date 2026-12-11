@@ -2,19 +2,19 @@
  * The ports' power-on set-up and a few related routines: Init_Msk_Cyl_Tipr
  * (msk_cyl_tipr, the cylinders still due the start's prime injection, from
  * the complemented low nibble of the constant 0F0H at 0A25EAH: all four),
- * SpinHalt_a3d48 (despite its name a debounce: the bits
+ * Debounce_Port_Inputs (the bits
  * of P3 (85AH), P4.7, P6.5 and P7.7 that differ from their images in
  * lv_im_acin, lv_im_p6_p4 and lv_im_p8_p7 are taken over if they still differ
  * 3 T1 counts later), Init_ECU_Ports (state_out_diag cleared, the ports'
  * levels and directions, the external output latch at 0A000H (page 2)
  * loaded with out_latch = 3BH, all open-drain registers cleared),
  * Reset_Dfbae_e8e (xp2_req_mask/g_fbae, the SSC's receive and error interrupts
- * 69H/68H, XP2's 6AH) and SpinHalt_a3eae (the SSC off and its interrupts
+ * 69H/68H, XP2's 6AH) and Stop_SSC_Outputs (the SSC off and its interrupts
  * and XP2's cleared, P6.7 set, the latch written three times with
  * out_latch bits 4 and 3 set, 5 T1 counts, then P3.8 an input and
  * P3.9/P3.13 high outputs, sched_flags2 bit 6 and ssc_req cleared).
  *
- * SpinHalt_a3eae's ATOMIC groups (the interrupt clears; each latch write
+ * Stop_SSC_Outputs's ATOMIC groups (the interrupt clears; each latch write
  * with the out_latch read before it) are inline assembly, so the
  * protected instructions are the assembly's; so is ODP4's clear (0F1CAH,
  * which reg167.h and REG167.INC don't name). Under EXTR the assembly's
@@ -25,7 +25,7 @@
  * gone. All far; callers read nothing they leave (tools/callers.py lists
  * RH1 after Init_Msk_Cyl_Tipr, which it doesn't touch; FuelPump_Out_Init's
  * caller passes R13-R15 on to the bootloader: Init_ECU_Ports and
- * SpinHalt_a3eae leave them alone, the test checks it). Replaces
+ * Stop_SSC_Outputs leave them alone, the test checks it). Replaces
  * sys_spin_2.a66, whose section was fixed at 0A3BBCH in the page-28H block
  * although only far calls by name reach it: it moves to region A.
  */
@@ -56,7 +56,7 @@ void Init_Msk_Cyl_Tipr(void)
 /* bits of x (from a port) that differ from img, within mask */
 #define DIFF(x, img, mask) (((x) ^ (img)) & (mask))
 
-void SpinHalt_a3d48(void)
+void Debounce_Port_Inputs(void)
 {
     unsigned p3 = DIFF(P3, U16(lv_im_acin), 0x085A);
     unsigned char p4 = DIFF((U16(lv_im_p6_p4) >> 8) & 0xFF, P4, 0x80);
@@ -111,7 +111,7 @@ void Reset_Dfbae_e8e(void)
     _bfld(XP2IC, 0xFF, 0x6A);
 }
 
-void SpinHalt_a3eae(void)
+void Stop_SSC_Outputs(void)
 {
     unsigned t0;
 

@@ -638,7 +638,7 @@ void _near DiagCP_St7_EvacLeakMeas(void)
     if (TST(NOK, 6)) {
         Calc_DiagCP_Evac_Slop();
     } else {
-        Reset_uVar1_9b0();
+        Calc_Slop_MMV();
         _putbit(1, NOK, 6);
     }
     if (TST(RATIO2, 9)) {

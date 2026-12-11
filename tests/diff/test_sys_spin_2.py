@@ -7,7 +7,7 @@ images (lv_im_acin, lv_im_p6_p4, lv_im_p8_p7), out_latch, state_out_diag and
 the flags random; the coding byte at 0A25EAH random. T1 runs (the two
 functions wait on it). The external output latch at 0A000H (CS3) can't
 be compared: the simulator doesn't read back what was written there, nor
-keep ODP4 (0F1CAH), so those writes are checked by reading the code only; R13-R15 preserved for Init_ECU_Ports and SpinHalt_a3eae
+keep ODP4 (0F1CAH), so those writes are checked by reading the code only; R13-R15 preserved for Init_ECU_Ports and Stop_SSC_Outputs
 (FuelPump_Out_Init's caller passes them to the bootloader).
 """
 import os
@@ -41,7 +41,7 @@ def inputs(rng):
 
 
 TESTS = [Case("Init_Msk_Cyl_Tipr", inputs, returns=SFRS, runs=200),
-         Case("SpinHalt_a3d48", inputs, returns=SFRS, runs=1000),
+         Case("Debounce_Port_Inputs", inputs, returns=SFRS, runs=1000),
          Case("Init_ECU_Ports", inputs, returns=SFRS, preserves=BL, runs=300),
          Case("Reset_Dfbae_e8e", inputs, returns=SFRS, runs=200),
-         Case("SpinHalt_a3eae", inputs, returns=SFRS, preserves=BL, runs=300)]
+         Case("Stop_SSC_Outputs", inputs, returns=SFRS, preserves=BL, runs=300)]

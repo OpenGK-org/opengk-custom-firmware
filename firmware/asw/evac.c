@@ -58,7 +58,7 @@ void _near Calc_DiagCP_Evac_Slop(void)
 }
 
 /* the slope, and the filtered slope started at it */
-void _near Reset_uVar1_9b0(void)
+void _near Calc_Slop_MMV(void)
 {
     slop_mmv = slope();
 }

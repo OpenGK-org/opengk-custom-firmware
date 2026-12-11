@@ -54,7 +54,7 @@ void Reset_OBD_Readiness_Group(void)
         zero(REC(i), 3);
 }
 
-void Nop_db00c(unsigned char *e)
+void Clear_Rdy_Entry(unsigned char *e)
 {
     e[0] = 0;
     e[1] = 0;
@@ -77,11 +77,11 @@ void Clear_Fault_Slot(unsigned id)
         return;
     k = Get_DTC_StatusBits(id);
     if (k < 4) {
-        Nop_db00c(LIST_A + 8U * k);
-        Nop_db00c(LIST_B + 8U * k);
-        Nop_db00c(LIST_C + 8U * k);
+        Clear_Rdy_Entry(LIST_A + 8U * k);
+        Clear_Rdy_Entry(LIST_B + 8U * k);
+        Clear_Rdy_Entry(LIST_C + 8U * k);
     } else if ((unsigned char)(k - 4) < 2) {
-        Nop_db00c(LIST_D + 8U * (unsigned char)(k - 4));
+        Clear_Rdy_Entry(LIST_D + 8U * (unsigned char)(k - 4));
     }
 }
 

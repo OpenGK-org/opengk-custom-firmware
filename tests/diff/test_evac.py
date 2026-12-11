@@ -39,5 +39,5 @@ def inputs(rng):
 
 TESTS = [
     Case("Calc_DiagCP_Evac_Slop", inputs, returns=(), runs=3000, near=True),
-    Case("Reset_uVar1_9b0", inputs, returns=(), runs=1000, near=True),
+    Case("Calc_Slop_MMV", inputs, returns=(), runs=1000, near=True),
 ]

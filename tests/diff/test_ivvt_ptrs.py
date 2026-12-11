@@ -45,5 +45,5 @@ def reset(rng):
 
 TESTS = [
     Case("IVVT_Set_RamPtrs", set_ptrs, returns=(), runs=2000),
-    Case("Reset_sVar1_874", reset, returns=(), runs=500),
+    Case("Reset_Cam_Ad_IVVT", reset, returns=(), runs=500),
 ]

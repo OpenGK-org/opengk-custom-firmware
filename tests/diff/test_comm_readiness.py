@@ -9,7 +9,7 @@ high byte random in some runs; the freeze frame's id the same in some.
 OBD_Readiness_Grp2: obd_sf bits 4/6 in all combinations, the TCU's
 status, the frame's control bits, the sensor's flags, temperature and
 voltage around their limits. OBD_Readiness_Grp3: obd_sf bit 13, the
-counter 0FEH/0FFH or random. Nop_db00c: an entry in the group lists.
+counter 0FEH/0FFH or random. Clear_Rdy_Entry: an entry in the group lists.
 """
 import os
 import sys
@@ -89,4 +89,4 @@ TESTS = [Case("Reset_OBD_Readiness_Group", returns=(), runs=100),
          Case("Get_DTC_StatusBits", slot, returns=("RL4",), runs=3000),
          Case("OBD_Readiness_Grp2", grp2, returns=(), runs=6000),
          Case("OBD_Readiness_Grp3", grp3, returns=(), runs=1000),
-         Case("Nop_db00c", entry, returns=(), runs=200)]
+         Case("Clear_Rdy_Entry", entry, returns=(), runs=200)]

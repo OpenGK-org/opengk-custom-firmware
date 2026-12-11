@@ -296,7 +296,7 @@ void _near KWP_Flash_Cmd03_arm(void)
                     AT(a) = B(0xD782U + i);
                 }
             } else if (n == 4) {
-                Nop_ccac2(U16(kwp_dl_addr), U16(kwp_dl_count), (unsigned)D2 << 8 | D1, (unsigned)D4 << 8 | D3);
+                Write_Far_U32(U16(kwp_dl_addr), U16(kwp_dl_count), (unsigned)D2 << 8 | D1, (unsigned)D4 << 8 | D3);
                 set_dl(DL + 4);
             } else {
                 for (i = 1; i <= n; i += 2) {

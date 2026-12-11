@@ -3,7 +3,7 @@
 Each function (far). Find_FlashCmd_Index: the table (0A0FA2H, page 28H)
 patched in some runs with the id at a random place or absent, the id
 random or one of the table's. Resolve_Paged_Addr: the address's page
-one of the application's DPPs' or random, the offset random. Nop_ccac2:
+one of the application's DPPs' or random, the offset random. Write_Far_U32:
 a word pair into the compared RAM at segment 0.
 """
 import os
@@ -42,4 +42,4 @@ def store(rng):
 
 TESTS = [Case("Find_FlashCmd_Index", find, returns=("R4",), runs=3000),
          Case("Resolve_Paged_Addr", resolve, returns=("R4",), runs=3000),
-         Case("Nop_ccac2", store, returns=(), runs=500)]
+         Case("Write_Far_U32", store, returns=(), runs=500)]

@@ -40,7 +40,7 @@ void Calc_IVVT_CamAd_Hold(const unsigned *p) __asm__("CALC_IVVT_CAMAD_HOLD");
 void Calc_IVVT_HPWM_Adapt(const unsigned *p) __asm__("CALC_IVVT_HPWM_ADAPT");
 void IVVT_MesStep_a(void) __asm__("IVVT_MESSTEP_A");
 void IVVT_MesStep_b(void) __asm__("IVVT_MESSTEP_B");
-void Nop_aef6c(const unsigned *p) __asm__("NOP_AEF6C");
+void Set_IVVT_Cam_M_D0(const unsigned *p) __asm__("SET_IVVT_CAM_M_D0");
 
 /* ivvt_inci.c */
 _Bool Diag_DTC_AD_Mec_Ref_IVVT(unsigned r) __asm__("DIAG_DTC_AD_MEC_REF_IVVT");
@@ -63,7 +63,7 @@ void IVVT_OCV_Meas_1(const unsigned *rec, unsigned r6 __attribute__((c166_regpar
 
 /* ivvt_ptrs.c */
 void IVVT_Set_RamPtrs(unsigned char *const *src) __asm__("IVVT_SET_RAMPTRS");
-void Reset_sVar1_874(void) __asm__("RESET_SVAR1_874");
+void Reset_Cam_Ad_IVVT(void) __asm__("RESET_CAM_AD_IVVT");
 
 /* ivvt_pwm.c */
 void Calc_IVVT_HPWM_Base(void) __asm__("CALC_IVVT_HPWM_BASE");
@@ -92,6 +92,6 @@ void IdleSpeedAdapt_Cond(void) __asm__("IDLESPEEDADAPT_COND");
 void IVVT_Set_Inhibit(void) __asm__("IVVT_SET_INHIBIT");
 void IVVT_State_Transition(void) __asm__("IVVT_STATE_TRANSITION");
 void Reset_state_ivvt_4c0(void) __asm__("RESET_STATE_IVVT_4C0");
-void Reset_uVar1_4a2(void) __asm__("RESET_UVAR1_4A2");
+void Start_Tmr_IVVT_Toil(void) __asm__("START_TMR_IVVT_TOIL");
 
 #endif

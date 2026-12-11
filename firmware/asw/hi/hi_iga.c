@@ -201,7 +201,7 @@ void Set_lv_iga_dif_max_er_d62d(void)
     _putbit(!TST(er, 8), er, 8);
     if (TST(er, 8)) {                           /* every other call */
         Calc_AR_Red_Avl();
-        Reset_uVar1_89c();
+        Calc_MAF_Max_Tot();
         Calc_TQI_Max();
         Calc_Fac_TQ_Req_TPS();
         Calc_Fac_TQ_Req();

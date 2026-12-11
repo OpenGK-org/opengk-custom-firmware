@@ -19,7 +19,7 @@ void Calc_AMP_Model_PI(void) __asm__("CALC_AMP_MODEL_PI");
 void Calc_AR_Red(void) __asm__("CALC_AR_RED");
 void Calc_HFM_TimeConst(void) __asm__("CALC_HFM_TIMECONST");
 void ReducedArea_Adapt(void) __asm__("REDUCEDAREA_ADAPT");
-void Reset_uVar1_082(void) __asm__("RESET_UVAR1_082");
+void Calc_MAF_Mdl(void) __asm__("CALC_MAF_MDL");
 
 /* ar_kgh.c */
 void Calc_MAF_HB(void) __asm__("CALC_MAF_HB");

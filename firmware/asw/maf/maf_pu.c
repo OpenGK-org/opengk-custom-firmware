@@ -80,7 +80,7 @@ void EngState_TrailThrottle(void)
     Calc_FSD_Precond();
     exhaust_gas_sub();
     Reset_LS_State_Group_2();
-    Reset_sVar1_694();
+    Calc_TQFR_St();
     Reset_TI_CH();
     Set_ti_er_ad_f5c();
     Reset_n_max_thd_49e();

@@ -22,5 +22,5 @@ def inputs(rng):
 
 TESTS = [
     Case("Calc_AR_Red_Avl", inputs, returns=(), runs=2000),
-    Case("Reset_uVar1_89c", inputs, returns=(), runs=1000),
+    Case("Calc_MAF_Max_Tot", inputs, returns=(), runs=1000),
 ]

@@ -47,5 +47,5 @@ def inputs(rng):
 
 
 TESTS = [Case(f, inputs, returns=(), runs=r) for f, r in
-         (("Calc_TQ_ADD_CP", 2000), ("Reset_sVar1_694", 300), ("Calc_TQ_Loss_Sum", 2000),
-          ("Calc_TQ_Loss", 3000), ("Calc_TQ_FR_St", 2000), ("Reset_sVar1_7f6", 300))]
+         (("Calc_TQ_ADD_CP", 2000), ("Calc_TQFR_St", 300), ("Calc_TQ_Loss_Sum", 2000),
+          ("Calc_TQ_Loss", 3000), ("Calc_TQ_FR_St", 2000), ("Calc_TQFR_Add", 300))]

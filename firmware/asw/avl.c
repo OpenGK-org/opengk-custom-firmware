@@ -50,7 +50,7 @@ void Calc_AR_Red_Avl(void)
 }
 
 /* the total MAF maximum for the maximum pressure */
-void Reset_uVar1_89c(void)
+void Calc_MAF_Max_Tot(void)
 {
     maf_max_tot = maf_of(multipied_r12_r13_UGT_r14_rets_r4(prs_up_thr_max, eff_vol_slop, 0x800));
 }

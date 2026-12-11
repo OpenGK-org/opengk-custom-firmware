@@ -42,7 +42,7 @@ void Calc_TQ_ADD_CP(void)
     tq_add_cp = Interp_S16(tq_add_cp, t, (unsigned)c_crlc_tq_add_cp << 8);
 }
 
-void Reset_sVar1_694(void)
+void Calc_TQFR_St(void)
 {
     tqfr_st = ofs(Get_IP_Word_2D_Table_DWord_YByte(IP_TQFR_ST_INI, tco_st));
 }
@@ -97,7 +97,7 @@ void Calc_TQ_FR_St(void)
         tqfr_st = (int)((unsigned)tqfr_st - (unsigned)d);   /* wraps */
 }
 
-void Reset_sVar1_7f6(void)
+void Calc_TQFR_Add(void)
 {
     tqfr_add = ofs(Get_IP_Word_3D_Table_DWord_XByte_YByte(IP_TQFR_ADD, tco, toil));
 }

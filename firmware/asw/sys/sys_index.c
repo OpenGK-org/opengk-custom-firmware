@@ -40,7 +40,7 @@ unsigned Resolve_Paged_Addr(unsigned sof, unsigned seg)
     return 0;
 }
 
-void Nop_ccac2(unsigned sof, unsigned seg, unsigned lo, unsigned hi)
+void Write_Far_U32(unsigned sof, unsigned seg, unsigned lo, unsigned hi)
 {
     *(unsigned _huge *)_mkhp(sof, seg) = lo;
     *(unsigned _huge *)_mkhp((unsigned)(sof + 2), seg) = hi;

@@ -125,6 +125,6 @@ def hpwm(rng):
 
 TESTS = [Case("Calc_IVVT_CamAd_Hold", hold, returns=(), runs=8000),
          Case("Calc_IVVT_HPWM_Adapt", hpwm, returns=(), runs=8000),
-         Case("Nop_aef6c", hpwm, returns=(), runs=200),
+         Case("Set_IVVT_Cam_M_D0", hpwm, returns=(), runs=200),
          Case("IVVT_MesStep_a", hold, returns=(), runs=100),
          Case("IVVT_MesStep_b", hold, returns=(), runs=100)]

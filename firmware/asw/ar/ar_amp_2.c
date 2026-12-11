@@ -40,7 +40,7 @@ int _near Scale_By_TSegAv(unsigned fac, int x, unsigned shift)
     return x > 0 ? 1 : -1;
 }
 
-void Reset_uVar1_082(void)
+void Calc_MAF_Mdl(void)
 {
     unsigned m = Interp_U16(maf_mdl, maf_thr, W(lv_maf_cca0));
     unsigned mv = (m >> 1) + (maf_mdl >> 1);

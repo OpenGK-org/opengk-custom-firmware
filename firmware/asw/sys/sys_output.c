@@ -5,7 +5,7 @@
  * Reset_CC13IC_27e (CC13's interrupt and mode off), Init_CC5_Output (CC5's
  * compare output set up with its table of angles at 0F60CH/0F610H),
  * Diag_Output_Stage (the output stages' feedback flags in sched_flags2),
- * Nop_a535e (a word stored with its check value: the word - 6393H) and
+ * Store_With_Check (a word stored with its check value: the word - 6393H) and
  * Compare_Buffers_Eq (USR0 set when they differ, which tq_t1 reads).
  *
  * Reset_ODP7_230 (P7.6 push-pull input, the edges per capture, vs1_div, from
@@ -29,7 +29,7 @@
 #include "asw/sys/sys.h"
 #include "bits.h"
 
-void Nop_a535e(unsigned *val, unsigned *chk, unsigned v) __asm__("NOP_A535E");
+void Store_With_Check(unsigned *val, unsigned *chk, unsigned v) __asm__("STORE_WITH_CHECK");
 _Bool Compare_Buffers_Eq(const unsigned *val, const unsigned *chk) __asm__("COMPARE_BUFFERS_EQ");
 void Reset_Dfd62_338(void) __asm__("RESET_DFD62_338");
 
@@ -71,7 +71,7 @@ void Diag_Output_Stage(void)
     }
 }
 
-void Nop_a535e(unsigned *val, unsigned *chk, unsigned v)
+void Store_With_Check(unsigned *val, unsigned *chk, unsigned v)
 {
     *val = v;
     *chk = v - 0x6393U;

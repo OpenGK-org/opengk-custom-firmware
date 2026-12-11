@@ -22,7 +22,7 @@ void Calc_maf_fac_alti_mmv(void) __asm__("CALC_MAF_FAC_ALTI_MMV");
 
 /* avl.c */
 void Calc_AR_Red_Avl(void) __asm__("CALC_AR_RED_AVL");
-void Reset_uVar1_89c(void) __asm__("RESET_UVAR1_89C");
+void Calc_MAF_Max_Tot(void) __asm__("CALC_MAF_MAX_TOT");
 
 /* backup.c */
 void Backup_ER_Adapt(void) __asm__("BACKUP_ER_ADAPT");
@@ -132,7 +132,7 @@ void Reset_Dc744_92e(void) __asm__("RESET_DC744_92E");
 
 /* evac.c */
 void _near Calc_DiagCP_Evac_Slop(void) __asm__("CALC_DIAGCP_EVAC_SLOP");
-void _near Reset_uVar1_9b0(void) __asm__("RESET_UVAR1_9B0");
+void _near Calc_Slop_MMV(void) __asm__("CALC_SLOP_MMV");
 
 /* ex.c */
 void Calc_prs_ex(void) __asm__("CALC_PRS_EX");
@@ -294,8 +294,8 @@ void Calc_TQ_ADD_CP(void) __asm__("CALC_TQ_ADD_CP");
 void Calc_TQ_FR_St(void) __asm__("CALC_TQ_FR_ST");
 void Calc_TQ_Loss(void) __asm__("CALC_TQ_LOSS");
 void Calc_TQ_Loss_Sum(void) __asm__("CALC_TQ_LOSS_SUM");
-void Reset_sVar1_694(void) __asm__("RESET_SVAR1_694");
-void Reset_sVar1_7f6(void) __asm__("RESET_SVAR1_7F6");
+void Calc_TQFR_St(void) __asm__("CALC_TQFR_ST");
+void Calc_TQFR_Add(void) __asm__("CALC_TQFR_ADD");
 
 /* tra.c */
 void Calc_TOil_Model(void) __asm__("CALC_TOIL_MODEL");
