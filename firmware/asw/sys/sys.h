@@ -7,7 +7,7 @@
 
 /* sys_adcic.c */
 void Reset_ADCIC_4da(void) __asm__("RESET_ADCIC_4DA");
-void Set_lv_err_com_resp_imob(void) __asm__("SET_LV_ERR_COM_RESP_IMOB");
+void Init_ADC(void) __asm__("INIT_ADC");
 
 /* sys_capture.c */
 void EngCrank_ArmTimingCapture(void) __asm__("ENGCRANK_ARMTIMINGCAPTURE");

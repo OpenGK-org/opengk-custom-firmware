@@ -49,10 +49,10 @@ def main(argv):
     syms = os.path.join(REPO, "build", "out", "opengk01.syms.json")
     if os.path.exists(syms):
         labels = {k.upper() for k in json.load(open(syms))}
-    # a function's link name goes with it
-    pairs += [(a.upper(), b.upper()) for a, b in pairs if a.upper() != a and a.upper() in labels]
-
     texts = {p: open(p, errors="surrogateescape").read() for p in files()}
+    # a function's link name goes with it, where a C declaration spells it
+    pairs += [(a.upper(), b.upper()) for a, b in pairs
+              if a.upper() != a and a.upper() in labels and any(word(a.upper()).search(t) for t in texts.values())]
     olds = {a.lower() for a, _ in pairs}
     bad = False
     for a, b in pairs:

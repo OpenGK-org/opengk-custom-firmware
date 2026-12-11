@@ -5,7 +5,7 @@ $SEGMENTED
 $INCLUDE (REG167.INC)
 $INCLUDE (zone_syms.inc)
 
-PUBLIC  Acq_Crank_Segment, CC15INT_handler, CRINT_handler, Get_Status_Marker_a8350, T5INT_handler
+PUBLIC  Acq_Crank_Segment, CC15INT_handler, CRINT_handler, Trap_Crank_Restart, T5INT_handler
 EXTERN  L_A7370:NEAR, L_A7A3A:NEAR
 
 S_SYS_SEGMENT SECTION CODE
@@ -281,11 +281,13 @@ CC15INT_handler:
         POP CP
         RETI
 
-; ======== Get_Status_Marker_a8350  (@0xa8350) ========
+; ======== Trap_Crank_Restart  (@0xa8350) ========
         ; ------------------------------------------------------------
-        ; Seg-A helper (verified): Return status marker word (0x7370 / 0x7a3a) per DAT_00f5d1.
+        ; Trap 60H (EngCrank_ArmTimingCapture): R4 in the crank interrupt's bank, the address
+        ; CC24's handler resumes at, L_A7A3A when running on the cam alone (crk_lih_act), else
+        ; L_A7370.
         ; ------------------------------------------------------------
-Get_Status_Marker_a8350:
+Trap_Crank_Restart:
         SCXT CP,#DATA16 0FBEAH
         CMPB ZEROS,crk_lih_act
         JMPR cc_EQ,L_A8360

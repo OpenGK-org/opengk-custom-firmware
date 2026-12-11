@@ -14,7 +14,7 @@ EXTERN  Div_Frac_U16_Q16:NEAR, EngIgn_DisableOutputs:NEAR, EngInj_DisableOutputs
 EXTERN  Init_ECU_Ports:NEAR, KWP_Session_Setup:NEAR, Store_With_Check:NEAR, Output_CC5_P2_5_Enable:NEAR
 EXTERN  Push_To_System_Stack:NEAR, Init_Msk_Cyl_Tipr:NEAR, Reset_CC10IC_514:NEAR, Reset_CC29IC_2b4:NEAR
 EXTERN  Reset_Dfba4_e0a:NEAR, Reset_Dfbae_e8e:NEAR, Reset_Dfd62_338:NEAR, Reset_Dfd62_830:NEAR
-EXTERN  Reset_Dfd62_8ca:NEAR, Reset_P3_4f0:NEAR, Set_lv_err_com_resp_imob:NEAR, Debounce_Port_Inputs:NEAR
+EXTERN  Reset_Dfd62_8ca:NEAR, Reset_P3_4f0:NEAR, Init_ADC:NEAR, Debounce_Port_Inputs:NEAR
 EXTERN  Stop_SSC_Outputs:NEAR
 
 S_TQ_T1 SECTION CODE
@@ -1000,7 +1000,7 @@ CCP_Main_Task:
         CALLS SEG CCP_Init, SOF CCP_Init
         CALLS SEG Init_ECU_Ports, SOF Init_ECU_Ports
         CALLS SEG Reset_T1_f44, SOF Reset_T1_f44
-        CALLS SEG Set_lv_err_com_resp_imob, SOF Set_lv_err_com_resp_imob
+        CALLS SEG Init_ADC, SOF Init_ADC
         CALLS SEG Stop_SSC_Outputs, SOF Stop_SSC_Outputs
         CALLS SEG Reset_Dfbae_e8e, SOF Reset_Dfbae_e8e
         CALLS SEG Reset_Dfba4_e0a, SOF Reset_Dfba4_e0a

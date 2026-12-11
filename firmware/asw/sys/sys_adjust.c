@@ -48,7 +48,7 @@ void CC26INT_Imob_Reset(void)
 {
     Reset_CC26IC_f1a();
     _putbit(1, PSW, 11);
-    Set_lv_err_com_resp_imob();
+    Init_ADC();
 }
 
 /* the secondary air's output diagnosis running, at most 0BBH T1 counts */

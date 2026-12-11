@@ -1,7 +1,7 @@
 /*
- * The ADC's and a few outputs' set-up and resets: Set_lv_err_com_resp_imob
- * (the MAF linearisation table's address 1B8AH and its page (DPP0's) for
- * the measurement, its averaging set up, the ADC's results read and
+ * The ADC's and a few outputs' set-up and resets: Init_ADC
+ * (the MAF linearisation table's address 1B8AH and its page (DPP0's), the
+ * voltage averages and the channel check set up, the ADC's results read and
  * dropped (ADDAT, ADDAT2 twice), then each of the 16 channels converted
  * once into 0FA6AH, waiting up to 2EH T1 counts for each, channel 0CH next
  * and ADCIC 7AH), Reset_ADCIC_4da (ADCIC and ADCON cleared, twice as in the
@@ -35,7 +35,7 @@ void Reset_CC10IC_514(void) __asm__("RESET_CC10IC_514");
 #define MAF_LIN_TAB 0x1B8AU                         /* the table's near address (DPP0: page 24H) */
 #define ADC_RES ((unsigned *)0xFA6AU)               /* the 16 channels' results */
 
-void Set_lv_err_com_resp_imob(void)
+void Init_ADC(void)
 {
     unsigned ch;
 

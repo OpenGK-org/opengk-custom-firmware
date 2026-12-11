@@ -8,7 +8,7 @@ $INCLUDE (zone_syms.inc)
 
 PUBLIC  L_A7370, L_A7A3A
 PUBLIC  CC14INT_handler, CallVia_368, Set_Output_CC24
-PUBLIC  Set_lv_err_com_resp_imob_a800
+PUBLIC  Meas_Seg_Period_T5
 
 S_SYS_S0 SECTION CODE
 
@@ -1637,18 +1637,19 @@ L_A7FEA:                 ; 0xa7fea
         JMPR cc_UC,L_A8018
 L_A7FEC:                 ; 0xa7fec
         MOV R0,T5_FE46
-        JMPR cc_N,Set_lv_err_com_resp_imob_a800
+        JMPR cc_N,Meas_Seg_Period_T5
         ATOMIC #02H
         MOV R1,t5_hi
         JNB CC19IC.07H,L_A8018
         ADD R1,#01H
         JMPR cc_UC,L_A8018
 
-; ======== Set_lv_err_com_resp_imob_a800  (@0xa8000) ========
+; ======== Meas_Seg_Period_T5  (@0xa8000) ========
         ; ------------------------------------------------------------
-        ; Named from single dominant output signal (auto-derived, lower confidence than hand-verified).
+        ; The segment period in T5 ticks: T5's 32-bit time (t5_hi, T5) against the last segment's
+        ; (seg_edge_t5_lo/hi), all ones past 16 bits, into seg_period_t5.
         ; ------------------------------------------------------------
-Set_lv_err_com_resp_imob_a800:
+Meas_Seg_Period_T5:
         MOV R1,t5_hi
         CMP ONES,T5_FE46
         JMPR cc_NN,L_A8018

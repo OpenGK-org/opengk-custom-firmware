@@ -83,3 +83,7 @@ Nop_ccac2 Write_Far_U32
 Nop_a535e Store_With_Check
 SpinHalt_a3d48 Debounce_Port_Inputs
 SpinHalt_a3eae Stop_SSC_Outputs
+Set_lv_err_com_resp_imob Init_ADC
+Set_lv_err_com_resp_imob_a800 Meas_Seg_Period_T5
+Get_Status_Marker_a8350 Trap_Crank_Restart
+Get_Status_Marker_a8350_0390 Trap_Crank_Restart_0390

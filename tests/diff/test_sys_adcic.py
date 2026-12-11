@@ -3,7 +3,7 @@
 Each function (far): the ADC's control and interrupt registers, P2/P3 and
 their direction and open-drain registers, CC10/CC17's interrupt control
 and the CAPCOM modes random before (interrupts are off: requests stay
-pending) and compared after, the variables random. Set_lv_err_com_resp_imob
+pending) and compared after, the variables random. Init_ADC
 converts the 16 channels, waiting on ADCON's busy bit with a T1 timeout:
 T1 runs (ADCON's start and busy bits clear before). R13-R15 preserved for
 Reset_ADCIC_4da (FuelPump_Out_Init's caller passes them to the
@@ -39,7 +39,7 @@ def inputs(rng):
     return v
 
 
-TESTS = [Case("Set_lv_err_com_resp_imob", inputs, returns=SFRS, runs=200, max_instructions=400_000),
+TESTS = [Case("Init_ADC", inputs, returns=SFRS, runs=200, max_instructions=400_000),
          Case("Reset_ADCIC_4da", inputs, returns=SFRS, preserves=("R13", "R14", "R15"), runs=300),
          Case("Reset_P3_4f0", inputs, returns=SFRS, runs=300),
          Case("Reset_CC10IC_514", inputs, returns=SFRS, runs=300)]

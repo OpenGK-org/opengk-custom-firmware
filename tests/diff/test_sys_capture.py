@@ -5,7 +5,7 @@ CAPCOM and interrupt control registers random before (interrupts are off:
 requests stay pending) and compared after, but for the counts of the
 timers Arm starts (T0, T5, T7: they count the instructions to the end);
 crk_err_lih_req 0 or not, the flags random. The trap 60H Arm raises runs
-Get_Status_Marker_a8350, which leaves a code address (L_A7370 or L_A7A3A)
+Trap_Crank_Restart, which leaves a code address (L_A7370 or L_A7A3A)
 in its bank's R4 at 0FBF2H: masked, as that code moves (so the trap itself
 isn't seen). R13-R15 preserved
 for Stop (FuelPump_Out_Init's caller passes them to the bootloader).

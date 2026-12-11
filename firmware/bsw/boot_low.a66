@@ -97,7 +97,7 @@ SpinHalt_a0380         EQU  00380H
 SpinHalt_a0384         EQU  00384H
 SpinHalt_a0388         EQU  00388H
 SpinHalt_a038c         EQU  0038CH
-Get_Status_Marker_a8350 EQU  00390H
+Trap_Crank_Restart EQU  00390H
 SpinHalt_a0394         EQU  00394H
 SpinHalt_a0398         EQU  00398H
 SpinHalt_a039c         EQU  0039CH
@@ -247,8 +247,8 @@ BOOTLOW SECTION CODE AT 00000H
         JMPS 00AH,SpinHalt_a0388                ; trap 5Eh
         JMPS 00AH,SpinHalt_a038c                ; trap 5Fh
 
-; ======== Get_Status_Marker_a8350  (@0x180) ========
-        JMPS 00AH,Get_Status_Marker_a8350       ; trap 60h
+; ======== Trap_Crank_Restart  (@0x180) ========
+        JMPS 00AH,Trap_Crank_Restart       ; trap 60h
         JMPS 00AH,SpinHalt_a0394                ; trap 61h
         JMPS 00AH,SpinHalt_a0398                ; trap 62h
         JMPS 00AH,SpinHalt_a039c                ; trap 63h

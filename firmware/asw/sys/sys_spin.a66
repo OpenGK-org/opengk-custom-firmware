@@ -12,7 +12,7 @@ EXTERN  BL_Exit_ProgSession:NEAR, BL_Set_Mode_Status:NEAR, CC26INT_Imob_Reset:NE
 EXTERN  FuelPump_Out_Init:NEAR, KWP_CommObj_SetPending:NEAR, KWP_Session_Setup:NEAR, KWP_Svc_Permission_Gate:NEAR
 EXTERN  L_A58FA:NEAR, L_A5990:NEAR, L_A5A5A:NEAR, L_AFFFE:NEAR
 EXTERN  L_DEC96:NEAR, Nop_dec94:NEAR, Nop_dfc02:NEAR, Nop_dfc04:NEAR
-EXTERN  Normalize_S32:NEAR, Reset_ADCIC_4da:NEAR, Set_lv_err_com_resp_imob:NEAR
+EXTERN  Normalize_S32:NEAR, Reset_ADCIC_4da:NEAR, Init_ADC:NEAR
 
 S_A040C SECTION CODE AT 0A040CH
 
@@ -47,7 +47,7 @@ SpinHalt_a040c:
         DW      SOF Nop_dec94, SEG Nop_dec94          ; 0xA0462
         DW      SOF L_DEC96, SEG L_DEC96          ; 0xA0466
         DW      SOF Reset_ADCIC_4da, SEG Reset_ADCIC_4da          ; 0xA046A
-        DW      SOF Set_lv_err_com_resp_imob, SEG Set_lv_err_com_resp_imob          ; 0xA046E
+        DW      SOF Init_ADC, SEG Init_ADC          ; 0xA046E
         DW      SOF BL_Set_Mode_Status, SEG BL_Set_Mode_Status          ; 0xA0472
         DW      SOF CC26INT_Imob_Reset, SEG CC26INT_Imob_Reset          ; 0xA0476
         DW      SOF FuelPump_Out_Init, SEG FuelPump_Out_Init          ; 0xA047A
