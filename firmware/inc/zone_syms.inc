@@ -2096,7 +2096,7 @@ smartra_lcg_seed             EQU  0CA36H
 smartra_lcg_const            EQU  0CA38H
 bw_imob_dflt                 EQU  0CA3AH
 ctr_cmd_tries_imob           EQU  0CA3CH
-inj_cc_0                     EQU  0CA3EH
+pin_kwp_imob                 EQU  0CA3EH
 ctr_dly_lock_imob            EQU  0CA40H
 ctr_dly_lih_imob             EQU  0CA42H
 ctr_lamp_imob                EQU  0CA44H
@@ -4036,7 +4036,7 @@ knks_cmd_fil_1_              EQU  0F621H
 knks_cmd_fil_2_              EQU  0F622H
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=2.0
 knks_cmd_fil_3_              EQU  0F623H
-inj_cc_6                     EQU  0F624H
+knk_cyl_idx                  EQU  0F624H
 tgl_maf_tbase                EQU  0F626H
 lv_sched_diag_inh            EQU  0F627H
 tq_hi_rd                     EQU  0F628H
@@ -4556,10 +4556,10 @@ ti_dur_cyl0                  EQU  0FA0AH
 ti_dur_cyl1                  EQU  0FA0CH
 ti_dur_cyl2                  EQU  0FA0EH
 ti_dur_cyl3                  EQU  0FA10H
-inj_cc_7                     EQU  0FA12H
-inj_cc_8                     EQU  0FA14H
-inj_cc_9                     EQU  0FA16H
-inj_cc_10                    EQU  0FA18H
+ti_wf_cyl0                   EQU  0FA12H
+ti_wf_cyl1                   EQU  0FA14H
+ti_wf_cyl2                   EQU  0FA16H
+ti_wf_cyl3                   EQU  0FA18H
 ;@a2l MEASUREMENT UWORD conv=cv_ms_15 fmt=6.2
 ti_cyl_0_                    EQU  0FA1AH
 ;@a2l MEASUREMENT UWORD conv=cv_ms_15 fmt=6.2
@@ -4578,8 +4578,8 @@ fco_sum2_lo                  EQU  0FA2CH
 fco_sum2_hi                  EQU  0FA2EH
 fco_ti_lo                    EQU  0FA30H
 fco_ti_hi                    EQU  0FA32H
-inj_cc_11                    EQU  0FA34H
-inj_cc_12                    EQU  0FA36H
+inj_pat_bit                  EQU  0FA34H
+inj_pat_act                  EQU  0FA36H
 ;@a2l MEASUREMENT UWORD conv=cv_none_19 fmt=8.6
 td_wdt_fac                   EQU  0FA38H
 ;@a2l MEASUREMENT UWORD conv=cv_ms_15 fmt=7.3

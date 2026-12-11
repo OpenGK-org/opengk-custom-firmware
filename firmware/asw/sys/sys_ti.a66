@@ -84,24 +84,24 @@ L_A8796:                 ; 0xa8796
         JMPA cc_UC,L_A89BE
 L_A87A0:                 ; 0xa87a0  (pointer target)
         MOV R0,lv_inj_pattern
-        CMP R0,inj_cc_12
+        CMP R0,inj_pat_act
         JMPR cc_EQ,L_A87C0
         JNB R0.0FH,L_A87BC
         BCLR R0.0FH
         MOV lv_inj_pattern,R0
         MOV R1,#DATA16 00080H
-        MOV inj_cc_11,R1
+        MOV inj_pat_bit,R1
 L_A87BC:                 ; 0xa87bc
-        MOV inj_cc_12,R0
+        MOV inj_pat_act,R0
 L_A87C0:                 ; 0xa87c0
-        MOV R0,inj_cc_11
+        MOV R0,inj_pat_bit
         MOV R1,R0
         SHR R1,#01H
         JMPR cc_NC,L_A87CC
         BSET R1.07H
 L_A87CC:                 ; 0xa87cc
-        MOV inj_cc_11,R1
-        AND R0,inj_cc_12
+        MOV inj_pat_bit,R1
+        AND R0,inj_pat_act
         JMPR cc_EQ,L_A87E0
         MOVB RL2,#00H
         MOVB inj_ic_cyl0,RL2
@@ -117,7 +117,7 @@ L_A87E6:                 ; 0xa87e6  (pointer target)
         MOVB inj_ic_cyl0,RL2
         MOV R1,ti_hom_bas_1
         MOV R4,R1
-        MOV R0,inj_cc_7
+        MOV R0,ti_wf_cyl0
         MOVB RL2,prev_state_iv
         JB R2.00H,L_A8818
         ADD R1,ti_n_pos_rg
@@ -138,7 +138,7 @@ L_A8824:                 ; 0xa8824
         JMPR cc_NC,L_A882C
         MOV R1,0FF1EH
 L_A882C:                 ; 0xa882c
-        MOV inj_cc_7,R0
+        MOV ti_wf_cyl0,R0
 L_A8830:                 ; 0xa8830
         MOV R0,ti_as_cyl0
         SCXT MDC,#DATA16 00000H
@@ -361,24 +361,24 @@ L_A8A68:                 ; 0xa8a68
         JMPA cc_UC,L_A8C90
 L_A8A72:                 ; 0xa8a72  (pointer target)
         MOV R0,lv_inj_pattern
-        CMP R0,inj_cc_12
+        CMP R0,inj_pat_act
         JMPR cc_EQ,L_A8A92
         JNB R0.0FH,L_A8A8E
         BCLR R0.0FH
         MOV lv_inj_pattern,R0
         MOV R1,#DATA16 00080H
-        MOV inj_cc_11,R1
+        MOV inj_pat_bit,R1
 L_A8A8E:                 ; 0xa8a8e
-        MOV inj_cc_12,R0
+        MOV inj_pat_act,R0
 L_A8A92:                 ; 0xa8a92
-        MOV R0,inj_cc_11
+        MOV R0,inj_pat_bit
         MOV R1,R0
         SHR R1,#01H
         JMPR cc_NC,L_A8A9E
         BSET R1.07H
 L_A8A9E:                 ; 0xa8a9e
-        MOV inj_cc_11,R1
-        AND R0,inj_cc_12
+        MOV inj_pat_bit,R1
+        AND R0,inj_pat_act
         JMPR cc_EQ,L_A8AB2
         MOVB RL2,#00H
         MOVB inj_ic_cyl1,RL2
@@ -394,7 +394,7 @@ L_A8AB8:                 ; 0xa8ab8  (pointer target)
         MOVB inj_ic_cyl1,RL2
         MOV R1,ti_hom_bas_1
         MOV R5,R1
-        MOV R0,inj_cc_8
+        MOV R0,ti_wf_cyl1
         MOVB RL2,prev_state_iv
         JB R2.01H,L_A8AEA
         ADD R1,ti_n_pos_rg
@@ -415,7 +415,7 @@ L_A8AF6:                 ; 0xa8af6
         JMPR cc_NC,L_A8AFE
         MOV R1,0FF1EH
 L_A8AFE:                 ; 0xa8afe
-        MOV inj_cc_8,R0
+        MOV ti_wf_cyl1,R0
 L_A8B02:                 ; 0xa8b02
         MOV R0,ti_as_cyl1
         SCXT MDC,#DATA16 00000H
@@ -638,24 +638,24 @@ L_A8D3A:                 ; 0xa8d3a
         JMPA cc_UC,L_A8F60
 L_A8D44:                 ; 0xa8d44  (pointer target)
         MOV R0,lv_inj_pattern
-        CMP R0,inj_cc_12
+        CMP R0,inj_pat_act
         JMPR cc_EQ,L_A8D64
         JNB R0.0FH,L_A8D60
         BCLR R0.0FH
         MOV lv_inj_pattern,R0
         MOV R1,#DATA16 00080H
-        MOV inj_cc_11,R1
+        MOV inj_pat_bit,R1
 L_A8D60:                 ; 0xa8d60
-        MOV inj_cc_12,R0
+        MOV inj_pat_act,R0
 L_A8D64:                 ; 0xa8d64
-        MOV R0,inj_cc_11
+        MOV R0,inj_pat_bit
         MOV R1,R0
         SHR R1,#01H
         JMPR cc_NC,L_A8D70
         BSET R1.07H
 L_A8D70:                 ; 0xa8d70
-        MOV inj_cc_11,R1
-        AND R0,inj_cc_12
+        MOV inj_pat_bit,R1
+        AND R0,inj_pat_act
         JMPR cc_EQ,L_A8D84
         MOVB RL2,#00H
         MOVB inj_ic_cyl2,RL2
@@ -671,7 +671,7 @@ L_A8D8A:                 ; 0xa8d8a  (pointer target)
         MOVB inj_ic_cyl2,RL2
         MOV R1,ti_hom_bas_1
         MOV R6,R1
-        MOV R0,inj_cc_9
+        MOV R0,ti_wf_cyl2
         MOVB RL2,prev_state_iv
         JB R2.02H,L_A8DBC
         ADD R1,ti_n_pos_rg
@@ -692,7 +692,7 @@ L_A8DC8:                 ; 0xa8dc8
         JMPR cc_NC,L_A8DD0
         MOV R1,0FF1EH
 L_A8DD0:                 ; 0xa8dd0
-        MOV inj_cc_9,R0
+        MOV ti_wf_cyl2,R0
 L_A8DD4:                 ; 0xa8dd4
         MOV R0,ti_as_cyl2
         SCXT MDC,#DATA16 00000H
@@ -915,24 +915,24 @@ L_A900A:                 ; 0xa900a
         JMPA cc_UC,L_A9232
 L_A9014:                 ; 0xa9014  (pointer target)
         MOV R0,lv_inj_pattern
-        CMP R0,inj_cc_12
+        CMP R0,inj_pat_act
         JMPR cc_EQ,L_A9034
         JNB R0.0FH,L_A9030
         BCLR R0.0FH
         MOV lv_inj_pattern,R0
         MOV R1,#DATA16 00080H
-        MOV inj_cc_11,R1
+        MOV inj_pat_bit,R1
 L_A9030:                 ; 0xa9030
-        MOV inj_cc_12,R0
+        MOV inj_pat_act,R0
 L_A9034:                 ; 0xa9034
-        MOV R0,inj_cc_11
+        MOV R0,inj_pat_bit
         MOV R1,R0
         SHR R1,#01H
         JMPR cc_NC,L_A9040
         BSET R1.07H
 L_A9040:                 ; 0xa9040
-        MOV inj_cc_11,R1
-        AND R0,inj_cc_12
+        MOV inj_pat_bit,R1
+        AND R0,inj_pat_act
         JMPR cc_EQ,L_A9054
         MOVB RL2,#00H
         MOVB inj_ic_cyl3,RL2
@@ -948,7 +948,7 @@ L_A905A:                 ; 0xa905a  (pointer target)
         MOVB inj_ic_cyl3,RL2
         MOV R1,ti_hom_bas_1
         MOV R7,R1
-        MOV R0,inj_cc_10
+        MOV R0,ti_wf_cyl3
         MOVB RL2,prev_state_iv
         JB R2.03H,L_A908C
         ADD R1,ti_n_pos_rg
@@ -969,7 +969,7 @@ L_A9098:                 ; 0xa9098
         JMPR cc_NC,L_A90A0
         MOV R1,0FF1EH
 L_A90A0:                 ; 0xa90a0
-        MOV inj_cc_10,R0
+        MOV ti_wf_cyl3,R0
 L_A90A4:                 ; 0xa90a4
         MOV R0,ti_as_cyl3
         SCXT MDC,#DATA16 00000H

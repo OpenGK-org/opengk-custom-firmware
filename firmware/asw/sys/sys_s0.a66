@@ -867,7 +867,7 @@ L_A779C:                 ; 0xa779c
 L_A77C8:                 ; 0xa77c8
         MOV R0,#01H
         MOVB RL0,[R0+#065EFH]
-        MOVB inj_cc_6,RL0
+        MOVB knk_cyl_idx,RL0
         MOVB RL0,[R0+#0F60CH]
         CMP R0,#DATA16 00078H
         JMPR cc_ULE,L_A77E0
@@ -959,7 +959,7 @@ L_A7894:                 ; 0xa7894
 L_A78C0:                 ; 0xa78c0
         MOV R0,#03H
         MOVB RL0,[R0+#065EFH]
-        MOVB inj_cc_6,RL0
+        MOVB knk_cyl_idx,RL0
         MOVB RL0,[R0+#0F60CH]
         CMP R0,#DATA16 00078H
         JMPR cc_ULE,L_A78D8
@@ -1161,7 +1161,7 @@ L_A7AC4:                 ; 0xa7ac4
 L_A7AF0:                 ; 0xa7af0
         MOV R0,#03H
         MOVB RL0,[R0+#065EFH]
-        MOVB inj_cc_6,RL0
+        MOVB knk_cyl_idx,RL0
         MOVB RL0,[R0+#0F60CH]
         CMP R0,#DATA16 00078H
         JMPR cc_ULE,L_A7B08
@@ -1236,7 +1236,7 @@ L_A7B94:                 ; 0xa7b94
 L_A7BC0:                 ; 0xa7bc0
         MOV R0,#01H
         MOVB RL0,[R0+#065EFH]
-        MOVB inj_cc_6,RL0
+        MOVB knk_cyl_idx,RL0
         MOVB RL0,[R0+#0F60CH]
         CMP R0,#DATA16 00078H
         JMPR cc_ULE,L_A7BD8

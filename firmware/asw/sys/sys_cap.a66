@@ -82,7 +82,7 @@ L_A92BA:                 ; 0xa92ba
         BSET P2.00H
         BSET CC0IC.07H
 L_A92C6:                 ; 0xa92c6
-        MOV R0,inj_cc_7
+        MOV R0,ti_wf_cyl0
         JB state_mtv.07H,L_A92EA
         MOVB RL2,prev_state_iv
         JNB R2.00H,L_A92DC
@@ -94,7 +94,7 @@ L_A92E0:                 ; 0xa92e0
         JMPR cc_SLE,L_A92E4
         MOV R0,#00H
 L_A92E4:                 ; 0xa92e4
-        MOV inj_cc_7,R0
+        MOV ti_wf_cyl0,R0
         JMPR cc_UC,L_A92FC
 L_A92EA:                 ; 0xa92ea
         MOVB RL2,prev_state_iv
@@ -166,7 +166,7 @@ L_A9390:                 ; 0xa9390
         BSET P2.01H
         BSET CC1IC.07H
 L_A939C:                 ; 0xa939c
-        MOV R0,inj_cc_8
+        MOV R0,ti_wf_cyl1
         JB state_mtv.0AH,L_A93C0
         MOVB RL2,prev_state_iv
         JNB R2.01H,L_A93B2
@@ -178,7 +178,7 @@ L_A93B6:                 ; 0xa93b6
         JMPR cc_SLE,L_A93BA
         MOV R0,#00H
 L_A93BA:                 ; 0xa93ba
-        MOV inj_cc_8,R0
+        MOV ti_wf_cyl1,R0
         JMPR cc_UC,L_A93D2
 L_A93C0:                 ; 0xa93c0
         MOVB RL2,prev_state_iv
@@ -250,7 +250,7 @@ L_A9462:                 ; 0xa9462
         BSET P2.02H
         BSET CC2IC.07H
 L_A946E:                 ; 0xa946e
-        MOV R0,inj_cc_9
+        MOV R0,ti_wf_cyl2
         JB state_mtv.0DH,L_A9492
         MOVB RL2,prev_state_iv
         JNB R2.02H,L_A9484
@@ -262,7 +262,7 @@ L_A9488:                 ; 0xa9488
         JMPR cc_SLE,L_A948C
         MOV R0,#00H
 L_A948C:                 ; 0xa948c
-        MOV inj_cc_9,R0
+        MOV ti_wf_cyl2,R0
         JMPR cc_UC,L_A94A4
 L_A9492:                 ; 0xa9492
         MOVB RL2,prev_state_iv
@@ -338,7 +338,7 @@ L_A9536:                 ; 0xa9536
         BSET P2.03H
         BSET CC3IC.07H
 L_A9542:                 ; 0xa9542
-        MOV R0,inj_cc_10
+        MOV R0,ti_wf_cyl3
         JB smartra_comms_status.00H,L_A9566
         MOVB RL2,prev_state_iv
         JNB R2.03H,L_A9558
@@ -350,7 +350,7 @@ L_A955C:                 ; 0xa955c
         JMPR cc_SLE,L_A9560
         MOV R0,#00H
 L_A9560:                 ; 0xa9560
-        MOV inj_cc_10,R0
+        MOV ti_wf_cyl3,R0
         JMPR cc_UC,L_A9578
 L_A9566:                 ; 0xa9566
         MOVB RL2,prev_state_iv

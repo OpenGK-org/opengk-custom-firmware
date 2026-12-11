@@ -175,9 +175,9 @@ L_ABD78:                 ; 0xabd78
 CC5INT_handler:
         SCXT CP,#DATA16 0FC6AH
         JB P2.05H,L_ABDFA
-        MOVBZ R0,inj_cc_6
+        MOVBZ R0,knk_cyl_idx
         MOVB RL0,[R0+#065EFH]
-        MOVB inj_cc_6,RL0
+        MOVB knk_cyl_idx,RL0
         BFLDL 0FF54H,#0F0H,#00H
         MOVB RL1,[R0+#0F60CH]
         MOVB RH1,#00H
@@ -213,12 +213,12 @@ L_ABDF8:                 ; 0xabdf8
 L_ABDFA:                 ; 0xabdfa
         MOV R1,g_fa88
         AND R1,#DATA16 003FFH
-        MOVBZ R0,inj_cc_6
+        MOVBZ R0,knk_cyl_idx
         MOVB RL0,[R0+#065EDH]
         SHL R0,#01H
         SHL R1,#06H
         MOV [R0+#0FBB4H],R1
-        MOVBZ R0,inj_cc_6
+        MOVBZ R0,knk_cyl_idx
         BFLDL 0FF54H,#0F0H,#00H
         MOVB RL1,[R0+#0F610H]
         MOVB RH1,#00H

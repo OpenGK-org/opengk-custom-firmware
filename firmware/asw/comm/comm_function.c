@@ -305,7 +305,7 @@ void _near KWP_App_SID_18_case(unsigned char *p)
         return;
     }
     v = (unsigned)p[0] << 8 | p[1];
-    U16(inj_cc_0) = v;
+    U16(pin_kwp_imob) = v;
     if (U8(ctr_imob_nvm_2) < 3 && v == U16(imob_sdr_b5)) {
         _putbit(1, lv_carb_err, 15);
         if (TST(lv_fmy_imob, 2)) {
