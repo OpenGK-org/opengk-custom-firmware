@@ -27,9 +27,9 @@
 #define SB(o) B(s + (o))
 #define INTAKE_S 0xCBCAU
 #define T_NOW t_dly_mes_ivvt
-#define CYC_MIN ZS_U16(lv_ivvt_c582)
-#define DUTY_STEP ZS_U16(lv_ivvt_c584)
-#define T_RESP ZS_U32(lv_ivvt_c586)
+#define CYC_MIN ZS_U16(cyc_min_adh_ivvt)
+#define DUTY_STEP ZS_U16(duty_step_hold_ivvt)
+#define T_RESP ZS_U32(t_resp_hold_ivvt)
 
 /* the adaptations run with the cam held, not cold at low speed */
 static int hold_cond(void)

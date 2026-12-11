@@ -18,8 +18,8 @@
 
 #define tk lv_iga_tra_knk
 #define inh_dly ZS_U8(g_f38b)
-#define knk_fac ZS_U8(lv_knk_f389)
-#define knk_cyc ZS_U8(lv_knk_f38a)
+#define knk_fac ZS_U8(iga_tra_fac)
+#define knk_cyc ZS_U8(ctr_iga_cycnr_tra_knk)
 #define IP_IGA_DIF_SP IP2D(0x49BA)  /* over eff_iga_sp */
 #define IP_TQI_REF    IP3D(0x49C2)  /* over n_32, maf_tqi_ref */
 

@@ -7,7 +7,7 @@
  * All the set point bytes are in the IVVT structure at 0CBCEH; nothing is
  * computed while IVVT is inhibited (ivvt_in_1_struct_ivvt_lv_inh_ivvt).
  * state_ivvt, state_ivvt_tran and state_ivvt_act are read as words (the
- * header declares bytes); lv_ivvt_c20f keeps the low byte of the last
+ * header declares bytes); st_tran_last_ivvt keeps the low byte of the last
  * transition. lv_ct bit 14: the pedal above the full-load threshold. The
  * flag bit is written with _putbit (BSET/BCLR). Callers read no registers
  * afterwards (tools/callers.py).
@@ -35,11 +35,11 @@ void Set_Dcbd4_b06(void) __asm__("SET_DCBD4_B06");
 #define st        ZS_U16(state_ivvt)
 #define st_tran   ZS_U16(state_ivvt_tran)
 #define st_act    ZS_U16(ivvt_in_1_struct_ctl_ivvt_state_ivvt_act)
-#define last_tran ZS_U8(lv_ivvt_c20f)
-#define lgrd_on   ZS_U8(lv_ivvt_cbd4)
+#define last_tran ZS_U8(st_tran_last_ivvt)
+#define lgrd_on   ZS_U8(lgrd_on_ivvt)
 #define lgrd_t    ZS_U16(tmr_ivvt_lgrd)
-#define maf_z1    ZS_U16(lv_ivvt_c57e)
-#define maf_z2    ZS_U16(lv_ivvt_c580)
+#define maf_z1    ZS_U16(maf_ivvt_z1)
+#define maf_z2    ZS_U16(maf_ivvt_z2)
 
 #define IP_PV_FL     IP2D(0x4530)       /* over n_C93C */
 #define IP_SP_SRC    IP2D(0x4538)       /* at 0: the set point's source */

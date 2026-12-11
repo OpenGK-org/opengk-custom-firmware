@@ -20,8 +20,8 @@ void L_AE6B2(void) __asm__("L_AE6B2");
 
 #define st      ZS_U16(state_ivvt)
 #define st_tran ZS_U16(state_ivvt_tran)
-#define is_dly  ZS_U8(lv_isc_c20d)
-#define ivvt_dly ZS_U8(lv_ivvt_c20e)
+#define is_dly  ZS_U8(ctr_dly_is_ad)
+#define ivvt_dly ZS_U8(ctr_cyc_cam_diag_ivvt)
 #define IP_TOIL_RED  IP2D(0x4528)   /* over n_32 */
 #define IP_F980      IP2D(0x4520)   /* over toil */
 
@@ -88,7 +88,7 @@ static int vb_out(void)
 
 /* A trip fault (lv_diag_trip_avl_ivvt bit 1) leads to 3 from every state;
    cold oil or the battery voltage out of range back to 0. From 0 the
-   release starts IVVT after the delay lv_ivvt_c20e and with warm oil;
+   release starts IVVT after the delay ctr_cyc_cam_diag_ivvt and with warm oil;
    between 1, 2 and 4 the oil temperature over the speed map and the cam
    adaptation (lv_dc_rbm bit 15, lv_cam_ad_di_ivvt bits 0/1) decide. */
 void IVVT_State_Transition(void)

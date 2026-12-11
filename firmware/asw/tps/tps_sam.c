@@ -54,7 +54,7 @@ void Calc_TPS_ErrSubst(void)
     s3 = tps;
     s2 = tps;
     s1 = tps;
-    ZS_U16(lv_tps_f798) = ad;
+    ZS_U16(tps_ad_old) = ad;
 }
 
 void Acq_TPS(void)
@@ -100,7 +100,7 @@ void Calc_TPS_GRD_SAM(void)
     _putbit(0, det, 7);
     _putbit(0, det, 8);
     if (tps >= c_tps_is)
-        ZS_U16(lv_tps_f798) = ad;
+        ZS_U16(tps_ad_old) = ad;
     if (TST(lv_ct, 0)) {
         _putbit(0, det, 6);
         _putbit(0, det, 2);

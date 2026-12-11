@@ -2,7 +2,7 @@
  * MWSS (manifold pressure) sensor plausibility: minimum, maximum and
  * difference of its voltage over c_nr_mwss_sample samples, against the
  * thresholds moving and standing; the DTC through Diag_DTC_MWSS, and a
- * healing delay diag_f6d8 while it's reported. Replaces mwss_sample.a66.
+ * healing delay t_heal_mwss while it's reported. Replaces mwss_sample.a66.
  * Diag_MWSS is a pointer-table target; callers read no registers
  * afterwards (tools/callers.py).
  */
@@ -15,8 +15,8 @@
 
 void Diag_MWSS(void) __asm__("DIAG_MWSS");
 
-#define v_now ZS_U8(diag_f380)
-#define t_heal ZS_U16(diag_f6d8)
+#define v_now ZS_U8(v_mwss_now)
+#define t_heal ZS_U16(t_heal_mwss)
 
 static unsigned char sample(void)
 {

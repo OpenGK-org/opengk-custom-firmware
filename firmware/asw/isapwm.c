@@ -19,7 +19,7 @@ void L_CD90C(void) __asm__("L_CD90C");
 
 #define coil1 ZS_U8(res_isa_1)
 #define coil2 ZS_U8(res_isa_2)
-#define dly ZS_U8(lv_iga_cf8e)
+#define dly ZS_U8(t_dly_isapwm_diag_1)
 
 void Calc_IGC_Dur_Fault(void)
 {

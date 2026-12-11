@@ -15,7 +15,7 @@
 #include "bits.h"
 
 #define amp lv_amp_ad_rst
-#define maf_ref ZS_U16(lv_maf_f7ec)
+#define maf_ref ZS_U16(maf_ref_tqi)
 
 void Set_lv_cp_set_close_d074(void)
 {

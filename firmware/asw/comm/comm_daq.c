@@ -5,7 +5,7 @@
  * from the next ODT on as many as CCP_DAQ_BuildDTO takes and wrapping
  * to ODT 0 after the last (result 1: done, not running or busy
  * reprogramming; 0: more to send); the tasks that run it (A: the
- * cylinder's list, its pending bit in ccp_cf0a set while more remain;
+ * cylinder's list, its pending bit in ccp_daq_pend set while more remain;
  * B: list 4; C: list 5's entry at 0E534H, one ODT a call; D: the highest
  * pending list, its bit cleared when done); the ODT buffer's fill (each
  * 16-byte ODT: its number, PID 0, seven words 4C94H); and the copy of a
@@ -31,7 +31,7 @@ void Advance_Buffer_Ptr_C966(unsigned char *p, unsigned n, unsigned odt) __asm__
 #define LIST(k) ((unsigned char *)0xE50CU + 8U * (k))
 #define ODT_BASE(k) (*(const unsigned *)(0x4F56U + 6U * (k)))  /* page 28H, DPP1 */
 #define ODT_BASE5 (*(const unsigned *)0x4F74U)
-#define PENDING ZS_U16(ccp_cf0a)
+#define PENDING ZS_U16(ccp_daq_pend)
 
 unsigned CCP_DAQ_Scheduler(unsigned k)
 {

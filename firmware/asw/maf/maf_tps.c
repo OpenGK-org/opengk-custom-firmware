@@ -20,7 +20,7 @@
 #define err2 lv_err_maf_tps_ratio_2
 #define amp lv_amp_ad_rst
 #define ad_hi (*(volatile unsigned char *)tps_ad_mmv_is_byte_1___addr)
-#define cyc ZS_U8(lv_maf_c387)
+#define cyc ZS_U8(ctr_cycnr_opg_lim_isa)
 
 static void dtc_maf_range(void)
 {

@@ -48,7 +48,7 @@ def entry(rng):
 def common(rng):
     v = {ram("kwp_prog_flags"): w(rng.getrandbits(16) & ~rng.choice((0x100, 0x100, 0))),
          ram("ccp_engine_flags"): w(rng.getrandbits(16)),
-         ram("ccp_cf0a"): w(rng.choice((0, 1 << rng.randint(0, 15), rng.getrandbits(16)))),
+         ram("ccp_daq_pend"): w(rng.choice((0, 1 << rng.randint(0, 15), rng.getrandbits(16)))),
          ram("seg_nr"): bytes([rng.choice((0, 1, 2, 3, 4, 5, 6, 15, 16, 17, rng.getrandbits(8)))])}
     v[0xE50C] = b"".join(entry(rng) for _ in range(6))
     v[ODTS] = b"".join(odt(rng) for _ in range((0xE50C - ODTS) // 16))

@@ -8,7 +8,7 @@
 #include "rt.h"
 #include "asw/asw.h"
 
-#define opg_mdl ZS_U16(g_c5dc)          /* the filtered opening */
+#define opg_mdl ZS_U16(opg_mdl_ivs)          /* the filtered opening */
 
 #define IP_PRS_DROP     IP2D(0x45D6)    /* over maf_kgh_sp */
 #define IP_OPG_BAS_ISA  IP3D(0x45E6)    /* over n_C93C, ar_red_sp_isa */

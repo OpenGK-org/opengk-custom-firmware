@@ -19,7 +19,7 @@
 #define ad    (*(volatile unsigned *)tps_ad_mmv_is__addr)
 #define ad_lo (*(volatile unsigned char *)tps_ad_mmv_is__addr)
 #define ad_hi (*(volatile unsigned char *)tps_ad_mmv_is_byte_1___addr)
-#define ad_old ZS_U16(lv_tps_f798)
+#define ad_old ZS_U16(tps_ad_old)
 #define MAX_IS ((unsigned)c_tps_max_is << 8)
 
 void Learn_TPS_AdMmv_IS(void)

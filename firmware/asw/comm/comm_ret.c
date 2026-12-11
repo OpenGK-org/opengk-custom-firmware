@@ -1,7 +1,7 @@
 /*
  * The main relay's diagnosis over the CAN bus-off state (Diag_CAN_BusOff,
  * DTC 0D568H: the relay on P6.6 switched as the ignition and the bus
- * require, its delay, test and threshold counters can_c2b4/_c2b2/_c2b3
+ * require, its delay, test and threshold counters rly_bo_dly/_c2b2/_c2b3
  * against the calibration, lv_can_bus_off_err bit 4), the lambda limit's
  * (Diag_Lam_Lim_d1cc, DTC 0D1CCH: the faults that inhibit it, then the
  * coolant temperature against its minimum once the thermostat's diagnosis
@@ -25,9 +25,9 @@
 #define U16 ZS_U16
 #define P6 ZS_SFR16(P6_FFCC)
 #define RELAY 6                                         /* P6.6, the main relay */
-#define DELAY U8(can_c2b4)
-#define TEST U8(can_c2b2)
-#define COUNT U8(can_c2b3)
+#define DELAY U8(rly_bo_dly)
+#define TEST U8(rly_bo_test)
+#define COUNT U8(rly_bo_thd)
 
 /* the bus-off DTC: debounced, its state in lv_can_bus_off_err bit 4 */
 static void bus_off_dtc(void)

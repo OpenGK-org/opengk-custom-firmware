@@ -134,8 +134,8 @@ unsigned Calc_TI_Base_Map(void)
         ZS_U16(lv_ti_f738) = Mul_Frac_U16_Sat(Read_MulDiv_MD(t, B(lv_ti_c328)), g);
     }
     B(lv_ti_f493) = rest(CAL_AT(ip_ti_st_rest__tco));
-    B(lv_ti_f50d) = Lookup_Alti_Cor_MMV();
-    t = Read_MulDiv_MD(Read_MulDiv_MD(ZS_U16(lv_ti_f738), B(lv_ti_f493)), B(lv_ti_f50d));
+    B(ti_fac_alti) = Lookup_Alti_Cor_MMV();
+    t = Read_MulDiv_MD(Read_MulDiv_MD(ZS_U16(lv_ti_f738), B(lv_ti_f493)), B(ti_fac_alti));
     if (ZS_U16(maf_wf_init) != 0xFFFF)
         ZS_U16(maf_wf_init)++;
     return t < c_ti_min ? c_ti_min : t;

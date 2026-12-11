@@ -29,7 +29,7 @@ def inputs(rng):
          ram("nvm_blk_pag"): (3).to_bytes(2, "little"),
          ram("conf_ad_rst"): bytes([rng.choice((0, 1, rng.getrandbits(8)))]),
          ram("tps_ad_mmv_is"): bytes([rng.getrandbits(8), b(rng)]),
-         ram("lv_tps_f798"): rng.getrandbits(16).to_bytes(2, "little"),
+         ram("tps_ad_old"): rng.getrandbits(16).to_bytes(2, "little"),
          ram("adc_tps"): rng.getrandbits(16).to_bytes(2, "little"),
          ram("lv_sched_diag_inh"): bytes([rng.getrandbits(8)])}
     for n in ("tps", "tps_mes", "tps_mes_diag", "vs"):

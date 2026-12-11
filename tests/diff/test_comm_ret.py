@@ -41,9 +41,9 @@ def bus_off(rng):
     v = common(rng)
     v.update({"P6": rng.getrandbits(16),
               ram("pwl_dly_ctr"): b(rng.choice((0, 0, 1, 1, 2, rng.getrandbits(8)))),
-              ram("can_c2b4"): b(rng.choice((0, 0, 0, 0, 1, rng.getrandbits(8)))),
-              ram("can_c2b2"): b(rng.choice((0, 0, 0, 0, 1, rng.getrandbits(8)))),
-              ram("can_c2b3"): b(rng.choice((thd, thd - 1, thd + 1, rng.getrandbits(8)))),
+              ram("rly_bo_dly"): b(rng.choice((0, 0, 0, 0, 1, rng.getrandbits(8)))),
+              ram("rly_bo_test"): b(rng.choice((0, 0, 0, 0, 1, rng.getrandbits(8)))),
+              ram("rly_bo_thd"): b(rng.choice((thd, thd - 1, thd + 1, rng.getrandbits(8)))),
               ram("vb"): b(rng.choice((vb, vb - 1, vb + 1, rng.getrandbits(8)))),
               ram("v_igk"): b(rng.choice((vi, vi - 1, vi + 1, rng.getrandbits(8)))),
               ram("dtc_rec_p0560"): b(rng.getrandbits(8)), ram("dtc_done_p0560"): b(rng.getrandbits(8)),

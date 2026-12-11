@@ -13,7 +13,7 @@
 #include "asw/tipr/tipr.h"
 #include "bits.h"
 
-#define alti ZS_U8(lv_ti_f50d)
+#define alti ZS_U8(ti_fac_alti)
 #define trim ZS_U16(lv_maf_trim)
 
 void Calc_TI_St_Rest(void)

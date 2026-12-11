@@ -17,8 +17,8 @@
 #include "bits.h"
 
 #define trip lv_diag_trip_avl_ivvt
-#define n_min_cam ZS_U8(lv_ivvt_c2ed)
-#define n_max_cam ZS_U8(lv_ivvt_c2ee)
+#define n_min_cam ZS_U8(n_min_cam_ivvt)
+#define n_max_cam ZS_U8(n_max_cam_ivvt)
 #define st_trip   ZS_U16(ivvt_in_1_struct_diag_mec_ivvt_state_trip_ivvt)
 
 /* r12 low byte: 0 leaves bit 10, else bit 10 = (low nibble != 0) */

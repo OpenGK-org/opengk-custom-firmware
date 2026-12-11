@@ -9,8 +9,8 @@
 #include "bits.h"
 
 #define load     ZS_U8(maf_word_byte_1_)    /* maf_word's high byte now, not the maf_hb copy */
-#define fac_ref  ZS_S8(lv_iga_c208)     /* temperature factors, offset 80H removed */
-#define fac_bas  ZS_S8(lv_iga_c209)
+#define fac_ref  ZS_S8(fac_iga_ref_temp)     /* temperature factors, offset 80H removed */
+#define fac_bas  ZS_S8(fac_iga_bas_temp)
 
 /* clamped to 0..FFh */
 static unsigned char clamp8(int v)

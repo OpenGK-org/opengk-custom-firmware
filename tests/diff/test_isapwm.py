@@ -39,7 +39,7 @@ def inputs(rng):
          ram("res_isa_2"): bytes([rng.choice((0, 0, 1, 2, 3, rng.getrandbits(8)))]),
          ram("vs"): bytes([rng.choice((0, 0, 1, rng.getrandbits(8)))]),
          ram("t_vs_min_diag"): w(rng.getrandbits(16)),
-         ram("lv_iga_cf8e"): bytes([rng.choice((dly1, dly1 - 1 & 0xFF, rng.getrandbits(8)))]),
+         ram("t_dly_isapwm_diag_1"): bytes([rng.choice((dly1, dly1 - 1 & 0xFF, rng.getrandbits(8)))]),
          ram("tco"): bytes([rng.choice((tmin, tmin + 1, tmax, tmax - 1, rng.getrandbits(8))) & 0xFF]),
          ram("cppwm"): w(rng.getrandbits(16) >> rng.randint(0, 8)),
          ram("t_dly_isapwm_diag"): w(rng.choice((dly2, dly2 - 1, 0, rng.getrandbits(16)))),

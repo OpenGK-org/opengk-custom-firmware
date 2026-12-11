@@ -14,7 +14,7 @@ REF = "1e521a8"     # last commit with the assembly version
 EDGES = (0, 1, 0x7FFF, 0x8000, 0xFFFF)
 NAMES = ("maf_sp", "n_C93C", "amp", "amp_mdl_dif_i_mmv", "eff_vol_ofs", "eff_vol_slop", "map_egr",
          "maf_mdl_con_1", "ar_red_ad_add", "ar_red_ad_fac_cor", "ar_red_dif_i_rel_mmv", "ar_red_bas_thr_ivs",
-         "maf_min_cor", "maf_max_cor", "g_c5dc", "opg_sp_lim_isa")
+         "maf_min_cor", "maf_max_cor", "opg_mdl_ivs", "opg_sp_lim_isa")
 
 
 def inputs(rng):

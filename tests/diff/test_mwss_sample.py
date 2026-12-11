@@ -23,7 +23,7 @@ def inputs(rng):
     v = {ram("adc_mwss"): rng.getrandbits(16).to_bytes(2, "little"),
          ram("nr_mwss_diag_sample"): bytes([rng.choice((0, 0, 1, rng.getrandbits(8)))]),
          ram("vs"): bytes([rng.choice((0, 0, 5, rng.getrandbits(8)))]),
-         ram("diag_f6d8"): rng.choice((0, 1, rng.getrandbits(16))).to_bytes(2, "little"),
+         ram("t_heal_mwss"): rng.choice((0, 1, rng.getrandbits(16))).to_bytes(2, "little"),
          0xC3DB: bytes(rng.randrange(0, 0x60) for _ in range(5))}
     for n in ("v_max_mwss_diag", "v_min_mwss_diag", "v_dif_max_mwss_diag"):
         v[ram(n)] = b(rng)

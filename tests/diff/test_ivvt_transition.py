@@ -32,7 +32,7 @@ def inputs(rng):
     v[ram("state_ivvt_tran")] = rng.choice((5, 0x0C, 0, rng.getrandbits(16))).to_bytes(2, "little")
     v[ram("n_dif")] = rng.choice((0, 1, 0x8000, 0xFFFF, rng.randrange(0, 200),
                                   -rng.randrange(0, 200) & 0xFFFF, rng.getrandbits(16))).to_bytes(2, "little")
-    for n in ("lv_isc_c20d", "tco", "lv_ivvt_c20e", "toil", "vb", "n_32"):
+    for n in ("ctr_dly_is_ad", "tco", "ctr_cyc_cam_diag_ivvt", "toil", "vb", "n_32"):
         v[ram(n)] = bytes([rng.choice((0, 1, 0x30, 0x50, 0x80, 0xA0, 0xFF, rng.getrandbits(8)))])
     c = {}
     for n in CAL:
