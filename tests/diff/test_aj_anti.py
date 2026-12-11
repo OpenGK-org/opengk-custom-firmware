@@ -36,8 +36,8 @@ def inputs(rng):
     v.update({ram("gr_at"): b(rng.choice((0, 1, 4, 8, rng.getrandbits(8)))),
               ram("gr_mt"): b(rng.choice((0, 3, 7, 8, rng.getrandbits(8)))),
               ram("n_32"): b(rng.getrandbits(8)),
-              ram("g_c330"): b(rng.choice((0, 1))), ram("g_c331"): b(rng.choice((0, 0, 1, 2))),
-              ram("g_c332"): b(rng.choice((0, 0, 1))), ram("g_c32f"): b(rng.choice((0, 1))),
+              ram("lv_act_aj_5_prev"): b(rng.choice((0, 1))), ram("t_pas_aj_dly"): b(rng.choice((0, 0, 1, 2))),
+              ram("aj_act_max_end"): b(rng.choice((0, 0, 1))), ram("lv_act_aj_1_prev"): b(rng.choice((0, 1))),
               ram("lv_cdn_diag_maf_dif_ch_int"): w(rng.getrandbits(16) & ~(1 << 11) if rng.random() < 0.85
                                                   else rng.getrandbits(16)),
               "cal": {cal("c_fil_aj_inp_0"): w(word(rng)), cal("c_fil_aj_inp_1"): w(word(rng)),

@@ -44,7 +44,7 @@ static int max0(int a)
 
 void Set_Dc332_ef0(void)
 {
-    ZS_U8(g_c332) = 1;
+    ZS_U8(aj_act_max_end) = 1;
 }
 
 /* With catalyst heating (lv_ch bit 3): the reserve from the maps (the idle

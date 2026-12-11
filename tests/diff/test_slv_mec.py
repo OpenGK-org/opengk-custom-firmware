@@ -32,7 +32,7 @@ def inputs(rng):
          ram("pat_inh_iv"): pat(), ram("nr_pat"): pat(),
          ram("ivvt_in_1_struct_ivvt_lv_inh_ivvt"): b(rng.choice((0, 0, 0, 1))),
          ram("ivvt_in_1_struct_ctl_ivvt_lv_inh_ctl_diag_slv_ivvt"): b(rng.choice((0, 0, 0, 1))),
-         ram("g_f5fd"): b(rng.choice((0, 0, 1, rng.getrandbits(8)))),
+         ram("dbc_slv_ivvt"): b(rng.choice((0, 0, 1, rng.getrandbits(8)))),
          ram("t_dly_diag_ivvt"): b(rng.choice((dly, dly - 1, 0, rng.getrandbits(8)))),
          ram("lv_ivvt_d62d"): b(rng.choice((amin, amin - 1, rng.getrandbits(8)))),
          ram("diag_d62c"): b(rng.getrandbits(8)),

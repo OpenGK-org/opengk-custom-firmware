@@ -28,8 +28,8 @@ void Reset_Df4c3_e20(void) __asm__("RESET_DF4C3_E20");
 
 void Clamp_IGC_Dur_Min(void)
 {
-    AT_LEAST_2(g_f5fb);
-    AT_LEAST_2(g_f5fc);
+    AT_LEAST_2(dbc_isa_1);
+    AT_LEAST_2(dbc_isa_2);
     AT_LEAST_2(dbc_cps);
     AT_LEAST_2(dbc_mil_imob);
     AT_LEAST_2(dbc_sov);
@@ -41,7 +41,7 @@ void Clamp_IGC_Dur_Min(void)
     AT_LEAST_2(dbc_rly_ac);
     AT_LEAST_2(dbc_rly_fan_l);
     AT_LEAST_2(dbc_rly_fan_h);
-    AT_LEAST_2(g_f5fd);
+    AT_LEAST_2(dbc_slv_ivvt);
 }
 
 void Clamp_IGC_Dur_Min_2(void)
@@ -295,13 +295,13 @@ void Diag_DTC_dd426(void)
     if (TST(can_fd58, 9) && TST(can_fd58, 11)) {
         if (Get_IP_Word_2D_Table_DWord_YByte(IP2D(0x5094), vb) < isapwm_isa
             && Get_IP_Word_2D_Table_DWord_YByte(IP2D(0x509C), vb) > isapwm_isa) {
-            ISA(g_f5fb, 8, g_f4c3, 0xD426, 0x576C, c_abc_inc_isa_1, c_abc_max_isa_1, 13, diag_d430, 0xDFFF);
-            ISA(g_f5fc, 10, g_f4c4, 0xD434, 0x5782, c_abc_inc_isa_2, c_abc_max_isa_2, 14, diag_d43e, 0xBFFF);
+            ISA(dbc_isa_1, 8, res_isa_1, 0xD426, 0x576C, c_abc_inc_isa_1, c_abc_max_isa_1, 13, dtc_done_isa_1, 0xDFFF);
+            ISA(dbc_isa_2, 10, res_isa_2, 0xD434, 0x5782, c_abc_inc_isa_2, c_abc_max_isa_2, 14, dtc_done_isa_2, 0xBFFF);
         } else {
-            if (U8(g_f5fb) <= c_t_dly_psd_isa)
-                U8(g_f5fb) = c_t_dly_psd_isa;
-            if (U8(g_f5fc) <= c_t_dly_psd_isa)
-                U8(g_f5fc) = c_t_dly_psd_isa;
+            if (U8(dbc_isa_1) <= c_t_dly_psd_isa)
+                U8(dbc_isa_1) = c_t_dly_psd_isa;
+            if (U8(dbc_isa_2) <= c_t_dly_psd_isa)
+                U8(dbc_isa_2) = c_t_dly_psd_isa;
         }
     }
     /* the conditions consumed (bit by bit, as the assembly's BCLRs) */
@@ -315,6 +315,6 @@ void Diag_DTC_dd426(void)
 
 void Reset_Df4c3_e20(void)
 {
-    U8(g_f4c3) = 0;
-    U8(g_f4c4) = 0;
+    U8(res_isa_1) = 0;
+    U8(res_isa_2) = 0;
 }

@@ -127,7 +127,7 @@ void EngSpeedLimit_Coord(void)
         _putbit(0, CRK, 15);
     }
     /* the idle actuator */
-    if ((TST(lv_dur_igc_0_err, 13) && (U8(g_d426) & 2)) || (TST(lv_dur_igc_0_err, 14) && (U8(g_d434) & 5))) {
+    if ((TST(lv_dur_igc_0_err, 13) && (U8(dtc_rec_isa_1) & 2)) || (TST(lv_dur_igc_0_err, 14) && (U8(dtc_rec_isa_2) & 5))) {
         _putbit(1, ISA, 0);
         if (TST(lv_cam_err, 0) || TST(lv_cam_err, 1)) {
             U8(lv_vs_c34d) = c_n_max_isa_err;
@@ -207,7 +207,7 @@ void Calc_VS_RR(void)
         wheel_grd_mmv = 0;
         wheel_grd = 0;
         _putbit(0, ISA, 3);
-        U8(g_f4a3) = *(unsigned char *)*(unsigned *)(U16(p_vs_meas) + 6);
+        U8(idx_vs_rr) = *(unsigned char *)*(unsigned *)(U16(p_vs_meas) + 6);
     } else {
         unsigned char end;
 
@@ -215,17 +215,17 @@ void Calc_VS_RR(void)
         wheel_grd_mmv_thd = Get_IP_Word_2D_Table(CAL_AT(ip_wheel_grd_mmv_thd__vs_rr));
         end = *(unsigned char *)*(unsigned *)(U16(p_vs_meas) + 6);
         /* each new segment time in the ring: the change from the one before */
-        while (end != U8(g_f4a3)) {
+        while (end != U8(idx_vs_rr)) {
             if (!TST(ISA, 3)) {
                 _putbit(1, ISA, 3);
             } else {
                 unsigned ring = *(unsigned *)(U16(p_vs_meas) + 0x0A);
-                const unsigned *t1 = (const unsigned *)(ring + ((U8(g_f4a3) - 1U) & 15U) * 4U);
+                const unsigned *t1 = (const unsigned *)(ring + ((U8(idx_vs_rr) - 1U) & 15U) * 4U);
                 const unsigned *t0;
 
                 U16(tmp32_lo) = t1[0];
                 U16(tmp32_hi) = t1[1];
-                t0 = (const unsigned *)(*(unsigned *)(U16(p_vs_meas) + 0x0A) + (unsigned)U8(g_f4a3) * 4U);
+                t0 = (const unsigned *)(*(unsigned *)(U16(p_vs_meas) + 0x0A) + (unsigned)U8(idx_vs_rr) * 4U);
                 U16(vs_div_num_lo) = t0[0];
                 U16(vs_div_num_hi) = t0[1];
                 seg_t_mes_1_rr_bas = U16(tmp32_hi) != 0 ? 0xFFFF : U16(tmp32_lo);
@@ -237,19 +237,19 @@ void Calc_VS_RR(void)
                     wheel_grd_mmv = Interp_U16(wheel_grd_mmv, wheel_grd, c_wheel_grd_crlc_rr);
                     if (wheel_grd_mmv > wheel_grd_mmv_thd) {
                         sum_rr++;           /* SUBB sum_rr,ONES */
-                        U16(g_f77a) = c_dly_er_rr;
+                        U16(t_dly_er_rr) = c_dly_er_rr;
                         _putbit(1, ISA, 2);
                     }
                 }
             }
-            U8(g_f4a3) = (U8(g_f4a3) + 1) & 15;
+            U8(idx_vs_rr) = (U8(idx_vs_rr) + 1) & 15;
         }
     }
     if (TST(ISA, 2)) {
-        if (U16(g_f77a) == 0)
+        if (U16(t_dly_er_rr) == 0)
             _putbit(0, ISA, 2);
         else
-            U16(g_f77a)--;
+            U16(t_dly_er_rr)--;
     }
 }
 
@@ -270,7 +270,7 @@ void Acq_TIA_TCO_Inputs(void)
     if (U8(lv_tco_d174) & 0x20)
         U16(dtc_grp_maf_dif) &= 0xF7FF;
     _putbit(1, ISA, 6);
-    v_tco_word = (U16(g_fa80) & 0x3FF) << 6;
+    v_tco_word = (U16(adc_tco) & 0x3FF) << 6;
     U16(tco_adc_sum) = 0;
     v_tco_fil = v_tco_word;
     U8(tco_adc_cnt) = 0;
@@ -368,7 +368,7 @@ void _near CylSeq_Cyl4(void)
 
 void Diag_TPS_Det(void)
 {
-    unsigned v = ZS_U16(g_fa80) & 0x3FF;
+    unsigned v = ZS_U16(adc_tco) & 0x3FF;
 
     v_tco_word = v << 6;
     ZS_U16(tco_adc_sum) += v;

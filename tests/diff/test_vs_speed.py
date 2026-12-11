@@ -68,9 +68,9 @@ def inputs(rng):
               ram("tmr_efp_vs"): w(rng.choice((0, 1, rng.getrandbits(16)))),
               ram("state_fuel_req"): b(rng.choice((0, 4, 5, rng.getrandbits(8)))),
               ram("crank_tim_6"): b(rng.choice((0, 1))),
-              ram("g_d426"): b(rng.getrandbits(8)), ram("g_d434"): b(rng.getrandbits(8)),
+              ram("dtc_rec_isa_1"): b(rng.getrandbits(8)), ram("dtc_rec_isa_2"): b(rng.getrandbits(8)),
               ram("state_th_diag"): w(rng.choice((0, 1, rng.getrandbits(16)))),
-              ram("g_f77a"): w(rng.choice((0, 1, rng.getrandbits(16))))})
+              ram("t_dly_er_rr"): w(rng.choice((0, 1, rng.getrandbits(16))))})
     # the rear wheel's segment ring
     v[ram("p_vs_meas")] = w(0xCDEC)
     v[0xCDEC + 6] = w(IDX)
@@ -84,7 +84,7 @@ def inputs(rng):
         ring += (x & 0xFFFFFFFF).to_bytes(4, "little")
     v[RING] = bytes(ring)
     rd = rng.getrandbits(4)
-    v[ram("g_f4a3")] = b(rd)
+    v[ram("idx_vs_rr")] = b(rd)
     v[IDX] = b(rng.choice(((rd + rng.randint(0, 4)) & 15, rd, rng.getrandbits(4))))
     if rng.random() < 0.5:
         # inside the window

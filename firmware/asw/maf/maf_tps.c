@@ -52,7 +52,7 @@ void Diag_MAF_Sensor(void)
 {
     if (TST(can_fd58, 9) && !TST(lv_cdn_diag_maf_dif_ch_int, 11) && !TST(lv_pl, 4) &&
         TST(can_fd58, 11) &&
-        !(ZS_U8(g_f4c4) == 2 && TST(lv_dur_igc_0_err, 14) && (ZS_U8(g_f4c3) == 4 || ZS_U8(g_f4c3) == 1))) {
+        !(ZS_U8(res_isa_2) == 2 && TST(lv_dur_igc_0_err, 14) && (ZS_U8(res_isa_1) == 4 || ZS_U8(res_isa_1) == 1))) {
         if (maf_kgh_mes > c_maf_max_diag) {
             ZS_U8(dtc_test_result) = 1;
             dtc_maf_range();

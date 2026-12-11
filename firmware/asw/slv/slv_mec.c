@@ -70,8 +70,8 @@ void Diag_IVVT_Elec_Slv(void)
     if (ivvt_in_1_struct_ivvt_lv_inh_ivvt != 0)
         return;
     ivvt_in_1_struct_diag_el_ivvt_ctr_diag_slv_ivvt++;
-    if (ZS_U8(g_f5fd) != 0)
-        ZS_U8(g_f5fd)--;
+    if (ZS_U8(dbc_slv_ivvt) != 0)
+        ZS_U8(dbc_slv_ivvt)--;
     else
         _putbit(Diag_DTC_dd62c(elec_code()), tra, 15);
     dtc_cond_s1 &= 0x7FFF;
@@ -84,7 +84,7 @@ static void dtc(void)
 {
     DTC_Update_Debounced(0xD62C, 0x5A9A, c_abc_inc_slv_ivvt, c_abc_max_slv_ivvt);
     _putbit(TST(dtc_status_work, 6), lv_acp_err, 2);
-    if (ZS_U8(g_d636) & 0x20)
+    if (ZS_U8(dtc_done_slv_ivvt) & 0x20)
         ZS_U16(diag_f86e) &= 0xFFFB;
 }
 

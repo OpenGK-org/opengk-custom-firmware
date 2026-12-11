@@ -1,6 +1,6 @@
 """asw/isapwm.c against the assembly it replaced (isapwm.a66).
 
-The coil fault codes (g_f4c3/g_f4c4) 0, 1, 2, 3 or random; the
+The coil fault codes (res_isa_1/res_isa_2) 0, 1, 2, 3 or random; the
 diagnosis gates mostly open (each fault flag set about a fifth of the
 time, so the fault list and both sides of every gate run); the delays
 and limits drawn around each other, the speeds so the deviation falls
@@ -35,8 +35,8 @@ def inputs(rng):
     tmax = rng.choice((tmin + rng.randint(1, 60), rng.getrandbits(8))) & 0xFF
     n_sp = rng.getrandbits(13)
     dmax, dmin = rng.getrandbits(9), rng.getrandbits(9)
-    v = {ram("g_f4c3"): bytes([rng.choice((0, 0, 1, 2, 3, rng.getrandbits(8)))]),
-         ram("g_f4c4"): bytes([rng.choice((0, 0, 1, 2, 3, rng.getrandbits(8)))]),
+    v = {ram("res_isa_1"): bytes([rng.choice((0, 0, 1, 2, 3, rng.getrandbits(8)))]),
+         ram("res_isa_2"): bytes([rng.choice((0, 0, 1, 2, 3, rng.getrandbits(8)))]),
          ram("vs"): bytes([rng.choice((0, 0, 1, rng.getrandbits(8)))]),
          ram("t_vs_min_diag"): w(rng.getrandbits(16)),
          ram("lv_iga_cf8e"): bytes([rng.choice((dly1, dly1 - 1 & 0xFF, rng.getrandbits(8)))]),

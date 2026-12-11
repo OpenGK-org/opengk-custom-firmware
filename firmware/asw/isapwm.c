@@ -17,16 +17,16 @@
 
 void L_CD90C(void) __asm__("L_CD90C");
 
-#define coil1 ZS_U8(g_f4c3)
-#define coil2 ZS_U8(g_f4c4)
+#define coil1 ZS_U8(res_isa_1)
+#define coil2 ZS_U8(res_isa_2)
 #define dly ZS_U8(lv_iga_cf8e)
 
 void Calc_IGC_Dur_Fault(void)
 {
     if (TST(lv_dur_igc_0_err, 13))
-        coil1 = ZS_U8(g_d426) & 0x0F;
+        coil1 = ZS_U8(dtc_rec_isa_1) & 0x0F;
     if (TST(lv_dur_igc_0_err, 14))
-        coil2 = ZS_U8(g_d434) & 0x0F;
+        coil2 = ZS_U8(dtc_rec_isa_2) & 0x0F;
 }
 
 void L_CD90C(void)

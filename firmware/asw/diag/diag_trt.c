@@ -101,7 +101,7 @@ void Calc_TRT_Word(void)
     NVM_Restore_s578();
     eng_state = 0;
     _putbit(1, lv_cdn_diag_maf_dif_ch_int, 11);
-    v_tco_word = (ZS_U16(g_fa80) & 0x3FF) << 6;
+    v_tco_word = (ZS_U16(adc_tco) & 0x3FF) << 6;
     DTC_Calc_Activation_MIL(0x3F);
     _putbit(TST(dtc_status_work, 6), lv_ecu_err, 3);
     if (ZS_U8(dtc_ecu_flags) & 0x20)

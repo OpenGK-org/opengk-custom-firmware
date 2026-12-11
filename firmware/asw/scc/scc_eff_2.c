@@ -7,12 +7,12 @@
 
 /* a history of five counts, newest first: how many of bits 0-3 of
    prev_state_iv were set at each update */
-#define hist0 ZS_U8(g_c33a)
-#define hist1 ZS_U8(g_c33b)
-#define hist2 ZS_U8(g_c33c)
-#define hist3 ZS_U8(g_c33d)
-#define hist4 ZS_U8(g_c33e)
-#define eff_raw ZS_U16(g_cdb8)
+#define hist0 ZS_U8(nr_iv_scc_0)
+#define hist1 ZS_U8(nr_iv_scc_1)
+#define hist2 ZS_U8(nr_iv_scc_2)
+#define hist3 ZS_U8(nr_iv_scc_3)
+#define hist4 ZS_U8(nr_iv_scc_4)
+#define eff_raw ZS_U16(eff_scc_raw)
 
 #define EFF_SCC_VALID (1U << 10)    /* lv_act_aj */
 

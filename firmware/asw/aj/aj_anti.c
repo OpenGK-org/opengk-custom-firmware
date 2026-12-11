@@ -121,15 +121,15 @@ void Calc_Act_AJ(void)
     _putbit(!((lc_aj_inh_dt != 0 || TST(lv_ch, 6)) && !TST(lv_asr_req, 4) && !TST(lv_asr_req, 5) &&
               !TST(lv_iga_tra_knk, 12) && (lc_aj_inh_at != 0 || !TST(abs_def, 4))),
             aj, 5);
-    if (ZS_U8(g_c330) != 0 && !TST(aj, 5)) {
-        ZS_U8(g_c331) = c_t_pas_aj_dly;
+    if (ZS_U8(lv_act_aj_5_prev) != 0 && !TST(aj, 5)) {
+        ZS_U8(t_pas_aj_dly) = c_t_pas_aj_dly;
         _putbit(1, aj, 2);
     } else {
         _putbit(0, aj, 2);
     }
 
-    if (ZS_U8(g_c331) != 0) {
-        ZS_U8(g_c331)--;
+    if (ZS_U8(t_pas_aj_dly) != 0) {
+        ZS_U8(t_pas_aj_dly)--;
     } else {
         switch (c_mod_aj_act) {
         case 1: mode = 1; break;
@@ -141,23 +141,23 @@ void Calc_Act_AJ(void)
                 n_C93C > c_n_thd_min_aj && mode != 0, aj, 4);
     }
 
-    if (ZS_U8(g_c332) != 0 || !TST(aj, 4)) {
+    if (ZS_U8(aj_act_max_end) != 0 || !TST(aj, 4)) {
         _putbit(0, aj, 1);
-        ZS_U8(g_c332) = 0;
+        ZS_U8(aj_act_max_end) = 0;
         ZS_U16(tmr_act_max_aj) = 0;
     } else {
         if (TST(abs_def, 4)) {
-            S16(g_cd92) = Get_Word_2D_Table_DWord_YByte(IP2D(0x4BEA), gr_at);
-            S16(g_cd94) = Get_Word_2D_Table_DWord_YByte(IP2D(0x4BF2), gr_at);
+            S16(n_dif_aj_thd_ac) = Get_Word_2D_Table_DWord_YByte(IP2D(0x4BEA), gr_at);
+            S16(n_dif_aj_thd_deacc) = Get_Word_2D_Table_DWord_YByte(IP2D(0x4BF2), gr_at);
         } else {
-            S16(g_cd92) = Get_Word_2D_Table_DWord_YByte(IP2D(0x4BDA), gr_mt);
-            S16(g_cd94) = Get_Word_2D_Table_DWord_YByte(IP2D(0x4BE2), gr_mt);
+            S16(n_dif_aj_thd_ac) = Get_Word_2D_Table_DWord_YByte(IP2D(0x4BDA), gr_mt);
+            S16(n_dif_aj_thd_deacc) = Get_Word_2D_Table_DWord_YByte(IP2D(0x4BE2), gr_mt);
         }
-        if (n_dif_aj < S16(g_cd92) || n_dif_aj > S16(g_cd94))
+        if (n_dif_aj < S16(n_dif_aj_thd_ac) || n_dif_aj > S16(n_dif_aj_thd_deacc))
             _putbit(1, aj, 1);
     }
-    if (TST(aj, 1) && ZS_U8(g_c32f) == 0)
+    if (TST(aj, 1) && ZS_U8(lv_act_aj_1_prev) == 0)
         ZS_U16(tmr_act_max_aj) = c_t_act_max_aj;
-    ZS_U8(g_c330) = TST(aj, 5);
-    ZS_U8(g_c32f) = TST(aj, 1);
+    ZS_U8(lv_act_aj_5_prev) = TST(aj, 5);
+    ZS_U8(lv_act_aj_1_prev) = TST(aj, 1);
 }

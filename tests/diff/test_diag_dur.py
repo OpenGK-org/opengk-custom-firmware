@@ -20,7 +20,7 @@ from difftest import Case                                      # noqa: E402
 
 REF = "c45b3ab"     # last commit with the assembly version
 
-DBC = ("g_f5fb", "g_f5fc", "g_f5fd", "dbc_cps", "dbc_mil_imob", "dbc_sov", "dbc_igc0", "dbc_igc1", "dbc_igc2",
+DBC = ("dbc_isa_1", "dbc_isa_2", "dbc_slv_ivvt", "dbc_cps", "dbc_mil_imob", "dbc_sov", "dbc_igc0", "dbc_igc1", "dbc_igc2",
        "dbc_igc3", "dbc_mil", "dbc_rly_ac", "dbc_rly_fan_l", "dbc_rly_fan_h", "dbc_lsh_up", "dbc_lsh_down",
        "dbc_rly_efp")
 WORDS = ("dtc_cond_s1", "dtc_cond_s2", "dtc_cond_s3", "dtc_rly_cond1", "dtc_rly_cond2", "state_out_fault",
@@ -30,7 +30,7 @@ WORDS = ("dtc_cond_s1", "dtc_cond_s2", "dtc_cond_s3", "dtc_rly_cond1", "dtc_rly_
 BYTES = ("dtc_cond_rly_efp", "dtc_cond_mil", "dtc_cond_fan_l", "dtc_cond_fan_h", "dtc_cond_rly_ac", "dtc_st_cps",
          "dtc_st_sov", "dtc_st_igc0", "dtc_st_igc1", "dtc_st_igc2", "dtc_st_igc3", "dtc_st_rly_efp", "dtc_st_mil",
          "dtc_st_imob", "dtc_st_mil_imob", "dtc_st_rly_fan_l", "dtc_st_rly_fan_h", "dtc_st_rly_ac", "dtc_st_lsh_up",
-         "dtc_st_lsh_down", "diag_d430", "diag_d43e", "msk_inj_cyl_ok", "conf_cp", "conf_diagcp")
+         "dtc_st_lsh_down", "dtc_done_isa_1", "dtc_done_isa_2", "msk_inj_cyl_ok", "conf_cp", "conf_diagcp")
 
 
 def w(x):
