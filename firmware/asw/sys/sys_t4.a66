@@ -280,15 +280,15 @@ L_AA738:                 ; 0xaa738  (pointer target)
         JB smartra_comms_status.03H,L_AA762
         BSET P2.06H
         BSET smartra_comms_status.02H
-        MOVB RL0,ign_cc_8
+        MOVB RL0,igc_on_msk
         JMPR cc_NE,L_AA754
         MOV T4,#DATA16 0002EH
         MOV T4CON,#DATA16 000DCH
 L_AA754:                 ; 0xaa754
         MOV R1,CC6_FE8C
-        MOV ign_cc_16,R1
+        MOV igc_on_t_a,R1
         BSET R0.00H
-        MOVB ign_cc_8,RL0
+        MOVB igc_on_msk,RL0
 L_AA762:                 ; 0xaa762
         MOV R1,td_wdt_fac
         MULU R1,R6
@@ -400,10 +400,10 @@ L_AA886:                 ; 0xaa886
         MOV R8,t1_hi
         SUB R8,#01H
 L_AA88C:                 ; 0xaa88c
-        SUB R1,ign_cc_13
-        SUBC R8,ign_cc_14
+        SUB R1,igc_t_on_lo
+        SUBC R8,igc_t_on_hi
         SUB R1,T2_FE40
-        SUBC R8,ign_cc_15
+        SUBC R8,t2_hi
         JMPR cc_C,L_AA8A8
         CMP R8,#00H
         JMPR cc_UGT,L_AA8B0
@@ -418,7 +418,7 @@ L_AA8B0:                 ; 0xaa8b0
         ASHR R1,#0FH
         BSET smartra_comms_status.07H
 L_AA8B8:                 ; 0xaa8b8
-        MOV R8,ign_cc_15
+        MOV R8,t2_hi
         JMPR cc_NE,L_AA8CA
         MOV R8,T2_FE40
         JB R8.0FH,L_AA8CA
@@ -428,10 +428,10 @@ L_AA8CA:                 ; 0xaa8ca
         OR R1,#DATA16 07FFFH
 L_AA8CE:                 ; 0xaa8ce
         JNB smartra_comms_status.01H,L_AA8D8
-        MOV ign_cc_10,R1
+        MOV dur_igc_raw_1_,R1
         JMPR cc_UC,L_AA8DC
 L_AA8D8:                 ; 0xaa8d8
-        MOV ign_cc_12,R1
+        MOV dur_igc_raw_3_,R1
 L_AA8DC:                 ; 0xaa8dc
         JMPR cc_UC,L_AA8DE
 L_AA8DE:                 ; 0xaa8de
@@ -489,9 +489,9 @@ L_AA956:                 ; 0xaa956
         BFLDL 0F184H,#080H,#00H
 L_AA968:                 ; 0xaa968  (pointer target)
         BCLR P2.06H
-        MOVBZ R0,ign_cc_8
+        MOVBZ R0,igc_on_msk
         BCLR R0.00H
-        MOVB ign_cc_8,RL0
+        MOVB igc_on_msk,RL0
         JMPR cc_NE,L_AA97A
         MOV T4CON,#DATA16 00000H
 L_AA97A:                 ; 0xaa97a
@@ -526,11 +526,11 @@ L_AA9C6:                 ; 0xaa9c6
         MOVB RL0,mpl_iga_act
         JMPR cc_EQ,L_AA9DA
         MOV R6,CC6_FE8C
-        MOVB ign_cc_6,ZEROS
+        MOVB ign_mpl_ctr_a,ZEROS
         JMPR cc_UC,L_AAA48
 L_AA9DA:                 ; 0xaa9da
         MOV T2,0FF1CH
-        MOV ign_cc_15,ZEROS
+        MOV t2_hi,ZEROS
         BSET smartra_comms_status.08H
         MOV R8,T1_FE52
         JMPR cc_N,L_AA9F8
@@ -550,8 +550,8 @@ L_AAA0A:                 ; 0xaaa0a
         MOV R0,t1_hi
         SUB R0,#01H
 L_AAA10:                 ; 0xaaa10
-        MOV ign_cc_13,R8
-        MOV ign_cc_14,R0
+        MOV igc_t_on_lo,R8
+        MOV igc_t_on_hi,R0
         BFLDL 0FF40H,#0FFH,#054H
         JMPR cc_UC,L_AAA1E
 L_AAA1E:                 ; 0xaaa1e
@@ -572,16 +572,16 @@ L_AAA3A:                 ; 0xaaa3a
 L_AAA48:                 ; 0xaaa48
         BCLR P2.06H
         BCLR smartra_comms_status.02H
-        MOVBZ R0,ign_cc_8
+        MOVBZ R0,igc_on_msk
         BCLR R0.00H
-        MOVB ign_cc_8,RL0
+        MOVB igc_on_msk,RL0
         JMPR cc_NE,L_AAA5C
         MOV T4CON,#DATA16 00000H
 L_AAA5C:                 ; 0xaaa5c
         MOVB RL0,mpl_iga_act
         JMPR cc_EQ,L_AAA9E
-        SUBB ign_cc_6,ONES
-        MOVB RL0,ign_cc_6
+        SUBB ign_mpl_ctr_a,ONES
+        MOVB RL0,ign_mpl_ctr_a
         CMPB RL0,ign_mpl_nr
         JMPR cc_UGT,L_AAA9E
         MOV R1,T1_FE52
@@ -645,15 +645,15 @@ L_AAAF2:                 ; 0xaaaf2
 L_AAAF6:                 ; 0xaaaf6
         BSET P2.06H
         BSET smartra_comms_status.02H
-        MOVB RL0,ign_cc_8
+        MOVB RL0,igc_on_msk
         JMPR cc_NE,L_AAB08
         MOV T4,#DATA16 0002EH
         MOV T4CON,#DATA16 000DCH
 L_AAB08:                 ; 0xaab08
         MOV R1,T1_FE52
-        MOV ign_cc_16,R1
+        MOV igc_on_t_a,R1
         BSET R0.00H
-        MOVB ign_cc_8,RL0
+        MOVB igc_on_msk,RL0
         MOVB RL0,#0AH
         MOVB ign_cmp_a,RL0
         ADD CC6,td_mpl_bas
@@ -950,15 +950,15 @@ L_AADDE:                 ; 0xaadde  (pointer target)
         JB smartra_comms_status.06H,L_AAE08
         BSET P2.07H
         BSET smartra_comms_status.05H
-        MOVB RL0,ign_cc_8
+        MOVB RL0,igc_on_msk
         JMPR cc_NE,L_AADFA
         MOV T4,#DATA16 0002EH
         MOV T4CON,#DATA16 000DCH
 L_AADFA:                 ; 0xaadfa
         MOV R1,CC7_FE8E
-        MOV ign_cc_17,R1
+        MOV igc_on_t_b,R1
         BSET R0.01H
-        MOVB ign_cc_8,RL0
+        MOVB igc_on_msk,RL0
 L_AAE08:                 ; 0xaae08
         MOV R1,td_wdt_fac
         MULU R1,R7
@@ -1070,10 +1070,10 @@ L_AAF2C:                 ; 0xaaf2c
         MOV R8,t1_hi
         SUB R8,#01H
 L_AAF32:                 ; 0xaaf32
-        SUB R1,ign_cc_13
-        SUBC R8,ign_cc_14
+        SUB R1,igc_t_on_lo
+        SUBC R8,igc_t_on_hi
         SUB R1,T2_FE40
-        SUBC R8,ign_cc_15
+        SUBC R8,t2_hi
         JMPR cc_C,L_AAF4E
         CMP R8,#00H
         JMPR cc_UGT,L_AAF56
@@ -1088,7 +1088,7 @@ L_AAF56:                 ; 0xaaf56
         ASHR R1,#0FH
         BSET smartra_comms_status.07H
 L_AAF5E:                 ; 0xaaf5e
-        MOV R8,ign_cc_15
+        MOV R8,t2_hi
         JMPR cc_NE,L_AAF70
         MOV R8,T2_FE40
         JB R8.0FH,L_AAF70
@@ -1098,10 +1098,10 @@ L_AAF70:                 ; 0xaaf70
         OR R1,#DATA16 07FFFH
 L_AAF74:                 ; 0xaaf74
         JNB smartra_comms_status.04H,L_AAF7E
-        MOV ign_cc_11,R1
+        MOV dur_igc_raw_2_,R1
         JMPR cc_UC,L_AAF82
 L_AAF7E:                 ; 0xaaf7e
-        MOV ign_cc_9,R1
+        MOV dur_igc_raw_0_,R1
 L_AAF82:                 ; 0xaaf82
         JMPR cc_UC,L_AAF84
 L_AAF84:                 ; 0xaaf84
@@ -1159,9 +1159,9 @@ L_AAFFC:                 ; 0xaaffc
         BFLDL 0F186H,#080H,#00H
 L_AB00E:                 ; 0xab00e  (pointer target)
         BCLR P2.07H
-        MOVBZ R0,ign_cc_8
+        MOVBZ R0,igc_on_msk
         BCLR R0.01H
-        MOVB ign_cc_8,RL0
+        MOVB igc_on_msk,RL0
         JMPR cc_NE,L_AB020
         MOV T4CON,#DATA16 00000H
 L_AB020:                 ; 0xab020
@@ -1196,11 +1196,11 @@ L_AB06C:                 ; 0xab06c
         MOVB RL0,mpl_iga_act
         JMPR cc_EQ,L_AB080
         MOV R7,CC7_FE8E
-        MOVB ign_cc_7,ZEROS
+        MOVB ign_mpl_ctr_b,ZEROS
         JMPR cc_UC,L_AB0EE
 L_AB080:                 ; 0xab080
         MOV T2,0FF1CH
-        MOV ign_cc_15,ZEROS
+        MOV t2_hi,ZEROS
         BSET smartra_comms_status.09H
         MOV R8,T1_FE52
         JMPR cc_N,L_AB09E
@@ -1220,8 +1220,8 @@ L_AB0B0:                 ; 0xab0b0
         MOV R0,t1_hi
         SUB R0,#01H
 L_AB0B6:                 ; 0xab0b6
-        MOV ign_cc_13,R8
-        MOV ign_cc_14,R0
+        MOV igc_t_on_lo,R8
+        MOV igc_t_on_hi,R0
         BFLDL 0FF40H,#0FFH,#054H
         JMPR cc_UC,L_AB0C4
 L_AB0C4:                 ; 0xab0c4
@@ -1242,16 +1242,16 @@ L_AB0E0:                 ; 0xab0e0
 L_AB0EE:                 ; 0xab0ee
         BCLR P2.07H
         BCLR smartra_comms_status.05H
-        MOVBZ R0,ign_cc_8
+        MOVBZ R0,igc_on_msk
         BCLR R0.01H
-        MOVB ign_cc_8,RL0
+        MOVB igc_on_msk,RL0
         JMPR cc_NE,L_AB102
         MOV T4CON,#DATA16 00000H
 L_AB102:                 ; 0xab102
         MOVB RL0,mpl_iga_act
         JMPR cc_EQ,L_AB144
-        SUBB ign_cc_7,ONES
-        MOVB RL0,ign_cc_7
+        SUBB ign_mpl_ctr_b,ONES
+        MOVB RL0,ign_mpl_ctr_b
         CMPB RL0,ign_mpl_nr
         JMPR cc_UGT,L_AB144
         MOV R1,T1_FE52
@@ -1315,15 +1315,15 @@ L_AB198:                 ; 0xab198
 L_AB19C:                 ; 0xab19c
         BSET P2.07H
         BSET smartra_comms_status.05H
-        MOVB RL0,ign_cc_8
+        MOVB RL0,igc_on_msk
         JMPR cc_NE,L_AB1AE
         MOV T4,#DATA16 0002EH
         MOV T4CON,#DATA16 000DCH
 L_AB1AE:                 ; 0xab1ae
         MOV R1,T1_FE52
-        MOV ign_cc_17,R1
+        MOV igc_on_t_b,R1
         BSET R0.01H
-        MOVB ign_cc_8,RL0
+        MOVB igc_on_msk,RL0
         MOVB RL0,#0AH
         MOVB ign_cmp_b,RL0
         ADD CC7,td_mpl_bas
@@ -1442,7 +1442,7 @@ T4INT_handler:
         MOV T4CON,#DATA16 00000H
         JNB smartra_comms_status.02H,L_AB2F4
         MOV R0,T1_FE52
-        SUB R0,ign_cc_16
+        SUB R0,igc_on_t_a
         CMP R0,#DATA16 00177H
         JMPR cc_UGT,L_AB2F4
         BFLDH CCM1_FF54,#0FH,#00H
@@ -1460,7 +1460,7 @@ T4INT_handler:
 L_AB2F4:                 ; 0xab2f4
         JNB smartra_comms_status.05H,L_AB328
         MOV R0,T1_FE52
-        SUB R0,ign_cc_17
+        SUB R0,igc_on_t_b
         CMP R0,#DATA16 00177H
         JMPR cc_UGT,L_AB328
         BFLDH CCM1_FF54,#0F0H,#00H

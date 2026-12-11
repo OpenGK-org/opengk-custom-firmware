@@ -52,7 +52,7 @@ void EngIgn_ArmOutputs(void)
     _bfld(T2IC, 0xFF, 0);
     _bfld(T2CON, 0xFF, 0);
     _bfld(T2IC, 0xFF, 0x2B);
-    U8(ign_cc_8) = 0;
+    U8(igc_on_msk) = 0;
     U8(td_igc_cut) = 0;
     _bfld(T4IC, 0xFF, 0);
     _bfld(T4CON, 0xFF, 0);

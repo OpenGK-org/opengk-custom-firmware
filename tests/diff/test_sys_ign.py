@@ -31,7 +31,7 @@ def inputs(rng):
               "R13": rng.choice((0, 1, rng.randint(0, 0x100), 0x7FFF, 0x8000, 0x8001, rng.getrandbits(16))),
               "R14": rng.getrandbits(16), "R15": rng.getrandbits(16)})
     v[ram("smartra_comms_status")] = rng.getrandbits(16).to_bytes(2, "little")
-    for n in ("ign_cc_8", "td_igc_cut", "ign_dwell_a", "ign_dwell_b", "dbl_igc", "ign_cmp_a", "ign_cmp_b"):
+    for n in ("igc_on_msk", "td_igc_cut", "ign_dwell_a", "ign_dwell_b", "dbl_igc", "ign_cmp_a", "ign_cmp_b"):
         v[ram(n)] = bytes([rng.getrandbits(8)])
     return v
 

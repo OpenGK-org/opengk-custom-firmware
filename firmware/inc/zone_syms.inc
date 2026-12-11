@@ -3908,12 +3908,12 @@ lv_iga_f5a9                  EQU  0F5A9H
 td_igc_cut                   EQU  0F5ACH
 ign_cmp_a                    EQU  0F5ADH
 ign_cmp_b                    EQU  0F5AEH
-ign_cc_6                     EQU  0F5AFH
-ign_cc_7                     EQU  0F5B0H
+ign_mpl_ctr_a                EQU  0F5AFH
+ign_mpl_ctr_b                EQU  0F5B0H
 ign_dwell_a                  EQU  0F5B3H
 ign_dwell_b                  EQU  0F5B4H
 imob_f5b5                    EQU  0F5B5H
-ign_cc_8                     EQU  0F5B6H
+igc_on_msk                   EQU  0F5B6H
 ctr_fco_pulse                EQU  0F5B7H
 smartra_comms_phase          EQU  0F5B8H
 smartra_io_subphase          EQU  0F5BAH
@@ -4590,15 +4590,18 @@ td_mpl_dly_bas               EQU  0FA3CH
 td_igc                       EQU  0FA3EH
 ;@a2l MEASUREMENT UWORD conv=cv_ms_15 fmt=7.3
 td_bas                       EQU  0FA40H
-ign_cc_9                     EQU  0FA42H
-ign_cc_10                    EQU  0FA44H
-ign_cc_11                    EQU  0FA46H
-ign_cc_12                    EQU  0FA48H
-ign_cc_13                    EQU  0FA52H
-ign_cc_14                    EQU  0FA54H
-ign_cc_15                    EQU  0FA56H
-ign_cc_16                    EQU  0FA58H
-ign_cc_17                    EQU  0FA5AH
+; the coil current's rise time per cylinder (sys_t4.a66, read by igc.c): T1
+; from igc_t_on_lo/hi, the coil's switch-on, less T2's gated count (t2_hi
+; stays 0: T2's vector halts); bit 15 set when the current never came
+dur_igc_raw_0_               EQU  0FA42H
+dur_igc_raw_1_               EQU  0FA44H
+dur_igc_raw_2_               EQU  0FA46H
+dur_igc_raw_3_               EQU  0FA48H
+igc_t_on_lo                  EQU  0FA52H
+igc_t_on_hi                  EQU  0FA54H
+t2_hi                        EQU  0FA56H
+igc_on_t_a                   EQU  0FA58H
+igc_on_t_b                   EQU  0FA5AH
 smartra_byte_timer           EQU  0FA5CH
 smartra_tx_ptr               EQU  0FA5EH
 smartra_rx_ptr               EQU  0FA60H
