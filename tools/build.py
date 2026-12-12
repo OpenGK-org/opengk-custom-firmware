@@ -49,9 +49,10 @@ FLASH = 0x80000
 CAL_FILE, CAL_AT = os.path.join(FW_DIR, "cal", "opengk01.dat"), 0x10000
 LAYOUT = os.path.join(FW_DIR, "layout.txt")
 # openc166 warnings the inherited code triggers (Keil-style lint, not errors):
-# far/interrupt returns outside PROC, EXTR-window SFR checks, JMPS offset
-# truncation, odd-address DPP arithmetic.  Counted, not printed.
-QUIET = {"A62", "A78", "A80", "A110", "A111", "A134"}
+# far/interrupt returns outside PROC, JMPS offset truncation, odd-address DPP
+# arithmetic.  Counted, not printed.  The EXTR-window checks (A110, A111) are
+# printed: a short register or bit address names an ESFR only under EXTR.
+QUIET = {"A62", "A78", "A80", "A134"}
 
 ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
 ap.add_argument("-o", "--output", default=os.path.join(REPO, "build", "out", "opengk01.bin"))

@@ -425,6 +425,12 @@ S_MY_FEATURE ENDS
 Code is relocatable: edit any module freely, add or remove instructions, and the
 build moves whatever follows.
 
+A short register or bit operand (`BSET CC25IC.07H`, `CMP T7,CC24`) names an extended
+SFR only in an `EXTR` sequence; outside one the same address reaches the SFR 0E00H
+above. openc166 warns about either mix-up (A110, A111) and the build prints them. As a
+16-bit memory operand an ESFR needs its address-suffixed alias (`T7_F050`), or the
+assembler picks the short form.
+
 ### Module layout
 
 `firmware/layout.txt` lists the modules per 64 KB segment (regions A-F, RT) in
