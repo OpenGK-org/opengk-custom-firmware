@@ -5,17 +5,17 @@ $SEGMENTED
 $INCLUDE (REG167.INC)
 $INCLUDE (zone_syms.inc)
 
-PUBLIC  Acq_Crank_Segment, CC15INT_handler, CRINT_handler, Trap_Crank_Restart, T5INT_handler
+PUBLIC  T6INT_handler, CC15INT_handler, CRINT_handler, Trap_Crank_Restart, T5INT_handler
 EXTERN  L_A7370:NEAR, L_A7A3A:NEAR
 
 S_SYS_SEGMENT SECTION CODE
 
-; ======== Acq_Crank_Segment  (@0xa8080) ========
+; ======== T6INT_handler  (@0xa8080) ========
         ; ------------------------------------------------------------
         ; OEM (verified by imob/smartra output signals): Crank tooth/segment timing acquisition:
         ; first_vld_tooth / stop_eng / seg_t_mes_bas (core speed sensing).
         ; ------------------------------------------------------------
-Acq_Crank_Segment:
+T6INT_handler:
         SCXT CP,#DATA16 0FBEAH
         NOP
         CMPB ZEROS,crk_lih_act
@@ -25,10 +25,7 @@ Acq_Crank_Segment:
         BCLR T78CON.06H
         BCLR T01CON.06H
         EXTR #01H
-        DB      04AH
-
-        ; data @0xa809b (3 bytes)
-        DB      0B8H,02FH,07FH
+        BMOV lv_err_com_resp_imob.0FH,CC24IC.07H
 L_A809E:                 ; 0xa809e
         BSET ccp_engine_flags.00H
         JBC lv_err_com_resp_imob.0FH,L_A80D2

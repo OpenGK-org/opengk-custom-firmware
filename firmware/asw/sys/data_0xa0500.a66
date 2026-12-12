@@ -2087,8 +2087,8 @@ T_A24BE:
         DW      SOF SMARTRA_rx_error          ; 0xA24D2
         DB      0EAH,086H
 
-; jump table of CC0INT_Handler (asw/sys/sys_ti.a66): entries are offsets in its 64 KB segment
-;@jumptable CC0INT_Handler
+; jump table of CC0INT_handler (asw/sys/sys_ti.a66): entries are offsets in its 64 KB segment
+;@jumptable CC0INT_handler
 T_A24D6:
         DW      SOF L_A8706          ; 0xA24D6
         DW      SOF L_A87A0          ; 0xA24D8
@@ -2101,8 +2101,8 @@ T_A24D6:
         DW      SOF L_A8918          ; 0xA24E6
         DW      SOF L_A89BE          ; 0xA24E8
 
-; jump table of CC1INT_Handler (asw/sys/sys_ti.a66): entries are offsets in its 64 KB segment
-;@jumptable CC1INT_Handler
+; jump table of CC1INT_handler (asw/sys/sys_ti.a66): entries are offsets in its 64 KB segment
+;@jumptable CC1INT_handler
 T_A24EA:
         DW      SOF L_A89D8          ; 0xA24EA
         DW      SOF L_A8A72          ; 0xA24EC
@@ -2115,8 +2115,8 @@ T_A24EA:
         DW      SOF L_A8BEA          ; 0xA24FA
         DW      SOF L_A8C90          ; 0xA24FC
 
-; jump table of CC2INT_Handler (asw/sys/sys_ti.a66): entries are offsets in its 64 KB segment
-;@jumptable CC2INT_Handler
+; jump table of CC2INT_handler (asw/sys/sys_ti.a66): entries are offsets in its 64 KB segment
+;@jumptable CC2INT_handler
 T_A24FE:
         DW      SOF L_A8CAA          ; 0xA24FE
         DW      SOF L_A8D44          ; 0xA2500
@@ -2129,8 +2129,8 @@ T_A24FE:
         DW      SOF L_A8EBC          ; 0xA250E
         DW      SOF L_A8F60          ; 0xA2510
 
-; jump table of CC3INT_Handler (asw/sys/sys_ti.a66): entries are offsets in its 64 KB segment
-;@jumptable CC3INT_Handler
+; jump table of CC3INT_handler (asw/sys/sys_ti.a66): entries are offsets in its 64 KB segment
+;@jumptable CC3INT_handler
 T_A2512:
         DW      SOF L_A8F7A          ; 0xA2512
         DW      SOF L_A9014          ; 0xA2514
@@ -2214,8 +2214,8 @@ T_A2576:
         DW      SOF L_AAB34          ; 0xA2588
         DW      SOF L_AAB38          ; 0xA258A
 
-; jump table of CC7INT_Handler (asw/sys/sys_t4.a66): entries are offsets in its 64 KB segment
-;@jumptable CC7INT_Handler
+; jump table of CC7INT_handler (asw/sys/sys_t4.a66): entries are offsets in its 64 KB segment
+;@jumptable CC7INT_handler
 T_A258C:
         DW      SOF L_AAB9C          ; 0xA258C
         DW      SOF L_AAD0E          ; 0xA258E
@@ -2273,8 +2273,8 @@ T_A25C4:
         DW      SOF L_AB75C          ; 0xA25C8
         DW      SOF L_AB77E          ; 0xA25CA
 
-; jump table of Calc_MAF_Base (asw/sys/sys_call.a66): entries are offsets in its 64 KB segment
-;@jumptable Calc_MAF_Base
+; jump table of CC26INT_handler (asw/sys/sys_call.a66): entries are offsets in its 64 KB segment
+;@jumptable CC26INT_handler
 T_A25CC:
         DW      SOF L_ABA32          ; 0xA25CC
         DW      SOF L_ABA4E          ; 0xA25CE
@@ -2283,8 +2283,8 @@ T_A25CC:
         DW      SOF L_ABAD0          ; 0xA25D4
         DW      SOF L_ABB00          ; 0xA25D6
 
-; jump table of Calc_MAF_Base (asw/sys/sys_call.a66): entries are offsets in its 64 KB segment
-;@jumptable Calc_MAF_Base
+; jump table of CC26INT_handler (asw/sys/sys_call.a66): entries are offsets in its 64 KB segment
+;@jumptable CC26INT_handler
 T_A25D8:
         DW      SOF L_ABB18          ; 0xA25D8
         DW      SOF L_ABB34          ; 0xA25DA

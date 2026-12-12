@@ -19,14 +19,14 @@ SpinHalt_a0240         EQU  00240H
 SpinHalt_a0244         EQU  00244H
 SpinHalt_a0248         EQU  00248H
 SpinHalt_a024c         EQU  0024CH
-CC0INT_Handler         EQU  00250H
-CC1INT_Handler         EQU  00254H
-CC2INT_Handler         EQU  00258H
-CC3INT_Handler         EQU  0025CH
+CC0INT_handler         EQU  00250H
+CC1INT_handler         EQU  00254H
+CC2INT_handler         EQU  00258H
+CC3INT_handler         EQU  0025CH
 CC4INT_handler         EQU  00260H
 CC5INT_handler         EQU  00264H
 CC6INT_handler         EQU  00268H
-CC7INT_Handler         EQU  0026CH
+CC7INT_handler         EQU  0026CH
 CC8INT_handler         EQU  00270H
 CC9INT_handler         EQU  00274H
 CC10INT_handler        EQU  00278H
@@ -41,14 +41,14 @@ SpinHalt_a0298         EQU  00298H
 SpinHalt_a029c         EQU  0029CH
 T4INT_handler          EQU  002A0H
 T5INT_handler          EQU  002A4H
-Acq_Crank_Segment      EQU  002A8H
+T6INT_handler          EQU  002A8H
 CRINT_handler          EQU  002ACH
 ADCINT_handler         EQU  002B0H
 SpinHalt_a02b4         EQU  002B4H
-Reset_S0TIC            EQU  002B8H
+S0TINT_handler         EQU  002B8H
 SMARTRA_asc0_rx_isr    EQU  002BCH
-Reset_S0EIC            EQU  002C0H
-SetBits_SSCTIC         EQU  002C4H
+S0EINT_handler         EQU  002C0H
+SSCTINT_handler        EQU  002C4H
 SSCRINT_handler        EQU  002C8H
 SSCEINT_handler        EQU  002CCH
 CC16INT_handler        EQU  002D0H
@@ -61,18 +61,18 @@ CC22INT_handler        EQU  002E8H
 SpinHalt_a02ec         EQU  002ECH
 CC24INT_handler        EQU  002F0H
 CC25INT_handler        EQU  002F4H
-Calc_MAF_Base          EQU  002F8H
+CC26INT_handler        EQU  002F8H
 CC27INT_handler        EQU  002FCH
-Reset_CC28IC_f26       EQU  00300H
+CC28INT_handler        EQU  00300H
 SpinHalt_a0304         EQU  00304H
 T8INT_handler          EQU  00308H
-CAN_push_message_into_buffer EQU  00314H
+XP1INT_handler         EQU  00314H
 XP2INT_handler         EQU  00318H
 SpinHalt_a031c         EQU  0031CH
 CC29INT_handler        EQU  00320H
 CC30INT_handler        EQU  00324H
 SpinHalt_a0328         EQU  00328H
-Reset_S0TBIC           EQU  0032CH
+S0TBINT_handler        EQU  0032CH
 SpinHalt_a0330         EQU  00330H
 SpinHalt_a0334         EQU  00334H
 SpinHalt_a0338         EQU  00338H
@@ -154,14 +154,14 @@ BOOTLOW SECTION CODE AT 00000H
         JMPS 00AH,SpinHalt_a0244                ; trap 0Dh
         JMPS 00AH,SpinHalt_a0248                ; trap 0Eh
         JMPS 00AH,SpinHalt_a024c                ; trap 0Fh
-        JMPS 00AH,CC0INT_Handler                ; trap 10h
-        JMPS 00AH,CC1INT_Handler                ; trap 11h
-        JMPS 00AH,CC2INT_Handler                ; trap 12h
-        JMPS 00AH,CC3INT_Handler                ; trap 13h
+        JMPS 00AH,CC0INT_handler                ; trap 10h
+        JMPS 00AH,CC1INT_handler                ; trap 11h
+        JMPS 00AH,CC2INT_handler                ; trap 12h
+        JMPS 00AH,CC3INT_handler                ; trap 13h
         JMPS 00AH,CC4INT_handler                ; trap 14h
         JMPS 00AH,CC5INT_handler                ; trap 15h
         JMPS 00AH,CC6INT_handler                ; trap 16h
-        JMPS 00AH,CC7INT_Handler                ; trap 17h
+        JMPS 00AH,CC7INT_handler                ; trap 17h
         JMPS 00AH,CC8INT_handler                ; trap 18h
         JMPS 00AH,CC9INT_handler                ; trap 19h
         JMPS 00AH,CC10INT_handler               ; trap 1Ah
@@ -176,14 +176,14 @@ BOOTLOW SECTION CODE AT 00000H
         JMPS 00AH,SpinHalt_a029c                ; trap 23h
         JMPS 00AH,T4INT_handler                 ; trap 24h
         JMPS 00AH,T5INT_handler                 ; trap 25h
-        JMPS 00AH,Acq_Crank_Segment             ; trap 26h
+        JMPS 00AH,T6INT_handler             ; trap 26h
         JMPS 00AH,CRINT_handler                 ; trap 27h
         JMPS 00AH,ADCINT_handler                ; trap 28h
         JMPS 00AH,SpinHalt_a02b4                ; trap 29h
-        JMPS 00AH,Reset_S0TIC                   ; trap 2Ah
+        JMPS 00AH,S0TINT_handler                   ; trap 2Ah
         JMPS 00AH,SMARTRA_asc0_rx_isr           ; trap 2Bh
-        JMPS 00AH,Reset_S0EIC                   ; trap 2Ch
-        JMPS 00AH,SetBits_SSCTIC                ; trap 2Dh
+        JMPS 00AH,S0EINT_handler                   ; trap 2Ch
+        JMPS 00AH,SSCTINT_handler                ; trap 2Dh
         JMPS 00AH,SSCRINT_handler               ; trap 2Eh
         JMPS 00AH,SSCEINT_handler               ; trap 2Fh
         JMPS 00AH,CC16INT_handler               ; trap 30h
@@ -196,9 +196,9 @@ BOOTLOW SECTION CODE AT 00000H
         JMPS 00AH,SpinHalt_a02ec                ; trap 37h
         JMPS 00AH,CC24INT_handler               ; trap 38h
         JMPS 00AH,CC25INT_handler               ; trap 39h
-        JMPS 00AH,Calc_MAF_Base                 ; trap 3Ah
+        JMPS 00AH,CC26INT_handler                 ; trap 3Ah
         JMPS 00AH,CC27INT_handler               ; trap 3Bh
-        JMPS 00AH,Reset_CC28IC_f26              ; trap 3Ch
+        JMPS 00AH,CC28INT_handler              ; trap 3Ch
         JMPS 00AH,SpinHalt_a0304                ; trap 3Dh
         JMPS 00AH,T8INT_handler                 ; trap 3Eh
 
@@ -213,13 +213,13 @@ BOOTLOW SECTION CODE AT 00000H
 
         ; data @0x100 (4 bytes)  ; trap 40h
         DB      0FAH,00AH,010H,003H
-        JMPS 00AH,CAN_push_message_into_buffer  ; trap 41h
+        JMPS 00AH,XP1INT_handler  ; trap 41h
         JMPS 00AH,XP2INT_handler                ; trap 42h
         JMPS 00AH,SpinHalt_a031c                ; trap 43h
         JMPS 00AH,CC29INT_handler               ; trap 44h
         JMPS 00AH,CC30INT_handler               ; trap 45h
         JMPS 00AH,SpinHalt_a0328                ; trap 46h
-        JMPS 00AH,Reset_S0TBIC                  ; trap 47h
+        JMPS 00AH,S0TBINT_handler                  ; trap 47h
         JMPS 00AH,SpinHalt_a0330                ; trap 48h
         JMPS 00AH,SpinHalt_a0334                ; trap 49h
         JMPS 00AH,SpinHalt_a0338                ; trap 4Ah

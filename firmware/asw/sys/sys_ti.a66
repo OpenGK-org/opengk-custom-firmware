@@ -14,7 +14,7 @@ $SEGMENTED
 $INCLUDE (REG167.INC)
 $INCLUDE (zone_syms.inc)
 
-PUBLIC  CC0INT_Handler, CC1INT_Handler, CC2INT_Handler, CC3INT_Handler
+PUBLIC  CC0INT_handler, CC1INT_handler, CC2INT_handler, CC3INT_handler
 PUBLIC  L_A8706, L_A87A0, L_A87E6, L_A88D0, L_A8918, L_A8924
 PUBLIC  L_A8928, L_A89BE, L_A89D8, L_A8A72, L_A8AB8, L_A8BA2
 PUBLIC  L_A8BEA, L_A8BF6, L_A8BFA, L_A8C90, L_A8CAA, L_A8D44
@@ -24,13 +24,13 @@ PUBLIC  L_A919C, L_A9232
 
 S_SYS_TI SECTION CODE
 
-; ======== CC0INT_Handler  (@0xa86f0) ========
+; ======== CC0INT_handler  (@0xa86f0) ========
         ; ------------------------------------------------------------
         ; Engine output ISR (identified by HW interrupt vector + CAPCOM/channel registers): CAPCOM CC0 compare
         ; interrupt (vector 0x40): injector channel-0 output-event ISR (toggles injector output, schedules
         ; next compare). RAM-switch computed-jump -> MCP decompiler fails; identified by interrupt vector.
         ; ------------------------------------------------------------
-CC0INT_Handler:
+CC0INT_handler:
         SCXT CP,#DATA16 0FC16H
         BFLDH PSW,#0F0H,#070H
         BFLDL CCM0,#0FH,#00H
@@ -302,12 +302,12 @@ L_A89BE:                 ; 0xa89be
         POP CP
         RETI
 
-; ======== CC1INT_Handler  (@0xa89c2) ========
+; ======== CC1INT_handler  (@0xa89c2) ========
         ; ------------------------------------------------------------
         ; Engine output ISR (identified by HW interrupt vector + CAPCOM/channel registers): CAPCOM CC1 compare
         ; interrupt (vector 0x44): injector channel-1 output-event ISR.
         ; ------------------------------------------------------------
-CC1INT_Handler:
+CC1INT_handler:
         SCXT CP,#DATA16 0FC16H
         BFLDH PSW,#0F0H,#070H
         BFLDL CCM0,#0F0H,#00H
@@ -579,12 +579,12 @@ L_A8C90:                 ; 0xa8c90
         POP CP
         RETI
 
-; ======== CC2INT_Handler  (@0xa8c94) ========
+; ======== CC2INT_handler  (@0xa8c94) ========
         ; ------------------------------------------------------------
         ; Engine output ISR (identified by HW interrupt vector + CAPCOM/channel registers): CAPCOM CC2 compare
         ; interrupt (vector 0x48): injector channel-2 output-event ISR.
         ; ------------------------------------------------------------
-CC2INT_Handler:
+CC2INT_handler:
         SCXT CP,#DATA16 0FC16H
         BFLDH PSW,#0F0H,#070H
         BFLDH CCM0,#0FH,#00H
@@ -856,12 +856,12 @@ L_A8F60:                 ; 0xa8f60
         POP CP
         RETI
 
-; ======== CC3INT_Handler  (@0xa8f64) ========
+; ======== CC3INT_handler  (@0xa8f64) ========
         ; ------------------------------------------------------------
         ; Engine output ISR (identified by HW interrupt vector + CAPCOM/channel registers): CAPCOM CC3 compare
         ; interrupt (vector 0x4c): injector channel-3 output-event ISR.
         ; ------------------------------------------------------------
-CC3INT_Handler:
+CC3INT_handler:
         SCXT CP,#DATA16 0FC16H
         BFLDH PSW,#0F0H,#070H
         BFLDH CCM0,#0F0H,#00H

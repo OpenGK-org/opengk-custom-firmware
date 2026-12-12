@@ -1,7 +1,7 @@
 ; asw/sys/sys_t4.a66
 ; Ignition capture/compare interrupts (CC6, CC7, CC9, CC27) and timer T4.
 ;
-; CC6INT_handler and CC7INT_Handler drive the two coils (P2.6, P2.7; the pair dbl_igc selects
+; CC6INT_handler and CC7INT_handler drive the two coils (P2.6, P2.7; the pair dbl_igc selects
 ; in smartra_comms_status bit 1): each step of a coil, chosen by ign_cmp_a/ign_cmp_b, either
 ; switches it on (its compare time in igc_on_t_a/_b, its bit in igc_on_msk, T4 started while any
 ; coil charges) or fires it, with the multiple sparks counted in ign_mpl_ctr_a/_b; after a spark
@@ -16,7 +16,7 @@ $SEGMENTED
 $INCLUDE (REG167.INC)
 $INCLUDE (zone_syms.inc)
 
-PUBLIC  CC27INT_handler, CC6INT_handler, CC7INT_Handler, CC9INT_handler, T4INT_handler
+PUBLIC  CC27INT_handler, CC6INT_handler, CC7INT_handler, CC9INT_handler, T4INT_handler
 PUBLIC  L_AA4F6, L_AA5C4, L_AA668, L_AA738, L_AA854, L_AA968
 PUBLIC  L_AAA1E, L_AAA48, L_AAABE, L_AAB34, L_AAB38, L_AAB9C
 PUBLIC  L_AAC6A, L_AAD0E, L_AADDE, L_AAEFA, L_AB00E, L_AB0C4
@@ -690,13 +690,13 @@ L_AAB3C:                 ; 0xaab3c
         POP CP
         RETI
 
-; ======== CC7INT_Handler  (@0xaab46) ========
+; ======== CC7INT_handler  (@0xaab46) ========
         ; ------------------------------------------------------------
         ; Engine output ISR (identified by HW interrupt vector + CAPCOM/channel registers): CAPCOM CC7 compare
         ; interrupt (vector 0x5c): ignition output-event ISR (largest; dwell/spark event scheduling). Reads
         ; smartra_comms_status (immob output gate).
         ; ------------------------------------------------------------
-CC7INT_Handler:
+CC7INT_handler:
         SCXT CP,#DATA16 0FC26H
         ATOMIC #01H
         BFLDH PSW,#0F0H,#090H

@@ -28,4 +28,4 @@ def inputs(rng):
 
 
 TESTS = [Case(f, inputs, returns=SFRS, preserves=ALL, interrupt=True, runs=300)
-         for f in ("Reset_S0TIC", "Reset_S0TBIC", "Reset_S0EIC")]
+         for f in ("S0TINT_handler", "S0TBINT_handler", "S0EINT_handler")]

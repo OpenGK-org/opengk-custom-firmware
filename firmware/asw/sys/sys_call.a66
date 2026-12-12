@@ -1,6 +1,6 @@
 ; asw/sys/sys_call.a66
 ; The SSC's exchanges with its three devices and the CC26 interrupt. The SSC transmit handler
-; (SetBits_SSCTIC) is C since 2026-12-06 (sys_call_rst.c).
+; (SSCTINT_handler) is C since 2026-12-06 (sys_call_rst.c).
 ;
 ; XP2INT_handler, a software interrupt the diagnoses request, serves the highest pending request in
 ; ssc_req under xp2_req_mask unless the SSC is busy (sched_flags2 bit 6): it selects the device on
@@ -11,17 +11,18 @@
 ; ssc_stg_*; the knock IC's echoed sum checked, sched_flags2 bit 7 when wrong) and sends the next;
 ; SSCEINT_handler (table 65C4H) ends an exchange on an error.
 ;
-; Calc_MAF_Base is CC26's interrupt, every 0BBH/0BCH counts of its timer (1 ms): the MAF sample linearised
-; through the table at p_maf_lin_tab into maf_min/maf_max and the accumulators, div_maf_tick's
-; 5 ms tick for the scheduler, the ignition voltage's low check (lv_ecu_stat bits 13 and 14), the
-; averages of eight samples of the ignition and battery voltages and the A/C pressure, the ADC
-; channel check (rst_cause 10H and a watchdog reset after 200 bad ones), the MTV position switch.
+; CC26INT_handler, CC26's interrupt, runs every 0BBH/0BCH counts of its timer (1 ms): the MAF
+; sample linearised through the table at p_maf_lin_tab into maf_min/maf_max and the accumulators,
+; div_maf_tick's 5 ms tick for the scheduler, the ignition voltage's low check (lv_ecu_stat bits
+; 13 and 14), the averages of eight samples of the ignition and battery voltages and the A/C
+; pressure, the ADC channel check (rst_cause 10H and a watchdog reset after 200 bad ones), the MTV
+; position switch.
 $MOD167
 $SEGMENTED
 $INCLUDE (REG167.INC)
 $INCLUDE (zone_syms.inc)
 
-PUBLIC  Calc_MAF_Base, SSCRINT_handler, SSCEINT_handler, XP2INT_handler
+PUBLIC  CC26INT_handler, SSCRINT_handler, SSCEINT_handler, XP2INT_handler
 PUBLIC  L_AB4B8, L_AB4F4, L_AB57C, L_AB5E6, L_AB63A, L_AB660
 PUBLIC  L_AB6B4, L_AB6E8, L_AB72A, L_AB73A, L_AB75C, L_AB77E
 PUBLIC  L_ABA32, L_ABA4E, L_ABA7E, L_ABAA0, L_ABAD0, L_ABB00
@@ -343,12 +344,8 @@ L_AB7A0:                 ; 0xab7a0
         POP CP
         RETI
 
-; ======== Calc_MAF_Base  (@0xab7b0) ========
-        ; ------------------------------------------------------------
-        ; OEM-chain (verified by dominant output signals): MAF base/max air-mass computation: maf_bas /
-        ; maf_max (+ mtv_ctr / kwp_timing).
-        ; ------------------------------------------------------------
-Calc_MAF_Base:
+; ======== CC26INT_handler  (@0xab7b0) ========
+CC26INT_handler:
         SCXT CP,#DATA16 0FC52H
         NOP
         MOVB RL0,tgl_maf_tbase

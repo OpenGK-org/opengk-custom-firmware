@@ -4,7 +4,7 @@
 ; edges to the pulse counter and put the period since the last capture (32 bits, the timer with
 ; t8_hi/t1_hi above it) into the 16-entry ring at 0FB08H/0FB4EH at vs1_wr/vs2_wr. Their
 ; measuring structures (vs1_state, 0CDE0H; vs2_state, 0CDECH) are described in tps_vs.c.
-; The counting and acknowledging ones (T1INT_handler, T8INT_handler, Reset_CC28IC_f26) are C
+; The counting and acknowledging ones (T1INT_handler, T8INT_handler, CC28INT_handler) are C
 ; since 2026-12-06 (comm_pwm3_rst.c).
 ;
 ; The software PWM outputs, each a compare that toggles its pin and re-arms itself by the period
@@ -13,12 +13,19 @@
 ; heaters on P8.0/P8.1 (lshpwm_up_cmp, lshpwm_down_cmp, through the table at 65E4H). CC5 sends the
 ; next cylinder's commands to the knock IC (knk_cyl_idx, knks_tx_0..4), CC29 the fuel consumption
 ; output's pulses (P7.5, ctr_fco_pulse), CC12 the angle-based output on P2.12.
+;
+; XP1INT_handler is the CAN controller at 0EE00H's (the CCP's): while its interrupt ID (can2_intid)
+; is not 0, a status change (1) sets can_tx_status bit 2 or 3 from the status register (can2_csr);
+; a transmit object's (2-10H) sends the next message of the object's queue (0E16CH + 2n) through
+; it, or with the queue empty marks the object in can_tx_status bit 0 and can_tx_full_msk; a
+; receive object's sets bit 1 and can_tx_ovf_msk. Any of those tells the scheduler
+; (can_sched_flags bit 12).
 $MOD167
 $SEGMENTED
 $INCLUDE (REG167.INC)
 $INCLUDE (zone_syms.inc)
 
-PUBLIC  CAN_push_message_into_buffer, CC11INT_handler, CC12INT_handler, CC13INT_handler, CC19INT_handler, CC21INT_handler
+PUBLIC  XP1INT_handler, CC11INT_handler, CC12INT_handler, CC13INT_handler, CC19INT_handler, CC21INT_handler
 PUBLIC  CC29INT_handler, CC30INT_handler, CC4INT_handler, CC5INT_handler, Ctl_PWM3_Output
 PUBLIC  L_ABE46, L_ABEA8, L_ABEE2
 
@@ -478,18 +485,17 @@ L_AC064:                 ; 0xac064
         POP CP
         RETI
 
-; ======== CAN_push_message_into_buffer  (@0xac068) ========
-CAN_push_message_into_buffer:
+; ======== XP1INT_handler  (@0xac068) ========
+XP1INT_handler:
         SCXT CP,#DATA16 0FC8AH
-        ; this is possibly triggered by some interrupt?
         NOP
         BCLR R6.01H
 L_AC070:                 ; 0xac070
-        MOVBZ R2,can_tx_obj_idx
+        MOVBZ R2,can2_intid
         JMPR cc_EQ,L_AC158
         CMP R2,#01H
         JMPR cc_NE,L_AC0A2
-        MOV R0,can_tx_ctrl
+        MOV R0,can2_csr
         BCMP R6.00H,PSW.00H
         JMPR cc_NN,L_AC070
         BSET R6.01H

@@ -80,7 +80,7 @@ Reset_T1_f44:
         MULU R8,R4
         MOV R9,MDH
         ; ------------------------------------------------------------
-        ; inj-domain ISR timing cell (writers: CC0INT_Handler)
+        ; inj-domain ISR timing cell (writers: CC0INT_handler)
         ; ------------------------------------------------------------
         MOV R8,MDL
         MOV R4,R6

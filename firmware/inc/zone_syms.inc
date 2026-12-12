@@ -95,7 +95,7 @@ state_out_act                DEFA 0FD56H
 ; the last block scanned 7C3EH, 8 bit 7 of the first sector; 9 the ignition on
 ; (set and cleared by Calc_Eng_Pwr_State on bit 14's edges); 10 a voltage over
 ; c_vb_min_jump; 11 and 12 both voltages in the OBD windows; 13 a low ignition reading seen and 14 the ignition voltage low
-; (Calc_MAF_Base, adc_igk under 0C4H six times, over 0ECH three to clear);
+; (CC26INT_handler, adc_igk under 0C4H six times, over 0ECH three to clear);
 ; 15 the MTV position switch
 lv_ecu_stat                  DEFA 0FD58H
 ; state_mtv: bits 0-1 the MTV's (sys_mtv.c, sys_call.a66), bit 2 comm_pwm3.a66's,
@@ -3515,8 +3515,8 @@ cks_imob_nvm                 EQU  0E7EAH
 ; 10H for the ADC's channel check; rst_cause_inv its complement
 rst_cause                    EQU  0E7FCH
 rst_cause_inv                EQU  0E7FEH
-can_tx_ctrl                  EQU  0EE00H
-can_tx_obj_idx               EQU  0EE02H
+can2_csr                     EQU  0EE00H
+can2_intid                   EQU  0EE02H
 C1CSR                        EQU  0EF00H
 can1_sr                      EQU  0EF01H
 C1IR                         EQU  0EF02H
@@ -4662,7 +4662,7 @@ vls_cur_off_vls_down_1       EQU  0FA66H
 ;@a2l MEASUREMENT UWORD conv=cv_v_5 fmt=5.3
 vls_cur_on_vls_down_1        EQU  0FA68H
 ; the ADC's results, channel n at 0FA6AH + 2n with the channel number in bits
-; 12-15 (Calc_MAF_Base checks adc_igk's and resets after 200 bad ones, cause
+; 12-15 (CC26INT_handler checks adc_igk's and resets after 200 bad ones, cause
 ; 10H in rst_cause): 0 MAF, 1 ignition, 3 rear O2, 4 battery, 6 oil
 ; temperature, 7 front O2, 8 canister pressure, 10 throttle, 11 coolant,
 ; 12 MWSS, 13 A/C pressure, 14 intake air temperature
