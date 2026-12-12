@@ -1,5 +1,13 @@
 ; asw/sys/sys_ivvt.a66
-; CC16 interrupt handler (IVVT).
+; CC16INT_handler: the IVVT valve's output, P7.3, driven either by the PWM module's channel 3
+; (POUT3, its width PW3) or by CC16 on T8 as a software PWM. A request (ivvt_cc16_b set, the step
+; in ivvt_cc16_a through the table at 0A25AEH) switches: step 1 stops the PWM channel (its width
+; kept in ivvt_hpwm_cmp) and starts the software PWM, ivvt_epwm_duty of each ivvt_epwm_div until
+; ivvt_epwm_sum counts are spent (duty 0: the pin held high, 0FF00H: held low), the counts left in
+; R2 of its bank (0FC3AH); step 0 hands the pin back. Without a request each compare toggles P7.3
+; and steps on until the sum is spent, then hands it back. The hand-back restarts the channel
+; with ivvt_hpwm_cmp and, once (hld_adj_ivvt_in_1), keeps CC16's time as 32 bits with T8's
+; overflow count above it (t_stop_adj_ivvt_in_1, ivvt_epwm_frq).
 $MOD167
 $SEGMENTED
 $INCLUDE (REG167.INC)
