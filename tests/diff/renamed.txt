@@ -396,3 +396,4 @@ CCP_Main_Task App_Main
 Reset_CC26IC_f1a CC26_Start
 Reset_CC26IC_f38 CC26_Stop
 Reset_T1_f44 T1_T8_Start
+Ctl_PWM3_Output PWMINT_handler

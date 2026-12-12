@@ -26,7 +26,7 @@ $INCLUDE (REG167.INC)
 $INCLUDE (zone_syms.inc)
 
 PUBLIC  XP1INT_handler, CC11INT_handler, CC12INT_handler, CC13INT_handler, CC19INT_handler, CC21INT_handler
-PUBLIC  CC29INT_handler, CC30INT_handler, CC4INT_handler, CC5INT_handler, Ctl_PWM3_Output
+PUBLIC  CC29INT_handler, CC30INT_handler, CC4INT_handler, CC5INT_handler, PWMINT_handler
 PUBLIC  L_ABE46, L_ABEA8, L_ABEE2
 
 S_COMM_PWM3 SECTION CODE
@@ -460,12 +460,11 @@ L_AC030:                 ; 0xac030
         POP CP
         RETI
 
-; ======== Ctl_PWM3_Output  (@0xac034) ========
-        ; ------------------------------------------------------------
-        ; Seg-A ISR helper (verified by SFR/CCP usage): PWM channel-3 output control (PWMCON0/PT3/PP3/PW3)
-        ; gated by ivvt_hpwm_rdy.
-        ; ------------------------------------------------------------
-Ctl_PWM3_Output:
+; ======== PWMINT_handler  (@0xac034) ========
+        ; PWM channel 3's period interrupt: with ivvt_hpwm_rdy, the new range (ivvt_hpwm_rng into
+        ; PWMCON0 bit 7), period (PP3, ivvt_hpwm_div) and width (PW3, ivvt_hpwm_cmp_hold) taken over
+        ; with the channel stopped and PT3 cleared.
+PWMINT_handler:
         SCXT CP,#DATA16 0FC88H
         NOP
         JNB PWMCON0.0FH,L_AC064

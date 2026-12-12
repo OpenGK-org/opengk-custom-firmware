@@ -35,7 +35,7 @@ EXTERN  CC25INT_handler:NEAR, CC27INT_handler:NEAR, CC29INT_handler:NEAR, CC2INT
 EXTERN  CC30INT_handler:NEAR, CC3INT_handler:NEAR, CC4INT_handler:NEAR, CC5INT_handler:NEAR
 EXTERN  CC6INT_handler:NEAR, CC7INT_handler:NEAR, CC8INT_handler:NEAR, CC9INT_handler:NEAR
 EXTERN  CRINT_handler:NEAR, CC26INT_handler:NEAR, CC24INT_handler:NEAR, SSCRINT_handler:NEAR
-EXTERN  SSCEINT_handler:NEAR, Ctl_PWM3_Output:NEAR, Trap_Inj_Update:NEAR, Trap_Crank_Restart:NEAR
+EXTERN  SSCEINT_handler:NEAR, PWMINT_handler:NEAR, Trap_Inj_Update:NEAR, Trap_Crank_Restart:NEAR
 EXTERN  T1INT_handler:NEAR, T8INT_handler:NEAR, CC28INT_handler:NEAR, S0EINT_handler:NEAR
 EXTERN  S0TBINT_handler:NEAR, S0TINT_handler:NEAR, SMARTRA_asc0_rx_isr:NEAR, SSCTINT_handler:NEAR
 EXTERN  T4INT_handler:NEAR, T5INT_handler:NEAR, XP2INT_handler:NEAR
@@ -277,7 +277,7 @@ SpinHalt_a0304:
 ; ======== T8INT_handler  (@0xa0308) ========
 T8INT_handler_0308:
         JMPS SEG T8INT_handler, SOF T8INT_handler
-        JMPS SEG Ctl_PWM3_Output, SOF Ctl_PWM3_Output
+        JMPS SEG PWMINT_handler, SOF PWMINT_handler
 L_A0310:                 ; 0xa0310
         JMPS SEG L_A0310, SOF L_A0310
 

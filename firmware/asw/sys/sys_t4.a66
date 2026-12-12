@@ -691,11 +691,6 @@ L_AAB3C:                 ; 0xaab3c
         RETI
 
 ; ======== CC7INT_handler  (@0xaab46) ========
-        ; ------------------------------------------------------------
-        ; Engine output ISR (identified by HW interrupt vector + CAPCOM/channel registers): CAPCOM CC7 compare
-        ; interrupt (vector 0x5c): ignition output-event ISR (largest; dwell/spark event scheduling). Reads
-        ; smartra_comms_status (immob output gate).
-        ; ------------------------------------------------------------
 CC7INT_handler:
         SCXT CP,#DATA16 0FC26H
         ATOMIC #01H

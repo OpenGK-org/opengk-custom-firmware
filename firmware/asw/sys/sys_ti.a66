@@ -25,11 +25,6 @@ PUBLIC  L_A919C, L_A9232
 S_SYS_TI SECTION CODE
 
 ; ======== CC0INT_handler  (@0xa86f0) ========
-        ; ------------------------------------------------------------
-        ; Engine output ISR (identified by HW interrupt vector + CAPCOM/channel registers): CAPCOM CC0 compare
-        ; interrupt (vector 0x40): injector channel-0 output-event ISR (toggles injector output, schedules
-        ; next compare). RAM-switch computed-jump -> MCP decompiler fails; identified by interrupt vector.
-        ; ------------------------------------------------------------
 CC0INT_handler:
         SCXT CP,#DATA16 0FC16H
         BFLDH PSW,#0F0H,#070H
@@ -303,10 +298,6 @@ L_A89BE:                 ; 0xa89be
         RETI
 
 ; ======== CC1INT_handler  (@0xa89c2) ========
-        ; ------------------------------------------------------------
-        ; Engine output ISR (identified by HW interrupt vector + CAPCOM/channel registers): CAPCOM CC1 compare
-        ; interrupt (vector 0x44): injector channel-1 output-event ISR.
-        ; ------------------------------------------------------------
 CC1INT_handler:
         SCXT CP,#DATA16 0FC16H
         BFLDH PSW,#0F0H,#070H
@@ -580,10 +571,6 @@ L_A8C90:                 ; 0xa8c90
         RETI
 
 ; ======== CC2INT_handler  (@0xa8c94) ========
-        ; ------------------------------------------------------------
-        ; Engine output ISR (identified by HW interrupt vector + CAPCOM/channel registers): CAPCOM CC2 compare
-        ; interrupt (vector 0x48): injector channel-2 output-event ISR.
-        ; ------------------------------------------------------------
 CC2INT_handler:
         SCXT CP,#DATA16 0FC16H
         BFLDH PSW,#0F0H,#070H
@@ -857,10 +844,6 @@ L_A8F60:                 ; 0xa8f60
         RETI
 
 ; ======== CC3INT_handler  (@0xa8f64) ========
-        ; ------------------------------------------------------------
-        ; Engine output ISR (identified by HW interrupt vector + CAPCOM/channel registers): CAPCOM CC3 compare
-        ; interrupt (vector 0x4c): injector channel-3 output-event ISR.
-        ; ------------------------------------------------------------
 CC3INT_handler:
         SCXT CP,#DATA16 0FC16H
         BFLDH PSW,#0F0H,#070H

@@ -1711,9 +1711,8 @@ L_A8064:                 ; 0xa8064
         JMPR cc_UC,Set_Output_CC24
 
 ; ======== Set_Output_CC24  (@0xa8066) ========
-        ; ------------------------------------------------------------
-        ; Seg-A helper (verified): CAPCOM2 CC24 compare output setup (CC24/CC24IC vs T7).
-        ; ------------------------------------------------------------
+        ; CC24's compare set from the list at R6 (the compare, then the step to resume at in R4), its
+        ; interrupt requested at once when T7 has passed it.
 Set_Output_CC24:
         MOV R0,[R6+]
         MOV CC24,R0
