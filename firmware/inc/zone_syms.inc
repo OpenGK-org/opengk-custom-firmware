@@ -3969,6 +3969,7 @@ adc_ch_sel                   EQU  0F5C6H
 div_adc_ch1                  EQU  0F5C7H
 div_adc_ch2                  EQU  0F5C8H
 ctr_adc_ch_err               EQU  0F5C9H
+; crank_tim_5: counted up by the crank interrupts (sys_crank.a66), read by nothing
 crank_tim_5                  EQU  0F5CAH
 ;@a2l MEASUREMENT UBYTE conv=cv_none_68 mask=0x1
 cam_1_level                  EQU  0F5CBH
@@ -4741,6 +4742,8 @@ seg_period_cam_hi            EQU  0FAEAH
 seg_edge_t5_lo               EQU  0FAECH
 seg_edge_t5_hi               EQU  0FAEEH
 seg_period_t5                EQU  0FAF0H
+; crank_tim_28: 3 on a start (sys_capture.c), compared with R6's low two bits where
+; sys_crank.a66 checks the gap
 crank_tim_28                 EQU  0FAF2H
 can_tx_retry                 EQU  0FAF4H
 can_tx_status                EQU  0FAF6H
