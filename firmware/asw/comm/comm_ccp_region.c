@@ -1,11 +1,14 @@
 /*
- * Flash region lookup and CRC-16 for the KWP download (comm_flash*.a66).
- * Replaces cp_crc16.a66. Callers read R4 (RL4 from the lookup) and nothing
- * else (tools/callers.py).
+ * The CCP slave's memory regions and checksum (comm_cmd01.c): the region
+ * an access falls in (CCP_Find_Region: the download's four regions or the
+ * upload's and checksum's six, lv_cp_act bit 2 the region's flag) and the
+ * CRC-16 of BUILD_CHKSUM. Replaces cp_crc16.a66 (then misfiled with the
+ * canister purge). Callers read R4 (RL4 from the lookup) and nothing else
+ * (tools/callers.py).
  */
 #include <c166.h>
 #include "zone_syms.h"
-#include "asw/cp/cp.h"
+#include "asw/comm/comm.h"
 
 /* the region tables in page 28H (through DPP1) */
 struct region {
@@ -20,7 +23,7 @@ _Static_assert(sizeof(struct region) == 10, "the OEM table layout");
 /* RL4: the id of the first region that holds addr .. addr + len - 1 (32-bit
    arithmetic), 0 when none does; lv_cp_act bit 2 from that region's flag.
    (The assembly passed the flag through PSW.USR0, which no caller reads.) */
-unsigned CanPurge_SetAct_2(unsigned long addr, unsigned len, unsigned sel)
+unsigned CCP_Find_Region(unsigned long addr, unsigned len, unsigned sel)
 {
     const struct region *r = sel ? REGIONS_1 : REGIONS_0;
     unsigned n = sel ? 4 : 6;

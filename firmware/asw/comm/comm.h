@@ -173,4 +173,8 @@ unsigned char KWP_IO_Output_Test(unsigned id, const unsigned char *d)
 unsigned char KWP_IO_Reset_Config(unsigned id, const unsigned char *d)
     __asm__("KWP_IO_RESET_CONFIG");
 
+/* comm_ccp_region.c */
+unsigned Calc_CRC16_Flash(unsigned long addr, unsigned len) __asm__("CALC_CRC16_FLASH");
+unsigned CCP_Find_Region(unsigned long addr, unsigned len, unsigned sel) __asm__("CCP_FIND_REGION");
+
 #endif

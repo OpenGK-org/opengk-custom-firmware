@@ -5,12 +5,6 @@
 #ifndef ASW_CP_CP_H
 #define ASW_CP_CP_H
 
-/* cp_crc16.c */
-unsigned Calc_CRC16_Flash(unsigned long addr, unsigned len) __asm__("CALC_CRC16_FLASH");
-/* (the OEM name; it finds the flash region of a download) */
-unsigned CanPurge_SetAct_2(unsigned long addr, unsigned len, unsigned sel)
-    __asm__("CANPURGE_SETACT_2");
-
 /* cp_deac.c */
 void CanPurge_Deac_State(void) __asm__("CANPURGE_DEAC_STATE");
 void _near CanPurge_Lookup_State(void) __asm__("CANPURGE_LOOKUP_STATE");

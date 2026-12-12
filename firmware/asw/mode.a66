@@ -51,8 +51,9 @@ L_DFB90:                 ; 0xdfb90
 
 ; ======== KWP_CommObj_SetPending  (@0xdfb96) ========
         ; ------------------------------------------------------------
-        ; OEM (verified): KWP CAN comms-object pending management
-        ; (CommObj_SetPendingByHandle/ClearPendingFlag).
+        ; Page 0's table entry 0A041CH: the bootloader's communication objects marked pending by R12:
+        ; 0 objects 0 and 2, 1 object 2, 4 objects 1 and 2; 2 clears 0 and 2 (between the
+        ; application's hooks at 0A0420H and 0A0424H unless the bootloader runs).
         ; ------------------------------------------------------------
 KWP_CommObj_SetPending:
         MOV [-R0],R14

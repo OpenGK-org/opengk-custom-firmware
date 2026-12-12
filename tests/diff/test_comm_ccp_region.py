@@ -1,6 +1,6 @@
-"""asw/cp/cp_crc16.c against the assembly it replaced (cp_crc16.a66).
+"""asw/comm/comm_ccp_region.c against the assembly it replaced (cp_crc16.a66).
 
-CanPurge_SetAct_2 (the download region lookup): addresses at, one before
+CCP_Find_Region (the download region lookup): addresses at, one before
 and one after each region's start and end (from the firmware's own tables
 in page 28H, the same in both images), lengths that end inside, at the end
 or past it, both tables. Calc_CRC16_Flash: random bytes in RAM (linear
@@ -57,6 +57,6 @@ def crc(rng):
 
 
 TESTS = [
-    Case("CanPurge_SetAct_2", lookup, returns=("RL4",), runs=3000),
+    Case("CCP_Find_Region", lookup, returns=("RL4",), runs=3000),
     Case("Calc_CRC16_Flash", crc, returns=("R4",), runs=1500),
 ]

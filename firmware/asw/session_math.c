@@ -5,7 +5,7 @@
  * the low 32 bits in R4:R5).
  *
  * Split from session.a66, which keeps call_to_RSW_from_prog_zone (the
- * bootloader's entry, Phase 4), Calc_Timer_Delta (its caller reads
+ * bootloader's entry, Phase 4), RSW_Check_CRC (its caller reads
  * R13-R15 afterwards) and Read_Far_U32_R10 (its result in R10/R11). mul32 takes
  * its operands as c166_regparam; Read_DPP_Reg's two results are a long in
  * R4:R5. Callers read only those (tools/callers.py).

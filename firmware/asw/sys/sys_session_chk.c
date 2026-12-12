@@ -5,7 +5,7 @@
  *
  * Both far, their byte in RL4; comm_cmd01.c calls Is_Eng_Busy and
  * reads only RL4 (Sub32_8 has no caller in the firmware). Split from
- * sys_sub32.a66, which keeps Interp_Scale_Buffer (ADDRSEL2 and the flash
+ * sys_sub32.a66, which keeps RSW_Write (ADDRSEL2 and the flash
  * write, Phase 4).
  */
 #include <c166.h>

@@ -35,7 +35,6 @@
 #include "zone_syms.h"
 #include "asw/asw.h"
 #include "asw/comm/comm.h"
-#include "asw/cp/cp.h"
 #include "asw/sys/sys.h"
 #include "bits.h"
 
@@ -305,13 +304,13 @@ void _near CCP_Dnload(void)
         NRC = 0x31;
         return;
     }
-    if (n != 0 && (unsigned char)(CanPurge_SetAct_2(DL, n, 1) & MASK) == 0) {
+    if (n != 0 && (unsigned char)(CCP_Find_Region(DL, n, 1) & MASK) == 0) {
         NRC = 0x33;
         return;
     }
     if (n != 0) {
         if (TST(lv_cp_act, 3)) {
-            if (Interp_Scale_Buffer(DL, (const unsigned char *)ccp_cro_3__addr, n) == 0) {
+            if (RSW_Write(DL, (const unsigned char *)ccp_cro_3__addr, n) == 0) {
                 set_dl(DL + n);
             } else {
                 _putbit(0, lv_cp_act, 3);
@@ -348,13 +347,13 @@ void _near CCP_Dnload_6(void)
         NRC = 0x31;
         return;
     }
-    r = (unsigned char)CanPurge_SetAct_2(DL, 6, 1);
+    r = (unsigned char)CCP_Find_Region(DL, 6, 1);
     if (!(MASK & r)) {
         NRC = 0x33;
         return;
     }
     if (TST(lv_cp_act, 3)) {
-        if (Interp_Scale_Buffer(DL, (const unsigned char *)ccp_cro_2__addr, 6) == 0) {
+        if (RSW_Write(DL, (const unsigned char *)ccp_cro_2__addr, 6) == 0) {
             set_dl(DL + 6);
         } else {
             _putbit(0, lv_cp_act, 3);
@@ -393,7 +392,7 @@ void _near CCP_Upload(void)
         NRC = 0x31;
         return;
     }
-    r = (unsigned char)CanPurge_SetAct_2(DL, BUF, 0);
+    r = (unsigned char)CCP_Find_Region(DL, BUF, 0);
     if (r != 0 && !(MASK & r)) {
         NRC = 0x33;
         return;
@@ -414,7 +413,7 @@ void _near CCP_Short_Up(void)
         NRC = 0x31;
         return;
     }
-    r = (unsigned char)CanPurge_SetAct_2(DATA2_5, BUF, 0);
+    r = (unsigned char)CCP_Find_Region(DATA2_5, BUF, 0);
     if (r != 0 && !(MASK & r)) {
         NRC = 0x33;
         return;
@@ -440,7 +439,7 @@ void _near CCP_Build_Chksum(void)
         NRC = 0x32;
         return;
     }
-    if (!((unsigned char)CanPurge_SetAct_2(DL, (unsigned)n, 0) & MASK)) {
+    if (!((unsigned char)CCP_Find_Region(DL, (unsigned)n, 0) & MASK)) {
         NRC = 0x33;
         return;
     }

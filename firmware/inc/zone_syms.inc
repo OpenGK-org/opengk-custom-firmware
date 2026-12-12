@@ -58,6 +58,10 @@ lv_n_max_isa_err             DEFA 0FD34H
 lv_err_tps_det               DEFA 0FD36H
 ;@a2l MEASUREMENT UBYTE conv=cv_none_68 mask=0x2 "member of c_lv_vs_diag_act_once_lv_cdn_diag_vs_plaus"
 lv_cdn_diag_vs_plaus         DEFA 0FD38H
+; lv_cp_act: bits 2-4 the CCP's (comm_cmd01.c): 2 the flag of the region an
+; access fell in (CCP_Find_Region), 3 downloads go to the RSW (ACTION_SERVICE
+; 13H), 4 the engine found idle (12H); the others the canister purge's (the
+; A2L names 5 and 6)
 ;@a2l MEASUREMENT UBYTE conv=cv_none_68 mask=0x40 "member of c_lv_cp_ena_lv_cp_act"
 lv_cp_act                    DEFA 0FD3AH
 ;@a2l MEASUREMENT UBYTE conv=cv_none_68 mask=0x8 "member of c_lv_obd_inh_lam_1_lv_inh_int_puc_1_lv_inh_lam_dly_1_lv_obd_auth_cp_close_1_lv_obd_auth_cp_min_1_lv_inh_r_up_ls_1"

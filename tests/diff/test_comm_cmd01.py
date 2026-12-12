@@ -11,9 +11,9 @@ the calibration, or anywhere the images agree (the calibration, RAM; not
 the bootloader since it is being rewritten, Phase 4); the region mask's bits, lv_cp_act's, the DAQ
 lists' states and their ODTs, the CCP calls' state (ccp_seed_res, ccp_res_avail)
 random or the values looked for. The callees (the region and CRC
-checks, Interp_Scale_Buffer, the bootloader's session check) as they
+checks, RSW_Write, the bootloader's session check) as they
 are. CCP_Start and Task_Queue_Requests (far): their flags random, the
-event queues full or not. Interp_Scale_Buffer's calls are recorded:
+event queues full or not. RSW_Write's calls are recorded:
 it writes the flash, which isn't compared. The word at 0A0CE2H (the
 identification record's page) is patched to the original's 28H in both
 images.
@@ -149,6 +149,6 @@ def log(rng):
     return v
 
 
-TESTS = [Case("CCP_Dispatch", svc, returns=(), runs=20000, watch=("INTERP_SCALE_BUFFER",)),
+TESTS = [Case("CCP_Dispatch", svc, returns=(), runs=20000, watch=("RSW_WRITE",)),
          Case("CCP_Start", init, returns=(), runs=1000),
          Case("Task_Queue_Requests", log, returns=(), runs=500)]

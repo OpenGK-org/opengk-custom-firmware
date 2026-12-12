@@ -211,7 +211,7 @@ region C 0xC0000 0xD0000
     asw/cp/cp_hb.c
     asw/comm/comm_cmd01.c
     asw/comm/comm_daq.c
-    asw/cp/cp_crc16.c
+    asw/comm/comm_ccp_region.c
     asw/sys/sys_index.c
     asw/cp/cp_purge_3.c
     asw/sys/sys_inhibit.c

@@ -1,19 +1,30 @@
 ; asw/session.a66
-; RSW call (external memory on CS2), timer delta and Read_Far_U32_R10 (the other helpers are
+; The CCP's ACTION_SERVICE into the RSW, and Read_Far_U32_R10 (the other helpers are
 ; session_math.c).
+;
+; call_to_RSW_from_prog_zone (comm_cmd01.c's ACTION_SERVICE, R12 the mode) runs a program in an
+; external memory on CS2, mapped at 82000H (ADDRSEL2 0821H) only for the call: with the engine
+; stopped (st_eng_pwr 0 or 5), the 4 bytes at 82014H matching the program's at 0A2A62H and its
+; CRC good (RSW_Check_CRC), every output stopped, interrupts off, it calls 82018H with the mode.
+; RL4 1 the engine not stopped, 2 no signature, 4 a bad CRC. CS2 (P6.2) is not connected on
+; retail boards, so the signature never matches there.
+;
+; RSW_Check_CRC: the reflected CRC-16 (A001H, from the seed at 82014H) over the range the header at
+; 82000H gives (start at +4, end at +8), against the word at +0. RL4 0 when it matches, 1 when not
+; or when the start is erased (0FFFFFFFFH).
 $MOD167
 $SEGMENTED
 $INCLUDE (REG167.INC)
 $INCLUDE (zone_syms.inc)
 
-PUBLIC  Read_Far_U32_R10, Calc_Timer_Delta, call_to_RSW_from_prog_zone
+PUBLIC  Read_Far_U32_R10, RSW_Check_CRC, call_to_RSW_from_prog_zone
 EXTERN  Stop_All_Outputs:NEAR
 
 S_SESSION SECTION CODE
 
 ; ======== call_to_RSW_from_prog_zone  (@0xdfd70) ========
 call_to_RSW_from_prog_zone:
-        MOV [-R0],R12                           ; HW (schematic): this maps RSW via ADDRSEL2 <-> chip-select ~CS2, which is pin 3 (P6.2/~CS2) = NC on the retail board. So the external RSW EEPROM is unpopulated, the window reads nothing, and the 4-byte signature check fails -> returns error. RSW external memory is a dev-only population. (Flash itself is external on ~CS0/~CS1: pins 1-2 FLASH OE/WE.)
+        MOV [-R0],R12
         MOV [-R0],R9
         MOV [-R0],R8
         MOV [-R0],R6
@@ -48,7 +59,7 @@ L_DFD92:                 ; 0xdfd92
 L_DFDB8:                 ; 0xdfdb8
         CMP R9,#04H
         JMPR cc_NE,L_DFDE6
-        CALLS SEG Calc_Timer_Delta, SOF Calc_Timer_Delta
+        CALLS SEG RSW_Check_CRC, SOF RSW_Check_CRC
         CMPB RL4,#00H
         JMPR cc_NE,L_DFDE2
         MOV ADDRSEL2,R8
@@ -78,11 +89,8 @@ L_DFDF0:                 ; 0xdfdf0
         ADD R0,#02H
         RETS
 
-; ======== Calc_Timer_Delta  (@0xdfdfc) ========
-        ; ------------------------------------------------------------
-        ; OEM (verified): Free-running timer delta from registers _DAT_082004/082006.
-        ; ------------------------------------------------------------
-Calc_Timer_Delta:
+; ======== RSW_Check_CRC  (@0xdfdfc) ========
+RSW_Check_CRC:
         MOV [-R0],R9
         MOV [-R0],R8
         MOV [-R0],R6

@@ -27912,33 +27912,33 @@ ldp_maf_lshpwm_down             EQU  090CEFH   ; 7 byte(s)  axis: length byte + 
 ldp_maf_lshpwm_down_pts                  EQU  090CF0H   ; 1 byte(s)  [OpenGK inferred axis] ldp_maf_lshpwm_down_pts (from ip_lshpwm_down__n__maf)
 
 ; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90cf2 [ram]  W:{-}  R:{CanPurge_SetAct_2}
+; (likely) RAM/paged global @0x90cf2 [ram]  W:{-}  R:{CCP_Find_Region}
 ; ------------------------------------------------------------
 lv_cp_90cf2                          EQU  090CF2H   ; 2 byte(s)
 
 ; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90cf4 [ram]  W:{-}  R:{CanPurge_SetAct_2}
+; (likely) RAM/paged global @0x90cf4 [ram]  W:{-}  R:{CCP_Find_Region}
 ; ------------------------------------------------------------
 lv_cp_90cf4                          EQU  090CF4H   ; 2 byte(s)
 
 ; ------------------------------------------------------------
-; RAM/paged global @0x90cf6 [ram]  W:{-}  R:{CanPurge_Calc_Limits,CanPurge_SetAct_2}
+; RAM/paged global @0x90cf6 [ram]  W:{-}  R:{CanPurge_Calc_Limits,CCP_Find_Region}
 ; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_rpm input=n_32 "axis: N_32"
 ldpm_n_32_ip_maf_cp_bol                        EQU  090CF6H   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_maf_cp_bol__n_32, ip_maf_cp_tol__n_32
 
 ; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90cf8 [ram]  W:{-}  R:{CanPurge_SetAct_2}
+; (likely) RAM/paged global @0x90cf8 [ram]  W:{-}  R:{CCP_Find_Region}
 ; ------------------------------------------------------------
 lv_cp_90cf8                          EQU  090CF8H   ; 2 byte(s)
 
 ; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90cfa [ram]  W:{-}  R:{CanPurge_SetAct_2}
+; (likely) RAM/paged global @0x90cfa [ram]  W:{-}  R:{CCP_Find_Region}
 ; ------------------------------------------------------------
 lv_cp_90cfa                          EQU  090CFAH   ; 1 byte(s)
 
 ; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90cfb [ram]  W:{-}  R:{CanPurge_SetAct_2}
+; (likely) RAM/paged global @0x90cfb [ram]  W:{-}  R:{CCP_Find_Region}
 ; ------------------------------------------------------------
 lv_cp_90cfb                          EQU  090CFBH   ; 1 byte(s)
 

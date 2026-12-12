@@ -94,8 +94,8 @@ void Push_To_System_Stack(unsigned a, unsigned b, unsigned c, unsigned d,
     __asm__("PUSH_TO_SYSTEM_STACK");
 
 /* sys_sub32.a66 */
-unsigned char Interp_Scale_Buffer(unsigned long addr, const unsigned char *src, unsigned n)
-    __asm__("INTERP_SCALE_BUFFER");
+unsigned char RSW_Write(unsigned long addr, const unsigned char *src, unsigned n)
+    __asm__("RSW_WRITE");
 
 /* sys_vin.c */
 void Check_VIN_Programmed(void) __asm__("CHECK_VIN_PROGRAMMED");
