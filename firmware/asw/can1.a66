@@ -84,7 +84,7 @@ L_D7744:                 ; 0xd7744
         JMPR cc_C,L_D773C
         JMPR cc_UC,L_D7750
 L_D774A:                 ; 0xd774a
-        MOVB RL4,0FF1EH
+        MOVB RL4,ONES
         MOV R12,R4
 L_D7750:                 ; 0xd7750
         MOV R4,R12
@@ -98,7 +98,7 @@ L_D7750:                 ; 0xd7750
 CAN1_Tx_SendObject:
         MOV [-R0],R7
         MOV [-R0],R6
-        MOVB RL7,0FF1EH
+        MOVB RL7,ONES
         MOVB RL4,can1_sr
         ANDB RL4,#DATA16 00008H
         JMPR cc_EQ,L_D777A
@@ -114,7 +114,7 @@ L_D777A:                 ; 0xd777a
         AND R4,#07H
         CMP R4,#03H
         JMPR cc_EQ,L_D7788
-        MOVB RL7,0FF1CH
+        MOVB RL7,ZEROS
 L_D7788:                 ; 0xd7788
         MOV R14,#DATA16 0EF10H
         MOV R4,R12

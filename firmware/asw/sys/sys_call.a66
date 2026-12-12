@@ -44,14 +44,14 @@ XP2INT_handler:
         JMPI cc_UC,[R0]
 L_AB4B8:                 ; 0xab4b8  (pointer target)
         BMOV P3.0DH,SSCCON.06H
-        BFLDL 0FF76H,#0C0H,#00H
+        BFLDL SSCEIC,#0C0H,#00H
         BCLR SSCCON.0FH
         EXTR #01H
         MOV SSCBR,#DATA16 00017H
-        BFLDL 0FFB2H,#07FH,#017H
-        BFLDH SSCCON_FFB2,#0DFH,#046H
+        BFLDL SSCCON,#07FH,#017H
+        BFLDH SSCCON,#0DFH,#046H
         BSET SSCCON.0FH
-        BFLDL 0FF76H,#0C0H,#040H
+        BFLDL SSCEIC,#0C0H,#040H
         BSET P3.0DH
         BCLR P6.07H
         MOV R6,#05H
@@ -60,18 +60,18 @@ L_AB4B8:                 ; 0xab4b8  (pointer target)
         ADD R3,#01H
         MOVBZ R2,knks_tx_0
         EXTR #01H
-        BFLDL 0F196H,#0C0H,#00H
+        BFLDL XP2IC,#0C0H,#00H
         JMPA cc_UC,L_AB62A
 L_AB4F4:                 ; 0xab4f4  (pointer target)
         BMOV P3.0DH,SSCCON.06H
-        BFLDL 0FF76H,#0C0H,#00H
+        BFLDL SSCEIC,#0C0H,#00H
         BCLR SSCCON.0FH
         EXTR #01H
         MOV SSCBR,#DATA16 00017H
-        BFLDL 0FFB2H,#07FH,#017H
-        BFLDH SSCCON_FFB2,#0DFH,#046H
+        BFLDL SSCCON,#07FH,#017H
+        BFLDH SSCCON,#0DFH,#046H
         BSET SSCCON.0FH
-        BFLDL 0FF76H,#0C0H,#040H
+        BFLDL SSCEIC,#0C0H,#040H
         BSET P3.0DH
         BCLR out_latch.04H
         EXTP #02H, #04H
@@ -110,18 +110,18 @@ L_AB554:                 ; 0xab554
         EXTR #01H
         MOVB SSCTB,#DATA16 000A6H
         EXTR #01H
-        BFLDL 0F196H,#0C0H,#00H
+        BFLDL XP2IC,#0C0H,#00H
         JMPR cc_UC,L_AB62A
 L_AB57C:                 ; 0xab57c  (pointer target)
         BMOV P3.0DH,SSCCON.06H
-        BFLDL 0FF76H,#0C0H,#00H
+        BFLDL SSCEIC,#0C0H,#00H
         BCLR SSCCON.0FH
         EXTR #01H
         MOV SSCBR,#DATA16 00017H
-        BFLDL 0FFB2H,#07FH,#017H
-        BFLDH SSCCON_FFB2,#0DFH,#046H
+        BFLDL SSCCON,#07FH,#017H
+        BFLDH SSCCON,#0DFH,#046H
         BSET SSCCON.0FH
-        BFLDL 0FF76H,#0C0H,#040H
+        BFLDL SSCEIC,#0C0H,#040H
         BSET P3.0DH
         BCLR out_latch.04H
         EXTP #02H, #04H
@@ -145,18 +145,18 @@ L_AB57C:                 ; 0xab57c  (pointer target)
         MOVB SSCTB_F0B0,[R3]
         SUB R3,#01H
         EXTR #01H
-        BFLDL 0F196H,#0C0H,#00H
+        BFLDL XP2IC,#0C0H,#00H
         JMPR cc_UC,L_AB62A
 L_AB5E6:                 ; 0xab5e6  (pointer target)
         BMOV P3.0DH,SSCCON.06H
-        BFLDL 0FF76H,#0C0H,#00H
+        BFLDL SSCEIC,#0C0H,#00H
         BCLR SSCCON.0FH
         EXTR #01H
         MOV SSCBR,#DATA16 00017H
-        BFLDL 0FFB2H,#07FH,#017H
-        BFLDH SSCCON_FFB2,#0DFH,#046H
+        BFLDL SSCCON,#07FH,#017H
+        BFLDH SSCCON,#0DFH,#046H
         BSET SSCCON.0FH
-        BFLDL 0FF76H,#0C0H,#040H
+        BFLDL SSCEIC,#0C0H,#040H
         BSET P3.0DH
         BCLR out_latch.03H
         EXTP #02H, #04H
@@ -169,7 +169,7 @@ L_AB5E6:                 ; 0xab5e6  (pointer target)
         EXTR #01H
         MOVB SSCTB,#DATA16 00096H
         EXTR #01H
-        BFLDL 0F196H,#0C0H,#00H
+        BFLDL XP2IC,#0C0H,#00H
         JMPR cc_UC,L_AB62A
 L_AB62A:                 ; 0xab62a
         POP CP
@@ -193,7 +193,7 @@ L_AB64A:                 ; 0xab64a
         BCLR ssc_req.0FH
         BCLR sched_flags2.06H
         EXTR #01H
-        BFLDL 0F196H,#0C0H,#0C0H
+        BFLDL XP2IC,#0C0H,#0C0H
         JMPR cc_UC,L_AB65E
 L_AB656:                 ; 0xab656
         BCLR P6.07H
@@ -219,15 +219,15 @@ L_AB660:                 ; 0xab660  (pointer target)
         MOV R0,#0BH
         ATOMIC #03H
         ADD R0,T8_F052
-        MOV CC28_FE78,R0
-        BFLDL 0F128H,#07H,#0EH
+        MOV CC28,R0
+        BFLDL CCM7,#07H,#0EH
         BCLR sched_flags2.03H
         MOV R0,#DATA16 02000H
         MOV xp2_req_mask,R0
         JMPR cc_UC,L_AB6B2
 L_AB6A4:                 ; 0xab6a4
         EXTR #01H
-        BFLDL 0F196H,#0C0H,#0C0H
+        BFLDL XP2IC,#0C0H,#0C0H
         JMPR cc_UC,L_AB6B2
 L_AB6AC:                 ; 0xab6ac
         MOVB SSCTB_F0B0,[R3]
@@ -249,7 +249,7 @@ L_AB6B4:                 ; 0xab6b4  (pointer target)
         BCLR ssc_req.0DH
         BCLR sched_flags2.06H
         EXTR #01H
-        BFLDL 0F196H,#0C0H,#0C0H
+        BFLDL XP2IC,#0C0H,#0C0H
         JMPR cc_UC,L_AB6E6
 L_AB6E0:                 ; 0xab6e0
         MOVB SSCTB_F0B0,[R3]
@@ -271,7 +271,7 @@ L_AB6E8:                 ; 0xab6e8  (pointer target)
         BCLR ssc_req.0CH
         BCLR sched_flags2.06H
         EXTR #01H
-        BFLDL 0F196H,#0C0H,#0C0H
+        BFLDL XP2IC,#0C0H,#0C0H
         JMPR cc_UC,L_AB718
 L_AB714:                 ; 0xab714
         MOVB SSCTB_F0B0,ONES
@@ -293,7 +293,7 @@ L_AB72A:                 ; 0xab72a  (pointer target)
         BCLR ssc_req.0FH
         BCLR sched_flags2.06H
         EXTR #01H
-        BFLDL 0F196H,#0C0H,#0C0H
+        BFLDL XP2IC,#0C0H,#0C0H
         JMPR cc_UC,L_AB7A0
 L_AB73A:                 ; 0xab73a  (pointer target)
         BSET out_latch.04H
@@ -307,7 +307,7 @@ L_AB73A:                 ; 0xab73a  (pointer target)
         BCLR ssc_req.0EH
         BCLR sched_flags2.06H
         EXTR #01H
-        BFLDL 0F196H,#0C0H,#0C0H
+        BFLDL XP2IC,#0C0H,#0C0H
         JMPR cc_UC,L_AB7A0
 L_AB75C:                 ; 0xab75c  (pointer target)
         BSET out_latch.04H
@@ -321,7 +321,7 @@ L_AB75C:                 ; 0xab75c  (pointer target)
         BCLR ssc_req.0DH
         BCLR sched_flags2.06H
         EXTR #01H
-        BFLDL 0F196H,#0C0H,#0C0H
+        BFLDL XP2IC,#0C0H,#0C0H
         JMPR cc_UC,L_AB7A0
 L_AB77E:                 ; 0xab77e  (pointer target)
         BSET out_latch.03H
@@ -335,11 +335,11 @@ L_AB77E:                 ; 0xab77e  (pointer target)
         BCLR ssc_req.0CH
         BCLR sched_flags2.06H
         EXTR #01H
-        BFLDL 0F196H,#0C0H,#0C0H
+        BFLDL XP2IC,#0C0H,#0C0H
         JMPR cc_UC,L_AB7A0
 L_AB7A0:                 ; 0xab7a0
         ATOMIC #01H
-        BFLDH SSCCON_FFB2,#0FH,#00H
+        BFLDH SSCCON,#0FH,#00H
         POP CP
         RETI
 
@@ -485,7 +485,7 @@ L_AB90C:                 ; 0xab90c
         JMPR cc_NE,L_AB94E
         MOV R0,#DATA16 00010H
         MOV rst_cause,R0
-        XOR R0,0FF1EH
+        XOR R0,ONES
         MOV rst_cause_inv,R0
         MOV WDTCON,#DATA16 0FF00H
         SRVWDT

@@ -161,13 +161,13 @@ L_CFF72:                 ; 0xcff72
         MOV R4,out_latch
         EXTP #02H, #01H
         MOV DPP0:out_latch_ext,R4
-        MOV R9,T1_FE52
+        MOV R9,T1
         JMPR cc_UC,L_CFFA0
 L_CFF98:                 ; 0xcff98
         MOV WDTCON,#DATA16 0EA01H
         SRVWDT
 L_CFFA0:                 ; 0xcffa0
-        MOV R4,T1_FE52
+        MOV R4,T1
         SUB R4,R9
         CMP R4,#DATA16 0249FH
         JMPR cc_ULE,L_CFF98
@@ -179,13 +179,13 @@ L_CFFA0:                 ; 0xcffa0
         MOV DPP0:out_latch_ext,R4
         BCLR lv_im_p6_p4.0DH
         BCLR P4.05H
-        MOV R9,T1_FE52
+        MOV R9,T1
         JMPR cc_UC,L_CFFD0
 L_CFFC8:                 ; 0xcffc8
         MOV WDTCON,#DATA16 0EA01H
         SRVWDT
 L_CFFD0:                 ; 0xcffd0
-        MOV R4,T1_FE52
+        MOV R4,T1
         SUB R4,R9
         CMP R4,#DATA16 00753H
         JMPR cc_ULE,L_CFFC8

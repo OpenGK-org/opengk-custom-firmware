@@ -29,20 +29,20 @@ CC12INT_handler:
         SCXT CP,#DATA16 0FC56H
         NOP
         JNB P2.0CH,L_ABC1C
-        MOV R0,CC12_FE98
+        MOV R0,CC12
         ADD R0,#DATA16 0000FH
         CMP R0,#DATA16 00078H
         JMPR cc_ULE,L_ABC2E
         SUB R0,#DATA16 00078H
         JMPR cc_UC,L_ABC2E
 L_ABC1C:                 ; 0xabc1c
-        MOV R0,CC12_FE98
+        MOV R0,CC12
         ADD R0,#DATA16 0000FH
         CMP R0,#DATA16 00078H
         JMPR cc_ULE,L_ABC2E
         SUB R0,#DATA16 00078H
 L_ABC2E:                 ; 0xabc2e
-        MOV CC12_FE98,R0
+        MOV CC12,R0
         POP CP
         RETI
 
@@ -51,7 +51,7 @@ CC29INT_handler:
         SCXT CP,#DATA16 0FC58H
         NOP
         JB P7.05H,L_ABC5A
-        MOV R0,CC29_FE7A
+        MOV R0,CC29
         ADD CC29,#DATA16 0005DH
         CMP CC29,T8_F052
         JMPR cc_EQ,L_ABC50
@@ -59,27 +59,27 @@ CC29INT_handler:
 L_ABC50:                 ; 0xabc50
         BSET P7.05H
         EXTR #01H
-        BFLDL 0F184H,#080H,#080H
+        BFLDL CC29IC,#080H,#080H
 L_ABC58:                 ; 0xabc58
         JMPR cc_UC,L_ABC84
 L_ABC5A:                 ; 0xabc5a
         ADDB ctr_fco_pulse,ONES
         JMPR cc_EQ,L_ABC7A
         ADD R0,#DATA16 00177H
-        MOV CC29_FE7A,R0
+        MOV CC29,R0
         CMP CC29,T8_F052
         JMPR cc_EQ,L_ABC70
         JMPR cc_NN,L_ABC78
 L_ABC70:                 ; 0xabc70
         BCLR P7.05H
         EXTR #01H
-        BFLDL 0F184H,#080H,#080H
+        BFLDL CC29IC,#080H,#080H
 L_ABC78:                 ; 0xabc78
         JMPR cc_UC,L_ABC84
 L_ABC7A:                 ; 0xabc7a
-        BFLDL 0FF28H,#0F0H,#00H
+        BFLDL CCM7,#0F0H,#00H
         EXTR #01H
-        BFLDL 0F184H,#040H,#00H
+        BFLDL CC29IC,#040H,#00H
 L_ABC84:                 ; 0xabc84
         POP CP
         RETI
@@ -95,7 +95,7 @@ CC30INT_handler:
         ADD vs1_pulses,R0
         MOVBZ R0,vs1_wr
         SHL R0,#02H
-        MOV R2,CC30_FE7C
+        MOV R2,CC30
         JMPR cc_N,L_ABCBA
         EXTR #02H
         MOV R3,t8_hi
@@ -128,7 +128,7 @@ L_ABCD2:                 ; 0xabcd2
         POP CP
 L_ABCFC:                 ; 0xabcfc
         EXTR #01H
-        BFLDL 0F18CH,#080H,#00H
+        BFLDL CC30IC,#080H,#00H
         RETI
 
 ; ======== CC13INT_handler  (@0xabd04) ========
@@ -142,16 +142,16 @@ CC13INT_handler:
         ADD vs2_pulses,R0
         MOVBZ R0,vs2_wr
         SHL R0,#02H
-        MOV R2,CC13_FE9A
+        MOV R2,CC13
         JMPR cc_N,L_ABD36
         ATOMIC #02H
         MOV R3,t1_hi
-        JNB XP3IC.07H,L_ABD4E
+        JNB T1IC.07H,L_ABD4E
         ADD R3,#01H
         JMPR cc_UC,L_ABD4E
 L_ABD36:                 ; 0xabd36
         MOV R3,t1_hi
-        CMP ONES,T1_FE52
+        CMP ONES,T1
         JMPR cc_NN,L_ABD4E
         ATOMIC #02H
         JNB T1IC.07H,L_ABD48
@@ -175,7 +175,7 @@ L_ABD4E:                 ; 0xabd4e
         POP CP
 L_ABD78:                 ; 0xabd78
         ATOMIC #01H
-        BFLDL 0F192H,#080H,#00H
+        BFLDL CC13IC,#080H,#00H
         RETI
 
 ; ======== CC5INT_handler  (@0xabd80) ========
@@ -185,15 +185,15 @@ CC5INT_handler:
         MOVBZ R0,knk_cyl_idx
         MOVB RL0,[R0+#065EFH]
         MOVB knk_cyl_idx,RL0
-        BFLDL 0FF54H,#0F0H,#00H
+        BFLDL CCM1,#0F0H,#00H
         MOVB RL1,[R0+#0F60CH]
         MOVB RH1,#00H
         CMP R1,#DATA16 00078H
         JMPR cc_ULE,L_ABDA8
         SUB R1,#DATA16 00078H
 L_ABDA8:                 ; 0xabda8
-        MOV CC5_FE8A,R1
-        BFLDL 0FF54H,#0F0H,#050H
+        MOV CC5,R1
+        BFLDL CCM1,#0F0H,#050H
         MOVB RL1,#DATA16 00050H
         MOVB knks_tx_0,RL1
         MOVB RL1,[R0+#0F614H]
@@ -207,7 +207,7 @@ L_ABDA8:                 ; 0xabda8
         BMOV sched_flags2.08H,ssc_req.0FH
         BSET ssc_req.0FH
         EXTR #01H
-        BFLDL 0F196H,#080H,#080H
+        BFLDL XP2IC,#080H,#080H
         MOV R0,#DATA16 04000H
         ATOMIC #02H
         OR adc_req_prio,R0
@@ -226,15 +226,15 @@ L_ABDFA:                 ; 0xabdfa
         SHL R1,#06H
         MOV [R0+#0FBB4H],R1
         MOVBZ R0,knk_cyl_idx
-        BFLDL 0FF54H,#0F0H,#00H
+        BFLDL CCM1,#0F0H,#00H
         MOVB RL1,[R0+#0F610H]
         MOVB RH1,#00H
         CMP R1,#DATA16 00078H
         JMPR cc_ULE,L_ABE2A
         SUB R1,#DATA16 00078H
 L_ABE2A:                 ; 0xabe2a
-        MOV CC5_FE8A,R1
-        BFLDL 0FF54H,#0F0H,#050H
+        MOV CC5,R1
+        BFLDL CCM1,#0F0H,#050H
 L_ABE32:                 ; 0xabe32
         POP CP
         RETI
@@ -243,11 +243,11 @@ L_ABE32:                 ; 0xabe32
 CC19INT_handler:
         SCXT CP,#DATA16 0FC6EH
         NOP
-        BFLDH CCM4_FF22,#070H,#00H
+        BFLDH CCM4,#070H,#00H
         MOV R1,[R0+#065E4H]
         JMPI cc_UC,[R1]
 L_ABE46:                 ; 0xabe46  (pointer target)
-        MOV R4,CC19_FE66
+        MOV R4,CC19
         MOV R2,lshpwm_down_cmp
         MOV R3,#DATA16 0493EH
         SUB R3,lshpwm_up_cmp
@@ -261,15 +261,15 @@ L_ABE5E:                 ; 0xabe5e
         MOV R2,R1
         BSET state_mtv.02H
 L_ABE66:                 ; 0xabe66
-        MOV R1,CC19_FE66
-        ADD CC19_FE66,R2
-        BFLDH CCM4_FF22,#070H,#060H
+        MOV R1,CC19
+        ADD CC19,R2
+        BFLDH CCM4,#070H,#060H
         NEG R1
         ADD R1,T8_F052
         CMP R1,R2
         JMPR cc_C,L_ABE9E
         EXTR #01H
-        BFLDL 0F166H,#080H,#080H
+        BFLDL CC19IC,#080H,#080H
         JB state_mtv.02H,L_ABE96
         BSET P8.01H
         MOV R1,R3
@@ -293,15 +293,15 @@ L_ABEA4:                 ; 0xabea4
         MOV R0,#02H
         JMPR cc_UC,L_ABF22
 L_ABEA8:                 ; 0xabea8  (pointer target)
-        MOV CC19_FE66,R4
-        ADD CC19_FE66,R3
-        BFLDH CCM4_FF22,#070H,#060H
+        MOV CC19,R4
+        ADD CC19,R3
+        BFLDH CCM4,#070H,#060H
         NEG R4
         ADD R4,T8_F052
         CMP R4,R3
         JMPR cc_C,L_ABED4
         EXTR #01H
-        BFLDL 0F166H,#080H,#080H
+        BFLDL CC19IC,#080H,#080H
         MOV R1,R2
         SHR R1,#01H
         JMPR cc_EQ,L_ABEDE
@@ -321,15 +321,15 @@ L_ABEDE:                 ; 0xabede
 L_ABEE2:                 ; 0xabee2  (pointer target)
         NEG R3
         ADD R3,#DATA16 0493EH
-        MOV R1,CC19_FE66
-        ADD CC19_FE66,R3
-        BFLDH CCM4_FF22,#070H,#060H
+        MOV R1,CC19
+        ADD CC19,R3
+        BFLDH CCM4,#070H,#060H
         NEG R1
         ADD R1,T8_F052
         CMP R1,R3
         JMPR cc_C,L_ABF14
         EXTR #01H
-        BFLDL 0F166H,#080H,#080H
+        BFLDL CC19IC,#080H,#080H
         MOV R1,R3
         SHR R1,#01H
         JMPR cc_EQ,L_ABF1E
@@ -355,28 +355,28 @@ CC11INT_handler:
         SCXT CP,#DATA16 0FC78H
         JB P2.0BH,L_ABF62
         MOV R1,cps_pwm_cmp
-        MOV R0,CC11_FE96
-        ADD CC11_FE96,R1
+        MOV R0,CC11
+        ADD CC11,R1
         NEG R0
-        ADD R0,T1_FE52
+        ADD R0,T1
         CMP R0,R1
         JMPR cc_C,L_ABF82
         BSET P2.0BH
         ATOMIC #01H
-        BFLDL 0F18EH,#080H,#080H
+        BFLDL CC11IC,#080H,#080H
         JMPR cc_UC,L_ABF82
 L_ABF62:                 ; 0xabf62
         NEG R1
         ADD R1,cps_pwm_base
-        MOV R0,CC11_FE96
-        ADD CC11_FE96,R1
+        MOV R0,CC11
+        ADD CC11,R1
         NEG R0
-        ADD R0,T1_FE52
+        ADD R0,T1
         CMP R0,R1
         JMPR cc_C,L_ABF82
         BCLR P2.0BH
         ATOMIC #01H
-        BFLDL 0F18EH,#080H,#080H
+        BFLDL CC11IC,#080H,#080H
 L_ABF82:                 ; 0xabf82
         POP CP
         RETI
@@ -387,28 +387,28 @@ CC21INT_handler:
         NOP
         JB P8.05H,L_ABFB0
         MOV R1,maf_pwm_cmp
-        MOV R0,CC21_FE6A
-        ADD CC21_FE6A,R1
+        MOV R0,CC21
+        ADD CC21,R1
         NEG R0
         ADD R0,T8_F052
         CMP R0,R1
         JMPR cc_C,L_ABFD0
         BSET P8.05H
         EXTR #01H
-        BFLDL 0F16AH,#080H,#080H
+        BFLDL CC21IC,#080H,#080H
         JMPR cc_UC,L_ABFD0
 L_ABFB0:                 ; 0xabfb0
         NEG R1
         ADD R1,maf_pwm_base
-        MOV R0,CC21_FE6A
-        ADD CC21_FE6A,R1
+        MOV R0,CC21
+        ADD CC21,R1
         NEG R0
         ADD R0,T8_F052
         CMP R0,R1
         JMPR cc_C,L_ABFD0
         BCLR P8.05H
         EXTR #01H
-        BFLDL 0F16AH,#080H,#080H
+        BFLDL CC21IC,#080H,#080H
 L_ABFD0:                 ; 0xabfd0
         POP CP
         RETI
@@ -417,19 +417,19 @@ L_ABFD0:                 ; 0xabfd0
 CC4INT_handler:
         SCXT CP,#DATA16 0FC82H
         NOP
-        BFLDL 0FF54H,#07H,#00H
+        BFLDL CCM1,#07H,#00H
         JBC R2.00H,L_AC00A
         BSET R2.00H
         MOV R1,imob_pwm_cmp
-        MOV R0,CC4_FE88
-        ADD CC4_FE88,R1
-        BFLDL 0FF54H,#07H,#06H
+        MOV R0,CC4
+        ADD CC4,R1
+        BFLDL CCM1,#07H,#06H
         NEG R0
-        ADD R0,T1_FE52
+        ADD R0,T1
         CMP R0,R1
         JMPR cc_C,L_AC006
         ATOMIC #01H
-        BFLDL 0F180H,#080H,#080H
+        BFLDL CC4IC,#080H,#080H
         JMPR cc_UC,L_AC030
 L_AC006:                 ; 0xac006
         BCLR P2.04H
@@ -437,15 +437,15 @@ L_AC006:                 ; 0xac006
 L_AC00A:                 ; 0xac00a
         NEG R1
         ADD R1,imob_pwm_base
-        MOV R0,CC4_FE88
-        ADD CC4_FE88,R1
-        BFLDL 0FF54H,#07H,#06H
+        MOV R0,CC4
+        ADD CC4,R1
+        BFLDL CCM1,#07H,#06H
         NEG R0
-        ADD R0,T1_FE52
+        ADD R0,T1
         CMP R0,R1
         JMPR cc_C,L_AC02E
         ATOMIC #01H
-        BFLDL 0F180H,#080H,#080H
+        BFLDL CC4IC,#080H,#080H
         JMPR cc_UC,L_AC030
 L_AC02E:                 ; 0xac02e
         BSET P2.04H
@@ -469,8 +469,8 @@ Ctl_PWM3_Output:
         MOVBZ R0,ivvt_hpwm_rng
         BMOV PWMCON0.07H,R0.00H
         EXTR #02H
-        MOV PW3,0FF1CH
-        MOV SFR_FE3E,ivvt_hpwm_div
+        MOV PT3,ZEROS
+        MOV PP3,ivvt_hpwm_div
         MOV PW3,ivvt_hpwm_cmp_hold
         MOVB ivvt_hpwm_rdy,ZEROS
         BSET PWMCON0.03H

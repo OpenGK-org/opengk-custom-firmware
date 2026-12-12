@@ -23,10 +23,10 @@ S_TQ_T1 SECTION CODE
 Reset_CC26IC_f1a:
         EXTR #01H
         MOV CC26IC,#DATA16 0005BH
-        BFLDH CCM6_FF26,#0FH,#0DH
-        MOV R4,T1_FE52
+        BFLDH CCM6,#0FH,#0DH
+        MOV R4,T1
         ADD R4,#DATA16 000BCH
-        MOV CC26_FE74,R4
+        MOV CC26,R4
         MOVB RL4,#09H
         MOVB div_maf_tick,RL4
         RETS
@@ -34,28 +34,28 @@ Reset_CC26IC_f1a:
 ; ======== Reset_CC26IC_f38  (@0xa3f38) ========
 Reset_CC26IC_f38:
         EXTR #01H
-        BFLDL 0F174H,#0FFH,#00H
-        BFLDH CCM6_FF26,#0FH,#00H
+        BFLDL CC26IC,#0FFH,#00H
+        BFLDH CCM6,#0FH,#00H
         RETS
 
 ; ======== Reset_T1_f44  (@0xa3f44) ========
 Reset_T1_f44:
-        BFLDH T01CON_FF50,#04FH,#00H
-        BFLDH T78CON_FF20,#04FH,#00H
+        BFLDH T01CON,#04FH,#00H
+        BFLDH T78CON,#04FH,#00H
         MOV T1,#DATA16 00000H
         EXTR #01H
         MOV T8,#DATA16 00000H
         MOV T1IC,#DATA16 00074H
         EXTR #01H
         MOV T8IC,#DATA16 00075H
-        BFLDH T01CON_FF50,#04FH,#044H
-        BFLDH T78CON_FF20,#04FH,#044H
+        BFLDH T01CON,#04FH,#044H
+        BFLDH T78CON,#04FH,#044H
         RETS
-        BFLDH T01CON_FF50,#04FH,#00H
-        BFLDH T78CON_FF20,#04FH,#00H
-        BFLDL 0FF9EH,#0FFH,#00H
+        BFLDH T01CON,#04FH,#00H
+        BFLDH T78CON,#04FH,#00H
+        BFLDL T1IC,#0FFH,#00H
         EXTR #01H
-        BFLDL 0F17CH,#0FFH,#00H
+        BFLDL T8IC,#0FFH,#00H
         RETS
         MOV [-R0],R12
         MOV [-R0],R9
@@ -74,24 +74,24 @@ Reset_T1_f44:
         MOV R4,R6
         MOV R5,R7
         MOV R4,R5
-        MOV R5,0FF1CH
+        MOV R5,ZEROS
         MOV R8,R4
         MOV R4,#DATA16 05555H
         MULU R8,R4
-        MOV R9,MDH_FE0C
+        MOV R9,MDH
         ; ------------------------------------------------------------
         ; inj-domain ISR timing cell (writers: CC0INT_Handler)
         ; ------------------------------------------------------------
-        MOV R8,0FE0EH
+        MOV R8,MDL
         MOV R4,R6
         MOV R2,#DATA16 05555H
         MULU R4,R2
-        MOV R5,MDH_FE0C
-        MOV R4,0FE0EH
+        MOV R5,MDH
+        MOV R4,MDL
         MOV R6,R4
         MOV R7,R5
         MOV R4,R5
-        MOV R5,0FF1CH
+        MOV R5,ZEROS
         ADD R8,R4
         ADDC R9,R5
         CMP R9,#DATA16 04000H
@@ -134,16 +134,16 @@ L_A4012:                 ; 0xa4012
         ; t1_hi (atomic, T1IC-safe).
         ; ------------------------------------------------------------
 Read_T1_Extended:
-        MOV R4,T1_FE52
+        MOV R4,T1
         JMPR cc_N,L_A4032
         ATOMIC #02H
         MOV R5,t1_hi
-        JNB XP3IC.07H,L_A404A
+        JNB T1IC.07H,L_A404A
         ADD R5,#01H
         JMPR cc_UC,L_A404A
 L_A4032:                 ; 0xa4032
         MOV R5,t1_hi
-        CMP ONES,T1_FE52
+        CMP ONES,T1
         JMPR cc_NN,L_A404A
         ATOMIC #02H
         JNB T1IC.07H,L_A4044
@@ -1090,12 +1090,12 @@ L_A4ACE:                 ; 0xa4ace
         ANDB RL4,#DATA16 0001FH
         MOVB tq_hi_rd,RL4
 L_A4B00:                 ; 0xa4b00
-        MOV R4,WDT_FEAE
+        MOV R4,WDT
         SUB R4,#DATA16 09200H
         MOV R5,#DATA16 003A9H
-        MOV 0FE0EH,R4
+        MOV MDL,R4
         DIVU R5
-        MOV R4,0FE0EH
+        MOV R4,MDL
         SHR R4,#01H
         MOV ctr_wdt_service,R4
         CALLS SEG Sched_Main_Loop, SOF Sched_Main_Loop

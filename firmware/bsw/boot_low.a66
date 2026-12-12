@@ -1073,12 +1073,12 @@ BOOTLOW SECTION CODE AT 00000H
         ; ------------------------------------------------------------
         OR R11,R11
         JMPR cc_NE,L_202E
-        MOV 0FE0EH,R5
+        MOV MDL,R5
         DIVU R10
-        MOV R5,0FE0EH
-        MOV 0FE0EH,R4
+        MOV R5,MDL
+        MOV MDL,R4
         DIVLU R10
-        MOV R4,0FE0EH
+        MOV R4,MDL
         RETS
 L_202E:              ; 0x202e
         MOV [-R0],R4
@@ -1094,17 +1094,17 @@ L_2036:              ; 0x2036
         SHR R5,#01H
         OR R11,R11
         JMPR cc_NE,L_2036
-        MOV 0FE0CH,R5
-        MOV 0FE0EH,R4
+        MOV MDH,R5
+        MOV MDL,R4
         DIVLU R10
-        MOV R4,0FE0EH
+        MOV R4,MDL
         MOV R10,[R0+]
         MULU R4,R10
-        MOV R5,0FE0EH
+        MOV R5,MDL
         MOV R10,[R0+]
         MULU R4,R10
-        MOV R11,0FE0EH
-        ADD R5,0FE0CH
+        MOV R11,MDL
+        ADD R5,MDH
         JMPR cc_C,L_207E
         MOV R10,[R0]
         CMP R5,R10

@@ -38,12 +38,12 @@ Interp_Scale_Buffer:
         JMPR cc_UC,L_DFD58
 L_DFD36:                 ; 0xdfd36
         MOVB RL6,[R14]
-        MOV R9,ADDRSEL2_FE1A
+        MOV R9,ADDRSEL2
         BCLR PSW.0BH
         MOV ADDRSEL2,#DATA16 00821H
         EXTS R13, #01H
         MOVB [R12],RL6
-        MOV ADDRSEL2_FE1A,R9
+        MOV ADDRSEL2,R9
         BSET PSW.0BH
         MOV R4,R8
         ADDB RL4,#01H

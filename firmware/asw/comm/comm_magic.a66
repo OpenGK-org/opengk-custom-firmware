@@ -385,7 +385,7 @@ L_DE3B2:                 ; 0xde3b2
         MOV [R0+#02H],R4
         JMPR cc_UC,L_DE49C
 L_DE45E:                 ; 0xde45e
-        MOV R4,0FF1CH
+        MOV R4,ZEROS
         MOV R5,#00H
         MOV bl_blk_hdr0,R4
         MOV bl_blk_hdr1,R5

@@ -14,7 +14,7 @@ S_MISC_DIV SECTION CODE
         ; via inline long-div or Div_U32_Wide, sign applied to result. Returns signed quotient.
 Div_S32_Signed:
         SUB R0,#02H
-        MOV [R0],0FF1CH
+        MOV [R0],ZEROS
         OR R5,R5
         JMPR cc_SGE,L_DFF04
         NEG R5
@@ -22,7 +22,7 @@ Div_S32_Signed:
         SUBC R5,#00H
         MOV [-R0],R5
         MOV R5,[R0+#02H]
-        XOR R5,0FF1EH
+        XOR R5,ONES
         MOV [R0+#02H],R5
         MOV R5,[R0+]
 L_DFF04:                 ; 0xdff04
@@ -33,18 +33,18 @@ L_DFF04:                 ; 0xdff04
         SUBC R11,#00H
         MOV [-R0],R11
         MOV R11,[R0+#02H]
-        XOR R11,0FF1EH
+        XOR R11,ONES
         MOV [R0+#02H],R11
         MOV R11,[R0+]
 L_DFF1E:                 ; 0xdff1e
         OR R11,R11
         JMPR cc_NE,L_DFF38
-        MOV 0FE0EH,R5
+        MOV MDL,R5
         DIVU R10
-        MOV R5,0FE0EH
-        MOV 0FE0EH,R4
+        MOV R5,MDL
+        MOV MDL,R4
         DIVLU R10
-        MOV R4,0FE0EH
+        MOV R4,MDL
         JMPR cc_UC,L_DFF3C
 L_DFF38:                 ; 0xdff38
         CALLS SEG Div_U32_Wide, SOF Div_U32_Wide
@@ -65,12 +65,12 @@ L_DFF48:                 ; 0xdff48
 Div_U32_U32:
         OR R11,R11
         JMPR cc_NE,Div_U32_Wide
-        MOV 0FE0EH,R5
+        MOV MDL,R5
         DIVU R10
-        MOV R5,0FE0EH
-        MOV 0FE0EH,R4
+        MOV R5,MDL
+        MOV MDL,R4
         DIVLU R10
-        MOV R4,0FE0EH
+        MOV R4,MDL
         RETS
 
 ; ======== Div_U32_Wide  (@0xdff64) ========
@@ -92,17 +92,17 @@ L_DFF6C:                 ; 0xdff6c
         SHR R5,#01H
         OR R11,R11
         JMPR cc_NE,L_DFF6C
-        MOV MDH_FE0C,R5
-        MOV 0FE0EH,R4
+        MOV MDH,R5
+        MOV MDL,R4
         DIVLU R10
-        MOV R4,0FE0EH
+        MOV R4,MDL
         MOV R10,[R0+]
         MULU R4,R10
-        MOV R5,0FE0EH
+        MOV R5,MDL
         MOV R10,[R0+]
         MULU R4,R10
-        MOV R11,0FE0EH
-        ADD R5,MDH_FE0C
+        MOV R11,MDL
+        ADD R5,MDH
         JMPR cc_C,L_DFFB4
         MOV R10,[R0]
         CMP R5,R10

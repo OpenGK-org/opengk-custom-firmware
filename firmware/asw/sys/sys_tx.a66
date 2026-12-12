@@ -76,7 +76,7 @@ SMARTRA_tx_len_8570:
         ADD R0,#00H
         MOV smartra_tx_ptr,R0
         MOVB RL0,[R0]
-        MOVB S0TBUF_FEB0,RL0                    ; -> S0TBUF (0xFEB0): transmit next SMARTRA frame byte
+        MOVB S0TBUF,RL0                    ; -> S0TBUF (0xFEB0): transmit next SMARTRA frame byte
         MOVB smartra_frame_cksum,RL0
         SUBB RL0,#01H
         MOVB smartra_frame_len_rem,RL0
@@ -94,7 +94,7 @@ SMARTRA_tx_len_8570:
 SMARTRA_tx_payload:
         MOV R0,smartra_tx_ptr
         MOVB RL0,[R0]
-        MOVB S0TBUF_FEB0,RL0
+        MOVB S0TBUF,RL0
         ADDB smartra_frame_cksum,RL0
         SUB smartra_tx_ptr,ONES
         ADDB smartra_frame_len_rem,ONES
@@ -117,7 +117,7 @@ L_A85C2:                 ; 0xa85c2
 SMARTRA_tx_payload_last:
         MOV R0,smartra_tx_ptr
         MOVB RL0,[R0]
-        MOVB S0TBUF_FEB0,RL0
+        MOVB S0TBUF,RL0
         ADDB smartra_frame_cksum,RL0
         SUB smartra_tx_ptr,ONES
         ADDB smartra_frame_len_rem,ONES

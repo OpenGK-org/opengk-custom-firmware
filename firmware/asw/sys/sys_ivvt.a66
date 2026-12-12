@@ -14,7 +14,7 @@ S_SYS_IVVT SECTION CODE
 CC16INT_handler:
         SCXT CP,#DATA16 0FC3AH
         NOP
-        BFLDL 0FF22H,#0FH,#00H
+        BFLDL CCM4,#0FH,#00H
         MOVBZ R0,ivvt_cc16_b
         JMPR cc_EQ,L_AB408
         MOVB ivvt_cc16_b,ZEROS
@@ -29,7 +29,7 @@ L_AB34C:                 ; 0xab34c  (pointer target)
         BSET PWMCON1.03H
         BSET PWMCON0.03H
         MOV PW3,ivvt_hpwm_cmp
-        MOV R0,CC16_FE60
+        MOV R0,CC16
         JMPR cc_N,L_AB372
         EXTR #02H
         MOV R1,t8_hi
@@ -62,14 +62,14 @@ L_AB39A:                 ; 0xab39a  (pointer target)
         JMPR cc_NE,L_AB3BC
         BSET P7.03H
         MOV R1,ivvt_epwm_sum
-        MOV R2,0FF1CH
+        MOV R2,ZEROS
         JMPR cc_UC,L_AB3E8
 L_AB3BC:                 ; 0xab3bc
         BCLR P7.03H
         CMP R3,#DATA16 0FF00H
         JMPR cc_NE,L_AB3CE
         MOV R1,ivvt_epwm_sum
-        MOV R2,0FF1CH
+        MOV R2,ZEROS
         JMPR cc_UC,L_AB3E8
 L_AB3CE:                 ; 0xab3ce
         MOV R2,ivvt_epwm_sum
@@ -79,25 +79,25 @@ L_AB3CE:                 ; 0xab3ce
         SUB R0,R1
         JMPR cc_UGT,L_AB3E6
         MOV R1,R2
-        MOV R2,0FF1CH
+        MOV R2,ZEROS
         JMPR cc_UC,L_AB3E8
 L_AB3E6:                 ; 0xab3e6
         MOV R2,R0
 L_AB3E8:                 ; 0xab3e8
-        MOV R0,CC16_FE60
-        ADD CC16_FE60,R1
-        BFLDL 0FF22H,#0FH,#0EH
+        MOV R0,CC16
+        ADD CC16,R1
+        BFLDL CCM4,#0FH,#0EH
         NEG R0
         ADD R0,T8_F052
         CMP R0,R1
         JMPR cc_C,L_AB490
         EXTR #01H
-        BFLDL 0F160H,#0FFH,#0CEH
+        BFLDL CC16IC,#0FFH,#0CEH
         JMPR cc_UC,L_AB490
 L_AB406:                 ; 0xab406  (pointer target)
         JMPR cc_UC,L_AB490
 L_AB408:                 ; 0xab408
-        CMP R2,0FF1CH
+        CMP R2,ZEROS
         JMPR cc_EQ,L_AB44E
         JNB P7.03H,L_AB418
         BCLR P7.03H
@@ -113,27 +113,27 @@ L_AB420:                 ; 0xab420
         SUB R0,R1
         JMPR cc_UGT,L_AB42E
         MOV R1,R2
-        MOV R2,0FF1CH
+        MOV R2,ZEROS
         JMPR cc_UC,L_AB430
 L_AB42E:                 ; 0xab42e
         MOV R2,R0
 L_AB430:                 ; 0xab430
-        MOV R0,CC16_FE60
-        ADD CC16_FE60,R1
-        BFLDL 0FF22H,#0FH,#0EH
+        MOV R0,CC16
+        ADD CC16,R1
+        BFLDL CCM4,#0FH,#0EH
         NEG R0
         ADD R0,T8_F052
         CMP R0,R1
         JMPR cc_C,L_AB490
         EXTR #01H
-        BFLDL 0F160H,#0FFH,#0CEH
+        BFLDL CC16IC,#0FFH,#0CEH
         JMPR cc_UC,L_AB490
 L_AB44E:                 ; 0xab44e
         BCLR P7.03H
         BSET PWMCON1.03H
         BSET PWMCON0.03H
         MOV PW3,ivvt_hpwm_cmp
-        MOV R0,CC16_FE60
+        MOV R0,CC16
         JMPR cc_N,L_AB46C
         EXTR #02H
         MOV R1,t8_hi

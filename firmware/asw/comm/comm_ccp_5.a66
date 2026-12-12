@@ -159,8 +159,8 @@ L_A69F8:                 ; 0xa69f8
         JMPR cc_NE,L_A69F8
         MOV R12,#00H
         MOV R13,#DATA16 08000H
-        SUB DPP0,0FF1EH
-        SUB DPP2,0FF1EH
+        SUB DPP0,ONES
+        SUB DPP2,ONES
         JMPR cc_UC,L_A69F8
 L_A6A34:                 ; 0xa6a34
         MOV DPP0,#DATA16 00024H

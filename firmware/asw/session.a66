@@ -23,7 +23,7 @@ call_to_RSW_from_prog_zone:
         CMPB RL4,#05H
         JMPR cc_NE,L_DFDEE
 L_DFD84:                 ; 0xdfd84
-        MOV R8,ADDRSEL2_FE1A
+        MOV R8,ADDRSEL2
         MOV ADDRSEL2,#DATA16 00821H
         MOV R9,#00H
         JMPR cc_UC,L_DFD92
@@ -51,11 +51,11 @@ L_DFDB8:                 ; 0xdfdb8
         CALLS SEG Calc_Timer_Delta, SOF Calc_Timer_Delta
         CMPB RL4,#00H
         JMPR cc_NE,L_DFDE2
-        MOV ADDRSEL2_FE1A,R8
+        MOV ADDRSEL2,R8
         CALLS SEG Stop_All_Outputs, SOF Stop_All_Outputs
         BCLR PSW.0BH
         MOV ADDRSEL2,#DATA16 00821H
-        MOV DPP0,DPP0_FE00
+        MOV DPP0,DPP0
         MOVB RL4,[R0+#06H]
         MOVBZ R12,RL4
         CALLS 008H,02018H
@@ -66,7 +66,7 @@ L_DFDE2:                 ; 0xdfde2
 L_DFDE6:                 ; 0xdfde6
         MOVB RL6,#02H
 L_DFDE8:                 ; 0xdfde8
-        MOV ADDRSEL2_FE1A,R8
+        MOV ADDRSEL2,R8
         JMPR cc_UC,L_DFDF0
 L_DFDEE:                 ; 0xdfdee
         MOVB RL6,#01H

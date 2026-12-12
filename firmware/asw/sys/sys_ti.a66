@@ -32,8 +32,8 @@ S_SYS_TI SECTION CODE
         ; ------------------------------------------------------------
 CC0INT_Handler:
         SCXT CP,#DATA16 0FC16H
-        BFLDH PSW_FF10,#0F0H,#070H
-        BFLDL 0FF52H,#0FH,#00H
+        BFLDH PSW,#0F0H,#070H
+        BFLDL CCM0,#0FH,#00H
         MOVBZ R2,inj_ic_cyl0
         MOV R2,[R2+#064D6H]
         JMPI cc_UC,[R2]
@@ -42,7 +42,7 @@ L_A8706:                 ; 0xa8706  (pointer target)
         JNB R2.00H,L_A875C
         ADD R4,ti_dur_cyl0
         JMPR cc_NC,L_A8718
-        MOV R4,0FF1EH
+        MOV R4,ONES
 L_A8718:                 ; 0xa8718
         ADD fco_ti_lo,R4
         ADDC fco_ti_hi,ZEROS
@@ -75,10 +75,10 @@ L_A875C:                 ; 0xa875c
         JMPR cc_ULE,L_A8774
         SUBB RL0,#DATA16 00078H
 L_A8774:                 ; 0xa8774
-        MOVBZ CC0_FE80,RL0
-        BFLDL 0FF52H,#0FH,#06H
+        MOVBZ CC0,RL0
+        BFLDL CCM0,#0FH,#06H
         MOVB RH0,#DATA16 0006EH
-        SUBB RH0,T0_FE50
+        SUBB RH0,T0
         NEGB RH0
         CMPB RH0,#00H
         JMPR cc_SGE,L_A878E
@@ -131,7 +131,7 @@ L_A87E6:                 ; 0xa87e6  (pointer target)
         JB R2.00H,L_A8818
         ADD R1,ti_n_pos_rg
         JMPR cc_NC,L_A8812
-        MOV R1,0FF1EH
+        MOV R1,ONES
 L_A8812:                 ; 0xa8812
         ADD R0,ti_wf_sync1
         JMPR cc_UC,L_A881E
@@ -145,7 +145,7 @@ L_A881E:                 ; 0xa881e
 L_A8824:                 ; 0xa8824
         ADD R1,R0
         JMPR cc_NC,L_A882C
-        MOV R1,0FF1EH
+        MOV R1,ONES
 L_A882C:                 ; 0xa882c
         MOV ti_wf_cyl0,R0
 L_A8830:                 ; 0xa8830
@@ -154,55 +154,55 @@ L_A8830:                 ; 0xa8830
         PUSH MDH
         PUSH MDL
         MULU R0,R1
-        MOV R0,MDH_FE0C
+        MOV R0,MDH
         CMP R0,#DATA16 01000H
         JMPR cc_C,L_A884E
-        MOV R0,0FF1EH
+        MOV R0,ONES
         JMPR cc_UC,L_A8858
 L_A884E:                 ; 0xa884e
-        MOV R1,0FE0EH
+        MOV R1,MDL
         SHL R0,#04H
         SHR R1,#0CH
         OR R0,R1
 L_A8858:                 ; 0xa8858
         MOV R1,cp_flowmdl_p0
         MULU R0,R1
-        MOV R0,MDH_FE0C
+        MOV R0,MDH
         JMPR cc_NN,L_A886A
-        MOV R0,0FF1EH
+        MOV R0,ONES
         JMPR cc_UC,L_A8874
 L_A886A:                 ; 0xa886a
-        MOV R1,0FE0EH
+        MOV R1,MDL
         SHL R0,#01H
         BMOV R0.00H,R1.0FH
 L_A8874:                 ; 0xa8874
         MOV R1,cp_flowmdl_i0
-        SUB R1,0FF1CH
+        SUB R1,ZEROS
         JMPR cc_SGE,L_A8888
         ADD R0,R1
         JMPR cc_C,L_A8890
-        MOV R0,0FF1CH
+        MOV R0,ZEROS
         JMPR cc_UC,L_A8890
 L_A8888:                 ; 0xa8888
         ADD R0,R1
         JMPR cc_NC,L_A8890
-        MOV R0,0FF1EH
+        MOV R0,ONES
 L_A8890:                 ; 0xa8890
         ADD R0,ti_inj_ext
         JMPR cc_NC,L_A889A
-        MOV R0,0FF1EH
+        MOV R0,ONES
 L_A889A:                 ; 0xa889a
         MOV ti_cyl_0_,R0
         ATOMIC #02H
         BCLR P2.00H
-        MOV CC0,T1_FE52
-        ADD CC0_FE80,R0
-        BFLDL 0FF52H,#0FH,#0DH
+        MOV CC0,T1
+        ADD CC0,R0
+        BFLDL CCM0,#0FH,#0DH
         JB R0.0FH,L_A88C6
-        MOV R0,T1_FE52
-        SUB R0,CC0_FE80
+        MOV R0,T1
+        SUB R0,CC0
         JB R0.0FH,L_A88C6
-        BFLDL 0FF52H,#0FH,#00H
+        BFLDL CCM0,#0FH,#00H
         BSET P2.00H
         BSET CC0IC.07H
 L_A88C6:                 ; 0xa88c6
@@ -217,18 +217,18 @@ L_A88D0:                 ; 0xa88d0  (pointer target)
         MOV R0,tipr_bas
         ADD R0,ti_inj_ext
         JMPR cc_NC,L_A88E6
-        MOV R0,0FF1EH
+        MOV R0,ONES
 L_A88E6:                 ; 0xa88e6
         ATOMIC #02H
         BCLR P2.00H
-        MOV CC0,T1_FE52
-        ADD CC0_FE80,R0
-        BFLDL 0FF52H,#0FH,#0DH
+        MOV CC0,T1
+        ADD CC0,R0
+        BFLDL CCM0,#0FH,#0DH
         JB R0.0FH,L_A890E
-        MOV R0,T1_FE52
-        SUB R0,CC0_FE80
+        MOV R0,T1
+        SUB R0,CC0
         JB R0.0FH,L_A890E
-        BFLDL 0FF52H,#0FH,#00H
+        BFLDL CCM0,#0FH,#00H
         BSET P2.00H
         BSET CC0IC.07H
 L_A890E:                 ; 0xa890e
@@ -257,10 +257,10 @@ L_A893E:                 ; 0xa893e
         MOVB RL2,#00H
         MOVB inj_ic_cyl0,RL2
         MOV CC0,#DATA16 0006EH
-        BFLDL 0FF52H,#0FH,#06H
+        BFLDL CCM0,#0FH,#06H
         MOVB RL0,#DATA16 00028H
         MOVB RH0,#DATA16 00046H
-        SUBB RH0,T0_FE50
+        SUBB RH0,T0
         NEGB RH0
         CMPB RH0,#00H
         JMPR cc_SGE,L_A8966
@@ -283,14 +283,14 @@ L_A896E:                 ; 0xa896e
         MOV R4,ti_hom_bas_1
         ATOMIC #02H
         BCLR P2.00H
-        MOV CC0,T1_FE52
-        ADD CC0_FE80,R0
-        BFLDL 0FF52H,#0FH,#0DH
+        MOV CC0,T1
+        ADD CC0,R0
+        BFLDL CCM0,#0FH,#0DH
         JB R0.0FH,L_A89B6
-        MOV R0,T1_FE52
-        SUB R0,CC0_FE80
+        MOV R0,T1
+        SUB R0,CC0
         JB R0.0FH,L_A89B6
-        BFLDL 0FF52H,#0FH,#00H
+        BFLDL CCM0,#0FH,#00H
         BSET P2.00H
         BSET CC0IC.07H
 L_A89B6:                 ; 0xa89b6
@@ -309,8 +309,8 @@ L_A89BE:                 ; 0xa89be
         ; ------------------------------------------------------------
 CC1INT_Handler:
         SCXT CP,#DATA16 0FC16H
-        BFLDH PSW_FF10,#0F0H,#070H
-        BFLDL 0FF52H,#0F0H,#00H
+        BFLDH PSW,#0F0H,#070H
+        BFLDL CCM0,#0F0H,#00H
         MOVBZ R2,inj_ic_cyl1
         MOV R2,[R2+#064EAH]
         JMPI cc_UC,[R2]
@@ -319,7 +319,7 @@ L_A89D8:                 ; 0xa89d8  (pointer target)
         JNB R2.01H,L_A8A2E
         ADD R5,ti_dur_cyl1
         JMPR cc_NC,L_A89EA
-        MOV R5,0FF1EH
+        MOV R5,ONES
 L_A89EA:                 ; 0xa89ea
         ADD fco_ti_lo,R5
         ADDC fco_ti_hi,ZEROS
@@ -352,10 +352,10 @@ L_A8A2E:                 ; 0xa8a2e
         JMPR cc_ULE,L_A8A46
         SUBB RL0,#DATA16 00078H
 L_A8A46:                 ; 0xa8a46
-        MOVBZ CC1_FE82,RL0
-        BFLDL 0FF52H,#0F0H,#060H
+        MOVBZ CC1,RL0
+        BFLDL CCM0,#0F0H,#060H
         MOVB RH0,#DATA16 00014H
-        SUBB RH0,T0_FE50
+        SUBB RH0,T0
         NEGB RH0
         CMPB RH0,#00H
         JMPR cc_SGE,L_A8A60
@@ -408,7 +408,7 @@ L_A8AB8:                 ; 0xa8ab8  (pointer target)
         JB R2.01H,L_A8AEA
         ADD R1,ti_n_pos_rg
         JMPR cc_NC,L_A8AE4
-        MOV R1,0FF1EH
+        MOV R1,ONES
 L_A8AE4:                 ; 0xa8ae4
         ADD R0,ti_wf_sync1
         JMPR cc_UC,L_A8AF0
@@ -422,7 +422,7 @@ L_A8AF0:                 ; 0xa8af0
 L_A8AF6:                 ; 0xa8af6
         ADD R1,R0
         JMPR cc_NC,L_A8AFE
-        MOV R1,0FF1EH
+        MOV R1,ONES
 L_A8AFE:                 ; 0xa8afe
         MOV ti_wf_cyl1,R0
 L_A8B02:                 ; 0xa8b02
@@ -431,55 +431,55 @@ L_A8B02:                 ; 0xa8b02
         PUSH MDH
         PUSH MDL
         MULU R0,R1
-        MOV R0,MDH_FE0C
+        MOV R0,MDH
         CMP R0,#DATA16 01000H
         JMPR cc_C,L_A8B20
-        MOV R0,0FF1EH
+        MOV R0,ONES
         JMPR cc_UC,L_A8B2A
 L_A8B20:                 ; 0xa8b20
-        MOV R1,0FE0EH
+        MOV R1,MDL
         SHL R0,#04H
         SHR R1,#0CH
         OR R0,R1
 L_A8B2A:                 ; 0xa8b2a
         MOV R1,cp_flowmdl_p1
         MULU R0,R1
-        MOV R0,MDH_FE0C
+        MOV R0,MDH
         JMPR cc_NN,L_A8B3C
-        MOV R0,0FF1EH
+        MOV R0,ONES
         JMPR cc_UC,L_A8B46
 L_A8B3C:                 ; 0xa8b3c
-        MOV R1,0FE0EH
+        MOV R1,MDL
         SHL R0,#01H
         BMOV R0.00H,R1.0FH
 L_A8B46:                 ; 0xa8b46
         MOV R1,cp_flowmdl_i1
-        SUB R1,0FF1CH
+        SUB R1,ZEROS
         JMPR cc_SGE,L_A8B5A
         ADD R0,R1
         JMPR cc_C,L_A8B62
-        MOV R0,0FF1CH
+        MOV R0,ZEROS
         JMPR cc_UC,L_A8B62
 L_A8B5A:                 ; 0xa8b5a
         ADD R0,R1
         JMPR cc_NC,L_A8B62
-        MOV R0,0FF1EH
+        MOV R0,ONES
 L_A8B62:                 ; 0xa8b62
         ADD R0,ti_inj_ext
         JMPR cc_NC,L_A8B6C
-        MOV R0,0FF1EH
+        MOV R0,ONES
 L_A8B6C:                 ; 0xa8b6c
         MOV ti_cyl_1_,R0
         ATOMIC #02H
         BCLR P2.01H
-        MOV CC1,T1_FE52
-        ADD CC1_FE82,R0
-        BFLDL 0FF52H,#0F0H,#0D0H
+        MOV CC1,T1
+        ADD CC1,R0
+        BFLDL CCM0,#0F0H,#0D0H
         JB R0.0FH,L_A8B98
-        MOV R0,T1_FE52
-        SUB R0,CC1_FE82
+        MOV R0,T1
+        SUB R0,CC1
         JB R0.0FH,L_A8B98
-        BFLDL 0FF52H,#0F0H,#00H
+        BFLDL CCM0,#0F0H,#00H
         BSET P2.01H
         BSET CC1IC.07H
 L_A8B98:                 ; 0xa8b98
@@ -494,18 +494,18 @@ L_A8BA2:                 ; 0xa8ba2  (pointer target)
         MOV R0,tipr_bas
         ADD R0,ti_inj_ext
         JMPR cc_NC,L_A8BB8
-        MOV R0,0FF1EH
+        MOV R0,ONES
 L_A8BB8:                 ; 0xa8bb8
         ATOMIC #02H
         BCLR P2.01H
-        MOV CC1,T1_FE52
-        ADD CC1_FE82,R0
-        BFLDL 0FF52H,#0F0H,#0D0H
+        MOV CC1,T1
+        ADD CC1,R0
+        BFLDL CCM0,#0F0H,#0D0H
         JB R0.0FH,L_A8BE0
-        MOV R0,T1_FE52
-        SUB R0,CC1_FE82
+        MOV R0,T1
+        SUB R0,CC1
         JB R0.0FH,L_A8BE0
-        BFLDL 0FF52H,#0F0H,#00H
+        BFLDL CCM0,#0F0H,#00H
         BSET P2.01H
         BSET CC1IC.07H
 L_A8BE0:                 ; 0xa8be0
@@ -534,10 +534,10 @@ L_A8C10:                 ; 0xa8c10
         MOVB RL2,#00H
         MOVB inj_ic_cyl1,RL2
         MOV CC1,#DATA16 00014H
-        BFLDL 0FF52H,#0F0H,#060H
+        BFLDL CCM0,#0F0H,#060H
         MOVB RL0,#DATA16 00028H
         MOVB RH0,#DATA16 00064H
-        SUBB RH0,T0_FE50
+        SUBB RH0,T0
         NEGB RH0
         CMPB RH0,#00H
         JMPR cc_SGE,L_A8C38
@@ -560,14 +560,14 @@ L_A8C40:                 ; 0xa8c40
         MOV R5,ti_hom_bas_1
         ATOMIC #02H
         BCLR P2.01H
-        MOV CC1,T1_FE52
-        ADD CC1_FE82,R0
-        BFLDL 0FF52H,#0F0H,#0D0H
+        MOV CC1,T1
+        ADD CC1,R0
+        BFLDL CCM0,#0F0H,#0D0H
         JB R0.0FH,L_A8C88
-        MOV R0,T1_FE52
-        SUB R0,CC1_FE82
+        MOV R0,T1
+        SUB R0,CC1
         JB R0.0FH,L_A8C88
-        BFLDL 0FF52H,#0F0H,#00H
+        BFLDL CCM0,#0F0H,#00H
         BSET P2.01H
         BSET CC1IC.07H
 L_A8C88:                 ; 0xa8c88
@@ -586,8 +586,8 @@ L_A8C90:                 ; 0xa8c90
         ; ------------------------------------------------------------
 CC2INT_Handler:
         SCXT CP,#DATA16 0FC16H
-        BFLDH PSW_FF10,#0F0H,#070H
-        BFLDH CCM0_FF52,#0FH,#00H
+        BFLDH PSW,#0F0H,#070H
+        BFLDH CCM0,#0FH,#00H
         MOVBZ R2,inj_ic_cyl2
         MOV R2,[R2+#064FEH]
         JMPI cc_UC,[R2]
@@ -596,7 +596,7 @@ L_A8CAA:                 ; 0xa8caa  (pointer target)
         JNB R2.02H,L_A8D00
         ADD R6,ti_dur_cyl2
         JMPR cc_NC,L_A8CBC
-        MOV R6,0FF1EH
+        MOV R6,ONES
 L_A8CBC:                 ; 0xa8cbc
         ADD fco_ti_lo,R6
         ADDC fco_ti_hi,ZEROS
@@ -629,10 +629,10 @@ L_A8D00:                 ; 0xa8d00
         JMPR cc_ULE,L_A8D18
         SUBB RL0,#DATA16 00078H
 L_A8D18:                 ; 0xa8d18
-        MOVBZ CC2_FE84,RL0
-        BFLDH CCM0_FF52,#0FH,#06H
+        MOVBZ CC2,RL0
+        BFLDH CCM0,#0FH,#06H
         MOVB RH0,#DATA16 00032H
-        SUBB RH0,T0_FE50
+        SUBB RH0,T0
         NEGB RH0
         CMPB RH0,#00H
         JMPR cc_SGE,L_A8D32
@@ -685,7 +685,7 @@ L_A8D8A:                 ; 0xa8d8a  (pointer target)
         JB R2.02H,L_A8DBC
         ADD R1,ti_n_pos_rg
         JMPR cc_NC,L_A8DB6
-        MOV R1,0FF1EH
+        MOV R1,ONES
 L_A8DB6:                 ; 0xa8db6
         ADD R0,ti_wf_sync1
         JMPR cc_UC,L_A8DC2
@@ -699,7 +699,7 @@ L_A8DC2:                 ; 0xa8dc2
 L_A8DC8:                 ; 0xa8dc8
         ADD R1,R0
         JMPR cc_NC,L_A8DD0
-        MOV R1,0FF1EH
+        MOV R1,ONES
 L_A8DD0:                 ; 0xa8dd0
         MOV ti_wf_cyl2,R0
 L_A8DD4:                 ; 0xa8dd4
@@ -708,55 +708,55 @@ L_A8DD4:                 ; 0xa8dd4
         PUSH MDH
         PUSH MDL
         MULU R0,R1
-        MOV R0,MDH_FE0C
+        MOV R0,MDH
         CMP R0,#DATA16 01000H
         JMPR cc_C,L_A8DF2
-        MOV R0,0FF1EH
+        MOV R0,ONES
         JMPR cc_UC,L_A8DFC
 L_A8DF2:                 ; 0xa8df2
-        MOV R1,0FE0EH
+        MOV R1,MDL
         SHL R0,#04H
         SHR R1,#0CH
         OR R0,R1
 L_A8DFC:                 ; 0xa8dfc
         MOV R1,cp_flowmdl_p2
         MULU R0,R1
-        MOV R0,MDH_FE0C
+        MOV R0,MDH
         JMPR cc_NN,L_A8E0E
-        MOV R0,0FF1EH
+        MOV R0,ONES
         JMPR cc_UC,L_A8E18
 L_A8E0E:                 ; 0xa8e0e
-        MOV R1,0FE0EH
+        MOV R1,MDL
         SHL R0,#01H
         BMOV R0.00H,R1.0FH
 L_A8E18:                 ; 0xa8e18
         MOV R1,cp_flowmdl_i2
-        SUB R1,0FF1CH
+        SUB R1,ZEROS
         JMPR cc_SGE,L_A8E2C
         ADD R0,R1
         JMPR cc_C,L_A8E34
-        MOV R0,0FF1CH
+        MOV R0,ZEROS
         JMPR cc_UC,L_A8E34
 L_A8E2C:                 ; 0xa8e2c
         ADD R0,R1
         JMPR cc_NC,L_A8E34
-        MOV R0,0FF1EH
+        MOV R0,ONES
 L_A8E34:                 ; 0xa8e34
         ADD R0,ti_inj_ext
         JMPR cc_NC,L_A8E3E
-        MOV R0,0FF1EH
+        MOV R0,ONES
 L_A8E3E:                 ; 0xa8e3e
         MOV ti_cyl_2_,R0
         ATOMIC #02H
         BCLR P2.02H
-        MOV CC2,T1_FE52
-        ADD CC2_FE84,R0
-        BFLDH CCM0_FF52,#0FH,#0DH
+        MOV CC2,T1
+        ADD CC2,R0
+        BFLDH CCM0,#0FH,#0DH
         JB R0.0FH,L_A8E6A
-        MOV R0,T1_FE52
-        SUB R0,CC2_FE84
+        MOV R0,T1
+        SUB R0,CC2
         JB R0.0FH,L_A8E6A
-        BFLDH CCM0_FF52,#0FH,#00H
+        BFLDH CCM0,#0FH,#00H
         BSET P2.02H
         BSET CC2IC.07H
 L_A8E6A:                 ; 0xa8e6a
@@ -771,18 +771,18 @@ L_A8E74:                 ; 0xa8e74  (pointer target)
         MOV R0,tipr_bas
         ADD R0,ti_inj_ext
         JMPR cc_NC,L_A8E8A
-        MOV R0,0FF1EH
+        MOV R0,ONES
 L_A8E8A:                 ; 0xa8e8a
         ATOMIC #02H
         BCLR P2.02H
-        MOV CC2,T1_FE52
-        ADD CC2_FE84,R0
-        BFLDH CCM0_FF52,#0FH,#0DH
+        MOV CC2,T1
+        ADD CC2,R0
+        BFLDH CCM0,#0FH,#0DH
         JB R0.0FH,L_A8EB2
-        MOV R0,T1_FE52
-        SUB R0,CC2_FE84
+        MOV R0,T1
+        SUB R0,CC2
         JB R0.0FH,L_A8EB2
-        BFLDH CCM0_FF52,#0FH,#00H
+        BFLDH CCM0,#0FH,#00H
         BSET P2.02H
         BSET CC2IC.07H
 L_A8EB2:                 ; 0xa8eb2
@@ -811,10 +811,10 @@ L_A8EE2:                 ; 0xa8ee2
         MOVB RL2,#00H
         MOVB inj_ic_cyl2,RL2
         MOV CC2,#DATA16 00032H
-        BFLDH CCM0_FF52,#0FH,#06H
+        BFLDH CCM0,#0FH,#06H
         MOVB RL0,#DATA16 00028H
         MOVB RH0,#0AH
-        SUBB RH0,T0_FE50
+        SUBB RH0,T0
         NEGB RH0
         CMPB RH0,#00H
         JMPR cc_SGE,L_A8F08
@@ -837,14 +837,14 @@ L_A8F10:                 ; 0xa8f10
         MOV R6,ti_hom_bas_1
         ATOMIC #02H
         BCLR P2.02H
-        MOV CC2,T1_FE52
-        ADD CC2_FE84,R0
-        BFLDH CCM0_FF52,#0FH,#0DH
+        MOV CC2,T1
+        ADD CC2,R0
+        BFLDH CCM0,#0FH,#0DH
         JB R0.0FH,L_A8F58
-        MOV R0,T1_FE52
-        SUB R0,CC2_FE84
+        MOV R0,T1
+        SUB R0,CC2
         JB R0.0FH,L_A8F58
-        BFLDH CCM0_FF52,#0FH,#00H
+        BFLDH CCM0,#0FH,#00H
         BSET P2.02H
         BSET CC2IC.07H
 L_A8F58:                 ; 0xa8f58
@@ -863,8 +863,8 @@ L_A8F60:                 ; 0xa8f60
         ; ------------------------------------------------------------
 CC3INT_Handler:
         SCXT CP,#DATA16 0FC16H
-        BFLDH PSW_FF10,#0F0H,#070H
-        BFLDH CCM0_FF52,#0F0H,#00H
+        BFLDH PSW,#0F0H,#070H
+        BFLDH CCM0,#0F0H,#00H
         MOVBZ R2,inj_ic_cyl3
         MOV R2,[R2+#06512H]
         JMPI cc_UC,[R2]
@@ -873,7 +873,7 @@ L_A8F7A:                 ; 0xa8f7a  (pointer target)
         JNB R2.03H,L_A8FD0
         ADD R7,ti_dur_cyl3
         JMPR cc_NC,L_A8F8C
-        MOV R7,0FF1EH
+        MOV R7,ONES
 L_A8F8C:                 ; 0xa8f8c
         ADD fco_ti_lo,R7
         ADDC fco_ti_hi,ZEROS
@@ -906,10 +906,10 @@ L_A8FD0:                 ; 0xa8fd0
         JMPR cc_ULE,L_A8FE8
         SUBB RL0,#DATA16 00078H
 L_A8FE8:                 ; 0xa8fe8
-        MOVBZ CC3_FE86,RL0
-        BFLDH CCM0_FF52,#0F0H,#060H
+        MOVBZ CC3,RL0
+        BFLDH CCM0,#0F0H,#060H
         MOVB RH0,#DATA16 00050H
-        SUBB RH0,T0_FE50
+        SUBB RH0,T0
         NEGB RH0
         CMPB RH0,#00H
         JMPR cc_SGE,L_A9002
@@ -962,7 +962,7 @@ L_A905A:                 ; 0xa905a  (pointer target)
         JB R2.03H,L_A908C
         ADD R1,ti_n_pos_rg
         JMPR cc_NC,L_A9086
-        MOV R1,0FF1EH
+        MOV R1,ONES
 L_A9086:                 ; 0xa9086
         ADD R0,ti_wf_sync1
         JMPR cc_UC,L_A9092
@@ -976,7 +976,7 @@ L_A9092:                 ; 0xa9092
 L_A9098:                 ; 0xa9098
         ADD R1,R0
         JMPR cc_NC,L_A90A0
-        MOV R1,0FF1EH
+        MOV R1,ONES
 L_A90A0:                 ; 0xa90a0
         MOV ti_wf_cyl3,R0
 L_A90A4:                 ; 0xa90a4
@@ -985,55 +985,55 @@ L_A90A4:                 ; 0xa90a4
         PUSH MDH
         PUSH MDL
         MULU R0,R1
-        MOV R0,MDH_FE0C
+        MOV R0,MDH
         CMP R0,#DATA16 01000H
         JMPR cc_C,L_A90C2
-        MOV R0,0FF1EH
+        MOV R0,ONES
         JMPR cc_UC,L_A90CC
 L_A90C2:                 ; 0xa90c2
-        MOV R1,0FE0EH
+        MOV R1,MDL
         SHL R0,#04H
         SHR R1,#0CH
         OR R0,R1
 L_A90CC:                 ; 0xa90cc
         MOV R1,cp_flowmdl_p3
         MULU R0,R1
-        MOV R0,MDH_FE0C
+        MOV R0,MDH
         JMPR cc_NN,L_A90DE
-        MOV R0,0FF1EH
+        MOV R0,ONES
         JMPR cc_UC,L_A90E8
 L_A90DE:                 ; 0xa90de
-        MOV R1,0FE0EH
+        MOV R1,MDL
         SHL R0,#01H
         BMOV R0.00H,R1.0FH
 L_A90E8:                 ; 0xa90e8
         MOV R1,cp_flowmdl_i3
-        SUB R1,0FF1CH
+        SUB R1,ZEROS
         JMPR cc_SGE,L_A90FC
         ADD R0,R1
         JMPR cc_C,L_A9104
-        MOV R0,0FF1CH
+        MOV R0,ZEROS
         JMPR cc_UC,L_A9104
 L_A90FC:                 ; 0xa90fc
         ADD R0,R1
         JMPR cc_NC,L_A9104
-        MOV R0,0FF1EH
+        MOV R0,ONES
 L_A9104:                 ; 0xa9104
         ADD R0,ti_inj_ext
         JMPR cc_NC,L_A910E
-        MOV R0,0FF1EH
+        MOV R0,ONES
 L_A910E:                 ; 0xa910e
         MOV ti_cyl_3_,R0
         ATOMIC #02H
         BCLR P2.03H
-        MOV CC3,T1_FE52
-        ADD CC3_FE86,R0
-        BFLDH CCM0_FF52,#0F0H,#0D0H
+        MOV CC3,T1
+        ADD CC3,R0
+        BFLDH CCM0,#0F0H,#0D0H
         JB R0.0FH,L_A913A
-        MOV R0,T1_FE52
-        SUB R0,CC3_FE86
+        MOV R0,T1
+        SUB R0,CC3
         JB R0.0FH,L_A913A
-        BFLDH CCM0_FF52,#0F0H,#00H
+        BFLDH CCM0,#0F0H,#00H
         BSET P2.03H
         BSET CC3IC.07H
 L_A913A:                 ; 0xa913a
@@ -1048,18 +1048,18 @@ L_A9144:                 ; 0xa9144  (pointer target)
         MOV R0,tipr_bas
         ADD R0,ti_inj_ext
         JMPR cc_NC,L_A915A
-        MOV R0,0FF1EH
+        MOV R0,ONES
 L_A915A:                 ; 0xa915a
         ATOMIC #02H
         BCLR P2.03H
-        MOV CC3,T1_FE52
-        ADD CC3_FE86,R0
-        BFLDH CCM0_FF52,#0F0H,#0D0H
+        MOV CC3,T1
+        ADD CC3,R0
+        BFLDH CCM0,#0F0H,#0D0H
         JB R0.0FH,L_A9182
-        MOV R0,T1_FE52
-        SUB R0,CC3_FE86
+        MOV R0,T1
+        SUB R0,CC3
         JB R0.0FH,L_A9182
-        BFLDH CCM0_FF52,#0F0H,#00H
+        BFLDH CCM0,#0F0H,#00H
         BSET P2.03H
         BSET CC3IC.07H
 L_A9182:                 ; 0xa9182
@@ -1088,10 +1088,10 @@ L_A91B2:                 ; 0xa91b2
         MOVB RL2,#00H
         MOVB inj_ic_cyl3,RL2
         MOV CC3,#DATA16 00050H
-        BFLDH CCM0_FF52,#0F0H,#060H
+        BFLDH CCM0,#0F0H,#060H
         MOVB RL0,#DATA16 00028H
         MOVB RH0,#DATA16 00028H
-        SUBB RH0,T0_FE50
+        SUBB RH0,T0
         NEGB RH0
         CMPB RH0,#00H
         JMPR cc_SGE,L_A91DA
@@ -1114,14 +1114,14 @@ L_A91E2:                 ; 0xa91e2
         MOV R7,ti_hom_bas_1
         ATOMIC #02H
         BCLR P2.03H
-        MOV CC3,T1_FE52
-        ADD CC3_FE86,R0
-        BFLDH CCM0_FF52,#0F0H,#0D0H
+        MOV CC3,T1
+        ADD CC3,R0
+        BFLDH CCM0,#0F0H,#0D0H
         JB R0.0FH,L_A922A
-        MOV R0,T1_FE52
-        SUB R0,CC3_FE86
+        MOV R0,T1
+        SUB R0,CC3
         JB R0.0FH,L_A922A
-        BFLDH CCM0_FF52,#0F0H,#00H
+        BFLDH CCM0,#0F0H,#00H
         BSET P2.03H
         BSET CC3IC.07H
 L_A922A:                 ; 0xa922a

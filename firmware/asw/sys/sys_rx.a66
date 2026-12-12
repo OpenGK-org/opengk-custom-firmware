@@ -71,7 +71,7 @@ SMARTRA_rx_len:
         MOV R1,#DATA16 0C51BH                   ; r1 = &frame_buf (0xc51b); RL0 = S0RBUF (0xFEB2) received byte stored into it below
         ADD R1,#00H
         MOV smartra_rx_ptr,R1
-        MOVB RL0,S0RBUF_FEB2
+        MOVB RL0,S0RBUF
         MOVB [R1],RL0
         CMPB RL0,#DATA16 00014H                 ; clamp RX length to 0x14 (20); overlong -> set fd5e.0 (framing error)
         JMPR cc_ULE,L_A867A
@@ -89,7 +89,7 @@ L_A867A:                 ; 0xa867a
 
 ; ======== SMARTRA_rx_payload  (@0xa8696) ========
 SMARTRA_rx_payload:
-        MOVB RL0,S0RBUF_FEB2
+        MOVB RL0,S0RBUF
         MOV R1,smartra_rx_ptr
         MOVB [R1],RL0
         ADDB smartra_frame_cksum,RL0
@@ -104,7 +104,7 @@ L_A86B6:                 ; 0xa86b6
 
 ; ======== SMARTRA_rx_cksum_verify  (@0xa86bc) ========
 SMARTRA_rx_cksum_verify:
-        MOVB RL0,S0RBUF_FEB2
+        MOVB RL0,S0RBUF
         MOVB smartra_rx_cksum_rcvd,RL0
         CMPB RL0,smartra_frame_cksum            ; verify trailing checksum == computed; mismatch -> set fd5e.0
         JMPR cc_EQ,L_A86CC

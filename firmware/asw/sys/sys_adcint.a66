@@ -22,7 +22,7 @@ S_SYS_ADCINT SECTION CODE
 ADCINT_handler:
         SCXT CP,#DATA16 0FC00H
         BCLR ADCON.07H
-        MOV R0,ADDAT_FEA0
+        MOV R0,ADDAT
         SHR R0,#0BH
         BCLR R0.00H
         JNB lv_err_com_resp_imob.0BH,L_A83BA
@@ -42,7 +42,7 @@ L_A838C:                 ; 0xa838c
         SHL R3,R2
         XOR R1,R3
         SHL R2,#01H
-        MOV R3,ADDAT_FEA0
+        MOV R3,ADDAT
         AND R3,#DATA16 003FFH
         MOV [R2+#0FAFEH],R3
         SHR R2,#01H
@@ -52,7 +52,7 @@ L_A838C:                 ; 0xa838c
         JMPR cc_UC,L_A838C
 L_A83BA:                 ; 0xa83ba
         ADD R0,#DATA16 0FA6AH
-        MOV [R0],ADDAT_FEA0
+        MOV [R0],ADDAT
         JNB lv_err_com_resp_imob.0AH,L_A83EA
         MOV R1,adc_req_prio
         AND R1,#DATA16 05800H
@@ -75,7 +75,7 @@ L_A83F4:                 ; 0xa83f4
         ADDB adc_ch_sel,ONES
 L_A83FC:                 ; 0xa83fc
         OR R0,#DATA16 00080H
-        MOV ADCON_FFA0,R0
+        MOV ADCON,R0
         BCLR lv_err_com_resp_imob.09H
 L_A8406:                 ; 0xa8406
         POP CP
@@ -86,14 +86,14 @@ CC10INT_handler:
         SCXT CP,#DATA16 0FC08H
         NOP
         EXTR #01H
-        BFLDL 0F162H,#040H,#00H
-        BFLDL 0FF22H,#0F0H,#00H
+        BFLDL CC17IC,#040H,#00H
+        BFLDL CCM4,#0F0H,#00H
         MOV R0,T8_F052
         ADD R0,#DATA16 0101DH
-        MOV CC17_FE62,R0
+        MOV CC17,R0
         EXTR #01H
-        BFLDL 0F162H,#0FFH,#048H
-        BFLDL 0FF22H,#0F0H,#0E0H
+        BFLDL CC17IC,#0FFH,#048H
+        BFLDL CCM4,#0F0H,#0E0H
         BCLR P3.0CH
         BCLR lv_err_com_resp_imob.04H
         POP CP
@@ -105,15 +105,15 @@ CC17INT_handler:
         NOP
         JNBS lv_err_com_resp_imob.04H,L_A844C
         EXTR #01H
-        BFLDL 0F162H,#040H,#00H
+        BFLDL CC17IC,#040H,#00H
         BCLR P2.09H
         JMPR cc_UC,L_A8470
 L_A844C:                 ; 0xa844c
-        BFLDL 0FF22H,#0F0H,#00H
+        BFLDL CCM4,#0F0H,#00H
         MOV R0,T8_F052
         ADD R0,#06H
-        MOV CC17_FE62,R0
-        BFLDL 0FF22H,#0F0H,#0E0H
+        MOV CC17,R0
+        BFLDL CCM4,#0F0H,#0E0H
         BSET P3.0CH
         BSET P2.09H
         CMP CC17,T8_F052
@@ -121,7 +121,7 @@ L_A844C:                 ; 0xa844c
         JMPR cc_NN,L_A8470
 L_A846A:                 ; 0xa846a
         EXTR #01H
-        BFLDL 0F162H,#080H,#080H
+        BFLDL CC17IC,#080H,#080H
 L_A8470:                 ; 0xa8470
         POP CP
         RETI
@@ -130,7 +130,7 @@ L_A8470:                 ; 0xa8470
 CC22INT_handler:
         SCXT CP,#DATA16 0FC0CH
         NOP
-        BFLDH CCM5_FF24,#0FH,#00H
+        BFLDH CCM5,#0FH,#00H
         MOVB RL0,adc_ang_next
         MOVB RH0,RL0
         DB      067H,0F0H,0FFH,0FFH             ; ANDB RL0,#0FFH in its original encoding (unused high byte 0FFh)
@@ -156,7 +156,7 @@ L_A84AC:                 ; 0xa84ac
         JMPR cc_ULE,L_A84C2
         SUB R1,#DATA16 00078H
 L_A84C2:                 ; 0xa84c2
-        SUB R1,CC22_FE6C
+        SUB R1,CC22
         JMPR cc_EQ,L_A84EE
         CMP R1,#00H
         JMPR cc_SGE,L_A84D0
@@ -177,16 +177,16 @@ L_A84E2:                 ; 0xa84e2
 L_A84EE:                 ; 0xa84ee
         CMPI1 R0,#03H
         JMPR cc_C,L_A84AC
-        BFLDH CCM5_FF24,#0FH,#06H
+        BFLDH CCM5,#0FH,#06H
         CMPB ONES,adc_ang_dist
         JMPR cc_NE,L_A8504
         MOVB RL2,#0FH
         MOVB adc_ang_next,RL2
         JMPR cc_UC,L_A8532
 L_A8504:                 ; 0xa8504
-        MOV R1,CC22_FE6C
+        MOV R1,CC22
         MOVBZ R0,adc_ang_dist
-        ADD CC22_FE6C,R0
+        ADD CC22,R0
         CMP CC22,#DATA16 00078H
         JMPR cc_ULE,L_A851A
         SUB CC22,#DATA16 00078H
@@ -200,7 +200,7 @@ L_A8528:                 ; 0xa8528
         CMP R1,R0
         JMPR cc_C,L_A8532
         EXTR #01H
-        BFLDL 0F16CH,#080H,#080H
+        BFLDL CC22IC,#080H,#080H
 L_A8532:                 ; 0xa8532
         POP CP
         RETI

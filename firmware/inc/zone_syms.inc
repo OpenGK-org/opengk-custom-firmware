@@ -3,12 +3,6 @@ $NOLIST NOSYMLIST	; keep this file out of every module's listing and symbol tabl
 
 ; --- SFRs not in REG167.INC ---
 SFR_FE38                     DEFR 0FE38H
-SFR_FE3A                     DEFR 0FE3AH
-SFR_FE3C                     DEFR 0FE3CH
-SFR_FE3E                     DEFR 0FE3EH
-SFR_FEA8                     DEFR 0FEA8H
-SFR_FEE8                     DEFR 0FEE8H
-SFR_FF2E                     DEFR 0FF2EH
 
 ; --- bit-addressable RAM words ---
 kwp_comms_flags              DEFA 0FD00H
@@ -3533,12 +3527,10 @@ C1MCFG3                      EQU  0EF36H
 PP0_F038                     EQU  0F038H
 PP1_F03A                     EQU  0F03AH
 PP2_F03C                     EQU  0F03CH
-PP3_F03E                     EQU  0F03EH
 T7_F050                      EQU  0F050H
 T8_F052                      EQU  0F052H
 SSCTB_F0B0                   EQU  0F0B0H
 SSCRB_F0B2                   EQU  0F0B2H
-ODP2_F1C2                    EQU  0F1C2H
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=3.0
 ctr_stop_fsd                 EQU  0F37CH
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=3.0
@@ -4770,10 +4762,6 @@ SRCP4_FCF0                   EQU  0FCF0H
 DSTP4_FCF2                   EQU  0FCF2H
 SRCP7_FCFC                   EQU  0FCFCH
 DSTP7_FCFE                   EQU  0FCFEH
-DPP0_FE00                    EQU  0FE00H
-DPP1_FE02                    EQU  0FE02H
-DPP2_FE04                    EQU  0FE04H
-DPP3_FE06                    EQU  0FE06H
 MDH_FE0C                     EQU  0FE0CH
 ign_cc_stat                  EQU  0FE0FH
 ADDRSEL2_FE1A                EQU  0FE1AH
@@ -4781,65 +4769,10 @@ PW0_FE30                     EQU  0FE30H
 PW1_FE32                     EQU  0FE32H
 PW2_FE34                     EQU  0FE34H
 PW3_FE36                     EQU  0FE36H
-T2_FE40                      EQU  0FE40H
-T5_FE46                      EQU  0FE46H
-T6_FE48                      EQU  0FE48H
-CAPREL_FE4A                  EQU  0FE4AH
-T0_FE50                      EQU  0FE50H
-T1_FE52                      EQU  0FE52H
-CC16_FE60                    EQU  0FE60H
-CC17_FE62                    EQU  0FE62H
-CC19_FE66                    EQU  0FE66H
-CC21_FE6A                    EQU  0FE6AH
-CC22_FE6C                    EQU  0FE6CH
-CC24_FE70                    EQU  0FE70H
-CC25_FE72                    EQU  0FE72H
-CC26_FE74                    EQU  0FE74H
-CC27_FE76                    EQU  0FE76H
-CC28_FE78                    EQU  0FE78H
-CC29_FE7A                    EQU  0FE7AH
-CC30_FE7C                    EQU  0FE7CH
-CC0_FE80                     EQU  0FE80H
-CC1_FE82                     EQU  0FE82H
-CC2_FE84                     EQU  0FE84H
-CC3_FE86                     EQU  0FE86H
-CC4_FE88                     EQU  0FE88H
-CC5_FE8A                     EQU  0FE8AH
-CC6_FE8C                     EQU  0FE8CH
-CC7_FE8E                     EQU  0FE8EH
-CC11_FE96                    EQU  0FE96H
-CC12_FE98                    EQU  0FE98H
-CC13_FE9A                    EQU  0FE9AH
-CC14_FE9C                    EQU  0FE9CH
-CC15_FE9E                    EQU  0FE9EH
-ADDAT_FEA0                   EQU  0FEA0H
-WDT_FEAE                     EQU  0FEAEH
-S0TBUF_FEB0                  EQU  0FEB0H
-S0RBUF_FEB2                  EQU  0FEB2H
-PECC4_FEC8                   EQU  0FEC8H
-PECC7_FECE                   EQU  0FECEH
 PSW_FF10                     EQU  0FF10H
-T78CON_FF20                  EQU  0FF20H
-CCM4_FF22                    EQU  0FF22H
-CCM5_FF24                    EQU  0FF24H
-CCM6_FF26                    EQU  0FF26H
-CCM7_FF28                    EQU  0FF28H
-T5CON_FF46                   EQU  0FF46H
-T01CON_FF50                  EQU  0FF50H
-CCM0_FF52                    EQU  0FF52H
-CCM1_FF54                    EQU  0FF54H
-CCM2_FF56                    EQU  0FF56H
-CCM3_FF58                    EQU  0FF58H
-T1IC_FF9E                    EQU  0FF9EH
-ADCON_FFA0                   EQU  0FFA0H
-SSCCON_FFB2                  EQU  0FFB2H
-P2_FFC0                      EQU  0FFC0H
-DP2_FFC2                     EQU  0FFC2H
 P3_FFC4                      EQU  0FFC4H
 DP3_FFC6                     EQU  0FFC6H
-P4_FFC8                      EQU  0FFC8H
 P6_FFCC                      EQU  0FFCCH
-P7_FFD0                      EQU  0FFD0H
 
 ; --- targets in other link units: the boot runtime at 0x2000 (the bootloader's entry
 ;     points are in build/gen/inc/boot_syms.inc, which its link writes) ---

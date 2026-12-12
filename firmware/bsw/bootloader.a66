@@ -398,22 +398,22 @@ cstart_reset_selftest_ramtest:
         MOV DPP2,#DATA16 025H
         EXTR #01H
         MOV SFR_F024,#DATA16 0C03H
-        BFLDH 0FF12H,#0FFH,#0E3H
-        BFLDL 0FF12H,#0FFH,#0EH
+        BFLDH SYSCON,#0FFH,#0E3H
+        BFLDL SYSCON,#0FFH,#0EH
         MOV ADDRSEL1,#DATA16 01008H
         MOV ADDRSEL2,#DATA16 0FFF0H
         MOV ADDRSEL3,#DATA16 0A0H
         MOV ADDRSEL4,#DATA16 0FFE0H
-        BFLDH 0FF0CH,#0DFH,#045H
-        BFLDL 0FF0CH,#0FFH,#0BFH
-        BFLDH 0FF14H,#0DFH,#085H
-        BFLDL 0FF14H,#0FFH,#08EH
-        BFLDH 0FF16H,#0DFH,#05H
-        BFLDL 0FF16H,#0FFH,#02EH
-        BFLDH 0FF18H,#0DFH,#085H
-        BFLDL 0FF18H,#0FFH,#0AFH
-        BFLDH 0FF1AH,#0DFH,#01H
-        BFLDL 0FF1AH,#0FFH,#03FH
+        BFLDH BUSCON0,#0DFH,#045H
+        BFLDL BUSCON0,#0FFH,#0BFH
+        BFLDH BUSCON1,#0DFH,#085H
+        BFLDL BUSCON1,#0FFH,#08EH
+        BFLDH BUSCON2,#0DFH,#05H
+        BFLDL BUSCON2,#0FFH,#02EH
+        BFLDH BUSCON3,#0DFH,#085H
+        BFLDL BUSCON3,#0FFH,#0AFH
+        BFLDH BUSCON4,#0DFH,#01H
+        BFLDL BUSCON4,#0FFH,#03FH
         EXTR #01H
         MOV PICON,#DATA16 0CFH
         MOV STKOV,#DATA16 0F228H
@@ -493,7 +493,7 @@ L_814A:              ; 0x8814a
         JMPR cc_UC,L_814A
 L_814C:              ; 0x8814c
         MOV R8,#DATA16 0E30EH
-        CMP R8,0FF12H
+        CMP R8,SYSCON
         JMPR cc_EQ,L_816E
         MOV R8,#00H
         MOV g_f200,R8
@@ -575,7 +575,7 @@ L_8220:              ; 0x88220
         MOV ADDRSEL2,#DATA16 0904H
         MOV R0,#DATA16 01000H
         MOV R1,#DATA16 03FFEH
-        MOV R2,0FF1EH
+        MOV R2,ONES
         MOV R3,#DATA16 04000H
         MOV R4,#DATA16 SOF BL_RamTest_March
         JMPR cc_UC,_BL_Cstart_StackFill
@@ -617,7 +617,7 @@ L_8282:              ; 0x88282
         MOVB RL5,[R2]
         ADDB RL5,RH5
         MOVB [R2],RL5
-        CMPB RL5,0FF1EH
+        CMPB RL5,ONES
         JMPR cc_NE,L_82AC
         SUB R2,#01H
         CMP R2,R3
@@ -836,7 +836,7 @@ BL_FlashDriver_RamCode_Program:
         PUSH R8
         PUSH R7
         PUSH R6
-        MOV R8,0FE52H
+        MOV R8,T1
         MOV R3,#DATA16 05554H
         MOV R4,#DATA16 010H
         MOV R10,#DATA16 0AAAAH
@@ -906,7 +906,7 @@ L_91DE:              ; 0x891de
         EXTS R13, #01H
         MOV [R12],R1
 L_91EA:              ; 0x891ea
-        MOV R9,0FE52H
+        MOV R9,T1
         SUB R9,bl_tail_t1_mark
         CMP R9,bl_tail_period
         JMPR cc_C,L_9204
@@ -914,12 +914,12 @@ L_91EA:              ; 0x891ea
         ADD bl_tail_t1_mark,R9
         CALLS 000H,bl_drv_tail
 L_9204:              ; 0x89204
-        MOV R9,0FE52H
+        MOV R9,T1
         SUB R9,R8
         CMP R9,#DATA16 0BBH
         JMPR cc_C,L_921E
         ADD R8,#DATA16 0BBH
-        SUB R7,0FF1EH
+        SUB R7,ONES
         CMP R7,#02H
         JMPR cc_C,L_921E
         JMPR cc_UC,L_9268
@@ -995,7 +995,7 @@ BL_FlashDriver_RamImage_Erase: ; 0x89290
 BL_FlashDriver_RamCode_Erase:
         PUSH R7
         MOV R7,#00H
-        MOV R8,0FE52H
+        MOV R8,T1
         MOV R3,#DATA16 05554H
         MOV R4,#DATA16 010H
         MOV R10,#DATA16 0AAAAH
@@ -1056,7 +1056,7 @@ L_930C:              ; 0x8930c
 L_9332:              ; 0x89332
         MOV WDTCON,#DATA16 0101H
         SRVWDT
-        MOV R9,0FE52H
+        MOV R9,T1
         SUB R9,bl_tail_t1_mark
         CMP R9,bl_tail_period
         JMPR cc_C,L_9354
@@ -1064,19 +1064,19 @@ L_9332:              ; 0x89332
         ADD bl_tail_t1_mark,R9
         CALLS 000H,bl_drv_tail
 L_9354:              ; 0x89354
-        MOV R1,0FE52H
+        MOV R1,T1
         SUB R1,R8
         CMP R1,#DATA16 0BBH
         JMPR cc_C,L_93C0
         ADD R8,#DATA16 0BBH
-        SUB R7,0FF1EH
+        SUB R7,ONES
         MOVB RL5,bl_exec_magic_b1
         CMPB RL5,#DATA16 0ACH
         JMPR cc_EQ,L_93B8
         PUSH R5
         JB ADCON.08H,L_93A8
         MOV R5,#DATA16 03FFH
-        AND R5,0FEA0H
+        AND R5,ADDAT
         ADD adc_c176,R5
         BCLR ADCON.07H
         BSET ADCON.07H
@@ -1179,7 +1179,7 @@ L_9452:              ; 0x89452
         BSET ADCON.07H
         MOV 0E7B6H,ZEROS
 L_9466:              ; 0x89466
-        MOV R4,0FE52H
+        MOV R4,T1
         SUB R4,bl_t1_ms_mark
         CMP R4,#DATA16 0BBH
         JMPR cc_ULE,L_9488
@@ -1249,7 +1249,7 @@ L_951E:              ; 0x8951e
         MOV R4,#DATA16 0C8H
         MOV bl_div_2s,R4
 L_9534:              ; 0x89534
-        MOV R4,0FF6EH
+        MOV R4,S0RIC
         OR R4,#DATA16 040H
         JMPR cc_EQ,L_9548
         JNB S0RIC.07H,L_9548
@@ -1281,7 +1281,7 @@ BL_Adc_Poll_Accumulate:
         PUSH R5
         JB ADCON.08H,L_95B6
         MOV R5,#DATA16 03FFH
-        AND R5,0FEA0H
+        AND R5,ADDAT
         ADD adc_c176,R5
         BCLR ADCON.07H
         BSET ADCON.07H
@@ -1805,15 +1805,15 @@ BL_Unused_IntVector_Reti_3:
 ; ======== NMITRAP_handler_body  (@0x8f43e) ========
 NMITRAP_handler_body:
         MOV DPP3,#DATA16 03H
-        MOV MDH,0FFACH
+        MOV MDH,TFR
         MOV rst_cause,MDH
-        XOR MDH,0FF1EH
+        XOR MDH,ONES
         MOV rst_cause_inv,MDH
         MOV WDTCON,#DATA16 0FF00H
         SRVWDT
         MOV MDH,#DATA16 0FFH
 L_F45E:              ; 0x8f45e
-        ADD MDH,0FF1EH
+        ADD MDH,ONES
         JMPR cc_NE,L_F45E
         SRST
 
