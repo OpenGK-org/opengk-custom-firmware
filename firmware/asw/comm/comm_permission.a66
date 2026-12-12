@@ -15,12 +15,12 @@ $INCLUDE (REG167.INC)
 $INCLUDE (zone_syms.inc)
 $INCLUDE (boot_syms.inc)
 
-PUBLIC  KWP_Copy_Resp_Buffer, KWP_App_Service_Dispatch, Nop_dfc04, KWP_Penalty_Tick_Task
+PUBLIC  KWP_Copy_Resp_Buffer, KWP_App_Service_Dispatch, Nop_KWP_Hook_Post, KWP_Penalty_Tick_Task
 
 S_COMM_PERMISSION SECTION CODE
 
-; ======== Nop_dfc04  (@0xdfc04) ========
-Nop_dfc04:
+; ======== Nop_KWP_Hook_Post  (@0xdfc04) ========
+Nop_KWP_Hook_Post:
         RETS
 
 ; ======== KWP_App_Service_Dispatch  (@0xdfc06) ========

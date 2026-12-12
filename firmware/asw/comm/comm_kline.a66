@@ -27,7 +27,7 @@ $INCLUDE (zone_syms.inc)
 $INCLUDE (boot_syms.inc)
 
 PUBLIC  App_SecAccess_GrantFromFlashFlags, KWP_KLine_Init, KWP_P3_Timeout_Check, KWP_Session_Reset, KWP_Set_CommsFlags, KWP_Session_Tick_Task
-EXTERN  KWP_Set_Buffer:NEAR, Reset_kwp_req_ptr_c98:NEAR, Reset_kwp_req_ptr_e34:NEAR
+EXTERN  KWP_Set_Buffer:NEAR, KWP_Reset_Req_Buf:NEAR, KWP_Reset_Req_Buf_BL:NEAR
 
 S_COMM_KLINE SECTION CODE
 
@@ -192,18 +192,18 @@ KWP_Set_CommsFlags:
         BSET kwp_comms_flags.08H
         MOVB RL4,kwp_session_state
         JMPR cc_NE,L_DF006
-        CALLS SEG Reset_kwp_req_ptr_c98, SOF Reset_kwp_req_ptr_c98
+        CALLS SEG KWP_Reset_Req_Buf, SOF KWP_Reset_Req_Buf
         RETS
 L_DF006:                 ; 0xdf006
         MOVBZ R4,kwp_session_state
         AND R4,#04H
         JMPR cc_EQ,L_DF012
-        CALLS SEG Reset_kwp_req_ptr_e34, SOF Reset_kwp_req_ptr_e34
+        CALLS SEG KWP_Reset_Req_Buf_BL, SOF KWP_Reset_Req_Buf_BL
 L_DF012:                 ; 0xdf012
         MOVBZ R4,kwp_session_state
         AND R4,#02H
         JMPR cc_EQ,L_DF01E
-        CALLS SEG Reset_kwp_req_ptr_c98, SOF Reset_kwp_req_ptr_c98
+        CALLS SEG KWP_Reset_Req_Buf, SOF KWP_Reset_Req_Buf
 L_DF01E:                 ; 0xdf01e
         RETS
 

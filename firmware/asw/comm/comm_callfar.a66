@@ -10,7 +10,7 @@
 ; entry for channel 2.
 ;
 ; KWP_Process_Req_Task (a scheduler task) has the bootloader process a request with the
-; application's table at 0A2A4AH. Reset_kwp_req_ptr_e34 resets the request buffer (0E559H, 0FFH
+; application's table at 0A2A4AH. KWP_Reset_Req_Buf_BL resets the request buffer (0E559H, 0FFH
 ; long) and bl_prog_comm_flags.
 $MOD167
 $SEGMENTED
@@ -18,7 +18,7 @@ $INCLUDE (REG167.INC)
 $INCLUDE (zone_syms.inc)
 $INCLUDE (boot_syms.inc)
 
-PUBLIC  KWP_Comms_Tick, KWP_Tx_Setup, Reset_kwp_req_ptr_e34, KWP_Ch0_Reset_Rx, KWP_Ch0_Resp_Flush, KWP_Ch1_Std_Session
+PUBLIC  KWP_Comms_Tick, KWP_Tx_Setup, KWP_Reset_Req_Buf_BL, KWP_Ch0_Reset_Rx, KWP_Ch0_Resp_Flush, KWP_Ch1_Std_Session
 PUBLIC  KWP_Ch1_Reset_Rx, KWP_Ch2_Reset_Rx, KWP_Process_Req_Task
 
 S_COMM_CALLFAR SECTION CODE
@@ -138,8 +138,8 @@ KWP_Process_Req_Task:
         CALLS SEG rt_callfar_via_r5r4, SOF rt_callfar_via_r5r4
         RETS
 
-; ======== Reset_kwp_req_ptr_e34  (@0xdee34) ========
-Reset_kwp_req_ptr_e34:
+; ======== KWP_Reset_Req_Buf_BL  (@0xdee34) ========
+KWP_Reset_Req_Buf_BL:
         MOV R4,#DATA16 0E559H
         MOV kwp_req_ptr,R4
         MOV R5,#DATA16 0E559H

@@ -5,18 +5,18 @@ $SEGMENTED
 $INCLUDE (REG167.INC)
 $INCLUDE (zone_syms.inc)
 
-PUBLIC  CAN1_Rx_ReadObject, CAN1_Tx_SendObject, Reset_Df4dd_6b4, Set_Df4de_6be
+PUBLIC  CAN1_Rx_ReadObject, CAN1_Tx_SendObject, Reset_CAN_TCS, Reset_CAN_ABS
 
 S_CAN1 SECTION CODE
 
-; ======== Reset_Df4dd_6b4  (@0xd76b4) ========
-Reset_Df4dd_6b4:
+; ======== Reset_CAN_TCS  (@0xd76b4) ========
+Reset_CAN_TCS:
         MOVB ctr_can_tcs_arb_to,ZEROS
         MOVB ctr_can_tcs_to,ZEROS
         RETS
 
-; ======== Set_Df4de_6be  (@0xd76be) ========
-Set_Df4de_6be:
+; ======== Reset_CAN_ABS  (@0xd76be) ========
+Reset_CAN_ABS:
         MOVB ctr_can_abs_to,ZEROS
         RETS
 

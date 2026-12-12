@@ -506,7 +506,7 @@ EXTERN  OBD_M01_PID3E_CatTemp_B2S1:NEAR, OBD_M01_PID40_SupportedPID_41_60:NEAR, 
 EXTERN  OBD_M01_PID43_AbsoluteLoad:NEAR, OBD_M01_PID44_CmdEquivRatio:NEAR, OBD_M01_PID45_RelThrottlePos:NEAR, OBD_M01_PID46_AmbientAirTemp:NEAR
 EXTERN  OBD_M01_PID4D_TimeMILOn:NEAR, OBD_M01_PID4E_TimeSinceDTCClear:NEAR, OBD_Set_SysFlags:NEAR, Calc_Eng_Pwr_State:NEAR
 EXTERN  Reset_Adapt_Group:NEAR, Reset_Adapt_Group_2:NEAR, Reset_CAN_AsrAbs:NEAR, Reset_Rly_Main_Diag:NEAR
-EXTERN  Init_CRC_Checks:NEAR, Reset_Cam_Edge_Diag:NEAR, Reset_Df4dd_6b4:NEAR, Reset_cp_norm_deac_state:NEAR
+EXTERN  Init_CRC_Checks:NEAR, Reset_Cam_Edge_Diag:NEAR, Reset_CAN_TCS:NEAR, Reset_cp_norm_deac_state:NEAR
 EXTERN  Reset_fuel_flow_add_ad_cp:NEAR, Reset_lv_diagcp_cdn_nok:NEAR, Reset_lv_err_maf_tps_ratio_2_110:NEAR, Reset_lv_fmy_imob:NEAR
 EXTERN  Reset_sum_maf_tps_plaus_diag_2:NEAR, Reset_tco_rest:NEAR, Reset_trt_word:NEAR, Calc_Fuel_Flow_Add_Ad:NEAR
 EXTERN  RetC_5_4ba:NEAR, RetC_6_704:NEAR, RetC_fe_85e:NEAR, RetC_fe_936:NEAR
@@ -1580,7 +1580,7 @@ T_A11F8:
         DW      SOF Reset_CAN_AsrAbs, SEG Reset_CAN_AsrAbs          ; 0xA19A2
         DB      048H,002H,000H,000H,009H,016H,009H,016H,009H,016H
         DB      04BH,0C2H,02BH,0CCH,0A4H,0F4H,074H,0F5H
-        DW      SOF Reset_Df4dd_6b4, SEG Reset_Df4dd_6b4          ; 0xA19B8
+        DW      SOF Reset_CAN_TCS, SEG Reset_CAN_TCS          ; 0xA19B8
         DB      050H,002H,018H,000H
         DB      000H,007H,000H,007H,000H,007H,04BH,0C2H,0CDH,0F4H,0A4H,0F4H,05AH,0C3H
         DW      SOF Nop_da69e, SEG Nop_da69e          ; 0xA19CE

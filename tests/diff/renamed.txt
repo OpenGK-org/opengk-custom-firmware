@@ -416,3 +416,12 @@ Tail_f0ae180_90e Call_Lookup_NR_MPL
 Tail_f0a6818_5b8 Call_Init_CommObj_States
 Tail_f0c5ec6_f48 Call_Calc_TPS_PWM
 Tail_Div_Ratio_U8_Sat_89e MAF_Load_U8
+Reset_Df4dd_6b4 Reset_CAN_TCS
+Set_Df4de_6be Reset_CAN_ABS
+Reset_Df68f_9ac Init_Sched_Dividers
+Reset_kwp_req_ptr_c98 KWP_Reset_Req_Buf
+Reset_kwp_req_ptr_e34 KWP_Reset_Req_Buf_BL
+Nop_dfc02 Nop_KWP_Hook_Pre
+Nop_dfc04 Nop_KWP_Hook_Post
+Nop_dec94 Nop_Flash_Hook_Pre
+L_DEC96 Nop_Flash_Hook_Post

@@ -14,7 +14,7 @@ both, so the handler steps the same way and Diag_CRC16 sees the same
 results; the check's block index (crc_ecu_blk, used when crc_status says
 it is under way) is 0, within that one-block table (a random index read
 the page-28H tables past it, whose code addresses differ). The handler also calls the hooks at 0A0462H and 0A0466H (the
-asw's Nop_dec94 and L_DEC96, bare RETS) around its RAM routine, which then
+asw's Nop_Flash_Hook_Pre and Nop_Flash_Hook_Post, bare RETS) around its RAM routine, which then
 sees their address in R4:R5; that moves with the layout (a different
 outcome from 2026-12-04's diagcp_intr.c on), so both images get a bare RETS
 in RAM at 0C5F0H there (the bootloader's at 889ECH, used before, moved

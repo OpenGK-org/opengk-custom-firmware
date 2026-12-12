@@ -6,7 +6,7 @@ $INCLUDE (REG167.INC)
 $INCLUDE (zone_syms.inc)
 $INCLUDE (boot_syms.inc)
 
-PUBLIC  KWP_CommObj_SetPending, Nop_dfc02, Pass_0_To_2
+PUBLIC  KWP_CommObj_SetPending, Nop_KWP_Hook_Pre, Pass_0_To_2
 
 S_MODE SECTION CODE
 
@@ -102,8 +102,8 @@ L_DFBFE:                 ; 0xdfbfe
         ADD R0,#06H
         RETS
 
-; ======== Nop_dfc02  (@0xdfc02) ========
-Nop_dfc02:
+; ======== Nop_KWP_Hook_Pre  (@0xdfc02) ========
+Nop_KWP_Hook_Pre:
         RETS
 
 S_MODE ENDS

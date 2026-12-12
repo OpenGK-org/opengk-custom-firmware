@@ -16,7 +16,7 @@ $SEGMENTED
 $INCLUDE (REG167.INC)
 $INCLUDE (zone_syms.inc)
 
-PUBLIC  App_Main, Sched_Main_Loop, Read_T1_Extended, CC26_Start, CC26_Stop, Reset_Df68f_9ac
+PUBLIC  App_Main, Sched_Main_Loop, Read_T1_Extended, CC26_Start, CC26_Stop, Init_Sched_Dividers
 PUBLIC  T1_T8_Start
 EXTERN  Read_Far_U32_R10:NEAR, CCP_Init_Working_Page:NEAR, CCP_Cmd_Entry:NEAR, CCP_Init:NEAR
 EXTERN  Calc_FCO:NEAR, Calc_IGA_ER_Adapt:NEAR, Calc_Lamb_ER_Adapt:NEAR, Calc_N_SP_Add_Cat:NEAR
@@ -969,8 +969,8 @@ L_A499E:                 ; 0xa499e
         JMPA cc_UC,L_A40F2
         RETS
 
-; ======== Reset_Df68f_9ac  (@0xa49ac) ========
-Reset_Df68f_9ac:
+; ======== Init_Sched_Dividers  (@0xa49ac) ========
+Init_Sched_Dividers:
         MOVB RL4,#01H
         MOVB div_sched_fast,RL4
         MOVB RL4,#02H
@@ -1025,7 +1025,7 @@ L_A4A38:                 ; 0xa4a38
         BSET can_sched_flags2.0AH
         BSET can_sched_flags2.09H
         BSET can_sched_flags2.08H
-        CALLS SEG Reset_Df68f_9ac, SOF Reset_Df68f_9ac
+        CALLS SEG Init_Sched_Dividers, SOF Init_Sched_Dividers
         MOV R12,#DATA16 0286EH
         MOV R13,#DATA16 00028H
         EXTP #00H, #02H

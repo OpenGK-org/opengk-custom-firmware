@@ -15,9 +15,9 @@
 ; and NVM_First_Used find a sector's first blank and first used block from them.
 ;
 ; NVM_Flash_Write and NVM_Flash_Erase call the bootloader's write and erase (page 0's 286H, 282H)
-; at a linear address, a failed write in lv_ecu_stat bit 3. Nop_dec94 and L_DEC96 are the
+; at a linear address, a failed write in lv_ecu_stat bit 3. Nop_Flash_Hook_Pre and _Post are the
 ; application's hooks around the bootloader's flash driver (page 0's table at 0A0462H/0A0466H):
-; they do nothing. KWP_Set_Buffer and Reset_kwp_req_ptr_c98 reset the KWP request buffer
+; they do nothing. KWP_Set_Buffer and KWP_Reset_Req_Buf reset the KWP request buffer
 ; (0E559H, 0FFH long) for comm_kline.a66.
 $MOD167
 $SEGMENTED
@@ -26,9 +26,9 @@ $INCLUDE (zone_syms.inc)
 $INCLUDE (boot_syms.inc)
 
 PUBLIC  NVM_Mark_Blank, NVM_Scan_Sector, NVM_Find_Newest, Compare_Array_Bytes, NVM_Flash_Erase, NVM_Flash_Write
-PUBLIC  KWP_Set_Buffer, Nop_dec94, Reset_kwp_req_ptr_c98, NVM_First_Used, Scan_Block_NotErased, Scan_Block_NotErased_E73A
+PUBLIC  KWP_Set_Buffer, Nop_Flash_Hook_Pre, KWP_Reset_Req_Buf, NVM_First_Used, Scan_Block_NotErased, Scan_Block_NotErased_E73A
 EXTERN  Push_To_System_Stack:NEAR, xor_routine:NEAR
-PUBLIC  L_DEC96
+PUBLIC  Nop_Flash_Hook_Post
 
 S_COMM_SCAN SECTION CODE
 
@@ -612,14 +612,14 @@ NVM_Flash_Erase:
         ADD R0,#04H
         RETS
 
-; ======== Nop_dec94  (@0xdec94) ========
-Nop_dec94:
+; ======== Nop_Flash_Hook_Pre  (@0xdec94) ========
+Nop_Flash_Hook_Pre:
         RETS
-L_DEC96:                 ; 0xdec96  (pointer target)
+Nop_Flash_Hook_Post:                 ; 0xdec96  (pointer target)
         RETS
 
-; ======== Reset_kwp_req_ptr_c98  (@0xdec98) ========
-Reset_kwp_req_ptr_c98:
+; ======== KWP_Reset_Req_Buf  (@0xdec98) ========
+KWP_Reset_Req_Buf:
         MOV R4,#DATA16 0E559H
         MOV kwp_req_ptr,R4
         MOV R5,#DATA16 0E559H

@@ -1,5 +1,11 @@
 ; asw/sys/sys_spin.a66
-; Halt stub (endless loop).
+; The application's interface table for the bootloader, at 0A0410H (after a halt stub): far
+; pointers it calls while the application runs, each commented with its address. The KWP service
+; dispatch and session reset (0A0410H, 0A0414H), the communication objects' entries (0A0428H-
+; 0A043CH), the CAN layer's (0A047EH-0A0486H), the application's entry (0A045AH), the hooks around
+; a session (0A0420H/0A0424H, empty), around the flash driver (0A0462H/0A0466H, empty) and around
+; a flash write (0A046AH before, 0A0476H after), and data the bootloader reads (its KWP tables'
+; pointers at 0A0444H-0A0452H).
 ; 0xA040C-0xA04C2  (182 bytes, 1 functions)
 $MOD167
 $SEGMENTED
@@ -11,7 +17,7 @@ PUBLIC  SpinHalt_a040c
 EXTERN  Prepare_BL_Entry:NEAR, NVM_Write_Hooked:NEAR, Resume_After_Flash:NEAR, App_Main:NEAR
 EXTERN  Stop_All_Outputs:NEAR, KWP_CommObj_SetPending:NEAR, KWP_Session_Reset:NEAR, KWP_App_Service_Dispatch:NEAR
 EXTERN  App_CAN2_Tx_SetupMsgObj:NEAR, App_CAN2_Rx_ReadMsgObj:NEAR, App_CAN2_Poll_Status:NEAR, L_AFFFE:NEAR
-EXTERN  L_DEC96:NEAR, Nop_dec94:NEAR, Nop_dfc02:NEAR, Nop_dfc04:NEAR
+EXTERN  Nop_Flash_Hook_Post:NEAR, Nop_Flash_Hook_Pre:NEAR, Nop_KWP_Hook_Pre:NEAR, Nop_KWP_Hook_Post:NEAR
 EXTERN  Pass_0_To_2:NEAR, Reset_ADCIC:NEAR, Init_ADC:NEAR
 
 S_A040C SECTION CODE AT 0A040CH
@@ -20,14 +26,12 @@ S_A040C SECTION CODE AT 0A040CH
 SpinHalt_a040c:
         JMPS SEG SpinHalt_a040c, SOF SpinHalt_a040c
 
-        ; far pointers to service and helper routines (KWP permission gate, session setup,
-        ; NVM/CRC helpers called through Push_To_System_Stack, ...)
         DW      SOF KWP_App_Service_Dispatch, SEG KWP_App_Service_Dispatch          ; 0xA0410
         DW      SOF KWP_Session_Reset, SEG KWP_Session_Reset          ; 0xA0414
         DW      SOF Pass_0_To_2, SEG Pass_0_To_2          ; 0xA0418
         DW      SOF KWP_CommObj_SetPending, SEG KWP_CommObj_SetPending          ; 0xA041C
-        DW      SOF Nop_dfc02, SEG Nop_dfc02          ; 0xA0420
-        DW      SOF Nop_dfc04, SEG Nop_dfc04          ; 0xA0424
+        DW      SOF Nop_KWP_Hook_Pre, SEG Nop_KWP_Hook_Pre          ; 0xA0420
+        DW      SOF Nop_KWP_Hook_Post, SEG Nop_KWP_Hook_Post          ; 0xA0424
         ; the bootloader's communication-object entry points
         DW      SOF CommObj_ReadMailboxStatus, SEG CommObj_ReadMailboxStatus          ; 0xA0428
         DW      SOF CommObj_SetPendingByHandle, SEG CommObj_SetPendingByHandle          ; 0xA042C
@@ -44,8 +48,8 @@ SpinHalt_a040c:
         DB      0DAH,01BH,00AH,000H,0FEH,0FDH,0DEH,0E7H,0FEH,0D7H
         DW      SOF App_Main, SEG App_Main          ; 0xA045A
         DW      SOF Prepare_BL_Entry, SEG Prepare_BL_Entry          ; 0xA045E
-        DW      SOF Nop_dec94, SEG Nop_dec94          ; 0xA0462
-        DW      SOF L_DEC96, SEG L_DEC96          ; 0xA0466
+        DW      SOF Nop_Flash_Hook_Pre, SEG Nop_Flash_Hook_Pre          ; 0xA0462
+        DW      SOF Nop_Flash_Hook_Post, SEG Nop_Flash_Hook_Post          ; 0xA0466
         DW      SOF Reset_ADCIC, SEG Reset_ADCIC          ; 0xA046A
         DW      SOF Init_ADC, SEG Init_ADC          ; 0xA046E
         DW      SOF NVM_Write_Hooked, SEG NVM_Write_Hooked          ; 0xA0472
