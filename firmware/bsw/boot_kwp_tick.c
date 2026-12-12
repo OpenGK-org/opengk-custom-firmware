@@ -15,7 +15,7 @@
  * 10 no response (a deferred one), 11 a response under way, 12 the
  * session's timing given, 13 a deferred change. The K-line's rate: the
  * session's (0E772H) or, for the programming session's responses, 300000
- * baud (BL_Sub_8C778 for 493E0H, then set); through page 0's pointers
+ * baud (BL_Kline_GetAchievableBaudrate_Wrapper for 493E0H, then set); through page 0's pointers
  * (24AH, 24EH) while the application runs.
  *
  * The erased words at 08D7D0H-08D7FBH (see docs/c-migration.md) sat in the
@@ -112,10 +112,10 @@ static void fast_baud(void)
     unsigned long r;
 
     if (IN_BOOT) {
-        r = IN_BOOT ? BL_Sub_8C778(0, 0x93E0, 4) : ((fn3l)FN(0x0024AUL))(0, 0x93E0, 4);
+        r = IN_BOOT ? BL_Kline_GetAchievableBaudrate_Wrapper(0, 0x93E0, 4) : ((fn3l)FN(0x0024AUL))(0, 0x93E0, 4);
         BL_Kline_SetBaudrate_Wrapper(0, (unsigned)r, (unsigned)(r >> 16));
     } else {
-        r = IN_BOOT ? BL_Sub_8C778(0, 0x93E0, 4) : ((fn3l)FN(0x0024AUL))(0, 0x93E0, 4);
+        r = IN_BOOT ? BL_Kline_GetAchievableBaudrate_Wrapper(0, 0x93E0, 4) : ((fn3l)FN(0x0024AUL))(0, 0x93E0, 4);
         ((fn3l)FN(0x0024EUL))(0, (unsigned)r, (unsigned)(r >> 16));
     }
 }
@@ -436,7 +436,7 @@ responding:
     /* the erased words (08D7D0H on) ran here: BSET R15.15 ..., then: */
     _putbit(1, bl_mode_status_flags, 15);
     {
-        unsigned long r = BL_Sub_8C778(0, 0x93E0, 4);
+        unsigned long r = BL_Kline_GetAchievableBaudrate_Wrapper(0, 0x93E0, 4);
 
         BL_Kline_SetBaudrate_Wrapper(0, (unsigned)r, (unsigned)(r >> 16));
     }

@@ -314,13 +314,13 @@ BOOTLOW SECTION CODE AT 00000H
         DW      SOF KWP_Check_ServicePermission, SEG KWP_Check_ServicePermission          ; 0x00216
 
         ; ------------------------------------------------------------
-        ; (likely) RAM/paged global @0x21a [low]  W:{-}  R:{KWP_Session_Setup}
+        ; (likely) RAM/paged global @0x21a [low]  W:{-}  R:{KWP_Session_Reset}
         ; ------------------------------------------------------------
         ; data @0x21a (2 bytes)
         DW      SOF BL_EnterProgrammingSession, SEG BL_EnterProgrammingSession          ; 0x0021A
 
         ; ------------------------------------------------------------
-        ; (likely) RAM/paged global @0x21c [low]  W:{-}  R:{KWP_Session_Setup}
+        ; (likely) RAM/paged global @0x21c [low]  W:{-}  R:{KWP_Session_Reset}
         ; ------------------------------------------------------------
         ; data @0x21c (18 bytes)
         DW      SOF KWP_Response_Flush, SEG KWP_Response_Flush          ; 0x0021E
@@ -329,13 +329,13 @@ BOOTLOW SECTION CODE AT 00000H
         DW      SOF KWP_Enter_ProgrammingSession, SEG KWP_Enter_ProgrammingSession          ; 0x0022A
 
         ; ------------------------------------------------------------
-        ; (unclassified) RAM/paged global @0x22e [low]  W:{-}  R:{Tail_rt_callfar_via_r5r4_e1a}
+        ; (unclassified) RAM/paged global @0x22e [low]  W:{-}  R:{KWP_Process_Req_Task}
         ; ------------------------------------------------------------
         ; data @0x22e (2 bytes)
         DW      SOF KWP_Process_Request, SEG KWP_Process_Request          ; 0x0022E
 
         ; ------------------------------------------------------------
-        ; (unclassified) RAM/paged global @0x230 [low]  W:{-}  R:{Tail_rt_callfar_via_r5r4_e1a}
+        ; (unclassified) RAM/paged global @0x230 [low]  W:{-}  R:{KWP_Process_Req_Task}
         ; ------------------------------------------------------------
         ; data @0x230 (18 bytes)
         DW      SOF KWP_Session_Tick, SEG KWP_Session_Tick          ; 0x00232
@@ -364,40 +364,40 @@ BOOTLOW SECTION CODE AT 00000H
 
         ; ------------------------------------------------------------
         ; RAM/paged global @0x24a [low]  W:{-}
-        ; R:{?KWP_SessionTick_Helper3,?KWP_SessionTick_Helper4,BL_KLine_ProtoInit,BL_Kline_InitBaud_Default,BL_Kline_KwpProtocol_SM,BL_Prog_DeferredResponse_SM}
+        ; R:{?KWP_SessionTick_Helper3,?KWP_SessionTick_Helper4,KWP_KLine_Init,BL_Kline_InitBaud_Default,BL_Kline_KwpProtocol_SM,BL_Prog_DeferredResponse_SM}
         ; ------------------------------------------------------------
         ; data @0x24a (2 bytes)
-        DW      SOF BL_Sub_8C778, SEG BL_Sub_8C778          ; 0x0024A
+        DW      SOF BL_Kline_GetAchievableBaudrate_Wrapper, SEG BL_Kline_GetAchievableBaudrate_Wrapper          ; 0x0024A
 
         ; ------------------------------------------------------------
         ; RAM/paged global @0x24c [low]  W:{-}
-        ; R:{?KWP_SessionTick_Helper3,?KWP_SessionTick_Helper4,BL_KLine_ProtoInit,BL_Kline_InitBaud_Default,BL_Kline_KwpProtocol_SM,BL_Prog_DeferredResponse_SM}
+        ; R:{?KWP_SessionTick_Helper3,?KWP_SessionTick_Helper4,KWP_KLine_Init,BL_Kline_InitBaud_Default,BL_Kline_KwpProtocol_SM,BL_Prog_DeferredResponse_SM}
         ; ------------------------------------------------------------
         ; data @0x24c (2 bytes)
 
         ; ------------------------------------------------------------
         ; RAM/paged global @0x24e [low]  W:{-}
-        ; R:{?KWP_SessionTick_Helper3,BL_KLine_ProtoInit,BL_Kline_InitBaud_Default,BL_Kline_KwpProtocol_SM,BL_Prog_DeferredResponse_SM,KWP_BL_SID_10_StartDiagSession_progB}
+        ; R:{?KWP_SessionTick_Helper3,KWP_KLine_Init,BL_Kline_InitBaud_Default,BL_Kline_KwpProtocol_SM,BL_Prog_DeferredResponse_SM,KWP_BL_SID_10_StartDiagSession_progB}
         ; ------------------------------------------------------------
         ; data @0x24e (2 bytes)
         DW      SOF BL_Kline_SetBaudrate_Wrapper, SEG BL_Kline_SetBaudrate_Wrapper          ; 0x0024E
 
         ; ------------------------------------------------------------
         ; RAM/paged global @0x250 [low]  W:{-}
-        ; R:{?KWP_SessionTick_Helper3,BL_KLine_ProtoInit,BL_Kline_InitBaud_Default,BL_Kline_KwpProtocol_SM,BL_Prog_DeferredResponse_SM,KWP_BL_SID_10_StartDiagSession_progB}
+        ; R:{?KWP_SessionTick_Helper3,KWP_KLine_Init,BL_Kline_InitBaud_Default,BL_Kline_KwpProtocol_SM,BL_Prog_DeferredResponse_SM,KWP_BL_SID_10_StartDiagSession_progB}
         ; ------------------------------------------------------------
         ; data @0x250 (2 bytes)
 
         ; ------------------------------------------------------------
         ; RAM/paged global @0x252 [low]  W:{-}
-        ; R:{BL_KLine_ProtoInit,BL_Kline_Comm_Rearm,BL_Kline_KwpProtocol_SM,BL_Prog_DeferredResponse_SM}
+        ; R:{KWP_KLine_Init,BL_Kline_Comm_Rearm,BL_Kline_KwpProtocol_SM,BL_Prog_DeferredResponse_SM}
         ; ------------------------------------------------------------
         ; data @0x252 (2 bytes)
         DW      SOF BL_Kline_SetRxErrIrqEnables, SEG BL_Kline_SetRxErrIrqEnables          ; 0x00252
 
         ; ------------------------------------------------------------
         ; RAM/paged global @0x254 [low]  W:{-}
-        ; R:{BL_KLine_ProtoInit,BL_Kline_Comm_Rearm,BL_Kline_KwpProtocol_SM,BL_Prog_DeferredResponse_SM}
+        ; R:{KWP_KLine_Init,BL_Kline_Comm_Rearm,BL_Kline_KwpProtocol_SM,BL_Prog_DeferredResponse_SM}
         ; ------------------------------------------------------------
         ; data @0x254 (2 bytes)
 

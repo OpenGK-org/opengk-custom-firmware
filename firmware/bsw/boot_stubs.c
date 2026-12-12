@@ -121,7 +121,7 @@ void BL_Kline_SetBaudrate_Wrapper(unsigned a, unsigned b, unsigned c)
     BL_Kline_SetBaudrate(a, b, c);
 }
 
-unsigned long BL_Sub_8C778(unsigned a, unsigned b, unsigned c)
+unsigned long BL_Kline_GetAchievableBaudrate_Wrapper(unsigned a, unsigned b, unsigned c)
 {
     return BL_Kline_GetAchievableBaudrate(a, b, c);
 }

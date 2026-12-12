@@ -11,7 +11,7 @@ EXTERN  Read_Far_U32_R10:NEAR, CCP_Init_Working_Page:NEAR, CCP_Cmd_Entry:NEAR, C
 EXTERN  Calc_FCO:NEAR, Calc_IGA_ER_Adapt:NEAR, Calc_Lamb_ER_Adapt:NEAR, Calc_N_SP_Add_Cat:NEAR
 EXTERN  Calc_TRT_Word:NEAR, Compare_Buffers_Eq:NEAR, Diag_CRC16:NEAR, Diag_Output_SecAir:NEAR
 EXTERN  Div_Frac_U16_Q16:NEAR, EngIgn_DisableOutputs:NEAR, EngInj_DisableOutputs:NEAR, IVVT_Hold_Adjust:NEAR
-EXTERN  Init_ECU_Ports:NEAR, KWP_Session_Setup:NEAR, Store_With_Check:NEAR, Output_CC5_P2_5_Enable:NEAR
+EXTERN  Init_ECU_Ports:NEAR, KWP_Session_Reset:NEAR, Store_With_Check:NEAR, Output_CC5_P2_5_Enable:NEAR
 EXTERN  Push_To_System_Stack:NEAR, Init_Msk_Cyl_Tipr:NEAR, Reset_CC10IC:NEAR, Reset_CC29IC:NEAR
 EXTERN  Reset_MIL_Req:NEAR, Init_SSC_Ints:NEAR, Init_Knock_IC_Frame:NEAR, Reset_Output_Stage_Diag:NEAR
 EXTERN  Reset_Relay_Diag:NEAR, Reset_P3:NEAR, Init_ADC:NEAR, Debounce_Port_Inputs:NEAR
@@ -1047,7 +1047,7 @@ L_A4A38:                 ; 0xa4a38
         MOV R4,bl_api_commobj_init
         MOV R5,bl_api_commobj_init_seg
         CALLS SEG Push_To_System_Stack, SOF Push_To_System_Stack
-        CALLS SEG KWP_Session_Setup, SOF KWP_Session_Setup
+        CALLS SEG KWP_Session_Reset, SOF KWP_Session_Reset
         MOV R4,#DATA16 0FFEEH
         MOV c_p3_max_kwp,R4
         MOV R12,#00H

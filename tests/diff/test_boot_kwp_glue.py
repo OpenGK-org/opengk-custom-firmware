@@ -3,7 +3,7 @@
 The flag words random (kwp_comms_flags bits 11, 15; bl_mode_status_flags
 bit 5). The programming session's restart: its callees (entering
 programming, the default baud rate, the receive buffers' reset, the
-application's KWP_Session_Setup) return at once and are watched, the
+application's KWP_Session_Reset) return at once and are watched, the
 security grant runs. The channels' set-up: the channel 0, 1, 2 or random,
 the handles 0-2 or random, the application's lookup (0A0418H) runs, the
 pending flags' set and clear and the restart are stubbed and watched (the
@@ -86,7 +86,7 @@ def request(rng):
     return v
 
 
-RESTART = ("BL_EnterProgrammingSession", "BL_Kline_InitBaud_Default", "KWP_Rx_Buffers_Reset", "KWP_Session_Setup")
+RESTART = ("BL_EnterProgrammingSession", "BL_Kline_InitBaud_Default", "KWP_Rx_Buffers_Reset", "KWP_Session_Reset")
 CH = (("CommObj_SetPendingByHandle", 1), ("CommObj_ClearPendingFlagByHandle", 1),
       ("KWP_Init_ProgrammingSession", 0))
 REQ_CALLEES = (("KWP_ServiceTable_Dispatch", 4), ("CommObj_Tp_SetTxData", 3), ("CommObj_Tp_Send", 3),
@@ -96,7 +96,7 @@ TESTS = [Case("KWP_Init_ProgrammingSession", flags, returns=(), runs=500,
          Case("KWP_Setup_CommChannels", channels, returns=(), runs=1500,
               watch=CH, stubs=tuple(n for n, _ in CH)),
          Case("KWP_ServiceTable_Dispatch", dispatch, returns=(), runs=2000,
-              watch=(("KWP_Svc_Permission_Gate", 2),), stubs=("KWP_Svc_Permission_Gate",)),
+              watch=(("KWP_App_Service_Dispatch", 2),), stubs=("KWP_App_Service_Dispatch",)),
          Case("KWP_Process_Request", request, returns=(), runs=3000, watch=REQ_CALLEES,
               stubs=tuple(n for n, _ in REQ_CALLEES)),
          Case("?KWP_Helper_ed26", lambda rng: {0xE7CE: bytes(rng.getrandbits(8) for _ in range(4))},

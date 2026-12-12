@@ -4,7 +4,7 @@
  * status and one received byte, then by bl_kline_proto_state (0E782H):
  *
  *   0     the wake byte 0E0H: the K-line at the session's rate (28A0H
- *         through BL_Sub_8C778), session 1, security from the flash's
+ *         through BL_Kline_GetAchievableBaudrate_Wrapper), session 1, security from the flash's
  *         flags, the timings' defaults, the request buffer at 0E559H, the
  *         CAN mailboxes 1/2 pending (or the application's hook at 0A041CH)
  *   1     a request's first byte (format: its length in the low 6 bits,
@@ -87,7 +87,7 @@ typedef unsigned long (*fn3l)(unsigned, unsigned, unsigned);
 static unsigned long baud(unsigned lo, unsigned hi)
 {
     if (IN_BOOT)
-        return BL_Sub_8C778(0, lo, hi);
+        return BL_Kline_GetAchievableBaudrate_Wrapper(0, lo, hi);
     return ((fn3l)FN(0x0024AUL))(0, lo, hi);
 }
 

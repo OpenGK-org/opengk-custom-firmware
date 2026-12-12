@@ -9,7 +9,7 @@ $INCLUDE (boot_syms.inc)
 
 PUBLIC  SpinHalt_a040c
 EXTERN  Prepare_BL_Entry:NEAR, NVM_Write_Hooked:NEAR, Resume_After_Flash:NEAR, CCP_Main_Task:NEAR
-EXTERN  Stop_All_Outputs:NEAR, KWP_CommObj_SetPending:NEAR, KWP_Session_Setup:NEAR, KWP_Svc_Permission_Gate:NEAR
+EXTERN  Stop_All_Outputs:NEAR, KWP_CommObj_SetPending:NEAR, KWP_Session_Reset:NEAR, KWP_App_Service_Dispatch:NEAR
 EXTERN  L_A58FA:NEAR, L_A5990:NEAR, L_A5A5A:NEAR, L_AFFFE:NEAR
 EXTERN  L_DEC96:NEAR, Nop_dec94:NEAR, Nop_dfc02:NEAR, Nop_dfc04:NEAR
 EXTERN  Pass_0_To_2:NEAR, Reset_ADCIC:NEAR, Init_ADC:NEAR
@@ -22,8 +22,8 @@ SpinHalt_a040c:
 
         ; far pointers to service and helper routines (KWP permission gate, session setup,
         ; NVM/CRC helpers called through Push_To_System_Stack, ...)
-        DW      SOF KWP_Svc_Permission_Gate, SEG KWP_Svc_Permission_Gate          ; 0xA0410
-        DW      SOF KWP_Session_Setup, SEG KWP_Session_Setup          ; 0xA0414
+        DW      SOF KWP_App_Service_Dispatch, SEG KWP_App_Service_Dispatch          ; 0xA0410
+        DW      SOF KWP_Session_Reset, SEG KWP_Session_Reset          ; 0xA0414
         DW      SOF Pass_0_To_2, SEG Pass_0_To_2          ; 0xA0418
         DW      SOF KWP_CommObj_SetPending, SEG KWP_CommObj_SetPending          ; 0xA041C
         DW      SOF Nop_dfc02, SEG Nop_dfc02          ; 0xA0420

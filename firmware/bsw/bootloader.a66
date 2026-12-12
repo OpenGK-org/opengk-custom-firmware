@@ -277,7 +277,7 @@ EXTERN ?KWP_Helper_db92:FAR       ; firmware/bsw/boot_kwp_session.c
 EXTERN KWP_Rx_Buffers_Reset:FAR       ; firmware/bsw/boot_kwp_session.c
 EXTERN KWP_BL_SID_20_StopDiagnosticSession:FAR       ; firmware/bsw/boot_kwp_session.c
 EXTERN KWP_BL_SID_82_StopCommunication:FAR       ; firmware/bsw/boot_kwp_session.c
-EXTERN BL_Sub_8C778:FAR       ; firmware/bsw/boot_stubs.c
+EXTERN BL_Kline_GetAchievableBaudrate_Wrapper:FAR       ; firmware/bsw/boot_stubs.c
 EXTERN BL_Kline_SetBaudrate_Wrapper:FAR       ; firmware/bsw/boot_stubs.c
 EXTERN q_BL_Kline_BaudSelect_w:FAR       ; firmware/bsw/boot_stubs.c
 EXTERN q_BL_Kline_GetChannelStatus:FAR       ; firmware/bsw/boot_stubs.c
@@ -1519,7 +1519,7 @@ shared_rets_8b4a4:
 ; ---- q_BL_Kline_RxByte_ToBuf (@0x8c766): C since 2026-12-08, firmware/bsw/boot_kline_drv.c
 
 
-; ---- BL_Sub_8C778 (@0x8c778): C since 2026-12-08, firmware/bsw/boot_stubs.c
+; ---- BL_Kline_GetAchievableBaudrate_Wrapper (@0x8c778): C since 2026-12-08, firmware/bsw/boot_stubs.c
 
 
 ; ---- BL_Kline_SetBaudrate_Wrapper (@0x8c790): C since 2026-12-08, firmware/bsw/boot_stubs.c

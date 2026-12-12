@@ -207,8 +207,8 @@ bl_api_process_req           EQU  0022EH
 bl_api_process_req_seg       EQU  00230H
 bl_api_session_tick          EQU  00232H
 bl_api_session_tick_seg      EQU  00234H
-bl_api_sub_8c778             EQU  0024AH
-bl_api_sub_8c778_seg         EQU  0024CH
+bl_api_get_baud              EQU  0024AH
+bl_api_get_baud_seg          EQU  0024CH
 bl_api_set_baud              EQU  0024EH
 bl_api_set_baud_seg          EQU  00250H
 bl_api_rx_err_irq            EQU  00252H

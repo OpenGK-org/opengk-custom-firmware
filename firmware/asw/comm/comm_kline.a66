@@ -1,22 +1,38 @@
 ; asw/comm/comm_kline.a66
-; K-line protocol init, KWP session setup, P3 timeout and security-access grant.
+; The application's side of the KWP session, around the bootloader's KWP stack (page 0's entry
+; table, bl_api_*), which runs these too while it is in charge (bl_mode_status_flags bit 5): then
+; it calls its own routines directly.
+;
+; KWP_Session_Reset (at start-up from CCP_Main_Task, on the P3 timeout, and as page 0's table
+; entry 0A0414H for the bootloader) returns to the default session: kwp_session_state 1 for the
+; reset, the timings (thresholds 19H and 37H, P3 1388H), the request buffer at 0E559H (0FFH
+; long), the security levels the flash grants (App_SecAccess_GrantFromFlashFlags), the memory
+; request's pointers and address size 3, the bootloader's programming-session entry, the K-line
+; (KWP_KLine_Init) and the communication objects. KWP_KLine_Init sets the K-line's rate (the
+; reload for 0F0H, the bootloader's get-baud and set-baud) and its receive and error interrupts.
+;
+; KWP_P3_Timeout_Check (a scheduler task) ends a running session (kwp_comms_flags bit 8) once
+; kwp_timing_counter reaches kwp_session_p3_timeout, between the application's hooks at 0A0420H and
+; 0A0424H. KWP_Session_Tick_Task (a scheduler task) runs the bootloader's session tick on the
+; application's session table at 0A2A56H. KWP_Set_CommsFlags (no caller found) marks a session
+; running and resets the request buffers by kwp_session_state.
+;
+; App_SecAccess_GrantFromFlashFlags: the security levels unlocked from the start, by the flash's
+; bytes at 3FBEH (the Siemens level: 03H when erased, else 01H) and 3E00H (the Hyundai level, 04H
+; when erased).
 $MOD167
 $SEGMENTED
 $INCLUDE (REG167.INC)
 $INCLUDE (zone_syms.inc)
 $INCLUDE (boot_syms.inc)
 
-PUBLIC  App_SecAccess_GrantFromFlashFlags, BL_KLine_ProtoInit, KWP_P3_Timeout_Check, KWP_Session_Setup, KWP_Set_CommsFlags, Tail_rt_callfar_via_r5r4_f0e
+PUBLIC  App_SecAccess_GrantFromFlashFlags, KWP_KLine_Init, KWP_P3_Timeout_Check, KWP_Session_Reset, KWP_Set_CommsFlags, KWP_Session_Tick_Task
 EXTERN  KWP_Set_Buffer:NEAR, Reset_kwp_req_ptr_c98:NEAR, Reset_kwp_req_ptr_e34:NEAR
 
 S_COMM_KLINE SECTION CODE
 
-; ======== BL_KLine_ProtoInit  (@0xdee52) ========
-        ; ------------------------------------------------------------
-        ; OEM (verified by bl_/kwp_ output signals): Bootloader K-line protocol init: bl_prog_comm_flags /
-        ; bl_kline_proto_state / bl_kline_baud_reload.
-        ; ------------------------------------------------------------
-BL_KLine_ProtoInit:
+; ======== KWP_KLine_Init  (@0xdee52) ========
+KWP_KLine_Init:
         MOV bl_prog_comm_flags,ZEROS
         MOVB bl_kline_proto_state,ZEROS
         JNB bl_mode_status_flags.05H,L_DEE74
@@ -28,7 +44,7 @@ L_DEE66:                 ; 0xdee66
 L_DEE68:                 ; 0xdee68
         MOV R13,#DATA16 000F0H
         MOV R14,#00H
-        CALLS SEG BL_Sub_8C778, SOF BL_Sub_8C778
+        CALLS SEG BL_Kline_GetAchievableBaudrate_Wrapper, SOF BL_Kline_GetAchievableBaudrate_Wrapper
         JMPR cc_UC,L_DEE94
 L_DEE74:                 ; 0xdee74
         JNB bl_mode_status_flags.05H,L_DEE7C
@@ -40,8 +56,8 @@ L_DEE7E:                 ; 0xdee7e
         MOV R13,#DATA16 000F0H
         MOV R14,#00H
         EXTP #00H, #02H
-        MOV R4,bl_api_sub_8c778
-        MOV R5,bl_api_sub_8c778_seg
+        MOV R4,bl_api_get_baud
+        MOV R5,bl_api_get_baud_seg
         CALLS SEG rt_callfar_via_r5r4, SOF rt_callfar_via_r5r4
 L_DEE94:                 ; 0xdee94
         MOV bl_kline_baud_reload_lo,R4
@@ -96,8 +112,8 @@ L_DEEFA:                 ; 0xdeefa
 L_DEF0C:                 ; 0xdef0c
         RETS
 
-; ======== Tail_rt_callfar_via_r5r4_f0e  (@0xdef0e) ========
-Tail_rt_callfar_via_r5r4_f0e:
+; ======== KWP_Session_Tick_Task  (@0xdef0e) ========
+KWP_Session_Tick_Task:
         MOV R12,#DATA16 02A56H
         MOV R13,#DATA16 00028H
         EXTP #00H, #02H
@@ -107,10 +123,6 @@ Tail_rt_callfar_via_r5r4_f0e:
         RETS
 
 ; ======== KWP_P3_Timeout_Check  (@0xdef28) ========
-        ; ------------------------------------------------------------
-        ; While a session runs: the application's hooks around it (0A0420H, 0A0424H, unless called from
-        ; the bootloader), and the session ended once kwp_timing_counter reaches its P3 timeout.
-        ; ------------------------------------------------------------
 KWP_P3_Timeout_Check:
         JNB kwp_comms_flags.08H,L_DEF62
         JB bl_mode_status_flags.05H,L_DEF3C
@@ -121,7 +133,7 @@ L_DEF3C:                 ; 0xdef3c
         MOV R4,kwp_timing_counter
         CMP R4,kwp_session_p3_timeout
         JMPR cc_C,L_DEF52
-        CALLS SEG KWP_Session_Setup, SOF KWP_Session_Setup
+        CALLS SEG KWP_Session_Reset, SOF KWP_Session_Reset
         MOV R4,#DATA16 0FFEEH
         MOV c_p3_max_kwp,R4
 L_DEF52:                 ; 0xdef52
@@ -132,12 +144,8 @@ L_DEF52:                 ; 0xdef52
 L_DEF62:                 ; 0xdef62
         RETS
 
-; ======== KWP_Session_Setup  (@0xdef64) ========
-        ; ------------------------------------------------------------
-        ; OEM (verified by bl_/kwp_ output signals): KWP diagnostic session setup: kwp_session_state /
-        ; kwp_comms_flags / kwp_timing_counter.
-        ; ------------------------------------------------------------
-KWP_Session_Setup:
+; ======== KWP_Session_Reset  (@0xdef64) ========
+KWP_Session_Reset:
         BSET kwp_comms_flags.09H
         MOV kwp_timing_counter,ZEROS
         MOVB RL4,#01H
@@ -172,16 +180,13 @@ KWP_Session_Setup:
         MOV R4,bl_api_enter_prog
         MOV R5,bl_api_enter_prog_seg
         CALLS SEG rt_callfar_via_r5r4, SOF rt_callfar_via_r5r4
-        CALLS SEG BL_KLine_ProtoInit, SOF BL_KLine_ProtoInit
+        CALLS SEG KWP_KLine_Init, SOF KWP_KLine_Init
         CALLS SEG KWP_Set_Buffer, SOF KWP_Set_Buffer
         BCLR kwp_comms_flags.08H
         MOVB kwp_session_state,ZEROS
         RETS
 
 ; ======== KWP_Set_CommsFlags  (@0xdeff6) ========
-        ; ------------------------------------------------------------
-        ; OEM (verified by bl_/kwp_ output signals): Set KWP comms flags kwp_comms_flags.
-        ; ------------------------------------------------------------
 KWP_Set_CommsFlags:
         BSET kwp_comms_flags.09H
         BSET kwp_comms_flags.08H

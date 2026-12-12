@@ -525,8 +525,8 @@ EXTERN  Set_lv_cam_ad_di_ivvt:NEAR, Task_LSH_Down:NEAR, Set_lv_cam_ad_di_ivvt_b5
 EXTERN  Set_lv_cam_ad_di_ivvt_b64b:NEAR, Set_lv_cdn_diag_maf_dif_ch_int:NEAR, Set_lv_cp_set_close_d050:NEAR, Set_lv_cp_set_close_d052:NEAR
 EXTERN  Set_lv_crk_tooth_err:NEAR, Task_Inputs_Act:NEAR, Task_TQ_Limits:NEAR, Task_TQ_Clu:NEAR
 EXTERN  Set_lv_maf_trim:NEAR, Set_lv_n_max_isa_err:NEAR, Set_t_vs_min_diag:NEAR, Task_LSH_Up_PWM:NEAR
-EXTERN  Tail_rt_callfar_via_r5r4_c98:NEAR, Tail_rt_callfar_via_r5r4_d22:NEAR, Tail_rt_callfar_via_r5r4_d36:NEAR, Tail_rt_callfar_via_r5r4_d4c:NEAR
-EXTERN  Tail_rt_callfar_via_r5r4_d7a:NEAR, Tail_rt_callfar_via_r5r4_e06:NEAR, Tail_rt_callfar_via_r5r4_e1a:NEAR, Tail_rt_callfar_via_r5r4_f0e:NEAR
+EXTERN  KWP_Penalty_Tick_Task:NEAR, KWP_Ch0_Reset_Rx:NEAR, KWP_Ch0_Resp_Flush:NEAR, KWP_Ch1_Std_Session:NEAR
+EXTERN  KWP_Ch1_Reset_Rx:NEAR, KWP_Ch2_Reset_Rx:NEAR, KWP_Process_Req_Task:NEAR, KWP_Session_Tick_Task:NEAR
 EXTERN  Task_AirPath_ISA:NEAR, Task_COP_IGA_TI:NEAR, Task_IV_Combustion:NEAR, Task_Idle_Gear:NEAR
 EXTERN  Task_SpeedLimit_Loss:NEAR, Task_TI_Reset:NEAR, Task_TQI_Coord:NEAR, Task_TQ_Control:NEAR
 EXTERN  Task_TqConverter:NEAR, return_error_code_0x31_out_of_range:NEAR, tco_sub_St0_Idle:NEAR, tco_sub_St1_IS1_Deb:NEAR
@@ -2001,10 +2001,10 @@ T_A2158:
         DW      SOF Calc_Seg_T_Mes, SEG Calc_Seg_T_Mes          ; 0xA22DC
         DW      SOF DiagCP_Task_Group, SEG DiagCP_Task_Group          ; 0xA22E0
         DW      SOF DiagCP_Evap_Counters, SEG DiagCP_Evap_Counters          ; 0xA22E4
-        DW      SOF Tail_rt_callfar_via_r5r4_e1a, SEG Tail_rt_callfar_via_r5r4_e1a          ; 0xA22E8
-        DW      SOF Tail_rt_callfar_via_r5r4_f0e, SEG Tail_rt_callfar_via_r5r4_f0e          ; 0xA22EC
+        DW      SOF KWP_Process_Req_Task, SEG KWP_Process_Req_Task          ; 0xA22E8
+        DW      SOF KWP_Session_Tick_Task, SEG KWP_Session_Tick_Task          ; 0xA22EC
         DW      SOF KWP_P3_Timeout_Check, SEG KWP_P3_Timeout_Check          ; 0xA22F0
-        DW      SOF Tail_rt_callfar_via_r5r4_c98, SEG Tail_rt_callfar_via_r5r4_c98          ; 0xA22F4
+        DW      SOF KWP_Penalty_Tick_Task, SEG KWP_Penalty_Tick_Task          ; 0xA22F4
         DW      SOF Diag_DTC_CPS, SEG Diag_DTC_CPS          ; 0xA22F8
         DW      SOF SMARTRA_comms_timeout_monitor, SEG SMARTRA_comms_timeout_monitor          ; 0xA22FC
         DW      SOF Imob_CmdFail_WarnLamp, SEG Imob_CmdFail_WarnLamp          ; 0xA2300
@@ -2335,19 +2335,19 @@ T_A25E4:
         DB      0C1H,081H,081H,080H,040H,040H,058H,0E5H,004H,001H,001H,000H,019H,0F5H,007H,000H
         DB      000H,000H,001H,001H,000H,000H,006H,000H,010H,000H,001H,000H,000H,000H,000H,000H
         DB      000H,000H
-        DW      SOF Tail_rt_callfar_via_r5r4_d36, SEG Tail_rt_callfar_via_r5r4_d36          ; 0xA2812
+        DW      SOF KWP_Ch0_Resp_Flush, SEG KWP_Ch0_Resp_Flush          ; 0xA2812
         DW      SOF shared_rets_8b4a4, SEG shared_rets_8b4a4          ; 0xA2816
-        DW      SOF Tail_rt_callfar_via_r5r4_d22, SEG Tail_rt_callfar_via_r5r4_d22          ; 0xA281A
+        DW      SOF KWP_Ch0_Reset_Rx, SEG KWP_Ch0_Reset_Rx          ; 0xA281A
         DB      000H,000H
         DB      002H,008H,006H,000H,01FH,000H,001H,000H,000H,000H,000H,000H,000H,000H
         DW      SOF KWP_Tx_Setup, SEG KWP_Tx_Setup          ; 0xA282E
-        DW      SOF Tail_rt_callfar_via_r5r4_d4c, SEG Tail_rt_callfar_via_r5r4_d4c          ; 0xA2832
-        DW      SOF Tail_rt_callfar_via_r5r4_d7a, SEG Tail_rt_callfar_via_r5r4_d7a          ; 0xA2836
+        DW      SOF KWP_Ch1_Std_Session, SEG KWP_Ch1_Std_Session          ; 0xA2832
+        DW      SOF KWP_Ch1_Reset_Rx, SEG KWP_Ch1_Reset_Rx          ; 0xA2836
         DB      000H,0FFH,000H,000H,001H,000H
         DB      001H,000H,001H,001H,000H,000H,000H,000H,000H,000H
         DW      SOF KWP_Comms_Tick, SEG KWP_Comms_Tick          ; 0xA284A
         DW      SOF shared_rets_8b4a4, SEG shared_rets_8b4a4          ; 0xA284E
-        DW      SOF Tail_rt_callfar_via_r5r4_e06, SEG Tail_rt_callfar_via_r5r4_e06          ; 0xA2852
+        DW      SOF KWP_Ch2_Reset_Rx, SEG KWP_Ch2_Reset_Rx          ; 0xA2852
         DB      006H,002H,000H,000H,0FFH,0FFH,0FFH,0FFH,007H,002H
         DB      001H,000H,0FFH,0FFH,0FFH,0FFH,008H,002H,002H,000H,0FFH,0FFH,0FFH,0FFH,003H,003H
         DB      000H,002H,002H,028H,028H,000H,056H,028H,028H,000H,0F6H,027H,028H,000H,0C2H,0F8H

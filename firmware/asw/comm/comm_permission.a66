@@ -1,12 +1,21 @@
 ; asw/comm/comm_permission.a66
-; KWP service permission gate and response buffer copy.
+; KWP_App_Service_Dispatch, page 0's table entry 0A0410H, which the bootloader's dispatch runs
+; before its own: in the application's service table (R12/R13 its descriptor: +1 the record
+; count, +2 a record's length, +8 the records) the record for kwp_record_fmt, its permission
+; checked by the bootloader's KWP_Check_ServicePermission (the record's +5) and its handler (+0)
+; run when kwp_nrc stays 0, kwp_comms_flags bit 15 telling the bootloader to skip its table. RL6 1
+; when a record matched.
+;
+; KWP_Penalty_Tick_Task (a scheduler task) runs the bootloader's security-access penalty timer.
+; KWP_Copy_Resp_Buffer (no caller found): for each of the first n words at R12 + 2 (n the first,
+; at most R13), the byte at that address copied to its low 14 bits.
 $MOD167
 $SEGMENTED
 $INCLUDE (REG167.INC)
 $INCLUDE (zone_syms.inc)
 $INCLUDE (boot_syms.inc)
 
-PUBLIC  KWP_Copy_Resp_Buffer, KWP_Svc_Permission_Gate, Nop_dfc04, Tail_rt_callfar_via_r5r4_c98
+PUBLIC  KWP_Copy_Resp_Buffer, KWP_App_Service_Dispatch, Nop_dfc04, KWP_Penalty_Tick_Task
 
 S_COMM_PERMISSION SECTION CODE
 
@@ -14,12 +23,8 @@ S_COMM_PERMISSION SECTION CODE
 Nop_dfc04:
         RETS
 
-; ======== KWP_Svc_Permission_Gate  (@0xdfc06) ========
-        ; ------------------------------------------------------------
-        ; OEM (verified by bl_/kwp_ output signals): KWP service permission gate: KWP_Check_ServicePermission
-        ; + kwp_comms_flags.
-        ; ------------------------------------------------------------
-KWP_Svc_Permission_Gate:
+; ======== KWP_App_Service_Dispatch  (@0xdfc06) ========
+KWP_App_Service_Dispatch:
         MOV [-R0],R13
         MOV [-R0],R12
         MOV [-R0],R9
@@ -86,8 +91,8 @@ L_DFC8C:                 ; 0xdfc8c
         ADD R0,#04H
         RETS
 
-; ======== Tail_rt_callfar_via_r5r4_c98  (@0xdfc98) ========
-Tail_rt_callfar_via_r5r4_c98:
+; ======== KWP_Penalty_Tick_Task  (@0xdfc98) ========
+KWP_Penalty_Tick_Task:
         EXTP #00H, #02H
         MOV R4,bl_api_penalty_tick
         MOV R5,bl_api_penalty_tick_seg
@@ -95,9 +100,6 @@ Tail_rt_callfar_via_r5r4_c98:
         RETS
 
 ; ======== KWP_Copy_Resp_Buffer  (@0xdfcaa) ========
-        ; ------------------------------------------------------------
-        ; OEM (verified): KWP response buffer copy/format helper (R12 the source buffer).
-        ; ------------------------------------------------------------
 KWP_Copy_Resp_Buffer:
         MOV [-R0],R9
         MOV R14,[R12+]

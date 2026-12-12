@@ -63,7 +63,7 @@ typedef unsigned long (*fn3l)(unsigned, unsigned, unsigned);
 static unsigned long baud_for(unsigned lo, unsigned hi)
 {
     if (IN_BOOT)
-        return BL_Sub_8C778(0, lo, hi);
+        return BL_Kline_GetAchievableBaudrate_Wrapper(0, lo, hi);
     return ((fn3l)FN(0x0024AUL))(0, lo, hi);
 }
 
@@ -196,7 +196,7 @@ void KWP_BL_SID_20_StopDiagSession_progB(void)
     B(kwp_timing_thr_a__addr) = 0x19;
     (void)DRIVER_RDY;                   /* both branches the same */
     if (IN_BOOT)
-        r = BL_Sub_8C778(0, 0x28A0, 0);
+        r = BL_Kline_GetAchievableBaudrate_Wrapper(0, 0x28A0, 0);
     else
         r = ((fn3l)FN(0x0024AUL))(0, 0x28A0, 0);
     RELOAD_LO = (unsigned)r;

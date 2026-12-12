@@ -1,18 +1,30 @@
 ; asw/comm/comm_callfar.a66
-; KWP transmit setup and comms tick, plus far-call trampolines.
+; The application's callbacks for the bootloader's three KWP communication channels (their
+; descriptors around 0A2812H-0A2852H, R12 the channel), each calling a bootloader entry (page
+; 0's table, bl_api_*): channel 0 KWP_Ch0_Resp_Flush and KWP_Ch0_Reset_Rx; channel 1 KWP_Tx_Setup
+; (the programming session's entry), KWP_Ch1_Std_Session and KWP_Ch1_Reset_Rx; channel 2
+; KWP_Comms_Tick and KWP_Ch2_Reset_Rx. Unless kwp_prog_flags bit 9 or 14 or kwp_comms_flags bit
+; 11 is set, KWP_Comms_Tick submits the request at 0E558H to the transport layer (in session state
+; 0, or with its bit 1); a TesterPresent (3EH 80H, no response) restarts the session's timing
+; (kwp_comms_flags bit 9, kwp_timing_counter), anything else enters the programming session's
+; entry for channel 2.
+;
+; KWP_Process_Req_Task (a scheduler task) has the bootloader process a request with the
+; application's table at 0A2A4AH. Reset_kwp_req_ptr_e34 resets the request buffer (0E559H, 0FFH
+; long) and bl_prog_comm_flags.
 $MOD167
 $SEGMENTED
 $INCLUDE (REG167.INC)
 $INCLUDE (zone_syms.inc)
 $INCLUDE (boot_syms.inc)
 
-PUBLIC  KWP_Comms_Tick, KWP_Tx_Setup, Reset_kwp_req_ptr_e34, Tail_rt_callfar_via_r5r4_d22, Tail_rt_callfar_via_r5r4_d36, Tail_rt_callfar_via_r5r4_d4c
-PUBLIC  Tail_rt_callfar_via_r5r4_d7a, Tail_rt_callfar_via_r5r4_e06, Tail_rt_callfar_via_r5r4_e1a
+PUBLIC  KWP_Comms_Tick, KWP_Tx_Setup, Reset_kwp_req_ptr_e34, KWP_Ch0_Reset_Rx, KWP_Ch0_Resp_Flush, KWP_Ch1_Std_Session
+PUBLIC  KWP_Ch1_Reset_Rx, KWP_Ch2_Reset_Rx, KWP_Process_Req_Task
 
 S_COMM_CALLFAR SECTION CODE
 
-; ======== Tail_rt_callfar_via_r5r4_d22  (@0xded22) ========
-Tail_rt_callfar_via_r5r4_d22:
+; ======== KWP_Ch0_Reset_Rx  (@0xded22) ========
+KWP_Ch0_Reset_Rx:
         MOV R12,#00H
         EXTP #00H, #02H
         MOV R4,bl_api_reset_rx
@@ -20,8 +32,8 @@ Tail_rt_callfar_via_r5r4_d22:
         CALLS SEG rt_callfar_via_r5r4, SOF rt_callfar_via_r5r4
         RETS
 
-; ======== Tail_rt_callfar_via_r5r4_d36  (@0xded36) ========
-Tail_rt_callfar_via_r5r4_d36:
+; ======== KWP_Ch0_Resp_Flush  (@0xded36) ========
+KWP_Ch0_Resp_Flush:
         MOV R12,#00H
         MOV R13,#00H
         EXTP #00H, #02H
@@ -30,8 +42,8 @@ Tail_rt_callfar_via_r5r4_d36:
         CALLS SEG rt_callfar_via_r5r4, SOF rt_callfar_via_r5r4
         RETS
 
-; ======== Tail_rt_callfar_via_r5r4_d4c  (@0xded4c) ========
-Tail_rt_callfar_via_r5r4_d4c:
+; ======== KWP_Ch1_Std_Session  (@0xded4c) ========
+KWP_Ch1_Std_Session:
         MOV R12,#01H
         EXTP #00H, #02H
         MOV R4,bl_api_std_session
@@ -40,10 +52,6 @@ Tail_rt_callfar_via_r5r4_d4c:
         RETS
 
 ; ======== KWP_Tx_Setup  (@0xded60) ========
-        ; ------------------------------------------------------------
-        ; OEM (verified by bl_/kwp_ output signals): KWP transmit setup: kwp_commobj_handle_tx /
-        ; kwp_prog_flags.
-        ; ------------------------------------------------------------
 KWP_Tx_Setup:
         MOVB kwp_commobj_handle_tx,ZEROS
         BCLR kwp_prog_flags.07H
@@ -54,8 +62,8 @@ KWP_Tx_Setup:
         CALLS SEG rt_callfar_via_r5r4, SOF rt_callfar_via_r5r4
         RETS
 
-; ======== Tail_rt_callfar_via_r5r4_d7a  (@0xded7a) ========
-Tail_rt_callfar_via_r5r4_d7a:
+; ======== KWP_Ch1_Reset_Rx  (@0xded7a) ========
+KWP_Ch1_Reset_Rx:
         MOV R12,#01H
         EXTP #00H, #02H
         MOV R4,bl_api_reset_rx
@@ -64,10 +72,6 @@ Tail_rt_callfar_via_r5r4_d7a:
         RETS
 
 ; ======== KWP_Comms_Tick  (@0xded8e) ========
-        ; ------------------------------------------------------------
-        ; OEM (verified by bl_/kwp_ output signals): KWP comms tick: kwp_comms_flags / kwp_timing_counter / tx
-        ; handle.
-        ; ------------------------------------------------------------
 KWP_Comms_Tick:
         MOV [-R0],R6
         MOVB RL6,#00H
@@ -115,8 +119,8 @@ L_DEE02:                 ; 0xdee02
         MOV R6,[R0+]
         RETS
 
-; ======== Tail_rt_callfar_via_r5r4_e06  (@0xdee06) ========
-Tail_rt_callfar_via_r5r4_e06:
+; ======== KWP_Ch2_Reset_Rx  (@0xdee06) ========
+KWP_Ch2_Reset_Rx:
         MOV R12,#02H
         EXTP #00H, #02H
         MOV R4,bl_api_reset_rx
@@ -124,8 +128,8 @@ Tail_rt_callfar_via_r5r4_e06:
         CALLS SEG rt_callfar_via_r5r4, SOF rt_callfar_via_r5r4
         RETS
 
-; ======== Tail_rt_callfar_via_r5r4_e1a  (@0xdee1a) ========
-Tail_rt_callfar_via_r5r4_e1a:
+; ======== KWP_Process_Req_Task  (@0xdee1a) ========
+KWP_Process_Req_Task:
         MOV R12,#DATA16 02A4AH
         MOV R13,#DATA16 00028H
         EXTP #00H, #02H

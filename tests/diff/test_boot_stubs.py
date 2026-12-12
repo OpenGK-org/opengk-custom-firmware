@@ -61,4 +61,4 @@ TESTS = [Case("BL_Set_fd00_bit10", returns=(), runs=50),
          stub("q_BL_Kline_GetChannelStatus", "BL_KLINE_GETCHANNELSTATUS", returns=("R4", "R5"), run=True),
          stub("q_BL_Kline_BaudSelect_w", "Q_BL_KLINE_BAUDSELECT"),
          stub("BL_Kline_SetBaudrate_Wrapper", "BL_KLINE_SETBAUDRATE", run=True),
-         stub("BL_Sub_8C778", "BL_KLINE_GETACHIEVABLEBAUDRATE", returns=("R4", "R5"), run=True)]
+         stub("BL_Kline_GetAchievableBaudrate_Wrapper", "BL_KLINE_GETACHIEVABLEBAUDRATE", returns=("R4", "R5"), run=True)]

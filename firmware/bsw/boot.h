@@ -127,7 +127,7 @@ unsigned char _near BL_Transfer_Finalize(void) __asm__("BL_TRANSFER_FINALIZE");
 void BL_Flash_ClearDriverReady(void) __asm__("BL_FLASH_CLEARDRIVERREADY");
 void BL_Kline_SetBaudrate_Wrapper(unsigned a, unsigned b, unsigned c)
     __asm__("BL_KLINE_SETBAUDRATE_WRAPPER");
-unsigned long BL_Sub_8C778(unsigned a, unsigned b, unsigned c) __asm__("BL_SUB_8C778");
+unsigned long BL_Kline_GetAchievableBaudrate_Wrapper(unsigned a, unsigned b, unsigned c) __asm__("BL_KLINE_GETACHIEVABLEBAUDRATE_WRAPPER");
 void KWP_Set_TimingCounter_22(void) __asm__("KWP_SET_TIMINGCOUNTER_22");
 unsigned long q_BL_Kline_GetChannelStatus(unsigned a) __asm__("Q_BL_KLINE_GETCHANNELSTATUS");
 

@@ -240,7 +240,7 @@ void BL_Kline_InitBaud_Default(void)
     bl_prog_comm_flags = 0;
     B(bl_kline_proto_state__addr) = 0;
     if (IN_BOOT)
-        r = BL_Sub_8C778(0, 0xF0, 0);
+        r = BL_Kline_GetAchievableBaudrate_Wrapper(0, 0xF0, 0);
     else
         r = ((fn3l)FN(0x0024AUL))(0, 0xF0, 0);
     W(bl_kline_baud_reload_lo__addr) = (unsigned)r;
