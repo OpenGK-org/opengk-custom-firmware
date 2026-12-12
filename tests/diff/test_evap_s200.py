@@ -3,7 +3,7 @@
 The NVM block (nvm_blk_off/f892) is in RAM (page 3, 0D400H; the offset's bits
 14/15 either way): 14 counter bytes at 200H mostly with their xor_routine
 sum at 20EH (see test_mem_cppwm); the reset switch 0 or 1. The save compares
-every elevated write (watch, with the sum in its stack word; bl_exec_src_ptr
+every elevated write (watch, with the sum in its stack word; flash_src
 is left out: the C's stack frame is not the assembly's). The counters at
 0FEH, 0FFH or random; the diagnosis state on each tested value; idle time,
 ambient, coolant, start time and the interruption flags around their limits

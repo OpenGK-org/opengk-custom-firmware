@@ -6,7 +6,7 @@
 
 ; ------------------------------------------------------------
 ; (unclassified) RAM/paged global @0x90000 [ram]
-; W:{BL_Flash_RamDriver_CopyExecWipe,Elevated_Write_Routine}  R:{BL_Set_ExecMagic_Full}
+; W:{BL_Flash_Erase,BL_Flash_Write}  R:{CCP_Store_Cal_Page}
 ; ------------------------------------------------------------
 g_90000                              EQU  090000H   ; 148 byte(s)
 g_90004                              EQU  090004H   ; 1 byte(s)
@@ -28534,17 +28534,17 @@ ldp_n_grd_tq_i_is                            EQU  090F76H   ; 2 byte(s)
 ldp_n_grd_tq_i_is_pts                    EQU  090F77H   ; 1 byte(s)  [OpenGK inferred axis] ldp_n_grd_tq_i_is_pts (from ip_tq_i_is)
 
 ; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90f7a [ram]  W:{-}  R:{BL_Set_ExecParams,CCP_Validate_Program}
+; (likely) RAM/paged global @0x90f7a [ram]  W:{-}  R:{CCP_Store_Resume,CCP_Load_Resume}
 ; ------------------------------------------------------------
 ccp_90f7a                            EQU  090F7AH   ; 2 byte(s)
 
 ; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90f7c [ram]  W:{-}  R:{BL_Set_ExecParams,CCP_Validate_Program}
+; (likely) RAM/paged global @0x90f7c [ram]  W:{-}  R:{CCP_Store_Resume,CCP_Load_Resume}
 ; ------------------------------------------------------------
 ccp_90f7c                            EQU  090F7CH   ; 2 byte(s)
 
 ; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90f7e [ram]  W:{-}  R:{BL_Set_ExecParams,CCP_Validate_Program}
+; (likely) RAM/paged global @0x90f7e [ram]  W:{-}  R:{CCP_Store_Resume,CCP_Load_Resume}
 ; ------------------------------------------------------------
 ccp_90f7e                            EQU  090F7EH   ; 2 byte(s)
 ;@a2l AXIS UBYTE n=6 conv=cv_degc_3 input=tia "axis: TIA"

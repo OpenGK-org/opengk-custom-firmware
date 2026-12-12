@@ -137,10 +137,10 @@ kwp_commobj_handle_tx  EQU  0E78FH
 secacc_penalty_delay   EQU  0E79AH
 secacc_lockout_flags   EQU  0E79DH
 bl_selftest            EQU  0E79EH
-bl_exec_addr_lo        EQU  0E7A0H
-bl_exec_addr_hi        EQU  0E7A2H
-bl_exec_src_ptr        EQU  0E7A4H
-bl_exec_len            EQU  0E7A6H
+flash_dst_lo           EQU  0E7A0H
+flash_dst_hi           EQU  0E7A2H
+flash_src              EQU  0E7A4H
+flash_len              EQU  0E7A6H
 bl_erase_ms            EQU  0E7A8H
 bl_tail_t1_mark        EQU  0E7AAH
 bl_tail_period         EQU  0E7ACH
@@ -153,10 +153,10 @@ kwp_e7b3               EQU  0E7B3H
 bl_op_size_hi          EQU  0E7B4H
 kwp_e7b5               EQU  0E7B5H
 bl_selftest_2          EQU  0E7B8H
-bl_exec_arm_magic      EQU  0E7BCH
-bl_exec_magic_b1       EQU  0E7BDH
-bl_exec_magic_b2       EQU  0E7BEH
-bl_exec_magic_b3       EQU  0E7BFH
+flash_key_0            EQU  0E7BCH
+flash_key_1            EQU  0E7BDH
+flash_key_2            EQU  0E7BEH
+flash_key_3            EQU  0E7BFH
 bl_prog_state          EQU  0E7C1H
 secacc_fail_count      EQU  0E7C2H
 bl_entry_refused       EQU  0E7C3H
@@ -189,8 +189,8 @@ PUBLIC BL_FlashDriver_RamImage_Erase
 PUBLIC BL_FlashDriver_RamImage_Rets
 PUBLIC BL_FlashDriver_RamImage_End
 EXTERN OGK_KwpProgrammingReceive:FAR
-EXTERN BL_Flash_RamDriver_CopyExecWipe:FAR       ; firmware/bsw/boot_flash.c
-EXTERN Elevated_Write_Routine:FAR       ; firmware/bsw/boot_flash.c
+EXTERN BL_Flash_Erase:FAR       ; firmware/bsw/boot_flash.c
+EXTERN BL_Flash_Write:FAR       ; firmware/bsw/boot_flash.c
 EXTERN CommObj_InitMailboxByHandle:FAR       ; firmware/bsw/boot_commobj.c
 EXTERN CommObj_Tp_OnRxFrame:FAR       ; firmware/bsw/boot_commobj.c
 EXTERN CommObj_Service_All:FAR       ; firmware/bsw/boot_commobj.c
@@ -740,10 +740,10 @@ L_8366:              ; 0x88366
 L_836C:              ; 0x8836c
         JMPI cc_UC,[R4]  ;@reloc-ok cstart helper returning through R4: its callers pass SOF labels
 
-; ---- Elevated_Write_Routine (@0x8836e): C since 2026-12-09, firmware/bsw/boot_flash.c
+; ---- BL_Flash_Write (@0x8836e): C since 2026-12-09, firmware/bsw/boot_flash.c
 
 
-; ---- BL_Flash_RamDriver_CopyExecWipe (@0x8854e): C since 2026-12-09, firmware/bsw/boot_flash.c
+; ---- BL_Flash_Erase (@0x8854e): C since 2026-12-09, firmware/bsw/boot_flash.c
 
 
 ; ---- Elevated_Write_Routine_Wrapper (@0x8869a): C since 2026-12-08, firmware/bsw/boot_flash.c
@@ -819,7 +819,7 @@ L_836C:              ; 0x8836c
 ; ---- BL_Flash_GuardStub_RetOk_8 (@0x8912c): C since 2026-12-08, firmware/bsw/boot_flash.c
 
         ; ------------------------------------------------------------
-        ; (unclassified) on-chip RAM global @0x89130  W:{-}  R:{Elevated_Write_Routine}
+        ; (unclassified) on-chip RAM global @0x89130  W:{-}  R:{BL_Flash_Write}
         ; ------------------------------------------------------------
         ; data @0x89130 (2 bytes)
 BL_FlashDriver_RamImage_Program: ; 0x89130
@@ -829,7 +829,7 @@ BL_FlashDriver_RamImage_Program: ; 0x89130
         ; ------------------------------------------------------------
         ; BL flash PROGRAM driver (RAM-relocated). Runs from RAM after copy by
         ; Elevated_Write_Routine_Wrapper/CopyExecWipe. NOR-flash unlock seq via 0x5554/0xAAAA; writes
-        ; bl_exec_len bytes from bl_exec_src_ptr to bl_exec_addr_lo, servicing WDT. Stored here in flash;
+        ; flash_len bytes from flash_src to flash_dst_lo, servicing WDT. Stored here in flash;
         ; EXECUTED from 0x90000/0xc000.
         ; ------------------------------------------------------------
 BL_FlashDriver_RamCode_Program:
@@ -842,15 +842,15 @@ BL_FlashDriver_RamCode_Program:
         MOV R10,#DATA16 0AAAAH
         MOV R11,#DATA16 010H
         MOV R6,#00H
-        MOV R12,bl_exec_addr_lo
-        MOV R13,bl_exec_addr_hi
+        MOV R12,flash_dst_lo
+        MOV R13,flash_dst_hi
         MOV R14,R12
         MOV R15,R13
         SUB R14,#00H
         SUBC R15,#DATA16 010H
-        MOV R5,bl_exec_src_ptr
+        MOV R5,flash_src
 L_9164:              ; 0x89164
-        CMP R6,bl_exec_len
+        CMP R6,flash_len
         JMPR cc_NC,L_925E
         MOV R7,#00H
         BCLR bl_mode_status_flags.07H
@@ -864,7 +864,7 @@ L_9164:              ; 0x89164
         JMPR cc_UC,L_9190
 L_9180:              ; 0x89180
         JNB bl_mode_status_flags.0AH,L_9190
-        CMP R6,bl_exec_len
+        CMP R6,flash_len
         JMPR cc_C,L_9190
         EXTS R15, #01H
         MOV R2,[R14]
@@ -876,22 +876,22 @@ L_9190:              ; 0x89190
         MOV R2,#DATA16 08811H
         EXTS R4, #01H
         MOV [R3],R2
-        MOVB RL2,bl_exec_arm_magic
+        MOVB RL2,flash_key_0
         CMPB RL2,#DATA16 053H
         JMPR cc_EQ,L_91B0
         CMPB RL2,#DATA16 065H
         JMPR cc_NE,L_91D4
 L_91B0:              ; 0x891b0
-        MOVB RL2,bl_exec_magic_b1
+        MOVB RL2,flash_key_1
         CMPB RL2,#DATA16 0ACH
         JMPR cc_EQ,L_91C0
         CMPB RL2,#DATA16 096H
         JMPR cc_NE,L_91D4
 L_91C0:              ; 0x891c0
-        MOVB RL2,bl_exec_magic_b2
+        MOVB RL2,flash_key_2
         CMPB RL2,#DATA16 0CAH
         JMPR cc_NE,L_91D4
-        MOVB RL2,bl_exec_magic_b3
+        MOVB RL2,flash_key_3
         CMPB RL2,#DATA16 035H
         JMPR cc_EQ,L_91DE
 L_91D4:              ; 0x891d4
@@ -951,7 +951,7 @@ L_9248:              ; 0x89248
         JMPR cc_UC,L_9164
 L_9258:              ; 0x89258
         SUB R6,#02H
-        MOV bl_exec_len,R6
+        MOV flash_len,R6
 L_925E:              ; 0x8925e
         POP R6
         POP R7
@@ -978,7 +978,7 @@ L_9276:              ; 0x89276
         JMPR cc_UC,L_9258
 
         ; ------------------------------------------------------------
-        ; (unclassified) on-chip RAM global @0x89290  W:{-}  R:{BL_Flash_RamDriver_CopyExecWipe}
+        ; (unclassified) on-chip RAM global @0x89290  W:{-}  R:{BL_Flash_Erase}
         ; ------------------------------------------------------------
         ; data @0x89290 (2 bytes)
 BL_FlashDriver_RamImage_Erase: ; 0x89290
@@ -1000,8 +1000,8 @@ BL_FlashDriver_RamCode_Erase:
         MOV R4,#DATA16 010H
         MOV R10,#DATA16 0AAAAH
         MOV R11,#DATA16 010H
-        MOV R12,bl_exec_addr_lo
-        MOV R13,bl_exec_addr_hi
+        MOV R12,flash_dst_lo
+        MOV R13,flash_dst_hi
         MOV R14,R12
         MOV R15,R13
         SUB R14,#00H
@@ -1013,22 +1013,22 @@ BL_FlashDriver_RamCode_Erase:
         MOV R2,#DATA16 08811H
         EXTS R4, #01H
         MOV [R3],R2
-        MOVB RL2,bl_exec_arm_magic
+        MOVB RL2,flash_key_0
         CMPB RL2,#DATA16 053H
         JMPR cc_EQ,L_92DE
         CMPB RL2,#DATA16 065H
         JMPR cc_NE,L_9302
 L_92DE:              ; 0x892de
-        MOVB RL2,bl_exec_magic_b1
+        MOVB RL2,flash_key_1
         CMPB RL2,#DATA16 0ACH
         JMPR cc_EQ,L_92EE
         CMPB RL2,#DATA16 096H
         JMPR cc_NE,L_9302
 L_92EE:              ; 0x892ee
-        MOVB RL2,bl_exec_magic_b2
+        MOVB RL2,flash_key_2
         CMPB RL2,#DATA16 0CAH
         JMPR cc_NE,L_9302
-        MOVB RL2,bl_exec_magic_b3
+        MOVB RL2,flash_key_3
         CMPB RL2,#DATA16 035H
         JMPR cc_EQ,L_930C
 L_9302:              ; 0x89302
@@ -1070,7 +1070,7 @@ L_9354:              ; 0x89354
         JMPR cc_C,L_93C0
         ADD R8,#DATA16 0BBH
         SUB R7,ONES
-        MOVB RL5,bl_exec_magic_b1
+        MOVB RL5,flash_key_1
         CMPB RL5,#DATA16 0ACH
         JMPR cc_EQ,L_93B8
         PUSH R5
@@ -1127,7 +1127,7 @@ L_93EE:              ; 0x893ee
 
         ; ------------------------------------------------------------
         ; (unclassified) on-chip RAM global @0x893f0  W:{-}
-        ; R:{BL_Flash_RamDriver_CopyExecWipe,Elevated_Write_Routine}
+        ; R:{BL_Flash_Erase,BL_Flash_Write}
         ; ------------------------------------------------------------
         ; data @0x893f0 (2 bytes)
 BL_FlashDriver_RamImage_Rets: ; 0x893f0

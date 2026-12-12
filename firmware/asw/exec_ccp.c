@@ -1,24 +1,24 @@
 /*
- * CCP_Validate_Program: the CCP RAM page's flash-back. The image saved at
+ * CCP_Load_Resume: the CCP RAM page's flash-back. The image saved at
  * 088000H (its length, the sum of the regions' lengths in the table at
  * 4F7AH in page 28H, then its xor_routine CRC, then the bytes from
  * 088004H) is checked, and when it is there (its first word not FFFFH)
  * and both match, copied back to the regions (the DAQ lists and their
  * ODTs at 0E1B6H-0E53BH).
  *
- * Far; CCP_Checksum_Gate (comm_ccp_5.a66) calls it and reads nothing
+ * Far; CCP_Resume_On_Start (comm_ccp_5.a66) calls it and reads nothing
  * afterwards. Split from exec.a66, which keeps the bootloader exec magic
  * and parameters (Phase 4).
  */
 #include <c166.h>
 #include "nvm.h"
 
-void CCP_Validate_Program(void) __asm__("CCP_VALIDATE_PROGRAM");
+void CCP_Load_Resume(void) __asm__("CCP_LOAD_RESUME");
 
 #define REGIONS ((const unsigned *)0x4F7AU)                 /* 0A0F7AH (DPP1): dest, length */
 #define IMAGE(k) (*(const unsigned _huge *)(0x88000UL + (k)))
 
-void CCP_Validate_Program(void)
+void CCP_Load_Resume(void)
 {
     const unsigned *r;
     unsigned sum = 0;

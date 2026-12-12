@@ -3,7 +3,7 @@
 The coolant temperature near the calibrated window; the four adaptation
 maps (0F395H, 3CH bytes each) random, with the step random calibration at
 times. Store_Knks_Gain_NVM (the NVM block in RAM at 0D400H, the gains
-random): its recorded source address (bl_exec_src_ptr) is left out, the C
+random): its recorded source address (flash_src) is left out, the C
 keeping 5D2H in R6 across the call (compiler issue 53); the sum in the
 stack word is compared.
 """

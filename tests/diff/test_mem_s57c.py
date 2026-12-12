@@ -2,7 +2,7 @@
 
 The NVM block (nvm_blk_off/f892) is in RAM (page 3, 0D400H): four bytes at
 57CH and at 580H mostly their xor_routine sum (see test_mem_cppwm).
-NVM_Save_s57c's recorded source address (bl_exec_src_ptr) and the sum it
+NVM_Save_s57c's recorded source address (flash_src) and the sum it
 points at are compared.
 """
 import os

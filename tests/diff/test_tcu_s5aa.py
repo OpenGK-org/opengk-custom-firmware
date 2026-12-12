@@ -3,7 +3,7 @@
 The NVM block (nvm_blk_off/f892) is in RAM (page 3, 0D400H): the flag bytes
 at 5AAH and 5AEH (often 40h/10h, or another value) with mostly their
 xor_routine sums after them (see test_mem_cppwm). The saves' recorded
-source address (bl_exec_src_ptr) is left out (the C's stack frame is not
+source address (flash_src) is left out (the C's stack frame is not
 the assembly's); the sum in the stack word is compared.
 """
 import os

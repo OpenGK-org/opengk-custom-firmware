@@ -8,7 +8,7 @@ $INCLUDE (zone_syms.inc)
 $INCLUDE (boot_syms.inc)
 
 PUBLIC  SpinHalt_a040c
-EXTERN  Prepare_BL_Entry:NEAR, BL_Set_Mode_Status:NEAR, CC26INT_Imob_Reset:NEAR, CCP_Main_Task:NEAR
+EXTERN  Prepare_BL_Entry:NEAR, BL_Set_Mode_Status:NEAR, Resume_After_Flash:NEAR, CCP_Main_Task:NEAR
 EXTERN  Stop_All_Outputs:NEAR, KWP_CommObj_SetPending:NEAR, KWP_Session_Setup:NEAR, KWP_Svc_Permission_Gate:NEAR
 EXTERN  L_A58FA:NEAR, L_A5990:NEAR, L_A5A5A:NEAR, L_AFFFE:NEAR
 EXTERN  L_DEC96:NEAR, Nop_dec94:NEAR, Nop_dfc02:NEAR, Nop_dfc04:NEAR
@@ -49,7 +49,7 @@ SpinHalt_a040c:
         DW      SOF Reset_ADCIC, SEG Reset_ADCIC          ; 0xA046A
         DW      SOF Init_ADC, SEG Init_ADC          ; 0xA046E
         DW      SOF BL_Set_Mode_Status, SEG BL_Set_Mode_Status          ; 0xA0472
-        DW      SOF CC26INT_Imob_Reset, SEG CC26INT_Imob_Reset          ; 0xA0476
+        DW      SOF Resume_After_Flash, SEG Resume_After_Flash          ; 0xA0476
         DW      SOF Stop_All_Outputs, SEG Stop_All_Outputs          ; 0xA047A
         DW      SOF L_A5990, SEG L_A5990          ; 0xA047E
         DW      SOF L_A58FA, SEG L_A58FA          ; 0xA0482

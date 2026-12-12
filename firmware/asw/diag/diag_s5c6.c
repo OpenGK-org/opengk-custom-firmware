@@ -4,7 +4,7 @@
  * its state byte state_km_mil_on (1: counting) at 5CAH and the xor_routine sum at
  * 5CCH; also the purge adaptation save of 1FAH. Replaces diag_s5c6.a66.
  * The saves write the sum from a word on the user stack, which the
- * elevated write only records (bl_exec_src_ptr); where the C keeps it
+ * elevated write only records (flash_src); where the C keeps it
  * may differ from the assembly. Callers read no registers afterwards
  * (tools/callers.py).
  */

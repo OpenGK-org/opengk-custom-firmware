@@ -4,7 +4,7 @@ p_vs_meas points to a RAM record (0D600H) whose +4 points to the pulse
 counter (0D610H); the state byte 0/1/random, the OBD and configuration
 flags random. The NVM block (nvm_blk_off/f892) is in RAM (page 3, 0D400H)
 with six bytes at 5C6H and mostly their xor_routine sum at 5CCH (see
-test_mem_cppwm). The saves' recorded source address (bl_exec_src_ptr) is
+test_mem_cppwm). The saves' recorded source address (flash_src) is
 left out (the C's stack frame is not the assembly's); the sum in the
 stack word is compared.
 """

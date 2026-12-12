@@ -3,7 +3,7 @@
  * block at 578H, its xor_routine sum at 57AH) and bit 9. Replaces
  * mis_b4.a66. NVM_Save_s578 writes the flag byte and the sum from words
  * on the user stack, which the elevated write only records
- * (bl_exec_src_ptr); where the C keeps them may differ (compiler issue
+ * (flash_src); where the C keeps them may differ (compiler issue
  * 36). Callers read no registers afterwards beyond R8 (tools/callers.py).
  */
 #include <c166.h>

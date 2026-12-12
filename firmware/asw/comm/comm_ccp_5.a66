@@ -1,32 +1,42 @@
 ; asw/comm/comm_ccp_5.a66
-; CCP checksum calculation and bootloader-execution arming.
+; The CCP calibration page's and SET_S_STATUS's flash side.
+;
+; CCP_Resume_On_Start (start-up, diag_trt.c) reloads the DAQ set-up saved by RESUME
+; (CCP_Load_Resume, exec_ccp.c) when ccp_engine_flags bit 9 says there is one.
+;
+; CCP_Flash_Store (power-down, sys_stack.a66) carries out the requests SET_S_STATUS left in
+; ccp_engine_flags: bit 7 STORE, bit 8 RESUME. A STORE is dropped when the calibration's
+; identification (90010H/90020H/90030H + n) differs from the program's (0A0068H/0A0074H/
+; 0A0080H + n) at a byte n < 0CH the mask 0FCC0H selects (bit 15 first). A RESUME without a
+; STORE first copies the reference page into the working page (CCP_Copy_Ref_Page) and adds a
+; STORE. Then the calibration sector at 90000H is erased (the bootloader's erase routine, page
+; 0's 282H, the key armed with 65H 'e'; bl_mode_status_flags bit 8 the erase done) and written
+; with the working page (CCP_Store_Cal_Page, exec.a66); for a RESUME the sector at 88000H is
+; erased and written with the DAQ set-up (CCP_Store_Resume).
+;
+; CCP_Copy_Ref_Page copies the calibration flash (90000H-9FFEFH, through DPP0 from page 24H) into
+; the working page, the CS2 RAM mapped at 50000H for the copy (ADDRSEL2 0504H, DPP2 from page
+; 14H); CCP_Init_Working_Page (comm_build.c) calls it at start-up unless bl_selftest bit 14 says
+; the RAM failed its test.
 $MOD167
 $SEGMENTED
 $INCLUDE (REG167.INC)
 $INCLUDE (zone_syms.inc)
 
-PUBLIC  CCP_Arm_BL_Exec, CCP_Arm_BL_Exec_2, CCP_Calc_Checksum, CCP_Checksum_Gate
-EXTERN  BL_Set_ExecMagic_Full:NEAR, BL_Set_ExecParams:NEAR, CCP_Validate_Program:NEAR, Push_To_System_Stack:NEAR
+PUBLIC  CCP_Flash_Store, CCP_Copy_Ref_Page, CCP_Resume_On_Start
+EXTERN  CCP_Store_Cal_Page:NEAR, CCP_Store_Resume:NEAR, CCP_Load_Resume:NEAR, Push_To_System_Stack:NEAR
 
 S_COMM_CCP_5 SECTION CODE
 
-; ======== CCP_Checksum_Gate  (@0xa68d2) ========
-        ; ------------------------------------------------------------
-        ; Seg-A ISR helper (verified by SFR/CCP usage): Trigger CCP program validation if
-        ; ccp_engine_flags.0x200 set (-> CCP_Validate_Program).
-        ; ------------------------------------------------------------
-CCP_Checksum_Gate:
+; ======== CCP_Resume_On_Start  (@0xa68d2) ========
+CCP_Resume_On_Start:
         JNB ccp_engine_flags.09H,L_A68DA
-        CALLS SEG CCP_Validate_Program, SOF CCP_Validate_Program
+        CALLS SEG CCP_Load_Resume, SOF CCP_Load_Resume
 L_A68DA:                 ; 0xa68da
         RETS
 
-; ======== CCP_Arm_BL_Exec  (@0xa68dc) ========
-        ; ------------------------------------------------------------
-        ; OEM (verified by ccp_/bl_/cpu output signals): CCP command path that arms bootloader execution:
-        ; ccp_engine_flags + bl_exec_arm_magic (CAN reflash entry).
-        ; ------------------------------------------------------------
-CCP_Arm_BL_Exec:
+; ======== CCP_Flash_Store  (@0xa68dc) ========
+CCP_Flash_Store:
         MOV [-R0],R9
         MOV [-R0],R8
         JNB ccp_engine_flags.07H,L_A6926
@@ -45,11 +55,7 @@ L_A68EA:                 ; 0xa68ea
         JMPR cc_NE,L_A691A
         MOVB RL4,[R9+#020H]
 
-; ======== CCP_Arm_BL_Exec_2  (@0xa6906) ========
-        ; ------------------------------------------------------------
-        ; OEM (verified by ccp_/bl_/cpu output signals): CCP bootloader-exec arming (second path).
-        ; ------------------------------------------------------------
-CCP_Arm_BL_Exec_2:
+L_A6906:
         MOVB RL5,[R9+#04074H]
         CMPB RL4,RL5
         JMPR cc_NE,L_A691A
@@ -70,64 +76,60 @@ L_A6926:                 ; 0xa6926
 L_A692E:                 ; 0xa692e
         JNB ccp_engine_flags.08H,L_A693E
         JB ccp_engine_flags.07H,L_A693E
-        CALLS SEG CCP_Calc_Checksum, SOF CCP_Calc_Checksum
+        CALLS SEG CCP_Copy_Ref_Page, SOF CCP_Copy_Ref_Page
         BSET ccp_engine_flags.07H
         JMPR cc_UC,L_A6942
 L_A693E:                 ; 0xa693e
         JNB ccp_engine_flags.07H,L_A6942
 L_A6942:                 ; 0xa6942
         MOVB RL4,#DATA16 00065H
-        MOVB bl_exec_arm_magic,RL4
+        MOVB flash_key_0,RL4
         MOVB RL5,#DATA16 000ACH
-        MOVB bl_exec_magic_b1,RL5
+        MOVB flash_key_1,RL5
         MOVB RL3,#DATA16 000CAH
-        MOVB bl_exec_magic_b2,RL3
+        MOVB flash_key_2,RL3
         MOVB RL2,#DATA16 00035H
-        MOVB bl_exec_magic_b3,RL2
+        MOVB flash_key_3,RL2
         MOV ADDRSEL2,#DATA16 0FFF0H
         MOV R4,#00H
         MOV R5,#09H
-        MOV bl_exec_addr_lo,R4
-        MOV bl_exec_addr_hi,R5
+        MOV flash_dst_lo,R4
+        MOV flash_dst_hi,R5
         EXTP #00H, #02H
-        MOV R4,bl_api_ram_driver
-        MOV R5,bl_api_ram_driver_seg
+        MOV R4,bl_api_erase
+        MOV R5,bl_api_erase_seg
         CALLS SEG Push_To_System_Stack, SOF Push_To_System_Stack
         JNB bl_mode_status_flags.08H,L_A69D8
         JNB ccp_engine_flags.07H,L_A6990
-        CALLS SEG BL_Set_ExecMagic_Full, SOF BL_Set_ExecMagic_Full
+        CALLS SEG CCP_Store_Cal_Page, SOF CCP_Store_Cal_Page
         BCLR ccp_engine_flags.07H
 L_A6990:                 ; 0xa6990
         JNB ccp_engine_flags.08H,L_A69D8
         MOVB RL4,#DATA16 00065H
-        MOVB bl_exec_arm_magic,RL4
+        MOVB flash_key_0,RL4
         MOVB RL5,#DATA16 000ACH
-        MOVB bl_exec_magic_b1,RL5
+        MOVB flash_key_1,RL5
         MOVB RL3,#DATA16 000CAH
-        MOVB bl_exec_magic_b2,RL3
+        MOVB flash_key_2,RL3
         MOVB RL2,#DATA16 00035H
-        MOVB bl_exec_magic_b3,RL2
+        MOVB flash_key_3,RL2
         MOV R4,#DATA16 08000H
         MOV R5,#08H
-        MOV bl_exec_addr_lo,R4
-        MOV bl_exec_addr_hi,R5
+        MOV flash_dst_lo,R4
+        MOV flash_dst_hi,R5
         EXTP #00H, #02H
-        MOV R4,bl_api_ram_driver
-        MOV R5,bl_api_ram_driver_seg
+        MOV R4,bl_api_erase
+        MOV R5,bl_api_erase_seg
         CALLS SEG Push_To_System_Stack, SOF Push_To_System_Stack
-        CALLS SEG BL_Set_ExecParams, SOF BL_Set_ExecParams
+        CALLS SEG CCP_Store_Resume, SOF CCP_Store_Resume
         BCLR ccp_engine_flags.08H
 L_A69D8:                 ; 0xa69d8
         MOV R8,[R0+]
         MOV R9,[R0+]
         RETS
 
-; ======== CCP_Calc_Checksum  (@0xa69de) ========
-        ; ------------------------------------------------------------
-        ; Seg-A ISR helper (verified by SFR/CCP usage): CCP block checksum/CRC computation (0x8000 seed,
-        ; loop).
-        ; ------------------------------------------------------------
-CCP_Calc_Checksum:
+; ======== CCP_Copy_Ref_Page  (@0xa69de) ========
+CCP_Copy_Ref_Page:
         SUB R0,#02H
         MOV R4,R0
         MOV ADDRSEL2,#DATA16 00504H

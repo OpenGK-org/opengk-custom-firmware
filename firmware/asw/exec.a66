@@ -1,22 +1,31 @@
 ; asw/exec.a66
-; Bootloader execution magic / parameters. The CCP program validation (the flash-back of the CS2
-; RAM page) is C since 2026-12-05 (exec_ccp.c).
+; The CCP's STORE and RESUME written to flash, for CCP_Flash_Store (comm_ccp_5.a66) at power-down,
+; each through the bootloader's write routine (its entry at 286H) with the flash key armed
+; (flash_key_0..3: 53H 0ACH 0CAH 35H) around the writes and cleared after. The routine writes
+; flash_len bytes from flash_src to flash_dst_hi:lo and reports in bl_mode_status_flags bit 7.
+;
+; CCP_Store_Cal_Page copies the working page (the CS2 RAM, mapped over 90000H with ADDRSEL2 0904H)
+; into the calibration flash, 0FFH bytes at a time through the KWP buffer at 0E558H (the RAM
+; unmapped for each write), up to 9FFEFH or the first failed write; then 42H 24H 48H 90H at
+; 9FFF0H, the bootloader's signature of a valid calibration. CCP_Store_Resume writes the RAM
+; blocks the table at 4F7AH (page 28H) lists, (pointer, length) pairs up to a 0 pointer, after
+; each other from 88004H, if they fit in 1000H with the header, then the header at 88000H: their
+; length and its xor_routine CRC.
+;
+; The CCP program validation (the flash-back of the CS2 RAM page) is C since 2026-12-05
+; (exec_ccp.c).
 $MOD167
 $SEGMENTED
 $INCLUDE (REG167.INC)
 $INCLUDE (zone_syms.inc)
 
-PUBLIC  BL_Set_ExecMagic_Full, BL_Set_ExecParams
+PUBLIC  CCP_Store_Cal_Page, CCP_Store_Resume
 EXTERN  Push_To_System_Stack:NEAR, xor_routine:NEAR
 
 S_EXEC SECTION CODE
 
-; ======== BL_Set_ExecMagic_Full  (@0xa6af6) ========
-        ; ------------------------------------------------------------
-        ; OEM (verified by ccp_/bl_/cpu output signals): Write full 4-byte bootloader-exec magic
-        ; bl_exec_arm_magic/_b1/_b2/_b3.
-        ; ------------------------------------------------------------
-BL_Set_ExecMagic_Full:
+; ======== CCP_Store_Cal_Page  (@0xa6af6) ========
+CCP_Store_Cal_Page:
         MOV [-R0],R9
         MOV [-R0],R8
         MOV [-R0],R7
@@ -28,13 +37,13 @@ BL_Set_ExecMagic_Full:
         MOV [R0],R4
         MOV [R0+#02H],R5
         MOVB RL4,#DATA16 00053H
-        MOVB bl_exec_arm_magic,RL4
+        MOVB flash_key_0,RL4
         MOVB RL5,#DATA16 000ACH
-        MOVB bl_exec_magic_b1,RL5
+        MOVB flash_key_1,RL5
         MOVB RL3,#DATA16 000CAH
-        MOVB bl_exec_magic_b2,RL3
+        MOVB flash_key_2,RL3
         MOVB RL2,#DATA16 00035H
-        MOVB bl_exec_magic_b3,RL2
+        MOVB flash_key_3,RL2
 L_A6B2C:                 ; 0xa6b2c
         MOV ADDRSEL2,#DATA16 00904H
         MOV R9,#00H
@@ -60,11 +69,11 @@ L_A6B58:                 ; 0xa6b58
         MOV ADDRSEL2,#DATA16 0FFF0H
         MOV R4,[R0]
         MOV R5,[R0+#02H]
-        MOV bl_exec_addr_lo,R4
-        MOV bl_exec_addr_hi,R5
-        MOV bl_exec_len,R9
+        MOV flash_dst_lo,R4
+        MOV flash_dst_hi,R5
+        MOV flash_len,R9
         MOV R2,#DATA16 0E558H
-        MOV bl_exec_src_ptr,R2
+        MOV flash_src,R2
         EXTP #00H, #02H
         MOV R4,bl_api_write
         MOV R5,bl_api_write_seg
@@ -90,28 +99,28 @@ L_A6BAE:                 ; 0xa6bae
         MOVB RL4,#DATA16 00042H
         MOVB bl_kwp_sid,RL4
         MOVB RL4,#DATA16 00024H
-        MOVB bl_kwp_subfn,RL4
+        MOVB bl_kwp_sid+1,RL4
         MOVB RL4,#DATA16 00048H
-        MOVB g_e55a,RL4
+        MOVB bl_kwp_sid+2,RL4
         MOVB RL4,#DATA16 00090H
-        MOVB g_e55b,RL4
+        MOVB bl_kwp_sid+3,RL4
         MOV R4,#DATA16 0FFF0H
         MOV R5,#09H
-        MOV bl_exec_addr_lo,R4
-        MOV bl_exec_addr_hi,R5
+        MOV flash_dst_lo,R4
+        MOV flash_dst_hi,R5
         MOV R2,#04H
-        MOV bl_exec_len,R2
+        MOV flash_len,R2
         MOV R3,#DATA16 0E558H
-        MOV bl_exec_src_ptr,R3
+        MOV flash_src,R3
         EXTP #00H, #02H
         MOV R4,bl_api_write
         MOV R5,bl_api_write_seg
         CALLS SEG Push_To_System_Stack, SOF Push_To_System_Stack
 L_A6BFE:                 ; 0xa6bfe
-        MOVB bl_exec_magic_b3,ZEROS
-        MOVB bl_exec_magic_b2,ZEROS
-        MOVB bl_exec_magic_b1,ZEROS
-        MOVB bl_exec_arm_magic,ZEROS
+        MOVB flash_key_3,ZEROS
+        MOVB flash_key_2,ZEROS
+        MOVB flash_key_1,ZEROS
+        MOVB flash_key_0,ZEROS
         MOV ADDRSEL2,#DATA16 0FFF0H
         ADD R0,#04H
         MOV R7,[R0+]
@@ -119,12 +128,8 @@ L_A6BFE:                 ; 0xa6bfe
         MOV R9,[R0+]
         RETS
 
-; ======== BL_Set_ExecParams  (@0xa6c1c) ========
-        ; ------------------------------------------------------------
-        ; OEM (verified by ccp_/bl_/cpu output signals): Set bootloader exec target: bl_exec_len /
-        ; bl_exec_src_ptr / bl_exec_addr_lo/hi (reflash destination).
-        ; ------------------------------------------------------------
-BL_Set_ExecParams:
+; ======== CCP_Store_Resume  (@0xa6c1c) ========
+CCP_Store_Resume:
         MOV [-R0],R9
         MOV [-R0],R8
         MOV [-R0],R7
@@ -147,24 +152,24 @@ L_A6C3A:                 ; 0xa6c3a
         CMP R4,#DATA16 01000H
         JMPR cc_UGT,L_A6D28
         MOVB RL4,#DATA16 00053H
-        MOVB bl_exec_arm_magic,RL4
+        MOVB flash_key_0,RL4
         MOVB RL5,#DATA16 000ACH
-        MOVB bl_exec_magic_b1,RL5
+        MOVB flash_key_1,RL5
         MOVB RL3,#DATA16 000CAH
-        MOVB bl_exec_magic_b2,RL3
+        MOVB flash_key_2,RL3
         MOVB RL2,#DATA16 00035H
-        MOVB bl_exec_magic_b3,RL2
+        MOVB flash_key_3,RL2
         MOV R9,#DATA16 04F7AH
         MOV R7,#DATA16 08004H
         MOV R8,#08H
         JMPR cc_UC,L_A6CAA
 L_A6C74:                 ; 0xa6c74
-        MOV bl_exec_addr_lo,R7
-        MOV bl_exec_addr_hi,R8
+        MOV flash_dst_lo,R7
+        MOV flash_dst_hi,R8
         MOV R4,[R9+#02H]
-        MOV bl_exec_len,R4
+        MOV flash_len,R4
         MOV R5,[R9]
-        MOV bl_exec_src_ptr,R5
+        MOV flash_src,R5
         EXTP #00H, #02H
         MOV R4,bl_api_write
         MOV R5,bl_api_write_seg
@@ -187,34 +192,34 @@ L_A6CAE:                 ; 0xa6cae
         JNB bl_mode_status_flags.07H,L_A6D18
         MOV R4,#DATA16 08000H
         MOV R5,#08H
-        MOV bl_exec_addr_lo,R4
-        MOV bl_exec_addr_hi,R5
+        MOV flash_dst_lo,R4
+        MOV flash_dst_hi,R5
         MOV R2,#02H
-        MOV bl_exec_len,R2
+        MOV flash_len,R2
         MOV R3,R0
-        MOV bl_exec_src_ptr,R3
+        MOV flash_src,R3
         EXTP #00H, #02H
         MOV R4,bl_api_write
         MOV R5,bl_api_write_seg
         CALLS SEG Push_To_System_Stack, SOF Push_To_System_Stack
         MOV R4,#DATA16 08002H
         MOV R5,#08H
-        MOV bl_exec_addr_lo,R4
-        MOV bl_exec_addr_hi,R5
+        MOV flash_dst_lo,R4
+        MOV flash_dst_hi,R5
         MOV R2,#02H
-        MOV bl_exec_len,R2
+        MOV flash_len,R2
         MOV R3,#02H
         ADD R3,R0
-        MOV bl_exec_src_ptr,R3
+        MOV flash_src,R3
         EXTP #00H, #02H
         MOV R4,bl_api_write
         MOV R5,bl_api_write_seg
         CALLS SEG Push_To_System_Stack, SOF Push_To_System_Stack
 L_A6D18:                 ; 0xa6d18
-        MOVB bl_exec_magic_b3,ZEROS
-        MOVB bl_exec_magic_b2,ZEROS
-        MOVB bl_exec_magic_b1,ZEROS
-        MOVB bl_exec_arm_magic,ZEROS
+        MOVB flash_key_3,ZEROS
+        MOVB flash_key_2,ZEROS
+        MOVB flash_key_1,ZEROS
+        MOVB flash_key_0,ZEROS
 L_A6D28:                 ; 0xa6d28
         ADD R0,#04H
         MOV R7,[R0+]

@@ -6,7 +6,7 @@ high byte (cam_ref_ivvt_in_1_byte_1_) around the initial one (c_cam_ini_in) +/-
 c_cam_hys_ref_ivvt, the other byte equal or not, the pending flag and
 tolerance 0 or not, so both sets of copies are saved. Every elevated
 write is compared (watch), the sum's bytes too; the recorded source
-address (bl_exec_src_ptr) is left out (the C's stack frame is not the
+address (flash_src) is left out (the C's stack frame is not the
 assembly's). Calc_Cam_Hys_Ref, a static function in the C, is tested
 through its one caller.
 """

@@ -4,7 +4,7 @@
  * xor_routine sum at 1B2H). Replaces tps_mmv.a66. Both are accessed
  * through volatile pointers here, so the overlap is read as the assembly
  * reads it. NVM_Save_s1b0 writes the sum from a word on the user stack,
- * which the elevated write only records (bl_exec_src_ptr); where the C
+ * which the elevated write only records (flash_src); where the C
  * keeps it may differ from the assembly. Callers read no registers
  * afterwards (RH4 only by the AND/MOVBZ false find, tools/callers.py).
  */

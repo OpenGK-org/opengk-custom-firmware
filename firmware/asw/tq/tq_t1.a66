@@ -7,7 +7,7 @@ $INCLUDE (zone_syms.inc)
 
 PUBLIC  CCP_Main_Task, Sched_Main_Loop, Read_T1_Extended, Reset_CC26IC_f1a, Reset_CC26IC_f38, Reset_Df68f_9ac
 PUBLIC  Reset_T1_f44
-EXTERN  Read_Far_U32_R10:NEAR, CCP_Check_Checksum:NEAR, CCP_Cmd_Entry:NEAR, CCP_Init:NEAR
+EXTERN  Read_Far_U32_R10:NEAR, CCP_Init_Working_Page:NEAR, CCP_Cmd_Entry:NEAR, CCP_Init:NEAR
 EXTERN  Calc_FCO:NEAR, Calc_IGA_ER_Adapt:NEAR, Calc_Lamb_ER_Adapt:NEAR, Calc_N_SP_Add_Cat:NEAR
 EXTERN  Calc_TRT_Word:NEAR, Compare_Buffers_Eq:NEAR, Diag_CRC16:NEAR, Diag_Output_SecAir:NEAR
 EXTERN  Div_Frac_U16_Q16:NEAR, EngIgn_DisableOutputs:NEAR, EngInj_DisableOutputs:NEAR, IVVT_Hold_Adjust:NEAR
@@ -996,7 +996,7 @@ Reset_Df68f_9ac:
         ; sequence and finally CCP_Cmd_Entry(channel) to receive/dispatch the next CRO into
         ; CCP_Cmd_StateMachine.
 CCP_Main_Task:
-        CALLS SEG CCP_Check_Checksum, SOF CCP_Check_Checksum
+        CALLS SEG CCP_Init_Working_Page, SOF CCP_Init_Working_Page
         CALLS SEG CCP_Init, SOF CCP_Init
         CALLS SEG Init_ECU_Ports, SOF Init_ECU_Ports
         CALLS SEG Reset_T1_f44, SOF Reset_T1_f44

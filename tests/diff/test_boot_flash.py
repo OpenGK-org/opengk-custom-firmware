@@ -1,8 +1,8 @@
 """bsw/boot_flash.c against the assembly it replaced (bootloader.a66).
 
 The guard stubs. The driver runners and the elevated write's wrapper with
-R12-R15 random: the RAM driver's copy-and-run (BL_Flash_RamDriver_CopyExecWipe)
-and Elevated_Write_Routine return at once and are watched, the parameters
+R12-R15 random: the RAM driver's copy-and-run (BL_Flash_Erase)
+and BL_Flash_Write return at once and are watched, the parameters
 they get (0E7A0H-0E7A6H) compared in RAM. The table loop: 0-5 addresses in
 RAM (page 3) or page 0 (patched the same in both images), the count's high
 byte random, bl_mode_status_flags random (bit 8, the driver's result, as the
@@ -23,8 +23,8 @@ from difftest import Case                                      # noqa: E402
 
 REF = "22f2c76"     # last commit with the assembly version
 
-DRIVER = "BL_FLASH_RAMDRIVER_COPYEXECWIPE"
-ELEVATED = "ELEVATED_WRITE_ROUTINE"
+DRIVER = "BL_FLASH_ERASE"
+ELEVATED = "BL_FLASH_WRITE"
 
 
 def w(x):
@@ -148,5 +148,5 @@ TESTS = [Case(g, returns=("RL4",), runs=20) for g in GUARDS] + [
          runs=2000),
     Case("BL_Download_Setup", setup, returns=("RL4",), near=True, runs=2000),
     Case("KWP_BL_SID_37_RequestTransferExit", exit37, returns=(), runs=1500),
-    Case("Elevated_Write_Routine", write, runs=300, **FLASH),
-    Case("BL_Flash_RamDriver_CopyExecWipe", erase, runs=40, **dict(FLASH, max_instructions=20_000_000))]
+    Case("BL_Flash_Write", write, runs=300, **FLASH),
+    Case("BL_Flash_Erase", erase, runs=40, **dict(FLASH, max_instructions=20_000_000))]

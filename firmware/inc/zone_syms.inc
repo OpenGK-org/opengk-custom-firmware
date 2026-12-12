@@ -213,8 +213,8 @@ bl_api_commobj_init          EQU  0025AH
 bl_api_commobj_init_seg      EQU  0025CH
 bl_api_tp_dispatch           EQU  0025EH
 bl_api_tp_dispatch_seg       EQU  00260H
-bl_api_ram_driver            EQU  00282H
-bl_api_ram_driver_seg        EQU  00284H
+bl_api_erase                 EQU  00282H
+bl_api_erase_seg             EQU  00284H
 bl_api_write                 EQU  00286H
 bl_api_write_seg             EQU  00288H
 secacc_hyundai_autogrant_fuse EQU  03E00H
@@ -3447,8 +3447,6 @@ kwp_req_ptr                  EQU  0E550H
 kwp_buf_base                 EQU  0E552H
 bl_kwp_sid                   EQU  0E558H
 bl_kwp_subfn                 EQU  0E559H
-g_e55a                       EQU  0E55AH
-g_e55b                       EQU  0E55BH
 kwp_session_type_idx         EQU  0E65CH
 secacc_unlocked_bits         EQU  0E65DH
 kwp_timing_thr_a             EQU  0E65EH
@@ -3470,16 +3468,23 @@ kwp_commobj_handle_tx        EQU  0E78FH
 ; test, 15 the program zone's or the stack's check), over what its register test
 ; leaves; bits 0-4 go to ecu_diag_sf_word, bit 14 denies the CCP's CAL resource
 bl_selftest                  EQU  0E79EH
-bl_exec_addr_lo              EQU  0E7A0H
-bl_exec_addr_hi              EQU  0E7A2H
-bl_exec_src_ptr              EQU  0E7A4H
-bl_exec_len                  EQU  0E7A6H
+; flash_dst_lo..flash_len: the bootloader's flash write (BL_Flash_Write, page 0's
+; 286H) and erase (BL_Flash_Erase, 282H): the target (linear), the source (near)
+; and the length; bl_mode_status_flags bit 7 the write's result, bit 8 the erase
+; done
+flash_dst_lo                 EQU  0E7A0H
+flash_dst_hi                 EQU  0E7A2H
+flash_src                    EQU  0E7A4H
+flash_len                    EQU  0E7A6H
 ;@a2l MEASUREMENT UWORD conv=cv_none fmt=5.0
 crc_status                   EQU  0E7B6H
-bl_exec_arm_magic            EQU  0E7BCH
-bl_exec_magic_b1             EQU  0E7BDH
-bl_exec_magic_b2             EQU  0E7BEH
-bl_exec_magic_b3             EQU  0E7BFH
+; flash_key_0..3: the key both check, set by the caller just around the call and
+; cleared after: 53H ('S', a write; 65H 'e' an erase), 0ACH (96H an erase that
+; starts the ADC), 0CAH, 35H
+flash_key_0                  EQU  0E7BCH
+flash_key_1                  EQU  0E7BDH
+flash_key_2                  EQU  0E7BEH
+flash_key_3                  EQU  0E7BFH
 bl_entry_refused             EQU  0E7C3H
 st_eng_pwr                   EQU  0E7C5H
 imob_e7c6                    EQU  0E7C6H

@@ -578,10 +578,10 @@ Elevated_Write_Routine_prg_zone_wrapper:
         MOV [-R0],R14
         MOV [-R0],R13
         MOV [-R0],R12
-        MOV bl_exec_addr_lo,R12
-        MOV bl_exec_addr_hi,R13
-        MOV bl_exec_src_ptr,R14
-        MOV bl_exec_len,R15
+        MOV flash_dst_lo,R12
+        MOV flash_dst_hi,R13
+        MOV flash_src,R14
+        MOV flash_len,R15
         EXTP #00H, #02H
         MOV R4,bl_api_write
         MOV R5,bl_api_write_seg
@@ -596,11 +596,11 @@ L_DEC6E:                 ; 0xdec6e
 Elevated_Eeprom_Clear__Routine:
         MOV [-R0],R13
         MOV [-R0],R12
-        MOV bl_exec_addr_lo,R12
-        MOV bl_exec_addr_hi,R13
+        MOV flash_dst_lo,R12
+        MOV flash_dst_hi,R13
         EXTP #00H, #02H
-        MOV R4,bl_api_ram_driver
-        MOV R5,bl_api_ram_driver_seg
+        MOV R4,bl_api_erase
+        MOV R5,bl_api_erase_seg
         CALLS SEG Push_To_System_Stack, SOF Push_To_System_Stack
         ADD R0,#04H
         RETS

@@ -45,7 +45,7 @@ def inputs(rng):
 TESTS = [Case(f, inputs, returns=SFRS, runs=300) for f in
          ("IVVT_Hold_Adjust", "IVVT_Hold_Adjust_2", "Reset_MIL_Req")]
 
-# Stop_All_Outputs and CC26INT_Imob_Reset: the calls they make, in order
+# Stop_All_Outputs and Resume_After_Flash: the calls they make, in order
 # (the callees run as they are). T1 runs: the secondary air's diagnosis
 # sets ssc_req bit 14, and the second wait ends after 0BBH counts; the
 # bits 13/14 clear or set before.
@@ -66,7 +66,7 @@ def init(rng):
 
 
 def quiet(rng):
-    """CC26INT_Imob_Reset turns interrupts on: no request pending"""
+    """Resume_After_Flash turns interrupts on: no request pending"""
     v = inputs(rng)
     for n in IC:
         v[n] &= 0x7F
@@ -74,4 +74,4 @@ def quiet(rng):
 
 
 TESTS += [Case("Stop_All_Outputs", init, returns=(), watch=CALLS, runs=200, max_instructions=400_000),
-          Case("CC26INT_Imob_Reset", quiet, returns=(), watch=CALLS, runs=100)]
+          Case("Resume_After_Flash", quiet, returns=(), watch=CALLS, runs=100)]

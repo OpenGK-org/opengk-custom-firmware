@@ -2,7 +2,7 @@
  * The two amp adaptation reset flags (lv_amp_ad_rst bits 12/13) in the NVM
  * block at 5CEH/5CFH, their xor_routine sum at 5D0H. Replaces
  * diag_s5ce.a66. NVM_Save_s5ce writes the sum from a word on the user
- * stack, which the elevated write only records (bl_exec_src_ptr); where
+ * stack, which the elevated write only records (flash_src); where
  * the C keeps it may differ from the assembly. Callers read no registers
  * afterwards (tools/callers.py).
  */

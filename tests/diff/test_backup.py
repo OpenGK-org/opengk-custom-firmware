@@ -6,7 +6,7 @@ either way): the adaptation backup at 474H..4A1H mostly with its xor_routine sum
 request random. The adaptations and their backups random or on their initial values
 (0, 80H, the calibrated ones); the DTC shadow table's index bytes 0-9 or random. The
 saves compare every elevated write (watch, with the sums in their stack words;
-bl_exec_src_ptr is left out: the C's stack frame is not the assembly's). The block
+flash_src is left out: the C's stack frame is not the assembly's). The block
 runs past 0D7FFH, into the bootloader's code mirrored there: that window gets the
 same random bytes in both images first (_syms.mirror), then the block's inputs.
 """

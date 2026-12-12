@@ -7,7 +7,7 @@ in RAM below 0D800H: random ones reach the stacks and the code flash,
 which differ between the images), the count 0-10, ccp_engine_flags bit
 11 set in most runs, the CAN objects' states (0E02AH on, +0BH) 3, 5 or
 random. The callbacks and the negative response: the messages and flags
-random. CCP_Check_Checksum: bl_selftest bit 14 set in most runs; the checksum's
+random. CCP_Init_Working_Page: bl_selftest bit 14 set in most runs; the checksum's
 call recorded (its copy goes outside the compared RAM).
 L_A6632, L_A663A and L_A6642 aren't run: each passes its object number
 to the bootloader's transport layer (CommObj_Tp_TxStateMachine at
@@ -60,7 +60,7 @@ TESTS = [Case("CCP_DAQ_BuildDTO", dto, returns=("RL4",), runs=5000),
          Case("Init_CommObj_States", returns=(), runs=50),
          Case("Tail_f0a6818_5b8", returns=(), runs=50),
          Case("KWP_Build_NegResponse", returns=(), runs=100),
-         Case("CCP_Check_Checksum", flags, returns=(), runs=200, watch=("CCP_CALC_CHECKSUM",)),
+         Case("CCP_Init_Working_Page", flags, returns=(), runs=200, watch=("CCP_COPY_REF_PAGE",)),
          Case("L_A65BE", flags, returns=(), runs=1000),
          Case("L_A6626", flags, returns=(), runs=200),
          Case("L_A664A", flags, returns=(), runs=1000)]

@@ -8,7 +8,7 @@
  * took its fifth argument on the user stack and had no other caller: it is
  * a static function here (no longer exported). The sum is written from a
  * word on the user stack, which the elevated write only records
- * (bl_exec_src_ptr); where the C keeps it may differ from the assembly.
+ * (flash_src); where the C keeps it may differ from the assembly.
  * Callers read no registers afterwards (tools/callers.py).
  */
 #include <c166.h>

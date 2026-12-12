@@ -22,7 +22,7 @@ c_clr_ad_tps                         EQU  090144H
 c_clr_fmy                            EQU  090145H
 
 PUBLIC  Diag_IGA_Dif_Max_ER, Push_To_System_Stack
-EXTERN  BL_Set_ExecMagic_NVM:NEAR, CCP_Arm_BL_Exec:NEAR, Calc_Cam_Ref_Edges:NEAR, Calc_ER_Thd_Adapt:NEAR
+EXTERN  BL_Set_ExecMagic_NVM:NEAR, CCP_Flash_Store:NEAR, Calc_Cam_Ref_Edges:NEAR, Calc_ER_Thd_Adapt:NEAR
 EXTERN  Calc_TPS_AD_MMV_IS:NEAR, Stop_All_Outputs:NEAR, Init_IGA_Knk_Adapt:NEAR, OBD_Readiness_Grp4:NEAR
 EXTERN  Reset_Adaptive_LearnedValues:NEAR, Reset_CC10IC:NEAR, Reset_CC26IC_f1a:NEAR, Reset_TQ_Dif_IS_Ad:NEAR
 EXTERN  Reset_cppwm_ad_mem:NEAR, Reset_ctr_cold_st_b96:NEAR, Reset_iga_er_ad_mem:NEAR, Init_ADC:NEAR
@@ -151,7 +151,7 @@ L_CFF5A:                 ; 0xcff5a
         MOV R14,#DATA16 053ACH
         CALLS SEG BL_Set_ExecMagic_NVM, SOF BL_Set_ExecMagic_NVM
 L_CFF72:                 ; 0xcff72
-        CALLS SEG CCP_Arm_BL_Exec, SOF CCP_Arm_BL_Exec
+        CALLS SEG CCP_Flash_Store, SOF CCP_Flash_Store
         BSET PSW.0BH
         CALLS SEG Init_ADC, SOF Init_ADC
         CALLS SEG Reset_CC26IC_f1a, SOF Reset_CC26IC_f1a

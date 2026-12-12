@@ -4,7 +4,7 @@ The NVM block (nvm_blk_off/f892) is in RAM (page 3, 0D400H), as in
 test_diag_s5c6. The elevated write only records its arguments
 (bl_exec_*), the last call's; the saves that write a sum from a word on
 the user stack record a source address that differs in C (the C's stack
-frame is not the assembly's), so bl_exec_src_ptr is left out of those;
+frame is not the assembly's), so flash_src is left out of those;
 the sum it points at is compared. trt_word and the counter at ctr_nvm_saves
 drawn at their wrap points; the configuration bytes 1, 0 or random.
 Parse_Serial_Nibbles is near (R4).

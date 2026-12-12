@@ -233,18 +233,18 @@ void KWP_BL_SID_3D_WriteMemoryByAddress(void)
         return;
     }
     REQ += ASIZE + 1;
-    B(bl_exec_arm_magic__addr) = 0x53;
-    B(bl_exec_magic_b1__addr) = 0xAC;
+    B(flash_key_0__addr) = 0x53;
+    B(flash_key_1__addr) = 0xAC;
     if (fmt == 0x80) {
         unsigned char s = B(st_eng_pwr__addr);
 
         if (s == 0 || s == 5) {
-            B(bl_exec_magic_b2__addr) = 0xCA;
-            B(bl_exec_magic_b3__addr) = 0x35;
-            W(bl_exec_addr_lo__addr) = ADDR_LO;
-            W(bl_exec_addr_hi__addr) = ADDR_HI;
-            W(bl_exec_src_ptr__addr) = (unsigned)REQ;
-            W(bl_exec_len__addr) = LEN_LO;
+            B(flash_key_2__addr) = 0xCA;
+            B(flash_key_3__addr) = 0x35;
+            W(flash_dst_lo__addr) = ADDR_LO;
+            W(flash_dst_hi__addr) = ADDR_HI;
+            W(flash_src__addr) = (unsigned)REQ;
+            W(flash_len__addr) = LEN_LO;
             IEN = 0;
             ((fn0)FN(0xA046AUL))();
             ((fn0)FN(0x00286UL))();
@@ -265,10 +265,10 @@ void KWP_BL_SID_3D_WriteMemoryByAddress(void)
         }
         MSG_LEN = 1;
     }
-    B(bl_exec_magic_b3__addr) = 0;
-    B(bl_exec_magic_b2__addr) = 0;
-    B(bl_exec_magic_b1__addr) = 0;
-    B(bl_exec_arm_magic__addr) = 0;
+    B(flash_key_3__addr) = 0;
+    B(flash_key_2__addr) = 0;
+    B(flash_key_1__addr) = 0;
+    B(flash_key_0__addr) = 0;
     REQ = (unsigned char *)BUF_BASE;
 }
 

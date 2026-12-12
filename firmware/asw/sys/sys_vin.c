@@ -8,8 +8,8 @@
  *
  * Is_Block_Erased and KWP_SID3B_WriteBlock90 return a _Bool in USR0, as
  * the assembly did (comm_local.c reads it). All far. Split from
- * sys_programmed.a66, which keeps BL_Set_ExecMagic_Full_2 (it disables
- * the interrupts and enters the bootloader through its vector at 286H).
+ * sys_programmed.a66, which keeps Write_VIN_Block (the copy written to
+ * 3E1DH by the bootloader's flash write, page 0's 286H).
  */
 #include <c166.h>
 #include "zone_syms.h"

@@ -1,21 +1,21 @@
 ; asw/sys/sys_programmed.a66
-; The bootloader exec magic for the VIN block's write (it disables the interrupts and enters the
-; bootloader). The VIN checks and the KWP 3BH block write are C since 2026-12-05 (sys_vin.c).
+; Write_VIN_Block: the VIN that KWP 3BH copied to 0D72EH (17 bytes) written to its block at 3E1DH
+; in the boot flash by the bootloader's write routine (page 0's 286H, the flash key armed with
+; 53H), once KWP 3BH has written it (kwp_lid90_idx 1-3), with interrupts and the ADC's off
+; around it (Resume_After_Flash after). The VIN checks and the KWP 3BH block write are C since
+; 2026-12-05 (sys_vin.c).
 $MOD167
 $SEGMENTED
 $INCLUDE (REG167.INC)
 $INCLUDE (zone_syms.inc)
 
-PUBLIC  BL_Set_ExecMagic_Full_2
-EXTERN  CC26INT_Imob_Reset:NEAR, Push_To_System_Stack:NEAR, Reset_ADCIC:NEAR
+PUBLIC  Write_VIN_Block
+EXTERN  Resume_After_Flash:NEAR, Push_To_System_Stack:NEAR, Reset_ADCIC:NEAR
 
 S_SYS_PROGRAMMED SECTION CODE
 
-; ======== BL_Set_ExecMagic_Full_2  (@0xa6d92) ========
-        ; ------------------------------------------------------------
-        ; OEM (verified by ccp_/bl_/cpu output signals): Write full bootloader-exec magic (second path).
-        ; ------------------------------------------------------------
-BL_Set_ExecMagic_Full_2:
+; ======== Write_VIN_Block  (@0xa6d92) ========
+Write_VIN_Block:
         MOVBZ R4,kwp_lid90_idx
         CMP R4,#01H
         JMPR cc_SLT,L_A6E0C
@@ -23,32 +23,32 @@ BL_Set_ExecMagic_Full_2:
         CMPB RL4,#03H
         JMPR cc_UGT,L_A6E0C
         MOVB RL5,#DATA16 00053H
-        MOVB bl_exec_arm_magic,RL5
+        MOVB flash_key_0,RL5
         MOVB RL3,#DATA16 000ACH
-        MOVB bl_exec_magic_b1,RL3
+        MOVB flash_key_1,RL3
         MOVB RL2,#DATA16 000CAH
-        MOVB bl_exec_magic_b2,RL2
+        MOVB flash_key_2,RL2
         MOVB RL1,#DATA16 00035H
-        MOVB bl_exec_magic_b3,RL1
+        MOVB flash_key_3,RL1
         BCLR PSW.0BH
         CALLS SEG Reset_ADCIC, SOF Reset_ADCIC
         MOV R4,#DATA16 03E1DH
         MOV R5,#DATA16 00000H
-        MOV bl_exec_addr_lo,R4
-        MOV bl_exec_addr_hi,R5
+        MOV flash_dst_lo,R4
+        MOV flash_dst_hi,R5
         MOV R2,#DATA16 0D72EH
-        MOV bl_exec_src_ptr,R2
+        MOV flash_src,R2
         MOV R3,#DATA16 00011H
-        MOV bl_exec_len,R3
+        MOV flash_len,R3
         EXTP #00H, #02H
         MOV R4,bl_api_write
         MOV R5,bl_api_write_seg
         CALLS SEG Push_To_System_Stack, SOF Push_To_System_Stack
-        CALLS SEG CC26INT_Imob_Reset, SOF CC26INT_Imob_Reset
-        MOVB bl_exec_magic_b3,ZEROS
-        MOVB bl_exec_magic_b2,ZEROS
-        MOVB bl_exec_magic_b1,ZEROS
-        MOVB bl_exec_arm_magic,ZEROS
+        CALLS SEG Resume_After_Flash, SOF Resume_After_Flash
+        MOVB flash_key_3,ZEROS
+        MOVB flash_key_2,ZEROS
+        MOVB flash_key_1,ZEROS
+        MOVB flash_key_0,ZEROS
 L_A6E0C:                 ; 0xa6e0c
         RETS
 

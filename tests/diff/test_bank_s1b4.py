@@ -5,7 +5,7 @@ test_diag_s5c6: 12 bytes at 1B4H, mostly with their xor_routine sum at
 1C0H, the offset and factor words drawn around their calibrated limits.
 conf_lam, conf_cat_eff and conf_ad_rst 0, 1, 2 or random; lv_ecu_stat bit 2
 and lv_pl bit 12 random. The save's recorded source address
-(bl_exec_src_ptr) and the sum it points at are compared; it runs
+(flash_src) and the sum it points at are compared; it runs
 Calc_Ctr_Stop_FSD_2 and Filt_Lam_Dly_I_Ad on random RAM.
 """
 import os

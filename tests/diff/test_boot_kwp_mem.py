@@ -131,7 +131,7 @@ def wr(rng):
     return mem(rng, True)
 
 
-EXEC = ("RESET_ADCIC", "Elevated_Write_Routine", "CC26INT_IMOB_RESET")
+EXEC = ("RESET_ADCIC", "BL_Flash_Write", "RESUME_AFTER_FLASH")
 ARMED = (0xE7A0, 0x20)  # the exec words (0E7A0H-0E7A7H) and magic (0E7BCH-0E7BFH) between
 TESTS = [Case("KWP_BL_SID_1A_ReadEcuIdentification", ecuid, returns=(), runs=1500),
          Case("KWP_BL_SID_23_ReadMemoryByAddress", rd, returns=(), runs=1500),

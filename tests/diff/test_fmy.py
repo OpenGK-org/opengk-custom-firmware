@@ -7,7 +7,7 @@ combinations and the warm-up counter 1, 2 or random. Find_Fmy_Slot gets a
 stored code or another, R8 a stored slot. The NVM block (nvm_blk_off/f892)
 is in RAM (page 3, 0E000H) with a count (mostly 0-5, sometimes past 1Eh),
 ids below 44h and mostly a valid xor_routine sum (see test_mem_cppwm).
-The saves' recorded source address (bl_exec_src_ptr) and the sum it
+The saves' recorded source address (flash_src) and the sum it
 points at are compared. The routines called run as they are.
 """
 import os

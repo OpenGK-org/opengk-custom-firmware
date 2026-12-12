@@ -10,7 +10,7 @@ to FFFFh). The source configuration 0-4, the calibrated minimum and
 factor large enough for a 32-bit product; the plausibility conditions
 met in half the runs. The DTC routines run as they are; the SFR resets
 aren't compared. NVM_Save_s641's recorded source address
-(bl_exec_src_ptr) and the sum it points at are compared.
+(flash_src) and the sum it points at are compared.
 """
 import os
 import sys

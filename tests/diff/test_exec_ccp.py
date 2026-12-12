@@ -1,6 +1,6 @@
 """asw/exec_ccp.c against the assembly it was split from (exec.a66).
 
-CCP_Validate_Program: the image at 088000H (the bootloader's flash in the
+CCP_Load_Resume: the image at 088000H (the bootloader's flash in the
 image, patched): its length the regions' sum (902) in most runs, FFFFH or
 random in others, its CRC (xor_routine over the bytes from 088004H)
 right in most runs; the bytes random; the regions (0E1B6H-0E53BH)
@@ -26,4 +26,4 @@ def inputs(rng):
             0xE1B6: bytes(rng.getrandbits(8) for _ in range(0x386))}
 
 
-TESTS = [Case("CCP_Validate_Program", inputs, returns=(), runs=400)]
+TESTS = [Case("CCP_Load_Resume", inputs, returns=(), runs=400)]

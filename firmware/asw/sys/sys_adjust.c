@@ -10,8 +10,9 @@
  * idle levels), Stop_All_Outputs (waits up to 0BBH T1 counts for the
  * secondary air's output diagnosis to finish, twice around its reset,
  * then with interrupts off the ports' initialisation and every output
- * stopped), CC26INT_Imob_Reset (CC26's interrupt reset, interrupts on,
- * the immobilizer's communication error) and Reset_MIL_Req (the MIL
+ * stopped), Resume_After_Flash (CC26 re-armed, interrupts on, the ADC
+ * restarted: the hook page 0's table at 0A0476H gives the bootloader for
+ * after a flash write, Reset_ADCIC its 0A046AH before) and Reset_MIL_Req (the MIL
  * request cleared, CC28 re-armed: 63H).
  *
  * Where the assembly wrote an extended SFR with EXTR from its 16-bit
@@ -32,7 +33,7 @@
 #include "asw/tq/tq.h"
 #include "bits.h"
 
-void CC26INT_Imob_Reset(void) __asm__("CC26INT_IMOB_RESET");
+void Resume_After_Flash(void) __asm__("RESUME_AFTER_FLASH");
 void Stop_All_Outputs(void) __asm__("STOP_ALL_OUTPUTS");
 void IVVT_Hold_Adjust(void) __asm__("IVVT_HOLD_ADJUST");
 void IVVT_Hold_Adjust_2(void) __asm__("IVVT_HOLD_ADJUST_2");
@@ -44,7 +45,7 @@ void Reset_MIL_Req(void) __asm__("RESET_MIL_REQ");
 #define DUTY(p, d) ((unsigned)(((unsigned long)(unsigned)((p) + 1) * (d)) >> 16))
 #define SCALE(p, d) ((unsigned)(((unsigned long)(p) * (d)) >> 16))
 
-void CC26INT_Imob_Reset(void)
+void Resume_After_Flash(void)
 {
     Reset_CC26IC_f1a();
     _putbit(1, PSW, 11);

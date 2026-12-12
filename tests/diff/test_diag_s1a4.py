@@ -3,7 +3,7 @@
 The NVM block (nvm_blk_off/f892) is in RAM (page 3, 0D400H): the factor at
 1A4H and at 1A6H mostly its xor_routine sum (see test_mem_cppwm), else
 random. NVM_Save_s1a4 passes the address of its stack word to the
-elevated write, which records it in bl_exec_src_ptr (0E7A4H). The
+elevated write, which records it in flash_src (0E7A4H). The
 pointer and the sum in the stack word are compared (the bootloader
 copies the bytes later).
 """

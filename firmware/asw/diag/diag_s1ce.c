@@ -2,7 +2,7 @@
  * The OBD mode 6 results and misfire counters in the NVM block at
  * 1CEH..1F7H (sum at 1F8H): restored at start (or reset), saved at
  * shutdown. Replaces diag_s1ce.a66. The save writes its sum from a word on
- * the user stack, which the elevated write only records (bl_exec_src_ptr);
+ * the user stack, which the elevated write only records (flash_src);
  * where the C keeps it may differ from the assembly. Callers read no
  * registers afterwards (tools/callers.py).
  */

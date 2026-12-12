@@ -28,7 +28,7 @@ void L_A6632(void) __asm__("L_A6632");
 void L_A663A(void) __asm__("L_A663A");
 void L_A6642(void) __asm__("L_A6642");
 void L_A664A(void) __asm__("L_A664A");
-void CCP_Check_Checksum(void) __asm__("CCP_CHECK_CHECKSUM");
+void CCP_Init_Working_Page(void) __asm__("CCP_INIT_WORKING_PAGE");
 
 /* the bootloader's transport layer (bootloader.a66 or its C, addresses from its link) */
 typedef void (*tp_fn)(unsigned char obj);
@@ -196,8 +196,8 @@ void KWP_Build_NegResponse(void)
     U8(kwp_nrsp_end) = 5;
 }
 
-void CCP_Check_Checksum(void)
+void CCP_Init_Working_Page(void)
 {
     if (!(U16(bl_selftest) & 0x4000))
-        CCP_Calc_Checksum();
+        CCP_Copy_Ref_Page();
 }

@@ -9,7 +9,7 @@ combinations. Restore_OBD_Stat: the NVM block (nvm_blk_off/f892) in RAM
 (page 3, 0D400H), 0AH bytes at 1C2H and at 1CCH mostly their xor_routine
 sum (see test_mem_cppwm). NVM_Save_s1c2: each elevated write's address,
 length and data recorded, and the sum's xor_routine call; the recorded
-source address (bl_exec_src_ptr) and the sum it points at compared.
+source address (flash_src) and the sum it points at compared.
 Calc_Dist_DTC_Clr: p_vs_meas at a record in RAM whose +4 points at
 the pulse count, the distance near its saturation, vs_fac not 0.
 """

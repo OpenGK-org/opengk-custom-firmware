@@ -3,7 +3,7 @@
 The NVM block (nvm_blk_off/f892) is in RAM (page 3, 0D400H): the two flag
 bytes at 5CEH (often 0) and at 5D0H mostly their xor_routine sum (see
 test_mem_cppwm). NVM_Save_s5ce's recorded source address
-(bl_exec_src_ptr) and the sum it points at are compared.
+(flash_src) and the sum it points at are compared.
 """
 import os
 import sys

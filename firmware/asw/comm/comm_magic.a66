@@ -16,7 +16,7 @@ S_COMM_MAGIC SECTION CODE
 ; ======== BL_Set_ExecMagic_NVM  (@0xde0a4) ========
         ; ------------------------------------------------------------
         ; OEM (verified by bl_/kwp_ output signals): Arms bootloader reprogramming: writes
-        ; bl_exec_arm_magic/magic_b1/b2 to NVM + Elevated_Eeprom_Clear, so the next reset enters the flash
+        ; flash_key_0/magic_b1/b2 to NVM + Elevated_Eeprom_Clear, so the next reset enters the flash
         ; bootloader. (GKFlasher reflash entry.)
         ; ------------------------------------------------------------
 BL_Set_ExecMagic_NVM:
@@ -44,15 +44,15 @@ BL_Set_ExecMagic_NVM:
         MOV R2,#00H
         MOV [R0+#02H],R2
         MOVB RL4,#DATA16 00053H
-        MOVB bl_exec_arm_magic,RL4
+        MOVB flash_key_0,RL4
         CMP R14,#DATA16 053ACH
         JMPR cc_NE,L_DE0FA
         MOVB RL5,#DATA16 00096H
-        MOVB bl_exec_magic_b1,RL5
+        MOVB flash_key_1,RL5
         JMPR cc_UC,L_DE102
 L_DE0FA:                 ; 0xde0fa
         MOVB RL4,#DATA16 000ACH
-        MOVB bl_exec_magic_b1,RL4
+        MOVB flash_key_1,RL4
 L_DE102:                 ; 0xde102
         MOV R4,#00H
         MOV [R0],R4
@@ -237,14 +237,14 @@ L_DE2AE:                 ; 0xde2ae
         MOV bl_blk_addr_hi,ONES
 L_DE2D4:                 ; 0xde2d4
         MOVB RL4,#DATA16 000CAH
-        MOVB bl_exec_magic_b2,RL4
+        MOVB flash_key_2,RL4
         MOVB RL5,#DATA16 00035H
-        MOVB bl_exec_magic_b3,RL5
+        MOVB flash_key_3,RL5
         JB lv_ecu_stat.04H,L_DE3B2
         MOV R4,[R0+#02H]
         JMPR cc_EQ,L_DE324
         MOVB RL4,#DATA16 00065H
-        MOVB bl_exec_arm_magic,RL4
+        MOVB flash_key_0,RL4
         MOV R4,#DATA16 0003CH
         MOV [R0],R4
         MOV R12,R8
@@ -262,7 +262,7 @@ L_DE2D4:                 ; 0xde2d4
         MOV R15,#02H
         CALLS SEG Elevated_Write_Routine_prg_zone_wrapper, SOF Elevated_Write_Routine_prg_zone_wrapper
         MOVB RL4,#DATA16 00053H
-        MOVB bl_exec_arm_magic,RL4
+        MOVB flash_key_0,RL4
 L_DE324:                 ; 0xde324
         JNB lv_ecu_stat.05H,L_DE36A
         MOV R12,#DATA16 04000H
@@ -459,7 +459,7 @@ L_DE49C:                 ; 0xde49c
         MOV R13,#00H
         CALLS SEG Elevated_Eeprom_Clear__Routine, SOF Elevated_Eeprom_Clear__Routine
         MOVB RL4,#DATA16 00065H
-        MOVB bl_exec_arm_magic,RL4
+        MOVB flash_key_0,RL4
         MOV R4,#DATA16 0383CH
         MOV [R0],R4
         MOV R12,R8
@@ -499,7 +499,7 @@ L_DE542:                 ; 0xde542
         MOV R13,#00H
         CALLS SEG Elevated_Eeprom_Clear__Routine, SOF Elevated_Eeprom_Clear__Routine
         MOVB RL4,#DATA16 00065H
-        MOVB bl_exec_arm_magic,RL4
+        MOVB flash_key_0,RL4
         MOV R4,#DATA16 0383CH
         MOV [R0],R4
         MOV R12,R8
@@ -520,10 +520,10 @@ L_DE5A4:                 ; 0xde5a4
         MOV WDTCON,#DATA16 09201H
         SRVWDT
 L_DE5AC:                 ; 0xde5ac
-        MOVB bl_exec_arm_magic,ZEROS
-        MOVB bl_exec_magic_b1,ZEROS
-        MOVB bl_exec_magic_b2,ZEROS
-        MOVB bl_exec_magic_b3,ZEROS
+        MOVB flash_key_0,ZEROS
+        MOVB flash_key_1,ZEROS
+        MOVB flash_key_2,ZEROS
+        MOVB flash_key_3,ZEROS
         BCLR lv_ecu_stat.04H
         BCLR lv_ecu_stat.05H
         BCLR lv_ecu_stat.06H
@@ -537,7 +537,7 @@ L_DE5AC:                 ; 0xde5ac
 
 ; ======== BL_Arm_Exec_Magic  (@0xde5d0) ========
         ; ------------------------------------------------------------
-        ; OEM (verified by bl_/kwp_ output signals): Set bootloader-execute arm magic (bl_exec_arm_magic / _b1
+        ; OEM (verified by bl_/kwp_ output signals): Set bootloader-execute arm magic (flash_key_0 / _b1
         ; / _b2).
         ; ------------------------------------------------------------
 BL_Arm_Exec_Magic:
@@ -603,10 +603,10 @@ L_DE66C:                 ; 0xde66c
         BCLR lv_ecu_stat.04H
         BCLR lv_ecu_stat.05H
         BCLR lv_ecu_stat.06H
-        MOVB bl_exec_arm_magic,ZEROS
-        MOVB bl_exec_magic_b1,ZEROS
-        MOVB bl_exec_magic_b2,ZEROS
-        MOVB bl_exec_magic_b3,ZEROS
+        MOVB flash_key_0,ZEROS
+        MOVB flash_key_1,ZEROS
+        MOVB flash_key_2,ZEROS
+        MOVB flash_key_3,ZEROS
         MOV R7,[R0+]
         MOV R8,[R0+]
         MOV R9,[R0+]
@@ -643,13 +643,13 @@ BL_Set_ExecMagic_2:
         MOV R5,DPP1:0A046CH
         CALLS SEG Push_To_System_Stack, SOF Push_To_System_Stack
         MOVB RL4,#DATA16 00065H
-        MOVB bl_exec_arm_magic,RL4
+        MOVB flash_key_0,RL4
         MOVB RL5,#DATA16 000ACH
-        MOVB bl_exec_magic_b1,RL5
+        MOVB flash_key_1,RL5
         MOVB RL3,#DATA16 000CAH
-        MOVB bl_exec_magic_b2,RL3
+        MOVB flash_key_2,RL3
         MOVB RL2,#DATA16 00035H
-        MOVB bl_exec_magic_b3,RL2
+        MOVB flash_key_3,RL2
         EXTP #03H, #02H
         MOV R12,DPP0:bl_cur_addr_lo
         MOV R13,DPP0:bl_cur_addr_hi

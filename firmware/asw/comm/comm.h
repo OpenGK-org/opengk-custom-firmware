@@ -47,8 +47,8 @@ void Check_Threshold(unsigned char *p) __asm__("CHECK_THRESHOLD");
 void Init_KeyBuf_c508(void) __asm__("INIT_KEYBUF_C508");
 
 /* comm_ccp_5.a66 */
-void CCP_Calc_Checksum(void) __asm__("CCP_CALC_CHECKSUM");
-void CCP_Checksum_Gate(void) __asm__("CCP_CHECKSUM_GATE");
+void CCP_Copy_Ref_Page(void) __asm__("CCP_COPY_REF_PAGE");
+void CCP_Resume_On_Start(void) __asm__("CCP_RESUME_ON_START");
 
 /* comm_cmd01.c */
 void CCP_Start(void) __asm__("CCP_START");

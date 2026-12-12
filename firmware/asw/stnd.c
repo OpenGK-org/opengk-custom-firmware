@@ -4,7 +4,7 @@
  * 5D8H, its xor_routine sum at 5DAH) and intake-temperature terms.
  * Replaces stnd.a66. ratio_tqi_bas_max_stnd_2_inter and _3 are words (the
  * header declares bytes). NVM_Save_s5d8 writes the sum from a word on the
- * user stack, which the elevated write only records (bl_exec_src_ptr);
+ * user stack, which the elevated write only records (flash_src);
  * where the C keeps it may differ from the assembly. Callers read no
  * registers afterwards (tools/callers.py).
  */

@@ -33,15 +33,15 @@ unsigned char BL_Flash_GuardStub_RetOk_8(void) __asm__("BL_FLASH_GUARDSTUB_RETOK
 void BL_Flash_RunDriverAtAddr(unsigned lo, unsigned hi) __asm__("BL_FLASH_RUNDRIVERATADDR");
 void KWP_BL_SID_37_RequestTransferExit(void) __asm__("KWP_BL_SID_37_REQUESTTRANSFEREXIT");
 
-void BL_Flash_RamDriver_CopyExecWipe(void) __asm__("BL_FLASH_RAMDRIVER_COPYEXECWIPE");
-void Elevated_Write_Routine(void) __asm__("ELEVATED_WRITE_ROUTINE");
+void BL_Flash_Erase(void) __asm__("BL_FLASH_ERASE");
+void BL_Flash_Write(void) __asm__("BL_FLASH_WRITE");
 
 #define B(a) (*(unsigned char *)(a))
 #define W(a) (*(unsigned *)(a))
-#define EXEC_LO      W(bl_exec_addr_lo__addr)
-#define EXEC_HI      W(bl_exec_addr_hi__addr)
-#define EXEC_SRC     W(bl_exec_src_ptr__addr)
-#define EXEC_LEN     W(bl_exec_len__addr)
+#define EXEC_LO      W(flash_dst_lo__addr)
+#define EXEC_HI      W(flash_dst_hi__addr)
+#define EXEC_SRC     W(flash_src__addr)
+#define EXEC_LEN     W(flash_len__addr)
 #define PROG_STATE   B(0xE7C1U)
 #define DL_SUBSTATE  B(0xE7C4U)
 #define MTOS_DRIVER  B(0xC18DU)
@@ -62,7 +62,7 @@ void BL_Flash_RunDriverAtAddr(unsigned lo, unsigned hi)
 {
     EXEC_LO = lo;
     EXEC_HI = hi;
-    BL_Flash_RamDriver_CopyExecWipe();
+    BL_Flash_Erase();
 }
 
 void Elevated_Write_Routine_Wrapper(unsigned src, unsigned lo, unsigned hi, unsigned len)
@@ -71,7 +71,7 @@ void Elevated_Write_Routine_Wrapper(unsigned src, unsigned lo, unsigned hi, unsi
     EXEC_HI = hi;
     EXEC_SRC = src;
     EXEC_LEN = len;
-    Elevated_Write_Routine();
+    BL_Flash_Write();
 }
 
 /* n (a byte) addresses of 4 bytes at page:off (offsets wrapping in the page);
@@ -171,10 +171,10 @@ extern const unsigned char _huge IMG_END[] __asm__("BL_FLASHDRIVER_RAMIMAGE_END"
 
 typedef void (*fn0)(void);
 #define FN(lin) (*(const unsigned long _huge *)(lin))
-#define ARM_MAGIC   B(bl_exec_arm_magic__addr)
-#define MAGIC_B1    B(bl_exec_magic_b1__addr)
-#define MAGIC_B2    B(bl_exec_magic_b2__addr)
-#define MAGIC_B3    B(bl_exec_magic_b3__addr)
+#define ARM_MAGIC   B(flash_key_0__addr)
+#define MAGIC_B1    B(flash_key_1__addr)
+#define MAGIC_B2    B(flash_key_2__addr)
+#define MAGIC_B3    B(flash_key_3__addr)
 #define DRV_RAM     ((unsigned char *)0xC000U)
 #define TAIL_RAM    ((unsigned char *)0xC160U)
 
@@ -216,7 +216,7 @@ static void run_driver(const unsigned char _huge *img, unsigned n)
 /* the erase routine run on the target (moved up by 100000H first: the
    flash's mirror); bit 8 cleared for the driver to set. An erase armed with
    96H starts the ADC (0C178H, 0C18CH as the ADC's set-up does) */
-void BL_Flash_RamDriver_CopyExecWipe(void)
+void BL_Flash_Erase(void)
 {
     _putbit(0, bl_mode_status_flags, 8);
     EXEC_HI += 0x10;                    /* the target's mirror: +100000H */
@@ -236,7 +236,7 @@ void BL_Flash_RamDriver_CopyExecWipe(void)
    0 otherwise; bit 7 set when there is nothing to write, bit 10 an odd end,
    bit 9 an odd start (the write starts a byte early, one byte longer, and
    the length is one shorter after) */
-void Elevated_Write_Routine(void)
+void BL_Flash_Write(void)
 {
     unsigned char b;
 

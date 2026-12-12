@@ -80,7 +80,7 @@ void Calc_TRT_Word(void)
         Calc_Ratio_TQI_Max_Stnd();
         NVM_Restore_s5c6();
         NVM_Restore_s63a();
-        CCP_Checksum_Gate();
+        CCP_Resume_On_Start();
         NVM_Restore_s1ce_MisCtr();
         Restore_OBD_Stat();
         if (TST(lv_pl, 12))

@@ -5,7 +5,7 @@ and its retry count at 63AH/63BH (0, 3 or random) and at 63CH mostly
 their xor_routine sum (see test_mem_cppwm); lv_ecu_stat bit 2 set in some
 runs. NVM_Save_s63a: each elevated write's address, length and data
 recorded, the sum's xor_routine call, and the recorded source address
-(bl_exec_src_ptr) with the sum it points at. RetC_90000_160: R4:R5.
+(flash_src) with the sum it points at. RetC_90000_160: R4:R5.
 """
 import os
 import sys

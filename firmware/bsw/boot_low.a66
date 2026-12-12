@@ -418,8 +418,8 @@ BOOTLOW SECTION CODE AT 00000H
         DB      0DEH,004H,000H,000H,0C2H,004H,000H,000H,040H,004H,000H,000H,064H,004H,000H,000H
         DW      SOF BL_download_service_loop, SEG BL_download_service_loop          ; 0x0027A
         DW      SOF BL_Crc_Verify_Step, SEG BL_Crc_Verify_Step          ; 0x0027E
-        DW      SOF BL_Flash_RamDriver_CopyExecWipe, SEG BL_Flash_RamDriver_CopyExecWipe          ; 0x00282
-        DW      SOF Elevated_Write_Routine, SEG Elevated_Write_Routine          ; 0x00286
+        DW      SOF BL_Flash_Erase, SEG BL_Flash_Erase          ; 0x00282
+        DW      SOF BL_Flash_Write, SEG BL_Flash_Write          ; 0x00286
         DW      SOF shared_rets_89b76, SEG shared_rets_89b76          ; 0x0028A
         DW      SOF shared_rets_89b76, SEG shared_rets_89b76          ; 0x0028E
         DW      SOF shared_rets_89b76, SEG shared_rets_89b76          ; 0x00292

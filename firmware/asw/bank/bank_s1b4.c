@@ -7,7 +7,7 @@
  * efficiency configuration. Replaces bank_s1b4.a66. The save writes the
  * catalyst byte as two bytes from its address, as the assembly did. The
  * sum is written from a word on the user stack, which the elevated write
- * only records (bl_exec_src_ptr); where the C keeps it may differ from
+ * only records (flash_src); where the C keeps it may differ from
  * the assembly. Callers read no registers afterwards (tools/callers.py).
  */
 #include <c166.h>

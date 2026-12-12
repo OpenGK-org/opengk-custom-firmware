@@ -3,7 +3,7 @@
 The NVM block (nvm_blk_off/f892) is in RAM (page 3, 0D400H): 16h bytes at
 4AAH (the flag byte at 4BEH often 0) and at 4C0H mostly their
 xor_routine sum (see test_mem_cppwm). NVM_Save_s4aa's recorded source
-address (bl_exec_src_ptr) is left out (the C's stack frame is not the
+address (flash_src) is left out (the C's stack frame is not the
 assembly's); the sum in the stack word is compared.
 """
 import os

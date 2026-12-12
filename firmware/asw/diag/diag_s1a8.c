@@ -2,7 +2,7 @@
  * The amp adaptation (amp_ad, ar_red_ad_add, ar_red_ad_fac at 1A8H-1ADH of
  * the NVM block, their xor_routine sum at 1AEH). Replaces diag_s1a8.a66.
  * NVM_Save_s1a8 writes the sum from a word on the user stack, which the
- * elevated write only records (bl_exec_src_ptr); where the C keeps it may
+ * elevated write only records (flash_src); where the C keeps it may
  * differ from the assembly. Callers read no registers afterwards
  * (tools/callers.py).
  */

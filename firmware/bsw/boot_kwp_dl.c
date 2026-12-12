@@ -51,10 +51,10 @@ unsigned char _near BL_Program_TransferBlock(unsigned char *src, unsigned len) _
 #define TARGET_W1 W(0xE7B0U)
 #define SIZE_W0   W(0xE7B2U)
 #define SIZE_W1   W(0xE7B4U)
-#define ARM  B(bl_exec_arm_magic__addr)
-#define ARM1 B(bl_exec_magic_b1__addr)
-#define ARM2 B(bl_exec_magic_b2__addr)
-#define ARM3 B(bl_exec_magic_b3__addr)
+#define ARM  B(flash_key_0__addr)
+#define ARM1 B(flash_key_1__addr)
+#define ARM2 B(flash_key_2__addr)
+#define ARM3 B(flash_key_3__addr)
 
 static int prog_session(void)
 {

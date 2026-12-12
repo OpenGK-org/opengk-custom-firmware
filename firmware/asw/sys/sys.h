@@ -71,7 +71,7 @@ void EngInj_ArmOutputs(void) __asm__("ENGINJ_ARMOUTPUTS");
 void EngInj_DisableOutputs(void) __asm__("ENGINJ_DISABLEOUTPUTS");
 
 /* sys_programmed.a66 */
-void BL_Set_ExecMagic_Full_2(void) __asm__("BL_SET_EXECMAGIC_FULL_2");
+void Write_VIN_Block(void) __asm__("WRITE_VIN_BLOCK");
 
 /* sys_session_chk.c */
 unsigned char Is_Eng_Busy(void) __asm__("IS_ENG_BUSY");

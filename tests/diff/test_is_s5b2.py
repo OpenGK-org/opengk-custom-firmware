@@ -2,7 +2,7 @@
 
 The NVM block (nvm_blk_off/f892) is in RAM (page 3, 0D400H): 12h bytes at
 5B2H and at 5C4H mostly their xor_routine sum (see test_mem_cppwm).
-NVM_Save_s5b2's recorded source address (bl_exec_src_ptr) and the sum
+NVM_Save_s5b2's recorded source address (flash_src) and the sum
 it points at are compared. The idle speeds are random with limits.
 """
 import os
