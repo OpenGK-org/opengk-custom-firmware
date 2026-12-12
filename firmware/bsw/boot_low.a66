@@ -278,66 +278,29 @@ BOOTLOW SECTION CODE AT 00000H
         ; The bootloader's entry table (0x202-0x28D): far pointers, offset then segment, the
         ; application calls through with EXTP #0 (zone_syms.inc's bl_api_*).
         ; ------------------------------------------------------------
-        ; data @0x200 (10 bytes)
         DB      00EH,0E3H
         DW      SOF KWP_SecAccess_PenaltyTick, SEG KWP_SecAccess_PenaltyTick          ; 0x00202
         DW      SOF KWP_SecAccess_SetPenaltyDelay, SEG KWP_SecAccess_SetPenaltyDelay          ; 0x00206
-
-        ; data @0x20a (2 bytes)
         DW      SOF BL_Check_Address_Range_Access, SEG BL_Check_Address_Range_Access          ; 0x0020A
-
-        ; data @0x20c (10 bytes)
         DW      SOF KWP_SelectServiceTable, SEG KWP_SelectServiceTable          ; 0x0020E
         DW      SOF shared_rets_8ed24, SEG shared_rets_8ed24          ; 0x00212
-
-        ; data @0x216 (2 bytes)
         DW      SOF KWP_Check_ServicePermission, SEG KWP_Check_ServicePermission          ; 0x00216
-
-        ; data @0x21a (2 bytes)
         DW      SOF BL_EnterProgrammingSession, SEG BL_EnterProgrammingSession          ; 0x0021A
-
-        ; data @0x21c (18 bytes)
         DW      SOF KWP_Response_Flush, SEG KWP_Response_Flush          ; 0x0021E
         DW      SOF KWP_Comm_ResetRxChannels, SEG KWP_Comm_ResetRxChannels          ; 0x00222
         DW      SOF KWP_Enter_StandardSession, SEG KWP_Enter_StandardSession          ; 0x00226
         DW      SOF KWP_Enter_ProgrammingSession, SEG KWP_Enter_ProgrammingSession          ; 0x0022A
-
-        ; data @0x22e (2 bytes)
         DW      SOF KWP_Process_Request, SEG KWP_Process_Request          ; 0x0022E
-
-        ; data @0x230 (18 bytes)
         DW      SOF KWP_Session_Tick, SEG KWP_Session_Tick          ; 0x00232
         DW      SOF j_BL_Kline_KwpProtocol_SM, SEG j_BL_Kline_KwpProtocol_SM          ; 0x00236
         DW      SOF BL_Kline_InitBaud_Default, SEG BL_Kline_InitBaud_Default          ; 0x0023A
         DW      SOF q_BL_Kline_BaudSelect_w, SEG q_BL_Kline_BaudSelect_w          ; 0x0023E
-
-        ; data @0x242 (2 bytes)
         DW      SOF q_BL_Kline_GetChannelStatus, SEG q_BL_Kline_GetChannelStatus          ; 0x00242
-
-        ; data @0x246 (2 bytes)
         DW      SOF q_BL_Kline_RxByte_ToBuf, SEG q_BL_Kline_RxByte_ToBuf          ; 0x00246
-
-        ; data @0x248 (2 bytes)
-
-        ; data @0x24a (2 bytes)
         DW      SOF BL_Kline_GetAchievableBaudrate_Wrapper, SEG BL_Kline_GetAchievableBaudrate_Wrapper          ; 0x0024A
-
-        ; data @0x24c (2 bytes)
-
-        ; data @0x24e (2 bytes)
         DW      SOF BL_Kline_SetBaudrate_Wrapper, SEG BL_Kline_SetBaudrate_Wrapper          ; 0x0024E
-
-        ; data @0x250 (2 bytes)
-
-        ; data @0x252 (2 bytes)
         DW      SOF BL_Kline_SetRxErrIrqEnables, SEG BL_Kline_SetRxErrIrqEnables          ; 0x00252
-
-        ; data @0x254 (2 bytes)
-
-        ; data @0x256 (2 bytes)
         DW      SOF q_BL_Kline_TxByte_FromBuf, SEG q_BL_Kline_TxByte_FromBuf          ; 0x00256
-
-        ; data @0x25a (166 bytes)
         DW      SOF CommObj_Manager_Init, SEG CommObj_Manager_Init          ; 0x0025A
         DW      SOF CommObj_Tp_Dispatch, SEG CommObj_Tp_Dispatch          ; 0x0025E
         DW      SOF CommObj_Tp_OnRxFrame, SEG CommObj_Tp_OnRxFrame          ; 0x00262
