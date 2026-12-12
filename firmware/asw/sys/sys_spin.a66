@@ -10,7 +10,7 @@ $INCLUDE (boot_syms.inc)
 PUBLIC  SpinHalt_a040c
 EXTERN  Prepare_BL_Entry:NEAR, NVM_Write_Hooked:NEAR, Resume_After_Flash:NEAR, App_Main:NEAR
 EXTERN  Stop_All_Outputs:NEAR, KWP_CommObj_SetPending:NEAR, KWP_Session_Reset:NEAR, KWP_App_Service_Dispatch:NEAR
-EXTERN  L_A58FA:NEAR, L_A5990:NEAR, L_A5A5A:NEAR, L_AFFFE:NEAR
+EXTERN  App_CAN2_Tx_SetupMsgObj:NEAR, App_CAN2_Rx_ReadMsgObj:NEAR, App_CAN2_Poll_Status:NEAR, L_AFFFE:NEAR
 EXTERN  L_DEC96:NEAR, Nop_dec94:NEAR, Nop_dfc02:NEAR, Nop_dfc04:NEAR
 EXTERN  Pass_0_To_2:NEAR, Reset_ADCIC:NEAR, Init_ADC:NEAR
 
@@ -51,9 +51,9 @@ SpinHalt_a040c:
         DW      SOF NVM_Write_Hooked, SEG NVM_Write_Hooked          ; 0xA0472
         DW      SOF Resume_After_Flash, SEG Resume_After_Flash          ; 0xA0476
         DW      SOF Stop_All_Outputs, SEG Stop_All_Outputs          ; 0xA047A
-        DW      SOF L_A5990, SEG L_A5990          ; 0xA047E
-        DW      SOF L_A58FA, SEG L_A58FA          ; 0xA0482
-        DW      SOF L_A5A5A, SEG L_A5A5A          ; 0xA0486
+        DW      SOF App_CAN2_Rx_ReadMsgObj, SEG App_CAN2_Rx_ReadMsgObj          ; 0xA047E
+        DW      SOF App_CAN2_Tx_SetupMsgObj, SEG App_CAN2_Tx_SetupMsgObj          ; 0xA0482
+        DW      SOF App_CAN2_Poll_Status, SEG App_CAN2_Poll_Status          ; 0xA0486
         DW      SOF L_AFFFE, SEG L_AFFFE          ; 0xA048A
         DW      SOF L_AFFFE, SEG L_AFFFE          ; 0xA048E
         DW      SOF L_AFFFE, SEG L_AFFFE          ; 0xA0492

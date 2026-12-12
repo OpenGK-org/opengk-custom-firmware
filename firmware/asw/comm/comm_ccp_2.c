@@ -185,7 +185,7 @@ unsigned char CCP_Svc_Conn_Security(unsigned char *cmd, unsigned r6 __attribute_
             break;
         case 0x12: res = CCP_GetSeed_0x12(cmd); break;
         case 0x13: res = CCP_Unlock_0x13(cmd); break;
-        case 0x1C: res = CCP_GetCalPageStatus_0x1c(cmd); break;
+        case 0x1C: res = CCP_Svc_BusOff_0x1c(cmd); break;
         case 0x0B: res = CCP_Daq_SetPtr_0x0b(cmd); break;
         case 0x0A: res = CCP_Daq_Prepare_0x0a(cmd); break;
         case 0x0C:
@@ -209,7 +209,7 @@ unsigned char CCP_Svc_Conn_Security(unsigned char *cmd, unsigned r6 __attribute_
             CAN_wipe_recurring_msg_obj_from_buffer_(cmd);
             break;
         case 0x19: CCP_Rebuild_CanDaqObjects(); break;
-        case 0x1C: res = CCP_GetCalPageStatus_0x1c(cmd); break;
+        case 0x1C: res = CCP_Svc_BusOff_0x1c(cmd); break;
         case 0x0D:
             U16(ccp_security_state) = 0x20;
             res = CCP_Daq_StartStop_0x0c(cmd);

@@ -566,9 +566,6 @@ L_A44EA:                 ; 0xa44ea
         ANDB RL4,#DATA16 0001FH
         MOVB tq_lo_wr,RL4
         MOVB RL4,tq_lo_wr
-        ; ------------------------------------------------------------
-        ; (unclassified) RAM/paged global @0xa4508 [dpp]  W:{-}  R:{-}
-        ; ------------------------------------------------------------
         CMPB RL4,tq_lo_rd
         JMPR cc_NE,L_A451E
         BSET sched_flags.03H
@@ -592,9 +589,6 @@ L_A451E:                 ; 0xa451e
         ADDB RL4,#01H
         ANDB RL4,#DATA16 0001FH
         MOVB tq_lo_rd,RL4
-        ; ------------------------------------------------------------
-        ; (likely) RAM/paged global @0xa4552 [dpp]  W:{-}  R:{Sched_Main_Loop}
-        ; ------------------------------------------------------------
 lv_isc_a4552:            ; 0xa4552
         MOVB RL4,#DATA16 00035H
         MOVBZ R5,tq_lo_wr
@@ -614,18 +608,12 @@ lv_isc_a4552:            ; 0xa4552
 L_A4586:                 ; 0xa4586
         MOVB RL4,#DATA16 00036H
         MOVBZ R5,tq_lo_wr
-        ; ------------------------------------------------------------
-        ; (unclassified) RAM/paged global @0xa458e [dpp]  W:{-}  R:{-}
-        ; ------------------------------------------------------------
         MOVB [R5+#0F66EH],RL4
         MOVB RL4,tq_lo_wr
         ADDB RL4,#01H
         ANDB RL4,#DATA16 0001FH
         MOVB tq_lo_wr,RL4
         MOVB RL4,tq_lo_wr
-        ; ------------------------------------------------------------
-        ; (unclassified) RAM/paged global @0xa45a4 [dpp]  W:{-}  R:{-}
-        ; ------------------------------------------------------------
         CMPB RL4,tq_lo_rd
         JMPR cc_NE,L_A45BA
         BSET sched_flags.03H
@@ -650,9 +638,6 @@ L_A45BC:                 ; 0xa45bc
         MOVBZ R2,RL6
         SHL R2,#02H
         MOV R3,#00H
-        ; ------------------------------------------------------------
-        ; (unclassified) RAM/paged global @0xa45e0 [dpp]  W:{-}  R:{-}
-        ; ------------------------------------------------------------
         ADD R4,R2
         ADDC R5,R3
         CALLS SEG Read_Far_U32_R10, SOF Read_Far_U32_R10
@@ -660,9 +645,6 @@ L_A45BC:                 ; 0xa45bc
         MOV R4,R10
         MOV R5,R11
         CALLS SEG Push_To_System_Stack, SOF Push_To_System_Stack
-        ; ------------------------------------------------------------
-        ; (unclassified) RAM/paged global @0xa45f4 [dpp]  W:{-}  R:{-}
-        ; ------------------------------------------------------------
         JMPR cc_UC,L_A45FE
 L_A45F6:                 ; 0xa45f6
         MOVBZ R4,RL6

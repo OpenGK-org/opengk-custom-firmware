@@ -23,7 +23,7 @@ from difftest import Case                                      # noqa: E402
 REF = "cae3284"
 
 CAN = [(0xEE00, 0xEF00)]
-WATCH = ("CCP_Svc_Prog_DAQ", "CCP_Resp_Dispatch", "CCP_GetSeed_0x12", "CCP_Unlock_0x13", "CCP_GetCalPageStatus_0x1c",
+WATCH = ("CCP_Svc_Prog_DAQ", "CCP_Resp_Dispatch", "CCP_GetSeed_0x12", "CCP_Unlock_0x13", "CCP_Svc_BusOff_0x1c",
          "CCP_Rebuild_CanDaqObjects", "CAN_wipe_recurring_msg_obj_from_buffer_")
 
 

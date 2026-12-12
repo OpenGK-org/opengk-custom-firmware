@@ -400,3 +400,5 @@ Ctl_PWM3_Output PWMINT_handler
 Calc_Timer_Delta RSW_Check_CRC
 CanPurge_SetAct_2 CCP_Find_Region
 Interp_Scale_Buffer RSW_Write
+BL_CAN2_RxFrame L_A59DA
+CCP_GetCalPageStatus_0x1c CCP_Svc_BusOff_0x1c

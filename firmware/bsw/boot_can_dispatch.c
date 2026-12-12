@@ -7,7 +7,7 @@
  *
  * The callees take everything through RAM, none reads R12-R15 (the
  * bootloader's are void, the application's read nothing on entry:
- * tools/callers.py --entry L_A5990 / L_A58FA / L_A5A5A). R12's high byte is
+ * tools/callers.py --entry App_CAN2_Rx_ReadMsgObj / App_CAN2_Tx_SetupMsgObj / App_CAN2_Poll_Status). R12's high byte is
  * the channel (0C197H), its low byte the message object (0C198H, a word); the
  * transfer's length (0C196H), the message id or the data's pointer (0C192H);
  * the receive's data words (0C19AH, 0C19CH) and length (0C195H), the poll's

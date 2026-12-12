@@ -57,9 +57,9 @@ def pair(boot, app):
     return dict(watch=(boot, app), stubs=(boot, app))
 
 
-TESTS = [Case("BL_CAN2_Poll_Dispatch", poll, returns=(), runs=500, **pair("BL_CAN2_POLL_STATUS", "L_A5A5A")),
-         Case("BL_CAN2_Tx_Dispatch", regs, returns=(), runs=500, **pair("BL_CAN2_TX_SETUPMSGOBJ", "L_A58FA")),
-         Case("BL_CAN2_Rx_Dispatch", rx, returns=(), runs=500, **pair("BL_CAN2_RX_READMSGOBJ", "L_A5990")),
+TESTS = [Case("BL_CAN2_Poll_Dispatch", poll, returns=(), runs=500, **pair("BL_CAN2_POLL_STATUS", "App_CAN2_Poll_Status")),
+         Case("BL_CAN2_Tx_Dispatch", regs, returns=(), runs=500, **pair("BL_CAN2_TX_SETUPMSGOBJ", "App_CAN2_Tx_SetupMsgObj")),
+         Case("BL_CAN2_Rx_Dispatch", rx, returns=(), runs=500, **pair("BL_CAN2_RX_READMSGOBJ", "App_CAN2_Rx_ReadMsgObj")),
          Case("BL_Kline_SetRxErrIrqEnables", enables, returns=("S0TIC", "S0RIC", "S0EIC"), runs=1000),
          Case("BL_Kline_Comm_Rearm", regs, returns=(), runs=500,
               watch=("BL_KLINE_SETRXERRIRQENABLES",), stubs=("BL_KLINE_SETRXERRIRQENABLES",))]
