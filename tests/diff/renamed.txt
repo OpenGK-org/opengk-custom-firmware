@@ -405,3 +405,4 @@ CCP_GetCalPageStatus_0x1c CCP_Svc_BusOff_0x1c
 L_A58FA App_CAN2_Tx_SetupMsgObj
 L_A5990 App_CAN2_Rx_ReadMsgObj
 L_A5A5A App_CAN2_Poll_Status
+Diag_IGA_Dif_Max_ER Power_Latch_End

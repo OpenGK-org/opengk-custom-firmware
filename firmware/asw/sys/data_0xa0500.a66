@@ -423,7 +423,7 @@ EXTERN  DiagCP_St6:NEAR, DiagCP_St7_EvacLeakMeas:NEAR, DiagCP_St8:NEAR, DiagCP_S
 EXTERN  DiagCP_Task_Group:NEAR, DiagCP_VapCheck:NEAR, DiagCP_VapCheck_Fault:NEAR, Diag_DTC_CPS:NEAR
 EXTERN  Imob_State_Dispatch:NEAR, Imob_Lih_Start:NEAR, Imob_Lih_First_Press:NEAR, Imob_Lih_Pause:NEAR
 EXTERN  Imob_Lih_Digit:NEAR, Imob_Lih_Press:NEAR, Diag_DTC_Imob:NEAR, Diag_DTC_Imob_D:NEAR
-EXTERN  Diag_IGA_Dif_Max_ER:NEAR, Diag_IGC_Duration:NEAR, Diag_IGC_Misfire:NEAR, Diag_MWSS:NEAR
+EXTERN  Power_Latch_End:NEAR, Diag_IGC_Duration:NEAR, Diag_IGC_Misfire:NEAR, Diag_MWSS:NEAR
 EXTERN  Diag_TPS_Det:NEAR, Diag_Thermostat:NEAR, Env_IGA_Adj_Knk:NEAR, IGC_Dur_Arm_0:NEAR
 EXTERN  IGC_Dur_Arm_1:NEAR, IGC_Dur_Arm_2:NEAR, IGC_Dur_Arm_3:NEAR, IGC_Dur_Arm_4:NEAR
 EXTERN  IGC_Dur_Arm_5:NEAR, IGC_Dur_Arm_6:NEAR, IVVT_CamAd_Arm_1:NEAR, IVVT_CamAd_Arm_2:NEAR
@@ -1941,7 +1941,7 @@ T_A2158:
         DW      SOF L_AE6B2, SEG L_AE6B2          ; 0xA21EC
         DW      SOF SetBits_lv_cam_ad_di_ivvt, SEG SetBits_lv_cam_ad_di_ivvt          ; 0xA21F0
         DW      SOF Set_Out_FuelReq_2, SEG Set_Out_FuelReq_2          ; 0xA21F4
-        DW      SOF Diag_IGA_Dif_Max_ER, SEG Diag_IGA_Dif_Max_ER          ; 0xA21F8
+        DW      SOF Power_Latch_End, SEG Power_Latch_End          ; 0xA21F8
         DW      SOF Reset_trt_word, SEG Reset_trt_word          ; 0xA21FC
         DW      SOF Queue_LSH_Up_Loop, SEG Queue_LSH_Up_Loop          ; 0xA2200
         DW      SOF Set_lv_cp_set_close_d052, SEG Set_lv_cp_set_close_d052          ; 0xA2204

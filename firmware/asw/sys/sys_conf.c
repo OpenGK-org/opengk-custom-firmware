@@ -5,7 +5,7 @@
  * 2 with 1, else 1; anything else 0).
  *
  * Both far; Set_Conf_VS (cop.c) calls them and reads nothing they leave.
- * Split from sys_stack.a66, which keeps Diag_IGA_Dif_Max_ER (the reset
+ * Split from sys_stack.a66, which keeps Power_Latch_End (the reset
  * after a reprogramming: the watchdog loops and SRST) and
  * Push_To_System_Stack.
  */
