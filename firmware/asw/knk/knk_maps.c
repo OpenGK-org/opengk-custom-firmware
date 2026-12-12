@@ -3,7 +3,7 @@
  * adaptation maps' step back toward the base (four maps of 60 bytes from
  * 0F395H, at most 80h), and saving the knock gains to the NVM block at
  * 5D2H (sum at 5D6H). Replaces knk_maps.a66. Store_Knks_Gain_NVM writes
- * the sum from a word on the user stack, which the elevated write only
+ * the sum from a word on the user stack, which the flash write only
  * records (flash_src); the C's is 2 bytes deeper (5D2H kept in R6
  * across the call: compiler issue 53). Callers read no registers
  * afterwards (tools/callers.py).

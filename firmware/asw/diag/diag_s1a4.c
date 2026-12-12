@@ -1,7 +1,7 @@
 /*
  * The altitude MAF factor maf_fac_alti_mmv in the NVM block at 1A4H, its
  * xor_routine sum at 1A6H. Replaces diag_s1a4.a66. NVM_Save_s1a4 writes
- * the sum from a word on the user stack, as the assembly did: the elevated
+ * the sum from a word on the user stack, as the assembly did: the flash
  * write only records the address (flash_src) and the bootloader
  * copies later. The C's word is 4 bytes deeper than the assembly's [R0]
  * (it saves R6/R7 to keep two constants across the calls, compiler issue

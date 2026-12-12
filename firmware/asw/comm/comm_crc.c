@@ -5,7 +5,7 @@
  * checks use it.
  *
  * Far; its callers read only R4 afterwards (tools/callers.py). Split from
- * comm_magic.a66.
+ * comm_magic.a66 (now comm_nvm.a66).
  */
 #include <c166.h>
 #include "nvm.h"

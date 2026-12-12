@@ -34,10 +34,10 @@ void NVM_Restore_s56a(void) __asm__("NVM_RESTORE_S56A");
 
 void Calc_TRT_Word(void)
 {
-    BL_Arm_Exec_Magic(0x5C, 0x28);
+    NVM_Open(0x5C, 0x28);
     if (TST(lv_ecu_stat, 0)) {
-        ZS_U16(nvm_blk_off) = ZS_U16(bl_cur_addr_lo);
-        ZS_U16(nvm_blk_pag) = ZS_U16(bl_cur_addr_hi);
+        ZS_U16(nvm_blk_off) = ZS_U16(nvm_cur_off);
+        ZS_U16(nvm_blk_pag) = ZS_U16(nvm_cur_pag);
     } else {
         ZS_U16(nvm_blk_off) = 0;
         ZS_U16(nvm_blk_pag) = 1;

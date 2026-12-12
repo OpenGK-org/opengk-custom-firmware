@@ -4,7 +4,7 @@ The NVM block (nvm_blk_off/f892) is in RAM (page 3, 0D400H; the offset's
 bits 14/15 either way): 2AH bytes at 1CEH mostly with their xor_routine
 sum at 1F8H (see test_mem_cppwm); lv_ecu_stat bit 2 random. The save's
 recorded source address (flash_src) is left out (the C's stack frame
-is not the assembly's); every elevated write the save makes is compared
+is not the assembly's); every flash write the save makes is compared
 (watch: offset, page, length and the bytes written, the sum's included).
 """
 import os
@@ -30,7 +30,7 @@ def inputs(rng):
 
 
 M = [(0xE7A4, 0xE7A6)]
-EW = (("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15", "bytes"),)
+EW = (("NVM_FLASH_WRITE", "R14", "R15", "bytes"),)
 TESTS = [Case("NVM_Restore_s1ce_MisCtr", inputs, returns=(), runs=2000),
          Case("NVM_Save_s1ce_MisCtr", inputs, returns=(), runs=300, ram_mask=M, watch=EW),
          Case("Calc_LS_Down_OBD2_Mod6", inputs, returns=(), runs=200)]

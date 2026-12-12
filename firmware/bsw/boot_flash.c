@@ -1,17 +1,19 @@
 /*
  * The flash path's small parts in the bootloader: the guard stubs the erase
- * and program routines call around a bank (all "allowed"), running the RAM
- * flash driver on an address or a page-0 table of them, the elevated write's
- * parameters, the download's set-up, and 37H RequestTransferExit.
+ * and program routines call around a bank (all "allowed"), the erase of an
+ * address or of a page-0 table of them (BL_Flash_Erase_At,
+ * BL_Flash_Erase_Table), the write's parameters set (BL_Flash_Write_At), the
+ * erase and write routines themselves (BL_Flash_Erase, BL_Flash_Write: page
+ * 0's 282H and 286H), the download's set-up, and 37H RequestTransferExit.
  *
- * The flash driver's parameters: the target (0E7A0H/0E7A2H, linear), the
- * source (0E7A4H, near) and the length (0E7A6H); the driver reports in
- * bl_mode_status_flags bit 8 (done) and bit 7. The download: the programming
+ * The flash driver's parameters: the target (flash_dst_lo/hi, linear), the
+ * source (flash_src, near) and the length (flash_len); the erase reports in
+ * bl_mode_status_flags bit 8 (done), the write in bit 7. The download: the programming
  * state (0E7C1H: 2 downloading), its substate (0E7C4H: 1 a program or
  * calibration area, 2 an MTOS image into RAM), the MTOS driver's state
  * (0C18DH), the size left (0E7B2H/0E7B4H).
  *
- * RunDriverOverAddrTable, Download_Setup and ClassifyOpAddrRange (the
+ * BL_Flash_Erase_Table, Download_Setup and ClassifyOpAddrRange (the
  * download's range classified for the MTOS driver) are near (RET), the rest
  * far.
  * The driver routines keep to their own stack frames, so the wrappers don't
@@ -30,7 +32,7 @@ unsigned char BL_Flash_GuardStub_RetOk_5(void) __asm__("BL_FLASH_GUARDSTUB_RETOK
 unsigned char BL_Flash_GuardStub_RetOk_6(void) __asm__("BL_FLASH_GUARDSTUB_RETOK_6");
 unsigned char BL_Flash_GuardStub_RetOk_7(void) __asm__("BL_FLASH_GUARDSTUB_RETOK_7");
 unsigned char BL_Flash_GuardStub_RetOk_8(void) __asm__("BL_FLASH_GUARDSTUB_RETOK_8");
-void BL_Flash_RunDriverAtAddr(unsigned lo, unsigned hi) __asm__("BL_FLASH_RUNDRIVERATADDR");
+void BL_Flash_Erase_At(unsigned lo, unsigned hi) __asm__("BL_FLASH_ERASE_AT");
 void KWP_BL_SID_37_RequestTransferExit(void) __asm__("KWP_BL_SID_37_REQUESTTRANSFEREXIT");
 
 void BL_Flash_Erase(void) __asm__("BL_FLASH_ERASE");
@@ -38,10 +40,10 @@ void BL_Flash_Write(void) __asm__("BL_FLASH_WRITE");
 
 #define B(a) (*(unsigned char *)(a))
 #define W(a) (*(unsigned *)(a))
-#define EXEC_LO      W(flash_dst_lo__addr)
-#define EXEC_HI      W(flash_dst_hi__addr)
-#define EXEC_SRC     W(flash_src__addr)
-#define EXEC_LEN     W(flash_len__addr)
+#define DST_LO      W(flash_dst_lo__addr)
+#define DST_HI      W(flash_dst_hi__addr)
+#define SRC         W(flash_src__addr)
+#define LEN         W(flash_len__addr)
 #define PROG_STATE   B(0xE7C1U)
 #define DL_SUBSTATE  B(0xE7C4U)
 #define MTOS_DRIVER  B(0xC18DU)
@@ -58,25 +60,25 @@ unsigned char BL_Flash_GuardStub_RetOk_6(void) { return 1; }
 unsigned char BL_Flash_GuardStub_RetOk_7(void) { return 1; }
 unsigned char BL_Flash_GuardStub_RetOk_8(void) { return 1; }
 
-void BL_Flash_RunDriverAtAddr(unsigned lo, unsigned hi)
+void BL_Flash_Erase_At(unsigned lo, unsigned hi)
 {
-    EXEC_LO = lo;
-    EXEC_HI = hi;
+    DST_LO = lo;
+    DST_HI = hi;
     BL_Flash_Erase();
 }
 
-void Elevated_Write_Routine_Wrapper(unsigned src, unsigned lo, unsigned hi, unsigned len)
+void BL_Flash_Write_At(unsigned src, unsigned lo, unsigned hi, unsigned len)
 {
-    EXEC_LO = lo;
-    EXEC_HI = hi;
-    EXEC_SRC = src;
-    EXEC_LEN = len;
+    DST_LO = lo;
+    DST_HI = hi;
+    SRC = src;
+    LEN = len;
     BL_Flash_Write();
 }
 
 /* n (a byte) addresses of 4 bytes at page:off (offsets wrapping in the page);
    stops at the first the driver didn't finish (bit 8); 1 when all did */
-unsigned char _near BL_Flash_RunDriverOverAddrTable(unsigned off, unsigned page, unsigned n)
+unsigned char _near BL_Flash_Erase_Table(unsigned off, unsigned page, unsigned n)
 {
     unsigned char i = 0, ok = 1;
 
@@ -85,7 +87,7 @@ unsigned char _near BL_Flash_RunDriverOverAddrTable(unsigned off, unsigned page,
         unsigned lo = page_word(page, a);
         unsigned hi = page_word(page, a + 2);
 
-        BL_Flash_RunDriverAtAddr(lo, hi);
+        BL_Flash_Erase_At(lo, hi);
         if (!_getbit(bl_mode_status_flags, 8))
             ok = 0;
     }
@@ -219,7 +221,7 @@ static void run_driver(const unsigned char _huge *img, unsigned n)
 void BL_Flash_Erase(void)
 {
     _putbit(0, bl_mode_status_flags, 8);
-    EXEC_HI += 0x10;                    /* the target's mirror: +100000H */
+    DST_HI += 0x10;                    /* the target's mirror: +100000H */
     if (!armed() || (unsigned)(IMG_RETS - IMG_ERASE) > 0x160)
         return;
     if (MAGIC_B1 == 0x96) {
@@ -242,42 +244,42 @@ void BL_Flash_Write(void)
 
     _putbit(0, bl_mode_status_flags, 7);
     if (!armed()) {
-        EXEC_LEN = 0;
+        LEN = 0;
         return;
     }
-    if (EXEC_LEN == 0) {
+    if (LEN == 0) {
         _putbit(1, bl_mode_status_flags, 7);
         return;
     }
     if ((unsigned)(IMG_ERASE - IMG_PROGRAM) > 0x160) {
-        EXEC_LEN = 0;
+        LEN = 0;
         return;
     }
     b = 0xFF;
     if (ARM_MAGIC == 0x53) {
-        unsigned long a = (unsigned long)EXEC_HI << 16 | EXEC_LO;
+        unsigned long a = (unsigned long)DST_HI << 16 | DST_LO;
         unsigned k = 0;
 
         do {
             b = *(const unsigned char _huge *)a++;
             k++;
-        } while (k < EXEC_LEN && b == 0xFF);
+        } while (k < LEN && b == 0xFF);
     }
-    EXEC_HI += 0x10;                    /* the target's mirror: +100000H */
+    DST_HI += 0x10;                    /* the target's mirror: +100000H */
     if (b != 0xFF) {
-        EXEC_LEN = 0;
+        LEN = 0;
         return;
     }
-    _putbit((EXEC_LO + EXEC_LEN) & 1, bl_mode_status_flags, 10);
-    if (EXEC_LO & 1) {                  /* odd: no borrow into the high word */
+    _putbit((DST_LO + LEN) & 1, bl_mode_status_flags, 10);
+    if (DST_LO & 1) {                  /* odd: no borrow into the high word */
         _putbit(1, bl_mode_status_flags, 9);
-        EXEC_LEN++;
-        EXEC_SRC--;
-        EXEC_LO--;
+        LEN++;
+        SRC--;
+        DST_LO--;
         b = 1;
     } else
         _putbit(0, bl_mode_status_flags, 9);
     run_driver(IMG_PROGRAM, (unsigned)(IMG_ERASE - IMG_PROGRAM));
-    if (b == 1 && EXEC_LEN != 0)
-        EXEC_LEN--;
+    if (b == 1 && LEN != 0)
+        LEN--;
 }

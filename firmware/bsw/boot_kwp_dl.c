@@ -1,11 +1,11 @@
 /*
  * The bootloader's KWP download services: 34H RequestDownload (the target
  * and size, the download's set-up), 36H TransferData (a block written
- * through the elevated write, the target and remaining size advanced), 3BH
+ * through the flash write, the target and remaining size advanced), 3BH
  * WriteDataByLocalId (six fixed records in flash), and SID 31H's routines
  * 04H/05H, which clear a security level's auto-grant byte in page 0.
  *
- * The flash writes go through Elevated_Write_Routine_Wrapper only when the
+ * The flash writes go through BL_Flash_Write_At only when the
  * exec words are armed (0E7BCH-0E7BFH: 53H or 65H, 0ACH, 0CAH, 35H), set
  * step by step as the checks pass and cleared after; bl_mode_status_flags
  * bit 7 is the write's result. The download's target (0E7AEH, 32 bits:
@@ -76,7 +76,7 @@ void BL_Routine_ProgramLevelFlag(unsigned lo, unsigned seg)
         REQ[1] = 0;
         ARM2 = 0xCA;
         ARM3 = 0x35;
-        Elevated_Write_Routine_Wrapper((unsigned)REQ + 1, lo, seg, 1);
+        BL_Flash_Write_At((unsigned)REQ + 1, lo, seg, 1);
         if (*p != 0)
             NRC = 0x22;
     }
@@ -155,7 +155,7 @@ unsigned char _near BL_Program_TransferBlock(unsigned char *src, unsigned len)
             if (r == 2) {
                 unsigned long t, n;
 
-                Elevated_Write_Routine_Wrapper((unsigned)src, TARGET_W0, TARGET_W1, len);
+                BL_Flash_Write_At((unsigned)src, TARGET_W0, TARGET_W1, len);
                 t = ((unsigned long)TARGET_W1 << 16 | TARGET_W0) + len;
                 TARGET_W0 = (unsigned)t;
                 TARGET_W1 = (unsigned)(t >> 16);
@@ -229,7 +229,7 @@ void KWP_BL_SID_3B_WriteDataByLocalId(void)
         goto done;
     }
     if (MSG_LEN == want)
-        Elevated_Write_Routine_Wrapper((unsigned)REQ, lo, seg, len);
+        BL_Flash_Write_At((unsigned)REQ, lo, seg, len);
     else
         NRC = 0x79;
 done:

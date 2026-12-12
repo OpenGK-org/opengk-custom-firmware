@@ -43,5 +43,5 @@ def inputs(rng):
 
 TESTS = [Case("Calc_Knk_Ad_Ast", inputs, returns=(), runs=2000),
          Case("Calc_IGA_Ad2_Knk", inputs, returns=(), runs=1500),
-         Case("Store_IGA_Knk_Ad_NVM", inputs, returns=(), runs=300, watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15", "bytes"),)),
+         Case("Store_IGA_Knk_Ad_NVM", inputs, returns=(), runs=300, watch=(("NVM_FLASH_WRITE", "R14", "R15", "bytes"),)),
          Case("Env_IGA_Adj_Knk", inputs, returns=(), runs=200)]

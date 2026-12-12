@@ -7,7 +7,7 @@ the trip-done words random. Calc_TAst_OBD: the counters at and around
 their limits, obd_sf bits 10-12/14/15 and lv_ecu_stat bit 9 in all
 combinations. Restore_OBD_Stat: the NVM block (nvm_blk_off/f892) in RAM
 (page 3, 0D400H), 0AH bytes at 1C2H and at 1CCH mostly their xor_routine
-sum (see test_mem_cppwm). NVM_Save_s1c2: each elevated write's address,
+sum (see test_mem_cppwm). NVM_Save_s1c2: each flash write's address,
 length and data recorded, and the sum's xor_routine call; the recorded
 source address (flash_src) and the sum it points at compared.
 Calc_Dist_DTC_Clr: p_vs_meas at a record in RAM whose +4 points at
@@ -98,6 +98,6 @@ TESTS = [Case("Set_Conf_KWP_IO_VIN", conf, returns=(), runs=200),
          Case("Restore_OBD_Stat", nvm, returns=(), runs=2000),
          Case("Reset_OBD_Stat", returns=(), runs=50),
          Case("NVM_Save_s1c2", nvm, returns=(), runs=300,
-              watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15", "bytes"), "XOR_ROUTINE")),
+              watch=(("NVM_FLASH_WRITE", "R14", "R15", "bytes"), "XOR_ROUTINE")),
          Case("Inc_Ctr_Wup_DTC_Clr", ctr, returns=(), runs=200),
          Case("Calc_Dist_DTC_Clr", dist, returns=(), runs=4000)]

@@ -1,7 +1,7 @@
 """asw/diag/diag_s56e_2.c against the assembly it replaced (diag_s56e_2.a66).
 
 The NVM block pointer (nvm_blk_off/f892) and the saved bytes are random; the
-elevated write records its arguments (compared as RAM).
+flash write records its arguments (compared as RAM).
 """
 import os
 import sys
@@ -19,5 +19,5 @@ def inputs(rng):
             ram("lv_ecu_stat"): 0}
 
 
-TESTS = [Case("NVM_Save_s56e", inputs, returns=(), runs=1000, watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15"),)),
-         Case("NVM_Save_s574", inputs, returns=(), runs=1000, watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15"),))]
+TESTS = [Case("NVM_Save_s56e", inputs, returns=(), runs=1000, watch=(("NVM_FLASH_WRITE", "R14", "R15"),)),
+         Case("NVM_Save_s574", inputs, returns=(), runs=1000, watch=(("NVM_FLASH_WRITE", "R14", "R15"),))]

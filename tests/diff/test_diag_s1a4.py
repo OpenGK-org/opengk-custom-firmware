@@ -3,7 +3,7 @@
 The NVM block (nvm_blk_off/f892) is in RAM (page 3, 0D400H): the factor at
 1A4H and at 1A6H mostly its xor_routine sum (see test_mem_cppwm), else
 random. NVM_Save_s1a4 passes the address of its stack word to the
-elevated write, which records it in flash_src (0E7A4H). The
+flash write, which records it in flash_src (0E7A4H). The
 pointer and the sum in the stack word are compared (the bootloader
 copies the bytes later).
 """
@@ -33,4 +33,4 @@ def inputs(rng):
 
 TESTS = [Case(f, inputs, returns=(), runs=r) for f, r in
          (("NVM_Restore_s1a4", 3000), ("Set_maf_fac_alti_mmv", 50), )] + \
-        [Case("NVM_Save_s1a4", inputs, returns=(), runs=1000, watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15", "bytes"),))]
+        [Case("NVM_Save_s1a4", inputs, returns=(), runs=1000, watch=(("NVM_FLASH_WRITE", "R14", "R15", "bytes"),))]

@@ -4,7 +4,7 @@ The NVM block (nvm_blk_off/f892) is in RAM (page 3, 0D400H; the offset's
 bits 14/15 either way), its 26h bytes at 582H random. The cam reference's
 high byte (cam_ref_ivvt_in_1_byte_1_) around the initial one (c_cam_ini_in) +/-
 c_cam_hys_ref_ivvt, the other byte equal or not, the pending flag and
-tolerance 0 or not, so both sets of copies are saved. Every elevated
+tolerance 0 or not, so both sets of copies are saved. Every flash
 write is compared (watch), the sum's bytes too; the recorded source
 address (flash_src) is left out (the C's stack frame is not the
 assembly's). Calc_Cam_Hys_Ref, a static function in the C, is tested
@@ -40,4 +40,4 @@ def inputs(rng):
 
 
 TESTS = [Case("NVM_Save_s582_CamAd", inputs, returns=(), runs=2000, ram_mask=[(0xE7A4, 0xE7A6)],
-              watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15", "bytes"),))]
+              watch=(("NVM_FLASH_WRITE", "R14", "R15", "bytes"),))]

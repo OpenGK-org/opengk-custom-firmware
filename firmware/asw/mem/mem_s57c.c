@@ -2,7 +2,7 @@
  * The roughness adaptation memory (lamb_er_ad_mem at 57CH, er_ad_state at
  * 57EH, iga_er_ad_mem at 57FH of the NVM block, their xor_routine sum at
  * 580H). Replaces mem_s57c.a66. NVM_Save_s57c writes the sum from a word
- * on the user stack, which the elevated write only records
+ * on the user stack, which the flash write only records
  * (flash_src); where the C keeps it may differ from the assembly.
  * Callers read no registers afterwards (tools/callers.py).
  */

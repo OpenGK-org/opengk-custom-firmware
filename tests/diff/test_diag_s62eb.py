@@ -32,5 +32,5 @@ def inputs(rng):
 
 
 TESTS = [Case("NVM_Restore_s62eb", inputs, returns=(), runs=3000),
-         Case("NVM_Save_s62eb", inputs, returns=(), runs=500, watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15", "bytes"),)),
+         Case("NVM_Save_s62eb", inputs, returns=(), runs=500, watch=(("NVM_FLASH_WRITE", "R14", "R15", "bytes"),)),
          Case("Set_TCO_Stop", inputs, returns=(), runs=50)]

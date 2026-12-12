@@ -9,7 +9,7 @@
  * checks the idle actuator's duty against its window. Replaces
  * diag_dur.a66. Callers read no registers afterwards beyond R6-R9
  * (tools/callers.py; the RH1 after Diag_DTC_ISA is
- * BL_Set_ExecMagic_NVM's false find).
+ * NVM_Write_Block's false find).
  */
 #include <c166.h>
 #include "zone_syms.h"

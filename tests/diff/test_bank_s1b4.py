@@ -47,5 +47,5 @@ def inputs(rng):
 TESTS = [Case("LamAdapt_TI_NVM_Restore", inputs, returns=(), runs=5000),
          Case("Reset_ctr_cold_st_b96", inputs, returns=(), runs=100),
          Case("Lam_Adapt_Init_NVM", inputs, returns=(), runs=1000),
-         Case("NVM_Save_s1b4", inputs, returns=(), runs=1000, watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15", "bytes"),)),
+         Case("NVM_Save_s1b4", inputs, returns=(), runs=1000, watch=(("NVM_FLASH_WRITE", "R14", "R15", "bytes"),)),
          Case("Calc_Conf_CatEff", inputs, returns=(), runs=500)]

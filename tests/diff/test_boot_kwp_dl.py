@@ -4,7 +4,7 @@ The request in RAM at 0C600H (kwp_req_ptr), random; the session
 (st_eng_pwr 0, 5 or random), the message length mostly what the
 service expects, bl_mode_status_flags random (bit 5: in the bootloader,
 bit 7: the write's result), the NRC, the exec words and magic random. The
-elevated write returns at once and is watched (R12-R15 and the bytes it
+flash write returns at once and is watched (R12-R15 and the bytes it
 would write; the magic it sees in a second watch), so nothing is written;
 the download's set-up, the precondition check and the target's
 classification run. 36H/the block write: the programming state 2 or
@@ -25,7 +25,7 @@ REF = "f950926"       # last commit with the assembly version
 
 REQ = 0xC600
 FLAG = 0xC5F0       # a level flag in RAM
-WR = "Elevated_Write_Routine_Wrapper"
+WR = "BL_Flash_Write_At"
 
 
 def w(x):

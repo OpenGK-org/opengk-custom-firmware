@@ -3,7 +3,7 @@
  * adaptation tables from 0D070H/0D088H, the values from 0F816H, the flag
  * lv_iga_dif_max_er bit 0 at 4BEH), their xor_routine sum at 4C0H.
  * Replaces diag_s4aa.a66. NVM_Save_s4aa writes the flag and then the sum
- * from one word on the user stack, which the elevated write only records
+ * from one word on the user stack, which the flash write only records
  * (flash_src); where the C keeps it may differ from the assembly.
  * Callers read no registers afterwards (tools/callers.py).
  */

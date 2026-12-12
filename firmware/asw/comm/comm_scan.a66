@@ -1,14 +1,32 @@
 ; asw/comm/comm_scan.a66
-; Flash/calibration block scanner and validator, block copy and elevated flash/EEPROM write
-; routines.
+; The NVM's flash blocks found and written (comm_nvm.a66 describes the blocks), and a few KWP and
+; byte helpers.
+;
+; NVM_Find_Newest scans both sectors (4000H, then 6000H; the block at 7800H's sequence word and
+; complement kept first in nvm_last_seq/_inv) with NVM_Scan_Sector, which gives each block a status
+; byte (0F562H + n for the sector at 4000H, 0F566H + n for 6000H): bit 0 blank, 1 its CRC good
+; (a length 11H-7F2H at +7F6H, the CRC at +7FEH), 2 its CRC bad with +0EH still erased, 3 the
+; sequence number and the complement at +7F8H agree; a block whose two disagree still counts
+; when one continues the 7800H block's sequence (10H by the number, 20H by the complement); 80H
+; one of them still erased. The
+; highest sequence number seen goes to nvm_seq, the newest block with a good CRC to nvm_seq_cur
+; and nvm_cur_off/_pag (lv_ecu_stat bit 4; bit 3 when the highest one's CRC is bad, bit 7 the
+; sector's last marker at +7F2H). When no block qualifies, the first with a good CRC is taken. NVM_Mark_Blank sets only the blank bit, after an erase; NVM_First_Blank (comm_nvm.a66)
+; and NVM_First_Used find a sector's first blank and first used block from them.
+;
+; NVM_Flash_Write and NVM_Flash_Erase call the bootloader's write and erase (page 0's 286H, 282H)
+; at a linear address, a failed write in lv_ecu_stat bit 3. Nop_dec94 and L_DEC96 are the
+; application's hooks around the bootloader's flash driver (page 0's table at 0A0462H/0A0466H):
+; they do nothing. KWP_Set_Buffer and Reset_kwp_req_ptr_c98 reset the KWP request buffer
+; (0E559H, 0FFH long) for comm_kline.a66.
 $MOD167
 $SEGMENTED
 $INCLUDE (REG167.INC)
 $INCLUDE (zone_syms.inc)
 $INCLUDE (boot_syms.inc)
 
-PUBLIC  Scan_Blocks_Not_Erased, BL_Scan_Validate_Blocks, BL_Validate_Setup, Compare_Array_Bytes, Elevated_Eeprom_Clear__Routine, Elevated_Write_Routine_prg_zone_wrapper
-PUBLIC  KWP_Set_Buffer, Nop_dec94, Reset_kwp_req_ptr_c98, Scan_Block_Bit0_Set, Scan_Block_NotErased, Scan_Block_NotErased_E73A
+PUBLIC  NVM_Mark_Blank, NVM_Scan_Sector, NVM_Find_Newest, Compare_Array_Bytes, NVM_Flash_Erase, NVM_Flash_Write
+PUBLIC  KWP_Set_Buffer, Nop_dec94, Reset_kwp_req_ptr_c98, NVM_First_Used, Scan_Block_NotErased, Scan_Block_NotErased_E73A
 EXTERN  Push_To_System_Stack:NEAR, xor_routine:NEAR
 PUBLIC  L_DEC96
 
@@ -36,11 +54,11 @@ L_DE74E:                 ; 0xde74e
         MOV R4,R14
         RETS
 
-; ======== Scan_Block_Bit0_Set  (@0xde752) ========
+; ======== NVM_First_Used  (@0xde752) ========
         ; ------------------------------------------------------------
         ; The index of the first of R13 bytes at R12 with bit 0 clear, else R13.
         ; ------------------------------------------------------------
-Scan_Block_Bit0_Set:
+NVM_First_Used:
         MOV R14,#00H
         JMPR cc_UC,L_DE758
 L_DE756:                 ; 0xde756
@@ -58,14 +76,8 @@ L_DE768:                 ; 0xde768
         MOV R4,R14
         RETS
 
-; ======== BL_Scan_Validate_Blocks  (@0xde76c) ========
-        ; ------------------------------------------------------------
-        ; OEM (verified): Flash/calibration BLOCK SCANNER+VALIDATOR: iterates R15 blocks of 0x800,
-        ; verifies xor_routine checksum vs stored (block+0x7f6/0x7fe), checks program/erase markers
-        ; 0x383c/0x7c3e (block+0x7f2), selects newest-valid by version counters (f9a6..f9b8); sets per-block
-        ; status bits + lv_ecu_stat valid/newest flags. (Startup cal-block selection; GKFlasher-relevant.)
-        ; ------------------------------------------------------------
-BL_Scan_Validate_Blocks:
+; ======== NVM_Scan_Sector  (@0xde76c) ========
+NVM_Scan_Sector:
         MOV [-R0],R15
         MOV [-R0],R14
         MOV [-R0],R13
@@ -180,14 +192,14 @@ L_DE826:                 ; 0xde826
         EXTP R9, #02H
         MOV R5,[R8+#02H]
         MOV R4,[R8]
-        SUB R4,bl_blk_addr_lo
-        SUBC R5,bl_blk_addr_hi
+        SUB R4,nvm_seq_lo
+        SUBC R5,nvm_seq_hi
         JMPR cc_ULE,L_DE8B0
         EXTP R9, #02H
         MOV R5,[R8+#02H]
         MOV R4,[R8]
-        MOV bl_blk_addr_lo,R4
-        MOV bl_blk_addr_hi,R5
+        MOV nvm_seq_lo,R4
+        MOV nvm_seq_hi,R5
         MOV R2,R6
         ADD R2,R7
         MOVB RL4,[R2]
@@ -207,22 +219,22 @@ L_DE8B0:                 ; 0xde8b0
         EXTP R9, #02H
         MOV R5,[R8+#02H]
         MOV R4,[R8]
-        SUB R4,bl_blk_cnt_lo
-        SUBC R5,bl_blk_cnt_hi
+        SUB R4,nvm_seq_cur_lo
+        SUBC R5,nvm_seq_cur_hi
         JMPA cc_ULE,L_DEA84
         EXTP R9, #02H
         MOV R5,[R8+#02H]
         MOV R4,[R8]
-        MOV bl_blk_cnt_lo,R4
-        MOV bl_blk_cnt_hi,R5
+        MOV nvm_seq_cur_lo,R4
+        MOV nvm_seq_cur_hi,R5
         EXTP #03H, #02H
-        MOV DPP0:bl_cur_addr_lo,R8
-        MOV DPP0:bl_cur_addr_hi,R9
+        MOV DPP0:nvm_cur_off,R8
+        MOV DPP0:nvm_cur_pag,R9
         BSET lv_ecu_stat.04H
         JMPA cc_UC,L_DEA84
 L_DE8F2:                 ; 0xde8f2
-        MOV R4,bl_blk_hdr0
-        MOV R5,bl_blk_hdr1
+        MOV R4,nvm_last_seq_lo
+        MOV R5,nvm_last_seq_hi
         ADD R4,#01H
         ADDC R5,#00H
         EXTP R9, #02H
@@ -231,8 +243,8 @@ L_DE8F2:                 ; 0xde8f2
         SUB R10,R4
         SUBC R11,R5
         JMPR cc_EQ,L_DE92A
-        MOV R4,bl_blk_end0
-        MOV R5,bl_blk_end1
+        MOV R4,nvm_last_inv_lo
+        MOV R5,nvm_last_inv_hi
         SUB R4,#01H
         SUBC R5,#00H
         CPL R4
@@ -252,14 +264,14 @@ L_DE92A:                 ; 0xde92a
         EXTP R9, #02H
         MOV R5,[R8+#02H]
         MOV R4,[R8]
-        SUB R4,bl_blk_addr_lo
-        SUBC R5,bl_blk_addr_hi
+        SUB R4,nvm_seq_lo
+        SUBC R5,nvm_seq_hi
         JMPR cc_ULE,L_DE96A
         EXTP R9, #02H
         MOV R5,[R8+#02H]
         MOV R4,[R8]
-        MOV bl_blk_addr_lo,R4
-        MOV bl_blk_addr_hi,R5
+        MOV nvm_seq_lo,R4
+        MOV nvm_seq_hi,R5
         MOV R2,R6
         ADD R2,R7
         MOVB RL4,[R2]
@@ -279,17 +291,17 @@ L_DE96A:                 ; 0xde96a
         EXTP R9, #02H
         MOV R5,[R8+#02H]
         MOV R4,[R8]
-        SUB R4,bl_blk_cnt_lo
-        SUBC R5,bl_blk_cnt_hi
+        SUB R4,nvm_seq_cur_lo
+        SUBC R5,nvm_seq_cur_hi
         JMPA cc_ULE,L_DEA84
         EXTP R9, #02H
         MOV R5,[R8+#02H]
         MOV R4,[R8]
-        MOV bl_blk_cnt_lo,R4
-        MOV bl_blk_cnt_hi,R5
+        MOV nvm_seq_cur_lo,R4
+        MOV nvm_seq_cur_hi,R5
         EXTP #03H, #02H
-        MOV DPP0:bl_cur_addr_lo,R8
-        MOV DPP0:bl_cur_addr_hi,R9
+        MOV DPP0:nvm_cur_off,R8
+        MOV DPP0:nvm_cur_pag,R9
         BSET lv_ecu_stat.04H
         JMPR cc_UC,L_DEA84
 L_DE9AA:                 ; 0xde9aa
@@ -297,8 +309,8 @@ L_DE9AA:                 ; 0xde9aa
         MOV R4,[R8+#07F8H]
         MOV R5,[R8+#07FAH]
         NOP
-        MOV R10,bl_blk_end0
-        MOV R11,bl_blk_end1
+        MOV R10,nvm_last_inv_lo
+        MOV R11,nvm_last_inv_hi
         SUB R10,#01H
         SUBC R11,#00H
         SUB R4,R10
@@ -308,8 +320,8 @@ L_DE9AA:                 ; 0xde9aa
         MOV R4,[R8+#07F8H]
         MOV R5,[R8+#07FAH]
         NOP
-        MOV R10,bl_blk_hdr0
-        MOV R11,bl_blk_hdr1
+        MOV R10,nvm_last_seq_lo
+        MOV R11,nvm_last_seq_hi
         ADD R10,#01H
         ADDC R11,#00H
         CPL R10
@@ -329,8 +341,8 @@ L_DE9EA:                 ; 0xde9ea
         NOP
         CPL R4
         CPL R5
-        SUB R4,bl_blk_addr_lo
-        SUBC R5,bl_blk_addr_hi
+        SUB R4,nvm_seq_lo
+        SUBC R5,nvm_seq_hi
         JMPR cc_ULE,L_DEA3A
         EXTP R9, #03H
         MOV R4,[R8+#07F8H]
@@ -338,8 +350,8 @@ L_DE9EA:                 ; 0xde9ea
         NOP
         CPL R4
         CPL R5
-        MOV bl_blk_addr_lo,R4
-        MOV bl_blk_addr_hi,R5
+        MOV nvm_seq_lo,R4
+        MOV nvm_seq_hi,R5
         MOV R2,R6
         ADD R2,R7
         MOVB RL4,[R2]
@@ -362,8 +374,8 @@ L_DEA3A:                 ; 0xdea3a
         NOP
         CPL R4
         CPL R5
-        SUB R4,bl_blk_cnt_lo
-        SUBC R5,bl_blk_cnt_hi
+        SUB R4,nvm_seq_cur_lo
+        SUBC R5,nvm_seq_cur_hi
         JMPR cc_ULE,L_DEA84
         EXTP R9, #03H
         MOV R4,[R8+#07F8H]
@@ -371,24 +383,24 @@ L_DEA3A:                 ; 0xdea3a
         NOP
         CPL R4
         CPL R5
-        MOV bl_blk_cnt_lo,R4
-        MOV bl_blk_cnt_hi,R5
+        MOV nvm_seq_cur_lo,R4
+        MOV nvm_seq_cur_hi,R5
         EXTP #03H, #02H
-        MOV DPP0:bl_cur_addr_lo,R8
-        MOV DPP0:bl_cur_addr_hi,R9
+        MOV DPP0:nvm_cur_off,R8
+        MOV DPP0:nvm_cur_pag,R9
         BSET lv_ecu_stat.04H
 L_DEA84:                 ; 0xdea84
         EXTP R9, #02H
         MOV R5,[R8+#02H]
         MOV R4,[R8]
-        MOV bl_blk_hdr0,R4
-        MOV bl_blk_hdr1,R5
+        MOV nvm_last_seq_lo,R4
+        MOV nvm_last_seq_hi,R5
         EXTP R9, #03H
         MOV R4,[R8+#07F8H]
         MOV R5,[R8+#07FAH]
         NOP
-        MOV bl_blk_end0,R4
-        MOV bl_blk_end1,R5
+        MOV nvm_last_inv_lo,R4
+        MOV nvm_last_inv_hi,R5
         JMPR cc_UC,L_DEAB6
 L_DEAAA:                 ; 0xdeaaa
         MOV R4,R6
@@ -424,13 +436,8 @@ L_DEADA:                 ; 0xdeada
         ADD R0,#06H
         RETS
 
-; ======== BL_Validate_Setup  (@0xdeaf0) ========
-        ; ------------------------------------------------------------
-        ; At start: the calibration blocks' header words (page 1, 3800H, +7F8H) kept, the two areas at
-        ; 4000H and 6000H (four blocks each, status bytes at 0F562H/0F566H) scanned and the newest
-        ; valid block chosen (lv_ecu_stat bits 4, 7, 8).
-        ; ------------------------------------------------------------
-BL_Validate_Setup:
+; ======== NVM_Find_Newest  (@0xdeaf0) ========
+NVM_Find_Newest:
         MOV [-R0],R9
         MOV [-R0],R8
         MOV [-R0],R7
@@ -439,25 +446,25 @@ BL_Validate_Setup:
         EXTP R8, #02H
         MOV R5,[R7+#02H]
         MOV R4,[R7]
-        MOV bl_blk_hdr0,R4
-        MOV bl_blk_hdr1,R5
+        MOV nvm_last_seq_lo,R4
+        MOV nvm_last_seq_hi,R5
         EXTP R8, #03H
         MOV R4,[R7+#07F8H]
         MOV R5,[R7+#07FAH]
         NOP
-        MOV bl_blk_end0,R4
-        MOV bl_blk_end1,R5
+        MOV nvm_last_inv_lo,R4
+        MOV nvm_last_inv_hi,R5
         MOV R12,#DATA16 0F562H
         MOV R13,#DATA16 04000H
         MOV R14,#00H
         MOV R15,#04H
-        CALLS SEG BL_Scan_Validate_Blocks, SOF BL_Scan_Validate_Blocks
+        CALLS SEG NVM_Scan_Sector, SOF NVM_Scan_Sector
         BMOV lv_ecu_stat.08H,lv_ecu_stat.07H
         MOV R12,#DATA16 0F566H
         MOV R13,#DATA16 06000H
         MOV R14,#00H
         MOV R15,#04H
-        CALLS SEG BL_Scan_Validate_Blocks, SOF BL_Scan_Validate_Blocks
+        CALLS SEG NVM_Scan_Sector, SOF NVM_Scan_Sector
         JB lv_ecu_stat.04H,L_DEBD8
         MOV R9,#00H
 L_DEB4A:                 ; 0xdeb4a
@@ -474,14 +481,14 @@ L_DEB4A:                 ; 0xdeb4a
         SHR R11,#0EH
         AND R10,#DATA16 03FFFH
         EXTP #03H, #02H
-        MOV DPP0:bl_cur_addr_lo,R10
-        MOV DPP0:bl_cur_addr_hi,R11
-        MOV R4,bl_blk_addr_lo
-        MOV R5,bl_blk_addr_hi
+        MOV DPP0:nvm_cur_off,R10
+        MOV DPP0:nvm_cur_pag,R11
+        MOV R4,nvm_seq_lo
+        MOV R5,nvm_seq_hi
         ADD R4,#01H
         ADDC R5,#00H
-        MOV bl_blk_cnt_lo,R4
-        MOV bl_blk_cnt_hi,R5
+        MOV nvm_seq_cur_lo,R4
+        MOV nvm_seq_cur_hi,R5
 L_DEB88:                 ; 0xdeb88
         ADD R9,#01H
         CMP R9,#04H
@@ -502,14 +509,14 @@ L_DEB94:                 ; 0xdeb94
         SHR R11,#0EH
         AND R10,#DATA16 03FFFH
         EXTP #03H, #02H
-        MOV DPP0:bl_cur_addr_lo,R10
-        MOV DPP0:bl_cur_addr_hi,R11
-        MOV R4,bl_blk_addr_lo
-        MOV R5,bl_blk_addr_hi
+        MOV DPP0:nvm_cur_off,R10
+        MOV DPP0:nvm_cur_pag,R11
+        MOV R4,nvm_seq_lo
+        MOV R5,nvm_seq_hi
         ADD R4,#01H
         ADDC R5,#00H
-        MOV bl_blk_cnt_lo,R4
-        MOV bl_blk_cnt_hi,R5
+        MOV nvm_seq_cur_lo,R4
+        MOV nvm_seq_cur_hi,R5
 L_DEBD2:                 ; 0xdebd2
         ADD R9,#01H
         CMP R9,#04H
@@ -520,12 +527,12 @@ L_DEBD8:                 ; 0xdebd8
         MOV R9,[R0+]
         RETS
 
-; ======== Scan_Blocks_Not_Erased  (@0xdebe0) ========
+; ======== NVM_Mark_Blank  (@0xdebe0) ========
         ; ------------------------------------------------------------
         ; For each of R15 blocks of 800H from the linear address R14:R13: its status byte at R12 + n
         ; cleared, then bit 0 set when Scan_Block_NotErased_E73A returns 0 for it.
         ; ------------------------------------------------------------
-Scan_Blocks_Not_Erased:
+NVM_Mark_Blank:
         MOV [-R0],R15
         MOV [-R0],R14
         MOV [-R0],R13
@@ -572,8 +579,8 @@ L_DEC30:                 ; 0xdec30
         ADD R0,#06H
         RETS
 
-; ======== Elevated_Write_Routine_prg_zone_wrapper  (@0xdec40) ========
-Elevated_Write_Routine_prg_zone_wrapper:
+; ======== NVM_Flash_Write  (@0xdec40) ========
+NVM_Flash_Write:
         MOV [-R0],R15
         MOV [-R0],R14
         MOV [-R0],R13
@@ -592,8 +599,8 @@ L_DEC6E:                 ; 0xdec6e
         ADD R0,#DATA16 00008H
         RETS
 
-; ======== Elevated_Eeprom_Clear?_Routine  (@0xdec74) ========
-Elevated_Eeprom_Clear__Routine:
+; ======== NVM_Flash_Erase  (@0xdec74) ========
+NVM_Flash_Erase:
         MOV [-R0],R13
         MOV [-R0],R12
         MOV flash_dst_lo,R12
@@ -623,10 +630,6 @@ Reset_kwp_req_ptr_c98:
         RETS
 
 ; ======== KWP_Set_Buffer  (@0xdecb6) ========
-        ; ------------------------------------------------------------
-        ; OEM (verified by bl_/kwp_ output signals): KWP request-buffer setup: kwp_req_ptr / kwp_buf_base /
-        ; kwp_buf_limit.
-        ; ------------------------------------------------------------
 KWP_Set_Buffer:
         MOV R4,#DATA16 0E559H
         MOV kwp_req_ptr,R4

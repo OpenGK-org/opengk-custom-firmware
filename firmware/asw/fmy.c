@@ -9,7 +9,7 @@
  * when the code isn't stored, the slot in R8's low byte as its caller
  * arrives with it (compiler issue 41). Replaces fmy.a66. Callers read no
  * registers afterwards beyond R6-R9 (tools/callers.py; the RH1 after
- * DTC_Capture_FreezeFrame is BL_Set_ExecMagic_NVM's false find).
+ * DTC_Capture_FreezeFrame is NVM_Write_Block's false find).
  */
 #include <c166.h>
 #include "zone_syms.h"

@@ -1,25 +1,44 @@
-; asw/comm/comm_magic.a66
-; Bootloader reprogramming request: exec magic in NVM, mode status. The XOR checksum routine is C
-; since 2026-12-05 (comm_crc.c).
+; asw/comm/comm_nvm.a66
+; The NVM's flash blocks: the adaptations and counters live in 2 KB blocks in the boot flash, four
+; in each of the sectors at 4000H and 6000H, a new block for every save. A block: its sequence
+; number (32 bits) at +0, the software version (the 10 bytes at 0A005CH) at +4, the modules' data
+; from +10H (diag_nvm.c's save sequence), a marker at +7F2H, the data's length at +7F6H, the
+; sequence number's complement at +7F8H, the CRC (xor_routine) at +7FEH. comm_scan.a66 scans them.
+;
+; NVM_Open (start-up, diag_trt.c) finds the newest valid block (NVM_Find_Newest) and leaves its
+; data's address in nvm_cur_off/_pag: lv_ecu_stat bit 0 a block found, bit 1 a newer sequence
+; number than its was seen, bit 2 its version is not this software's.
+;
+; NVM_Write_Block (power-down, sys_stack.a66; R12/R13 the version's offset and page, R14 53ACH,
+; or 0AC53H from NVM_Write_Hooked) takes the next blank block of the current block's sector. With
+; none left it takes the other sector's first block if that sector is blank, and otherwise erases
+; the other sector first (lv_ecu_stat bit 5 the sector at 4000H, bit 6 the one at 6000H). It
+; writes the next sequence number, its complement and the version, then the modules' data
+; (Calc_ECU_Diag_SF_2), the CRC and the length (the word at 0A0944H plus 10H). When the block
+; isn't its sector's first and the other sector still holds blocks, the other sector is erased
+; after: 7C3EH written at the new block's +7F2H before the erase and 383CH over it after (the 'e'
+; key writes without the blank check). Every write goes through the bootloader's
+; (NVM_Flash_Write), a failure in lv_ecu_stat bit 3; the key's second byte is 96H for 53ACH (an
+; erase then restarts the ADC), else 0ACH.
+;
+; NVM_Write_Hooked, in page 0's table at 0A0472H (no caller found), is the write with interrupts
+; off and the table's hooks around it (0A046AH before, 0A0476H after), its result in
+; bl_mode_status_flags bit 7. NVM_Overwrite_Word (no caller found) writes a word at the current
+; block's data without the blank check. The XOR checksum routine is C since 2026-12-05 (comm_crc.c).
 $MOD167
 $SEGMENTED
 $INCLUDE (REG167.INC)
 $INCLUDE (zone_syms.inc)
 
-PUBLIC  BL_Arm_Exec_Magic, BL_Set_ExecMagic_2, BL_Set_ExecMagic_NVM, BL_Set_Mode_Status, Scan_Block_Bit0_Clear
-EXTERN  Scan_Blocks_Not_Erased:NEAR, BL_Validate_Setup:NEAR, Calc_ECU_Diag_SF_2:NEAR, Elevated_Eeprom_Clear__Routine:NEAR
-EXTERN  Elevated_Write_Routine_prg_zone_wrapper:NEAR, Push_To_System_Stack:NEAR, Scan_Block_Bit0_Set:NEAR
+PUBLIC  NVM_Open, NVM_Overwrite_Word, NVM_Write_Block, NVM_Write_Hooked, NVM_First_Blank
+EXTERN  NVM_Mark_Blank:NEAR, NVM_Find_Newest:NEAR, Calc_ECU_Diag_SF_2:NEAR, NVM_Flash_Erase:NEAR
+EXTERN  NVM_Flash_Write:NEAR, Push_To_System_Stack:NEAR, NVM_First_Used:NEAR
 EXTERN  xor_routine:NEAR
 
-S_COMM_MAGIC SECTION CODE
+S_COMM_NVM SECTION CODE
 
-; ======== BL_Set_ExecMagic_NVM  (@0xde0a4) ========
-        ; ------------------------------------------------------------
-        ; OEM (verified by bl_/kwp_ output signals): Arms bootloader reprogramming: writes
-        ; flash_key_0/magic_b1/b2 to NVM + Elevated_Eeprom_Clear, so the next reset enters the flash
-        ; bootloader. (GKFlasher reflash entry.)
-        ; ------------------------------------------------------------
-BL_Set_ExecMagic_NVM:
+; ======== NVM_Write_Block  (@0xde0a4) ========
+NVM_Write_Block:
         MOV [-R0],R14
         MOV [-R0],R9
         MOV [-R0],R8
@@ -32,15 +51,15 @@ BL_Set_ExecMagic_NVM:
         BCLR lv_ecu_stat.04H
         BCLR lv_ecu_stat.06H
         BCLR lv_ecu_stat.05H
-        MOV bl_blk_addr_lo,ZEROS
-        MOV bl_blk_addr_hi,ZEROS
-        MOV bl_blk_cnt_lo,ZEROS
-        MOV bl_blk_cnt_hi,ZEROS
+        MOV nvm_seq_lo,ZEROS
+        MOV nvm_seq_hi,ZEROS
+        MOV nvm_seq_cur_lo,ZEROS
+        MOV nvm_seq_cur_hi,ZEROS
         MOV R4,#00H
         MOV R5,#00H
         EXTP #03H, #02H
-        MOV DPP0:bl_cur_addr_lo,R4
-        MOV DPP0:bl_cur_addr_hi,R5
+        MOV DPP0:nvm_cur_off,R4
+        MOV DPP0:nvm_cur_pag,R5
         MOV R2,#00H
         MOV [R0+#02H],R2
         MOVB RL4,#DATA16 00053H
@@ -72,27 +91,27 @@ L_DE106:                 ; 0xde106
 L_DE126:                 ; 0xde126
         MOV WDTCON,#DATA16 09201H
         SRVWDT
-        CALLS SEG BL_Validate_Setup, SOF BL_Validate_Setup
+        CALLS SEG NVM_Find_Newest, SOF NVM_Find_Newest
         JB lv_ecu_stat.04H,L_DE13A
         JMPA cc_UC,L_DE26C
 L_DE13A:                 ; 0xde13a
         EXTP #03H, #01H
-        MOV R4,DPP0:bl_cur_addr_lo
+        MOV R4,DPP0:nvm_cur_off
         CMP R4,#00H
         JMPR cc_C,L_DE1E4
         EXTP #03H, #01H
-        MOV R5,DPP0:bl_cur_addr_lo
+        MOV R5,DPP0:nvm_cur_off
         CMP R5,#DATA16 02000H
         JMPR cc_NC,L_DE1E4
         MOV R12,#DATA16 0F562H
         MOV R13,#04H
-        CALLS SEG Scan_Block_Bit0_Clear, SOF Scan_Block_Bit0_Clear
+        CALLS SEG NVM_First_Blank, SOF NVM_First_Blank
         MOV [R0],R4
         CMP R4,#04H
         JMPR cc_NE,L_DE1B0
         EXTP #03H, #02H
-        MOV R8,DPP0:bl_cur_addr_lo
-        MOV R9,DPP0:bl_cur_addr_hi
+        MOV R8,DPP0:nvm_cur_off
+        MOV R9,DPP0:nvm_cur_pag
         EXTP R9, #02H
         MOV R5,[R8+#07F2H]
         NOP
@@ -107,7 +126,7 @@ L_DE186:                 ; 0xde186
 L_DE18E:                 ; 0xde18e
         MOV R12,#DATA16 0F566H
         MOV R13,#04H
-        CALLS SEG Scan_Block_Bit0_Set, SOF Scan_Block_Bit0_Set
+        CALLS SEG NVM_First_Used, SOF NVM_First_Used
         CMP R4,#04H
         JMPR cc_NE,L_DE1A8
         MOV R8,#DATA16 02000H
@@ -136,7 +155,7 @@ L_DE1B0:                 ; 0xde1b0
 L_DE1D2:                 ; 0xde1d2
         MOV R12,#DATA16 0F566H
         MOV R13,#04H
-        CALLS SEG Scan_Block_Bit0_Set, SOF Scan_Block_Bit0_Set
+        CALLS SEG NVM_First_Used, SOF NVM_First_Used
         CMP R4,#04H
         JMPR cc_EQ,L_DE286
         BSET lv_ecu_stat.06H
@@ -144,13 +163,13 @@ L_DE1D2:                 ; 0xde1d2
 L_DE1E4:                 ; 0xde1e4
         MOV R12,#DATA16 0F566H
         MOV R13,#04H
-        CALLS SEG Scan_Block_Bit0_Clear, SOF Scan_Block_Bit0_Clear
+        CALLS SEG NVM_First_Blank, SOF NVM_First_Blank
         MOV [R0],R4
         CMP R4,#04H
         JMPR cc_NE,L_DE238
         EXTP #03H, #02H
-        MOV R8,DPP0:bl_cur_addr_lo
-        MOV R9,DPP0:bl_cur_addr_hi
+        MOV R8,DPP0:nvm_cur_off
+        MOV R9,DPP0:nvm_cur_pag
         EXTP R9, #02H
         MOV R5,[R8+#07F2H]
         NOP
@@ -165,7 +184,7 @@ L_DE216:                 ; 0xde216
 L_DE21C:                 ; 0xde21c
         MOV R12,#DATA16 0F562H
         MOV R13,#04H
-        CALLS SEG Scan_Block_Bit0_Set, SOF Scan_Block_Bit0_Set
+        CALLS SEG NVM_First_Used, SOF NVM_First_Used
         CMP R4,#04H
         JMPR cc_NE,L_DE232
         MOV R8,#00H
@@ -194,7 +213,7 @@ L_DE238:                 ; 0xde238
 L_DE25A:                 ; 0xde25a
         MOV R12,#DATA16 0F562H
         MOV R13,#04H
-        CALLS SEG Scan_Block_Bit0_Set, SOF Scan_Block_Bit0_Set
+        CALLS SEG NVM_First_Used, SOF NVM_First_Used
         CMP R4,#04H
         JMPR cc_EQ,L_DE286
         BSET lv_ecu_stat.05H
@@ -202,7 +221,7 @@ L_DE25A:                 ; 0xde25a
 L_DE26C:                 ; 0xde26c
         MOV R12,#DATA16 0F562H
         MOV R13,#04H
-        CALLS SEG Scan_Block_Bit0_Set, SOF Scan_Block_Bit0_Set
+        CALLS SEG NVM_First_Used, SOF NVM_First_Used
         CMP R4,#04H
         JMPR cc_NE,L_DE282
         MOV R8,#00H
@@ -213,28 +232,28 @@ L_DE282:                 ; 0xde282
         BCLR lv_ecu_stat.04H
         BSET lv_ecu_stat.05H
 L_DE286:                 ; 0xde286
-        MOV R4,bl_blk_addr_lo
-        MOV R5,bl_blk_addr_hi
-        SUB R4,bl_blk_cnt_lo
-        SUBC R5,bl_blk_cnt_hi
+        MOV R4,nvm_seq_lo
+        MOV R5,nvm_seq_hi
+        SUB R4,nvm_seq_cur_lo
+        SUBC R5,nvm_seq_cur_hi
         SUB R4,#DATA16 00080H
         SUBC R5,#00H
         JMPR cc_ULE,L_DE2AE
-        MOV R4,bl_blk_cnt_lo
-        MOV R5,bl_blk_cnt_hi
-        MOV bl_blk_addr_lo,R4
-        MOV bl_blk_addr_hi,R5
+        MOV R4,nvm_seq_cur_lo
+        MOV R5,nvm_seq_cur_hi
+        MOV nvm_seq_lo,R4
+        MOV nvm_seq_hi,R5
 L_DE2AE:                 ; 0xde2ae
-        SUB bl_blk_addr_lo,ONES
-        SUBC bl_blk_addr_hi,ONES
-        MOV R4,bl_blk_addr_lo
-        MOV R5,bl_blk_addr_hi
+        SUB nvm_seq_lo,ONES
+        SUBC nvm_seq_hi,ONES
+        MOV R4,nvm_seq_lo
+        MOV R5,nvm_seq_hi
         SUB R4,#DATA16 0FFFFH
         SUBC R5,#DATA16 0FFFFH
         JMPR cc_NE,L_DE2D4
         MOV R4,#DATA16 0FFFEH
-        MOV bl_blk_addr_lo,R4
-        MOV bl_blk_addr_hi,ONES
+        MOV nvm_seq_lo,R4
+        MOV nvm_seq_hi,ONES
 L_DE2D4:                 ; 0xde2d4
         MOVB RL4,#DATA16 000CAH
         MOVB flash_key_2,RL4
@@ -260,22 +279,22 @@ L_DE2D4:                 ; 0xde2d4
         MOV R13,R5
         MOV R14,R0
         MOV R15,#02H
-        CALLS SEG Elevated_Write_Routine_prg_zone_wrapper, SOF Elevated_Write_Routine_prg_zone_wrapper
+        CALLS SEG NVM_Flash_Write, SOF NVM_Flash_Write
         MOVB RL4,#DATA16 00053H
         MOVB flash_key_0,RL4
 L_DE324:                 ; 0xde324
         JNB lv_ecu_stat.05H,L_DE36A
         MOV R12,#DATA16 04000H
         MOV R13,#00H
-        CALLS SEG Elevated_Eeprom_Clear__Routine, SOF Elevated_Eeprom_Clear__Routine
+        CALLS SEG NVM_Flash_Erase, SOF NVM_Flash_Erase
         MOV R12,#DATA16 0F562H
         MOV R13,#DATA16 04000H
         MOV R14,#00H
         MOV R15,#04H
-        CALLS SEG Scan_Blocks_Not_Erased, SOF Scan_Blocks_Not_Erased
+        CALLS SEG NVM_Mark_Blank, SOF NVM_Mark_Blank
         MOV R12,#DATA16 0F562H
         MOV R13,#04H
-        CALLS SEG Scan_Block_Bit0_Clear, SOF Scan_Block_Bit0_Clear
+        CALLS SEG NVM_First_Blank, SOF NVM_First_Blank
         MOV [R0],R4
         CMP R4,#04H
         JMPR cc_NE,L_DE356
@@ -294,15 +313,15 @@ L_DE36A:                 ; 0xde36a
         JNB lv_ecu_stat.06H,L_DE3AE
         MOV R12,#DATA16 06000H
         MOV R13,#00H
-        CALLS SEG Elevated_Eeprom_Clear__Routine, SOF Elevated_Eeprom_Clear__Routine
+        CALLS SEG NVM_Flash_Erase, SOF NVM_Flash_Erase
         MOV R12,#DATA16 0F566H
         MOV R13,#DATA16 06000H
         MOV R14,#00H
         MOV R15,#04H
-        CALLS SEG Scan_Blocks_Not_Erased, SOF Scan_Blocks_Not_Erased
+        CALLS SEG NVM_Mark_Blank, SOF NVM_Mark_Blank
         MOV R12,#DATA16 0F566H
         MOV R13,#04H
-        CALLS SEG Scan_Block_Bit0_Clear, SOF Scan_Block_Bit0_Clear
+        CALLS SEG NVM_First_Blank, SOF NVM_First_Blank
         MOV [R0],R4
         CMP R4,#04H
         JMPR cc_NE,L_DE39C
@@ -329,13 +348,13 @@ L_DE3B2:                 ; 0xde3b2
         SHR R13,#02H
         MOV R14,#DATA16 0F9A6H
         MOV R15,#04H
-        CALLS SEG Elevated_Write_Routine_prg_zone_wrapper, SOF Elevated_Write_Routine_prg_zone_wrapper
-        MOV R4,bl_blk_addr_lo
-        MOV R5,bl_blk_addr_hi
+        CALLS SEG NVM_Flash_Write, SOF NVM_Flash_Write
+        MOV R4,nvm_seq_lo
+        MOV R5,nvm_seq_hi
         CPL R4
         CPL R5
-        MOV bl_blk_addr_lo,R4
-        MOV bl_blk_addr_hi,R5
+        MOV nvm_seq_lo,R4
+        MOV nvm_seq_hi,R5
         MOV R12,R8
         MOV R13,R9
         ADD R12,#DATA16 007F8H
@@ -349,7 +368,7 @@ L_DE3B2:                 ; 0xde3b2
         MOV R13,R5
         MOV R14,#DATA16 0F9A6H
         MOV R15,#04H
-        CALLS SEG Elevated_Write_Routine_prg_zone_wrapper, SOF Elevated_Write_Routine_prg_zone_wrapper
+        CALLS SEG NVM_Flash_Write, SOF NVM_Flash_Write
         MOV R12,R8
         MOV R13,R9
         ADD R12,#04H
@@ -363,13 +382,13 @@ L_DE3B2:                 ; 0xde3b2
         MOV R13,R5
         MOV R14,#DATA16 0F56AH
         MOV R15,#0AH                    ;@reloc-ok a count (R14 = F56AH is RAM), not a segment
-        CALLS SEG Elevated_Write_Routine_prg_zone_wrapper, SOF Elevated_Write_Routine_prg_zone_wrapper
+        CALLS SEG NVM_Flash_Write, SOF NVM_Flash_Write
         MOV R4,R8
         MOV R5,R9
         ADD R4,#DATA16 00010H
         EXTP #03H, #02H
-        MOV DPP0:bl_cur_addr_lo,R4
-        MOV DPP0:bl_cur_addr_hi,R5
+        MOV DPP0:nvm_cur_off,R4
+        MOV DPP0:nvm_cur_pag,R5
         CALLS SEG Calc_ECU_Diag_SF_2, SOF Calc_ECU_Diag_SF_2
         MOV [R0],DPP1:0A0944H
         MOV R4,[R0]
@@ -387,8 +406,8 @@ L_DE3B2:                 ; 0xde3b2
 L_DE45E:                 ; 0xde45e
         MOV R4,ZEROS
         MOV R5,#00H
-        MOV bl_blk_hdr0,R4
-        MOV bl_blk_hdr1,R5
+        MOV nvm_last_seq_lo,R4
+        MOV nvm_last_seq_hi,R5
         MOV R12,R8
         MOV R13,R9
         ADD R12,#DATA16 0000EH
@@ -402,7 +421,7 @@ L_DE45E:                 ; 0xde45e
         MOV R13,R5
         MOV R14,#DATA16 0F9AEH
         MOV R15,#02H
-        CALLS SEG Elevated_Write_Routine_prg_zone_wrapper, SOF Elevated_Write_Routine_prg_zone_wrapper
+        CALLS SEG NVM_Flash_Write, SOF NVM_Flash_Write
         MOV R12,R8
         MOV R13,R9
         MOV R14,[R0]
@@ -423,7 +442,7 @@ L_DE49C:                 ; 0xde49c
         MOV R14,#02H
         ADD R14,R0
         MOV R15,#02H
-        CALLS SEG Elevated_Write_Routine_prg_zone_wrapper, SOF Elevated_Write_Routine_prg_zone_wrapper
+        CALLS SEG NVM_Flash_Write, SOF NVM_Flash_Write
         MOV R12,R8
         MOV R13,R9
         ADD R12,#DATA16 007F6H
@@ -437,7 +456,7 @@ L_DE49C:                 ; 0xde49c
         MOV R13,R5
         MOV R14,R0
         MOV R15,#02H
-        CALLS SEG Elevated_Write_Routine_prg_zone_wrapper, SOF Elevated_Write_Routine_prg_zone_wrapper
+        CALLS SEG NVM_Flash_Write, SOF NVM_Flash_Write
         JNB lv_ecu_stat.06H,L_DE542
         MOV R4,#DATA16 07C3EH
         MOV [R0],R4
@@ -454,10 +473,10 @@ L_DE49C:                 ; 0xde49c
         MOV R13,R5
         MOV R14,R0
         MOV R15,#02H
-        CALLS SEG Elevated_Write_Routine_prg_zone_wrapper, SOF Elevated_Write_Routine_prg_zone_wrapper
+        CALLS SEG NVM_Flash_Write, SOF NVM_Flash_Write
         MOV R12,#DATA16 06000H
         MOV R13,#00H
-        CALLS SEG Elevated_Eeprom_Clear__Routine, SOF Elevated_Eeprom_Clear__Routine
+        CALLS SEG NVM_Flash_Erase, SOF NVM_Flash_Erase
         MOVB RL4,#DATA16 00065H
         MOVB flash_key_0,RL4
         MOV R4,#DATA16 0383CH
@@ -475,7 +494,7 @@ L_DE49C:                 ; 0xde49c
         MOV R13,R5
         MOV R14,R0
         MOV R15,#02H
-        CALLS SEG Elevated_Write_Routine_prg_zone_wrapper, SOF Elevated_Write_Routine_prg_zone_wrapper
+        CALLS SEG NVM_Flash_Write, SOF NVM_Flash_Write
         JMPR cc_UC,L_DE5A4
 L_DE542:                 ; 0xde542
         JNB lv_ecu_stat.05H,L_DE5A4
@@ -494,10 +513,10 @@ L_DE542:                 ; 0xde542
         MOV R13,R5
         MOV R14,R0
         MOV R15,#02H
-        CALLS SEG Elevated_Write_Routine_prg_zone_wrapper, SOF Elevated_Write_Routine_prg_zone_wrapper
+        CALLS SEG NVM_Flash_Write, SOF NVM_Flash_Write
         MOV R12,#DATA16 04000H
         MOV R13,#00H
-        CALLS SEG Elevated_Eeprom_Clear__Routine, SOF Elevated_Eeprom_Clear__Routine
+        CALLS SEG NVM_Flash_Erase, SOF NVM_Flash_Erase
         MOVB RL4,#DATA16 00065H
         MOVB flash_key_0,RL4
         MOV R4,#DATA16 0383CH
@@ -515,7 +534,7 @@ L_DE542:                 ; 0xde542
         MOV R13,R5
         MOV R14,R0
         MOV R15,#02H
-        CALLS SEG Elevated_Write_Routine_prg_zone_wrapper, SOF Elevated_Write_Routine_prg_zone_wrapper
+        CALLS SEG NVM_Flash_Write, SOF NVM_Flash_Write
 L_DE5A4:                 ; 0xde5a4
         MOV WDTCON,#DATA16 09201H
         SRVWDT
@@ -535,12 +554,8 @@ L_DE5AC:                 ; 0xde5ac
         ADD R0,#02H
         RETS
 
-; ======== BL_Arm_Exec_Magic  (@0xde5d0) ========
-        ; ------------------------------------------------------------
-        ; OEM (verified by bl_/kwp_ output signals): Set bootloader-execute arm magic (flash_key_0 / _b1
-        ; / _b2).
-        ; ------------------------------------------------------------
-BL_Arm_Exec_Magic:
+; ======== NVM_Open  (@0xde5d0) ========
+NVM_Open:
         MOV [-R0],R13
         MOV [-R0],R12
         MOV [-R0],R9
@@ -554,27 +569,27 @@ BL_Arm_Exec_Magic:
         MOV R4,#00H
         MOV R5,#00H
         EXTP #03H, #02H
-        MOV DPP0:bl_cur_addr_lo,R4
-        MOV DPP0:bl_cur_addr_hi,R5
-        MOV bl_blk_addr_lo,ZEROS
-        MOV bl_blk_addr_hi,ZEROS
-        MOV bl_blk_cnt_lo,ZEROS
-        MOV bl_blk_cnt_hi,ZEROS
-        CALLS SEG BL_Validate_Setup, SOF BL_Validate_Setup
+        MOV DPP0:nvm_cur_off,R4
+        MOV DPP0:nvm_cur_pag,R5
+        MOV nvm_seq_lo,ZEROS
+        MOV nvm_seq_hi,ZEROS
+        MOV nvm_seq_cur_lo,ZEROS
+        MOV nvm_seq_cur_hi,ZEROS
+        CALLS SEG NVM_Find_Newest, SOF NVM_Find_Newest
         JNB lv_ecu_stat.04H,L_DE66C
         EXTP #03H, #02H
-        MOV R7,DPP0:bl_cur_addr_lo
-        MOV R8,DPP0:bl_cur_addr_hi
-        MOV R4,bl_blk_cnt_lo
-        MOV R5,bl_blk_cnt_hi
-        SUB R4,bl_blk_addr_lo
-        SUBC R5,bl_blk_addr_hi
+        MOV R7,DPP0:nvm_cur_off
+        MOV R8,DPP0:nvm_cur_pag
+        MOV R4,nvm_seq_cur_lo
+        MOV R5,nvm_seq_cur_hi
+        SUB R4,nvm_seq_lo
+        SUBC R5,nvm_seq_hi
         JMPR cc_EQ,L_DE62C
         BSET lv_ecu_stat.01H
 L_DE62C:                 ; 0xde62c
         MOV R4,#DATA16 00010H
         EXTP #03H, #01H
-        ADD DPP0:bl_cur_addr_lo,R4
+        ADD DPP0:nvm_cur_off,R4
         BSET lv_ecu_stat.00H
         MOV R9,#00H
 L_DE63C:                 ; 0xde63c
@@ -613,11 +628,8 @@ L_DE66C:                 ; 0xde66c
         ADD R0,#04H
         RETS
 
-; ======== BL_Set_Mode_Status  (@0xde68c) ========
-        ; ------------------------------------------------------------
-        ; OEM (verified by bl_/kwp_ output signals): Set bootloader mode-status flags bl_mode_status_flags.
-        ; ------------------------------------------------------------
-BL_Set_Mode_Status:
+; ======== NVM_Write_Hooked  (@0xde68c) ========
+NVM_Write_Hooked:
         BCLR PSW.0BH
         MOV R4,DPP1:0A046AH
         MOV R5,DPP1:0A046CH
@@ -625,18 +637,15 @@ BL_Set_Mode_Status:
         MOV R12,#DATA16 0005CH
         MOV R13,#DATA16 00028H
         MOV R14,#DATA16 0AC53H
-        CALLS SEG BL_Set_ExecMagic_NVM, SOF BL_Set_ExecMagic_NVM
+        CALLS SEG NVM_Write_Block, SOF NVM_Write_Block
         BMOVN bl_mode_status_flags.07H,lv_ecu_stat.03H
         MOV R4,DPP1:0A0476H
         MOV R5,DPP1:0A0478H
         CALLS SEG Push_To_System_Stack, SOF Push_To_System_Stack
         RETS
 
-; ======== BL_Set_ExecMagic_2  (@0xde6bc) ========
-        ; ------------------------------------------------------------
-        ; OEM (verified by bl_/kwp_ output signals): Write bootloader-execute magic to NVM (second path).
-        ; ------------------------------------------------------------
-BL_Set_ExecMagic_2:
+; ======== NVM_Overwrite_Word  (@0xde6bc) ========
+NVM_Overwrite_Word:
         MOV [-R0],R12
         BCLR PSW.0BH
         MOV R4,DPP1:0A046AH
@@ -651,8 +660,8 @@ BL_Set_ExecMagic_2:
         MOVB RL2,#DATA16 00035H
         MOVB flash_key_3,RL2
         EXTP #03H, #02H
-        MOV R12,DPP0:bl_cur_addr_lo
-        MOV R13,DPP0:bl_cur_addr_hi
+        MOV R12,DPP0:nvm_cur_off
+        MOV R13,DPP0:nvm_cur_pag
         MOV R4,R12
         MOV R5,R13
         SHL R5,#0EH
@@ -663,18 +672,18 @@ BL_Set_ExecMagic_2:
         MOV R13,R5
         MOV R14,[R0]
         MOV R15,#02H
-        CALLS SEG Elevated_Write_Routine_prg_zone_wrapper, SOF Elevated_Write_Routine_prg_zone_wrapper
+        CALLS SEG NVM_Flash_Write, SOF NVM_Flash_Write
         MOV R4,DPP1:0A0476H
         MOV R5,DPP1:0A0478H
         CALLS SEG Push_To_System_Stack, SOF Push_To_System_Stack
         ADD R0,#02H
         RETS
 
-; ======== Scan_Block_Bit0_Clear  (@0xde720) ========
+; ======== NVM_First_Blank  (@0xde720) ========
         ; ------------------------------------------------------------
         ; The index of the first of R13 bytes at R12 with bit 0 set, else R13.
         ; ------------------------------------------------------------
-Scan_Block_Bit0_Clear:
+NVM_First_Blank:
         MOV R14,#00H
         JMPR cc_UC,L_DE726
 L_DE724:                 ; 0xde724
@@ -692,5 +701,5 @@ L_DE736:                 ; 0xde736
         MOV R4,R14
         RETS
 
-S_COMM_MAGIC ENDS
+S_COMM_NVM ENDS
         END

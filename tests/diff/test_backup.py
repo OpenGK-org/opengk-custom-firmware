@@ -5,7 +5,7 @@ either way): the adaptation backup at 474H..4A1H mostly with its xor_routine sum
 4A2H (see test_mem_cppwm), the knock gains' flags at 5D2H 0 or not, the reset
 request random. The adaptations and their backups random or on their initial values
 (0, 80H, the calibrated ones); the DTC shadow table's index bytes 0-9 or random. The
-saves compare every elevated write (watch, with the sums in their stack words;
+saves compare every flash write (watch, with the sums in their stack words;
 flash_src is left out: the C's stack frame is not the assembly's). The block
 runs past 0D7FFH, into the bootloader's code mirrored there: that window gets the
 same random bytes in both images first (_syms.mirror), then the block's inputs.
@@ -70,7 +70,7 @@ def inputs(rng):
 
 
 M = [(0xE7A4, 0xE7A6)]
-EW = (("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15", "bytes"),)
+EW = (("NVM_FLASH_WRITE", "R14", "R15", "bytes"),)
 TESTS = [Case("NVM_Save_s3da", inputs, returns=(), runs=200, ram_mask=M, watch=EW),
          Case("Backup_ER_Adapt_Seg", inputs, returns=(), runs=2000),
          Case("Backup_ER_Adapt", inputs, returns=(), runs=300, ram_mask=M, watch=EW),

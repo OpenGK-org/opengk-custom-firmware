@@ -262,9 +262,9 @@ EXTERN BL_CAN2_Poll_Dispatch:FAR       ; firmware/bsw/boot_can_dispatch.c
 EXTERN BL_Flash_GuardStub_RetOk_8:FAR       ; firmware/bsw/boot_flash.c
 EXTERN KWP_BL_SID_37_RequestTransferExit:FAR       ; firmware/bsw/boot_flash.c
 EXTERN BL_Download_Setup:FAR       ; firmware/bsw/boot_flash.c
-EXTERN BL_Flash_RunDriverOverAddrTable:FAR       ; firmware/bsw/boot_flash.c
-EXTERN Elevated_Write_Routine_Wrapper:FAR       ; firmware/bsw/boot_flash.c
-EXTERN BL_Flash_RunDriverAtAddr:FAR       ; firmware/bsw/boot_flash.c
+EXTERN BL_Flash_Erase_Table:FAR       ; firmware/bsw/boot_flash.c
+EXTERN BL_Flash_Write_At:FAR       ; firmware/bsw/boot_flash.c
+EXTERN BL_Flash_Erase_At:FAR       ; firmware/bsw/boot_flash.c
 EXTERN BL_Flash_GuardStub_RetOk_7:FAR       ; firmware/bsw/boot_flash.c
 EXTERN BL_Flash_GuardStub_RetOk_6:FAR       ; firmware/bsw/boot_flash.c
 EXTERN BL_Flash_GuardStub_RetOk_5:FAR       ; firmware/bsw/boot_flash.c
@@ -746,10 +746,10 @@ L_836C:              ; 0x8836c
 ; ---- BL_Flash_Erase (@0x8854e): C since 2026-12-09, firmware/bsw/boot_flash.c
 
 
-; ---- Elevated_Write_Routine_Wrapper (@0x8869a): C since 2026-12-08, firmware/bsw/boot_flash.c
+; ---- BL_Flash_Write_At (@0x8869a): C since 2026-12-08, firmware/bsw/boot_flash.c
 
 
-; ---- BL_Flash_RunDriverAtAddr (@0x886bc): C since 2026-12-08, firmware/bsw/boot_flash.c
+; ---- BL_Flash_Erase_At (@0x886bc): C since 2026-12-08, firmware/bsw/boot_flash.c
 
 
 ; ---- BL_Crc_Verify_Step (@0x886d0): C since 2026-12-09, firmware/bsw/boot_crc.c
@@ -792,7 +792,7 @@ L_836C:              ; 0x8836c
 ; ---- BL_EnterProgrammingSession (@0x890b2): C since 2026-12-08, firmware/bsw/boot_session.c
 
 
-; ---- BL_Flash_RunDriverOverAddrTable (@0x890c8): C since 2026-12-08, firmware/bsw/boot_flash.c
+; ---- BL_Flash_Erase_Table (@0x890c8): C since 2026-12-08, firmware/bsw/boot_flash.c
 
 
 ; ---- BL_Flash_Guard_Bank9_Pre_RetOk (@0x89110): C since 2026-12-08, firmware/bsw/boot_flash.c
@@ -828,7 +828,7 @@ BL_FlashDriver_RamImage_Program: ; 0x89130
 ; ======== BL_FlashDriver_RamCode_Program  (@0x89132) ========
         ; ------------------------------------------------------------
         ; BL flash PROGRAM driver (RAM-relocated). Runs from RAM after copy by
-        ; Elevated_Write_Routine_Wrapper/CopyExecWipe. NOR-flash unlock seq via 0x5554/0xAAAA; writes
+        ; BL_Flash_Write_At/CopyExecWipe. NOR-flash unlock seq via 0x5554/0xAAAA; writes
         ; flash_len bytes from flash_src to flash_dst_lo, servicing WDT. Stored here in flash;
         ; EXECUTED from 0x90000/0xc000.
         ; ------------------------------------------------------------

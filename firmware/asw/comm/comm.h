@@ -81,8 +81,8 @@ unsigned char KWP_OBD_Svc01_ReadPID(unsigned char *req) __asm__("KWP_OBD_SVC01_R
 unsigned char KWP_App_Read_DataBlock_By_RecordId(unsigned char *req)
     __asm__("KWP_APP_READ_DATABLOCK_BY_RECORDID");
 
-/* comm_magic.a66 */
-void BL_Arm_Exec_Magic(unsigned pof, unsigned pag) __asm__("BL_ARM_EXEC_MAGIC");
+/* comm_nvm.a66 */
+void NVM_Open(unsigned pof, unsigned pag) __asm__("NVM_OPEN");
 
 /* comm_obd.c */
 void Calc_TAst_OBD(void) __asm__("CALC_TAST_OBD");

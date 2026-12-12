@@ -6,7 +6,7 @@
  * counter (1BEH); their restore, reset and save, and the catalyst
  * efficiency configuration. Replaces bank_s1b4.a66. The save writes the
  * catalyst byte as two bytes from its address, as the assembly did. The
- * sum is written from a word on the user stack, which the elevated write
+ * sum is written from a word on the user stack, which the flash write
  * only records (flash_src); where the C keeps it may differ from
  * the assembly. Callers read no registers afterwards (tools/callers.py).
  */

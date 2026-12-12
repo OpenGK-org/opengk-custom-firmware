@@ -3,7 +3,7 @@
 The NVM block (nvm_blk_off/f892) is in RAM (page 3, 0D400H): the request
 and its retry count at 63AH/63BH (0, 3 or random) and at 63CH mostly
 their xor_routine sum (see test_mem_cppwm); lv_ecu_stat bit 2 set in some
-runs. NVM_Save_s63a: each elevated write's address, length and data
+runs. NVM_Save_s63a: each flash write's address, length and data
 recorded, the sum's xor_routine call, and the recorded source address
 (flash_src) with the sum it points at. RetC_90000_160: R4:R5.
 """
@@ -33,5 +33,5 @@ def inputs(rng):
 
 TESTS = [Case("NVM_Restore_s63a", inputs, returns=(), runs=3000),
          Case("NVM_Save_s63a", inputs, returns=(), runs=300,
-              watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15", "bytes"), "XOR_ROUTINE")),
+              watch=(("NVM_FLASH_WRITE", "R14", "R15", "bytes"), "XOR_ROUTINE")),
          Case("RetC_90000_160", returns=("R4", "R5"), runs=10)]

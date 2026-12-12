@@ -73,7 +73,7 @@ def find(rng):
     return v
 
 
-W = (("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15", "bytes"),)
+W = (("NVM_FLASH_WRITE", "R14", "R15", "bytes"),)
 TESTS = [Case("Calc_Fmy_Count", inputs, returns=(), runs=4000),
          Case("Find_Fmy_Slot", find, returns=(), runs=3000),
          Case("Set_Conf_MIL_FMY", inputs, returns=(), runs=300),

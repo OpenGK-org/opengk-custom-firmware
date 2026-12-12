@@ -34,7 +34,7 @@ void NVM_Save_s63e(void)
 {
     unsigned pag = nvm_pag;
 
-    Elevated_Write_Routine_prg_zone_wrapper((nvm_off + 0x63E) | pag << 14, pag >> 2, 0xC97A, 2);
+    NVM_Flash_Write((nvm_off + 0x63E) | pag << 14, pag >> 2, 0xC97A, 2);
 }
 
 void Reset_TI_CO_IS(void)

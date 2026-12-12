@@ -1,7 +1,7 @@
 """asw/imob/imob_smartra_4.c against the assembly it replaced
 (imob_smartra_4.a66).
 
-The NVM block pointer (nvm_blk_off/f892) is random; the elevated write only
+The NVM block pointer (nvm_blk_off/f892) is random; the flash write only
 records its arguments (compared as RAM) before calling the bootloader.
 """
 import os
@@ -22,4 +22,4 @@ def inputs(rng):
 
 
 TESTS = [Case("SMARTRA_disable", inputs, returns=(), runs=200),
-         Case("SMARTRA_Save_data_to_EEPROM", inputs, returns=(), runs=1000, watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15"),))]
+         Case("SMARTRA_Save_data_to_EEPROM", inputs, returns=(), runs=1000, watch=(("NVM_FLASH_WRITE", "R14", "R15"),))]

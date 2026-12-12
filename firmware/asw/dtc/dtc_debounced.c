@@ -10,7 +10,7 @@
  * 0F854H, and +2/+4/+6 hold the DTC's codes (BCD: 0123H is P0123) by the
  * result's bits 1/2, for dtc_act when a fault is recorded. Replaces dtc_debounced.a66. Callers read no
  * registers afterwards beyond R6-R9 (tools/callers.py; the RH1 and RH4
- * found after DTC_Update_Debounced are BL_Set_ExecMagic_NVM's and C
+ * found after DTC_Update_Debounced are NVM_Write_Block's and C
  * callers' own loads).
  */
 #include <c166.h>

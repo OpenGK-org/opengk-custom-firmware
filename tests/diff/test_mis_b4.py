@@ -33,4 +33,4 @@ def inputs(rng):
 
 TESTS = [Case(f, inputs, returns=(), runs=r) for f, r in
          (("ClrBits_lv_er_carb_b4", 50), ("Set_lv_er_carb_b4", 2000), ("NVM_Restore_s578", 3000))] + \
-        [Case("NVM_Save_s578", inputs, returns=(), runs=500, ram_mask=[(0xE7A4, 0xE7A6)], watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15", "bytes"),))]
+        [Case("NVM_Save_s578", inputs, returns=(), runs=500, ram_mask=[(0xE7A4, 0xE7A6)], watch=(("NVM_FLASH_WRITE", "R14", "R15", "bytes"),))]

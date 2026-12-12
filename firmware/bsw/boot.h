@@ -52,10 +52,10 @@ unsigned char BL_Flash_Guard_Bank10_Post_RetOk(void) __asm__("BL_FLASH_GUARD_BAN
 unsigned char BL_Flash_Guard_Bank10_Pre_RetOk(void) __asm__("BL_FLASH_GUARD_BANK10_PRE_RETOK");
 unsigned char BL_Flash_Guard_Bank9_Post_RetOk(void) __asm__("BL_FLASH_GUARD_BANK9_POST_RETOK");
 unsigned char BL_Flash_Guard_Bank9_Pre_RetOk(void) __asm__("BL_FLASH_GUARD_BANK9_PRE_RETOK");
-unsigned char _near BL_Flash_RunDriverOverAddrTable(unsigned off, unsigned page, unsigned n)
-    __asm__("BL_FLASH_RUNDRIVEROVERADDRTABLE");
-void Elevated_Write_Routine_Wrapper(unsigned src, unsigned lo, unsigned hi, unsigned len)
-    __asm__("ELEVATED_WRITE_ROUTINE_WRAPPER");
+unsigned char _near BL_Flash_Erase_Table(unsigned off, unsigned page, unsigned n)
+    __asm__("BL_FLASH_ERASE_TABLE");
+void BL_Flash_Write_At(unsigned src, unsigned lo, unsigned hi, unsigned len)
+    __asm__("BL_FLASH_WRITE_AT");
 
 /* boot_icall.a66 */
 /* page 0's 32/32 unsigned division (2014H), through this far label: C's own

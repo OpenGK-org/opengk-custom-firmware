@@ -6,9 +6,9 @@ calibration header's (0A0050H..53H, low nibbles) with its xor_routine sum
 at 00CH, and the two bytes at 56AH mostly with their sum at 56CH (see
 test_mem_cppwm).
 
-Calc_TRT_Word isn't run: it starts with the bootloader's BL_Arm_Exec_Magic
+Calc_TRT_Word isn't run: it starts with the bootloader's NVM_Open
 and then every module's NVM restore. Its 45 calls, their order, the R12/R13
-of BL_Arm_Exec_Magic and DTC_Calc_Activation_MIL, the conditions around
+of NVM_Open and DTC_Calc_Activation_MIL, the conditions around
 them and its own stores were compared with the assembly's by reading the
 disassembly (identical).
 """

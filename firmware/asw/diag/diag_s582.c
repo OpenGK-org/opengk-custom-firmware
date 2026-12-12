@@ -7,7 +7,7 @@
  * current values. Replaces diag_s582.a66. The assembly's Calc_Cam_Hys_Ref
  * took its fifth argument on the user stack and had no other caller: it is
  * a static function here (no longer exported). The sum is written from a
- * word on the user stack, which the elevated write only records
+ * word on the user stack, which the flash write only records
  * (flash_src); where the C keeps it may differ from the assembly.
  * Callers read no registers afterwards (tools/callers.py).
  */

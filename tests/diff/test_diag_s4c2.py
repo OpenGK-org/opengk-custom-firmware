@@ -10,7 +10,7 @@ frames: 71-74 (flag 20H, slots 0-3 in Get_DTC_StatusBits' table) and 36,
 23 (flag 40H, slots 4/5), else others below 60H; the OBD frame's DTC
 (564H: 58H, one in the list, or another). The RAM frames' byte 4
 likewise. The reset switches random; Get_DTC_StatusBits runs as it is.
-The saves compare every elevated write (watch). No DTC with flag 40H
+The saves compare every flash write (watch). No DTC with flag 40H
 sits in slot 6, so the 4-5 range check is not exercised above 5.
 """
 import os
@@ -69,7 +69,7 @@ def inputs(rng):
     return v
 
 
-EW = (("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15"),)
+EW = (("NVM_FLASH_WRITE", "R14", "R15"),)
 TESTS = [Case("NVM_Restore_s4c2", inputs, returns=(), runs=3000),
          Case("NVM_Save_s210b", inputs, returns=(), runs=500, watch=EW),
          Case("NVM_Save_s5dc", inputs, returns=(), runs=200, watch=EW)]

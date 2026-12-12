@@ -78,21 +78,21 @@ unsigned char _near BL_Routine_EraseOrInit(unsigned which)
         if (BL_check_app_signature_09fff0() == 1) {
             if (BL_Flash_Guard_Bank9_Pre_RetOk() == 0 || BL_Flash_Guard_Bank9_Post_RetOk() == 0)
                 goto out;
-            Elevated_Write_Routine_Wrapper((unsigned)buf, 0xFFF0, 0x09, 4);
+            BL_Flash_Write_At((unsigned)buf, 0xFFF0, 0x09, 4);
             if (!WRITTEN)
                 goto out;
         }
-        r = BL_Flash_RunDriverOverAddrTable(0x0318, 0, 1);
+        r = BL_Flash_Erase_Table(0x0318, 0, 1);
     } else if ((unsigned char)which == 1 && MTOS_STATE == 1) {
         ARM3 = 0x35;
         if (Compare_start_of_PRG_zone_to_hardcoded_values_rets_bool_rl4() == 1) {
             if (BL_Flash_Guard_Bank10_Pre_RetOk() == 0 || BL_Flash_Guard_Bank10_Post_RetOk() == 0)
                 goto out;
-            Elevated_Write_Routine_Wrapper((unsigned)buf, 0x0000, 0x0A, 4);
+            BL_Flash_Write_At((unsigned)buf, 0x0000, 0x0A, 4);
             if (!WRITTEN)
                 goto out;
         }
-        r = BL_Flash_RunDriverOverAddrTable(0x0300, 0, 6);
+        r = BL_Flash_Erase_Table(0x0300, 0, 6);
     }
 out:
     ARM = 0;
@@ -124,7 +124,7 @@ unsigned _near BL_Routine_ComputeChecksum(void)
             ARM3 = 0x35;
             buf[0] = 0x2442;
             buf[1] = 0x9048;
-            Elevated_Write_Routine_Wrapper((unsigned)buf, 0xFFF0, 0x09, 4);
+            BL_Flash_Write_At((unsigned)buf, 0xFFF0, 0x09, 4);
             if (WRITTEN)
                 r = (r | 0x3000) & 0xBFFF;
             ARM2 = 0;
@@ -142,7 +142,7 @@ unsigned _near BL_Routine_ComputeChecksum(void)
             ARM3 = 0x35;
             buf[0] = 0x4890;
             buf[1] = 0x4224;
-            Elevated_Write_Routine_Wrapper((unsigned)buf, 0x0000, 0x0A, 4);
+            BL_Flash_Write_At((unsigned)buf, 0x0000, 0x0A, 4);
             if (WRITTEN)
                 r = (r | 0x0300) & 0xFBFF;
             ARM2 = 0;

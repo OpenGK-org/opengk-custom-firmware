@@ -1,6 +1,6 @@
 """bsw/boot_flash.c against the assembly it replaced (bootloader.a66).
 
-The guard stubs. The driver runners and the elevated write's wrapper with
+The guard stubs. The driver runners and the flash write's wrapper with
 R12-R15 random: the RAM driver's copy-and-run (BL_Flash_Erase)
 and BL_Flash_Write return at once and are watched, the parameters
 they get (0E7A0H-0E7A6H) compared in RAM. The table loop: 0-5 addresses in
@@ -24,7 +24,7 @@ from difftest import Case                                      # noqa: E402
 REF = "22f2c76"     # last commit with the assembly version
 
 DRIVER = "BL_FLASH_ERASE"
-ELEVATED = "BL_FLASH_WRITE"
+WRITE = "BL_FLASH_WRITE"
 
 
 def w(x):
@@ -142,9 +142,9 @@ GUARDS = ("BL_Flash_Guard_Bank9_Pre_RetOk", "BL_Flash_Guard_Bank9_Post_RetOk", "
           "BL_Flash_GuardStub_RetOk_7", "BL_Flash_GuardStub_RetOk_8")
 
 TESTS = [Case(g, returns=("RL4",), runs=20) for g in GUARDS] + [
-    Case("BL_Flash_RunDriverAtAddr", regs, returns=(), watch=(DRIVER,), stubs=(DRIVER,), runs=300),
-    Case("Elevated_Write_Routine_Wrapper", regs, returns=(), watch=(ELEVATED,), stubs=(ELEVATED,), runs=300),
-    Case("BL_Flash_RunDriverOverAddrTable", table, returns=("RL4",), watch=(DRIVER,), stubs=(DRIVER,), near=True,
+    Case("BL_Flash_Erase_At", regs, returns=(), watch=(DRIVER,), stubs=(DRIVER,), runs=300),
+    Case("BL_Flash_Write_At", regs, returns=(), watch=(WRITE,), stubs=(WRITE,), runs=300),
+    Case("BL_Flash_Erase_Table", table, returns=("RL4",), watch=(DRIVER,), stubs=(DRIVER,), near=True,
          runs=2000),
     Case("BL_Download_Setup", setup, returns=("RL4",), near=True, runs=2000),
     Case("KWP_BL_SID_37_RequestTransferExit", exit37, returns=(), runs=1500),

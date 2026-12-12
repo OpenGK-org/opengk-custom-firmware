@@ -96,7 +96,7 @@ def acq(rng):
     return v
 
 
-W = (("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15", "bytes"),)
+W = (("NVM_FLASH_WRITE", "R14", "R15", "bytes"),)
 TESTS = [Case("Acq_TPS_Mes_Mon", inputs, returns=(), runs=6000),
          Case("Calc_VS", inputs, returns=(), runs=2000),
          Case("Calc_VS_ConfLearn", inputs, returns=(), runs=8000),

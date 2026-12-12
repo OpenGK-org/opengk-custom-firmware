@@ -6,7 +6,7 @@
  * module's save). Also the power-latch and adaptation-reset configuration,
  * and Parse_Serial_Nibbles (near, R4: the low nibbles of the calibration
  * header's serial at 0A0050H..53H, through DPP1). Replaces diag_nvm.a66.
- * The sums are written from a word on the user stack, which the elevated
+ * The sums are written from a word on the user stack, which the flash
  * write only records (flash_src); where the C keeps it may differ
  * from the assembly. Callers read no registers afterwards
  * (tools/callers.py).
@@ -90,8 +90,8 @@ void Calc_ECU_Diag_SF_2(void)
     } else {
         ZS_U32(ctr_nvm_saves) = 0;
     }
-    ZS_U16(nvm_blk_off) = ZS_U16(bl_cur_addr_lo);
-    ZS_U16(nvm_blk_pag) = ZS_U16(bl_cur_addr_hi);
+    ZS_U16(nvm_blk_off) = ZS_U16(nvm_cur_off);
+    ZS_U16(nvm_blk_pag) = ZS_U16(nvm_cur_pag);
     ecu_diag_sf_word &= 0xFFBF;
     Store_TRT_NVM();
     Inc_Ctr_NVM_Saves();

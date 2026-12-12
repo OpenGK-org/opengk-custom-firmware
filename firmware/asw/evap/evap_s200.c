@@ -4,7 +4,7 @@
  * idle phase by what stopped or allowed the diagnosis, kept in the NVM
  * block at 200H..20DH (sum at 20EH) across drives. Replaces evap_s200.a66.
  * The save writes its sum from a word on the user stack, which the
- * elevated write only records (flash_src); where the C keeps it may
+ * flash write only records (flash_src); where the C keeps it may
  * differ from the assembly. Callers read no registers afterwards
  * (tools/callers.py).
  */

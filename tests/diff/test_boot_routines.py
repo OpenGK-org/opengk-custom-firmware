@@ -9,8 +9,8 @@ The application's signature (09FFF0H) and the program zone's start
 (0A0000H) patched present, erased or wrong; the triple-stored blocks
 (page 0's 3FE8H, the application's 0A0068H and 090010H) consistent or
 not; the checks run on them. The RAM
-flash driver's runs (BL_Flash_RunDriverAtAddr, for each of page 0's
-addresses; the near loop over them runs) and the elevated write return at
+flash driver's runs (BL_Flash_Erase_At, for each of page 0's
+addresses; the near loop over them runs) and the flash write return at
 once and are watched (the 4 bytes it would write, the exec magic it sees).
 
 31H: the routine 00H-05H, 0FAH or random, the message length 2 or random,
@@ -30,7 +30,7 @@ from difftest import Case                                      # noqa: E402
 
 REF = "a0b1ba2"       # last commit with the assembly version
 
-WR = "Elevated_Write_Routine_Wrapper"
+WR = "BL_Flash_Write_At"
 
 
 def w(x):
@@ -96,10 +96,10 @@ def routine(rng):
     return v
 
 
-SID31 = ((WR, "R12", "R15", "bytes"), (WR, 0xE7BC, 4), ("BL_Flash_RunDriverAtAddr", 2),
+SID31 = ((WR, "R12", "R15", "bytes"), (WR, 0xE7BC, 4), ("BL_Flash_Erase_At", 2),
          ("BL_Routine_ProgramLevelFlag", 2), ("Prepare_BL_Entry", 0), ("BL_download_service_loop", 0))
-W = dict(watch=((WR, "R12", "R15", "bytes"), (WR, 0xE7BC, 4), ("BL_Flash_RunDriverAtAddr", 2)),
-         stubs=(WR, "BL_Flash_RunDriverAtAddr"))
+W = dict(watch=((WR, "R12", "R15", "bytes"), (WR, 0xE7BC, 4), ("BL_Flash_Erase_At", 2)),
+         stubs=(WR, "BL_Flash_Erase_At"))
 TESTS = [Case("BL_Routine_EraseOrInit", inputs, returns=("RL4",), runs=2000, near=True, **W),
          Case("BL_Routine_ComputeChecksum", inputs, returns=("R4",), runs=2000, near=True, **W),
          Case("KWP_BL_SID_31_StartRoutineByAddress", routine, returns=(), runs=3000,

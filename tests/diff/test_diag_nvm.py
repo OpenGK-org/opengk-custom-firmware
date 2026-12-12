@@ -1,7 +1,7 @@
 """asw/diag/diag_nvm.c against the assembly it replaced (diag_nvm.a66).
 
 The NVM block (nvm_blk_off/f892) is in RAM (page 3, 0D400H), as in
-test_diag_s5c6. The elevated write only records its arguments
+test_diag_s5c6. The flash write only records its arguments
 (bl_exec_*), the last call's; the saves that write a sum from a word on
 the user stack record a source address that differs in C (the C's stack
 frame is not the assembly's), so flash_src is left out of those;
@@ -13,7 +13,7 @@ Calc_ECU_Diag_SF_2 isn't run: on random RAM one of its saves doesn't
 return. Its calls, in order, the lv_sched_diag_inh and lv_ecu_stat conditions,
 DTC_Calc_Activation_MIL's argument and its stores were compared with the
 assembly's: identical, except that the C inlines Inc_Ctr_NVM_Saves (the
-32-bit increment and its one elevated write, tested on their own here).
+32-bit increment and its one flash write, tested on their own here).
 """
 import os
 import sys
@@ -48,10 +48,10 @@ def inputs(rng):
 
 
 M = [(0xE7A4, 0xE7A6)]
-TESTS = [Case("NVM_Save_s00c", inputs, returns=(), runs=500, ram_mask=M, watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15", "bytes"),)),
-         Case("Store_TRT_NVM", inputs, returns=(), runs=500, watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15", "bytes"),)),
-         Case("Inc_Ctr_NVM_Saves", inputs, returns=(), runs=500, watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15", "bytes"),)),
-         Case("NVM_Save_s56a", inputs, returns=(), runs=500, ram_mask=M, watch=(("ELEVATED_WRITE_ROUTINE_PRG_ZONE_WRAPPER", "R14", "R15", "bytes"),)),
+TESTS = [Case("NVM_Save_s00c", inputs, returns=(), runs=500, ram_mask=M, watch=(("NVM_FLASH_WRITE", "R14", "R15", "bytes"),)),
+         Case("Store_TRT_NVM", inputs, returns=(), runs=500, watch=(("NVM_FLASH_WRITE", "R14", "R15", "bytes"),)),
+         Case("Inc_Ctr_NVM_Saves", inputs, returns=(), runs=500, watch=(("NVM_FLASH_WRITE", "R14", "R15", "bytes"),)),
+         Case("NVM_Save_s56a", inputs, returns=(), runs=500, ram_mask=M, watch=(("NVM_FLASH_WRITE", "R14", "R15", "bytes"),)),
          Case("Set_PL_Flags", inputs, returns=(), runs=200),
          Case("Set_Conf_Ad_Rst", inputs, returns=(), runs=100),
          Case("Parse_Serial_Nibbles", inputs, returns=("R4",), runs=300, near=True)]

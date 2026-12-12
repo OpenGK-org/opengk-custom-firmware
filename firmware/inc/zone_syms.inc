@@ -87,10 +87,14 @@ lv_pl                        DEFA 0FD52H
 ;@a2l MEASUREMENT UBYTE conv=cv_none_68 mask=0x80 "member of c_lv_ti_min_lv_ti_lim_min_lv_rest_lv_st_es_lv_maf_trim"
 lv_maf_trim                  DEFA 0FD54H
 state_out_act                DEFA 0FD56H
-; lv_ecu_stat: bits 0-8 the reprogramming request's and the flash block scan's
-; (comm_magic.a66, comm_scan.a66; bit 2 also diag_trt.c); 9 the ignition on (set and cleared by Calc_Eng_Pwr_State on bit 14's
-; edges); 10 a voltage over c_vb_min_jump; 11 and 12 both voltages in the OBD
-; windows; 13 a low ignition reading seen and 14 the ignition voltage low
+; lv_ecu_stat: bits 0-8 the NVM's flash blocks' (comm_nvm.a66, comm_scan.a66): 0
+; NVM_Open found a block, 1 a newer sequence number than its block's was seen,
+; 2 the block holds another software version's data (the modules then reset
+; what they restore), 3 a write failed, 4 a block found or chosen, 5 and 6 the
+; sector at 4000H or 6000H to erase before writing, 7 the marker at +7F2H of
+; the last block scanned 7C3EH, 8 bit 7 of the first sector; 9 the ignition on
+; (set and cleared by Calc_Eng_Pwr_State on bit 14's edges); 10 a voltage over
+; c_vb_min_jump; 11 and 12 both voltages in the OBD windows; 13 a low ignition reading seen and 14 the ignition voltage low
 ; (Calc_MAF_Base, adc_igk under 0C4H six times, over 0ECH three to clear);
 ; 15 the MTV position switch
 lv_ecu_stat                  DEFA 0FD58H
@@ -4543,16 +4547,22 @@ conf_ac_nvm                  EQU  0F99DH
 conf_vs                      EQU  0F99FH
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=2.0
 conf_mil_fmy_sam             EQU  0F9A2H
-bl_blk_addr_lo               EQU  0F9A6H
-bl_blk_addr_hi               EQU  0F9A8H
-bl_blk_cnt_lo                EQU  0F9AAH
-bl_blk_cnt_hi                EQU  0F9ACH
-bl_blk_hdr0                  EQU  0F9AEH
-bl_blk_hdr1                  EQU  0F9B0H
-bl_blk_end0                  EQU  0F9B2H
-bl_blk_end1                  EQU  0F9B4H
-bl_cur_addr_lo               EQU  0F9B6H
-bl_cur_addr_hi               EQU  0F9B8H
+; nvm_seq_lo..nvm_cur_pag: the NVM's flash blocks (comm_scan.a66, comm_nvm.a66).
+; nvm_seq the highest sequence number seen (the next block's, when writing),
+; nvm_seq_cur the newest valid block's, nvm_last_seq/_inv the sequence word and
+; its complement of the block at 7800H, nvm_cur_off/_pag the current block's
+; data (its start + 10H), which the save and restore routines read through
+; nvm_blk_off/_pag
+nvm_seq_lo                   EQU  0F9A6H
+nvm_seq_hi                   EQU  0F9A8H
+nvm_seq_cur_lo               EQU  0F9AAH
+nvm_seq_cur_hi               EQU  0F9ACH
+nvm_last_seq_lo              EQU  0F9AEH
+nvm_last_seq_hi              EQU  0F9B0H
+nvm_last_inv_lo              EQU  0F9B2H
+nvm_last_inv_hi              EQU  0F9B4H
+nvm_cur_off                  EQU  0F9B6H
+nvm_cur_pag                  EQU  0F9B8H
 v_igk_avg                    EQU  0F9BAH
 vb_avg                       EQU  0F9BCH
 v_igk_acc                    EQU  0F9BEH

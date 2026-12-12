@@ -6,7 +6,7 @@
  * environment snapshot of the knock adjustments. Replaces knk_iga_2.a66.
  * The restore reads the maps through the linear address the assembly
  * built ((offset + 0EH) | page << 14, page >> 2, counted up with carry).
- * The sum is written from a word on the user stack, which the elevated
+ * The sum is written from a word on the user stack, which the flash
  * write only records (flash_src); where the C keeps it may differ
  * from the assembly. Callers read no registers afterwards
  * (tools/callers.py).

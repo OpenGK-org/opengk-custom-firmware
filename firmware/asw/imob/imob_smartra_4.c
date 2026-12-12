@@ -36,7 +36,7 @@ static void save(unsigned k)
 {
     unsigned pag = ZS_U16(nvm_blk_pag);
 
-    Elevated_Write_Routine_prg_zone_wrapper((ZS_U16(nvm_blk_off) + k) | pag << 14, pag >> 2, 0xCA08,
+    NVM_Flash_Write((ZS_U16(nvm_blk_off) + k) | pag << 14, pag >> 2, 0xCA08,
                                             0x36);
 }
 
