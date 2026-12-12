@@ -402,3 +402,6 @@ CanPurge_SetAct_2 CCP_Find_Region
 Interp_Scale_Buffer RSW_Write
 BL_CAN2_RxFrame L_A59DA
 CCP_GetCalPageStatus_0x1c CCP_Svc_BusOff_0x1c
+L_A58FA App_CAN2_Tx_SetupMsgObj
+L_A5990 App_CAN2_Rx_ReadMsgObj
+L_A5A5A App_CAN2_Poll_Status

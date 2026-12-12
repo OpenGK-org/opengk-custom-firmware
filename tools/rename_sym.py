@@ -53,6 +53,7 @@ def main(argv):
     if os.path.exists(syms):
         labels = {k.upper() for k in json.load(open(syms))}
     texts = {p: open(p, errors="surrogateescape").read() for p in files()}
+    given = list(pairs)
     # a function's link name goes with it, where a C declaration spells it
     pairs += [(a.upper(), b.upper()) for a, b in pairs
               if a.upper() != a and a.upper() in labels and any(word(a.upper()).search(t) for t in texts.values())]
@@ -84,7 +85,7 @@ def main(argv):
             open(p, "w", errors="surrogateescape").write(n)
             print(os.path.relpath(p, REPO))
 
-    renamed = [(a, b) for a, b in pairs if a.upper() in labels and a.upper() != a]
+    renamed = [(a, b) for a, b in given if a.upper() in labels]
     if renamed:
         with open(os.path.join(REPO, "tests", "diff", "renamed.txt"), "a") as f:
             for a, b in renamed:
