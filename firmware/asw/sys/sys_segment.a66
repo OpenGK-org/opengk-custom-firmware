@@ -1,5 +1,27 @@
 ; asw/sys/sys_segment.a66
-; Crank tooth / segment timing acquisition and CAPCOM / T5 / CC15 interrupts.
+; The crank interrupts around sys_crank.a66's CC24 chain, all but T5's on its register bank
+; (0FBEAH). Each can stop the engine with the reset sys_crank.a66 describes (the capture and compare
+; interrupts off, the timers stopped, stop_eng set, the periods all ones).
+;
+; T6INT_handler, the angle clock's (T6, reloaded from CAPREL), keeps the angle counts T0 (CAPCOM1)
+; and T7 (CAPCOM2) in step (ctr_t0_ahead_t7, ctr_t0_behind_t7) and gives CC15 T1's time; when
+; CC24's request was pending (copied into lv_err_com_resp_imob bit 15) and RH2 counts more than
+; two, the engine stops (crk_sync_err the count). Running on the cam alone it restarts the clock
+; from cam_tooth_t when ccp_engine_flags bit 5 asks, PEC 4 for cam_teeth_next teeth.
+;
+; CRINT_handler (CAPREL's capture/reload interrupt): with ccp_engine_flags bit 1 it counts in RH2
+; and stops the engine past two; else the tooth period from the last two captures of PEC 7's ring
+; (at DSTP7), kept in crk_tooth_t from 16H on, stops the engine over 186AH.
+;
+; CC15INT_handler, the crank capture's (P2.15), restarts PEC 7 into the ring at 0FAB4H (12H
+; captures) and keeps the last two of the old one (crk_cap_prev2/1, 0FAD4H/0FAD6H).
+;
+; T5INT_handler counts T5's overflows (t5_hi) and those with T7 unchanged since t7_mark
+; (ctr_t5_ovf_still): more than 0 in sync on the crank, 16H on the cam alone, and before sync 1
+; with ccp_engine_flags bit 6, else 16H, is a stall and stops the engine.
+;
+; Trap_Crank_Restart (trap 60H) points CC24's chain (R4 in the bank) at its start: L_A7370 on the
+; crank, L_A7A3A on the cam alone (crk_lih_act).
 $MOD167
 $SEGMENTED
 $INCLUDE (REG167.INC)
@@ -11,10 +33,6 @@ EXTERN  L_A7370:NEAR, L_A7A3A:NEAR
 S_SYS_SEGMENT SECTION CODE
 
 ; ======== T6INT_handler  (@0xa8080) ========
-        ; ------------------------------------------------------------
-        ; OEM (verified by imob/smartra output signals): Crank tooth/segment timing acquisition:
-        ; first_vld_tooth / stop_eng / seg_t_mes_bas (core speed sensing).
-        ; ------------------------------------------------------------
 T6INT_handler:
         SCXT CP,#DATA16 0FBEAH
         NOP
@@ -279,11 +297,6 @@ CC15INT_handler:
         RETI
 
 ; ======== Trap_Crank_Restart  (@0xa8350) ========
-        ; ------------------------------------------------------------
-        ; Trap 60H (EngCrank_ArmTimingCapture): R4 in the crank interrupt's bank, the address
-        ; CC24's handler resumes at, L_A7A3A when running on the cam alone (crk_lih_act), else
-        ; L_A7370.
-        ; ------------------------------------------------------------
 Trap_Crank_Restart:
         SCXT CP,#DATA16 0FBEAH
         CMPB ZEROS,crk_lih_act
