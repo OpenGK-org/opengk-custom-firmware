@@ -48,7 +48,7 @@ void EngCrank_ArmTimingCapture(void)
     _putbit(1, ccp_engine_flags, 3);
     U8(cam_err_lih) = 0;
     U16(crank_tim_28) = 3;
-    U16(crank_tim_21) = LV_CRANK_906E2;
+    U16(crk_start_dly) = LV_CRANK_906E2;
     U8(crk_vld_tooth_n) = c_crk_vld_tooth - 1;
     U8(tooth_nr_cam) = 0;
     _int166(0x60);

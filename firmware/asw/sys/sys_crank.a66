@@ -497,7 +497,7 @@ CC24INT_handler:
         NOP
         JMPI cc_UC,[R4]                    ;@reloc-ok bank code pointer, set symbolically
 L_A7370:                 ; 0xa7370  (pointer target)
-        CMP ZEROS,crank_tim_21
+        CMP ZEROS,crk_start_dly
         JMPR cc_EQ,L_A73D4
         MOV R4,#SOF L_A73AA
         BFLDL CCM6,#0FH,#00H
@@ -507,7 +507,7 @@ L_A7370:                 ; 0xa7370  (pointer target)
         BFLDL CC14IC,#0C0H,#00H
         MOVB ctr_cam_edge_lih,ZEROS
         MOV CC24,T8_F052
-        ADD CC24,crank_tim_21
+        ADD CC24,crk_start_dly
         BFLDL CCM6,#0FH,#0EH
         CMP CC24,T8_F052
         JMPR cc_EQ,L_A73A4

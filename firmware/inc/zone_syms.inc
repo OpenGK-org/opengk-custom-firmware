@@ -4727,7 +4727,9 @@ crk_cap_prev2                EQU  0FAB0H
 crk_cap_prev1                EQU  0FAB2H
 crk_tooth_t                  EQU  0FAD8H
 cam_tooth_t                  EQU  0FADAH
-crank_tim_21                 EQU  0FADCH
+; crk_start_dly: on a start (sys_capture.c, from the calibration at 906E2H)
+; the T8 counts CC24's chain waits before its first step (0: none)
+crk_start_dly                EQU  0FADCH
 seg_edge_t1_lo               EQU  0FADEH
 seg_edge_t1_hi               EQU  0FAE0H
 ctr_t5_ovf_still             EQU  0FAE2H
