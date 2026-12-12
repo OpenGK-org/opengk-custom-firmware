@@ -310,6 +310,16 @@ which the firmware maps over the calibration flash with `ADDRSEL2 = 0x0904`
 calibration needs that RAM fitted. The `OPTIONAL_CMD` list (incl. GET_SEED 0x12 and
 UNLOCK 0x13) is the set OEM A2Ls of this Siemens CCP stack declare.
 
+**SET_S_STATUS at power-down:** with CAL unlocked, STORE (0x40) makes the power-down
+(`CCP_Flash_Store`, `comm_ccp_5.a66`) erase the calibration sector at 0x90000 and write
+the working page there, read from the CS2 window, and RESUME (0x04) does the same and
+also erases the sector at 0x88000 to save the DAQ set-up in it. On this flash
+(am29f400bb) 0x88000-0x8FFFF is one 32 KB sector, the bootloader's: a RESUME erases the
+bootloader. Nothing checks that the CS2 RAM is fitted: CAL is offered unless
+`bl_selftest` bit 14 is set, and in the simulator it is clear after a boot (resources
+43H). On a board without the RAM, STORE would fill the calibration from an empty bus.
+Don't send SET_S_STATUS with STORE or RESUME.
+
 **Seed & key:** the A2L's CCP block names `opengk_seedkey.dll` for the CAL, DAQ and
 PGM privileges. The firmware sends a fixed seed and accepts any key, so the DLL
 (`tools/seedkey/opengk_seedkey.c`) returns the seed as the key. It exports the

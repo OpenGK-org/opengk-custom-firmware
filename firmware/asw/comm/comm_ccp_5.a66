@@ -12,12 +12,14 @@
 ; STORE. Then the calibration sector at 90000H is erased (the bootloader's erase routine, page
 ; 0's 282H, the key armed with 65H 'e'; bl_mode_status_flags bit 8 the erase done) and written
 ; with the working page (CCP_Store_Cal_Page, exec.a66); for a RESUME the sector at 88000H is
-; erased and written with the DAQ set-up (CCP_Store_Resume).
+; erased and written with the DAQ set-up (CCP_Store_Resume). That sector is the bootloader's
+; (88000H-8FFFFH, one 32 KB sector of the am29f400bb): a RESUME erases the bootloader. Nothing
+; checks that the CS2 RAM is fitted (README, CCP).
 ;
 ; CCP_Copy_Ref_Page copies the calibration flash (90000H-9FFEFH, through DPP0 from page 24H) into
 ; the working page, the CS2 RAM mapped at 50000H for the copy (ADDRSEL2 0504H, DPP2 from page
-; 14H); CCP_Init_Working_Page (comm_build.c) calls it at start-up unless bl_selftest bit 14 says
-; the RAM failed its test.
+; 14H); CCP_Init_Working_Page (comm_build.c) calls it at start-up unless bl_selftest bit 14 is
+; set.
 $MOD167
 $SEGMENTED
 $INCLUDE (REG167.INC)
