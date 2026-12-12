@@ -1,5 +1,7 @@
 ; asw/misc/misc_spin.a66
-; Halt stubs (endless loops) used as unused interrupt / fault targets.
+; The application's vector trampolines: boot_low.a66's vector table sends trap n to 0A0210H + 4n,
+; where a JMPS goes on to the handler (named <handler>_<offset>) or, for an unused vector, to
+; itself (SpinHalt_<address>).
 ; 0xA0214-0xA040C  (504 bytes, 120 functions)
 $MOD167
 $SEGMENTED
