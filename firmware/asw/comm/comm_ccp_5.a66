@@ -56,8 +56,6 @@ L_A68EA:                 ; 0xa68ea
         CMPB RL4,RL5
         JMPR cc_NE,L_A691A
         MOVB RL4,[R9+#020H]
-
-L_A6906:
         MOVB RL5,[R9+#04074H]
         CMPB RL4,RL5
         JMPR cc_NE,L_A691A
