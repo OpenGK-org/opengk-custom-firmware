@@ -17,6 +17,6 @@ void Nop_e5d32(void) __asm__("NOP_E5D32");
 void Nop_e5d34(void) __asm__("NOP_E5D34");
 void Set_FuelPump_Latch_2(void) __asm__("SET_FUELPUMP_LATCH_2");
 void Set_Out_FuelReq_4(void) __asm__("SET_OUT_FUELREQ_4");
-void Tail_f0c7b8c_d2c(void) __asm__("TAIL_F0C7B8C_D2C");
+void Call_Diag_DTC_Crk(void) __asm__("CALL_DIAG_DTC_CRK");
 
 #endif

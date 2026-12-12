@@ -97,7 +97,7 @@ void CanPurge_Calc_PWM_Prs(void)
     _putbit(cppwm != 0, lv_fcut_fast, 13);
 }
 
-void Tail_f0b28ec_99e(void)
+void Call_CanPurge_Calc_PWM_Prs(void)
 {
     CanPurge_Calc_PWM_Prs();
 }

@@ -59,4 +59,4 @@ TESTS = [Case("KWP_OBD_Svc09_VehicleInfo", svc, returns=("RL4",), runs=6000),
          Case("OBD_Scale_FuelTrim", trim, returns=("RL4",), runs=1000),
          Case("OBD_Scale_Temp", temp, returns=("RL4",), runs=1000),
          Case("OBD_Scale_RPM", rpm, returns=(), runs=1000),
-         Case("Tail_Div_Ratio_U8_Sat_89e", temp, returns=("RL4",), runs=1000)]
+         Case("MAF_Load_U8", temp, returns=("RL4",), runs=1000)]

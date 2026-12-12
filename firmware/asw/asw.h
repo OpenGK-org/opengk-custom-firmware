@@ -78,11 +78,11 @@ void Set_Conf_VS(void) __asm__("SET_CONF_VS");
 
 /* cps.c */
 void _near CanPurge_Reset(void) __asm__("CANPURGE_RESET");
-void Tail_f0b28ec_99e(void) __asm__("TAIL_F0B28EC_99E");
+void Call_CanPurge_Calc_PWM_Prs(void) __asm__("CALL_CANPURGE_CALC_PWM_PRS");
 
 /* crank.c */
 void Calc_Seg_Timing(void) __asm__("CALC_SEG_TIMING");
-void Tail_f0b7bc8_bf8(void) __asm__("TAIL_F0B7BC8_BF8");
+void Call_Calc_N_Grd(void) __asm__("CALL_CALC_N_GRD");
 
 /* crk.c */
 void Dec_Ctr_Seg_Cam_Lih(void) __asm__("DEC_CTR_SEG_CAM_LIH");
@@ -287,7 +287,7 @@ void _near Acq_TIA_Mes(void) __asm__("ACQ_TIA_MES");
 /* tpspwm.c */
 void Calc_TPS_PWM(void) __asm__("CALC_TPS_PWM");
 void Calc_TQ_Loss_Trans(void) __asm__("CALC_TQ_LOSS_TRANS");
-void Tail_f0c5ec6_f48(void) __asm__("TAIL_F0C5EC6_F48");
+void Call_Calc_TPS_PWM(void) __asm__("CALL_CALC_TPS_PWM");
 
 /* tqfr.c */
 void Calc_TQ_ADD_CP(void) __asm__("CALC_TQ_ADD_CP");

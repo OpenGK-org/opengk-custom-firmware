@@ -118,7 +118,7 @@ void KWP_SID21_ResolveLID_Descriptor(unsigned char lid)
         U16(kwp_m_maf_max) = Mul_Shift_U16_Sat(MULT(maf_max_cor, n_C93C << 2, 0xC000), 10, 5);
         U16(kwp_m_maf_min) = Mul_Shift_U16_Sat(MULT(maf_min_cor, n_C93C << 2, 0xC000), 10, 5);
         U16(kwp_m_map) = MULT(map, 0x100, 0x78);
-        U16(kwp_m_maf_load) = MULT((unsigned char)Tail_Div_Ratio_U8_Sat_89e(maf_mes), 0x32, 3);
+        U16(kwp_m_maf_load) = MULT((unsigned char)MAF_Load_U8(maf_mes), 0x32, 3);
         U16(kwp_m_tps) = MULT(tps_ad_mmv_is, 0x400, 0x3FF);
         U8(kwp_m_rpm_b) = Sat_HiByte_ff(MULT(n_32, 0x20, 0x28));
         U8(kwp_m_alti) = Sat_HiByte_ff(maf_fac_alti_mmv >> 1);

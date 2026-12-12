@@ -143,7 +143,7 @@ unsigned char OBD_Scale_FuelSys(unsigned carrier, unsigned state)
 }
 
 /* the load: maf over its maximum, 0-0FFH */
-unsigned Tail_Div_Ratio_U8_Sat_89e(unsigned a)
+unsigned MAF_Load_U8(unsigned a)
 {
     return Div_Ratio_U8_Sat(a, (unsigned)c_maf_max << 8);
 }

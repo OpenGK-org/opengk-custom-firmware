@@ -50,4 +50,4 @@ def inputs(rng):
 
 TESTS = [Case(f, inputs, returns=(), runs=r) for f, r in
          (("Set_ctr_cold_st", 20), ("Reset_ctr_cold_st_3c2", 300), ("Reset_TEG_Mdl", 50),
-          ("Calc_TEG_Model", 8000), ("Tail_f0ae180_90e", 200))]
+          ("Calc_TEG_Model", 8000), ("Call_Lookup_NR_MPL", 200))]

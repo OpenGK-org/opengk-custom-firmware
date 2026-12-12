@@ -61,7 +61,7 @@ void Ctl_FuelPump(void)
     Init_CC5_Output();
 }
 
-void Tail_f0a52cc_b26(void)
+void Call_Init_CC5_Output(void)
 {
     Init_CC5_Output();
 }

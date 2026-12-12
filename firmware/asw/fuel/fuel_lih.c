@@ -77,7 +77,7 @@ void Set_Out_FuelReq_4(void)
     latch();
 }
 
-void Tail_f0c7b8c_d2c(void)
+void Call_Diag_DTC_Crk(void)
 {
     Diag_DTC_Crk();
 }

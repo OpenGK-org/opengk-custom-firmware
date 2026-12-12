@@ -342,7 +342,7 @@ void _near Sched_TempDiag_Task(void)
             }
         }
     }
-    Tail_f0ae180_90e();
+    Call_Lookup_NR_MPL();
 }
 
 void _near CylSeq_Cyl1(void)

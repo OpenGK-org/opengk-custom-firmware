@@ -226,7 +226,7 @@ void Calc_TEG_Model(void)
     teg_stat_max = teg_stat_max_1;
 }
 
-void Tail_f0ae180_90e(void)
+void Call_Lookup_NR_MPL(void)
 {
     Lookup_NR_MPL();
 }

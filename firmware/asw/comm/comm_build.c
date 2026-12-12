@@ -53,7 +53,7 @@ static inline __attribute__((always_inline)) void sched(unsigned n)
     _putbit((can_sched_flags2 & 0x2000) != 0, can_sched_flags0, 13);
 }
 
-void Tail_f0a6818_5b8(void)
+void Call_Init_CommObj_States(void)
 {
     Init_CommObj_States();
 }

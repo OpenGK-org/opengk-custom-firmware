@@ -28,4 +28,4 @@ def inputs(rng):
 
 TESTS = [Case(f, inputs, returns=(), runs=r) for f, r in
          (("Set_FuelPump_Latch_2", 2000), ("Calc_Crank_Err_LIH", 3000), ("Set_Out_FuelReq_4", 2000),
-          ("Tail_f0c7b8c_d2c", 200), ("Nop_e5d32", 10), ("Nop_e5d34", 10))]
+          ("Call_Diag_DTC_Crk", 200), ("Nop_e5d32", 10), ("Nop_e5d34", 10))]

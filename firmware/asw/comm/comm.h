@@ -10,7 +10,7 @@ unsigned char CCP_DAQ_BuildDTO(const unsigned char *odt, unsigned k, unsigned n)
     __asm__("CCP_DAQ_BUILDDTO");
 void Init_CommObj_States(void) __asm__("INIT_COMMOBJ_STATES");
 void KWP_Build_NegResponse(void) __asm__("KWP_BUILD_NEGRESPONSE");
-void Tail_f0a6818_5b8(void) __asm__("TAIL_F0A6818_5B8");
+void Call_Init_CommObj_States(void) __asm__("CALL_INIT_COMMOBJ_STATES");
 
 /* comm_can1.c */
 void Calc_TI_AS(void) __asm__("CALC_TI_AS");
@@ -148,7 +148,7 @@ unsigned char OBD_Scale_FuelSys(unsigned carrier, unsigned state) __asm__("OBD_S
 unsigned OBD_Scale_FuelTrim(unsigned trim) __asm__("OBD_SCALE_FUELTRIM");
 void OBD_Scale_RPM(unsigned char *p, unsigned n) __asm__("OBD_SCALE_RPM");
 unsigned OBD_Scale_Temp(unsigned t) __asm__("OBD_SCALE_TEMP");
-unsigned Tail_Div_Ratio_U8_Sat_89e(unsigned a) __asm__("TAIL_DIV_RATIO_U8_SAT_89E");
+unsigned MAF_Load_U8(unsigned a) __asm__("MAF_LOAD_U8");
 
 /* comm_seed.c */
 unsigned char CCP_GetSeed_0x12(unsigned char *cmd) __asm__("CCP_GETSEED_0X12");

@@ -66,7 +66,7 @@ void CCP_Reset_State(void)
     U8(ccp_ctr_flags_err) = 0;
     U8(ccp_ctr_parse_err) = 0;
     ERR = 0;
-    Tail_f0a6818_5b8();
+    Call_Init_CommObj_States();
 }
 
 void CCP_Cmd_Entry(unsigned which)

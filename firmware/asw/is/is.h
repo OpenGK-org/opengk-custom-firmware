@@ -11,7 +11,7 @@ void Calc_N_SP_IS_Base(void) __asm__("CALC_N_SP_IS_BASE");
 void Calc_N_SP_IS_Cor(void) __asm__("CALC_N_SP_IS_COR");
 void Calc_N_SP_IS_Sel(void) __asm__("CALC_N_SP_IS_SEL");
 void Init_N_SP_IS(void) __asm__("INIT_N_SP_IS");
-void Tail_Calc_N_SP_Add_Cat_b92(void) __asm__("TAIL_CALC_N_SP_ADD_CAT_B92");
+void Call_Calc_N_SP_Add_Cat(void) __asm__("CALL_CALC_N_SP_ADD_CAT");
 
 /* is_s5b2.c */
 void Calc_N_SP_IS_MAX(void) __asm__("CALC_N_SP_IS_MAX");

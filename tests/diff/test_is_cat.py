@@ -98,7 +98,7 @@ def inputs(rng):
 TESTS = [Case("Calc_N_SP_IS_Sel", inputs, returns=(), runs=8000),
          Case("Calc_N_SP_IS_Base", inputs, returns=(), runs=2000),
          Case("Calc_N_SP_Add_Cat", inputs, returns=(), runs=500),
-         Case("Tail_Calc_N_SP_Add_Cat_b92", inputs, returns=(), runs=100),
+         Case("Call_Calc_N_SP_Add_Cat", inputs, returns=(), runs=100),
          Case("Calc_N_SP_IS_Cor", inputs, returns=(), runs=4000),
          Case("Calc_N_DIF", inputs, returns=(), runs=4000),
          Case("Init_N_SP_IS", inputs, returns=(), runs=300)]

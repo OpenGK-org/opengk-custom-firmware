@@ -32,5 +32,5 @@ def inputs(rng):
 
 
 TESTS = [Case("Calc_N_Grd", inputs, returns=(), runs=100),
-         Case("Tail_f0b7bc8_bf8", inputs, returns=(), runs=50),
+         Case("Call_Calc_N_Grd", inputs, returns=(), runs=50),
          Case("Calc_Seg_Timing", inputs, returns=(), runs=8000)]

@@ -245,7 +245,7 @@ void Diag_MAF_TPS_Ratio_d1be(void)
     _putbit(0, lv_pl, 9);
     Calc_prs_ex();
     _putbit(0, lv_pl, 6);
-    Tail_f0b7bc8_bf8();
+    Call_Calc_N_Grd();
     maf_word = 0;
     maf_kgh = 0;
     Set_lv_maf_puls();

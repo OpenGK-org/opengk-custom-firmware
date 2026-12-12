@@ -37,7 +37,7 @@ void Calc_N_Grd(void)
     n_grd = 0;
 }
 
-void Tail_f0b7bc8_bf8(void)
+void Call_Calc_N_Grd(void)
 {
     Calc_N_Grd();
 }

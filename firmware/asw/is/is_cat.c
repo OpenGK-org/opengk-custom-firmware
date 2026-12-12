@@ -71,7 +71,7 @@ void Init_N_SP_IS(void)
     _putbit(0, puls, 8);
 }
 
-void Tail_Calc_N_SP_Add_Cat_b92(void)
+void Call_Calc_N_SP_Add_Cat(void)
 {
     Calc_N_SP_Add_Cat();
 }

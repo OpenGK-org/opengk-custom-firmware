@@ -58,7 +58,7 @@ def flags(rng):
 
 TESTS = [Case("CCP_DAQ_BuildDTO", dto, returns=("RL4",), runs=5000),
          Case("Init_CommObj_States", returns=(), runs=50),
-         Case("Tail_f0a6818_5b8", returns=(), runs=50),
+         Case("Call_Init_CommObj_States", returns=(), runs=50),
          Case("KWP_Build_NegResponse", returns=(), runs=100),
          Case("CCP_Init_Working_Page", flags, returns=(), runs=200, watch=("CCP_COPY_REF_PAGE",)),
          Case("L_A65BE", flags, returns=(), runs=1000),

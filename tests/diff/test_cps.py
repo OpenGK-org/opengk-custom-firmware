@@ -65,7 +65,7 @@ def inputs(rng):
 P = ("R6", "R7", "R8", "R9")
 TESTS = [Case("CanPurge_Reset", inputs, returns=(), near=True, runs=100),
          Case("CanPurge_Calc_PWM_Prs", inputs, returns=(), preserves=P, runs=6000),
-         Case("Tail_f0b28ec_99e", inputs, returns=(), preserves=P, runs=300),
+         Case("Call_CanPurge_Calc_PWM_Prs", inputs, returns=(), preserves=P, runs=300),
          Case("Init_CPS_CPPWM", inputs, returns=(), runs=100),
          Case("CanPurge_Calc_PWM", inputs, returns=(), near=True, preserves=P, runs=3000),
          Case("CPS_CPPWM_Control", inputs, returns=(), near=True, preserves=P, runs=3000),

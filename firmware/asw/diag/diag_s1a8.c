@@ -18,7 +18,7 @@ void NVM_Restore_s1a8(void)
 {
     if ((TST(lv_pl, 12) && conf_ad_rst != 0) || TST(lv_ecu_stat, 2) ||
         NVM_U16(0x1AE) != nvm_sum(0x1A8, 6)) {
-        Tail_f0c400c_918();
+        Call_Reset_amp_ad();
     } else {
         ZS_U16(amp_ad) = NVM_U16(0x1A8);
         ZS_U16(ar_red_ad_add) = NVM_U16(0x1AA);
@@ -27,7 +27,7 @@ void NVM_Restore_s1a8(void)
     Store_AR_Red_Ad_Prev();
 }
 
-void Tail_f0c400c_918(void)
+void Call_Reset_amp_ad(void)
 {
     Reset_amp_ad();
 }

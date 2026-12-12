@@ -174,7 +174,7 @@ static void start_done(void)
     Start_Tmr_Thermostat();
     CatHeat_Coord();
     Calc_ER_Adapt_State();
-    Tail_Calc_N_SP_Add_Cat_b92();
+    Call_Calc_N_SP_Add_Cat();
     Init_IGA_St_Ramp();
     LS_Up_OBD2_Freq_Gated();
     AcComp_AccIn_Alt();

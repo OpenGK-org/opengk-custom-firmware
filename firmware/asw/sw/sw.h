@@ -9,7 +9,7 @@
 void Start_Tmr_Max_ECU(void) __asm__("START_TMR_MAX_ECU");
 void Ctl_FuelPump(void) __asm__("CTL_FUELPUMP");
 void Set_FuelPump_Latch(void) __asm__("SET_FUELPUMP_LATCH");
-void Tail_f0a52cc_b26(void) __asm__("TAIL_F0A52CC_B26");
+void Call_Init_CC5_Output(void) __asm__("CALL_INIT_CC5_OUTPUT");
 
 /* sw_pump_2.c */
 void FuelCut_TrailThrottle(void) __asm__("FUELCUT_TRAILTHROTTLE");

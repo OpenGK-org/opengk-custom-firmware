@@ -33,7 +33,7 @@ void Set_maf_fac_alti_mmv(void) __asm__("SET_MAF_FAC_ALTI_MMV");
 /* diag_s1a8.c */
 void NVM_Restore_s1a8(void) __asm__("NVM_RESTORE_S1A8");
 void NVM_Save_s1a8(void) __asm__("NVM_SAVE_S1A8");
-void Tail_f0c400c_918(void) __asm__("TAIL_F0C400C_918");
+void Call_Reset_amp_ad(void) __asm__("CALL_RESET_AMP_AD");
 
 /* diag_s1ce.c */
 void Calc_LS_Down_OBD2_Mod6(void) __asm__("CALC_LS_DOWN_OBD2_MOD6");

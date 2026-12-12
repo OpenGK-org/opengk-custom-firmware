@@ -27,4 +27,4 @@ def inputs(rng):
 
 TESTS = [Case(f, inputs, returns=(), runs=r) for f, r in
          (("Start_Tmr_Max_ECU", 2000), ("Set_FuelPump_Latch", 2000), ("Ctl_FuelPump", 1000),
-          ("Tail_f0a52cc_b26", 200))]
+          ("Call_Init_CC5_Output", 200))]

@@ -36,7 +36,7 @@ EXTERN  NVM_Write_Block:NEAR, CCP_Flash_Store:NEAR, Calc_Cam_Ref_Edges:NEAR, Cal
 EXTERN  Calc_TPS_AD_MMV_IS:NEAR, Stop_All_Outputs:NEAR, Init_IGA_Knk_Adapt:NEAR, OBD_Readiness_Grp4:NEAR
 EXTERN  Reset_Adaptive_LearnedValues:NEAR, Reset_CC10IC:NEAR, CC26_Start:NEAR, Reset_TQ_Dif_IS_Ad:NEAR
 EXTERN  Reset_cppwm_ad_mem:NEAR, Reset_ctr_cold_st_b96:NEAR, Reset_iga_er_ad_mem:NEAR, Init_ADC:NEAR
-EXTERN  Set_maf_fac_alti_mmv:NEAR, Tail_f0c400c_918:NEAR
+EXTERN  Set_maf_fac_alti_mmv:NEAR, Call_Reset_amp_ad:NEAR
 
 S_SYS_STACK SECTION CODE
 
@@ -61,7 +61,7 @@ L_CFE7E:                 ; 0xcfe7e
         MOVB RL5,DPP0:c_clr_ad_all
         JMPR cc_EQ,L_CFE92
 L_CFE8A:                 ; 0xcfe8a
-        CALLS SEG Tail_f0c400c_918, SOF Tail_f0c400c_918
+        CALLS SEG Call_Reset_amp_ad, SOF Call_Reset_amp_ad
         CALLS SEG Set_maf_fac_alti_mmv, SOF Set_maf_fac_alti_mmv
 L_CFE92:                 ; 0xcfe92
         MOVB RL4,DPP0:c_clr_ad_knk

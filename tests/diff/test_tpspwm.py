@@ -46,6 +46,6 @@ def loss(rng):
 
 TESTS = [
     Case("Calc_TPS_PWM", pwm, returns=("PW2",), runs=3000),
-    Case("Tail_f0c5ec6_f48", pwm, returns=("PW2",), runs=300),
+    Case("Call_Calc_TPS_PWM", pwm, returns=("PW2",), runs=300),
     Case("Calc_TQ_Loss_Trans", loss, returns=(), runs=3000),
 ]

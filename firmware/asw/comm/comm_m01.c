@@ -328,7 +328,7 @@ unsigned char _near OBD_M01_PID04_CalcEngineLoad(unsigned char *p)
     else if ((h = held()) >= 0)
         p[0] = h ? 0xFF : 0;
     else
-        p[0] = (unsigned char)Tail_Div_Ratio_U8_Sat_89e(maf_mes);
+        p[0] = (unsigned char)MAF_Load_U8(maf_mes);
     return 1;
 }
 

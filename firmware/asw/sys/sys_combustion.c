@@ -126,7 +126,7 @@ void _near Eng_St_Ready(void)
 /* 1: synchronising */
 void _near Eng_St_Sync(void)
 {
-    Tail_f0c7b8c_d2c();
+    Call_Diag_DTC_Crk();
     if (!IGN) {
         stop();
         FuelPump_Out_2();
@@ -207,7 +207,7 @@ void _near Eng_St_Inh(void)
     } else if (INH == 0) {
         EngInj_DisableOutputs();
         EngIgn_DisableOutputs();
-        Tail_f0a52cc_b26();
+        Call_Init_CC5_Output();
         rearm();
         ST = 0;
     }

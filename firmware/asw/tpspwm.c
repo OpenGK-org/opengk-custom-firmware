@@ -37,7 +37,7 @@ static void calc_tps_pwm(void)
 
 void Calc_TPS_PWM(void) __attribute__((alias("calc_tps_pwm")));
 /* (it called Calc_TPS_PWM and returned) */
-void Tail_f0c5ec6_f48(void) __attribute__((alias("calc_tps_pwm")));
+void Call_Calc_TPS_PWM(void) __attribute__((alias("calc_tps_pwm")));
 
 /* tq_loss_add: the acceleration, ECF and transient losses, each sum
    saturated; the transient loss (offset 8000h) from its map only with

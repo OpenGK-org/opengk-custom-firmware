@@ -46,7 +46,7 @@ unsigned char _near Reset_Adapt_Group(void)
 {
     if (!IDLE_SESSION)
         return 0x22;
-    Tail_f0c400c_918();
+    Call_Reset_amp_ad();
     Set_maf_fac_alti_mmv();
     Init_IGA_Knk_Adapt();
     Set_ratio_tqi_bas_max_stnd_2();
@@ -66,7 +66,7 @@ unsigned char _near Reset_Adapt_Group_2(void)
 {
     if (!IDLE_SESSION)
         return 0x22;
-    Tail_f0c400c_918();
+    Call_Reset_amp_ad();
     Set_maf_fac_alti_mmv();
     return 0;
 }
