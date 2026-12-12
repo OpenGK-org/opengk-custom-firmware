@@ -26,24 +26,23 @@ $INCLUDE (zone_syms.inc)
 $INCLUDE (boot_syms.inc)
 
 PUBLIC  NVM_Mark_Blank, NVM_Scan_Sector, NVM_Find_Newest, Compare_Array_Bytes, NVM_Flash_Erase, NVM_Flash_Write
-PUBLIC  KWP_Set_Buffer, Nop_Flash_Hook_Pre, KWP_Reset_Req_Buf, NVM_First_Used, Scan_Block_NotErased, Scan_Block_NotErased_E73A
+PUBLIC  KWP_Set_Buffer, Nop_Flash_Hook_Pre, KWP_Reset_Req_Buf, NVM_First_Used, Flash_Blank_Check
 EXTERN  Push_To_System_Stack:NEAR, xor_routine:NEAR
 PUBLIC  Nop_Flash_Hook_Post
 
 S_COMM_SCAN SECTION CODE
 
-; ======== Scan_Block_NotErased  (@0xde73a) ========
-Scan_Block_NotErased_E73A:
-        JMPR cc_UC,Scan_Block_NotErased
+; ======== Flash_Blank_Check  (@0xde73a) ========
+        ; ------------------------------------------------------------
+        ; The R14 bytes at R12 in page R13 checked a word at a time for 0FFFFH: R4 the bytes left
+        ; from the first that isn't, 0 when all are erased.
+        ; ------------------------------------------------------------
+Flash_Blank_Check:
+        JMPR cc_UC,L_DE740
 L_DE73C:                 ; 0xde73c
         ADD R12,#02H
         SUB R14,#02H
-
-; ======== Scan_Block_NotErased  (@0xde740) ========
-        ; ------------------------------------------------------------
-        ; A step of the blank check: the word at R12 in page R13 against 0FFFFH, R14 the result so far.
-        ; ------------------------------------------------------------
-Scan_Block_NotErased:
+L_DE740:                 ; 0xde740
         EXTP R13, #01H
         MOV R4,[R12]
         CMP R4,#DATA16 0FFFFH
@@ -110,7 +109,7 @@ L_DE784:                 ; 0xde784
         MOV R12,R8
         MOV R13,R9
         MOV R14,#DATA16 00800H
-        CALLS SEG Scan_Block_NotErased_E73A, SOF Scan_Block_NotErased_E73A
+        CALLS SEG Flash_Blank_Check, SOF Flash_Blank_Check
         CMP R4,#00H
         JMPR cc_NE,L_DE7CA
         MOV R4,R6
@@ -530,7 +529,7 @@ L_DEBD8:                 ; 0xdebd8
 ; ======== NVM_Mark_Blank  (@0xdebe0) ========
         ; ------------------------------------------------------------
         ; For each of R15 blocks of 800H from the linear address R14:R13: its status byte at R12 + n
-        ; cleared, then bit 0 set when Scan_Block_NotErased_E73A returns 0 for it.
+        ; cleared, then bit 0 set when Flash_Blank_Check returns 0 for it.
         ; ------------------------------------------------------------
 NVM_Mark_Blank:
         MOV [-R0],R15
@@ -560,7 +559,7 @@ L_DEBF0:                 ; 0xdebf0
         MOV R12,[R0+]
         AND R12,#DATA16 03FFFH
         MOV R14,#DATA16 00800H
-        CALLS SEG Scan_Block_NotErased_E73A, SOF Scan_Block_NotErased_E73A
+        CALLS SEG Flash_Blank_Check, SOF Flash_Blank_Check
         CMP R4,#00H
         JMPR cc_NE,L_DEC2E
         MOV R4,R8

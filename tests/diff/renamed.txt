@@ -425,3 +425,5 @@ Nop_dfc02 Nop_KWP_Hook_Pre
 Nop_dfc04 Nop_KWP_Hook_Post
 Nop_dec94 Nop_Flash_Hook_Pre
 L_DEC96 Nop_Flash_Hook_Post
+Scan_Block_NotErased_E73A Flash_Blank_Check
+Scan_Block_NotErased L_DE740
