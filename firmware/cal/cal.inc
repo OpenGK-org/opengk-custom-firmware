@@ -4,10 +4,6 @@
 ;     MOVBZ R5, DPP0:c_tq_dif_is_ad_min
 
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x90000 [ram]
-; W:{BL_Flash_Erase,BL_Flash_Write}  R:{CCP_Store_Cal_Page}
-; ------------------------------------------------------------
 g_90000                              EQU  090000H   ; 148 byte(s)
 g_90004                              EQU  090004H   ; 1 byte(s)
 diag_90008                           EQU  090008H   ; 1 byte(s)
@@ -3050,9 +3046,6 @@ c_conf_ad_rst                        EQU  090148H   ; 1 byte(s)
 ;@a2l VALUE UBYTE conv=cv_none fmt=2.0 "Constants Variant Selection"
 c_conf_cat_eff                       EQU  090149H   ; 1 byte(s)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x9014a [ram]  W:{-}  R:{Calc_MAF_Dif_CH_Upd}
-; ------------------------------------------------------------
 lv_maf_9014a                         EQU  09014AH   ; 1 byte(s)
 
 ; [OpenGK CAL export]
@@ -3089,9 +3082,6 @@ c_conf_cp                            EQU  09014BH   ; 1 byte(s)
 ;@a2l VALUE UBYTE conv=cv_none fmt=2.0 "Constants Variant Selection"
 c_conf_diagcp                        EQU  09014CH   ; 1 byte(s)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x9014d [ram]  W:{-}  R:{DiagCP_Set_Config}
-; ------------------------------------------------------------
 g_9014d                              EQU  09014DH   ; 1 byte(s)
 
 ; [OpenGK CAL export]
@@ -6731,9 +6721,6 @@ c_max_pwm_ocv                        EQU  090240H   ; 1 byte(s)
 ;@a2l VALUE UBYTE conv=cv_s_4 fmt=4.2 "Constants CAN Bus Diagnosis"
 c_max_timeout_tcs1                   EQU  090241H   ; 1 byte(s)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90242 [ram]  W:{-}  R:{CAN1_Periodic_Task}
-; ------------------------------------------------------------
 can_90242                            EQU  090242H   ; 1 byte(s)
 
 ; [OpenGK CAL export]
@@ -21549,9 +21536,6 @@ c_t_dly_isc_act_pu                   EQU  0906DEH   ; 2 byte(s)
 ;@a2l VALUE UWORD conv=cv_s_4 fmt=6.2 "Constants downstream oxygen sensors signal evaluation"
 c_t_dly_puc_end_vls_down             EQU  0906E0H   ; 2 byte(s)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x906e2 [ram]  W:{-}  R:{EngCrank_ArmTimingCapture}
-; ------------------------------------------------------------
 lv_crank_906e2                       EQU  0906E2H   ; 2 byte(s)
 
 ; [OpenGK CAL export]
@@ -22489,9 +22473,6 @@ c_t_vs_rbm                           EQU  09074EH   ; 1 byte(s)
 ;@a2l VALUE UWORD conv=cv_s fmt=6.1 "Constants Canister Purge"
 c_t_wait_ramp_open                   EQU  090750H   ; 1 byte(s)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90752 [ram]  W:{Set_lv_cam_ad_di_ivvt_b5d8}  R:{-}
-; ------------------------------------------------------------
 lv_ivvt_90752                        EQU  090752H   ; 1 byte(s)
 
 ; [OpenGK CAL export]
@@ -25212,9 +25193,6 @@ c_hys_neg_dtp_diagcp                 EQU  09088EH   ; 2 byte(s)
 ;@a2l VALUE SWORD conv=cv_hpa_2 fmt=8.3 "Constants Canister Purge Diagnosis"
 c_hys_pos_dtp_diagcp                 EQU  090890H   ; 2 byte(s)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90894 [ram]  W:{Set_lv_cam_ad_di_ivvt_b5d8}  R:{-}
-; ------------------------------------------------------------
 lv_ivvt_90894                        EQU  090894H   ; 2 byte(s)
 
 ; [OpenGK CAL export]
@@ -27208,37 +27186,22 @@ c_vls_cycnr_dif_max                  EQU  09097BH   ; 1 byte(s)
 ;@a2l VALUE SBYTE conv=cv_none_5 fmt=6.2 "Constants OBD II upstream oxygen sensor switching time diagnosis"
 c_vls_cycnr_dif_min                  EQU  09097CH   ; 1 byte(s)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x9097d [ram]  W:{-}  R:{AcComp_AccIn_Alt}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_degc_3 input=tco_st "axis: TCO_ST"
 ldpm_tco_st_accin_dly_4                     EQU  09097DH   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_accin_dly_4
 ldpm_tco_st_accin_dly_4_pts              EQU  09097EH   ; 1 byte(s)  [OpenGK inferred axis] ldpm_tco_st_accin_dly_4_pts (from ip_accin_dly_4)
 ldp_n_32_id_crlc_n_vs_ratio_pts          EQU  090985H   ; 1 byte(s)  [OpenGK inferred axis] ldp_n_32_id_crlc_n_vs_ratio_pts (from id_crlc_n_vs_ratio_fil)
 ldp_gr_mt_id_crlc_n_vs_ratio_pts         EQU  09098CH   ; 1 byte(s)  [OpenGK inferred axis] ldp_gr_mt_id_crlc_n_vs_ratio_pts (from id_crlc_n_vs_ratio_fil)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x90994 [ram]  W:{Trap_Inj_Update}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_none input=ctr_cold_st "axis: CTR_COLD_ST"
 ldp_ctr_cold_st__ctr_cold_st                      EQU  090994H   ; 1 byte(s)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x9099b [ram]  W:{-}  R:{Calc_IGA_Adj_Knk}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=4 conv=cv_rpm input=n "axis: N"
 sstm_n_6_4                       EQU  09099BH   ; 5 byte(s)  axis: length byte + 4 breakpoints
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x909a0 [ram]  W:{-}  R:{Diag_IGC_Duration,Diag_IV_Misfire}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_rpm input=n "axis: N"
 ldpm_n_32__fac_er                 EQU  0909A0H   ; 7 byte(s)  axis: length byte + 6 breakpoints
 ldpm_n_32__fac_er_pts                    EQU  0909A1H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_n_32__fac_er_pts (from id_fac_er, id_fac_igc_dur, id_t_igc_dur_min__n__maf)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x909a7 [ram]  W:{-}  R:{Diag_IGC_Duration,Diag_IV_Misfire}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_mg_per_stk input=maf_hb "axis: MAF_HB"
 ldpm_maf_hb__fac_er               EQU  0909A7H   ; 7 byte(s)  axis: length byte + 6 breakpoints
 ldpm_maf_hb__fac_er_pts                  EQU  0909A8H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_maf_hb__fac_er_pts (from id_fac_er, id_fac_igc_dur, id_t_igc_dur_min__n__maf)
@@ -27257,324 +27220,175 @@ ldpm_gr_at_2_pts                         EQU  0909AFH   ; 1 byte(s)  [OpenGK inf
 ldpm_gr_mt_2                        EQU  0909B7H   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_t_dec_tra_1_mt, ip_t_dec_tra_2_mt, ip_t_dec_tra_3_mt, ip_t_dec_tra_is_mt, ip_t_inc_tra_1_mt, ip_t_inc_tra_2_mt, ip_t_inc_tra_3_mt, ip_t_inc_tra_is_mt
 ldpm_gr_mt_2_pts                         EQU  0909B8H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_gr_mt_2_pts (from ip_t_dec_tra_1_mt, ip_t_dec_tra_2_mt, ip_t_dec_tra_3_mt, ip_t_dec_tra_is_mt, ip_t_inc_tra_1_mt)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x909c7 [ram]  W:{-}  R:{Calc_N_PRED_MAX_LIM}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=9 conv=cv_none input=gr_at "axis: GR_AT"
 ldpm_gear                        EQU  0909C7H   ; 10 byte(s)  axis: length byte + 9 breakpoints
 
-; ------------------------------------------------------------
-; RAM/paged global @0x909d1 [ram]  W:{Trap_Inj_Update}  R:{Calc_TQ_DIF_P_D_IS,Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_none input=gr_mt "axis: GR_MT"
 ldp_gr_mt_2                       EQU  0909D1H   ; 9 byte(s)  axis: length byte + 8 breakpoints
 ldp_gr_mt_2_pts                          EQU  0909D2H   ; 1 byte(s)  [OpenGK inferred axis] ldp_gr_mt_2_pts (from ip_fac_tq_aj)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x909da [ram]  W:{Trap_Inj_Update}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=14 conv=cv_none input=nr_pat_scc_teg_1 "axis: NR_PAT_SCC_TEG_1"
 ldp_nr_pat_scc_teg__fac_scc_teg                      EQU  0909DAH   ; 1 byte(s)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x909e9 [ram]  W:{-}  R:{Calc_IGA_Adj_Knk}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=16 conv=cv_rpm input=n_knk "axis: N_KNK"
 ldpm_n_2_9                        EQU  0909E9H   ; 17 byte(s)  axis: length byte + 16 breakpoints; used by ip_gain_knk_0__n__maf, ip_gain_knk_1__n__maf, ip_gain_knk_2__n__maf, ip_gain_knk_3__n__maf
 ldpm_n_2_9_pts                           EQU  0909EAH   ; 1 byte(s)  [OpenGK inferred axis] ldpm_n_2_9_pts (from id_fac_thd_knk_0__n__maf, id_fac_thd_knk_1__n__maf, id_fac_thd_knk_2__n__maf, id_fac_thd_knk_3__n__maf, id_itc_knk_0__n__maf)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x909fa [ram]  W:{-}  R:{Calc_IGA_Adj_Knk}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=4 conv=cv_mg_per_stk input=maf_knk "axis: MAF_KNK"
 ldpm_maf_1_9                      EQU  0909FAH   ; 5 byte(s)  axis: length byte + 4 breakpoints; used by ip_gain_knk_0__n__maf, ip_gain_knk_1__n__maf, ip_gain_knk_2__n__maf, ip_gain_knk_3__n__maf, ip_iga_max_knk__n__maf
 ldpm_maf_1_9_pts                         EQU  0909FBH   ; 1 byte(s)  [OpenGK inferred axis] ldpm_maf_1_9_pts (from id_fac_thd_knk_0__n__maf, id_fac_thd_knk_1__n__maf, id_fac_thd_knk_2__n__maf, id_fac_thd_knk_3__n__maf, id_itc_knk_0__n__maf)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x909ff [ram]  W:{-}  R:{Calc_IGA_Adj_Knk}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=4 conv=cv_rpm input=n_32 "axis: N_32"
 ldpm_n_fil_frq_knk                EQU  0909FFH   ; 5 byte(s)  axis: length byte + 4 breakpoints; used by ip_iga_inc_knk__n, ip_iga_max_knk__n__maf
 ldpm_n_fil_frq_knk_pts                   EQU  090A00H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_n_fil_frq_knk_pts (from ip_iga_max_knk__n__maf)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90a04 [ram]  W:{-}  R:{Calc_IGA_Adj_Knk}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=10 conv=cv_rpm input=n_knk "axis: N_KNK"
 ldpm_n_iga_ad                     EQU  090A04H   ; 11 byte(s)  axis: length byte + 10 breakpoints
 ldpm_n_iga_ad_pts                        EQU  090A05H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_n_iga_ad_pts (from iga_ad_0__n__maf, iga_ad_1__n__maf, iga_ad_2__n__maf, iga_ad_3__n__maf)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90a0f [ram]  W:{-}  R:{Calc_IGA_Adj_Knk}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_mg_per_stk input=maf_knk "axis: MAF_KNK"
 ldpm_maf_iga_ad                   EQU  090A0FH   ; 7 byte(s)  axis: length byte + 6 breakpoints
 ldpm_maf_iga_ad_pts                      EQU  090A10H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_maf_iga_ad_pts (from iga_ad_0__n__maf, iga_ad_1__n__maf, iga_ad_2__n__maf, iga_ad_3__n__maf)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x90a16 [ram]  W:{-}  R:{Calc_IGA_Tra_Knk,Calc_TPS_GRD_SAM}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=4 conv=cv_rpm input=n "axis: N"
 sstm_n_4_4                        EQU  090A16H   ; 5 byte(s)  axis: length byte + 4 breakpoints
 sstm_n_4_4_pts                           EQU  090A17H   ; 1 byte(s)  [OpenGK inferred axis] sstm_n_4_4_pts (from id_iga_tra_knk__n__maf, id_iga_tra_knk_at__n__maf)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90a1b [ram]  W:{-}  R:{Calc_IGA_Adj_Knk}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=3 conv=cv_rpm input=n_knk "axis: N_KNK"
 ldpm_n_4_9                       EQU  090A1BH   ; 4 byte(s)  axis: length byte + 3 breakpoints
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90a1f [ram]  W:{-}  R:{Calc_IGA_Tra_Knk}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=4 conv=cv_rpm input=n "axis: N"
 sst_n_tab_zw_wetl                 EQU  090A1FH   ; 5 byte(s)  axis: length byte + 4 breakpoints
 sst_n_tab_zw_wetl_pts                    EQU  090A20H   ; 1 byte(s)  [OpenGK inferred axis] sst_n_tab_zw_wetl_pts (from id_iga_rpl__n__tco)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90a24 [ram]  W:{-}  R:{Calc_IGA_Tra_Knk}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_degc_3 input=tco "axis: TCO"
 sstm_tkw_1_4                      EQU  090A24H   ; 7 byte(s)  axis: length byte + 6 breakpoints
 sstm_tkw_1_4_pts                         EQU  090A25H   ; 1 byte(s)  [OpenGK inferred axis] sstm_tkw_1_4_pts (from id_iga_rpl__n__tco)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90a2b [ram]  W:{-}  R:{Calc_IGA_Tra_Knk}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=4 conv=cv_mg_per_stk input=maf_hb "axis: MAF_HB"
 sst_lm_tab_zw_inst_kr             EQU  090A2BH   ; 5 byte(s)  axis: length byte + 4 breakpoints
 sst_lm_tab_zw_inst_kr_pts                EQU  090A2CH   ; 1 byte(s)  [OpenGK inferred axis] sst_lm_tab_zw_inst_kr_pts (from id_iga_tra_knk__n__maf, id_iga_tra_knk_at__n__maf)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90a30 [ram]  W:{-}  R:{Calc_IGA_Adj_Knk}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=10 conv=cv_rpm input=n_knk "axis: N_KNK"
 ldpm_n_knkwb                      EQU  090A30H   ; 11 byte(s)  axis: length byte + 10 breakpoints
 ldpm_n_knkwb_pts                         EQU  090A31H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_n_knkwb_pts (from id_knkwb_0__n__maf, id_knkwb_1__n__maf, id_knkwb_2__n__maf, id_knkwb_3__n__maf, id_knkwe_0__n__maf)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90a3b [ram]  W:{-}  R:{Calc_IGA_Adj_Knk}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=2 conv=cv_mg_per_stk input=maf_knk "axis: MAF_KNK"
 ldpm_maf_knkwb                    EQU  090A3BH   ; 3 byte(s)  axis: length byte + 2 breakpoints
 ldpm_maf_knkwb_pts                       EQU  090A3CH   ; 1 byte(s)  [OpenGK inferred axis] ldpm_maf_knkwb_pts (from id_knkwb_0__n__maf, id_knkwb_1__n__maf, id_knkwb_2__n__maf, id_knkwb_3__n__maf, id_knkwe_0__n__maf)
 sst_tab_lmm_1_pts                        EQU  090A3FH   ; 1 byte(s)  [OpenGK inferred axis] sst_tab_lmm_1_pts (from id_maf_tab)
 sst_tab_lmm_2_pts                        EQU  090A50H   ; 1 byte(s)  [OpenGK inferred axis] sst_tab_lmm_2_pts (from id_maf_tab)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x90a6a [ram]  W:{-}
-; R:{Calc_Cyl_Select_Case,Calc_Cyl_Select_Seq,SeqFuelCut_CylSel}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=3 conv=cv_none input=case_sel_cyl "axis: CASE_SEL_CYL"
 ldp_case_sel_cyl__pat_sel_cyl     EQU  090A6AH   ; 4 byte(s)  axis: length byte + 3 breakpoints
 ldp_case_sel_cyl__pat_sel_cyl_pts        EQU  090A6BH   ; 1 byte(s)  [OpenGK inferred axis] ldp_case_sel_cyl__pat_sel_cyl_pts (from id_pat_sel_cyl)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x90a6e [ram]  W:{-}
-; R:{Calc_Cyl_Select_Case,Calc_Cyl_Select_Seq,SeqFuelCut_CylSel}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_none input=nr_sel_cyl "axis: NR_SEL_CYL"
 ldp_nr_sel_cyl__pat_sel_cyl       EQU  090A6EH   ; 9 byte(s)  axis: length byte + 8 breakpoints
 ldp_nr_sel_cyl__pat_sel_cyl_pts          EQU  090A6FH   ; 1 byte(s)  [OpenGK inferred axis] ldp_nr_sel_cyl__pat_sel_cyl_pts (from id_pat_sel_cyl)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90a77 [ram]  W:{-}  R:{Calc_TQ_Loss_ECF}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=4 conv=cv_none input=state_cfa "axis: STATE_CFA"
 ldpm_state_cfa                   EQU  090A77H   ; 5 byte(s)  axis: length byte + 4 breakpoints
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x90a7c [ram]  W:{-}  R:{Calc_Ctr_Stop_FSD_2,Calc_Inh_FSD_CP}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=4 conv=cv_degc_6 input=toil_max "axis: TOIL_MAX"
 ldp_toil_max__stop_dec_fsd                    EQU  090A7CH   ; 5 byte(s)  axis: length byte + 4 breakpoints
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x90a81 [ram]  W:{-}  R:{Calc_Ctr_Stop_FSD}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=4 conv=cv_degc_3 input=tco_st "axis: TCO_ST"
 sst_tkw_st                      EQU  090A81H   ; 5 byte(s)  axis: length byte + 4 breakpoints
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90a86 [ram]  W:{-}  R:{Lookup_TI_AST_CP}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=4 conv=cv_degc_3 input=tco "axis: TCO"
 ldp_tco_st_id_t_ast_cp                      EQU  090A86H   ; 5 byte(s)  axis: length byte + 4 breakpoints
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x90a8b [ram]  W:{-}  R:{CatHeat_Coord}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_degc_3 input=tco_st "axis: TCO_ST"
 ldpm_tco_7                      EQU  090A8BH   ; 9 byte(s)  axis: length byte + 8 breakpoints
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90a94 [ram]  W:{-}  R:{SeqFuelCut_CylSel}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_none input=gr_mt "axis: GR_MT"
 ldp_gr_mt__t_osc_dt                       EQU  090A94H   ; 9 byte(s)  axis: length byte + 8 breakpoints
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90a9d [ram]  W:{-}  R:{Calc_TI_AD_ADD_MMV}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_rpm input=n_32 "axis: N_32"
 ldpm_n_26                        EQU  090A9DH   ; 7 byte(s)  axis: length byte + 6 breakpoints
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90aa4 [ram]  W:{-}  R:{Calc_TI_Inj_SOI_EOI}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_rpm input=n_32 "axis: N_32"
 ldp_n_32_ti_dec_wf                        EQU  090AA4H   ; 9 byte(s)  axis: length byte + 8 breakpoints
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90aad [ram]  W:{-}  R:{Calc_TI_Pos_WallFilm}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_degc_3 input=tco "axis: TCO"
 ldp_tco_id_ti_tco_neg_wf                         EQU  090AADH   ; 9 byte(s)  axis: length byte + 8 breakpoints
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x90ab6 [ram]  W:{-}  R:{AcComp_AccIn_Ctl,AcComp_AccIn_Tick}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=3 conv=cv_rpm input=n_32 "axis: N_32"
 ldpm_n_32__accin_dly                        EQU  090AB6H   ; 4 byte(s)  axis: length byte + 3 breakpoints; used by ip_accin_dly_2__n_32, ip_accin_dly_3__n_32
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x90aba [ram]  W:{-}  R:{AcComp_AccIn_Alt}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=4 conv=cv_degc_3 input=tia_st "axis: TIA_ST"
 ldp_tia_st_accin_dly_4                     EQU  090ABAH   ; 5 byte(s)  axis: length byte + 4 breakpoints; used by ip_accin_dly_4
 ldp_tia_st_accin_dly_4_pts               EQU  090ABBH   ; 1 byte(s)  [OpenGK inferred axis] ldp_tia_st_accin_dly_4_pts (from ip_accin_dly_4)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x90abf [ram]  W:{Trap_Inj_Update}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=3 conv=cv_rpm input=n_32 "axis: N_32"
 ldp_n_32_ip_accin_dly_st                      EQU  090ABFH   ; 2 byte(s)
 g_90ac0                              EQU  090AC0H   ; 1 byte(s)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x90ac3 [ram]  W:{Trap_Inj_Update}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=2 conv=cv_rpm input=n_32 "axis: N_32"
 ldpm_n_32_2_extd                      EQU  090AC3H   ; 2 byte(s)
 ldpm_n_32_2_extd_pts                     EQU  090AC4H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_n_32_2_extd_pts (from ip_add_teg_exo_s, ip_teg_s_1)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90ac6 [ram]  W:{-}  R:{Calc_HFM_TimeConst}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_1_per_min input=n_32 "axis: N_32"
 ldpm_n_32__ar_red                 EQU  090AC6H   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_ar_red_i_rel_1__n__pq, ip_ar_red_p_rel_1__n__pq
 ldpm_n_32__ar_red_pts                    EQU  090AC7H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_n_32__ar_red_pts (from ip_ar_red_i_rel_1__n__pq, ip_ar_red_p_rel_1__n__pq)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x90acd [ram]  W:{-}
-; R:{CanPurge_Calc_Flow_3,CanPurge_Calc_FuelFlow,CanPurge_Calc_Limits}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_rpm input=n_32 "axis: N_32"
 ldpm_n_32_ip_rel_flow_min_cps     EQU  090ACDH   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_cl_crlc__n_32__maf, ip_cl_crlc_ramp_open__n_32__maf, ip_fuel_flow_max_cp__n_32__maf, ip_rel_flow_max_cps__n_32__maf, ip_rel_flow_min_cps__n_32__maf
 ldpm_n_32_ip_rel_flow_min_cps_pts        EQU  090ACEH   ; 1 byte(s)  [OpenGK inferred axis] ldpm_n_32_ip_rel_flow_min_cps_pts (from ip_cl_crlc__n_32__maf, ip_cl_crlc_ramp_open__n_32__maf, ip_fuel_flow_max_cp__n_32__maf, ip_rel_flow_max_cps__n_32__maf, ip_rel_flow_min_cps__n_32__maf)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x90ad6 [ram]  W:{-}
-; R:{CanPurge_Calc_Flow_3,CanPurge_Calc_FuelFlow,CanPurge_Calc_Limits}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_mg_per_stk input=maf_hb "axis: MAF_HB"
 ldpm_maf_ip_rel_flow_min_cps      EQU  090AD6H   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_cl_crlc__n_32__maf, ip_cl_crlc_ramp_open__n_32__maf, ip_fuel_flow_max_cp__n_32__maf, ip_rel_flow_max_cps__n_32__maf, ip_rel_flow_min_cps__n_32__maf
 ldpm_maf_ip_rel_flow_min_cps_pts         EQU  090AD7H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_maf_ip_rel_flow_min_cps_pts (from ip_cl_crlc__n_32__maf, ip_cl_crlc_ramp_open__n_32__maf, ip_fuel_flow_max_cp__n_32__maf, ip_rel_flow_max_cps__n_32__maf, ip_rel_flow_min_cps__n_32__maf)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90adf [ram]  W:{-}  R:{CanPurge_Calc_PWM}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_v input=vb "axis: VB"
 ldp_vb_ip_cppwm_vb_add                EQU  090ADFH   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_cppwm_vb_add__vb
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x90ae8 [ram]  W:{-}  R:{Calc_Drv0_Er_Osc}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=4 conv=cv_rpm input=n_32 "axis: N_32"
 ldp_n_32_crk_seg_min_frq_osc       EQU  090AE8H   ; 5 byte(s)  axis: length byte + 4 breakpoints; used by ip_crk_seg_min_frq_osc__n_32
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x90aed [ram]  W:{-}  R:{Calc_ER_Av_Seg}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=4 conv=cv_rpm input=n_32 "axis: N_32"
 ldpm_n_32__drv2_er                        EQU  090AEDH   ; 5 byte(s)  axis: length byte + 4 breakpoints; used by ip_crlc_drv2_er_at, ip_crlc_drv2_er_mt, ip_fac_drv2_er_at, ip_fac_drv2_er_mt
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x90af2 [ram]  W:{-}  R:{Calc_Prs_Up_Thr}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_rpm input=n_32 "axis: N_32"
 ldp_n_32__crlc_eff_vol_cor          EQU  090AF2H   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_crlc_eff_vol_cor__n_32
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x90af9 [ram]  W:{-}  R:{Calc_Drv0_Er_Osc}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_rpm input=n_32 "axis: N_32"
 ldp_n_32_drv0_er_thd_osc      EQU  090AF9H   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_drv0_er_thd_osc__n_32__maf
 ldp_n_32_drv0_er_thd_osc_pts             EQU  090AFAH   ; 1 byte(s)  [OpenGK inferred axis] ldp_n_32_drv0_er_thd_osc_pts (from ip_drv0_er_thd_osc__n_32__maf)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x90b00 [ram]  W:{-}  R:{Calc_Prs_Up_Thr}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_rpm input=n_32 "axis: N_32"
 ldpm_n_32__eff_vol_cor            EQU  090B00H   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_eff_tco_fac__n_32__maf, ip_eff_tia_fac__n_32__maf
 ldpm_n_32__eff_vol_cor_pts               EQU  090B01H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_n_32__eff_vol_cor_pts (from ip_eff_tco_fac__n_32__maf, ip_eff_tia_fac__n_32__maf)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90b09 [ram]  W:{-}  R:{Calc_TI_Inj_SOI_EOI}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_rpm input=n_32 "axis: N_32"
 sstm_n_3_3                        EQU  090B09H   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_eoi__n, ip_fac_soi_ivvt__n_32__ti_mv, ip_soi__n__ti_mv
 sstm_n_3_3_pts                           EQU  090B0AH   ; 1 byte(s)  [OpenGK inferred axis] sstm_n_3_3_pts (from ip_fac_soi_ivvt__n_32__ti_mv, ip_soi__n__ti_mv)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x90b10 [ram]  W:{-}
-; R:{Calc_IGA_ST,Calc_IGA_St,Calc_TI_Base_Map,Calc_TI_CAST,Calc_TI_St_Rest}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_degc_3 input=tco "axis: TCO"
 sstm_tkw_1_5                      EQU  090B10H   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_ti_cst__n__tco_st, ip_ti_cst_at__n__tco_st, ip_tipr_cst__tco, ip_tipr_cst_at__tco, ip_eoi_tipr__tco, ip_iga_st__n__tco_st, ip_ti_ast_rest__tco, ip_ti_st_rest__tco, ip_tipr_fac_st_es__tco, ip_tipr_fac_st_es_at__tco
 sstm_tkw_1_5_pts                         EQU  090B11H   ; 1 byte(s)  [OpenGK inferred axis] sstm_tkw_1_5_pts (from ip_iga_st__n__tco_st, ip_ti_cst__n__tco_st, ip_ti_cst_at__n__tco_st)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x90b19 [ram]  W:{-}  R:{Calc_ER_Std}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_rpm input=n_32 "axis: N_32"
 ldp_n_32_ip_er_std_thd           EQU  090B19H   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_er_std_thd__maf__n_32
 ldp_n_32_ip_er_std_thd_pts               EQU  090B1AH   ; 1 byte(s)  [OpenGK inferred axis] ldp_n_32_ip_er_std_thd_pts (from ip_er_std_thd__maf__n_32)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90b22 [ram]  W:{-}  R:{Calc_Lam_Dly_CatFac}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_none_5 "axis: CAT_DIAG_1"
 ldp_cat_ip_fac_cat_dly           EQU  090B22H   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_fac_cat_dly__cat_diag
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90b29 [ram]  W:{-}  R:{Calc_Cat_Temp_Dly}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_none_5 "axis: CAT_DIAG_1"
 ldp_cat_ip_fac_cat_dly_puc       EQU  090B29H   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_fac_cat_dly_puc__cat_diag
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90b30 [ram]  W:{-}  R:{Calc_TqConverter}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_degc_11 input=toil_gb_inter "axis: TOIL_GB_INTER"
 ldp_toil_gb_inter_fac_conv                        EQU  090B30H   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_fac_conv
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90b39 [ram]  W:{-}  R:{Calc_Fac_IGA_Max_Knk}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_degc_3 input=tco "axis: TCO"
 ldp_tco__fac_iga_max_knk            EQU  090B39H   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_fac_iga_max_knk__tco
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90b42 [ram]  W:{-}  R:{Calc_Cat_VLS_Diag}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_rpm input=n_32 "axis: N_32"
 ldp_n_32_ip_fac_lam_dly             EQU  090B42H   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_fac_lam_dly__n__maf
 ldp_n_32_ip_fac_lam_dly_pts              EQU  090B43H   ; 1 byte(s)  [OpenGK inferred axis] ldp_n_32_ip_fac_lam_dly_pts (from ip_fac_lam_dly__n__maf)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90b4b [ram]  W:{-}  R:{Calc_Cat_VLS_Diag}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_mg_per_stk input=maf_hb "axis: MAF_HB"
 ldp_maf_ip_fac_lam_dly             EQU  090B4BH   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_fac_lam_dly__n__maf
 ldp_maf_ip_fac_lam_dly_pts               EQU  090B4CH   ; 1 byte(s)  [OpenGK inferred axis] ldp_maf_ip_fac_lam_dly_pts (from ip_fac_lam_dly__n__maf)
@@ -27586,108 +27400,60 @@ ldp_maf_ip_fac_lam_dly_pts               EQU  090B4CH   ; 1 byte(s)  [OpenGK inf
 ldp_tco__fac_n_grd_is                            EQU  090B54H   ; 1 byte(s)
 ldp_tco__fac_n_grd_is_pts                EQU  090B55H   ; 1 byte(s)  [OpenGK inferred axis] ldp_tco__fac_n_grd_is_pts (from ip_fac_n_grd_is)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90b5d [ram]  W:{-}  R:{Calc_TQ_DIF_P_D_IS}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_degc_3 input=tco "axis: TCO"
 ldpm_tco_is_1                     EQU  090B5DH   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_fac_p_d_fast_tco_is, ip_fac_p_d_slow_tco_is
 ldpm_tco_is_1_pts                        EQU  090B5EH   ; 1 byte(s)  [OpenGK inferred axis] ldpm_tco_is_1_pts (from ip_fac_p_d_fast_tco_is, ip_fac_p_d_slow_tco_is)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90b66 [ram]  W:{-}  R:{Diag_LS_Down_Response}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_s_4 "axis: T_VLS_CYC_AFL_HLD_R_DOWN_LS"
 ldpm_t_vls_cyc_afl_hld_down                             EQU  090B66H   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_fac_t_drv1_vls_down_abs, ip_fac_t_drv1_vls_down_mmv
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90b6f [ram]  W:{-}  R:{Diag_LS_Up_Response}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_s_4 "axis: T_VLS_CYC_AFL_HLD"
 ldpm_t_vls_cyc_afl_hld                             EQU  090B6FH   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_fac_t_drv1_vls_up_abs, ip_fac_t_drv1_vls_up_mmv
 
-; ------------------------------------------------------------
-; RAM/paged global @0x90b7f [ram]  W:{Trap_Inj_Update}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_degc_3 input=tco_st "axis: TCO_ST"
 ldp_tco_st_ip_fac_tco_st_cor                      EQU  090B7FH   ; 1 byte(s)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90b88 [ram]  W:{-}  R:{Calc_TI_Base_Map}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_degc_3 input=tco "axis: TCO"
 sst_tkw_kf_ti_abr_kst             EQU  090B88H   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_fac_ti_cst_crk_lih, ip_ti_deac_cst__cycnr__tco, ip_ti_deac_cst_at__cycnr__tco
 sst_tkw_kf_ti_abr_kst_pts                EQU  090B89H   ; 1 byte(s)  [OpenGK inferred axis] sst_tkw_kf_ti_abr_kst_pts (from ip_ti_deac_cst__cycnr__tco, ip_ti_deac_cst_at__cycnr__tco)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x90b8f [ram]  W:{Trap_Inj_Update}  R:{Calc_TI_WUP,Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_rpm input=n "axis: N"
 ldpm_n_32__ti_wup                 EQU  090B8FH   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_ti_wup__n__maf, ip_ti_wup_at__n__maf
 ldpm_n_32__ti_wup_pts                    EQU  090B90H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_n_32__ti_wup_pts (from ip_fac_ti_vo_wup, ip_ti_wup__n__maf, ip_ti_wup_at__n__maf)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90b98 [ram]  W:{-}  R:{CanPurge_Calc_PWM}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_degc_3 input=tia "axis: TIA"
 ldp_tia_ip_fac_tia_cp                 EQU  090B98H   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_fac_tia_cp__tia
 
-; ------------------------------------------------------------
-; RAM/paged global @0x90ba6 [ram]  W:{Trap_Inj_Update}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_degc_3 input=tco "axis: TCO"
 ldp_tco__fac_tq_add_ch                      EQU  090BA6H   ; 2 byte(s)
 ldp_tco__fac_tq_add_ch_pts               EQU  090BA7H   ; 1 byte(s)  [OpenGK inferred axis] ldp_tco__fac_tq_add_ch_pts (from ip_fac_tq_add_ch)
 ldp_tco_st__fac_tq_add_ch_red_pts        EQU  090BAEH   ; 1 byte(s)  [OpenGK inferred axis] ldp_tco_st__fac_tq_add_ch_red_pts (from ip_fac_tq_add_ch_red)
 ldp_tia_fac_tq_add_cor_ch_pts            EQU  090BB5H   ; 1 byte(s)  [OpenGK inferred axis] ldp_tia_fac_tq_add_cor_ch_pts (from ip_fac_tq_add_cor_ch)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x90bbb [ram]  W:{Trap_Inj_Update}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_rpm input=n_32 "axis: N_32"
 ldp_n_32__fac_tq_aj                      EQU  090BBBH   ; 2 byte(s)
 ldp_n_32__fac_tq_aj_pts                  EQU  090BBCH   ; 1 byte(s)  [OpenGK inferred axis] ldp_n_32__fac_tq_aj_pts (from ip_fac_tq_aj)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90bc4 [ram]  W:{-}  R:{Calc_TqConverter}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_none_4 input=n_ratio_conv "axis: N_RATIO_CONV"
 ldp_n_ratio_conv_fac_tq_conv                     EQU  090BC4H   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_fac_tq_conv
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90bcd [ram]  W:{-}  R:{Calc_TQ_Loss_Acc}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_s_4 input=t_acc_fast "axis: T_ACC_FAST"
 ldp_t_acc__fac_tq_loss_acc_off             EQU  090BCDH   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_fac_tq_loss_acc_off
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90bd6 [ram]  W:{-}  R:{Calc_TQ_Loss_Acc}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_s_4 input=t_acc_fast "axis: T_ACC_FAST"
 ldp_t_acc__tq_loss_acc_on_fast         EQU  090BD6H   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_fac_tq_loss_acc_on_fast
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90bdf [ram]  W:{-}  R:{Calc_TQ_Loss_Acc}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_s_3 input=t_acc_slow "axis: T_ACC_SLOW"
 ldp_t_acc__tq_loss_acc_on_slow         EQU  090BDFH   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_fac_tq_loss_acc_on_slow
 ldp_t_acc__tq_loss_acc_on_slow_pts       EQU  090BE0H   ; 1 byte(s)  [OpenGK inferred axis] ldp_t_acc__tq_loss_acc_on_slow_pts (from ip_fac_tq_loss_acc_on_slow)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90be8 [ram]  W:{-}  R:{Calc_TQ_Loss_Acc}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=2 conv=cv_rpm input=n_32 "axis: N_32"
 ldp_n_32__fac_tq_loss_acc_on         EQU  090BE8H   ; 3 byte(s)  axis: length byte + 2 breakpoints; used by ip_fac_tq_loss_acc_on_slow
 ldp_n_32__fac_tq_loss_acc_on_pts         EQU  090BE9H   ; 1 byte(s)  [OpenGK inferred axis] ldp_n_32__fac_tq_loss_acc_on_pts (from ip_fac_tq_loss_acc_on_slow)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x90beb [ram]  W:{-}  R:{Calc_FacTqReqClu_Hys}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=3 conv=cv_rpm input=n_32 "axis: N_32"
 ldp_n_32__fac_tq_req_clu_is         EQU  090BEBH   ; 4 byte(s)  axis: length byte + 3 breakpoints; used by ip_fac_tq_req_clu_is__n_32
 
-; ------------------------------------------------------------
-; RAM/paged global @0x90bf6 [ram]  W:{Trap_Inj_Update}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_km_per_h input=vs "axis: VS"
 ldpm_vs_1_extd                      EQU  090BF6H   ; 1 byte(s)
 
@@ -27698,30 +27464,18 @@ ldpm_vs_1_extd                      EQU  090BF6H   ; 1 byte(s)
 ldp_tco_ip_fac_wf_vo_tco_fdout                            EQU  090BFDH   ; 1 byte(s)
 ldp_tco_ip_fac_wf_vo_tco_fdout_pts       EQU  090BFEH   ; 1 byte(s)  [OpenGK inferred axis] ldp_tco_ip_fac_wf_vo_tco_fdout_pts (from ip_fac_wf_vo_tco_fdout)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x90c01 [ram]  W:{Trap_Inj_Update}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_degc_3 input=tco_st "axis: TCO_ST"
 ldpm_tco_st_ip_fac_wf_vo_tib_int                      EQU  090C01H   ; 1 byte(s)
 ldpm_tco_st_ip_fac_wf_vo_tib_int_pts     EQU  090C02H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_tco_st_ip_fac_wf_vo_tib_int_pts (from ip_fac_wf_vo_tib_int_fdout)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x90c0a [ram]  W:{-}  R:{Calc_IGA_Bas,Calc_IGA_Ref}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=16 conv=cv_rpm input=n_32 "axis: N_32"
 ldpm_n_32__iga                    EQU  090C0AH   ; 17 byte(s)  axis: length byte + 16 breakpoints; used by ip_iga_bas__n_32__maf_hb, ip_iga_bas_gear__n_32__maf_hb, ip_iga_ref__n_32__maf_hb
 ldpm_n_32__iga_pts                       EQU  090C0BH   ; 1 byte(s)  [OpenGK inferred axis] ldpm_n_32__iga_pts (from ip_iga_bas__n_32__maf_hb, ip_iga_bas_gear__n_32__maf_hb, ip_iga_dif_min_bas, ip_iga_ref__n_32__maf_hb)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x90c1b [ram]  W:{-}  R:{Calc_IGA_Bas,Calc_IGA_Ref}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=12 conv=cv_mg_per_stk input=maf_hb "axis: MAF_HB"
 ldpm_maf_hb__iga                  EQU  090C1BH   ; 13 byte(s)  axis: length byte + 12 breakpoints; used by ip_iga_bas__n_32__maf_hb, ip_iga_bas_gear__n_32__maf_hb, ip_iga_ref__n_32__maf_hb
 ldpm_maf_hb__iga_pts                     EQU  090C1CH   ; 1 byte(s)  [OpenGK inferred axis] ldpm_maf_hb__iga_pts (from ip_iga_bas__n_32__maf_hb, ip_iga_bas_gear__n_32__maf_hb, ip_iga_dif_min_bas, ip_iga_ref__n_32__maf_hb)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x90c24 [ram]  W:{Trap_Inj_Update}  R:{-}
-; ------------------------------------------------------------
 g_90c24                              EQU  090C24H   ; 2 byte(s)
 
 ; ------------------------------------------------------------
@@ -27731,106 +27485,58 @@ g_90c24                              EQU  090C24H   ; 2 byte(s)
 ldp_n_32_ip_iga_bas_amp_cor                            EQU  090C28H   ; 2 byte(s)
 ldp_n_32_ip_iga_bas_amp_cor_pts          EQU  090C29H   ; 1 byte(s)  [OpenGK inferred axis] ldp_n_32_ip_iga_bas_amp_cor_pts (from ip_iga_bas_amp_cor)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90c31 [ram]  W:{-}  R:{Calc_IGA_Temp_Cor}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_rpm input=n_32 "axis: N_32"
 ldpm_n_32__iga_temp               EQU  090C31H   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_iga_bas_temp__n_32__maf_hb, ip_iga_ref_temp__n_32__maf_hb
 ldpm_n_32__iga_temp_pts                  EQU  090C32H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_n_32__iga_temp_pts (from ip_iga_bas_temp__n_32__maf_hb, ip_iga_ref_temp__n_32__maf_hb)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90c34 [ram]  W:{-}  R:{BL_Kline_ASC0_Init}
-; ------------------------------------------------------------
 kwp_90c34                            EQU  090C34H   ; 1 byte(s)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90c3a [ram]  W:{-}  R:{Calc_IGA_Temp_Cor}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_mg_per_stk input=maf_hb "axis: MAF_HB"
 ldpm_maf_hb__iga_temp             EQU  090C3AH   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_iga_bas_temp__n_32__maf_hb, ip_iga_ref_temp__n_32__maf_hb
 ldpm_maf_hb__iga_temp_pts                EQU  090C3BH   ; 1 byte(s)  [OpenGK inferred axis] ldpm_maf_hb__iga_temp_pts (from ip_iga_bas_temp__n_32__maf_hb, ip_iga_ref_temp__n_32__maf_hb)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90c41 [ram]  W:{-}  R:{Calc_IGA_TempFac}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_degc_3 input=tia "axis: TIA"
 ldpm_tia__iga_temp_fac            EQU  090C41H   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_iga_bas_temp_fac__tia__tco, ip_iga_ref_temp_fac__tia__tco
 ldpm_tia__iga_temp_fac_pts               EQU  090C42H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_tia__iga_temp_fac_pts (from ip_iga_bas_temp_fac__tia__tco, ip_iga_ref_temp_fac__tia__tco)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90c4a [ram]  W:{-}  R:{Calc_IGA_TempFac}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_degc_3 input=tco "axis: TCO"
 ldpm_tco__iga_temp_fac            EQU  090C4AH   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_iga_bas_temp_fac__tia__tco, ip_iga_ref_temp_fac__tia__tco
 ldpm_tco__iga_temp_fac_pts               EQU  090C4BH   ; 1 byte(s)  [OpenGK inferred axis] ldpm_tco__iga_temp_fac_pts (from ip_iga_bas_temp_fac__tia__tco, ip_iga_dif_min__tco__vo, ip_iga_ref_temp_fac__tia__tco)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x90c4c [ram]  W:{Trap_Inj_Update}  R:{-}
-; ------------------------------------------------------------
 g_90c4c                              EQU  090C4CH   ; 2 byte(s)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90c53 [ram]  W:{-}  R:{Calc_IGA_ER_Adapt}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_rpm input=n_32 "axis: N_32"
 ldpm_n_32_iga_er_ad               EQU  090C53H   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_iga_er_ad_bol__maf__n_32, ip_iga_er_ad_tol__maf__n_32
 ldpm_n_32_iga_er_ad_pts                  EQU  090C54H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_n_32_iga_er_ad_pts (from ip_iga_er_ad_bol__maf__n_32, ip_iga_er_ad_tol__maf__n_32)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90c5a [ram]  W:{-}  R:{Calc_IGA_ER_Adapt}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_rpm input=n_32 "axis: N_32"
 ldp_n_32_ip_iga_er_ad_cor_fac    EQU  090C5AH   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_iga_er_ad_cor_fac__maf__n_32
 ldp_n_32_ip_iga_er_ad_cor_fac_pts        EQU  090C5BH   ; 1 byte(s)  [OpenGK inferred axis] ldp_n_32_ip_iga_er_ad_cor_fac_pts (from ip_iga_er_ad_cor_fac__maf__n_32)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90c63 [ram]  W:{-}  R:{Lookup_IGA_ER_Ad_Fac}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_degc_3 input=tco "axis: TCO"
 ldp_tco_ip_iga_er_ad_fac              EQU  090C63H   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_iga_er_ad_fac__tco
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x90c75 [ram]  W:{-}  R:{Lookup_IGA_Tra_Fac}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=4 conv=cv_degc_3 input=tia "axis: TIA"
 sst_tal_tab_zw_inst_fak                         EQU  090C75H   ; 5 byte(s)  axis: length byte + 4 breakpoints; used by ip_iga_tra_fac__tia, ip_iga_tra_fac_at__tia
 
-; ------------------------------------------------------------
-; RAM/paged global @0x90c7a [ram]  W:{Trap_Inj_Update}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_degc_3 "axis: TCO_ST_1_EXTD"
 ldpm_tco_st_1_extd                      EQU  090C7AH   ; 2 byte(s)
 ldpm_tco_st_1_extd_pts                   EQU  090C7BH   ; 1 byte(s)  [OpenGK inferred axis] ldpm_tco_st_1_extd_pts (from ip_int_teg_cat_down_thd, ip_int_teg_thd)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x90c83 [ram]  W:{Trap_Inj_Update}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_degc_3 "axis: TIA_1_EXTD"
 ldpm_tia_1_extd                      EQU  090C83H   ; 2 byte(s)
 ldpm_tia_1_extd_pts                      EQU  090C84H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_tia_1_extd_pts (from ip_int_teg_cat_down_thd, ip_int_teg_thd)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x90c8a [ram]  W:{Trap_Inj_Update}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_v input=vb "axis: VB"
 ldp_vb_ip_isapwm_isa                      EQU  090C8AH   ; 2 byte(s)
 ldp_vb_ip_isapwm_isa_pts                 EQU  090C8BH   ; 1 byte(s)  [OpenGK inferred axis] ldp_vb_ip_isapwm_isa_pts (from ip_isapwm_isa)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90c96 [ram]  W:{-}  R:{CanPurge_Calc_Limits}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=2 conv=cv_degc_3 input=tia "axis: TIA"
 ldpm_tia_ip_ti_lam_max_cp                         EQU  090C96H   ; 3 byte(s)  axis: length byte + 2 breakpoints; used by ip_lam_0_cp_max__tia, ip_ti_lam_max_cp__tia
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90c99 [ram]  W:{-}  R:{Calc_Lam_Ctl_Limits}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_degc_3 input=tco "axis: TCO"
 ldp_tco_ip_lam_min                    EQU  090C99H   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_lam_min__tco
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90ca0 [ram]  W:{-}  R:{Calc_LS_Up_Switching,LamCtl_Regulation}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_rpm input=n_32 "axis: N_32"
 ldpm_n_32__ti_lam                 EQU  090CA0H   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_t_lam_dly_neg__n__maf, ip_t_lam_dly_neg_at__n__maf, ip_t_lam_dly_pos__n__maf, ip_t_lam_dly_pos_at__n__maf, ip_lam_neg_i__n__maf, ip_lam_neg_p__n__maf, ip_lam_pos_i__n__maf, ip_lam_pos_p__n__maf, ip_t_afl_lock__n_32__maf
 ldpm_n_32__ti_lam_pts                    EQU  090CA1H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_n_32__ti_lam_pts (from ip_lam_neg_i__n__maf, ip_lam_neg_p__n__maf, ip_lam_pos_i__n__maf, ip_lam_pos_p__n__maf, ip_t_afl_lock__n_32__maf)
@@ -27838,295 +27544,157 @@ ldpm_n_32__ti_lam_pts                    EQU  090CA1H   ; 1 byte(s)  [OpenGK inf
 ldpm_maf__ti_lam                  EQU  090CA9H   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_t_lam_dly_neg__n__maf, ip_t_lam_dly_neg_at__n__maf, ip_t_lam_dly_pos__n__maf, ip_t_lam_dly_pos_at__n__maf, ip_lam_neg_i__n__maf, ip_lam_neg_i_is__maf, ip_lam_neg_p__n__maf, ip_lam_neg_p_is__maf, ip_lam_pos_i__n__maf, ip_lam_pos_i_is__maf, ip_lam_pos_p__n__maf, ip_lam_pos_p_is__maf, ip_t_afl_lock__n_32__maf
 ldpm_maf__ti_lam_pts                     EQU  090CAAH   ; 1 byte(s)  [OpenGK inferred axis] ldpm_maf__ti_lam_pts (from ip_lam_neg_i__n__maf, ip_lam_neg_p__n__maf, ip_lam_pos_i__n__maf, ip_lam_pos_p__n__maf, ip_t_afl_lock__n_32__maf)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90cb2 [ram]  W:{-}  R:{Calc_TI_CatHeat}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_rpm input=n_32 "axis: N_32"
 ldp_n_32_ip_lamb_ch              EQU  090CB2H   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_lamb_ch__maf__n_32
 ldp_n_32_ip_lamb_ch_pts                  EQU  090CB3H   ; 1 byte(s)  [OpenGK inferred axis] ldp_n_32_ip_lamb_ch_pts (from ip_lamb_ch__maf__n_32)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x90cb8 [ram]  W:{Trap_Inj_Update}  R:{-}
-; ------------------------------------------------------------
 g_90cb8                              EQU  090CB8H   ; 2 byte(s)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90cbb [ram]  W:{-}  R:{Calc_TI_CatHeat}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_degc_3 input=tco "axis: TCO"
 ldp_tco_ip_lamb_ch_fac         EQU  090CBBH   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_lamb_ch_fac__tco__t_ast
 ldp_tco_ip_lamb_ch_fac_pts               EQU  090CBCH   ; 1 byte(s)  [OpenGK inferred axis] ldp_tco_ip_lamb_ch_fac_pts (from ip_lamb_ch_fac__tco__t_ast)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90cc4 [ram]  W:{-}  R:{Calc_TI_CatHeat}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_rpm input=n_32 "axis: N_32"
 ldp_n_32_ip_lamb_ch_is           EQU  090CC4H   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_lamb_ch_is__maf__n_32
 ldp_n_32_ip_lamb_ch_is_pts               EQU  090CC5H   ; 1 byte(s)  [OpenGK inferred axis] ldp_n_32_ip_lamb_ch_is_pts (from ip_lamb_ch_is__maf__n_32)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90ccd [ram]  W:{-}  R:{Calc_Lamb_ER_Adapt}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=2 conv=cv_rpm input=n_32 "axis: N_32"
 ldp_n_32_ip_lamb_er_ad_cor_fac   EQU  090CCDH   ; 3 byte(s)  axis: length byte + 2 breakpoints; used by ip_lamb_er_ad_cor_fac__maf__n_32
 ldp_n_32_ip_lamb_er_ad_cor_fac_pts       EQU  090CCEH   ; 1 byte(s)  [OpenGK inferred axis] ldp_n_32_ip_lamb_er_ad_cor_fac_pts (from ip_lamb_er_ad_cor_fac__maf__n_32)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90cd0 [ram]  W:{-}  R:{Lookup_Lamb_ER_Ad_Fac}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=2 conv=cv_degc_3 input=tco "axis: TCO"
 ldp_tco_ip_lamb_er_ad_fac             EQU  090CD0H   ; 3 byte(s)  axis: length byte + 2 breakpoints; used by ip_lamb_er_ad_fac__tco
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90cd3 [ram]  W:{-}  R:{Calc_Eff_Lamb}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_rpm input=n_32 "axis: N_32"
 ldp_n__lamb_ref                EQU  090CD3H   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_lamb_ref__n__maf
 ldp_n__lamb_ref_pts                      EQU  090CD4H   ; 1 byte(s)  [OpenGK inferred axis] ldp_n__lamb_ref_pts (from ip_lamb_ref__n__maf)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90cda [ram]  W:{-}  R:{Calc_Eff_Lamb}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_mg_per_stk input=maf_cyl_stk "axis: MAF_CYL_STK"
 ldp_maf__lamb_ref                EQU  090CDAH   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_lamb_ref__n__maf
 ldp_maf__lamb_ref_pts                    EQU  090CDBH   ; 1 byte(s)  [OpenGK inferred axis] ldp_maf__lamb_ref_pts (from ip_lamb_ref__n__maf)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90ce1 [ram]  W:{-}  R:{Calc_Lamb_Ref_Add_TCO}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_degc_3 input=tco "axis: TCO"
 ldp_tco__lamb_ref_add               EQU  090CE1H   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_lamb_ref_add__tco
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90ce8 [ram]  W:{-}  R:{Set_lv_cam_ad_di_ivvt_b64f}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_rpm input=n_32 "axis: N_32"
 ldp_n_lshpwm_down             EQU  090CE8H   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_lshpwm_down__n__maf
 ldp_n_lshpwm_down_pts                    EQU  090CE9H   ; 1 byte(s)  [OpenGK inferred axis] ldp_n_lshpwm_down_pts (from ip_lshpwm_down__n__maf)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90cef [ram]  W:{-}  R:{Set_lv_cam_ad_di_ivvt_b64f}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_mg_per_stk input=maf_hb "axis: MAF_HB"
 ldp_maf_lshpwm_down             EQU  090CEFH   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_lshpwm_down__n__maf
 ldp_maf_lshpwm_down_pts                  EQU  090CF0H   ; 1 byte(s)  [OpenGK inferred axis] ldp_maf_lshpwm_down_pts (from ip_lshpwm_down__n__maf)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90cf2 [ram]  W:{-}  R:{CCP_Find_Region}
-; ------------------------------------------------------------
 lv_cp_90cf2                          EQU  090CF2H   ; 2 byte(s)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90cf4 [ram]  W:{-}  R:{CCP_Find_Region}
-; ------------------------------------------------------------
 lv_cp_90cf4                          EQU  090CF4H   ; 2 byte(s)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x90cf6 [ram]  W:{-}  R:{CanPurge_Calc_Limits,CCP_Find_Region}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_rpm input=n_32 "axis: N_32"
 ldpm_n_32_ip_maf_cp_bol                        EQU  090CF6H   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_maf_cp_bol__n_32, ip_maf_cp_tol__n_32
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90cf8 [ram]  W:{-}  R:{CCP_Find_Region}
-; ------------------------------------------------------------
 lv_cp_90cf8                          EQU  090CF8H   ; 2 byte(s)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90cfa [ram]  W:{-}  R:{CCP_Find_Region}
-; ------------------------------------------------------------
 lv_cp_90cfa                          EQU  090CFAH   ; 1 byte(s)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90cfb [ram]  W:{-}  R:{CCP_Find_Region}
-; ------------------------------------------------------------
 lv_cp_90cfb                          EQU  090CFBH   ; 1 byte(s)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90cfd [ram]  W:{-}  R:{Diag_Cat_Eff_Main}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_rpm input=n_32 "axis: N_32"
 ldpm_n_33                        EQU  090CFDH   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_maf_lam_cat_max__n, ip_maf_lam_cat_min__n
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90d04 [ram]  W:{-}  R:{Calc_Lam_Dly_PI}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_none_28 input=n_32 "axis: N_32"
 ldpm_n_32_ip_maf_lam_dly_xxx                        EQU  090D04H   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_maf_lam_dly_i_max__n, ip_maf_lam_dly_i_min__n
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90d0b [ram]  W:{-}  R:{Calc_MAF_Model_Const}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_degc_3 input=tia "axis: TIA"
 ldpm_tia_maf_mdl_con_1                   EQU  090D0BH   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_maf_mdl_con_1
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x90d14 [ram]  W:{-}  R:{Calc_Mis_Detect_Cond}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_rpm input=n_32 "axis: N_32"
 ldpm_n_32__maf_min_er             EQU  090D14H   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_maf_min_add_er_at, ip_maf_min_add_er_mt, ip_maf_min_er_at, ip_maf_min_er_mt
 ldpm_n_32__maf_min_er_pts                EQU  090D15H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_n_32__maf_min_er_pts (from ip_maf_min_add_er_at, ip_maf_min_add_er_mt, ip_maf_min_er_at, ip_maf_min_er_mt)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90d1b [ram]  W:{-}  R:{Calc_COP_IGA_TI}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_rpm input=n "axis: N"
 sstm_n_1_8                        EQU  090D1BH   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_maf_min_cop__n__iga_cop, ip_ti_cop__n__maf
 sstm_n_1_8_pts                           EQU  090D1CH   ; 1 byte(s)  [OpenGK inferred axis] sstm_n_1_8_pts (from ip_maf_min_cop__n__iga_cop, ip_ti_cop__n__maf)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90d22 [ram]  W:{-}  R:{Calc_COP_IGA_TI}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=4 conv=cv_none_29 input=iga_cop "axis: IGA_COP"
 sst_zw_mw_kr_kf_lm_min_ks         EQU  090D22H   ; 5 byte(s)  axis: length byte + 4 breakpoints; used by ip_maf_min_cop__n__iga_cop
 sst_zw_mw_kr_kf_lm_min_ks_pts            EQU  090D23H   ; 1 byte(s)  [OpenGK inferred axis] sst_zw_mw_kr_kf_lm_min_ks_pts (from ip_maf_min_cop__n__iga_cop)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x90d27 [ram]  W:{-}  R:{Calc_Mis_Detect_Cond}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_degc_3 input=tco "axis: TCO"
 ldpm_tco__maf_min_er                   EQU  090D27H   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_maf_min_er_at
 ldpm_tco__maf_min_er_pts                 EQU  090D28H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_tco__maf_min_er_pts (from ip_maf_min_er_at, ip_maf_min_er_mt)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90d2e [ram]  W:{-}  R:{Calc_IGA_Adj_Knk}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_rpm input=n_32 "axis: N_32"
 ldpm_n_3_9             EQU  090D2EH   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_maf_min_knk__n__tco
 ldpm_n_3_9_pts                           EQU  090D2FH   ; 1 byte(s)  [OpenGK inferred axis] ldpm_n_3_9_pts (from ip_maf_min_knk__n__tco)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x90d30 [ram]  W:{Trap_Inj_Update}  R:{-}
-; ------------------------------------------------------------
 g_90d30                              EQU  090D30H   ; 2 byte(s)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90d37 [ram]  W:{-}  R:{Calc_IGA_Adj_Knk}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=4 conv=cv_degc_3 input=tco "axis: TCO"
 ldp_tco__maf_min_knk             EQU  090D37H   ; 5 byte(s)  axis: length byte + 4 breakpoints; used by ip_maf_min_knk__n__tco
 ldp_tco__maf_min_knk_pts                 EQU  090D38H   ; 1 byte(s)  [OpenGK inferred axis] ldp_tco__maf_min_knk_pts (from ip_maf_min_knk__n__tco)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90d3c [ram]  W:{-}  R:{Calc_MAF_Dif_CH_Cond}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_rpm input=n "axis: N"
 sst_n_kf_lm_gmw_s               EQU  090D3CH   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_maf_mmv_min_pu__n
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x90d40 [ram]  W:{Trap_Inj_Update}  R:{-}
-; ------------------------------------------------------------
 g_90d40                              EQU  090D40H   ; 2 byte(s)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90d43 [ram]  W:{-}  R:{Calc_AMP_Pred,Detect_MAF_Puls}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_rpm input=n_32 "axis: N_32"
 ldpm_n_32_ar_red                             EQU  090D43H   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_maf_puls_max__n, ip_pred_fac
 
-; ------------------------------------------------------------
-; RAM/paged global @0x90d4a [ram]  W:{Trap_Inj_Update}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=16 conv=cv_rpm input=n_32 "axis: N_32"
 ldpm_n_32_100                      EQU  090D4AH   ; 2 byte(s)
 ldpm_n_32_100_pts                        EQU  090D4BH   ; 1 byte(s)  [OpenGK inferred axis] ldpm_n_32_100_pts (from ip_maf_sp, ip_tqi_ref)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90d5b [ram]  W:{-}  R:{Calc_MAF_Variables}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_rpm input=n_32 "axis: N_32"
 ldpm_n_32_maf_tps_diag                    EQU  090D5BH   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_maf_tps_diag
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90d62 [ram]  W:{-}  R:{Calc_TI_ADD_WF}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_rpm input=n_32 "axis: N_32"
 ldpm_n_wf                         EQU  090D62H   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_mass_fast_wf__n__tib, ip_mass_slow_wf__n__tib, ip_ti_tco_neg_fast_wf__n__tco, ip_ti_tco_neg_fast_wf_is__n__tco, ip_ti_tco_neg_slow_wf__n__tco, ip_ti_tco_neg_slow_wf_is__n__tco, ip_ti_tco_pos_fast_wf__n__tco, ip_ti_tco_pos_fast_wf_is__n__tco, ip_ti_tco_pos_slow_wf__n__tco, ip_ti_tco_pos_slow_wf_is__n__tco
 ldpm_n_wf_pts                            EQU  090D63H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_n_wf_pts (from ip_mass_fast_wf__n__tib, ip_mass_slow_wf__n__tib, ip_ti_tco_neg_fast_wf__n__tco, ip_ti_tco_neg_fast_wf_is__n__tco, ip_ti_tco_neg_slow_wf__n__tco)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x90d6b [ram]  W:{-}  R:{Calc_Mis_Rate_Err}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_rpm input=n "axis: N"
 sst_n_kf_wf_auss_a               EQU  090D6BH   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_mis_a_fac__n__maf
 sst_n_kf_wf_auss_a_pts                   EQU  090D6CH   ; 1 byte(s)  [OpenGK inferred axis] sst_n_kf_wf_auss_a_pts (from ip_mis_a_fac__n__maf)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x90d72 [ram]  W:{-}  R:{Calc_Mis_Rate_Err}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_mg_per_stk input=maf_hb "axis: MAF_HB"
 sst_lm_kf_wf_auss_a               EQU  090D72H   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_mis_a_fac__n__maf
 sst_lm_kf_wf_auss_a_pts                  EQU  090D73H   ; 1 byte(s)  [OpenGK inferred axis] sst_lm_kf_wf_auss_a_pts (from ip_mis_a_fac__n__maf)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x90d79 [ram]  W:{-}  R:{Calc_ER_Av_Seg}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=10 conv=cv_rpm input=n_32 "axis: N_32"
 ldp_n_32__mis_fac_thd_iv_er               EQU  090D79H   ; 11 byte(s)  axis: length byte + 10 breakpoints; used by ip_mis_fac_thd_iv_er
 ldp_n_32__mis_fac_thd_iv_er_pts          EQU  090D7AH   ; 1 byte(s)  [OpenGK inferred axis] ldp_n_32__mis_fac_thd_iv_er_pts (from ip_mis_fac_thd_iv_er)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90d84 [ram]  W:{-}  R:{Calc_MAF_Dif_CH_Cond}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_degc_3 input=tco "axis: TCO"
 sstm_tkw_1_6                      EQU  090D84H   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_n_accin_min_puc__tco__gr_mt, ip_n_accin_min_puc_at, ip_n_min_puc__tco__gr_mt, ip_n_min_puc_at__tco__tar_gc
 sstm_tkw_1_6_pts                         EQU  090D85H   ; 1 byte(s)  [OpenGK inferred axis] sstm_tkw_1_6_pts (from ip_n_accin_min_puc__tco__gr_mt, ip_n_accin_min_puc_at, ip_n_min_puc__tco__gr_mt, ip_n_min_puc_at__tco__tar_gc)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90d8b [ram]  W:{-}  R:{Calc_MAF_Dif_CH_Cond}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_none input=gr_mt "axis: GR_MT"
 ldpm_gr_mt_ip_n_min_puc           EQU  090D8BH   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_n_accin_min_puc__tco__gr_mt, ip_n_min_puc__tco__gr_mt
 ldpm_gr_mt_ip_n_min_puc_pts              EQU  090D8CH   ; 1 byte(s)  [OpenGK inferred axis] ldpm_gr_mt_ip_n_min_puc_pts (from ip_n_accin_min_puc__tco__gr_mt, ip_n_min_puc__tco__gr_mt)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90d92 [ram]  W:{-}  R:{Calc_MAF_Dif_CH_Cond}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_none input=tar_gc "axis: TAR_GC"
 ldpm_tar_gc_ip_n_min_puc          EQU  090D92H   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_n_accin_min_puc_at, ip_n_min_puc_at__tco__tar_gc
 ldpm_tar_gc_ip_n_min_puc_pts             EQU  090D93H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_tar_gc_ip_n_min_puc_pts (from ip_n_accin_min_puc_at, ip_n_min_puc_at__tco__tar_gc)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x90da0 [ram]  W:{Trap_Inj_Update}  R:{-}
-; ------------------------------------------------------------
 g_90da0                              EQU  090DA0H   ; 2 byte(s)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90da2 [ram]  W:{-}  R:{EngSpeedLimit_Coord}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=3 conv=cv_degtps input=tps "axis: TPS"
 sst_dk_kf_nmax_diag_1              EQU  090DA2H   ; 4 byte(s)  axis: length byte + 3 breakpoints; used by ip_n_max_isa_err__tps
 
-; ------------------------------------------------------------
-; RAM/paged global @0x90da6 [ram]  W:{Trap_Inj_Update}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=9 conv=cv_none input=gr_at "axis: GR_AT"
 ldp_gr_at_n_tur_conv                      EQU  090DA6H   ; 2 byte(s)
 ldp_gr_at_n_tur_conv_pts                 EQU  090DA7H   ; 1 byte(s)  [OpenGK inferred axis] ldp_gr_at_n_tur_conv_pts (from ip_n_tur_conv)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x90db0 [ram]  W:{Trap_Inj_Update}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=2 conv=cv_km_per_h input=vs "axis: VS"
 ldp_vs_n_tur_conv                      EQU  090DB0H   ; 2 byte(s)
 ldp_vs_n_tur_conv_pts                    EQU  090DB1H   ; 1 byte(s)  [OpenGK inferred axis] ldp_vs_n_tur_conv_pts (from ip_n_tur_conv)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90db3 [ram]  W:{-}  R:{Calc_IGA_Adj_Knk}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=4 conv=cv_rpm input=n_32 "axis: N_32"
 ldp_n_32_nl_knk_ad                       EQU  090DB3H   ; 5 byte(s)  axis: length byte + 4 breakpoints; used by ip_nl_knk_ad
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90db8 [ram]  W:{-}  R:{Lookup_NR_MPL}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_degc_3 input=tco "axis: TCO"
 ldpm_tco_8                         EQU  090DB8H   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_nr_mpl_is__tco, ip_nr_mpl_st__tco
 ldpm_tco_1_thro_pts                      EQU  090DC2H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_tco_1_thro_pts (from ip_opg_rel_st_isa_at, ip_opg_rel_st_isa_mt)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x90dd1 [ram]  W:{Trap_Inj_Update}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=4 conv=cv_degc_3 input=tco "axis: TCO"
 ldp_tco_ip_opg_sp_lgrd_st_isa                      EQU  090DD1H   ; 2 byte(s)
 ldp_tco_ip_opg_sp_lgrd_st_isa_pts        EQU  090DD2H   ; 1 byte(s)  [OpenGK inferred axis] ldp_tco_ip_opg_sp_lgrd_st_isa_pts (from ip_opg_sp_lgrd_st_isa)
@@ -28145,41 +27713,22 @@ ldp_n_grd_p_d_dt_is_pts                  EQU  090DD7H   ; 1 byte(s)  [OpenGK inf
 ldp_n_grd_p_d_is                            EQU  090DDFH   ; 2 byte(s)
 ldp_n_grd_p_d_is_pts                     EQU  090DE0H   ; 1 byte(s)  [OpenGK inferred axis] ldp_n_grd_p_d_is_pts (from ip_p_d_is)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90de8 [ram]  W:{-}  R:{CPS_CPPWM_Control}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_rpm input=n_32 "axis: N_32"
 ldp_n_32_ip_t_dly_cppwm                        EQU  090DE8H   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_rel_flow_cps_dly_crlc__n_32, ip_t_dly_cppwm__n_32
 
-; ------------------------------------------------------------
-; RAM/paged global @0x90def [ram]  W:{-}  R:{Calc_TI_Inj_SOI_EOI,Calc_TI_St_Rest}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=4 conv=cv_rpm input=n_32 "axis: N_32"
 sst_n_kf_ebw_st                EQU  090DEFH   ; 5 byte(s)  axis: length byte + 4 breakpoints; used by ip_soi_st__n__ti_mv
 sst_n_kf_ebw_st_pts                      EQU  090DF0H   ; 1 byte(s)  [OpenGK inferred axis] sst_n_kf_ebw_st_pts (from ip_soi_st__n__ti_mv)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90df4 [ram]  W:{-}
-; R:{Calc_AST_Enrich,Calc_AST_Enrich_2,Calc_TI_Pos_WallFilm}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_degc_3 input=tco "axis: TCO"
 sstm_tkw_4_4                      EQU  090DF4H   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_soi_tco__tco, ip_ti_tco_wup__tco__tco_st, ip_ti_tco_wup_at__tco__tco_st
 sstm_tkw_4_4_pts                         EQU  090DF5H   ; 1 byte(s)  [OpenGK inferred axis] sstm_tkw_4_4_pts (from ip_ti_tco_wup__tco__tco_st, ip_ti_tco_wup_at__tco__tco_st)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x90dfd [ram]  W:{-}  R:{Calc_FSD_Precond,Calc_FSD_Precond_2}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_degc_3 input=tco_st "axis: TCO_ST"
 ldp_tco_st_ip_t_ast_max_lscl          EQU  090DFDH   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_t_ast_max_lscl__tco_st
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90e00 [ram]  W:{Init_DTC_Shadow_Table,NVM_Restore_s3da}  R:{-}
-; ------------------------------------------------------------
 diag_90e00                           EQU  090E00H   ; 1 byte(s)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90e01 [ram]  W:{Init_DTC_Shadow_Table,NVM_Restore_s3da}  R:{-}
-; ------------------------------------------------------------
 diag_90e01                           EQU  090E01H   ; 1 byte(s)
 
 ; ------------------------------------------------------------
@@ -28189,134 +27738,73 @@ diag_90e01                           EQU  090E01H   ; 1 byte(s)
 ldpm_n_110                          EQU  090E04H   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_t_inc_tra_4_at, ip_t_dec_tra_1_at, ip_t_dec_tra_1_mt, ip_t_dec_tra_2_at, ip_t_dec_tra_2_mt, ip_t_dec_tra_3_at, ip_t_dec_tra_3_mt, ip_t_dec_tra_is_at, ip_t_dec_tra_is_mt, ip_t_inc_tra_1_at, ip_t_inc_tra_1_mt, ip_t_inc_tra_2_at, ip_t_inc_tra_2_mt, ip_t_inc_tra_3_at, ip_t_inc_tra_3_mt, ip_t_inc_tra_is_at, ip_t_inc_tra_is_mt
 ldpm_n_110_pts                           EQU  090E05H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_n_110_pts (from ip_t_dec_tra_1_at, ip_t_dec_tra_1_mt, ip_t_dec_tra_2_at, ip_t_dec_tra_2_mt, ip_t_dec_tra_3_at)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90e0d [ram]  W:{-}  R:{Calc_TqConverter}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_degc_11 input=toil_gb_inter "axis: TOIL_GB_INTER"
 ldp_toil_gb_inter_t_dly_conv                      EQU  090E0DH   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_t_dly_conv
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90e16 [ram]  W:{-}  R:{Calc_TqConverter}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_degc_11 input=toil_gb_inter "axis: TOIL_GB_INTER"
 ldp_toil_gb_inter_t_dly_n_sp_is                   EQU  090E16H   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_t_dly_n_sp_is
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90e1f [ram]  W:{-}  R:{CanPurge_Set_Close_3}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_degc_3 input=tco "axis: TCO"
 ldp_tco_t_lam_stop                         EQU  090E1FH   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_t_lam_stop__tco, ip_ti_wf_max_lam__tco
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90e26 [ram]  W:{-}  R:{Calc_TqConverter}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_degc_11 input=toil_gb "axis: TOIL_GB"
 ldp_toil_gb_t_ramp_conv_neg                 EQU  090E26H   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_t_ramp_conv_neg
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90e2f [ram]  W:{-}  R:{Calc_TqConverter}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_degc_11 input=toil_gb "axis: TOIL_GB"
 ldp_toil_gb_t_ramp_conv_pos                 EQU  090E2FH   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_t_ramp_conv_pos
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x90e38 [ram]  W:{-}  R:{Calc_FSD_Precond}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_degc_3 input=tia_st "axis: TIA_ST"
 ldp_tia_st_ip_t_tco_min               EQU  090E38H   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_t_tco_min__tia_st
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90e3f [ram]  W:{-}  R:{Set_lv_act_diagcps}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_rpm input=n_32 "axis: N_32"
 ldpm_n_32_vls_cyc                 EQU  090E3FH   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_t_vls_cyc_afl_max__n_32__maf, ip_t_vls_cyc_afr_max__n_32__maf
 ldpm_n_32_vls_cyc_pts                    EQU  090E40H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_n_32_vls_cyc_pts (from ip_t_vls_cyc_afl_max__n_32__maf, ip_t_vls_cyc_afr_max__n_32__maf)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x90e46 [ram]  W:{-}
-; R:{Calc_COP_IGA_TI,Calc_FSD_Precond_2,CanPurge_Set_Close_2,Diag_Lam_Lim_d1cc}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_degc_3 input=tco_st "axis: TCO_ST"
 sstm_tkw_1_8                      EQU  090E46H   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_tco_lam_min__tco_st, ip_tco_lam_min_is__tco_st
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90e4d [ram]  W:{-}  R:{Diag_TCO_Sub}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_degc_3 input=tco_st "axis: TCO_ST"
 ldpm_tco_st__ip_tco_dif_diag                      EQU  090E4DH   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_tco_sub_dif_min_diag__tco_st, ip_tco_mes_dif_min_diag__tco_st
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90e54 [ram]  W:{-}  R:{Calc_TI_ADD_DLY_VB}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_v_3 input=vb "axis: VB"
 ldpm_vb_1                  EQU  090E54H   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_ti_add_dly__vb
 ldpm_vb_1_pts                            EQU  090E55H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_vb_1_pts (from ip_td__vb__n_32)
 ldp_n_32_ip_td_pts                       EQU  090E5EH   ; 1 byte(s)  [OpenGK inferred axis] ldp_n_32_ip_td_pts (from ip_td__vb__n_32)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x90e66 [ram]  W:{Trap_Inj_Update}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_degc_3 input=tco_st "axis: TCO_ST"
 ldpm_tco_st_2_extd                      EQU  090E66H   ; 1 byte(s)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x90e6d [ram]  W:{-}  R:{Calc_LSH_Up_Init}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_degc_3 input=tco "axis: TCO"
 ldp_tco_temp_ls_ini           EQU  090E6DH   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_temp_ls_ini__tco__tia
 ldp_tco_temp_ls_ini_pts                  EQU  090E6EH   ; 1 byte(s)  [OpenGK inferred axis] ldp_tco_temp_ls_ini_pts (from ip_temp_ls_ini__tco__tia)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x90e74 [ram]  W:{-}  R:{Calc_LSH_Up_Init}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_degc_3 input=tia "axis: TIA"
 ldp_tia_temp_ls_ini           EQU  090E74H   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_temp_ls_ini__tco__tia
 ldp_tia_temp_ls_ini_pts                  EQU  090E75H   ; 1 byte(s)  [OpenGK inferred axis] ldp_tia_temp_ls_ini_pts (from ip_temp_ls_ini__tco__tia)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90e7b [ram]  W:{-}  R:{Calc_TI_AD_ADD_MMV}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=5 conv=cv_degc_3 input=tco "axis: TCO"
 sstm_tkw_2_8                      EQU  090E7BH   ; 6 byte(s)  axis: length byte + 5 breakpoints; used by ip_ti_ad_add_fac__tco__ti_ad, ip_ti_ad_fac_fac__tco__ti_fac
 sstm_tkw_2_8_pts                         EQU  090E7CH   ; 1 byte(s)  [OpenGK inferred axis] sstm_tkw_2_8_pts (from ip_ti_ad_add_fac__tco__ti_ad, ip_ti_ad_fac_fac__tco__ti_fac)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90e81 [ram]  W:{-}  R:{Calc_MAF_Dif_CH_Cond}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_degc_3 input=tia "axis: TIA"
 sst_tal_kf_ti_kns                 EQU  090E81H   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_ti_cast__tia__tco_st, ip_ti_cast_at__tia__tco_st
 sst_tal_kf_ti_kns_pts                    EQU  090E82H   ; 1 byte(s)  [OpenGK inferred axis] sst_tal_kf_ti_kns_pts (from ip_ti_cast__tia__tco_st, ip_ti_cast_at__tia__tco_st)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x90e88 [ram]  W:{-}  R:{Calc_MAF_Dif_CH_Cond,Calc_TI_CAST}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_degc_3 input=tco "axis: TCO"
 ldpm_tco_st_ip_ti_deac_cast       EQU  090E88H   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_ti_cast__tia__tco_st, ip_ti_cast_at__tia__tco_st, ip_ti_deac_cast__cyc__tco, ip_ti_deac_cast_at__cyc__tco
 ldpm_tco_st_ip_ti_deac_cast_pts          EQU  090E89H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_tco_st_ip_ti_deac_cast_pts (from ip_ti_cast__tia__tco_st, ip_ti_cast_at__tia__tco_st, ip_ti_deac_cast__cyc__tco, ip_ti_deac_cast_at__cyc__tco)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90e91 [ram]  W:{-}  R:{Calc_COP_IGA_TI}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_mg_per_stk input=maf_hb "axis: MAF_HB"
 sst_lm_kf_ti_ks                  EQU  090E91H   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_ti_cop__n__maf
 sst_lm_kf_ti_ks_pts                      EQU  090E92H   ; 1 byte(s)  [OpenGK inferred axis] sst_lm_kf_ti_ks_pts (from ip_ti_cop__n__maf)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90e98 [ram]  W:{-}  R:{Calc_COP_IGA_TI}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=4 conv=cv_none_29 input=iga_cop "axis: IGA_COP"
 sst_zw_mw_kr_kf_ti_ks_zw             EQU  090E98H   ; 5 byte(s)  axis: length byte + 4 breakpoints; used by ip_ti_cop_iga__iga_cop
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90e9d [ram]  W:{-}  R:{Calc_TI_ADD_WF}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_degc_3 input=tco "axis: TCO"
 ldpm_tco_1_wf                     EQU  090E9DH   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_ti_tco_neg_fast_wf__n__tco, ip_ti_tco_neg_fast_wf_is__n__tco, ip_ti_tco_neg_slow_wf__n__tco, ip_ti_tco_neg_slow_wf_is__n__tco, ip_ti_tco_pos_fast_wf__n__tco, ip_ti_tco_pos_fast_wf_is__n__tco, ip_ti_tco_pos_slow_wf__n__tco, ip_ti_tco_pos_slow_wf_is__n__tco, ip_ti_crlc_neg_fast_wf__tco, ip_ti_crlc_neg_slow_wf__tco, ip_ti_crlc_pos_fast_wf__tco, ip_ti_crlc_pos_slow_wf__tco
 ldpm_tco_1_wf_pts                        EQU  090E9EH   ; 1 byte(s)  [OpenGK inferred axis] ldpm_tco_1_wf_pts (from ip_ti_tco_neg_fast_wf__n__tco, ip_ti_tco_neg_fast_wf_is__n__tco, ip_ti_tco_neg_slow_wf__n__tco, ip_ti_tco_neg_slow_wf_is__n__tco, ip_ti_tco_pos_fast_wf__n__tco)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x90ea6 [ram]  W:{-}  R:{Calc_TI_ADD_WF,Calc_WallFilm_Seg,Calc_WallFilm_Seg_2}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=4 conv=cv_degc_3 input=tco "axis: TCO"
 ldpm_tco_2_wf                         EQU  090EA6H   ; 5 byte(s)  axis: length byte + 4 breakpoints; used by ip_ti_dif_fast_wf_thd__tco, ip_ti_dif_slow_wf_thd__tco, ip_ti_tco_st_fac_wf__tco_st
 
@@ -28327,9 +27815,6 @@ ldpm_tco_2_wf                         EQU  090EA6H   ; 5 byte(s)  axis: length b
 ldpm_n_32_wf_vo_cor                            EQU  090EABH   ; 1 byte(s)
 ldpm_n_32_wf_vo_cor_pts                  EQU  090EACH   ; 1 byte(s)  [OpenGK inferred axis] ldpm_n_32_wf_vo_cor_pts (from ip_ti_dif_wf_neg_vo_chg, ip_ti_dif_wf_pos_vo_chg)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x90eb2 [ram]  W:{-}  R:{Lookup_Alti_Cor_MMV}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_none_2 input=maf_fac_alti_mmv "axis: MAF_FAC_ALTI_MMV"
 ldp_maf_fac_alti_mmv_ip_ti_fac    EQU  090EB2H   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_ti_fac_alti__maf_fac_alti_mm
 
@@ -28338,191 +27823,99 @@ ldp_maf_fac_alti_mmv_ip_ti_fac    EQU  090EB2H   ; 9 byte(s)  axis: length byte 
 ; ------------------------------------------------------------
 inj_cc_21                            EQU  090EB4H   ; 2 byte(s)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90ebb [ram]  W:{-}  R:{Calc_TI_CAST}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_none_2 input=maf_fac_alti_mmv "axis: MAF_FAC_ALTI_MMV"
 ldp_maf_fac_alti_ip_ti_fac_cast                EQU  090EBBH   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_ti_fac_alti_cast
 ldp_maf_fac_alti_ip_ti_fac_cast_pts      EQU  090EBCH   ; 1 byte(s)  [OpenGK inferred axis] ldp_maf_fac_alti_ip_ti_fac_cast_pts (from ip_ti_fac_alti_cast)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90ec4 [ram]  W:{-}  R:{Calc_TI_CAST}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_degc_3 input=tco_st "axis: TCO_ST"
 ldp_tco_fac_alti_ip_ti_fac_cast                EQU  090EC4H   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_ti_fac_alti_cast
 ldp_tco_fac_alti_ip_ti_fac_cast_pts      EQU  090EC5H   ; 1 byte(s)  [OpenGK inferred axis] ldp_tco_fac_alti_ip_ti_fac_cast_pts (from ip_ti_fac_alti_cast)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90ecb [ram]  W:{-}  R:{Calc_TI_WUP}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_none_2 input=maf_fac_alti_mmv "axis: MAF_FAC_ALTI_MMV"
 ldp_maf_fac_alti_ip_ti_fac_wup                 EQU  090ECBH   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_ti_fac_alti_wup
 ldp_maf_fac_alti_ip_ti_fac_wup_pts       EQU  090ECCH   ; 1 byte(s)  [OpenGK inferred axis] ldp_maf_fac_alti_ip_ti_fac_wup_pts (from ip_ti_fac_alti_wup)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90ed4 [ram]  W:{-}  R:{Calc_TI_WUP}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_degc_3 input=tco_st "axis: TCO_ST"
 ldp_tco_fac_alti_ip_ti_fac_wup                 EQU  090ED4H   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_ti_fac_alti_wup
 ldp_tco_fac_alti_ip_ti_fac_wup_pts       EQU  090ED5H   ; 1 byte(s)  [OpenGK inferred axis] ldp_tco_fac_alti_ip_ti_fac_wup_pts (from ip_ti_fac_alti_wup)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x90edb [ram]  W:{-}  R:{Calc_TIB}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=2 conv=cv_degc_3 input=tco "axis: TCO"
 sst_tkw_kf_ti_katv_fak             EQU  090EDBH   ; 3 byte(s)  axis: length byte + 2 breakpoints; used by ip_ti_fac_not_cat__tco
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90ede [ram]  W:{-}  R:{Calc_TI_Pos_WallFilm}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_degc_3 input=tco "axis: TCO"
 ldp_tco_ip_ti_lgrd_ast                EQU  090EDEH   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_ti_lgrd_ast__tco
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x90ee7 [ram]  W:{-}  R:{Calc_TIB}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_rpm input=n "axis: N"
 sst_n_kf_ti_katv              EQU  090EE7H   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_ti_not_cat__n__maf
 sst_n_kf_ti_katv_pts                     EQU  090EE8H   ; 1 byte(s)  [OpenGK inferred axis] sst_n_kf_ti_katv_pts (from ip_ti_not_cat__n__maf)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x90eee [ram]  W:{-}  R:{Calc_TIB}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_mg_per_stk input=maf_hb "axis: MAF_HB"
 sst_lm_kf_ti_katv              EQU  090EEEH   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_ti_not_cat__n__maf
 sst_lm_kf_ti_katv_pts                    EQU  090EEFH   ; 1 byte(s)  [OpenGK inferred axis] sst_lm_kf_ti_katv_pts (from ip_ti_not_cat__n__maf)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x90ef5 [ram]  W:{-}  R:{Calc_AST_Enrich,Calc_AST_Enrich_2}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=3 conv=cv_degc_3 input=tco_st "axis: TCO_ST"
 sst_tkw_st_ti_tkw_wl              EQU  090EF5H   ; 4 byte(s)  axis: length byte + 3 breakpoints; used by ip_ti_tco_wup__tco__tco_st, ip_ti_tco_wup_at__tco__tco_st
 sst_tkw_st_ti_tkw_wl_pts                 EQU  090EF6H   ; 1 byte(s)  [OpenGK inferred axis] sst_tkw_st_ti_tkw_wl_pts (from ip_ti_tco_wup__tco__tco_st, ip_ti_tco_wup_at__tco__tco_st)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x90ef9 [ram]  W:{-}  R:{Calc_AST_Enrich,Calc_AST_Enrich_2}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_degc_3 input=tco "axis: TCO"
 ldp_tco_ip_ti_tco_wup_asr     EQU  090EF9H   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_ti_tco_wup_asr__tco__tco_st
 ldp_tco_ip_ti_tco_wup_asr_pts            EQU  090EFAH   ; 1 byte(s)  [OpenGK inferred axis] ldp_tco_ip_ti_tco_wup_asr_pts (from ip_ti_tco_wup_asr__tco__tco_st)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x90f00 [ram]  W:{-}  R:{Calc_AST_Enrich,Calc_AST_Enrich_2}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_degc_3 input=tco_st "axis: TCO_ST"
 ldp_tco_st_ip_ti_tco_wup_asr     EQU  090F00H   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_ti_tco_wup_asr__tco__tco_st
 ldp_tco_st_ip_ti_tco_wup_asr_pts         EQU  090F01H   ; 1 byte(s)  [OpenGK inferred axis] ldp_tco_st_ip_ti_tco_wup_asr_pts (from ip_ti_tco_wup_asr__tco__tco_st)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x90f07 [ram]  W:{Trap_Inj_Update}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_degc_3 input=tco "axis: TCO"
 ldpm_tco__ti_wup                      EQU  090F07H   ; 1 byte(s)
 ldpm_tco__ti_wup_pts                     EQU  090F08H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_tco__ti_wup_pts (from ip_ti_vo_wup)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x90f10 [ram]  W:{Trap_Inj_Update}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_degcrk_per_s input=vo "axis: VO"
 ldp_vo__ti_vo_wup                      EQU  090F10H   ; 2 byte(s)
 ldp_vo__ti_vo_wup_pts                    EQU  090F11H   ; 1 byte(s)  [OpenGK inferred axis] ldp_vo__ti_vo_wup_pts (from ip_ti_vo_wup)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90f19 [ram]  W:{-}  R:{CanPurge_Set_Close_3}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_degc_3 input=tco "axis: TCO"
 ldp_tco_ti_wf_max_lam              EQU  090F19H   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_ti_wf_max_lam__tco
 
-; ------------------------------------------------------------
-; RAM/paged global @0x90f1a [ram]  W:{NVM_Restore_s5dc,Reset_RBM_Ctrs,Reset_RBM_Soft}
-; R:{Calc_RBM_Ratio_Tmp,Reset_RBM_Soft}
-; ------------------------------------------------------------
 lv_rbm_90f1a                         EQU  090F1AH   ; 2 byte(s)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x90f1c [ram]  W:{NVM_Restore_s5dc,Reset_RBM_Ctrs,Reset_RBM_Soft}
-; R:{Calc_RBM_Ratio_Tmp,Reset_RBM_Soft}
-; ------------------------------------------------------------
 lv_rbm_90f1c                         EQU  090F1CH   ; 2 byte(s)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x90f1e [ram]  W:{Reset_RBM_Full,Reset_RBM_Soft}  R:{-}
-; ------------------------------------------------------------
 lv_rbm_90f1e                         EQU  090F1EH   ; 1 byte(s)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x90f20 [ram]
-; W:{Calc_RBM_DriveCond,NVM_Restore_s5dc,RBM_Inc_IgnCyc_Ctr,Reset_RBM_Ctrs,Reset_RBM_Soft}
-; R:{Calc_RBM_DriveCond,Calc_RBM_Ratio_Tmp,Calc_TI_WUP,RBM_Inc_IgnCyc_Ctr,Reset_RBM_Soft}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_mg_per_stk input=maf_hb "axis: MAF_HB"
 sstm_lm_6_4                       EQU  090F20H   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_ti_wup__n__maf, ip_ti_wup_at__n__maf
 sstm_lm_6_4_pts                          EQU  090F21H   ; 1 byte(s)  [OpenGK inferred axis] sstm_lm_6_4_pts (from ip_ti_wup__n__maf, ip_ti_wup_at__n__maf)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x90f22 [ram]
-; W:{Calc_RBM_DriveCond,NVM_Restore_s5dc,RBM_Inc_IgnCyc_Ctr,Reset_RBM_Ctrs,Reset_RBM_Soft}
-; R:{Calc_RBM_DriveCond,Calc_RBM_Ratio_Tmp,RBM_Inc_IgnCyc_Ctr,Reset_RBM_Soft}
-; ------------------------------------------------------------
 lv_rbm_90f22                         EQU  090F22H   ; 2 byte(s)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x90f24 [ram]
-; W:{Calc_RBM_DriveCond,RBM_Inc_IgnCyc_Ctr,Reset_RBM_Full,Reset_RBM_Soft}
-; R:{Calc_RBM_DriveCond,RBM_Inc_IgnCyc_Ctr}
-; ------------------------------------------------------------
 lv_rbm_90f24                         EQU  090F24H   ; 1 byte(s)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90f29 [ram]  W:{-}  R:{Acq_TIA_Mes,Acq_TIA_TCO_Inputs}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=16 conv=cv_v_2 input=v_tia "axis: V_TIA"
 sst_utal_kf_tal                       EQU  090F29H   ; 17 byte(s)  axis: length byte + 16 breakpoints; used by ip_tia__vtia
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x90f3a [ram]  W:{-}  R:{Calc_TOil_Model}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=4 conv=cv_rpm input=n_32 "axis: N_32"
 ldp_n_32__toil_mdl             EQU  090F3AH   ; 5 byte(s)  axis: length byte + 4 breakpoints; used by ip_toil_mdl__n_32__maf
 ldp_n_32__toil_mdl_pts                   EQU  090F3BH   ; 1 byte(s)  [OpenGK inferred axis] ldp_n_32__toil_mdl_pts (from ip_toil_mdl__n_32__maf)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x90f3f [ram]  W:{-}  R:{Calc_TOil_Model}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=4 conv=cv_mg_per_stk input=maf_hb "axis: MAF_HB"
 ldp_maf__toil_mdl             EQU  090F3FH   ; 5 byte(s)  axis: length byte + 4 breakpoints; used by ip_toil_mdl__n_32__maf
 ldp_maf__toil_mdl_pts                    EQU  090F40H   ; 1 byte(s)  [OpenGK inferred axis] ldp_maf__toil_mdl_pts (from ip_toil_mdl__n_32__maf)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90f4b [ram]  W:{-}  R:{Calc_Mis_FadeOut_TPS}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_degtps input=tps "axis: TPS"
 ldp_tps__tps_grd_max_er             EQU  090F4BH   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_tps_grd_max_er__tps
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90f52 [ram]  W:{-}  R:{Acq_TPS_Mes_Mon}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_rpm input=n_32 "axis: N_32"
 ldp_n_32__tps_sub_diag                    EQU  090F52H   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_tps_sub_diag
 ldp_n_32__tps_sub_diag_pts               EQU  090F53H   ; 1 byte(s)  [OpenGK inferred axis] ldp_n_32__tps_sub_diag_pts (from ip_tps_sub_diag)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x90f5b [ram]  W:{Trap_Inj_Update}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_rpm input=n_32 "axis: N_32"
 ldp_n_32__tq_add_ch                      EQU  090F5BH   ; 1 byte(s)
 ldp_n_32__tq_add_ch_pts                  EQU  090F5CH   ; 1 byte(s)  [OpenGK inferred axis] ldp_n_32__tq_add_ch_pts (from ip_tq_add_ch)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x90f64 [ram]  W:{Trap_Inj_Update}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_rpm input=n_32 "axis: N_32"
 ldp_n_32__tq_add_ch_is                      EQU  090F64H   ; 1 byte(s)
 ldp_n_32__tq_add_ch_is_pts               EQU  090F65H   ; 1 byte(s)  [OpenGK inferred axis] ldp_n_32__tq_add_ch_is_pts (from ip_tq_add_ch_is)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90f6d [ram]  W:{-}  R:{Calc_TQ_Add_Tra}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_rpm input=n_32 "axis: N_32"
 ldp_n_32_tq_add_tra                EQU  090F6DH   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_tq_add_tra__n_32
 
@@ -28533,62 +27926,35 @@ ldp_n_32_tq_add_tra                EQU  090F6DH   ; 9 byte(s)  axis: length byte
 ldp_n_grd_tq_i_is                            EQU  090F76H   ; 2 byte(s)
 ldp_n_grd_tq_i_is_pts                    EQU  090F77H   ; 1 byte(s)  [OpenGK inferred axis] ldp_n_grd_tq_i_is_pts (from ip_tq_i_is)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90f7a [ram]  W:{-}  R:{CCP_Store_Resume,CCP_Load_Resume}
-; ------------------------------------------------------------
 ccp_90f7a                            EQU  090F7AH   ; 2 byte(s)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90f7c [ram]  W:{-}  R:{CCP_Store_Resume,CCP_Load_Resume}
-; ------------------------------------------------------------
 ccp_90f7c                            EQU  090F7CH   ; 2 byte(s)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90f7e [ram]  W:{-}  R:{CCP_Store_Resume,CCP_Load_Resume}
-; ------------------------------------------------------------
 ccp_90f7e                            EQU  090F7EH   ; 2 byte(s)
 ;@a2l AXIS UBYTE n=6 conv=cv_degc_3 input=tia "axis: TIA"
 ldp_tia__tq_loss_acc  EQU  090F7FH   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_tq_loss_acc_0__tia__lv_prs_acc
 ldp_tia__tq_loss_acc_pts                 EQU  090F80H   ; 1 byte(s)  [OpenGK inferred axis] ldp_tia__tq_loss_acc_pts (from ip_tq_loss_acc_0__tia__lv_prs_acc)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90f86 [ram]  W:{-}  R:{Calc_TQ_Loss_Acc}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=2 conv=cv_none "axis: LV_PRS_ACC"
 ldp_lv_prs_acc__tq_loss_acc  EQU  090F86H   ; 3 byte(s)  axis: length byte + 2 breakpoints; used by ip_tq_loss_acc_0__tia__lv_prs_acc
 ldp_lv_prs_acc__tq_loss_acc_pts          EQU  090F87H   ; 1 byte(s)  [OpenGK inferred axis] ldp_lv_prs_acc__tq_loss_acc_pts (from ip_tq_loss_acc_0__tia__lv_prs_acc)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90f89 [ram]  W:{-}  R:{Calc_TQ_Loss_Acc}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_degc_3 input=tia "axis: TIA"
 ldp_tia__tq_loss_acc_1         EQU  090F89H   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_tq_loss_acc_1__tia__acp
 ldp_tia__tq_loss_acc_1_pts               EQU  090F8AH   ; 1 byte(s)  [OpenGK inferred axis] ldp_tia__tq_loss_acc_1_pts (from ip_tq_loss_acc_1__tia__acp)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90f90 [ram]  W:{-}  R:{Calc_TQ_Loss_Acc}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_kpa input=acp "axis: ACP"
 ldp_acp__tq_loss_acc_1         EQU  090F90H   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_tq_loss_acc_1__tia__acp
 ldp_acp__tq_loss_acc_1_pts               EQU  090F91H   ; 1 byte(s)  [OpenGK inferred axis] ldp_acp__tq_loss_acc_1_pts (from ip_tq_loss_acc_1__tia__acp)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90f97 [ram]  W:{-}  R:{Calc_TQ_Loss_Acc}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_rpm input=n_32 "axis: N_32"
 ldp_n_32__tq_loss_acc                 EQU  090F97H   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_tq_loss_acc_fac
 ldp_tco_tq_loss_lim_pts                  EQU  090F9FH   ; 1 byte(s)  [OpenGK inferred axis] ldp_tco_tq_loss_lim_pts (from ip_tq_loss_lim)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x90fa7 [ram]  W:{Trap_Inj_Update}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_degc_11 input=toil_gb_inter "axis: TOIL_GB_INTER"
 ldp_toil_gb_inter_ip_tq_loss_trans_at                      EQU  090FA7H   ; 1 byte(s)
 ldp_toil_gb_inter_ip_tq_loss_trans_at_pts EQU  090FA8H   ; 1 byte(s)  [OpenGK inferred axis] ldp_toil_gb_inter_ip_tq_loss_trans_at_pts (from ip_tq_loss_trans_at)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x90fb0 [ram]  W:{Trap_Inj_Update}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_rpm input=n_32 "axis: N_32"
 ldp_n_32_ip_tq_loss_trans_at                      EQU  090FB0H   ; 2 byte(s)
 ldp_n_32_ip_tq_loss_trans_at_pts         EQU  090FB1H   ; 1 byte(s)  [OpenGK inferred axis] ldp_n_32_ip_tq_loss_trans_at_pts (from ip_tq_loss_trans_at)
@@ -28596,309 +27962,159 @@ ldp_tco_tq_st_pts                        EQU  090FB8H   ; 1 byte(s)  [OpenGK inf
 ldp_tco__tqfr_add_pts                    EQU  090FBBH   ; 1 byte(s)  [OpenGK inferred axis] ldp_tco__tqfr_add_pts (from ip_tqfr_add)
 ldp_toil__tqfr_add_pts                   EQU  090FC4H   ; 1 byte(s)  [OpenGK inferred axis] ldp_toil__tqfr_add_pts (from ip_tqfr_add)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x90fd6 [ram]  W:{Trap_Inj_Update}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=12 conv=cv_rpm input=n_32 "axis: N_32"
 ldpm_n_32__tqi_min_pu                      EQU  090FD6H   ; 1 byte(s)
 ldpm_n_32__tqi_min_pu_pts                EQU  090FD7H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_n_32__tqi_min_pu_pts (from ip_tqi_min_pu, ip_tqi_min_req_pu)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x90fe3 [ram]  W:{Trap_Inj_Update}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=4 conv=cv_degc_3 input=tco "axis: TCO"
 ldpm_tco__tqi_min_pu                      EQU  090FE3H   ; 2 byte(s)
 ldpm_tco__tqi_min_pu_pts                 EQU  090FE4H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_tco__tqi_min_pu_pts (from ip_tqi_min_pu, ip_tqi_min_req_pu)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x90fe8 [ram]  W:{-}  R:{IGC_Dur_Arm_2,IGC_Dur_Arm_6}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_rpm input=n_32 "axis: N_32"
 ldp_n_v_efc_lsh_ctl    EQU  090FE8H   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_v_efc_lsh_up_ctl__n__teg_dyn
 ldp_n_v_efc_lsh_ctl_pts                  EQU  090FE9H   ; 1 byte(s)  [OpenGK inferred axis] ldp_n_v_efc_lsh_ctl_pts (from ip_v_efc_lsh_up_ctl__n__teg_dyn)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x90fef [ram]  W:{-}  R:{Calc_LSH_Up_Init}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_degc_3 input=temp_ls_ini "axis: TEMP_LS_INI"
 ldp_temp_ls_ini_v_efc_lsh_ini   EQU  090FEFH   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_v_efc_lsh_up_ini__temp_ls_ini
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90ff6 [ram]  W:{-}  R:{Diag_Cat_Eff_Main}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_rpm input=n_32 "axis: N_32"
 ldpm_n_34                         EQU  090FF6H   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_vls_cat_int_max_at__n__maf, ip_vls_cat_int_max_mt__n__maf
 ldpm_n_34_pts                            EQU  090FF7H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_n_34_pts (from ip_vls_cat_int_max_at__n__maf, ip_vls_cat_int_max_mt__n__maf)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x90ffd [ram]  W:{-}  R:{Diag_Cat_Eff_Main}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_mg_per_tdc_2 "axis: MAF"
 ldpm_maf_11                       EQU  090FFDH   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_vls_cat_int_max_at__n__maf, ip_vls_cat_int_max_mt__n__maf
 ldpm_maf_11_pts                          EQU  090FFEH   ; 1 byte(s)  [OpenGK inferred axis] ldpm_maf_11_pts (from ip_vls_cat_int_max_at__n__maf, ip_vls_cat_int_max_mt__n__maf)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x91000 [ram]  W:{-}  R:{CC14INT_handler,EngCrank_ArmTimingCapture}
-; ------------------------------------------------------------
 lv_crank_91000                       EQU  091000H   ; 1 byte(s)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x91001 [ram]  W:{-}  R:{EngCrank_ArmTimingCapture}
-; ------------------------------------------------------------
 lv_crank_91001                       EQU  091001H   ; 1 byte(s)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x91002 [ram]  W:{-}  R:{CC26INT_handler}
-; ------------------------------------------------------------
 lv_maf_91002                         EQU  091002H   ; 1 byte(s)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x91004 [ram]  W:{-}  R:{Calc_Lam_Dly_PI}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=4 conv=cv_rpm input=n_32 "axis: N_32"
 ldp_n_32_ip_vls_sp_dly              EQU  091004H   ; 5 byte(s)  axis: length byte + 4 breakpoints; used by ip_vls_sp_dly__n__maf
 ldp_n_32_ip_vls_sp_dly_pts               EQU  091005H   ; 1 byte(s)  [OpenGK inferred axis] ldp_n_32_ip_vls_sp_dly_pts (from ip_vls_sp_dly__n__maf)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x91009 [ram]  W:{-}  R:{Calc_Lam_Dly_PI}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=4 conv=cv_mg_per_stk input=maf_hb "axis: MAF_HB"
 ldp_maf_ip_vls_sp_dly              EQU  091009H   ; 5 byte(s)  axis: length byte + 4 breakpoints; used by ip_vls_sp_dly__n__maf
 ldp_maf_ip_vls_sp_dly_pts                EQU  09100AH   ; 1 byte(s)  [OpenGK inferred axis] ldp_maf_ip_vls_sp_dly_pts (from ip_vls_sp_dly__n__maf)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x9100e [ram]  W:{-}  R:{Calc_VS_RR}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_km_per_h input=vs_rr "axis: VS_RR"
 ldp_vs_rr_ip_wheel_grd_mmv_thd        EQU  09100EH   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_wheel_grd_mmv_thd__vs_rr
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x91010 [ram]  W:{Trap_Inj_Update}  R:{-}
-; ------------------------------------------------------------
 g_91010                              EQU  091010H   ; 2 byte(s)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x91017 [ram]  W:{Trap_Inj_Update}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=16 conv=cv_degcrk_11 "axis: ldpm_iga_dif__eff_iga"
 ldpm_iga_dif__eff_iga                      EQU  091017H   ; 1 byte(s)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x9101c [ram]  W:{Trap_Inj_Update}  R:{-}
-; ------------------------------------------------------------
 g_9101c                              EQU  09101CH   ; 2 byte(s)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x91028 [ram]  W:{Trap_Inj_Update}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_rpm input=n_32 "axis: N_32"
 ldpm_n_32_1_extd                      EQU  091028H   ; 1 byte(s)
 ldpm_n_32_1_extd_pts                     EQU  091029H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_n_32_1_extd_pts (from ipm_teg_1)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x91031 [ram]  W:{Trap_Inj_Update}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_mg_per_stk input=maf_hb "axis: MAF_HB"
 ldpm_maf_1_extd                      EQU  091031H   ; 2 byte(s)
 ldpm_maf_1_extd_pts                      EQU  091032H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_maf_1_extd_pts (from ipm_teg_1)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x9103c [ram]  W:{Trap_Inj_Update}  R:{-}
-; ------------------------------------------------------------
 g_9103c                              EQU  09103CH   ; 2 byte(s)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x91042 [ram]  W:{Trap_Inj_Update}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=6 conv=cv_kg_per_h_2 input=maf_kgh "axis: MAF_KGH"
 ldpm_maf_kgh_1_extd                      EQU  091042H   ; 2 byte(s)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x91050 [ram]  W:{Trap_Inj_Update}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=2 conv=cv_kg_per_h_2 input=maf_kgh "axis: MAF_KGH"
 ldpm_maf_kgh_4_extd                      EQU  091050H   ; 2 byte(s)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x91056 [ram]  W:{Trap_Inj_Update}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=6 conv=cv_kg_per_h_2 input=maf_kgh "axis: MAF_KGH"
 ldpm_maf_kgh_3_extd                      EQU  091056H   ; 2 byte(s)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x910b4 [ram]  W:{-}  R:{CAN1_Init}
-; ------------------------------------------------------------
 can_910b4                            EQU  0910B4H   ; 2 byte(s)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x910b6 [ram]  W:{-}  R:{CAN1_Init}
-; ------------------------------------------------------------
 can_910b6                            EQU  0910B6H   ; 3 byte(s)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x910bc [ram]  W:{Trap_Inj_Update}  R:{-}
-; ------------------------------------------------------------
 g_910bc                              EQU  0910BCH   ; 2 byte(s)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x910be [ram]  W:{-}  R:{Calc_AirPath_Sp,Calc_Map_Drv1}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=16 conv=cv_none_16 input=pq_estim "axis: PQ_ESTIM"
 ldpm_pq_estim_id_maf_fac_ofs                       EQU  0910BEH   ; 17 byte(s)  axis: length byte + 16 breakpoints
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x910ce [ram]  W:{Reset_Adaptive_LearnedValues}  R:{-}
-; ------------------------------------------------------------
 g_910ce                              EQU  0910CEH   ; 1 byte(s)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x910da [ram]  W:{OBD_Readiness_Grp4}  R:{OBD_Readiness_Grp4}
-; ------------------------------------------------------------
 obd_910da                            EQU  0910DAH   ; 1 byte(s)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x910e0 [ram]  W:{Trap_Inj_Update}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=13 conv=cv_none_19 input=eff_scc_sp "axis: EFF_SCC_SP"
 ldp_eff_scc_sp__nr_pat_scc                      EQU  0910E0H   ; 1 byte(s)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x910e8 [ram]  W:{OBD_Readiness_Grp4}  R:{OBD_Readiness_Grp4}
-; ------------------------------------------------------------
 obd_910e8                            EQU  0910E8H   ; 3 byte(s)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x910fc [ram]  W:{-}  R:{DiagCP_SetActive}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=6 conv=cv_none_30 input=maf_kgh "axis: MAF_KGH"
 ldpm_maf_kgh_vls_cycnr                     EQU  0910FCH   ; 7 byte(s)  axis: length byte + 6 breakpoints
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x9110a [ram]  W:{-}  R:{Calc_TI_FL,Calc_TPS_GRD_SAM}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=16 conv=cv_rpm_3 input=n "axis: N"
 sstm_n_2_3                   EQU  09110AH   ; 17 byte(s)  axis: length byte + 16 breakpoints; used by ip_ti_fl__n__amp
 sstm_n_2_3_pts                           EQU  09110CH   ; 1 byte(s)  [OpenGK inferred axis] sstm_n_2_3_pts (from ip_ti_fl__n__amp)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x91126 [ram]  W:{Trap_Inj_Update}  R:{-}
-; ------------------------------------------------------------
 g_91126                              EQU  091126H   ; 2 byte(s)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x9112c [ram]  W:{Trap_Inj_Update}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=6 conv=cv_none_21 input=lamb_sp "axis: LAMB_SP"
 ldp_lamb_sp__add_teg_exo                      EQU  09112CH   ; 2 byte(s)
 ldp_lamb_sp__add_teg_exo_pts             EQU  09112EH   ; 1 byte(s)  [OpenGK inferred axis] ldp_lamb_sp__add_teg_exo_pts (from ip_add_teg_exo)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x9113a [ram]  W:{Trap_Inj_Update}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=6 conv=cv_kg_per_h_2 input=maf_kgh "axis: MAF_KGH"
 ldp_maf_kgh__add_teg_exo                      EQU  09113AH   ; 2 byte(s)
 ldp_maf_kgh__add_teg_exo_pts             EQU  09113CH   ; 2 byte(s)  [OpenGK inferred axis] ldp_maf_kgh__add_teg_exo_pts (from ip_add_teg_exo)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x91148 [ram]  W:{Trap_Inj_Update}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=2 conv=cv_mg_per_stk_5 "axis: MFF_SP_S_1 (conversion unknown: raw values)"
 ldpm_mff_sp_s_1_extd                      EQU  091148H   ; 2 byte(s)
 ldpm_mff_sp_s_1_extd_pts                 EQU  09114AH   ; 1 byte(s)  [OpenGK inferred axis] ldpm_mff_sp_s_1_extd_pts (from ip_add_teg_exo_s, ip_teg_s_1)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x9114e [ram]  W:{Trap_Inj_Update}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=6 conv=cv_kg_per_h_2 input=maf_kgh "axis: MAF_KGH"
 ldp_maf_kgh__add_teg_stat_scc                      EQU  09114EH   ; 2 byte(s)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x9115c [ram]  W:{-}  R:{Calc_Prs_Up_Thr}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=4 conv=cv_kg_per_h_2 input=maf_thr "axis: MAF_THR"
 ldp_maf_thr_ip_amp_dec                         EQU  09115CH   ; 5 byte(s)  axis: length byte + 4 breakpoints; used by ip_amp_dec
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x91166 [ram]  W:{-}  R:{Calc_HFM_TimeConst}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=4 conv=cv_none_16 input=pq "axis: PQ"
 ldpm_pq__ar_red                          EQU  091166H   ; 5 byte(s)  axis: length byte + 4 breakpoints; used by ip_ar_red_i_rel_1__n__pq, ip_ar_red_p_rel_1__n__pq
 ldpm_pq__ar_red_pts                      EQU  091168H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_pq__ar_red_pts (from ip_ar_red_i_rel_1__n__pq, ip_ar_red_p_rel_1__n__pq)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x91170 [ram]  W:{Trap_Inj_Update}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=16 conv=cv_pct input=opg_av_isa "axis: OPG_AV_ISA"
 ldp_opg_av_isa_ip_ar_red_isa                      EQU  091170H   ; 2 byte(s)
 ldp_opg_av_isa_ip_ar_red_isa_pts         EQU  091172H   ; 1 byte(s)  [OpenGK inferred axis] ldp_opg_av_isa_ip_ar_red_isa_pts (from ip_ar_red_isa)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x91192 [ram]  W:{Trap_Inj_Update}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=8 conv=cv_rpm_3 input=n "axis: N"
 ldpm_n_ar_red_isa                      EQU  091192H   ; 2 byte(s)
 ldpm_n_ar_red_isa_pts                    EQU  091194H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_n_ar_red_isa_pts (from ip_ar_red_isa, ip_ar_red_thr, ip_opg_sp_mdl_bas_isa)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x911a4 [ram]  W:{Trap_Inj_Update}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=16 conv=cv_degtps_2 input=tps_seg "axis: TPS_SEG"
 ldp_tps_seg_ip_ar_red_thr                      EQU  0911A4H   ; 2 byte(s)
 ldp_tps_seg_ip_ar_red_thr_pts            EQU  0911A6H   ; 1 byte(s)  [OpenGK inferred axis] ldp_tps_seg_ip_ar_red_thr_pts (from ip_ar_red_thr)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x911c6 [ram]  W:{-}  R:{CanPurge_Calc_PWM}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=12 conv=cv_kg_per_h input=flow_cor_cps "axis: FLOW_COR_CPS"
 ldp_flow_cor_cps_ip_cppwm    EQU  0911C6H   ; 13 byte(s)  axis: length byte + 12 breakpoints; used by ip_cppwm__flow_cor_cps__prs_cps
 ldp_flow_cor_cps_ip_cppwm_pts            EQU  0911C8H   ; 1 byte(s)  [OpenGK inferred axis] ldp_flow_cor_cps_ip_cppwm_pts (from ip_cppwm__flow_cor_cps__prs_cps)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x911e0 [ram]  W:{-}  R:{CanPurge_Calc_PWM}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=16 conv=cv_hpa_4 input=prs_cps "axis: PRS_CPS"
 ldpm_prs_cps_ip_cppwm                             EQU  0911E0H   ; 17 byte(s)  axis: length byte + 16 breakpoints; used by ip_cppwm__flow_cor_cps__prs_cps, ip_maf_cps__prs_cps
 ldpm_prs_cps_ip_cppwm_pts                EQU  0911E2H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_prs_cps_ip_cppwm_pts (from ip_cppwm__flow_cor_cps__prs_cps)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x911ee [ram]  W:{Trap_Inj_Update}  R:{-}
-; ------------------------------------------------------------
 g_911ee                              EQU  0911EEH   ; 2 byte(s)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x91202 [ram]  W:{-}  R:{Calc_Lam_Dly_PI}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=6 conv=cv_none_30 input=maf_kgh "axis: MAF_KGH"
 ldp_maf_kgh_ip_crlc_dly_i             EQU  091202H   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_crlc_dly_i__maf_kgh
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x91210 [ram]  W:{-}  R:{Calc_HFM_TimeConst}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=6 conv=cv_none_17 "axis: T_SEG_T_1_RATIO"
 ldp_t_seg_t_1_ratio_crlc_hfm       EQU  091210H   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_crlc_hfm__t_seg_t_1_ratio
 
-; ------------------------------------------------------------
-; RAM/paged global @0x9122c [ram]  W:{Trap_Inj_Update}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=6 conv=cv_kg_per_h_2 input=maf_kgh "axis: MAF_KGH"
 ldpm_maf_kgh_2_extd                      EQU  09122CH   ; 2 byte(s)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x9123a [ram]  W:{-}  R:{Calc_Drv0_Er_Osc}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=6 conv=cv_mg_per_stk_2 "axis: MAF"
 ldp_maf_drv0_er_thd_osc      EQU  09123AH   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_drv0_er_thd_osc__n_32__maf
 ldp_maf_drv0_er_thd_osc_pts              EQU  09123CH   ; 1 byte(s)  [OpenGK inferred axis] ldp_maf_drv0_er_thd_osc_pts (from ip_drv0_er_thd_osc__n_32__maf)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x91248 [ram]  W:{-}  R:{Calc_ER_Std}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=8 conv=cv_1_per_s2_2 input=drv1_er_stnd "axis: DRV1_ER_STND"
 ldp_drv1_er_stnd_ip_drv1_er_seg_dly   EQU  091248H   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_drv1_er_seg_dly__drv1_er_stnd
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x9125a [ram]  W:{-}  R:{DiagCP_Acq_Dtp}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=6 conv=cv_v_8 input=v_dtp "axis: V_DTP"
 ldp_v_dtp_ip_dtp                      EQU  09125AH   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_dtp__v_dtp
 
@@ -28908,48 +28124,27 @@ ldp_v_dtp_ip_dtp                      EQU  09125AH   ; 7 byte(s)  axis: length b
 ;@a2l AXIS UWORD n=16 conv=cv_none_31 "axis: LAMB_DIF"
 ldp_lamb_dif__eff_lamb                         EQU  091268H   ; 17 byte(s)  axis: length byte + 16 breakpoints; used by ip_eff_lamb__lamb_dif
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x9128a [ram]  W:{-}  R:{Calc_Prs_Up_Thr}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=8 conv=cv_mg_per_stk_2 "axis: MAF"
 ldpm_maf__eff_vol_cor                    EQU  09128AH   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_eff_tco_fac__n_32__maf, ip_eff_tia_fac__n_32__maf
 ldpm_maf__eff_vol_cor_pts                EQU  09128CH   ; 1 byte(s)  [OpenGK inferred axis] ldpm_maf__eff_vol_cor_pts (from ip_eff_tco_fac__n_32__maf, ip_eff_tia_fac__n_32__maf)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x9129c [ram]  W:{-}  R:{Calc_Prs_Up_Thr}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=12 conv=cv_rpm_3 input=n "axis: N"
 ldpm_n_eff_vol                           EQU  09129CH   ; 13 byte(s)  axis: length byte + 12 breakpoints; used by ip_eff_vol_ofs__n__vo, ip_eff_vol_slop__n__vo
 ldpm_n_eff_vol_pts                       EQU  09129EH   ; 1 byte(s)  [OpenGK inferred axis] ldpm_n_eff_vol_pts (from ip_eff_vol_ofs__n__vo, ip_eff_vol_slop__n__vo)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x912b6 [ram]  W:{-}  R:{Calc_Prs_Up_Thr}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=6 conv=cv_hpa input=amp_ad "axis: AMP_AD"
 ldpm_amp_ad__eff_vol_amp                      EQU  0912B6H   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_eff_vol_ofs_amp__amp_ad, ip_eff_vol_slop_amp__amp_ad
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x912ba [ram]  W:{Trap_Inj_Update}  R:{-}
-; ------------------------------------------------------------
 g_912ba                              EQU  0912BAH   ; 2 byte(s)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x912c4 [ram]  W:{-}  R:{Calc_ER_Std}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=8 conv=cv_mg_per_stk_2 "axis: MAF"
 ldp_maf_ip_er_std_thd           EQU  0912C4H   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_er_std_thd__maf__n_32
 ldp_maf_ip_er_std_thd_pts                EQU  0912C6H   ; 1 byte(s)  [OpenGK inferred axis] ldp_maf_ip_er_std_thd_pts (from ip_er_std_thd__maf__n_32)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x912d6 [ram]  W:{-}  R:{CanPurge_Calc_PWM}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=6 conv=cv_hpa input=amp "axis: AMP"
 ldp_amp_ip_fac_amp_cp                 EQU  0912D6H   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_fac_amp_cp__amp
 ldpm_n_1_thro_pts                        EQU  0912E6H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_n_1_thro_pts (from ip_fac_amp_opg_st_isa, ip_opg_rel_st_isa_at, ip_opg_rel_st_isa_mt, ip_opg_sp_st_isa)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x912ee [ram]  W:{Trap_Inj_Update}  R:{-}
-; ------------------------------------------------------------
 g_912ee                              EQU  0912EEH   ; 2 byte(s)
 
 ; ------------------------------------------------------------
@@ -28959,45 +28154,24 @@ g_912ee                              EQU  0912EEH   ; 2 byte(s)
 ldp_amp_ip_fac_amp_opg_st_isa                            EQU  0912F6H   ; 2 byte(s)
 ldp_amp_ip_fac_amp_opg_st_isa_pts        EQU  0912F8H   ; 1 byte(s)  [OpenGK inferred axis] ldp_amp_ip_fac_amp_opg_st_isa_pts (from ip_fac_amp_opg_st_isa)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x91304 [ram]  W:{-}  R:{Calc_AR_Red}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=6 conv=cv_none_16 input=pq "axis: PQ"
 ldp_pq__fac_ar_red_cor              EQU  091304H   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_fac_ar_red_cor__pq
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x91312 [ram]  W:{-}  R:{Calc_Lam_Dly_PI}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=6 conv=cv_none_30 input=maf_kgh "axis: MAF_KGH"
 ldp_maf_kgh_ip_fac_dly_p              EQU  091312H   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_fac_dly_p__maf_kgh
 
-; ------------------------------------------------------------
-; RAM/paged global @0x91332 [ram]  W:{Trap_Inj_Update}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=6 conv=cv_none_21 input=lamb_sp "axis: LAMB_SP"
 ldp_lamb_sp__fac_lamb_teg                      EQU  091332H   ; 2 byte(s)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x91340 [ram]  W:{-}  R:{Calc_prs_ex_c47b}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=6 conv=cv_kg_per_h_2 "axis: MAF_THR_1"
 ldp_maf_thr                        EQU  091340H   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_fac_load
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x9134e [ram]  W:{-}  R:{Calc_LSH_Down_OBD2_Temp}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=6 conv=cv_kg_per_h_2 input=maf_kgh "axis: MAF_KGH"
 ldp_maf_kgh__fac_maf_lsh_down                EQU  09134EH   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_fac_maf_lsh_down
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x9135c [ram]  W:{-}  R:{Calc_LSH_Up_OBD2_Temp}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=6 conv=cv_kg_per_h_2 input=maf_kgh "axis: MAF_KGH"
 ldp_maf_kgh__fac_maf_lsh_up                  EQU  09135CH   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_fac_maf_lsh_up
 
-; ------------------------------------------------------------
-; RAM/paged global @0x9136a [ram]  W:{Trap_Inj_Update}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=8 conv=cv_none_32 input=n_sp_is_ratio "axis: N_SP_IS_RATIO"
 ldp_n_sp_is_ratio                      EQU  09136AH   ; 2 byte(s)
 
@@ -29008,23 +28182,14 @@ ldp_n_sp_is_ratio                      EQU  09136AH   ; 2 byte(s)
 ldp_t_ast__fac_n_grd_is                            EQU  09137CH   ; 2 byte(s)
 ldp_t_ast__fac_n_grd_is_pts              EQU  09137EH   ; 1 byte(s)  [OpenGK inferred axis] ldp_t_ast__fac_n_grd_is_pts (from ip_fac_n_grd_is)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x9138e [ram]  W:{-}  R:{Calc_TQ_DIF_P_D_IS}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=4 conv=cv_nm_4 input=tq_add_ch "axis: TQ_ADD_CH"
 ldp_tq_add_ch             EQU  09138EH   ; 5 byte(s)  axis: length byte + 4 breakpoints; used by ip_fac_p_d_fast_tco_is
 ldp_tq_add_ch_pts                        EQU  091390H   ; 1 byte(s)  [OpenGK inferred axis] ldp_tq_add_ch_pts (from ip_fac_p_d_fast_tco_is)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x91398 [ram]  W:{-}  R:{Calc_TQ_DIF_P_D_IS}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=6 conv=cv_nm_4 input=tq_dif_p_d_is "axis: TQ_DIF_P_D_IS"
 ldp_tq_dif_p_d_is             EQU  091398H   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_fac_p_d_slow_tco_is
 ldp_tq_dif_p_d_is_pts                    EQU  09139AH   ; 1 byte(s)  [OpenGK inferred axis] ldp_tq_dif_p_d_is_pts (from ip_fac_p_d_slow_tco_is)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x913a6 [ram]  W:{-}  R:{Calc_prs_ex_c47b}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=8 conv=cv_hpa input=amp "axis: AMP"
 ldp_amp                      EQU  0913A6H   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_fac_prs_ex
 
@@ -29035,23 +28200,14 @@ ldp_amp                      EQU  0913A6H   ; 9 byte(s)  axis: length byte + 8 b
 sstm_ti_4_3                              EQU  0913B8H   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_fac_soi_ivvt__n_32__ti_mv, ip_soi__n__ti_mv
 sstm_ti_4_3_pts                          EQU  0913BAH   ; 1 byte(s)  [OpenGK inferred axis] sstm_ti_4_3_pts (from ip_fac_soi_ivvt__n_32__ti_mv, ip_soi__n__ti_mv)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x913c6 [ram]  W:{Trap_Inj_Update}  R:{-}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=2 conv=cv_deg "axis: EOI_DUI_PO (conversion unknown: raw values)"
 ldpm_eoi_dui_po_1_extd                              EQU  0913C6H   ; 1 byte(s)
 ldpm_eoi_dui_po_1_extd_pts               EQU  0913C8H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_eoi_dui_po_1_extd_pts (from ip_fac_teg_dui_s, ip_fac_teg_exo_dui)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x913cc [ram]  W:{Trap_Inj_Update}  R:{-}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=2 conv=cv_mg_per_tdc_3 "axis: MFF_SP_2_DUI (conversion unknown: raw values)"
 ldpm_mff_sp_2_dui_1_extd                              EQU  0913CCH   ; 2 byte(s)
 ldpm_mff_sp_2_dui_1_extd_pts             EQU  0913CEH   ; 1 byte(s)  [OpenGK inferred axis] ldpm_mff_sp_2_dui_1_extd_pts (from ip_fac_teg_dui_s, ip_fac_teg_exo_dui)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x913d2 [ram]  W:{Trap_Inj_Update}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=8 conv=cv_hpa input=map_amp_dif "axis: MAP_AMP_DIF"
 ldp_map_amp_dif__fac_ti_vo_wup                      EQU  0913D2H   ; 2 byte(s)
 ldp_map_amp_dif__fac_ti_vo_wup_pts       EQU  0913D4H   ; 1 byte(s)  [OpenGK inferred axis] ldp_map_amp_dif__fac_ti_vo_wup_pts (from ip_fac_ti_vo_wup)
@@ -29062,9 +28218,6 @@ ldp_map_amp_dif__fac_ti_vo_wup_pts       EQU  0913D4H   ; 1 byte(s)  [OpenGK inf
 ;@a2l AXIS UWORD n=8 conv=cv_ms input=tib "axis: TIB"
 ldp_tib_ip_fac_tib_cor                            EQU  0913E4H   ; 1 byte(s)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x913f6 [ram]  W:{Trap_Inj_Update}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=6 conv=cv_s input=t_ast "axis: T_AST"
 ldp_t_ast__fac_tq_add_ch                      EQU  0913F6H   ; 1 byte(s)
 ldp_t_ast__fac_tq_add_ch_pts             EQU  0913F8H   ; 1 byte(s)  [OpenGK inferred axis] ldp_t_ast__fac_tq_add_ch_pts (from ip_fac_tq_add_ch)
@@ -29077,9 +28230,6 @@ ldp_pv_av_h_fac_tq_req_driv_at_pts       EQU  091458H   ; 1 byte(s)  [OpenGK inf
 ldp_n_fil_driv_fac_tq_driv_pas_pts       EQU  09146AH   ; 1 byte(s)  [OpenGK inferred axis] ldp_n_fil_driv_fac_tq_driv_pas_pts (from ip_fac_tq_req_driv_pas)
 ldp_pv_av_h_fac_tq_req_driv_pas_pts      EQU  09147CH   ; 1 byte(s)  [OpenGK inferred axis] ldp_pv_av_h_fac_tq_req_driv_pas_pts (from ip_fac_tq_req_driv_pas)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x9148c [ram]  W:{-}  R:{Calc_TQ_Add_Tra}
-; ------------------------------------------------------------
 ;@a2l AXIS SWORD n=6 conv=cv_nm_2 input=tq_req_dif_tra "axis: TQ_REQ_DIF_TRA"
 ldp_tq_req_dif_tra_fac_tq_tra      EQU  09148CH   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_fac_tq_tra__tq_req_dif_tra
 
@@ -29090,17 +28240,10 @@ ldp_tq_req_dif_tra_fac_tq_tra      EQU  09148CH   ; 7 byte(s)  axis: length byte
 ldpm_tib_ip_fac_wf_vo_tib_int                            EQU  09149AH   ; 1 byte(s)
 ldpm_tib_ip_fac_wf_vo_tib_int_pts        EQU  09149CH   ; 1 byte(s)  [OpenGK inferred axis] ldpm_tib_ip_fac_wf_vo_tib_int_pts (from ip_fac_wf_vo_tco_fdout)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x914ac [ram]  W:{Trap_Inj_Update}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=3 conv=cv_ms_7 input=tib_int "axis: TIB_INT"
 ldp_tib_int_ip_fac_wf_vo_tib_int                      EQU  0914ACH   ; 1 byte(s)
 ldp_tib_int_ip_fac_wf_vo_tib_int_pts     EQU  0914AEH   ; 1 byte(s)  [OpenGK inferred axis] ldp_tib_int_ip_fac_wf_vo_tib_int_pts (from ip_fac_wf_vo_tib_int_fdout)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x914b4 [ram]  W:{-}
-; R:{CPS_CPPWM_Control,Calc_FuelFlow_Lgrd,Calc_MAF_Cyl_Delay,CanPurge_Calc_Flow,CanPurge_Calc_Flow_3,CanPurge_Calc_Flow_4}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=6 conv=cv_kg_per_h_2 input=maf_cyl "axis: MAF_CYL"
 ldpm_maf_cyl_ip_rel_flow_inc_cp                     EQU  0914B4H   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_fuel_flow_lgrd_neg_cp__maf_cyl, ip_fuel_flow_lgrd_pos_cp__maf_cyl, ip_rel_flow_dec_cp__maf_cyl, ip_rel_flow_inc_cp__maf_cyl, ip_t_dly_cp__maf_cyl
 
@@ -29111,104 +28254,59 @@ ldpm_maf_cyl_ip_rel_flow_inc_cp                     EQU  0914B4H   ; 7 byte(s)  
 ldp_amp_ip_iga_bas_amp_cor                            EQU  0914C2H   ; 2 byte(s)
 ldp_amp_ip_iga_bas_amp_cor_pts           EQU  0914C4H   ; 1 byte(s)  [OpenGK inferred axis] ldp_amp_ip_iga_bas_amp_cor_pts (from ip_iga_bas_amp_cor)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x914cc [ram]  W:{-}  R:{Calc_IGA_Bas,Calc_IGA_Ref}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=8 conv=cv_none_21 input=lamb_sp "axis: LAMB_SP"
 ldpm_lamb_sp__iga                     EQU  0914CCH   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_iga_bas_lamb__lamb_sp, ip_iga_ref_lamb__lamb_sp
 ldp_vo_ip_iga_dif_min_pts                EQU  0914E0H   ; 1 byte(s)  [OpenGK inferred axis] ldp_vo_ip_iga_dif_min_pts (from ip_iga_dif_min__tco__vo)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x914e6 [ram]  W:{Trap_Inj_Update}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=16 conv=cv_degc_8 input=teg_dyn "axis: TEG_DYN"
 ldp_teg_dyn_hys                      EQU  0914E6H   ; 1 byte(s)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x9152a [ram]  W:{-}  R:{Calc_IGA_ER_Adapt}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=6 conv=cv_mg_per_stk_5 "axis: MAF (conversion unknown: raw values)"
 ldpm_maf_iga_er_ad                    EQU  09152AH   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_iga_er_ad_bol__maf__n_32, ip_iga_er_ad_tol__maf__n_32
 ldpm_maf_iga_er_ad_pts                   EQU  09152CH   ; 1 byte(s)  [OpenGK inferred axis] ldpm_maf_iga_er_ad_pts (from ip_iga_er_ad_bol__maf__n_32, ip_iga_er_ad_tol__maf__n_32)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x91538 [ram]  W:{-}  R:{Calc_IGA_ER_Adapt}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=8 conv=cv_1_per_s2_3 "axis: ER_STD_AV (conversion unknown: raw values)"
 ldpm_er_std_av_iga_er_cor                             EQU  091538H   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_iga_er_ad_cor__er_std_av, ip_iga_er_ad_cor_is__er_std_av
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x9154a [ram]  W:{-}  R:{Calc_IGA_ER_Adapt}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=8 conv=cv_mg_per_stk_5 "axis: MAF (conversion unknown: raw values)"
 ldp_maf_ip_iga_er_ad_cor_fac    EQU  09154AH   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_iga_er_ad_cor_fac__maf__n_32
 ldp_maf_ip_iga_er_ad_cor_fac_pts         EQU  09154CH   ; 1 byte(s)  [OpenGK inferred axis] ldp_maf_ip_iga_er_ad_cor_fac_pts (from ip_iga_er_ad_cor_fac__maf__n_32)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x9155c [ram]  W:{-}  R:{Calc_IGA_ST,Calc_IGA_St,Calc_TI_Base_Map}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=5 conv=cv_rpm_3 input=n "axis: N"
 sstm_n_2_5                           EQU  09155CH   ; 6 byte(s)  axis: length byte + 5 breakpoints; used by ip_ti_cst__n__tco_st, ip_ti_cst_at__n__tco_st, ip_iga_st__n__tco_st
 sstm_n_2_5_pts                           EQU  09155EH   ; 1 byte(s)  [OpenGK inferred axis] sstm_n_2_5_pts (from ip_iga_st__n__tco_st, ip_ti_cst__n__tco_st, ip_ti_cst_at__n__tco_st)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x91568 [ram]  W:{Trap_Inj_Update}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=6 conv=cv_none_19 input=eff_iga_av "axis: EFF_IGA_AV"
 ldp_eff_iga_av__int_teg                      EQU  091568H   ; 1 byte(s)
 ldp_eff_iga_av__int_teg_pts              EQU  09156AH   ; 1 byte(s)  [OpenGK inferred axis] ldp_eff_iga_av__int_teg_pts (from ip_int_teg)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x91576 [ram]  W:{Trap_Inj_Update}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=6 conv=cv_kg_per_h_2 input=maf_kgh "axis: MAF_KGH"
 ldp_maf_kgh__int_teg                      EQU  091576H   ; 2 byte(s)
 ldp_maf_kgh__int_teg_pts                 EQU  091578H   ; 1 byte(s)  [OpenGK inferred axis] ldp_maf_kgh__int_teg_pts (from ip_int_teg)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x91584 [ram]  W:{Trap_Inj_Update}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=12 conv=cv_pct input=opg_sp_isa "axis: OPG_SP_ISA"
 ldp_opg_sp_isa_ip_isapwm_isa                      EQU  091584H   ; 2 byte(s)
 ldp_opg_sp_isa_ip_isapwm_isa_pts         EQU  091586H   ; 1 byte(s)  [OpenGK inferred axis] ldp_opg_sp_isa_ip_isapwm_isa_pts (from ip_isapwm_isa)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x9159e [ram]  W:{-}  R:{Calc_TI_CatHeat}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=8 conv=cv_mg_per_stk_2 "axis: MAF"
 ldp_maf_ip_lamb_ch              EQU  09159EH   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_lamb_ch__maf__n_32
 ldp_maf_ip_lamb_ch_pts                   EQU  0915A0H   ; 1 byte(s)  [OpenGK inferred axis] ldp_maf_ip_lamb_ch_pts (from ip_lamb_ch__maf__n_32)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x915b0 [ram]  W:{-}  R:{Calc_TI_CatHeat}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=8 conv=cv_s input=t_ast "axis: T_AST"
 ldp_t_ast_ip_lamb_ch_fac         EQU  0915B0H   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_lamb_ch_fac__tco__t_ast
 ldp_t_ast_ip_lamb_ch_fac_pts             EQU  0915B2H   ; 1 byte(s)  [OpenGK inferred axis] ldp_t_ast_ip_lamb_ch_fac_pts (from ip_lamb_ch_fac__tco__t_ast)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x915c2 [ram]  W:{-}  R:{Calc_TI_CatHeat}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=8 conv=cv_mg_per_stk_2 "axis: MAF"
 ldp_maf_ip_lamb_ch_is           EQU  0915C2H   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_lamb_ch_is__maf__n_32
 ldp_maf_ip_lamb_ch_is_pts                EQU  0915C4H   ; 1 byte(s)  [OpenGK inferred axis] ldp_maf_ip_lamb_ch_is_pts (from ip_lamb_ch_is__maf__n_32)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x915d4 [ram]  W:{-}  R:{Calc_Lamb_ER_Adapt}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=2 conv=cv_1_per_s2_3 "axis: ER_STD_AV (conversion unknown: raw values)"
 ldpm_er_std_av_lamb_er_ad                             EQU  0915D4H   ; 3 byte(s)  axis: length byte + 2 breakpoints; used by ip_lamb_er_ad_cor__er_std_av, ip_lamb_er_ad_cor_is__er_std_av
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x915da [ram]  W:{-}  R:{Calc_Lamb_ER_Adapt}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=2 conv=cv_mg_per_stk_5 "axis: MAF (conversion unknown: raw values)"
 ldp_maf_ip_lamb_er_ad_cor_fac   EQU  0915DAH   ; 3 byte(s)  axis: length byte + 2 breakpoints; used by ip_lamb_er_ad_cor_fac__maf__n_32
 ldp_maf_ip_lamb_er_ad_cor_fac_pts        EQU  0915DCH   ; 1 byte(s)  [OpenGK inferred axis] ldp_maf_ip_lamb_er_ad_cor_fac_pts (from ip_lamb_er_ad_cor_fac__maf__n_32)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x915e0 [ram]  W:{-}  R:{Set_lv_cam_ad_di_ivvt_b64f}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=8 conv=cv_ohm_2 "axis: R_DIF_DOWN_LS_1"
 ldp_r_dif_down_ls_1_lshpwm_i       EQU  0915E0H   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_lshpwm_i__r_dif_down_ls_1
 
@@ -29219,21 +28317,12 @@ ldp_r_dif_down_ls_1_lshpwm_i       EQU  0915E0H   ; 9 byte(s)  axis: length byte
 ldpm_maf__thd_er                             EQU  0915F2H   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_maf_dif_max_er__maf, ip_thd_er_at, ip_thd_er_mt
 ldpm_maf__thd_er_pts                     EQU  0915F4H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_maf__thd_er_pts (from ip_thd_er_at, ip_thd_er_mt)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x91600 [ram]  W:{-}  R:{Calc_MAF_Model_Const}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=2 conv=cv_degc_5 "axis: TEG_EGR (conversion unknown: raw values)"
 ldp_teg_egr_maf_egr_con_1                   EQU  091600H   ; 3 byte(s)  axis: length byte + 2 breakpoints; used by ip_maf_egr_con_1
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x91606 [ram]  W:{-}  R:{Calc_Cat_Temp_Dly}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=6 conv=cv_g_2 "axis: MAF_INT_PUC"
 ldp_maf_int_puc_ip_maf_int    EQU  091606H   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_maf_int_dly_puc__maf_int_puc
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x91614 [ram]  W:{-}  R:{Acq_TPS_Mes_Mon}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=6 conv=cv_rpm_3 input=n "axis: N"
 ldp_n_ip_maf_max_isa                  EQU  091614H   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_maf_max_isa__n
 
@@ -29245,9 +28334,6 @@ ldpm_amp__maf_min_er_add                             EQU  091622H   ; 7 byte(s) 
 ldpm_amp__maf_min_er_add_pts             EQU  091624H   ; 2 byte(s)  [OpenGK inferred axis] ldpm_amp__maf_min_er_add_pts (from ip_maf_min_add_er_at, ip_maf_min_add_er_mt)
 ldp_tqi_sp_maf__maf_sp_pts               EQU  091632H   ; 1 byte(s)  [OpenGK inferred axis] ldp_tqi_sp_maf__maf_sp_pts (from ip_maf_sp)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x9164a [ram]  W:{-}  R:{Calc_TI_ADD_WF}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=8 conv=cv_ms input=tib "axis: TIB"
 ldpm_tib_1_wf                         EQU  09164AH   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_mass_fast_wf__n__tib, ip_mass_slow_wf__n__tib, ip_tib_dif_pos_hys__tib
 ldpm_tib_1_wf_pts                        EQU  09164CH   ; 1 byte(s)  [OpenGK inferred axis] ldpm_tib_1_wf_pts (from ip_mass_fast_wf__n__tib, ip_mass_slow_wf__n__tib)
@@ -29259,29 +28345,15 @@ ldpm_tib_1_wf_pts                        EQU  09164CH   ; 1 byte(s)  [OpenGK inf
 ldp_maf__mis_fac_thd_iv_er                             EQU  09165CH   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_mis_fac_thd_iv_er
 ldp_maf__mis_fac_thd_iv_er_pts           EQU  09165EH   ; 1 byte(s)  [OpenGK inferred axis] ldp_maf__mis_fac_thd_iv_er_pts (from ip_mis_fac_thd_iv_er)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x9166a [ram]  W:{Trap_Inj_Update}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=4 conv=cv_rpm_3 input=n "axis: N"
 ldp_n_ip_opg_sp_lgrd_st_isa                      EQU  09166AH   ; 2 byte(s)
 ldp_n_ip_opg_sp_lgrd_st_isa_pts          EQU  09166CH   ; 1 byte(s)  [OpenGK inferred axis] ldp_n_ip_opg_sp_lgrd_st_isa_pts (from ip_opg_sp_lgrd_st_isa)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x91674 [ram]  W:{Trap_Inj_Update}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=6 conv=cv_rpm_3 input=n "axis: N"
 ldp_n_ip_opg_sp_lih_isa                      EQU  091674H   ; 2 byte(s)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x91676 [ram]  W:{NVM_Restore_s4c2,NVM_Save_s210b,OBD_Readiness_Grp1}
-; R:{-}
-; ------------------------------------------------------------
 obd_91676                            EQU  091676H   ; 1 byte(s)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x91677 [ram]  W:{NVM_Restore_s4c2,NVM_Save_s210b,OBD_Readiness_Grp1}
-; R:{-}
-; ------------------------------------------------------------
 obd_91677                            EQU  091677H   ; 1 byte(s)
 
 ; ------------------------------------------------------------
@@ -29290,19 +28362,10 @@ obd_91677                            EQU  091677H   ; 1 byte(s)
 inj_cc_28                            EQU  091681H   ; 2 byte(s)
 ldp_ar_red_sp_isa_ip_opg_sp_isa_pts      EQU  091684H   ; 1 byte(s)  [OpenGK inferred axis] ldp_ar_red_sp_isa_ip_opg_sp_isa_pts (from ip_opg_sp_mdl_bas_isa)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x9169a [ram]  W:{Reset_OBD_Readiness_Group}  R:{-}
-; ------------------------------------------------------------
 obd_9169a                            EQU  09169AH   ; 1 byte(s)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x9169b [ram]  W:{Reset_OBD_Readiness_Group}  R:{-}
-; ------------------------------------------------------------
 obd_9169b                            EQU  09169BH   ; 1 byte(s)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x9169e [ram]  W:{OBD_Readiness_Grp4}  R:{OBD_Readiness_Grp4}
-; ------------------------------------------------------------
 obd_9169e                            EQU  09169EH   ; 1 byte(s)
 ldp_opg_rel_st_ip_opg_sp_st_isa_pts      EQU  0916A6H   ; 1 byte(s)  [OpenGK inferred axis] ldp_opg_rel_st_ip_opg_sp_st_isa_pts (from ip_opg_sp_st_isa)
 
@@ -29313,29 +28376,14 @@ ldp_opg_rel_st_ip_opg_sp_st_isa_pts      EQU  0916A6H   ; 1 byte(s)  [OpenGK inf
 ldp_n_dif_cor_p_d_dt_is                            EQU  0916B2H   ; 2 byte(s)
 ldp_n_dif_cor_p_d_dt_is_pts              EQU  0916B4H   ; 1 byte(s)  [OpenGK inferred axis] ldp_n_dif_cor_p_d_dt_is_pts (from ip_p_d_dt_is)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x916ba [ram]  W:{Reset_OBD_Readiness_Group}  R:{-}
-; ------------------------------------------------------------
 obd_916ba                            EQU  0916BAH   ; 1 byte(s)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x916bb [ram]  W:{Reset_OBD_Readiness_Group}  R:{-}
-; ------------------------------------------------------------
 obd_916bb                            EQU  0916BBH   ; 1 byte(s)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x916be [ram]  W:{OBD_Readiness_Grp4}  R:{OBD_Readiness_Grp4}
-; ------------------------------------------------------------
 obd_916be                            EQU  0916BEH   ; 1 byte(s)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x916c3 [ram]  W:{Trap_Inj_Update}  R:{-}
-; ------------------------------------------------------------
 g_916c3                              EQU  0916C3H   ; 2 byte(s)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x916c6 [ram]  W:{OBD_Readiness_Grp4}  R:{OBD_Readiness_Grp4}
-; ------------------------------------------------------------
 obd_916c6                            EQU  0916C6H   ; 1 byte(s)
 
 ; ------------------------------------------------------------
@@ -29345,92 +28393,44 @@ obd_916c6                            EQU  0916C6H   ; 1 byte(s)
 ldp_n_dif_cor_p_d_is                            EQU  0916CCH   ; 2 byte(s)
 ldp_n_dif_cor_p_d_is_pts                 EQU  0916CEH   ; 1 byte(s)  [OpenGK inferred axis] ldp_n_dif_cor_p_d_is_pts (from ip_p_d_is)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x916da [ram]  W:{Reset_OBD_Readiness_Group}  R:{-}
-; ------------------------------------------------------------
 obd_916da                            EQU  0916DAH   ; 1 byte(s)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x916db [ram]  W:{Reset_OBD_Readiness_Group}  R:{-}
-; ------------------------------------------------------------
 obd_916db                            EQU  0916DBH   ; 1 byte(s)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x916de [ram]  W:{OBD_Readiness_Grp4}  R:{OBD_Readiness_Grp4}
-; ------------------------------------------------------------
 obd_916de                            EQU  0916DEH   ; 1 byte(s)
 ldp_fac_1_pq_ip_pq_stat_pts              EQU  0916E8H   ; 1 byte(s)  [OpenGK inferred axis] ldp_fac_1_pq_ip_pq_stat_pts (from ip_pq_stat)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x916fa [ram]  W:{Reset_OBD_Readiness_Group}  R:{-}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=5 conv=cv_none_16 input=fac_2_pq "axis: FAC_2_PQ"
 ldp_fac_2_pq_ip_pq_stat                            EQU  0916FAH   ; 2 byte(s)
 obd_916fb                            EQU  0916FBH   ; 1 byte(s)
 ldp_fac_2_pq_ip_pq_stat_pts              EQU  0916FCH   ; 1 byte(s)  [OpenGK inferred axis] ldp_fac_2_pq_ip_pq_stat_pts (from ip_pq_stat)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x916fe [ram]  W:{OBD_Readiness_Grp4}  R:{OBD_Readiness_Grp4}
-; ------------------------------------------------------------
 obd_916fe                            EQU  0916FEH   ; 1 byte(s)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x91702 [ram]  W:{Trap_Inj_Update}  R:{-}
-; ------------------------------------------------------------
 g_91702                              EQU  091702H   ; 1 byte(s)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x91706 [ram]  W:{OBD_Readiness_Grp4}  R:{OBD_Readiness_Grp4}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=2 conv=cv_degtps_2 input=tps_av "axis: TPS_AV"
 ldp_tps_av_ip_pv_av_tps_av                            EQU  091706H   ; 2 byte(s)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x9170a [ram]  W:{Init_Fault_Table_2}  R:{Init_Fault_Table_2}
-; ------------------------------------------------------------
 g_9170a                              EQU  09170AH   ; 2 byte(s)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x9170c [ram]  W:{-}  R:{CanPurge_Calc_Flow}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=6 conv=cv_none_17 input=cl_mmv "axis: CL_MMV"
 ldp_cl_mmv_ip_rel_flow_fac_cp         EQU  09170CH   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_rel_flow_fac_cp__cl_mmv
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x91713 [ram]  W:{Trap_Inj_Update}  R:{-}
-; ------------------------------------------------------------
 g_91713                              EQU  091713H   ; 2 byte(s)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x91717 [ram]  W:{Trap_Inj_Update}  R:{-}
-; ------------------------------------------------------------
 g_91717                              EQU  091717H   ; 2 byte(s)
 g_91718                              EQU  091718H   ; 1 byte(s)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x91719 [ram]  W:{NVM_Restore_s56e,Restore_Loop_s56e}  R:{-}
-; ------------------------------------------------------------
 g_91719                              EQU  091719H   ; 1 byte(s)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x9171a [ram]  W:{-}  R:{Calc_TI_ADD_WF}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=4 conv=cv_seg input=seg_ctr_wf "axis: SEG_CTR_WF"
 ldp_seg_ctr_fac_wf      EQU  09171AH   ; 5 byte(s)  axis: length byte + 4 breakpoints; used by ip_seg_ctr_fac_wf__seg_ctr_wf
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x9171c [ram]  W:{NVM_Restore_s574,Restore_Loop_s574}  R:{-}
-; ------------------------------------------------------------
 g_9171c                              EQU  09171CH   ; 1 byte(s)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x9171d [ram]  W:{NVM_Restore_s574,Restore_Loop_s574}  R:{-}
-; ------------------------------------------------------------
 g_9171d                              EQU  09171DH   ; 3 byte(s)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x91721 [ram]  W:{Trap_Inj_Update}  R:{-}
-; ------------------------------------------------------------
 g_91721                              EQU  091721H   ; 2 byte(s)
 
 ; ------------------------------------------------------------
@@ -29440,34 +28440,19 @@ g_91721                              EQU  091721H   ; 2 byte(s)
 sst_ti_kf_ebw_st                           EQU  091732H   ; 5 byte(s)  axis: length byte + 4 breakpoints; used by ip_soi_st__n__ti_mv
 sst_ti_kf_ebw_st_pts                     EQU  091734H   ; 1 byte(s)  [OpenGK inferred axis] sst_ti_kf_ebw_st_pts (from ip_soi_st__n__ti_mv)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x9173c [ram]  W:{-}  R:{Calc_HFM_TimeConst}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=4 conv=cv_kg_per_h_2 input=maf_kgh "axis: MAF_KGH"
 ldp_maf_kgh_t_1_hfm                EQU  09173CH   ; 5 byte(s)  axis: length byte + 4 breakpoints; used by ip_t_1_hfm__maf_kgh
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x91746 [ram]  W:{-}  R:{Calc_Lam_Dly_PI}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=12 conv=cv_none_33 "axis: VLS_DIF_DLY"
 ldpm_vls_dif_dly_ip_t_dly_x                             EQU  091746H   ; 13 byte(s)  axis: length byte + 12 breakpoints; used by ip_t_dly_i__vls_dif_dly, ip_t_dly_p__vls_dif_dly
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x91760 [ram]  W:{-}  R:{Calc_Cat_Temp_Dly}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=6 conv=cv_kg_per_h_2 input=maf_kgh "axis: MAF_KGH"
 ldp_maf_kgh_ip_t_dly_puc                     EQU  091760H   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_t_dly_puc__maf_kgh, ip_t_dly_puc_pue__maf_kgh
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x9176d [ram]  W:{Trap_Inj_Update}  R:{-}
-; ------------------------------------------------------------
 g_9176d                              EQU  09176DH   ; 2 byte(s)
 ;@a2l AXIS UWORD n=8 conv=cv_rpm_3 input=n "axis: N"
 ldp_n_t_n_dif_ofs_pred             EQU  09176EH   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_t_n_dif_ofs_pred__n
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x91780 [ram]  W:{-}  R:{Set_lv_act_diagcps}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=6 conv=cv_mg_per_tdc "axis: MAF"
 ldpm_maf_vls_cyc                    EQU  091780H   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_t_vls_cyc_afl_max__n_32__maf, ip_t_vls_cyc_afr_max__n_32__maf
 ldpm_maf_vls_cyc_pts                     EQU  091782H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_maf_vls_cyc_pts (from ip_t_vls_cyc_afl_max__n_32__maf, ip_t_vls_cyc_afr_max__n_32__maf)
@@ -29485,29 +28470,17 @@ sst_utkw_kf_tkw                              EQU  09178EH   ; 33 byte(s)  axis: 
 ldpm_n__thd_er                             EQU  0917D0H   ; 11 byte(s)  axis: length byte + 10 breakpoints; used by ip_thd_er_at, ip_thd_er_mt
 ldpm_n__thd_er_pts                       EQU  0917D2H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_n__thd_er_pts (from ip_thd_er_at, ip_thd_er_mt)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x917e6 [ram]  W:{-}  R:{Calc_TI_AD_ADD_MMV}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=5 conv=cv_ms_8 "axis: TI_AD_ADD_MMV"
 sst_ti_ad_add_gmw       EQU  0917E6H   ; 6 byte(s)  axis: length byte + 5 breakpoints; used by ip_ti_ad_add_fac__tco__ti_ad
 sst_ti_ad_add_gmw_pts                    EQU  0917E8H   ; 1 byte(s)  [OpenGK inferred axis] sst_ti_ad_add_gmw_pts (from ip_ti_ad_add_fac__tco__ti_ad)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x917f2 [ram]  W:{-}  R:{Calc_TI_AD_ADD_MMV}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=5 conv=cv_none_34 "axis: TI_AD_FAC_MMV"
 sst_ti_ad_fak_gmw      EQU  0917F2H   ; 6 byte(s)  axis: length byte + 5 breakpoints; used by ip_ti_ad_fac_fac__tco__ti_fac
 sst_ti_ad_fak_gmw_pts                    EQU  0917F4H   ; 1 byte(s)  [OpenGK inferred axis] sst_ti_ad_fak_gmw_pts (from ip_ti_ad_fac_fac__tco__ti_fac)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x917fe [ram]  W:{-}  R:{Calc_TIB,Calc_TI_Cor_IVVT}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=16 conv=cv_rpm_3 input=n "axis: N"
 ldpm_n_2_3                           EQU  0917FEH   ; 17 byte(s)  axis: length byte + 16 breakpoints; used by ip_ti_cor__n__maf, ip_ti_ofs_ivvt__n__maf
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x917ff [ram]  W:{Trap_Inj_Update}  R:{-}
-; ------------------------------------------------------------
 g_917ff                              EQU  0917FFH   ; 2 byte(s)
 ldpm_n_2_3_pts                           EQU  091800H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_n_2_3_pts (from ip_ti_cor__n__maf, ip_ti_ofs_ivvt__n__maf)
 
@@ -29516,42 +28489,24 @@ ldpm_n_2_3_pts                           EQU  091800H   ; 1 byte(s)  [OpenGK inf
 ; ------------------------------------------------------------
 inj_cc_31                            EQU  091805H   ; 1 byte(s)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x9181d [ram]  W:{Trap_Inj_Update}  R:{-}
-; ------------------------------------------------------------
 g_9181d                              EQU  09181DH   ; 1 byte(s)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x91820 [ram]  W:{-}  R:{Calc_TIB,Calc_TI_Cor_IVVT}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=12 conv=cv_mg_per_stk_2 "axis: MAF"
 ldpm_maf_1_3                    EQU  091820H   ; 13 byte(s)  axis: length byte + 12 breakpoints; used by ip_ti_cor__n__maf, ip_ti_ofs_ivvt__n__maf
 ldpm_maf_1_3_pts                         EQU  091822H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_maf_1_3_pts (from ip_ti_cor__n__maf, ip_ti_ofs_ivvt__n__maf)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x9183a [ram]  W:{-}  R:{Calc_TIB}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=8 conv=cv_rpm_3 input=n "axis: N"
 ldp_n_ip_ti_cor_is               EQU  09183AH   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_ti_cor_is__n__maf
 ldp_n_ip_ti_cor_is_pts                   EQU  09183CH   ; 1 byte(s)  [OpenGK inferred axis] ldp_n_ip_ti_cor_is_pts (from ip_ti_cor_is__n__maf)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x9184c [ram]  W:{-}  R:{Calc_TIB}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=8 conv=cv_mg_per_stk_2 "axis: MAF"
 ldp_maf_ip_ti_cor_is               EQU  09184CH   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_ti_cor_is__n__maf
 ldp_maf_ip_ti_cor_is_pts                 EQU  09184EH   ; 1 byte(s)  [OpenGK inferred axis] ldp_maf_ip_ti_cor_is_pts (from ip_ti_cor_is__n__maf)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x9185e [ram]  W:{-}  R:{Calc_TI_CAST}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=6 conv=cv_none input=cycnr_st_ast "axis: CYCNR_ST_AST"
 ldpm_cycnr_st_ast_ip_ti_deac_cast                EQU  09185EH   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_ti_deac_cast__cyc__tco, ip_ti_deac_cast_at__cyc__tco
 ldpm_cycnr_st_ast_ip_ti_deac_cast_pts    EQU  091860H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_cycnr_st_ast_ip_ti_deac_cast_pts (from ip_ti_deac_cast__cyc__tco, ip_ti_deac_cast_at__cyc__tco)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x9186c [ram]  W:{-}  R:{Calc_TI_Base_Map}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=4 conv=cv_none "axis: CYCNR_ES_ST"
 sst_zyk_kf_ti_abr_kst                 EQU  09186CH   ; 5 byte(s)  axis: length byte + 4 breakpoints; used by ip_ti_deac_cst__cycnr__tco, ip_ti_deac_cst_at__cycnr__tco
 sst_zyk_kf_ti_abr_kst_pts                EQU  09186EH   ; 1 byte(s)  [OpenGK inferred axis] sst_zyk_kf_ti_abr_kst_pts (from ip_ti_deac_cst__cycnr__tco, ip_ti_deac_cst_at__cycnr__tco)
@@ -29563,73 +28518,40 @@ sst_zyk_kf_ti_abr_kst_pts                EQU  09186EH   ; 1 byte(s)  [OpenGK inf
 ldpm_vo_1_wf_vo_cor                            EQU  091876H   ; 1 byte(s)
 ldpm_vo_1_wf_vo_cor_pts                  EQU  091878H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_vo_1_wf_vo_cor_pts (from ip_ti_dif_wf_neg_vo_chg, ip_ti_dif_wf_pos_vo_chg)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x91884 [ram]  W:{-}  R:{Calc_TI_ADD_WF}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=4 conv=cv_ms input=tib "axis: TIB"
 ldpm_tib_2_wf                         EQU  091884H   ; 5 byte(s)  axis: length byte + 4 breakpoints; used by ip_ti_fast_wf_thd__tib, ip_ti_slow_wf_thd__tib
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x9188e [ram]  W:{-}  R:{Calc_TI_FL}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=6 conv=cv_hpa input=amp "axis: AMP"
 ldp_amp_ip_ti_fl                   EQU  09188EH   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_ti_fl__n__amp
 ldp_amp_ip_ti_fl_pts                     EQU  091890H   ; 1 byte(s)  [OpenGK inferred axis] ldp_amp_ip_ti_fl_pts (from ip_ti_fl__n__amp)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x9189c [ram]  W:{-}  R:{CanPurge_Calc_LamDif,CanPurge_Calc_LamDif_2}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=6 conv=cv_kg_per_h_2 input=maf_dly_mmv "axis: MAF_DLY_MMV"
 ldp_maf_dly_mmv_ti_lam_cp_crlc     EQU  09189CH   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_ti_lam_cp_crlc__maf_dly_mmv
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x918aa [ram]  W:{-}  R:{Calc_TI_RFU}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=8 conv=cv_hpa input=amp_map_dif "axis: AMP_MAP_DIF"
 ldp_amp_map_dif_ip_ti_rfu             EQU  0918AAH   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_ti_rfu__amp_map_dif
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x918bc [ram]  W:{-}  R:{Acq_TOIL,Acq_TOIL_2}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=16 conv=cv_v_8 input=v_toil "axis: V_TOIL"
 ldp_v_toil__ip_toil                    EQU  0918BCH   ; 17 byte(s)  axis: length byte + 16 breakpoints; used by ip_toil__v_toil
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x918de [ram]  W:{-}  R:{Acq_TPS_Mes_Mon}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=8 conv=cv_kg_per_h_2 input=maf_tps_diag "axis: MAF_TPS_DIAG"
 ldp_maf_tps_diag__tps_sub_diag                    EQU  0918DEH   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_tps_sub_diag
 ldp_maf_tps_diag__tps_sub_diag_pts       EQU  0918E0H   ; 1 byte(s)  [OpenGK inferred axis] ldp_maf_tps_diag__tps_sub_diag_pts (from ip_tps_sub_diag)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x918f0 [ram]  W:{Trap_Inj_Update}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=8 conv=cv_nm_2 input=tqi_req_tra "axis: TQI_REQ_TRA"
 ldp_tqi_req_tra__tq_add_ch                      EQU  0918F0H   ; 2 byte(s)
 ldp_tqi_req_tra__tq_add_ch_pts           EQU  0918F2H   ; 1 byte(s)  [OpenGK inferred axis] ldp_tqi_req_tra__tq_add_ch_pts (from ip_tq_add_ch)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x91902 [ram]  W:{Trap_Inj_Update}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=8 conv=cv_nm_2 input=tqi_req_tra "axis: TQI_REQ_TRA"
 ldp_tqi_req_tra__tq_add_ch_is                      EQU  091902H   ; 2 byte(s)
 ldp_tqi_req_tra__tq_add_ch_is_pts        EQU  091904H   ; 1 byte(s)  [OpenGK inferred axis] ldp_tqi_req_tra__tq_add_ch_is_pts (from ip_tq_add_ch_is)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x91914 [ram]  W:{-}  R:{Calc_TQ_ADD_CP}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=8 conv=cv_none_17 input=cl_mmv "axis: CL_MMV"
 ldp_cl_mmv               EQU  091914H   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_tq_add_cp__cl_mmv
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x91926 [ram]  W:{-}  R:{Calc_TQ_Add_IS_Pred}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=8 conv=cv_rpm_5 input=n_dif_pred "axis: N_DIF_PRED"
 ldp_n_dif_pred_tq_add_is_bol       EQU  091926H   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_tq_add_is_bol__n_dif_pred
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x91938 [ram]  W:{-}  R:{Calc_TQ_DIF_I_IS}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=12 conv=cv_rpm_5 input=n_dif_cor "axis: N_DIF_COR"
 ldp_n_dif_cor__tq_i_dt_is                      EQU  091938H   ; 13 byte(s)  axis: length byte + 12 breakpoints; used by ip_tq_i_dt_is
 
@@ -29642,42 +28564,24 @@ ldp_n_dif_cor_tq_i_is_pts                EQU  091954H   ; 1 byte(s)  [OpenGK inf
 ldp_n_tq_loss_lim_pts                    EQU  09196EH   ; 1 byte(s)  [OpenGK inferred axis] ldp_n_tq_loss_lim_pts (from ip_tq_loss_lim)
 ldp_n_dif_st_tq_st_pts                   EQU  09197CH   ; 1 byte(s)  [OpenGK inferred axis] ldp_n_dif_st_tq_st_pts (from ip_tq_st)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x91980 [ram]  W:{-}  R:{Calc_TQ_Loss}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=16 conv=cv_rpm_3 input=n "axis: N"
 ldpm_n_100                            EQU  091980H   ; 17 byte(s)  axis: length byte + 16 breakpoints; used by ip_tqfr
 ldpm_n_100_pts                           EQU  091982H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_n_100_pts (from ip_tqfr)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x919a2 [ram]  W:{-}  R:{Calc_TQ_Loss}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=8 conv=cv_mg_per_stk_2 input=maf_cyl_stk "axis: MAF_CYL_STK"
 ldp_maf_cyl__tqfr                            EQU  0919A2H   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_tqfr
 ldp_maf_cyl__tqfr_pts                    EQU  0919A4H   ; 1 byte(s)  [OpenGK inferred axis] ldp_maf_cyl__tqfr_pts (from ip_tqfr)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x919b4 [ram]  W:{Trap_Inj_Update}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=8 conv=cv_hpa input=amp "axis: AMP"
 ldpm_amp_ip_tqi_min_pu_ofs                      EQU  0919B4H   ; 1 byte(s)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x919c6 [ram]  W:{Trap_Inj_Update}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=12 conv=cv_mg_per_stk_2 input=maf_cyl_stk "axis: MAF_CYL_STK"
 ldpm_maf_100                      EQU  0919C6H   ; 2 byte(s)
 ldpm_maf_100_pts                         EQU  0919C8H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_maf_100_pts (from ip_tqi_ref)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x919e0 [ram]  W:{-}  R:{Diag_LS_Down_Response}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=8 conv=cv_ohm "axis: R_DOWN_LS_1"
 ldp_r_down_ls_ip_ttip_ls_down                    EQU  0919E0H   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_ttip_ls_down
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x919f2 [ram]  W:{-}  R:{Diag_LS_Up_Response}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=8 conv=cv_ohm "axis: R_UP_LS_1"
 ldp_r_up_ls_ip_ttip_ls_up                      EQU  0919F2H   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_ttip_ls_up
 
@@ -29686,22 +28590,13 @@ ldp_r_up_ls_ip_ttip_ls_up                      EQU  0919F2H   ; 9 byte(s)  axis:
 ; ------------------------------------------------------------
 inj_cc_34                            EQU  0919F5H   ; 3 byte(s)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x91a04 [ram]  W:{-}  R:{IGC_Dur_Arm_2,IGC_Dur_Arm_6}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=6 conv=cv_degc_8 input=teg_dyn "axis: TEG_DYN"
 ldp_teg_dyn_v_efc_lsh_ctl    EQU  091A04H   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_v_efc_lsh_up_ctl__n__teg_dyn
 ldp_teg_dyn_v_efc_lsh_ctl_pts            EQU  091A06H   ; 1 byte(s)  [OpenGK inferred axis] ldp_teg_dyn_v_efc_lsh_ctl_pts (from ip_v_efc_lsh_up_ctl__n__teg_dyn)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x91a12 [ram]  W:{-}  R:{Diag_Cat_Eff_VlsDown}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=8 conv=cv_kg_per_h_2 input=maf_kgh_min_puc "axis: MAF_KGH_MIN_PUC"
 ldp_maf_kgh__vls_down_max_cycnr     EQU  091A12H   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_vls_down_max_cycnr__maf_kgh
 
-; ------------------------------------------------------------
-; RAM/paged global @0x91a24 [ram]  W:{Trap_Inj_Update}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=6 conv=cv_knm_per_s "axis: POW_DIF"
 ldp_pow_dif__add_teg_iga                      EQU  091A24H   ; 1 byte(s)
 
@@ -32862,9 +31757,6 @@ ip_t_lam_stop__tco                   EQU  093AEAH   ; 12 byte(s)
 ;@a2l CURVE UWORD conv=cv_s_5 fmt=7.1 x=ldp_tia_st_ip_t_tco_min "Locking time after ST for lamdba control act. monitoring"
 ip_t_tco_min__tia_st                 EQU  093AF6H   ; 12 byte(s)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x93e01 [ram]  W:{-}  R:{KWP_BL_SID_27_SecurityAccess}
-; ------------------------------------------------------------
 kwp_93e01                            EQU  093E01H   ; 1 byte(s)
 
 ; [OpenGK CAL export]
@@ -39426,17 +38318,11 @@ crc_cal_term                         EQU  097EFEH   ; 2 byte(s)
 ldpm_tco_id_state_cfa_pts                EQU  098001H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_tco_id_state_cfa_pts (from id_acin_state_cfa, id_state_cfa)
 ldpm_vs_state_cfa_id_state_cfa_pts       EQU  098007H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_vs_state_cfa_id_state_cfa_pts (from id_acin_state_cfa, id_state_cfa)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x98014 [ram]  W:{-}  R:{CC3INT_handler}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_degc_6 input=toil "axis: TOIL"
 ldpm_toil_2_ivvt                              EQU  098014H   ; 1 byte(s)
 ldp_tco_ip_on_cfa_es_pts                 EQU  09802AH   ; 1 byte(s)  [OpenGK inferred axis] ldp_tco_ip_on_cfa_es_pts (from id_on_cfa_es__tco__tia)
 ldp_tia_ip_on_cfa_es_pts                 EQU  098030H   ; 1 byte(s)  [OpenGK inferred axis] ldp_tia_ip_on_cfa_es_pts (from id_on_cfa_es__tco__tia)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x98035 [ram]  W:{-}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=4 conv=cv_1_per_min input=n_32 "axis: N_32"
 ldpm_n_32_4_ivvt                              EQU  098035H   ; 1 byte(s)
 ldp_tco_state_cfa_acp_h_pts              EQU  09803BH   ; 1 byte(s)  [OpenGK inferred axis] ldp_tco_state_cfa_acp_h_pts (from id_state_cfa_acp_h)
@@ -39448,352 +38334,198 @@ ldp_vs_state_state_cfa_acp_m_1_pts       EQU  098058H   ; 1 byte(s)  [OpenGK inf
 ldp_tco_state_cfa_acp_m_2_pts            EQU  09805CH   ; 1 byte(s)  [OpenGK inferred axis] ldp_tco_state_cfa_acp_m_2_pts (from id_state_cfa_acp_m_2)
 ldp_vs_state_state_cfa_acp_m_2_pts       EQU  098063H   ; 1 byte(s)  [OpenGK inferred axis] ldp_vs_state_state_cfa_acp_m_2_pts (from id_state_cfa_acp_m_2)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x98066 [ram]  W:{-}
-; R:{Calc_N_SP_IS_Base,Trap_Inj_Update,Init_N_SP_IS}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_degc_3 input=tco "axis: TCO"
 ldpm_tco_4                        EQU  098066H   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_acin_n_sp_is_at, ip_acin_n_sp_is_mt, ip_dri_acin_n_sp_is, ip_dri_n_sp_is, ip_n_sp_is_at, ip_n_sp_is_mt
 ldpm_tco_4_pts                           EQU  098067H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_tco_4_pts (from ip_acin_n_sp_is_at, ip_acin_n_sp_is_mt, ip_dri_acin_n_sp_is, ip_dri_n_sp_is, ip_n_sp_is_at)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x9806f [ram]  W:{-}
-; R:{Calc_N_SP_IS_Base,Trap_Inj_Update,Init_N_SP_IS}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_degc_3 input=tco_st "axis: TCO_ST"
 ldpm_tco_st_n_sp_is               EQU  09806FH   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_acin_n_sp_is_at, ip_acin_n_sp_is_mt, ip_dri_acin_n_sp_is, ip_dri_n_sp_is, ip_n_sp_is_at, ip_n_sp_is_mt
 ldpm_tco_st_n_sp_is_pts                  EQU  098070H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_tco_st_n_sp_is_pts (from ip_acin_n_sp_is_at, ip_acin_n_sp_is_mt, ip_dri_acin_n_sp_is, ip_dri_n_sp_is, ip_n_sp_is_at)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x98076 [ram]  W:{-}  R:{Acq_Cam_Raw}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=4 conv=cv_rpm input=n_32 "axis: N_32"
 ldp_n_32_ip_cam_cor                    EQU  098076H   ; 5 byte(s)  axis: length byte + 4 breakpoints; used by ip_cam_cor_n_32
 
-; ------------------------------------------------------------
-; RAM/paged global @0x9807b [ram]  W:{-}  R:{Calc_IVVT_CamSp_Add,Calc_IVVT_CamSp_Fac}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_degc_3 input=tco_st "axis: TCO_ST"
 ldpm_tco_st_1_ivvt                EQU  09807BH   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_cam_sp_add_ch_is_ivvt_in, ip_cam_sp_add_ch_pl_ivvt_in, ip_fac_cam_sp_is_ivvt_in, ip_fac_cam_sp_pl_ivvt_in
 ldpm_tco_st_1_ivvt_pts                   EQU  09807CH   ; 1 byte(s)  [OpenGK inferred axis] ldpm_tco_st_1_ivvt_pts (from ip_fac_cam_sp_is_ivvt_in, ip_fac_cam_sp_pl_ivvt_in)
 ldp_n_32_ip_cl_crlc_ramp_open_pts        EQU  098085H   ; 1 byte(s)  [OpenGK inferred axis] ldp_n_32_ip_cl_crlc_ramp_open_pts (from ip_cl_crlc_ramp_open_vap_chk)
 ldp_maf_ip_cl_crlc_ramp_open_pts         EQU  09808EH   ; 1 byte(s)  [OpenGK inferred axis] ldp_maf_ip_cl_crlc_ramp_open_pts (from ip_cl_crlc_ramp_open_vap_chk)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x98096 [ram]  W:{-}
-; R:{Calc_MAF_Dif_CH_Cond,Calc_N_SP_IS_Base,Init_N_SP_IS}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=9 conv=cv_degc_3 input=tco "axis: TCO"
 ldpm_tco_9                         EQU  098096H   ; 10 byte(s)  axis: length byte + 9 breakpoints; used by ip_cyc_max_tol_st, ip_n_max_tol_st
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x980a0 [ram]  W:{-}  R:{Ctl_IVVT_OCV_PWM}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=4 conv=cv_rpm input=n_32 "axis: N_32"
 ldpm_n_32_1_ivvt                  EQU  0980A0H   ; 5 byte(s)  axis: length byte + 4 breakpoints
 ldpm_n_32_1_ivvt_pts                     EQU  0980A1H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_n_32_1_ivvt_pts (from ip_cyc_min_adh_ivvt, ip_t_sum_min_ivvt_in)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x980a5 [ram]  W:{-}  R:{Diag_IVVT_ShortTrip}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=4 conv=cv_degc_6 input=toil "axis: TOIL"
 ldpm_toil_3_ivvt                  EQU  0980A5H   ; 5 byte(s)  axis: length byte + 4 breakpoints; used by ip_n_max_diag_cam_dif_ivvt, ip_n_min_diag_cam_dif_ivvt
 ldpm_toil_3_ivvt_pts                     EQU  0980A6H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_toil_3_ivvt_pts (from ip_cyc_min_adh_ivvt, ip_ivvthpwm_ad_chg)
 ldp_tam_ip_diagcp_mdl_estim_pts          EQU  0980ABH   ; 1 byte(s)  [OpenGK inferred axis] ldp_tam_ip_diagcp_mdl_estim_pts (from ip_diagcp_mdl_estim)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x980b1 [ram]  W:{-}  R:{DiagCP_Calc_Vol}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_pct_2 input=diagcp_vol "axis: DIAGCP_VOL"
 ldp_diagcp_vol__diagcp_vol_cor                  EQU  0980B1H   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_diagcp_vol_cor
 
-; ------------------------------------------------------------
-; RAM/paged global @0x980ba [ram]  W:{-}  R:{Calc_IVVT_Delay,Ctl_IVVT_OCV_PWM}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_rpm input=n_32 "axis: N_32"
 ldpm_n_32_2_ivvt                  EQU  0980BAH   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_dly_adc_ivvt_in, ip_dly_rtd_ivvt_in
 ldpm_n_32_2_ivvt_pts                     EQU  0980BBH   ; 1 byte(s)  [OpenGK inferred axis] ldpm_n_32_2_ivvt_pts (from ip_dly_adc_ivvt_in, ip_dly_rtd_ivvt_in, ip_t_fac_adc_ivvt_in, ip_t_fac_rtd_ivvt_in)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x980c3 [ram]  W:{-}  R:{Calc_IVVT_Delay,Calc_IVVT_HPWM_Base,Ctl_IVVT_OCV_PWM}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_degc_6 input=toil "axis: TOIL"
 ldpm_toil_1_ivvt                  EQU  0980C3H   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_dly_adc_ivvt_in, ip_dly_rtd_ivvt_in, ip_t_dly_add_ivvt_in
 ldpm_toil_1_ivvt_pts                     EQU  0980C4H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_toil_1_ivvt_pts (from ip_dly_adc_ivvt_in, ip_dly_rtd_ivvt_in, ip_t_fac_adc_ivvt_in, ip_t_fac_rtd_ivvt_in, ip_t_sum_min_ivvt_in)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x980cc [ram]  W:{-}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_v_3 input=vb_mmv "axis: VB_MMV"
 ldp_vb_mmv_n_sp_add_vb_min_vb                              EQU  0980CCH   ; 1 byte(s)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x980d3 [ram]  W:{-}  R:{Calc_IVVT_CamSp_Fac}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_degc_3 input=tco "axis: TCO"
 ldpm_tco_1_ivvt                   EQU  0980D3H   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_fac_cam_sp_is_ivvt_in, ip_fac_cam_sp_pl_ivvt_in
 ldpm_tco_1_ivvt_pts                      EQU  0980D4H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_tco_1_ivvt_pts (from ip_fac_cam_sp_is_ivvt_in, ip_fac_cam_sp_pl_ivvt_in)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x980dc [ram]  W:{-}  R:{Ctl_IVVT_OCV_PWM}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_rpm input=n_32 "axis: N_32"
 ldpm_n_32_3_ivvt                        EQU  0980DCH   ; 7 byte(s)  axis: length byte + 6 breakpoints
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x980e3 [ram]  W:{-}  R:{Calc_N_SP_IS_Sel}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=9 conv=cv_degc_3 input=tco "axis: TCO"
 ldp_tco_ip_fac_n_sp_is                EQU  0980E3H   ; 10 byte(s)  axis: length byte + 9 breakpoints; used by ip_fac_n_sp_is__tco
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x980ed [ram]  W:{-}  R:{DiagCP_Calc_Vol}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_degc_3 input=tam "axis: TAM"
 ldp_tam_ip_fac_tam_amp_diagcp              EQU  0980EDH   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_fac_tam_amp_diagcp
 ldp_tam_ip_fac_tam_amp_diagcp_pts        EQU  0980EEH   ; 1 byte(s)  [OpenGK inferred axis] ldp_tam_ip_fac_tam_amp_diagcp_pts (from ip_fac_tam_amp_diagcp)
 ldpm_tco__fac_thd_er_pts                 EQU  0980F5H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_tco__fac_thd_er_pts (from ip_fac_thd_er_tco_ch_at, ip_fac_thd_er_tco_ch_mt)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x98102 [ram]  W:{-}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_s_4 input=t_tq_conv_tra "axis: T_TQ_CONV_TRA"
 ldp_t_tq_conv_tra_fac_tq_conv_tra                              EQU  098102H   ; 1 byte(s)
 ldp_t_tq_conv_tra_fac_tq_conv_tra_pts    EQU  098103H   ; 1 byte(s)  [OpenGK inferred axis] ldp_t_tq_conv_tra_fac_tq_conv_tra_pts (from ip_fac_tq_conv_tra)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x9810b [ram]  W:{-}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_degc_11 input=toil_gb_inter "axis: TOIL_GB_INTER"
 ldp_toil_gb_inter_fac_tq_conv_tra                              EQU  09810BH   ; 1 byte(s)
 ldp_toil_gb_inter_fac_tq_conv_tra_pts    EQU  09810CH   ; 1 byte(s)  [OpenGK inferred axis] ldp_toil_gb_inter_fac_tq_conv_tra_pts (from ip_fac_tq_conv_tra)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x98112 [ram]  W:{-}
-; R:{Calc_IVVT_PWM_Freq,Calc_IVVT_PWM_Freq_2,Ctl_IVVT_OCV_PWM,IVVT_OCV_Meas_2}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=4 conv=cv_v input=vb "axis: VB"
 ldpm_vb_ivvtpwm                   EQU  098112H   ; 5 byte(s)  axis: length byte + 4 breakpoints; used by ip_frq_ivvthpwm, ip_frq_ivvtpwm, ip_ivvthpwm, ip_fac_vb_ivvtpwm
 ldpm_vb_ivvtpwm_pts                      EQU  098113H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_vb_ivvtpwm_pts (from ip_ivvthpwm, ip_t_add_imp_ivvt_in)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x98117 [ram]  W:{-}  R:{CC3INT_handler}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_none_2 input=vo_ratio "axis: VO_RATIO"
 ldp_vo_ratio__iga_bas_fac_ivvt                              EQU  098117H   ; 1 byte(s)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x98120 [ram]  W:{-}  R:{CC3INT_handler}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_rpm input=n_32 "axis: N_32"
 ldp_n_32__iga_bas_ofs_ivvt                              EQU  098120H   ; 1 byte(s)
 ldp_n_32__iga_bas_ofs_ivvt_pts           EQU  098121H   ; 1 byte(s)  [OpenGK inferred axis] ldp_n_32__iga_bas_ofs_ivvt_pts (from ip_iga_bas_ofs_ivvt)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x98129 [ram]  W:{-}  R:{CC3INT_handler}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_mg_per_stk input=maf_hb "axis: MAF_HB"
 ldp_maf_hb__iga_bas_ofs_ivvt                              EQU  098129H   ; 1 byte(s)
 ldp_maf_hb__iga_bas_ofs_ivvt_pts         EQU  09812AH   ; 1 byte(s)  [OpenGK inferred axis] ldp_maf_hb__iga_bas_ofs_ivvt_pts (from ip_iga_bas_ofs_ivvt)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x98132 [ram]  W:{-}  R:{CC3INT_handler}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_none_2 input=vo_ratio "axis: VO_RATIO"
 ldp_vo_ratio__iga_ref_fac_ivvt                              EQU  098132H   ; 1 byte(s)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x9813b [ram]  W:{-}  R:{CC3INT_handler}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_rpm input=n_32 "axis: N_32"
 ldp_n_32__iga_ref_ofs_ivvt                              EQU  09813BH   ; 1 byte(s)
 ldp_n_32__iga_ref_ofs_ivvt_pts           EQU  09813CH   ; 1 byte(s)  [OpenGK inferred axis] ldp_n_32__iga_ref_ofs_ivvt_pts (from ip_iga_ref_ofs_ivvt)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x98144 [ram]  W:{-}  R:{CC3INT_handler}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_mg_per_stk input=maf_hb "axis: MAF_HB"
 ldp_maf_hb__iga_ref_ofs_ivvt                              EQU  098144H   ; 1 byte(s)
 ldp_maf_hb__iga_ref_ofs_ivvt_pts         EQU  098145H   ; 1 byte(s)  [OpenGK inferred axis] ldp_maf_hb__iga_ref_ofs_ivvt_pts (from ip_iga_ref_ofs_ivvt)
 
-; ------------------------------------------------------------
-; RAM/paged global @0x9814d [ram]  W:{-}  R:{Calc_TMag_IVVT_Slv,IVVT_CamAd_State,IVVT_OCV_Meas_2}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=16 conv=cv_degc_6 input=tmag_ivvt "axis: TMAG_IVVT"
 ldpm_tmag_ivvt_1_ivvt                        EQU  09814DH   ; 17 byte(s)  axis: length byte + 16 breakpoints; used by ip_ivvthpwm
 ldpm_tmag_ivvt_1_ivvt_pts                EQU  09814EH   ; 1 byte(s)  [OpenGK inferred axis] ldpm_tmag_ivvt_1_ivvt_pts (from ip_ivvthpwm)
 ldpm_cam_mdl_dif_ivvt_pts                EQU  09815FH   ; 1 byte(s)  [OpenGK inferred axis] ldpm_cam_mdl_dif_ivvt_pts (from ip_ivvthpwm_ad_chg, ip_t_ctl_ivvt_in)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x9816d [ram]  W:{-}  R:{Snapshot_MAF_IVVT}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_rpm input=n_32 "axis: N_32"
 ldpm_n_1_1                        EQU  09816DH   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_maf_add_isapwm__n_32__isapwm, ip_maf_ivvt_1__n_32__tps, ip_maf_ivvt_2__n_32, ip_maf_tps_fac__n_32__tps
 ldpm_n_1_1_pts                           EQU  09816EH   ; 1 byte(s)  [OpenGK inferred axis] ldpm_n_1_1_pts (from ip_maf_add_isapwm__n_32__isapwm, ip_maf_ivvt_1__n_32__tps, ip_maf_tps_fac__n_32__tps)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x9817b [ram]  W:{-}  R:{CylCalc_Group_3}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_degc_3 input=tia "axis: TIA"
 ldp_tia_ip_maf_fac_tia                EQU  09817BH   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_maf_fac_tia__tia
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x98182 [ram]  W:{-}  R:{Snapshot_MAF_IVVT}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_degtps input=tps "axis: TPS"
 ldpm_tps_ip_maf_ivvt              EQU  098182H   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_maf_ivvt_1__n_32__tps, ip_maf_tps_fac__n_32__tps
 ldpm_tps_ip_maf_ivvt_pts                 EQU  098183H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_tps_ip_maf_ivvt_pts (from ip_maf_ivvt_1__n_32__tps, ip_maf_tps_fac__n_32__tps)
 ldp_gear_ip_n_dif_lpf_aj_min_pts         EQU  09819CH   ; 1 byte(s)  [OpenGK inferred axis] ldp_gear_ip_n_dif_lpf_aj_min_pts (from ip_n_dif_ref_lpf_aj_min, ip_n_gear_shift_ofs)
 ldp_toil_ip_n_gear_shift_ofs_pts         EQU  0981A3H   ; 1 byte(s)  [OpenGK inferred axis] ldp_toil_ip_n_gear_shift_ofs_pts (from ip_n_dif_ref_lpf_aj_min)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x981a7 [ram]  W:{-}  R:{Calc_N_SP_Add_Cat}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=5 conv=cv_degc_3 input=tco "axis: TCO"
 ldpm_tco__n_sp_add_cat            EQU  0981A7H   ; 6 byte(s)  axis: length byte + 5 breakpoints; used by ip_n_sp_add_cat_at, ip_n_sp_add_cat_at_dri, ip_n_sp_add_cat_mt
 ldpm_tco__n_sp_add_cat_pts               EQU  0981A8H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_tco__n_sp_add_cat_pts (from ip_n_sp_add_cat_at, ip_n_sp_add_cat_at_dri, ip_n_sp_add_cat_mt)
 ldp_tco_ip_opg_sp_lim_isa_pts            EQU  0981AEH   ; 1 byte(s)  [OpenGK inferred axis] ldp_tco_ip_opg_sp_lim_isa_pts (from ip_opg_sp_lim_isa)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x981b2 [ram]  W:{-}  R:{Ctl_IVVT_OCV_PWM}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=4 conv=cv_degc_6 input=tmag_ivvt "axis: TMAG_IVVT"
 ldpm_tmag_ivvt_2_ivvt             EQU  0981B2H   ; 5 byte(s)  axis: length byte + 4 breakpoints
 ldpm_tmag_ivvt_2_ivvt_pts                EQU  0981B3H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_tmag_ivvt_2_ivvt_pts (from ip_t_add_imp_ivvt_in)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x981b7 [ram]  W:{-}  R:{Ctl_IVVT_OCV_PWM}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_ms_3 "axis: DLY_IVVT_IN"
 ldpm_dly_ivvt_1_ivvt              EQU  0981B7H   ; 7 byte(s)  axis: length byte + 6 breakpoints
 ldpm_dly_ivvt_1_ivvt_pts                 EQU  0981B8H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_dly_ivvt_1_ivvt_pts (from ip_t_ctl_ivvt_in)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x981be [ram]  W:{-}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_degc_3 input=tia_st "axis: TIA_ST"
 ldp_tia_st_t_is_diag                              EQU  0981BEH   ; 1 byte(s)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x981e1 [ram]  W:{-}  R:{Calc_TI_Cor_IVVT}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_none_2 input=vo_ratio "axis: VO_RATIO"
 ldp_vo_ratio           EQU  0981E1H   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_ti_fac_ivvt__vo_ratio
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x981ea [ram]  W:{-}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_degc_3 input=tia_st "axis: TIA_ST"
 ldp_tia_st                              EQU  0981EAH   ; 1 byte(s)
 ldp_toil_ip_tmag_ivvt_pts                EQU  0981F2H   ; 1 byte(s)  [OpenGK inferred axis] ldp_toil_ip_tmag_ivvt_pts (from ip_tmag_ivvt)
 ldp_tco_ip_tmag_ivvt_pts                 EQU  0981FDH   ; 1 byte(s)  [OpenGK inferred axis] ldp_tco_ip_tmag_ivvt_pts (from ip_tmag_ivvt)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x98207 [ram]  W:{-}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_1_per_min "axis: ldpm_n_32__tqi_gs_min"
 ldpm_n_32__tqi_gs_min                              EQU  098207H   ; 1 byte(s)
 ldpm_n_32__tqi_gs_min_pts                EQU  098208H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_n_32__tqi_gs_min_pts (from ip_tqi_gs_min_fast_dec, ip_tqi_gs_min_fast_dec_esp)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x98210 [ram]  W:{-}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=8 conv=cv_mg_per_tdc_2 "axis: ldpm_maf_hb__tqi_gs_min"
 ldpm_maf_hb__tqi_gs_min                              EQU  098210H   ; 1 byte(s)
 ldpm_maf_hb__tqi_gs_min_pts              EQU  098211H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_maf_hb__tqi_gs_min_pts (from ip_tqi_gs_min_fast_dec, ip_tqi_gs_min_fast_dec_esp)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x98219 [ram]  W:{-}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UBYTE n=6 conv=cv_rpm input=n_32 "axis: N_32"
 ldp_n_32_tqi_msr_can_max                              EQU  098219H   ; 1 byte(s)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x98220 [ram]  W:{-}  R:{Calc_Cam_Sp_Ctl,Calc_VO_Sp}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=16 conv=cv_rpm_3 input=n "axis: N"
 ldpm_n_1_ivvt                           EQU  098220H   ; 17 byte(s)  axis: length byte + 16 breakpoints; used by ip_cam_sp_tco_1_fl_ivvt_in, ip_cam_sp_tco_1_pl_ivvt_in, ip_cam_sp_tco_2_fl_ivvt_in, ip_cam_sp_tco_2_pl_ivvt_in
 ldpm_n_1_ivvt_pts                        EQU  098222H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_n_1_ivvt_pts (from id_cam_sp_afs_lgrd, ip_cam_sp_tco_1_pl_ivvt_in, ip_cam_sp_tco_2_pl_ivvt_in)
 ldp_maf_ivvt_grd_pts                     EQU  098244H   ; 1 byte(s)  [OpenGK inferred axis] ldp_maf_ivvt_grd_pts (from id_cam_sp_afs_lgrd)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x9826a [ram]  W:{-}  R:{Calc_Cam_Sp_Ctl}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=6 conv=cv_rpm_3 input=n "axis: N"
 ldpm_n_2_ivvt                           EQU  09826AH   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_cam_sp_tco_1_is_ivvt_in, ip_cam_sp_tco_2_is_ivvt_in
 ldpm_n_2_ivvt_pts                        EQU  09826CH   ; 1 byte(s)  [OpenGK inferred axis] ldpm_n_2_ivvt_pts (from ip_cam_sp_tco_1_is_ivvt_in, ip_cam_sp_tco_2_is_ivvt_in, ip_fac_cam_sp_add_ch_pl_ivvt)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x98278 [ram]  W:{-}  R:{Calc_Cam_Sp_Ctl}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=6 conv=cv_mg_per_stk_2 input=maf_ivvt "axis: MAF_IVVT"
 ldpm_maf_ivvt_1_ivvt                    EQU  098278H   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_cam_sp_tco_1_is_ivvt_in, ip_cam_sp_tco_2_is_ivvt_in
 ldpm_maf_ivvt_1_ivvt_pts                 EQU  09827AH   ; 1 byte(s)  [OpenGK inferred axis] ldpm_maf_ivvt_1_ivvt_pts (from ip_cam_sp_tco_1_is_ivvt_in, ip_cam_sp_tco_2_is_ivvt_in, ip_fac_cam_sp_add_ch_pl_ivvt)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x98286 [ram]  W:{-}  R:{Calc_Cam_Sp_Ctl,Calc_VO_Sp}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=12 conv=cv_mg_per_stk_2 input=maf_ivvt "axis: MAF_IVVT"
 ldpm_maf_ivvt_2_ivvt                    EQU  098286H   ; 13 byte(s)  axis: length byte + 12 breakpoints; used by ip_cam_sp_tco_1_pl_ivvt_in, ip_cam_sp_tco_2_pl_ivvt_in
 ldpm_maf_ivvt_2_ivvt_pts                 EQU  098288H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_maf_ivvt_2_ivvt_pts (from ip_cam_sp_tco_1_pl_ivvt_in, ip_cam_sp_tco_2_pl_ivvt_in)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x982a0 [ram]  W:{-}  R:{Calc_DiagCP_Dtp}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=20 conv=cv_hpa_5 "axis: DTP"
 ldp_dtp__diagcp_mdl_dtp                  EQU  0982A0H   ; 21 byte(s)  axis: length byte + 20 breakpoints; used by ip_diagcp_mdl_dtp
 ldp_diagcp_mdl_bas_ip_diagcp_mdl_estim_pts EQU  0982CCH   ; 1 byte(s)  [OpenGK inferred axis] ldp_diagcp_mdl_bas_ip_diagcp_mdl_estim_pts (from ip_diagcp_mdl_estim)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x982e6 [ram]  W:{-}  R:{Calc_Prs_Up_Thr,Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=8 conv=cv_degcrk_2 input=vo_1 "axis: VO_1"
 ldpm_vo__eff_vol                          EQU  0982E6H   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_eff_vol_ofs__n__vo, ip_eff_vol_slop__n__vo
 ldpm_vo__eff_vol_pts                     EQU  0982E8H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_vo__eff_vol_pts (from ip_eff_vol_ofs__n__vo, ip_eff_vol_slop__n__vo)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x9830c [ram]  W:{-}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=5 conv=cv_s input=t_ast "axis: T_AST"
 ldp_t_ast__fac_n_sp_add_cat                              EQU  09830CH   ; 1 byte(s)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x98318 [ram]  W:{-}  R:{Lookup_DiagCP_Vol}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=20 conv=cv_dm2 input=diagcp_ar "axis: DIAGCP_AR"
 ldp_diagcp_ar__fac_sqrt_diagcp_ar              EQU  098318H   ; 21 byte(s)  axis: length byte + 20 breakpoints; used by ip_fac_sqrt_diagcp_ar
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x98342 [ram]  W:{-}  R:{DiagCP_Calc_Vol}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=5 conv=cv_hpa input=amp "axis: AMP"
 ldp_amp_ip_fac_tam_amp_diagcp              EQU  098342H   ; 6 byte(s)  axis: length byte + 5 breakpoints; used by ip_fac_tam_amp_diagcp
 ldp_amp_ip_fac_tam_amp_diagcp_pts        EQU  098344H   ; 1 byte(s)  [OpenGK inferred axis] ldp_amp_ip_fac_tam_amp_diagcp_pts (from ip_fac_tam_amp_diagcp)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x9834e [ram]  W:{-}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=6 conv=cv_degc_7 "axis: TCO_SUB"
 ldpm_tco_sub_fac_tco_sub_inc                              EQU  09834EH   ; 1 byte(s)
 ldpm_tco_sub_fac_tco_sub_inc_pts         EQU  098350H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_tco_sub_fac_tco_sub_inc_pts (from ip_fac_tco_sub_inc_fast__tco_sub__maf_kgh, ip_fac_tco_sub_inc_slow__tco_sub__maf_kgh)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x9835c [ram]  W:{-}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=6 conv=cv_kg_per_h_2 input=maf_kgh "axis: MAF_KGH"
 ldpm_maf_kgh_fac_tco_sub_inc                              EQU  09835CH   ; 1 byte(s)
 ldpm_maf_kgh_fac_tco_sub_inc_pts         EQU  09835EH   ; 1 byte(s)  [OpenGK inferred axis] ldpm_maf_kgh_fac_tco_sub_inc_pts (from ip_fac_tco_sub_inc_fast__tco_sub__maf_kgh, ip_fac_tco_sub_inc_slow__tco_sub__maf_kgh)
 ldpm_tq_add_ch__fac_thd_er_pts           EQU  09836CH   ; 1 byte(s)  [OpenGK inferred axis] ldpm_tq_add_ch__fac_thd_er_pts (from ip_fac_thd_er_tco_ch_at, ip_fac_thd_er_tco_ch_mt)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x98374 [ram]  W:{-}  R:{Calc_IVVT_CamAd_Hold}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=5 conv=cv_degcrk_17 "axis: CAM_DIF_IVVT"
 ldpm_cam_dif_ivvt                             EQU  098374H   ; 6 byte(s)  axis: length byte + 5 breakpoints
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x98380 [ram]  W:{-}  R:{Snapshot_MAF_IVVT}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=8 conv=cv_pct input=isapwm "axis: ISAPWM"
 ldp_isapwm_ip_maf_add_isapwm    EQU  098380H   ; 9 byte(s)  axis: length byte + 8 breakpoints; used by ip_maf_add_isapwm__n_32__isapwm
 ldp_isapwm_ip_maf_add_isapwm_pts         EQU  098382H   ; 1 byte(s)  [OpenGK inferred axis] ldp_isapwm_ip_maf_add_isapwm_pts (from ip_maf_add_isapwm__n_32__isapwm)
@@ -39801,30 +38533,18 @@ ldp_n_maf_kgh_mes_fac_pts                EQU  0983B8H   ; 1 byte(s)  [OpenGK inf
 ldp_tps_seg_maf_kgh_mes_fac_pts          EQU  0983DAH   ; 1 byte(s)  [OpenGK inferred axis] ldp_tps_seg_maf_kgh_mes_fac_pts (from ip_maf_kgh_mes_fac)
 ldp_maf_ip_n_gear_shift_ofs_pts          EQU  0983ECH   ; 1 byte(s)  [OpenGK inferred axis] ldp_maf_ip_n_gear_shift_ofs_pts (from ip_n_gear_shift_ofs)
 
-; ------------------------------------------------------------
-; (likely) RAM/paged global @0x983f4 [ram]  W:{-}  R:{Calc_N_SP_Add_Cat}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=6 conv=cv_hpa_6 input=amp "axis: AMP"
 ldpm_amp__n_sp_add_cat                         EQU  0983F4H   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_n_sp_add_cat_at, ip_n_sp_add_cat_at_dri, ip_n_sp_add_cat_mt
 ldpm_amp__n_sp_add_cat_pts               EQU  0983F6H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_amp__n_sp_add_cat_pts (from ip_n_sp_add_cat_at, ip_n_sp_add_cat_mt)
 ldpm_t_ast__n_sp_add_cat_pts             EQU  098404H   ; 1 byte(s)  [OpenGK inferred axis] ldpm_t_ast__n_sp_add_cat_pts (from ip_n_sp_add_cat_at_dri)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x9840e [ram]  W:{-}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=8 conv=cv_rpm_5 input=n_sp_is_dif "axis: N_SP_IS_DIF"
 ldp_n_sp_is_dif                              EQU  09840EH   ; 1 byte(s)
 ldp_tps_av_ip_opg_sp_lim_isa_pts         EQU  098422H   ; 1 byte(s)  [OpenGK inferred axis] ldp_tps_av_ip_opg_sp_lim_isa_pts (from ip_opg_sp_lim_isa)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x9842e [ram]  W:{-}  R:{DiagCP_Calc_Vol}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=6 conv=cv_hpa input=amp "axis: AMP"
 ldp_amp__sqrt_amp                        EQU  09842EH   ; 7 byte(s)  axis: length byte + 6 breakpoints; used by ip_sqrt_amp
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x9843c [ram]  W:{-}  R:{Trap_Inj_Update}
-; ------------------------------------------------------------
 ;@a2l AXIS UWORD n=6 conv=cv_kg_per_h_2 input=maf_kgh "axis: MAF_KGH"
 sst_lm_kg_h_kf_tkw_ers_inc                              EQU  09843CH   ; 1 byte(s)
 ldpm_n_dif_cor_ip_ti_is_pts              EQU  09844CH   ; 1 byte(s)  [OpenGK inferred axis] ldpm_n_dif_cor_ip_ti_is_pts (from ip_ti_is_1, ip_ti_is_2)
@@ -42465,14 +41185,8 @@ ip_tqi_msr_can_max                   EQU  0996C3H   ; 6 byte(s)
 ;@a2l CURVE UBYTE conv=cv_pct_2 fmt=6.3 x=ldpm_tia_min_th_diag "OBD II Thermostat Monitoring Diagnosis"
 ip_vs_min_perc_max_th_diag           EQU  0996C9H   ; 5 byte(s)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x9fff0 [ram]  W:{-}  R:{BL_check_app_signature_09fff0}
-; ------------------------------------------------------------
 g_9fff0                              EQU  09FFF0H   ; 2 byte(s)
 
-; ------------------------------------------------------------
-; (unclassified) RAM/paged global @0x9fff2 [ram]  W:{-}  R:{BL_check_app_signature_09fff0}
-; ------------------------------------------------------------
 g_9fff2                              EQU  09FFF2H   ; 2 byte(s)
 
 

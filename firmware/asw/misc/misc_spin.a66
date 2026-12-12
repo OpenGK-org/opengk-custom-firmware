@@ -27,6 +27,7 @@ PUBLIC  SpinHalt_a03bc, SpinHalt_a03c4, SpinHalt_a03c8, SpinHalt_a03cc, SpinHalt
 PUBLIC  SpinHalt_a03d8, SpinHalt_a03dc, SpinHalt_a03e0, SpinHalt_a03e4, SpinHalt_a03e8, SpinHalt_a03ec
 PUBLIC  SpinHalt_a03f0, SpinHalt_a03f4, SpinHalt_a03f8, SpinHalt_a03fc, SpinHalt_a0400, SpinHalt_a0404
 PUBLIC  SpinHalt_a0408, T4INT_handler_02A0, T5INT_handler_02A4, XP2INT_handler_0318, SpinHalt_a03c0, CC12INT_handler_0280
+PUBLIC  PWMINT_handler_030C, SpinHalt_a0310
 EXTERN  ADCINT_handler:NEAR, T6INT_handler:NEAR, XP1INT_handler:NEAR, CC0INT_handler:NEAR
 EXTERN  CC10INT_handler:NEAR, CC11INT_handler:NEAR, CC12INT_handler:NEAR, CC13INT_handler:NEAR
 EXTERN  CC14INT_handler:NEAR, CC15INT_handler:NEAR, CC16INT_handler:NEAR, CC17INT_handler:NEAR
@@ -277,9 +278,14 @@ SpinHalt_a0304:
 ; ======== T8INT_handler  (@0xa0308) ========
 T8INT_handler_0308:
         JMPS SEG T8INT_handler, SOF T8INT_handler
+
+; ======== PWMINT_handler  (@0xa030c) ========
+PWMINT_handler_030C:
         JMPS SEG PWMINT_handler, SOF PWMINT_handler
-L_A0310:                 ; 0xa0310
-        JMPS SEG L_A0310, SOF L_A0310
+
+; ======== SpinHalt_a0310  (@0xa0310) ========
+SpinHalt_a0310:
+        JMPS SEG SpinHalt_a0310, SOF SpinHalt_a0310
 
 ; ======== XP1INT_handler  (@0xa0314) ========
 XP1INT_handler_0314:

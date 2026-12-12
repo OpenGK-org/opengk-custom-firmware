@@ -818,9 +818,6 @@ L_836C:              ; 0x8836c
 
 ; ---- BL_Flash_GuardStub_RetOk_8 (@0x8912c): C since 2026-12-08, firmware/bsw/boot_flash.c
 
-        ; ------------------------------------------------------------
-        ; (unclassified) on-chip RAM global @0x89130  W:{-}  R:{BL_Flash_Write}
-        ; ------------------------------------------------------------
         ; data @0x89130 (2 bytes)
 BL_FlashDriver_RamImage_Program: ; 0x89130
         DB      0ECH,0F9H
@@ -977,9 +974,6 @@ L_9276:              ; 0x89276
         MOV [R10],R2
         JMPR cc_UC,L_9258
 
-        ; ------------------------------------------------------------
-        ; (unclassified) on-chip RAM global @0x89290  W:{-}  R:{BL_Flash_Erase}
-        ; ------------------------------------------------------------
         ; data @0x89290 (2 bytes)
 BL_FlashDriver_RamImage_Erase: ; 0x89290
         DB      0ECH,0F8H
@@ -1125,10 +1119,6 @@ L_93E2:              ; 0x893e2
 L_93EE:              ; 0x893ee
         JMPR cc_UC,L_93EE
 
-        ; ------------------------------------------------------------
-        ; (unclassified) on-chip RAM global @0x893f0  W:{-}
-        ; R:{BL_Flash_Erase,BL_Flash_Write}
-        ; ------------------------------------------------------------
         ; data @0x893f0 (2 bytes)
 BL_FlashDriver_RamImage_Rets: ; 0x893f0
         DB      0DBH,000H
