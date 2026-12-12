@@ -1,13 +1,40 @@
 ; asw/sys/sys_cap.a66
-; Injector capture/compare channel drivers (CC0-CC3), engine output scheduler and CC8/CC25
-; interrupts.
+; The injectors' angle events, around sys_ti.a66's CC0-CC3 state machines (inj_ic_cyl0..3).
+; They all run on the injectors' register bank (0FC16H), so none interrupts another and the bank
+; keeps their state: R3 the next CC25 arm, R4-R7 each cylinder's time already given.
+;
+; CC25INT_handler jumps to the arm in R3. CC25 compares once per cylinder, at the end-of-injection
+; angle (eoi + 1EH past the cylinder's offset, in T7's 78H steps of the cycle); each arm sets the
+; compare for the next cylinder (CC25_Cyl0 -> Cyl1 -> Cyl2 -> Cyl3 -> Cyl0) and re-requests
+; CC25 if T7 has passed it. Unless its prime injection is armed (step 0AH) or its injector open
+; (step 6), the cylinder's state machine starts over: injector closed, step 0, its compare at the
+; cylinder's reference angle (CC0 at 6EH, ...) for step 0 to place the start. An open injector is
+; closed there only when its flag in state_mtv (6, 9, 0CH, 0FH) asks. Then the cylinder's
+; wall-film term: injected this cycle (state_mtv bits 7/0AH/0DH, smartra_comms_status bit 0, set
+; when sys_ti.a66 opens the injector) gives ti_dur_cyl0..3, plus ti_n_pos_rg on the first
+; injection after a cut; cut, ti_wf_cyl0..3 steps by ti_wf_sync0 (first cycle) or ti_wf_inc,
+; no higher than 0. prev_state_iv keeps the bit for the next cycle.
+;
+; Trap_Inj_Update (trap 67H, raised by ti_hom.c's Calc_TI_Inj_SOI_EOI with each new injection
+; time and angles) brings each cylinder not cut by msk_inj_cyl_ok up to date, by its state
+; (tables at 0A2526H, 0A253AH, ...): a start compare moved to the new soi, an open injector's
+; closing moved to the new time (ti_hom_bas_1 against R4-R7), or a second opening when the time
+; has grown by more than ti_inj_min_pw after the injection ended.
+;
+; CC8INT_handler, requested by the crank interrupts (sys_crank.a66) while the engine turns, places
+; the start's prime injections (msk_cyl_tipr, tipr_bas, state 0AH). Before sync (syn_eng 0) it
+; picks the cylinders from the cam level (P2.14: cyl_tipr_first_cam_*/cyl_tipr_fol_cam_*) and
+; their teeth (tooth_nr_tipr_first/_fol, from tooth_nr_cam); in sync at soi_tipr, the interrupt
+; requested at once when the time left before eoi_tipr is shorter than tipr_bas. In sync it also
+; starts the CC25 chain, at Cyl1 or Cyl3 by T7; running on the cam alone (crk_lih_act) it first
+; closes all four injectors and sets them to step 2.
 $MOD167
 $SEGMENTED
 $INCLUDE (REG167.INC)
 $INCLUDE (zone_syms.inc)
 
-PUBLIC  CC25INT_handler, CC8INT_handler, CapCom_CC0_Ch0_Drv, CapCom_CC1_Ch1_Drv, CapCom_CC2_Ch2_Drv, CapCom_CC3_Ch3_Drv_ImobGated
-PUBLIC  EngOut_Scheduler
+PUBLIC  CC25INT_handler, CC8INT_handler, CC25_Cyl0, CC25_Cyl1, CC25_Cyl2, CC25_Cyl3
+PUBLIC  Trap_Inj_Update
 PUBLIC  L_A95B0, L_A95D8, L_A9634, L_A9666, L_A96BC, L_A970E
 PUBLIC  L_A9722, L_A974A, L_A97A6, L_A97D8, L_A982E, L_A9880
 PUBLIC  L_A9894, L_A98BC, L_A9918, L_A994A, L_A99A0, L_A99F2
@@ -21,15 +48,8 @@ CC25INT_handler:
         BFLDH PSW,#0F0H,#070H
         JMPI cc_UC,[R3]                    ;@reloc-ok bank code pointer, set symbolically
 
-; ======== CapCom_CC0_Ch0_Drv  (@0xa9240) ========
-        ; CAPCOM output-compare channel driver, CHANNEL 0 (CC0/CC0IC, P2.0, accumulator ti_wf_cyl0->ti_dur_cyl0,
-        ; state byte inj_ic_cyl0, fd5a bits 0x40/0x80). One of a 4-channel near-identical cluster (per
-        ; cylinder/output): Ch0=0xa9240(CC0), Ch1=0xa9316(CC1,P2.1,fa14,f59c),
-        ; Ch2=0xa93ec(CC2,P2.2,fa16,f59d), Ch3=0xa94bc(CC3,P2.3,fa18,f59e). Each ends in RET -> GENUINE
-        ; independent functions (NOT tco_sub-style switch-arms), just unnamed. Named by unambiguous HW
-        ; channel. Schedules the next compare event (eoi/T0/T7 timing) and integrates/saturates the
-        ; per-channel accumulator.
-CapCom_CC0_Ch0_Drv:
+; ======== CC25_Cyl0  (@0xa9240) ========
+CC25_Cyl0:
         MOVB RL1,eoi
         ADDB RL1,#DATA16 0001EH
         MOVB RL0,RL1
@@ -109,11 +129,11 @@ L_A92FC:                 ; 0xa92fc
         MOVB prev_state_iv,RL2
         BCLR state_mtv.07H
 L_A930E:                 ; 0xa930e
-        MOV R3,#SOF CapCom_CC1_Ch1_Drv
+        MOV R3,#SOF CC25_Cyl1
         JMPA cc_UC,L_A958E
 
-; ======== CapCom_CC1_Ch1_Drv  (@0xa9316) ========
-CapCom_CC1_Ch1_Drv:
+; ======== CC25_Cyl1  (@0xa9316) ========
+CC25_Cyl1:
         MOVB RL1,eoi
         ADDB RL1,#DATA16 0001EH
         MOVB RL0,RL1
@@ -193,11 +213,11 @@ L_A93D2:                 ; 0xa93d2
         MOVB prev_state_iv,RL2
         BCLR state_mtv.0AH
 L_A93E4:                 ; 0xa93e4
-        MOV R3,#SOF CapCom_CC2_Ch2_Drv
+        MOV R3,#SOF CC25_Cyl2
         JMPA cc_UC,L_A958E
 
-; ======== CapCom_CC2_Ch2_Drv  (@0xa93ec) ========
-CapCom_CC2_Ch2_Drv:
+; ======== CC25_Cyl2  (@0xa93ec) ========
+CC25_Cyl2:
         MOVB RL1,eoi
         ADDB RL1,#DATA16 0001EH
         MOVB RL0,RL1
@@ -277,15 +297,11 @@ L_A94A4:                 ; 0xa94a4
         MOVB prev_state_iv,RL2
         BCLR state_mtv.0DH
 L_A94B6:                 ; 0xa94b6
-        MOV R3,#SOF CapCom_CC3_Ch3_Drv_ImobGated
+        MOV R3,#SOF CC25_Cyl3
         JMPR cc_UC,L_A958E
 
-; ======== CapCom_CC3_Ch3_Drv_ImobGated  (@0xa94bc) ========
-        ; CAPCOM output-compare channel driver, CHANNEL 3 (CC3/CC3IC, P2.3, accumulator ti_wf_cyl3->ti_dur_cyl3,
-        ; state byte inj_ic_cyl3). SECURITY NOTE: unlike Ch0-2 (which gate the accumulator on fd5a bits), this
-        ; channel gates on smartra_comms_status&1 -- i.e. the immobilizer comms state directly
-        ; enables/disables this output. Part of the 4-channel CapCom cluster (see 0xa9240).
-CapCom_CC3_Ch3_Drv_ImobGated:
+; ======== CC25_Cyl3  (@0xa94bc) ========
+CC25_Cyl3:
         MOVB RL1,eoi
         ADDB RL1,#DATA16 0001EH
         MOVB RL0,RL1
@@ -365,20 +381,13 @@ L_A9578:                 ; 0xa9578
         MOVB prev_state_iv,RL2
         BCLR smartra_comms_status.00H
 L_A958A:                 ; 0xa958a
-        MOV R3,#SOF CapCom_CC0_Ch0_Drv
+        MOV R3,#SOF CC25_Cyl0
 L_A958E:                 ; 0xa958e
         POP CP
         RETI
 
-; ======== EngOut_Scheduler  (@0xa9592) ========
-        ; ------------------------------------------------------------
-        ; Engine output ISR (identified by HW interrupt vector + CAPCOM/channel registers): Engine 4-channel
-        ; output-event SCHEDULER: advances per-channel state machines switch(f59b/f59c/f59d/f59e) via jump
-        ; tables @0x6526/653a/654e/... (the CapCom_CC0..CC3_Drv arms), schedules CAPCOM compare events
-        ; (CCM/CCxIC) from eoi/angle timing + accumulators fa12/14/16/18. Computed-jump -> MCP decompiler
-        ; fails.
-        ; ------------------------------------------------------------
-EngOut_Scheduler:
+; ======== Trap_Inj_Update  (@0xa9592) ========
+Trap_Inj_Update:
         SCXT CP,#DATA16 0FC16H
         BFLDH PSW,#0F0H,#070H
         NOP
@@ -1169,11 +1178,11 @@ L_A9DDC:                 ; 0xa9ddc
         CMP T7,#DATA16 0003CH
         JMPR cc_UGT,L_A9DEE
         MOV CC25,#DATA16 00014H
-        MOV R3,#SOF CapCom_CC1_Ch1_Drv
+        MOV R3,#SOF CC25_Cyl1
         JMPR cc_UC,L_A9DF6
 L_A9DEE:                 ; 0xa9dee
         MOV CC25,#DATA16 00050H
-        MOV R3,#SOF CapCom_CC3_Ch3_Drv_ImobGated
+        MOV R3,#SOF CC25_Cyl3
 L_A9DF6:                 ; 0xa9df6
         EXTR #01H
         CMP T7,CC25

@@ -2143,8 +2143,8 @@ T_A2512:
         DW      SOF L_A918C          ; 0xA2522
         DW      SOF L_A9232          ; 0xA2524
 
-; jump table of EngOut_Scheduler (asw/sys/sys_cap.a66): entries are offsets in its 64 KB segment
-;@jumptable EngOut_Scheduler
+; jump table of Trap_Inj_Update (asw/sys/sys_cap.a66): entries are offsets in its 64 KB segment
+;@jumptable Trap_Inj_Update
 T_A2526:
         DW      SOF L_A970E          ; 0xA2526
         DW      SOF L_A95D8          ; 0xA2528
@@ -2157,8 +2157,8 @@ T_A2526:
         DW      SOF L_A970E          ; 0xA2536
         DW      SOF L_A95B0          ; 0xA2538
 
-; jump table of EngOut_Scheduler (asw/sys/sys_cap.a66): entries are offsets in its 64 KB segment
-;@jumptable EngOut_Scheduler
+; jump table of Trap_Inj_Update (asw/sys/sys_cap.a66): entries are offsets in its 64 KB segment
+;@jumptable Trap_Inj_Update
 T_A253A:
         DW      SOF L_A9880          ; 0xA253A
         DW      SOF L_A974A          ; 0xA253C
@@ -2171,8 +2171,8 @@ T_A253A:
         DW      SOF L_A9880          ; 0xA254A
         DW      SOF L_A9722          ; 0xA254C
 
-; jump table of EngOut_Scheduler (asw/sys/sys_cap.a66): entries are offsets in its 64 KB segment
-;@jumptable EngOut_Scheduler
+; jump table of Trap_Inj_Update (asw/sys/sys_cap.a66): entries are offsets in its 64 KB segment
+;@jumptable Trap_Inj_Update
 T_A254E:
         DW      SOF L_A99F2          ; 0xA254E
         DW      SOF L_A98BC          ; 0xA2550
@@ -2185,8 +2185,8 @@ T_A254E:
         DW      SOF L_A99F2          ; 0xA255E
         DW      SOF L_A9894          ; 0xA2560
 
-; jump table of EngOut_Scheduler (asw/sys/sys_cap.a66): entries are offsets in its 64 KB segment
-;@jumptable EngOut_Scheduler
+; jump table of Trap_Inj_Update (asw/sys/sys_cap.a66): entries are offsets in its 64 KB segment
+;@jumptable Trap_Inj_Update
 T_A2562:
         DW      SOF L_A9B66          ; 0xA2562
         DW      SOF L_A9A30          ; 0xA2564

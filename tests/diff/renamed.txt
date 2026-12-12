@@ -322,3 +322,9 @@ CallVia_62e SSCRINT_handler
 CallVia_71e SSCEINT_handler
 CallVia_62e_02C8 SSCRINT_handler_02C8
 CallVia_71e_02CC SSCEINT_handler_02CC
+EngOut_Scheduler Trap_Inj_Update
+EngOut_Scheduler_03AC Trap_Inj_Update_03AC
+CapCom_CC0_Ch0_Drv CC25_Cyl0
+CapCom_CC1_Ch1_Drv CC25_Cyl1
+CapCom_CC2_Ch2_Drv CC25_Cyl2
+CapCom_CC3_Ch3_Drv_ImobGated CC25_Cyl3

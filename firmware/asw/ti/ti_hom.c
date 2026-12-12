@@ -8,7 +8,7 @@
  * battery dead time, and the scaled copies the injection outputs use
  * (x 3/4, x 4/3: the assembly's 32-bit multiply, with a range check that
  * no 16-bit value fails). Calc_TI_Inj_SOI_EOI ends by raising trap 67H
- * (EngOut_Scheduler, which runs on its own register bank). Replaces
+ * (Trap_Inj_Update, which runs on its own register bank). Replaces
  * ti_hom.a66. Callers read no registers afterwards (tools/callers.py).
  */
 #include <c166.h>
@@ -261,7 +261,7 @@ void Calc_TI_Inj_SOI_EOI(void)
     eoi = clamp(e, 0xFF);
     ti_hom_bas_1 = x3_4(ti1);
 
-    _int166(0x67);                              /* EngOut_Scheduler */
+    _int166(0x67);                              /* Trap_Inj_Update */
     v = ((unsigned *)ti_cyl_0___addr)[seg_nr];
     ti_cyl_sam = v > 0xBFFF ? 0xFFFF : (unsigned)(((unsigned long)v * 0xAAAA) >> 15);
 }

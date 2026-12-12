@@ -6,7 +6,7 @@ injection pattern mostly 0) random; the correction limits c_ti_cop_cor
 and c_ti_vs_max_cor on and next to each other; the injection time
 against c_ti_min and ti_as_min; cam error mostly 0, the speed against
 c_eoi_n_max; seg_nr 0-3 (it indexes the four cylinders' words at 0FA1AH).
-The routines called on the way, and EngOut_Scheduler (trap 67H), run as
+The routines called on the way, and Trap_Inj_Update (trap 67H), run as
 they are on random RAM; the scheduler's inj_ic_cyl0..3 are even 0-18, as
 the firmware keeps them (byte offsets into its ten-word jump tables at
 0A2526H; anything else jumps off into data). The scheduler reads timers

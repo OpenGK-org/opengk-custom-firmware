@@ -98,10 +98,11 @@ lv_ecu_stat                  DEFA 0FD58H
 ; bits 3-15 the injector interrupts' channel states (sys_cap.a66, sys_ti.a66,
 ; sys_outputs.c)
 state_mtv                    DEFA 0FD5AH
-; smartra_comms_status: two users. Bits 1-9 the ignition interrupts' coil
-; states (sys_t4.a66, sys_ign.c: 1 the coil pair dbl_igc selects, 2/3 coil A
-; charging and cut, 5/6 coil B's); bits 12-15 the SMARTRA link's (12 a frame
-; received, 13-15 its errors)
+; smartra_comms_status: three users. Bit 0 cylinder 3's injected-this-cycle
+; flag (sys_ti.a66, sys_cap.a66; cylinders 0-2 have theirs in state_mtv);
+; bits 1-9 the ignition interrupts' coil states (sys_t4.a66, sys_ign.c: 1 the
+; coil pair dbl_igc selects, 2/3 coil A charging and cut, 5/6 coil B's); bits
+; 12-15 the SMARTRA link's (12 a frame received, 13-15 its errors)
 smartra_comms_status         DEFA 0FD5CH
 ; lv_err_com_resp_imob: the A2L names bit 0 (the immobilizer's response error,
 ; also the SMARTRA receive's); the rest are other users' flags: 1 the SMARTRA

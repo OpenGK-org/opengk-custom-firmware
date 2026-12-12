@@ -104,7 +104,7 @@ SpinHalt_a039c         EQU  0039CH
 SpinHalt_a03a0         EQU  003A0H
 SpinHalt_a03a4         EQU  003A4H
 SpinHalt_a03a8         EQU  003A8H
-EngOut_Scheduler       EQU  003ACH
+Trap_Inj_Update        EQU  003ACH
 SpinHalt_a03b0         EQU  003B0H
 SpinHalt_a03b4         EQU  003B4H
 SpinHalt_a03b8         EQU  003B8H
@@ -258,8 +258,8 @@ BOOTLOW SECTION CODE AT 00000H
         JMPS 00AH,SpinHalt_a03a4                ; trap 65h
         JMPS 00AH,SpinHalt_a03a8                ; trap 66h
 
-; ======== EngOut_Scheduler  (@0x19c) ========
-        JMPS 00AH,EngOut_Scheduler              ; trap 67h
+; ======== Trap_Inj_Update  (@0x19c) ========
+        JMPS 00AH,Trap_Inj_Update              ; trap 67h
         JMPS 00AH,SpinHalt_a03b0                ; trap 68h
         JMPS 00AH,SpinHalt_a03b4                ; trap 69h
         JMPS 00AH,SpinHalt_a03b8                ; trap 6Ah
