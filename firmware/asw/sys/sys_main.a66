@@ -1,12 +1,23 @@
-; asw/tq/tq_t1.a66
-; CCP main task, CPU load measurement and timer T1 helpers.
+; asw/sys/sys_main.a66
+; The application's start and its background loop, and timer T1's helpers.
+;
+; App_Main (page 0's table entry at 0A045AH) sets everything up with the interrupts off: the CCP's
+; working page and state, the ports, T1, the ADC, the SSC and its devices (the output stages,
+; the relay driver, the knock IC's frame), CC26's and CC10's interrupts; with them on, the port
+; inputs, the NVM (Calc_TRT_Word, which opens it and restores every module's data), the outputs,
+; the CCP's command entry, the CAN scheduler flags and the KWP session. Then Sched_Main_Loop, which
+; never returns (its own comment says how it runs the tasks).
+;
+; Read_T1_Extended reads T1 with t1_hi above it (T1INT_handler's overflow count) as one 32-bit
+; time, consistent while T1 overflows; T1_T8_Start starts T1 and T8 with their overflow
+; interrupts; CC26_Start arms CC26 for its 1 ms interrupt (CC26INT_handler), CC26_Stop turns it off.
 $MOD167
 $SEGMENTED
 $INCLUDE (REG167.INC)
 $INCLUDE (zone_syms.inc)
 
-PUBLIC  CCP_Main_Task, Sched_Main_Loop, Read_T1_Extended, Reset_CC26IC_f1a, Reset_CC26IC_f38, Reset_Df68f_9ac
-PUBLIC  Reset_T1_f44
+PUBLIC  App_Main, Sched_Main_Loop, Read_T1_Extended, CC26_Start, CC26_Stop, Reset_Df68f_9ac
+PUBLIC  T1_T8_Start
 EXTERN  Read_Far_U32_R10:NEAR, CCP_Init_Working_Page:NEAR, CCP_Cmd_Entry:NEAR, CCP_Init:NEAR
 EXTERN  Calc_FCO:NEAR, Calc_IGA_ER_Adapt:NEAR, Calc_Lamb_ER_Adapt:NEAR, Calc_N_SP_Add_Cat:NEAR
 EXTERN  Calc_TRT_Word:NEAR, Compare_Buffers_Eq:NEAR, Diag_CRC16:NEAR, Diag_Output_SecAir:NEAR
@@ -17,10 +28,10 @@ EXTERN  Reset_MIL_Req:NEAR, Init_SSC_Ints:NEAR, Init_Knock_IC_Frame:NEAR, Reset_
 EXTERN  Reset_Relay_Diag:NEAR, Reset_P3:NEAR, Init_ADC:NEAR, Debounce_Port_Inputs:NEAR
 EXTERN  Stop_SSC_Outputs:NEAR
 
-S_TQ_T1 SECTION CODE
+S_SYS_MAIN SECTION CODE
 
-; ======== Reset_CC26IC_f1a  (@0xa3f1a) ========
-Reset_CC26IC_f1a:
+; ======== CC26_Start  (@0xa3f1a) ========
+CC26_Start:
         EXTR #01H
         MOV CC26IC,#DATA16 0005BH
         BFLDH CCM6,#0FH,#0DH
@@ -31,15 +42,15 @@ Reset_CC26IC_f1a:
         MOVB div_maf_tick,RL4
         RETS
 
-; ======== Reset_CC26IC_f38  (@0xa3f38) ========
-Reset_CC26IC_f38:
+; ======== CC26_Stop  (@0xa3f38) ========
+CC26_Stop:
         EXTR #01H
         BFLDL CC26IC,#0FFH,#00H
         BFLDH CCM6,#0FH,#00H
         RETS
 
-; ======== Reset_T1_f44  (@0xa3f44) ========
-Reset_T1_f44:
+; ======== T1_T8_Start  (@0xa3f44) ========
+T1_T8_Start:
         BFLDH T01CON,#04FH,#00H
         BFLDH T78CON,#04FH,#00H
         MOV T1,#DATA16 00000H
@@ -129,10 +140,6 @@ L_A4012:                 ; 0xa4012
         RETS
 
 ; ======== Read_T1_Extended  (@0xa401e) ========
-        ; ------------------------------------------------------------
-        ; Seg-A ISR helper (verified by SFR/CCP usage): Read extended 32-bit timer T1 + overflow counter
-        ; t1_hi (atomic, T1IC-safe).
-        ; ------------------------------------------------------------
 Read_T1_Extended:
         MOV R4,T1
         JMPR cc_N,L_A4032
@@ -990,16 +997,12 @@ Reset_Df68f_9ac:
         MOV div_sched_slow,R4
         RETS
 
-; ======== CCP_Main_Task  (@0xa49c0) ========
-        ; CCP_Main_Task: top-level CCP service task and CRO routing glue. Reached via a task pointer table (no
-        ; direct xref), so Ghidra never materialised it. Runs CCP_Init(0a53a0) then the CCP sub-handlers in
-        ; sequence and finally CCP_Cmd_Entry(channel) to receive/dispatch the next CRO into
-        ; CCP_Cmd_StateMachine.
-CCP_Main_Task:
+; ======== App_Main  (@0xa49c0) ========
+App_Main:
         CALLS SEG CCP_Init_Working_Page, SOF CCP_Init_Working_Page
         CALLS SEG CCP_Init, SOF CCP_Init
         CALLS SEG Init_ECU_Ports, SOF Init_ECU_Ports
-        CALLS SEG Reset_T1_f44, SOF Reset_T1_f44
+        CALLS SEG T1_T8_Start, SOF T1_T8_Start
         CALLS SEG Init_ADC, SOF Init_ADC
         CALLS SEG Stop_SSC_Outputs, SOF Stop_SSC_Outputs
         CALLS SEG Init_SSC_Ints, SOF Init_SSC_Ints
@@ -1008,7 +1011,7 @@ CCP_Main_Task:
         CALLS SEG Reset_Output_Stage_Diag, SOF Reset_Output_Stage_Diag
         CALLS SEG Init_Knock_IC_Frame, SOF Init_Knock_IC_Frame
         CALLS SEG Diag_Output_SecAir, SOF Diag_Output_SecAir
-        CALLS SEG Reset_CC26IC_f1a, SOF Reset_CC26IC_f1a
+        CALLS SEG CC26_Start, SOF CC26_Start
         CALLS SEG Reset_CC10IC, SOF Reset_CC10IC
         BSET PSW.0BH
         CALLS SEG Reset_P3, SOF Reset_P3
@@ -1101,5 +1104,5 @@ L_A4B00:                 ; 0xa4b00
         CALLS SEG Sched_Main_Loop, SOF Sched_Main_Loop
         RETS
 
-S_TQ_T1 ENDS
+S_SYS_MAIN ENDS
         END

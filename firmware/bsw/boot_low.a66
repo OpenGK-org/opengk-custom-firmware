@@ -408,7 +408,7 @@ BOOTLOW SECTION CODE AT 00000H
         DW      SOF q_BL_Kline_TxByte_FromBuf, SEG q_BL_Kline_TxByte_FromBuf          ; 0x00256
 
         ; ------------------------------------------------------------
-        ; (likely) RAM/paged global @0x25a [low]  W:{-}  R:{CCP_Main_Task}
+        ; (likely) RAM/paged global @0x25a [low]  W:{-}  R:{App_Main}
         ; ------------------------------------------------------------
         ; data @0x25a (166 bytes)
         DW      SOF CommObj_Manager_Init, SEG CommObj_Manager_Init          ; 0x0025A

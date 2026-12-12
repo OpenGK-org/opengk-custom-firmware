@@ -5,7 +5,7 @@
  * with the reader, the oldest event is dropped and sched_flags bit 1, 2
  * or 3 says so. Needs zone_syms.h.
  *
- * The background loop in tq/tq_t1.a66 (Sched_Main_Loop) takes one
+ * The background loop in sys/sys_main.a66 (Sched_Main_Loop) takes one
  * event at a time, high ring first, and calls the task at 0A2218H + 4 *
  * code (sys/data_0xa0500.a66). The same loop counts down the 45 software
  * timers (tmr_* at 0F93CH-0F994H, zone_syms.inc) and calls the function

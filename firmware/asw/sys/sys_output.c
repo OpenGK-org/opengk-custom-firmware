@@ -6,7 +6,7 @@
  * compare output set up with its table of angles at 0F60CH/0F610H),
  * Diag_Output_Stage (the output stages' feedback flags in sched_flags2),
  * Store_With_Check (a word stored with its check value: the word - 6393H) and
- * Compare_Buffers_Eq (USR0 set when they differ, which tq_t1 reads).
+ * Compare_Buffers_Eq (USR0 set when they differ, which sys_main.a66 reads).
  *
  * Reset_ODP7 (P7.6 push-pull input, the edges per capture, vs1_div, from
  * R12, CC30's interrupt 53H, CCM7's channel 30 mode 0AH), Reset_CC30IC

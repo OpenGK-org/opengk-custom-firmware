@@ -8,7 +8,7 @@ $INCLUDE (zone_syms.inc)
 $INCLUDE (boot_syms.inc)
 
 PUBLIC  SpinHalt_a040c
-EXTERN  Prepare_BL_Entry:NEAR, NVM_Write_Hooked:NEAR, Resume_After_Flash:NEAR, CCP_Main_Task:NEAR
+EXTERN  Prepare_BL_Entry:NEAR, NVM_Write_Hooked:NEAR, Resume_After_Flash:NEAR, App_Main:NEAR
 EXTERN  Stop_All_Outputs:NEAR, KWP_CommObj_SetPending:NEAR, KWP_Session_Reset:NEAR, KWP_App_Service_Dispatch:NEAR
 EXTERN  L_A58FA:NEAR, L_A5990:NEAR, L_A5A5A:NEAR, L_AFFFE:NEAR
 EXTERN  L_DEC96:NEAR, Nop_dec94:NEAR, Nop_dfc02:NEAR, Nop_dfc04:NEAR
@@ -42,7 +42,7 @@ SpinHalt_a040c:
         ; KWP BL ReadEcuId descriptor-table pointer 1
         DB      00AH,000H
         DB      0DAH,01BH,00AH,000H,0FEH,0FDH,0DEH,0E7H,0FEH,0D7H
-        DW      SOF CCP_Main_Task, SEG CCP_Main_Task          ; 0xA045A
+        DW      SOF App_Main, SEG App_Main          ; 0xA045A
         DW      SOF Prepare_BL_Entry, SEG Prepare_BL_Entry          ; 0xA045E
         DW      SOF Nop_dec94, SEG Nop_dec94          ; 0xA0462
         DW      SOF L_DEC96, SEG L_DEC96          ; 0xA0466

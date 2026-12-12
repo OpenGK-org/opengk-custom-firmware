@@ -101,4 +101,9 @@ unsigned char Interp_Scale_Buffer(unsigned long addr, const unsigned char *src, 
 void Check_VIN_Programmed(void) __asm__("CHECK_VIN_PROGRAMMED");
 _Bool KWP_SID3B_WriteBlock90(const unsigned char *src) __asm__("KWP_SID3B_WRITEBLOCK90");
 
+/* sys_main.a66 */
+void Read_T1_Extended(void *t) __asm__("READ_T1_EXTENDED");
+void CC26_Start(void) __asm__("CC26_START");
+void CC26_Stop(void) __asm__("CC26_STOP");
+
 #endif

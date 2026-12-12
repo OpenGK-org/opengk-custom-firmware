@@ -5,7 +5,7 @@ Application modules don't carry an address in their source (`SECTION CODE`, no
 
     region <name> <start> <end>     an address range (end exclusive), usually one
                                     64 KB segment
-        asw/tq/tq_t1.a66            modules in placement order, packed back to back
+        asw/sys/sys_t4.a66          modules in placement order, packed back to back
                                     (word aligned), paths relative to firmware/
         @0xAD900                    move the placement cursor forward to an address
         *                           every module not listed anywhere (new code,

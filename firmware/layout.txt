@@ -9,7 +9,7 @@
 # checks that.
 
 region A 0xA3F1A 0xB0000
-    asw/tq/tq_t1.a66
+    asw/sys/sys_main.a66
     asw/sys/sys_adjust.c
     asw/sys/sys_combustion.c
     asw/diag/diag_output.c

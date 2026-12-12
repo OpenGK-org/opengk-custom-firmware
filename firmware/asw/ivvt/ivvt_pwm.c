@@ -32,7 +32,7 @@
 #include "rt.h"
 #include "asw/ivvt/ivvt.h"
 #include "asw/misc/misc.h"
-#include "asw/tq/tq.h"
+#include "asw/sys/sys.h"
 
 #define U8 ZS_U8
 #define U16 ZS_U16

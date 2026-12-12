@@ -30,7 +30,6 @@
 #include "zone_syms.h"
 #include "asw/diag/diag.h"
 #include "asw/sys/sys.h"
-#include "asw/tq/tq.h"
 #include "bits.h"
 
 void Resume_After_Flash(void) __asm__("RESUME_AFTER_FLASH");
@@ -47,7 +46,7 @@ void Reset_MIL_Req(void) __asm__("RESET_MIL_REQ");
 
 void Resume_After_Flash(void)
 {
-    Reset_CC26IC_f1a();
+    CC26_Start();
     _putbit(1, PSW, 11);
     Init_ADC();
 }
@@ -80,7 +79,7 @@ void Stop_All_Outputs(void)
     Stop_SSC_Outputs();
     Reset_CC29IC();
     Reset_ADCIC();
-    Reset_CC26IC_f38();
+    CC26_Stop();
 }
 
 void IVVT_Hold_Adjust(void)

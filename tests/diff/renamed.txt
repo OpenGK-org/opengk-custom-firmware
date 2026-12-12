@@ -392,3 +392,7 @@ BL_Sub_8C778 BL_Kline_GetAchievableBaudrate_Wrapper
 BL_KLine_ProtoInit KWP_KLine_Init
 KWP_Session_Setup KWP_Session_Reset
 KWP_Svc_Permission_Gate KWP_App_Service_Dispatch
+CCP_Main_Task App_Main
+Reset_CC26IC_f1a CC26_Start
+Reset_CC26IC_f38 CC26_Stop
+Reset_T1_f44 T1_T8_Start
