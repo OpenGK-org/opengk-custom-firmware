@@ -67,7 +67,7 @@ void Calc_Prs_Up_Thr(void)
     int t;
     unsigned ofs, slop, std, ref;
 
-    if (TST(lv_err_tps_det, 4) || TST(lv_cam_err, 1) || TST(lv_cat_diag_inh_1, 15)) {
+    if (FLAG(lv_err_tps_det) || FLAG(lv_tps_plaus_err) || FLAG(lv_isapwm_lih_act)) {
         _putbit(1, amp_rst, 3);
         _putbit(1, amp_rst, 4);
         _putbit(1, amp_rst, 2);
@@ -79,7 +79,7 @@ void Calc_Prs_Up_Thr(void)
         _putbit(0, amp_rst, 4);
         _putbit(0, amp_rst, 2);
         _putbit(0, close, 15);
-        _putbit(TST(lv_err_maf_tps_ratio_2, 0), amp_rst, 6);
+        _putbit(FLAG(lv_err_maf_tps_ratio_2), amp_rst, 6);
         _putbit(tps_grd_sam > c_tps_grd_ctl_stop_max || tps_grd_sam < c_tps_grd_ctl_stop_min, amp_rst, 0);
     }
 

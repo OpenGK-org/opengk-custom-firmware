@@ -139,7 +139,7 @@ static void restore(void)
         U8(ctr_imob_nvm_2) = U8(ctr_dflt_imob_2);
     }
     if (SIG == 0xAC) {
-        _putbit(1, lv_conf_mis, 8);
+        PUTFLAG(1, lv_conf_imob);
         _putbit(1, bl_mode_status_flags, 4);
     }
 }
@@ -209,14 +209,14 @@ void Imob_Init(void)
         if (bad == 3 || (SIG != 0x39 && SIG != 0xAC)) {
             imob_data_ram_state_imob = 0;
             _putbit(1, BW, 8);
-            _putbit(1, lv_conf_mis, 8);
+            PUTFLAG(1, lv_conf_imob);
             _putbit(1, bl_mode_status_flags, 4);
             _putbit(1, FMY, 4);
         } else {
             restore();
         }
     }
-    if (!TST(lv_conf_mis, 8)) {
+    if (!FLAG(lv_conf_imob)) {
         Imob_BW_Update_2();
         return;
     }

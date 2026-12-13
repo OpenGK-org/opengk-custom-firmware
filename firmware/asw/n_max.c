@@ -36,7 +36,7 @@ void Set_TQI_N_Max(void)
    breakpoint */
 static unsigned gear_byte(unsigned at_off, unsigned at_pag, unsigned mt_off, unsigned mt_pag)
 {
-    if (TST(abs_def, 4))
+    if (FLAG(lv_at))
         return (unsigned char)Read_Byte_Far(at_off, at_pag);
     return (unsigned char)Read_Byte_Far(mt_off, mt_pag);
 }
@@ -89,7 +89,7 @@ void Calc_N_PRED_MAX_LIM(void)
 
     /* the I part */
     if (TST(act, 2)) {
-        ip = Mul_S16_Sat16(n_dif_max_lim, TST(abs_def, 4)
+        ip = Mul_S16_Sat16(n_dif_max_lim, FLAG(lv_at)
                                               ? Read_Word_Far(CAL_AT(id_fac_n_max_i_at__gear))
                                               : Read_Word_Far(CAL_AT(id_fac_n_max_i_mt__gear)));
         tq_n_max_inp_i = ip;

@@ -35,7 +35,7 @@ ARM(KWP_Reset_Adapt_PlGate, "KWP_RESET_ADAPT_PLGATE") ARM(KWP_Reset_Cam_Edges, "
 ARM(return_error_code_0x31_out_of_range, "RETURN_ERROR_CODE_0X31_OUT_OF_RANGE")
 
 #define CDN lv_cdn_diag_maf_dif_ch_int
-#define IGN TST(lv_ecu_stat, 9)
+#define IGN FLAG(lv_igk)
 
 /* idle (CDN bit 11) with the tester's session */
 #define IDLE_SESSION (TST(CDN, 11) && IGN)
@@ -55,7 +55,7 @@ unsigned char _near Reset_Adapt_Group(void)
         Reset_ctr_cold_st_b96();
     Reset_cppwm_ad_mem();
     Reset_TQ_Dif_IS_Ad();
-    if (TST(lv_conf_mis, 2))
+    if (FLAG(lv_conf_mis))
         Calc_ER_Thd_Adapt();
     Reset_iga_er_ad_mem();
     Calc_Cam_Ref_Edges();
@@ -98,7 +98,7 @@ unsigned char _near KWP_Reset_Adapt_LamGate(void)
 
 unsigned char _near KWP_Reset_ER_Adapt(void)
 {
-    if (!TST(lv_conf_mis, 2))
+    if (!FLAG(lv_conf_mis))
         return 0x31;
     if (!IDLE_SESSION)
         return 0x22;
@@ -125,7 +125,7 @@ unsigned char _near KWP_Reset_CPPWM_AdMem(void)
 unsigned char _near KWP_Reset_Adapt_PlGate(void)
 {
     /* idle, closed loop or part load (lv_pl bit 0), with the session */
-    if (!((TST(CDN, 11) || TST(CDN, 14) || TST(lv_pl, 0)) && IGN))
+    if (!((TST(CDN, 11) || TST(CDN, 14) || FLAG(lv_pl)) && IGN))
         return 0x22;
     Reset_TQ_Dif_IS_Ad();
     return 0;

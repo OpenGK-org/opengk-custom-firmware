@@ -28,7 +28,7 @@ void Diag_MWSS(void)
     unsigned char x = sample(), d;
 
     v_now = x;
-    if (!TST(lv_ecu_stat, 11))
+    if (!FLAG(lv_cdn_vb_obd1))
         return;
     if (x > v_max_mwss_diag)
         v_max_mwss_diag = x;
@@ -44,11 +44,11 @@ void Diag_MWSS(void)
     } else {
         if ((vs != 0 && v_dif_mwss_diag > c_v_thd_mwss) ||
             (vs == 0 && (v_min_mwss_diag < c_v_thd_min_mwss || v_max_mwss_diag > c_v_thd_max_mwss))) {
-            _putbit(1, lv_err_pres_mwss, 3);
+            PUTFLAG(1, lv_err_pres_mwss);
             Diag_DTC_MWSS();
         } else {
-            _putbit(0, lv_err_pres_mwss, 3);
-            if (!TST(lv_cam_err, 8))
+            PUTFLAG(0, lv_err_pres_mwss);
+            if (!FLAG(lv_mwss_err))
                 Diag_DTC_MWSS();
         }
         nr_mwss_diag_sample = c_nr_mwss_sample;
@@ -57,9 +57,9 @@ void Diag_MWSS(void)
         v_dif_mwss_diag = 0;
     }
 
-    if (TST(lv_err_pres_mwss, 3)) {
+    if (FLAG(lv_err_pres_mwss)) {
         t_heal = c_t_mwss_min_cnl;
-    } else if (TST(lv_cam_err, 8) && vs > c_vs_min_mwss_cnl) {
+    } else if (FLAG(lv_mwss_err) && vs > c_vs_min_mwss_cnl) {
         if (t_heal != 0) {
             t_heal--;
         } else {
@@ -77,7 +77,7 @@ void Reset_MWSS_Diag(void)
     v_max_mwss_diag = x;
     v_min_mwss_diag = v_now;
     v_dif_mwss_diag = 0;
-    _putbit(0, lv_err_pres_mwss, 3);
+    PUTFLAG(0, lv_err_pres_mwss);
     nr_mwss_diag_sample = c_nr_mwss_sample;
     t_heal = c_t_mwss_min_cnl;
 }

@@ -48,7 +48,7 @@ void Calc_Ready_DC_Ctr(void)
         set_all(READY);
         ready_dc_ctr = 0;
     }
-    if (TST(lv_pl, 15))
+    if (FLAG(lv_conf_kobd))
         ZS_U16(obd_rdy_cont) = 0xFFFF;
 }
 
@@ -100,6 +100,6 @@ void Diag_Coding_MAF_TPS_Plaus(void)
     STATUS(carb_cod_cat_diag_1, 0x1F);
     STATUS(carb_cod_lsh_up_obd2_1, 0x1D);
     STATUS(carb_cod_tco_stuck, 0xD);
-    if (TST(lv_pl, 15))
+    if (FLAG(lv_conf_kobd))
         OBD_Build_DTC_List();
 }

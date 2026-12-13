@@ -27,7 +27,7 @@
 /* without the delay adaptation: only the purge flags' reset */
 static void inhibited(unsigned mask)
 {
-    if (TST(lv_ecu_stat, 12) && !TST(lv_cam_ad_di_ivvt, 9))
+    if (FLAG(lv_cdn_vb_obd2) && !TST(lv_cam_ad_di_ivvt, 9))
         ZS_U16(dtc_nena_2_) &= mask;
 }
 
@@ -58,7 +58,7 @@ void DiagCP_SetActive(void)
 
     if (TST(state_cat_diag, 1) || !TST(state_lam_ctl2, 13))
         return;
-    if (!TST(lv_cat_diag_inh_1, 4)) {
+    if (!FLAG(lv_ls_diag_1)) {
         inhibited(0xFFFE);
         return;
     }
@@ -128,7 +128,7 @@ void Set_lv_act_diagcps(void)
 
     if (TST(state_cat_diag, 0))
         return;
-    if (!TST(lv_cat_diag_inh_1, 4)) {
+    if (!FLAG(lv_ls_diag_1)) {
         inhibited(0xFFFD);
         return;
     }
@@ -173,7 +173,7 @@ void Calc_T_LS_Frq_Diag(void)
 {
     unsigned bank = ZS_U16(p_lam_bank1);
 
-    if (!TST(lv_cat_diag_inh_1, 4)) {
+    if (!FLAG(lv_ls_diag_1)) {
         B(0x178) = 0;
         return;
     }

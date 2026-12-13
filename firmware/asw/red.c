@@ -36,15 +36,15 @@ void Calc_Fac_CH_Red(void)
 {
     unsigned a, b;
 
-    if (TST(lv_ch, 3)) {
-        if (TST(abs_def, 4)) {
+    if (FLAG(lv_ch)) {
+        if (FLAG(lv_at)) {
             fac_ch_red_at = c_fac_ch_red_at;
-            if (TST(abs_def, 2))
+            if (FLAG(lv_dri))
                 fac_ch_red_dri = ramp_down(fac_ch_red_dri, c_fac_ch_red_dri);
         } else {
             fac_ch_red_at = 0x40;
         }
-        if (TST(state_out_fault, 14)) {
+        if (FLAG(lv_im_rly_accout)) {
             fac_ch_red_acin = ramp_down(fac_ch_red_acin, c_fac_ch_red_acin);
         } else if ((unsigned char)Sat_Add_U8(fac_ch_red_acin, c_fac_ch_red_lgrd) < 0x40) {
             fac_ch_red_acin = (unsigned char)Sat_Add_U8(fac_ch_red_acin, c_fac_ch_red_lgrd);
@@ -60,17 +60,17 @@ void Calc_Fac_CH_Red(void)
 
 void Diag_DTC_VB(void)
 {
-    if (!TST(lv_ecu_stat, 9) || TST(lv_cdn_diag_maf_dif_ch_int, 11) || TST(lv_pl, 4) ||
-        TST(lv_can_bus_off_err, 4) || vs <= c_vs_min_vb_diag)
+    if (!FLAG(lv_igk) || FLAG(lv_es) || FLAG(lv_st) ||
+        FLAG(lv_rly_main_err) || vs <= c_vs_min_vb_diag)
         return;
     result = vb < c_vb_l_diag ? 2 : 0;
     DTC_Update_Debounced(dtc_rec_vb_low__addr, DTC_DESC(DTC_ID_VB_LOW), c_abc_inc_vb, c_abc_max_vb);
-    _putbit(TST(dtc_status_work, 6), lv_acp_err, 3);
+    PUTFLAG(TST(dtc_status_work, 6), lv_vb_l_err);
     if (ZS_U8(dtc_done_vb_low) & 0x20)
         ZS_U16(dtc_ncpl_6_) &= 0xFFF7;
     result = vb > c_vb_h_diag ? 1 : 0;
     DTC_Update_Debounced(dtc_rec_vb_high__addr, DTC_DESC(DTC_ID_VB_HIGH), c_abc_inc_vb, c_abc_max_vb);
-    _putbit(TST(dtc_status_work, 6), lv_acp_err, 4);
+    PUTFLAG(TST(dtc_status_work, 6), lv_vb_h_err);
     if (ZS_U8(dtc_done_vb_high) & 0x20)
         ZS_U16(dtc_ncpl_6_) &= 0xFFEF;
 }

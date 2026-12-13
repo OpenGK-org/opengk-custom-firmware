@@ -135,7 +135,7 @@ void Calc_TI_ADD_WF(void)
     int sum;
 
     Calc_TIB();
-    if (TST(lv_pl, 4) || TST(cdn, 11)) {
+    if (FLAG(lv_st) || TST(cdn, 11)) {
         reset();
         ti_dif_fast_wf_post_thd = 0;
         ti_dif_slow_wf_post_thd = 0;
@@ -145,18 +145,18 @@ void Calc_TI_ADD_WF(void)
     /* rising load (bit 3) with a hysteresis on tib */
     if (TST(lv_carb_err, 4)) {
         Get_IP_Word_Y_Axis(CAL_AT(ldpm_tib_1_wf), tib);
-        if (!TST(lv_carb_err, 3)) {
+        if (!FLAG(lv_tib_dif_pos)) {
             m = Get_IP_Word_2D_Table(CAL_AT(ip_tib_dif_pos_hys__tib));
             if (Sat_Add_U16_FFFF(ZS_U16(tib_prev_wf), m) <= tib)
-                _putbit(1, lv_carb_err, 3);
+                PUTFLAG(1, lv_tib_dif_pos);
         } else {
             m = Get_IP_Word_2D_Table(CAL_AT(ip_tib_dif_pos_hys__tib));
             if (Sat_Add_U16_FFFF(tib, m) <= ZS_U16(tib_prev_wf))
-                _putbit(0, lv_carb_err, 3);
+                PUTFLAG(0, lv_tib_dif_pos);
         }
     } else {                                    /* the first time: the masses as they are */
         _putbit(1, lv_carb_err, 4);
-        _putbit(0, lv_carb_err, 3);
+        PUTFLAG(0, lv_tib_dif_pos);
         Get_IP_Byte_Y_Axis(CAL_AT(ldpm_n_wf), n_32);
         Get_IP_Word_X_Axis(CAL_AT(ldpm_tib_1_wf), tib);
         m = Get_IP_Word_3D_Table(CAL_AT(ip_mass_fast_wf__n__tib));
@@ -177,7 +177,7 @@ void Calc_TI_ADD_WF(void)
     ti_dif_slow_wf_post_thd = post_thd(ZS_S16(ti_dif_slow_wf), ZS_U16(thd_dif_slow_wf));
 
     Get_IP_Byte_X_Axis(CAL_AT(ldpm_tco_1_wf), tco);
-    if (TST(lv_carb_err, 3)) {
+    if (FLAG(lv_tib_dif_pos)) {
         ti_cor_fast_wf = cor(ti_dif_fast_wf_post_thd, CAL_AT(ip_ti_tco_pos_fast_wf__n__tco),
                              CAL_AT(ip_ti_tco_pos_fast_wf_is__n__tco));
         ti_cor_slow_wf = cor(ti_dif_slow_wf_post_thd, CAL_AT(ip_ti_tco_pos_slow_wf__n__tco),
@@ -190,8 +190,8 @@ void Calc_TI_ADD_WF(void)
     }
 
     /* power up and its cut move part of the slow film's to the fast one */
-    if (TST(lv_pl, 1) || TST(lv_pl, 2)) {
-        fac = TST(lv_pl, 1) ? c_fac_wf_pu : c_fac_wf_puc;
+    if (FLAG(lv_pu) || FLAG(lv_puc)) {
+        fac = FLAG(lv_pu) ? c_fac_wf_pu : c_fac_wf_puc;
         ti_dif_slow_pu_wf = Read_MD_Signed(ti_cor_slow_wf, fac);
         ti_dif_fast_pu_wf = Sat_Add_S16(ti_cor_fast_wf, Sat_Sub_S16(ti_cor_slow_wf, ti_dif_slow_pu_wf));
     } else {
@@ -201,14 +201,14 @@ void Calc_TI_ADD_WF(void)
 
     /* the filters */
     Get_IP_Byte_Y_Axis(CAL_AT(ldpm_tco_1_wf), tco);
-    if (TST(lv_carb_err, 3))
+    if (FLAG(lv_tib_dif_pos))
         kf = Get_IP_Byte_2D_Table(CAL_AT(ip_ti_crlc_pos_fast_wf__tco));
     else
         kf = Get_IP_Byte_2D_Table(CAL_AT(ip_ti_crlc_neg_fast_wf__tco));
     if (TST(cdn, 14))
         kf = Sat_Sub_U8(kf, c_ti_crlc_fast_wf_is);
     ACC_F = filter(ACC_F, 8, ti_dif_fast_pu_wf, kf);
-    if (TST(lv_carb_err, 3))
+    if (FLAG(lv_tib_dif_pos))
         k = Get_IP_Byte_2D_Table(CAL_AT(ip_ti_crlc_pos_slow_wf__tco));
     else
         k = Get_IP_Byte_2D_Table(CAL_AT(ip_ti_crlc_neg_slow_wf__tco));

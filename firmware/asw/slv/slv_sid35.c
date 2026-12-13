@@ -31,8 +31,7 @@ void Calc_IGA_St(void)
    minimum and the battery voltage between its limits (_putbit) */
 void Set_lv_diag_trip_avl_ivvt(void)
 {
-    _putbit(toil > c_toil_min_cle_slv_ivvt && vb > c_vb_min_cle_slv_ivvt && vb < c_vb_max_cle_slv_ivvt,
-            lv_diag_trip_avl_ivvt, 14);
+    PUTFLAG(toil > c_toil_min_cle_slv_ivvt && vb > c_vb_min_cle_slv_ivvt && vb < c_vb_max_cle_slv_ivvt, lv_ena_cle_slv_ivvt);
 }
 
 void Calc_maf_sp(void)

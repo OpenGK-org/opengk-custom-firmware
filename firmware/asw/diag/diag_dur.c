@@ -115,7 +115,7 @@ static unsigned group1(void)
 {
     unsigned mil = 0;
 
-    if (TST(lv_ecu_stat, 11)) {
+    if (FLAG(lv_cdn_vb_obd1)) {
         if (conf_cp)
             BLOCK(dbc_cps, 13, dtc_rec_p0445__addr, DTC_DESC(DTC_ID_P0445), c_abc_inc_cps, c_abc_max_cps, lv_cps_err, 5, dtc_st_cps,
                   dtc_ncpl_2_, 0xFFDF);
@@ -165,7 +165,7 @@ static unsigned group1(void)
    only its first pass tests) */
 static void group2(void)
 {
-    if (TST(lv_ecu_stat, 11) && conf_lam && !TST(lv_pl, 4) && !TST(lv_cdn_diag_maf_dif_ch_int, 11)
+    if (FLAG(lv_cdn_vb_obd1) && conf_lam && !FLAG(lv_st) && !FLAG(lv_es)
         && vb > c_vb_min_lsh_diag && vb < c_vb_max_lsh_diag) {
         unsigned i;
 
@@ -219,16 +219,16 @@ static unsigned group3(void)
 {
     unsigned mil = 0;
 
-    if (TST(lv_ecu_stat, 11)) {
+    if (FLAG(lv_cdn_vb_obd1)) {
         if (TST(lv_conf_mis, 6))
             RELAY(dbc_mil, 12, dtc_cond_mil, dtc_rec_p0650__addr, DTC_DESC(DTC_ID_P0650), c_abc_inc_mil, c_abc_max_mil, lv_ecu_err, 11,
                   dtc_st_mil, dtc_ncpl_4_, 0xF7FF, 0x1000);
-        if (TST(lv_conf_mis, 8)) {              /* the MIL's CAN message */
+        if (FLAG(lv_conf_imob)) {              /* the MIL's CAN message */
             if (U8(dbc_mil_imob) != 0) {
                 U8(dbc_mil_imob)--;
             } else {
                 COND_RESULT(12);
-                if (!TST(lv_fmy_imob, 8) && TST(lv_can_bus_off_err, 1) && (U8(dtc_st_imob) & 0x05))
+                if (!TST(lv_fmy_imob, 8) && FLAG(lv_mil_imob_err) && (U8(dtc_st_imob) & 0x05))
                     result = 0;
                 else
                     UPDATE(dtc_rec_p0648__addr, DTC_DESC(DTC_ID_P0648), c_abc_inc_mil_imob, c_abc_max_mil_imob, lv_can_bus_off_err, 1,
@@ -239,7 +239,7 @@ static unsigned group3(void)
               lv_can_bus_off_err, 2, dtc_st_rly_fan_l, dtc_ncpl_5_, 0xFFFB, 0x0400);
         RELAY(dbc_rly_fan_h, 9, dtc_cond_fan_h, dtc_rec_p1625__addr, DTC_DESC(DTC_ID_P1625), c_abc_inc_rly_fan_h, c_abc_max_rly_fan_h,
               lv_can_bus_off_err, 3, dtc_st_rly_fan_h, dtc_ncpl_5_, 0xFFF7, 0x0200);
-        if (TST(lv_conf_mis, 13))
+        if (FLAG(lv_conf_acc))
             RELAY(dbc_rly_ac, 14, dtc_cond_rly_ac, dtc_rec_p1545__addr, DTC_DESC(DTC_ID_P1545), c_abc_inc_rly_accout, c_abc_max_rly_accout,
                   lv_ecu_err, 1, dtc_st_rly_ac, dtc_ncpl_4_, 0xFFFD, 0x4000);
     }
@@ -293,7 +293,7 @@ void Diag_DTC_CPS(void)
 
 void Diag_DTC_ISA(void)
 {
-    if (TST(lv_ecu_stat, 9) && TST(lv_ecu_stat, 11)) {
+    if (FLAG(lv_igk) && FLAG(lv_cdn_vb_obd1)) {
         if (Get_IP_Word_2D_Table_DWord_YByte(IP2D(ip2d_isapwm_min_diag__near), vb) < isapwm_isa
             && Get_IP_Word_2D_Table_DWord_YByte(IP2D(ip2d_isapwm_max_diag__near), vb) > isapwm_isa) {
             ISA(dbc_isa_1, 8, res_isa_1, dtc_rec_isa_1__addr, DTC_DESC(DTC_ID_ISA_1), c_abc_inc_isa_1, c_abc_max_isa_1, 13, dtc_done_isa_1, 0xDFFF);

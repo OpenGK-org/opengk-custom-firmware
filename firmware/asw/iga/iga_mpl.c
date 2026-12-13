@@ -34,7 +34,7 @@ void Reset_mpl_iga_act(void)
 {
     mpl_iga_act = 0;
     inh_igc = 0;
-    _putbit(0, lv_cdn_diag_maf_dif_ch_int, 15);
+    PUTFLAG(0, lv_n_grd_inf);
     iga_tra_knk = 0;
     _putbit(0, tk, 2);
     _putbit(0, tk, 3);
@@ -46,10 +46,10 @@ void Reset_mpl_iga_act(void)
    all of them eight calls later */
 void Calc_Inh_IGC(void)
 {
-    if (TST(lv_cdn_diag_maf_dif_ch_int, 11))
+    if (FLAG(lv_es))
         return;
-    if (TST(lv_ecu_stat, 9)) {
-        if (TST(lv_crk_tooth_err, 9)) {
+    if (FLAG(lv_igk)) {
+        if (FLAG(lv_eng_rev)) {
             inh_igc |= 0x0F;
         } else {
             inh_dly = 0;
@@ -66,7 +66,7 @@ void Calc_Inh_IGC(void)
    breakpoints found last */
 static unsigned char by_conf(unsigned at_off, unsigned at_pag, unsigned off, unsigned pag)
 {
-    if (TST(lv_conf_mis, 10))
+    if (FLAG(lv_conf_tcu_can))
         return (unsigned char)Read_Byte_Far_Scaled(at_off, at_pag);
     return (unsigned char)Read_Byte_Far_Scaled(off, pag);
 }
@@ -79,7 +79,7 @@ void Calc_IGA_Tra_Knk(void)
 {
     signed char r, m;
 
-    if (TST(lv_pl, 0)) {
+    if (FLAG(lv_pl)) {
         if (TST(tk, 1) && !TST(lv_err_tps_det, 9)) {
             _putbit(0, tk, 1);
             _putbit(0, tk, 3);
@@ -100,7 +100,7 @@ void Calc_IGA_Tra_Knk(void)
                 if (r < iga_tra_knk) {
                     iga_tra_knk = r;
                     Get_Byte_Y_Axis(CAL_AT(sstm_n_4_4), n_32);
-                    if (TST(lv_conf_mis, 10))
+                    if (FLAG(lv_conf_tcu_can))
                         knk_cyc = (unsigned char)Read_Byte_Far(CAL_AT(id_iga_cycnr_tra_knk_at__n));
                     else
                         knk_cyc = (unsigned char)Read_Byte_Far(CAL_AT(id_iga_cycnr_tra_knk__n));
@@ -126,7 +126,7 @@ void Calc_IGA_Tra_Knk(void)
 void Lookup_IGA_Tra_Fac(void)
 {
     Get_IP_Byte_Y_Axis(CAL_AT(sst_tal_tab_zw_inst_fak), tia);
-    if (TST(lv_conf_mis, 10))
+    if (FLAG(lv_conf_tcu_can))
         knk_fac = Get_IP_Byte_2D_Table(CAL_AT(ip_iga_tra_fac_at__tia));
     else
         knk_fac = Get_IP_Byte_2D_Table(CAL_AT(ip_iga_tra_fac__tia));
@@ -153,8 +153,8 @@ void Calc_EFF_IGA_SP(void)
     e = Mul_Q15_Sat(Get_IP_Word_3D_Table_DWord_XWord_YByte(IP_TQI_REF, n_32, maf_tqi_ref), e);
     eff_iga_sp_1 = Div_Frac_U16_Q16((unsigned)tqi_sp >> 1, e);
     eff_iga_sp = eff_iga_sp_1 >= 0x8000U ? 0x8000U : eff_iga_sp_1;
-    thd = TST(lv_act_aj, 1) ? c_eff_iga_thd_aj : c_eff_iga_thd_1;
-    if (TST(lv_dc_rbm, 10)) {
+    thd = FLAG(lv_act_aj) ? c_eff_iga_thd_aj : c_eff_iga_thd_1;
+    if (FLAG(lv_req_isc)) {
         if (thd > c_eff_iga_thd_is)
             thd = c_eff_iga_thd_is;
     } else if (thd > c_eff_iga_thd_1) {
@@ -164,7 +164,7 @@ void Calc_EFF_IGA_SP(void)
         _putbit(1, tk, 5);
     else if (eff_iga_sp >= eff_iga_bas_cor)
         _putbit(0, tk, 5);
-    act = lc_tq_iga_inh == 0 && TST(lv_asr_act, 6) && TST(tk, 5);
+    act = lc_tq_iga_inh == 0 && FLAG(lv_tq_iga_ena) && TST(tk, 5);
     _putbit(act, tk, 4);
     if (!act) {
         iga_sp = 0xFF;

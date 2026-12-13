@@ -26,16 +26,16 @@ void Learn_TPS_AdMmv_IS(void)
 {
     unsigned lim;
 
-    if (TST(lv_cam_err, 0)) {
+    if (FLAG(lv_tps_err)) {
         ad = MAX_IS;
         ad_old = ad;
         return;
     }
-    if (tps >= c_tps_is || TST(lv_cam_err, 1))
+    if (tps >= c_tps_is || FLAG(lv_tps_plaus_err))
         return;
     lim = ad_old;
     ad = Interp_U16(ad, (unsigned)ZS_U8(tps_mes_diag) << 8, (unsigned)c_tps_ad_crlc << 8);
-    if (vs == 0 || TST(lv_cam_err, 7) || TST(lv_cam_err, 8))
+    if (vs == 0 || FLAG(lv_vs_err) || FLAG(lv_mwss_err))
         lim = Sat_Add_U16_FFFF(lim, (unsigned)c_tps_add << 8);
     if (lim < ad)
         ad = lim;
@@ -46,7 +46,7 @@ void Learn_TPS_AdMmv_IS(void)
 void Restore_TPS_AdMmv_IS(void)
 {
     ZS_U8(tps_mes) = (unsigned char)((ZS_U16(adc_tps) & 0x03FF) >> 2);
-    if ((TST(lv_pl, 12) && conf_ad_rst != 0) || TST(lv_ecu_stat, 2) ||
+    if ((FLAG(lv_vb_off_act) && conf_ad_rst != 0) || TST(lv_ecu_stat, 2) ||
         NVM_U16(0x1B2) != nvm_sum(0x1B0, 2)) {
         Calc_TPS_AD_MMV_IS();
         return;

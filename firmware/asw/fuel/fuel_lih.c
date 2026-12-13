@@ -33,7 +33,7 @@ static void latch(void)
 /* the ECU DTC (record 0D47AH) when lv_ecu_err bit 3 */
 static void ecu_dtc(void)
 {
-    if (TST(lv_ecu_err, 3)) {
+    if (FLAG(lv_ecu_err)) {
         ZS_U8(dtc_ecu_flags) |= 0x20;
         DTC_Update_Status_MIL(dtc_rec_p0605__addr, DTC_DESC(DTC_ID_P0605));
     }

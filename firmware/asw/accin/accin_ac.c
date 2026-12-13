@@ -15,8 +15,8 @@ void AcComp_AccIn_Tick(void) __asm__("ACCOMP_ACCIN_TICK");
 
 void AcComp_AccIn_Dly5(void)
 {
-    if (!TST(lv_act_aj, 14)) {
-        _putbit(0, state_out_fault, 14);
+    if (!FLAG(lv_rly_accout_st)) {
+        PUTFLAG(0, lv_im_rly_accout);
         if (!TST(state_out_req, 2))
             _putbit(0, state_out_diag, 14);
     }
@@ -32,9 +32,9 @@ void AcComp_AccIn_Tick(void)
         return;
     }
     state_acc_dly = 0;
-    if (TST(lv_im_acin, 4) && TST(lv_im_p8_p7, 15) && !TST(lv_act_aj, 15) &&
+    if (FLAG(lv_im_acin) && FLAG(lv_im_accin) && !TST(lv_act_aj, 15) &&
         !TST(lv_crk_tooth_err, 4) && !TST(lv_crk_tooth_err, 5)) {
-        _putbit(1, lv_act_aj, 12);
+        PUTFLAG(1, lv_rly_accout_ctrl);
         Get_IP_Byte_Y_Axis(CAL_AT(ldpm_n_32__accin_dly), n_32);
         ZS_U16(tmr_accin_dly_2) = Get_IP_Word_2D_Table(CAL_AT(ip_accin_dly_2__n_32));
     }

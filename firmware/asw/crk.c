@@ -26,7 +26,7 @@ void Set_lv_crk_tooth_err(void) __asm__("SET_LV_CRK_TOOTH_ERR");
 
 void Set_Abc_Crk_Cam_Err(void)
 {
-    if (TST(lv_cam_err, 5))
+    if (FLAG(lv_crk_err))
         ctr = c_abc_max_crk >> 1;
 }
 
@@ -39,7 +39,7 @@ void Reset_Crk_Sync_Err(void)
 static void dtc(void)
 {
     DTC_Update_Immediate(dtc_rec_crk__addr, DTC_DESC(DTC_ID_CRK));
-    _putbit(TST(dtc_status_work, 6), lv_cam_err, 5);
+    PUTFLAG(TST(dtc_status_work, 6), lv_crk_err);
     if (ZS_U8(dtc_done_crk) & 0x20)
         ZS_U16(dtc_ncpl_0_) &= 0xFFDF;
 }
@@ -50,7 +50,7 @@ static void count(void)
 {
     int errors = err_hi >= 2 || err_lo >= 2;
 
-    if (TST(lv_cdn_diag_maf_dif_ch_int, 11) || TST(lv_pl, 4)) {
+    if (FLAG(lv_es) || FLAG(lv_st)) {
         if (errors)
             ctr = Sat_Add_U8(ctr, 1);
     } else if (err_hi == 0 && err_lo == 0) {
@@ -68,13 +68,13 @@ static void count(void)
 
 void Diag_DTC_Crk(void)
 {
-    if (!TST(lv_ecu_stat, 9) || TST(err, 9))
+    if (!FLAG(lv_igk) || TST(err, 9))
         return;
-    if (!TST(sched_flags2, 14)) {
+    if (!FLAG(lv_cdn_vb_min_diag)) {
         lih = 1;
         return;
     }
-    lih = cam_err_lih != 0 || TST(lv_cam_err, 6) || !TST(lv_cam_ad_avl_nvmy_ivvt, 1) || lc_ena_crk_lih == 0;
+    lih = cam_err_lih != 0 || FLAG(lv_cam_err) || !FLAG(lv_cam_ad_avl_nvmy_ivvt) || lc_ena_crk_lih == 0;
     if (lih_act != 0) {
         crk_err_lih_req = 1;
         ctr = c_abc_max_crk;
@@ -94,7 +94,7 @@ void Diag_DTC_Crk(void)
 
 void Set_lv_crk_tooth_err(void)
 {
-    if (TST(lv_cdn_diag_maf_dif_ch_int, 11))
+    if (FLAG(lv_es))
         return;
     Diag_DTC_Crk();
     if (TST(err, 10)) {
@@ -109,7 +109,7 @@ void Set_lv_crk_tooth_err(void)
 
 void Dec_Ctr_Seg_Cam_Lih(void)
 {
-    if (!TST(lv_pl, 2))
+    if (!FLAG(lv_puc))
         ZS_U8(ctr_seg_cam_lih) = c_seg_cam_lih_diag;
     else if (ZS_U8(ctr_seg_cam_lih) != 0)
         ZS_U8(ctr_seg_cam_lih)--;

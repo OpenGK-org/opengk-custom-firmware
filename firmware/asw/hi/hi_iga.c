@@ -83,7 +83,7 @@ void Queue_Segment_Tasks(void)
         push_hi(0x1C);
     push_hi(0x00);
     push_hi(0x2F);
-    if (TST(lv_conf_mis, 2))
+    if (FLAG(lv_conf_mis))
         push_hi(0x31);
     push_hi(0x1F);
     push_hi(0x20);
@@ -117,11 +117,11 @@ void Calc_CDN_Diag_MAF_Cond(void)
         Calc_Inh_IGC();
         Calc_Seg_Timing();
         eng_state_marker = 0;
-        _putbit(TST(lv_iga_tra_knk, 1), lv_pl, 3);
+        PUTFLAG(TST(lv_iga_tra_knk, 1), lv_reac);
         Calc_TPS_Seg();
         if (TST(lv_err_tps_det, 1)) {           /* a new throttle segment value */
             Calc_TPS_GRD_SAM();
-            _putbit(n_32 < c_n_max_inf && c_n_grd_min > n_grd && TST(lv_ct, 0), cdn, 15);
+            _putbit(n_32 < c_n_max_inf && c_n_grd_min > n_grd && FLAG(lv_ct), cdn, 15);
             Calc_MAF_Dif_CH_Cond();
             _putbit(0, lv_err_tps_det, 1);
         }
@@ -129,7 +129,7 @@ void Calc_CDN_Diag_MAF_Cond(void)
         Diag_MAF_Sensor();
         Calc_MAF_Variables();
         Calc_MAF_HB();
-        if (!TST(lv_pl, 2) && W(cycnr_hys_pu) != 0 && --W(cycnr_hys_pu) == 0)
+        if (!FLAG(lv_puc) && W(cycnr_hys_pu) != 0 && --W(cycnr_hys_pu) == 0)
             B(n_hys_pu) = c_n_hys_min_puc;
         Check_N_Window(&ZS_U8(obd_win_n_32_unt));
         Calc_IGA_Tra_Knk();
@@ -155,7 +155,7 @@ void Task_Inputs_Act(void)
 {
     _putbit(!TST(er, 7), er, 7);
     Calc_TI_ADD_DLY_VB();
-    if (!TST(lv_ecu_stat, 11))
+    if (!FLAG(lv_cdn_vb_obd1))
         Clamp_IGC_Dur_Min();
     if (vb < c_vb_min_obd1 && B(dbc_rly_efp) <= 2)
         B(dbc_rly_efp) = 2;
@@ -166,7 +166,7 @@ void Task_Inputs_Act(void)
     Calc_VS_ConfLearn();
     Calc_AMP_Pred();
     Calc_Cat_Diag_Inhibit_2();
-    if (TST(lv_conf_mis, 2) && (conf_vs == 1 || conf_vs == 2))
+    if (FLAG(lv_conf_mis) && (conf_vs == 1 || conf_vs == 2))
         Calc_VS_RR();
     if (B(div_hi_iga) == 0) {                  /* every fourth call */
         AcComp_AccIn_Ctl();
@@ -181,7 +181,7 @@ void Task_Inputs_Act(void)
     Calc_TPS_PWM();
     Diag_CAN_BusOff();
     Calc_t_pu();
-    if (TST(lv_conf_mis, 2))
+    if (FLAG(lv_conf_mis))
         Calc_Mis_FadeOut_TPS();
 }
 
@@ -293,13 +293,13 @@ void Calc_CPU_Load(void)
     Diag_IGC_Dur();
     CanPurge_Set_Close_2();
     Set_lv_inh_fsd_cp();
-    if (conf_diagcp != 0 && TST(lv_pl, 0) && !TST(lv_err_tps_det, 2) && (cp_state == 4 || cp_state == 5) &&
+    if (conf_diagcp != 0 && FLAG(lv_pl) && !FLAG(lv_fl) && (cp_state == 4 || cp_state == 5) &&
         t_pl_diagcp > 0)
         t_pl_diagcp--;
     Dec_IGA_Knk_Diag_Dly();
     Calc_Knk_Ad_Ast();
     DTC_Capture_FreezeFrame();
-    if (TST(lv_conf_mis, 2)) {
+    if (FLAG(lv_conf_mis)) {
         Dec_T_Seg_Ad_Dly();
         Set_lv_er_carb_b4();
     }

@@ -43,7 +43,7 @@ void Calc_Fac_TQ_Req(void)
         } else {
             fac_tq_cru_sub = fac_tq_req_driv;
             lv_fcut_fast &= ~BIT(4);
-            _putbit(tq_f744 == fac_tq_req_driv, lv_fcut_fast, 2);
+            PUTFLAG(tq_f744 == fac_tq_req_driv, lv_intv_cru);
         }
     } else {
         fac_tq_cru_sub = fac_tq_req_driv;
@@ -53,5 +53,5 @@ void Calc_Fac_TQ_Req(void)
     t = tq_f752;
     lim = (lv_lam_fd2c & BIT(12)) && t < fac_tq_cru_sub;
     fac_tq_req = lim ? t : fac_tq_cru_sub;
-    _putbit(lim, lv_fcut_fast, 3);
+    PUTFLAG(lim, lv_intv_vsl);
 }

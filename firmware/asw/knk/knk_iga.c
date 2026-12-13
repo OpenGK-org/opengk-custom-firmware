@@ -54,7 +54,7 @@ void Calc_IGA_Adj_Knk(void) __asm__("CALC_IGA_ADJ_KNK");
 /* the knock pulse or a crank/cam fault, as the assembly tested it twice */
 static _Bool degraded(void)
 {
-    return TST(lv_dur_igc_0_err, 8) || U8(crk_lih_act) != 0 || U8(cam_err_lih) != 0 || U8(lv_knk_c2fa) != 0;
+    return FLAG(lv_knk_1_err) || U8(crk_lih_act) != 0 || U8(cam_err_lih) != 0 || U8(lv_knk_c2fa) != 0;
 }
 
 void Init_Knock_State(void)
@@ -108,7 +108,7 @@ void Restore_Knks_Gain_NVM(void)
 {
     unsigned i;
 
-    if (!TST(lv_pl, 12) && !TST(lv_ecu_stat, 2) && nvm_sum(0x5D2, 4) == NVM_U16(0x5D6)) {
+    if (!FLAG(lv_vb_off_act) && !TST(lv_ecu_stat, 2) && nvm_sum(0x5D2, 4) == NVM_U16(0x5D6)) {
         for (i = 0; i < 4; i++)
             GAIN_AD[i] = NVM_U8(0x5D2 + i);
         return;
@@ -165,7 +165,7 @@ void Calc_IGA_Adj_Knk(void)
     /* the control's enable: the load above its minimum by speed and coolant */
     Get_IP_Byte_Y_Axis(CAL_AT(ldpm_n_3_9), U8(n_32));
     Get_IP_Byte_X_Axis(CAL_AT(ldp_tco__maf_min_knk), U8(tco));
-    _putbit(!TST(lv_cdn_diag_maf_dif_ch_int, 11) && !TST(lv_pl, 4) && TST(lv_ecu_stat, 9) &&
+    _putbit(!FLAG(lv_es) && !FLAG(lv_st) && FLAG(lv_igk) &&
                 Get_IP_Byte_3D_Table(CAL_AT(ip_maf_min_knk__n__tco)) <= U8(maf_knk),
             AVL, 5);
 
@@ -206,7 +206,7 @@ void Calc_IGA_Adj_Knk(void)
         U8(hold_iga_knk) = 4;
         r8 = 0x8000;
         acc = (unsigned)ADP[cyl] << 8;
-        if (!TST(lv_iga_tra_knk, 2)) {
+        if (!FLAG(lv_iga_tra_knk)) {
             acc += c_iga_lgrd_3;
             if (acc > 0x8000)
                 acc = 0x8000;
@@ -229,7 +229,7 @@ void Calc_IGA_Adj_Knk(void)
                                                           U8(fac_iga_max_knk)) << 8;
     else
         max = (unsigned)(int)ZS_S8(iga_adj_knk_max_diag) << 8;
-    if (TST(lv_ch, 3) && !TST(lv_err_tps_det, 2))
+    if (FLAG(lv_ch) && !FLAG(lv_fl))
         max = max - ((unsigned)(int)ZS_S8(iga_knk_max_cor_ext) << 8) + 0x8000;
     else
         max += 0x8000;
@@ -283,7 +283,7 @@ void Calc_IGA_Adj_Knk(void)
             r8 = STEP[cyl] - r8;
         } else {
             r8 = STEP[cyl];
-            if (!TST(lv_iga_tra_knk, 2)) {
+            if (!FLAG(lv_iga_tra_knk)) {
                 Get_IP_Byte_Y_Axis(CAL_AT(ldpm_n_fil_frq_knk), U8(n_32));
                 r8 += Get_IP_Word_2D_Table(CAL_AT(ip_iga_inc_knk__n));
                 if (r8 > 0x8000)
@@ -479,7 +479,7 @@ store:
 
     /* the sensor gains' adaptation to the reference noise level */
     _putbit(TST(AVL, 5) && !TST(AVL, 7) && !TST(AVL, 6) && NL_HI[cyl * 2] > c_nl_min_diag &&
-                U8(n_32) > c_knk_ad_n_min && U8(n_32) < c_knk_ad_n_max && !TST(lv_dur_igc_0_err, 8),
+                U8(n_32) > c_knk_ad_n_min && U8(n_32) < c_knk_ad_n_max && !FLAG(lv_knk_1_err),
             AVL, 10);
     if (TST(AVL, 10)) {
         if (U8(ctr_knk_ad_cyc) >= c_knk_ad_ctr) {

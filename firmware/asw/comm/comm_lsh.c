@@ -35,11 +35,11 @@ unsigned char _near Diag_Cat_Eff_Ena(void)
 
     if (TST(ls_down_cur_carrier, 0) && tco > c_tco_min_cat && W(r, 0x106) == 4 && vs >= c_vs_min_cat &&
         vs <= c_vs_max_cat && ZS_U8(lv_cat_diag_cond) > c_temp_cat_min_ls_down_diag) {
-        if (!TST(lv_cat_diag_inh_1, 6)) {
+        if (!FLAG(lv_ls_down_diag_inh_1)) {
             _putbit(1, state_cat_diag, 7);
             return 1;
         }
-        if (TST(lv_ecu_stat, 12) && !TST(lv_cam_ad_di_ivvt, 9)) {
+        if (FLAG(lv_cdn_vb_obd2) && !TST(lv_cam_ad_di_ivvt, 9)) {
             ZS_U16(dtc_nena_2_) &= 0xFFF7;
             ZS_U16(dtc_nena_1_) &= 0xFBFF;
             ZS_U16(dtc_nena_2_) &= 0xFFFB;
@@ -84,7 +84,7 @@ void Calc_LSH_Down_OBD2_Temp(void)
 
     if (ST(r) == 7)
         return;
-    if (!TST(lv_ecu_stat, 9) || TST(lv_pl, 4) || TST(lv_cdn_diag_maf_dif_ch_int, 11) || TST(lv_cat_diag_inh_1, 11)) {
+    if (!FLAG(lv_igk) || FLAG(lv_st) || FLAG(lv_es) || FLAG(lv_inh_lsh_down_obd2_diag_1)) {
         restart(r, 0);
         return;
     }
@@ -138,11 +138,11 @@ void Calc_RBM_LSH_Down_OBD2(void)
     unsigned r = ZS_U16(p_lam_bank1);
     unsigned long q;
 
-    if (!TST(obd_sf, 13))
+    if (!FLAG(lv_dc))
         return;
     if (!(ZS_U8(state_rbm_lsh_down_obd2) & 1) && ST(r) == 7)
         ZS_U8(state_rbm_lsh_down_obd2) |= 1;
-    if (!(ZS_U8(state_rbm_lsh_down_obd2) & 2) && (TST(lv_lam_lim_1_err, 8) || TST(lv_lam_lim_1_err, 12)))
+    if (!(ZS_U8(state_rbm_lsh_down_obd2) & 2) && (FLAG(lv_vls_down_1_err) || FLAG(lv_lsh_down_1_err)))
         ZS_U8(state_rbm_lsh_down_obd2) |= 2;
     if (!(ZS_U8(state_rbm_lsh_down_obd2) & 4))
         ZS_U8(state_rbm_lsh_down_obd2) |= 4;

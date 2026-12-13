@@ -20,7 +20,7 @@
 #include "bits.h"
 
 #define cdn lv_cdn_diag_maf_dif_ch_int
-#define AT TST(lv_conf_mis, 10)
+#define AT FLAG(lv_conf_tcu_can)
 #define B(n) ZS_U8(n)
 
 /* a x b x c (bytes, the first two widened) */
@@ -50,7 +50,7 @@ void Calc_TI_WUP(void)
                            fac_wf_vo_fdout) >> 14) + 0x80;
 
     /* the warm-up factor of the start (or, with A/C, the other one) */
-    f = TST(lv_act_aj, 9) ? B(ti_tco_wup_asr) : B(ti_tco_wup);
+    f = FLAG(lv_auth_tq_pat) ? B(ti_tco_wup_asr) : B(ti_tco_wup);
     if (f == 0) {
         ti_wup = 0x1000;
     } else {
@@ -61,7 +61,7 @@ void Calc_TI_WUP(void)
             ti_wup = 0x1000 + w;
     }
     if (ti_wup == 0x1000)
-        _putbit(0, lv_ast, 0);
+        PUTFLAG(0, lv_wup);
 }
 
 void Calc_AST_Enrich_2(void)
@@ -80,7 +80,7 @@ void Calc_AST_Enrich_2(void)
 /* the warm-restart factor (FFh unless lv_maf_trim bit 5) */
 static unsigned char rest(unsigned off, unsigned pag)
 {
-    if (!TST(lv_maf_trim, 5))
+    if (!FLAG(lv_rest))
         return 0xFF;
     Get_IP_Byte_Y_Axis(CAL_AT(sstm_tkw_1_5), tco);
     return Get_IP_Byte_2D_Table(off, pag);
@@ -98,8 +98,8 @@ void Calc_TI_CAST(void)
         B(ti_deac_cast) = Get_IP_Byte_3D_Table(CAL_AT(ip_ti_deac_cast__cyc__tco));
     if (B(ti_deac_cast) == 0) {
         ti_cast = 0;
-        _putbit(0, lv_ast, 1);
-        _putbit(0, lv_ast, 2);
+        PUTFLAG(0, lv_ti_ast);
+        PUTFLAG(0, lv_ast);
         return;
     }
     B(ti_ast_rest) = rest(CAL_AT(ip_ti_ast_rest__tco));
@@ -125,7 +125,7 @@ unsigned Calc_TI_Base_Map(void)
         t = Get_IP_Word_3D_Table(CAL_AT(ip_ti_cst_at__n__tco_st));
     else
         t = Get_IP_Word_3D_Table(CAL_AT(ip_ti_cst__n__tco_st));
-    if (!TST(lv_crk_tooth_err, 8)) {
+    if (!FLAG(lv_err_crk_lih)) {
         ZS_U16(ti_cst) = Read_MulDiv_MD(t, B(ti_deac_cst));
     } else {                                    /* crank signal fault */
         unsigned g;
@@ -156,7 +156,7 @@ void Calc_TIB(void)
         tib = Mul_Frac_Sat_x2(Mul_Frac_Sat_x2(base, B(ti_fac_not_cat)), k);
         return;
     }
-    if (!TST(lv_cdn_diag_maf_dif_ch_int, 14)) {
+    if (!FLAG(lv_is)) {
         Get_IP_Word_Y_Axis(CAL_AT(ldpm_n_2_3), n_eng);
         Get_IP_Word_X_Axis(CAL_AT(ldpm_maf_1_3), maf_word);
         k = Get_IP_Byte_3D_Table(CAL_AT(ip_ti_cor__n__maf));

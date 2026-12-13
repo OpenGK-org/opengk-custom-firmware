@@ -9,6 +9,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "bits.h"
 #include "rt.h"
 #include "asw/dtc/dtc.h"
 
@@ -27,7 +28,7 @@ static void report(unsigned bit, unsigned mask, unsigned ok, unsigned done)
     else
         ecu_diag_sf_word |= bit;
     DTC_Calc_Activation_MIL(bit);
-    _putbit((dtc_status_work & (1U << 6)) != 0, lv_ecu_err, 3);
+    PUTFLAG((dtc_status_work & (1U << 6)) != 0, lv_ecu_err);
     if (ZS_U8(dtc_ecu_flags) & 0x20)
         ZS_U16(dtc_ncpl_4_) &= 0xFFF7;
     crc_status &= ~done;

@@ -70,7 +70,7 @@ static unsigned char id_of(const unsigned char *desc)
 static void update(unsigned char *rec, const unsigned char *desc, int activation)
 {
     dtc_status_work = rec[0];
-    if (desc[0] == 0 || ((desc[0] & 0x0F) && TST(obd_sf, 13)))
+    if (desc[0] == 0 || ((desc[0] & 0x0F) && FLAG(lv_dc)))
         rec[0x0A] |= 0x20;
     if (result == 0) {                           /* passed */
         unsigned char id = id_of(desc);

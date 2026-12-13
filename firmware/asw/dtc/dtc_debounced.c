@@ -71,9 +71,9 @@ static void trip(unsigned char *rec, const unsigned char *desc, int mil)
 
     if (f & 0x10) {
         if (f & 0x20)
-            f |= TST(lv_ast, 0) ? 1 : 2;
+            f |= FLAG(lv_wup) ? 1 : 2;
     } else if (f & 0x20) {
-        f |= TST(lv_ast, 0) ? 1 : 2;
+        f |= FLAG(lv_wup) ? 1 : 2;
         if (desc[0] & 0x0F) {
             unsigned char c = rec[0x0C];
             unsigned char id = id_of(desc);
@@ -124,7 +124,7 @@ static void readiness(unsigned char *rec, const unsigned char *desc, unsigned ch
 
     if ((f & 0x20) || max == 0)
         return;
-    if (TST(obd_sf, 13) && (desc[0] & 0x0F)) {
+    if (FLAG(lv_dc) && (desc[0] & 0x0F)) {
         unsigned char c = rec[0x0B];
 
         if (c < max) {
@@ -273,7 +273,7 @@ void DTC_Update_Imm_V2(unsigned rec_addr, unsigned desc_addr)
     unsigned char *rec = (unsigned char *)rec_addr;
     const unsigned char *desc = (const unsigned char *)desc_addr;
     ST = rec[0];
-    if (desc[0] == 0 || ((desc[0] & 0x0F) && TST(obd_sf, 13)))
+    if (desc[0] == 0 || ((desc[0] & 0x0F) && FLAG(lv_dc)))
         rec[0x0A] |= 0x20;
     if (result == 0) {
         unsigned char id = id_of(desc);

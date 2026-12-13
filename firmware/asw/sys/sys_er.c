@@ -27,7 +27,7 @@ _Bool Calc_ER_Adapt_Precond(void)
         return 0;
     if (lv_cam_err & 0x140C)                        /* bits 2, 3, 10, 12 */
         return 0;
-    if (TST(lv_lam_lim_1_err, 1) || (lv_dur_igc_0_err & 0xFF) || TST(lv_cps_err, 5))
+    if (FLAG(lv_tco_plaus_err) || (lv_dur_igc_0_err & 0xFF) || FLAG(lv_cps_err))
         return 0;
     return !(lv_er_carb_b4 & 0x30);                 /* bits 4, 5 */
 }
@@ -40,9 +40,9 @@ _Bool Check_ER_Adapt_State(void)
     case 1:
         return TST(lv_lam_fd2c, 15);
     case 2:
-        return TST(lv_ch, 4);
+        return FLAG(lv_ti_ch);
     case 3:
-        return TST(lv_carb_err, 11);
+        return FLAG(lv_er_ad_fuel);
     default:
         return 1;
     }
@@ -51,7 +51,7 @@ _Bool Check_ER_Adapt_State(void)
 void Calc_Conf_Mis(void)
 {
     if (c_conf_imob == 0) {
-        _putbit(1, lv_conf_mis, 8);
+        PUTFLAG(1, lv_conf_imob);
         _putbit(1, bl_mode_status_flags, 4);
     }
 }

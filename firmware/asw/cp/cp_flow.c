@@ -73,7 +73,7 @@ void _near CanPurge_Control_SM(void)
                 cp_state = 4;
                 resume();
             } else {
-                _putbit(0, lv_fcut_fast, 7);
+                PUTFLAG(0, lv_ramp_open_end);
                 _putbit(0, lv_cp_act, 12);
                 if (cp_state == 1) {
                     cp_tra_state = 0;
@@ -364,7 +364,7 @@ void _near CanPurge_Calc_FuelFlow(void)
         x = Div_Frac_U16_Q16(fuel_flow_cp >> 2, maf_cps_dly_2_mmv);
         cl = x < c_cl_max_cp ? x : c_cl_max_cp;
     }
-    if (TST(lv_cam_ad_di_ivvt, 8) && prs_cps > c_prs_max_3_cps && (int)U16(cp_fuel_lim) > 0) {
+    if (FLAG(lv_n_maf_dyw) && prs_cps > c_prs_max_3_cps && (int)U16(cp_fuel_lim) > 0) {
         unsigned crlc;
 
         Get_IP_Byte_Y_Axis(CAL_AT(ldpm_n_32_ip_rel_flow_min_cps), n_32);

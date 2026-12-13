@@ -38,11 +38,11 @@ void Calc_Eff_SCC_Av(void)
 /* a total fuel cut requested by one of the enabled sources */
 static int fcut_total(void)
 {
-    return (TST(lv_asr_req, 5) && lc_ena_fcut_tot_gs != 0 && TST(lv_lam_fd2c, 13)) ||
-           (TST(lv_asr_act, 7) && lc_ena_fcut_tot_asr != 0) ||
-           (TST(lv_fcut_fast, 0) && lc_ena_fcut_tot_fast != 0) ||
-           (TST(lv_fcut_fast, 1) && lc_ena_fcut_tot_tra != 0) ||
-           (TST(lv_act_cle_slv_ivvt, 2) && lc_ena_fcut_tot_n_max != 0);
+    return (FLAG(lv_gs_act) && lc_ena_fcut_tot_gs != 0 && TST(lv_lam_fd2c, 13)) ||
+           (FLAG(lv_asr_act) && lc_ena_fcut_tot_asr != 0) ||
+           (FLAG(lv_fcut_fast) && lc_ena_fcut_tot_fast != 0) ||
+           (FLAG(lv_fcut_tra) && lc_ena_fcut_tot_tra != 0) ||
+           (FLAG(lv_n_max) && lc_ena_fcut_tot_n_max != 0);
 }
 
 /* the cut-off released (lv_act_aj bit 9) */
@@ -52,12 +52,12 @@ static int scc_release(void)
         return 1;
     if (!TST(lv_ast, 8) && lc_tq_scc_inh_man == 0 && TST(lv_ast, 9))
         return 1;
-    if ((TST(lv_asr_act, 7) && lc_inh_fcut_asr == 0) ||
-        (TST(lv_act_cle_slv_ivvt, 2) && lc_inh_fcut_n_max == 0) ||
-        (TST(lv_fcut_fast, 0) && lc_inh_fcut_fast == 0) ||
-        (TST(lv_fcut_fast, 1) && lc_inh_fcut_tra == 0))
+    if ((FLAG(lv_asr_act) && lc_inh_fcut_asr == 0) ||
+        (FLAG(lv_n_max) && lc_inh_fcut_n_max == 0) ||
+        (FLAG(lv_fcut_fast) && lc_inh_fcut_fast == 0) ||
+        (FLAG(lv_fcut_tra) && lc_inh_fcut_tra == 0))
         return 1;
-    if (!TST(lv_asr_req, 5) || lc_inh_fcut_gs != 0)
+    if (!FLAG(lv_gs_act) || lc_inh_fcut_gs != 0)
         return 0;
     return !TST(lv_lam_fd2c, 9) || lc_inh_fcut_gs_iga != 0;
 }
@@ -74,7 +74,7 @@ void Calc_Eff_SCC_Pattern(void)
     else
         eff_scc_bas = ONE;
     fac_iga_min_teg_iga_bas = eff_scc_bas < ONE || fcut_total() ? ONE : c_fac_iga_min_teg_iga_bas;
-    _putbit(scc_release(), lv_act_aj, 9);
+    PUTFLAG(scc_release(), lv_auth_tq_pat);
 
     /* the minimum-efficiency target falls by two ramps */
     if (PREV < eff_iga_min_teg) {
@@ -92,7 +92,7 @@ void Calc_Eff_SCC_Pattern(void)
 
     if (lc_eff_scc_sp_man != 0)
         eff_scc_sp = c_eff_scc_sp_man;
-    else if (TST(lv_act_aj, 9) && tqi_ref_iga_min_scc > tqi_req_fast)
+    else if (FLAG(lv_auth_tq_pat) && tqi_ref_iga_min_scc > tqi_req_fast)
         eff_scc_sp = Div_Frac_U16_Q16((unsigned)tqi_req_fast, (unsigned)tqi_ref_iga_min_scc) >> 1;
     else
         eff_scc_sp = ONE;

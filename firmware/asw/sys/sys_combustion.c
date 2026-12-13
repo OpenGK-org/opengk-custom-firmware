@@ -52,7 +52,7 @@ void _near Eng_St_Inh(void) __asm__("ENG_ST_INH");
 #define U16 ZS_U16
 #define ST U8(st_eng_pwr)
 #define INH U8(lv_sched_diag_inh)
-#define IGN TST(lv_ecu_stat, 9)
+#define IGN FLAG(lv_igk)
 #define IV_MASK ((const unsigned *)iv_mask_tab__near)                 /* 0A2344H, page 28H (DPP1) */
 
 void Diag_IV_Combustion(void)
@@ -223,29 +223,29 @@ void Calc_Eng_Pwr_State(void)
     U8(vb) = (unsigned char)(U16(vb_avg) >> 2);
     U8(v_igk) = (unsigned char)(U16(v_igk_avg) >> 2);
     if (!(INH & 1))
-        _putbit(OVER(c_vb_min_jump), lv_ecu_stat, 10);
+        PUTFLAG(OVER(c_vb_min_jump), lv_vb_jump);
     else
-        _putbit(OVER(0x0E), lv_ecu_stat, 10);
+        PUTFLAG(OVER(0x0E), lv_vb_jump);
     if (TST(lv_ecu_stat, 14)) {
-        _putbit(0, lv_ecu_stat, 11);
-        _putbit(0, lv_ecu_stat, 12);
+        PUTFLAG(0, lv_cdn_vb_obd1);
+        PUTFLAG(0, lv_cdn_vb_obd2);
         if (IGN) {
-            _putbit(0, lv_ecu_stat, 9);
+            PUTFLAG(0, lv_igk);
             Ign_Off_Save();
         }
         Clr_Diag_fd62_RetStatus();
     } else {
         if (!(INH & 1)) {
-            _putbit(WITHIN(c_vb_min_obd1, c_vb_max_diag), lv_ecu_stat, 11);
-            _putbit(WITHIN(c_vb_min_obd2, c_vb_max_diag), lv_ecu_stat, 12);
+            PUTFLAG(WITHIN(c_vb_min_obd1, c_vb_max_diag), lv_cdn_vb_obd1);
+            PUTFLAG(WITHIN(c_vb_min_obd2, c_vb_max_diag), lv_cdn_vb_obd2);
         } else {
             _Bool ok = U8(vb) >= 9 && U8(v_igk) >= 9;
 
-            _putbit(ok, lv_ecu_stat, 11);
-            _putbit(ok, lv_ecu_stat, 12);
+            PUTFLAG(ok, lv_cdn_vb_obd1);
+            PUTFLAG(ok, lv_cdn_vb_obd2);
         }
         if (!IGN) {
-            _putbit(1, lv_ecu_stat, 9);
+            PUTFLAG(1, lv_igk);
             Ign_On_Init();
         }
         Calc_Diag_Vb_Window();

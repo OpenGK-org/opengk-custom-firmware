@@ -37,15 +37,14 @@ void IdleSpeedAdapt_Cond(void)
         if (is_dly < c_dly_is_ad)
             is_dly++;
         else
-            _putbit(1, lv_ct, 12);
+            PUTFLAG(1, lv_dly_ad_is);
     } else {
-        _putbit(0, lv_ct, 12);
+        PUTFLAG(0, lv_dly_ad_is);
         is_dly = 0;
     }
-    _putbit(tco >= c_tco_ad_min_is && tco <= c_tco_ad_max_is, lv_ct, 11);
-    _putbit(TST(lv_dc_rbm, 10) && TST(lv_ct, 11) && !TST(lv_cp_set_close, 0) &&
-            !TST(lv_err_tps_det, 15) && TST(lv_ct, 12) && !TST(lv_cp_set_close, 1),
-            lv_ct, 10);
+    PUTFLAG(tco >= c_tco_ad_min_is && tco <= c_tco_ad_max_is, lv_tco_ad_cnd_is);
+    PUTFLAG(TST(lv_dc_rbm, 10) && TST(lv_ct, 11) && !TST(lv_cp_set_close, 0) &&
+            !TST(lv_err_tps_det, 15) && TST(lv_ct, 12) && !TST(lv_cp_set_close, 1), lv_is_ad_cnd);
 }
 
 void IVVT_Set_Inhibit(void)
@@ -96,7 +95,7 @@ void IVVT_State_Transition(void)
 {
     switch (st) {
     case 0:
-        if (TST(lv_diag_trip_avl_ivvt, 1)) {
+        if (FLAG(lv_err_lih_ivvt)) {
             to(3, 0x0A);
         } else if (TST(lv_ct, 13) && ivvt_dly == 0 && toil >= c_toil_min_ivvt && !vb_out()) {
             to(1, 0x09);
@@ -105,34 +104,34 @@ void IVVT_State_Transition(void)
         }
         break;
     case 1:
-        if (TST(lv_diag_trip_avl_ivvt, 1))
+        if (FLAG(lv_err_lih_ivvt))
             to(3, 0x0D);
         else if (oil_cold() || vb_out())
             to(0, 0x0E);
-        else if (!TST(lv_dc_rbm, 15))
+        else if (!FLAG(lv_cam_ad_avl_ivvt))
             to(4, 0x0C);
         else if ((unsigned char)Sat_Sub_U8(
                      Get_IP_Byte_2D_Table_DWord_YByte(IP_TOIL_RED, n_32), c_toil_hys_ivvt) > toil)
             to(2, 0x0B);
         break;
     case 4:
-        if (TST(lv_diag_trip_avl_ivvt, 1))
+        if (FLAG(lv_err_lih_ivvt))
             to(3, 0x04);
         else if (oil_cold() || vb_out())
             to(0, 0x01);
-        else if (TST(lv_dc_rbm, 15) && st_tran == 0x0C)
+        else if (FLAG(lv_cam_ad_avl_ivvt) && st_tran == 0x0C)
             to(1, 0x02);
-        else if (st_tran == 0x05 && (TST(lv_cam_ad_di_ivvt, 1) || !TST(lv_cam_ad_di_ivvt, 0)))
+        else if (st_tran == 0x05 && (FLAG(lv_cam_ad_di_ivvt) || !FLAG(lv_cam_ad_req_ivvt)))
             to(2, 0x03);
         break;
     case 2:
-        if (TST(lv_diag_trip_avl_ivvt, 1))
+        if (FLAG(lv_err_lih_ivvt))
             to(3, 0x06);
         else if (oil_cold() || vb_out())
             to(0, 0x07);
         else if (Get_IP_Byte_2D_Table_DWord_YByte(IP_TOIL_RED, n_32) < toil)
             to(1, 0x08);
-        else if (TST(lv_cam_ad_di_ivvt, 0))
+        else if (FLAG(lv_cam_ad_req_ivvt))
             to(4, 0x05);
         break;
     default:

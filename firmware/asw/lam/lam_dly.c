@@ -27,7 +27,7 @@
    window and the catalyst warm and steady */
 static int window_ok(unsigned bank)
 {
-    return !TST(lv_inh_int_puc_1, 4) && TST(state_lam_ctl, 0) && TST(ls_down_cur_carrier, 0) && TST(ctl2, 1) &&
+    return !FLAG(lv_inh_lam_dly_1) && TST(state_lam_ctl, 0) && TST(ls_down_cur_carrier, 0) && TST(ctl2, 1) &&
            W(0x106) == 4 && tco > c_ti_tco_ad_min && ZS_U8(lv_cat_diag_cond) > c_lam_temp_min_cat_dly &&
            B(0x126) < c_cat_diag_max_dly && (cp_state != 4 || cl_mmv < c_cl_mmv_max_dly);
 }
@@ -70,7 +70,7 @@ void Calc_MAF_MMV_Dly(void)
     unsigned d, sum;
     int steady;
 
-    if (!TST(obd_sf, 13)) {
+    if (!FLAG(lv_dc)) {
         n_mmv_dly = n_eng;
         maf_mmv_dly = maf_word;
         lam_bank_1_lam_dly_lam_mv_mmv_dly = lam_bank_1_lam_up_lam_mv;

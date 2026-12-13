@@ -43,7 +43,7 @@ void Calc_TRT_Word(void)
         ZS_U16(nvm_blk_pag) = 1;
     }
     NVM_Restore_s00c();
-    _putbit(TST(lv_im_acin, 3), lv_pl, 13);
+    PUTFLAG(TST(lv_im_acin, 3), lv_vb_off);
     NVM_Restore_s210();
     ecu_diag_sf_word = (ecu_diag_sf_word & 0xFFE0) | (ZS_U16(bl_selftest) & 0x1F);
     NVM_Restore_s3da();
@@ -54,8 +54,8 @@ void Calc_TRT_Word(void)
         ZS_U8(g_c4a7) = 0;
     } else {
         Set_Conf_VS();
-        if (TST(lv_pl, 14) && TST(lv_pl, 13))
-            _putbit(1, lv_pl, 12);
+        if (FLAG(lv_conf_nvmy_rst) && FLAG(lv_vb_off))
+            PUTFLAG(1, lv_vb_off_act);
         Calc_TI_AS();
         Calc_TRT_Upd();
         NVM_Restore_s1a8();
@@ -64,7 +64,7 @@ void Calc_TRT_Word(void)
         Restore_Knks_Gain_NVM();
         Restore_TPS_AdMmv_IS();
         NVM_Restore_s56a();
-        if (TST(lv_conf_mis, 2))
+        if (FLAG(lv_conf_mis))
             Restore_ER_Adapt();
         Calc_ER_Adapt_Upd();
         NVM_Restore_s56e();
@@ -83,7 +83,7 @@ void Calc_TRT_Word(void)
         CCP_Resume_On_Start();
         NVM_Restore_s1ce_MisCtr();
         Restore_OBD_Stat();
-        if (TST(lv_pl, 12))
+        if (FLAG(lv_vb_off_act))
             DTC_Clear_FaultMemory();
         Restore_TAM_NVM();
         Set_opg_sp_st_isa();
@@ -94,16 +94,16 @@ void Calc_TRT_Word(void)
         if (!TST(lv_conf_mis, 9))
             ecu_diag_sf_word &= 0xFFEF;
     }
-    if (!TST(lv_pl, 12))
+    if (!FLAG(lv_vb_off_act))
         NVM_Restore_s4c2();
     DiagCP_Collect_Samples();
     DiagCP_Precond();
     NVM_Restore_s578();
     eng_state = 0;
-    _putbit(1, lv_cdn_diag_maf_dif_ch_int, 11);
+    PUTFLAG(1, lv_es);
     v_tco_word = (ZS_U16(adc_tco) & 0x3FF) << 6;
     DTC_Calc_Activation_MIL(0x3F);
-    _putbit(TST(dtc_status_work, 6), lv_ecu_err, 3);
+    PUTFLAG(TST(dtc_status_work, 6), lv_ecu_err);
     if (ZS_U8(dtc_ecu_flags) & 0x20)
         ZS_U16(dtc_ncpl_4_) &= 0xFFF7;
     crc_status |= 0x1084;
@@ -132,7 +132,7 @@ void Calc_TRT_Upd(void)
 
 void NVM_Restore_s56a(void)
 {
-    if (!TST(lv_pl, 12) && !TST(lv_ecu_stat, 2) && nvm_sum(0x56A, 2) == NVM_U16(0x56C)) {
+    if (!FLAG(lv_vb_off_act) && !TST(lv_ecu_stat, 2) && nvm_sum(0x56A, 2) == NVM_U16(0x56C)) {
         tco_rest = NVM_U8(0x56A);
         ZS_U8(tco_last) = NVM_U8(0x56B);
     } else {

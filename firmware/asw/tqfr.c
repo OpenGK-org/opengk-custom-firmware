@@ -79,7 +79,7 @@ void Calc_TQ_Loss(void)
     tq_loss_req_clu = Interp_S16(tq_loss_req_clu, t,
                                  (unsigned)c_crlc_tq_loss_req_clu << 8);
     loss_2 = ofs(Get_IP_Word_3D_Table_DWord_XByte_YWord(IP_TQ_C672, n_eng, tco));
-    _putbit(tq_loss_1 < loss_2, lv_act_cle_slv_ivvt, 15);
+    PUTFLAG(tq_loss_1 < loss_2, lv_tq_loss_lim_act);
 }
 
 /* While cranking (lv_pl bit 9), tqfr_st steps by the map over tco_st: to

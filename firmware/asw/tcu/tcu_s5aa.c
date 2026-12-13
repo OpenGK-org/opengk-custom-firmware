@@ -55,23 +55,23 @@ void Reset_lv_conf_mis_59c(void)
 void NVM_Restore_s5ae(void)
 {
     if (stored(0x5AE, 0x10)) {
-        _putbit(1, lv_conf_mis, 10);
-        _putbit(1, abs_def, 4);
+        PUTFLAG(1, lv_conf_tcu_can);
+        PUTFLAG(1, lv_at);
     } else {
-        _putbit(0, lv_conf_mis, 10);
-        _putbit(0, abs_def, 4);
+        PUTFLAG(0, lv_conf_tcu_can);
+        PUTFLAG(0, lv_at);
     }
 }
 
 void NVM_Save_s5ae(void)
 {
-    save(0x5AE, TST(abs_def, 4) ? 0x10 : 0x08);
+    save(0x5AE, FLAG(lv_at) ? 0x10 : 0x08);
 }
 
 void Reset_lv_conf_mis_69a(void)
 {
-    _putbit(0, lv_conf_mis, 10);
-    _putbit(0, abs_def, 4);
+    PUTFLAG(0, lv_conf_tcu_can);
+    PUTFLAG(0, lv_at);
     _putbit(1, abs_def, 14);
     _putbit(0, abs_def, 15);
 }
@@ -79,8 +79,8 @@ void Reset_lv_conf_mis_69a(void)
 void Reset_CAN_AsrAbs(void)
 {
     _putbit(0, abs_def, 0);
-    _putbit(0, lv_asr_req, 11);
-    _putbit(0, lv_asr_req, 10);
+    PUTFLAG(0, lv_can_diag_act);
+    PUTFLAG(0, lv_can_err);
     ZS_U8(ctr_can_busoff) = 0;
     ZS_U8(ctr_can_tcu_to) = 0;
 }

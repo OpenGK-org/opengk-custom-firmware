@@ -74,19 +74,19 @@ void Imob_Ctl_Data(void)
         U8(imob_resp_ready)--;
     imob_data_ctl_n_32_imob = n_32;
     imob_data_ctl_vs_imob = vs;
-    _putbit(TST(lv_cam_err, 7), imob_bw, 0);
+    PUTFLAG(TST(lv_cam_err, 7), lv_err_vs_imob);
     U16(bw_imob_nvm) = imob_bw & 0x0F1F;
     /* 8 bytes from 0E7E2H (page 3) */
     U16(cks_imob_nvm) = nvm_crc16(0x27E2, 3, 8);
     if (U8(ctr_t_lih_imob) < 0xFF)
         U8(ctr_t_lih_imob)++;
-    if (TST(lv_fmy_imob, 1)) {
+    if (FLAG(lv_lih_imob)) {
         /* every other call (the toggled bit clear): the learn timer */
         _putbit(!TST(lv_er_carb_b4, 1), lv_er_carb_b4, 1);
         if (U16(ctr_dly_lih_imob) > 0 && !TST(lv_er_carb_b4, 1))
             U16(ctr_dly_lih_imob)--;
     }
-    if (!TST(imob_bw, 8) && TST(lv_cdn_diag_maf_dif_ch_int, 11)) {
+    if (!FLAG(lv_lock_imob) && FLAG(lv_es)) {
         _putbit(0, lv_fmy_imob, 6);
         U16(ctr_lamp_imob) = 1;
         U16(tmr_imob_lamp) = 1;
@@ -110,20 +110,20 @@ void Imob_State_Tick(void)
             U16(ctr_dly_lock_imob)--;
         }
     }
-    if (!TST(lv_ecu_stat, 9) && TST(imob_bw, 2)) {
+    if (!FLAG(lv_igk) && FLAG(lv_secu_2_imob)) {
         if (U8(ctr_dly_secu_2_imob) < c_dly_secu_2_imob) {
             U8(ctr_dly_secu_2_imob)++;
         } else {
             Imob_Update_WarnLamp(0);
             U16(ctr_lamp_imob) = 0;
-            _putbit(0, imob_bw, 2);
-            _putbit(1, imob_bw, 8);
-            _putbit(0, lv_fmy_imob, 1);
+            PUTFLAG(0, lv_secu_2_imob);
+            PUTFLAG(1, lv_lock_imob);
+            PUTFLAG(0, lv_lih_imob);
         }
     }
-    if (!TST(lv_fmy_imob, 13) && !TST(imob_bw, 8) && TST(lv_ecu_stat, 9) && n_32 == 0 && !TST(lv_fmy_imob, 1)) {
+    if (!FLAG(lv_secu_a_imob) && !FLAG(lv_lock_imob) && FLAG(lv_igk) && n_32 == 0 && !FLAG(lv_lih_imob)) {
         if (U8(ctr_dly_secu_a_imob) == 0)
-            _putbit(1, lv_fmy_imob, 13);
+            PUTFLAG(1, lv_secu_a_imob);
         else
             U8(ctr_dly_secu_a_imob)--;
     }
@@ -146,7 +146,7 @@ static void lih_timer(unsigned char t)
 /* step 0: the entry starts (the ignition on) */
 void _near Imob_Lih_Start(void)
 {
-    if (!TST(lv_ecu_stat, 9))
+    if (!FLAG(lv_igk))
         return;
     U16(pin_lih_imob) = 0;
     U8(ctr_turn_lih_imob) = 0;
@@ -296,13 +296,13 @@ void _near Imob_Cmd_Dispatch(void)
     if (imob_data_ram_state_imob == 1 && TST(FMY, 1))
         CMD = 5;
     if (U8(smartra_send_state) == 1 && U8(ctr_ack_imob) > 1 &&
-        (TST(smartra_comms_status, 13) || TST(smartra_comms_status, 14) || TST(smartra_comms_status, 15) ||
-         TST(lv_err_com_resp_imob, 0))) {
+        (FLAG(lv_err_com_p1max_imob) || FLAG(lv_err_com_p2max_imob) || FLAG(lv_err_com_p4max_imob) ||
+         FLAG(lv_err_com_resp_imob))) {
         U8(ctr_ack_imob)--;
         SMARTRA_clear_comms_timeout_flags();
         CMD = 1;
     }
-    if (!TST(lv_ecu_stat, 9) && CMD != 0) {
+    if (!FLAG(lv_igk) && CMD != 0) {
         CMD = 0;
         if (!TST(BW, 2))
             _putbit(1, BW, 8);
@@ -323,9 +323,9 @@ void _near Imob_Cmd_Dispatch(void)
 /* the warning lamp in limp-home, its end, the security wait and speed */
 void _near Imob_LimpHome_Check(void)
 {
-    if (TST(FMY, 1) && !TST(lv_cdn_diag_maf_dif_ch_int, 11))
+    if (TST(FMY, 1) && !FLAG(lv_es))
         _putbit(1, FMY, 7);
-    if (TST(FMY, 7) && TST(lv_cdn_diag_maf_dif_ch_int, 11)) {
+    if (TST(FMY, 7) && FLAG(lv_es)) {
         _putbit(0, FMY, 7);
         U16(ctr_dly_lih_imob) = c_dly_lih_imob;
         Imob_Update_WarnLamp(c_dly_lih_imob / 5U + 2);
@@ -383,7 +383,7 @@ void _near Imob_State_Dispatch(void)
 {
     switch (imob_data_ram_state_imob) {
     case 1:
-        if ((TST(lv_ecu_err, 15) || TST(BW, 11) || TST(FMY, 11)) && !TST(FMY, 1)) {
+        if ((FLAG(lv_com_imob_err) || TST(BW, 11) || TST(FMY, 11)) && !TST(FMY, 1)) {
             switch (STEP) {
             case 0: Imob_Lih_Start(); break;
             case 1: Imob_Lih_First_Press(); break;

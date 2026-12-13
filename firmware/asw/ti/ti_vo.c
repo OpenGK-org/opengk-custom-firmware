@@ -56,12 +56,12 @@ void WallFilm_VO_Comp(void)
 
     if (tco > c_tco_vo_cor_thd || fac_wf_vo_fdout == 0)
         return;
-    if (!TST(lv_pl, 9)) {
+    if (!FLAG(lv_st_end)) {
         _putbit(0, carb, 6);
         clear_delays();
         return;
     }
-    if (lc_wf_vo_cor_ena_global == 0 && !TST(lv_cdn_diag_maf_dif_ch_int, 14))
+    if (lc_wf_vo_cor_ena_global == 0 && !FLAG(lv_is))
         return;
 
     /* the overlap's direction, with hysteresis */
@@ -93,7 +93,7 @@ void WallFilm_VO_Comp(void)
     FAST[0] = fast;
     ti_dif_wf_vo_post_thd = Abs_S16_Simple(dif) < c_ti_dif_wf_vo_thd ? 0 : dif;
 
-    if (!TST(lv_pl, 2))
+    if (!FLAG(lv_puc))
         tib_acc = Sat_Add_U32(tib_acc, tib);
     tib_int = (unsigned)(tib_acc >> 9);
     fac_tib_cor = Get_IP_Word_2D_Table_DWord_YWord(IP2D(ip2d_fac_tib_cor__near), tib);

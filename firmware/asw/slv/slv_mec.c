@@ -25,7 +25,7 @@ _Bool Diag_DTC_SLV_IVVT(unsigned char code) __asm__("DIAG_DTC_SLV_IVVT");
 
 void Calc_Inj_Pattern(void)
 {
-    if (!TST(lv_ecu_stat, 9)) {
+    if (!FLAG(lv_igk)) {
         nr_pat = 8;
     } else {
         unsigned char m = nr_pat_sel_cyl > nr_pat_eng_rev ? nr_pat_sel_cyl : nr_pat_eng_rev;
@@ -37,7 +37,7 @@ void Calc_Inj_Pattern(void)
     else
         ZS_U16(lv_inj_pattern) = (PATTERN(nr_pat) & 0x7FFF) | (ZS_U16(lv_inj_pattern) & 0x8000);
     pat_inh_iv = nr_pat;
-    if (!TST(lv_pl, 2)) {
+    if (!FLAG(lv_puc)) {
         _putbit(0, tra, 14);
         _putbit(nr_pat != 0, tra, 12);
         _putbit(nr_pat != 0, tra, 13);
@@ -131,10 +131,10 @@ _Bool Diag_DTC_SLV_IVVT(unsigned char code)
 
 void Diag_IVVT_Mec_Eval(void)
 {
-    _putbit(!(TST(lv_ecu_stat, 9) && TST(lv_ecu_stat, 11) &&
-              (lc_ocv_diag_es != 0 || (!TST(lv_cdn_diag_maf_dif_ch_int, 11) && !TST(lv_pl, 4)))),
+    _putbit(!(FLAG(lv_igk) && FLAG(lv_cdn_vb_obd1) &&
+              (lc_ocv_diag_es != 0 || (!FLAG(lv_es) && !FLAG(lv_st)))),
             trip, 0);
-    _putbit((TST(lv_cam_err, 5) && c_t_ast_inh_lih_ivvt < t_ast) || TST(lv_cam_err, 6) ||
+    _putbit((FLAG(lv_crk_err) && c_t_ast_inh_lih_ivvt < t_ast) || FLAG(lv_cam_err) ||
             ivvt_in_1_struct_diag_mec_ivvt_lv_err_ad_mec_ref_ivvt != 0 ||
             ivvt_in_1_struct_diag_mec_ivvt_lv_err_cam_dif_ivvt != 0 ||
             ivvt_in_1_struct_diag_mec_ivvt_lv_err_tooth_off != 0 || TST(tra, 15),

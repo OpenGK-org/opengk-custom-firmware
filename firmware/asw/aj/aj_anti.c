@@ -24,7 +24,7 @@
 /* a factor by gear (automatic or manual) from a far table */
 static unsigned by_gear(unsigned at_off, unsigned at_pag, unsigned mt_off, unsigned mt_pag)
 {
-    if (TST(abs_def, 4)) {
+    if (FLAG(lv_at)) {
         Get_Byte_Y_Axis(CAL_AT(ldpm_gr_at_2), gr_at);
         return Read_Word_Far(at_off, at_pag);
     }
@@ -49,7 +49,7 @@ static int clamp16(long y)
 
 void Calc_AntiJerk_Filt(void)
 {
-    if (TST(lv_cdn_diag_maf_dif_ch_int, 11)) {
+    if (FLAG(lv_es)) {
         n_dif_ref_aj = 0;
         S16(n_dif_ref_aj_x1) = 0;
         n_dif_ref_lpf_aj = 0;
@@ -102,7 +102,7 @@ void Calc_AntiJerk_Filt(void)
     if (!TST(aj, 1)) {
         tq_dif_aj = 0;
     } else {
-        unsigned char gear = TST(abs_def, 4) ? 8 : gr_mt > 7 ? 7 : gr_mt;
+        unsigned char gear = FLAG(lv_at) ? 8 : gr_mt > 7 ? 7 : gr_mt;
         int r = MulDiv_S16_Sat_v2(n_dif_aj,
                                   Get_IP_Word_3D_Table_DWord_XByte_YByte(IP3D(ip3d_fac_tq_aj__near), n_32, gear) + 0x8000U,
                                   0x200);
@@ -115,12 +115,12 @@ void Calc_Act_AJ(void)
 {
     unsigned char mode;
 
-    if (TST(lv_cdn_diag_maf_dif_ch_int, 11))
+    if (FLAG(lv_es))
         return;
-    _putbit(TST(lv_cam_err, 6) || TST(lv_cam_err, 5) || TST(lv_cam_err, 7) || TST(lv_cam_err, 8) ||
-            (lv_dur_igc_0_err & 0xFF) || TST(lv_er_carb_b4, 4) || TST(lv_er_carb_b4, 5), aj, 3);
-    _putbit(!((lc_aj_inh_dt != 0 || TST(lv_ch, 6)) && !TST(lv_asr_req, 4) && !TST(lv_asr_req, 5) &&
-              !TST(lv_iga_tra_knk, 12) && (lc_aj_inh_at != 0 || !TST(abs_def, 4))),
+    _putbit(FLAG(lv_cam_err) || FLAG(lv_crk_err) || FLAG(lv_vs_err) || FLAG(lv_mwss_err) ||
+            (lv_dur_igc_0_err & 0xFF) || FLAG(lv_mis_state_a) || FLAG(lv_mis_state_b), aj, 3);
+    _putbit(!((lc_aj_inh_dt != 0 || FLAG(lv_dt)) && !FLAG(lv_asr_req) && !FLAG(lv_gs_act) &&
+              !TST(lv_iga_tra_knk, 12) && (lc_aj_inh_at != 0 || !FLAG(lv_at))),
             aj, 5);
     if (ZS_U8(lv_act_aj_5_prev) != 0 && !TST(aj, 5)) {
         ZS_U8(t_pas_aj_dly) = c_t_pas_aj_dly;
@@ -138,7 +138,7 @@ void Calc_Act_AJ(void)
         case 4: mode = TST(lv_cdn_diag_vs_plaus, 5); break;
         default: mode = 0; break;
         }
-        _putbit(!TST(aj, 5) && !TST(aj, 3) && !TST(lv_dc_rbm, 10) && n_eng < c_n_thd_max_aj &&
+        _putbit(!TST(aj, 5) && !TST(aj, 3) && !FLAG(lv_req_isc) && n_eng < c_n_thd_max_aj &&
                 n_eng > c_n_thd_min_aj && mode != 0, aj, 4);
     }
 
@@ -147,7 +147,7 @@ void Calc_Act_AJ(void)
         ZS_U8(aj_act_max_end) = 0;
         ZS_U16(tmr_act_max_aj) = 0;
     } else {
-        if (TST(abs_def, 4)) {
+        if (FLAG(lv_at)) {
             S16(n_dif_aj_thd_ac) = Get_Word_2D_Table_DWord_YByte(IP2D(ip2d_n_dif_aj_thd_ac_at__near), gr_at);
             S16(n_dif_aj_thd_deacc) = Get_Word_2D_Table_DWord_YByte(IP2D(ip2d_n_dif_aj_thd_deacc_at__near), gr_at);
         } else {

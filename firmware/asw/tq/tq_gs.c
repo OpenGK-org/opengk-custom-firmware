@@ -38,8 +38,8 @@ void Calc_TQ_Min_Clu(void)
 {
     int f, t;
 
-    if (TST(lv_cdn_diag_maf_dif_ch_int, 14) || !TST(lv_ast, 5) || TST(lv_pl, 1) ||
-        TST(lv_pl, 2)) {
+    if (FLAG(lv_is) || !FLAG(lv_tq_min_clu) || FLAG(lv_pu) ||
+        FLAG(lv_puc)) {
         tq_ctr = 0;
     } else {
         tq_ctr++;
@@ -57,14 +57,14 @@ void Calc_TQ_Min_Clu(void)
     tq_min_req_pu = Sat_Add_S16(tqi_min_req_pu, tq_loss_req_clu);
     t = tq_min_req_pu > tq_min_clu_1 ? tq_min_req_pu : tq_min_clu_1;
     tq_min_clu_2 = Sat_Add_S16(t, tq_dif_i_is);
-    if (TST(lv_cdn_diag_maf_dif_ch_int, 11))
-        _putbit(0, lv_ast, 5);
+    if (FLAG(lv_es))
+        PUTFLAG(0, lv_tq_min_clu);
     else if ((n_dif_st <= c_n_dif_tq_st_1 && tq_st < tq_min_clu_2) ||
              n_dif_st <= c_n_dif_tq_st_2)
-        _putbit(1, lv_ast, 5);
-    if ((lc_inh_pu_req == 0 && TST(lv_pl, 1)) || TST(lv_pl, 2))
+        PUTFLAG(1, lv_tq_min_clu);
+    if ((lc_inh_pu_req == 0 && FLAG(lv_pu)) || FLAG(lv_puc))
         tq_min_clu = tq_loss;
-    else if (TST(lv_ast, 5))
+    else if (FLAG(lv_tq_min_clu))
         tq_min_clu = tq_min_clu_2;
     else
         tq_min_clu = tq_st;
@@ -85,7 +85,7 @@ void Init_TQ_Lamb_Defaults(void)
     ZS_U8(iga_ref_cor_ext) = 0;
     ZS_U8(iga_knk_max_cor_ext) = 0;
     _putbit(1, lv_ast, 9);
-    _putbit(1, lv_fcut_fast, 4);
+    PUTFLAG(1, lv_tq_cru_act);
     ZS_U16(lv_lam_f754) = 0x7FFF;
     ZS_U16(lv_lam_f740) = 0x7FFF;
     ZS_U16(lamb_mv_max) = 0x7FFF;
@@ -103,8 +103,8 @@ void Init_TQ_Lamb_Defaults(void)
 void Init_TQ_GS_Run(void)
 {
     ZS_S16(g_f748) = tq_max_clu;
-    _putbit(TST(lv_ch, 3), lv_lam_fd2c, 15);
-    _putbit(TST(lv_ch, 3), lv_ast, 10);
+    _putbit(FLAG(lv_ch), lv_lam_fd2c, 15);
+    _putbit(FLAG(lv_ch), lv_ast, 10);
     isapwm = opg_av_isa;
 }
 
@@ -134,15 +134,15 @@ void Calc_TQI_GS_FAST_DEC(void)
 {
     const struct ip3d *m;
 
-    if (!TST(lv_cdn_diag_maf_dif_ch_int, 11) && !TST(lv_pl, 4) &&
-        (!TST(lv_cdn_diag_maf_dif_ch_int, 14) || tar_gc == 3 || tar_gc == 2) &&
-        TST(abs_def, 2) && tqi_tcu_can < 0xFF) {
-        _putbit(1, lv_asr_act, 1);
-        m = TST(lv_asr_req, 4) || TST(lv_asr_req, 7) ? IP_TQI_GS_DEC_ASR : IP_TQI_GS_DEC;
+    if (!FLAG(lv_es) && !FLAG(lv_st) &&
+        (!FLAG(lv_is) || tar_gc == 3 || tar_gc == 2) &&
+        FLAG(lv_dri) && tqi_tcu_can < 0xFF) {
+        PUTFLAG(1, lv_gs_ena);
+        m = FLAG(lv_asr_req) || FLAG(lv_msr_req) ? IP_TQI_GS_DEC_ASR : IP_TQI_GS_DEC;
         tqi_gs_fast_dec = Max_U16(tqi_gs_req, Get_IP_Word_3D_Table_DWord_XByte_YByte(
             m, n_32, ZS_U8(maf_word_byte_1_)));
         return;
     }
-    _putbit(0, lv_asr_act, 1);
+    PUTFLAG(0, lv_gs_ena);
     tqi_gs_fast_dec = 0x7FFF;
 }

@@ -26,7 +26,7 @@
 /* drive train engaged; the timers that lead there cleared */
 static void engaged(void)
 {
-    _putbit(1, lv_ch, 6);
+    PUTFLAG(1, lv_dt);
     t_dt_is_shift = 0;
     t_pv_av_gr_sub = 0;
 }
@@ -37,61 +37,61 @@ void DriveTrain_Engaged(void)
     int d;
 
     if (TST(cdn, 11)) {
-        _putbit(0, lv_ch, 6);
+        PUTFLAG(0, lv_dt);
         return;
     }
-    if (TST(abs_def, 4)) {                      /* automatic */
-        _putbit(TST(abs_def, 2) && vs >= c_vs_min_dt, lv_ch, 6);
+    if (FLAG(lv_at)) {                      /* automatic */
+        PUTFLAG(TST(abs_def, 2) && vs >= c_vs_min_dt, lv_dt);
         return;
     }
     if (lc_dt_cs_use != 0) {                    /* the clutch switch */
-        if (!TST(lv_ch, 7) && TST(lv_ch, 6))
-            _putbit(0, lv_ch, 6);
+        if (!TST(lv_ch, 7) && FLAG(lv_dt))
+            PUTFLAG(0, lv_dt);
         else if (gr_mt == 0 && vs < c_vs_min_dt)
-            _putbit(0, lv_ch, 6);
-        else if (TST(lv_ch, 6))
+            PUTFLAG(0, lv_dt);
+        else if (FLAG(lv_dt))
             ;
         else if (vs > c_vs_min_dt && gr_mt == 0)
-            _putbit(0, lv_ch, 6);
+            PUTFLAG(0, lv_dt);
         else if (n_grd > c_n_grd_min_dt)
-            _putbit(1, lv_ch, 6);
-        _putbit(TST(lv_ch, 6), lv_ch, 7);
+            PUTFLAG(1, lv_dt);
+        _putbit(FLAG(lv_dt), lv_ch, 7);
         return;
     }
 
     /* the speed rising after a shift (bit 10), from its start (bit 11) */
-    if (pv_av == 0 && vs > c_vs_n_rise_gear_shift && n_eng > c_n_rise_gear_shift && TST(lv_ch, 6)) {
-        if (TST(lv_ch, 11)) {
+    if (pv_av == 0 && vs > c_vs_n_rise_gear_shift && n_eng > c_n_rise_gear_shift && FLAG(lv_dt)) {
+        if (FLAG(lv_n_gear_shift_beg_auth)) {
             n_gear_shift_beg = n_eng;
-            _putbit(0, lv_ch, 11);
+            PUTFLAG(0, lv_n_gear_shift_beg_auth);
             t_n_rise_gear_shift = c_t_n_rise_gear_shift;
         }
         if (Sat_Add_U16_FFFF(n_gear_shift_beg,
                              Get_IP_Word_3D_Table_DWord_XByte_YWord(IP3D(ip3d_n_gear_shift_ofs__near), maf_word, gear)) < n_eng &&
             t_n_rise_gear_shift != 0) {
-            _putbit(1, lv_ch, 10);
-            _putbit(1, lv_ch, 11);
+            PUTFLAG(1, lv_n_rise_gear_shift);
+            PUTFLAG(1, lv_n_gear_shift_beg_auth);
         } else {
-            _putbit(0, lv_ch, 10);
+            PUTFLAG(0, lv_n_rise_gear_shift);
         }
         if (t_n_rise_gear_shift != 0)
             t_n_rise_gear_shift--;
     } else {
-        _putbit(0, lv_ch, 10);
-        _putbit(1, lv_ch, 11);
+        PUTFLAG(0, lv_n_rise_gear_shift);
+        PUTFLAG(1, lv_n_gear_shift_beg_auth);
     }
 
     if (vs < c_vs_min_dt) {
-        _putbit(0, lv_ch, 6);
+        PUTFLAG(0, lv_dt);
         t_dt_trans = 0;
     } else if (TST(cdn, 14) && lc_clu_swi_hw != 0) {
         if (TST(lv_lam_fd2c, 10)) {
-            _putbit(0, lv_ch, 6);
+            PUTFLAG(0, lv_dt);
         } else {
-            _putbit(1, lv_ch, 6);
+            PUTFLAG(1, lv_dt);
             t_dt_trans = 0;
         }
-    } else if (TST(lv_ch, 6)) {                 /* engaged: open on a shift */
+    } else if (FLAG(lv_dt)) {                 /* engaged: open on a shift */
         int open = B(gr_mt_prev) != 0 && gr_mt != B(gr_mt_prev) &&
                    (((unsigned)c_n_32_gr_max << 5) < n_eng || tqi_req_driv < c_tqi_req_driv_gr_min);
 
@@ -99,11 +99,11 @@ void DriveTrain_Engaged(void)
             r = Abs_S16(n_dif_ref_lpf_aj);
             open = r > Get_IP_Word_3D_Table_DWord_XByte_YByte(IP3D(ip3d_n_dif_ref_lpf_aj_min__near), gear, toil);
         }
-        if (open || TST(lv_ch, 10))
-            _putbit(0, lv_ch, 6);
+        if (open || FLAG(lv_n_rise_gear_shift))
+            PUTFLAG(0, lv_dt);
         t_dt_trans = 0;
     } else {
-        if (TST(lv_pl, 2)) {                    /* power-up cut */
+        if (FLAG(lv_puc)) {                    /* power-up cut */
             if (n_grd > c_n_grd_min_dt_puc) {
                 if (!TST(lv_ch, 8))
                     t_dt_trans = 0;
@@ -157,7 +157,7 @@ void DriveTrain_Engaged(void)
                 t_pv_av_gr_sub = 0;
             }
         }
-        _putbit(TST(lv_pl, 2), lv_ch, 8);
+        _putbit(FLAG(lv_puc), lv_ch, 8);
     }
     W(n_dif_ref_lpf_aj_prev) = n_dif_ref_lpf_aj;
     B(gr_mt_prev) = gr_mt;
@@ -166,8 +166,8 @@ void DriveTrain_Engaged(void)
 void Init_GearRatio(void)
 {
     B(gr_sub_prev) = 0;
-    _putbit(0, lv_ch, 14);
-    _putbit(0, lv_ch, 13);
+    PUTFLAG(0, lv_n_grd_pos_prev);
+    PUTFLAG(0, lv_n_grd_pos);
     t_not_plaus_gr = 0;
     t_plaus_gr = 0;
     t_gr_chg_lim = 0;
@@ -177,7 +177,7 @@ void Init_GearRatio(void)
     n_vs_ratio = 0;
     B(gr_mt_last) = 0;
     gr_mt = 0;
-    _putbit(1, lv_ch, 12);
+    PUTFLAG(1, lv_wide_rng_act_gr);
 }
 
 /* gr_sub accepted as the gear after dly calls of the same answer (from
@@ -217,7 +217,7 @@ void GearRatio_Detect(void)
 {
     unsigned a;
 
-    if (TST(cdn, 11) || TST(lv_pl, 4)) {
+    if (TST(cdn, 11) || FLAG(lv_st)) {
         gr_at = 0;
         gr_mt = 0;
         n_vs_ratio_fil = 0;
@@ -225,7 +225,7 @@ void GearRatio_Detect(void)
         B(gr_mt_last) = 5;
         return;
     }
-    if (TST(abs_def, 4)) {                      /* automatic: the TCU's gear */
+    if (FLAG(lv_at)) {                      /* automatic: the TCU's gear */
         gr_mt = 0;
         B(gr_mt_last) = 5;
         n_vs_ratio_fil = 0;
@@ -233,7 +233,7 @@ void GearRatio_Detect(void)
         gear = B(can_gear_tcu);
         return;
     }
-    if (TST(lv_cam_err, 7) || vs_word == 0) {
+    if (FLAG(lv_vs_err) || vs_word == 0) {
         if (vs_word == 0)
             B(gr_mt_last) = 0;
         n_vs_ratio = 0xFFFF;
@@ -248,7 +248,7 @@ void GearRatio_Detect(void)
         gr_sub = 0;
     } else {
         if (lc_gr_mt_cs_use != 0) {             /* with the clutch switch: open, no gear */
-            if (TST(lv_ch, 6)) {
+            if (FLAG(lv_dt)) {
                 gr_mt = 0;
             } else {
                 gr_sub = Get_Byte_2D_Table_DWord_YWord(IP2D(ip2d_gr_mt__near), n_vs_ratio);
@@ -259,9 +259,9 @@ void GearRatio_Detect(void)
                                         Get_Word_3D_Table_DWord_XByte_YByte(IP3D(ip3d_crlc_n_vs_ratio_fil__near), n_32, gr_mt));
             if (gr_mt == 0) {
                 t_gr_chg_lim = 0;
-                _putbit(1, lv_ch, 12);
-            } else if (TST(lv_pl, 0)) {
-                _putbit(1, lv_ch, 12);
+                PUTFLAG(1, lv_wide_rng_act_gr);
+            } else if (FLAG(lv_pl)) {
+                PUTFLAG(1, lv_wide_rng_act_gr);
                 t_gr_chg_lim = 0;
             } else {
                 /* a steady speed gradient for c_gear_dly_5 calls allows a
@@ -272,21 +272,21 @@ void GearRatio_Detect(void)
                 } else {
                     if (t_gr_chg_lim < c_gear_dly_5)
                         t_gr_chg_lim++;
-                    if ((int)Abs_S16_Simple(n_grd) > (int)c_n_grd_gear_min && TST(lv_ch, 12)) {
-                        _putbit(n_grd >= 0, lv_ch, 13);
-                        if (TST(lv_ch, 13) != TST(lv_ch, 14)) {
+                    if ((int)Abs_S16_Simple(n_grd) > (int)c_n_grd_gear_min && FLAG(lv_wide_rng_act_gr)) {
+                        PUTFLAG(n_grd >= 0, lv_n_grd_pos);
+                        if (FLAG(lv_n_grd_pos) != FLAG(lv_n_grd_pos_prev)) {
                             t_gr_chg_lim = 0;
-                            _putbit(TST(lv_ch, 13), lv_ch, 14);
+                            PUTFLAG(TST(lv_ch, 13), lv_n_grd_pos_prev);
                         }
                     }
                 }
-                _putbit(t_gr_chg_lim < c_gear_dly_5, lv_ch, 12);
+                PUTFLAG(t_gr_chg_lim < c_gear_dly_5, lv_wide_rng_act_gr);
             }
-            if (!TST(lv_ch, 6) && lc_dt_cs_use == 0 && pv_av <= c_pv_av_gear_min) {
+            if (!FLAG(lv_dt) && lc_dt_cs_use == 0 && pv_av <= c_pv_av_gear_min) {
                 gr_mt = 0;
                 gr_sub = Get_Byte_2D_Table_DWord_YWord(IP2D(ip2d_gr_mt_rng_1__near), n_vs_ratio_fil);
             } else {
-                if (TST(lv_ch, 12)) {
+                if (FLAG(lv_wide_rng_act_gr)) {
                     gr_sub = Get_Byte_2D_Table_DWord_YWord(IP2D(ip2d_gr_mt_rng_1__near), n_vs_ratio_fil);
                     if (gr_sub == B(gr_mt_last) && gr_mt == 0)
                         gr_sub = Get_Byte_2D_Table_DWord_YWord(IP2D(ip2d_gr_mt_rng_2__near), n_vs_ratio_fil);

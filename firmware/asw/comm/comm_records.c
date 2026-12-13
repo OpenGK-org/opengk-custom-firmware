@@ -193,7 +193,7 @@ unsigned char KWP_OBD_ClearDiagInfo(void)
 {
     if (!TST(lv_conf_mis, 4))
         return 0xFF;
-    if (!TST(lv_ecu_stat, 9) || !TST(lv_cdn_diag_maf_dif_ch_int, 11))
+    if (!FLAG(lv_igk) || !FLAG(lv_es))
         return 0xFD;
     DTC_Clear_FaultMemory();
     return 0;

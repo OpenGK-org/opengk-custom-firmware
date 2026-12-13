@@ -14,7 +14,7 @@
 
 void NVM_Restore_s62e(void)
 {
-    if ((TST(lv_pl, 12) && conf_ad_rst != 0) || TST(lv_ecu_stat, 2) ||
+    if ((FLAG(lv_vb_off_act) && conf_ad_rst != 0) || TST(lv_ecu_stat, 2) ||
         NVM_U16(0x630) != nvm_sum(0x62E, 2)) {
         toil_stop = 0;
         return;

@@ -32,7 +32,7 @@ void Calc_TOil_Model(void)
 {
     unsigned char t;
 
-    if (TST(cdn, 11) || TST(lv_pl, 4))
+    if (TST(cdn, 11) || FLAG(lv_st))
         return;
     Get_IP_Byte_Y_Axis(CAL_AT(ldp_n_32__toil_mdl), n_32);
     Get_IP_Byte_X_Axis(CAL_AT(ldp_maf__toil_mdl), ZS_U8(maf_word_byte_1_));
@@ -53,7 +53,7 @@ void Init_TOil_Model(void)
 static unsigned char tbl(unsigned at_off, unsigned at_pag, unsigned mt_off, unsigned mt_pag)
 {
     Get_IP_Byte_Y_Axis(CAL_AT(ldpm_n_110), n_32);
-    if (TST(abs_def, 4)) {
+    if (FLAG(lv_at)) {
         Get_IP_Byte_X_Axis(CAL_AT(ldpm_gr_at_2), gr_at);
         return Get_IP_Byte_3D_Table(at_off, at_pag);
     }
@@ -150,7 +150,7 @@ void Calc_TQ_Tra_Ramp(void)
         break;
     case 3:
         if (STATE == 1) {
-            if (TST(abs_def, 4) && vs < c_vs_max_t_tra && gr_at == 1 && n_grd > c_n_grd_min_t_tra &&
+            if (FLAG(lv_at) && vs < c_vs_max_t_tra && gr_at == 1 && n_grd > c_n_grd_min_t_tra &&
                 tia < c_tia_max_t_tra && tco > c_tco_min_t_tra && amp > c_amp_min_t_tra && tps > c_tps_min_t_tra) {
                 /* first gear pulling away (automatic): the word table, unscaled */
                 Get_IP_Byte_Y_Axis(CAL_AT(ldpm_n_110), n_32);
@@ -190,7 +190,7 @@ static void done(void)
     CLU = tq_req_clu;
     OLD = tq_req_clu;
     _putbit(0, lv_carb_err, 1);
-    _putbit(0, lv_carb_err, 0);
+    PUTFLAG(0, lv_tq_tra);
     STATE = 0;
 }
 
@@ -216,7 +216,7 @@ void Calc_TQ_Req_Tra(void)
             done();
             break;
         }
-        _putbit(1, lv_carb_err, 0);
+        PUTFLAG(1, lv_tq_tra);
         if (tq_req_clu > CLU) {
             range_up();
             STATE = 1;
@@ -256,5 +256,5 @@ void Calc_TQ_Req_Tra(void)
     tqi_req_tra = s > 0 ? s : 0;
     s = Sat_Sub_S16(tq_req_clu, CLU);
     tq_req_dif_tra = s > 0 ? s : 0;
-    _putbit(TST(lv_asr_act, 3), lv_err_pres_mwss, 15);
+    PUTFLAG(TST(lv_asr_act, 3), lv_tq_tra_dyn);
 }

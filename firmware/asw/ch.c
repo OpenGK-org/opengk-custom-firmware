@@ -44,14 +44,14 @@ void CatHeat_Coord(void)
     /* the flags with _putbit (BSET/BCLR) */
     if (!t_iga) {
         _putbit(0, lv_lam_fd2c, 15);
-        _putbit(0, lv_ch, 4);
-        _putbit(0, lv_ch, 3);
+        PUTFLAG(0, lv_ti_ch);
+        PUTFLAG(0, lv_ch);
         return;
     }
     _putbit(1, lv_lam_fd2c, 15);
-    _putbit(1, lv_ch, 3);
+    PUTFLAG(1, lv_ch);
     if (t_ti)
-        _putbit(1, lv_ch, 4);
+        PUTFLAG(1, lv_ti_ch);
     ch_tmr = 1;
 }
 

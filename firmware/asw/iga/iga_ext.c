@@ -61,12 +61,12 @@ void Calc_IGA_Dif_Min_Ext_Lim(void)
     unsigned char k;
     unsigned r;
 
-    if (!TST(lv_ecu_stat, 9))
+    if (!FLAG(lv_igk))
         return;
-    if (lc_iga_min_ext_lim_man == 0 && !TST(lv_dur_igc_0_err, 13) &&
-        !TST(lv_dur_igc_0_err, 14) && !TST(lv_amp_ad_rst, 13) &&
-        !TST(lv_amp_ad_rst, 12) && !TST(lv_err_tps_det, 5) &&
-        !TST(lv_diag_trip_avl_ivvt, 4) && !TST(lv_ecu_err, 0)) {
+    if (lc_iga_min_ext_lim_man == 0 && !FLAG(lv_isa_1_err) &&
+        !FLAG(lv_isa_2_err) && !FLAG(lv_err_tps_plaus_det) &&
+        !FLAG(lv_err_maf_plaus_det) && !FLAG(lv_tps_lih_act) &&
+        !FLAG(lv_slv_ivvt_l_in_1_err) && !FLAG(lv_isapwm_h_err)) {
         iga_dif_min_ext_lim = 0xFF;
         return;
     }
@@ -101,7 +101,7 @@ void Calc_IGA_Bas(void)
     Get_IP_Word_Y_Axis(CAL_AT(ldpm_lamb_sp__iga), lamb_sp);
     a = Get_IP_Byte_2D_Table(CAL_AT(ip_iga_bas_lamb__lamb_sp));
     a = bas_map(CAL_AT(ip_iga_bas__n_32__maf_hb)) + a - 0x80;
-    if (gr_mt == 1 || (!TST(abs_def, 4) && TST(lv_cam_err, 7)))
+    if (gr_mt == 1 || (!FLAG(lv_at) && FLAG(lv_vs_err)))
         a = bas_map(CAL_AT(ip_iga_bas_gear__n_32__maf_hb)) + a - 0x80;
     iga_bas = clamp_u8(a);
 }

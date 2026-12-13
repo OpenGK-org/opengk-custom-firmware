@@ -122,7 +122,7 @@ void Calc_LS_Down_Sig(void)
     if (!TST(lv_err_com_resp_imob, 6))
         W(VLS) = ZS_U16(adc_vls_down) & 0x3FF;
     *(unsigned char *)(bank + VLS8) = W(VLS) >> 2;
-    if (TST(lv_cdn_diag_maf_dif_ch_int, 11) || !TST(lv_pl, 9)) {
+    if (FLAG(lv_es) || !FLAG(lv_st_end)) {
         W(GRD_MIN) = 0;
         return;
     }
@@ -151,7 +151,7 @@ void Calc_LS_Down_Sig(void)
             W(ABS_MAX) = a;
     }
 
-    if (TST(lv_pl, 2)) {
+    if (FLAG(lv_puc)) {
         /* after start: wait c_t_dly_puc_end_vls_down calls */
         W(DLY) = c_t_dly_puc_end_vls_down;
         _putbit(0, ls_down_cur_carrier, 2);
@@ -165,11 +165,11 @@ void Calc_LS_Down_Sig(void)
 
 void LS_Down_ReadyCheck(void)
 {
-    if (TST(lv_cdn_diag_maf_dif_ch_int, 11)) {
+    if (FLAG(lv_es)) {
         _putbit(0, ls_down_cur_carrier, 0);
         ctr = 0;
         _putbit(0, lv_cam_ad_di_ivvt, 10);
-    } else if (TST(lv_pl, 9)) {
+    } else if (FLAG(lv_st_end)) {
         if (ctr > 10)
             _putbit(1, lv_cam_ad_di_ivvt, 10);
         else

@@ -35,7 +35,7 @@ static void pattern(void)
    anti-jerk hold */
 static void osc_time(void)
 {
-    if (TST(abs_def, 4)) {
+    if (FLAG(lv_at)) {
         t_osc_dt = 0;
     } else {
         Get_IP_Byte_Y_Axis(CAL_AT(ldp_gr_mt__t_osc_dt), gr_mt);
@@ -88,11 +88,11 @@ void Calc_Cyl_Select_Case(void)
    2 and 3 go to 1 if the engine is stopping */
 static void select(unsigned char n, int to_stop)
 {
-    if (lc_ena_fcut_aj == 0 || TST(abs_def, 4)) {
+    if (lc_ena_fcut_aj == 0 || FLAG(lv_at)) {
         Calc_Cyl_Select_Seq();
         if (!TST(dc, 3))
-            case_sel_cyl = to_stop && TST(lv_pl, 2) ? 1 : 0;
-    } else if (!TST(lv_ch, 6) && lc_inh_dt_pu == 0) {
+            case_sel_cyl = to_stop && FLAG(lv_puc) ? 1 : 0;
+    } else if (!FLAG(lv_dt) && lc_inh_dt_pu == 0) {
         nr_sel_cyl = 8;
         pattern();
         case_sel_cyl = 0;
@@ -123,19 +123,19 @@ void SeqFuelCut_CylSel(void)
         osc_time();
         ZS_U16(tmr_sel_cyl) = 0;
         _putbit(0, dc, 4);
-        if (TST(dc, 5) && TST(lv_pl, 2))
+        if (TST(dc, 5) && FLAG(lv_puc))
             case_sel_cyl = 1;
-        if (TST(dc, 6) && (TST(lv_cdn_diag_maf_dif_ch_int, 14) || TST(lv_pl, 1)))
+        if (TST(dc, 6) && (FLAG(lv_is) || FLAG(lv_pu)))
             case_sel_cyl = 2;
-        if (TST(dc, 6) && TST(lv_pl, 0))
+        if (TST(dc, 6) && FLAG(lv_pl))
             case_sel_cyl = 3;
     }
-    if (TST(lv_cdn_diag_maf_dif_ch_int, 11) || TST(lv_pl, 4) || !TST(lv_ecu_stat, 9)) {
+    if (FLAG(lv_es) || FLAG(lv_st) || !FLAG(lv_igk)) {
         stop_cut();
     } else if (case_sel_cyl == 1) {
-        if (TST(lv_pl, 0) || TST(lv_cdn_diag_maf_dif_ch_int, 14) || TST(lv_pl, 1)) {
+        if (FLAG(lv_pl) || FLAG(lv_is) || FLAG(lv_pu)) {
             stop_cut();
-        } else if (TST(lv_pl, 6)) {
+        } else if (FLAG(lv_pu_puc_tra_fast)) {
             nr_sel_cyl = 8;
             pattern();
             case_sel_cyl = 0;
@@ -144,7 +144,7 @@ void SeqFuelCut_CylSel(void)
         }
     } else if (case_sel_cyl == 2) {
         if (n_grd <= c_n_grd_min_sel_ris || n_dif_cor >= c_n_dif_max_sel_ris ||
-            TST(lv_cdn_diag_maf_dif_ch_int, 13))
+            FLAG(lv_inf))
             stop_cut();
         else
             select(c_nr_sel_cyl_2, 1);
@@ -156,6 +156,6 @@ void SeqFuelCut_CylSel(void)
     }
     if (nr_pat != nr_pat_sel_cyl)
         Calc_Inj_Pattern();
-    _putbit(TST(lv_pl, 1), dc, 5);
-    _putbit(TST(lv_pl, 2), dc, 6);
+    _putbit(FLAG(lv_pu), dc, 5);
+    _putbit(FLAG(lv_puc), dc, 6);
 }

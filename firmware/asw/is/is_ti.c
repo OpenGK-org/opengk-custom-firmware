@@ -46,7 +46,7 @@ void Calc_TI_IS(void)
            (lv_ecu_err & (BIT(0) | BIT(7) | BIT(8) | BIT(9) | BIT(10))) ||
            (lv_cps_err & (BIT(0) | BIT(1) | BIT(5) | BIT(6))) ||
            (lv_lam_lim_1_err & (BIT(3) | BIT(4) | BIT(11) | BIT(13))));
-    _putbit(ok, lv_err_pres_mwss, 12);
+    PUTFLAG(ok, lv_ti_is_act);
 
     if ((lv_cdn_diag_maf_dif_ch_int & BIT(14)) && (lv_dc_rbm & BIT(10)))
         ti_is = (signed char)(Get_IP_Byte_3D_Table_DWord_XWord_YWord(

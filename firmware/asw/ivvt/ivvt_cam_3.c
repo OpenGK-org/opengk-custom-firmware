@@ -131,15 +131,15 @@ void IVVT_Rev_Clc_Tick(void)
 {
     rev++;
     if ((unsigned char)Get_Byte_2D_Table_DWord_YByte(IP2D(ip2d_rev_nr_clc_ivvt__near), n_32) <= rev) {
-        _putbit(1, lv_cam_ad_avl_nvmy_ivvt, 4);
+        PUTFLAG(1, lv_ena_rev_clc_ivvt);
         rev = 0;
     } else {
-        _putbit(0, lv_cam_ad_avl_nvmy_ivvt, 4);
+        PUTFLAG(0, lv_ena_rev_clc_ivvt);
     }
-    if (TST(lv_cam_ad_avl_nvmy_ivvt, 4))
+    if (FLAG(lv_ena_rev_clc_ivvt))
         Snapshot_MAF_IVVT();
     IVVT_State_Transition();
-    if (TST(lv_cam_ad_avl_nvmy_ivvt, 4)) {
+    if (FLAG(lv_ena_rev_clc_ivvt)) {
         Calc_Cam_Sp_AFL();
         Calc_Cam_Sp_Add_2();
         Calc_Cam_Sp_Ctl();
@@ -151,7 +151,7 @@ void IVVT_Rev_Clc_Tick(void)
         cams();
         IVVT_CamMeas_Dispatch(REC(0x4794));
     }
-    if (ZS_U16(state_ivvt) == 3 && TST(lv_diag_trip_avl_ivvt, 15)) {
+    if (ZS_U16(state_ivvt) == 3 && FLAG(lv_err_cam_ivvt)) {
         evlog_mid(0x42);
     }
 }

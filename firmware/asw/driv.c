@@ -36,11 +36,11 @@ void Calc_TMag_IVVT(void)
 void Calc_TMag_IVVT_Slv(void)
 {
     tmag_ivvt = Get_IP_Byte_3D_Table_DWord_XByte_YByte(IP_TMAG_IVVT, toil, tco);
-    if (TST(lv_act_cle_slv_ivvt, 9))
-        _putbit(0, lv_act_cle_slv_ivvt, 9);
+    if (FLAG(lv_chg_tmag_ivvt))
+        PUTFLAG(0, lv_chg_tmag_ivvt);
     Get_IP_Byte_Y_Axis(CAL_AT(ldpm_tmag_ivvt_1_ivvt), tmag_ivvt);
     if (ZS_U8(ip_idx) != tmag_idx) {
-        _putbit(1, lv_act_cle_slv_ivvt, 9);
+        PUTFLAG(1, lv_chg_tmag_ivvt);
         tmag_idx = ZS_U8(ip_idx);
     }
 }
@@ -50,7 +50,7 @@ void Calc_TMag_IVVT_Slv(void)
    slope fac_slop_driv */
 static void fac_pv(void)
 {
-    if (TST(abs_def, 4) && lc_inh_fac_tq_req_driv_at == 0) {
+    if (FLAG(lv_at) && lc_inh_fac_tq_req_driv_at == 0) {
         fac_tq_req_driv_at = Get_IP_Word_3D_Table_DWord_XWord_YWord(IP_FAC_DRIV_AT,
                                                                     n_eng, pv_av_h);
         fac_tq_req_pv = fac_tq_req_driv_at;
@@ -100,7 +100,7 @@ void Calc_Fac_TQ_Req_TPS(void)
     long s;
 
     fac_pv();
-    if (!TST(lv_err_tps_det, 5)) {
+    if (!FLAG(lv_tps_lih_act)) {
         fac_min_maf();
         fac_tq_req_driv = fac_tq_req_pv > fac_tq_req_min_maf ? fac_tq_req_pv
                                                              : fac_tq_req_min_maf;

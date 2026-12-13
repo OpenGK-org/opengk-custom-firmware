@@ -56,10 +56,10 @@ void Calc_Cam_Dif(void)
 
 void Set_lv_cam_ad_avl_nvmy_ivvt(void)
 {
-    if (!TST(avl, 2) && TST(lv_dc_rbm, 15))
+    if (!TST(avl, 2) && FLAG(lv_cam_ad_avl_ivvt))
         _putbit(1, avl, 1);
     ZS_U8(cam_ad_avl_nvm) = TST(avl, 1);
-    _putbit(TST(lv_dc_rbm, 15), avl, 2);
+    _putbit(FLAG(lv_cam_ad_avl_ivvt), avl, 2);
 }
 
 /* an edge average from a position: 0 below the reference correction,
@@ -76,7 +76,7 @@ void Restore_Cam_Ad_NVM(void)
     unsigned long lin;
     unsigned i;
 
-    if ((TST(lv_pl, 12) && conf_ad_rst != 0) || TST(lv_ecu_stat, 2) ||
+    if ((FLAG(lv_vb_off_act) && conf_ad_rst != 0) || TST(lv_ecu_stat, 2) ||
         nvm_sum(0x582, 0x26) != NVM_U16(0x5A8)) {
         Calc_Cam_Ref_Edges();
         return;

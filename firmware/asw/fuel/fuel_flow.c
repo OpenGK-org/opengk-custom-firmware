@@ -36,19 +36,19 @@ void _near Reset_fuel_flow_add_ad_cp(void) __asm__("RESET_FUEL_FLOW_ADD_AD_CP");
 
 void Calc_Fcut_Fast(void)
 {
-    if (!TST(lv_pl, 0) && !TST(lv_pl, 1))
+    if (!FLAG(lv_pl) && !FLAG(lv_pu))
         return;
-    if (tco >= c_tco_min_fcut_fast && !TST(lv_maf_puls, 15) && !TST(lv_lam_fd2c, 4) && TST(lv_ch, 6) &&
-        TST(lv_ct, 0) && tqi_req_tra == 0 && n_32 >= c_n_min_fcut_fast)
-        _putbit(1, lv_fcut_fast, 0);
+    if (tco >= c_tco_min_fcut_fast && !FLAG(lv_puc_inh_temp_cat) && !TST(lv_lam_fd2c, 4) && FLAG(lv_dt) &&
+        FLAG(lv_ct) && tqi_req_tra == 0 && n_32 >= c_n_min_fcut_fast)
+        PUTFLAG(1, lv_fcut_fast);
     else
-        _putbit(0, lv_fcut_fast, 0);
-    _putbit(0, lv_fcut_fast, 1);
+        PUTFLAG(0, lv_fcut_fast);
+    PUTFLAG(0, lv_fcut_tra);
 }
 
 void Calc_TQ_St(void)
 {
-    if (TST(lv_ast, 5))
+    if (FLAG(lv_tq_min_clu))
         return;
     tq_st_1 = Get_IP_Word_3D_Table_DWord_XByte_YWord(IP3D(ip3d_tq_st__near), n_dif_st + 0x8000U, tco) - 0x8000U;
     if (tq_st_1 >= tq_st)

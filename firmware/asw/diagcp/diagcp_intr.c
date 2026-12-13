@@ -107,16 +107,16 @@ void Queue_DiagCP_Evap_Counters(void)
 /* a fault that stops the diagnosis */
 static _Bool any_fault(void)
 {
-    return TST(lv_cam_err, 7) || TST(lv_cam_err, 8) || TST(lv_cam_err, 12) || TST(lv_cam_err, 13) ||
-           TST(lv_cam_err, 14) || TST(lv_lam_lim_1_err, 0) || TST(lv_lam_lim_1_err, 1) ||
-           TST(lv_dur_igc_0_err, 13) || TST(lv_dur_igc_0_err, 14) || TST(lv_ecu_err, 0) ||
-           TST(lv_dur_igc_0_err, 15) || TST(lv_cam_err, 10) || TST(lv_cam_err, 11) ||
-           TST(lv_cam_err, 0) || TST(lv_cam_err, 1) || TST(lv_lam_lim_1_err, 3) ||
-           TST(lv_lam_lim_1_err, 5) || TST(lv_lam_lim_1_err, 6) || TST(lv_lam_lim_1_err, 13) ||
-           TST(lv_lam_lim_1_err, 7) || TST(lv_lam_lim_1_err, 11) || TST(lv_cps_err, 4) ||
-           TST(lv_cps_err, 7) || ZS_U8(dtc_abc_dtp_con) != 0 || TST(lv_cps_err, 5) || TST(lv_cps_err, 15) ||
-           TST(lv_cps_err, 14) || TST(lv_cam_err, 2) || TST(lv_cam_err, 3) ||
-           (lv_dur_igc_0_err & 0xFF) != 0 || TST(lv_er_carb_b4, 4);
+    return FLAG(lv_vs_err) || FLAG(lv_mwss_err) || FLAG(lv_tco_err) || FLAG(lv_tco_stuck_err) ||
+           FLAG(lv_tco_stuck_rng_err) || FLAG(lv_tco_grd_err) || FLAG(lv_tco_plaus_err) ||
+           FLAG(lv_isa_1_err) || FLAG(lv_isa_2_err) || FLAG(lv_isapwm_h_err) ||
+           FLAG(lv_isapwm_l_err) || FLAG(lv_tia_err) || FLAG(lv_tia_plaus_err) ||
+           FLAG(lv_tps_err) || FLAG(lv_tps_plaus_err) || FLAG(lv_vls_up_1_err) ||
+           FLAG(lv_vls_up_1_puc_err) || FLAG(lv_vls_up_1_stk_err) || FLAG(lv_lsh_up_obd2_1_err) ||
+           FLAG(lv_lam_lim_1_err) || FLAG(lv_lsh_up_1_err) || FLAG(lv_fsd_1_err) ||
+           FLAG(lv_dtp_sens_err) || ZS_U8(dtc_abc_dtp_con) != 0 || FLAG(lv_cps_err) || FLAG(lv_sov_mecha_err) ||
+           FLAG(lv_sov_err) || FLAG(lv_maf_err) || FLAG(lv_maf_plaus_err) ||
+           (lv_dur_igc_0_err & 0xFF) != 0 || FLAG(lv_mis_state_a);
 }
 
 /* 0 run, 1 hold, 2 stopped by a fault */
@@ -128,7 +128,7 @@ unsigned char _near DiagCP_IntrState(void)
         return 2;
     }
     _putbit(0, RATIO2, 13);
-    if (!TST(lv_ecu_stat, 12) || TST(lv_cp_set_close, 6) || !(lam_bank_1_lam_up_lam_up_carrier & 1))
+    if (!FLAG(lv_cdn_vb_obd2) || FLAG(lv_cp_set_close) || !(lam_bank_1_lam_up_lam_up_carrier & 1))
         return 1;
     if (eol_state_diagcp != 1 && tam_min_diagcp < c_tam_min_diagcp)
         return 1;
@@ -153,7 +153,7 @@ unsigned char _near DiagCP_IntrState(void)
 
 void _near DiagCP_CDN_Check(void)
 {
-    if (TST(lv_cdn_diag_maf_dif_ch_int, 11) || TST(lv_pl, 4))
+    if (FLAG(lv_es) || FLAG(lv_st))
         return;
     if (cp_state == 3) {
         _putbit(1, NOK, 0);
@@ -178,7 +178,7 @@ void _near DiagCP_CDN_Check(void)
             tco <= c_ti_tco_ad_min || t_ast < c_t_min_diagcp || t_pl_diagcp != 0 ||
             dtp_sword >= c_dtp_max_diagcp || dtp_sword <= c_dtp_min_diagcp ||
             !((cp_state == 4 && cl_mmv <= c_cl_mmv_norm_diagcp_max) ||
-              (TST(lv_fcut_fast, 9) && cl_mmv_norm_purge_end <= c_cl_mmv_norm_diagcp_max)) ||
+              (FLAG(lv_max_purge_end) && cl_mmv_norm_purge_end <= c_cl_mmv_norm_diagcp_max)) ||
             TST(NOK, 1)) {
             if (cdn_state_diagcp == 2)
                 intr_state_diagcp |= 1;
@@ -604,7 +604,7 @@ static void evac_inc(void)
 /* state 8: the evacuation */
 void _near DiagCP_St7_EvacLeakMeas(void)
 {
-    if (!TST(lv_cdn_diag_maf_dif_ch_int, 14)) {
+    if (!FLAG(lv_is)) {
         intr_state_diagcp |= 0x4000;
         to12();
         return;
@@ -1056,7 +1056,7 @@ static void idle_flags(void)
     _putbit(0, RATIO2, 7);
     _putbit(0, RATIO2, 8);
     _putbit(0, RATIO2, 9);
-    _putbit(0, lv_act_diagcps, 3);
+    PUTFLAG(0, lv_act_diagcps);
     _putbit(0, RATIO2, 10);
 }
 
@@ -1069,7 +1069,7 @@ void _near DiagCP_SetFaultState(unsigned char r)
         t_pl_diagcp = c_t_1_pl_diagcp;
     else
         t_pl_diagcp = c_t_2_pl_diagcp;
-    _putbit(0, lv_act_diagcps, 3);
+    PUTFLAG(0, lv_act_diagcps);
     _putbit(0, RATIO2, 8);
     _putbit(0, RATIO2, 9);
     _putbit(0, NOK, 9);

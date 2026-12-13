@@ -37,7 +37,7 @@ void Diag_Cat_Eff_VlsDown(void)
         B(0x180) = 1;
         return;
     }
-    if (!TST(lv_pl, 2)) {
+    if (!FLAG(lv_puc)) {
         B(0x180) = 2;
         return;
     }
@@ -137,9 +137,9 @@ void Diag_FSD_CP_VlsDown(void)
         return;
     }
     if (VLS < c_vls_afl_thd_diag_ls_down)
-        _putbit(1, lv_err_pres_mwss, 0);
+        PUTFLAG(1, lv_vls_down_afl);
     if (VLS > c_vls_afr_thd_diag_ls_down)
-        _putbit(1, lv_err_pres_mwss, 1);
+        PUTFLAG(1, lv_vls_down_afr);
     if (TST(state_cat_diag, 13)) {
         W(0x19A) = umax(W(0x6A), W(0x19A));
         _putbit(W(0x19A) > c_vls_up_max_purge_vld, inh, 12);
@@ -147,7 +147,7 @@ void Diag_FSD_CP_VlsDown(void)
 
     switch (B(0x190)) {
     case 1:
-        if (TST(lv_pl, 2)) {
+        if (FLAG(lv_puc)) {
             _putbit(0, inh, 12);
             W(0x19A) = 0;
             W(0x194) = 0;
@@ -155,7 +155,7 @@ void Diag_FSD_CP_VlsDown(void)
         }
         return;
     case 2:
-        if (!TST(lv_pl, 2)) {
+        if (!FLAG(lv_puc)) {
             W(0x194) = VLS;
             _putbit(0, inh, 13);
             W(0x198) = 0;
@@ -164,7 +164,7 @@ void Diag_FSD_CP_VlsDown(void)
         }
         return;
     case 4:
-        if (TST(lv_pl, 2) || TST(inh, 13) || W(0x194) >= c_vls_down_pue_diag_ls_down) {
+        if (FLAG(lv_puc) || TST(inh, 13) || W(0x194) >= c_vls_down_pue_diag_ls_down) {
             B(0x190) = 1;
             return;
         }
@@ -177,7 +177,7 @@ void Diag_FSD_CP_VlsDown(void)
             pue_seen(bank, 1);
         if (B(0x191) >= c_ctr_end_vls_down_diag_pue) {
             _putbit(1, inh, 15);
-            _putbit(B(0x192) >= c_ctr_max_vls_down_diag_pue && !TST(lv_err_pres_mwss, 1), inh, 11);
+            _putbit(B(0x192) >= c_ctr_max_vls_down_diag_pue && !FLAG(lv_vls_down_afr), inh, 11);
             Diag_CP_FSD_SetDTC();
             W(0x196) = W(0x19C);
         } else {
@@ -213,13 +213,13 @@ void Diag_DTC_P0140(void)
     if (!TST(lv_cam_ad_di_ivvt, 9)) {
         ZS_U8(dtc_test_result) = 0;
         DTC_Update_Imm_V2(dtc_rec_o2_2__addr, DTC_DESC(DTC_ID_O2_2));
-        _putbit(TST(dtc_status_work, 6), lv_cps_err, 3);
+        PUTFLAG(TST(dtc_status_work, 6), lv_vls_down_plaus_pue_1_err);
         if (ZS_U8(dtc_done_o2_2) & 0x20)
             ZS_U16(dtc_ncpl_2_) &= 0xFFF7;
-        if (!(ZS_U16(dtc_ncpl_1_) & 0x200) && !TST(lv_lam_lim_1_err, 9) && !(ZS_U16(dtc_ncpl_2_) & 8) &&
-            !TST(lv_cps_err, 3)) {
+        if (!(ZS_U16(dtc_ncpl_1_) & 0x200) && !FLAG(lv_vls_down_1_puc_err) && !(ZS_U16(dtc_ncpl_2_) & 8) &&
+            !FLAG(lv_vls_down_plaus_pue_1_err)) {
             DTC_Update_Immediate(dtc_rec_p0140__addr, DTC_DESC(DTC_ID_P0140));
-            _putbit(TST(dtc_status_work, 6), lv_lam_lim_1_err, 10);
+            PUTFLAG(TST(dtc_status_work, 6), lv_vls_down_plaus_1_err);
             if (ZS_U8(dtc_done_p0140) & 0x20)
                 ZS_U16(dtc_ncpl_1_) &= 0xFBFF;
         }
@@ -234,7 +234,7 @@ void Diag_DTC_P0140(void)
     lam_bank_1_ls_down_obd2_struct_vls_diag_pue_max_ls_down = 0;
     lam_bank_1_ls_down_obd2_struct_vls_up_cat_purge_max = 0;
     lam_bank_1_ls_down_obd2_struct_vls_down_pue = 0;
-    _putbit(0, lv_err_pres_mwss, 0);
-    _putbit(0, lv_err_pres_mwss, 1);
+    PUTFLAG(0, lv_vls_down_afl);
+    PUTFLAG(0, lv_vls_down_afr);
     ZS_U8(lam_bank_1_ls_down_obd2_struct_state_vls_down_pue) = 1;
 }

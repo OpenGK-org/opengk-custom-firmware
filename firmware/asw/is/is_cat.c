@@ -28,7 +28,7 @@ void Calc_N_SP_Add_Cat(void) __asm__("CALC_N_SP_ADD_CAT");
 #define BASE ((unsigned *)n_sp_is_base_0__addr)        /* n_sp_is_base_0..5 */
 #define SEL W(lv_n_sp_is_sel)
 #define RAMP W(n_sp_is_ramp)
-#define AT TST(abs_def, 4)                              /* automatic */
+#define AT FLAG(lv_at)                              /* automatic */
 
 static unsigned max(unsigned a, unsigned b)
 {
@@ -64,11 +64,11 @@ void Init_N_SP_IS(void)
     W(t_dly_vb_on) = 0;
     _putbit(0, puls, 5);
     _putbit(0, puls, 12);
-    _putbit(TST(lv_diag_trip_avl_ivvt, 2), puls, 11);
+    _putbit(FLAG(lv_slv_ivvt_scg_lih), puls, 11);
     W(n_sp_is_ramp_rate) = 0;
     W(t_hys_n_sp_dif) = 0;
     ZS_U8(tco_prev_idle) = tco;
-    _putbit(TST(abs_def, 2), puls, 7);
+    _putbit(FLAG(lv_dri), puls, 7);
     _putbit(0, puls, 8);
 }
 
@@ -89,7 +89,7 @@ static unsigned creep(unsigned base)
 static unsigned sel_ch(unsigned base)
 {
     if (AT)
-        return Sat_Add_U16_FFFF(base, TST(lv_act_aj, 6) ? W(n_sp_is_add_ch1) : W(n_sp_is_add_ch0));
+        return Sat_Add_U16_FFFF(base, FLAG(lv_dly_n_sp_is) ? W(n_sp_is_add_ch1) : W(n_sp_is_add_ch0));
     return creep(Sat_Add_U16_FFFF(base, W(n_sp_is_add_conv)));
 }
 
@@ -105,16 +105,16 @@ void Calc_N_SP_IS_Sel(void)
 
     if (n_eng > c_n_max_idle_calc)
         goto out;
-    if (TST(lv_im_acin, 4))
-        base = !AT ? BASE[3] : TST(lv_act_aj, 6) ? BASE[5] : BASE[4];
+    if (FLAG(lv_im_acin))
+        base = !AT ? BASE[3] : FLAG(lv_dly_n_sp_is) ? BASE[5] : BASE[4];
     else
-        base = !AT ? BASE[0] : TST(lv_act_aj, 6) ? BASE[2] : BASE[1];
+        base = !AT ? BASE[0] : FLAG(lv_dly_n_sp_is) ? BASE[2] : BASE[1];
     W(n_sp_is_base_sel) = base;
-    if (TST(lv_ch, 3) && !TST(puls, 10)) {
+    if (FLAG(lv_ch) && !TST(puls, 10)) {
         SEL = sel_ch(base);
         _putbit(0, puls, 6);
     } else {
-        if (TST(lv_ch, 3))
+        if (FLAG(lv_ch))
             SEL = sel_ch(base);
         else if (!AT)
             SEL = creep(base);
@@ -122,35 +122,35 @@ void Calc_N_SP_IS_Sel(void)
             SEL = base;
         _putbit(1, puls, 6);
     }
-    _putbit(TST(lv_ch, 3), puls, 10);
+    _putbit(FLAG(lv_ch), puls, 10);
 
     /* the battery-voltage addition */
     W(vb_filt_idle) = Interp_U16(W(vb_filt_idle), (unsigned)vb << 8, (unsigned)c_crlc_vb << 8);
     vb_mmv = (W(vb_filt_idle) + 0x80) >> 8;
     if (!TST(puls, 5))
         W(n_sp_is_add_vb) = 0;
-    else if (!TST(abs_def, 2))
+    else if (!FLAG(lv_dri))
         W(n_sp_is_add_vb) = Get_IP_Word_2D_Table_DWord_YByte(IP2D(ip2d_n_sp_add_vb_min_vb__near), vb_mmv) >> 2;
     else if (vs < c_dri_vs_min_vb)
         W(n_sp_is_add_vb) = Get_IP_Word_2D_Table_DWord_YByte(IP2D(ip2d_dri_n_sp_add_min_vb__near), vb_mmv) >> 2;
     else
         W(n_sp_is_add_vb) = 0;
-    if (vs != 0 && !TST(lv_cam_err, 8))
+    if (vs != 0 && !FLAG(lv_mwss_err))
         W(n_sp_is_min_vs) = AT ? c_n_min_vs_at : c_n_min_vs_mt;
     else
         W(n_sp_is_min_vs) = 0;
     if (state_cfa == 3)
-        W(n_sp_is_add_cfa) = TST(lv_im_acin, 4) ? c_n_sp_add_cfa_acin : c_n_sp_add_cfa;
+        W(n_sp_is_add_cfa) = FLAG(lv_im_acin) ? c_n_sp_add_cfa_acin : c_n_sp_add_cfa;
     else
         W(n_sp_is_add_cfa) = 0;
 
     m = max(max(max(SEL, W(n_sp_is_add_vb)), W(n_sp_is_min_vs)), W(n_sp_is_add_cfa));
-    if (TST(lv_diag_trip_avl_ivvt, 2))
+    if (FLAG(lv_slv_ivvt_scg_lih))
         m = Sat_Add_U16_FFFF(m, c_n_sp_is_slv_ivvt_scg_add);
 
     /* after a change of the automatic flag, hold the step while the
        coolant moves (c_tco_hys_n_sp_is_dif) for c_t_hys_n_sp_is_dif */
-    if (TST(abs_def, 2) != TST(puls, 7)) {
+    if (FLAG(lv_dri) != TST(puls, 7)) {
         W(t_hys_n_sp_dif) = 1;
         _putbit(1, puls, 9);
         _putbit(0, puls, 8);
@@ -169,11 +169,11 @@ void Calc_N_SP_IS_Sel(void)
         n_sp_is_dif = Sat_Sub_S16_v2(m, W(n_sp_is_prev));
     W(n_sp_is_prev) = m;
     ZS_U8(tco_prev_idle) = tco;
-    _putbit(TST(abs_def, 2), puls, 7);
+    _putbit(FLAG(lv_dri), puls, 7);
 
     /* the ramp: its rate at an IVVT limp-home transition, else by the step */
-    if (TST(lv_diag_trip_avl_ivvt, 2) != TST(puls, 11)) {
-        W(n_sp_is_ramp_rate) = (unsigned)(TST(lv_diag_trip_avl_ivvt, 2) ? c_n_sp_is_tra_ivvt_scg_0_1
+    if (FLAG(lv_slv_ivvt_scg_lih) != TST(puls, 11)) {
+        W(n_sp_is_ramp_rate) = (unsigned)(FLAG(lv_slv_ivvt_scg_lih) ? c_n_sp_is_tra_ivvt_scg_0_1
                                                                          : c_n_sp_is_tra_ivvt_scg_1_0) << 3;
         _putbit(1, puls, 12);
     } else if (!TST(puls, 12)) {
@@ -194,7 +194,7 @@ void Calc_N_SP_IS_Sel(void)
     n_sp_is = Sat_Add_U16_FFFF(m, a);
     n_sp_is_ratio = Div_Frac_U16_Q16(n_eng, n_sp_is << 3);
 out:
-    _putbit(TST(lv_diag_trip_avl_ivvt, 2), puls, 11);
+    _putbit(FLAG(lv_slv_ivvt_scg_lih), puls, 11);
 }
 
 void Calc_N_SP_IS_Base(void)
@@ -211,7 +211,7 @@ void Calc_N_SP_IS_Base(void)
         return;
     Get_IP_Byte_Y_Axis(CAL_AT(ldpm_tco_9), tco);
     n_max_tol_st = Get_IP_Byte_2D_Table(CAL_AT(ip_n_max_tol_st));
-    if (!TST(lv_cdn_diag_maf_dif_ch_int, 11) && !TST(lv_pl, 4)) {
+    if (!FLAG(lv_es) && !FLAG(lv_st)) {
         /* the battery-voltage switch, with its on and off delays */
         if (vb < c_vb_n_min_add_on) {
             W(t_dly_vb_off) = 0;
@@ -260,7 +260,7 @@ void Calc_N_SP_IS_Cor(void)
     hi = n_sp_is + c_n_sp_is_add_lpf_thd;
     /* the speed well above the set point (or the engine not running): the
        full correction, filtered */
-    low = !TST(lv_ct, 0) || hi < n_sp_is_cor_2;
+    low = !FLAG(lv_ct) || hi < n_sp_is_cor_2;
     n_sp_is_cor_add_lp_inp = low ? n_sp_is_cor_add : 0;
     n_sp_is_cor_add_mmv = Interp_U16(n_sp_is_cor_add_mmv, n_sp_is_cor_add_lp_inp,
                                      (unsigned)c_crlc_n_sp_is_cor << 8);
@@ -288,7 +288,7 @@ void Calc_N_DIF(void)
     if (n_eng > c_n_max_idle_calc)
         return;
     n_dif = n_sp_is - n_eng;
-    if (TST(lv_cdn_diag_maf_dif_ch_int, 14)) {
+    if (FLAG(lv_is)) {
         if (TST(puls, 3)) {
             /* filtered only while falling, slowly below -150 */
             if (n_dif >= 0) {

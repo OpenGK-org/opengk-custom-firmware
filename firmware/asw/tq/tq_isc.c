@@ -20,10 +20,10 @@
 void Calc_ISC_StateReq(void) __asm__("CALC_ISC_STATEREQ");
 
 #define cdn lv_cdn_diag_maf_dif_ch_int
-#define ACTIVE TST(lv_dc_rbm, 10)               /* the controller requested */
+#define ACTIVE FLAG(lv_req_isc)               /* the controller requested */
 #define STAND TST(cdn, 11)
 #define IDLE TST(cdn, 14)
-#define DT TST(lv_ch, 6)                        /* a gear engaged (drive) */
+#define DT FLAG(lv_dt)                        /* a gear engaged (drive) */
 #define N_GRD_FIL ZS_S16(n_grd_fil_isc)            /* n_grd filtered, 8.8 */
 #define N_GRD_F8 ZS_S8(n_grd_fil_isc_hi)
 #define P_D_NEW ZS_S16(tq_dif_p_d_is_new)
@@ -43,7 +43,7 @@ void Calc_ISC_StateReq(void) __asm__("CALC_ISC_STATEREQ");
 
 static int pas_i(void)
 {
-    return TST(state_out_fault, 14) ? c_tq_pas_i_acc_is : c_tq_pas_i_is;
+    return FLAG(lv_im_rly_accout) ? c_tq_pas_i_acc_is : c_tq_pas_i_is;
 }
 
 void Init_ISC_State(void)
@@ -89,7 +89,7 @@ void Calc_TQ_DIF_P_D_IS(void)
     case 0:
         if (ACTIVE) {
             state_p_d_isc = 1;
-            _putbit(0, lv_dc_rbm, 9);
+            PUTFLAG(0, lv_tq_p_d_act);
         }
         tq_dif_p_d_is = 0;
         break;
@@ -99,7 +99,7 @@ void Calc_TQ_DIF_P_D_IS(void)
         } else if (!ACTIVE) {                   /* ramp out */
             state_p_d_isc = 2;
             tq_add_p_d_ramp = ramp(tq_dif_p_d_is, 0, DT ? c_t_ramp_lim_p_d_dt_is : c_t_ramp_lim_p_d_is);
-            _putbit(1, lv_dc_rbm, 8);
+            PUTFLAG(1, lv_pas_ramp_act_p_d_is);
         }
         if (state_p_d_isc != 1)
             break;
@@ -113,8 +113,8 @@ void Calc_TQ_DIF_P_D_IS(void)
             f = Read_Word_Far(CAL_AT(id_fac_p_d_dt_is));
             P_D_NEW = Mul_Q15_Sat_Signed((int)OFS(p), f);
             if (P_D_NEW > tq_dif_p_d_is || P_D_NEW > c_tq_min_p_d_act)
-                _putbit(1, lv_dc_rbm, 9);
-            if (TST(lv_dc_rbm, 9))
+                PUTFLAG(1, lv_tq_p_d_act);
+            if (FLAG(lv_tq_p_d_act))
                 tq_dif_p_d_is = P_D_NEW;
         } else {
             unsigned char g;
@@ -128,11 +128,11 @@ void Calc_TQ_DIF_P_D_IS(void)
     case 2:
         if (STAND || tq_dif_p_d_is == 0) {
             state_p_d_isc = 0;
-            _putbit(0, lv_dc_rbm, 8);
+            PUTFLAG(0, lv_pas_ramp_act_p_d_is);
         } else if (ACTIVE) {
             state_p_d_isc = 1;
-            _putbit(0, lv_dc_rbm, 8);
-            _putbit(0, lv_dc_rbm, 9);
+            PUTFLAG(0, lv_pas_ramp_act_p_d_is);
+            PUTFLAG(0, lv_tq_p_d_act);
         }
         if (uabs(tq_add_p_d_ramp) > uabs(tq_dif_p_d_is))
             tq_dif_p_d_is = 0;
@@ -182,7 +182,7 @@ static void ramp_to_passive(void)
     state_i_isc = 2;
     tq_add_i_ramp = ramp(tq_dif_i_is, I_PAS, RAMP_T);
     I_TGT = I_PAS;
-    _putbit(1, lv_dc_rbm, 7);
+    PUTFLAG(1, lv_pas_ramp_act_i_is);
 }
 
 /* one ramp step towards to, or onto it */
@@ -265,13 +265,13 @@ void Calc_TQ_DIF_I_IS(void)
     case 2:
         if (STAND || tq_dif_i_is == I_PAS) {
             state_i_isc = 0;
-            _putbit(0, lv_dc_rbm, 7);
+            PUTFLAG(0, lv_pas_ramp_act_i_is);
         } else if (ACTIVE) {
             if (OUTSIDE(tol, bol))
                 ramp_to_limit(tol, bol);
             else
                 state_i_isc = 1;
-            _putbit(0, lv_dc_rbm, 7);
+            PUTFLAG(0, lv_pas_ramp_act_i_is);
         }
         ramp_step(I_TGT);
         return;
@@ -292,66 +292,66 @@ void Calc_TQ_DIF_I_IS(void)
 void Calc_ISC_StateReq(void)
 {
     if (!lc_isc_act_cdn_swi) {
-        _putbit(IDLE, lv_dc_rbm, 10);
+        PUTFLAG(IDLE, lv_req_isc);
         return;
     }
     switch (state_req_isc) {
     case 0:
-        if (TST(lv_dc_rbm, 11) && !TST(lv_pl, 4) && IDLE) {
+        if (TST(lv_dc_rbm, 11) && !FLAG(lv_st) && IDLE) {
             state_req_isc = 1;
-            _putbit(0, lv_dc_rbm, 13);
+            PUTFLAG(0, lv_neg_n_grd_fil_mem);
             n_grd_fil_isc_act_ast = 0;
             REQ_ACC = 0;
         } else if (IDLE) {
             state_req_isc = 2;
-        } else if (TST(lv_pl, 1)) {
+        } else if (FLAG(lv_pu)) {
             state_req_isc = 3;
         }
-        _putbit(0, lv_dc_rbm, 10);
+        PUTFLAG(0, lv_req_isc);
         _putbit(0, lv_dc_rbm, 12);
-        _putbit(TST(lv_pl, 4), lv_dc_rbm, 11);
+        _putbit(FLAG(lv_st), lv_dc_rbm, 11);
         return;
     case 1:                                     /* after start */
-        if (TST(lv_pl, 1))
+        if (FLAG(lv_pu))
             state_req_isc = 3;
         else if (!IDLE)
             state_req_isc = 0;
         if (lc_isc_act_ast_cdn_swi) {
-            _putbit(1, lv_dc_rbm, 10);
+            PUTFLAG(1, lv_req_isc);
             return;
         }
         REQ_ACC = Interp_S16(REQ_ACC, SHL8(n_grd), c_crlc_n_grd_fil_isc_act_ast);
         n_grd_fil_isc_act_ast = HI8(REQ_ACC);
         if (n_grd_fil_isc_act_ast < 0) {
-            _putbit(1, lv_dc_rbm, 13);
+            PUTFLAG(1, lv_neg_n_grd_fil_mem);
             if (Sat_Add_S16_v2(n_sp_is, c_n_dif_isc_act_ast) > n_eng)
-                _putbit(1, lv_dc_rbm, 10);
-        } else if (TST(lv_dc_rbm, 13)) {
-            _putbit(1, lv_dc_rbm, 10);
+                PUTFLAG(1, lv_req_isc);
+        } else if (FLAG(lv_neg_n_grd_fil_mem)) {
+            PUTFLAG(1, lv_req_isc);
         }
         return;
     case 2:                                     /* idle */
-        if (TST(lv_pl, 1))
+        if (FLAG(lv_pu))
             state_req_isc = 3;
         else if (!IDLE)
             state_req_isc = 0;
-        _putbit(1, lv_dc_rbm, 10);
+        PUTFLAG(1, lv_req_isc);
         return;
     case 3:                                     /* part load: after a delay */
         if (IDLE)
             state_req_isc = 2;
-        else if (!TST(lv_pl, 1))
+        else if (!FLAG(lv_pu))
             state_req_isc = 0;
-        if (!TST(lv_dc_rbm, 12) && TST(lv_pl, 1))
+        if (!TST(lv_dc_rbm, 12) && FLAG(lv_pu))
             PU_DLY = c_t_dly_isc_act_pu;
         else if (PU_DLY != 0)
             PU_DLY--;
-        _putbit((vs == 0 || !DT) && PU_DLY == 0, lv_dc_rbm, 10);
-        _putbit(TST(lv_pl, 1), lv_dc_rbm, 12);
+        PUTFLAG((vs == 0 || !DT) && PU_DLY == 0, lv_req_isc);
+        _putbit(FLAG(lv_pu), lv_dc_rbm, 12);
         return;
     default:
         state_req_isc = 0;
-        _putbit(0, lv_dc_rbm, 10);
+        PUTFLAG(0, lv_req_isc);
         return;
     }
 }

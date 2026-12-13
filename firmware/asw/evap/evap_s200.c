@@ -56,7 +56,7 @@ void NVM_Save_s200(void)
 
 void DiagCP_Evap_Counters(void)
 {
-    if (!TST(obd_sf, 13))
+    if (!FLAG(lv_dc))
         goto done;
     if (t_is < ZS_U16(t_is_prev))
         _putbit(state_diagcp == 0x0B, nok, 11);

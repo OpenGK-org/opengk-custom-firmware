@@ -54,7 +54,7 @@ void _near Calc_DiagCP_Evac_Slop(void)
     slop_mmv_dif = Abs_Diff_S16(slop_mmv_max, slop_mmv_min);
     /* the flags with _putbit (BSET): each set is one atomic BSET */
     if (slop_mmv_dif > c_max_dif_slop_mmv)
-        _putbit(1, lv_act_diagcps, 5);
+        PUTFLAG(1, lv_dtp_evac_slop);
 }
 
 /* the slope, and the filtered slope started at it */

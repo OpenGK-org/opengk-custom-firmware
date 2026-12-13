@@ -58,7 +58,7 @@ void Calc_TQI_Min_Pu(void)
     tqi_min_pu_1 = (int)Get_IP_Word_3D_Table_DWord_XByte_YByte(IP_TQI_MIN_PU, n_32, tco);
     tqi_min_pu_1 = Sat_Add_S16(tqi_min_pu_1, ofs(Get_IP_Word_2D_Table_DWord_YWord(IP_TQI_MIN_AMP,
                                                                                   amp)));
-    if (TST(lv_pl, 2)) {
+    if (FLAG(lv_puc)) {
         tqi_add_puc = ofs(Get_IP_Word_2D_Table_DWord_YByte(IP_TQI_ADD_PUC, n_32));
         tqi_min_pu = max_s(Sat_Add_S16(tqi_min_pu_1, tqi_add_puc), 0);
     } else {
@@ -107,13 +107,13 @@ void ClrBits_lv_asr_act(void)
    ignition, cam or crank faults; 7FFFh (none) otherwise */
 void Calc_TQI_ASR_FAST(void)
 {
-    if (!TST(lv_ecu_stat, 9))
+    if (!FLAG(lv_igk))
         return;
-    if (TST(lv_pl, 0) && !TST(lv_asr_req, 10) && !TST(lv_dur_igc_0_err, 0) &&
-        !TST(lv_dur_igc_0_err, 1) && !TST(lv_dur_igc_0_err, 2) && !TST(lv_dur_igc_0_err, 3) &&
-        !TST(lv_cam_err, 2) && !TST(lv_cam_err, 3) && !TST(lv_cps_err, 5) &&
+    if (FLAG(lv_pl) && !FLAG(lv_can_err) && !FLAG(lv_iv_0_err) &&
+        !FLAG(lv_iv_1_err) && !FLAG(lv_iv_2_err) && !FLAG(lv_iv_3_err) &&
+        !FLAG(lv_maf_err) && !FLAG(lv_maf_plaus_err) && !FLAG(lv_cps_err) &&
         Sat_Add_U16_FFFF(n_sp_is, c_n_add_asr) < n_eng && tqi_tcs_can < 0xFF &&
-        TST(lv_asr_req, 4)) {
+        FLAG(lv_asr_req)) {
         _putbit(1, asr, 7);
         tqi_asr_fast = tqi_asr_req;
         return;
@@ -128,15 +128,15 @@ void Calc_TQI_ASR_FAST(void)
    losses / 32) and time count while it asks. */
 void Calc_TQI_MSR(void)
 {
-    if (!TST(lv_ecu_stat, 9))
+    if (!FLAG(lv_igk))
         return;
-    _putbit(TST(lv_asr_req, 7) && !TST(lv_cdn_diag_maf_dif_ch_int, 11) && !TST(lv_pl, 4) &&
-            !TST(lv_asr_req, 4) && !TST(asr, 11) && !TST(asr, 10) &&
+    _putbit(FLAG(lv_msr_req) && !FLAG(lv_es) && !FLAG(lv_st) &&
+            !FLAG(lv_asr_req) && !TST(asr, 11) && !TST(asr, 10) &&
             Get_IP_Byte_2D_Table_DWord_YByte(IP_MSR_CAN_THD, n_32) > tqi_msr_can &&
-            lc_inh_msr == 0 && !TST(lv_cam_err, 0) && !TST(lv_asr_req, 10) &&
-            vs > c_vs_min_msr && !TST(lv_dur_igc_0_err, 13) && !TST(lv_dur_igc_0_err, 14),
+            lc_inh_msr == 0 && !FLAG(lv_tps_err) && !FLAG(lv_can_err) &&
+            vs > c_vs_min_msr && !FLAG(lv_isa_1_err) && !FLAG(lv_isa_2_err),
             asr, 8);
-    if (TST(lv_asr_req, 7) && TST(asr, 8) &&
+    if (FLAG(lv_msr_req) && TST(asr, 8) &&
         Sat_Add_U16_FFFF(tqi_tcs_can, tqi_msr_can) == 0xFF) {
         _putbit(1, asr, 9);
         tqi_msr = tqi_msr_req;
@@ -144,8 +144,8 @@ void Calc_TQI_MSR(void)
         _putbit(0, asr, 9);
         tqi_msr = 0;
     }
-    if (!TST(lv_cdn_diag_maf_dif_ch_int, 11)) {
-        if (!TST(lv_asr_req, 7))
+    if (!FLAG(lv_es)) {
+        if (!FLAG(lv_msr_req))
             tq_msr_int = 0;
         else
             tq_msr_int = Sat_Add_S16_v2(tq_msr_int,
@@ -155,7 +155,7 @@ void Calc_TQI_MSR(void)
         else if (tq_msr_int >= c_tq_msr_int_max)
             _putbit(1, asr, 10);
     }
-    if (!TST(lv_asr_req, 7))
+    if (!FLAG(lv_msr_req))
         t_msr = 0;
     else
         t_msr = Sat_Add_U16_FFFF(t_msr, 1);

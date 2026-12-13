@@ -51,7 +51,7 @@ void Calc_Fmy_Count(void)
 {
     unsigned char i = 0;
 
-    if (TST(lv_pl, 11) && fmy_f_anz > 0) {
+    if (FLAG(lv_cyc_wup) && fmy_f_anz > 0) {
         while (i < fmy_f_anz) {
             unsigned char *e = ENTRY(FF[i]);
 

@@ -19,6 +19,9 @@ void Diag_IGC_Duration(void) __asm__("DIAG_IGC_DURATION");
 void Diag_IGC_Misfire(void) __asm__("DIAG_IGC_MISFIRE");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
+/* a flag by its name (as bits.h, whose BIT this module defines its own way) */
+#define FLAG(m)        TST(m##__word, m##__bit)
+#define PUTFLAG(v, m)  _putbit((v), m##__word, m##__bit)
 #define U8(n) ZS_U8(n)
 #define RAW(c) (*(unsigned *)(dur_igc_raw_0___addr + 2U * (c)))
 #define DUR(c) (*(unsigned *)(v_dur_igc_0___addr + 2U * (c)))
@@ -35,10 +38,10 @@ static void dtc(unsigned k)
     DTC_Update_Debounced(rec, DTC_DESC(DTC_ID_P0351) + 0x16U * k, c_abc_inc_igc, c_abc_max_igc);
     /* one bit (BMOV) as the assembly, not a read-modify-write of the word */
     switch (k) {
-    case 0: _putbit(TST(dtc_status_work, 6), lv_dur_igc_0_err, 4); break;
-    case 1: _putbit(TST(dtc_status_work, 6), lv_dur_igc_0_err, 5); break;
-    case 2: _putbit(TST(dtc_status_work, 6), lv_dur_igc_0_err, 6); break;
-    default: _putbit(TST(dtc_status_work, 6), lv_dur_igc_0_err, 7); break;
+    case 0: PUTFLAG(TST(dtc_status_work, 6), lv_dur_igc_0_err); break;
+    case 1: PUTFLAG(TST(dtc_status_work, 6), lv_dur_igc_1_err); break;
+    case 2: PUTFLAG(TST(dtc_status_work, 6), lv_dur_igc_2_err); break;
+    default: PUTFLAG(TST(dtc_status_work, 6), lv_dur_igc_3_err); break;
     }
     if (*(unsigned char *)(rec + 0x0A) & 0x20)
         ZS_U16(dtc_ncpl_3_) &= ~(0x10U << k);
@@ -75,15 +78,15 @@ void Diag_IGC_Duration(void)
 {
     unsigned c, k;
 
-    if (TST(lv_cdn_diag_maf_dif_ch_int, 11))
+    if (FLAG(lv_es))
         return;
     c = U8(cyl_knk);
     DUR(c) = RAW(c) > 0xBFFF ? 0xFFFF : (unsigned)(((unsigned long)RAW(c) * 0xAAAAU) >> 15);
-    if (TST(lv_conf_mis, 2))
+    if (FLAG(lv_conf_mis))
         igc_diag_mis &= ~BIT(c);
 
-    if ((ZS_U16(lv_inj_pattern) & 0xFF) || (U8(msk_inj_cyl_ok) & 0x0F) || TST(lv_cdn_diag_maf_dif_ch_int, 11) ||
-        TST(lv_pl, 4) || !TST(lv_ecu_stat, 11) || TST(lv_cam_err, 2) || TST(lv_cam_err, 3) || TST(lv_cam_err, 6) ||
+    if ((ZS_U16(lv_inj_pattern) & 0xFF) || (U8(msk_inj_cyl_ok) & 0x0F) || FLAG(lv_es) ||
+        FLAG(lv_st) || !FLAG(lv_cdn_vb_obd1) || FLAG(lv_maf_err) || FLAG(lv_maf_plaus_err) || FLAG(lv_cam_err) ||
         mpl_iga_act != 0) {
         hold = 0x14;
         return;
@@ -96,7 +99,7 @@ void Diag_IGC_Duration(void)
         return;
     DUR8(c) = (DUR(c) & 0x7FFF) >= 0x7FF ? 0xFF : DUR(c) >> 3;
 
-    if (TST(lv_conf_mis, 2)) {
+    if (FLAG(lv_conf_mis)) {
         k = judge(c, 1);
         if (k <= 3)
             dtc(k);
@@ -110,15 +113,15 @@ void Diag_IGC_Duration(void)
         else
             off &= ~(1U << k);
     }
-    if (TST(lv_dur_igc_0_err, 4) + TST(lv_dur_igc_0_err, 5) + TST(lv_dur_igc_0_err, 6) +
-        TST(lv_dur_igc_0_err, 7) >= 3)
+    if (FLAG(lv_dur_igc_0_err) + FLAG(lv_dur_igc_1_err) + FLAG(lv_dur_igc_2_err) +
+        FLAG(lv_dur_igc_3_err) >= 3)
         off = 0;
-    U8(msk_inj_cyl_ok) = inh_iv_as | (TST(lv_conf_mis, 2) ? inh_iv_mis : off) | U8(imob_inj_cut);
+    U8(msk_inj_cyl_ok) = inh_iv_as | (FLAG(lv_conf_mis) ? inh_iv_mis : off) | U8(imob_inj_cut);
 }
 
 void Diag_IGC_Misfire(void)
 {
-    if (TST(lv_conf_mis, 2))
+    if (FLAG(lv_conf_mis))
         igc_diag_mis = 0;
     else
         off = 0;

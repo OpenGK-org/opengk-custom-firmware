@@ -28,7 +28,7 @@ void DiagCP_Task_Group(void) __asm__("DIAGCP_TASK_GROUP");
 static void dtc_maf(void)
 {
     DTC_Update_Immediate(dtc_rec_p0121__addr, DTC_DESC(DTC_ID_P0121));
-    _putbit(TST(dtc_status_work, 6), lv_cam_err, 1);
+    PUTFLAG(TST(dtc_status_work, 6), lv_tps_plaus_err);
     if (ZS_U8(dtc_done_p0121) & 0x20)
         grp &= 0xFFFD;
 }
@@ -36,7 +36,7 @@ static void dtc_maf(void)
 static void dtc_tps(void)
 {
     DTC_Update_Immediate(dtc_rec_p0101__addr, DTC_DESC(DTC_ID_P0101));
-    _putbit(TST(dtc_status_work, 6), lv_cam_err, 3);
+    PUTFLAG(TST(dtc_status_work, 6), lv_maf_plaus_err);
     if (ZS_U8(dtc_done_p0101) & 0x20)
         grp &= 0xFFF7;
 }

@@ -107,8 +107,8 @@ static unsigned crlc(int rising, const struct ip2d *inc, const struct ip2d *dec,
 {
     if (rising)
         return Get_Word_2D_Table_DWord_YWord(inc, maf_kgh);
-    if (TST(lv_pl, 1) || TST(lv_pl, 2))
-        return TST(lv_pl, 2) ? puc : pu;
+    if (FLAG(lv_pu) || FLAG(lv_puc))
+        return FLAG(lv_puc) ? puc : pu;
     return Get_Word_2D_Table_DWord_YWord(dec, maf_kgh);
 }
 
@@ -117,7 +117,7 @@ static void cold_start(void)
 {
     unsigned m;
 
-    if (!TST(lv_pl, 2)) {
+    if (!FLAG(lv_puc)) {
         fac_int_teg_maf_sa = ZS_U8(lv_teg_coldst) == 0 ? c_fac_int_teg_maf_sa : 0x40;
         m = (unsigned)Get_IP_Byte_3D_Table_DWord_XWord_YWord(IP_INT_TEG, eff_iga_av, maf_kgh) *
             fac_int_teg_maf_sa;
@@ -147,7 +147,7 @@ void Calc_TEG_Model(void)
 {
     unsigned t, c, f;
 
-    if (!TST(lv_pl, 9) || TST(lv_cdn_diag_maf_dif_ch_int, 11))
+    if (!FLAG(lv_st_end) || FLAG(lv_es))
         return;
     if (!(TST(puls, 13) && TST(puls, 14)))
         cold_start();

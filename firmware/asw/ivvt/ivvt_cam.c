@@ -60,7 +60,7 @@ void SetBits_lv_cam_ad_di_ivvt(void) __asm__("SETBITS_LV_CAM_AD_DI_IVVT");
 
 void SetBits_lv_cam_ad_di_ivvt(void)
 {
-    _putbit(1, lv_cam_ad_di_ivvt, 0);
+    PUTFLAG(1, lv_cam_ad_req_ivvt);
 }
 
 void IVVT_Set_RamPtr_3(void)
@@ -134,7 +134,7 @@ void _near IVVT_CamAd_St1_Raw(const unsigned *rec, unsigned m, unsigned s)
 /* state 3: the reference while the trip or the cam sensor has failed */
 void _near IVVT_CamAd_St3_Fault_Ref(const unsigned *rec, unsigned m, unsigned s)
 {
-    _Bool fail = TST(lv_diag_trip_avl_ivvt, 15) || TST(lv_cam_err, 5);
+    _Bool fail = FLAG(lv_err_cam_ivvt) || FLAG(lv_crk_err);
 
     if (B(m, 0x03) == 0) {
         if (fail) {
@@ -172,9 +172,9 @@ void _near IVVT_CamAd_St2_Learn_Req(const unsigned *rec, unsigned m, unsigned s)
     ok = 1;
     if (INH == 0)
         ok = (u8)Sat_Sub_U8(c_cam_ini_in, c_cam_hys_ad_ivvt) < ivvt_in_struct_sp_ivvt_cam_sp_ivvt;
-    if (c_t_min_ref_req_ivvt > 0 && !TST(lv_err_tps_det, 2) && ok &&
+    if (c_t_min_ref_req_ivvt > 0 && !FLAG(lv_fl) && ok &&
         (tco >= tco_thd(IDX - 0x40) || tco <= tco_thd(Clamp_S16_SignedLimit(IDX - 0x42, (int)0xFFC0))) &&
-        !TST(DI, 1) && !TST(lv_diag_trip_avl_ivvt, 8)) {
+        !TST(DI, 1) && !FLAG(lv_cam_ad_di_ext_ivvt)) {
         if (raw_grd(m) <= c_cam_raw_grd_max_ivvt) {
             if (!TST(DI, 2)) {
                 _putbit(1, DI, 2);
@@ -191,7 +191,7 @@ void _near IVVT_CamAd_St2_Learn_Req(const unsigned *rec, unsigned m, unsigned s)
         ZS_U16(tmr_ref_req_ivvt) = 0;
     }
     if (B(m, 0x03) != 0 &&
-        (TST(lv_cam_ad_avl_nvmy_ivvt, 0) ||
+        (FLAG(lv_req_ad_ext_edge_2_ivvt) ||
          ((u8)((u8)Abs_Dif_Wrap(B(m, 0x19), B(m, 0x14)) >> 1) <= c_cam_grd_ad_max_ivvt &&
           (W(m, 0x34) == 1 || W(m, 0x34) == 2))))
         integrate(m, (s8)Sat_Sub_S8(B(m, 0x18), B(m, 0x14)), c_crlc_cam_ad_ivvt);
@@ -216,7 +216,7 @@ static void learn(const unsigned *rec, unsigned m, u8 lim)
         } else {
             B(m, 0x15) = 1;
         }
-        if (TST(lv_diag_trip_avl_ivvt, 8) || B(m, 0x15) == 0 || raw_grd(m) > c_cam_grd_ad_max_st_ivvt) {
+        if (FLAG(lv_cam_ad_di_ext_ivvt) || B(m, 0x15) == 0 || raw_grd(m) > c_cam_grd_ad_max_st_ivvt) {
             B(m, 0x20) = 0;
         } else {
             MAP(m) = Interp_U16(MAP(m), (unsigned)B(m, 0x02) << 8, (unsigned)c_crlc_ref_ivvt << 8);
@@ -276,7 +276,7 @@ static void adapt(unsigned m, u8 lim)
         IDX++;
     if (TRAN == 12) {
         lv_cam_ad_avl_dc_ivvt = 1;
-        _putbit(1, lv_dc_rbm, 15);
+        PUTFLAG(1, lv_cam_ad_avl_ivvt);
     } else if (TRAN == 5) {
         _putbit(0, DI, 0);
         if (tco <= tco_thd(Clamp_S16_SignedLimit(IDX - 0x42, (int)0xFFC0)))
@@ -332,7 +332,7 @@ void Calc_IVVT_CamAd_Pos(const unsigned *rec)
             _putbit(0, DI, 2);
             ZS_U16(tmr_ref_req_ivvt) = 0;
             _putbit(0, DI, 0);
-            _putbit(0, lv_dc_rbm, 15);
+            PUTFLAG(0, lv_cam_ad_avl_ivvt);
             B(m, 0x1F) = 0;
             IDX = 0x40;
         }

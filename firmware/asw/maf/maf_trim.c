@@ -196,7 +196,7 @@ void Calc_MAF_Trim_State(void)
 
     if (!TST(LMT, 8))
         return;
-    if (!TST(lv_ecu_stat, 9))
+    if (!FLAG(lv_igk))
         stop();
     _putbit(0, LMT, 8);
     if (TST(REQ, 0)) {                                  /* the main relay */
@@ -229,7 +229,7 @@ void Calc_MAF_Trim_State(void)
             U8(inh_iv_as) = 0;
         }
     }
-    U8(msk_inj_cyl_ok) = U8(inh_iv_as) | (TST(lv_conf_mis, 2) ? U8(inh_iv_mis) : U8(msk_cyl_igc_off)) |
+    U8(msk_inj_cyl_ok) = U8(inh_iv_as) | (FLAG(lv_conf_mis) ? U8(inh_iv_mis) : U8(msk_cyl_igc_off)) |
                          U8(imob_inj_cut);
 
     /* the ignition stages */

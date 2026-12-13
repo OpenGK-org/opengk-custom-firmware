@@ -17,18 +17,18 @@ void ClrBits_lv_amp_ad_rst(void) __asm__("CLRBITS_LV_AMP_AD_RST");
 
 void NVM_Restore_s5ce(void)
 {
-    if (TST(lv_pl, 12) || TST(lv_ecu_stat, 2) || NVM_U16(0x5D0) != nvm_sum(0x5CE, 2)) {
+    if (FLAG(lv_vb_off_act) || TST(lv_ecu_stat, 2) || NVM_U16(0x5D0) != nvm_sum(0x5CE, 2)) {
         ClrBits_lv_amp_ad_rst();
         return;
     }
-    _putbit(NVM_U8(0x5CE) != 0, lv_amp_ad_rst, 12);
-    _putbit(NVM_U8(0x5CF) != 0, lv_amp_ad_rst, 13);
+    PUTFLAG(NVM_U8(0x5CE) != 0, lv_err_maf_plaus_det);
+    PUTFLAG(NVM_U8(0x5CF) != 0, lv_err_tps_plaus_det);
 }
 
 void ClrBits_lv_amp_ad_rst(void)
 {
-    _putbit(0, lv_amp_ad_rst, 13);
-    _putbit(0, lv_amp_ad_rst, 12);
+    PUTFLAG(0, lv_err_tps_plaus_det);
+    PUTFLAG(0, lv_err_maf_plaus_det);
 }
 
 void NVM_Save_s5ce(void)

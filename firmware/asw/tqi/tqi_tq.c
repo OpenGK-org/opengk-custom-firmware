@@ -66,7 +66,7 @@ int Calc_TQ_Add_Coord(void)
     t = max_s(t, tq_add_pste);
     t = max_s(t, tq_add_heat_acc);
     t = max_s(t, tq_add_trans);
-    if (TST(lv_fcut_fast, 4)) {
+    if (FLAG(lv_tq_cru_act)) {
         hys = c_tq_add_hys_cru;
         mn = c_tq_add_min_cru;
     } else {

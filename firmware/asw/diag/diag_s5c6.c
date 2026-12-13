@@ -40,7 +40,7 @@ void NVM_Save_s1fa(void)
 
 void Calc_Fcut_State(void)
 {
-    if (!TST(lv_ecu_stat, 9) || conf_vs == 3 || !TST(obd_sf, 10)) {
+    if (!FLAG(lv_igk) || conf_vs == 3 || !TST(obd_sf, 10)) {
         _putbit(0, lv_fcut_fast, 15);
     } else if ((obd_sf & 0xC000) && !TST(obd_sf, 12)) {
         if (state != 1) {

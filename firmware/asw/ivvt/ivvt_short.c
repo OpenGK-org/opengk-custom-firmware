@@ -48,8 +48,8 @@ void Diag_IVVT_ShortTrip(void)
     }
 
     ivvt_in_1_struct_diag_mec_inci_ivvt_lv_inh_rbm_cam_dif_ivvt =
-        TST(lv_can_bus_off_err, 9) || TST(lv_can_bus_off_err, 10) ||
-        TST(lv_can_bus_off_err, 12) || TST(lv_can_bus_off_err, 11) || TST(trip, 1);
+        FLAG(lv_toil_err) || FLAG(lv_toil_stuck_err) ||
+        FLAG(lv_toil_plaus_l_err) || FLAG(lv_toil_plaus_h_err) || TST(trip, 1);
 
     ivvt_in_1_struct_diag_mec_inci_ivvt_lv_inh_diag_cam_dif_ivvt =
         !(n_min_cam <= n_32 && n_max_cam >= n_32 &&
@@ -62,7 +62,7 @@ void Diag_IVVT_ShortTrip(void)
     _putbit(!(ZS_U16(state_ivvt) == 2 &&
               n_32 >= c_n_min_trip_ivvt && n_32 <= c_n_max_trip_ivvt &&
               toil >= c_toil_min_trip_ivvt && toil <= c_toil_max_trip_ivvt &&
-              (lv_dur_igc_0_err & 0x0F) == 0 && !TST(lv_can_bus_off_err, 9)),
+              (lv_dur_igc_0_err & 0x0F) == 0 && !FLAG(lv_toil_err)),
             trip, 6);
 
     if (TST(trip, 6)) {
@@ -71,12 +71,12 @@ void Diag_IVVT_ShortTrip(void)
         if (st_trip == 0 || st_trip == 5) {
             st_trip = 0;
             _putbit(1, trip, 7);
-            _putbit(0, lv_cam_ad_di_ivvt, 5);
+            PUTFLAG(0, lv_trip_end_ivvt);
         }
     }
 
     _putbit(TST(trip, 9), trip, 13);
-    if (TST(trip, 9) && TST(lv_cam_ad_di_ivvt, 5))
+    if (TST(trip, 9) && FLAG(lv_trip_end_ivvt))
         _putbit(0, trip, 9);
 
     _putbit(ZS_U8(abc_cam) != 0 || ZS_U8(abc_crk) != 0 || ZS_U8(dtc_abc_slv_ivvt) != 0 ||

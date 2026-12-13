@@ -58,14 +58,14 @@ void Calc_ISA_Opening_Sp(void)
 {
     unsigned sp;
 
-    if (TST(lv_pl, 4)) {
+    if (FLAG(lv_st)) {
         TRA = U16(opg_sp_st_isa);
         sp = TRA;
     } else if (TST(KNK, 9)) {
         unsigned step = Get_IP_Word_3D_Table_DWord_XByte_YWord(IP3D(ip3d_opg_sp_lgrd_st_isa__near), U16(n_eng), tco);
 
         if (Abs_Diff_U16(TRA, MDL) < step || (TST(KNK, 11) && TRA < MDL) || (TST(KNK, 10) && TRA > MDL) ||
-            TST(lv_pl, 0)) {
+            FLAG(lv_pl)) {
             /* the transition's end */
             TRA = MDL;
             KNK &= ~((1U << 9) | (1U << 10) | (1U << 11));
@@ -81,21 +81,21 @@ void Calc_ISA_Opening_Sp(void)
         sp = MDL;
     }
 
-    if (TST(lv_iga_dif_max_er, 14)) {
+    if (FLAG(lv_opg_sp_isa_ext_adj)) {
         U16(opg_sp_isa) = U16(opg_sp_isa_ext_adj);
     } else if (lc_opg_isa_man != 0) {
         U16(opg_sp_isa) = c_opg_isa_man;
     } else {
-        if (TST(lv_cdn_diag_maf_dif_ch_int, 11))
-            sp = TST(lv_ecu_stat, 9) ? c_opg_sp_es_isa : U16(opg_sp_pwl_isa);
-        else if (TST(lv_err_tps_det, 5) && !TST(lv_ct, 0))
+        if (FLAG(lv_es))
+            sp = FLAG(lv_igk) ? c_opg_sp_es_isa : U16(opg_sp_pwl_isa);
+        else if (FLAG(lv_tps_lih_act) && !FLAG(lv_ct))
             sp = Get_IP_Word_2D_Table_DWord_YWord(IP2D(ip2d_opg_sp_lih_isa__near), U16(n_eng));
         else if (lc_opg_sp_st_isa == 0)
             sp = MDL;
         U16(opg_sp_isa) = Sat_Add_S16_v2(sp, c_opg_ofs_isa_man);
     }
 
-    if (TST(lv_cat_diag_inh_1, 15)) {
+    if (FLAG(lv_isapwm_lih_act)) {
         U16(isapwm_isa) = U16(isapwm_lih);
         sp = U16(opg_av_lih_isa);
     } else {

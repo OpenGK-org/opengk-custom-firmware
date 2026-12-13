@@ -22,8 +22,8 @@ void Reset_ti_er_ad(void)
 {
     ti_er_ad = 0x8000;
     ctr = 0;
-    _putbit(0, lv_ct, 7);
-    _putbit(0, lv_ct, 8);
+    PUTFLAG(0, lv_lamb_er_ad_ena);
+    PUTFLAG(0, lv_lamb_er_ad_lim);
 }
 
 void Set_ti_er_ad(void)
@@ -66,14 +66,14 @@ void Calc_Lamb_ER_Adapt(void)
     }
     v = Mul_Q15_Sat_Signed(clc, (unsigned)fac);
     if ((v <= c_lamb_er_ad_bol && cor < 0) || (v >= c_lamb_er_ad_tol && cor > 0)) {
-        _putbit(1, lv_ct, 8);
-        _putbit(0, lv_ct, 7);
+        PUTFLAG(1, lv_lamb_er_ad_lim);
+        PUTFLAG(0, lv_lamb_er_ad_ena);
     } else {
-        _putbit(0, lv_ct, 8);
+        PUTFLAG(0, lv_lamb_er_ad_lim);
         if ((lv_err_tps_det & BIT(2)) || (lv_cdn_diag_maf_dif_ch_int & BIT(13)) || (lv_ct & (BIT(4) | BIT(1)))) {
-            _putbit(0, lv_ct, 7);
+            PUTFLAG(0, lv_lamb_er_ad_ena);
         } else {
-            _putbit(1, lv_ct, 7);
+            PUTFLAG(1, lv_lamb_er_ad_ena);
             Get_IP_Word_Y_Axis(CAL_AT(ldp_maf_ip_lamb_er_ad_cor_fac), maf_word);
             Get_IP_Byte_X_Axis(CAL_AT(ldp_n_32_ip_lamb_er_ad_cor_fac), n_32);
             clc = Sat_Add_S16(clc, Mul_Q15_Sat_Signed(cor, Get_IP_Word_3D_Table(

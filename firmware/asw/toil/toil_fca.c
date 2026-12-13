@@ -62,13 +62,13 @@ static void dtc_range(void)
 static void range(void)
 {
     if (toil_mes > c_toil_max_diag) {
-        if (tco < c_tco_max_toil_diag && !TST(lv_cam_err, 12)) {
+        if (tco < c_tco_max_toil_diag && !FLAG(lv_tco_err)) {
             result = 2;
             dtc_range();
         }
     } else if (toil_mes < c_toil_min_diag) {
         /* too cold, unless the coolant is too (after the start time) */
-        if (t_ast > c_t_tco_toil_diag || (tco >= c_tco_min_toil_diag && !TST(lv_cam_err, 12))) {
+        if (t_ast > c_t_tco_toil_diag || (tco >= c_tco_min_toil_diag && !FLAG(lv_tco_err))) {
             result = 1;
             dtc_range();
         }
@@ -95,13 +95,13 @@ static void spreads(void)
 
 static void stuck(void)
 {
-    if (tco_st >= c_tco_st_max_toil_stuck_diag || TST(lv_cdn_diag_maf_dif_ch_int, 11) || TST(lv_pl, 4))
+    if (tco_st >= c_tco_st_max_toil_stuck_diag || FLAG(lv_es) || FLAG(lv_st))
         return;
-    if (!TST(lv_ecu_stat, 9) || !TST(sched_flags2, 14) || TST(mwss, 13)) {
+    if (!FLAG(lv_igk) || !FLAG(lv_cdn_vb_min_diag) || TST(mwss, 13)) {
         _putbit(1, mwss, 13);
         return;
     }
-    if (TST(lv_cam_err, 12) || TST(lv_lam_lim_1_err, 1) || TST(lv_lam_lim_1_err, 0) ||
+    if (FLAG(lv_tco_err) || FLAG(lv_tco_plaus_err) || FLAG(lv_tco_grd_err) ||
         TST(bus, 9) || TST(bus, 12) || TST(bus, 11)) {
         ZS_U16(dtc_nena_5_) &= 0xFBFF;
         _putbit(1, mwss, 13);
@@ -122,9 +122,9 @@ static void stuck(void)
 
 static void plaus(void)
 {
-    if (!TST(lv_ecu_stat, 9) || !TST(sched_flags2, 14) || TST(lv_cdn_diag_maf_dif_ch_int, 11) ||
-        TST(lv_pl, 4) || TST(lv_cam_err, 12) || TST(lv_lam_lim_1_err, 1) || TST(lv_cam_err, 13) ||
-        TST(lv_cam_err, 14) || TST(mwss, 5) || TST(bus, 9) || TST(bus, 10))
+    if (!FLAG(lv_igk) || !FLAG(lv_cdn_vb_min_diag) || FLAG(lv_es) ||
+        FLAG(lv_st) || FLAG(lv_tco_err) || FLAG(lv_tco_plaus_err) || FLAG(lv_tco_stuck_err) ||
+        FLAG(lv_tco_stuck_rng_err) || TST(mwss, 5) || TST(bus, 9) || TST(bus, 10))
         return;
     result = tco_st < c_tco_st_min_toil_plaus_l && mdl > c_toil_mdl_plaus_diag_l &&
              toil_mes < c_toil_min_diag_cam_dif_ivvt ? 8 : 0;
@@ -141,7 +141,7 @@ static void plaus(void)
 
 void Diag_TOIL(void)
 {
-    if (TST(lv_ecu_stat, 9) && TST(sched_flags2, 14))
+    if (FLAG(lv_igk) && FLAG(lv_cdn_vb_min_diag))
         range();
     stuck();
     plaus();

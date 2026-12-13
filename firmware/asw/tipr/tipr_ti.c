@@ -32,14 +32,14 @@ void Calc_TI_CatHeat(void)
 
     if (!(lv_ch & BIT(4))) {
         ti_ch = 0x8000;
-        _putbit(0, lv_act_cle_slv_ivvt, 8);
+        PUTFLAG(0, lv_lamb_ch_fdout);
         return;
     }
     if ((lv_err_tps_det & BIT(2)) || (lv_iga_dif_max_er & BIT(11))) {
-        _putbit(1, lv_act_cle_slv_ivvt, 8);
+        PUTFLAG(1, lv_lamb_ch_fdout);
         lamb_ch_av = 0x400;
     } else {
-        _putbit(0, lv_act_cle_slv_ivvt, 8);
+        PUTFLAG(0, lv_lamb_ch_fdout);
         if (lv_cdn_diag_maf_dif_ch_int & BIT(14)) {
             Get_IP_Word_Y_Axis(CAL_AT(ldp_maf_ip_lamb_ch_is), maf_word);
             Get_IP_Byte_X_Axis(CAL_AT(ldp_n_32_ip_lamb_ch_is), n_32);

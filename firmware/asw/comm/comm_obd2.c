@@ -6,6 +6,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "bits.h"
 #include "rt.h"
 #include "asw/comm/comm.h"
 
@@ -31,7 +32,7 @@ void Calc_LS_Up_OBD2_CycNr(void)
 void Calc_LS_Up_OBD2_Freq(void)
 {
     _putbit(0, state_cat_diag, 1);
-    _putbit(0, lv_act_diagcps, 11);
+    PUTFLAG(0, lv_t_ls_frq_diag_1);
     U16(O(t_ls_frq_diag)) = 0;
     U8(lam_bank_1_ls_up_obd2_struct_div_t_ls_frq_diag) = 0;
     U16(O(ls_up_obd2_carrier)) = 0;

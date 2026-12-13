@@ -82,7 +82,7 @@ static void monitor(unsigned bank)
             _putbit(0, inh, 5);
             report();
         }
-    } else if (!TST(lv_cps_err, 4)) {
+    } else if (!FLAG(lv_fsd_1_err)) {
         unsigned t;
 
         _putbit(0, cat, 10);
@@ -96,7 +96,7 @@ static void monitor(unsigned bank)
                 Eval_DTC_Status(0x24);
             ZS_U8(dtc_abc_fsd) = 1;
             DTC_Update_Immediate(dtc_rec_fsd__addr, DTC_DESC(DTC_ID_FSD));
-            _putbit(TST(dtc_status_work, 6), lv_cps_err, 4);
+            PUTFLAG(TST(dtc_status_work, 6), lv_fsd_1_err);
             if (ZS_U8(dtc_done_fsd) & 0x20)
                 ZS_U16(dtc_ncpl_2_) &= 0xFFEF;
         } else {
@@ -104,7 +104,7 @@ static void monitor(unsigned bank)
         }
     }
 
-    if (TST(lv_cps_err, 4))
+    if (FLAG(lv_fsd_1_err))
         B16(T_OK) = 0;
 
     /* the sums restart every c_t_sum_rst_max_fsd x 50 calls once a
@@ -133,7 +133,7 @@ void Calc_Inh_FSD_CP(void)
 
     if (!TST(inh, 1))
         return;
-    if (!TST(obd_sf, 13)) {
+    if (!FLAG(lv_dc)) {
         _putbit(0, inh, 4);
         _putbit(0, inh, 5);
         B16(T_OK) = 0;
@@ -148,7 +148,7 @@ void Calc_Inh_FSD_CP(void)
     }
     _putbit(!((cp_state == 4 && cl_mmv <= c_cl_mmv_max_fsd) || cp_state == 0 || cp_state == 1),
             inh, 6);
-    if (TST(inh, 6) || !TST(state_lam_ctl, 0) || TST(lv_cat_diag_inh_1, 1)) {
+    if (TST(inh, 6) || !TST(state_lam_ctl, 0) || FLAG(lv_inh_fsd_1)) {
         _putbit(0, cat, 9);
         _putbit(0, cat, 10);
         _putbit(0, cat, 11);
@@ -159,7 +159,7 @@ void Calc_Inh_FSD_CP(void)
 
 void Calc_Ctr_Stop_FSD(void)
 {
-    if (conf_cat_eff != 1 || TST(lv_cps_err, 4))
+    if (conf_cat_eff != 1 || FLAG(lv_fsd_1_err))
         return;
     Get_Byte_Y_Axis(CAL_AT(sst_tkw_st), tco_st);
     ctr_stop_fsd = Sat_Add_U8(ctr_stop_fsd, (unsigned char)Read_Byte_Far(CAL_AT(id_stop_inc_fsd__tco_st)));
@@ -179,7 +179,7 @@ void Calc_FSD_OBD2_Ratio(void)
 
 void Calc_Ctr_Stop_FSD_2(void)
 {
-    if (conf_cat_eff != 1 || TST(lv_cps_err, 4))
+    if (conf_cat_eff != 1 || FLAG(lv_fsd_1_err))
         return;
     ctr_stop_fsd = stop_dec();
 }

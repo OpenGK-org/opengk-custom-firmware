@@ -52,16 +52,16 @@ void Calc_TI_Hom_Base(void)
     ti_fac_cor = 0x1000;
     cycnr_st_ast = 0;
     ti_cast = 0;
-    _putbit(0, lv_ast, 1);
-    _putbit(0, lv_ast, 2);
+    PUTFLAG(0, lv_ti_ast);
+    PUTFLAG(0, lv_ast);
     _putbit(0, lv_ast, 3);
     _putbit(0, lv_ast, 4);
-    _putbit(0, lv_ast, 0);
+    PUTFLAG(0, lv_wup);
     ti_wup = 0x1000;
     tib = 0;
     ti_fl = 0;
     ti_cop = 0;
-    _putbit(0, lv_iga_dif_max_er, 11);
+    PUTFLAG(0, lv_cop);
     _putbit(0, lv_iga_dif_max_er, 13);
     _putbit(0, lv_iga_dif_max_er, 12);
     iga_cop = iga_bas_temp_cor + 0x80;
@@ -74,10 +74,10 @@ void Calc_TI_Hom_Base(void)
 
 void Calc_AST_Enrich(void)
 {
-    _putbit(1, lv_ast, 0);
+    PUTFLAG(1, lv_wup);
     Get_IP_Byte_Y_Axis(CAL_AT(sstm_tkw_4_4), tco);
     Get_IP_Byte_X_Axis(CAL_AT(sst_tkw_st_ti_tkw_wl), tco_st);
-    if (TST(lv_conf_mis, 10))
+    if (FLAG(lv_conf_tcu_can))
         B(ti_tco_wup) = Get_IP_Byte_3D_Table(CAL_AT(ip_ti_tco_wup_at__tco__tco_st));
     else
         B(ti_tco_wup) = Get_IP_Byte_3D_Table(CAL_AT(ip_ti_tco_wup__tco__tco_st));
@@ -105,13 +105,13 @@ static unsigned sync(unsigned fac)
 /* warm-up, after-start and (when idle) the idle or full-load part */
 static void fac_wup_cast(void)
 {
-    if (TST(lv_ast, 0)) {
+    if (FLAG(lv_wup)) {
         Calc_TI_WUP();
         ti_fac_cor = ti_wup;
     } else {
         ti_fac_cor = 0x1000;
     }
-    if (TST(lv_ast, 1)) {
+    if (FLAG(lv_ti_ast)) {
         Calc_TI_CAST();
         ti_fac_cor += ti_cast;
     }
@@ -119,9 +119,9 @@ static void fac_wup_cast(void)
 
 static void fac_ch_er(void)
 {
-    if (TST(lv_ch, 4))
+    if (FLAG(lv_ti_ch))
         ti_fac_cor = Mul_Q15_Sat(ti_fac_cor, ti_ch);
-    if (TST(lv_carb_err, 14))
+    if (FLAG(lv_lamb_er_ad_on))
         ti_fac_cor = Mul_Q15_Sat(ti_fac_cor, ti_er_ad);
 }
 
@@ -134,21 +134,21 @@ static void ti_fac(void)
 {
     int pattern = B(msk_inj_cyl_ok) != 0 || W(lv_inj_pattern) != 0;
 
-    if (TST(lv_act_aj, 9)) {
+    if (FLAG(lv_auth_tq_pat)) {
         fac_wup_cast();
         fac_ch_er();
-    } else if (TST(lv_iga_dif_max_er, 11) && pattern) {
-        if (TST(lv_n_max_isa_err, 1) && c_ti_cop_cor <= c_ti_vs_max_cor)
+    } else if (FLAG(lv_cop) && pattern) {
+        if (FLAG(lv_vs_max) && c_ti_cop_cor <= c_ti_vs_max_cor)
             ti_fac_cor = 0x1000 - c_ti_vs_max_cor;
         else
             ti_fac_cor = 0x1000 - c_ti_cop_cor;
-    } else if (TST(lv_n_max_isa_err, 1)) {
+    } else if (FLAG(lv_vs_max)) {
         ti_fac_cor = 0x1000 - c_ti_vs_max_cor;
     } else if (pattern) {
         ti_fac_cor = 0x1000;
     } else {
         fac_wup_cast();
-        if (TST(lv_dc_rbm, 10)) {
+        if (FLAG(lv_req_isc)) {
             Calc_TI_IS();
             ti_fac_cor = Sat_Add_S16_v2(ti_fac_cor, (int)((unsigned)ti_is_mmv << 4));
         } else {
@@ -168,7 +168,7 @@ void Calc_TI_Inj_SOI_EOI(void)
     WallFilm_VO_Comp();
     if (TST(cdn, 11))
         return;
-    if (TST(lv_pl, 4)) {                        /* the start: the base map */
+    if (FLAG(lv_st)) {                        /* the start: the base map */
         ti_fl = 0;
         ti_fac_cor = 0x1000;
         ti = Calc_TI_Base_Map();
@@ -199,12 +199,12 @@ void Calc_TI_Inj_SOI_EOI(void)
         ti = Sat_Add_S16_v2(ti, ti_add_wf);
         ti = Sat_Add_S16_v2(ti, ti_add_wf_vo);
         if (ti <= c_ti_min) {
-            _putbit(1, lv_maf_trim, 3);
-            _putbit(1, lv_maf_trim, 4);
+            PUTFLAG(1, lv_ti_min);
+            PUTFLAG(1, lv_ti_lim_min);
             ti = c_ti_min;
         } else {
-            _putbit(0, lv_maf_trim, 3);
-            _putbit(0, lv_maf_trim, 4);
+            PUTFLAG(0, lv_ti_min);
+            PUTFLAG(0, lv_ti_lim_min);
         }
         if (TST(lv_ast, 3)) {                   /* after the start: at least ti_as_min */
             W(ti_as_min) = Sat_Sub_U16(ti1, W(ti_as_min_base));
@@ -230,7 +230,7 @@ void Calc_TI_Inj_SOI_EOI(void)
         e = 0x28;
         s = c_soi_cam_diag;
     } else {
-        if (TST(lv_pl, 4)) {
+        if (FLAG(lv_st)) {
             e = 0x28;
             Get_IP_Byte_Y_Axis(CAL_AT(sst_n_kf_ebw_st), n_32);
             Get_IP_Word_X_Axis(CAL_AT(sst_ti_kf_ebw_st), ti_mv);
@@ -249,7 +249,7 @@ void Calc_TI_Inj_SOI_EOI(void)
             s = Get_IP_Byte_3D_Table(CAL_AT(ip_soi__n__ti_mv));
             s -= ZS_S8(soi_cam_cor);
             s -= Mul_S16_Q9_Sat(cam, Get_IP_Byte_3D_Table(CAL_AT(ip_fac_soi_ivvt__n_32__ti_mv))) >> 4;
-            if (!TST(lv_ct, 0)) {
+            if (!FLAG(lv_ct)) {
                 soi_ast = 0x80;
             } else {
                 soi_ast = Get_IP_Byte_2D_Table_DWord_YWord(IP2D(ip2d_soi_ast__near), cycnr_st_ast);
@@ -276,7 +276,7 @@ void Calc_TI_Pos_WallFilm(void)
     W(ti_as_min_base) = Get_IP_Word_2D_Table(CAL_AT(ip_ti_lgrd_ast__tco));
     Get_IP_Byte_Y_Axis(CAL_AT(sstm_tkw_4_4), tco);
     B(soi_cam_cor) = Get_IP_Byte_2D_Table(CAL_AT(ip_soi_tco__tco)) - 0x80;
-    if (TST(lv_ast, 0))
+    if (FLAG(lv_wup))
         Calc_AST_Enrich_2();
 }
 

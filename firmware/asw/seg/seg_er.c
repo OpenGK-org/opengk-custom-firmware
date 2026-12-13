@@ -36,7 +36,7 @@ void Calc_ER_Thd_Adapt(void)
         THD[i] = 0;
     _putbit(0, iga, 0);
     _putbit(1, iga, 3);
-    _putbit(0, lv_act_diagcps, 14);
+    PUTFLAG(0, lv_seg_ad_act_state);
     fac_thd_ad_er = c_crk_dif_max_er << 4;
 }
 
@@ -48,7 +48,7 @@ void Calc_ER_Seg_Ad(void)
         _putbit(1, iga, 0);
     cfg = 0x0F;
     _putbit(1, iga, 3);
-    _putbit(0, lv_act_diagcps, 14);
+    PUTFLAG(0, lv_seg_ad_act_state);
 }
 
 void Calc_ER_Seg_Nr(void)
@@ -83,7 +83,7 @@ void Calc_ER_Seg_Nr(void)
 
 void Lookup_Fac_Thd_Er_Tco_Ch(void)
 {
-    ZS_U8(fac_thd_er_tco_ch) = Get_IP_Byte_3D_Table_DWord_XWord_YByte(IP3D(TST(abs_def, 4) ? 0x5088 : 0x507C), tco,
+    ZS_U8(fac_thd_er_tco_ch) = Get_IP_Byte_3D_Table_DWord_XWord_YByte(IP3D(FLAG(lv_at) ? 0x5088 : 0x507C), tco,
                                                           (unsigned)tq_add_ch + 0x8000U);
 }
 
@@ -98,8 +98,8 @@ void Calc_Mis_FadeOut_TPS(void)
     Get_IP_Byte_Y_Axis(CAL_AT(ldp_tps__tps_grd_max_er), tps);
     if (Get_IP_Byte_2D_Table(CAL_AT(ip_tps_grd_max_er__tps)) < ZS_U8(tps_grd_abs) && d < c_tps_grd_dly_er)
         d = c_tps_grd_dly_er;
-    if (TST(state_out_fault, 14) != TST(iga, 1)) {
-        _putbit(TST(state_out_fault, 14), iga, 1);
+    if (FLAG(lv_im_rly_accout) != TST(iga, 1)) {
+        _putbit(FLAG(lv_im_rly_accout), iga, 1);
         if (d < c_accout_dly_er)
             d = c_accout_dly_er;
     }

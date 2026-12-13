@@ -90,7 +90,7 @@ static void sp_base(void)
 {
     unsigned a;
 
-    if (TST(lv_cdn_diag_maf_dif_ch_int, 14)) {
+    if (FLAG(lv_is)) {
         Get_IP_Word_Y_Axis(CAL_AT(ldpm_n_2_ivvt), n_eng);
         Get_IP_Word_X_Axis(CAL_AT(ldpm_maf_ivvt_1_ivvt), maf_ivvt);
         if (inh == 0 && add_on != 0) {
@@ -98,7 +98,7 @@ static void sp_base(void)
             sp_afs = (unsigned char)Ramp_S16_Q5(Get_IP_Byte_3D_Table(CAL_AT(ip_cam_sp_tco_1_is_ivvt_in)),
                                                 a, (unsigned)(int)fac_is);
         }
-    } else if (TST(lv_ct, 14)) {
+    } else if (FLAG(lv_pvs_fl_ivvt)) {
         Get_IP_Word_Y_Axis(CAL_AT(ldpm_n_1_ivvt), n_eng);
         if (inh == 0 && add_on != 0) {
             a = Get_IP_Byte_2D_Table(CAL_AT(ip_cam_sp_tco_2_fl_ivvt_in));
@@ -160,9 +160,9 @@ void Calc_Cam_Sp_Ctl(void)
     if ((unsigned char)st_tran != last_tran)
         on_tran();
     last_tran = (unsigned char)st_tran;
-    if ((st == 4 && TST(lv_dc_rbm, 15)) || st == 2) {
-        _putbit((unsigned char)Get_Byte_2D_Table_DWord_YWord(IP_PV_FL, n_eng) < pv_av, lv_ct, 14);
-        if (TST(lv_cam_ad_di_ivvt, 4)) {
+    if ((st == 4 && FLAG(lv_cam_ad_avl_ivvt)) || st == 2) {
+        PUTFLAG((unsigned char)Get_Byte_2D_Table_DWord_YWord(IP_PV_FL, n_eng) < pv_av, lv_pvs_fl_ivvt);
+        if (FLAG(lv_trip_act_ivvt)) {
             if (inh == 0)
                 sp_clc = ivvt_in_struct_diag_mec_cam_ivvt_cam_sp_trip_ivvt;
         } else {

@@ -32,8 +32,8 @@ void CanPurge_Set_Close_3(void)
 {
     unsigned *p = (unsigned *)ZS_U16(p_lam_bank1);
 
-    if (TST(lv_inh_int_puc_1, 1) || TST(lv_iga_dif_max_er, 11) || TST(lv_err_tps_det, 2) ||
-        TST(lv_iga_tra_knk, 12) || TST(lv_pl, 2)) {
+    if (FLAG(lv_obd_inh_lam_1) || FLAG(lv_cop) || FLAG(lv_fl) ||
+        TST(lv_iga_tra_knk, 12) || FLAG(lv_puc)) {
         p[0x24 / 2] = c_lam_cycnr;
         _putbit(0, state_lam_ctl, 10);
     } else if (p[0x24 / 2] == 0) {
@@ -59,9 +59,9 @@ void CanPurge_Set_Close_3(void)
     }
 
     if (TST(state_lam_ctl, 10) && TST(close, 11) && TST(state_lam_ctl2, 8) && n_32 > c_lam_n_min &&
-        !TST(lv_pl, 4) &&
-        (TST(lv_cdn_diag_maf_dif_ch_int, 14) ? TST(close, 3) : TST(close, 2)) &&
-        !TST(lv_ch, 4) && !TST(close, 9)) {
+        !FLAG(lv_st) &&
+        (FLAG(lv_is) ? TST(close, 3) : TST(close, 2)) &&
+        !FLAG(lv_ti_ch) && !TST(close, 9)) {
         _putbit(1, state_lam_ctl, 0);
         _putbit(1, state_lam_ctl, 6);
     } else {

@@ -41,16 +41,16 @@ void _near CanPurge_Reset(void)
     cl_mmv = c_cl_st_cp;
     cl_mmv_old = 0;
     cl_mmv_di = 0;
-    _putbit(0, lv_fcut_fast, 7);
-    _putbit(0, lv_fcut_fast, 9);
-    _putbit(0, lv_fcut_fast, 8);
-    _putbit(0, lv_fcut_fast, 11);
-    _putbit(0, lv_fcut_fast, 10);
+    PUTFLAG(0, lv_ramp_open_end);
+    PUTFLAG(0, lv_max_purge_end);
+    PUTFLAG(0, lv_ramp_close_end);
+    PUTFLAG(0, lv_wait_ramp_open_cp);
+    PUTFLAG(0, lv_norm_purge_end_1);
     maf_cyl_old = maf_cyl;
     maf_cyl_old2 = maf_cyl;
     maf_cyl_dly_old = maf_cyl;
     ti_lam_cp_1 = 0;
-    _putbit(0, lv_fcut_fast, 6);
+    PUTFLAG(0, lv_ti_lam_cor_cp);
     _putbit(0, lv_fcut_fast, 12);
     lam_p_sum_cp = 0;
     t_di_max_cp = 0;
@@ -72,8 +72,8 @@ void CanPurge_Calc_PWM_Prs(void)
     if (odd)
         return;
     prs_cps = Sat_Sub_S16_v2(amp, map);
-    if (TST(lv_cp_act, 5)) {
-        if (TST(lv_act_diagcps, 3) || rel_flow_cps > 0) {
+    if (FLAG(lv_cp_ena)) {
+        if (FLAG(lv_act_diagcps) || rel_flow_cps > 0) {
             CanPurge_Calc_PWM();
             CPS_CPPWM_Control();
         } else {
@@ -94,7 +94,7 @@ void CanPurge_Calc_PWM_Prs(void)
         cppwm_cps = d;
     if (!TST(state_out_req, 8))
         U16(cps_pwm_cmp) = (unsigned)(((unsigned long)U16(cps_pwm_base) * (unsigned)(cppwm_cps << 1)) >> 16);
-    _putbit(cppwm != 0, lv_fcut_fast, 13);
+    PUTFLAG(cppwm != 0, lv_ti_ad_cp_inh);
 }
 
 void Call_CanPurge_Calc_PWM_Prs(void)
@@ -126,7 +126,7 @@ void _near CanPurge_Calc_PWM(void)
     unsigned char f;
     unsigned x;
 
-    if (TST(lv_act_diagcps, 3)) {
+    if (FLAG(lv_act_diagcps)) {
         flow_sp_cps = flow_sp_cps_ext;
     } else {
         x = U16(cp_flow_lim) < rel_flow_cps ? U16(cp_flow_lim) : rel_flow_cps;
@@ -199,7 +199,7 @@ void CanPurgeSol_Adapt(unsigned r9 __attribute__((c166_regparam("R9"))))
 {
     if (conf_cp == 0 || lc_cps_ad_ena == 0)
         return;
-    if (TST(lv_cdn_diag_maf_dif_ch_int, 14) && cp_state == 4 && prs_cps > c_prs_ad_max_cps &&
+    if (FLAG(lv_is) && cp_state == 4 && prs_cps > c_prs_ad_max_cps &&
         flow_cor_cps < c_flow_ad_max_cps) {
         switch (cps_ad_step_ctr) {
         case 0:

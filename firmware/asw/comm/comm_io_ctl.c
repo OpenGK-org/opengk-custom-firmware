@@ -24,9 +24,9 @@
 #define RANGE 0x31
 #define LEN 0x79
 #define MSG_LEN ZS_U16(kwp_msg_len)
-#define IGN TST(lv_ecu_stat, 9)
-#define STAND TST(lv_cdn_diag_maf_dif_ch_int, 11)
-#define IDLE TST(lv_cdn_diag_maf_dif_ch_int, 14)
+#define IGN FLAG(lv_igk)
+#define STAND FLAG(lv_es)
+#define IDLE FLAG(lv_is)
 #define ALL_OUT TST(state_out_req, 0)
 
 /* an output request: w.n follows d (a macro: _putbit's bit is a constant) */
@@ -77,7 +77,7 @@ unsigned char KWP_IO_Inj_Inhibit(unsigned id, const unsigned char *d)
     if ((unsigned char)id == 0x95)
         eol_state_diagcp = 1;
     else
-        _putbit(1, lv_diag_trip_avl_ivvt, 9);
+        PUTFLAG(1, lv_ivvt_diag_ext_adj);
     return OK;
 }
 
@@ -109,13 +109,13 @@ static unsigned char outputs(unsigned char id, const unsigned char *d)
     case 0x12:
         PAIR_REQ(14, 13);
     case 0x13:
-        if (!TST(lv_conf_mis, 13))
+        if (!FLAG(lv_conf_acc))
             return RANGE;
         OUT_REQ(state_out_req, 2);
     case 0x14:
         PAIR_REQ(13, 14);
     case 0x15:
-        if (!TST(lv_conf_mis, 8))
+        if (!FLAG(lv_conf_imob))
             return RANGE;
         OUT_REQ(state_out_req, 10);
     case 0x16:
@@ -205,7 +205,7 @@ unsigned char KWP_IO_Output_Test(unsigned id, const unsigned char *d)
     case 0x8F:
         if (!IGN)
             return COND;
-        _putbit(1, lv_iga_dif_max_er, 14);
+        PUTFLAG(1, lv_opg_sp_isa_ext_adj);
         ZS_U16(opg_sp_isa_ext_adj) = *d;
         return OK;
     case 0x90:                                  /* idle injection offset */

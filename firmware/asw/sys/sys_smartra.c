@@ -135,7 +135,7 @@ void _near SMARTRA_Ph6_Frame_Timeout(void)
 
 void SMARTRA_comms_timeout_monitor(void)
 {
-    if (!TST(lv_ecu_stat, 9)) {
+    if (!FLAG(lv_igk)) {
         if (TST(ERR, 1))
             SMARTRA_tx_begin();
         return;

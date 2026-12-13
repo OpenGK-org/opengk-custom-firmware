@@ -72,7 +72,7 @@ void Calc_TQ_Loss_ECF(void)
 static void dtc_d108(void)
 {
     DTC_Update_Immediate(dtc_rec_maf_dif_ch__addr, DTC_DESC(DTC_ID_MAF_DIF_CH));
-    _putbit(TST(dtc_status_work, 6), lv_cam_err, 4);
+    PUTFLAG(TST(dtc_status_work, 6), lv_maf_dif_diag_ch_int_err);
     if (B(dtc_done_maf_dif_ch) & 0x20)
         W(dtc_ncpl_0_) &= 0xFFEF;
 }
@@ -116,7 +116,7 @@ void Diag_MAF_Dif_CH(void)
     N_GRD_Z[2] = N_GRD_Z[1];
     N_GRD_Z[1] = N_GRD_Z[0];
     N_GRD_Z[0] = n_grd;
-    if (!TST(lv_pl, 9)) {
+    if (!FLAG(lv_st_end)) {
         _putbit(0, cdn, 7);
         goto out;
     }
@@ -135,15 +135,15 @@ void Diag_MAF_Dif_CH(void)
         nr_seg_ctr_maf_dif_diag_ch_2 = 0;
         goto out;
     }
-    if (TST(lv_err_tps_det, 4) || TST(lv_cam_err, 1) || TST(lv_cam_err, 10) || TST(lv_cam_err, 12) ||
-        TST(lv_cps_err, 5) || TST(lv_dur_igc_0_err, 13) || TST(lv_dur_igc_0_err, 14) || TST(lv_amp_ad_rst, 11) ||
-        TST(lv_cam_err, 3) || TST(lv_cps_err, 6) || TST(lv_lam_lim_1_err, 7) || amp < c_amp_min_cssm ||
+    if (FLAG(lv_err_tps_det) || FLAG(lv_tps_plaus_err) || FLAG(lv_tia_err) || FLAG(lv_tco_err) ||
+        FLAG(lv_cps_err) || FLAG(lv_isa_1_err) || FLAG(lv_isa_2_err) || FLAG(lv_err_maf_det) ||
+        FLAG(lv_maf_plaus_err) || FLAG(lv_cps_mecha_err) || FLAG(lv_lam_lim_1_err) || amp < c_amp_min_cssm ||
         TST(state_lam_ctl, 0)) {
         _putbit(1, cdn, 6);
         _putbit(0, cdn, 7);
         goto out;
     }
-    if (TST(cdn, 8) || !TST(lv_ch, 3) || TST(abs_def, 2)) {
+    if (TST(cdn, 8) || !FLAG(lv_ch) || FLAG(lv_dri)) {
         _putbit(0, cdn, 7);
         goto out;
     }
@@ -192,8 +192,8 @@ void Diag_MAF_Dif_CH(void)
         _putbit(1, cdn, 8);
     }
 out:
-    _putbit(TST(lv_pl, 9), cdn, 10);
-    _putbit(TST(lv_ch, 3), cdn, 9);
+    _putbit(FLAG(lv_st_end), cdn, 10);
+    _putbit(FLAG(lv_ch), cdn, 9);
     W(maf_mes_fil_z) = maf_mes_fil;
     W(maf_im_mdl_z) = maf_im_mdl;
 }
@@ -212,13 +212,13 @@ void Calc_RBM_MAF_Dif_CH(void)
 {
     unsigned long r;
 
-    if (!TST(obd_sf, 13))
+    if (!FLAG(lv_dc))
         return;
     if (!(state_rbm_maf_dif_ch & 1) && TST(cdn, 8))
         state_rbm_maf_dif_ch |= 1;
     if (!(state_rbm_maf_dif_ch & 2) && TST(cdn, 6))
         state_rbm_maf_dif_ch |= 2;
-    if (!(state_rbm_maf_dif_ch & 4) && t_ast > 100 && TST(lv_ch, 3))
+    if (!(state_rbm_maf_dif_ch & 4) && t_ast > 100 && FLAG(lv_ch))
         state_rbm_maf_dif_ch |= 4;
     r = Div_U32_U16_Round32((unsigned long)ctr_comp_rbm_maf_dif_ch << 16, ctr_cdn_rbm_maf_dif_ch) >> 3;
     rate_rbm_maf_dif_ch = r < 0xFFFF ? (unsigned)r : 0xFFFF;
@@ -228,24 +228,24 @@ void Reset_Eng_State(void)
 {
     if (TST(lv_pl, 7)) {
         _putbit(0, lv_pl, 7);
-        _putbit(0, lv_maf_trim, 5);
+        PUTFLAG(0, lv_rest);
         tco_rest = 0xFF;
-        _putbit(1, lv_maf_trim, 6);
+        PUTFLAG(1, lv_st_es);
     }
-    _putbit(0, lv_pl, 5);
-    _putbit(0, lv_pl, 2);
-    _putbit(0, lv_pl, 1);
-    _putbit(0, lv_pl, 0);
+    PUTFLAG(0, lv_puc_req);
+    PUTFLAG(0, lv_puc);
+    PUTFLAG(0, lv_pu);
+    PUTFLAG(0, lv_pl);
     _putbit(0, cdn, 14);
-    _putbit(0, lv_pl, 4);
+    PUTFLAG(0, lv_st);
     _putbit(1, cdn, 11);
     W(ctr_bol_st) = 0;
     _putbit(1, lv_pl, 8);
     eng_state = 0;
     eng_state_marker = 0x8000;
-    _putbit(0, lv_pl, 9);
+    PUTFLAG(0, lv_st_end);
     Calc_prs_ex();
-    _putbit(0, lv_pl, 6);
+    PUTFLAG(0, lv_pu_puc_tra_fast);
     Call_Calc_N_Grd();
     maf_word = 0;
     maf_kgh = 0;
@@ -253,7 +253,7 @@ void Reset_Eng_State(void)
     Init_Knock_State();
     Calc_TI_Hom_Base();
     Reset_Cam_Diag();
-    if (TST(lv_conf_mis, 2))
+    if (FLAG(lv_conf_mis))
         W(tmr_mis_min_pu) = 0;
     B(state_fuel_req) &= 0xFD;
     if (B(state_fuel_req) == 0) {
@@ -279,7 +279,7 @@ void Reset_Eng_State(void)
     if (conf_diagcp != 0) {
         if (!TST(state_out_req, 9))
             W(maf_pwm_cmp) = (unsigned)(((unsigned long)W(maf_pwm_base) * 0x20C) >> 16);
-        _putbit(0, lv_err_maf_tps_ratio_2, 5);
+        PUTFLAG(0, lv_sov);
         state_diagcp = 0x0D;
         t_diagcp = 0;
         t_pl_diagcp = 0;
@@ -288,27 +288,27 @@ void Reset_Eng_State(void)
         _putbit(0, lv_err_maf_tps_ratio_2, 7);
         _putbit(0, lv_err_maf_tps_ratio_2, 8);
         _putbit(0, lv_err_maf_tps_ratio_2, 9);
-        _putbit(0, lv_act_diagcps, 3);
+        PUTFLAG(0, lv_act_diagcps);
         _putbit(0, lv_err_maf_tps_ratio_2, 10);
     }
     AcComp_AccIn_Reset();
     Clr_Out_AJ();
     t_ast = 0;
-    if (!TST(lv_ecu_stat, 9)) {
+    if (!FLAG(lv_igk)) {
         Calc_LS_Down_OBD2_PUC();
         Diag_DTC_P0140();
         Calc_Cat_Eff_Ratio();
-        if (TST(lv_conf_mis, 2)) {
-            _putbit(0, lv_er_carb_b4, 3);
+        if (FLAG(lv_conf_mis)) {
+            PUTFLAG(0, lv_er_carb_b4);
             B(mis_b4_obd_ctr_save) = mis_b4_obd_ctr;
             Init_Misfire_Counters();
         }
         Init_Fault_Table_1();
         OBD_Readiness_DTC();
         Calc_Fmy_Count();
-        _putbit(0, lv_pl, 11);
+        PUTFLAG(0, lv_cyc_wup);
         DTC_Update_Immediate(dtc_rec_tco_lam__addr, DTC_DESC(DTC_ID_TCO_LAM));
-        _putbit(TST(dtc_status_work, 6), lv_lam_lim_1_err, 1);
+        PUTFLAG(TST(dtc_status_work, 6), lv_tco_plaus_err);
         if (B(dtc_done_tco_lam) & 0x20)
             W(dtc_ncpl_1_) &= 0xFFFD;
     }

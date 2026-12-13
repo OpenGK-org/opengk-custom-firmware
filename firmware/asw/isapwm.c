@@ -23,9 +23,9 @@ void Nop_ISAPWM_Task(void) __asm__("NOP_ISAPWM_TASK");
 
 void Calc_IGC_Dur_Fault(void)
 {
-    if (TST(lv_dur_igc_0_err, 13))
+    if (FLAG(lv_isa_1_err))
         coil1 = ZS_U8(dtc_rec_isa_1) & 0x0F;
-    if (TST(lv_dur_igc_0_err, 14))
+    if (FLAG(lv_isa_2_err))
         coil2 = ZS_U8(dtc_rec_isa_2) & 0x0F;
 }
 
@@ -43,9 +43,9 @@ void Calc_ISA_CatHeat(void)
 {
     unsigned char a = coil1, b = coil2;
 
-    _putbit(0, lv_cat_diag_inh_1, 15);
+    PUTFLAG(0, lv_isapwm_lih_act);
     if (a != 0) {
-        _putbit(1, lv_cat_diag_inh_1, 15);
+        PUTFLAG(1, lv_isapwm_lih_act);
         if (b != 0) {
             if ((a & 2) && (b & 2))
                 set_lih(c_isapwm_isa_diag_4, c_opg_av_lih_isa_4);
@@ -57,7 +57,7 @@ void Calc_ISA_CatHeat(void)
             set_lih(c_isapwm_isa_diag_3, c_opg_av_lih_isa_3);
         }
     } else if (b != 0) {
-        _putbit(1, lv_cat_diag_inh_1, 15);
+        PUTFLAG(1, lv_isapwm_lih_act);
         if (b & 2)
             set_lih(c_isapwm_isa_diag_3, c_opg_av_lih_isa_3);
         else
@@ -70,7 +70,7 @@ void Calc_ISA_CatHeat(void)
 static void dtc_high(void)
 {
     DTC_Update_Debounced(dtc_rec_isapwm_h__addr, DTC_DESC(DTC_ID_ISAPWM_H), c_abc_inc_isapwm_h, c_abc_max_isapwm_h);
-    _putbit(TST(dtc_status_work, 6), lv_ecu_err, 0);
+    PUTFLAG(TST(dtc_status_work, 6), lv_isapwm_h_err);
     if (ZS_U8(dtc_done_isapwm_h) & 0x20)
         ZS_U16(dtc_ncpl_4_) &= 0xFFFE;
 }
@@ -78,7 +78,7 @@ static void dtc_high(void)
 static void dtc_low(void)
 {
     DTC_Update_Debounced(dtc_rec_isapwm_l__addr, DTC_DESC(DTC_ID_ISAPWM_L), c_abc_inc_isapwm_l, c_abc_max_isapwm_l);
-    _putbit(TST(dtc_status_work, 6), lv_dur_igc_0_err, 15);
+    PUTFLAG(TST(dtc_status_work, 6), lv_isapwm_l_err);
     if (ZS_U8(dtc_done_isapwm_l) & 0x20)
         ZS_U16(dtc_ncpl_3_) &= 0x7FFF;
 }
@@ -100,25 +100,25 @@ static void deviation(int high)
 void Diag_IGC_Dur(void)
 {
     /* standstill time at idle before the diagnosis may run */
-    if (TST(lv_ct, 0) && vs == 0 && t_vs_min_diag < c_t_vs_min_is_diag) {
+    if (FLAG(lv_ct) && vs == 0 && t_vs_min_diag < c_t_vs_min_is_diag) {
         if (dly < c_t_dly_isapwm_diag_1)
             dly++;
     } else {
         dly = 0;
     }
 
-    if (!TST(lv_ecu_stat, 11) || !TST(lv_ecu_stat, 9) || TST(lv_cdn_diag_maf_dif_ch_int, 11) ||
-        TST(lv_pl, 4) || dly < c_t_dly_isapwm_diag_1 || tco <= c_tco_min_is_diag ||
-        tco >= c_tco_max_is_diag || TST(lv_ast, 1) || ZS_U8(maf_word_byte_1_) >= c_maf_max_is_diag ||
+    if (!FLAG(lv_cdn_vb_obd1) || !FLAG(lv_igk) || FLAG(lv_es) ||
+        FLAG(lv_st) || dly < c_t_dly_isapwm_diag_1 || tco <= c_tco_min_is_diag ||
+        tco >= c_tco_max_is_diag || FLAG(lv_ti_ast) || ZS_U8(maf_word_byte_1_) >= c_maf_max_is_diag ||
         (cppwm >> 7) >= c_cppwm_max_is_diag) {
         t_dly_isapwm_diag = 0;
         return;
     }
-    if (TST(lv_cam_err, 2) || TST(lv_cps_err, 5) || TST(lv_dur_igc_0_err, 13) ||
-        TST(lv_dur_igc_0_err, 14) || TST(lv_cam_err, 3) || TST(lv_lam_lim_1_err, 7) ||
-        TST(lv_cps_err, 6) || TST(lv_cam_err, 7) || TST(lv_cam_err, 8) || TST(lv_cam_err, 0) ||
-        TST(lv_cam_err, 1) || TST(lv_lam_lim_1_err, 3) || TST(lv_cps_err, 4) ||
-        TST(lv_iga_tra_knk, 15) || TST(lv_er_carb_b4, 4) || TST(lv_er_carb_b4, 5)) {
+    if (FLAG(lv_maf_err) || FLAG(lv_cps_err) || FLAG(lv_isa_1_err) ||
+        FLAG(lv_isa_2_err) || FLAG(lv_maf_plaus_err) || FLAG(lv_lam_lim_1_err) ||
+        FLAG(lv_cps_mecha_err) || FLAG(lv_vs_err) || FLAG(lv_mwss_err) || FLAG(lv_tps_err) ||
+        FLAG(lv_tps_plaus_err) || FLAG(lv_vls_up_1_err) || FLAG(lv_fsd_1_err) ||
+        FLAG(lv_err_slv_ivvt_in_1) || FLAG(lv_mis_state_a) || FLAG(lv_mis_state_b)) {
         t_dly_isapwm_diag = 0;
         ZS_U16(dtc_nena_4_) &= 0xFFFE;
         ZS_U16(dtc_nena_3_) &= 0x7FFF;
@@ -138,9 +138,8 @@ void Diag_IGC_Dur(void)
 
 void CanPurge_Set_Close(void)
 {
-    _putbit(0, lv_cp_set_close, 1);
-    _putbit((lv_dur_igc_0_err & 0x60FF) || (lv_cam_err & 0x7D8F) ||
+    PUTFLAG(0, lv_is_ad_inh);
+    PUTFLAG((lv_dur_igc_0_err & 0x60FF) || (lv_cam_err & 0x7D8F) ||
             (lv_lam_lim_1_err & 0x288B) || TST(lv_er_carb_b4, 4) || TST(lv_ecu_err, 1) ||
-            TST(lv_can_bus_off_err, 6) || TST(lv_cps_err, 5) || TST(lv_cps_err, 6),
-            lv_cp_set_close, 0);
+            TST(lv_can_bus_off_err, 6) || TST(lv_cps_err, 5) || TST(lv_cps_err, 6), lv_is_ad_inh_obd);
 }

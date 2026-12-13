@@ -69,7 +69,7 @@ void Calc_IGA_ER_Adapt(void)
     signed char a, bol, tol, lim;
     unsigned char c;
 
-    if (!TST(lv_carb_err, 13)) {
+    if (!FLAG(lv_iga_er_ad_on)) {
         _putbit(0, ct, 3);
         if (iga_er_ad_add == 0) {
             iga_er_ad_cor_dly_ctr = 0;
@@ -91,7 +91,7 @@ void Calc_IGA_ER_Adapt(void)
     }
     if (iga_er_ad_cor_dly_ctr == 0) {
         Get_IP_Word_Y_Axis(CAL_AT(ldpm_er_std_av_iga_er_cor), (unsigned)er_std_av_sword_1_ + 0x8000U);
-        if (TST(lv_cdn_diag_maf_dif_ch_int, 14))
+        if (FLAG(lv_is))
             c = (unsigned char)(Get_IP_Byte_2D_Table(CAL_AT(ip_iga_er_ad_cor_is__er_std_av)) + 0x80);
         else
             c = (unsigned char)(Get_IP_Byte_2D_Table(CAL_AT(ip_iga_er_ad_cor__er_std_av)) + 0x80);
@@ -113,7 +113,7 @@ void Calc_IGA_ER_Adapt(void)
         _putbit(0, ct, 1);
     } else {
         _putbit(0, ct, 2);
-        if (TST(lv_err_tps_det, 2) || TST(lv_cdn_diag_maf_dif_ch_int, 13) || TST(ct, 4) ||
+        if (FLAG(lv_fl) || FLAG(lv_inf) || TST(ct, 4) ||
             lamb_er_ad_mem != 0) {
             _putbit(0, ct, 1);
         } else {
@@ -159,7 +159,7 @@ void Calc_ER_Std(void)
     unsigned n = n_32, n3, seg;
     int d;
 
-    if (!TST(lv_carb_err, 13) && !TST(lv_carb_err, 14)) {
+    if (!FLAG(lv_iga_er_ad_on) && !FLAG(lv_lamb_er_ad_on)) {
         if (TST(ct, 6)) {
             _putbit(0, ct, 4);
             _putbit(0, ct, 5);
@@ -205,7 +205,7 @@ void Calc_ER_Std(void)
     else
         drv1_er_seg_dly_ctr = Sat_Sub_U16(drv1_er_seg_dly_ctr, c_drv1_er_seg_dly_dec);
     _putbit(drv1_er_seg_dly_ctr > 0, ct, 5);
-    if (TST(ct, 5) || TST(lv_act_diagcps, 15)) {
+    if (TST(ct, 5) || FLAG(lv_er_fdout)) {
         _putbit(1, ct, 4);
     } else {
         _putbit(0, ct, 4);

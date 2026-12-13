@@ -43,10 +43,10 @@ void Calc_TQ_DIF_IS_AD(void)
 {
     int v;
 
-    if (!TST(lv_ct, 10))
+    if (!FLAG(lv_is_ad_cnd))
         return;
-    if (TST(state_out_fault, 14)) {
-        if (TST(abs_def, 2)) {
+    if (FLAG(lv_im_rly_accout)) {
+        if (FLAG(lv_dri)) {
             v = INTEGRATE(tq_dif_is_ad_acc_conv_inter, tq_dif_is_ad_acc_conv_inter_hi, Sat_Sub_S32,
                           c_fac_tq_dif_is_ad_acc_conv, c_tq_dif_is_ad_acc_conv_min,
                           c_tq_dif_is_ad_acc_conv_max);
@@ -58,7 +58,7 @@ void Calc_TQ_DIF_IS_AD(void)
         }
         ZS_S16(tq_dif_is_ad_acc) = Interp_S16(ZS_S16(tq_dif_is_ad_acc), v,
                                               (unsigned)c_crlc_tq_dif_is_ad_acc << 8);
-    } else if (TST(abs_def, 2)) {
+    } else if (FLAG(lv_dri)) {
         ZS_S16(tq_dif_is_ad_conv) =
             INTEGRATE(tq_dif_is_ad_conv_inter, tq_dif_is_ad_conv_inter_hi, Sat_Add_S32, c_fac_tq_dif_is_ad_conv,
                       c_tq_dif_is_ad_conv_min, c_tq_dif_is_ad_conv_max);

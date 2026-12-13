@@ -40,13 +40,13 @@ void Acq_TAM(void)
    temperature less c_tam_ofs */
 void Acq_TAM_2(void)
 {
-    if (!TST(lv_ecu_stat, 9))
+    if (!FLAG(lv_igk))
         return;
     if (tam >= tia) {
         tam = tia;
         t_tam1 = 0;
         t_tam2 = 0;
-    } else if (TST(lv_cdn_diag_maf_dif_ch_int, 11) || TST(lv_pl, 4)) {
+    } else if (FLAG(lv_es) || FLAG(lv_st)) {
         t_tam1 = 0;
         t_tam2 = 0;
     } else if (vs > c_vs_tam_min) {
@@ -82,7 +82,7 @@ void TAM_Update_Task(void)
 
 void Restore_TAM_NVM(void)
 {
-    if (TST(lv_pl, 12) || TST(lv_ecu_stat, 2))
+    if (FLAG(lv_vb_off_act) || TST(lv_ecu_stat, 2))
         Set_tam();
     else
         tam = NVM_U8(0x643);
@@ -101,20 +101,20 @@ void Calc_tam_min_diagcp(void)
 
 void Calc_TEG_Cor(void)
 {
-    if (TST(lv_cdn_diag_maf_dif_ch_int, 11) || TST(lv_pl, 4))
+    if (FLAG(lv_es) || FLAG(lv_st))
         return;
     add_teg_cor = 0;
     fac_teg_min_cor = 0x10;
     fac_teg_cat_down_min_cor = 0x10;
     nr_pat_scc_teg_1 = nr_pat;
     eff_iga_av_cbk_1 = eff_iga_av;
-    teg_inci_1_bf_lv_teg_min_thd = (teg_inci_1_bf_lv_teg_min_thd & 0xFFFE) | TST(lv_maf_puls, 13);
-    teg_inci_1_bf_lv_teg_min_thd = (teg_inci_1_bf_lv_teg_min_thd & 0xFFFD) | TST(lv_maf_puls, 14) << 1;
+    teg_inci_1_bf_lv_teg_min_thd = (teg_inci_1_bf_lv_teg_min_thd & 0xFFFE) | FLAG(lv_teg_min_thd);
+    teg_inci_1_bf_lv_teg_min_thd = (teg_inci_1_bf_lv_teg_min_thd & 0xFFFD) | FLAG(lv_teg_cat_down_min_thd) << 1;
 }
 
 void Calc_TI_FL(void)
 {
-    if (!TST(lv_err_tps_det, 2)) {
+    if (!FLAG(lv_fl)) {
         ti_fl = 0;
         return;
     }

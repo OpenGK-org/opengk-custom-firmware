@@ -95,7 +95,7 @@ void _near Reset_Lam_Dly_P(unsigned char *b)
    threshold; the bit is then cleared for the call. */
 void Calc_DynWatch_DYW(void)
 {
-    if (!TST(obd_sf, 13)) {
+    if (!FLAG(lv_dc)) {
         n_mmv_dyw = n_eng;
         maf_mmv_dyw = maf_word;
         return;

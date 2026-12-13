@@ -32,8 +32,8 @@ void Calc_RBM_DriveCond(void) __asm__("CALC_RBM_DRIVECOND");
 
 static void clear_dc(void)
 {
-    _putbit(0, lv_dc_rbm, 1);
-    _putbit(0, lv_dc_rbm, 0);
+    PUTFLAG(0, lv_igk_cyc_rbm);
+    PUTFLAG(0, lv_dc_rbm);
     ST = 0;
     t_ast_rbm = 0;
     t_vs_rbm = 0;
@@ -72,13 +72,13 @@ static void count(unsigned i)
 {
     unsigned *m = MON(i);
 
-    if (TST(lv_cat_diag_inh_1, 14))
+    if (FLAG(lv_inh_dc_rbm))
         return;
     if (!(FLAGS(i) & 1) && (COND(i) & 1) && !(COND(i) & 2)) {
         m[0]++;
         FLAGS(i) |= 1;
     }
-    if (TST(lv_dc_rbm, 0) && !(FLAGS(i) & 2) && !(COND(i) & 2) && (COND(i) & 4)) {
+    if (FLAG(lv_dc_rbm) && !(FLAGS(i) & 2) && !(COND(i) & 2) && (COND(i) & 4)) {
         m[1]++;
         FLAGS(i) |= 2;
     }
@@ -89,13 +89,13 @@ void RBM_Inc_IgnCyc_Ctr(void)
     unsigned i;
 
     Set_Cat_Diag_Inh_2();
-    if (TST(obd_sf, 13)) {
-        if (!TST(lv_dc_rbm, 1) && t_ast >= c_dly_ast_rbm) {
+    if (FLAG(lv_dc)) {
+        if (!FLAG(lv_igk_cyc_rbm) && t_ast >= c_dly_ast_rbm) {
             if (ctr_igk_cyc_rbm >= 0xFFFF)
                 ctr_igk_cyc_rbm = 0;
             else
                 ctr_igk_cyc_rbm++;
-            _putbit(1, lv_dc_rbm, 1);
+            PUTFLAG(1, lv_igk_cyc_rbm);
         }
     } else if (TST(lv_dc_rbm, 2)) {             /* OBD just off */
         Calc_RBM_DriveCond();
@@ -104,16 +104,16 @@ void RBM_Inc_IgnCyc_Ctr(void)
         ZS_U8(cnt_prescale_rbm)++;
     } else {
         ZS_U8(cnt_prescale_rbm) = 0;
-        if (TST(obd_sf, 13))
+        if (FLAG(lv_dc))
             for (i = 0; i < NMON; i++)
                 count(i);
     }
-    _putbit(TST(obd_sf, 13), lv_dc_rbm, 2);
+    _putbit(FLAG(lv_dc), lv_dc_rbm, 2);
 }
 
 void Calc_RBM_State(void)
 {
-    if (!TST(obd_sf, 13) || TST(lv_dc_rbm, 0) || TST(lv_cat_diag_inh_1, 14))
+    if (!FLAG(lv_dc) || FLAG(lv_dc_rbm) || FLAG(lv_inh_dc_rbm))
         return;
     if (tam >= c_tam_min_rbm)
         ST |= 0x08;
@@ -127,7 +127,7 @@ void Calc_RBM_State(void)
         t_is_rbm = 0;
         return;
     }
-    if (!(ST & 0x01) && !TST(lv_cdn_diag_maf_dif_ch_int, 11)) {   /* after-start time */
+    if (!(ST & 0x01) && !FLAG(lv_es)) {   /* after-start time */
         if (t_ast_rbm < c_t_ast_rbm)
             t_ast_rbm++;
         else
@@ -140,7 +140,7 @@ void Calc_RBM_State(void)
             ST |= 0x02;
     }
     if (!(ST & 0x04)) {                                            /* continuous idle */
-        if (TST(lv_cdn_diag_maf_dif_ch_int, 14) && pv_av <= c_pv_av_is_rbm && ZS_U16(vs_rbm) <= c_vs_thd_is_cdn_rbm) {
+        if (FLAG(lv_is) && pv_av <= c_pv_av_is_rbm && ZS_U16(vs_rbm) <= c_vs_thd_is_cdn_rbm) {
             if (t_is < t_is_rbm)
                 t_is_rbm = 0;
             else if (t_is_rbm < c_t_is_rbm)
@@ -152,7 +152,7 @@ void Calc_RBM_State(void)
         }
     }
     if ((ST & 0x1F) == 0x1F) {
-        _putbit(1, lv_dc_rbm, 0);
+        PUTFLAG(1, lv_dc_rbm);
         RBM_Inc_CDN_Ctr();
     }
 }
@@ -172,6 +172,6 @@ void Calc_RBM_DriveCond(void)
     Snapshot_RBM_States();
     for (i = 0; i < NMON; i++)
         count(i);
-    _putbit(0, lv_dc_rbm, 0);
+    PUTFLAG(0, lv_dc_rbm);
     ST = 0;
 }

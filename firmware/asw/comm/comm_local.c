@@ -211,7 +211,7 @@ void KWP_SID3B_WriteDataByLocalId(void)
         _putbit(0, kwp_comms_flags, 15);
         return;
     }
-    if (!TST(lv_ecu_stat, 9)) {
+    if (!FLAG(lv_igk)) {
         U8(kwp_nrc) = 0x22;
         return;
     }

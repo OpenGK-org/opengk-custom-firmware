@@ -21,7 +21,7 @@
 void Calc_CP_Close_MAF_Puls(void)
 {
     Detect_MAF_Puls();
-    _putbit(!TST(amp, 11) && !TST(lv_maf_puls, 0) && !TST(lv_cam_err, 3), lv_cp_set_close, 14);
+    PUTFLAG(!TST(amp, 11) && !TST(lv_maf_puls, 0) && !TST(lv_cam_err, 3), lv_maf_ctl);
 }
 
 void Calc_MAF_Kgh_Fac(void)
@@ -47,12 +47,12 @@ void Calc_MAF_HB(void)
    direction taken */
 void Calc_MAF_TQI_Ref(void)
 {
-    if (TST(lv_pl, 0) && lc_maf_tqi_ref != 0)
+    if (FLAG(lv_pl) && lc_maf_tqi_ref != 0)
         maf_ref = maf_word < maf_sp ? maf_word : maf_sp;
     else
         maf_ref = maf_word;
 
-    if (TST(lv_pl, 0)) {
+    if (FLAG(lv_pl)) {
         _putbit(0, amp, 8);
         _putbit(0, amp, 10);
     } else if (TST(amp, 7) && maf_ref == maf_sp) {
@@ -76,5 +76,5 @@ void Calc_MAF_TQI_Ref(void)
             _putbit(0, amp, 8);
         }
     }
-    _putbit(TST(lv_pl, 0), amp, 7);
+    _putbit(FLAG(lv_pl), amp, 7);
 }

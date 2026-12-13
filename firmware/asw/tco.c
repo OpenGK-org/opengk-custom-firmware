@@ -26,7 +26,7 @@ void Calc_FSD_Precond_2(void) __asm__("CALC_FSD_PRECOND_2");
 /* a coolant or lambda sensor fault */
 static int sensor_err(void)
 {
-    return TST(lv_cam_err, 12) || TST(lv_cam_err, 13) || TST(lv_cam_err, 14) ||
+    return FLAG(lv_tco_err) || FLAG(lv_tco_stuck_err) || FLAG(lv_tco_stuck_rng_err) ||
            TST(ZS_U16(lv_lam_lim_1_err), 0);
 }
 
@@ -42,7 +42,7 @@ void Clr_fsd_Cat_Eff_Unused(void)
 
 void Clr_fsd_9_Unused(void)
 {
-    if (!TST(obd_sf, 13))
+    if (!FLAG(lv_dc))
         _putbit(0, fsd, 9);
 }
 
@@ -59,7 +59,7 @@ static void inhibit(void)
 
 void Calc_FSD_Precond(void)
 {
-    if (TST(obd_sf, 13))
+    if (FLAG(lv_dc))
         return;
     if (sensor_err()) {
         inhibit();
@@ -95,16 +95,16 @@ void Calc_FSD_Precond_2(void)
         inhibit();
         return;
     }
-    if (TST(sched_flags2, 14) && !TST(lv_cdn_diag_maf_dif_ch_int, 11) && !TST(lv_pl, 4) &&
-        !TST(lv_pl, 2) && t_min != 0)
+    if (FLAG(lv_cdn_vb_min_diag) && !FLAG(lv_es) && !FLAG(lv_st) &&
+        !FLAG(lv_puc) && t_min != 0)
         t_min--;
     Get_IP_Byte_Y_Axis(CAL_AT(ldp_tco_st_ip_t_ast_max_lscl), tco_st);
     if (Get_IP_Word_2D_Table(CAL_AT(ip_t_ast_max_lscl__tco_st)) < t_ast)
         ZS_U16(t_ast_max_lscl) = t_ast;
     Get_IP_Byte_Y_Axis(CAL_AT(sstm_tkw_1_8), tco_st);
-    lim = TST(lv_cdn_diag_maf_dif_ch_int, 14) ? Get_IP_Byte_2D_Table(CAL_AT(ip_tco_lam_min_is__tco_st))
+    lim = FLAG(lv_is) ? Get_IP_Byte_2D_Table(CAL_AT(ip_tco_lam_min_is__tco_st))
                                              : Get_IP_Byte_2D_Table(CAL_AT(ip_tco_lam_min__tco_st));
-    if (!TST(obd_sf, 13)) {
+    if (!FLAG(lv_dc)) {
         ZS_U16(tmr_fsd_precond) = 5;
     } else if (lim <= tco_st) {
         _putbit(1, fsd, 9);
@@ -125,7 +125,7 @@ void Calc_RBM_TCO_Plaus(void)
 {
     unsigned long q;
 
-    if (!TST(obd_sf, 13))
+    if (!FLAG(lv_dc))
         return;
     if (!(st & 1) && !(ZS_U16(dtc_ncpl_1_) & 2))
         st |= 1;

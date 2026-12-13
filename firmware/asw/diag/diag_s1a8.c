@@ -16,7 +16,7 @@
 
 void NVM_Restore_s1a8(void)
 {
-    if ((TST(lv_pl, 12) && conf_ad_rst != 0) || TST(lv_ecu_stat, 2) ||
+    if ((FLAG(lv_vb_off_act) && conf_ad_rst != 0) || TST(lv_ecu_stat, 2) ||
         NVM_U16(0x1AE) != nvm_sum(0x1A8, 6)) {
         Call_Reset_amp_ad();
     } else {

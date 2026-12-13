@@ -103,10 +103,10 @@ void IVVT_OCV_Meas_2(const unsigned *p)
 {
     unsigned m = CAM_M, s = CAM_S;
 
-    if (TST(lv_cdn_diag_maf_dif_ch_int, 11))
+    if (FLAG(lv_es))
         return;
     if (ZS_U16(state_ivvt) == 2) {
-        if (TST(lv_ct, 15) && B(s + 4) <= (unsigned char)Sat_Sub_U8(B(p[0]), B(p[1]))) {
+        if (FLAG(lv_act_ctl_ivvt) && B(s + 4) <= (unsigned char)Sat_Sub_U8(B(p[0]), B(p[1]))) {
             unsigned h;
             unsigned x;
 
@@ -135,10 +135,10 @@ void Calc_IVVT_HPWM_Freq(void)
 {
     unsigned m = CAM_M, s = CAM_S;
 
-    if (!TST(lv_cdn_diag_maf_dif_ch_int, 11))
+    if (!FLAG(lv_es))
         return;
     if (B(m + 0xEA) == 0) {
-        if (TST(lv_act_cle_slv_ivvt, 0))
+        if (FLAG(lv_act_cle_slv_ivvt))
             DUTY(m) = (unsigned)ivvtpwm_cle_slv << 8;
         else if (s == INTAKE_S)
             DUTY(m) = (unsigned)B(s + 0x12) << 8;

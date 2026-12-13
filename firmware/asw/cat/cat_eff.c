@@ -59,7 +59,7 @@ void Calc_Cat_MMV(void)
 
     if (!TST(inh, 1))
         return;
-    if (!TST(obd_sf, 13)) {
+    if (!FLAG(lv_dc)) {
         n_mmv_cat = n_eng;
         maf_mmv_cat = maf_word;
         ZS_S16(lam_bank_1_cat_eff_struct_lam_mv_mmv_cat) = lam_bank_1_lam_up_lam_mv;
@@ -131,7 +131,7 @@ static int cond(void)
         return 0;
     if (Get_IP_Word_2D_Table(CAL_AT(ip_maf_lam_cat_max__n)) <= maf_word)
         return 0;
-    return !TST(lv_fcut_fast, 6) && cp_state != 5;
+    return !FLAG(lv_ti_lam_cor_cp) && cp_state != 5;
 }
 
 /* the window's sums cleared */
@@ -165,7 +165,7 @@ void Diag_Cat_Eff_Main(void)
     unsigned mv, a, m;
     int d;
 
-    if (B(0x131) == 0xFF || !TST(obd_sf, 13)) {
+    if (B(0x131) == 0xFF || !FLAG(lv_dc)) {
         _putbit(0, cat, 5);
         goto out;
     }
@@ -196,14 +196,14 @@ void Diag_Cat_Eff_Main(void)
     }
     if (!TST(inh, 1) || B(0x131) == 0)
         goto out;
-    if (W(0x106) != 4 || (TST(lv_cp_act, 6) && cl_mmv >= c_cl_mmv_max_cat_diag)) {
+    if (W(0x106) != 4 || (FLAG(lv_cp_act) && cl_mmv >= c_cl_mmv_max_cat_diag)) {
         _putbit(0, cat, 6);
         _putbit(0, cat, 5);
         restart(bank, 1);
         goto out;
     }
-    if (TST(lv_cat_diag_inh_1, 2)) {
-        if (TST(lv_ecu_stat, 12) && !TST(lv_cam_ad_di_ivvt, 9))
+    if (FLAG(lv_cat_diag_inh_1)) {
+        if (FLAG(lv_cdn_vb_obd2) && !TST(lv_cam_ad_di_ivvt, 9))
             ZS_U16(dtc_nena_1_) &= 0x7FFF;
         _putbit(0, cat, 6);
         _putbit(0, cat, 5);
@@ -225,7 +225,7 @@ void Diag_Cat_Eff_Main(void)
             W(0x13C) = W(0x13E) != 0 ? W(0x138) / W(0x13E) : 0xFFFF;
             Get_IP_Byte_Y_Axis(CAL_AT(ldpm_n_34), n_32);
             Get_IP_Byte_X_Axis(CAL_AT(ldpm_maf_11), ZS_U8(maf_word_byte_1_));
-            if (TST(abs_def, 4))
+            if (FLAG(lv_at))
                 m = Get_IP_Word_3D_Table(CAL_AT(ip_vls_cat_int_max_at__n__maf));
             else
                 m = Get_IP_Word_3D_Table(CAL_AT(ip_vls_cat_int_max_mt__n__maf));

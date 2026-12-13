@@ -103,7 +103,7 @@ static void amp_part_load(void)
         ar_red_bas_mmv = Interp_U16(ar_red_bas_mmv, red, (unsigned)c_crlc_ar_red_bas_amp_ad_pl << 8);
     }
     n++;
-    if (!TST(lv_ct, 0) || pq >= c_pq_amp_ad_pl || n_32 <= c_n_min_amp_ad_pl ||
+    if (!FLAG(lv_ct) || pq >= c_pq_amp_ad_pl || n_32 <= c_n_min_amp_ad_pl ||
         Abs_S16(map_drv1) >= c_map_drv1_max_amp_ad_pl || tps_av < c_tps_min_amp_ad_pl)
         n = 0;
     seg_ctr_amp_ad_pl = n;
@@ -125,7 +125,7 @@ static void amp_part_load(void)
 
 void Calc_AMP_Adapt(void)
 {
-    if (TST(lv_pl, 4)) {
+    if (FLAG(lv_st)) {
         amp_ad_dif = 0;
         return;
     }
@@ -152,7 +152,7 @@ void Calc_AMP_Adapt(void)
         } else {                                /* by the lambda controller */
             W(seg_ctr_amp_ad) = 0;
             if (!TST(rst, 6) && tco > c_tco_thd_amp_ad && (lam_bank_1_lam_up_lam_up_carrier & 1) &&
-                TST(lv_cam_ad_di_ivvt, 8) && TST(state_lam_ctl, 5) && !TST(lv_inh_fsd_cp, 5)) {
+                FLAG(lv_n_maf_dyw) && TST(state_lam_ctl, 5) && !TST(lv_inh_fsd_cp, 5)) {
                 if (SW(lam_mv_lpf_save) < c_ti_lam_maf_puls_min)
                     amp_ad_dif = c_amp_dif_ti_lam_neg;
                 else if (SW(lam_mv_lpf_save) > c_ti_lam_maf_puls_max)
@@ -222,7 +222,7 @@ void ReducedArea_Adapt(void)
     }
     if (TST(rst, 2) || TST(rst, 14))
         return;
-    if (TST(lv_ct, 0)) {                        /* idle: additive */
+    if (FLAG(lv_ct)) {                        /* idle: additive */
         if (n_32 <= c_n_ar_red_ad_add_min || n_32 >= c_n_ar_red_ad_add_max || pq >= c_pq_ar_red_ad_add_max)
             return;
         d = Read_MD_Signed(ar_red_dif_i_rel_mmv, c_crlc_ar_red_ad_add);

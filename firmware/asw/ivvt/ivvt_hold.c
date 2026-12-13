@@ -89,7 +89,7 @@ void Calc_IVVT_CamAd_Hold(const unsigned *p)
         if (MB(0xBB) == 0) {
             if (Abs_S16(MW(0x38)) > c_cam_hys_rst_adh_ivvt && MW(0x36) != 0)
                 MB(0xBB) = 1;
-            else if (MB(0xBD) == 0 && TST(lv_act_cle_slv_ivvt, 9))
+            else if (MB(0xBD) == 0 && FLAG(lv_chg_tmag_ivvt))
                 MB(0xBB) = 1;
             else if (uabs(MW(0xB8)) >= c_cam_dif_int_adh_rest_ivvt && lc_ena_adh_rest_ivvt)
                 MB(0xBB) = 1;
@@ -184,7 +184,7 @@ void Calc_IVVT_CamAd_Hold(const unsigned *p)
         }
     }
     MW(0xB2) = MW(0x3A);
-    MB(0xBD) = TST(lv_act_cle_slv_ivvt, 9);
+    MB(0xBD) = FLAG(lv_chg_tmag_ivvt);
 }
 
 void Set_IVVT_Cam_M_D0(const unsigned *p)

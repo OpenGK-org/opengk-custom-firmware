@@ -33,23 +33,23 @@ void Diag_DTC_Imob(void)
     DTC(dtc_rec_imob_b__addr, DTC_DESC(DTC_ID_IMOB_B), 13, dtc_done_imob_b, 0xDFFF);
     DTC(dtc_rec_imob_a__addr, DTC_DESC(DTC_ID_IMOB_A), 12, dtc_done_imob_a, 0xEFFF);
     DTC(dtc_rec_imob_c__addr, DTC_DESC(DTC_ID_IMOB_C), 14, dtc_done_imob_c, 0xBFFF);
-    _putbit(0, imob_bw, 8);
+    PUTFLAG(0, lv_lock_imob);
     ans_err_com_imob = 0;
-    _putbit(1, imob_bw, 1);
-    _putbit(0, lv_fmy_imob, 11);
-    _putbit(0, lv_fmy_imob, 1);
-    _putbit(0, imob_bw, 9);
+    PUTFLAG(1, lv_ans_pos_imob);
+    PUTFLAG(0, lv_ans_not_imob);
+    PUTFLAG(0, lv_lih_imob);
+    PUTFLAG(0, lv_secu_b_imob);
     cmd = 6;
     Imob_Cmd_After_Exchange();
 }
 
 void SMARTRA_cmd_Arm(void)
 {
-    if (TST(lv_fmy_imob, 12) || TST(imob_bw, 2)) {
-        _putbit(1, imob_bw, 1);
+    if (FLAG(lv_secu_1_imob) || FLAG(lv_secu_2_imob)) {
+        PUTFLAG(1, lv_ans_pos_imob);
     } else {
-        _putbit(1, imob_bw, 8);
-        _putbit(0, imob_bw, 1);
+        PUTFLAG(1, lv_lock_imob);
+        PUTFLAG(0, lv_ans_pos_imob);
     }
     cmd = 6;
     Imob_Cmd_After_Exchange();
@@ -57,9 +57,9 @@ void SMARTRA_cmd_Arm(void)
 
 void SMARTRA_cmd_Arm_2(void)
 {
-    _putbit(0, imob_bw, 9);
-    _putbit(0, imob_bw, 8);
-    _putbit(1, imob_bw, 1);
+    PUTFLAG(0, lv_secu_b_imob);
+    PUTFLAG(0, lv_lock_imob);
+    PUTFLAG(1, lv_ans_pos_imob);
     cmd = 0;
     Imob_Cmd_After_Exchange();
 }
@@ -68,29 +68,29 @@ void SMARTRA_cmd_Arm_2(void)
 void Diag_DTC_Imob_D(void)
 {
     if (TST(lv_fmy_imob, 0)) {
-        if (TST(lv_fmy_imob, 10)) {
-            _putbit(0, lv_fmy_imob, 10);
+        if (FLAG(lv_ans_err_imob)) {
+            PUTFLAG(0, lv_ans_err_imob);
             if (tries >= 2)
-                _putbit(1, imob_bw, 11);
+                PUTFLAG(1, lv_err_cod_imob);
             else
                 tries++;
         } else {
             tries = 0;
-            _putbit(0, imob_bw, 11);
+            PUTFLAG(0, lv_err_cod_imob);
         }
         Imob_DTC_update_comms();
     }
-    if (ans_err_com_imob != 0 || TST(lv_fmy_imob, 11)) {
+    if (ans_err_com_imob != 0 || FLAG(lv_ans_not_imob)) {
         if (auth < 3)
             auth++;
     } else {
         auth = 0;
     }
     if (auth >= 3)
-        result = ans_err_com_imob == 2 || TST(lv_fmy_imob, 11) ? 8 : 2;
+        result = ans_err_com_imob == 2 || FLAG(lv_ans_not_imob) ? 8 : 2;
     DTC(dtc_rec_imob_d__addr, DTC_DESC(DTC_ID_IMOB_D), 15, dtc_done_imob_d, 0x7FFF);
-    if (TST(imob_bw, 2)) {
-        _putbit(0, imob_bw, 2);
+    if (FLAG(lv_secu_2_imob)) {
+        PUTFLAG(0, lv_secu_2_imob);
         Imob_Update_WarnLamp(0);
     }
     cmd = 0;

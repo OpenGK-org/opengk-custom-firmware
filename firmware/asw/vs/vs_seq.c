@@ -85,11 +85,11 @@ void EngSpeedLimit_Coord(void)
     unsigned a, b, d, e, n;
 
     /* standstill: the limit after the time at idle with the engine warm */
-    if (vs == 0 && !TST(lv_ct, 0) && !TST(abs_def, 2) && tco > c_tco_n_max_vs_0 &&
+    if (vs == 0 && !FLAG(lv_ct) && !FLAG(lv_dri) && tco > c_tco_n_max_vs_0 &&
         (n_32 > c_n_max_vs_0 || TST(CRK, 12)) &&
-        !TST(lv_cam_err, 5) && !TST(lv_cam_err, 12) && !TST(lv_cam_err, 13) && !TST(lv_cam_err, 14) &&
-        !TST(lv_lam_lim_1_err, 0) && !TST(lv_lam_lim_1_err, 1) && !TST(lv_cam_err, 7) &&
-        !TST(lv_cam_err, 8)) {
+        !FLAG(lv_crk_err) && !FLAG(lv_tco_err) && !FLAG(lv_tco_stuck_err) && !FLAG(lv_tco_stuck_rng_err) &&
+        !FLAG(lv_tco_grd_err) && !FLAG(lv_tco_plaus_err) && !FLAG(lv_vs_err) &&
+        !FLAG(lv_mwss_err)) {
         if (U16(t_n_max_vs_0) >= c_t_n_max_vs_0) {
             _putbit(1, CRK, 12);
             n_max_vs_0 = c_n_max_vs_0;
@@ -102,8 +102,8 @@ void EngSpeedLimit_Coord(void)
         n_max_vs_0 = 0xFF;
     }
     /* the gear */
-    if (!TST(lv_cam_err, 7) && !TST(lv_cam_err, 8) &&
-        ((!TST(abs_def, 4) && gr_mt >= c_gr_mt) || (TST(abs_def, 4) && gr_at >= c_gr_at))) {
+    if (!FLAG(lv_vs_err) && !FLAG(lv_mwss_err) &&
+        ((!FLAG(lv_at) && gr_mt >= c_gr_mt) || (FLAG(lv_at) && gr_at >= c_gr_at))) {
         U8(n_max_gr) = c_n_max_gr;
         _putbit(1, CRK, 13);
     } else {
@@ -111,7 +111,7 @@ void EngSpeedLimit_Coord(void)
         _putbit(0, CRK, 13);
     }
     /* the speed sensors */
-    if ((TST(lv_cam_err, 7) || TST(lv_cam_err, 8)) && (!TST(abs_def, 4) || gr_at >= c_gr_at)) {
+    if ((FLAG(lv_vs_err) || FLAG(lv_mwss_err)) && (!FLAG(lv_at) || gr_at >= c_gr_at)) {
         U8(n_max_vs_err) = c_n_max_vs_err;
         _putbit(1, CRK, 14);
     } else {
@@ -119,7 +119,7 @@ void EngSpeedLimit_Coord(void)
         _putbit(0, CRK, 14);
     }
     /* throttle and air mass both failed */
-    if ((TST(lv_cam_err, 0) || TST(lv_cam_err, 1)) && (TST(lv_cam_err, 2) || TST(lv_cam_err, 3))) {
+    if ((FLAG(lv_tps_err) || FLAG(lv_tps_plaus_err)) && (FLAG(lv_maf_err) || FLAG(lv_maf_plaus_err))) {
         U8(n_max_tps_maf_err) = c_n_max_tps_maf_err;
         _putbit(1, CRK, 15);
     } else {
@@ -127,9 +127,9 @@ void EngSpeedLimit_Coord(void)
         _putbit(0, CRK, 15);
     }
     /* the idle actuator */
-    if ((TST(lv_dur_igc_0_err, 13) && (U8(dtc_rec_isa_1) & 2)) || (TST(lv_dur_igc_0_err, 14) && (U8(dtc_rec_isa_2) & 5))) {
+    if ((FLAG(lv_isa_1_err) && (U8(dtc_rec_isa_1) & 2)) || (FLAG(lv_isa_2_err) && (U8(dtc_rec_isa_2) & 5))) {
         _putbit(1, ISA, 0);
-        if (TST(lv_cam_err, 0) || TST(lv_cam_err, 1)) {
+        if (FLAG(lv_tps_err) || FLAG(lv_tps_plaus_err)) {
             U8(n_max_isa_err) = c_n_max_isa_err;
         } else {
             Get_IP_Byte_Y_Axis(CAL_AT(sst_dk_kf_nmax_diag_1), tps);
@@ -161,10 +161,10 @@ void EngSpeedLimit_Coord(void)
         fuel_req();
     }
     U8(n_max_crk_lih) = U8(crk_lih_act) == 0 ? 0xFF : c_n_max_crk_lih;
-    if (!TST(lv_ch, 6))
-        n_max_tm = TST(abs_def, 4) ? c_n_max_at : c_n_max_mt;
+    if (!FLAG(lv_dt))
+        n_max_tm = FLAG(lv_at) ? c_n_max_at : c_n_max_mt;
     else
-        n_max_tm = TST(abs_def, 4) ? c_n_max_at_dt : c_n_max_mt_dt;
+        n_max_tm = FLAG(lv_at) ? c_n_max_at_dt : c_n_max_mt_dt;
 
     /* the lowest */
     a = min8(n_max_vs_0, U8(n_max_gr));
@@ -199,7 +199,7 @@ static unsigned seg_t(unsigned x)
 
 void Calc_VS_RR(void)
 {
-    if (vs != 0 && !TST(lv_cam_err, 8) && !TST(lv_cam_err, 7))
+    if (vs != 0 && !FLAG(lv_mwss_err) && !FLAG(lv_vs_err))
         vs_rr = vs;
     else
         vs_rr = 0;
@@ -266,7 +266,7 @@ void Acq_TIA_TCO_Inputs(void)
         tia = tia_mes;
     U8(dtc_abc_tia_plaus_diag) = 1;
     DTC_Update_Debounced(dtc_rec_tia_plaus_diag__addr, DTC_DESC(DTC_ID_TIA_PLAUS_DIAG), c_abc_inc_tia_plaus_diag, c_abc_max_tia_plaus_diag);
-    _putbit(TST(dtc_status_work, 6), lv_cam_err, 11);
+    PUTFLAG(TST(dtc_status_work, 6), lv_tia_plaus_err);
     if (U8(dtc_done_tia_plaus_diag) & 0x20)
         U16(dtc_ncpl_0_) &= 0xF7FF;
     _putbit(1, ISA, 6);
@@ -279,7 +279,7 @@ void Acq_TIA_TCO_Inputs(void)
     if (tco_mes > c_tco_max_diag || tco_mes < c_tco_min_diag) {
         if (TST(ISA, 8))
             tia = c_tia_sub_tol_diag;
-        if (TST(lv_cam_err, 10) || TST(lv_cam_err, 11) || TST(ISA, 8))
+        if (FLAG(lv_tia_err) || FLAG(lv_tia_plaus_err) || TST(ISA, 8))
             tco = c_tco_sub_bol_diag;
         else
             tco = tia;
@@ -309,17 +309,17 @@ void Calc_TIA_TCO_Plaus(void)
     tco_sub_max_diag = tco_sub_word;
     tco_sub_min_diag = tco_sub_word;
     t_dly_tco_sub = c_t_dly_tco_sub;
-    if (!TST(obd_sf, 13)) {
+    if (!FLAG(lv_dc)) {
         _putbit(0, ISA, 9);
         U8(t_vs_min_tia_plaus) = c_t_vs_min_tia_plaus;
         _putbit(0, ISA, 10);
     }
-    if (TST(lv_cam_err, 12) || TST(lv_cam_err, 13) || TST(lv_cam_err, 14) || TST(lv_lam_lim_1_err, 0) ||
+    if (FLAG(lv_tco_err) || FLAG(lv_tco_stuck_err) || FLAG(lv_tco_stuck_rng_err) || FLAG(lv_tco_grd_err) ||
         !TST(lv_conf_mis, 1)) {
-        _putbit(1, lv_inh_fsd_cp, 9);
+        PUTFLAG(1, lv_tco_plaus_diag_end);
         return;
     }
-    if (!TST(obd_sf, 13) || !TST(lv_inh_fsd_cp, 9) || state_th_diag == 0)
+    if (!FLAG(lv_dc) || !FLAG(lv_tco_plaus_diag_end) || state_th_diag == 0)
         U8(tco_sub_state) = 0;
 }
 
@@ -330,14 +330,14 @@ void _near Sched_TempDiag_Task(void)
     /* the throttle detection, once warm or moving */
     if (!TST(lv_err_tps_det, 0) && (tco >= c_tco_min_fl || vs >= c_vs_min_fl))
         _putbit(1, lv_err_tps_det, 0);
-    if (!TST(lv_pl, 11)) {
+    if (!FLAG(lv_cyc_wup)) {
         if (tco <= 0x9F) {
             _putbit(1, obd_sf, 0);
         } else {
             _putbit(1, obd_sf, 1);
             /* warmed up by 1Ch since start: a warm-up cycle */
-            if ((unsigned)tco > (unsigned)tco_st + 0x1C && !TST(lv_cdn_diag_maf_dif_ch_int, 11)) {
-                _putbit(1, lv_pl, 11);
+            if ((unsigned)tco > (unsigned)tco_st + 0x1C && !FLAG(lv_es)) {
+                PUTFLAG(1, lv_cyc_wup);
                 Inc_Ctr_Wup_DTC_Clr();
             }
         }

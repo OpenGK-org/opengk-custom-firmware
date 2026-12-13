@@ -25,11 +25,11 @@ void AcComp_OffDelay_Tick(void)
 
 void AcComp_Out_Off_Delay(void)
 {
-    if (TST(lv_cdn_diag_maf_dif_ch_int, 11)) {
+    if (FLAG(lv_es)) {
         Clr_Out_AJ();
         return;
     }
-    _putbit(0, lv_act_aj, 13);
+    PUTFLAG(0, lv_rly_accout_ctrl_st);
     ZS_U16(tmr_accout_off) = Get_IP_Word_2D_Table_DWord_YByte(IP2D(ip2d_accin_dly_st__near), n_32);
 }
 
@@ -37,7 +37,7 @@ void AcComp_Out_Off_Delay(void)
 static void out_off(void)
 {
     if (!TST(lv_act_aj, 11)) {
-        _putbit(0, state_out_fault, 14);
+        PUTFLAG(0, lv_im_rly_accout);
         if (!TST(state_out_req, 2))
             _putbit(0, state_out_diag, 14);
     }
@@ -45,7 +45,7 @@ static void out_off(void)
 
 void Clr_Out_AJ_2(void)
 {
-    _putbit(0, lv_act_aj, 14);
+    PUTFLAG(0, lv_rly_accout_st);
     out_off();
 }
 
@@ -56,15 +56,15 @@ _Bool AccInDelay_SetIfLonger(unsigned v)
     if (t_accin_dly == 0)
         ZS_U16(tmr_accin_dly) = 1;
     t_accin_dly = v;
-    if (TST(lv_im_p8_p7, 15)) {
-        if (!TST(lv_act_aj, 14)) {
-            _putbit(0, state_out_fault, 14);
+    if (FLAG(lv_im_accin)) {
+        if (!FLAG(lv_rly_accout_st)) {
+            PUTFLAG(0, lv_im_rly_accout);
             if (!TST(state_out_req, 2))
                 _putbit(0, state_out_diag, 14);
         }
         ZS_U16(tmr_accin_dly_3) = 0;
         ZS_U16(tmr_accin_dly_2) = 0;
-        _putbit(0, lv_act_aj, 12);
+        PUTFLAG(0, lv_rly_accout_ctrl);
     }
     return 1;
 }

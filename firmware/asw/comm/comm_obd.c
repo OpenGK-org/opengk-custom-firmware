@@ -35,7 +35,7 @@ void Set_Conf_KWP_IO_VIN(void)
 
 void Set_lv_pl(void)
 {
-    _putbit(c_conf_kobd != 0, lv_pl, 15);
+    PUTFLAG(c_conf_kobd != 0, lv_conf_kobd);
 }
 
 /* the trip-done bit of the DTC at GROUP[0] */
@@ -102,7 +102,7 @@ static void mil_start(void)
 
 void Calc_TAst_OBD(void)
 {
-    if (TST(lv_pl, 9) && ZS_U16(t_ast_obd) < 0xFFFF)
+    if (FLAG(lv_st_end) && ZS_U16(t_ast_obd) < 0xFFFF)
         ZS_U16(t_ast_obd)++;
     if (ZS_U8(div_t_dtc_clr) >= 0x3B) {
         if (ZS_U16(t_dtc_clr) < 0xFFFF)
@@ -111,7 +111,7 @@ void Calc_TAst_OBD(void)
     } else {
         ZS_U8(div_t_dtc_clr)++;
     }
-    if (!TST(lv_ecu_stat, 9) || !TST(obd_sf, 10))
+    if (!FLAG(lv_igk) || !TST(obd_sf, 10))
         return;
     if ((obd_sf & 0xC000) && !TST(obd_sf, 12)) {
         if (ZS_U8(lv_t_act_mil_run) != 1) {
@@ -186,7 +186,7 @@ void Inc_Ctr_Wup_DTC_Clr(void)
 
 void Calc_Dist_DTC_Clr(void)
 {
-    if (!TST(lv_ecu_stat, 9) || ZS_U8(conf_vs) == 3) {
+    if (!FLAG(lv_igk) || ZS_U8(conf_vs) == 3) {
         _putbit(0, lv_maf_trim, 1);
     } else if (!TST(lv_maf_trim, 1)) {
         ZS_U16(vs_pulses_prev) = PULSES;

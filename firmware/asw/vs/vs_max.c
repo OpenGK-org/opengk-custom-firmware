@@ -21,7 +21,7 @@ void Init_TCO_Sub(void) __asm__("INIT_TCO_SUB");
 static void dtc_d194(void)
 {
     DTC_Update_Imm_V2(dtc_rec_tia_tco__addr, DTC_DESC(DTC_ID_TIA_TCO));
-    _putbit(TST(dtc_status_work, 6), lv_cam_err, 14);
+    PUTFLAG(TST(dtc_status_work, 6), lv_tco_stuck_rng_err);
     if (ZS_U8(dtc_done_tia_tco) & 0x20)
         grp &= 0xBFFF;
 }
@@ -29,7 +29,7 @@ static void dtc_d194(void)
 void Init_Diag_Temp_Stuck(void)
 {
     dtc_d194();
-    _putbit(0, lv_n_max_isa_err, 13);
+    PUTFLAG(0, lv_end_diag_tco_stuck_rng);
 }
 
 void SetBits_lv_n_max_isa_err(void)
@@ -40,8 +40,8 @@ void SetBits_lv_n_max_isa_err(void)
 void Set_lv_n_max_isa_err(void)
 {
     _putbit(0, lv_n_max_isa_err, 4);
-    _putbit(0, lv_n_max_isa_err, 9);
-    if (!TST(lv_cdn_diag_maf_dif_ch_int, 11) && !TST(lv_pl, 4) && !TST(lv_n_max_isa_err, 4))
+    PUTFLAG(0, lv_tco_stuck_diag_end);
+    if (!FLAG(lv_es) && !FLAG(lv_st) && !TST(lv_n_max_isa_err, 4))
         ZS_U16(tmr_tia_tco_diag) = c_t_tia_tco_diag;
 }
 
@@ -49,7 +49,7 @@ void Init_TCO_Sub(void)
 {
     if (!TST(lv_conf_mis, 1))
         return;
-    _putbit(0, lv_inh_fsd_cp, 9);
+    PUTFLAG(0, lv_tco_plaus_diag_end);
     ZS_U8(tco_sub_state) = 0;
     tco_sub_word = (unsigned)tco_st << 8;
     t_dly_tco_sub = c_t_dly_tco_sub;
@@ -59,16 +59,16 @@ void Init_TCO_Sub(void)
    still high is stuck */
 void Diag_DTC_TCO_Rat(void)
 {
-    if (TST(lv_n_max_isa_err, 12) || toil_stop <= c_toil_stop_min_stuck_rng ||
+    if (FLAG(lv_inh_diag_tco_stuck_rng) || toil_stop <= c_toil_stop_min_stuck_rng ||
         tco_stop <= c_tco_stop_min_stuck_rng || toil_mes >= c_toil_mes_max_stuck_rng ||
         tia_mes >= c_tia_mes_max_stuck_rng) {
-        _putbit(0, lv_n_max_isa_err, 13);
+        PUTFLAG(0, lv_end_diag_tco_stuck_rng);
         return;
     }
     ZS_U8(dtc_test_result) = tco_mes > c_tco_mes_diag_stuck_rng ? 2 : 0;
-    _putbit(1, lv_n_max_isa_err, 13);
+    PUTFLAG(1, lv_end_diag_tco_stuck_rng);
     dtc_d194();
-    if (!TST(lv_cam_err, 14))
+    if (!FLAG(lv_tco_stuck_rng_err))
         return;
     ZS_U8(dtc_test_result) = 2;
     DTC_Update_Immediate(dtc_rec_tco_rat__addr, DTC_DESC(DTC_ID_TCO_RAT));

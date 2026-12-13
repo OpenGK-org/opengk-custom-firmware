@@ -75,18 +75,18 @@ void Acq_MAF_Mes(void)
    over (under, less the hysteresis) the maximum over the speed */
 void Detect_MAF_Puls(void)
 {
-    if (n_32 >= c_n_max_puls || tps <= c_tps_min_puls || TST(lv_cam_err, 2)) {
+    if (n_32 >= c_n_max_puls || tps <= c_tps_min_puls || FLAG(lv_maf_err)) {
         ctr = 0;
-        _putbit(0, lv_maf_puls, 0);
+        PUTFLAG(0, lv_maf_puls);
         return;
     }
     Get_IP_Byte_Y_Axis(CAL_AT(ldpm_n_32_ar_red), n_32);
-    if (TST(lv_maf_puls, 0)) {
+    if (FLAG(lv_maf_puls)) {
         if (Sat_Sub_U16(Get_IP_Word_2D_Table(CAL_AT(ip_maf_puls_max__n)), c_maf_puls_hys) <=
             maf_puls) {
             ctr = 0;
         } else if (ctr >= c_ctr_maf_puls) {
-            _putbit(0, lv_maf_puls, 0);
+            PUTFLAG(0, lv_maf_puls);
             ctr = 0;
         } else {
             ctr++;
@@ -96,7 +96,7 @@ void Detect_MAF_Puls(void)
             Get_IP_Word_2D_Table(CAL_AT(ip_maf_puls_max__n)) >= maf_puls) {
             ctr = 0;
         } else if (ctr >= c_ctr_maf_puls) {
-            _putbit(1, lv_maf_puls, 0);
+            PUTFLAG(1, lv_maf_puls);
             ctr = 0;
         } else {
             ctr++;

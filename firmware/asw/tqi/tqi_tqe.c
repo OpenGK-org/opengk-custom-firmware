@@ -54,11 +54,11 @@ void Calc_TQI_Sp(void)
     else
         tqi_bas_cor = 0;
     d = Sat_Sub_S16(tqi_sp_1, tqi_bas_cor);
-    if (TST(lv_cdn_diag_maf_dif_ch_int, 14))
+    if (FLAG(lv_is))
         band(d, c_tq_dif_is_1, c_tq_dif_is_2, c_tq_dif_hys_is_1, c_tq_dif_hys_is_2);
     else
         band(d, c_tq_dif_1, c_tq_dif_2, c_tq_dif_hys_1, c_tq_dif_hys_2);
-    _putbit(((TST(act, 10) && TST(lv_asr_act, 5)) || lc_tq_intv_ena_as != 0) &&
+    _putbit(((TST(act, 10) && FLAG(lv_tq_fast_ena)) || lc_tq_intv_ena_as != 0) &&
             lc_tq_intv_inh_as == 0, act, 11);
     tqi_sp_2 = TST(act, 12) ? (int)tqi_req_tra : tqi_bas_cor;
     tqi_sp_3 = TST(act, 11) ? tqi_sp_1 : tqi_sp_2;

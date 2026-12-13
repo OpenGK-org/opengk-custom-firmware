@@ -17,7 +17,7 @@
 
 void NVM_Restore_s1a4(void)
 {
-    if (TST(lv_pl, 12) || TST(lv_ecu_stat, 2) || NVM_U16(0x1A6) != nvm_sum(0x1A4, 2)) {
+    if (FLAG(lv_vb_off_act) || TST(lv_ecu_stat, 2) || NVM_U16(0x1A6) != nvm_sum(0x1A4, 2)) {
         Set_maf_fac_alti_mmv();
         return;
     }

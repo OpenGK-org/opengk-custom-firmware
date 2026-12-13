@@ -227,9 +227,9 @@ unsigned char _near OBD_M01_PID01_MonitorStatus_SinceClear(unsigned char *p)
     *p++ = TST(obd_sf, 8) ? (0x80 | n) : (0x7F & n);
 
     b = supported();
-    if (TST(MIS, 2) && TST(lv_pl, 15))
+    if (TST(MIS, 2) && FLAG(lv_conf_kobd))
         b = TST(obd_rdy_cont, 0) ? b | 0x10 : b & 0xEF;
-    if (TST(MIS, 1) && TST(lv_pl, 15))
+    if (TST(MIS, 1) && FLAG(lv_conf_kobd))
         b = TST(obd_rdy_cont, 1) ? b | 0x20 : b & 0xDF;
     *p++ = b;
     *p++ = supported_c();
@@ -290,11 +290,11 @@ unsigned char _near OBD_M01_PID41_MonitorStatus_ThisCycle(unsigned char *p)
    its voltage outside the diagnosis' band (comm_readiness.c's too) */
 static unsigned char lam_open(void)
 {
-    if (TST(lv_inh_int_puc_1, 1))
+    if (FLAG(lv_obd_inh_lam_1))
         return 1;
-    if (TST(lv_lam_lim_1_err, 11) && teg_dyn < c_temp_min_ls_up)
+    if (FLAG(lv_lsh_up_1_err) && teg_dyn < c_temp_min_ls_up)
         return 1;
-    if (TST(lv_lam_lim_1_err, 6) &&
+    if (FLAG(lv_vls_up_1_stk_err) &&
         (lam_bank_1_ls_up_vls_up < c_vls_afr_min_diag || lam_bank_1_ls_up_vls_up >= c_vls_afl_max_diag))
         return 1;
     return 0;
@@ -313,9 +313,9 @@ unsigned char _near OBD_M01_PID03_FuelSystemStatus(unsigned char *p)
    freeze-frame control), else -1 */
 static int held(void)
 {
-    if (TST(lv_cam_err, 2) && (U8(obd_ff_ctl) & 6))
+    if (FLAG(lv_maf_err) && (U8(obd_ff_ctl) & 6))
         return 0;
-    if (TST(lv_cam_err, 2) && (U8(obd_ff_ctl) & 1))
+    if (FLAG(lv_maf_err) && (U8(obd_ff_ctl) & 1))
         return 1;
     return -1;
 }
@@ -324,7 +324,7 @@ unsigned char _near OBD_M01_PID04_CalcEngineLoad(unsigned char *p)
 {
     int h;
 
-    if (TST(lv_cdn_diag_maf_dif_ch_int, 11))
+    if (FLAG(lv_es))
         p[0] = 0;
     else if ((h = held()) >= 0)
         p[0] = h ? 0xFF : 0;
@@ -338,7 +338,7 @@ unsigned char _near OBD_M01_PID43_AbsoluteLoad(unsigned char *p)
     unsigned v;
     int h;
 
-    if (TST(lv_cdn_diag_maf_dif_ch_int, 11)) {
+    if (FLAG(lv_es)) {
         v = 0;
     } else if ((h = held()) >= 0) {
         v = h ? 0xFFFF : 0;

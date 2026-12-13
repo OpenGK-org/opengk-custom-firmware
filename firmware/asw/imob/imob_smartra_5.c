@@ -56,7 +56,7 @@ static void unexpected(void)
     if (CODE == 0x15)
         U8(smartra_cmd) = 7;
     else
-        _putbit(1, lv_err_com_resp_imob, 0);
+        PUTFLAG(1, lv_err_com_resp_imob);
 }
 
 static void send(unsigned char type, unsigned char code, unsigned char state)
@@ -103,7 +103,7 @@ void _near Imob_CheckKeySignature(void)
         }
         return;
     }
-    _putbit(1, lv_err_com_resp_imob, 0);
+    PUTFLAG(1, lv_err_com_resp_imob);
 }
 
 static void log_event(unsigned char e)
@@ -153,14 +153,14 @@ void _near Imob_ValidateKey(void)
             U8(smartra_send_state) = 4;
         } else {
             U8(smartra_cmd) = 4;
-            _putbit(1, lv_fmy_imob, 10);
+            PUTFLAG(1, lv_ans_err_imob);
         }
         return;
     }
     /* learning: count a fast key while allowed */
-    if (imob_data_ram_state_imob == 2 && key_state_imob == 2 && !TST(imob_bw, 4) && U8(imob_learn_act) == 0 &&
+    if (imob_data_ram_state_imob == 2 && key_state_imob == 2 && !FLAG(lv_key_fast_imob) && U8(imob_learn_act) == 0 &&
         TST(lv_fmy_imob, 9) && imob_data_ram_ctr_key_fast_imob < 0x20) {
-        _putbit(1, imob_bw, 4);
+        PUTFLAG(1, lv_key_fast_imob);
         imob_data_ram_ctr_key_fast_imob++;
     }
     U8(smartra_cmd) = 6;
@@ -197,7 +197,7 @@ void _near SMARTRA_rt_VerifyResp(void)
         (U8(imob_rx3) ^ U8(smartra_tx_sdr0)) == U8(imob_mac1)) {
         U8(smartra_cmd) = 3;
     } else {
-        _putbit(1, lv_fmy_imob, 10);
+        PUTFLAG(1, lv_ans_err_imob);
         U8(smartra_cmd) = 4;
     }
 }

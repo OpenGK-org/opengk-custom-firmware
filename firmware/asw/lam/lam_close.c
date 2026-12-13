@@ -66,28 +66,28 @@ void Reset_Lam_Close(void)
     lam_bank_1_lam_up_lam_mv_lpf = 0;
     lam_bank_1_lam_up_lam_mv = 0;
     lam_bank_1_lam_up_lam = 0;
-    _putbit(0, lv_cp_set_close, 2);
-    _putbit(0, lv_cp_set_close, 3);
+    PUTFLAG(0, lv_lam_tco_lscl);
+    PUTFLAG(0, lv_lam_tco_lscl_is);
 }
 
 /* the purge valve may close once the coolant is above the minimum for its
    start temperature (the idle-switch map with bit 14) */
 void CanPurge_Set_Close_2(void)
 {
-    if (conf_lam == 0 || TST(lv_cdn_diag_maf_dif_ch_int, 11) || TST(lv_pl, 4))
+    if (conf_lam == 0 || FLAG(lv_es) || FLAG(lv_st))
         return;
-    if (TST(lv_cdn_diag_maf_dif_ch_int, 14)) {
-        if (TST(lv_cp_set_close, 3))
+    if (FLAG(lv_is)) {
+        if (FLAG(lv_lam_tco_lscl_is))
             return;
         Get_IP_Byte_Y_Axis(CAL_AT(sstm_tkw_1_8), tco_st);
         if (Get_IP_Byte_2D_Table(CAL_AT(ip_tco_lam_min_is__tco_st)) < tco)
-            _putbit(1, lv_cp_set_close, 3);
+            PUTFLAG(1, lv_lam_tco_lscl_is);
     } else {
-        if (TST(lv_cp_set_close, 2))
+        if (FLAG(lv_lam_tco_lscl))
             return;
         Get_IP_Byte_Y_Axis(CAL_AT(sstm_tkw_1_8), tco_st);
         if (Get_IP_Byte_2D_Table(CAL_AT(ip_tco_lam_min__tco_st)) < tco)
-            _putbit(1, lv_cp_set_close, 2);
+            PUTFLAG(1, lv_lam_tco_lscl);
     }
 }
 
@@ -174,8 +174,8 @@ void Calc_TI_AD_ADD_MMV(unsigned r6 __attribute__((c166_regparam("R6"))))
         goto out;
     if (!TST(state_out_act, 12) &&
         (tia >= c_ti_tia_ad_max || maf_word >= c_ti_maf_ad_max || !TST(ctl, 5) ||
-         !TST(lv_cam_ad_di_ivvt, 8) || TST(lv_err_maf_tps_ratio_2, 5) || TST(lv_maf_puls, 0) ||
-         TST(lv_fcut_fast, 13) || TST(lv_inh_int_puc_1, 2))) {
+         !FLAG(lv_n_maf_dyw) || FLAG(lv_sov) || FLAG(lv_maf_puls) ||
+         FLAG(lv_ti_ad_cp_inh) || TST(lv_inh_int_puc_1, 2))) {
         _putbit(0, ctl, 1);
         _putbit(0, ctl, 13);
         _putbit(0, ctl, 12);
@@ -187,7 +187,7 @@ void Calc_TI_AD_ADD_MMV(unsigned r6 __attribute__((c166_regparam("R6"))))
     }
     _putbit(1, ctl, 1);
     /* the evaluation every so many P-jumps (idle or part load) */
-    if (TST(lv_cdn_diag_maf_dif_ch_int, 14)) {
+    if (FLAG(lv_is)) {
         if (!TST(ctl, 13)) {
             B(0x27) = B(0x22);
             _putbit(1, ctl, 13);
@@ -262,19 +262,19 @@ void LamCtl_Regulation(unsigned bank, unsigned r7 __attribute__((c166_regparam("
 {
     unsigned char ph;
 
-    if (TST(lv_cdn_diag_maf_dif_ch_int, 14) && !TST(ctl, 8)) {
+    if (FLAG(lv_is) && !TST(ctl, 8)) {
         /* idle */
         if (TST(ctl2, 10)) {
             unsigned long d;
 
-            r7 = TST(lv_conf_mis, 10) ? c_t_lam_dly_neg_is_at : c_t_lam_dly_neg_is;
+            r7 = FLAG(lv_conf_tcu_can) ? c_t_lam_dly_neg_is_at : c_t_lam_dly_neg_is;
             d = dly(bank, r7);
             W(0x2C) = U16SAT(d);
             if (TST(ctl2, 9)) {
                 B(0x34) = (W(0x2C) >> 9) + 1;
                 W(0x32) = W(0x48);
             } else {
-                r7 = TST(lv_conf_mis, 10) ? c_t_lam_dly_pos_is_at : c_t_lam_dly_pos_is;
+                r7 = FLAG(lv_conf_tcu_can) ? c_t_lam_dly_pos_is_at : c_t_lam_dly_pos_is;
                 if (W(0x2C) == 0) {
                     unsigned long e = (unsigned long)r7 - d;
 
@@ -311,10 +311,10 @@ void LamCtl_Regulation(unsigned bank, unsigned r7 __attribute__((c166_regparam("
         }
     } else {
         /* part load: the idle flag's hysteresis on the P-jumps first */
-        _Bool pl = TST(lv_pl, 0) || TST(lv_pl, 1);
+        _Bool pl = FLAG(lv_pl) || FLAG(lv_pu);
 
-        if (pl || (TST(ctl, 8) && TST(lv_cdn_diag_maf_dif_ch_int, 14))) {
-            if (!(TST(ctl, 8) && TST(lv_cdn_diag_maf_dif_ch_int, 14))) {
+        if (pl || (TST(ctl, 8) && FLAG(lv_is))) {
+            if (!(TST(ctl, 8) && FLAG(lv_is))) {
                 _putbit(1, ctl, 8);
                 B(0x26) = B(0x22);
             } else if ((unsigned char)(B(0x22) - B(0x26)) >= c_lam_sum_p_is) {
@@ -325,7 +325,7 @@ void LamCtl_Regulation(unsigned bank, unsigned r7 __attribute__((c166_regparam("
             if (TST(ctl2, 10)) {
                 unsigned long d;
 
-                W(0x2E) = TST(lv_conf_mis, 10) ? Get_IP_Word_3D_Table(CAL_AT(ip_t_lam_dly_neg_at__n__maf))
+                W(0x2E) = FLAG(lv_conf_tcu_can) ? Get_IP_Word_3D_Table(CAL_AT(ip_t_lam_dly_neg_at__n__maf))
                                                : Get_IP_Word_3D_Table(CAL_AT(ip_t_lam_dly_neg__n__maf));
                 d = dly(bank, W(0x2E));
                 W(0x2C) = U16SAT(d);
@@ -333,7 +333,7 @@ void LamCtl_Regulation(unsigned bank, unsigned r7 __attribute__((c166_regparam("
                     B(0x34) = (W(0x2C) >> 9) + 1;
                     W(0x32) = W(0x48);
                 } else {
-                    W(0x2A) = TST(lv_conf_mis, 10) ? Get_IP_Word_3D_Table(CAL_AT(ip_t_lam_dly_pos_at__n__maf))
+                    W(0x2A) = FLAG(lv_conf_tcu_can) ? Get_IP_Word_3D_Table(CAL_AT(ip_t_lam_dly_pos_at__n__maf))
                                                    : Get_IP_Word_3D_Table(CAL_AT(ip_t_lam_dly_pos__n__maf));
                     if (W(0x2C) == 0) {
                         unsigned long e = (unsigned long)W(0x2A) - d;
@@ -369,15 +369,15 @@ void LamCtl_Regulation(unsigned bank, unsigned r7 __attribute__((c166_regparam("
         }
     }
     /* fuel cut-off's purge offset, or the diagnosis' value */
-    if (TST(lv_fcut_fast, 6) && !TST(ctl, 14)) {
+    if (FLAG(lv_ti_lam_cor_cp) && !TST(ctl, 14)) {
         if (!TST(lv_cam_ad_di_ivvt, 9))
             r7 = ti_lam_cp_1;
         SW(0x40) = Sat_Add_S16(SW(0x40), r7);
-    } else if (TST(lv_act_diagcps, 4) && flow_sp_cps == 0 && !TST(lv_cam_ad_di_ivvt, 9)) {
+    } else if (FLAG(lv_ti_lam_cor_diagcp) && flow_sp_cps == 0 && !TST(lv_cam_ad_di_ivvt, 9)) {
         SW(0x40) = lam_mv_1_diagcp;
-        _putbit(0, lv_act_diagcps, 4);
+        PUTFLAG(0, lv_ti_lam_cor_diagcp);
     }
-    _putbit(TST(lv_fcut_fast, 6), ctl, 14);
+    _putbit(FLAG(lv_ti_lam_cor_cp), ctl, 14);
     /* the time at a limit */
     if (TST(ctl, 2) || TST(ctl, 3)) {
         if (W(0x36) >= c_t_dly_lam_lim_vls_diag * 10U)
@@ -413,9 +413,9 @@ void LamCtl_Regulation(unsigned bank, unsigned r7 __attribute__((c166_regparam("
         W(0x0C) = W(0x40);
         B(0x22)++;
     }
-    if (!TST(lv_cam_ad_di_ivvt, 9) && !TST(lv_cp_set_close, 4) &&
+    if (!TST(lv_cam_ad_di_ivvt, 9) && !FLAG(lv_lam_mv_ok) &&
         (unsigned char)(B(0x22) - B(0x23)) >= c_lam_sum_p_lam_mv)
-        _putbit(1, lv_cp_set_close, 4);
+        PUTFLAG(1, lv_lam_mv_ok);
     SW(0x44) = Interp_S16(SW(0x44), SW(0x42), (unsigned)c_lam_mv_lpf_crlc << 8);
 }
 
@@ -429,6 +429,6 @@ void _near Set_lv_cp_set_close(unsigned bank)
     B(0x34) = 0;
     B(0x23) = B(0x22);
     if (!TST(lv_cam_ad_di_ivvt, 9))
-        _putbit(0, lv_cp_set_close, 4);
+        PUTFLAG(0, lv_lam_mv_ok);
     _putbit(0, ctl, 8);
 }

@@ -150,14 +150,14 @@ void Calc_Cat_Diag_Inhibit_2(void)
         _putbit(c || ANY(LAM, B(7) | B(5) | B(6) | B(8) | B(9) | B(12) | B(14) | B(13)) ||
                 ANY(CPS, B(3) | B(2) | B(4)) || DONE(dtc_done_o2_0) || DONE(dtc_done_p1134), INH, 3);
     }
-    if (CAT_EFF && TST(lv_pl, 9))
+    if (CAT_EFF && FLAG(lv_st_end))
         _putbit(!TST(FD58, 12) || TST(INH, 3), INH, 2);
 
     c = ANY(CAM, B(6) | B(5) | B(12) | B(13) | B(14) | B(0) | B(1) | B(2) | B(3) | B(7) | B(8)) ||
         ANY(LAM, B(0) | B(1)) || ANY(CPS, B(5) | B(6)) || TST(ERC, 5);
     _putbit(c, INH, 12);
     _putbit(c || ANY(LAM, B(7) | B(5) | B(6) | B(13)) || TST(CPS, 4), INH, 5);
-    _putbit(!TST(lv_cdn_diag_maf_dif_ch_int, 11) && TST(FD58, 12) && !TST(INH, 5), INH, 4);
+    _putbit(!FLAG(lv_es) && TST(FD58, 12) && !TST(INH, 5), INH, 4);
 
     if (CAT_EFF) {
         c = ANY(CAM, B(5) | B(6) | B(2) | B(3) | B(7) | B(0) | B(1) | B(12) | B(13) | B(14) | B(8)) ||
@@ -165,7 +165,7 @@ void Calc_Cat_Diag_Inhibit_2(void)
         _putbit(c, INH, 12);
         _putbit(c || ANY(LAM, B(7) | B(3) | B(5) | B(6) | B(8) | B(9) | B(11) | B(13) | B(12) | B(14)) ||
                 DONE(dtc_done_o2_2) || DONE(dtc_done_o2_1) || ANY(CPS, B(4) | B(1) | B(0)), INH, 7);
-        _putbit(TST(lv_cdn_diag_maf_dif_ch_int, 11) || !TST(FD58, 12) || TST(INH, 7), INH, 6);
+        _putbit(FLAG(lv_es) || !TST(FD58, 12) || TST(INH, 7), INH, 6);
     }
 
     _putbit(ANY(LAM, B(3) | B(11)), INH, 8);
@@ -212,6 +212,6 @@ void Set_Cat_Diag_Inh(void)
 
     for (i = 0; i < 0x13; i++)
         RBM_FLAGS[i] = 0;
-    _putbit(ANY(CAM, B(7) | B(8) | B(10) | B(11) | B(2) | B(0)) || TST(lv_amp_ad_rst, 15) ||
-            TST(lv_err_maf_tps_ratio_2, 0) || lc_inh_dc_rbm != 0, INH, 14);
+    _putbit(ANY(CAM, B(7) | B(8) | B(10) | B(11) | B(2) | B(0)) || FLAG(lv_err_maf_tps_ratio_1) ||
+            FLAG(lv_err_maf_tps_ratio_2) || lc_inh_dc_rbm != 0, INH, 14);
 }

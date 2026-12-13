@@ -54,7 +54,7 @@ void Reset_state_cfa_is(void)
 static void vs_state(void)
 {
     U8(vs_state_cfa_prev) = vs_state_cfa;
-    if (TST(lv_cam_err, 7) || TST(lv_cam_err, 8)) {
+    if (FLAG(lv_vs_err) || FLAG(lv_mwss_err)) {
         vs_state_cfa = 0;
     } else if (vs > c_vs_3_cfa) {
         vs_state_cfa = 2;
@@ -62,7 +62,7 @@ static void vs_state(void)
         if ((unsigned char)Sat_Sub_U8(c_vs_3_cfa, c_vs_hys_2_cfa) > vs)
             vs_state_cfa = 1;
     } else {
-        unsigned char th = TST(lv_im_p8_p7, 15) ? c_vs_1_cfa : c_vs_2_cfa;
+        unsigned char th = FLAG(lv_im_accin) ? c_vs_1_cfa : c_vs_2_cfa;
 
         if (vs_state_cfa == 1) {
             if ((unsigned char)Sat_Sub_U8(th, c_vs_hys_1_cfa) > vs)
@@ -112,11 +112,11 @@ static void after_run(void)
                 pwl_dly_ctr--;
         }
     }
-    if (!TST(cdn, 4) && TST(lv_act_cle_slv_ivvt, 0)) {
+    if (!TST(cdn, 4) && FLAG(lv_act_cle_slv_ivvt)) {
         pwl_dly_ctr++;
         _putbit(1, cdn, 4);
     }
-    if (TST(cdn, 4) && !TST(lv_act_cle_slv_ivvt, 0)) {
+    if (TST(cdn, 4) && !FLAG(lv_act_cle_slv_ivvt)) {
         if (pwl_dly_ctr != 0)
             pwl_dly_ctr--;
         _putbit(0, cdn, 4);
@@ -127,8 +127,8 @@ static void after_run(void)
 static unsigned char new_stage(void)
 {
     if (conf_acp == 0)
-        return TST(lv_im_acin, 4) ? MAP(0x51BC) : MAP(0x51B0);
-    if (!TST(lv_im_acin, 4))
+        return FLAG(lv_im_acin) ? MAP(0x51BC) : MAP(0x51B0);
+    if (!FLAG(lv_im_acin))
         return MAP(0x51B0);
     switch (state_acp) {
     case 3: return MAP(0x51EC);
@@ -141,7 +141,7 @@ static unsigned char new_stage(void)
 static unsigned char stage(void)
 {
     state_cfa_new = new_stage();
-    if (TST(cdn, 0) == TST(lv_im_acin, 4) && U8(vs_state_cfa_prev) == vs_state_cfa &&
+    if (TST(cdn, 0) == FLAG(lv_im_acin) && U8(vs_state_cfa_prev) == vs_state_cfa &&
         state_cfa_new <= state_cfa_1) {
         _putbit(0, cdn, 5);
         U8(t_cfa_low_hys) = 0;
@@ -174,7 +174,7 @@ static unsigned char stage(void)
         _putbit(0, cdn, 5);
         U8(t_cfa_low_hys) = 0;
     }
-    if (TST(lv_im_acin, 6) && TST(lv_im_acin, 4))
+    if (FLAG(lv_im_prs_acc) && FLAG(lv_im_acin))
         return tco < c_tco_max_rly_fan_m ? 4 : 3;
     return state_cfa_1;
 }
@@ -186,12 +186,12 @@ void Calc_VS_STATE_CFA(void)
     U8(state_cfa_is_prev) = state_cfa_is;
     if (!TST(cdn, 2))
         state_cfa_is = 0;
-    else if (TST(lv_cam_err, 12) || TST(lv_cam_err, 13) || TST(lv_cam_err, 14) || TST(lv_lam_lim_1_err, 0) ||
-             TST(lv_lam_lim_1_err, 1) || TST(lv_acp_err, 5))
+    else if (FLAG(lv_tco_err) || FLAG(lv_tco_stuck_err) || FLAG(lv_tco_stuck_rng_err) || FLAG(lv_tco_grd_err) ||
+             FLAG(lv_tco_plaus_err) || FLAG(lv_acp_err))
         state_cfa_is = 3;
     else
         state_cfa_is = stage();
-    _putbit(TST(lv_im_acin, 4), cdn, 0);
+    _putbit(FLAG(lv_im_acin), cdn, 0);
 
     /* a stage change waits t_cfa_rtd calls */
     if (state_cfa_is == U8(state_cfa_is_prev)) {
@@ -200,7 +200,7 @@ void Calc_VS_STATE_CFA(void)
         else
             U8(t_cfa_rtd)--;
     } else if (state_cfa_is > U8(state_cfa_is_prev)) {
-        if (TST(lv_im_acin, 6) && TST(lv_im_acin, 4))
+        if (FLAG(lv_im_prs_acc) && FLAG(lv_im_acin))
             U8(t_cfa_rtd) = TST(cdn, 1) ? CAL_U8(c_t_rtd_inc_2_1_cfa) : CAL_U8(t_rtd_cfa_inc_a);
         else
             U8(t_cfa_rtd) = TST(cdn, 1) ? CAL_U8(c_t_rtd_inc_2_0_cfa) : CAL_U8(t_rtd_cfa_inc_m);
@@ -220,13 +220,13 @@ void Calc_VS_STATE_CFA(void)
 /* the relay outputs: bit 10 (request bit 1), 8 (5), 9 (3) */
 static void relays(int b10, int b8, int b9)
 {
-    _putbit(b10, state_out_fault, 10);
+    PUTFLAG(b10, lv_im_rly_fan_l);
     if (!TST(state_out_req, 1))
         _putbit(b10, state_out_diag, 10);
-    _putbit(b8, state_out_fault, 8);
+    PUTFLAG(b8, lv_im_rly_fan_m);
     if (!TST(state_out_req, 5))
         _putbit(b8, state_out_diag, 8);
-    _putbit(b9, state_out_fault, 9);
+    PUTFLAG(b9, lv_im_rly_fan_h);
     if (!TST(state_out_req, 3))
         _putbit(b9, state_out_diag, 9);
 }

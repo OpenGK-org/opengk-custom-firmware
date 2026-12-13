@@ -54,9 +54,9 @@ static void from_model(void)
     if (!TST(lv_maf_puls, 1) && Abs_Diff_U16(maf_im_mdl, maf_mes_fil) <= c_maf_dif_min_ch_cssm)
         _putbit(1, lv_maf_puls, 1);
 
-    if (lc_maf_mes_im_mdl == 0 || !TST(lv_pl, 9) || !TST(lv_ch, 3) || !TST(lv_ct, 0) ||
-        TST(abs_def, 2) || t_ast < c_t_min_ast_ch_maf_mes_fil || !TST(lv_maf_puls, 1) ||
-        !TST(lv_cp_set_close, 14)) {
+    if (lc_maf_mes_im_mdl == 0 || !FLAG(lv_st_end) || !FLAG(lv_ch) || !FLAG(lv_ct) ||
+        FLAG(lv_dri) || t_ast < c_t_min_ast_ch_maf_mes_fil || !TST(lv_maf_puls, 1) ||
+        !FLAG(lv_maf_ctl)) {
         maf_word = maf_im_mdl;
     } else if (TST(lv_maf_puls, 2)) {
         maf_word = maf_mes_fil;
@@ -77,7 +77,7 @@ static void from_model(void)
 
 void Calc_MAF_Variables(void)
 {
-    unsigned sel = TST(lv_cp_set_close, 14) ? maf_kgh_mes : maf_mdl_mv;
+    unsigned sel = FLAG(lv_maf_ctl) ? maf_kgh_mes : maf_mdl_mv;
     unsigned last;
 
     ZS_U16(maf_kgh_prev) = maf_kgh;
@@ -93,16 +93,16 @@ void Calc_MAF_Variables(void)
     Diag_MAF_TPS_Ratio();
     last = maf_word;
 
-    if (TST(lv_cdn_diag_maf_dif_ch_int, 11) || TST(lv_pl, 4)) {
+    if (FLAG(lv_es) || FLAG(lv_st)) {
         maf_mes_fil = eff_vol();
         maf_mes_fil = per_hour(maf_mes_fil);
     } else {
         maf_mes_fil = Interp_U16(maf_mes_fil, maf_mes, c_crlc_maf_mes_fil << 8);
     }
 
-    if (TST(lv_err_tps_det, 4) || TST(lv_amp_ad_rst, 13) || TST(lv_cat_diag_inh_1, 15) ||
-        TST(lv_err_tps_det, 10)) {
-        if (TST(lv_amp_ad_rst, 11)) {
+    if (FLAG(lv_err_tps_det) || FLAG(lv_err_tps_plaus_det) || FLAG(lv_isapwm_lih_act) ||
+        FLAG(lv_tps_noise_lih_act)) {
+        if (FLAG(lv_err_maf_det)) {
             Get_IP_Byte_Y_Axis(CAL_AT(ldpm_n_32_maf_tps_diag), n_32);
             maf_kgh_clc = Get_IP_Word_2D_Table(CAL_AT(ip_maf_tps_diag));
             maf_word = per_hour(maf_kgh_clc);

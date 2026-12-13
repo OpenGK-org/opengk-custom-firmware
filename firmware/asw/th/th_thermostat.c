@@ -91,7 +91,7 @@ void Diag_Thermostat(void)
             passed(1);
     } else {
         COUNT(t_act_th_diag);
-        if (TST(lv_pl, 2))
+        if (FLAG(lv_puc))
             COUNT(t_puc_th_diag);
         if (maf_kgh <= c_load_min_th_diag)
             COUNT(t_load_min_th_diag);
@@ -120,7 +120,7 @@ void Diag_Thermostat(void)
 
 void Calc_Thermostat_Diag_State(void)
 {
-    if (TST(obd_sf, 13))
+    if (FLAG(lv_dc))
         return;
     _putbit(0, m, 7);
     _putbit(0, b4, 14);

@@ -77,13 +77,13 @@ void Imob_Cmd_After_Exchange(void)
 {
     if (CMD == 0)
         return;
-    if (TST(smartra_comms_status, 14)) {
+    if (FLAG(lv_err_com_p2max_imob)) {
         if (ans_err_com_imob != 3)
             ans_err_com_imob = 2;
         if (READY > 0)
             CMD = 1;
     }
-    if (TST(smartra_comms_status, 13) || TST(smartra_comms_status, 15) || TST(lv_err_com_resp_imob, 0)) {
+    if (FLAG(lv_err_com_p1max_imob) || FLAG(lv_err_com_p4max_imob) || FLAG(lv_err_com_resp_imob)) {
         if (ans_err_com_imob != 3)
             ans_err_com_imob = 1;
         if (READY > 0)
@@ -93,7 +93,7 @@ void Imob_Cmd_After_Exchange(void)
         return;
     if (CMD == 0 || CMD == 3 || CMD == 4 || CMD == 6)
         return;
-    _putbit(1, lv_fmy_imob, 11);
+    PUTFLAG(1, lv_ans_not_imob);
     CMD = 4;
 }
 
@@ -141,14 +141,14 @@ void Imob_Cmd_Default(void)
 void Reset_lv_fmy_imob(void)
 {
     _putbit(0, lv_fmy_imob, 2);
-    _putbit(0, lv_fmy_imob, 1);
-    _putbit(0, imob_bw, 1);
-    _putbit(1, imob_bw, 8);
+    PUTFLAG(0, lv_lih_imob);
+    PUTFLAG(0, lv_ans_pos_imob);
+    PUTFLAG(1, lv_lock_imob);
 }
 
 void Imob_DTC_Fmy(void)
 {
-    _putbit(1, lv_fmy_imob, 14);
+    PUTFLAG(1, lv_not_plaus_data_imob);
     Imob_DTC_update_comms();
 }
 
@@ -182,7 +182,7 @@ static void unexpected(void)
     if (CODE == 0x15)
         STEP = 8;
     else
-        _putbit(1, lv_err_com_resp_imob, 0);
+        PUTFLAG(1, lv_err_com_resp_imob);
 }
 
 void _near SMARTRA_auth_step1_Init_arm(void)
@@ -232,7 +232,7 @@ void _near SMARTRA_proto_SendFrame3(void)
     if (!RX)
         return;
     if (FRAME != 2 && CODE != 0x15) {
-        _putbit(1, lv_err_com_resp_imob, 0);
+        PUTFLAG(1, lv_err_com_resp_imob);
         return;
     }
     FRAME = 2;
@@ -394,9 +394,9 @@ void _near SMARTRA_auth_step9_Nop(void)
 
 void SMARTRA_auth_protocol_sm(void)
 {
-    if (TST(smartra_comms_status, 14))
+    if (FLAG(lv_err_com_p2max_imob))
         U8(ans_err_com_imob) = 2;
-    if (TST(smartra_comms_status, 13) || TST(smartra_comms_status, 15) || TST(lv_err_com_resp_imob, 0))
+    if (FLAG(lv_err_com_p1max_imob) || FLAG(lv_err_com_p4max_imob) || FLAG(lv_err_com_resp_imob))
         U8(ans_err_com_imob) = 1;
     if (U8(ans_err_com_imob) == 2 || U8(ans_err_com_imob) == 1) {
         STEP = 9;
@@ -404,7 +404,7 @@ void SMARTRA_auth_protocol_sm(void)
         if (U8(imob_auth_state) < 3) {
             U8(imob_auth_state)++;
         } else {
-            U8(dtc_test_result) = U8(ans_err_com_imob) == 2 || TST(lv_fmy_imob, 11) ? 8 : 2;
+            U8(dtc_test_result) = U8(ans_err_com_imob) == 2 || FLAG(lv_ans_not_imob) ? 8 : 2;
             DTC_D();
         }
     }

@@ -75,7 +75,7 @@ static void dtc(unsigned char res)
 /* the battery high enough and the valve's diagnosis not inhibited */
 static _Bool enabled(void)
 {
-    return vb >= c_vb_diag_ivvt && !TST(lv_diag_trip_avl_ivvt, 1) && !TST(lv_cam_ad_di_ivvt, 4);
+    return vb >= c_vb_diag_ivvt && !FLAG(lv_err_lih_ivvt) && !FLAG(lv_trip_act_ivvt);
 }
 
 void Set_cam_dif_int_save_ivvt_in_1(void)
@@ -142,7 +142,7 @@ u8 _near IVVT_CamMeas_St0_Init(const unsigned *rec, unsigned m, unsigned s)
 {
     B(s, 0x16) = POS(rec);
     W(m, 0xDC) = t_dly_mes_ivvt;
-    _putbit(1, lv_cam_ad_di_ivvt, 4);
+    PUTFLAG(1, lv_trip_act_ivvt);
     W(m, 0xE0) = 1;
     return 0;
 }
@@ -153,8 +153,8 @@ u8 _near IVVT_CamMeas_St5_Done(const unsigned *rec, unsigned m, unsigned s)
     (void)m;
     (void)s;
     if (TRIP == 5) {
-        _putbit(0, lv_cam_ad_di_ivvt, 4);
-        _putbit(1, lv_cam_ad_di_ivvt, 5);
+        PUTFLAG(0, lv_trip_act_ivvt);
+        PUTFLAG(1, lv_trip_end_ivvt);
     }
     return 0;
 }
@@ -199,8 +199,8 @@ u8 _near IVVT_CamMeas_St4_Timeout(const unsigned *rec, unsigned m, unsigned s)
 
 void _near IVVT_CamMeas_Trip(void)
 {
-    if (TST(lv_cam_ad_di_ivvt, 4)) {
-        _putbit(0, lv_cam_ad_di_ivvt, 4);
+    if (FLAG(lv_trip_act_ivvt)) {
+        PUTFLAG(0, lv_trip_act_ivvt);
         TRIP = 0;
     }
 }
@@ -234,7 +234,7 @@ void IVVT_CamMeas_Dispatch(const unsigned *rec)
     unsigned s = ZS_U16(p_ivvt_cam_s);
     u8 r = 0;
 
-    if ((ST == 2 || ST == 4) && B(m, 0xE8) == 0 && !TST(lv_cam_ad_di_ivvt, 4)) {
+    if ((ST == 2 || ST == 4) && B(m, 0xE8) == 0 && !FLAG(lv_trip_act_ivvt)) {
         if (B(m, 0xE4) == 0) {
             W(s, 0x14) = 0;
             B(m, 0xE4) = 1;
@@ -256,7 +256,7 @@ void IVVT_CamMeas_Dispatch(const unsigned *rec)
     }
     B(m, 0xE3) = Diag_DTC_Cam_Dif_IVVT(r);
     r = 0;
-    if (!TST(lv_diag_trip_avl_ivvt, 7)) {
+    if (!FLAG(lv_diag_trip_avl_ivvt)) {
         IVVT_CamMeas_Trip();
     } else {
         switch (W(m, 0xE0)) {

@@ -37,14 +37,14 @@ void Imob_DTC_update_comms(void)
     if (TST(fmy, 4) || TST(fmy, 14))
         U8(dtc_test_result) = 8;
     DTC_Update_Immediate(dtc_rec_p1696__addr, DTC_DESC(DTC_ID_P1696));
-    _putbit(TST(dtc_status_work, 6), lv_can_bus_off_err, 0);
+    PUTFLAG(TST(dtc_status_work, 6), lv_data_imob_err);
     if (U8(dtc_done_p1696) & 0x20)
         U16(dtc_ncpl_5_) &= 0xFFFE;
 }
 
 void Imob_Ign_On(void)
 {
-    if (!TST(lv_conf_mis, 8))
+    if (!FLAG(lv_conf_imob))
         return;
     if (U8(imob_sdr_ctr) == 1) {
         U8(t_off_lih_imob) = U8(ctr_t_lih_imob);
@@ -59,7 +59,7 @@ void Imob_Ign_On(void)
         _putbit(0, bw, 2);
     U8(ctr_dly_secu_a_imob) = c_dly_secu_a_imob;
     _putbit(0, fmy, 13);
-    if ((TST(lv_ecu_err, 15) || TST(bw, 11) || TST(lv_im_acin, 3)) && !TST(fmy, 12) && !TST(bw, 2))
+    if ((FLAG(lv_com_imob_err) || TST(bw, 11) || TST(lv_im_acin, 3)) && !TST(fmy, 12) && !TST(bw, 2))
         _putbit(1, bw, 9);
     if (U16(ctr_lamp_imob) != 0)
         U16(tmr_imob_lamp) = 1;
@@ -97,7 +97,7 @@ void Imob_Ign_On(void)
 
 void Imob_Ign_Off(void)
 {
-    if (!TST(lv_conf_mis, 8))
+    if (!FLAG(lv_conf_imob))
         return;
     U8(t_on_lih_imob) = U8(ctr_t_lih_imob);
     _putbit(1, fmy, 15);
@@ -178,7 +178,7 @@ void Imob_SetFmy_2(void)
 {
     unsigned n = U16(ctr_lamp_imob);
 
-    if (n != 0 && TST(lv_ecu_stat, 9) && TST(lv_cdn_diag_maf_dif_ch_int, 11)) {
+    if (n != 0 && FLAG(lv_igk) && FLAG(lv_es)) {
         pwm(!(TST(fmy, 6) && (n & 1)));
         U16(ctr_lamp_imob)--;
         U16(tmr_imob_lamp) = 5;
@@ -197,7 +197,7 @@ void Imob_Ign_Delay(void)
         return;
     }
     U8(imob_inj_cut) = 0x0F;
-    if (TST(lv_conf_mis, 2))
+    if (FLAG(lv_conf_mis))
         U8(msk_inj_cyl_ok) = inh_iv_as | inh_iv_mis | 0x0F;
     else
         U8(msk_inj_cyl_ok) = inh_iv_as | U8(msk_cyl_igc_off) | 0x0F;

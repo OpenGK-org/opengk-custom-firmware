@@ -37,12 +37,12 @@ void Calc_TI_St_Rest(void)
                 _putbit(1, trim, 2);
                 pwl_dly_ctr++;
             }
-            fac = (unsigned)(TST(lv_conf_mis, 10)
+            fac = (unsigned)(FLAG(lv_conf_tcu_can)
                                  ? Get_IP_Byte_2D_Table(CAL_AT(ip_tipr_fac_st_es_at__tco))
                                  : Get_IP_Byte_2D_Table(CAL_AT(ip_tipr_fac_st_es__tco))) << 8;
         }
     }
-    cst = TST(lv_conf_mis, 10) ? Get_IP_Word_2D_Table(CAL_AT(ip_tipr_cst_at__tco))
+    cst = FLAG(lv_conf_tcu_can) ? Get_IP_Word_2D_Table(CAL_AT(ip_tipr_cst_at__tco))
                                : Get_IP_Word_2D_Table(CAL_AT(ip_tipr_cst__tco));
     tipr = Read_MulDiv_MD(Mul_Q15_Sat(Mul_U16_Hi(cst, fac), (unsigned)ti_as_0_ << 8), alti);
     tipr_bas = (unsigned long)tipr > 0x15553UL ? 0xFFFF

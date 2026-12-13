@@ -106,8 +106,8 @@ static void axes_n_iga(void)
 /* bit 13: protection wanted; 12: ramping ti_cop up; 11: ti_cop active */
 static void decide(void)
 {
-    if (!TST(lv_pl, 0)) {
-        if (TST(lv_cdn_diag_maf_dif_ch_int, 11) || TST(lv_pl, 4) || TST(lv_pl, 2)) {
+    if (!FLAG(lv_pl)) {
+        if (FLAG(lv_es) || FLAG(lv_st) || FLAG(lv_puc)) {
             ti_cop = 0;
             _putbit(0, er, 11);
             _putbit(0, er, 13);
@@ -158,7 +158,7 @@ void Calc_COP_IGA_TI(void)
         unsigned char vs_add;
         unsigned ti, lim;
 
-        vs_add = Get_IP_Byte_2D_Table_DWord_YByte(IP2D(TST(abs_def, 4) ? 0x50AC : 0x50A4), vs);
+        vs_add = Get_IP_Byte_2D_Table_DWord_YByte(IP2D(FLAG(lv_at) ? 0x50AC : 0x50A4), vs);
         Get_IP_Byte_Y_Axis(CAL_AT(sstm_n_1_8), n_32);
         Get_IP_Byte_X_Axis(CAL_AT(sst_lm_kf_ti_ks), maf_cyl);
         ti = Get_IP_Byte_3D_Table(CAL_AT(ip_ti_cop__n__maf));
@@ -209,7 +209,7 @@ void Calc_ECU_Diag_SF(void)
             ZS_U8(lv_sched_diag_inh) &= 0xFE;
     }
     DTC_Calc_Activation_MIL(0x20);
-    _putbit(TST(dtc_status_work, 6), lv_ecu_err, 3);
+    PUTFLAG(TST(dtc_status_work, 6), lv_ecu_err);
     if (ZS_U8(dtc_ecu_flags) & 0x20)
         ZS_U16(dtc_ncpl_4_) &= 0xFFF7;
 }
@@ -220,7 +220,7 @@ void Set_Conf_VS(void)
     Calc_Conf_CatEff();
     Set_Conf_MIL_FMY();
     if (c_conf_mis == 1)
-        _putbit(1, lv_conf_mis, 2);
+        PUTFLAG(1, lv_conf_mis);
     Calc_Conf_CP();
     DiagCP_Set_Config();
     Restore_Conf_AC();

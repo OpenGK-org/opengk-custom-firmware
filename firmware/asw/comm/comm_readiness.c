@@ -109,11 +109,11 @@ unsigned char Get_DTC_StatusBits(unsigned id)
    voltage outside the diagnosis' band */
 static unsigned char lam_ready(void)
 {
-    if (TST(lv_inh_int_puc_1, 1))
+    if (FLAG(lv_obd_inh_lam_1))
         return 1;
-    if (TST(lv_lam_lim_1_err, 11) && teg_dyn < c_temp_min_ls_up)
+    if (FLAG(lv_lsh_up_1_err) && teg_dyn < c_temp_min_ls_up)
         return 1;
-    if (TST(lv_lam_lim_1_err, 6) &&
+    if (FLAG(lv_vls_up_1_stk_err) &&
         (lam_bank_1_ls_up_vls_up < c_vls_afr_min_diag || lam_bank_1_ls_up_vls_up >= c_vls_afl_max_diag))
         return 1;
     return 0;
@@ -178,9 +178,9 @@ void OBD_Readiness_Grp2(unsigned id)
 
 void OBD_Readiness_Grp3(void)
 {
-    if (TST(obd_sf, 13))
+    if (FLAG(lv_dc))
         return;
-    _putbit(1, obd_sf, 13);
+    PUTFLAG(1, lv_dc);
     if (ready_dc_ctr != 0xFF)
         ready_dc_ctr++;
     obd_sf &= 0xFFFC;

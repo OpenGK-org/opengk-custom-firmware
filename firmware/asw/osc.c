@@ -69,36 +69,36 @@ void OBD_Set_SysFlags(void)
         return;
 
     if (TST(lv_conf_mis, 4))
-        _putbit((acc & 8) || TST(obd_sf, 3) || (tcu & 8) || TST(lv_er_carb_b4, 4), obd_sf, 8);
+        _putbit((acc & 8) || TST(obd_sf, 3) || (tcu & 8) || FLAG(lv_mis_state_a), obd_sf, 8);
     else
         _putbit(0, obd_sf, 8);
-    _putbit(0, obd_sf, 14);
-    if (!TST(lv_ecu_stat, 9)) {
+    PUTFLAG(0, lv_mil_on);
+    if (!FLAG(lv_igk)) {
         mil(0);
         _putbit(0, obd_sf, 12);
-    } else if (TST(lv_cdn_diag_maf_dif_ch_int, 11)) {
+    } else if (FLAG(lv_es)) {
         mil(1);
-        _putbit(1, obd_sf, 14);
+        PUTFLAG(1, lv_mil_on);
         _putbit(1, obd_sf, 12);
     } else {
         _putbit(0, obd_sf, 12);
         if (!TST(lv_conf_mis, 4)) {
             if (acc != 0 || (tcu & 8)) {
                 mil(1);
-                _putbit(1, obd_sf, 14);
+                PUTFLAG(1, lv_mil_on);
             } else {
                 mil(0);
             }
         } else if (TST(obd_sf, 3) || (tcu & 0x10)) {
             /* blinking */
             mil(!TST(state_out_fault, 12));
-            _putbit(1, obd_sf, 14);
-            _putbit(1, obd_sf, 15);
+            PUTFLAG(1, lv_mil_on);
+            PUTFLAG(1, lv_mil_flash);
         } else {
-            _putbit(0, obd_sf, 15);
-            if ((acc & 8) || (tcu & 8) || TST(lv_er_carb_b4, 4)) {
+            PUTFLAG(0, lv_mil_flash);
+            if ((acc & 8) || (tcu & 8) || FLAG(lv_mis_state_a)) {
                 mil(1);
-                _putbit(1, obd_sf, 14);
+                PUTFLAG(1, lv_mil_on);
             } else {
                 mil(0);
             }
@@ -140,7 +140,7 @@ void Calc_Drv0_Er_Osc(void)
 {
     unsigned char seg = 1U << (seg_nr_er & 15);
 
-    if (TST(lv_cdn_diag_maf_dif_ch_int, 11))
+    if (FLAG(lv_es))
         return;
 
     /* a misfire on an active cylinder opens the window */
@@ -154,7 +154,7 @@ void Calc_Drv0_Er_Osc(void)
             _putbit(0, carb, 10);
     }
 
-    if (n_32 >= c_crk_n_max_osc || TST(lv_cam_err, 8) || TST(lv_cam_err, 7) ||
+    if (n_32 >= c_crk_n_max_osc || FLAG(lv_mwss_err) || FLAG(lv_vs_err) ||
         crk_vs_n_ratio_osc <= c_crk_vs_n_ratio_osc) {
         drv0_er_sum_osc = 0;
         THD(seg_nr_er) = 0xFFFF;
@@ -215,7 +215,7 @@ void Calc_ER_Adapt_State(void)
     _putbit(1, carb, 12);
     _putbit(Calc_ER_Adapt_Precond(), carb, 11);
     heat = TST(lv_lam_fd2c, 15);
-    ch = TST(lv_ch, 4);
+    ch = FLAG(lv_ti_ch);
     if (!heat && !ch) {
         er_ad_state = TST(carb, 11) ? 3 : 0;
         _putbit(0, carb, 13);

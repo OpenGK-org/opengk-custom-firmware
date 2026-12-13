@@ -63,7 +63,7 @@ void DiagCP_Precond(void)
         _putbit(0, err2, 7);
         _putbit(0, err2, 8);
         _putbit(0, err2, 9);
-        _putbit(0, lv_act_diagcps, 3);
+        PUTFLAG(0, lv_act_diagcps);
         _putbit(0, err2, 10);
         intr_state_diagcp = 0;
         Queue_DiagCP_Task_Group();

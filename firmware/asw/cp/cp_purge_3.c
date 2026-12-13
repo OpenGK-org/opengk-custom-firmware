@@ -70,7 +70,7 @@ void CanPurge_SetAct_3(void)
 {
     CanPurge_State_Ctl();
     EvapEmission_Duration_TCP();
-    if (TST(act, 5) && !TST(lv_fcut_fast, 11))
+    if (TST(act, 5) && !FLAG(lv_wait_ramp_open_cp))
         CanPurge_Calc_Limits();
     else
         _putbit(0, act, 11);
@@ -80,7 +80,7 @@ void CanPurge_SetAct_3(void)
    start and the cut-off conditions; otherwise everything is reset */
 void _near CanPurge_State_Ctl(void)
 {
-    if (TST(lv_ast, 2) || TST(lv_cdn_diag_maf_dif_ch_int, 11) || TST(lv_pl, 4) ||
+    if (FLAG(lv_ast) || FLAG(lv_es) || FLAG(lv_st) ||
         t_ast <= t_ast_min || tco < c_tco_min_cp) {
         _putbit(0, act, 5);
         _putbit(0, act, 6);
@@ -145,9 +145,9 @@ void _near EvapEmission_Duration_TCP(void)
         t_cp++;
         if (t_cp >= t_cp_ad_1) {
             cp_t_state = 2;
-            _putbit(0, lv_fcut_fast, 7);
-            _putbit(0, lv_fcut_fast, 9);
-            _putbit(0, lv_fcut_fast, 8);
+            PUTFLAG(0, lv_ramp_open_end);
+            PUTFLAG(0, lv_max_purge_end);
+            PUTFLAG(0, lv_ramp_close_end);
             _putbit(0, act, 13);
             t_cp = 0;
             t_cp_ad_1 = 0;
@@ -168,7 +168,7 @@ void _near CanPurge_Calc_Limits(void)
     int m, inh;
 
     if (TST(state_out_act, 13) && !TST(act, 15))
-        _putbit(0, lv_fcut_fast, 10);
+        PUTFLAG(0, lv_norm_purge_end_1);
     _putbit(TST(state_out_act, 13), act, 15);
     Get_IP_Byte_Y_Axis(CAL_AT(ldpm_n_32_ip_rel_flow_min_cps), n_32);
     Get_IP_Byte_X_Axis(CAL_AT(ldpm_maf_ip_rel_flow_min_cps), ZS_U8(maf_word_byte_1_));
@@ -177,39 +177,39 @@ void _near CanPurge_Calc_Limits(void)
     Get_IP_Byte_Y_Axis(CAL_AT(ldpm_tia_ip_ti_lam_max_cp), tia);
     m = ofs(Get_IP_Word_2D_Table(CAL_AT(ip_ti_lam_max_cp__tia)));
     if ((m < lam_bank_1_lam_up_ti_lam || lam_bank_1_lam_up_ti_lam < c_ti_lam_min_cp) &&
-        !TST(lv_act_diagcps, 3)) {
+        !FLAG(lv_act_diagcps)) {
         HOLD_7();
         return;
     }
     _putbit(0, act, 7);
-    inh = pat_inh_iv != 0 || TST(lv_pl, 2);
-    if (inh || TST(lv_cp_set_close, 7) || TST(lv_act_diagcps, 3) || TST(lv_fcut_fast, 8) ||
+    inh = pat_inh_iv != 0 || FLAG(lv_puc);
+    if (inh || TST(lv_cp_set_close, 7) || FLAG(lv_act_diagcps) || FLAG(lv_ramp_close_end) ||
         prs_cps < c_prs_max_1_cps || (cp_state == 1 && prs_cps < c_prs_max_2_cps) ||
         fuel_lim == 0 || flow_lim == 0) {
         if (inh && cp_norm_deac_state == 2 && cp_t_state == 3) {
-            _putbit(1, lv_fcut_fast, 10);
+            PUTFLAG(1, lv_norm_purge_end_1);
             cl_mmv_norm_purge_end = cl_mmv;
         }
         HOLD_8();
         return;
     }
     _putbit(0, act, 8);
-    if ((cp_t_state == 3 && (cp_state == 1 || cp_state == 2)) || TST(lv_inh_int_puc_1, 5) ||
-        (carrier & 0x10) || (TST(lv_cdn_diag_maf_dif_ch_int, 14) && tia < c_tia_min_cp)) {
+    if ((cp_t_state == 3 && (cp_state == 1 || cp_state == 2)) || FLAG(lv_obd_auth_cp_close_1) ||
+        (carrier & 0x10) || (FLAG(lv_is) && tia < c_tia_min_cp)) {
         HOLD_9();
         return;
     }
     _putbit(0, act, 9);
     _putbit(1, act, 6);
-    if (TST(lv_inh_int_puc_1, 6) || !(carrier & 1) || (carrier & 8) || (carrier & 4) ||
+    if (FLAG(lv_obd_auth_cp_min_1) || !(carrier & 1) || (carrier & 8) || (carrier & 4) ||
         conf_cp == 1) {
         HOLD_10();
         return;
     }
     _putbit(0, act, 10);
-    if (TST(lv_fcut_fast, 7)) {
+    if (FLAG(lv_ramp_open_end)) {
         _putbit(0, act, 11);
-        if (TST(lv_fcut_fast, 9)) {
+        if (FLAG(lv_max_purge_end)) {
             _putbit(0, act, 12);
             _putbit(1, act, 13);
         } else {
@@ -217,7 +217,7 @@ void _near CanPurge_Calc_Limits(void)
         }
         return;
     }
-    if (!TST(lv_cp_set_close, 4)) {
+    if (!FLAG(lv_lam_mv_ok)) {
         HOLD_8();
         return;
     }
@@ -234,7 +234,7 @@ void _near CanPurge_Calc_Limits(void)
         return;
     }
     Get_IP_Byte_Y_Axis(CAL_AT(ldpm_n_32_ip_maf_cp_bol), n_32);
-    if (TST(lv_cam_ad_di_ivvt, 8) && n_32 < c_n_cp_tol && n_32 > c_n_cp_bol &&
+    if (FLAG(lv_n_maf_dyw) && n_32 < c_n_cp_tol && n_32 > c_n_cp_bol &&
         prs_cps > c_prs_max_3_cps &&
         Get_IP_Byte_2D_Table(CAL_AT(ip_maf_cp_tol__n_32)) > ZS_U8(maf_word_byte_1_) &&
         Get_IP_Byte_2D_Table(CAL_AT(ip_maf_cp_bol__n_32)) < ZS_U8(maf_word_byte_1_)) {

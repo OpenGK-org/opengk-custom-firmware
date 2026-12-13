@@ -18,7 +18,7 @@
 void Calc_N_SP_IS_MAX(void)
 {
     n_sp_is_max = n_sp_is + c_n_dif_max_is;
-    if (TST(lv_cdn_diag_maf_dif_ch_int, 14))
+    if (FLAG(lv_is))
         n_sp_is_max = Sub_Floor0_S16(n_sp_is_max,
                                      Mul_S16_Hi(n_dif_mmv, (unsigned)c_n_dif_fac << 8));
 }
@@ -39,7 +39,7 @@ void NVM_Save_s5b2(void)
 
 void Restore_TQ_Dif_IS_Ad(void)
 {
-    if ((TST(lv_pl, 12) && conf_ad_rst != 0) || TST(lv_ecu_stat, 2) ||
+    if ((FLAG(lv_vb_off_act) && conf_ad_rst != 0) || TST(lv_ecu_stat, 2) ||
         NVM_U16(0x5C4) != nvm_sum(0x5B2, 0x12)) {
         Reset_TQ_Dif_IS_Ad();
         return;

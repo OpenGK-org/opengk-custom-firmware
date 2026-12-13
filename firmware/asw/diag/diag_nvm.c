@@ -134,7 +134,7 @@ void Calc_ECU_Diag_SF_2(void)
     NVM_Save_s3da();
     Backup_ER_Adapt();
     DTC_Calc_Activation_MIL(0x40);
-    _putbit(TST(dtc_status_work, 6), lv_ecu_err, 3);
+    PUTFLAG(TST(dtc_status_work, 6), lv_ecu_err);
     if (ZS_U8(dtc_ecu_flags) & 0x20)
         ZS_U16(dtc_ncpl_4_) &= 0xFFF7;
     NVM_Save_s210();
@@ -147,7 +147,7 @@ void Calc_ECU_Diag_SF_2(void)
 void Set_PL_Flags(void)
 {
     if (c_conf_nvmy_rst == 1)
-        _putbit(1, lv_pl, 14);
+        PUTFLAG(1, lv_conf_nvmy_rst);
 }
 
 void Set_Conf_Ad_Rst(void)

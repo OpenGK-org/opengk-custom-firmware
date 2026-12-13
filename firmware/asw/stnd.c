@@ -33,7 +33,7 @@ void Calc_Ratio_TQI_Bas_Stnd(void)
     unsigned q;
     unsigned char d;
 
-    if (TST(lv_cdn_diag_maf_dif_ch_int, 11) || TST(lv_pl, 4))
+    if (FLAG(lv_es) || FLAG(lv_st))
         return;
     q = ratio(amp, c_amp_ratio_tqi_bas_max_stnd);
     r1 = q > 0xFF ? 0xFF : (unsigned char)q;
@@ -60,7 +60,7 @@ void Calc_Ratio_TQI_Max_Stnd(void)
     r2_inter = 0x80;
     r1 = 0x80;
     ratio_tqi_bas_max_stnd = 0x80;
-    if ((TST(lv_pl, 12) && conf_ad_rst != 0) || TST(lv_ecu_stat, 2) ||
+    if ((FLAG(lv_vb_off_act) && conf_ad_rst != 0) || TST(lv_ecu_stat, 2) ||
         NVM_U16(0x5DA) != nvm_sum(0x5D8, 2)) {
         Set_ratio_tqi_bas_max_stnd_2();
         return;

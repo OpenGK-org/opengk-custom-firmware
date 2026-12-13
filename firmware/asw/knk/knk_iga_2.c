@@ -33,8 +33,8 @@ void Calc_Knk_Ad_Ast(void)
     else if (c_t_knk_ad_ast <= t_ast)
         on = 1;
     else
-        on = !TST(lv_cdn_diag_maf_dif_ch_int, 14) && !TST(lv_pl, 1) && !TST(lv_pl, 2);
-    _putbit(on, lv_cam_ad_avl_nvmy_ivvt, 14);
+        on = !FLAG(lv_is) && !FLAG(lv_pu) && !FLAG(lv_puc);
+    PUTFLAG(on, lv_knk_ad_rd_ena);
 }
 
 static unsigned char lim80(unsigned char v)
@@ -47,7 +47,7 @@ void Calc_IGA_Ad2_Knk(void)
     unsigned long lin;
     unsigned i;
 
-    if ((TST(lv_pl, 12) && conf_ad_rst != 0) || TST(lv_ecu_stat, 2) ||
+    if ((FLAG(lv_vb_off_act) && conf_ad_rst != 0) || TST(lv_ecu_stat, 2) ||
         nvm_sum(0x0E, 0xF2) != NVM_U16(0x100)) {
         Init_IGA_Knk_Adapt();
         return;

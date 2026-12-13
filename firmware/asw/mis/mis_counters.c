@@ -28,7 +28,7 @@ void Calc_Mis_Inh_IV(void) __asm__("CALC_MIS_INH_IV");
 #define B4 lv_er_carb_b4
 #define CNT_A ((unsigned *)mis_a_0___addr)
 #define CNT_B ((unsigned *)mis_b_0___addr)
-#define ACT_OFF (TST(lv_act_diagcps, 15) && !TST(lv_carb_err, 9))
+#define ACT_OFF (FLAG(lv_er_fdout) && !FLAG(lv_state_crk_osc))
 
 /* cylinder c's misfire DTC (its status into lv_ecu_err bit 7 + c) */
 #define CYL_DTC(c, done) do { \
@@ -48,7 +48,7 @@ void Calc_Mis_Inh_IV(void) __asm__("CALC_MIS_INH_IV");
 /* the valves allowed to inject (with: the misfire's inhibitions) */
 static void inj_mask(int with)
 {
-    if (TST(lv_conf_mis, 2))
+    if (FLAG(lv_conf_mis))
         U8(msk_inj_cyl_ok) = inh_iv_as | (with ? U8(inh_iv_mis) : 0) | U8(imob_inj_cut);
     else
         U8(msk_inj_cyl_ok) = inh_iv_as | U8(msk_cyl_igc_off) | U8(imob_inj_cut);
@@ -56,7 +56,7 @@ static void inj_mask(int with)
 
 void Init_Misfire_Counters(void)
 {
-    if (!TST(lv_conf_mis, 2))
+    if (!FLAG(lv_conf_mis))
         return;
     U16(mis_nr_tdc_a) = 0;
     U16(mis_nr_tdc_b) = 2;
@@ -197,16 +197,16 @@ static void window_b(void)
 
     if (U8(ctr_mis_b_startup) < 4) {
         U8(ctr_mis_b_startup)++;
-    } else if (TST(obd_sf, 13)) {
+    } else if (FLAG(lv_dc)) {
         Eval_DTC_Status(0x47);
         Eval_DTC_Status(0x48);
         Eval_DTC_Status(0x49);
         Eval_DTC_Status(0x4A);
     }
     if (TST(B4, 3))
-        thd = TST(lv_conf_mis, 10) ? c_mis_b4_thd_at : c_mis_b4_thd;
+        thd = FLAG(lv_conf_tcu_can) ? c_mis_b4_thd_at : c_mis_b4_thd;
     else
-        thd = TST(lv_conf_mis, 10) ? c_mis_b1_thd_at : c_mis_b1_thd;
+        thd = FLAG(lv_conf_tcu_can) ? c_mis_b1_thd_at : c_mis_b1_thd;
     if (thd < U16(mis_sum_b)) {
         worst = ArgMax_U16_Arr(CNT_B, 4);
         if (U8(ctr_mis_b) != 0xFF) {
@@ -244,14 +244,14 @@ static void window_b(void)
 
 void Calc_Mis_Rate_Err(void)
 {
-    if (!TST(lv_cdn_diag_maf_dif_ch_int, 11)) {
+    if (!FLAG(lv_es)) {
         unsigned lo = U16(mis_nr_tdc_er), hi = U16(mis_nr_tdc_er_hi);
 
         U16(tmp32_lo) = lo;
         U16(tmp32_hi) = hi;
         U16(mis_nr_tdc_er_hw) = U16(tmp32_hi);
         U16(mis_nr_tdc_er_lw) = U16(tmp32_lo);
-        if (!TST(lv_act_diagcps, 15) && U8(er_igc_dur_iv_sum) >= 0x32) {   /* a misfire counted */
+        if (!FLAG(lv_er_fdout) && U8(er_igc_dur_iv_sum) >= 0x32) {   /* a misfire counted */
             unsigned char f, s;
 
             Get_IP_Byte_Y_Axis(CAL_AT(sst_n_kf_wf_auss_a), U16(mis_crank_seg) >> 5);
@@ -274,9 +274,9 @@ void Calc_Mis_Rate_Err(void)
             window_b();
         Diag_DTC_Mis();
     }
-    _putbit((lv_cam_err & 0x006C) || (lv_dur_igc_0_err & 0x000F) || (lv_cps_err & 0x0060) || !TST(lv_ecu_stat, 12),
+    _putbit((lv_cam_err & 0x006C) || (lv_dur_igc_0_err & 0x000F) || (lv_cps_err & 0x0060) || !FLAG(lv_cdn_vb_obd2),
             B4, 6);
-    _putbit((lv_cam_err & 0x006C) || TST(lv_carb_err, 9) || !TST(lv_ecu_stat, 12) || TST(lv_diag_trip_avl_ivvt, 4)
+    _putbit((lv_cam_err & 0x006C) || FLAG(lv_state_crk_osc) || !FLAG(lv_cdn_vb_obd2) || FLAG(lv_slv_ivvt_l_in_1_err)
             || TST(B4, 8), B4, 7);
 }
 
@@ -293,10 +293,10 @@ void Calc_Mis_Inh_IV(void)
 
 void Diag_DTC_T_Seg(void)
 {
-    if (TST(lv_act_diagcps, 13))
+    if (FLAG(lv_seg_ad_lim))
         result = 1;
     DTC_Update_Debounced(dtc_rec_t_seg__addr, DTC_DESC(DTC_ID_T_SEG), c_abc_inc_t_seg_diag, c_abc_max_t_seg_diag);
-    _putbit(TST(dtc_status_work, 6), lv_ecu_err, 5);
+    PUTFLAG(TST(dtc_status_work, 6), lv_seg_t_ad_err);
     if (U8(dtc_done_t_seg) & 0x20)
         U16(dtc_ncpl_4_) &= 0xFFDF;
 }
@@ -304,12 +304,12 @@ void Diag_DTC_T_Seg(void)
 /* two or more cylinders misfiring */
 void Diag_DTC_Mis(void)
 {
-    unsigned char n = TST(lv_ecu_err, 7) + TST(lv_ecu_err, 8) + TST(lv_ecu_err, 9) + TST(lv_ecu_err, 10);
+    unsigned char n = FLAG(lv_mis_0_err) + FLAG(lv_mis_1_err) + FLAG(lv_mis_2_err) + FLAG(lv_mis_3_err);
 
     if (n >= 2)
         result = 1;
     DTC_Update_Immediate(dtc_rec_mis__addr, DTC_DESC(DTC_ID_MIS));
-    _putbit(TST(dtc_status_work, 6), lv_ecu_err, 6);
+    PUTFLAG(TST(dtc_status_work, 6), lv_mis_mpl_err);
     if (U8(dtc_done_mis) & 0x20)
         U16(dtc_ncpl_4_) &= 0xFFBF;
 }

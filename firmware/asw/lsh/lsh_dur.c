@@ -55,7 +55,7 @@ void _near LSH_Up_St1_Warming(void)
 {
     if (T > c_t_lsh_rise)
         STATE = 3;
-    else if (T > c_t_lsh_temp_thd && !TST(lv_maf_puls, 13))
+    else if (T > c_t_lsh_temp_thd && !FLAG(lv_teg_min_thd))
         STATE = 2;
 }
 
@@ -73,7 +73,7 @@ void _near LSH_Up_St5_Vb_High(void)
 /* state 2: the sensor cold again */
 void _near LSH_Up_St2_Hot(void)
 {
-    if (TST(lv_maf_puls, 13)) {
+    if (FLAG(lv_teg_min_thd)) {
         STATE = 1;
         T = 0;
     }

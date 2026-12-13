@@ -30,9 +30,9 @@ void Set_ctr_cyc_cle_slv_ivvt(void)
 /* the request: condition bit 11, cycles left and the trip bit 14 */
 static int cle_cdn(void)
 {
-    return TST(lv_cdn_diag_maf_dif_ch_int, 11) &&
+    return FLAG(lv_es) &&
            ctr_cyc_cle_slv_ivvt <= c_ctr_cyc_cle_slv_ivvt &&
-           TST(lv_diag_trip_avl_ivvt, 14);
+           FLAG(lv_ena_cle_slv_ivvt);
 }
 
 /* Once requested, the PWM starts after a delay from the request (the
@@ -47,24 +47,24 @@ void IVVT_OCV_CleanSlv(void)
     if (cle_req == 0) {
         if (cle_cdn()) {
             cle_req = 1;
-            _putbit(0, lv_act_cle_slv_ivvt, 1);
+            PUTFLAG(0, lv_dly_cle_slv_ivvt);
             ctr_step_cle_slv_ivvt = 1;
         }
     } else if (!cle_cdn()) {
-        _putbit(0, lv_act_cle_slv_ivvt, 0);
+        PUTFLAG(0, lv_act_cle_slv_ivvt);
         cle_req = 0;
     }
     if (cle_req == 0)
         return;
-    if (!TST(lv_act_cle_slv_ivvt, 1)) {
-        _putbit(1, lv_act_cle_slv_ivvt, 1);
+    if (!FLAG(lv_dly_cle_slv_ivvt)) {
+        PUTFLAG(1, lv_dly_cle_slv_ivvt);
         t_st_cle_slv_ivvt = t_dly_mes_ivvt;
-    } else if (!TST(lv_act_cle_slv_ivvt, 0)) {
+    } else if (!FLAG(lv_act_cle_slv_ivvt)) {
         d = t_dly_mes_ivvt - t_st_cle_slv_ivvt;
-        if (TST(lv_ecu_stat, 9) ? d >= c_t_dly_st_cle_slv_ivvt : d >= c_t_dly_pwl_cle_slv_ivvt)
-            _putbit(1, lv_act_cle_slv_ivvt, 0);
+        if (FLAG(lv_igk) ? d >= c_t_dly_st_cle_slv_ivvt : d >= c_t_dly_pwl_cle_slv_ivvt)
+            PUTFLAG(1, lv_act_cle_slv_ivvt);
     }
-    if (!TST(lv_act_cle_slv_ivvt, 0))
+    if (!FLAG(lv_act_cle_slv_ivvt))
         return;
     ivvtpwm_cle_slv = (unsigned char)Mul_S16_Q7_Sat(
         (unsigned char)Get_Byte_2D_Table_DWord_YByte(IP_PWM_CLE, ctr_step_cle_slv_ivvt),

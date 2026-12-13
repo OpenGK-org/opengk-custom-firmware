@@ -10,6 +10,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "bits.h"
 #include "cal.h"
 #include "rt.h"
 #include "asw/asw.h"
@@ -44,13 +45,13 @@ void Calc_Diag_Vb_Window(void)
 {
     if (diag_inh)
         return;
-    _putbit(vb >= c_vb_min_diag && v_igk >= c_vb_min_diag && vb <= c_vb_max_diag &&
-            v_igk <= c_vb_max_diag, sched_flags2, 14);
+    PUTFLAG(vb >= c_vb_min_diag && v_igk >= c_vb_min_diag && vb <= c_vb_max_diag &&
+            v_igk <= c_vb_max_diag, lv_cdn_vb_min_diag);
 }
 
 unsigned char Clr_Diag_fd62_RetStatus(void)
 {
-    _putbit(0, sched_flags2, 14);
+    PUTFLAG(0, lv_cdn_vb_min_diag);
     return diag_inh;
 }
 
@@ -61,10 +62,10 @@ void Ign_On_Init(void)
         return;
     Calc_Inj_Pattern();
     SMARTRA_tx_begin();
-    _putbit(0, smartra_comms_status, 13);
-    _putbit(0, smartra_comms_status, 14);
-    _putbit(0, smartra_comms_status, 15);
-    _putbit(0, lv_err_com_resp_imob, 0);
+    PUTFLAG(0, lv_err_com_p1max_imob);
+    PUTFLAG(0, lv_err_com_p2max_imob);
+    PUTFLAG(0, lv_err_com_p4max_imob);
+    PUTFLAG(0, lv_err_com_resp_imob);
     ZS_U16(smartra_byte_timer) = 0;
     ZS_U8(smartra_comms_phase) = 1;
     Imob_Ign_On();

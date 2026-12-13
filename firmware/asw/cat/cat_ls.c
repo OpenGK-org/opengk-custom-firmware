@@ -42,14 +42,14 @@ void Calc_Cat_Temp_Dly(void)
 {
     unsigned b = ZS_U16(p_lam_bank1);
 
-    if (!TST(lv_inh_int_puc_1, 3) && ZS_U16(temp_cat_word) > c_temp_cat_dly_puc_min && W(0x106) == 4 &&
+    if (!FLAG(lv_inh_int_puc_1) && ZS_U16(temp_cat_word) > c_temp_cat_dly_puc_min && W(0x106) == 4 &&
         (W(0x66) > c_maf_int_puc_min || W(0x64) > 0)) {
         _putbit(1, CAT, 14);
     } else {
         _putbit(0, CAT, 14);
         W(0x64) = 0;
     }
-    if (TST(lv_pl, 2)) {
+    if (FLAG(lv_puc)) {
         /* part load: integrate the air mass */
         if (!TST(CAT, 15)) {
             _putbit(1, CAT, 15);
@@ -91,7 +91,7 @@ void Calc_Cat_Temp_Dly(void)
             W(0x64) = Sat_Sub_U16(W(0x64), d);
         }
         Get_IP_Word_Y_Axis(CAL_AT(ldp_maf_kgh_ip_t_dly_puc), maf_kgh);
-        if (TST(lv_inh_fsd_cp, 12) && !TST(lv_cam_ad_di_ivvt, 6))
+        if (FLAG(lv_purge_vld_pue_ls_down) && !FLAG(lv_t_dly_ad_done))
             W(0x62) = Get_IP_Word_2D_Table(CAL_AT(ip_t_dly_puc_pue__maf_kgh));
         else
             W(0x62) = Get_IP_Word_2D_Table(CAL_AT(ip_t_dly_puc__maf_kgh));

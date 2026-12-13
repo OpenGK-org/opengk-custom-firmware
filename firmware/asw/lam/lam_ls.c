@@ -62,10 +62,10 @@ void Reset_LS_Up(void)
     _putbit(0, ctl2, 11);
     CARRIER = 0;
     ZS_U16(tmr_ls_ready) = 0;
-    _putbit(0, lv_cp_set_close, 11);
+    PUTFLAG(0, lv_dly_ls_ready);
     ZS_U16(tmr_ls_up_carrier) = 0;
     ZS_U16(tmr_ls_tco_st) = 0;
-    _putbit(0, lv_cp_set_close, 12);
+    PUTFLAG(0, lv_t_min_ls);
 }
 
 void CanPurge_Set_Close_4(void)
@@ -73,11 +73,11 @@ void CanPurge_Set_Close_4(void)
     if (conf_lam == 0)
         return;
     ZS_U16(tmr_ls_ready) = c_t_dly_ls_ready;
-    _putbit(0, lv_cp_set_close, 11);
+    PUTFLAG(0, lv_dly_ls_ready);
     ZS_U16(tmr_lsh_up_ready) = 1;
     _putbit(0, lv_cp_set_close, 13);
     ZS_U16(tmr_ls_tco_st) = Get_IP_Word_2D_Table_DWord_YByte(IP2D(ip2d_t_min_ls__near), tco_st);
-    _putbit(0, lv_cp_set_close, 12);
+    PUTFLAG(0, lv_t_min_ls);
 }
 
 void Acq_LS_Up_Voltage(void)
@@ -95,7 +95,7 @@ void Calc_LS_Up_Amplitude(void)
     if (!TST(lv_err_com_resp_imob, 5))
         W(0x6A) = ADC_VLS;
     B(0x6C) = W(0x6A) >> 2;
-    if (TST(lv_cdn_diag_maf_dif_ch_int, 11) || !TST(lv_pl, 9)) {
+    if (FLAG(lv_es) || !FLAG(lv_st_end)) {
         W(0x7E) = 0;
         return;
     }
@@ -121,7 +121,7 @@ void Calc_LS_Up_Amplitude(void)
             W(0x80) = a;
     }
 
-    if (TST(lv_pl, 2)) {
+    if (FLAG(lv_puc)) {
         W(0x7E) = 0;
     } else {
         /* the envelopes, each filtered fast towards the signal */

@@ -23,13 +23,13 @@ void ClrBits_lv_er_carb_b4(void)
 /* bit 8 clears after 300 (t_ast) with lv_pl bit 9; bit 9 says it was set */
 void Set_lv_er_carb_b4(void)
 {
-    if (!TST(lv_ecu_stat, 9))
+    if (!FLAG(lv_igk))
         return;
     if (!TST(b4, 8)) {
         _putbit(1, b4, 9);
         return;
     }
-    if (!TST(lv_pl, 9) || t_ast < 300)
+    if (!FLAG(lv_st_end) || t_ast < 300)
         return;
     _putbit(0, b4, 8);
     _putbit(1, b4, 9);

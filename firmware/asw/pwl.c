@@ -30,7 +30,7 @@ static void uncount(void)
 
 void Calc_ISA_PWL_State(void)
 {
-    if (!TST(lv_ecu_stat, 9) && TST(lv_cdn_diag_maf_dif_ch_int, 11) && c_lgrd_isa_pwl != 0) {
+    if (!FLAG(lv_igk) && FLAG(lv_es) && c_lgrd_isa_pwl != 0) {
         Calc_ISA_PWL();
     } else if (TST(knk, 6)) {
         _putbit(0, knk, 6);

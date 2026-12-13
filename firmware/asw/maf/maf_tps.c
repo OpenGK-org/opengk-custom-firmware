@@ -26,14 +26,14 @@
 static void dtc_maf_range(void)
 {
     DTC_Update_Debounced(dtc_rec_maf__addr, DTC_DESC(DTC_ID_MAF), c_abc_inc_maf, c_abc_max_maf);
-    _putbit(TST(dtc_status_work, 6), lv_cam_err, 2);
+    PUTFLAG(TST(dtc_status_work, 6), lv_maf_err);
     if (ZS_U8(dtc_done_maf) & 0x20)
         ZS_U16(dtc_ncpl_0_) &= 0xFFFB;
 }
 
 static void either_dtc(void)
 {
-    _putbit(TST(lv_cam_err, 3) || TST(lv_cam_err, 1), amp, 14);
+    _putbit(FLAG(lv_maf_plaus_err) || FLAG(lv_tps_plaus_err), amp, 14);
 }
 
 void Reset_sum_maf_tps_plaus_diag_2(void)
@@ -51,9 +51,9 @@ void Reset_sum_maf_tps_plaus_diag_2(void)
 
 void Diag_MAF_Sensor(void)
 {
-    if (TST(lv_ecu_stat, 9) && !TST(lv_cdn_diag_maf_dif_ch_int, 11) && !TST(lv_pl, 4) &&
-        TST(lv_ecu_stat, 11) &&
-        !(ZS_U8(res_isa_2) == 2 && TST(lv_dur_igc_0_err, 14) && (ZS_U8(res_isa_1) == 4 || ZS_U8(res_isa_1) == 1))) {
+    if (FLAG(lv_igk) && !FLAG(lv_es) && !FLAG(lv_st) &&
+        FLAG(lv_cdn_vb_obd1) &&
+        !(ZS_U8(res_isa_2) == 2 && FLAG(lv_isa_2_err) && (ZS_U8(res_isa_1) == 4 || ZS_U8(res_isa_1) == 1))) {
         if (maf_kgh_mes > c_maf_max_diag) {
             ZS_U8(dtc_test_result) = 1;
             dtc_maf_range();
@@ -84,12 +84,12 @@ static int ratio_out(void)
 
 void Diag_MAF_TPS_Ratio(void)
 {
-    if (n_32 <= c_n_min_ratio_chk || !TST(lv_ecu_stat, 12)) {
+    if (n_32 <= c_n_min_ratio_chk || !FLAG(lv_cdn_vb_obd2)) {
         _putbit(0, err2, 2);
-    } else if (TST(lv_cps_err, 5) || TST(lv_cps_err, 6) || TST(lv_err_tps_det, 4) || TST(amp, 11) ||
-               TST(lv_dur_igc_0_err, 13) || TST(lv_dur_igc_0_err, 14) || TST(lv_cam_err, 10) ||
-               TST(lv_cam_err, 11) || TST(lv_cam_err, 12) || TST(lv_cam_err, 13) ||
-               TST(lv_cam_err, 14) || TST(lv_lam_lim_1_err, 0) || TST(lv_lam_lim_1_err, 1)) {
+    } else if (FLAG(lv_cps_err) || FLAG(lv_cps_mecha_err) || FLAG(lv_err_tps_det) || TST(amp, 11) ||
+               FLAG(lv_isa_1_err) || FLAG(lv_isa_2_err) || FLAG(lv_tia_err) ||
+               FLAG(lv_tia_plaus_err) || FLAG(lv_tco_err) || FLAG(lv_tco_stuck_err) ||
+               FLAG(lv_tco_stuck_rng_err) || FLAG(lv_tco_grd_err) || FLAG(lv_tco_plaus_err)) {
         _putbit(0, err2, 2);
         ZS_U16(dtc_nena_0_) &= 0xFFF5;
     } else {

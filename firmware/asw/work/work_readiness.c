@@ -147,7 +147,7 @@ void OBD_Readiness_DTC(void)
             record(r, d[FLAGS], d[CTR]);
         }
     }
-    _putbit(0, obd_sf, 13);
+    PUTFLAG(0, lv_dc);
     ZS_U8(mis_b4_obd_ctr_save) = 0;
 }
 
@@ -155,7 +155,7 @@ void OBD_Readiness_Grp4(void)
 {
     unsigned char i;
 
-    _putbit(0, obd_sf, 13);
+    PUTFLAG(0, lv_dc);
     for (i = 0; i < 0x66; i++) {
         unsigned char *r = ENTRY(i) + 0x0A;
 

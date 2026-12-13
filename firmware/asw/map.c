@@ -47,7 +47,7 @@ void _near Acq_AMP_Mes(void)
         p = MulDiv_U16_Round_Sat(num, half, d) >> 1;
         p = Sat_Add_S16_v2(p, MulDiv_Round_S16(
             0x801, (int)Sat_Add_U16(map, (unsigned)Mul_Shift_S16(map_drv1, t_seg_av, 14)), d));
-        if (p >= Mul_U16_Hi(c_pq_thd, prs_up_thr) && !TST(lv_pl, 4))
+        if (p >= Mul_U16_Hi(c_pq_thd, prs_up_thr) && !FLAG(lv_st))
             p = Div_Frac_U16_Q16(num, slop) >> 1;
     } else {
         slop = Sat_Add3_U16(Mul_U16_Hi(thr_con, maf_fac_slop), Mul_U16_Hi(egr_con, maf_fac_slop_egr),
@@ -59,7 +59,7 @@ void _near Acq_AMP_Mes(void)
         p = MulDiv_U16_Round_Sat(num, half << 1, d);
         p = Sat_Add_S16_v2(p, MulDiv_Round_S16(
             0x200, (int)Sat_Add_U16(map, (unsigned)Mul_Shift_S16(map_drv1, t_seg_av, 14)), d));
-        if (p >= Mul_U16_Hi(c_pq_thd, prs_up_thr) && !TST(lv_pl, 4))
+        if (p >= Mul_U16_Hi(c_pq_thd, prs_up_thr) && !FLAG(lv_st))
             p = MulDiv_U16_Round_Sat(num, 0x4001, slop);
     }
     d = prs_up_thr;

@@ -91,7 +91,7 @@ void Set_Out_FuelReq_3(void)
     Reset_fac_ch_red();
     Set_tqi_av_ems();
     Reset_tq_conv();
-    if (TST(lv_conf_mis, 2)) {
+    if (FLAG(lv_conf_mis)) {
         Calc_ER_Seg_Ad();
         Init_Misfire_Counters();
         ClrBits_lv_er_carb_b4();

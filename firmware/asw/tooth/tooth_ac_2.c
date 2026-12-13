@@ -23,7 +23,7 @@ void Set_Out_AJ(void) __asm__("SET_OUT_AJ");
    one is pending and the gear-shift delay hasn't run out */
 static int deferred(void)
 {
-    return TST(lv_asr_req, 5) || (TST(err, 1) && !TST(err, 2));
+    return FLAG(lv_gs_act) || (TST(err, 1) && !TST(err, 2));
 }
 
 static void cut(int bit)
@@ -64,10 +64,10 @@ void AcComp_PressureCutoff(void)
 
 void AcComp_AccIn_Reset(void)
 {
-    if (!TST(lv_conf_mis, 13))
+    if (!FLAG(lv_conf_acc))
         return;
-    if (!TST(lv_act_aj, 14)) {
-        _putbit(0, state_out_fault, 14);
+    if (!FLAG(lv_rly_accout_st)) {
+        PUTFLAG(0, lv_im_rly_accout);
         if (!TST(state_out_req, 2))
             _putbit(0, state_out_diag, 14);
     }
@@ -76,7 +76,7 @@ void AcComp_AccIn_Reset(void)
     ZS_U16(tmr_accin_dly) = 0;
     t_accin_dly = 0;
     state_acc_dly = 0;
-    _putbit(0, lv_act_aj, 12);
+    PUTFLAG(0, lv_rly_accout_ctrl);
     _putbit(0, lv_act_aj, 11);
 }
 
@@ -84,11 +84,11 @@ void AcComp_AccIn_Reset(void)
    request (lv_asr_req bit 5) was on last time */
 void Calc_GS_Act_Delay(void)
 {
-    if (!TST(abs_def, 4)) {
+    if (!FLAG(lv_at)) {
         _putbit(1, err, 2);
         return;
     }
-    if (TST(lv_asr_req, 5)) {
+    if (FLAG(lv_gs_act)) {
         _putbit(0, err, 2);
     } else {
         if (TST(err, 3))
@@ -100,22 +100,22 @@ void Calc_GS_Act_Delay(void)
             _putbit(1, err, 2);
         }
     }
-    _putbit(TST(lv_asr_req, 5), err, 3);
+    _putbit(FLAG(lv_gs_act), err, 3);
 }
 
 static void out_on(void)
 {
-    _putbit(1, state_out_fault, 14);
+    PUTFLAG(1, lv_im_rly_accout);
     if (!TST(state_out_req, 2))
         _putbit(1, state_out_diag, 14);
 }
 
 void AcComp_StartCond(void)
 {
-    if (TST(lv_conf_mis, 13) && tam > c_tam_min_acc_st && vb > c_vb_min_acc_st &&
+    if (FLAG(lv_conf_acc) && tam > c_tam_min_acc_st && vb > c_vb_min_acc_st &&
         (unsigned char)Sat_Sub_U8(tco, tam) < c_hys_tam_acc_st && c_t_accout_st_act != 0) {
-        _putbit(1, lv_act_aj, 13);
-        _putbit(1, lv_act_aj, 14);
+        PUTFLAG(1, lv_rly_accout_ctrl_st);
+        PUTFLAG(1, lv_rly_accout_st);
         out_on();
         ZS_U16(tmr_accout_st_act) = c_t_accout_st_act;
     }
@@ -123,20 +123,20 @@ void AcComp_StartCond(void)
 
 void Clr_Out_AJ(void)
 {
-    if (!TST(lv_conf_mis, 13))
+    if (!FLAG(lv_conf_acc))
         return;
-    _putbit(0, state_out_fault, 14);
+    PUTFLAG(0, lv_im_rly_accout);
     if (!TST(state_out_req, 2))
         _putbit(0, state_out_diag, 14);
     ZS_U16(tmr_accout_st_act) = 0;
     ZS_U16(tmr_accout_off) = 0;
-    _putbit(0, lv_act_aj, 13);
-    _putbit(0, lv_act_aj, 14);
+    PUTFLAG(0, lv_rly_accout_ctrl_st);
+    PUTFLAG(0, lv_rly_accout_st);
 }
 
 void Set_Out_AJ(void)
 {
-    if (TST(lv_cdn_diag_maf_dif_ch_int, 11) || TST(lv_pl, 4)) {
+    if (FLAG(lv_es) || FLAG(lv_st)) {
         AcComp_AccIn_Reset();
         return;
     }

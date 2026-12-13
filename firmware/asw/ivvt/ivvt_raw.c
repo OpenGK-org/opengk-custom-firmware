@@ -33,7 +33,7 @@ void Acq_Cam_Raw(void)
     p = Sat_Add_U16_FFFF(p, c_cam_ref_cor_ivvt_in_1);
     p = Sat_Add_S16_v2(p, (int)cor);
     ivvt_in_1_struct_raw_ivvt_cam_raw = (unsigned char)Sat_HiByte_ff(Sat_Sub_U16(p, 0x809F));
-    _putbit((lv_cam_err & BIT(6)) != 0, lv_diag_trip_avl_ivvt, 15);
+    PUTFLAG((lv_cam_err & BIT(6)) != 0, lv_err_cam_ivvt);
 }
 
 /* the idle actuator's MAF addition for the speed and its opening, scaled

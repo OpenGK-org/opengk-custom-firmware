@@ -37,7 +37,7 @@ void Reset_Abc_Crk(void)
 
 void Reset_lv_crk_tooth_err(void)
 {
-    _putbit(0, lv_crk_tooth_err, 9);
+    PUTFLAG(0, lv_eng_rev);
     nr_pat_eng_rev = 0;
 }
 
@@ -47,7 +47,7 @@ void Set_Conf_VIN_Diag(unsigned r8 __attribute__((c166_regparam("R8"))))
     unsigned i;
 
     conf_vin_diag = c;
-    if (!TST(lv_ecu_stat, 9) || TST(lv_crk_tooth_err, 11) || conf_mil_fmy_sam != 3 || c == 0)
+    if (!FLAG(lv_igk) || TST(lv_crk_tooth_err, 11) || conf_mil_fmy_sam != 3 || c == 0)
         return;
     for (i = 0; i < 17; i++) {
         if (VIN(i) != 0xFF) {
@@ -61,11 +61,11 @@ void Set_Conf_VIN_Diag(unsigned r8 __attribute__((c166_regparam("R8"))))
         ZS_U8(dtc_trip_vin) = 3;
         ZS_U8(dtc_done_vin) = 0x2C;
         DTC_Update_Immediate(dtc_rec_vin__addr, DTC_DESC(DTC_ID_VIN));
-        _putbit(TST(dtc_status_work, 6), lv_ecu_err, 4);
+        PUTFLAG(TST(dtc_status_work, 6), lv_vin_diag_err);
         if (ZS_U8(dtc_done_vin) & 0x20)
             ZS_U16(dtc_ncpl_4_) &= 0xFFEF;
-    } else if (TST(lv_ecu_err, 4)) {
-        _putbit(0, lv_ecu_err, 4);
+    } else if (FLAG(lv_vin_diag_err)) {
+        PUTFLAG(0, lv_vin_diag_err);
         Find_Fmy_Slot(0x44, r8);
         Find_DTC_By_Status(0x44);
     }

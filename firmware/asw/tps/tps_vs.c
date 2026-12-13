@@ -35,7 +35,7 @@ unsigned _near Acq_VehicleSpeed(unsigned char *p) __asm__("ACQ_VEHICLESPEED");
 #define NUM_HI ZS_U16(vs_div_num_hi)
 #define MEAS1 0xCDE0U
 #define MEAS2 0xCDECU
-#define CONF10 TST(lv_conf_mis, 10)
+#define CONF10 FLAG(lv_conf_tcu_can)
 
 void Acq_TPS_Mes_Mon(void)
 {
@@ -56,9 +56,9 @@ void Acq_TPS_Mes_Mon(void)
     } else {
         _putbit(1, DET, 11);
     }
-    if (TST(sched_flags2, 14)) {
+    if (FLAG(lv_cdn_vb_min_diag)) {
         DTC_Update_Debounced(dtc_rec_p0123__addr, DTC_DESC(DTC_ID_P0123), c_abc_inc_tps_mes, c_abc_max_tps_mes);
-        _putbit(TST(dtc_status_work, 6), lv_cam_err, 0);
+        PUTFLAG(TST(dtc_status_work, 6), lv_tps_err);
         if (ZS_U8(dtc_table) & 0x20)
             GRP &= 0xFFFE;
     } else {
@@ -108,10 +108,10 @@ void Acq_TPS_Mes_Mon(void)
         _putbit(0, DET, 10);
     }
     ZS_U8(tps_mes_prev) = tps_mes;
-    _putbit(TST(DET, 4) || TST(lv_amp_ad_rst, 13) || TST(lv_err_maf_tps_ratio_2, 1) || TST(DET, 10), DET, 5);
+    _putbit(TST(DET, 4) || FLAG(lv_err_tps_plaus_det) || FLAG(lv_sym_err_maf_tps_ratio) || TST(DET, 10), DET, 5);
     Get_IP_Word_Y_Axis(CAL_AT(ldp_n_ip_maf_max_isa), n_eng);
     maf_tps_diag = Sat_Sub_U16(maf_kgh, Mul_U16_Hi(Get_IP_Word_2D_Table(CAL_AT(ip_maf_max_isa__n)), opg_av_isa));
-    if (TST(lv_amp_ad_rst, 11)) {
+    if (FLAG(lv_err_maf_det)) {
         tps_sub_diag = c_tps_sub_diag;
     } else {
         Get_IP_Byte_Y_Axis(CAL_AT(ldp_n_32__tps_sub_diag), n_32);
@@ -207,10 +207,10 @@ static void plaus(int fault)
 {
     result = fault ? 8 : 0;
     DTC_Update_Debounced_OBD(dtc_rec_vs_plaus__addr, DTC_DESC(DTC_ID_VS_PLAUS), 1, 1);
-    _putbit(TST(dtc_status_work, 6), lv_cam_err, 7);
+    PUTFLAG(TST(dtc_status_work, 6), lv_vs_err);
     if (ZS_U8(dtc_done_vs_plaus) & 0x20)
         GRP &= 0xFF7F;
-    if (!fault && (TST(lv_cam_err, 8) || (GRP & 0x100)))
+    if (!fault && (FLAG(lv_mwss_err) || (GRP & 0x100)))
         return;
     result = fault ? 8 : 0;
     DTC_Update_Immediate(dtc_rec_vs__addr, DTC_DESC(DTC_ID_VS));
@@ -229,7 +229,7 @@ void Calc_VS_ConfLearn(void)
         ZS_U8(vs_cap_ctr0) = Acq_VehicleSpeed((unsigned char *)MEAS2);
         v1 = Acq_VehicleSpeed((unsigned char *)MEAS1);
         ZS_U8(vs_cap_ctr1) = v1;
-        if (!TST(sched_flags2, 14)) {
+        if (!FLAG(lv_cdn_vb_min_diag)) {
             T_LEARN = c_t_vs_min_learn;
         } else if (learns(v1, c1)) {
             if (T_LEARN == 0) {
@@ -255,27 +255,27 @@ void Calc_VS_ConfLearn(void)
     }
     ZS_U16(vs_rbm) = Mul_U16_Sat16(vs, 100);
     _putbit(vs >= c_vs_min_run, DET, 15);
-    if (TST(lv_ecu_stat, 9)) {
+    if (FLAG(lv_igk)) {
         if (vs == 0) {
             if (old != 0)
                 DIAG_T = 0;
-            if (TST(lv_ecu_stat, 11) && !TST(lv_ct, 0) && !TST(lv_iga_tra_knk, 13) && tco > c_tco_vs_min_diag
+            if (FLAG(lv_cdn_vb_obd1) && !FLAG(lv_ct) && !TST(lv_iga_tra_knk, 13) && tco > c_tco_vs_min_diag
                 && Sat_Sub_U16(n_max_thd, c_n_vs_max_hys_diag) > n_eng
                 && ((CONF10 && ZS_U8(maf_word_byte_1_) >= c_maf_vs_min_diag_at && n_32 >= c_n_vs_min_diag_at)
                     || (!CONF10 && ZS_U8(maf_word_byte_1_) >= c_maf_vs_min_diag && n_32 >= c_n_vs_min_diag))) {
-                _putbit(1, lv_cdn_diag_vs_plaus, 1);
+                PUTFLAG(1, lv_cdn_diag_vs_plaus);
                 if (DIAG_T >= T_LIM)
                     plaus(1);
                 else
                     DIAG_T++;
             } else {
-                _putbit(0, lv_cdn_diag_vs_plaus, 1);
+                PUTFLAG(0, lv_cdn_diag_vs_plaus);
             }
         } else {
-            _putbit(0, lv_cdn_diag_vs_plaus, 1);
+            PUTFLAG(0, lv_cdn_diag_vs_plaus);
             if (old == 0)
                 DIAG_T = 0;
-            if (!TST(lv_ecu_stat, 11))
+            if (!FLAG(lv_cdn_vb_obd1))
                 DIAG_T = 0;
             else if (DIAG_T >= T_LIM)
                 plaus(0);
@@ -283,8 +283,8 @@ void Calc_VS_ConfLearn(void)
                 DIAG_T++;
         }
     }
-    if (TST(lv_cdn_diag_vs_plaus, 1))
-        _putbit(1, lv_cdn_diag_vs_plaus, 0);
+    if (FLAG(lv_cdn_diag_vs_plaus))
+        PUTFLAG(1, lv_vs_diag_act_once);
     if (!CONF10 && !(lv_cam_err & 0x01A0) && vs != 0)
         crk_vs_n_ratio_osc = MulDiv_U16_Round_Sat((unsigned)vs << 8, 0x13EC, n_eng) >> 8;
     else

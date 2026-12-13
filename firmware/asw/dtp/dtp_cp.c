@@ -73,7 +73,7 @@ static void sensor(void)
         v_dtp_mes += RING[i];
     v = v_dtp_mes / 10;
     v_dtp_mes = v;
-    if (!TST(lv_ecu_stat, 12)) {
+    if (!FLAG(lv_cdn_vb_obd2)) {
         t_v_dtp_mes = 0;
     } else if (v > c_v_dtp_max_diag) {
         t_v_dtp_mes = 0;
@@ -89,7 +89,7 @@ static void sensor(void)
                 v_dtp = v_dtp_mes;
             }
         } else {
-            if (TST(lv_pl, 9) && !TST(lv_act_diagcps, 3) && !(lv_cps_err & 0x4380))
+            if (FLAG(lv_st_end) && !FLAG(lv_act_diagcps) && !(lv_cps_err & 0x4380))
                 result = 8;
             else
                 result = 0;
@@ -153,9 +153,9 @@ void DiagCP_Acq_Dtp(void)
     if (conf_diagcp == 0)
         return;
     sensor();
-    if (!TST(lv_cdn_diag_maf_dif_ch_int, 11) && TST(lv_ecu_stat, 12) && tam >= c_tam_min_diagcp)
+    if (!FLAG(lv_es) && FLAG(lv_cdn_vb_obd2) && tam >= c_tam_min_diagcp)
         window();
-    if (TST(lv_cps_err, 8)) {
+    if (FLAG(lv_dtp_con_err)) {
         NENA &= 0xFDFF;
     } else if (cdn_dtp_noise_state_diag == 1) {
         Diag_DTC_DTP_Plaus_Noise(1, 0);

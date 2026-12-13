@@ -67,7 +67,7 @@ static void done(unsigned rec, unsigned mask)
 /* dtc_nena_1_'s bits cleared (with the ignition-on flags, unless IVVT) */
 static void clr_nena(unsigned mask)
 {
-    if (TST(lv_ecu_stat, 9) && TST(lv_ecu_stat, 11) && !CAM)
+    if (FLAG(lv_igk) && FLAG(lv_cdn_vb_obd1) && !CAM)
         NENA &= mask;
 }
 
@@ -75,7 +75,7 @@ void Start_DTC_FSD(void)
 {
     ZS_U8(dtc_abc_fsd) = 1;
     DTC_Update_Immediate(dtc_rec_fsd__addr, DTC_DESC(DTC_ID_FSD));
-    _putbit(TST(dtc_status_work, 6), lv_cps_err, 4);
+    PUTFLAG(TST(dtc_status_work, 6), lv_fsd_1_err);
     if (ZS_U8(dtc_done_fsd) & 0x20)
         ZS_U16(dtc_ncpl_2_) &= 0xFFEF;
 }
@@ -126,7 +126,7 @@ void Diag_DTC_VLS_Up(void)
     deb_obd(DOWN_PUC, c_abc_inc_vls_down_puc, c_abc_max_vls_down_puc, 9);
     done(dtc_rec_vls_down_puc__addr, 0xFDFF);
     ZS_U8(dtc_vls_down_rst) = 0;
-    _putbit(0, lv_cp_set_close, 8);
+    PUTFLAG(0, lv_end_vls_down_1_puc);
 }
 
 /* the heater-related DTC (record 0D212H, status 17H) */
@@ -143,9 +143,9 @@ void Diag_DTC_VLS_Up_C(void)
 {
     unsigned bank = ZS_U16(p_lam_bank1);
 
-    if (!TST(lv_ecu_stat, 11) || !TST(ctl, 0) || tco <= c_tco_min_lam_lim_diag)
+    if (!FLAG(lv_cdn_vb_obd1) || !TST(ctl, 0) || tco <= c_tco_min_lam_lim_diag)
         return;
-    if (TST(lv_cps_err, 5) || TST(lv_cps_err, 6) || CAM || TST(lim, 13)) {
+    if (FLAG(lv_cps_err) || FLAG(lv_cps_mecha_err) || CAM || TST(lim, 13)) {
         if (!CAM)
             NENA &= 0xFF7F;
         return;
@@ -181,7 +181,7 @@ void Diag_DTC_VLS_Up_Circuit(void)
 {
     unsigned bank = ZS_U16(p_lam_bank1);
 
-    if (TST(ctl, 0) && TST(ctl, 3) && !TST(lv_cps_err, 5) && !TST(lv_cps_err, 6) && !TST(puc, 10)) {
+    if (TST(ctl, 0) && TST(ctl, 3) && !FLAG(lv_cps_err) && !FLAG(lv_cps_mecha_err) && !TST(puc, 10)) {
         B(0x120) |= 2;
         if (B(0x118) < c_t_dly_lam_lim_vls_diag) {
             B(0x118)++;
@@ -223,11 +223,11 @@ void Diag_DTC_VLS_Up_Circuit(void)
             DEB_UP();
         goto high;
     }
-    if (TST(ctl, 0) && !TST(lv_cps_err, 5) && !TST(lv_cps_err, 6) && !TST(puc, 10)) {
+    if (TST(ctl, 0) && !FLAG(lv_cps_err) && !FLAG(lv_cps_mecha_err) && !TST(puc, 10)) {
         B(0x120) |= 2;
         if (B(0x122) > c_t_lam_lim_aft_lscl && W(0x110) == 1 && !CAM)
             ZS_U8(dtc_done_vls_up) |= 0x20;
-    } else if ((TST(lv_cps_err, 5) || TST(lv_cps_err, 6)) && !CAM) {
+    } else if ((FLAG(lv_cps_err) || FLAG(lv_cps_mecha_err)) && !CAM) {
         NENA &= 0xFFF7;
     }
     B(0x118) = 0;
@@ -251,11 +251,11 @@ high:
     }
     if (TST(puc, 11)) {
         B(0x114) = 0;
-        if (TST(lv_ecu_stat, 9) && TST(lv_ecu_stat, 11) && !CAM)
+        if (FLAG(lv_igk) && FLAG(lv_cdn_vb_obd1) && !CAM)
             NENA &= 0xFFF7;
         goto out;
     }
-    if (TST(lv_cp_set_close, 12)) {             /* the heater's closed loop */
+    if (FLAG(lv_t_min_ls)) {             /* the heater's closed loop */
         B(0x120) |= 8;
         W(0x110) = 4;
         RESULT = 4;
@@ -289,7 +289,7 @@ high:
             DEB_UP();
     }
 out:
-    _putbit(TST(lv_cp_set_close, 7), lv_cp_set_close, 6);
+    PUTFLAG(TST(lv_cp_set_close, 7), lv_cp_set_close);
     if (!CAM && (NCPL & 0x0008) && B(0x120) == 0x0E) {
         NCPL &= 0xFFF7;
         if (!TST(lim, 3))
@@ -326,7 +326,7 @@ void Diag_DTC_VLS_Up_PUC(void)
 {
     unsigned bank = ZS_U16(p_lam_bank1);
 
-    if (!TST(lv_pl, 2) || !TST(state_lam_ctl2, 8) || W(0x66) <= c_maf_int_min_vls_up_diag ||
+    if (!FLAG(lv_puc) || !TST(state_lam_ctl2, 8) || W(0x66) <= c_maf_int_min_vls_up_diag ||
         W(0x66) >= c_maf_int_max_vls_up_diag || CAM || lsh_up_bank_1_state_lsh_up != 4)
         return;
     if (TST(puc, 12) || CAM || TST(lim, 3) || (TST(lim, 11) && teg_dyn <= c_temp_min_ls_up)) {
@@ -488,10 +488,10 @@ void Diag_DTC_VLS_Down_PUC(void)
 {
     unsigned bank = ZS_U16(p_lam_bank1);
 
-    if (!TST(lv_pl, 2) || !TST(ls_down_cur_carrier, 0) || W(0x66) <= c_maf_int_min_vls_down_diag ||
+    if (!FLAG(lv_puc) || !TST(ls_down_cur_carrier, 0) || W(0x66) <= c_maf_int_min_vls_down_diag ||
         W(0x66) >= c_maf_int_max_vls_down_diag || W(0x106) != 4)
         return;
-    if (TST(lv_cat_diag_inh_1, 0) || CAM || TST(lim, 8) ||
+    if (FLAG(lv_inh_vls_down_puc_diag_1) || CAM || TST(lim, 8) ||
         (TST(lim, 12) && temp_cat_word <= c_temp_cat_down_ls_ready)) {
         clr_nena(0xF9FF);
         return;
@@ -510,7 +510,7 @@ void Diag_DTC_VLS_Down_PUC(void)
     } else if (!CAM) {
         deb_obd(DOWN_PUC, c_abc_inc_vls_down_puc, c_abc_max_vls_down_puc, 9);
         done(dtc_rec_vls_down_puc__addr, 0xFDFF);
-        if (!(NCPL & 0x0200) && !TST(lim, 9) && !(ZS_U16(dtc_ncpl_2_) & 0x0008) && !TST(lv_cps_err, 3)) {
+        if (!(NCPL & 0x0200) && !TST(lim, 9) && !(ZS_U16(dtc_ncpl_2_) & 0x0008) && !FLAG(lv_vls_down_plaus_pue_1_err)) {
             imm(DOWN_B, 10);
             done(dtc_rec_p0140__addr, 0xFBFF);
         }
@@ -519,7 +519,7 @@ void Diag_DTC_VLS_Down_PUC(void)
     if (ZS_U8(dtc_vls_down_rst) < 0xFF)
         ZS_U8(dtc_vls_down_rst)++;
     if ((unsigned char)Div_U32_U16_Round(c_abc_max_vls_down_puc, c_abc_inc_vls_down_puc) > ZS_U8(dtc_vls_down_rst))
-        _putbit(0, lv_cp_set_close, 8);
+        PUTFLAG(0, lv_end_vls_down_1_puc);
     else
-        _putbit(1, lv_cp_set_close, 8);
+        PUTFLAG(1, lv_end_vls_down_1_puc);
 }

@@ -46,7 +46,7 @@ static unsigned char edge_av(unsigned pos)
 static void dtc(void)
 {
     DTC_Update_Immediate(dtc_rec_cam__addr, DTC_DESC(DTC_ID_CAM));
-    _putbit(TST(dtc_status_work, 6), lv_cam_err, 6);
+    PUTFLAG(TST(dtc_status_work, 6), lv_cam_err);
     if (U8(dtc_done_cam) & 0x20)
         ZS_U16(dtc_ncpl_0_) &= 0xFFBF;
 }
@@ -83,8 +83,8 @@ void _near Diag_DTC_Cam(void)
         *(unsigned *)(pm + 0x10) = 0xF6D4;
         *(int *)(pm + 0x12) = cam_ad_ivvt_in_1;
     }
-    if (!TST(lv_ecu_stat, 9) || !TST(sched_flags2, 14) || TST(lv_cam_err, 5) || TST(lv_crk_tooth_err, 7) ||
-        TST(lv_crk_tooth_err, 9))
+    if (!FLAG(lv_igk) || !FLAG(lv_cdn_vb_min_diag) || FLAG(lv_crk_err) || FLAG(lv_crk_tooth_err) ||
+        FLAG(lv_eng_rev))
         return;
     ctr = cam_1_edge_ctr;
     if (ctr == ZS_U16(cam_1_edge_ctr_prev) + 1)
@@ -121,7 +121,7 @@ void _near Diag_DTC_Cam(void)
             dtc();
         }
     }
-    if (!TST(lv_crk_tooth_err, 6) && TST(lv_cam_err, 6)) {
+    if (!TST(lv_crk_tooth_err, 6) && FLAG(lv_cam_err)) {
         _putbit(1, lv_crk_tooth_err, 6);
         cam_err_lih = 1;
         dbl_igc = 1;
@@ -156,7 +156,7 @@ void _near Calc_Crank_Tooth_Pattern(void)
         (pos <= mirror_hi(c_cam_1_edge_tooth_pos) && pos >= mirror_lo(c_cam_1_edge_tooth_pos) &&
          mirror_hi(c_cam_1_edge_tooth_neg) >= last && mirror_lo(c_cam_1_edge_tooth_neg) <= last);
 
-    _putbit(rev, lv_crk_tooth_err, 9);
+    PUTFLAG(rev, lv_eng_rev);
     nr_pat_eng_rev = rev ? 8 : 0;
     U8(cam_1_tooth_prev) = pos;
 }

@@ -111,7 +111,7 @@ void KWP_SID30_IOControlByLocalId(void)
 static void tail(void)
 {
     if (NRC == 0)
-        _putbit(0, lv_fmy_imob, 5);
+        PUTFLAG(0, lv_tester_err_imob);
     Imob_DTC_update_comms();
 }
 
@@ -161,7 +161,7 @@ void KWP_SID31_StartRoutineByLocalId(void)
 /* the length wrong: the request's format error */
 static void bad_len(void)
 {
-    _putbit(1, lv_fmy_imob, 5);
+    PUTFLAG(1, lv_tester_err_imob);
     NRC = 0x10;
 }
 
@@ -310,7 +310,7 @@ void _near KWP_App_SID_18_case(unsigned char *p)
     if (U8(ctr_imob_nvm_2) < 3 && v == U16(imob_sdr_b5)) {
         _putbit(1, lv_carb_err, 15);
         if (TST(lv_fmy_imob, 2)) {
-            _putbit(1, lv_fmy_imob, 1);
+            PUTFLAG(1, lv_lih_imob);
             U8(imob_data_ram_ctr_lih_imob)++;
             _putbit(0, lv_fmy_imob, 7);
             U16(ctr_dly_lih_imob) = c_dly_lih_imob;

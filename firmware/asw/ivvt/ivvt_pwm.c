@@ -28,6 +28,7 @@
 #include <c166.h>
 #include <reg167.h>
 #include "zone_syms.h"
+#include "bits.h"
 #include "cal.h"
 #include "rt.h"
 #include "asw/ivvt/ivvt.h"
@@ -112,7 +113,7 @@ void Set_IVVT_PWM_State(void)
         cc16_reset();
         U16(ivvt_in_1_struct_ctl_ivvt_state_ivvt_pwm) = 1;
     }
-    _putbit(0, lv_ct, 15);
+    PUTFLAG(0, lv_act_ctl_ivvt);
     B(0xA1) = 0;
     B(0xA0) = 0;
 }
@@ -139,7 +140,7 @@ void Ctl_IVVT_OCV_PWM(const unsigned *c)
             W(0x4A) = 0x8001;
             B(0x69) = 0;
             W(0x62) = 0;
-            _putbit(1, lv_ct, 15);
+            PUTFLAG(1, lv_act_ctl_ivvt);
         }
     } else if (U16(state_ivvt) != 2
                || (unsigned char)Sat_Add_U8(c_n_di_cam_ctl_end_psn_ivvt, c_n_hys_cam_ctl_end_psn_ivvt) <= U8(n_32)) {
@@ -157,7 +158,7 @@ void Ctl_IVVT_OCV_PWM(const unsigned *c)
                 W(0x36) = 1;
             W(0x34) = 0;
         }
-        _putbit(0, lv_ct, 15);
+        PUTFLAG(0, lv_act_ctl_ivvt);
         B(0xA1) = 0;
     }
     if (B(0xA0) == 0)

@@ -78,7 +78,7 @@ void Init_IGA_St_Ramp(void)
 
 void ClrBits_lv_ch(void)
 {
-    _putbit(0, lv_ch, 15);
+    PUTFLAG(0, lv_iga_grd_act);
 }
 
 /* cylinder i's angle: base plus offsets (iga_0..3), between iga_min and
@@ -107,12 +107,12 @@ void Calc_IGA_AV_CYL(void)
 
     if (!TST(lv_ast, 6) || !TST(lv_iga_tra_knk, 0))
         return;
-    if (TST(lv_pl, 4)) {                        /* the start angle */
+    if (FLAG(lv_st)) {                        /* the start angle */
         all(iga_st);
-        _putbit(1, lv_ch, 15);
+        PUTFLAG(1, lv_iga_grd_act);
         return;
     }
-    if (!TST(lv_ch, 15))
+    if (!FLAG(lv_iga_grd_act))
         return;
     /* after the start: no less than its angle, ramped down */
     set_sp_max();
@@ -120,7 +120,7 @@ void Calc_IGA_AV_CYL(void)
     st_ramp = Div_U32_U16_Round(ZS_U16(iga_st_ramp_x10), 10);
     if (lc_iga_man_act != 0) {
         if (c_iga_man > st_ramp) {
-            _putbit(0, lv_ch, 15);
+            PUTFLAG(0, lv_iga_grd_act);
             all(c_iga_man);
         } else {
             all(st_ramp);
@@ -131,7 +131,7 @@ void Calc_IGA_AV_CYL(void)
         unsigned char v = angle(i);
 
         if (v > st_ramp) {
-            _putbit(0, lv_ch, 15);
+            PUTFLAG(0, lv_iga_grd_act);
             AV[i] = v;
         } else {
             AV[i] = st_ramp;
@@ -146,7 +146,7 @@ void Calc_IGA_Av_Gen(void)
 {
     unsigned i, sum = 0;
 
-    if (!TST(lv_ast, 6) || TST(lv_ch, 15))
+    if (!TST(lv_ast, 6) || FLAG(lv_iga_grd_act))
         return;
     set_sp_max();
     if (lc_iga_man_act != 0) {
@@ -178,7 +178,7 @@ void Calc_EFF_IGA(void)
     Calc_IGA_Ref_Cor();
     Nop_cb6ca();
     if (TST(lv_ast, 6)) {
-        if (TST(lv_pl, 4) && TST(lv_iga_tra_knk, 0)) {
+        if (FLAG(lv_st) && TST(lv_iga_tra_knk, 0)) {
             eff_iga_min = 0x8000;
             eff_iga_bas_cor = 0x8000;
         } else {
@@ -195,7 +195,7 @@ void Calc_EFF_IGA(void)
     Calc_IGA_Min();
     Calc_IGA_Av_Gen();          /* n_32 is never above FFh */
     if (TST(lv_ast, 6)) {
-        if (TST(lv_pl, 4) && TST(lv_iga_tra_knk, 0)) {
+        if (FLAG(lv_st) && TST(lv_iga_tra_knk, 0)) {
             eff_iga_bas_cor_knk_fil = 0x8000;
             eff_iga_av = 0x8000;
         } else {

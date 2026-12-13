@@ -273,10 +273,10 @@ void Diag_LS_Up_Response(unsigned r8 __attribute__((c166_regparam("R8"))),
                          unsigned r9 __attribute__((c166_regparam("R9"))))
 {
     unsigned bank = ZS_U16(p_lam_bank1);
-    _Bool off = TST(lv_cdn_diag_maf_dif_ch_int, 11) || !TST(lv_pl, 9) || TST(lv_inh_int_puc_1, 7) ||
-                TST(lv_pl, 2) || W(0x78) >= W(0x76) || ZS_U16(maf_kgh) >= c_maf_kgh_r_up_ls ||
+    _Bool off = FLAG(lv_es) || !FLAG(lv_st_end) || FLAG(lv_inh_r_up_ls_1) ||
+                FLAG(lv_puc) || W(0x78) >= W(0x76) || ZS_U16(maf_kgh) >= c_maf_kgh_r_up_ls ||
                 TST(lv_cam_ad_di_ivvt, 9) ||
-                (TST(lv_lam_lim_1_err, 11) && ZS_U16(teg_dyn) <= c_temp_cur_on_ls_up) ||
+                (FLAG(lv_lsh_up_1_err) && ZS_U16(teg_dyn) <= c_temp_cur_on_ls_up) ||
                 lsh_up_bank_1_state_lsh_up != 4;
 
     response(0, r8, r9, bank, off);
@@ -286,11 +286,11 @@ void Diag_LS_Down_Response(unsigned r8 __attribute__((c166_regparam("R8"))),
                            unsigned r9 __attribute__((c166_regparam("R9"))))
 {
     unsigned bank = ZS_U16(p_lam_bank1);
-    _Bool off = TST(lv_cdn_diag_maf_dif_ch_int, 11) || !TST(lv_pl, 9) || TST(lv_inh_int_puc_1, 8) ||
+    _Bool off = FLAG(lv_es) || !FLAG(lv_st_end) || FLAG(lv_inh_r_down_ls_1) ||
                 !TST(ls_down_cur_carrier, 2) || ZS_U16(maf_kgh) >= c_maf_kgh_r_down_ls || W(0xA0) >= W(0x9E) ||
                 W(0x106) != 4 ||
                 (ZS_U16(temp_cat_word) <= c_temp_cur_on_ls_down &&
-                 (TST(lv_cam_ad_di_ivvt, 9) || TST(lv_lam_lim_1_err, 12)));
+                 (TST(lv_cam_ad_di_ivvt, 9) || FLAG(lv_lsh_down_1_err)));
 
     response(1, r8, r9, bank, off);
 }

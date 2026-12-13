@@ -27,7 +27,7 @@ void Restore_Conf_AC(void)
     ac_conf = v;
     if (TST(lv_ecu_stat, 2) || v != 0) {
         ac_conf = 1;
-        _putbit(1, lv_conf_mis, 13);
+        PUTFLAG(1, lv_conf_acc);
     } else {
         ac_conf = 0;
     }
@@ -42,7 +42,7 @@ void NVM_Save_s640(void)
    is pending and the gear-shift delay hasn't run out (as tooth_ac_2.c) */
 static int deferred(void)
 {
-    return TST(lv_asr_req, 5) || (TST(err, 1) && !TST(err, 2));
+    return FLAG(lv_gs_act) || (TST(err, 1) && !TST(err, 2));
 }
 
 static void request_on(void)
@@ -56,7 +56,7 @@ static void request_on(void)
         _putbit(1, aj, 12);
         if (TST(aj, 14)) {
             _putbit(1, aj, 11);
-        } else if (TST(state_out_fault, 14)) {
+        } else if (FLAG(lv_im_rly_accout)) {
             ZS_U16(tmr_accin_dly_3) = 0;
             _putbit(1, aj, 11);
         } else {
@@ -77,7 +77,7 @@ static void request_off(void)
         _putbit(0, aj, 12);
         if (TST(aj, 14)) {
             _putbit(0, aj, 11);
-        } else if (TST(state_out_fault, 14)) {
+        } else if (FLAG(lv_im_rly_accout)) {
             Get_IP_Byte_Y_Axis(CAL_AT(ldpm_n_32__accin_dly), n_32);
             ZS_U16(tmr_accin_dly_3) = Get_IP_Word_2D_Table(CAL_AT(ip_accin_dly_3__n_32));
         } else {
@@ -89,35 +89,35 @@ static void request_off(void)
 
 void AcComp_AccIn_Ctl(void)
 {
-    if (!TST(lv_conf_mis, 13)) {
-        if (TST(lv_im_acin, 4) || TST(lv_im_p8_p7, 15)) {
+    if (!FLAG(lv_conf_acc)) {
+        if (FLAG(lv_im_acin) || FLAG(lv_im_accin)) {
             ac_conf = 1;
-            _putbit(1, lv_conf_mis, 13);
+            PUTFLAG(1, lv_conf_acc);
         }
         return;
     }
-    if (!TST(lv_cdn_diag_maf_dif_ch_int, 11) && !TST(lv_pl, 4)) {
+    if (!FLAG(lv_es) && !FLAG(lv_st)) {
         /* a new request after the start delay ends the altitude delay */
-        if (TST(lv_im_acin, 4) && !TST(err, 0) && t_ast > c_acin_dly_4 && state_acc_dly == 2) {
+        if (FLAG(lv_im_acin) && !TST(err, 0) && t_ast > c_acin_dly_4 && state_acc_dly == 2) {
             ZS_U16(tmr_accin_dly) = 0;
             t_accin_dly = 0;
             state_acc_dly = 0;
         }
-        if (TST(lv_im_acin, 4) && TST(lv_im_p8_p7, 15) && !TST(aj, 15) && !TST(err, 4) && !TST(err, 5))
+        if (FLAG(lv_im_acin) && FLAG(lv_im_accin) && !TST(aj, 15) && !TST(err, 4) && !TST(err, 5))
             request_on();
         else
             request_off();
     }
-    _putbit(TST(lv_im_acin, 4), err, 0);
+    _putbit(FLAG(lv_im_acin), err, 0);
 }
 
 void AcComp_AccIn_Alt(void)
 {
     unsigned dly;
 
-    if (!TST(lv_conf_mis, 13))
+    if (!FLAG(lv_conf_acc))
         return;
-    if (amp_ad < c_amp_ad_accin_dly_4 || TST(lv_cam_err, 2)) {
+    if (amp_ad < c_amp_ad_accin_dly_4 || FLAG(lv_maf_err)) {
         Get_IP_Byte_Y_Axis(CAL_AT(ldpm_tco_st_accin_dly_4), tco_st);
         Get_IP_Byte_X_Axis(CAL_AT(ldp_tia_st_accin_dly_4), tia_st);
         dly = Get_IP_Word_3D_Table(CAL_AT(ip_accin_dly_4));
@@ -131,7 +131,7 @@ void AcComp_AccIn_Alt(void)
 
 void AcComp_AccIn_VS(void)
 {
-    if (!TST(lv_conf_mis, 13) || vs >= c_accin_vs_max) {
+    if (!FLAG(lv_conf_acc) || vs >= c_accin_vs_max) {
         _putbit(0, err, 1);
         return;
     }
@@ -146,7 +146,7 @@ void AcComp_AccIn_VS(void)
 
 void AcComp_AccIn_OffDelay(void)
 {
-    if (TST(lv_conf_mis, 13) && ZS_U8(tps_grd_abs) > c_tps_grd_accin_off && !TST(lv_ct, 0) &&
+    if (FLAG(lv_conf_acc) && ZS_U8(tps_grd_abs) > c_tps_grd_accin_off && !FLAG(lv_ct) &&
         vs < c_vs_accin_off && n_32 < c_n_accin_off && t_accin_off_dly == 0 &&
         AccInDelay_SetIfLonger(c_accin_dly_6)) {
         state_acc_dly = 8;

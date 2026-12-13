@@ -34,7 +34,7 @@ void _near Advance_Buffer_2(unsigned *p, unsigned n, unsigned x) __asm__("ADVANC
 #define CYL  ZS_U8(mis_er_cyl_bit)
 #define SNAP ((u8 *)mis_iga_snap0__addr)                    /* the ignition angles by segment */
 #define SEGT ((unsigned *)er_seg_t0__addr)              /* the segment times t0-t7 */
-#define AT   TST(abs_def, 4)
+#define AT   FLAG(lv_at)
 
 int _near Mul_Div_S16(int a, int b, int c)
 {
@@ -62,9 +62,9 @@ void _near Calc_IV_Off_ER(void)
 {
     if (TST(IGA, 3))
         return;
-    if (TST(lv_pl, 2) && !TST(IGA, 2) && ZS_U8(iv_off_er) == 0x0F && n_32 < c_n_seg_t_ad_max_er &&
+    if (FLAG(lv_puc) && !TST(IGA, 2) && ZS_U8(iv_off_er) == 0x0F && n_32 < c_n_seg_t_ad_max_er &&
         n_32 > c_n_seg_t_ad_min_er && Abs_S16(drv1_er) < c_seg_t_ad_cor_drv1_max_er &&
-        !TST(lv_er_carb_b4, 4) && !TST(lv_er_carb_b4, 6) && ZS_U8(t_seg_ad_dly) == 0) {
+        !FLAG(lv_mis_state_a) && !FLAG(lv_inh_seg_ad) && ZS_U8(t_seg_ad_dly) == 0) {
         _putbit(1, ACT, 14);
         return;
     }
@@ -154,7 +154,7 @@ void _near Calc_Mis_Detect_Cond(void)
             SNAP[r] = ((u8 *)iga_er_seg__addr)[seg_nr];
         _putbit(1, IGA, 5);
     }
-    _putbit(ZS_U16(mis_maf_dif_dly) != 0 || TST(lv_n_max_isa_err, 2) || TST(IGA, 4) ||
+    _putbit(ZS_U16(mis_maf_dif_dly) != 0 || FLAG(lv_state_rr) || TST(IGA, 4) ||
                 (tco_st < c_tco_st_min_er && tco < c_tco_min_er) || t_ast < c_t_ast_dly_er,
             IGA, 2);
     if (ZS_U8(mis_er_cfg) & CYL) {
@@ -170,9 +170,9 @@ void _near Calc_Mis_Detect_Cond(void)
     }
     _putbit(1, ACT, 15);
     if (TST(IGA, 2) || ZS_U8(n_32_z_er) < c_n_min_er || n_32 > c_n_max_er || ZS_U8(mis_segt_inh) != 0 ||
-        (ZS_U8(iv_off_er) & CYL) || TST(lv_cam_err, 5) || TST(lv_cam_err, 6) || TST(lv_cam_err, 2) ||
-        TST(lv_cam_err, 3) || TST(lv_carb_err, 9) || !TST(lv_ecu_stat, 12) || TST(lv_diag_trip_avl_ivvt, 4) ||
-        TST(lv_er_carb_b4, 8)) {
+        (ZS_U8(iv_off_er) & CYL) || FLAG(lv_crk_err) || FLAG(lv_cam_err) || FLAG(lv_maf_err) ||
+        FLAG(lv_maf_plaus_err) || FLAG(lv_state_crk_osc) || !FLAG(lv_cdn_vb_obd2) || FLAG(lv_slv_ivvt_l_in_1_err) ||
+        FLAG(lv_first_eol_fdout)) {
         ZS_U16(maf_min_er) = 0;
     } else {
         unsigned base, add;

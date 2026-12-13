@@ -56,7 +56,7 @@ void Calc_Fac_MTV(void) __asm__("CALC_FAC_MTV");
 
 void Calc_MTV_Ctr(void)
 {
-    if (!TST(lv_conf_mtv, 3))
+    if (!FLAG(lv_conf_mtv))
         return;
     ST = 0;
     OPERATE = c_t_mtv_operate_max;
@@ -72,7 +72,7 @@ void Calc_Fac_MTV(void)
 {
     unsigned char c = U8(mtv_ctr), a;
 
-    if (!TST(lv_conf_mtv, 3))
+    if (!FLAG(lv_conf_mtv))
         return;
     if (c > MAX) {
         U8(ctr_mtv_restart)++;
@@ -208,18 +208,18 @@ void Calc_Fac_MTV(void)
 void Set_Conf_MTV(void)
 {
     if (c_conf_mtv != 0)
-        _putbit(1, lv_conf_mtv, 3);
+        PUTFLAG(1, lv_conf_mtv);
 }
 
 void Set_lv_inh_fsd_cp(void)
 {
-    if (!TST(lv_conf_mtv, 3))
+    if (!FLAG(lv_conf_mtv))
         return;
     if (c_mtv_req == 1) {
-        _putbit(1, lv_inh_fsd_cp, 0);
+        PUTFLAG(1, lv_mtv_req);
         REQ = MAX;
     } else {
-        _putbit(0, lv_inh_fsd_cp, 0);
+        PUTFLAG(0, lv_mtv_req);
         REQ = 0;
     }
 }

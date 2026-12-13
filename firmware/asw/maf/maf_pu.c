@@ -59,7 +59,7 @@ void EngState_TrailThrottle(void)
 {
     _putbit(1, lv_pl, 7);
     _putbit(0, cdn, 11);
-    _putbit(1, lv_pl, 4);
+    PUTFLAG(1, lv_st);
     state(1, 0x4000);
     Calc_TIA_TCO_Plaus();
     Init_TOil_Model();
@@ -91,12 +91,12 @@ void EngState_TrailThrottle(void)
 /* below the start speed: back to the start */
 static void stalled(unsigned marker)
 {
-    _putbit(1, lv_pl, 4);
+    PUTFLAG(1, lv_st);
     state(1, marker);
-    _putbit(0, lv_pl, 9);
+    PUTFLAG(0, lv_st_end);
     ti_cast = 0;
-    _putbit(0, lv_ast, 1);
-    _putbit(0, lv_ast, 2);
+    PUTFLAG(0, lv_ti_ast);
+    PUTFLAG(0, lv_ast);
     _putbit(0, lv_ast, 3);
     _putbit(0, lv_ast, 4);
     _putbit(0, cdn, 13);
@@ -114,7 +114,7 @@ static int latch13(void)
 
 static void power_up(unsigned marker)
 {
-    _putbit(1, lv_pl, 1);
+    PUTFLAG(1, lv_pu);
     eng_state = 4;
     Calc_t_min_pu();
     eng_state_marker = marker;
@@ -122,42 +122,42 @@ static void power_up(unsigned marker)
 
 static void mis_reset(void)
 {
-    _putbit(0, lv_pl, 6);
-    _putbit(1, lv_pl, 3);
-    if (TST(lv_conf_mis, 2))
+    PUTFLAG(0, lv_pu_puc_tra_fast);
+    PUTFLAG(1, lv_reac);
+    if (FLAG(lv_conf_mis))
         ZS_U16(tmr_mis_min_pu) = 0;
 }
 
 /* the start finished (the speed and cycles of its tolerance reached) */
 static void start_done(void)
 {
-    if (!TST(lv_ct, 0)) {
-        _putbit(0, lv_pl, 4);
-        _putbit(1, lv_pl, 0);
+    if (!FLAG(lv_ct)) {
+        PUTFLAG(0, lv_st);
+        PUTFLAG(1, lv_pl);
         state(3, 1);
     } else {
-        _putbit(0, lv_pl, 4);
+        PUTFLAG(0, lv_st);
         _putbit(1, cdn, 14);
         state(2, 4);
     }
     _putbit(1, cdn, 12);
     _putbit(0, lv_pl, 8);
-    _putbit(1, lv_pl, 9);
+    PUTFLAG(1, lv_st_end);
     if (!TST(lv_n_max_isa_err, 4))
         ZS_U16(tmr_tia_tco_diag) = c_t_tia_tco_diag;
     ZS_U8(tco_eng_start) = tco;
     cycnr_st_ast = 0;
     Get_IP_Byte_Y_Axis(CAL_AT(sst_tal_kf_ti_kns), tia);
     Get_IP_Byte_X_Axis(CAL_AT(ldpm_tco_st_ip_ti_deac_cast), tco);
-    if (TST(lv_conf_mis, 10))
+    if (FLAG(lv_conf_tcu_can))
         ZS_U8(maf_as_base) = Get_IP_Byte_3D_Table(CAL_AT(ip_ti_cast_at__tia__tco_st));
     else
         ZS_U8(maf_as_base) = Get_IP_Byte_3D_Table(CAL_AT(ip_ti_cast__tia__tco_st));
-    _putbit(1, lv_ast, 1);
-    _putbit(1, lv_ast, 2);
+    PUTFLAG(1, lv_ti_ast);
+    PUTFLAG(1, lv_ast);
     _putbit(1, lv_ast, 3);
     _putbit(1, lv_ast, 4);
-    _putbit(0, lv_maf_trim, 6);
+    PUTFLAG(0, lv_st_es);
     _putbit(0, lv_pl, 7);
     ZS_U16(maf_wf_init) = 0;
     ZS_U16(tmr_max_rest) = c_t_max_rest;
@@ -178,7 +178,7 @@ static void start_done(void)
     Init_IGA_St_Ramp();
     LS_Up_OBD2_Freq_Gated();
     AcComp_AccIn_Alt();
-    if (!TST(obd_sf, 13)) {
+    if (!FLAG(lv_dc)) {
         Set_RBM_Cat_Diag_State();
         Reset_lv_err_maf_tps_ratio_2_24e();
         Set_state_rbm_dtp_noise();
@@ -210,19 +210,19 @@ static void start_done(void)
 
 void Calc_MAF_Dif_CH_Cond(void)
 {
-    int err = TST(lv_dur_igc_0_err, 13) || TST(lv_dur_igc_0_err, 14) || TST(lv_cam_err, 1) ||
-              TST(lv_cam_err, 0);
+    int err = FLAG(lv_isa_1_err) || FLAG(lv_isa_2_err) || FLAG(lv_tps_plaus_err) ||
+              FLAG(lv_tps_err);
 
     Get_IP_Byte_Y_Axis(CAL_AT(sstm_tkw_1_6), tco);
-    if (TST(lv_conf_mis, 10)) {
+    if (FLAG(lv_conf_tcu_can)) {
         Get_IP_Byte_X_Axis(CAL_AT(ldpm_tar_gc_ip_n_min_puc), tar_gc);
-        if (err || TST(state_out_fault, 14))
+        if (err || FLAG(lv_im_rly_accout))
             n_min_pl_cond = Get_IP_Byte_3D_Table(CAL_AT(ip_n_accin_min_puc_at));
         else
             n_min_pl_cond = Get_IP_Byte_3D_Table(CAL_AT(ip_n_min_puc_at__tco__tar_gc));
     } else {
         Get_IP_Byte_X_Axis(CAL_AT(ldpm_gr_mt_ip_n_min_puc), gr_mt);
-        if (err || TST(state_out_fault, 14))
+        if (err || FLAG(lv_im_rly_accout))
             n_min_pl_cond = Get_IP_Byte_3D_Table(CAL_AT(ip_n_accin_min_puc__tco__gr_mt));
         else
             n_min_pl_cond = Get_IP_Byte_3D_Table(CAL_AT(ip_n_min_puc__tco__gr_mt));
@@ -230,16 +230,16 @@ void Calc_MAF_Dif_CH_Cond(void)
     if (err && n_min_pl_cond < c_n_min_puc_diag)
         n_min_pl_cond = c_n_min_puc_diag;
 
-    if (TST(lv_pl, 0)) {                                        /* part load */
+    if (FLAG(lv_pl)) {                                        /* part load */
         if (n_32 < c_n_max_bol_st) {
-            _putbit(0, lv_pl, 0);
+            PUTFLAG(0, lv_pl);
             stalled(2);
             return;
         }
-        if (!TST(lv_ct, 0))
+        if (!FLAG(lv_ct))
             return;
         if (n_eng < n_sp_is_max) {
-            _putbit(0, lv_pl, 0);
+            PUTFLAG(0, lv_pl);
             _putbit(1, cdn, 14);
             state(2, 0x20);
             return;
@@ -249,62 +249,62 @@ void Calc_MAF_Dif_CH_Cond(void)
         if (TST(lv_err_tps_det, 7) && tco > c_tco_min_pu && ZS_U8(maf_mmv_dif_byte_1_) > c_maf_mmv_dif_min_pu &&
             Get_IP_Byte_2D_Table(CAL_AT(ip_maf_mmv_min_pu__n)) < ZS_U8(maf_mmv_byte_1_) &&
             (n_32 >= c_n_min_lgrd_pu || n_grd > c_n_grd_min_pu))
-            _putbit(1, lv_pl, 6);
-        _putbit(0, lv_pl, 0);
-        _putbit(1, lv_pl, 5);
+            PUTFLAG(1, lv_pu_puc_tra_fast);
+        PUTFLAG(0, lv_pl);
+        PUTFLAG(1, lv_puc_req);
         power_up(0x400);
         return;
     }
-    if (TST(lv_pl, 1)) {                                        /* power up */
-        if (!TST(lv_ct, 0)) {
-            _putbit(0, lv_pl, 1);
-            _putbit(0, lv_pl, 5);
-            _putbit(1, lv_pl, 0);
+    if (FLAG(lv_pu)) {                                        /* power up */
+        if (!FLAG(lv_ct)) {
+            PUTFLAG(0, lv_pu);
+            PUTFLAG(0, lv_puc_req);
+            PUTFLAG(1, lv_pl);
             state(3, 0x800);
-            _putbit(0, lv_pl, 6);
+            PUTFLAG(0, lv_pu_puc_tra_fast);
             return;
         }
         latch13();
         if (n_eng < n_sp_is_max) {
-            _putbit(0, lv_pl, 1);
-            _putbit(0, lv_pl, 5);
+            PUTFLAG(0, lv_pu);
+            PUTFLAG(0, lv_puc_req);
             _putbit(1, cdn, 14);
             state(2, 0x80);
-            _putbit(0, lv_pl, 6);
+            PUTFLAG(0, lv_pu_puc_tra_fast);
             return;
         }
         if ((lam_bank_1_lam_up_lam_up_carrier & 8) != 0 ||
             (int)n_32 < (int)(ZS_U8(n_hys_pu) + n_min_pl_cond) ||
             (n_32 < c_n_max_inf && c_n_grd_min > n_grd) ||
-            (!TST(lv_asr_act, 2) && t_pu <= c_t_max_pu) || t_pu <= t_min_pu) {
-            _putbit(0, lv_pl, 6);
+            (!FLAG(lv_tqi_bol_set) && t_pu <= c_t_max_pu) || t_pu <= t_min_pu) {
+            PUTFLAG(0, lv_pu_puc_tra_fast);
             return;
         }
-        _putbit(0, lv_pl, 1);
-        _putbit(1, lv_pl, 2);
+        PUTFLAG(0, lv_pu);
+        PUTFLAG(1, lv_puc);
         state(5, 0x100);
         ZS_U8(n_hys_pu) = c_n_hys_max_puc;
         ZS_U16(cycnr_hys_pu) = c_cycnr_hys_puc;
-        if (TST(lv_conf_mis, 2))
+        if (FLAG(lv_conf_mis))
             ZS_U16(tmr_mis_min_pu) = c_t_mis_min_puc;
         return;
     }
-    if (TST(lv_pl, 2)) {                                        /* power-up cut */
-        if (!TST(lv_ct, 0)) {
-            _putbit(0, lv_pl, 2);
-            _putbit(0, lv_pl, 5);
-            _putbit(1, lv_pl, 0);
+    if (FLAG(lv_puc)) {                                        /* power-up cut */
+        if (!FLAG(lv_ct)) {
+            PUTFLAG(0, lv_puc);
+            PUTFLAG(0, lv_puc_req);
+            PUTFLAG(1, lv_pl);
             state(3, 0x2000);
             mis_reset();
             return;
         }
         if (!latch13() && n_32 >= n_min_pl_cond)
             return;
-        _putbit(0, lv_pl, 2);
+        PUTFLAG(0, lv_puc);
         if (n_eng >= n_sp_is_max) {
             power_up(0x200);
         } else {
-            _putbit(0, lv_pl, 5);
+            PUTFLAG(0, lv_puc_req);
             _putbit(1, cdn, 14);
             state(2, 0x1000);
         }
@@ -317,23 +317,23 @@ void Calc_MAF_Dif_CH_Cond(void)
             stalled(8);
             return;
         }
-        if (!TST(lv_ct, 0)) {
+        if (!FLAG(lv_ct)) {
             _putbit(0, cdn, 14);
-            _putbit(1, lv_pl, 0);
+            PUTFLAG(1, lv_pl);
             state(3, 0x10);
             return;
         }
         if (n_eng >= n_sp_is_max) {
             _putbit(0, cdn, 14);
-            _putbit(1, lv_pl, 5);
+            PUTFLAG(1, lv_puc_req);
             power_up(0x40);
             return;
         }
-        if (TST(lv_pl, 3))
+        if (FLAG(lv_reac))
             latch13();
         return;
     }
-    if (TST(lv_pl, 4)) {                                        /* start */
+    if (FLAG(lv_st)) {                                        /* start */
         Calc_IGA_St();
         if (ZS_U16(ctr_bol_st) != 0xFFFF)
             ZS_U16(ctr_bol_st)++;
@@ -348,7 +348,7 @@ void Calc_MAF_Dif_CH_Cond(void)
 
 void Calc_t_pu(void)
 {
-    if (!TST(lv_pl, 1))
+    if (!FLAG(lv_pu))
         t_pu = 0;
     else if (t_pu < 0xFFFF)
         t_pu++;
@@ -369,9 +369,9 @@ void Calc_PL_State_FromVS(void)
 
 void Calc_t_min_pu(void)
 {
-    int at = TST(abs_def, 4);
+    int at = FLAG(lv_at);
 
-    if (!TST(lv_ch, 6))
+    if (!FLAG(lv_dt))
         t_min_pu = at ? c_t_min_pu_at : c_t_min_pu;
     else
         t_min_pu = Get_IP_Word_2D_Table_DWord_YByte(IP2D(at ? 0x521E : 0x5226), n_32);

@@ -55,7 +55,7 @@ void Calc_LSH_Up_OBD2_Temp(unsigned r9 __attribute__((c166_regparam("R9"))))
 
     if (ST(r) == 7)
         return;
-    if (!TST(lv_ecu_stat, 9) || TST(lv_pl, 4) || TST(lv_cdn_diag_maf_dif_ch_int, 11) || TST(lv_cat_diag_inh_1, 9)) {
+    if (!FLAG(lv_igk) || FLAG(lv_st) || FLAG(lv_es) || FLAG(lv_inh_lsh_up_obd2_diag_1)) {
         restart(r, 0);
         return;
     }
@@ -120,11 +120,11 @@ void Calc_RBM_LSH_Up_OBD2(void)
     unsigned r = ZS_U16(p_lam_bank1);
     unsigned long q;
 
-    if (!TST(obd_sf, 13))
+    if (!FLAG(lv_dc))
         return;
     if (!(ZS_U8(state_rbm_lsh_up_obd2) & 1) && ST(r) == 7)
         ZS_U8(state_rbm_lsh_up_obd2) |= 1;
-    if (!(ZS_U8(state_rbm_lsh_up_obd2) & 2) && (TST(lv_lam_lim_1_err, 3) || TST(lv_lam_lim_1_err, 11)))
+    if (!(ZS_U8(state_rbm_lsh_up_obd2) & 2) && (FLAG(lv_vls_up_1_err) || FLAG(lv_lsh_up_1_err)))
         ZS_U8(state_rbm_lsh_up_obd2) |= 2;
     if (!(ZS_U8(state_rbm_lsh_up_obd2) & 4))
         ZS_U8(state_rbm_lsh_up_obd2) |= 4;

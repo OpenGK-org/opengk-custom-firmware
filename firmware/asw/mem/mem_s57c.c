@@ -15,7 +15,7 @@
 
 void Calc_ER_Adapt_Upd(void)
 {
-    if ((TST(lv_pl, 12) && conf_ad_rst != 0) || TST(lv_ecu_stat, 2) ||
+    if ((FLAG(lv_vb_off_act) && conf_ad_rst != 0) || TST(lv_ecu_stat, 2) ||
         NVM_U16(0x580) != nvm_sum(0x57C, 4)) {
         Reset_iga_er_ad_mem();
         return;

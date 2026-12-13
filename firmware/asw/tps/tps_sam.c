@@ -101,7 +101,7 @@ void Calc_TPS_GRD_SAM(void)
     _putbit(0, det, 8);
     if (tps >= c_tps_is)
         ZS_U16(tps_ad_old) = ad;
-    if (TST(lv_ct, 0)) {
+    if (FLAG(lv_ct)) {
         _putbit(0, det, 6);
         _putbit(0, det, 2);
     } else {
@@ -138,7 +138,7 @@ void Calc_TPS_GRD_SAM(void)
         grd = d;
         tps_grd_sam = d;
         Get_Byte_Y_Axis(CAL_AT(sstm_n_4_4), n_32);
-        lim = TST(lv_conf_mis, 10) ? Get_IP_Byte_2D_Table(CAL_AT(id_iga_tps_grd_tra_at__n))
+        lim = FLAG(lv_conf_tcu_can) ? Get_IP_Byte_2D_Table(CAL_AT(id_iga_tps_grd_tra_at__n))
                                    : Get_IP_Byte_2D_Table(CAL_AT(id_iga_tps_grd_tra__n));
         if (lim <= grd)
             _putbit(1, det, 8);

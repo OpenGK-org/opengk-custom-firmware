@@ -21,6 +21,9 @@ void Set_Knks_Err_Dyw(void) __asm__("SET_KNKS_ERR_DYW");
 void Diag_Knks_SetDTC(void) __asm__("DIAG_KNKS_SETDTC");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
+/* a flag by its name (as bits.h, whose BIT this module defines its own way) */
+#define FLAG(m)        TST(m##__word, m##__bit)
+#define PUTFLAG(v, m)  _putbit((v), m##__word, m##__bit)
 #define err lv_knks_1_err_dyw
 #define W(a) (*(unsigned *)(a))
 #define B(a) (*(unsigned char *)(a))
@@ -32,8 +35,8 @@ void Diag_Knks_SetDTC(void) __asm__("DIAG_KNKS_SETDTC");
 
 void Diag_Knks_Cond(void)
 {
-    if (!TST(lv_cam_ad_avl_nvmy_ivvt, 5) || maf_word <= c_maf_min_knks_diag || n_32 <= c_n_min_knks_diag ||
-        TST(lv_pl, 2) || TST(lv_pl, 1)) {
+    if (!FLAG(lv_knk_ctl_ena) || maf_word <= c_maf_min_knks_diag || n_32 <= c_n_min_knks_diag ||
+        FLAG(lv_puc) || FLAG(lv_pu)) {
         _putbit(0, err, 14);
         _putbit(1, err, 11);
     } else if (ZS_U8(crk_lih_act) != 0 || cam_err_lih != 0 || ZS_U8(lv_knk_c2fa) != 0) {
@@ -61,7 +64,7 @@ void Diag_Knks_Dyw(unsigned char k)
         CYC(k) = 0;
         INT(k) = 0;
         _putbit(0, err, 11);
-        if (!TST(lv_dur_igc_0_err, 8))
+        if (!FLAG(lv_knk_1_err))
             BAD(k) = 0;
         return;
     }
@@ -79,7 +82,7 @@ void Diag_Knks_Dyw(unsigned char k)
     }
 
     if (DYW(k) > c_dyw_min_knks_diag || (BIT(k) & err)) {
-        if (BAD(k) > 5 && TST(lv_dur_igc_0_err, 8)) {
+        if (BAD(k) > 5 && FLAG(lv_knk_1_err)) {
             BAD(k) -= 5;
         } else {
             BAD(k) = 0;
@@ -116,7 +119,7 @@ void Diag_Knks_SetDTC(void)
     if (TST(err, 4) || TST(err, 2))
         ZS_U8(dtc_test_result) = 8;
     DTC_Update_Debounced(dtc_rec_nl_knk__addr, DTC_DESC(DTC_ID_NL_KNK), c_abc_inc_nl_knk, c_abc_max_nl_knk);
-    _putbit(TST(dtc_status_work, 6), lv_dur_igc_0_err, 8);
+    PUTFLAG(TST(dtc_status_work, 6), lv_knk_1_err);
     if (ZS_U8(dtc_done_nl_knk) & 0x20)
         ZS_U16(dtc_ncpl_3_) &= 0xFEFF;
     _putbit(0, err, 4);

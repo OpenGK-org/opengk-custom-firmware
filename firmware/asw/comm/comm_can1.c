@@ -46,7 +46,7 @@ void CAN1_Periodic_Task(void) __asm__("CAN1_PERIODIC_TASK");
 #define ASR U16(lv_asr_req)
 #define ABS U16(abs_def)
 #define ERR U16(lv_can_bus_off_err)
-#define IGN TST(lv_ecu_stat, 9)
+#define IGN FLAG(lv_igk)
 /* KWP 28H DisableNormalMessageTransmission (bit 8; 29H clears it): no frames sent,
    no timeout DTCs */
 #define TX_OFF TST(U16(kwp_prog_flags), 8)
@@ -71,7 +71,7 @@ void Calc_TI_AS(void)
         U8(soi_as) = c_soi_as;
         if (!TST(U16(lv_maf_trim), 9)) {
             U8(inh_iv_as) = c_inh_iv_as;
-            U8(msk_inj_cyl_ok) = TST(lv_conf_mis, 2) ? U8(inh_iv_as) | U8(inh_iv_mis) | U8(imob_inj_cut)
+            U8(msk_inj_cyl_ok) = FLAG(lv_conf_mis) ? U8(inh_iv_as) | U8(inh_iv_mis) | U8(imob_inj_cut)
                                                      : c_inh_iv_as | U8(msk_cyl_igc_off) | U8(imob_inj_cut);
         }
     }
@@ -411,8 +411,8 @@ static void tx_status_frame(void)
             if (TST(lv_conf_mis, 4)) {
                 SCR = 0;
                 _putbit(TST(U16(lv_pl), 11), SCR, 0);
-                _putbit(TST(obd_sf, 13), SCR, 1);
-                _putbit(TST(obd_sf, 13), SCR, 2);
+                _putbit(FLAG(lv_dc), SCR, 1);
+                _putbit(FLAG(lv_dc), SCR, 2);
                 if (TST(obd_sf, 4))
                     SCR |= (U8(obd_ff_src) & 7U) << 3;
                 U8(can_statusmux_byte) = (unsigned char)SCR | 0x80;
@@ -482,7 +482,7 @@ static void tx_ambient_frame(void)
     } else {
         _putbit(0, ABS, 9);
     }
-    if (TST(lv_conf_mis, 8)) {
+    if (FLAG(lv_conf_imob)) {
         _putbit(1, SCR, 2);
         _putbit(1, ABS, 8);
     } else {
@@ -544,7 +544,7 @@ void CAN1_Periodic_Task(void)
         if (!TST(lv_conf_mis, 3) && (C1W(C1MCR3) & 0x0300) == 0x0200)
             _putbit(1, lv_conf_mis, 3);
         if (!TST(ABS, 4) && (C1W(C1MCR1) & 0x0300) == 0x0200) {
-            _putbit(1, lv_conf_mis, 10);
+            PUTFLAG(1, lv_conf_tcu_can);
             _putbit(1, ABS, 4);
         }
         if (TST(ABS, 14)) {

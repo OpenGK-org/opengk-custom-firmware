@@ -71,7 +71,7 @@ void DTC_Status_Proc_1(unsigned id)
     unsigned char k, b, c;
     unsigned char *e;
 
-    if (!TST(obd_sf, 13))
+    if (!FLAG(lv_dc))
         return;
     k = Get_DTC_StatusBits((unsigned char)id);
     if (k >= 4)
@@ -91,12 +91,12 @@ void DTC_Status_Proc_2(unsigned id)
     unsigned char k;
     unsigned char *e;
 
-    if (!TST(obd_sf, 13))
+    if (!FLAG(lv_dc))
         return;
     k = Get_DTC_StatusBits((unsigned char)id);
     if (k >= 4)
         return;
-    if (TST(lv_er_carb_b4, 3)) {
+    if (FLAG(lv_er_carb_b4)) {
         if (ZS_U8(mis_b4_obd_ctr) < 4)
             return;
         e = ENTRY(LIST_C, k);

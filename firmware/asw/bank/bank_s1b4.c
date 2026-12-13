@@ -56,7 +56,7 @@ void LamAdapt_TI_NVM_Restore(void)
         Reset_ctr_cold_st_b96();
         return;
     }
-    if (TST(lv_pl, 12) && conf_ad_rst != 0) {
+    if (FLAG(lv_vb_off_act) && conf_ad_rst != 0) {
         if (conf_ad_rst == 2)
             Lam_Adapt_Init_NVM();
         else

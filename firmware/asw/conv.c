@@ -57,11 +57,11 @@ void Calc_TQ_Add_CH(void)
     unsigned f;
     int t;
 
-    if (TST(lv_ch, 3)) {
+    if (FLAG(lv_ch)) {
         f = Get_IP_Byte_3D_Table_DWord_XByte_YWord(IP_FAC_CH, t_ast, tco_st);
         f = (unsigned)fac_ch_red * f;
         tq_add_ch = MulDiv_S16_Sat(ofs(Get_IP_Word_3D_Table_DWord_XWord_YByte(
-                                       TST(lv_cdn_diag_maf_dif_ch_int, 14) ? IP_TQ_ADD_CH_IS
+                                       FLAG(lv_is) ? IP_TQ_ADD_CH_IS
                                                                            : IP_TQ_ADD_CH_LO,
                                        n_32, tqi_req_tra)),
                                    f, 0x4000);
@@ -115,26 +115,26 @@ static void ramp_step(unsigned char t)
    transmission disengages (3). */
 void Calc_TqConverter(void)
 {
-    unsigned sh = TST(lv_cdn_diag_maf_dif_ch_int, 14) ? 1 : 2;
+    unsigned sh = FLAG(lv_is) ? 1 : 2;
     unsigned f, b, q;
 
-    if (!TST(lv_cdn_diag_maf_dif_ch_int, 14) && !TST(aj, 8))
+    if (!FLAG(lv_is) && !TST(aj, 8))
         goto out;
-    if (!TST(abs_def, 4)) {
+    if (!FLAG(lv_at)) {
         tq_conv = 0;
         _putbit(0, aj, 6);
         t_tq_conv_tra = 0;
         goto out;
     }
-    if (lc_n_tur_conv_etcu_act != 0 && !TST(lv_asr_req, 9) && vs >= c_vs_min_n_tur_conv_etcu)
+    if (lc_n_tur_conv_etcu_act != 0 && !FLAG(lv_err_n_tur_conv_etcu) && vs >= c_vs_min_n_tur_conv_etcu)
         n_tur_conv_inter = n_tur_conv;
     else
         n_tur_conv_inter = ofs(Get_IP_Word_3D_Table_DWord_XByte_YByte(IP_N_TUR_CONV, gr_at, vs));
-    if (lc_toil_gb_etcu_act != 0 && !TST(lv_asr_req, 8))
+    if (lc_toil_gb_etcu_act != 0 && !FLAG(lv_err_toil_gb_etcu))
         toil_gb_inter = toil_gb;
     else
         toil_gb_inter = toil;
-    if (TST(abs_def, 2))
+    if (FLAG(lv_dri))
         t_tq_conv_tra = (unsigned char)Sat_Add_U8(t_tq_conv_tra, 1U << sh);
     else
         t_tq_conv_tra = 0;
@@ -152,7 +152,7 @@ void Calc_TqConverter(void)
 
     switch (conv_sm) {
     case 0:
-        if (!TST(abs_def, 2)) {
+        if (!FLAG(lv_dri)) {
             tq_conv = 0;
             break;
         }
@@ -171,7 +171,7 @@ void Calc_TqConverter(void)
         }
         break;
     case 1:
-        if (TST(abs_def, 2)) {
+        if (FLAG(lv_dri)) {
             if (tq_conv >= st_conv) {
                 conv_sm = 2;
             } else {
@@ -182,7 +182,7 @@ void Calc_TqConverter(void)
         }
         /* fall through: disengaged */
     case 2:
-        if (conv_sm == 2 && TST(abs_def, 2)) {
+        if (conv_sm == 2 && FLAG(lv_dri)) {
             tq_conv = st_conv;
             break;
         }
@@ -196,7 +196,7 @@ void Calc_TqConverter(void)
     case 3:
         if (tq_conv == 0) {
             conv_sm = 0;
-        } else if (TST(abs_def, 2) && !TST(aj, 7)) {
+        } else if (FLAG(lv_dri) && !TST(aj, 7)) {
             conv_sm = 1;
         } else {
             int d = (int)((unsigned)tq_conv - (unsigned)conv_stp);
@@ -211,10 +211,10 @@ void Calc_TqConverter(void)
     }
 
     /* the anti-jerk delay after the transmission engages */
-    if (!TST(aj, 7) || !TST(abs_def, 2)) {
+    if (!TST(aj, 7) || !FLAG(lv_dri)) {
         aj_ctr = t_map(CAL_AT(ldp_toil_gb_inter_t_dly_n_sp_is), toil_gb_inter,
                        CAL_AT(ip_t_dly_n_sp_is), sh);
-        _putbit(TST(abs_def, 2), aj, 7);
+        _putbit(FLAG(lv_dri), aj, 7);
     }
     if (!TST(aj, 7))
         _putbit(0, aj, 6);

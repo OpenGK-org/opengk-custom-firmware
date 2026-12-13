@@ -38,9 +38,9 @@ void Calc_TQI_AV_EMS(void)
 
     if (!TST(lv_ast, 6))
         return;
-    if (((TST(lv_asr_act, 1) && TST(lv_asr_req, 5) && tqi_gs_req < (unsigned)av_ems_prev) ||
-         (TST(lv_asr_act, 7) && TST(lv_asr_req, 4) && tqi_asr_req < (unsigned)av_ems_prev)) &&
-        !TST(lv_pl, 2)) {
+    if (((FLAG(lv_gs_ena) && FLAG(lv_gs_act) && tqi_gs_req < (unsigned)av_ems_prev) ||
+         (FLAG(lv_asr_act) && FLAG(lv_asr_req) && tqi_asr_req < (unsigned)av_ems_prev)) &&
+        !FLAG(lv_puc)) {
         hi = Sat_Add_S16(tqi_ems, tq_dif_p_d_fast_is);
         hi = Min_S16(Mul_Q15_Sat_Signed(tqi_ref_iga, eff_lamb_av), hi);
         lo = Mul_Q15_Sat_Signed(tqi_ref, eff_iga_min);
@@ -57,7 +57,7 @@ void Reset_t_acc_fast(void)
     t_acc_slow = 0xFF;
     _putbit(0, lv_asr_act, 13);
     _putbit(0, lv_asr_act, 14);
-    _putbit(TST(lv_im_acin, 6), lv_act_aj, 0);
+    _putbit(FLAG(lv_im_prs_acc), lv_act_aj, 0);
     slow_div = 0;
 }
 
@@ -92,13 +92,13 @@ void Calc_TQ_Loss_Acc(void)
             slow_div = 0;
         }
     }
-    if (TST(lv_act_aj, 12) && !TST(lv_asr_act, 12)) {
+    if (FLAG(lv_rly_accout_ctrl) && !TST(lv_asr_act, 12)) {
         t_acc_fast = 0;
         t_acc_slow = 0;
         _putbit(1, lv_asr_act, 13);
         _putbit(1, lv_asr_act, 14);
         slow_div = 0;
-    } else if (!TST(lv_act_aj, 12) && TST(lv_asr_act, 12)) {
+    } else if (!FLAG(lv_rly_accout_ctrl) && TST(lv_asr_act, 12)) {
         loss_z = tq_loss_acc;
         t_acc_fast = 0;
         t_acc_slow = 0xFF;
@@ -106,10 +106,10 @@ void Calc_TQ_Loss_Acc(void)
         _putbit(0, lv_asr_act, 14);
         slow_div = 0;
     }
-    _putbit(TST(lv_act_aj, 12), lv_asr_act, 12);
-    if (TST(lv_act_aj, 12)) {
-        if (TST(lv_im_acin, 6) != TST(lv_act_aj, 0)) {
-            _putbit(TST(lv_im_acin, 6), lv_act_aj, 0);
+    _putbit(FLAG(lv_rly_accout_ctrl), lv_asr_act, 12);
+    if (FLAG(lv_rly_accout_ctrl)) {
+        if (FLAG(lv_im_prs_acc) != TST(lv_act_aj, 0)) {
+            _putbit(FLAG(lv_im_prs_acc), lv_act_aj, 0);
             _putbit(1, lv_asr_act, 15);
         }
         if (conf_acp != 0) {
@@ -118,7 +118,7 @@ void Calc_TQ_Loss_Acc(void)
             v = ofs(Get_IP_Word_3D_Table(CAL_AT(ip_tq_loss_acc_1__tia__acp)));
         } else {
             Get_IP_Byte_Y_Axis(CAL_AT(ldp_tia__tq_loss_acc), tia);
-            Get_IP_Byte_X_Axis(CAL_AT(ldp_lv_prs_acc__tq_loss_acc), TST(lv_im_acin, 6));
+            Get_IP_Byte_X_Axis(CAL_AT(ldp_lv_prs_acc__tq_loss_acc), FLAG(lv_im_prs_acc));
             v = ofs(Get_IP_Word_3D_Table(CAL_AT(ip_tq_loss_acc_0__tia__lv_prs_acc)));
         }
         if (TST(lv_asr_act, 15)) {
