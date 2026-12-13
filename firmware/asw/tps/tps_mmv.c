@@ -1,7 +1,7 @@
 /*
  * Throttle idle position adaptation tps_ad_mmv_is (a word; tps_ad_mmv_is_byte_1_ is
  * its high byte, kept with the low byte in the NVM block at 1B0H, the
- * xor_routine sum at 1B2H). Replaces tps_mmv.a66. Both are accessed
+ * nvm_crc16 sum at 1B2H). Replaces tps_mmv.a66. Both are accessed
  * through volatile pointers here, so the overlap is read as the assembly
  * reads it. NVM_Save_s1b0 writes the sum from a word on the user stack,
  * which the flash write only records (flash_src); where the C

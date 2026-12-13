@@ -27,7 +27,7 @@ $INCLUDE (boot_syms.inc)
 
 PUBLIC  NVM_Mark_Blank, NVM_Scan_Sector, NVM_Find_Newest, Compare_Array_Bytes, NVM_Flash_Erase, NVM_Flash_Write
 PUBLIC  KWP_Set_Buffer, Nop_Flash_Hook_Pre, KWP_Reset_Req_Buf, NVM_First_Used, Flash_Blank_Check
-EXTERN  App_CallFar_R5R4:NEAR, xor_routine:NEAR
+EXTERN  App_CallFar_R5R4:NEAR, nvm_crc16:NEAR
 PUBLIC  Nop_Flash_Hook_Post
 
 S_COMM_SCAN SECTION CODE
@@ -134,7 +134,7 @@ L_DE7CA:                 ; 0xde7ca
         EXTP R9, #02H
         MOV R14,[R8+#07F6H]
         NOP
-        CALLS SEG xor_routine, SOF xor_routine
+        CALLS SEG nvm_crc16, SOF nvm_crc16
         EXTP R9, #02H
         MOV R5,[R8+#07FEH]
         NOP

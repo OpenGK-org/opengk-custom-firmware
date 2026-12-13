@@ -2,7 +2,7 @@
 
 The NVM block (nvm_blk_off/f892) is in RAM at 0E000H (page 3, clear of the
 freeze frames at 0D676H..0D719H; the offset's bits 14/15 either way):
-the readiness and frame block 4C2H..567H mostly with its xor_routine sum
+the readiness and frame block 4C2H..567H mostly with its nvm_crc16 sum
 at 568H (see test_mem_cppwm), its frames' byte 4 with bit 6 set or not,
 the stored DTC list (210H: 0-8 entries) and the freeze-frame list
 (0C3DBH, fmy_f_anz 0-5 as the firmware keeps it) mostly the DTCs with

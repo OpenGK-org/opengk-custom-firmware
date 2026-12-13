@@ -1,7 +1,7 @@
 """asw/bank/bank_s1b4.c against the assembly it replaced (bank_s1b4.a66).
 
 The NVM block (nvm_blk_off/f892) is in RAM (page 3, 0D400H), as in
-test_diag_s5c6: 12 bytes at 1B4H, mostly with their xor_routine sum at
+test_diag_s5c6: 12 bytes at 1B4H, mostly with their nvm_crc16 sum at
 1C0H, the offset and factor words drawn around their calibrated limits.
 conf_lam, conf_cat_eff and conf_ad_rst 0, 1, 2 or random; lv_ecu_stat bit 2
 and lv_pl bit 12 random. The save's recorded source address

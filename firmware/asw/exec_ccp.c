@@ -1,7 +1,7 @@
 /*
  * CCP_Load_Resume: the CCP RAM page's flash-back. The image saved at
  * 088000H (its length, the sum of the regions' lengths in the table at
- * 4F7AH in page 28H, then its xor_routine CRC, then the bytes from
+ * 4F7AH in page 28H, then its nvm_crc16 CRC, then the bytes from
  * 088004H) is checked, and when it is there (its first word not FFFFH)
  * and both match, copied back to the regions (the DAQ lists and their
  * ODTs at 0E1B6H-0E53BH).
@@ -27,7 +27,7 @@ void CCP_Load_Resume(void)
     if (IMAGE(0) != 0xFFFF) {
         for (r = REGIONS; r[0] != 0; r += 2)
             sum += r[1];
-        if (sum != IMAGE(0) || xor_routine(4, 0x22, sum) != IMAGE(2))
+        if (sum != IMAGE(0) || nvm_crc16(4, 0x22, sum) != IMAGE(2))
             sum = 0;
     }
     if (sum == 0)

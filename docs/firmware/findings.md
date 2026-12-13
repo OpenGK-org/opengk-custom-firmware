@@ -168,3 +168,9 @@ Confidence levels:
 |---|---|---|---|---|
 | D1 | 57 calls of `DTC_Update_*` | They give the record and the descriptor as numbers, for example `DTC_Update_Debounced(0xD3E0, 0x56FE, …)`. The README convention has names for DTC records (`dtc_rec_…`, `dtc_done_…`), but the calls do not use them. The descriptors (22 bytes in `dtc_desc`) have no names. | high | a tool: one name for each descriptor (from its DTC code, for example `dtc_desc_p0325`) and the record names in the calls. Do it with V1. |
 
+## NVM ([nvm-and-adaptations.md](nvm-and-adaptations.md))
+
+| # | location | finding | confidence | proposal |
+|---|---|---|---|---|
+| N1 | `xor_routine` (`asw/comm/comm_crc.c`), 54 files | It is a reflected CRC-16 (polynomial A001h, start 0Fh), not an XOR. | high | **Fixed:** `nvm_crc16`. |
+

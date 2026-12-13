@@ -1,6 +1,6 @@
 """asw/comm/comm_crc.c against the assembly it was split from (comm_magic.a66).
 
-xor_routine: n (0-64, or large enough that the end wraps) bytes at a page
+nvm_crc16: n (0-64, or large enough that the end wraps) bytes at a page
 offset and page: page 3 (RAM at 0E300H, the offset's top bits random)
 with random data, or page 24H (the calibration) anywhere; R4 compared.
 """
@@ -22,4 +22,4 @@ def inputs(rng):
     return {"R12": off, "R13": pag, "R14": n & 0xFFFF, 0xE300: bytes(rng.getrandbits(8) for _ in range(0x48))}
 
 
-TESTS = [Case("xor_routine", inputs, returns=("R4",), runs=3000)]
+TESTS = [Case("nvm_crc16", inputs, returns=("R4",), runs=3000)]

@@ -6,7 +6,7 @@ two bits or random, lv_ecu_stat bits 9/11/12, the O2 monitors' done bytes
 with bit 4 or not, the inhibit words themselves random (bits 12/13 are
 the code's scratch). NVM_Restore_s5dc: the NVM block (nvm_blk_off/f892) in
 RAM (page 3, 0D400H), 50H bytes at 5DCH and at 62CH mostly their
-xor_routine sum (see test_mem_cppwm), lv_ecu_stat bit 2 set in some runs.
+nvm_crc16 sum (see test_mem_cppwm), lv_ecu_stat bit 2 set in some runs.
 Set_Cat_Diag_Inh: the fault bits and the calibration's lc_inh_dc_rbm.
 """
 import os

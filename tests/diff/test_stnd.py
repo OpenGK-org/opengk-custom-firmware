@@ -3,7 +3,7 @@
 The inputs near the calibrated windows, the ratios and efficiencies
 random with small and large values (divisions by small ones); the NVM
 block (nvm_blk_off/f892) in RAM (page 3, 0D400H) with the word at 5D8H and
-mostly its xor_routine sum at 5DAH (see test_mem_cppwm). NVM_Save_s5d8's
+mostly its nvm_crc16 sum at 5DAH (see test_mem_cppwm). NVM_Save_s5d8's
 recorded source address (flash_src) and the sum it points at are
 compared.
 """

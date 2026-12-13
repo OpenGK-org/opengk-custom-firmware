@@ -5,7 +5,7 @@ it (see test_ivvt_cam_3); the measurement at +14H and the previous two
 near each other so the differences fall on both sides of the limits (set
 in calibration), the request counter 0, 1 or random. The NVM block
 (nvm_blk_off/f892) in RAM at 0D400H (the offset's bits 14/15 either way):
-26H bytes at 582H mostly with their xor_routine sum at 5A8H; cam_ref_ivvt_in_1_byte_1_,
+26H bytes at 582H mostly with their nvm_crc16 sum at 5A8H; cam_ref_ivvt_in_1_byte_1_,
 cam_ad_ivvt_in_1_byte_1_ and the reference correction drawn so both edge averages meet 0.
 Calc_Cam_Ref_Edges and the reset path run IVVT_Save_CamDif as it is.
 """

@@ -1,7 +1,7 @@
 """asw/diag/diag_s5ce.c against the assembly it replaced (diag_s5ce.a66).
 
 The NVM block (nvm_blk_off/f892) is in RAM (page 3, 0D400H): the two flag
-bytes at 5CEH (often 0) and at 5D0H mostly their xor_routine sum (see
+bytes at 5CEH (often 0) and at 5D0H mostly their nvm_crc16 sum (see
 test_mem_cppwm). NVM_Save_s5ce's recorded source address
 (flash_src) and the sum it points at are compared.
 """

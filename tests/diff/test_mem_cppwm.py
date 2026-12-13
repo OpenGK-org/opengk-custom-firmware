@@ -2,7 +2,7 @@
 
 The NVM block (page offset nvm_blk_off, page nvm_blk_pag) is in RAM (page 3,
 0D400H): the two adaptation words at 1FAH, and at 1FEH mostly their
-xor_routine sum (a reflected CRC-16 from 0FH with the table at 0A25F6H),
+nvm_crc16 sum (a reflected CRC-16 from 0FH with the table at 0A25F6H),
 sometimes a wrong one. The configuration bytes and flags are random.
 """
 import os

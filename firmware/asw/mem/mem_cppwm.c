@@ -1,7 +1,7 @@
 /*
  * The purge flow adaptation memory (cppwm_ad_mem, flow_cor_cps_old) from
  * the NVM block (page offset nvm_blk_off, page nvm_blk_pag) at 1FAH, checked
- * against the xor_routine sum at 1FEH. Replaces mem_cppwm.a66. Callers
+ * against the nvm_crc16 sum at 1FEH. Replaces mem_cppwm.a66. Callers
  * read no registers afterwards (tools/callers.py).
  */
 #include <c166.h>
@@ -26,7 +26,7 @@ void CanPurge_Adapt_Flow(void)
     /* the linear address, then back to page offset and page, as the assembly does */
     lo = (nvm_off + 0x1FA) | nvm_pag << 14;
     hi = nvm_pag >> 2;
-    sum = xor_routine(lo & 0x3FFF, hi << 2 | lo >> 14, 4);
+    sum = nvm_crc16(lo & 0x3FFF, hi << 2 | lo >> 14, 4);
     if (NVM(0x1FE) != sum) {
         Reset_cppwm_ad_mem();
         return;

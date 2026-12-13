@@ -1,6 +1,6 @@
 /*
  * The catalyst-damage misfire flag lv_er_carb_b4 bit 8 (kept in the NVM
- * block at 578H, its xor_routine sum at 57AH) and bit 9. Replaces
+ * block at 578H, its nvm_crc16 sum at 57AH) and bit 9. Replaces
  * mis_b4.a66. NVM_Save_s578 writes the flag byte and the sum from words
  * on the user stack, which the flash write only records
  * (flash_src); where the C keeps them may differ (compiler issue

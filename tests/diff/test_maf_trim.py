@@ -2,7 +2,7 @@
 
 NVM_Restore_s632/NVM_Save_s632: the NVM block (nvm_blk_off/f892) in RAM
 (page 3, 0D400H) as test_comm_s63a has it: the record at 632H-637H random
-or plausible, its xor_routine sum at 638H mostly right; lv_ecu_stat bit 2
+or plausible, its nvm_crc16 sum at 638H mostly right; lv_ecu_stat bit 2
 set in some runs; the saves' flash writes recorded by address and
 length and data (the two on the stack recorded as such), the block in
 RAM compared.
@@ -90,7 +90,7 @@ def state(rng):
 
 TESTS = [Case("NVM_Restore_s632", nvm, returns=(), runs=3000),
          Case("NVM_Save_s632", nvm, returns=(), runs=300, ram_mask=[(0xE7A4, 0xE7A6)],
-              watch=(("NVM_FLASH_WRITE", "R14", "R15", "bytes"), "XOR_ROUTINE")),
+              watch=(("NVM_FLASH_WRITE", "R14", "R15", "bytes"), "NVM_CRC16")),
          Case("Calc_MAF_Trim_EOL", eol, returns=(), runs=6000),
          Case("Calc_MAF_Trim_State", state, returns=("P6", "PW0", "PW1", "PW3"), runs=15000,
               watch=("CTL_IGN_OUTPUT_CC6", "SET_IGN_OUTPUT_CC6"))]

@@ -1,7 +1,7 @@
 """asw/backup.c against the assembly it replaced (backup.a66).
 
 The NVM block (nvm_blk_off/f892) is in RAM (page 3, 0D400H; the offset's bits 14/15
-either way): the adaptation backup at 474H..4A1H mostly with its xor_routine sum at
+either way): the adaptation backup at 474H..4A1H mostly with its nvm_crc16 sum at
 4A2H (see test_mem_cppwm), the knock gains' flags at 5D2H 0 or not, the reset
 request random. The adaptations and their backups random or on their initial values
 (0, 80H, the calibrated ones); the DTC shadow table's index bytes 0-9 or random. The

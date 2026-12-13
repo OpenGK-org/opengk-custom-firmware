@@ -1,6 +1,6 @@
 /*
  * The NVM block's bytes at 63AH/63BH (ccp_resume, ccp_resume_tries: the
- * CCP's RESUME request, SET_S_STATUS bit 2, and its retry count) with their xor_routine sum at 63CH: the
+ * CCP's RESUME request, SET_S_STATUS bit 2, and its retry count) with their nvm_crc16 sum at 63CH: the
  * restore (cleared when lv_ecu_stat bit 2 is set or the sum is wrong; a
  * pending request sets ccp_engine_flags bit 9 and counts its retries, the
  * third clears it) and the save; and the constant 90000H (R4:R5).

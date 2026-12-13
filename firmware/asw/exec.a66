@@ -10,7 +10,7 @@
 ; 9FFF0H, the bootloader's signature of a valid calibration. CCP_Store_Resume writes the RAM
 ; blocks the table at 4F7AH (page 28H) lists, (pointer, length) pairs up to a 0 pointer, after
 ; each other from 88004H, if they fit in 1000H with the header, then the header at 88000H: their
-; length and its xor_routine CRC.
+; length and its nvm_crc16 CRC.
 ;
 ; The CCP program validation (the flash-back of the CS2 RAM page) is C since 2026-12-05
 ; (exec_ccp.c).
@@ -20,7 +20,7 @@ $INCLUDE (REG167.INC)
 $INCLUDE (zone_syms.inc)
 
 PUBLIC  CCP_Store_Cal_Page, CCP_Store_Resume
-EXTERN  App_CallFar_R5R4:NEAR, xor_routine:NEAR
+EXTERN  App_CallFar_R5R4:NEAR, nvm_crc16:NEAR
 
 S_EXEC SECTION CODE
 
@@ -187,7 +187,7 @@ L_A6CAE:                 ; 0xa6cae
         MOV R12,#04H
         MOV R13,#DATA16 00022H
         MOV R14,[R0]
-        CALLS SEG xor_routine, SOF xor_routine
+        CALLS SEG nvm_crc16, SOF nvm_crc16
         MOV [R0+#02H],R4
         JNB bl_mode_status_flags.07H,L_A6D18
         MOV R4,#DATA16 08000H

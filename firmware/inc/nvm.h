@@ -3,7 +3,7 @@
  * nvm_blk_off/nvm_blk_pag. A read is EXTP with the offset as it is (_mkfp); a
  * write goes through the bootloader's flash write, by linear address,
  * which the assembly built as (offset + k) | page << 14 (low word, an OR,
- * not an add) and page >> 2 (high word). xor_routine (comm_scan.a66) is a
+ * not an add) and page >> 2 (high word). nvm_crc16 (comm_scan.a66) is a
  * reflected CRC-16 from 0FH over n bytes at page offset and page.
  */
 #ifndef NVM_H
@@ -14,7 +14,7 @@
 
 void NVM_Flash_Write(unsigned lo, unsigned hi, unsigned src, unsigned n)
     __asm__("NVM_FLASH_WRITE");
-unsigned xor_routine(unsigned pof, unsigned pag, unsigned n) __asm__("XOR_ROUTINE");
+unsigned nvm_crc16(unsigned pof, unsigned pag, unsigned n) __asm__("NVM_CRC16");
 
 #define NVM_OFF ZS_U16(nvm_blk_off)
 #define NVM_PAG ZS_U16(nvm_blk_pag)
@@ -35,7 +35,7 @@ static inline unsigned nvm_sum(unsigned k, unsigned n)
 {
     unsigned lo = (NVM_OFF + k) | NVM_PAG << 14, hi = NVM_PAG >> 2;
 
-    return xor_routine(lo & 0x3FFF, hi << 2 | lo >> 14, n);
+    return nvm_crc16(lo & 0x3FFF, hi << 2 | lo >> 14, n);
 }
 
 #endif

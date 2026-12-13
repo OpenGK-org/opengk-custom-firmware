@@ -1,7 +1,7 @@
 """asw/diag/diag_s62eb.c against the assembly it replaced (diag_s62eb.a66).
 
 The NVM block (nvm_blk_off/f892) is in RAM (page 3, 0D400H): the stop
-temperatures at 62EH and at 630H mostly their xor_routine sum (see
+temperatures at 62EH and at 630H mostly their nvm_crc16 sum (see
 test_mem_cppwm). NVM_Save_s62eb's recorded source address
 (flash_src) and the sum it points at are compared (the
 bootloader copies later).

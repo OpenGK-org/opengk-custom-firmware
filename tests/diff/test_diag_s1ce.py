@@ -1,7 +1,7 @@
 """asw/diag/diag_s1ce.c against the assembly it replaced (diag_s1ce.a66).
 
 The NVM block (nvm_blk_off/f892) is in RAM (page 3, 0D400H; the offset's
-bits 14/15 either way): 2AH bytes at 1CEH mostly with their xor_routine
+bits 14/15 either way): 2AH bytes at 1CEH mostly with their nvm_crc16
 sum at 1F8H (see test_mem_cppwm); lv_ecu_stat bit 2 random. The save's
 recorded source address (flash_src) is left out (the C's stack frame
 is not the assembly's); every flash write the save makes is compared

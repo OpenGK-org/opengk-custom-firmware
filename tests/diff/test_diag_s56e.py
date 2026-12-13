@@ -1,7 +1,7 @@
 """asw/diag/diag_s56e.c against the assembly it replaced (diag_s56e.a66).
 
 The NVM block (nvm_blk_off/f892) is in RAM (page 3, 0D400H): the bytes at
-56EH and 574H and after each mostly their xor_routine sum (see
+56EH and 574H and after each mostly their nvm_crc16 sum (see
 test_mem_cppwm).
 """
 import os

@@ -1,6 +1,6 @@
 /*
  * Two NVM saves: four bytes at 0D718H (block offset 56EH) and two at
- * 0D71CH (574H), each followed by its xor_routine sum (tmp32_lo, 0F6F2H)
+ * 0D71CH (574H), each followed by its nvm_crc16 sum (tmp32_lo, 0F6F2H)
  * at the next word. Replaces diag_s56e_2.a66. Callers read no registers
  * afterwards (tools/callers.py).
  */
@@ -20,14 +20,14 @@ static void save(unsigned k, unsigned src, unsigned n)
 
 void NVM_Save_s56e(void)
 {
-    ZS_U16(tmp32_lo) = xor_routine(0xD718 & 0x3FFF, 0xD718 >> 14, 4);
+    ZS_U16(tmp32_lo) = nvm_crc16(0xD718 & 0x3FFF, 0xD718 >> 14, 4);
     save(0x56E, 0xD718, 4);
     save(0x572, 0xF6F2, 2);
 }
 
 void NVM_Save_s574(void)
 {
-    ZS_U16(tmp32_lo) = xor_routine(0xD71C & 0x3FFF, 0xD71C >> 14, 2);
+    ZS_U16(tmp32_lo) = nvm_crc16(0xD71C & 0x3FFF, 0xD71C >> 14, 2);
     save(0x574, 0xD71C, 2);
     save(0x576, 0xF6F2, 2);
 }

@@ -1,7 +1,7 @@
 /*
  * Transmission coding flags in the NVM block: 5AAH (40h: TCU present,
  * lv_conf_mis bit 3) and 5AEH (10h: automatic, lv_conf_mis bit 10 and
- * abs_def bit 4), each with its xor_routine sum in the next word; the CAN
+ * abs_def bit 4), each with its nvm_crc16 sum in the next word; the CAN
  * ASR/ABS reset. Replaces tcu_s5aa.a66. The saves write the flag byte and
  * the sum from words on the user stack, which the flash write only
  * records (flash_src); where the C keeps them may differ from the

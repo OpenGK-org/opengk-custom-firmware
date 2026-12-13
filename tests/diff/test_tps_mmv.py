@@ -3,7 +3,7 @@
 The adaptation word (its high byte tps_ad_mmv_is_byte_1_) and its last value near
 the calibrated maximum; the throttle near its idle limit; the NVM block
 (nvm_blk_off/f892) in RAM (page 3, 0D400H) with the two bytes at 1B0H and
-mostly their xor_routine sum at 1B2H (see test_mem_cppwm).
+mostly their nvm_crc16 sum at 1B2H (see test_mem_cppwm).
 NVM_Save_s1b0's recorded source address (flash_src) and the sum
 it points at are compared.
 """

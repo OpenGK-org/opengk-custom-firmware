@@ -1,7 +1,7 @@
 """asw/mis/mis_b4.c against the assembly it replaced (mis_b4.a66).
 
 The NVM block (nvm_blk_off/f892) is in RAM (page 3, 0D400H): the flag byte
-at 578H (often 0) and at 57AH mostly its xor_routine sum (see
+at 578H (often 0) and at 57AH mostly its nvm_crc16 sum (see
 test_mem_cppwm); t_ast around 300, the flags random. NVM_Save_s578's
 recorded source address (flash_src) is left out (the C's stack
 frame is not the assembly's); the sum in the stack word is compared.

@@ -1,7 +1,7 @@
 /*
  * Distance with the MIL on (ctr_km_mil_on: the high word of a 32-bit
  * count of speed pulses over vs_fac), kept in the NVM block at 5C6H with
- * its state byte state_km_mil_on (1: counting) at 5CAH and the xor_routine sum at
+ * its state byte state_km_mil_on (1: counting) at 5CAH and the nvm_crc16 sum at
  * 5CCH; also the purge adaptation save of 1FAH. Replaces diag_s5c6.a66.
  * The saves write the sum from a word on the user stack, which the
  * flash write only records (flash_src); where the C keeps it

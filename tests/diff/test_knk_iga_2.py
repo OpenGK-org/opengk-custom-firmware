@@ -3,7 +3,7 @@
 The NVM block (nvm_blk_off/f892) is in RAM (page 3, 0D400H; the offset's
 bits 14/15 drawn either way, so the restore's linear address meets both
 forms): 0F2H bytes at 00EH (the maps and the retard, bytes around 80h)
-mostly with their xor_routine sum at 100H (see test_mem_cppwm). The
+mostly with their nvm_crc16 sum at 100H (see test_mem_cppwm). The
 save's recorded source address (flash_src) and the sum it points at
 are compared. lv_pl, lv_ecu_stat and conf_ad_rst so the restore runs or
 resets; the after-start switch's time and flags around their limits.

@@ -2,7 +2,7 @@
 
 The NVM block (nvm_blk_off/f892) is in RAM (page 3, 0D400H): the three run
 time copies at 0/2/4 mostly in step, the serial number at 00AH mostly the
-calibration header's (0A0050H..53H, low nibbles) with its xor_routine sum
+calibration header's (0A0050H..53H, low nibbles) with its nvm_crc16 sum
 at 00CH, and the two bytes at 56AH mostly with their sum at 56CH (see
 test_mem_cppwm).
 

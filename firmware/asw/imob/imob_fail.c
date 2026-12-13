@@ -77,7 +77,7 @@ void Imob_Ctl_Data(void)
     _putbit(TST(lv_cam_err, 7), imob_bw, 0);
     U16(bw_imob_nvm) = imob_bw & 0x0F1F;
     /* 8 bytes from 0E7E2H (page 3) */
-    U16(cks_imob_nvm) = xor_routine(0x27E2, 3, 8);
+    U16(cks_imob_nvm) = nvm_crc16(0x27E2, 3, 8);
     if (U8(ctr_t_lih_imob) < 0xFF)
         U8(ctr_t_lih_imob)++;
     if (TST(lv_fmy_imob, 1)) {

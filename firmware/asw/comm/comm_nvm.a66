@@ -3,7 +3,7 @@
 ; in each of the sectors at 4000H and 6000H, a new block for every save. A block: its sequence
 ; number (32 bits) at +0, the software version (the 10 bytes at 0A005CH) at +4, the modules' data
 ; from +10H (diag_nvm.c's save sequence), a marker at +7F2H, the data's length at +7F6H, the
-; sequence number's complement at +7F8H, the CRC (xor_routine) at +7FEH. comm_scan.a66 scans them.
+; sequence number's complement at +7F8H, the CRC (nvm_crc16) at +7FEH. comm_scan.a66 scans them.
 ;
 ; NVM_Open (start-up, diag_trt.c) finds the newest valid block (NVM_Find_Newest) and leaves its
 ; data's address in nvm_cur_off/_pag: lv_ecu_stat bit 0 a block found, bit 1 a newer sequence
@@ -24,7 +24,7 @@
 ; NVM_Write_Hooked, in page 0's table at 0A0472H (no caller found), is the write with interrupts
 ; off and the table's hooks around it (0A046AH before, 0A0476H after), its result in
 ; bl_mode_status_flags bit 7. NVM_Overwrite_Word (no caller found) writes a word at the current
-; block's data without the blank check. The XOR checksum routine is C since 2026-12-05 (comm_crc.c).
+; block's data without the blank check. The CRC-16 routine (nvm_crc16, named xor_routine before) is C since 2026-12-05 (comm_crc.c).
 $MOD167
 $SEGMENTED
 $INCLUDE (REG167.INC)
@@ -33,7 +33,7 @@ $INCLUDE (zone_syms.inc)
 PUBLIC  NVM_Open, NVM_Overwrite_Word, NVM_Write_Block, NVM_Write_Hooked, NVM_First_Blank
 EXTERN  NVM_Mark_Blank:NEAR, NVM_Find_Newest:NEAR, Calc_ECU_Diag_SF_2:NEAR, NVM_Flash_Erase:NEAR
 EXTERN  NVM_Flash_Write:NEAR, App_CallFar_R5R4:NEAR, NVM_First_Used:NEAR
-EXTERN  xor_routine:NEAR
+EXTERN  nvm_crc16:NEAR
 
 S_COMM_NVM SECTION CODE
 
@@ -398,7 +398,7 @@ L_DE3B2:                 ; 0xde3b2
         MOV R12,R8
         MOV R13,R9
         MOV R14,R4
-        CALLS SEG xor_routine, SOF xor_routine
+        CALLS SEG nvm_crc16, SOF nvm_crc16
         MOV [R0+#02H],R4
         ADD R4,#02H
         MOV [R0+#02H],R4
@@ -425,7 +425,7 @@ L_DE45E:                 ; 0xde45e
         MOV R12,R8
         MOV R13,R9
         MOV R14,[R0]
-        CALLS SEG xor_routine, SOF xor_routine
+        CALLS SEG nvm_crc16, SOF nvm_crc16
         MOV [R0+#02H],R4
 L_DE49C:                 ; 0xde49c
         MOV R12,R8

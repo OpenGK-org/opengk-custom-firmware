@@ -113,7 +113,7 @@ static void reset(void)
    0E7E2H, page 3), or the defaults */
 static void restore(void)
 {
-    if (xor_routine(0x27E2, 3, 8) == U16(cks_imob_nvm) && U16(cks_imob_nvm) != 0) {
+    if (nvm_crc16(0x27E2, 3, 8) == U16(cks_imob_nvm) && U16(cks_imob_nvm) != 0) {
         imob_bw = U16(bw_imob_nvm);
         if (U8(key_nr_learn_dflt_imob) > imob_data_ctl_key_nr_learn_imob)
             imob_data_ctl_key_nr_learn_imob = U8(key_nr_learn_dflt_imob);

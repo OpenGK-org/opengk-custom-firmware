@@ -1,7 +1,7 @@
 """asw/diag/diag_s1a8.c against the assembly it replaced (diag_s1a8.a66).
 
 The NVM block (nvm_blk_off/f892) is in RAM (page 3, 0D400H): six bytes at
-1A8H and at 1AEH mostly their xor_routine sum (see test_mem_cppwm).
+1A8H and at 1AEH mostly their nvm_crc16 sum (see test_mem_cppwm).
 NVM_Save_s1a8's recorded source address (flash_src) and the sum
 it points at are compared.
 """

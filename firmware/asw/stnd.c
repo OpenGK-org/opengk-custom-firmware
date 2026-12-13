@@ -1,7 +1,7 @@
 /*
  * The standard-conditions torque ratio (ratio_tqi_bas_max_stnd): the
  * pressure, ignition-efficiency (filtered and kept in the NVM block at
- * 5D8H, its xor_routine sum at 5DAH) and intake-temperature terms.
+ * 5D8H, its nvm_crc16 sum at 5DAH) and intake-temperature terms.
  * Replaces stnd.a66. ratio_tqi_bas_max_stnd_2_inter and _3 are words (the
  * header declares bytes). NVM_Save_s5d8 writes the sum from a word on the
  * user stack, which the flash write only records (flash_src);

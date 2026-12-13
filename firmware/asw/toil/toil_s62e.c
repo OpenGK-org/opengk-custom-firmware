@@ -1,7 +1,7 @@
 /*
  * Oil temperature: acquisition (v_toil over the sensor map) and the stop
  * temperature toil_stop kept in the NVM block at 62EH with its
- * xor_routine sum at 630H. Replaces toil_s62e.a66. Callers read no
+ * nvm_crc16 sum at 630H. Replaces toil_s62e.a66. Callers read no
  * registers afterwards (tools/callers.py).
  */
 #include <c166.h>
