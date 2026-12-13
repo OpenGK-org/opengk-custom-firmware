@@ -26,6 +26,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "smartra_ids.h"
 #include "cal.h"
 #include "nvm.h"
 #include "asw/imob/imob.h"
@@ -277,8 +278,8 @@ void _near SMARTRA_cmd_Init(void)
         Imob_Cmd_After_Exchange();
         return;
     }
-    U8(smartra_frame_buf) = 2;
-    U8(smartra_tx_cmd) = 6;
+    U8(smartra_frm_len) = 2;
+    U8(smartra_frm_d0) = SMARTRA_ACT_0x06_ACK;
     SMARTRA_eval_comms_result();
 }
 

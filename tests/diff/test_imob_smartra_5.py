@@ -22,7 +22,7 @@ from difftest import Case                                      # noqa: E402
 
 REF = "54a0fdb"     # last commit with the assembly version
 
-FRAME = ("smartra_frame_buf", "smartra_tx_cmd", "smartra_tx_len", "smartra_tx_seed", "smartra_tx_sdr0")
+FRAME = ("smartra_frm_len", "smartra_frm_d0", "smartra_frm_d1", "smartra_frm_d2", "smartra_frm_d3")
 
 
 def w(x):

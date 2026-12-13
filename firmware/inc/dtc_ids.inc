@@ -82,10 +82,10 @@ DTC_ID_0x48_P0303_MISFIRE_CYL_3             EQU  048H   ; codes P0303; record 00
 DTC_ID_0x49_P0304_MISFIRE_CYL_4             EQU  049H   ; codes P0304; record 00D4CEH
 DTC_ID_0x4A_P0302_MISFIRE_CYL_2             EQU  04AH   ; codes P0302; record 00D4DCH
 DTC_ID_0x4B_P0650_MIL_CIRCUIT               EQU  04BH   ; codes P0650; record dtc_rec_p0650
-DTC_ID_0x4C_P1693_IMOB_A                    EQU  04CH   ; codes P1693; record dtc_rec_imob_a
-DTC_ID_0x4D_P1691_IMOB_B                    EQU  04DH   ; codes P1691; record dtc_rec_imob_b
-DTC_ID_0x4E_P1694_IMOB_C                    EQU  04EH   ; codes P1694; record dtc_rec_imob_c
-DTC_ID_0x4F_P1690_IMOB_D                    EQU  04FH   ; codes P1690; record dtc_rec_imob_d
+DTC_ID_0x4C_P1693_IMOB_TRANSPONDER                    EQU  04CH   ; codes P1693; record dtc_rec_imob_a
+DTC_ID_0x4D_P1691_IMOB_ANTENNA                    EQU  04DH   ; codes P1691; record dtc_rec_imob_b
+DTC_ID_0x4E_P1694_IMOB_INVALID_REQUEST                    EQU  04EH   ; codes P1694; record dtc_rec_imob_c
+DTC_ID_0x4F_P1690_IMOB_NO_RESPONSE                    EQU  04FH   ; codes P1690; record dtc_rec_imob_d
 DTC_ID_0x50_P1696_IMOB_E                    EQU  050H   ; codes P1696; record dtc_rec_p1696
 DTC_ID_0x51_P0648_IMOB_LAMP                 EQU  051H   ; codes P0648; record dtc_rec_p0648
 DTC_ID_0x52_P1624                           EQU  052H   ; codes P1624; record dtc_rec_p1624

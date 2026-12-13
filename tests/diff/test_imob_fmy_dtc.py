@@ -1,6 +1,6 @@
 """Part of asw/imob/imob_fmy.c against imob_fmy.a66, which it came from.
 
-smartra_tx_len (the error subcode) each value Imob_CommErr_DTC knows and
+smartra_frm_d1 (the error subcode) each value Imob_CommErr_DTC knows and
 random ones; smartra_cmd 0, 1, 3, 4, 6 or random; imob_resp_ready 0, 1 or
 random; ans_err_com_imob 3 or random; the communication status bits and
 the DTC records random. Imob_Cmd_Default and Imob_Cmd_After_Exchange entered as their callers do.
@@ -24,7 +24,7 @@ def b(x):
 
 
 def inputs(rng):
-    return {ram("smartra_tx_len"): b(rng.choice((1, 2, 3, 4, 0x11, 0x14, 0x17, 0, 5, 0x10, 0x18,
+    return {ram("smartra_frm_d1"): b(rng.choice((1, 2, 3, 4, 0x11, 0x14, 0x17, 0, 5, 0x10, 0x18,
                                                  rng.getrandbits(8)))),
             ram("smartra_cmd"): b(rng.choice((0, 1, 3, 4, 6, 2, 5, rng.getrandbits(8)))),
             ram("imob_resp_ready"): b(rng.choice((0, 0, 1, rng.getrandbits(8)))),

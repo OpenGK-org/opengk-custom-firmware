@@ -7,6 +7,7 @@
   firmware/inc/ccp_ids.inc    ->  ccp_ids.h     CCP commands, errors, resources (enums)
   firmware/inc/obd_ids.inc    ->  obd_ids.h     OBD PIDs, mode 09 info types (enums)
   firmware/inc/dtc_ids.inc    ->  dtc_ids.h     the DTCs by descriptor index (enum)
+  firmware/inc/smartra_ids.inc -> smartra_ids.h the SMARTRA link's addresses, actions, NAK codes (enums)
 
 The .inc files stay the single source of truth (addresses and ;@a2l annotations);
 C modules include these headers and use the same names as the assembly.
@@ -313,7 +314,7 @@ def generate(outdir):
     ]
     # the named codes; not in the older trees difftest builds its references from (it
     # gives them this script)
-    for name in ("kwp_ids", "ccp_ids", "obd_ids", "dtc_ids"):
+    for name in ("kwp_ids", "ccp_ids", "obd_ids", "dtc_ids", "smartra_ids"):
         src = os.path.join(FW, "inc", name + ".inc")
         if os.path.exists(src):
             targets.append((src, os.path.join(outdir, name + ".h"), gen_enums))

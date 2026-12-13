@@ -1,7 +1,8 @@
 /*
  * Immobilizer (SMARTRA): the teach/learn protocol, one step per call by
- * smartra_proto_step: 1 the presence query (06h), 2 the seed frame (57h),
- * 3 the key request (4Bh), 4 the key against the learnt ones (a match ends
+ * smartra_proto_step: 1 the presence query (06h), 2 the key written into
+ * the transponder (57h: pages 1-3, the password, the key, the configuration
+ * 0Eh and the transponder's password), 3 the key's ID (4Bh), 4 the key against the learnt ones (a match ends
  * it, else the challenge), 5 the challenge frame (41h), 6 the response's
  * check, 7 the key written into the table and the DTCs cleared, 8 the
  * negative response's code to its DTC, 9 idle. A communication error
@@ -39,6 +40,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "smartra_ids.h"
 #include "cal.h"
 #include "rt.h"
 #include "asw/dtc/dtc.h"
@@ -49,7 +51,7 @@
 
 void SMARTRA_auth_protocol_sm(void) __asm__("SMARTRA_AUTH_PROTOCOL_SM");
 void _near SMARTRA_auth_step1_Init_arm(void) __asm__("SMARTRA_AUTH_STEP1_INIT_ARM");
-void _near Imob_BuildResponse(void) __asm__("IMOB_BUILDRESPONSE");
+void _near Imob_Write_Key_Pages(void) __asm__("IMOB_WRITE_KEY_PAGES");
 void _near SMARTRA_proto_SendFrame3(void) __asm__("SMARTRA_PROTO_SENDFRAME3");
 void _near Imob_ValidateKey_Fmy(void) __asm__("IMOB_VALIDATEKEY_FMY");
 void _near SMARTRA_proto_SendFrame5(void) __asm__("SMARTRA_PROTO_SENDFRAME5");
@@ -63,8 +65,8 @@ void SMARTRA_Cipher_Step(void) __asm__("SMARTRA_CIPHER_STEP");
 #define U8(n)  ZS_U8(n)
 #define U16(n) ZS_U16(n)
 #define STEP  U8(smartra_proto_step)
-#define FRAME U8(smartra_frame_buf)         /* the frame's type: 05h positive */
-#define CODE  U8(smartra_tx_cmd)            /* its first byte: 15h a NAK */
+#define FRM_LEN U8(smartra_frm_len)       /* the frame's length byte */
+#define FRM_D0  U8(smartra_frm_d0)        /* the action sent, or the first byte received */
 #define RX    FLAG(smartra_rx_frame) /* a frame received */
 #define DONE  U8(imob_key_wr_done)
 #define CMD   ZS_U8(smartra_cmd)
@@ -111,21 +113,23 @@ void Imob_Cmd_After_Exchange(void)
 void Imob_CommErr_DTC(void)
 {
     ans_err_com_imob = 3;
-    switch (ZS_U8(smartra_tx_len)) {
-    case 1:
-        DTC(1, dtc_rec_imob_b__addr, DTC_DESC(DTC_ID_0x4D_P1691_IMOB_B), 13, dtc_done_imob_b, 0xDFFF);
+    switch (ZS_U8(smartra_frm_d1)) {                /* a NAK's error code */
+    case SMARTRA_NAK_0x01_ANTENNA:
+        DTC(1, dtc_rec_imob_b__addr, DTC_DESC(DTC_ID_0x4D_P1691_IMOB_ANTENNA), 13, dtc_done_imob_b, 0xDFFF);
         break;
-    case 2:
-        DTC(4, dtc_rec_imob_a__addr, DTC_DESC(DTC_ID_0x4C_P1693_IMOB_A), 12, dtc_done_imob_a, 0xEFFF);
+    case SMARTRA_NAK_0x02_TRANSPONDER:
+        DTC(4, dtc_rec_imob_a__addr, DTC_DESC(DTC_ID_0x4C_P1693_IMOB_TRANSPONDER), 12, dtc_done_imob_a, 0xEFFF);
         break;
-    case 3:
-        DTC(4, dtc_rec_imob_c__addr, DTC_DESC(DTC_ID_0x4E_P1694_IMOB_C), 14, dtc_done_imob_c, 0xBFFF);
+    case SMARTRA_NAK_0x03_INVALID_REQUEST:
+        DTC(4, dtc_rec_imob_c__addr, DTC_DESC(DTC_ID_0x4E_P1694_IMOB_INVALID_REQUEST), 14, dtc_done_imob_c, 0xBFFF);
         break;
-    case 4:
-        DTC(8, dtc_rec_imob_a__addr, DTC_DESC(DTC_ID_0x4C_P1693_IMOB_A), 12, dtc_done_imob_a, 0xEFFF);
+    case SMARTRA_NAK_0x04_PASSWORD_MODE:
+        DTC(8, dtc_rec_imob_a__addr, DTC_DESC(DTC_ID_0x4C_P1693_IMOB_TRANSPONDER), 12, dtc_done_imob_a, 0xEFFF);
         break;
-    case 0x11: case 0x12: case 0x13: case 0x14: case 0x15: case 0x16: case 0x17:
-        DTC(1, dtc_rec_imob_a__addr, DTC_DESC(DTC_ID_0x4C_P1693_IMOB_A), 12, dtc_done_imob_a, 0xEFFF);
+    case SMARTRA_NAK_0x11_WRITE_PAGE_1: case SMARTRA_NAK_0x12_WRITE_PAGE_2: case SMARTRA_NAK_0x13_WRITE_PAGE_3:
+    case SMARTRA_NAK_0x14_WRITE_PAGE_4: case SMARTRA_NAK_0x15_WRITE_PAGE_5: case SMARTRA_NAK_0x16_WRITE_PAGE_6:
+    case SMARTRA_NAK_0x17_WRITE_PAGE_7:
+        DTC(1, dtc_rec_imob_a__addr, DTC_DESC(DTC_ID_0x4C_P1693_IMOB_TRANSPONDER), 12, dtc_done_imob_a, 0xEFFF);
         break;
     }
     CMD = 1;
@@ -165,10 +169,10 @@ static void dtc(unsigned rec, unsigned tab, unsigned m)
         U16(dtc_ncpl_4_) &= ~m;
 }
 
-#define DTC_A() dtc(dtc_rec_imob_a__addr, DTC_DESC(DTC_ID_0x4C_P1693_IMOB_A), 0x1000)
-#define DTC_B() dtc(dtc_rec_imob_b__addr, DTC_DESC(DTC_ID_0x4D_P1691_IMOB_B), 0x2000)
-#define DTC_C() dtc(dtc_rec_imob_c__addr, DTC_DESC(DTC_ID_0x4E_P1694_IMOB_C), 0x4000)
-#define DTC_D() dtc(dtc_rec_imob_d__addr, DTC_DESC(DTC_ID_0x4F_P1690_IMOB_D), 0x8000)
+#define DTC_A() dtc(dtc_rec_imob_a__addr, DTC_DESC(DTC_ID_0x4C_P1693_IMOB_TRANSPONDER), 0x1000)
+#define DTC_B() dtc(dtc_rec_imob_b__addr, DTC_DESC(DTC_ID_0x4D_P1691_IMOB_ANTENNA), 0x2000)
+#define DTC_C() dtc(dtc_rec_imob_c__addr, DTC_DESC(DTC_ID_0x4E_P1694_IMOB_INVALID_REQUEST), 0x4000)
+#define DTC_D() dtc(dtc_rec_imob_d__addr, DTC_DESC(DTC_ID_0x4F_P1690_IMOB_NO_RESPONSE), 0x8000)
 
 static void next(unsigned char step)
 {
@@ -179,7 +183,7 @@ static void next(unsigned char step)
 /* a frame that isn't the one expected: a NAK goes to its code, else an error */
 static void unexpected(void)
 {
-    if (CODE == 0x15)
+    if (FRM_D0 == SMARTRA_ACT_0x15_NAK)
         STEP = 8;
     else
         PUTFLAG(1, lv_err_com_resp_imob);
@@ -193,37 +197,37 @@ void _near SMARTRA_auth_step1_Init_arm(void)
     if (!RX)
         return;
     U8(imob_resp_ready) = c_max_dly_act_imob;
-    FRAME = 2;
-    CODE = 6;
+    FRM_LEN = 2;
+    FRM_D0 = SMARTRA_ACT_0x06_ACK;
     next(2);
 }
 
-void _near Imob_BuildResponse(void)
+void _near Imob_Write_Key_Pages(void)
 {
     key_state_imob = 0;
     if (!RX)
         return;
-    if (FRAME != 2 || CODE != 6) {
+    if (FRM_LEN != 2 || FRM_D0 != SMARTRA_ACT_0x06_ACK) {
         unexpected();
         return;
     }
-    FRAME = 0x11;
-    CODE = 0x57;
-    U8(smartra_tx_len) = 1;
-    U8(smartra_tx_seed) = U8(q_imob_seed_material);
-    U8(smartra_tx_sdr0) = U8(imob_sdr_b0);
-    U8(smartra_tx_sdr1) = U8(imob_sdr_b1);
-    U8(smartra_tx_sdr2) = U8(imob_sdr_b2);
-    U8(smartra_tx_c0) = 2;
-    U8(smartra_tx_c1) = 0x20;
-    U8(smartra_tx_c2) = 0x18;
-    U8(smartra_tx_sdr3) = U8(imob_sdr_b3);
-    U8(smartra_tx_sdr4) = U8(imob_sdr_b4);
-    U8(smartra_tx_c3) = 3;
-    U8(smartra_tx_c4) = 0x0E;
-    U8(smartra_tx_respkey) = U8(q_imob_resp_key);
-    U8(smartra_tx_mac0) = U8(imob_mac0);
-    U8(smartra_tx_mac1) = U8(imob_mac1);
+    FRM_LEN = 0x11;
+    FRM_D0 = SMARTRA_ACT_0x57_WRITE_PAGES;
+    U8(smartra_frm_d1) = SMARTRA_PAGE_0x01_PASSWORD;
+    U8(smartra_frm_d2) = U8(q_imob_seed_material);
+    U8(smartra_frm_d3) = U8(imob_sdr_b0);
+    U8(smartra_frm_d4) = U8(imob_sdr_b1);
+    U8(smartra_frm_d5) = U8(imob_sdr_b2);
+    U8(smartra_frm_d6) = SMARTRA_PAGE_0x02_KEY;
+    U8(smartra_frm_d7) = 0x20;
+    U8(smartra_frm_d8) = 0x18;
+    U8(smartra_frm_d9) = U8(imob_sdr_b3);
+    U8(smartra_frm_d10) = U8(imob_sdr_b4);
+    U8(smartra_frm_d11) = SMARTRA_PAGE_0x03_CONFIG;
+    U8(smartra_frm_d12) = 0x0E;                     /* page 3's configuration byte */
+    U8(smartra_frm_d13) = U8(q_imob_resp_key);
+    U8(smartra_frm_d14) = U8(imob_mac0);
+    U8(smartra_frm_d15) = U8(imob_mac1);
     next(3);
 }
 
@@ -231,12 +235,12 @@ void _near SMARTRA_proto_SendFrame3(void)
 {
     if (!RX)
         return;
-    if (FRAME != 2 && CODE != 0x15) {
+    if (FRM_LEN != 2 && FRM_D0 != SMARTRA_ACT_0x15_NAK) {
         PUTFLAG(1, lv_err_com_resp_imob);
         return;
     }
-    FRAME = 2;
-    CODE = 0x4B;
+    FRM_LEN = 2;
+    FRM_D0 = SMARTRA_ACT_0x4B_IDE;
     next(4);
 }
 
@@ -249,14 +253,14 @@ void _near Imob_ValidateKey_Fmy(void)
 {
     if (!RX)
         return;
-    if (FRAME != 5) {
+    if (FRM_LEN != 5) {
         unexpected();
         return;
     }
-    U8(imob_new_key0) = CODE;
-    U8(imob_new_key1) = U8(smartra_tx_len);
-    U8(imob_new_key2) = U8(smartra_tx_seed);
-    U8(imob_new_key3) = U8(smartra_tx_sdr0);
+    U8(imob_new_key0) = FRM_D0;
+    U8(imob_new_key1) = U8(smartra_frm_d1);
+    U8(imob_new_key2) = U8(smartra_frm_d2);
+    U8(imob_new_key3) = U8(smartra_frm_d3);
     U8(imob_eeprom_block_sig) = 0xAC;
     _putbit(1, lv_fmy_imob, 0);
     if (imob_data_ram_state_imob == 1 || imob_data_ram_state_imob == 4) {
@@ -296,16 +300,16 @@ void _near SMARTRA_proto_SendFrame5(void)
 {
     if (U8(smartra_send_req) <= 7 || !RX)
         return;
-    FRAME = 0x0A;
-    CODE = 0x41;
-    U8(smartra_tx_len) = U8(imob_resp_len);
-    U8(smartra_tx_seed) = U8(imob_resp_seed);
-    U8(smartra_tx_sdr0) = U8(imob_resp_b0);
-    U8(smartra_tx_sdr1) = U8(imob_resp_b1);
-    U8(smartra_tx_sdr2) = U8(imob_tx_src0);
-    U8(smartra_tx_c0) = U8(imob_tx_src1);
-    U8(smartra_tx_c1) = U8(imob_tx_src2);
-    U8(smartra_tx_c2) = U8(imob_tx_src3);
+    FRM_LEN = 0x0A;
+    FRM_D0 = SMARTRA_ACT_0x41_AUTHENTICATE;
+    U8(smartra_frm_d1) = U8(imob_resp_len);
+    U8(smartra_frm_d2) = U8(imob_resp_seed);
+    U8(smartra_frm_d3) = U8(imob_resp_b0);
+    U8(smartra_frm_d4) = U8(imob_resp_b1);
+    U8(smartra_frm_d5) = U8(imob_tx_src0);
+    U8(smartra_frm_d6) = U8(imob_tx_src1);
+    U8(smartra_frm_d7) = U8(imob_tx_src2);
+    U8(smartra_frm_d8) = U8(imob_tx_src3);
     next(6);
 }
 
@@ -313,13 +317,13 @@ void _near SMARTRA_auth_step6_VerifyResp_arm(void)
 {
     if (!RX || U8(smartra_send_req) < 0x0C)
         return;
-    if (FRAME != 5) {
+    if (FRM_LEN != 5) {
         unexpected();
         return;
     }
-    if ((U8(imob_rx0) ^ CODE) == 0x0E && (U8(imob_rx1) ^ U8(smartra_tx_len)) == U8(q_imob_resp_key) &&
-        (U8(imob_rx2) ^ U8(smartra_tx_seed)) == U8(imob_mac0) &&
-        (U8(imob_rx3) ^ U8(smartra_tx_sdr0)) == U8(imob_mac1)) {
+    if ((U8(imob_rx0) ^ FRM_D0) == 0x0E && (U8(imob_rx1) ^ U8(smartra_frm_d1)) == U8(q_imob_resp_key) &&
+        (U8(imob_rx2) ^ U8(smartra_frm_d2)) == U8(imob_mac0) &&
+        (U8(imob_rx3) ^ U8(smartra_frm_d3)) == U8(imob_mac1)) {
         STEP = 7;
     } else {
         DONE = 4;
@@ -361,13 +365,13 @@ void _near SMARTRA_auth_step7_WriteKey_arm(void)
     DTC_D();
 }
 
-/* the negative response's code (smartra_tx_len) to its DTC */
+/* the negative response's code (smartra_frm_d1) to its DTC */
 void _near Imob_CommErr_DTC_V2(void)
 {
     unsigned char c;
 
     U8(ans_err_com_imob) = 3;
-    c = U8(smartra_tx_len);
+    c = U8(smartra_frm_d1);
     if (c == 1) {
         U8(dtc_test_result) = 1;
         DTC_B();
@@ -410,7 +414,7 @@ void SMARTRA_auth_protocol_sm(void)
     }
     switch (STEP) {
     case 1: SMARTRA_auth_step1_Init_arm(); break;
-    case 2: Imob_BuildResponse(); break;
+    case 2: Imob_Write_Key_Pages(); break;
     case 3: SMARTRA_proto_SendFrame3(); break;
     case 4: Imob_ValidateKey_Fmy(); break;
     case 5: SMARTRA_proto_SendFrame5(); break;

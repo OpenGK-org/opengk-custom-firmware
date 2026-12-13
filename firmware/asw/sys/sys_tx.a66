@@ -6,11 +6,11 @@
 ; (the immobilizer has the line) SMARTRA_asc0_rx_isr gives the byte to the KWP: custom/kwp_fast_rx.a66's
 ; OGK_KwpRxInterrupt, jumped to from the original handler's 14-byte slot. With it, the immobilizer's
 ; half-duplex frame engine runs one step a byte, picked by smartra_io_subphase (even) from the table
-; at 0A24BEH: 0 the sync 49H, 2 the length, 4 and 6 the payload, 8 the checksum, 0AH over to
-; receiving; 0CH the echo 69H, 0EH the length, 10H the payload, 12H the checksum, 14H a byte after
-; the frame (an error), 16H a byte ignored. A frame, either way, is in smartra_frame_buf (0C51BH):
-; the length, the code and its data, then their byte sum. A wrong echo, length or sum sets
-; flags_fd5e bit 0, an echo outside the byte timer's window (25BH)
+; at 0A24BEH: 0 the address 49H, 2 the length, 4 and 6 the payload, 8 the checksum, 0AH over to
+; receiving; 0CH the answer's address 69H, 0EH the length, 10H the payload, 12H the checksum, 14H a byte after
+; the frame (an error), 16H a byte ignored. A frame, either way, is in smartra_frm_len (0C51BH):
+; the length, the action and its data, then their byte sum (smartra_ids.inc). A wrong address, length or sum sets
+; flags_fd5e bit 0, an answer outside the byte timer's window (25BH)
 ; flags_fd5c bit 14; smartra_comms_phase follows the frame for
 ; SMARTRA_comms_timeout_monitor. The frames are SMARTRA_auth_protocol_sm's and
 ; SMARTRA_runtime_auth_sm's.
@@ -18,8 +18,9 @@ $MOD167
 $SEGMENTED
 $INCLUDE (REG167.INC)
 $INCLUDE (zone_syms.inc)
+$INCLUDE (smartra_ids.inc)
 
-PUBLIC  SMARTRA_asc0_rx_isr, SMARTRA_tx_send_len, SMARTRA_tx_payload, SMARTRA_tx_payload_last, SMARTRA_tx_sync
+PUBLIC  SMARTRA_asc0_rx_isr, SMARTRA_tx_send_len, SMARTRA_tx_payload, SMARTRA_tx_payload_last, SMARTRA_tx_address
 EXTERN  SMARTRA_isr_epilogue:NEAR, OGK_KwpRxInterrupt:FAR
 
 S_SYS_TX SECTION CODE
@@ -41,9 +42,9 @@ L_A854E:                 ; 0xa854e
         MOV R0,[R0+#064BEH]                     ; the step's table, 0A24BEH through DPP1
         JMPI cc_UC,[R0]
 
-; ======== SMARTRA_tx_sync  (@0xa8558) ========
-SMARTRA_tx_sync:
-        MOVB S0TBUF,#DATA16 00049H
+; ======== SMARTRA_tx_address  (@0xa8558) ========
+SMARTRA_tx_address:
+        MOVB S0TBUF,#SMARTRA_ADDR_0x49_TO_SMARTRA
         MOVB RL0,#04H
         MOVB smartra_comms_phase,RL0
         MOVB RL0,#02H
@@ -52,7 +53,7 @@ SMARTRA_tx_sync:
         JMPA cc_UC,SMARTRA_isr_epilogue
 
 ; ======== SMARTRA_tx_send_len  (@0xa8570) ========
-; the frame's first byte (its length, smartra_frame_buf) sent, the checksum started from it;
+; the frame's first byte (its length, smartra_frm_len) sent, the checksum started from it;
 ; an entry of SMARTRA_asc0_rx_isr's jump table (0A24BEH)
 SMARTRA_tx_send_len:
         MOV R0,#DATA16 0C51BH

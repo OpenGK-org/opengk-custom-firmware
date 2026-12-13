@@ -4,8 +4,9 @@ $MOD167
 $SEGMENTED
 $INCLUDE (REG167.INC)
 $INCLUDE (zone_syms.inc)
+$INCLUDE (smartra_ids.inc)
 
-PUBLIC  SMARTRA_isr_epilogue, SMARTRA_rx_cksum_verify, SMARTRA_rx_error, SMARTRA_rx_len, SMARTRA_rx_payload, SMARTRA_rx_sync
+PUBLIC  SMARTRA_isr_epilogue, SMARTRA_rx_cksum_verify, SMARTRA_rx_error, SMARTRA_rx_len, SMARTRA_rx_payload, SMARTRA_rx_address
 PUBLIC  SMARTRA_tx_cksum, SMARTRA_tx_to_rx
 
 S_SYS_RX SECTION CODE
@@ -27,14 +28,14 @@ SMARTRA_tx_to_rx:
         MOV smartra_byte_timer,ZEROS
         JMPR cc_UC,SMARTRA_isr_epilogue
 
-; ======== SMARTRA_rx_sync  (@0xa8614) ========
-SMARTRA_rx_sync:
+; ======== SMARTRA_rx_address  (@0xa8614) ========
+SMARTRA_rx_address:
         MOV R0,smartra_byte_timer
-        CMP R0,#DATA16 0025BH                   ; the echo later than 25BH: flags_fd5c bit 14
+        CMP R0,#DATA16 0025BH                   ; the answer later than 25BH: flags_fd5c bit 14 (p2max)
         JMPR cc_UGT,L_A8648
         CMP R0,#00H
         JMPR cc_C,L_A8648
-        CMPB S0RBUF,#DATA16 00069H              ; expect SMARTRA sync-echo 0x69 ('i') (ECU sent 0x49 'I')
+        CMPB S0RBUF,#SMARTRA_ADDR_0x69_TO_ECU      ; the answer's address
         JMPR cc_NE,L_A8636
         MOVB RL0,#06H
         MOVB smartra_comms_phase,RL0

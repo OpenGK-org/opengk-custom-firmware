@@ -30,9 +30,9 @@
 void Diag_DTC_Imob(void)
 {
     result = 0;
-    DTC(dtc_rec_imob_b__addr, DTC_DESC(DTC_ID_0x4D_P1691_IMOB_B), 13, dtc_done_imob_b, 0xDFFF);
-    DTC(dtc_rec_imob_a__addr, DTC_DESC(DTC_ID_0x4C_P1693_IMOB_A), 12, dtc_done_imob_a, 0xEFFF);
-    DTC(dtc_rec_imob_c__addr, DTC_DESC(DTC_ID_0x4E_P1694_IMOB_C), 14, dtc_done_imob_c, 0xBFFF);
+    DTC(dtc_rec_imob_b__addr, DTC_DESC(DTC_ID_0x4D_P1691_IMOB_ANTENNA), 13, dtc_done_imob_b, 0xDFFF);
+    DTC(dtc_rec_imob_a__addr, DTC_DESC(DTC_ID_0x4C_P1693_IMOB_TRANSPONDER), 12, dtc_done_imob_a, 0xEFFF);
+    DTC(dtc_rec_imob_c__addr, DTC_DESC(DTC_ID_0x4E_P1694_IMOB_INVALID_REQUEST), 14, dtc_done_imob_c, 0xBFFF);
     PUTFLAG(0, lv_lock_imob);
     ans_err_com_imob = 0;
     PUTFLAG(1, lv_ans_pos_imob);
@@ -88,7 +88,7 @@ void Diag_DTC_Imob_D(void)
     }
     if (auth >= 3)
         result = ans_err_com_imob == 2 || FLAG(lv_ans_not_imob) ? 8 : 2;
-    DTC(dtc_rec_imob_d__addr, DTC_DESC(DTC_ID_0x4F_P1690_IMOB_D), 15, dtc_done_imob_d, 0x7FFF);
+    DTC(dtc_rec_imob_d__addr, DTC_DESC(DTC_ID_0x4F_P1690_IMOB_NO_RESPONSE), 15, dtc_done_imob_d, 0x7FFF);
     if (FLAG(lv_secu_2_imob)) {
         PUTFLAG(0, lv_secu_2_imob);
         Imob_Update_WarnLamp(0);

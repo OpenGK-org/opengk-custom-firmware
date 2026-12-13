@@ -14,7 +14,7 @@
  * SMARTRA_clear_comms_timeout_flags.
  *
  * The monitor's `JMPI` table at 0A2158H (data_0xa0500.a66) still lists its
- * arms, near functions here (SMARTRA_Ph1_Rx_Timeout ... SMARTRA_Ph6_Frame_Timeout); the dispatcher is a
+ * arms, near functions here (SMARTRA_Ph1_Rx_Timeout ... SMARTRA_Ph6_Rx_Byte_Timeout); the dispatcher is a
  * switch. All far; callers read nothing they leave (tools/callers.py).
  * Replaces sys_smartra.a66, whose section was fixed at 0A3554H in the
  * page-28H block although only far calls by name and the table's offsets
@@ -30,9 +30,9 @@ void SMARTRA_comms_timeout_monitor(void) __asm__("SMARTRA_COMMS_TIMEOUT_MONITOR"
 void _near SMARTRA_Ph1_Rx_Timeout(void) __asm__("SMARTRA_PH1_RX_TIMEOUT");
 void _near SMARTRA_Ph2_Tx_Start(void) __asm__("SMARTRA_PH2_TX_START");
 void _near SMARTRA_Ph3_Tx_Timeout(void) __asm__("SMARTRA_PH3_TX_TIMEOUT");
-void _near SMARTRA_Ph4_Sync_Timeout(void) __asm__("SMARTRA_PH4_SYNC_TIMEOUT");
-void _near SMARTRA_Ph5_Echo_Timeout(void) __asm__("SMARTRA_PH5_ECHO_TIMEOUT");
-void _near SMARTRA_Ph6_Frame_Timeout(void) __asm__("SMARTRA_PH6_FRAME_TIMEOUT");
+void _near SMARTRA_Ph4_Tx_Byte_Timeout(void) __asm__("SMARTRA_PH4_TX_BYTE_TIMEOUT");
+void _near SMARTRA_Ph5_Answer_Timeout(void) __asm__("SMARTRA_PH5_ANSWER_TIMEOUT");
+void _near SMARTRA_Ph6_Rx_Byte_Timeout(void) __asm__("SMARTRA_PH6_RX_BYTE_TIMEOUT");
 
 #define U8 ZS_U8
 #define U16 ZS_U16
@@ -107,7 +107,7 @@ void _near SMARTRA_Ph3_Tx_Timeout(void)
         end();
 }
 
-void _near SMARTRA_Ph4_Sync_Timeout(void)
+void _near SMARTRA_Ph4_Tx_Byte_Timeout(void)
 {
     if (TIMER > 4) {
         SMARTRA_tx_begin();
@@ -115,7 +115,7 @@ void _near SMARTRA_Ph4_Sync_Timeout(void)
     }
 }
 
-void _near SMARTRA_Ph5_Echo_Timeout(void)
+void _near SMARTRA_Ph5_Answer_Timeout(void)
 {
     if (TIMER > 0x025B) {
         SMARTRA_tx_begin();
@@ -123,7 +123,7 @@ void _near SMARTRA_Ph5_Echo_Timeout(void)
     }
 }
 
-void _near SMARTRA_Ph6_Frame_Timeout(void)
+void _near SMARTRA_Ph6_Rx_Byte_Timeout(void)
 {
     if (TIMER > 4) {
         SMARTRA_tx_begin();
@@ -142,9 +142,9 @@ void SMARTRA_comms_timeout_monitor(void)
     case 0: SMARTRA_Ph1_Rx_Timeout(); break;
     case 1: SMARTRA_Ph2_Tx_Start(); break;
     case 2: SMARTRA_Ph3_Tx_Timeout(); break;
-    case 3: SMARTRA_Ph4_Sync_Timeout(); break;
-    case 4: SMARTRA_Ph5_Echo_Timeout(); break;
-    case 5: SMARTRA_Ph6_Frame_Timeout(); break;
+    case 3: SMARTRA_Ph4_Tx_Byte_Timeout(); break;
+    case 4: SMARTRA_Ph5_Answer_Timeout(); break;
+    case 5: SMARTRA_Ph6_Rx_Byte_Timeout(); break;
     default: break;
     }
 }

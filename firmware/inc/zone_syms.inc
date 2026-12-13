@@ -1170,23 +1170,25 @@ can2_il_err_cnt              EQU  0C511H
 ; can2_msg_state_0_: the CAN2 messages' states (comm_can2_il.c)
 can2_msg_state_0_            EQU  0C512H
 can2_status_err_cnt          EQU  0C51AH
-smartra_frame_buf            EQU  0C51BH
-smartra_tx_cmd               EQU  0C51CH
-smartra_tx_len               EQU  0C51DH
-smartra_tx_seed              EQU  0C51EH
-smartra_tx_sdr0              EQU  0C51FH
-smartra_tx_sdr1              EQU  0C520H
-smartra_tx_sdr2              EQU  0C521H
-smartra_tx_c0                EQU  0C522H
-smartra_tx_c1                EQU  0C523H
-smartra_tx_c2                EQU  0C524H
-smartra_tx_sdr3              EQU  0C525H
-smartra_tx_sdr4              EQU  0C526H
-smartra_tx_c3                EQU  0C527H
-smartra_tx_c4                EQU  0C528H
-smartra_tx_respkey           EQU  0C529H
-smartra_tx_mac0              EQU  0C52AH
-smartra_tx_mac1              EQU  0C52BH
+; smartra_frm_len, smartra_frm_d0..d15: the SMARTRA frame being sent or received: the length,
+; then the action (sent) or the first data byte (received) and the rest (smartra_ids.inc)
+smartra_frm_len              EQU  0C51BH
+smartra_frm_d0               EQU  0C51CH
+smartra_frm_d1               EQU  0C51DH
+smartra_frm_d2               EQU  0C51EH
+smartra_frm_d3               EQU  0C51FH
+smartra_frm_d4               EQU  0C520H
+smartra_frm_d5               EQU  0C521H
+smartra_frm_d6               EQU  0C522H
+smartra_frm_d7               EQU  0C523H
+smartra_frm_d8               EQU  0C524H
+smartra_frm_d9               EQU  0C525H
+smartra_frm_d10              EQU  0C526H
+smartra_frm_d11              EQU  0C527H
+smartra_frm_d12              EQU  0C528H
+smartra_frm_d13              EQU  0C529H
+smartra_frm_d14              EQU  0C52AH
+smartra_frm_d15              EQU  0C52BH
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=2.0
 conf_acp                     EQU  0C52FH
 div_acp_avg                  EQU  0C530H

@@ -479,9 +479,9 @@ EXTERN  LSH_Up_St2_Hot:NEAR, LSH_Up_St3_Rise:NEAR, LSH_Up_V_Prot:NEAR, LSH_Up_V_
 EXTERN  LSH_Up_V_Fall:NEAR, LSH_Up_V_Ctl:NEAR, IVVT_CamAd_St1_Raw:NEAR, IVVT_CamAd_St3_Fault_Ref:NEAR
 EXTERN  IVVT_CamAd_St0_Ref:NEAR, IVVT_CamMeas_St0_Init:NEAR, IVVT_CamMeas_St1_WaitMove:NEAR, IVVT_CamMeas_St2_WaitSettle:NEAR
 EXTERN  IVVT_CamMeas_St3_Confirm:NEAR, IVVT_CamMeas_St4_Timeout:NEAR, IVVT_CamMeas_St5_Done:NEAR, IVVT_MesStep_Start:NEAR
-EXTERN  IVVT_Rev_Clc_Tick:NEAR, Imob_BW_Update:NEAR, Imob_BuildResponse:NEAR, Imob_CheckKeySignature:NEAR
+EXTERN  IVVT_Rev_Clc_Tick:NEAR, Imob_BW_Update:NEAR, Imob_Write_Key_Pages:NEAR, Imob_Check_Password_Page:NEAR
 EXTERN  Imob_CmdFail_WarnLamp:NEAR, Imob_CommErr_DTC:NEAR, Imob_CommErr_DTC_V2:NEAR, Imob_Ctl_Data:NEAR
-EXTERN  Imob_Handle_FrameR:NEAR, Imob_Ign_Delay:NEAR, Imob_LockState:NEAR, Imob_SecuritySpeedCheck:NEAR
+EXTERN  Imob_Ack_Then_Read_Page1:NEAR, Imob_Ign_Delay:NEAR, Imob_LockState:NEAR, Imob_SecuritySpeedCheck:NEAR
 EXTERN  Imob_SetFmy_2:NEAR, Imob_State_Tick:NEAR, Imob_ValidateKey:NEAR, Imob_ValidateKey_Fmy:NEAR
 EXTERN  Imob_WarnLamp_Dly:NEAR, Init_Misfire_Counters:NEAR, Init_TCO_Sub:NEAR, KWP_OBD_Mode03_07:NEAR
 EXTERN  KWP_OBD_Mode04:NEAR, KWP_OBD_Mode01_02:NEAR, KWP_OBD_Mode06_09:NEAR, KWP_App_Routine_12_case:NEAR
@@ -505,8 +505,8 @@ EXTERN  KWP_Reset_TPS_AdMmv:NEAR, KWP_SID12_ReadFreezeFrameData:NEAR, KWP_SID14_
 EXTERN  KWP_SID18_ReadDTCByStatus:NEAR, KWP_SID21_ReadDataByLocalId:NEAR, KWP_SID2C_DynamicallyDefineLocalId:NEAR, KWP_SID31_StartRoutineByLocalId:NEAR
 EXTERN  KWP_SID35_RequestUpload:NEAR, KWP_SID3B_WriteDataByLocalId:NEAR, KWP_SIDBA_MfgReadDTC:NEAR, KWP_Ch1_Rx_Phys_Done:NEAR
 EXTERN  LS_Diag_Group_1:NEAR, LS_Diag_Group_2:NEAR, LS_Down_ReadyCheck:NEAR, SMARTRA_Ph1_Rx_Timeout:NEAR
-EXTERN  SMARTRA_Ph2_Tx_Start:NEAR, SMARTRA_Ph3_Tx_Timeout:NEAR, SMARTRA_Ph4_Sync_Timeout:NEAR, SMARTRA_Ph5_Echo_Timeout:NEAR
-EXTERN  SMARTRA_Ph6_Frame_Timeout:NEAR, Eng_St_Inh:NEAR, Eng_St_Ready:NEAR, Eng_St_Sync:NEAR
+EXTERN  SMARTRA_Ph2_Tx_Start:NEAR, SMARTRA_Ph3_Tx_Timeout:NEAR, SMARTRA_Ph4_Tx_Byte_Timeout:NEAR, SMARTRA_Ph5_Answer_Timeout:NEAR
+EXTERN  SMARTRA_Ph6_Rx_Byte_Timeout:NEAR, Eng_St_Inh:NEAR, Eng_St_Ready:NEAR, Eng_St_Sync:NEAR
 EXTERN  Eng_St_Run:NEAR, Eng_St_Ign_Off:NEAR, Eng_St_Off:NEAR, Can2_Isr_Task:NEAR
 EXTERN  Can2_BusOff_Timer_Task:NEAR, Can2_CCP_CRO_Received:NEAR, Can2_CCP_DAQ_Sent:NEAR, Can2_Diag_Tx_Confirm:NEAR
 EXTERN  Can2_Diag_Rx_Phys:NEAR, Can2_Diag_Rx_Func:NEAR, Can2_CCP_Send_CRM_Task:NEAR, L_A8706:NEAR
@@ -564,8 +564,8 @@ EXTERN  SMARTRA_Cipher_Step:NEAR, SMARTRA_Send_Frame:NEAR, SMARTRA_auth_protocol
 EXTERN  SMARTRA_auth_step6_VerifyResp_arm:NEAR, SMARTRA_auth_step7_WriteKey_arm:NEAR, SMARTRA_cmd_Arm:NEAR, SMARTRA_cmd_Arm_2:NEAR
 EXTERN  SMARTRA_cmd_Init:NEAR, SMARTRA_cmd_RuntimeAuth:NEAR, SMARTRA_comms_timeout_monitor:NEAR, SMARTRA_proto_SendFrame3:NEAR
 EXTERN  SMARTRA_proto_SendFrame5:NEAR, SMARTRA_rt_VerifyResp:NEAR, SMARTRA_rx_cksum_verify:NEAR, SMARTRA_rx_error:NEAR
-EXTERN  SMARTRA_rx_len:NEAR, SMARTRA_rx_payload:NEAR, SMARTRA_rx_sync:NEAR, SMARTRA_tx_cksum:NEAR
-EXTERN  SMARTRA_tx_send_len:NEAR, SMARTRA_tx_payload:NEAR, SMARTRA_tx_payload_last:NEAR, SMARTRA_tx_sync:NEAR
+EXTERN  SMARTRA_rx_len:NEAR, SMARTRA_rx_payload:NEAR, SMARTRA_rx_address:NEAR, SMARTRA_tx_cksum:NEAR
+EXTERN  SMARTRA_tx_send_len:NEAR, SMARTRA_tx_payload:NEAR, SMARTRA_tx_payload_last:NEAR, SMARTRA_tx_address:NEAR
 EXTERN  SMARTRA_tx_to_rx:NEAR, Sched_Diag_Tasks:NEAR, Sched_TempDiag_Task:NEAR, SetBits_lv_cam_ad_di_ivvt:NEAR
 EXTERN  Set_lv_t_min_ls:NEAR, SetBits_lv_n_max_isa_err:NEAR, Set_AJ_Act_Max_End:NEAR, Reset_Abc_Crk:NEAR
 EXTERN  Reset_Lgrd_On_IVVT:NEAR, Set_PWL_State_3:NEAR, Set_Out_AJ:NEAR, Set_Out_FuelReq:NEAR
@@ -985,7 +985,7 @@ T_A0918:
 ;@jumptable SMARTRA_auth_protocol_sm
 T_A0928:
         DW      SOF SMARTRA_auth_step1_Init_arm          ; 0xA0928
-        DW      SOF Imob_BuildResponse          ; 0xA092A
+        DW      SOF Imob_Write_Key_Pages          ; 0xA092A
         DW      SOF SMARTRA_proto_SendFrame3          ; 0xA092C
         DW      SOF Imob_ValidateKey_Fmy          ; 0xA092E
         DW      SOF SMARTRA_proto_SendFrame5          ; 0xA0930
@@ -997,8 +997,8 @@ T_A0928:
 ; jump table of SMARTRA_runtime_auth_sm (asw/imob/imob_smartra_5.a66): entries are offsets in its 64 KB segment
 ;@jumptable SMARTRA_runtime_auth_sm
 T_A093A:
-        DW      SOF Imob_Handle_FrameR          ; 0xA093A
-        DW      SOF Imob_CheckKeySignature          ; 0xA093C
+        DW      SOF Imob_Ack_Then_Read_Page1          ; 0xA093A
+        DW      SOF Imob_Check_Password_Page          ; 0xA093C
         DW      SOF Imob_ValidateKey          ; 0xA093E
         DW      SOF SMARTRA_Send_Frame          ; 0xA0940
         DW      SOF SMARTRA_rt_VerifyResp          ; 0xA0942
@@ -2174,9 +2174,9 @@ T_A2158:
         DW      SOF SMARTRA_Ph1_Rx_Timeout          ; 0xA2158
         DW      SOF SMARTRA_Ph2_Tx_Start          ; 0xA215A
         DW      SOF SMARTRA_Ph3_Tx_Timeout          ; 0xA215C
-        DW      SOF SMARTRA_Ph4_Sync_Timeout          ; 0xA215E
-        DW      SOF SMARTRA_Ph5_Echo_Timeout          ; 0xA2160
-        DW      SOF SMARTRA_Ph6_Frame_Timeout          ; 0xA2162
+        DW      SOF SMARTRA_Ph4_Tx_Byte_Timeout          ; 0xA215E
+        DW      SOF SMARTRA_Ph5_Answer_Timeout          ; 0xA2160
+        DW      SOF SMARTRA_Ph6_Rx_Byte_Timeout          ; 0xA2162
         DW      SOF Queue_SMARTRA_Cipher_Step, SEG Queue_SMARTRA_Cipher_Step          ; 0xA2164
         DW      SOF Set_Out_AJ, SEG Set_Out_AJ          ; 0xA2168
         DW      SOF AcComp_AccIn_Dly5, SEG AcComp_AccIn_Dly5          ; 0xA216C
@@ -2403,13 +2403,13 @@ ccp_daq_rec_tab:
 ; jump table of SMARTRA_asc0_rx_isr (asw/sys/sys_tx.a66): entries are offsets in its 64 KB segment
 ;@jumptable SMARTRA_asc0_rx_isr
 T_A24BE:
-        DW      SOF SMARTRA_tx_sync          ; 0xA24BE
+        DW      SOF SMARTRA_tx_address          ; 0xA24BE
         DW      SOF SMARTRA_tx_send_len          ; 0xA24C0
         DW      SOF SMARTRA_tx_payload          ; 0xA24C2
         DW      SOF SMARTRA_tx_payload_last          ; 0xA24C4
         DW      SOF SMARTRA_tx_cksum          ; 0xA24C6
         DW      SOF SMARTRA_tx_to_rx          ; 0xA24C8
-        DW      SOF SMARTRA_rx_sync          ; 0xA24CA
+        DW      SOF SMARTRA_rx_address          ; 0xA24CA
         DW      SOF SMARTRA_rx_len          ; 0xA24CC
         DW      SOF SMARTRA_rx_payload          ; 0xA24CE
         DW      SOF SMARTRA_rx_cksum_verify          ; 0xA24D0

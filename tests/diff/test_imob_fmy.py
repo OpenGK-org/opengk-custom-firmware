@@ -6,7 +6,7 @@ or random (the switch's range and both sides of it); the communication
 error inputs (flags_fd5c bits 13-15, the response error bit)
 mostly clear, ans_err_com_imob 0-3 or random, the attempt counter around
 3, lv_fmy_imob bit 11 either way; the negative response's code
-(smartra_tx_len) 1-4, 11h-17h or random in step 8; the key slot to write
+(smartra_frm_d1) 1-4, 11h-17h or random in step 8; the key slot to write
 0-3; the activation delay 0 or not. As for imob_smartra_5's test:
 the frame received bit (flags_fd5c bit 12) mostly set; the
 frame's type 2, 3, 5, 0Ah or random and its bytes the echo (06h), the
@@ -29,7 +29,7 @@ from difftest import Case                                      # noqa: E402
 
 REF = "4308af7"     # last commit with the assembly version
 
-FRAME = ("smartra_frame_buf", "smartra_tx_cmd", "smartra_tx_len", "smartra_tx_seed", "smartra_tx_sdr0")
+FRAME = ("smartra_frm_len", "smartra_frm_d0", "smartra_frm_d1", "smartra_frm_d2", "smartra_frm_d3")
 
 
 def w(x):

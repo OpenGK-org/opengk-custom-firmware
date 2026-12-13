@@ -13,7 +13,7 @@ The SMARTRA unit reads the transponder in the key. The ECU talks to the SMARTRA 
 
 | item | content |
 |---|---|
-| link | ASC0 (the same UART as the K-Line). P8.6 selects the SMARTRA. `asw/sys/sys_smartra.c` sets the baud rate and the frame for it. |
+| link | ASC0 (the same UART as the K-Line). P8.6 selects the SMARTRA. `asw/sys/sys_smartra.c` sets 4800 baud, 8 data bits and 2 stop bits. |
 | keys | up to four learnt keys, a table at `0CA08h` (`imob_key_table`) |
 | NVM | the key data in three copies (`102h`, `138h`, `16Eh`); the status word and counters with a checksum |
 | warning lamp | software PWM on CC4 (P2.4) |
@@ -36,24 +36,62 @@ A signature byte gives the state of the key data:
 - the signature is `ACh` (neutral),
 - the key data is not valid.
 
+## The SMARTRA protocol
+
+Bosch's SMARTRA III protocol specification (F005VP0801, 2007) describes the link. The SMARTRA III keeps the SMARTRA 2 protocol, and this firmware uses only that part.
+The names are in `firmware/inc/smartra_ids.inc` (C: `smartra_ids.h`).
+
+A frame from the ECU: the address `49h`, the length (the bytes after it), the action, the data, the checksum.
+The answer: the address `69h`, the length, the data, the checksum. The checksum is the sum of all bytes except the address.
+The frame is in `smartra_frm_len` (the length) and `smartra_frm_d0`…`d15` (the action or the first byte received, then the data).
+
+| action | name | request data | answer | the SMARTRA answers within |
+|---|---|---|---|---|
+| `06h` | ACK | — | `06h` | 5 ms |
+| `52h` | read a transponder page | the page (0–7) | 4 bytes | 100 ms |
+| `4Bh` | IDE: the transponder ID | — (SMARTRA III: also a 6-byte random number) | 4 bytes | 110 ms |
+| `41h` | authenticate | RN1–4, ELP1–4 (the encrypted lock password) | EKP1–4 (the encrypted key password) | 150 ms |
+| `57h` | write transponder pages | up to 3 × (page, 4 bytes) | `57h` | 600 ms |
+| `15h` | (answer only) negative response | | the error code | |
+
+The SMARTRA III also has `53h` (software version), `4Eh` (neutralise) and `54h` (teach the 9-byte PIN).
+This firmware does not send them. A SMARTRA III in the virgin or neutral state operates as a SMARTRA 2, thus it operates with this firmware.
+
+The negative response codes, and the DTC that each one sets during learning (`Imob_CommErr_DTC`):
+
+| code | meaning | DTC |
+|---|---|---|
+| `01h` | antenna open or short circuit | P1691 `IMOB_ANTENNA` |
+| `02h` | transponder data corrupt, no transponder, or more than one | P1693 `IMOB_TRANSPONDER` |
+| `03h` | the request is not valid (format or checksum) | P1694 `IMOB_INVALID_REQUEST` |
+| `04h` | page read or write while the transponder is in password mode (a learnt key) | P1693 |
+| `1Ph` | the write of page P failed | P1693 |
+
+`SMARTRA_comms_timeout_monitor` (`asw/sys/sys_smartra.c`) watches the times.
+If one is too long, it sends the frame again and sets a flag. After the third failure, DTC P1690 `IMOB_NO_RESPONSE` is set:
+
+| phase | time-out | flag |
+|---|---|---|
+| 4: between the ECU's bytes | 4 ms | `lv_err_com_p4max_imob` |
+| 5: until the answer starts | 25Bh = 603 ms (the longest answer is 600 ms) | `lv_err_com_p2max_imob` |
+| 6: between the answer's bytes | 4 ms | `lv_err_com_p1max_imob` |
+
 ## Authentication at ignition on (`asw/imob/imob_smartra_5.c`)
 
 `Imob_Ign_On` starts the authentication. `smartra_send_state` gives the step:
 
-| step | action |
-|---|---|
-| 1 | presence echo |
-| 2 | the device signature (`"MIKR"`) |
-| 3 | read the key and compare it with the learnt keys |
-| 4 | send a challenge |
-| 5 | examine the response |
+| step | frame | action |
+|---|---|---|
+| 1 | `06h` | is the SMARTRA there |
+| 2 | `52h`, page 1 | the transponder's password page. `"MIKR"` (the transport password) means a new key. A negative response `04h` (password mode) means a learnt key. |
+| 3 | `4Bh` | the key's ID: compare it with the learnt keys |
+| 4 | `41h` | send a challenge (a random number and the encrypted lock password) |
+| 5 | | examine the encrypted key password in the answer |
 
 The challenge comes from a 32-bit linear congruential generator (`smartra_lcg_seed`, `smartra_lcg_const`),
 mixed with the watchdog counter and the coolant temperature.
-The ECU calculates the expected response with the SMARTRA cipher (`asw/imob/imob_cipher.c`):
+The ECU calculates the expected response with the transponder cipher (`asw/imob/imob_cipher.c`):
 a 48-bit shift register with an S-box (`0xA08C8`) and a parity table (`0xA08E8`).
-
-`SMARTRA_comms_timeout_monitor` (`asw/sys/sys_smartra.c`) watches the byte timeouts of each phase and retransmits.
 A negative response (`15h`) stops the authentication.
 
 ## Key learning (`asw/imob/imob_fmy.c`)
@@ -62,15 +100,16 @@ The learn protocol, one step for each call (`smartra_proto_step`):
 
 | step | frame | action |
 |---|---|---|
-| 1 | `06h` | presence query |
-| 2 | `57h` | seed |
-| 3 | `4Bh` | key request |
-| 4 | | compare with the learnt keys |
+| 1 | `06h` | is the SMARTRA there |
+| 2 | `57h` | write the key into the transponder: page 1 (the password), page 2 (`20h 18h` and two key bytes), page 3 (the configuration byte `0Eh` and the transponder's password) |
+| 3 | `4Bh` | the key's ID |
+| 4 | | compare it with the learnt keys |
 | 5 | `41h` | challenge |
-| 6 | | examine the response |
+| 6 | | examine the response (it must decrypt to page 3: `0Eh` and the transponder's password) |
 | 7 | | write the key into the table, clear the DTCs |
+| 8 | | a negative response: its code sets a DTC (see above) |
 
-After three failed attempts, the ECU sets DTC `0D522h`.
+After three failed attempts, the ECU sets P1690 (`0D522h`).
 `asw/imob/imob_smartra_4.c` wipes the keys or saves them in the NVM.
 
 ## Limp-home code (`asw/imob/imob_fail.c`)
@@ -105,9 +144,11 @@ After incorrect PIN entries, the ECU locks the immobiliser for `c_dly_lock_imob`
 
 | record | content |
 |---|---|
-| `0D506h`, `0D4F8h`, `0D514h` | immobiliser faults (`imob_dtc.c`) |
-| `0D522h` | key learning failed |
-| `0D530h` | communication with the SMARTRA |
+| `0D4F8h` | P1693 `DTC_ID_0x4C_P1693_IMOB_TRANSPONDER`: transponder data, password mode, a page write |
+| `0D506h` | P1691 `DTC_ID_0x4D_P1691_IMOB_ANTENNA`: the antenna |
+| `0D514h` | P1694 `DTC_ID_0x4E_P1694_IMOB_INVALID_REQUEST`: the SMARTRA refused a request |
+| `0D522h` | P1690 `DTC_ID_0x4F_P1690_IMOB_NO_RESPONSE`: no answer, or late, three times |
+| `0D530h` | P1696 `DTC_ID_0x50_P1696_IMOB_E`: the ECU's immobiliser state (`imob_warn.c`; not examined) |
 
 ## Where to find the code
 
