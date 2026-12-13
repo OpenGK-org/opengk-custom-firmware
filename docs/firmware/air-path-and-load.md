@@ -40,7 +40,7 @@ Refer to [custom-airflow.md](custom-airflow.md).
 |---|---|
 | `maf_kgh_mes` | the measured air mass (kg/h) |
 | `maf_mdl_mv` | the air mass from the manifold model |
-| `maf_kgh` | `maf_kgh_mes` if `lv_maf_ctl` (`flags_fd40` bit 14) is set, else `maf_mdl_mv` (see finding L2) |
+| `maf_kgh` | `maf_kgh_mes` if `lv_maf_ctl` (`flags_fd40` bit 14) is set, else `maf_mdl_mv` |
 | `maf_mes_fil` | `maf_mes` filtered (`c_crlc_maf_mes_fil`). At start or with `lv_pl` bit 4, it is calculated from the volumetric efficiency line. |
 | `maf_word` | the air mass that the load calculation uses. Its source is one of: the filtered measurement, the manifold model, or (after a throttle or MAF fault) the map `ip_maf_tps_diag` over `n_32`. |
 | `maf_mmv` | `maf_word` filtered (`c_maf_mmv_dif_crlc`). A step larger than `c_maf_mmv_hys` goes through without the filter. |

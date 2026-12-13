@@ -62,7 +62,7 @@ This project changed the Siemens seed and key to `OGKS` and `OGKK` (`bsw/boot_in
 **Penalty.** After two incorrect keys, the ECU refuses `27h` with NRC `37h` for 10 ticks.
 It also sets this delay at each start.
 The tick is 1 s in the application and 2 s in the bootloader.
-Thus, the delay is 10 s in the application and 20 s in the bootloader (finding A4).
+Thus, the delay is 10 s in the application and 20 s in the bootloader.
 
 **Fuse routines.** `31 04` and `31 05` (`BL_Routine_ProgramLevelFlag`) write `00h` to the fuse byte at `0x3E00` or `0x3FBE`.
 This stops the automatic unlock. They operate only in the default session.

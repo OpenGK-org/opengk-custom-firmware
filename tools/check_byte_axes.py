@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""List the C calls that give a word to a byte axis (finding M2).
+"""List the C calls that give a word to a byte axis.
 
 A byte axis compares only the low byte of its input (asw/rt/ip.h), so an
 input over 255 wraps round instead of stopping at the last breakpoint.

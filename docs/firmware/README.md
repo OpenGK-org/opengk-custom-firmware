@@ -8,7 +8,7 @@ Each article covers 3 to 6 module directories.
 The articles use ASD-STE100 Simplified Technical English.
 
 While we write an article, we examine the code.
-We record possible errors and incorrect names in [findings.md](findings.md).
+The open findings (possible errors, open questions, decisions for the owner) are in [findings.md](findings.md).
 We do not change the code before we record the problem there.
 
 | section | article | status |
