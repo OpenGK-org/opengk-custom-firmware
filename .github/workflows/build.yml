@@ -133,6 +133,19 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          # A branch push that a newer push replaced is not released: the newer
+          # run releases. (The workflow token also cannot tag a commit whose
+          # .github/workflows differ from the branch tip: HTTP 403.)
+          superseded() {
+            [[ "$GITHUB_REF" == refs/heads/* ]] || return 1
+            tip=$(git ls-remote origin "$GITHUB_REF" | cut -f1)
+            if [[ -n "$tip" && "$tip" != "$GITHUB_SHA" ]]; then
+              echo "::notice::not released: $GITHUB_REF_NAME is now at ${tip:0:7}; that run releases"
+              return 0
+            fi
+            return 1
+          }
+          if superseded; then exit 0; fi
           if [[ "$GITHUB_REF" == refs/tags/* ]]; then
             tag="$GITHUB_REF_NAME"
           else
@@ -148,8 +161,12 @@ jobs:
             if [[ "$file" != "$destination" ]]; then mv "$file" "$destination"; fi
           done
           (cd dist && sha256sum -- opengk01-* opengk_seedkey*.dll > SHA256SUMS)
-          gh release create "$tag" dist/* \
-            --repo "$GITHUB_REPOSITORY" \
-            --target "$GITHUB_SHA" \
-            --title "OPENGK01 $tag" \
-            --generate-notes
+          if ! gh release create "$tag" dist/* \
+              --repo "$GITHUB_REPOSITORY" \
+              --target "$GITHUB_SHA" \
+              --title "OPENGK01 $tag" \
+              --generate-notes; then
+            # a push may have landed while this step ran
+            if superseded; then exit 0; fi
+            exit 1
+          fi

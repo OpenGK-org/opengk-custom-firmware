@@ -64,7 +64,8 @@ and checksum against the firmware (`make ccp`), validates the DBC with cantools 
 artifact.
 
 Successful branch pushes increment the patch number of the highest `vMAJOR.MINOR.PATCH`
-tag and publish a release for the built commit. For example, `v0.1.0` becomes
+tag and publish a release for the built commit. A branch push that a newer push has replaced
+by the time its build ends gets no release (the newer run publishes one). For example, `v0.1.0` becomes
 `v0.1.1`, titled `OPENGK01 v0.1.1`. Both main and test branches use this sequence.
 Without an existing version tag, the first release is `v0.0.1`.
 
