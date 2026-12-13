@@ -19,6 +19,7 @@
 #include "tables.h"
 #include <c166.h>
 #include "zone_syms.h"
+#include "ccp_ids.h"
 #include "asw/comm/comm.h"
 #include "bits.h"
 
@@ -43,7 +44,7 @@ unsigned CCP_DAQ_Scheduler(unsigned k)
     if (TST(kwp_prog_flags, 8) || k >= 6)
         return 1;
     e = LIST(k);
-    if (e[0] != 1)
+    if (e[0] != CCP_DAQ_0x01_START)
         return 1;
     n = e[1] - e[2] + 1;
     left = n - CCP_DAQ_BuildDTO((const unsigned char *)(ODT_BASE(k) + 16U * e[2]), k, n);
@@ -71,7 +72,7 @@ void CCP_DAQ_Task_C(void)
 {
     unsigned char *e = LIST(5);
 
-    if (TST(kwp_prog_flags, 8) || e[0] != 1)
+    if (TST(kwp_prog_flags, 8) || e[0] != CCP_DAQ_0x01_START)
         return;
     CCP_DAQ_BuildDTO((const unsigned char *)(ODT_BASE5 + 16U * e[2]), 5, 1);
     if (e[1] < e[2] + 1)

@@ -75,3 +75,37 @@ CCP_ACTION_0x12_ENGINE_IDLE         EQU  012H   ; the engine stopped: programmin
 CCP_ACTION_0x13_RSW_WRITE           EQU  013H   ; DNLOAD to 082000H-087FFFH goes through RSW_Write
 CCP_ACTION_0x14_CALL_RSW            EQU  014H   ; call the RSW at 082018H
 CCP_ACTION_0x15_COMPARE_ID          EQU  015H   ; compare an ID block (ccp_id_blocks_2)
+
+;@enum ccp_pid
+; byte 0 of a DTO: below FEh a DAQ list's ODT
+CCP_PID_0xFF_CRM                    EQU  0FFH   ; the command's response
+CCP_PID_0xFE_EVENT                  EQU  0FEH   ; an event message (a request to the tool, a DAQ overrun)
+
+;@enum ccp_station
+CCP_STATION_0x0001_ECU              EQU  00001H   ; this ECU's station address (CONNECT, TEST, DISCONNECT)
+
+;@enum ccp_version
+; GET_CCP_VERSION's answer: CCP 2.1
+CCP_VERSION_0x02_MAJOR              EQU  002H
+CCP_VERSION_0x01_MINOR              EQU  001H
+
+;@enum ccp_mta
+; SET_MTA's memory transfer address number
+CCP_MTA_0x00_MTA0                   EQU  000H   ; DNLOAD, UPLOAD, BUILD_CHKSUM, PROGRAM ...
+CCP_MTA_0x01_MTA1                   EQU  001H   ; MOVE's destination
+
+;@enum ccp_disconnect
+CCP_DISC_0x00_TEMPORARY             EQU  000H
+CCP_DISC_0x01_END_OF_SESSION        EQU  001H   ; the resources locked again; running DAQ lists kept for RESUME
+
+;@enum ccp_daq
+; START_STOP's mode, which is also a DAQ list's state (byte 0 of its record at ccp_daq_list_0_)
+CCP_DAQ_0x00_STOP                   EQU  000H
+CCP_DAQ_0x01_START                  EQU  001H   ; running
+CCP_DAQ_0x02_PREPARE                EQU  002H   ; prepared for START_STOP_ALL's synchronized start
+CCP_DAQ_0x03_RESUME                 EQU  003H   ; a state only: running at an END_OF_SESSION disconnect, started again by RESUME
+
+;@enum ccp_start_stop_all
+CCP_SSALL_0x00_STOP                 EQU  000H   ; every DAQ list
+CCP_SSALL_0x01_START                EQU  001H   ; the prepared lists
+

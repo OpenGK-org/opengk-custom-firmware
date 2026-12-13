@@ -35,6 +35,7 @@
 #include "tables.h"
 #include <c166.h>
 #include "zone_syms.h"
+#include "ccp_ids.h"
 #include "boot_syms.h"
 #include "asw/comm/comm.h"
 
@@ -164,7 +165,7 @@ unsigned char CCP_DAQ_BuildDTO(const unsigned char *odt, unsigned k, unsigned n)
         /* the DAQ overrun: the event frame at 0E01AH */
         U16(ccp_ovf_link) = 0;
         U8(ccp_ovf_flags) = 1;
-        U8(ccp_ovf_pid) = 0xFE;
+        U8(ccp_ovf_pid) = CCP_PID_0xFE_EVENT;
         U8(ccp_ovf_err) = 1;
         U8(ccp_ovf_ctr) = 0;
         U8(ccp_ovf_3) = odt[1];

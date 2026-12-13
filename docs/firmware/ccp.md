@@ -35,7 +35,7 @@ After KWP `28h` DisableNormalMessageTransmission (`kwp_prog_flags` bit 8), the E
 
 ## The commands
 
-The command codes, the error codes, the resources and the session status bits have names in `firmware/inc/ccp_ids.inc` (`CCP_CMD_0x01_CONNECT`, `CCP_ERR_0x33_ACCESS_DENIED`, `CCP_RES_0x01_CAL`, `CCP_SSTAT_0x40_STORE` …), and the ACTION_SERVICE services (`CCP_ACTION_0x12_ENGINE_IDLE` …).
+The command codes, the error codes, the resources and the session status bits have names in `firmware/inc/ccp_ids.inc` (`CCP_CMD_0x01_CONNECT`, `CCP_ERR_0x33_ACCESS_DENIED`, `CCP_RES_0x01_CAL`, `CCP_SSTAT_0x40_STORE` …), the ACTION_SERVICE services (`CCP_ACTION_0x12_ENGINE_IDLE` …), the packet IDs (`CCP_PID_0xFF_CRM`, `CCP_PID_0xFE_EVENT`), the station address (`CCP_STATION_0x0001_ECU`), the version, the MTA numbers, the DISCONNECT types, and the DAQ list modes and states (`CCP_DAQ_0x02_PREPARE`, `CCP_DAQ_0x03_RESUME` …).
 C includes `ccp_ids.h`, which the build makes from it; assembly includes the `.inc`.
 
 Before `CONNECT`, the ECU answers only `CONNECT` and `TEST` with station address `0001h`.
@@ -95,7 +95,7 @@ The DLL `opengk_seedkey.dll` returns the seed as the key (README, *Seed & key*).
 ## Memory access and the regions
 
 DNLOAD, UPLOAD, SHORT_UP and BUILD_CHKSUM examine the address with `CCP_Find_Region`
-(`asw/comm/comm_ccp_region.c`). Each region has an ID. The ID is a mask of resources.
+(`asw/comm/comm_ccp_region.c`). Each region has an ID. The ID is a mask of resources (`43h` = `CCP_RES_0x01_CAL OR CCP_RES_0x02_DAQ OR CCP_RES_0x40_PGM` in the tables).
 The access is permitted if one of these resources is unlocked.
 
 **Upload and checksum** (`ccp_regions_0`, `0xA0D1A`):

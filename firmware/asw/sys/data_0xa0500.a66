@@ -10,6 +10,7 @@ $SEGMENTED
 $INCLUDE (REG167.INC)
 $INCLUDE (zone_syms.inc)
 $INCLUDE (kwp_ids.inc)
+$INCLUDE (ccp_ids.inc)
 $INCLUDE (boot_syms.inc)
 ; the tables the C reads (firmware/inc/tables.inc)
 PUBLIC  ip3d_td, ip2d_td_mpl, ip2d_dly_st_ivvt, ip2d_toil_max_ivvt
@@ -1329,18 +1330,31 @@ ccp_id_blocks_2:
         DB      028H,000H,00CH,000H                 ; 0xA0CE2: data (page 28H, 0CH), not a code pointer  ;@reloc-ok page 28H and count 0CH
         DB      0E8H,03FH,000H,000H,008H,000H,000H,000H,000H,000H
         DB      000H,000H
-; ccp_regions_1: the CCP's download regions: start, end, id, flag (comm_ccp_region.c)
+; ccp_regions_1: the CCP's download regions: start, end (linear, 4 bytes each), the resources an
+; access needs, the flag (comm_ccp_region.c)
 ccp_regions_1:
-        DB      0D4H,0CEH,000H,000H,0D7H,0CEH,000H,000H,003H,000H,000H,000H,009H,000H
-        DB      00FH,000H,009H,000H,003H,000H,000H,020H,008H,000H,0FFH,07FH,008H,000H,040H,000H
-        DB      000H,000H,009H,000H,0FFH,0FFH,009H,000H,001H,000H
+        DW      0CED4H, 00000H, 0CED7H, 00000H        ; 00CED4H-00CED7H  ;@reloc-ok addresses
+        DB      CCP_RES_0x01_CAL OR CCP_RES_0x02_DAQ, 000H
+        DW      00000H, 00009H, 0000FH, 00009H        ; 090000H-09000FH  ;@reloc-ok addresses
+        DB      CCP_RES_0x01_CAL OR CCP_RES_0x02_DAQ, 000H
+        DW      02000H, 00008H, 07FFFH, 00008H        ; 082000H-087FFFH  ;@reloc-ok addresses
+        DB      CCP_RES_0x40_PGM, 000H
+        DW      00000H, 00009H, 0FFFFH, 00009H        ; 090000H-09FFFFH  ;@reloc-ok addresses
+        DB      CCP_RES_0x01_CAL, 000H
 ; ccp_regions_0: the CCP's upload and checksum regions
 ccp_regions_0:
-        DB      0C6H,0CEH,000H,000H,001H,0CFH
-        DB      000H,000H,000H,000H,000H,0C0H,000H,000H,0FFH,0D7H,000H,000H,043H,000H,000H,0E0H
-        DB      000H,000H,0FFH,0E7H,000H,000H,043H,000H,000H,0F2H,000H,000H,0FFH,0FDH,000H,000H
-        DB      043H,000H,000H,020H,008H,000H,0EFH,07FH,008H,000H,043H,000H,000H,000H,009H,000H
-        DB      0FFH,0FFH,009H,000H,043H,000H
+        DW      0CEC6H, 00000H, 0CF01H, 00000H        ; 00CEC6H-00CF01H  ;@reloc-ok addresses
+        DB      0, 000H
+        DW      0C000H, 00000H, 0D7FFH, 00000H        ; 00C000H-00D7FFH  ;@reloc-ok addresses
+        DB      CCP_RES_0x01_CAL OR CCP_RES_0x02_DAQ OR CCP_RES_0x40_PGM, 000H
+        DW      0E000H, 00000H, 0E7FFH, 00000H        ; 00E000H-00E7FFH  ;@reloc-ok addresses
+        DB      CCP_RES_0x01_CAL OR CCP_RES_0x02_DAQ OR CCP_RES_0x40_PGM, 000H
+        DW      0F200H, 00000H, 0FDFFH, 00000H        ; 00F200H-00FDFFH  ;@reloc-ok addresses
+        DB      CCP_RES_0x01_CAL OR CCP_RES_0x02_DAQ OR CCP_RES_0x40_PGM, 000H
+        DW      02000H, 00008H, 07FEFH, 00008H        ; 082000H-087FEFH  ;@reloc-ok addresses
+        DB      CCP_RES_0x01_CAL OR CCP_RES_0x02_DAQ OR CCP_RES_0x40_PGM, 000H
+        DW      00000H, 00009H, 0FFFFH, 00009H        ; 090000H-09FFFFH  ;@reloc-ok addresses
+        DB      CCP_RES_0x01_CAL OR CCP_RES_0x02_DAQ OR CCP_RES_0x40_PGM, 000H
 ; ccp_crc16_tab: BUILD_CHKSUM's CRC-16 table, polynomial 1021H
 ccp_crc16_tab:
         DB      000H,000H,021H,010H,042H,020H,063H,030H,084H,040H

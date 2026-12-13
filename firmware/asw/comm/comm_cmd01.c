@@ -128,10 +128,10 @@ void CCP_Start(void)
     if (U8(ccp_resume) != 0) {
         U8(ccp_s_status) = 4;
         for (i = 0; i < 6; i++)
-            if (LIST(i) == 3)
-                LIST(i) = 1;
+            if (LIST(i) == CCP_DAQ_0x03_RESUME)
+                LIST(i) = CCP_DAQ_0x01_START;
         STATUS = 3;
-        U8(ccp_dto_pid) = 0xFE;
+        U8(ccp_dto_pid) = CCP_PID_0xFE_EVENT;
         NRC = CCP_ERR_0x20_COLD_START_REQUEST;
         U8(ccp_dto_ctr) = 0;
         U8(ccp_dto_7) = 0x55;
@@ -151,7 +151,7 @@ static void tail(void)
 {
     if (NRC != 0)
         STATUS = 3;
-    U8(ccp_dto_pid) = 0xFF;
+    U8(ccp_dto_pid) = CCP_PID_0xFF_CRM;
     U8(ccp_dto_ctr) = U8(ccp_cro_ctr);
     if (STATUS != 0 && !TST(kwp_prog_flags, 8))
         QUEUE_LO(0x26);
@@ -163,7 +163,7 @@ void _near CCP_Unknown_Cmd(void)
 }
 
 /* CONNECT's and TEST's station address: 0001H */
-#define STATION_OK (((unsigned)D1 << 8 | BUF) == 1)
+#define STATION_OK (((unsigned)D1 << 8 | BUF) == CCP_STATION_0x0001_ECU)
 
 void CCP_Dispatch(void)
 {
@@ -262,12 +262,12 @@ void _near CCP_Set_MTA(void)
         NRC = CCP_ERR_0x31_COMMAND_SYNTAX;
         return;
     }
-    if (BUF > 1 || D1 != 0) {
+    if (BUF > CCP_MTA_0x01_MTA1 || D1 != 0) {
         NRC = CCP_ERR_0x32_OUT_OF_RANGE;
         return;
     }
     v = DATA2_5;
-    if (BUF == 0) {
+    if (BUF == CCP_MTA_0x00_MTA0) {
         set_dl(v);
     } else {
         U16(ccp_mta1_lo) = (unsigned)v;
@@ -469,7 +469,7 @@ void _near CCP_Start_Stop(void)
     }
     k = (unsigned char)CCP_Find_DAQ_List(D1);
     odt = (unsigned)D5 << 8 | D4;
-    if (b != 0 && (b > 2 || D1 != D3 || ODT_N(k) < D2 || odt == 0)) {
+    if (b != CCP_DAQ_0x00_STOP && (b > CCP_DAQ_0x02_PREPARE || D1 != D3 || ODT_N(k) < D2 || odt == 0)) {
         NRC = CCP_ERR_0x32_OUT_OF_RANGE;
         return;
     }
@@ -481,8 +481,8 @@ void _near CCP_Start_Stop(void)
         NRC = CCP_ERR_0x22_DAQ_INIT_REQUEST;
         return;
     }
-    if (b == 0) {
-        LIST(k) = 0;
+    if (b == CCP_DAQ_0x00_STOP) {
+        LIST(k) = CCP_DAQ_0x00_STOP;
         W(0xE512U + 8U * k) = 0;
         W(0xE510U + 8U * k) = 0;
         B(0xE50EU + 8U * k) = 0;
@@ -505,15 +505,15 @@ void _near CCP_Disconnect(void)
         NRC = CCP_ERR_0x31_COMMAND_SYNTAX;
         return;
     }
-    if (((unsigned)D3 << 8 | D2) != 1)
+    if (((unsigned)D3 << 8 | D2) != CCP_STATION_0x0001_ECU)
         return;
-    if (BUF == 1) {
+    if (BUF == CCP_DISC_0x01_END_OF_SESSION) {
         MASK = 0;
         PUTFLAG(0, ccp_region_flag);
         U16(ccp_cebe) = 0;
         U16(ccp_cec0) = 0;
         for (i = 0; i < 6; i++)
-            LIST(i) = LIST(i) == 1 ? 3 : 0;
+            LIST(i) = LIST(i) == CCP_DAQ_0x01_START ? CCP_DAQ_0x03_RESUME : CCP_DAQ_0x00_STOP;
     }
     U8(ccp_connected) = 0;
     STATUS = 3;
@@ -531,13 +531,13 @@ void _near CCP_Start_Stop_All(void)
         NRC = CCP_ERR_0x33_ACCESS_DENIED;
         return;
     }
-    if (BUF == 0) {
+    if (BUF == CCP_SSALL_0x00_STOP) {
         for (i = 0; i < 6; i++)
-            LIST(i) = 0;
-    } else if (BUF == 1) {
+            LIST(i) = CCP_DAQ_0x00_STOP;
+    } else if (BUF == CCP_SSALL_0x01_START) {
         for (i = 0; i < 6; i++)
-            if (LIST(i) == 2)
-                LIST(i) = 1;
+            if (LIST(i) == CCP_DAQ_0x02_PREPARE)
+                LIST(i) = CCP_DAQ_0x01_START;
     } else {
         NRC = CCP_ERR_0x32_OUT_OF_RANGE;
     }
@@ -561,7 +561,7 @@ void _near CCP_Get_DAQ_Size(void)
         U8(ccp_dto_4) = 0;
         U8(ccp_dto_3) = 0;
     } else {
-        LIST(k) = 0;
+        LIST(k) = CCP_DAQ_0x00_STOP;
         CCP_ODT_Init((unsigned char *)ODT_BASE(k), ODT_N(k), ODT_FIRST(k));
         U16(ccp_daq_size_msk) |= 1U << k;
         U8(ccp_dto_3) = ODT_N(k);
@@ -783,8 +783,8 @@ void _near CCP_Get_Version(void)
         NRC = CCP_ERR_0x31_COMMAND_SYNTAX;
         return;
     }
-    U8(ccp_dto_3) = 2;
-    U8(ccp_dto_4) = 1;
+    U8(ccp_dto_3) = CCP_VERSION_0x02_MAJOR;
+    U8(ccp_dto_4) = CCP_VERSION_0x01_MINOR;
     STATUS = 4;
 }
 
