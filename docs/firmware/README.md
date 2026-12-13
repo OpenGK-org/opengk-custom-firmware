@@ -26,7 +26,8 @@ We do not change the code before we record the problem there.
 | | [idle-speed.md](idle-speed.md): set point, torque-based controller, idle actuator, adaptation | written |
 | emissions, OBD monitors | [evap-purge.md](evap-purge.md): canister purge and leak diagnosis | written |
 | | [catalyst-monitor.md](catalyst-monitor.md): catalyst heating, temperature model, efficiency monitor | written |
-| | `misfire-detection.md`, `dtc-manager.md` | planned |
+| | [misfire-detection.md](misfire-detection.md): roughness, threshold, misfire rate | written |
+| | `dtc-manager.md` | planned |
 | communication | [kwp-dispatcher.md](kwp-dispatcher.md) | written |
 | | [kwp-transports.md](kwp-transports.md): K-Line (ISO 14230) and CAN (ISO 15765) | written |
 | | [can-bus.md](can-bus.md): CAN1 and CAN2, the messages, how to add a message | written |
