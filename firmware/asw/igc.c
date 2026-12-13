@@ -1,5 +1,5 @@
 /*
- * Ignition coil diagnosis per cylinder (ctr_cyl_knk 0-3): the coil current
+ * Ignition coil diagnosis per cylinder (cyl_knk 0-3): the coil current
  * duration (0FA42H + 2c, x 2/3 into 0F700H + 2c; bit 15 says it never
  * reached the current), its byte copy (0C2E6H + c), the DTCs (records
  * 0D3A8H + 0EH c) against the minimum for speed and load, the misfire
@@ -77,7 +77,7 @@ void Diag_IGC_Duration(void)
 
     if (TST(lv_cdn_diag_maf_dif_ch_int, 11))
         return;
-    c = U8(ctr_cyl_knk);
+    c = U8(cyl_knk);
     DUR(c) = RAW(c) > 0xBFFF ? 0xFFFF : (unsigned)(((unsigned long)RAW(c) * 0xAAAAU) >> 15);
     if (TST(lv_conf_mis, 2))
         igc_diag_mis &= ~BIT(c);

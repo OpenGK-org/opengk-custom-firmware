@@ -83,11 +83,11 @@ The A2L gives the units of these values.
 `Calc_Seg_Timing` also reads a row of `seg_tab` (`0xA25EF`).
 The table is a rotating list `1 2 3 0 1 2`. For segment s it gives:
 
-- `idx_knk_load_zone` = (s + 1) mod 4,
-- `ctr_cyl_knk` = (s + 2) mod 4,
+- `seg_next` = (s + 1) mod 4,
+- `cyl_knk` = (s + 2) mod 4,
 - `seg_nr_prev` = (s + 3) mod 4, the previous segment.
 
-The knock control uses the first two values (see finding Y1).
+`seg_next` selects the knock window and some segment tasks. `cyl_knk` is the cylinder of the knock and coil checks in this segment (see [ignition-and-knock.md](ignition-and-knock.md)).
 
 ## Limp-home modes
 

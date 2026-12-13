@@ -365,8 +365,8 @@ n_32                         EQU  0C24BH
 ;@a2l MEASUREMENT SBYTE conv=cv_rpm_per_s fmt=5.0
 n_grd                        EQU  0C24CH
 n_grd_prev                   EQU  0C24DH
-idx_knk_load_zone            EQU  0C24EH
-ctr_cyl_knk                  EQU  0C24FH
+seg_next                     EQU  0C24EH
+cyl_knk                      EQU  0C24FH
 seg_nr_prev                  EQU  0C250H
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=2.0
 seg_nr                       EQU  0C251H

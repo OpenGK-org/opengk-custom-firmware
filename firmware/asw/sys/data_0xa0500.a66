@@ -2370,7 +2370,8 @@ T_A25E4:
 ; tipr_cyl_cfg: the cylinder mask for the injection pattern restart (sys_spin_2.c)
 tipr_cyl_cfg:
         DB      0F0H,001H,002H,003H,000H
-; seg_tab: per segment its knock zone, cylinder and previous segment (crank.c)
+; seg_tab: per segment the next segment (seg_next), the cylinder of the knock and coil checks
+; (cyl_knk) and the previous segment (crank.c): a rotating list
 seg_tab:
         DB      001H
         DB      002H,003H,000H,001H,002H,0FFH

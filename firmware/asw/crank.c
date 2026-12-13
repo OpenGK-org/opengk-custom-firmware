@@ -50,8 +50,8 @@ void Calc_Seg_Timing(void)
     int d;
 
     seg_nr = s;
-    ZS_U8(idx_knk_load_zone) = SEG_TAB[s];
-    ZS_U8(ctr_cyl_knk) = SEG_TAB[s + 1];
+    ZS_U8(seg_next) = SEG_TAB[s];
+    ZS_U8(cyl_knk) = SEG_TAB[s + 1];
     ZS_U8(seg_nr_prev) = SEG_TAB[s + 2];
 
     if (tim_hi != 0) {
@@ -71,7 +71,7 @@ void Calc_Seg_Timing(void)
 
     ZS_U8(n_grd_prev) = (unsigned char)n_grd;
     t_sum = Sat_Add_U16_FFFF(t, SEG_T[ZS_U8(seg_nr_prev)]);
-    t_sum2 = Sat_Add_U16_FFFF(SEG_T[ZS_U8(seg_nr_prev)], SEG_T[ZS_U8(ctr_cyl_knk)]);
+    t_sum2 = Sat_Add_U16_FFFF(SEG_T[ZS_U8(seg_nr_prev)], SEG_T[ZS_U8(cyl_knk)]);
     half = (t_sum >> 1) + (t_sum2 >> 1);
     d = (int)Sat_Sub_S16_v2(t_sum2, t_sum);
     n_grd = (signed char)Clamp_S16(

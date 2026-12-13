@@ -93,11 +93,11 @@ void Queue_Segment_Tasks(void)
     push_hi(0x1E);
     push_hi(0x22);
     push_hi(0x27);
-    if (B(idx_knk_load_zone) == 0 || B(idx_knk_load_zone) == 2)
+    if (B(seg_next) == 0 || B(seg_next) == 2)
         push_hi(0x2B);
-    if (B(idx_knk_load_zone) == 1)
+    if (B(seg_next) == 1)
         push_mid(0x01);
-    if (B(idx_knk_load_zone) == 1 || B(idx_knk_load_zone) == 3) {
+    if (B(seg_next) == 1 || B(seg_next) == 3) {
         Acq_Cam_Raw();
         push_mid(0x41);
         push_mid(0x42);

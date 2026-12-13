@@ -21,7 +21,8 @@ We do not change the code before we record the problem there.
 | | [ivvt.md](ivvt.md): the intake cam phaser: states, set point, position, OCV, diagnosis | written |
 | combustion | [fuel-injection.md](fuel-injection.md): base time, corrections, wall film, outputs, cut-off | written |
 | | [lambda-control.md](lambda-control.md): front sensor, closed loop, adaptation, heaters, diagnosis | written |
-| | `ignition-and-knock.md`, `torque-structure.md`, `idle-speed.md` | planned |
+| | [ignition-and-knock.md](ignition-and-knock.md): angle chain, coils, knock windows and retard | written |
+| | `torque-structure.md`, `idle-speed.md` | planned |
 | emissions, OBD monitors | `evap-purge.md`, `catalyst-monitor.md`, `misfire-detection.md`, `dtc-manager.md` | planned |
 | communication | [kwp-dispatcher.md](kwp-dispatcher.md) | written |
 | | [kwp-transports.md](kwp-transports.md): K-Line (ISO 14230) and CAN (ISO 15765) | written |

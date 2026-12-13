@@ -42,8 +42,8 @@ def around(rng, x, spread):
 
 def inputs(rng):
     n, m = rng.getrandbits(8), rng.getrandbits(8)
-    v = {ram("ctr_cyl_knk"): b(rng.choice((0, 0, 1, 2, 3))),
-         ram("idx_knk_load_zone"): b(rng.randint(0, 4)),
+    v = {ram("cyl_knk"): b(rng.choice((0, 0, 1, 2, 3))),
+         ram("seg_next"): b(rng.randint(0, 4)),
          ram("n_32"): b(n), ram("n_knk"): b(around(rng, n, 4)),
          ram("maf_word_byte_1_"): b(rng.choice((0xFF, 0xFF, m))), ram("maf_knk"): b(rng.choice((0xFF, 0xFF, m))),
          ram("tco"): b(rng.getrandbits(8)),
@@ -90,7 +90,7 @@ def inputs(rng):
     g = bytes(rng.getrandbits(8) for _ in range(4))
     v[BLK + 0x5D2] = g + w(crc(g) if rng.random() < 0.8 else rng.getrandbits(16))
     c = v["cal"]
-    z, cyl = int.from_bytes(v[ram("idx_knk_load_zone")], "little"), v[ram("ctr_cyl_knk")][0]
+    z, cyl = int.from_bytes(v[ram("seg_next")], "little"), v[ram("cyl_knk")][0]
     if z < 4 and rng.random() < 0.3:
         # the window's begin and end maps constant, the end on the begin
         k = rng.randint(0, 0x60)
@@ -163,7 +163,7 @@ def targeted(rng, v, c, cyl, mode):
         sub = rng.random()
         if 0.3 <= sub < 0.6:
             cyl = 0
-            v[ram("ctr_cyl_knk")] = b(0)
+            v[ram("cyl_knk")] = b(0)
         setb(v, 0xC309, cyl, 0)
         c[cal("ip_iga_inc_knk__n")] = w(rng.randint(1, 0x400)) * 4
         c[cal("c_iga_ad1_thd_inc_knk")] = b(0x80 + rng.choice((-1, 0, 1, rng.randint(2, 16))))

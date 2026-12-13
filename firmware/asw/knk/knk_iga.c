@@ -9,7 +9,7 @@
  * neutral), its step at 0CC02H, the limit at 0CC0AH, the noise level at
  * 0CBF2H, the event index at 0C309H, the threshold at 0C310H, the
  * adaptation at 0C2FDH, the adaptation maps (60 bytes each) from 0F395H.
- * The cylinder counter (ctr_cyl_knk) is read again where the assembly
+ * The cylinder counter (cyl_knk) is read again where the assembly
  * read it again. The assembly's last switch kept whatever R8 held for a
  * cylinder id above 3; the C keeps the step there (ids above 3 aren't
  * tested). Callers read no registers afterwards (tools/callers.py).
@@ -49,7 +49,7 @@ void Calc_IGA_Adj_Knk(void) __asm__("CALC_IGA_ADJ_KNK");
 #define CMD_IT  BA(0xF61C)
 #define CMD_FL  BA(0xF620)
 
-#define CTR_CYL (*(volatile unsigned char *)ctr_cyl_knk__addr)
+#define CTR_CYL (*(volatile unsigned char *)cyl_knk__addr)
 
 /* the knock pulse or a crank/cam fault, as the assembly tested it twice */
 static _Bool degraded(void)
@@ -123,7 +123,7 @@ void Dec_IGA_Knk_Diag_Dly(void)
         U8(dly_iga_adj_knk_diag)--;
 }
 
-/* the knock window of a load zone: begin and end from the maps, base added;
+/* the knock window of segment z (seg_next, 0-3): begin and end from its maps, base added;
    a window that isn't open gets the default */
 #define WINDOW(z, base)                                                                     \
     do {                                                                                    \
@@ -174,7 +174,7 @@ void Calc_IGA_Adj_Knk(void)
 
     Get_Byte_Y_Axis(CAL_AT(ldpm_n_knkwb), U8(n_knk));
     Get_Byte_X_Axis(CAL_AT(ldpm_maf_knkwb), U8(maf_knk));
-    switch (U8(idx_knk_load_zone)) {
+    switch (U8(seg_next)) {
     case 0: WINDOW(0, 0x14); break;
     case 1: WINDOW(1, 0x32); break;
     case 2: WINDOW(2, 0x50); break;

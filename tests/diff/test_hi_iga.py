@@ -36,7 +36,7 @@ def ring(rng, wr, rd):
 def inputs(rng):
     v = {ram("idx_cp_prs_ring"): b(rng.randrange(16)), ram("fmy_f_anz"): b(rng.randrange(6)),
          ram("seg_nr"): b(rng.randrange(4)),
-         ram("idx_knk_load_zone"): b(rng.choice((0, 1, 2, 3, rng.getrandbits(8)))),
+         ram("seg_next"): b(rng.choice((0, 1, 2, 3, rng.getrandbits(8)))),
          ram("div_hi_iga"): b(rng.choice((0, 1, rng.getrandbits(8)))),
          ram("ctr_task_tq_conv"): b(rng.getrandbits(8)), ram("t_cpu_load_max_dly"): b(rng.choice((0, 1, rng.getrandbits(8)))),
          ram("cycnr_hys_pu"): w(rng.choice((0, 1, 2, rng.getrandbits(16)))),

@@ -1,6 +1,6 @@
 """asw/igc.c against the assembly it replaced (igc.a66).
 
-ctr_cyl_knk 0-3 mostly (sometimes random); the raw durations around
+cyl_knk 0-3 mostly (sometimes random); the raw durations around
 0BFFFH, 0 and small; the stored durations with bit 15 either way, 0, or
 around 7FFH; the hold 0, 1 or random; the gates mostly open; speed and
 coolant around their limits (set in calibration). The DTC records run
@@ -28,7 +28,7 @@ def inputs(rng):
     nmax, tmin = rng.getrandbits(8), rng.getrandbits(8)
     raw = lambda: w(rng.choice((0, 1, 0xBFFF, 0xC000, rng.getrandbits(16), rng.getrandbits(12))))  # noqa: E731
     dur = lambda: w(rng.choice((0, 0x8000, 0x7FE, 0x7FF, 0x800, rng.getrandbits(12), rng.getrandbits(16))))  # noqa: E731
-    v = {ram("ctr_cyl_knk"): b(rng.choice((0, 1, 2, 3, 0, 1, 2, 3, rng.getrandbits(8)))),
+    v = {ram("cyl_knk"): b(rng.choice((0, 1, 2, 3, 0, 1, 2, 3, rng.getrandbits(8)))),
          0xFA42: b"".join(raw() for _ in range(4)), 0xF700: b"".join(dur() for _ in range(4)),
          ram("dly_igc_diag"): b(rng.choice((0, 0, 0, 1, rng.getrandbits(8)))),
          ram("n_32"): b(rng.choice((nmax, nmax - 1, rng.getrandbits(8)))),
