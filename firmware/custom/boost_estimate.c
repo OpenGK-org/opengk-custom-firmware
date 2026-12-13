@@ -4,7 +4,7 @@
  * engine-control signal retain their original meanings and calculations.
  * Assumes steady airflow; availability describes input validity, not accuracy
  * during manifold filling, compressor heating, EGR or throttle transients.
- * See docs/boost-estimate.md.
+ * See docs/firmware/custom-boost-estimate.md.
  *
  * Called from Calc_AirCharge_Model (asw/map.c) after the air model update.
  */

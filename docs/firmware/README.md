@@ -37,4 +37,6 @@ We do not change the code before we record the problem there.
 | | [thermal.md](thermal.md): coolant, thermostat, oil, fan, A/C, fuel pump | written |
 | | [vehicle-inputs.md](vehicle-inputs.md): vehicle speed, gear, wheel speeds, VIN, ambient temperature | written |
 | bootloader | [bootloader.md](bootloader.md): start-up, security, programming, flash protection, memory services | written |
-| custom additions | `../airflow.md`, `../boost-estimate.md`, compressed KWP transfers | to move here |
+| custom additions | [custom-airflow.md](custom-airflow.md): MAF range to 2048 kg/h | moved here (not in STE yet) |
+| | [custom-boost-estimate.md](custom-boost-estimate.md): boost estimate | moved here (not in STE yet) |
+| | compressed KWP transfers, fast K-Line: see the top-level [README](../../README.md#k-line-performance) | in the README |

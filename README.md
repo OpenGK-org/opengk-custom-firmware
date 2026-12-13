@@ -17,13 +17,13 @@ for the CPU address space.
 
 - **Extend the airflow capability to 2048kg/h.** For forced induction applications,
   this enables larger MAF sensors to be used with a matching sensor calibration.
-  See [airflow range details](docs/airflow.md).
+  See [airflow range details](docs/firmware/custom-airflow.md).
 - **CCP DAQ measurement.** The A2L declares the firmware's DAQ lists (10 ms and
   crankshaft synchronous) and its checksum, so INCA/CANape can measure by DAQ
   instead of polling. Checked in the simulator, not yet on an ECU. See [A2L](#a2l).
 - **Estimated boost pressure for logging.** Estimate manifold pressure and
   positive boost from the existing airflow model, without changing engine
-  control. See [signals and limitations](docs/boost-estimate.md).
+  control. See [signals and limitations](docs/firmware/custom-boost-estimate.md).
 
 ## Quick start
 

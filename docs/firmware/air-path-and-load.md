@@ -30,7 +30,7 @@ The linearisation table `id_maf_tab` converts the sensor voltage to air mass.
 
 **Custom change:** this firmware extends the range to 2048 kg/h.
 The table holds half of the original values. The averages divide by the sample count only.
-Refer to [../airflow.md](../airflow.md).
+Refer to [custom-airflow.md](custom-airflow.md).
 
 ## The air mass signals
 
@@ -55,7 +55,7 @@ When the conditions change, it moves to the measurement in steps of `c_maf_mes_f
 | function | content |
 |---|---|
 | `Acq_AMP_Mes` | the manifold pressure (`amp`, `map`) from the throttle and EGR flows against the cylinder flow |
-| `Calc_AirCharge_Model` | the air charge and its prediction (`map_fg_pred`). The custom boost estimate is at its end (see [../boost-estimate.md](../boost-estimate.md)). |
+| `Calc_AirCharge_Model` | the air charge and its prediction (`map_fg_pred`). The custom boost estimate is at its end (see [custom-boost-estimate.md](custom-boost-estimate.md)). |
 | `Calc_Map_Drv1` | the predicted pressure as a ratio to the upstream pressure (`pq_estim`) and to the exhaust pressure. The MAF corrections `maf_fac_ofs`, `maf_fac_slop` come from these ratios. |
 | `Calc_MAF_Model_Const` | the model constants from `tia` and the calibration (`c_ra_vol_im`, `ip_maf_mdl_con_1`, `ip_maf_egr_con_1`) |
 | `Calc_AMP_Pred` | the prediction factor `pred_fac` over `n_32` |
