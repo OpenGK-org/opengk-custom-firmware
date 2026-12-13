@@ -10,7 +10,8 @@ Doubts and suspected misnamings found while writing them go to
 | section | article | status |
 |---|---|---|
 | orientation | [architecture.md](architecture.md): reset to application, scheduler, interrupts | written |
-| foundations | `maps-and-runtime.md`, `nvm-and-adaptations.md` | planned |
+| foundations | [maps-and-runtime.md](maps-and-runtime.md): calibration access, axes, interpolation, A2L layout | written |
+| | `nvm-and-adaptations.md` | planned |
 | engine position, sensors | `crank-cam-sync.md`, `air-path-and-load.md`, `ivvt.md` | planned |
 | combustion | `fuel-injection.md`, `lambda-control.md`, `ignition-and-knock.md`, `torque-structure.md`, `idle-speed.md` | planned |
 | emissions, OBD monitors | `evap-purge.md`, `catalyst-monitor.md`, `misfire-detection.md`, `dtc-manager.md` | planned |
