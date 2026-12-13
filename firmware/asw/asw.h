@@ -41,7 +41,7 @@ unsigned char CAN1_Rx_ReadObject(unsigned char obj) __asm__("CAN1_RX_READOBJECT"
 unsigned char CAN1_Tx_SendObject(unsigned char obj) __asm__("CAN1_TX_SENDOBJECT");
 
 /* can2.a66 */
-unsigned char CCP_Svc_BusOff_0x1c(unsigned char *cmd) __asm__("CCP_SVC_BUSOFF_0X1C");
+unsigned char Can2_Drv_Get_BusOff(unsigned char *cmd) __asm__("CAN2_DRV_GET_BUSOFF");
 
 /* cfa.c */
 void Calc_VS_STATE_CFA(void) __asm__("CALC_VS_STATE_CFA");

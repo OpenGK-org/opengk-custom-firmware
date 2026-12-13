@@ -20,13 +20,13 @@ region A 0xA3F1A 0xB0000
     asw/sys/sys_smartra.c
     asw/sys/sys_spin_2.c
     asw/sys/sys_output.c
-    asw/comm/comm_ccp.c
-    asw/comm/comm_objects.c
-    asw/comm/comm_seed.c
+    asw/comm/comm_can2_il.c
+    asw/comm/comm_can2_obj.c
+    asw/comm/comm_can2_tx.c
     asw/can2.a66
-    asw/comm/comm_ccp_2.c
-    asw/comm/comm_ccp_3.c
-    asw/comm/comm_ccp_4.c
+    asw/comm/comm_can2_drv.c
+    asw/comm/comm_can2_nm.c
+    asw/comm/comm_can2_nm_2.c
     asw/comm/comm_build.c
     asw/comm/comm_ccp_5.a66
     asw/exec_ccp.c

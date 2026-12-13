@@ -18,7 +18,7 @@ $INCLUDE (zone_syms.inc)
 
 PUBLIC  App_Main, Sched_Main_Loop, Read_T1_Extended, CC26_Start, CC26_Stop, Init_Sched_Dividers
 PUBLIC  T1_T8_Start
-EXTERN  Read_Far_U32_R10:NEAR, CCP_Init_Working_Page:NEAR, CCP_Cmd_Entry:NEAR, CCP_Init:NEAR
+EXTERN  Read_Far_U32_R10:NEAR, CCP_Init_Working_Page:NEAR, Can2_NM_Request:NEAR, Can2_Init:NEAR
 EXTERN  Calc_FCO:NEAR, Calc_IGA_ER_Adapt:NEAR, Calc_Lamb_ER_Adapt:NEAR, Calc_N_SP_Add_Cat:NEAR
 EXTERN  Calc_TRT_Word:NEAR, Compare_Buffers_Eq:NEAR, Diag_CRC16:NEAR, Diag_Output_SecAir:NEAR
 EXTERN  Div_Frac_U16_Q16:NEAR, EngIgn_DisableOutputs:NEAR, EngInj_DisableOutputs:NEAR, IVVT_Hold_Adjust:NEAR
@@ -982,7 +982,7 @@ Init_Sched_Dividers:
 ; ======== App_Main  (@0xa49c0) ========
 App_Main:
         CALLS SEG CCP_Init_Working_Page, SOF CCP_Init_Working_Page
-        CALLS SEG CCP_Init, SOF CCP_Init
+        CALLS SEG Can2_Init, SOF Can2_Init
         CALLS SEG Init_ECU_Ports, SOF Init_ECU_Ports
         CALLS SEG T1_T8_Start, SOF T1_T8_Start
         CALLS SEG Init_ADC, SOF Init_ADC
@@ -1017,7 +1017,7 @@ L_A4A38:                 ; 0xa4a38
         CALLS SEG IVVT_Hold_Adjust, SOF IVVT_Hold_Adjust
         CALLS SEG Reset_MIL_Req, SOF Reset_MIL_Req
         MOV R12,#00H
-        CALLS SEG CCP_Cmd_Entry, SOF CCP_Cmd_Entry
+        CALLS SEG Can2_NM_Request, SOF Can2_NM_Request
         BSET can_sched_flags2.0CH
         BSET can_sched_flags2.0DH
         CALLS SEG Reset_CC29IC, SOF Reset_CC29IC

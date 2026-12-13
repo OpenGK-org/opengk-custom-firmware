@@ -1,12 +1,12 @@
-"""asw/comm/comm_ccp.c against the assembly it replaced (comm_ccp.a66).
+"""asw/comm/comm_can2_il.c against the assembly it replaced (comm_ccp.a66).
 
-Each function (far), the CCP callees as they are. CCP_Resp_Dispatch: a
-message in RAM, its code 0EH, 11H, 1DH-20H or random. CCP_Svc_Prog_DAQ:
+Each function (far), the CCP callees as they are. Can2_Status_Dispatch: a
+message in RAM, its code 0EH, 11H, 1DH-20H or random. Can2_IL_Service:
 the service's state 0, 10H, 20H or random; the message's code 17H, 18H,
 26H-29H, 0FH, 10H or random; for 26H-29H the DAQ list 0-5, the length
 0-9 and +4 a DTO object in RAM (+2 1 in some runs); for 0FH/10H +2 a
 request whose +6 is a list descriptor in RAM (its list 0-5, its address
-0, one word of it 0, or random); the lists' states 0 or not. CCP_Init and L_A53AE: the RAM
+0, one word of it 0, or random); the lists' states 0 or not. Can2_Init and Can2_Isr_Task: the RAM
 random.
 Reads past 0D7FFH (the bootloader's code mirrored there) see the same random
 bytes in both images (_syms.mirror).
@@ -51,10 +51,10 @@ def prog(rng):
     d = bytes([k]) + bytes(rng.getrandbits(8) for _ in range(3)) + addr.to_bytes(4, "little")
     st = bytes(rng.choice((0, 0, 1, 2, 4, rng.getrandbits(8))) for _ in range(6))
     return {**mirror(rng), "R12": MSG, MSG: bytes(m), OBJ: bytes(obj), REQ + 6: w(DESC), DESC: d, 0xC512: st,
-            ram("ccp_prog_state_D798"): w(rng.choice((0, 0x20, 0x20, 0x20, 0x10, rng.getrandbits(16))))}
+            ram("can2_il_state"): w(rng.choice((0, 0x20, 0x20, 0x20, 0x10, rng.getrandbits(16))))}
 
 
-TESTS = [Case("CCP_Init", returns=(), runs=200),
-         Case("L_A53AE", returns=(), runs=500),
-         Case("CCP_Resp_Dispatch", resp, returns=(), runs=3000),
-         Case("CCP_Svc_Prog_DAQ", prog, returns=("RL4",), runs=6000)]
+TESTS = [Case("Can2_Init", returns=(), runs=200),
+         Case("Can2_Isr_Task", returns=(), runs=500),
+         Case("Can2_Status_Dispatch", resp, returns=(), runs=3000),
+         Case("Can2_IL_Service", prog, returns=("RL4",), runs=6000)]

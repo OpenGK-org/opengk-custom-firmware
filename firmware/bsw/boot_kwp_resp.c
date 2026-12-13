@@ -12,8 +12,8 @@
  * All far. Callers read nothing afterwards but registers that the code after
  * the call sets itself or the indirect calls further on (tools/callers.py's
  * assumption). The negative response is BL_KWP_Build_NegResponse here: the
- * application has a KWP_Build_NegResponse of its own (comm_build.c), and the
- * bootloader's C names reach it through boot_syms.inc.
+ * application's CCP_Send_CRM (comm_build.c) was named KWP_Build_NegResponse
+ * too, and the bootloader's C names reach it through boot_syms.inc.
  * KWP_SelectServiceTable is only in page 0's table (20EH), which nothing
  * reads; it returns the session's table (604H for session 2, 610H for 3) in
  * R4:R5 as the assembly did (that also left it in R14:R15).

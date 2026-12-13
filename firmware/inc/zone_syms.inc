@@ -123,7 +123,9 @@ lv_err_com_resp_imob         DEFA 0FD5EH
 ; sys_segment.a66, sys_capture.c: 3 the first segment after the start, 5 the
 ; cam start's PEC re-arm pending, 6 the engine in sync); bits 7-14 the CCP's
 ; (7 and 8 SET_S_STATUS's STORE and RESUME with CAL unlocked, 9 a RESUME restored
-; from NVM, 10-14 comm_ccp_4.c's session)
+; from NVM); bits 10-15 the CAN2 stack's (comm_can2_nm.c): 10 the network starting, 11
+; its messages enabled (CCP_DAQ_BuildDTO sends only then), 12 the bus-off timer running,
+; 13 the bus seen up, 14 a bus-off not yet recovered, 15 cleared when messages are enabled
 ccp_engine_flags             DEFA 0FD60H
 ; sched_flags2: flags of many users. 0 and 1 the events Task_Queue_Requests
 ; queues (comm_cmd01.c), 3 the MIL request's SSC transfer, 4 and 5 the output
@@ -1066,17 +1068,17 @@ kwp_lid92_stat1              EQU  0C500H
 kwp_lid92_stat2              EQU  0C501H
 kwp_lid92_stat3              EQU  0C502H
 kwp_lid91_stat6              EQU  0C503H
-ccp_cmd_err_cnt              EQU  0C504H
-ccp_ctr_parse_err            EQU  0C505H
-ccp_ctr_flags_err            EQU  0C506H
-ccp_c507                     EQU  0C507H
-ccp_c50a                     EQU  0C50AH
-ccp_c50b                     EQU  0C50BH
-ccp_c50e                     EQU  0C50EH
-ccp_c50f                     EQU  0C50FH
-ccp_security_err_cnt         EQU  0C510H
-ccp_ctr_svc_unknown          EQU  0C511H
-ccp_ctr_resp_unknown         EQU  0C51AH
+can2_nm_err_cnt              EQU  0C504H
+can2_mode_err_cnt            EQU  0C505H
+can2_app_err_cnt             EQU  0C506H
+can2_nm_c507                 EQU  0C507H
+can2_nm_own_state            EQU  0C50AH
+can2_nm_own_cnt              EQU  0C50BH
+can2_nm_own_miss             EQU  0C50EH
+can2_busoff_cnt              EQU  0C50FH
+can2_drv_err_cnt             EQU  0C510H
+can2_il_err_cnt              EQU  0C511H
+can2_status_err_cnt          EQU  0C51AH
 smartra_frame_buf            EQU  0C51BH
 smartra_tx_cmd               EQU  0C51CH
 smartra_tx_len               EQU  0C51DH
@@ -3341,8 +3343,8 @@ t_dtc_clr                    EQU  0D72AH
 ;@a2l MEASUREMENT UWORD conv=cv_v_5 fmt=5.3
 v_maf_trim                   EQU  0D72CH
 kwp_lid90_idx                EQU  0D73FH
-ccp_svc_cmd                  EQU  0D740H
-ccp_svc_param                EQU  0D742H
+can2_il_req                  EQU  0D740H
+can2_il_req_msg              EQU  0D742H
 ccp_rx_dlc                   EQU  0D743H
 ccp_rx_0                     EQU  0D744H
 ccp_rx_1                     EQU  0D745H
@@ -3352,18 +3354,18 @@ ccp_rx_4                     EQU  0D748H
 ccp_rx_5                     EQU  0D749H
 ccp_rx_6                     EQU  0D74AH
 ccp_rx_7                     EQU  0D74BH
-ccp_msg_resp                 EQU  0D74CH
-ccp_parse_state              EQU  0D750H
-ccp_flags_state              EQU  0D752H
-ccp_session_state            EQU  0D754H
-ccp_d756                     EQU  0D756H
-ccp_msg_submit_parse         EQU  0D760H
-ccp_msg_submit_parse_2       EQU  0D762H
-g_d768                       EQU  0D768H
-g_d76a                       EQU  0D76AH
-ccp_msg_submit_flags         EQU  0D76CH
-ccp_msg_submit_flags_2       EQU  0D76EH
-ccp_msg_entry                EQU  0D770H
+can2_status_req              EQU  0D74CH
+can2_mode_check_state        EQU  0D750H
+can2_app_state               EQU  0D752H
+can2_nm_state                EQU  0D754H
+can2_busoff_timer            EQU  0D756H
+can2_mode_check_req          EQU  0D760H
+can2_mode_check_req_2        EQU  0D762H
+can2_app_crm_req             EQU  0D768H
+can2_app_crm_req_2           EQU  0D76AH
+can2_app_req                 EQU  0D76CH
+can2_app_req_2               EQU  0D76EH
+can2_nm_req                  EQU  0D770H
 ign_cc_0                     EQU  0D77CH
 ign_cc_1                     EQU  0D77EH
 ccp_cro_cmd                  EQU  0D780H
@@ -3384,14 +3386,14 @@ ccp_dto_5                    EQU  0D78FH
 ccp_dto_6                    EQU  0D790H
 ccp_dto_7                    EQU  0D791H
 ccp_dto_dlc                  EQU  0D792H
-ccp_msg_flags                EQU  0D794H
-ccp_msg_flags_2              EQU  0D796H
-ccp_prog_state_D798          EQU  0D798H
-ccp_msg_conn                 EQU  0D7B8H
-ccp_msg_conn_2               EQU  0D7BAH
-ccp_msg_daq                  EQU  0D7BCH
-ccp_msg_cmd                  EQU  0D7BEH
-ccp_msg_cmd_2                EQU  0D7C0H
+can2_app_notify_req          EQU  0D794H
+can2_app_notify_req_2        EQU  0D796H
+can2_il_state                EQU  0D798H
+can2_drv_req                 EQU  0D7B8H
+can2_drv_req_2               EQU  0D7BAH
+can2_il_ctl_req              EQU  0D7BCH
+can2_nm_status_req           EQU  0D7BEH
+can2_nm_status_req_2         EQU  0D7C0H
 ; Logging-only pressure estimates in the unused tail of application RAM.
 ; Reserved 0xD7F0..0xD7F5; outside CCP state, inside startup RAM initialization.
 ;@a2l MEASUREMENT UWORD conv=cv_hpa fmt=7.1 "Estimated manifold absolute pressure; steady-state MAF model, logging only"
@@ -3408,39 +3410,39 @@ maf_bas                      EQU  0E004H
 ;@a2l MEASUREMENT UWORD conv=cv_v_5 fmt=5.3
 v_acp_mes                    EQU  0E006H
 acp_avg_acc                  EQU  0E008H
-kwp_nrsp0                    EQU  0E00AH
-kwp_nrsp_len                 EQU  0E00CH
-kwp_nrsp_pad                 EQU  0E00DH
-kwp_nrsp_nrc                 EQU  0E00EH
-kwp_nrsp_cmd                 EQU  0E00FH
-kwp_nrsp_status              EQU  0E010H
-kwp_nrsp_addr_lo             EQU  0E011H
-kwp_nrsp_addr_hi             EQU  0E012H
-kwp_nrsp_cnt_lo              EQU  0E013H
-kwp_nrsp_cnt_hi              EQU  0E014H
-kwp_nrsp_end                 EQU  0E015H
-ccp_dto_err0                 EQU  0E01AH
-ccp_dto_err2                 EQU  0E01CH
-ccp_dto_err3                 EQU  0E01DH
-ccp_dto_err4                 EQU  0E01EH
-ccp_dto_err5                 EQU  0E01FH
-ccp_dto_err6                 EQU  0E020H
-ccp_dto_err7                 EQU  0E021H
-ccp_dto_err8                 EQU  0E022H
-ccp_dto_err9                 EQU  0E023H
-ccp_dto_err10                EQU  0E024H
-ccp_dto_err11                EQU  0E025H
-ccp_req_daq                  EQU  0E156H
-ccp_req_daq_ptr              EQU  0E158H
-ccp_req_daq_len              EQU  0E15AH
-ccp_req_resp                 EQU  0E164H
-ccp_daq_enable_flag          EQU  0E166H
-ccp_security_state           EQU  0E168H
-ccp_daq_active_mask          EQU  0E16AH
-ccp_req_sec                  EQU  0E1A8H
-ccp_req_sec_desc             EQU  0E1AAH
-ccp_req_sec_len              EQU  0E1ACH
-ccp_req_sec_ptr              EQU  0E1AEH
+ccp_crm_link                 EQU  0E00AH
+ccp_crm_flags                EQU  0E00CH
+ccp_crm_pid                  EQU  0E00DH
+ccp_crm_err                  EQU  0E00EH
+ccp_crm_ctr                  EQU  0E00FH
+ccp_crm_3                    EQU  0E010H
+ccp_crm_4                    EQU  0E011H
+ccp_crm_5                    EQU  0E012H
+ccp_crm_6                    EQU  0E013H
+ccp_crm_7                    EQU  0E014H
+ccp_crm_state                EQU  0E015H
+ccp_ovf_link                 EQU  0E01AH
+ccp_ovf_flags                EQU  0E01CH
+ccp_ovf_pid                  EQU  0E01DH
+ccp_ovf_err                  EQU  0E01EH
+ccp_ovf_ctr                  EQU  0E01FH
+ccp_ovf_3                    EQU  0E020H
+ccp_ovf_4                    EQU  0E021H
+ccp_ovf_5                    EQU  0E022H
+ccp_ovf_6                    EQU  0E023H
+ccp_ovf_7                    EQU  0E024H
+ccp_ovf_state                EQU  0E025H
+can2_drv_ind                 EQU  0E156H
+can2_drv_ind_desc            EQU  0E158H
+can2_drv_ind_len             EQU  0E15AH
+can2_drv_status_ind          EQU  0E164H
+can2_drv_bus_state           EQU  0E166H
+can2_drv_state               EQU  0E168H
+can2_obj_mask                EQU  0E16AH
+can2_il_tx_req               EQU  0E1A8H
+can2_il_tx_req_desc          EQU  0E1AAH
+can2_il_tx_req_len           EQU  0E1ACH
+can2_il_tx_req_ptr           EQU  0E1AEH
 kwp_dl_crc_snap0             EQU  0E1B6H
 kwp_dl_crc_snap1             EQU  0E1B7H
 kwp_dl_crc_snap2             EQU  0E1B8H
@@ -4745,11 +4747,11 @@ seg_period_t5                EQU  0FAF0H
 ; crank_tim_28: 3 on a start (sys_capture.c), compared with R6's low two bits where
 ; sys_crank.a66 checks the gap
 crank_tim_28                 EQU  0FAF2H
-can_tx_retry                 EQU  0FAF4H
-can_tx_status                EQU  0FAF6H
-can_tx_full_msk              EQU  0FAF8H
-can_tx_ovf_msk               EQU  0FAFAH
-ccp_fafc                     EQU  0FAFCH
+can2_isr_op                  EQU  0FAF4H
+can2_isr_events              EQU  0FAF6H
+can2_isr_tx_msk              EQU  0FAF8H
+can2_isr_rx_msk              EQU  0FAFAH
+can2_last_obj_id             EQU  0FAFCH
 vs1_pulses                   EQU  0FB06H
 vs1_cap_lo                   EQU  0FB48H
 vs1_cap_hi                   EQU  0FB4AH

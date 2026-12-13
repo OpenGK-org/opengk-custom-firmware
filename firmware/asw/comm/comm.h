@@ -8,43 +8,43 @@
 /* comm_build.c */
 unsigned char CCP_DAQ_BuildDTO(const unsigned char *odt, unsigned k, unsigned n)
     __asm__("CCP_DAQ_BUILDDTO");
-void Init_CommObj_States(void) __asm__("INIT_COMMOBJ_STATES");
-void KWP_Build_NegResponse(void) __asm__("KWP_BUILD_NEGRESPONSE");
-void Call_Init_CommObj_States(void) __asm__("CALL_INIT_COMMOBJ_STATES");
+void Can2_Init_Tx_Records(void) __asm__("CAN2_INIT_TX_RECORDS");
+void CCP_Send_CRM(void) __asm__("CCP_SEND_CRM");
+void Call_Can2_Init_Tx_Records(void) __asm__("CALL_CAN2_INIT_TX_RECORDS");
 
 /* comm_can1.c */
 void Calc_TI_AS(void) __asm__("CALC_TI_AS");
 void CAN1_Init(void) __asm__("CAN1_INIT");
 
-/* comm_ccp.c */
-void CCP_Resp_Dispatch(unsigned char *m) __asm__("CCP_RESP_DISPATCH");
-unsigned char CCP_Svc_Prog_DAQ(unsigned char *m) __asm__("CCP_SVC_PROG_DAQ");
+/* comm_can2_il.c */
+void Can2_Status_Dispatch(unsigned char *m) __asm__("CAN2_STATUS_DISPATCH");
+unsigned char Can2_IL_Service(unsigned char *m) __asm__("CAN2_IL_SERVICE");
 
-/* comm_ccp_2.c */
-void CCP_DAQ_Security(void) __asm__("CCP_DAQ_SECURITY");
-void CCP_Prog_State(void) __asm__("CCP_PROG_STATE");
+/* comm_can2_drv.c */
+void Can2_Drv_Init(void) __asm__("CAN2_DRV_INIT");
+void Can2_IL_Init(void) __asm__("CAN2_IL_INIT");
 /* its result is RL6, which it sets on some paths only: r6 otherwise */
-unsigned char CCP_Svc_Conn_Security(unsigned char *cmd,
+unsigned char Can2_Drv_Service(unsigned char *cmd,
                                     unsigned r6 __attribute__((c166_regparam("R6"))))
-    __asm__("CCP_SVC_CONN_SECURITY");
+    __asm__("CAN2_DRV_SERVICE");
 
-/* comm_ccp_3.c */
-void CCP_Cmd_StateMachine(unsigned char *m) __asm__("CCP_CMD_STATEMACHINE");
-void CCP_Parse_Cmd(unsigned char *m) __asm__("CCP_PARSE_CMD");
-void CCP_Reset_State(void) __asm__("CCP_RESET_STATE");
-void CCP_Set_EngineFlags(unsigned char *m) __asm__("CCP_SET_ENGINEFLAGS");
-void CCP_Submit_Cmd(unsigned char cmd) __asm__("CCP_SUBMIT_CMD");
-void Move_xFF_items__from_PTR_R12_to_PTR_R13(unsigned char *dst,
+/* comm_can2_nm.c */
+void Can2_NM_Event(unsigned char *m) __asm__("CAN2_NM_EVENT");
+void Can2_Mode_Check(unsigned char *m) __asm__("CAN2_MODE_CHECK");
+void Can2_NM_Init(void) __asm__("CAN2_NM_INIT");
+void Can2_App_Event(unsigned char *m) __asm__("CAN2_APP_EVENT");
+void Can2_Set_Comm_Mode(unsigned char cmd) __asm__("CAN2_SET_COMM_MODE");
+void Mem_Copy(unsigned char *dst,
                                              const unsigned char *src,
                                              unsigned n)
-    __asm__("MOVE_XFF_ITEMS__FROM_PTR_R12_TO_PTR_R13");
+    __asm__("MEM_COPY");
 
-/* comm_ccp_4.c */
-void CCP_Session_Ctl(void) __asm__("CCP_SESSION_CTL");
-void CCP_Session_Ctl_2(void) __asm__("CCP_SESSION_CTL_2");
-void CCP_Set_Flags_2(void) __asm__("CCP_SET_FLAGS_2");
-void Check_Threshold(unsigned char *p) __asm__("CHECK_THRESHOLD");
-void Init_KeyBuf_c508(void) __asm__("INIT_KEYBUF_C508");
+/* comm_can2_nm_2.c */
+void Can2_NM_BusOff(void) __asm__("CAN2_NM_BUSOFF");
+void Can2_NM_Stop(void) __asm__("CAN2_NM_STOP");
+void Can2_NM_BusOff_End(void) __asm__("CAN2_NM_BUSOFF_END");
+void Can2_NM_Count(unsigned char *p) __asm__("CAN2_NM_COUNT");
+void Can2_NM_Reset_Nodes(void) __asm__("CAN2_NM_RESET_NODES");
 
 /* comm_ccp_5.a66 */
 void CCP_Copy_Ref_Page(void) __asm__("CCP_COPY_REF_PAGE");
@@ -100,11 +100,11 @@ void Set_lv_pl(void) __asm__("SET_LV_PL");
 void Calc_LS_Up_OBD2_CycNr(void) __asm__("CALC_LS_UP_OBD2_CYCNR");
 void LS_Up_OBD2_Freq_Gated(void) __asm__("LS_UP_OBD2_FREQ_GATED");
 
-/* comm_objects.c */
-void CAN_wipe_recurring_msg_obj_from_buffer_(unsigned char *rec)
-    __asm__("CAN_WIPE_RECURRING_MSG_OBJ_FROM_BUFFER_");
-void CCP_Connect_ArmCanObjects(void) __asm__("CCP_CONNECT_ARMCANOBJECTS");
-void CCP_Rebuild_CanDaqObjects(void) __asm__("CCP_REBUILD_CANDAQOBJECTS");
+/* comm_can2_obj.c */
+void Can2_Drv_Stop(unsigned char *rec)
+    __asm__("CAN2_DRV_STOP");
+void Can2_Drv_Start(void) __asm__("CAN2_DRV_START");
+void Can2_Drv_Setup_Objects(void) __asm__("CAN2_DRV_SETUP_OBJECTS");
 
 /* comm_readiness.c */
 void Clear_Fault_Slot(unsigned id) __asm__("CLEAR_FAULT_SLOT");
@@ -150,9 +150,9 @@ void OBD_Scale_RPM(unsigned char *p, unsigned n) __asm__("OBD_SCALE_RPM");
 unsigned OBD_Scale_Temp(unsigned t) __asm__("OBD_SCALE_TEMP");
 unsigned MAF_Load_U8(unsigned a) __asm__("MAF_LOAD_U8");
 
-/* comm_seed.c */
-unsigned char CCP_GetSeed_0x12(unsigned char *cmd) __asm__("CCP_GETSEED_0X12");
-unsigned char CCP_Unlock_0x13(unsigned char *cmd) __asm__("CCP_UNLOCK_0X13");
+/* comm_can2_tx.c */
+unsigned char Can2_Drv_Transmit(unsigned char *cmd) __asm__("CAN2_DRV_TRANSMIT");
+unsigned char Can2_Drv_Transmit_Queued(unsigned char *cmd) __asm__("CAN2_DRV_TRANSMIT_QUEUED");
 
 /* comm_sid18.c */
 unsigned char KWP_GetDTCRecordByStatus(unsigned char *out,

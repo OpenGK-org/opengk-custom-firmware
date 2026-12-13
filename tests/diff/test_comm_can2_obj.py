@@ -1,4 +1,4 @@
-"""asw/comm/comm_objects.c against comm_objects.a66.
+"""asw/comm/comm_can2_obj.c against comm_objects.a66.
 
 The DAQ lists' pointer table at 0E18AH: 15 descriptors at 0E400H (16
 bytes each), their +6 a list's bytes in 0E500H-0E5FFH; the active mask
@@ -36,7 +36,7 @@ def objects(rng):
     for i in rng.sample(range(0x100), 40):
         lists[i] = rng.choice((0, 1, 2, 3))
     return {0xE18A: tbl, 0xE400: bytes(desc), 0xE500: bytes(lists), 0xE16C: rnd(rng, 0x1E),
-            ram("ccp_daq_active_mask"): w(rng.choice((0, 0xFFFF, rng.getrandbits(16)))),
+            ram("can2_obj_mask"): w(rng.choice((0, 0xFFFF, rng.getrandbits(16)))),
             "XP1IC": rng.choice((0, 0x40)) | rng.getrandbits(6)}
 
 
@@ -44,6 +44,6 @@ def wipe(rng):
     return {"R12": 0xE300, 0xE300: rnd(rng, 8), 0xEE00: rnd(rng, 2)}
 
 
-TESTS = [Case("CCP_Connect_ArmCanObjects", objects, returns=("XP1IC",), memory=CAN, runs=300),
-         Case("CCP_Rebuild_CanDaqObjects", objects, returns=("XP1IC",), memory=CAN, runs=300),
-         Case("CAN_wipe_recurring_msg_obj_from_buffer_", wipe, returns=("XP1IC",), memory=CAN, runs=100)]
+TESTS = [Case("Can2_Drv_Start", objects, returns=("XP1IC",), memory=CAN, runs=300),
+         Case("Can2_Drv_Setup_Objects", objects, returns=("XP1IC",), memory=CAN, runs=300),
+         Case("Can2_Drv_Stop", wipe, returns=("XP1IC",), memory=CAN, runs=100)]

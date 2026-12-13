@@ -189,7 +189,7 @@ if r is not None:
         import json
         public = {sym.name: sym.value for sym in r.all_symbols if sym.kind == "label" and sym.exported}
         # the bootloader's labels; names are compared without case (difftest), and
-        # one the application also has (KWP_Build_NegResponse ...) is 'bsw.NAME'
+        # one the application also has (in older references, KWP_Build_NegResponse) is 'bsw.NAME'
         taken = {n.upper() for n in public}
         for name, v in boot_labels.items():
             public["bsw." + name if name.upper() in taken else name] = v

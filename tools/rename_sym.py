@@ -81,6 +81,10 @@ def main(argv):
             n = re.sub(r"(?m)^(\w+)([ \t]+)(EQU|DEFA|DEFR|DEFB|DEFX)\b", keep_column, n)
         for a, b in pairs:
             n = word(a).sub(b, n)
+        # an old name already in upper case (an L_ label) took its link name
+        # with it: the link name stays upper case
+        for a, b in given:
+            n = n.replace('__asm__("%s")' % b, '__asm__("%s")' % b.upper())
         if n != t:
             open(p, "w", errors="surrogateescape").write(n)
             print(os.path.relpath(p, REPO))

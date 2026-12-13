@@ -1,4 +1,4 @@
-"""asw/comm/comm_ccp_2.c against comm_ccp_2.a66.
+"""asw/comm/comm_can2_drv.c against comm_ccp_2.a66.
 
 Each function (far), the CCP callees as they are (their calls and the
 programming request at 0E156H compared). The command at 0E300H: its
@@ -8,7 +8,7 @@ object 0E340H, an empty or one-node key list at 0E380H, the key 0E3C0H);
 its words +4/+6 (the DAQ object bits) 0, 2-3 (list 0EH) or random. The
 DAQ lists' pointer table at 0E18AH: 16 descriptors at 0E400H (16 bytes
 each; the lookup's index 15, for bit 0, reads one past the 15 lists), +4 a message object in RAM at 0E600H, +6 a list's bytes at
-0E500H (0-5). ccp_security_state 0, 20H, 30H or random; the flags words
+0E500H (0-5). can2_drv_state 0, 20H, 30H or random; the flags words
 random; XP1IC's IE and group random, its level 0 and IR clear (the
 functions set IE, and the response a pending CAN request). The CAN controller at 0EE00H
 (MOVE and CONNECT rebuild its objects) and XP1IC compared.
@@ -23,8 +23,8 @@ from difftest import Case                                      # noqa: E402
 REF = "cae3284"
 
 CAN = [(0xEE00, 0xEF00)]
-WATCH = ("CCP_Svc_Prog_DAQ", "CCP_Resp_Dispatch", "CCP_GetSeed_0x12", "CCP_Unlock_0x13", "CCP_Svc_BusOff_0x1c",
-         "CCP_Rebuild_CanDaqObjects", "CAN_wipe_recurring_msg_obj_from_buffer_")
+WATCH = ("Can2_IL_Service", "Can2_Status_Dispatch", "Can2_Drv_Transmit", "Can2_Drv_Transmit_Queued", "Can2_Drv_Get_BusOff",
+         "Can2_Drv_Setup_Objects", "Can2_Drv_Stop")
 
 
 def rnd(rng, n):
@@ -66,9 +66,9 @@ def ccp(rng):
     v[0xE300] = bytes(cmd)
     v["R12"] = 0xE300
     v["R6"] = rng.getrandbits(16)                              # Conn_Security's result where no handler sets it
-    v[ram("ccp_security_state")] = w(rng.choice((0, 0x20, 0x30, 0x20, 0x30, rng.getrandbits(16))))
+    v[ram("can2_drv_state")] = w(rng.choice((0, 0x20, 0x30, 0x20, 0x30, rng.getrandbits(16))))
     for n in ("sched_flags2", "can_sched_flags0", "can_sched_flags1", "can_sched_flags2",
-              "ccp_daq_active_mask", "ccp_security_err_cnt", "ccp_daq_enable_flag", "ccp_fafc"):
+              "can2_obj_mask", "can2_drv_err_cnt", "can2_drv_bus_state", "can2_last_obj_id"):
         v[ram(n)] = rnd(rng, 2)
     v["XP1IC"] = rng.choice((0, 0x40)) | rng.getrandbits(2)
     return v
@@ -83,8 +83,8 @@ def case(f, runs, ret=("RL4", "XP1IC")):
     return Case(f, ccp, returns=ret, memory=CAN, watch=WATCH, runs=runs)
 
 
-TESTS = [Case("CCP_Lookup_DaqObject_Idx", look, returns=("RL4", "XP1IC"), runs=500),
-         case("CCP_Daq_SetPtr_0x0b", 500),
-         case("CCP_Daq_Prepare_0x0a", 800),
-         case("CCP_Daq_StartStop_0x0c", 500),
-         case("CCP_Svc_Conn_Security", 4000, ret=("RL4", "XP1IC"))]
+TESTS = [Case("Can2_Drv_Take_Pending", look, returns=("RL4", "XP1IC"), runs=500),
+         case("Can2_Drv_Tx_Confirm", 500),
+         case("Can2_Drv_Rx_Indication", 800),
+         case("Can2_Drv_Bus_State", 500),
+         case("Can2_Drv_Service", 4000, ret=("RL4", "XP1IC"))]

@@ -1,33 +1,48 @@
 /*
- * The CCP and KWP message building: the DAQ DTOs (CCP_DAQ_BuildDTO: the
- * list k's CAN objects, 12 bytes each from the code flash's table at
- * 6436H + 6 k (+0 the first, +2 their count, +3 the service's parameter,
- * +4 the overrun flag), each free one (+0BH state 3) filled from the next
- * ODT (its number and the bytes at its seven addresses), linked to the
- * previous (+0) and marked to send (5); the list terminated, flagged +2
- * bit 7 when ODTs remain, and passed to the CCP service, or the DAQ
- * overrun error frame when no object is free; the ODTs left in RL4); the
- * CAN message objects' states reset; the negative response; the
- * checksum when the session asks for it; and the CAN layer's callbacks
- * (L_A65BE ... L_A664A, entries of the tables at 0A22B0H-0A2408H): the
- * CRO copied from the received message at 0D740H for CCP_Dispatch, the scheduler
- * flags, the transport layer's receive and send, the CCP connect.
+ * The CAN2 stack's application side (comm_can2_il.c has the layers).
+ *
+ * CCP_DAQ_BuildDTO: DAQ list k's transmit records (12 bytes each, the
+ * table at 0A2436H + 6 k: +0 the first, +2 their count, +3 the message,
+ * 4-6 for 6A2H-6A4H, +4 the overrun flag), each free one (+0BH state 3)
+ * filled from the next ODT (its number and the bytes at its seven
+ * addresses), linked to the previous (+0) and marked queued (5); the
+ * list ended, +2 bit 7 (report when sent) when ODTs remain, and sent
+ * (the interaction layer's 26H); with no record free, the DAQ overrun
+ * event (PID FEH, the ODT, "DEAD"; its record at 0E01AH) on 6A1H. The
+ * ODTs left in RL4. Messages go out only while the network management
+ * has them on (engine flag 11).
+ *
+ * Can2_Init_Tx_Records: the record pools at 0E02AH (16), 0E0EAH (8) and
+ * 0E14AH (1) free. CCP_Send_CRM: the CCP's response (ccp_dto_pid ..
+ * ccp_dto_7) into its record at 0E00AH and the interaction layer's
+ * request to send it on 6A1H (message 3) in can2_il_req, which
+ * Can2_App_Event then makes. CCP_Init_Working_Page: the reference page
+ * copied to the working page unless bl_selftest bit 14 says not.
+ *
+ * The messages' notifications (the table at 0A23C8H) and a task:
+ * Can2_CCP_CRO_Received (message 0, 6A0H: read into can2_il_req, copied
+ * to the CRO, ccp_cro_cmd .., and scheduler event 0, CCP_Dispatch),
+ * Can2_CCP_DAQ_Sent (messages 4-6: event 1, the DAQ goes on), the
+ * diagnostics' (messages 1, 2 and 7, 7E0H/7DFH/7E8H) for the bootloader's
+ * transport layer (ISO 15765: CommObj_Tp_OnRxFrame, CommObj_Tp_TxStateMachine)
+ * and Can2_CCP_Send_CRM_Task (task 26H at 0A22B0H, which CCP_Dispatch's
+ * end queues: 30H 96H to Can2_App_Event).
  *
  * All far. Callers read nothing afterwards beyond R6-R9 and RL4
  * (tools/callers.py; "R7 on entry" of CCP_DAQ_BuildDTO is its push).
- * Replaces comm_build.a66.
+ * Replaces comm_build.a66, which named CCP_Send_CRM KWP_Build_NegResponse.
  */
 #include <c166.h>
 #include "zone_syms.h"
 #include "boot_syms.h"
 #include "asw/comm/comm.h"
 
-void L_A65BE(void) __asm__("L_A65BE");
-void L_A6626(void) __asm__("L_A6626");
-void L_A6632(void) __asm__("L_A6632");
-void L_A663A(void) __asm__("L_A663A");
-void L_A6642(void) __asm__("L_A6642");
-void L_A664A(void) __asm__("L_A664A");
+void Can2_CCP_CRO_Received(void) __asm__("CAN2_CCP_CRO_RECEIVED");
+void Can2_CCP_DAQ_Sent(void) __asm__("CAN2_CCP_DAQ_SENT");
+void Can2_Diag_Tx_Confirm(void) __asm__("CAN2_DIAG_TX_CONFIRM");
+void Can2_Diag_Rx_Phys(void) __asm__("CAN2_DIAG_RX_PHYS");
+void Can2_Diag_Rx_Func(void) __asm__("CAN2_DIAG_RX_FUNC");
+void Can2_CCP_Send_CRM_Task(void) __asm__("CAN2_CCP_SEND_CRM_TASK");
 void CCP_Init_Working_Page(void) __asm__("CCP_INIT_WORKING_PAGE");
 
 /* the bootloader's transport layer (bootloader.a66 or its C, addresses from its link) */
@@ -38,11 +53,11 @@ typedef void (*tp_fn)(unsigned char obj);
 #define U8(n) ZS_U8(n)
 #define U16(n) ZS_U16(n)
 #define B(a) (*(unsigned char *)(a))
-#define MSG ((unsigned char *)ccp_svc_cmd__addr)            /* 0D740H */
+#define MSG ((unsigned char *)can2_il_req__addr)            /* 0D740H */
 #define DAQ(k, i) (*(const unsigned char *)(0x6436U + 6U * (k) + (i)))  /* page 28H, DPP1 */
-#define DAQ_OBJ(k) (*(const unsigned *)(0x6436U + 6U * (k)))
-#define OBJ_LINK(o) (*(unsigned *)(o))
-#define OBJ_STATE(o) B((o) + 0x0B)
+#define DAQ_REC(k) (*(const unsigned *)(0x6436U + 6U * (k)))
+#define REC_LINK(o) (*(unsigned *)(o))
+#define REC_STATE(o) B((o) + 0x0B)
 
 /* sched_flags2 bit n, and the CAN scheduler's bit 13 moved on */
 static inline __attribute__((always_inline)) void sched(unsigned n)
@@ -53,16 +68,16 @@ static inline __attribute__((always_inline)) void sched(unsigned n)
     _putbit((can_sched_flags2 & 0x2000) != 0, can_sched_flags0, 13);
 }
 
-void Call_Init_CommObj_States(void)
+void Call_Can2_Init_Tx_Records(void)
 {
-    Init_CommObj_States();
+    Can2_Init_Tx_Records();
 }
 
-void L_A65BE(void)
+void Can2_CCP_CRO_Received(void)
 {
-    U8(ccp_svc_cmd) = 0x28;
-    U8(ccp_svc_param) = 0;
-    CCP_Svc_Prog_DAQ(MSG);
+    U8(can2_il_req) = 0x28;
+    U8(can2_il_req_msg) = 0;
+    Can2_IL_Service(MSG);
     U8(ccp_cro_dlc) = U8(ccp_rx_dlc);
     U8(ccp_cro_cmd) = U8(ccp_rx_0);
     U8(ccp_cro_ctr) = U8(ccp_rx_1);
@@ -75,31 +90,31 @@ void L_A65BE(void)
     sched(0);
 }
 
-void L_A6626(void)
+void Can2_CCP_DAQ_Sent(void)
 {
     sched(1);
 }
 
-void L_A6632(void)
+void Can2_Diag_Tx_Confirm(void)
 {
     CommObj_Tp_TxStateMachine(0);
 }
 
-void L_A663A(void)
+void Can2_Diag_Rx_Phys(void)
 {
     CommObj_Tp_OnRxFrame(1);
 }
 
-void L_A6642(void)
+void Can2_Diag_Rx_Func(void)
 {
     CommObj_Tp_OnRxFrame(2);
 }
 
-void L_A664A(void)
+void Can2_CCP_Send_CRM_Task(void)
 {
-    U8(g_d768) = 0x30;
-    U8(g_d76a) = 0x96;
-    CCP_Set_EngineFlags((unsigned char *)g_d768__addr);
+    U8(can2_app_crm_req) = 0x30;
+    U8(can2_app_crm_req_2) = 0x96;
+    Can2_App_Event((unsigned char *)can2_app_crm_req__addr);
 }
 
 unsigned char CCP_DAQ_BuildDTO(const unsigned char *odt, unsigned k, unsigned n)
@@ -109,58 +124,58 @@ unsigned char CCP_DAQ_BuildDTO(const unsigned char *odt, unsigned k, unsigned n)
 
     if (!(ccp_engine_flags & (1U << 11)))
         return (unsigned char)n;
-    obj = DAQ_OBJ(k);
+    obj = DAQ_REC(k);
     cnt = DAQ(k, 2);
-    while (cnt != 0 && OBJ_STATE(obj) != 3) {
+    while (cnt != 0 && REC_STATE(obj) != 3) {
         cnt--;
         obj += 12;
     }
     if (cnt != 0) {
-        U8(ccp_svc_cmd) = 0x26;
-        U8(ccp_svc_param) = DAQ(k, 3);
+        U8(can2_il_req) = 0x26;
+        U8(can2_il_req_msg) = DAQ(k, 3);
         U16(ccp_rx_0) = obj;
         for (o = obj; cnt != 0 && n != 0; o += 12, cnt--) {
             unsigned char *d;
             const unsigned *a;
             unsigned char i;
 
-            if (OBJ_STATE(o) != 3)
+            if (REC_STATE(o) != 3)
                 continue;
             B(o + 2) = 0;
-            OBJ_STATE(o) = 5;
+            REC_STATE(o) = 5;
             d = (unsigned char *)(o + 3);
             *d++ = odt[1];
             a = (const unsigned *)(odt + 2);
             for (i = 0; i < 7; i++)
                 *d++ = B(a[i]);
-            OBJ_LINK(obj) = o;
+            REC_LINK(obj) = o;
             obj = o;
             odt += 16;
             n--;
         }
-        OBJ_LINK(obj) = 0;
+        REC_LINK(obj) = 0;
         cnt = DAQ(k, 4);
         if (n != 0 && cnt != 0)
             B(obj + 2) |= 0x80;
-        CCP_Svc_Prog_DAQ(MSG);
+        Can2_IL_Service(MSG);
     }
     if (n != 0 && cnt == 0) {
-        /* the DAQ overrun: the error frame at 0E01AH */
-        U16(ccp_dto_err0) = 0;
-        U8(ccp_dto_err2) = 1;
-        U8(ccp_dto_err3) = 0xFE;
-        U8(ccp_dto_err4) = 1;
-        U8(ccp_dto_err5) = 0;
-        U8(ccp_dto_err6) = odt[1];
-        U8(ccp_dto_err7) = 0x44;
-        U8(ccp_dto_err8) = 0x45;
-        U8(ccp_dto_err9) = 0x41;
-        U8(ccp_dto_err10) = 0x44;
-        U8(ccp_dto_err11) = 5;
-        U8(ccp_svc_cmd) = 0x26;
-        U8(ccp_svc_param) = 3;
-        U16(ccp_rx_0) = ccp_dto_err0__addr;
-        CCP_Svc_Prog_DAQ(MSG);
+        /* the DAQ overrun: the event frame at 0E01AH */
+        U16(ccp_ovf_link) = 0;
+        U8(ccp_ovf_flags) = 1;
+        U8(ccp_ovf_pid) = 0xFE;
+        U8(ccp_ovf_err) = 1;
+        U8(ccp_ovf_ctr) = 0;
+        U8(ccp_ovf_3) = odt[1];
+        U8(ccp_ovf_4) = 0x44;
+        U8(ccp_ovf_5) = 0x45;
+        U8(ccp_ovf_6) = 0x41;
+        U8(ccp_ovf_7) = 0x44;
+        U8(ccp_ovf_state) = 5;
+        U8(can2_il_req) = 0x26;
+        U8(can2_il_req_msg) = 3;
+        U16(ccp_rx_0) = ccp_ovf_link__addr;
+        Can2_IL_Service(MSG);
     }
     return (unsigned char)n;
 }
@@ -168,32 +183,32 @@ unsigned char CCP_DAQ_BuildDTO(const unsigned char *odt, unsigned k, unsigned n)
 static void states(unsigned a, unsigned char n)
 {
     for (; n != 0; n--, a += 12)
-        OBJ_STATE(a) = 3;
+        REC_STATE(a) = 3;
 }
 
-void Init_CommObj_States(void)
+void Can2_Init_Tx_Records(void)
 {
     states(0xE02A, 0x10);
     states(0xE0EA, 8);
     states(0xE14A, 1);
 }
 
-void KWP_Build_NegResponse(void)
+void CCP_Send_CRM(void)
 {
-    U8(ccp_svc_cmd) = 0x26;
-    U8(ccp_svc_param) = 3;
-    U16(ccp_rx_0) = kwp_nrsp0__addr;
-    U16(kwp_nrsp0) = 0;
-    U8(kwp_nrsp_len) = 1;
-    U8(kwp_nrsp_pad) = U8(ccp_dto_pid);
-    U8(kwp_nrsp_nrc) = U8(ccp_dto_err);
-    U8(kwp_nrsp_cmd) = U8(ccp_dto_ctr);
-    U8(kwp_nrsp_status) = U8(ccp_dto_3);
-    U8(kwp_nrsp_addr_lo) = U8(ccp_dto_4);
-    U8(kwp_nrsp_addr_hi) = U8(ccp_dto_5);
-    U8(kwp_nrsp_cnt_lo) = U8(ccp_dto_6);
-    U8(kwp_nrsp_cnt_hi) = U8(ccp_dto_7);
-    U8(kwp_nrsp_end) = 5;
+    U8(can2_il_req) = 0x26;
+    U8(can2_il_req_msg) = 3;
+    U16(ccp_rx_0) = ccp_crm_link__addr;
+    U16(ccp_crm_link) = 0;
+    U8(ccp_crm_flags) = 1;
+    U8(ccp_crm_pid) = U8(ccp_dto_pid);
+    U8(ccp_crm_err) = U8(ccp_dto_err);
+    U8(ccp_crm_ctr) = U8(ccp_dto_ctr);
+    U8(ccp_crm_3) = U8(ccp_dto_3);
+    U8(ccp_crm_4) = U8(ccp_dto_4);
+    U8(ccp_crm_5) = U8(ccp_dto_5);
+    U8(ccp_crm_6) = U8(ccp_dto_6);
+    U8(ccp_crm_7) = U8(ccp_dto_7);
+    U8(ccp_crm_state) = 5;
 }
 
 void CCP_Init_Working_Page(void)

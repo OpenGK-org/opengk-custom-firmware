@@ -457,9 +457,9 @@ EXTERN  KWP_SID35_RequestUpload:NEAR, KWP_SID3B_WriteDataByLocalId:NEAR, KWP_SID
 EXTERN  LS_Diag_Group_1:NEAR, LS_Diag_Group_2:NEAR, LS_Down_ReadyCheck:NEAR, L_A35DA:NEAR
 EXTERN  L_A35F6:NEAR, L_A35FA:NEAR, L_A3614:NEAR, L_A3624:NEAR
 EXTERN  L_A3636:NEAR, Eng_St_Inh:NEAR, Eng_St_Ready:NEAR, Eng_St_Sync:NEAR
-EXTERN  Eng_St_Run:NEAR, Eng_St_Ign_Off:NEAR, Eng_St_Off:NEAR, L_A53AE:NEAR
-EXTERN  L_A64C6:NEAR, L_A65BE:NEAR, L_A6626:NEAR, L_A6632:NEAR
-EXTERN  L_A663A:NEAR, L_A6642:NEAR, L_A664A:NEAR, L_A8706:NEAR
+EXTERN  Eng_St_Run:NEAR, Eng_St_Ign_Off:NEAR, Eng_St_Off:NEAR, Can2_Isr_Task:NEAR
+EXTERN  Can2_BusOff_Timer_Task:NEAR, Can2_CCP_CRO_Received:NEAR, Can2_CCP_DAQ_Sent:NEAR, Can2_Diag_Tx_Confirm:NEAR
+EXTERN  Can2_Diag_Rx_Phys:NEAR, Can2_Diag_Rx_Func:NEAR, Can2_CCP_Send_CRM_Task:NEAR, L_A8706:NEAR
 EXTERN  L_A87A0:NEAR, L_A87E6:NEAR, L_A88D0:NEAR, L_A8918:NEAR
 EXTERN  L_A8924:NEAR, L_A8928:NEAR, L_A89BE:NEAR, L_A89D8:NEAR
 EXTERN  L_A8A72:NEAR, L_A8AB8:NEAR, L_A8BA2:NEAR, L_A8BEA:NEAR
@@ -1985,9 +1985,9 @@ T_A2158:
         DW      SOF Calc_IGA_Av_Gen, SEG Calc_IGA_Av_Gen          ; 0xA229C
         DW      SOF Calc_TI_Inj_SOI_EOI, SEG Calc_TI_Inj_SOI_EOI          ; 0xA22A0
         DW      SOF Calc_Fac_MTV, SEG Calc_Fac_MTV          ; 0xA22A4
-        DW      SOF L_A64C6, SEG L_A64C6          ; 0xA22A8
+        DW      SOF Can2_BusOff_Timer_Task, SEG Can2_BusOff_Timer_Task          ; 0xA22A8
         DW      SOF CCP_Dispatch, SEG CCP_Dispatch          ; 0xA22AC
-        DW      SOF L_A664A, SEG L_A664A          ; 0xA22B0
+        DW      SOF Can2_CCP_Send_CRM_Task, SEG Can2_CCP_Send_CRM_Task          ; 0xA22B0
         DW      SOF CCP_DAQ_Task_A, SEG CCP_DAQ_Task_A          ; 0xA22B4
         DW      SOF CCP_DAQ_Task_B, SEG CCP_DAQ_Task_B          ; 0xA22B8
         DW      SOF CCP_DAQ_Task_C, SEG CCP_DAQ_Task_C          ; 0xA22BC
@@ -2019,7 +2019,7 @@ T_A2158:
         DW      SOF Build_DAQ_SignalList, SEG Build_DAQ_SignalList          ; 0xA2324
         DW      SOF Task_TI_Reset, SEG Task_TI_Reset          ; 0xA2328
         DW      SOF Task_Queue_Requests, SEG Task_Queue_Requests          ; 0xA232C
-        DW      SOF L_A53AE, SEG L_A53AE          ; 0xA2330
+        DW      SOF Can2_Isr_Task, SEG Can2_Isr_Task          ; 0xA2330
         ; the bootloader's K-line handlers
         DW      SOF BL_Kline_OnTxBufIrq, SEG BL_Kline_OnTxBufIrq          ; 0xA2334
         DW      SOF BL_Kline_TxByte_Handler, SEG BL_Kline_TxByte_Handler          ; 0xA2338
@@ -2044,22 +2044,22 @@ T_A234C:
         DB      0D4H,080H,000H,000H,050H,0EEH,010H,064H,074H,0E1H,0FDH,000H,000H,000H,060H,0EEH
         DB      01CH,064H,076H,0E1H,0FCH,000H,000H,000H,070H,0EEH,0D4H,063H,078H,0E1H,0FBH,0E0H
         DB      000H,000H,080H,0EEH,0E0H,063H,07AH,0E1H,000H,000H,001H,008H
-        DW      SOF L_A65BE, SEG L_A65BE          ; 0xA23CC
+        DW      SOF Can2_CCP_CRO_Received, SEG Can2_CCP_CRO_Received          ; 0xA23CC
         DB      001H,000H,082H,063H,001H,000H,001H,008H
-        DW      SOF L_A663A, SEG L_A663A          ; 0xA23D8
+        DW      SOF Can2_Diag_Rx_Phys, SEG Can2_Diag_Rx_Phys          ; 0xA23D8
         DB      001H,000H,0B4H,063H
         DB      002H,000H,001H,008H
-        DW      SOF L_A6642, SEG L_A6642          ; 0xA23E4
+        DW      SOF Can2_Diag_Rx_Func, SEG Can2_Diag_Rx_Func          ; 0xA23E4
         DB      001H,000H,0BEH,063H,003H,003H,001H,008H
         DB      000H,000H,000H,000H,001H,000H,078H,063H,004H,003H,001H,008H
-        DW      SOF L_A6626, SEG L_A6626          ; 0xA23FC
+        DW      SOF Can2_CCP_DAQ_Sent, SEG Can2_CCP_DAQ_Sent          ; 0xA23FC
         DB      001H,000H,08CH,063H,005H,003H,001H,008H
-        DW      SOF L_A6626, SEG L_A6626          ; 0xA2408
+        DW      SOF Can2_CCP_DAQ_Sent, SEG Can2_CCP_DAQ_Sent          ; 0xA2408
         DB      001H,000H,096H,063H
         DB      006H,003H,001H,008H
-        DW      SOF L_A6626, SEG L_A6626          ; 0xA2414
+        DW      SOF Can2_CCP_DAQ_Sent, SEG Can2_CCP_DAQ_Sent          ; 0xA2414
         DB      001H,000H,0A0H,063H,007H,003H,001H,008H
-        DW      SOF L_A6632, SEG L_A6632          ; 0xA2420
+        DW      SOF Can2_Diag_Tx_Confirm, SEG Can2_Diag_Tx_Confirm          ; 0xA2420
         DB      001H,000H,0AAH,063H,000H,000H,000H,000H,000H,000H,000H,000H
         DB      080H,014H,002H,001H,0FFH,0FFH,02AH,0E0H,010H,004H,000H,000H,02AH,0E0H,010H,004H
         DB      000H,000H,02AH,0E0H,010H,004H,000H,000H,02AH,0E0H,010H,004H,000H,000H,0EAH,0E0H

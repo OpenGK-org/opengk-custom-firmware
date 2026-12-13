@@ -1,6 +1,6 @@
-"""asw/comm/comm_seed.c against comm_seed.a66.
+"""asw/comm/comm_can2_tx.c against comm_seed.a66.
 
-CCP_Unlock_0x13: the command at 0E300H pointing (+2) to a descriptor at
+Can2_Drv_Transmit_Queued: the command at 0E300H pointing (+2) to a descriptor at
 0E320H whose +4 is the response object at 0E340H and +8 the list's head
 at 0E380H. The list's nodes are distinct words in 0E400H-0E4FEH, in
 order, the last 0 (an empty list half the time); the key one of them or
@@ -47,4 +47,4 @@ def unlock(rng):
             0xE380: bytes(head), 0xE400: bytes(area), "XP1IC": rng.choice((0, 0x40)) | rng.getrandbits(2)}
 
 
-TESTS = [Case("CCP_Unlock_0x13", unlock, returns=("RL4", "XP1IC"), runs=500)]
+TESTS = [Case("Can2_Drv_Transmit_Queued", unlock, returns=("RL4", "XP1IC"), runs=500)]

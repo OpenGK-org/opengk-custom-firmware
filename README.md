@@ -135,7 +135,7 @@ build/                         outputs (not committed)
 
 The application is split along the original source-module boundaries (recovered from
 how the linker laid the code out). Many file names are still placeholders
-(`ivvt_cam_2.c`, `comm_ccp_3.c`, ...); rename files freely (and their line in
+(`ivvt_cam_2.c`, `comm_can2_nm_2.c`, ...); rename files freely (and their line in
 `layout.txt`), the build globs `firmware/asw/**/*.c` and `*.a66`.
 
 ### Flash map

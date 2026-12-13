@@ -16,7 +16,7 @@
  * ccp_mta1_lo/hi; the DAQ lists' state at 0E50CH + 8 k, their ODTs from
  * the code flash's table at 4F56H + 6 k, SET_DAQ_PTR's pointer in
  * ccp_daq_ptr_list/_odt/_elem; GET_SEED's seed is a constant (CCP_Seed)
- * and UNLOCK takes any key; ACTION_SERVICE 12H-15H runs the programming
+ * and UNLOCK takes any key (CAL only while bl_selftest bit 14 is clear); ACTION_SERVICE 12H-15H runs the programming
  * routines (the bootloader's program zone). Task_Queue_Requests queues the
  * scheduler's pending events.
  *

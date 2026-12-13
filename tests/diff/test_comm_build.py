@@ -9,7 +9,7 @@ which differ between the images), the count 0-10, ccp_engine_flags bit
 random. The callbacks and the negative response: the messages and flags
 random. CCP_Init_Working_Page: bl_selftest bit 14 set in most runs; the checksum's
 call recorded (its copy goes outside the compared RAM).
-L_A6632, L_A663A and L_A6642 aren't run: each passes its object number
+Can2_Diag_Tx_Confirm, Can2_Diag_Rx_Phys and Can2_Diag_Rx_Func aren't run: each passes its object number
 to the bootloader's transport layer (CommObj_Tp_TxStateMachine at
 08B0F6H, CommObj_Tp_OnRxFrame at 08A8A6H), which loops on random RAM in
 both images (the C: MOV R12,#n and the call through ___c166_icall).
@@ -57,10 +57,10 @@ def flags(rng):
 
 
 TESTS = [Case("CCP_DAQ_BuildDTO", dto, returns=("RL4",), runs=5000),
-         Case("Init_CommObj_States", returns=(), runs=50),
-         Case("Call_Init_CommObj_States", returns=(), runs=50),
-         Case("KWP_Build_NegResponse", returns=(), runs=100),
+         Case("Can2_Init_Tx_Records", returns=(), runs=50),
+         Case("Call_Can2_Init_Tx_Records", returns=(), runs=50),
+         Case("CCP_Send_CRM", returns=(), runs=100),
          Case("CCP_Init_Working_Page", flags, returns=(), runs=200, watch=("CCP_COPY_REF_PAGE",)),
-         Case("L_A65BE", flags, returns=(), runs=1000),
-         Case("L_A6626", flags, returns=(), runs=200),
-         Case("L_A664A", flags, returns=(), runs=1000)]
+         Case("Can2_CCP_CRO_Received", flags, returns=(), runs=1000),
+         Case("Can2_CCP_DAQ_Sent", flags, returns=(), runs=200),
+         Case("Can2_CCP_Send_CRM_Task", flags, returns=(), runs=1000)]

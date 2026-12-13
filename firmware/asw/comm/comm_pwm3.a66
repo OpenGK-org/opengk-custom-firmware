@@ -14,12 +14,13 @@
 ; next cylinder's commands to the knock IC (knk_cyl_idx, knks_tx_0..4), CC29 the fuel consumption
 ; output's pulses (P7.5, ctr_fco_pulse), CC12 the angle-based output on P2.12.
 ;
-; XP1INT_handler is the CAN controller at 0EE00H's (the CCP's): while its interrupt ID (can2_intid)
-; is not 0, a status change (1) sets can_tx_status bit 2 or 3 from the status register (can2_csr);
-; a transmit object's (2-10H) sends the next message of the object's queue (0E16CH + 2n) through
-; it, or with the queue empty marks the object in can_tx_status bit 0 and can_tx_full_msk; a
-; receive object's sets bit 1 and can_tx_ovf_msk. Any of those tells the scheduler
-; (can_sched_flags bit 12).
+; XP1INT_handler is the CAN2 driver's interrupt (the controller at 0EE00H, comm_can2_drv.c): while
+; its interrupt ID (can2_intid) is not 0, a status change (1) sets can2_isr_events bit 2 (bus-off,
+; the status register's bit 15, can2_csr) or 3 (the bus back); a transmit object's (2-10H) frees
+; the sent record (state 3), reports it (bit 0 and can2_isr_tx_msk) when its +2 bit 7 asks or when
+; it was a direct transmit, and sends the next record of the object's queue (0E16CH + 2n); a receive
+; object's sets bit 1 and can2_isr_rx_msk. Any report tells the scheduler (can_sched_flags bit 12),
+; whose Can2_Isr_Task hands can2_isr_op (0) and the events to the driver.
 $MOD167
 $SEGMENTED
 $INCLUDE (REG167.INC)
@@ -499,19 +500,19 @@ L_AC070:                 ; 0xac070
         JMPR cc_NN,L_AC070
         BSET R6.01H
         MOVB RL1,#00H
-        MOVB can_tx_retry,RL1
+        MOVB can2_isr_op,RL1
         BMOV R6.00H,R0.0FH
         JMPR cc_NN,L_AC09A
         MOVB RL1,#04H
-        ORB can_tx_status,RL1
+        ORB can2_isr_events,RL1
         JMPR cc_UC,L_AC070
 L_AC09A:                 ; 0xac09a
         MOVB RL1,#08H
-        ORB can_tx_status,RL1
+        ORB can2_isr_events,RL1
         JMPR cc_UC,L_AC070
 L_AC0A2:                 ; 0xac0a2
         MOVB RL0,#00H
-        MOVB can_tx_retry,RL0
+        MOVB can2_isr_op,RL0
         SUB R2,#03H
         JMPR cc_NN,L_AC0AE
         MOV R2,#0EH
@@ -534,8 +535,8 @@ L_AC0AE:                 ; 0xac0ae
         MOVB RL1,[R5+#02H]
         JNB R1.07H,L_AC0EE
         MOVB RL1,#01H
-        ORB can_tx_status,RL1
-        OR can_tx_full_msk,R4
+        ORB can2_isr_events,RL1
+        OR can2_isr_tx_msk,R4
         BSET R6.01H
 L_AC0EE:                 ; 0xac0ee
         MOV R5,[R5]
@@ -570,15 +571,15 @@ L_AC134:                 ; 0xac134
         JMPR cc_UC,L_AC148
 L_AC13C:                 ; 0xac13c
         MOVB RL1,#01H
-        ORB can_tx_status,RL1
-        OR can_tx_full_msk,R4
+        ORB can2_isr_events,RL1
+        OR can2_isr_tx_msk,R4
         BSET R6.01H
 L_AC148:                 ; 0xac148
         JMPR cc_UC,L_AC070
 L_AC14A:                 ; 0xac14a
         MOVB RL1,#02H
-        ORB can_tx_status,RL1
-        OR can_tx_ovf_msk,R4
+        ORB can2_isr_events,RL1
+        OR can2_isr_rx_msk,R4
         BSET R6.01H
         JMPR cc_UC,L_AC070
 L_AC158:                 ; 0xac158
