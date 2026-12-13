@@ -3971,8 +3971,10 @@ adc_ch_sel                   EQU  0F5C6H
 div_adc_ch1                  EQU  0F5C7H
 div_adc_ch2                  EQU  0F5C8H
 ctr_adc_ch_err               EQU  0F5C9H
-; crank_tim_5: counted up by the crank interrupts (sys_crank.a66), read by nothing
-crank_tim_5                  EQU  0F5CAH
+; crk_step_cnt: cleared at the crank's first measured tooth and at each cam edge while
+; running on the cam, counted up by the crank interrupts' steps (sys_crank.a66); read by
+; nothing
+crk_step_cnt                 EQU  0F5CAH
 ;@a2l MEASUREMENT UBYTE conv=cv_none_68 mask=0x1
 cam_1_level                  EQU  0F5CBH
 ;@a2l MEASUREMENT UBYTE conv=cv_none_68 mask=0x1
@@ -4744,9 +4746,10 @@ seg_period_cam_hi            EQU  0FAEAH
 seg_edge_t5_lo               EQU  0FAECH
 seg_edge_t5_hi               EQU  0FAEEH
 seg_period_t5                EQU  0FAF0H
-; crank_tim_28: 3 on a start (sys_capture.c), compared with R6's low two bits where
-; sys_crank.a66 checks the gap
-crank_tim_28                 EQU  0FAF2H
+; crk_cam_pat_seg1: the cam's level (P2.14) at the last two teeth before the gap that marks
+; segment 1, 3 (high at both) from the start (sys_capture.c); the complement marks segment 3
+; (sys_crank.a66, where the gap is found: R6 shifts in the cam's level at each tooth)
+crk_cam_pat_seg1             EQU  0FAF2H
 can2_isr_op                  EQU  0FAF4H
 can2_isr_events              EQU  0FAF6H
 can2_isr_tx_msk              EQU  0FAF8H

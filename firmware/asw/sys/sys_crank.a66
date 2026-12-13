@@ -451,14 +451,14 @@ L_A72B4:                 ; 0xa72b4
         BSET can_sched_flags2.0EH
         BOR can_sched_flags1.0EH,can_sched_flags0.0EH
         BMOV can_sched_flags0.0EH,can_sched_flags2.0EH
-        MOVB crank_tim_5,ZEROS
-        SUBB crank_tim_5,ONES
+        MOVB crk_step_cnt,ZEROS
+        SUBB crk_step_cnt,ONES
         CMPB ZEROS,run_eng
         JMPR cc_EQ,L_A7314
         ATOMIC #01H
         BFLDL CC8IC,#080H,#080H
 L_A7314:                 ; 0xa7314
-        SUBB crank_tim_5,ONES
+        SUBB crk_step_cnt,ONES
         JMPR cc_UC,L_A735E
 L_A731A:                 ; 0xa731a
         EXTR #01H
@@ -565,8 +565,8 @@ L_A7420:                 ; 0xa7420
         BSET can_sched_flags2.0EH
         BOR can_sched_flags1.0EH,can_sched_flags0.0EH
         BMOV can_sched_flags0.0EH,can_sched_flags2.0EH
-        MOVB crank_tim_5,ZEROS
-        SUBB crank_tim_5,ONES
+        MOVB crk_step_cnt,ZEROS
+        SUBB crk_step_cnt,ONES
         JMPR cc_UC,L_A74B8
 L_A744C:                 ; 0xa744c
         BCLR T78CON.06H
@@ -675,7 +675,7 @@ L_A756A:                 ; 0xa756a
         ATOMIC #01H
         BFLDL CC8IC,#080H,#080H
 L_A757A:                 ; 0xa757a
-        SUBB crank_tim_5,ONES
+        SUBB crk_step_cnt,ONES
         JMPR cc_UC,L_A764C
 L_A7580:                 ; 0xa7580
         CMP R7,#DATA16 00380H
@@ -805,7 +805,7 @@ L_A76C8:                 ; 0xa76c8
         JMPA cc_UGT,L_A792C
         BCLR T78CON.06H
         AND R6,#03H
-        CMP R6,crank_tim_28
+        CMP R6,crk_cam_pat_seg1
         JMPA cc_NE,L_A77E8
         MOVB RL0,#01H
         MOVB seg_nr_isr,RL0
@@ -897,7 +897,7 @@ L_A77E0:                 ; 0xa77e0
 L_A77E8:                 ; 0xa77e8
         CPL R6
         AND R6,#03H
-        CMP R6,crank_tim_28
+        CMP R6,crk_cam_pat_seg1
         JMPR cc_NE,L_A78DE
         MOVB RL0,#03H
         MOVB seg_nr_isr,RL0
@@ -1048,7 +1048,7 @@ L_A7970:                 ; 0xa7970
         MOV R8,CC15
         ATOMIC #01H
         BFLDL CC8IC,#080H,#080H
-        SUBB crank_tim_5,ONES
+        SUBB crk_step_cnt,ONES
         SUB CC24,ONES
         JMPR cc_UC,L_A7A30
 L_A799A:                 ; 0xa799a
