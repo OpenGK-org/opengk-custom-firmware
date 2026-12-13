@@ -1,4 +1,4 @@
-"""asw/vs/vs_max.c against the assembly it replaced (vs_max.a66).
+"""asw/stuck/stuck_temp.c (was asw/vs/vs_max.c) against the assembly it replaced (vs_max.a66).
 
 The temperatures sit near the calibrated limits (random calibration too),
 the flags random; the DTC records run on random RAM with the freeze-frame

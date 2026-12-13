@@ -1,6 +1,6 @@
 /*
  * Temperature sensor stuck-in-range diagnosis (DTC records 0D194H and
- * 0D1A2H) and the coolant substitute init. Replaces vs_max.a66. Three are
+ * 0D1A2H) and the coolant substitute init. Replaces vs_max.a66 (it was asw/vs/vs_max.c). Three are
  * pointer-table targets; callers read no registers afterwards
  * (tools/callers.py).
  */
@@ -10,6 +10,7 @@
 #include "rt.h"
 #include "asw/dtc/dtc.h"
 #include "asw/vs/vs.h"
+#include "asw/stuck/stuck.h"
 #include "bits.h"
 
 void SetBits_lv_n_max_isa_err(void) __asm__("SETBITS_LV_N_MAX_ISA_ERR");

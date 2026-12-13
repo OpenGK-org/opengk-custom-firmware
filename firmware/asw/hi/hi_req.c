@@ -33,6 +33,7 @@
 #include "asw/tqi/tqi.h"
 #include "asw/vls/vls.h"
 #include "asw/vs/vs.h"
+#include "asw/stuck/stuck.h"
 #include "bits.h"
 #include "evlog.h"
 

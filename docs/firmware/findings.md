@@ -192,6 +192,6 @@ Confidence levels:
 
 | # | location | finding | confidence | proposal |
 |---|---|---|---|---|
-| W1 | `asw/vs/` | `vs_max.c` has the stuck-in-range diagnosis of the temperature sensors (DTC records `0D194h`, `0D1A2h`). `vs_seq.c` has a task sequence and the engine speed limit in limp-home. The vehicle speed itself is in `asw/tps/tps_vs.c`. | high | reorganise the directory (the declarations in `vs/vs.h` must move too) |
+| W1 | `asw/vs/` | `vs_max.c` has the stuck-in-range diagnosis of the temperature sensors (DTC records `0D194h`, `0D1A2h`). `vs_seq.c` has a task sequence and the engine speed limit in limp-home. The vehicle speed itself is in `asw/tps/tps_vs.c`. | high | **Partly fixed:** `vs_max.c` is `asw/stuck/stuck_temp.c` now, its declarations in `stuck/stuck.h` (test `test_stuck_temp.py`). `vs_seq.c` stays in `vs/`: it has the vehicle speed's rough-road value (`Calc_VS_RR`) besides its task sequence. |
 | W2 | `asw/di.c` | It is the relative flow of the canister purge (`CanPurge_Calc_RelFlow`) and its interruption state machine. | high | **Fixed:** `asw/cp/cp_flow.c`; the tests `test_cp_flow.py` and `test_cp_flow_rel.py` (was `test_di.py`). |
 
