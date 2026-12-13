@@ -23,7 +23,7 @@ KWP_REF ?= build/out/opengk01.bin
 kwp:
 	$(PYTHON) tools/kwp_session.py --ref $(KWP_REF) --new build/out/opengk01.bin
 
-# the A2L's CCP DAQ lists against the firmware: sizes, CAN IDs and rates, in the simulator
+# the A2L's CCP DAQ lists and checksum against the firmware, in the simulator
 ccp:
 	$(PYTHON) tools/ccp_daq.py
 

@@ -21,7 +21,11 @@
 ; Seed & key: tools/seedkey (key = seed; the firmware accepts any key)
 ; Optional commands: the set the Siemens CCP stack declares in OEM A2Ls of this
 ; family (same CRO/DTO IDs); GET_SEED 0x12 / UNLOCK 0x13 make tools use seed & key.
-;@a2l CCP station=0x01 cro=0x6A0 dto=0x6A1 baud=500000 seed_key=opengk_seedkey.dll daq_mode=BURST optional_cmd=0x01,0x02,0x03,0x04,0x05,0x06,0x07,0x08,0x09,0x0C,0x0D,0x0E,0x0F,0x10,0x11,0x12,0x13,0x14,0x15,0x16,0x17,0x18,0x19,0x1B,0x20,0x21,0x22,0x23
+;@a2l CCP station=0x01 cro=0x6A0 dto=0x6A1 baud=500000 seed_key=opengk_seedkey.dll daq_mode=BURST checksum=0x9001,0x80,ACTIVE_PAGE optional_cmd=0x01,0x02,0x03,0x04,0x05,0x06,0x07,0x08,0x09,0x0C,0x0D,0x0E,0x0F,0x10,0x11,0x12,0x13,0x14,0x15,0x16,0x17,0x18,0x19,0x1B,0x20,0x21,0x22,0x23
+; Checksum (BUILD_CHKSUM, comm_cmd01.c): CRC-16, polynomial 1021H, start FFFFH, MSB first
+; (comm_ccp_region.c), over at most 80H bytes from MTA0. 9001H is the procedure the
+; Siemens MS45's and a Continental A2L declare for their CCP's CRC-16; ACTIVE_PAGE as
+; both pages are at 0x90000 and the CRC reads whichever is mapped there.
 ; Calibration pages (SELECT_CAL_PAGE).  Both live at 0x90000: the working page
 ; is the RAM on chip select CS2, which the firmware maps over the calibration
 ; flash with ADDRSEL2 = 0x0904 (0x90000, 64 KB; see exec.a66, bootloader.a66)
@@ -37,19 +41,21 @@
 ; segment (task 27H: list 1 on segment 0 ... list 4 on segment 3, so each once in the
 ; 720-degree cycle); list 30 on 0x6A3 every 10 ms, all its ODTs (task 28H); list 31 on
 ; 0x6A4 every 10 ms, one ODT a time in turn (task 29H).  ODTs that find no free transmit
-; record are sent when the frames before them are (task 2AH).
-;@a2l CCP_DAQ 1 "Segment 0" length=9 can_id=0x6A2 raster=1 first_pid=0x00 cse=102 rate=1
-;@a2l CCP_DAQ 2 "Segment 1" length=9 can_id=0x6A2 raster=2 first_pid=0x10 cse=102 rate=1
-;@a2l CCP_DAQ 3 "Segment 2" length=9 can_id=0x6A2 raster=3 first_pid=0x20 cse=102 rate=1
-;@a2l CCP_DAQ 4 "Segment 3" length=9 can_id=0x6A2 raster=4 first_pid=0x30 cse=102 rate=1
-;@a2l CCP_DAQ 30 "10 ms" length=9 can_id=0x6A3 raster=30 first_pid=0x60 cse=4 rate=1
-;@a2l CCP_DAQ 31 "10 ms, one ODT each" length=8 can_id=0x6A4 raster=31 first_pid=0x70 cse=4 rate=1
-;@a2l CCP_RASTER 1 "Segment 0" "seg_0" cse=102 rate=1
-;@a2l CCP_RASTER 2 "Segment 1" "seg_1" cse=102 rate=1
-;@a2l CCP_RASTER 3 "Segment 2" "seg_2" cse=102 rate=1
-;@a2l CCP_RASTER 4 "Segment 3" "seg_3" cse=102 rate=1
-;@a2l CCP_RASTER 30 "10 ms" "10ms" cse=4 rate=1
-;@a2l CCP_RASTER 31 "10 ms, one ODT each" "10ms_odt" cse=4 rate=1
+; record are sent when the frames before them are (task 2AH).  The names and units follow
+; the Siemens MS45's A2L, whose CCP has the same lists (1-6 per cylinder, 30 and 31):
+; 103 the cylinder segment, 3 1 ms.
+;@a2l CCP_DAQ 1 "Crankshaft synchronous, segment 0" length=9 can_id=0x6A2 raster=1 first_pid=0x00 cse=103 rate=1
+;@a2l CCP_DAQ 2 "Crankshaft synchronous, segment 1" length=9 can_id=0x6A2 raster=2 first_pid=0x10 cse=103 rate=1
+;@a2l CCP_DAQ 3 "Crankshaft synchronous, segment 2" length=9 can_id=0x6A2 raster=3 first_pid=0x20 cse=103 rate=1
+;@a2l CCP_DAQ 4 "Crankshaft synchronous, segment 3" length=9 can_id=0x6A2 raster=4 first_pid=0x30 cse=103 rate=1
+;@a2l CCP_DAQ 30 "10 ms" length=9 can_id=0x6A3 raster=30 first_pid=0x60 cse=3 rate=10
+;@a2l CCP_DAQ 31 "10 ms, one ODT each" length=8 can_id=0x6A4 raster=31 first_pid=0x70 cse=3 rate=10
+;@a2l CCP_RASTER 1 "Crankshaft synchronous, segment 0" "SEG0" cse=103 rate=1
+;@a2l CCP_RASTER 2 "Crankshaft synchronous, segment 1" "SEG1" cse=103 rate=1
+;@a2l CCP_RASTER 3 "Crankshaft synchronous, segment 2" "SEG2" cse=103 rate=1
+;@a2l CCP_RASTER 4 "Crankshaft synchronous, segment 3" "SEG3" cse=103 rate=1
+;@a2l CCP_RASTER 30 "10 ms" "10ms" cse=3 rate=10
+;@a2l CCP_RASTER 31 "10 ms, one ODT each" "10ms_odt" cse=3 rate=10
 ;
 ; ---- conversions ----
 ;@a2l CONV cv_pct LINEAR 0.00152587890625 0 "&pct;"

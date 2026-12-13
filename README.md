@@ -36,7 +36,7 @@ make                                     # -> build/out/opengk01.bin + .a2l + .h
 | `make check` | `build`, then validate the A2L with a2ltool (see below) |
 | `make reloc` | list numeric references into movable code (should say `open: none`) |
 | `make difftest` | `build`, then compare the C functions with the assembly they replaced, in the simulator |
-| `make ccp` | the A2L's CCP DAQ lists against the firmware in the simulator: each list's size and first PID, and the 10 ms lists' CAN IDs and rates |
+| `make ccp` | the A2L's CCP DAQ lists and checksum against the firmware in the simulator: each list's size and first PID, the 10 ms lists' CAN IDs and rates, BUILD_CHKSUM against the image's CRC |
 | `make kwp` | a scripted KWP2000 session (bootloader, application, a full flash) in the simulator; `KWP_REF=<image>` compares the answers with another build |
 | `make seedkey` | build the CCP seed & key DLLs (needs MinGW-w64) |
 | `make clean` | remove `build/out/` |
@@ -130,7 +130,7 @@ tools/
   difftest.py                  differential tests in the simulator (tests/diff/)
   callers.py                   what callers read after a call, and a function on entry
   kwp_session.py               scripted KWP2000 sessions in the simulator (make kwp)
-  ccp_daq.py                   the A2L's DAQ lists against the firmware's CCP (make ccp)
+  ccp_daq.py                   the A2L's DAQ lists and checksum against the firmware's CCP (make ccp)
   gen_a2l.py                   A2L generator (reads the ;@a2l annotations)
 build/                         outputs (not committed)
 ```
@@ -305,11 +305,12 @@ per command of CCP 2.1), the DAQ lists' sending `comm_daq.c`. **EPK:** at 0x9000
 
 **DAQ lists:** the A2L declares the six the firmware has (`CCP_DAQ`/`CCP_RASTER` in
 `firmware/inc/a2l.inc`), each with its own event channel. The channel number is the
-list number, because START_STOP refuses any other:
+list number, because START_STOP refuses any other. The layout and the names follow
+the Siemens MS45's A2L, whose CCP has the same lists (one per cylinder, 30 and 31):
 
 | List | Event | ODTs | First PID | DTO ID |
 |---|---|---|---|---|
-| 1-4 | segment 0-3 (each once per 720°) | 9 | 00H, 10H, 20H, 30H | 0x6A2 |
+| 1-4 | crankshaft synchronous, segment 0-3 (each once per 720°) | 9 | 00H, 10H, 20H, 30H | 0x6A2 |
 | 30 | 10 ms, the whole list | 9 | 60H | 0x6A3 |
 | 31 | 10 ms, one ODT per event in turn | 8 | 70H | 0x6A4 |
 
@@ -318,7 +319,16 @@ extension 0). The firmware ignores the prescaler, so `REDUCTION_ALLOWED` isn't
 declared. On list 31 each ODT comes every 10 ms × the number of ODTs in use. `make ccp`
 checks the declaration against the firmware in the simulator: each list's size and
 first PID, and lists 30 and 31 streaming. The segment lists need a turning engine,
-so for them it checks only the size. The checksum (`CHECKSUM_PARAM`) isn't declared yet.
+so for them it checks only the size.
+
+**Checksum:** BUILD_CHKSUM answers the CRC-16 (polynomial 0x1021, start 0xFFFF, MSB
+first, CRC-16/CCITT-FALSE) of at most 0x80 bytes from MTA0, low byte first, in RAM,
+the calibration or the external EEPROM window, with any privilege unlocked. The A2L
+declares it as `CHECKSUM_PARAM 0x9001 0x80 ACTIVE_PAGE`. 0x9001 is the procedure the
+MS45's and a Continental CCP A2L give their CRC-16. `ACTIVE_PAGE` because both pages
+are at 0x90000. `make ccp` compares the answers with the CRC of the image and checks
+that a longer block is refused (0x32). Whether INCA's 0x9001 is exactly this CRC is
+still to be confirmed on an ECU.
 
 **Calibration pages:** two pages, both at 0x90000 (64 KB), declared with `CCP_PAGE`:
 page 1 "Working page" (RAM, initialised by the ECU, flash-back) and page 2
@@ -525,7 +535,6 @@ Other things to know:
 ## Roadmap
 
 - Custom calibration parameters in the free calibration space.
-- The CCP checksum (BUILD_CHKSUM's CRC-16, `comm_ccp_region.c`) in the A2L.
 - Choose real file names; KWP/comm is probably split too finely (37 modules).
 - Name the remaining placeholder labels (`L_xxxxx`, `T_xxxxx` jump tables).
 

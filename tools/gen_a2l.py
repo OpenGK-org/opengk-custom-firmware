@@ -19,11 +19,12 @@ Standalone annotations (firmware/inc/a2l.inc):
     PROJECT <name> "text" / MODULE <name> "text" / VERSION "text"
     EPK <addr> "text" / MEMORY <name> <CODE|DATA|VARIABLES> <FLASH|RAM> <addr> <size> "text"
     CCP station= cro= dto= baud= [seed_key=<dll>] [daq_mode=BURST|ALTERNATING]
+        [checksum=<procedure>,<max block>,<ACTIVE_PAGE|BIT_OR_WITH_OPT_PAGE>]
         [optional_cmd=<code>,<code>,...]
     CCP_DAQ <list> "name" length=<odts> can_id=<id> raster=<channel> first_pid=<pid>
         cse=<unit> rate=<n>                       (a DAQ list: SOURCE with its QP_BLOB)
     CCP_RASTER <channel> "name" "short" cse=<unit> rate=<n>   (an event channel)
-        cse: the ASAP1b scaling unit (3 1 ms, 4 10 ms, 5 100 ms, 102 the 720-degree cycle)
+        cse: the ASAP1b scaling unit (3 1 ms, 4 10 ms, 5 100 ms, 103 the cylinder segment)
     CCP_PAGE <no> "name" <addr> <size> <flag>...      (DEFINED_PAGES; flags RAM FLASH
                                     RAM_INIT_BY_ECU RAM_INIT_BY_TOOL FLASH_BACK DEFAULT ...)
     CONV <name> LINEAR <scale> <offset> "unit"          (phys = scale*raw + offset; a/b allowed)
@@ -383,6 +384,10 @@ def generate(output, link_symbols=None):
         page += "".join("        OPTIONAL_CMD %s\n" % c
                         for c in ccp.get("optional_cmd", "").split(",") if c)
         mode = "        DAQ_MODE %s\n" % ccp["daq_mode"] if "daq_mode" in ccp else ""
+        if "checksum" in ccp:
+            proc, block, calc = ccp["checksum"].split(",")
+            mode += ("        /begin CHECKSUM_PARAM\n          %s %s\n          CHECKSUM_CALCULATION %s\n"
+                     "        /end CHECKSUM_PARAM\n" % (proc, block, calc))
         daq = "".join("      /begin SOURCE\n        %s %s %s\n        /begin QP_BLOB\n          %s\n"
                       "          LENGTH %s\n          CAN_ID_FIXED %s\n          RASTER %s\n"
                       "          FIRST_PID %s\n        /end QP_BLOB\n      /end SOURCE\n"

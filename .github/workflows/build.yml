@@ -57,7 +57,7 @@ jobs:
           tools/fetch_a2ltool.sh
           python3 tools/check_a2l.py build/out/opengk01.a2l
 
-      - name: A2L DAQ lists against the firmware (CCP in the simulator)
+      - name: A2L DAQ lists and checksum against the firmware (CCP in the simulator)
         run: python3 tools/ccp_daq.py
 
       - name: Package

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The A2L's CCP DAQ lists against the firmware, in openc166's simulator.
+"""The A2L's CCP DAQ lists and checksum against the firmware, in openc166's simulator.
 
 The image boots on the simulated 5WY19 board and a CCP master on CAN2
 (CRO 6A0H, DTO 6A1H) connects and unlocks DAQ. For every DAQ list the A2L
@@ -8,7 +8,10 @@ FIRST_PID. The lists on a time raster (cse 4, 10 ms) are then started with
 two ODTs (n_eng and a byte) and must send on their CAN_ID_FIXED at their
 rate: the whole list each event (list 30) or, for one declared "one ODT
 each", one ODT an event in turn (list 31). The segment lists (1-4) need a
-turning engine and are only sized here.
+turning engine and are only sized here. Then BUILD_CHKSUM over blocks of the
+calibration must answer the CRC-16 (polynomial 1021H, start FFFFH) of the
+image's bytes, for blocks up to the A2L's CHECKSUM_PARAM maximum, and refuse a
+longer one (32H).
 
 Usage: tools/ccp_daq.py [--image build/out/opengk01.bin] [--a2l build/out/opengk01.a2l]
 """
@@ -22,6 +25,15 @@ from openc166 import sim
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CRO, DTO = 0x6A0, 0x6A1
 N_ENG = 0xC93C                  # a word the firmware recomputes only with the engine turning
+
+
+def crc16(data):
+    crc = 0xFFFF
+    for b in data:
+        crc ^= b << 8
+        for _ in range(8):
+            crc = (crc << 1 ^ 0x1021 if crc & 0x8000 else crc << 1) & 0xFFFF
+    return crc
 
 
 def daq_lists(a2l):
@@ -46,8 +58,8 @@ class Master:
         self.s.run_for(0.5)
         self.ctr = 0
 
-    def cro(self, *b):
-        """one command; its CRM (from 6A1H) and any other frames sent meanwhile."""
+    def cro(self, *b, err=False):
+        """one command's CRM (from 6A1H); with err, also when it reports an error."""
         self.ctr = (self.ctr + 1) & 0xFF
         d = bytes([b[0], self.ctr] + list(b[1:]))
         self.s.can_send(CRO, d + bytes(8 - len(d)), controller=2)
@@ -56,7 +68,7 @@ class Master:
         crm = [f for f in frames if f.id == DTO and f.data[0] == 0xFF and f.data[2] == self.ctr]
         if not crm:
             raise SystemExit("no response to CRO %02XH" % b[0])
-        if crm[0].data[1] != 0:
+        if crm[0].data[1] != 0 and not err:
             raise SystemExit("CRO %02XH: error %02XH" % (b[0], crm[0].data[1]))
         return bytes(crm[0].data)
 
@@ -71,7 +83,8 @@ def main():
     ap.add_argument("--image", default=os.path.join(REPO, "build", "out", "opengk01.bin"))
     ap.add_argument("--a2l", default=os.path.join(REPO, "build", "out", "opengk01.a2l"))
     a = ap.parse_args()
-    lists = daq_lists(open(a.a2l, encoding="latin-1").read())
+    a2l = open(a.a2l, encoding="latin-1").read()
+    lists = daq_lists(a2l)
     if not lists:
         sys.exit("no DAQ lists in %s" % a.a2l)
     m = Master(open(a.image, "rb").read())
@@ -87,7 +100,7 @@ def main():
               % ("ok" if ok else "FAIL", d["list"], r[3], r[4], d["length"], d["first_pid"]))
     m.s.write16(N_ENG, 0x1234)
     for d in lists:
-        if d["cse"] != 4:
+        if d["cse"] > 6:                    # not a time unit: crank synchronous
             continue
         k = d["list"]
         one = "one ODT" in d["name"]
@@ -108,6 +121,26 @@ def main():
         print("%-4s list %2d: %d frames on %03XH in 100 ms (want %d), PIDs %s"
               % ("ok" if ok else "FAIL", k, len(frames), d["can_id"], want,
                  " ".join("%02X" % p for p in sorted(set(pids)))))
+    cp = re.search(r"/begin CHECKSUM_PARAM\s+(\w+)\s+(\w+)", a2l)
+    if not cp:
+        sys.exit("no CHECKSUM_PARAM in %s" % a.a2l)
+    block = int(cp.group(2), 0)
+    image = open(a.image, "rb").read()
+    for addr, n in ((0x90000, block), (0x9FFFF - block + 1, block), (0x94321, 7)):
+        m.cro(0x02, 0, 0, *addr.to_bytes(4, "little"))              # SET_MTA 0
+        r = m.cro(0x0E, *n.to_bytes(4, "little"))                   # BUILD_CHKSUM
+        want = crc16(image[addr - 0x80000:addr - 0x80000 + n])
+        got = r[4] | r[5] << 8
+        ok = r[3] == 2 and got == want
+        bad += not ok
+        print("%-4s BUILD_CHKSUM %05XH+%02XH: %04XH (CRC-16 of the image %04XH)"
+              % ("ok" if ok else "FAIL", addr, n, got, want))
+    m.cro(0x02, 0, 0, *(0x90000).to_bytes(4, "little"))
+    r = m.cro(0x0E, *(block + 1).to_bytes(4, "little"), err=True)
+    ok = r[1] == 0x32
+    bad += not ok
+    print("%-4s BUILD_CHKSUM of %02XH bytes: error %02XH (A2L maximum %02XH)"
+          % ("ok" if ok else "FAIL", block + 1, r[1], block))
     sys.exit(1 if bad else 0)
 
 
