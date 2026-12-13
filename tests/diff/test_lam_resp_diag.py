@@ -1,4 +1,4 @@
-"""asw/cycnr.c against the assembly it replaced (cycnr.a66).
+"""asw/lam/lam_resp_diag.c (was asw/cycnr.c) against the assembly it replaced (cycnr.a66).
 
 p_lam_bank1 points to a structure in RAM (0CE00H; 0D800H and up is
 flash). The gates (state_cat_diag bits 0/1 clear, state_lam_ctl2 bit 13,

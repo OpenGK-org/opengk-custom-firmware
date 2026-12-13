@@ -117,7 +117,7 @@ Confidence levels:
 | # | location | finding | confidence | proposal |
 |---|---|---|---|---|
 | Y1 | `idx_knk_load_zone`, `ctr_cyl_knk` (from `seg_tab` in `Calc_Seg_Timing`) | `seg_tab` is the rotating list `1 2 3 0 1 2`. Thus, `idx_knk_load_zone` = (segment + 1) mod 4 and `ctr_cyl_knk` = (segment + 2) mod 4. The names say "knock load zone" and "knock cylinder counter", but the values are segment numbers. The knock window code (`knk_iga.c`) and `Queue_Segment_Tasks` use the first one to select per segment. The `seg_tab` comment says "its knock zone, cylinder and previous segment". | medium | examine in the knock article; then rename (for example `seg_next`, `seg_cyl_knk`) |
-| Y2 | `asw/cycnr.c` | The file has the O2 sensor response diagnoses of bank 1, not a cycle number. | high | rename the file in the lambda article (for example `lam/lam_resp_diag.c`) |
+| Y2 | `asw/cycnr.c` | The file has the O2 sensor response diagnoses of bank 1, not a cycle number. | high | **Fixed:** `asw/lam/lam_resp_diag.c` (test `test_lam_resp_diag.py`). |
 
 ## Air path ([air-path-and-load.md](air-path-and-load.md))
 

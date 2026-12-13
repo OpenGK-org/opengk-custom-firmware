@@ -103,7 +103,7 @@ void Diag_LS_Up_Response(unsigned r8 __attribute__((c166_regparam("R8"))),
                          unsigned r9 __attribute__((c166_regparam("R9"))))
     __asm__("DIAG_LS_UP_RESPONSE");
 
-/* cycnr.c */
+/* lam/lam_resp_diag.c (was cycnr.c) */
 void DiagCP_SetActive(void) __asm__("DIAGCP_SETACTIVE");
 void Set_lv_act_diagcps(void) __asm__("SET_LV_ACT_DIAGCPS");
 void Calc_T_LS_Frq_Diag(void) __asm__("CALC_T_LS_FRQ_DIAG");
