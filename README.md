@@ -18,6 +18,9 @@ for the CPU address space.
 - **Extend the airflow capability to 2048kg/h.** For forced induction applications,
   this enables larger MAF sensors to be used with a matching sensor calibration.
   See [airflow range details](docs/airflow.md).
+- **CCP DAQ measurement.** The A2L declares the firmware's DAQ lists (10 ms and
+  crankshaft synchronous) and its checksum, so INCA/CANape can measure by DAQ
+  instead of polling. Checked in the simulator, not yet on an ECU. See [A2L](#a2l).
 - **Estimated boost pressure for logging.** Estimate manifold pressure and
   positive boost from the existing airflow model, without changing engine
   control. See [signals and limitations](docs/boost-estimate.md).
@@ -51,9 +54,11 @@ make                                     # -> build/out/opengk01.bin + .a2l + .h
 `.github/workflows/build.yml` builds on pushes to `main`, branches matching
 `test-*[0-9][0-9]-u[0-9]*` (for example `test-oct26-u1`), and every pull
 request: it installs the pinned openc166 from `requirements.txt` and the C166
-clang (`tools/fetch_clang.sh`), runs `make`,
-builds the seed & key DLLs, verifies the checksums, validates the A2L with a2ltool
-and uploads `opengk01-<commit>.bin` / `.a2l`, `opengk01-<commit>_8mbit.bin` / `.hex`,
+clang (`tools/fetch_clang.sh`), runs `make`, builds the seed & key DLLs,
+verifies the checksums, checks for references into movable code (`make reloc`),
+runs the differential tests, validates the A2L with a2ltool, checks its DAQ lists
+and checksum against the firmware (`make ccp`) and uploads `opengk01-<commit>.bin` /
+`.a2l`, `opengk01-<commit>_8mbit.bin` / `.hex`,
 `opengk_seedkey.dll` / `opengk_seedkey_x86.dll` plus `SHA256SUMS` as a workflow
 artifact.
 
@@ -113,6 +118,7 @@ firmware/
     REG167.INC                 C167 SFRs (from openc166, MIT)
     zone_syms.inc              shared RAM/SFR/bit names for asw (+ ;@a2l measurements)
     a2l.inc                    A2L project data, memory segments, CCP, conversions
+    tables.inc                 the constant tables in page 28H that the C reads (tables.h)
     rt.h, nvm.h, evlog.h, ...  C headers shared by all modules: the runtime library,
                                the NVM block, the event rings, bit helpers (bits.h)
 a2l/
@@ -126,7 +132,7 @@ tools/
   layout_shuffle.py            scrambled layout for relocation tests
   cc.py                        compiles the C modules
   fetch_clang.sh               fetches the pinned C166 clang (make clang)
-  gen_c_headers.py             zone_syms.h / cal.h from the .inc files
+  gen_c_headers.py             zone_syms.h / cal.h / tables.h from the .inc files
   difftest.py                  differential tests in the simulator (tests/diff/)
   callers.py                   what callers read after a call, and a function on entry
   kwp_session.py               scripted KWP2000 sessions in the simulator (make kwp)
@@ -372,6 +378,7 @@ and unlisted modules land at the `*` entry of `layout.txt`, in the free flash:
 #include <c166.h>
 #include "zone_syms.h"     /* RAM variables by name, typed from their ;@a2l annotation */
 #include "cal.h"           /* calibration labels: c_* values, ip_* maps and axes */
+#include "tables.h"        /* the constant tables in page 28H: dtc_desc__near ... */
 #include "rt.h"            /* the runtime library: map lookups (CAL_AT(ip_x)), saturating math */
 #include "asw/ivvt/ivvt.h" /* what it calls in ivvt/ */
 #include "custom/custom.h" /* its own functions, declared there */
@@ -390,6 +397,13 @@ void My_Feature(void)
   (`custom/custom.h`: `void My_Feature(void) __asm__("MY_FEATURE");`), and the
   defining file includes that header too, so a declaration can't drift from its
   definition. Functions only the module uses are `static`.
+- **No raw addresses.** Reach memory by name: RAM through `zone_syms.h`
+  (`ZS_U8(name)`, `name__addr` for an array), the calibration through `cal.h`
+  (`CAL_U8(name)`, `name__near`), and the application's constant tables through
+  `tables.h` (`name__near`, through DPP1). A new table gets a label in
+  `asw/sys/data_0xa0500.a66` and a line in `firmware/inc/tables.inc`. After the
+  link the build checks that the two agree. Left as numbers: hardware registers
+  without a name in `REG167.INC`, and some of the bootloader's own RAM.
 - **RAM names.** A name in `zone_syms.inc` with an `;@a2l` line above it is the
   OEM's and is in the A2L; keep it. Names that end in an address (`g_xxxx`,
   `imob_xxxx`, `lv_maf_xxxx`) are placeholders from the disassembly: rename one
@@ -535,8 +549,12 @@ Other things to know:
 ## Roadmap
 
 - Custom calibration parameters in the free calibration space.
-- Choose real file names; KWP/comm is probably split too finely (37 modules).
-- Name the remaining placeholder labels (`L_xxxxx`, `T_xxxxx` jump tables).
+- Choose real file names; KWP/comm is probably split too finely (41 modules in `asw/comm/`).
+- The calibration labels still named by an address in `cal/cal.inc`. Nothing
+  references them, so the code can't say what they are; an A2L for this ECU could.
+- The RAM variables still named by an address (`zone_syms.inc` comments each: most
+  are only written or cleared).
+- Confirm the DAQ lists and the checksum procedure (0x9001) in INCA on an ECU.
 
 ## K-Line performance
 
