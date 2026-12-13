@@ -80,11 +80,11 @@ void KWP_Check_ServicePermission(unsigned off, unsigned page)
     unsigned char p = page_byte(page, a) & 7;
 
     if (p == 0)
-        B(kwp_nrc__addr) = KWP_NRC_NOT_IN_ACTIVE_SESSION;
+        B(kwp_nrc__addr) = KWP_NRC_0x80_NOT_IN_ACTIVE_SESSION;
     else if (p & ZS_U8(secacc_unlocked_bits))
         B(kwp_nrc__addr) = 0;
     else
-        B(kwp_nrc__addr) = KWP_NRC_SECURITY_ACCESS_DENIED;
+        B(kwp_nrc__addr) = KWP_NRC_0x33_SECURITY_ACCESS_DENIED;
 }
 
 void _near BL_RamMirror_Copy8(unsigned char *dst, const unsigned char *src)

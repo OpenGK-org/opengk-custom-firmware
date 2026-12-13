@@ -174,7 +174,7 @@ static int allowed(unsigned char level)
 static void pending(void)
 {
     SET_KC(11);
-    NRC = KWP_NRC_RESPONSE_PENDING;
+    NRC = KWP_NRC_0x78_RESPONSE_PENDING;
     BUF_BASE += MSG_LEN;
 }
 
@@ -184,13 +184,13 @@ void KWP_BL_SID_31_StartRoutineByLocalId(void)
     unsigned char s;
 
     if (!((MSG_LEN == 2 && (ENG_STATE == 0 || ENG_STATE == 5)) || KC(11))) {
-        NRC = KWP_NRC_CONDITIONS_NOT_CORRECT;
+        NRC = KWP_NRC_0x22_CONDITIONS_NOT_CORRECT;
         return;
     }
     NRC = 0;
     if (REQ[0] <= 1) {                  /* erase the application or the calibration */
         if (!allowed(4)) {
-            NRC = KWP_NRC_SECURITY_ACCESS_DENIED;
+            NRC = KWP_NRC_0x33_SECURITY_ACCESS_DENIED;
             return;
         }
         if (!KC(11)) {
@@ -201,7 +201,7 @@ void KWP_BL_SID_31_StartRoutineByLocalId(void)
             ((fn0)FN(app_if_bl_entry__addr))();
             if (B(bl_entry_refused__addr) != 0) {
                 CLR_KC(11);
-                NRC = KWP_NRC_CONDITIONS_NOT_CORRECT;
+                NRC = KWP_NRC_0x22_CONDITIONS_NOT_CORRECT;
             } else
                 ((fn0)FN(0x0027AUL))();
             return;
@@ -222,20 +222,20 @@ void KWP_BL_SID_31_StartRoutineByLocalId(void)
             s = BL_Routine_EraseOrInit(0);
         }
         if (s == 0)
-            NRC = KWP_NRC_CONDITIONS_NOT_CORRECT;
+            NRC = KWP_NRC_0x22_CONDITIONS_NOT_CORRECT;
         return;
     }
     switch (REQ[0]) {
     case KWP_ROUTINE_0x02_CHECKSUM:
         if (!allowed(4)) {
-            NRC = KWP_NRC_SECURITY_ACCESS_DENIED;
+            NRC = KWP_NRC_0x33_SECURITY_ACCESS_DENIED;
             return;
         }
         if (KC(11)) {
             if ((CRC_STATUS & 0x108) == 0x108) {
                 CLR_KC(11);
                 if (!(BL_Routine_ComputeChecksum() & 0x80))
-                    NRC = KWP_NRC_CONDITIONS_NOT_CORRECT;
+                    NRC = KWP_NRC_0x22_CONDITIONS_NOT_CORRECT;
             } else
                 SET_KC(10);
         } else {
@@ -245,7 +245,7 @@ void KWP_BL_SID_31_StartRoutineByLocalId(void)
         return;
     case KWP_ROUTINE_0x03_CHECKSUM_STATUS:          /* the checksum's bits */
         if (!allowed(4)) {
-            NRC = KWP_NRC_SECURITY_ACCESS_DENIED;
+            NRC = KWP_NRC_0x33_SECURITY_ACCESS_DENIED;
             return;
         }
         r = BL_Routine_ComputeChecksum();
@@ -261,24 +261,24 @@ void KWP_BL_SID_31_StartRoutineByLocalId(void)
         return;
     case KWP_ROUTINE_0xFA_MTOS_LOADER:
         if (!allowed(2)) {
-            NRC = KWP_NRC_SECURITY_ACCESS_DENIED;
+            NRC = KWP_NRC_0x33_SECURITY_ACCESS_DENIED;
             return;
         }
         if (IN_BOOT || KC(11)) {
             CLR_KC(11);
             s = BL_Routine_VerifyAndRunMTOS();
             if (s == 1)
-                NRC = KWP_NRC_CONDITIONS_NOT_CORRECT;
+                NRC = KWP_NRC_0x22_CONDITIONS_NOT_CORRECT;
             else if (s == 2)
-                NRC = KWP_NRC_DOWNLOAD_NOT_ACCEPTED;
+                NRC = KWP_NRC_0x40_DOWNLOAD_NOT_ACCEPTED;
             else
                 SET_KC(10);
         } else if (MSG_LEN == 2)
             pending();
         else
-            NRC = KWP_NRC_SUBFUNCTION_NOT_SUPPORTED;
+            NRC = KWP_NRC_0x12_SUBFUNCTION_NOT_SUPPORTED;
         return;
     default:
-        NRC = KWP_NRC_SUBFUNCTION_NOT_SUPPORTED;
+        NRC = KWP_NRC_0x12_SUBFUNCTION_NOT_SUPPORTED;
     }
 }

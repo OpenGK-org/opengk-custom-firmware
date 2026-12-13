@@ -123,18 +123,18 @@ void KWP_BL_SID_27_SecurityAccess(void)
     unsigned i, page, off;
 
     if (KWP_BL_IsCommsUnlocked_e79d_b2() == 0) {
-        NRC = KWP_NRC_TIME_DELAY_NOT_EXPIRED;
+        NRC = KWP_NRC_0x37_TIME_DELAY_NOT_EXPIRED;
         return;
     }
     if (*REQ & 1) {                             /* requestSeed */
         if (MSG_LEN != 2) {
             SUBFN = 0xFF;
-            NRC = KWP_NRC_WRONG_LENGTH;
+            NRC = KWP_NRC_0x79_WRONG_LENGTH;
             return;
         }
         SKLEN = 0;
         SUBFN = 0xFF;
-        NRC = KWP_NRC_CONDITIONS_NOT_CORRECT;
+        NRC = KWP_NRC_0x22_CONDITIONS_NOT_CORRECT;
         LEVEL = 0;
         do {
             if (P0B(0x04D0UL + LEVEL) == *REQ) {
@@ -163,7 +163,7 @@ void KWP_BL_SID_27_SecurityAccess(void)
         return;
     }
     if (SKLEN + 2 != MSG_LEN || MSG_LEN < 4) {   /* sendKey */
-        NRC = KWP_NRC_WRONG_LENGTH;
+        NRC = KWP_NRC_0x79_WRONG_LENGTH;
         return;
     }
     if (SUBFN == 0 || (UNLOCKED & (unsigned char)(2U << (LEVEL & 15)))) {
@@ -173,12 +173,12 @@ void KWP_BL_SID_27_SecurityAccess(void)
         return;
     }
     if (SUBFN == 0xFF) {
-        NRC = KWP_NRC_CONDITIONS_NOT_CORRECT;
+        NRC = KWP_NRC_0x22_CONDITIONS_NOT_CORRECT;
         return;
     }
     SUBFN++;
     if (*REQ != SUBFN)
-        NRC = KWP_NRC_SECURITY_ACCESS_DENIED;
+        NRC = KWP_NRC_0x33_SECURITY_ACCESS_DENIED;
     else {
         NRC = 0;
         page = seed_page();
@@ -190,7 +190,7 @@ void KWP_BL_SID_27_SecurityAccess(void)
                     KWP_SecAccess_SetPenaltyDelay(1);
                 } else
                     FAILS++;
-                NRC = KWP_NRC_INVALID_KEY;
+                NRC = KWP_NRC_0x35_INVALID_KEY;
                 break;
             }
         if (NRC == 0) {

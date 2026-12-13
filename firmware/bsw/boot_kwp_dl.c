@@ -73,14 +73,14 @@ void BL_Routine_ProgramLevelFlag(unsigned lo, unsigned seg)
     ARM = 0x65;
     ARM1 = 0xAC;
     if (BL_CheckRoutinePreconditions(SESSION_IDX, 0, 0) == 0)
-        NRC = KWP_NRC_CONDITIONS_NOT_CORRECT;
+        NRC = KWP_NRC_0x22_CONDITIONS_NOT_CORRECT;
     else if (*p != 0) {
         REQ[1] = 0;
         ARM2 = 0xCA;
         ARM3 = 0x35;
         BL_Flash_Write_At((unsigned)REQ + 1, lo, seg, 1);
         if (*p != 0)
-            NRC = KWP_NRC_CONDITIONS_NOT_CORRECT;
+            NRC = KWP_NRC_0x22_CONDITIONS_NOT_CORRECT;
     }
     ARM3 = 0;
     ARM2 = 0;
@@ -95,21 +95,21 @@ void KWP_BL_SID_34_RequestDownload(void)
     unsigned char *r, fmt;
 
     if (!engine_idle()) {
-        NRC = KWP_NRC_CONDITIONS_NOT_CORRECT;
+        NRC = KWP_NRC_0x22_CONDITIONS_NOT_CORRECT;
         return;
     }
     if (ASIZE + 5 != MSG_LEN) {
-        NRC = KWP_NRC_WRONG_LENGTH;
+        NRC = KWP_NRC_0x79_WRONG_LENGTH;
         return;
     }
     r = REQ;
     fmt = r[0] & 0xE0;
     if (fmt != 0x80 && fmt != 0) {
-        NRC = KWP_NRC_IMPROPER_DOWNLOAD_TYPE;
+        NRC = KWP_NRC_0x41_IMPROPER_DOWNLOAD_TYPE;
         return;
     }
     if (r[3] != 0) {
-        NRC = KWP_NRC_CONDITIONS_NOT_CORRECT;
+        NRC = KWP_NRC_0x22_CONDITIONS_NOT_CORRECT;
         return;
     }
     BLOCK_SEQ = 0;
@@ -125,7 +125,7 @@ void KWP_BL_SID_34_RequestDownload(void)
         NRC = 0;
         MSG_LEN = 2;
     } else
-        NRC = KWP_NRC_DOWNLOAD_NOT_ACCEPTED;
+        NRC = KWP_NRC_0x40_DOWNLOAD_NOT_ACCEPTED;
 }
 
 /* the block at src, len bytes, to the target: 1 written, 2 not (the write
@@ -182,12 +182,12 @@ void KWP_BL_SID_36_TransferData(void)
     unsigned char r;
 
     if (!engine_idle()) {
-        NRC = KWP_NRC_CONDITIONS_NOT_CORRECT;
+        NRC = KWP_NRC_0x22_CONDITIONS_NOT_CORRECT;
         return;
     }
     MSG_LEN--;
     if ((unsigned long)MSG_LEN > ((unsigned long)SIZE_W1 << 16 | SIZE_W0)) {
-        NRC = KWP_NRC_WRONG_LENGTH;
+        NRC = KWP_NRC_0x79_WRONG_LENGTH;
         return;
     }
     r = BL_Program_TransferBlock(REQ, MSG_LEN);
@@ -195,9 +195,9 @@ void KWP_BL_SID_36_TransferData(void)
         MSG_LEN = 1;
         NRC = 0;
     } else if (r == 3 || r == 2)
-        NRC = KWP_NRC_CANT_DOWNLOAD_TO_ADDRESS;
+        NRC = KWP_NRC_0x42_CANT_DOWNLOAD_TO_ADDRESS;
     else
-        NRC = KWP_NRC_CONDITIONS_NOT_CORRECT;
+        NRC = KWP_NRC_0x22_CONDITIONS_NOT_CORRECT;
 }
 
 /* a record's id, then its bytes: written to its place in flash */
@@ -207,13 +207,13 @@ void KWP_BL_SID_3B_WriteDataByLocalId(void)
     unsigned want, lo, seg, len;
 
     if (!IN_BOOT) {
-        NRC = KWP_NRC_CONDITIONS_NOT_CORRECT;
+        NRC = KWP_NRC_0x22_CONDITIONS_NOT_CORRECT;
         goto out;
     }
     ARM = 0x53;
     ARM1 = 0xAC;
     if (!engine_idle()) {
-        NRC = KWP_NRC_CONDITIONS_NOT_CORRECT;
+        NRC = KWP_NRC_0x22_CONDITIONS_NOT_CORRECT;
         goto out;
     }
     ARM2 = 0xCA;
@@ -227,20 +227,20 @@ void KWP_BL_SID_3B_WriteDataByLocalId(void)
     case 0x99: want = 0x06; lo = 0x00B3; seg = 0x0A; len = 0x04; break;
     case 0xFA: want = 0x06; lo = 0x3E01; seg = 0x00; len = 0x04; break;
     default:
-        NRC = KWP_NRC_SUBFUNCTION_NOT_SUPPORTED;
+        NRC = KWP_NRC_0x12_SUBFUNCTION_NOT_SUPPORTED;
         goto done;
     }
     if (MSG_LEN == want)
         BL_Flash_Write_At((unsigned)REQ, lo, seg, len);
     else
-        NRC = KWP_NRC_WRONG_LENGTH;
+        NRC = KWP_NRC_0x79_WRONG_LENGTH;
 done:
     if (NRC != 0x12 && NRC != 0x79) {
         if (WRITTEN) {
             MSG_LEN = 2;
             NRC = 0;
         } else
-            NRC = KWP_NRC_DOWNLOAD_NOT_ACCEPTED;
+            NRC = KWP_NRC_0x40_DOWNLOAD_NOT_ACCEPTED;
     }
 out:
     ARM3 = 0;

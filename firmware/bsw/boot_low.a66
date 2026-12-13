@@ -383,73 +383,73 @@ BOOTLOW SECTION CODE AT 00000H
 
         ; the KWP-on-CAN service table (descriptor at 604H): its sessions, then 15 records of 8 bytes:
         ; the handler (far; the custom gates by address), the SID, a permission byte per session
-        DB      KWP_SESSION_DEFAULT, KWP_SESSION_FLASH_REPROGRAMMING, KWP_SESSION_MFG_90, 0FFH
+        DB      KWP_SESSION_0x81_DEFAULT, KWP_SESSION_0x85_FLASH_REPROGRAMMING, KWP_SESSION_0x90_MFG, 0FFH
         DW      SOF KWP_BL_SID_10_StartDiagnosticSession, SEG KWP_BL_SID_10_StartDiagnosticSession          ; 0x004E8
-        DB      KWP_SID_START_DIAG_SESSION, 007H, 007H, 007H
+        DB      KWP_SID_0x10_START_DIAG_SESSION, 007H, 007H, 007H
         DW      SOF KWP_BL_SID_11_ECUReset, SEG KWP_BL_SID_11_ECUReset          ; 0x004F0
-        DB      KWP_SID_ECU_RESET, 000H, 004H, 007H
+        DB      KWP_SID_0x11_ECU_RESET, 000H, 004H, 007H
         DW      SOF KWP_BL_SID_1A_ReadEcuIdentification, SEG KWP_BL_SID_1A_ReadEcuIdentification          ; 0x004F8
-        DB      KWP_SID_READ_ECU_ID, 007H, 007H, 007H
+        DB      KWP_SID_0x1A_READ_ECU_ID, 007H, 007H, 007H
         DW      SOF KWP_BL_SID_20_StopDiagnosticSession, SEG KWP_BL_SID_20_StopDiagnosticSession          ; 0x00500
-        DB      KWP_SID_STOP_DIAG_SESSION, 007H, 007H, 007H
+        DB      KWP_SID_0x20_STOP_DIAG_SESSION, 007H, 007H, 007H
         DW      0F600H, 00008H                  ; ReadGate at 08F600H (custom: see the README)  ;@reloc-ok a fixed address
-        DB      KWP_SID_READ_MEMORY_BY_ADDRESS, 007H, 007H, 007H
+        DB      KWP_SID_0x23_READ_MEMORY_BY_ADDRESS, 007H, 007H, 007H
         DW      SOF KWP_BL_SID_27_SecurityAccess, SEG KWP_BL_SID_27_SecurityAccess          ; 0x00510
-        DB      KWP_SID_SECURITY_ACCESS, 000H, 007H, 007H
+        DB      KWP_SID_0x27_SECURITY_ACCESS, 000H, 007H, 007H
         DW      SOF KWP_BL_SID_28_29_CommunicationControl, SEG KWP_BL_SID_28_29_CommunicationControl          ; 0x00518
-        DB      KWP_SID_DISABLE_NORMAL_MSG_TX, 000H, 007H, 007H
+        DB      KWP_SID_0x28_DISABLE_NORMAL_MSG_TX, 000H, 007H, 007H
         DW      SOF KWP_BL_SID_28_29_CommunicationControl, SEG KWP_BL_SID_28_29_CommunicationControl          ; 0x00520
-        DB      KWP_SID_ENABLE_NORMAL_MSG_TX, 000H, 007H, 007H
+        DB      KWP_SID_0x29_ENABLE_NORMAL_MSG_TX, 000H, 007H, 007H
         DW      SOF KWP_BL_SID_31_StartRoutineByLocalId, SEG KWP_BL_SID_31_StartRoutineByLocalId          ; 0x00528
-        DB      KWP_SID_START_ROUTINE, 007H, 007H, 007H
+        DB      KWP_SID_0x31_START_ROUTINE, 007H, 007H, 007H
         DW      0F604H, 00008H                  ; DownloadGate at 08F604H (custom: see the README)  ;@reloc-ok a fixed address
-        DB      KWP_SID_REQUEST_DOWNLOAD, 000H, 004H, 000H
+        DB      KWP_SID_0x34_REQUEST_DOWNLOAD, 000H, 004H, 000H
         DW      0F608H, 00008H                  ; TransferGate at 08F608H (custom: see the README)  ;@reloc-ok a fixed address
-        DB      KWP_SID_TRANSFER_DATA, 000H, 004H, 000H
+        DB      KWP_SID_0x36_TRANSFER_DATA, 000H, 004H, 000H
         DW      SOF KWP_BL_SID_37_RequestTransferExit, SEG KWP_BL_SID_37_RequestTransferExit          ; 0x00540
-        DB      KWP_SID_REQUEST_TRANSFER_EXIT, 000H, 004H, 000H
+        DB      KWP_SID_0x37_REQUEST_TRANSFER_EXIT, 000H, 004H, 000H
         DW      SOF KWP_BL_SID_3B_WriteDataByLocalId, SEG KWP_BL_SID_3B_WriteDataByLocalId          ; 0x00548
-        DB      KWP_SID_WRITE_DATA_BY_LOCAL_ID, 000H, 004H, 000H
+        DB      KWP_SID_0x3B_WRITE_DATA_BY_LOCAL_ID, 000H, 004H, 000H
         DW      SOF KWP_BL_SID_3D_WriteMemoryByAddress, SEG KWP_BL_SID_3D_WriteMemoryByAddress          ; 0x00550
-        DB      KWP_SID_WRITE_MEMORY_BY_ADDRESS, 007H, 000H, 007H
+        DB      KWP_SID_0x3D_WRITE_MEMORY_BY_ADDRESS, 007H, 000H, 007H
         DW      SOF KWP_BL_SID_3E_TesterPresent, SEG KWP_BL_SID_3E_TesterPresent          ; 0x00558
-        DB      KWP_SID_TESTER_PRESENT, 007H, 007H, 007H
+        DB      KWP_SID_0x3E_TESTER_PRESENT, 007H, 007H, 007H
 
         ; the KWP-on-K-Line service table (descriptor at 610H): its sessions, then 16 records of 10 bytes:
         ; the handler (far; the custom gates by address), the SID, a permission byte per session, a pad
-        DB      KWP_SESSION_DEFAULT, KWP_SESSION_FLASH_REPROGRAMMING, KWP_SESSION_PERIODIC_TX, KWP_SESSION_DEVELOPMENT
+        DB      KWP_SESSION_0x81_DEFAULT, KWP_SESSION_0x85_FLASH_REPROGRAMMING, KWP_SESSION_0x82_PERIODIC_TX, KWP_SESSION_0x86_DEVELOPMENT
         DW      SOF KWP_BL_SID_10_StartDiagSession_progB, SEG KWP_BL_SID_10_StartDiagSession_progB          ; 0x00564
-        DB      KWP_SID_START_DIAG_SESSION, 007H, 007H, 007H, 007H, 000H
+        DB      KWP_SID_0x10_START_DIAG_SESSION, 007H, 007H, 007H, 007H, 000H
         DW      SOF KWP_BL_SID_11_ECUReset, SEG KWP_BL_SID_11_ECUReset          ; 0x0056E
-        DB      KWP_SID_ECU_RESET, 000H, 004H, 000H, 000H, 000H
+        DB      KWP_SID_0x11_ECU_RESET, 000H, 004H, 000H, 000H, 000H
         DW      SOF KWP_BL_SID_1A_ReadEcuIdentification, SEG KWP_BL_SID_1A_ReadEcuIdentification          ; 0x00578
-        DB      KWP_SID_READ_ECU_ID, 007H, 007H, 000H, 000H, 000H
+        DB      KWP_SID_0x1A_READ_ECU_ID, 007H, 007H, 000H, 000H, 000H
         DW      SOF KWP_BL_SID_20_StopDiagSession_progB, SEG KWP_BL_SID_20_StopDiagSession_progB          ; 0x00582
-        DB      KWP_SID_STOP_DIAG_SESSION, 007H, 007H, 007H, 007H, 000H
+        DB      KWP_SID_0x20_STOP_DIAG_SESSION, 007H, 007H, 007H, 007H, 000H
         DW      0F600H, 00008H                  ; ReadGate at 08F600H (custom: see the README)  ;@reloc-ok a fixed address
-        DB      KWP_SID_READ_MEMORY_BY_ADDRESS, 007H, 007H, 007H, 000H, 000H
+        DB      KWP_SID_0x23_READ_MEMORY_BY_ADDRESS, 007H, 007H, 007H, 000H, 000H
         DW      SOF KWP_BL_SID_27_SecurityAccess, SEG KWP_BL_SID_27_SecurityAccess          ; 0x00596
-        DB      KWP_SID_SECURITY_ACCESS, 007H, 007H, 000H, 007H, 000H
+        DB      KWP_SID_0x27_SECURITY_ACCESS, 007H, 007H, 000H, 007H, 000H
         DW      SOF KWP_BL_SID_31_StartRoutineByLocalId, SEG KWP_BL_SID_31_StartRoutineByLocalId          ; 0x005A0
-        DB      KWP_SID_START_ROUTINE, 007H, 007H, 000H, 007H, 000H
+        DB      KWP_SID_0x31_START_ROUTINE, 007H, 007H, 000H, 007H, 000H
         DW      0F604H, 00008H                  ; DownloadGate at 08F604H (custom: see the README)  ;@reloc-ok a fixed address
-        DB      KWP_SID_REQUEST_DOWNLOAD, 000H, 004H, 000H, 000H, 000H
+        DB      KWP_SID_0x34_REQUEST_DOWNLOAD, 000H, 004H, 000H, 000H, 000H
         DW      0F608H, 00008H                  ; TransferGate at 08F608H (custom: see the README)  ;@reloc-ok a fixed address
-        DB      KWP_SID_TRANSFER_DATA, 000H, 004H, 000H, 000H, 000H
+        DB      KWP_SID_0x36_TRANSFER_DATA, 000H, 004H, 000H, 000H, 000H
         DW      SOF KWP_BL_SID_37_RequestTransferExit, SEG KWP_BL_SID_37_RequestTransferExit          ; 0x005BE
-        DB      KWP_SID_REQUEST_TRANSFER_EXIT, 000H, 004H, 000H, 000H, 000H
+        DB      KWP_SID_0x37_REQUEST_TRANSFER_EXIT, 000H, 004H, 000H, 000H, 000H
         DW      SOF KWP_BL_SID_3B_WriteDataByLocalId, SEG KWP_BL_SID_3B_WriteDataByLocalId          ; 0x005C8
-        DB      KWP_SID_WRITE_DATA_BY_LOCAL_ID, 000H, 004H, 000H, 000H, 000H
+        DB      KWP_SID_0x3B_WRITE_DATA_BY_LOCAL_ID, 000H, 004H, 000H, 000H, 000H
         DW      SOF KWP_BL_SID_3D_WriteMemoryByAddress, SEG KWP_BL_SID_3D_WriteMemoryByAddress          ; 0x005D2
-        DB      KWP_SID_WRITE_MEMORY_BY_ADDRESS, 007H, 000H, 000H, 000H, 000H
+        DB      KWP_SID_0x3D_WRITE_MEMORY_BY_ADDRESS, 007H, 000H, 000H, 000H, 000H
         DW      SOF KWP_BL_SID_3E_TesterPresent_progB, SEG KWP_BL_SID_3E_TesterPresent_progB          ; 0x005DC
-        DB      KWP_SID_TESTER_PRESENT, 007H, 007H, 007H, 007H, 000H
+        DB      KWP_SID_0x3E_TESTER_PRESENT, 007H, 007H, 007H, 007H, 000H
         DW      SOF KWP_BL_SID_81_StartCommunication, SEG KWP_BL_SID_81_StartCommunication          ; 0x005E6
-        DB      KWP_SID_START_COMMUNICATION, 007H, 000H, 000H, 000H, 000H
+        DB      KWP_SID_0x81_START_COMMUNICATION, 007H, 000H, 000H, 000H, 000H
         DW      SOF KWP_BL_SID_82_StopCommunication, SEG KWP_BL_SID_82_StopCommunication          ; 0x005F0
-        DB      KWP_SID_STOP_COMMUNICATION, 007H, 000H, 000H, 000H, 000H
+        DB      KWP_SID_0x82_STOP_COMMUNICATION, 007H, 000H, 000H, 000H, 000H
         DW      SOF KWP_BL_SID_83_AccessTimingParameters, SEG KWP_BL_SID_83_AccessTimingParameters          ; 0x005FA
-        DB      KWP_SID_ACCESS_TIMING_PARAMS, 007H, 007H, 007H, 000H, 000H
+        DB      KWP_SID_0x83_ACCESS_TIMING_PARAMS, 007H, 007H, 007H, 000H, 000H
 
         ; data @0x604 (16 bytes): the KWP-on-CAN service table's descriptor (3 sessions, 0FH
         ; records of 8 bytes, the sessions at 4E4H, the records at 4E8H), then the K-Line one's at 610H

@@ -125,7 +125,7 @@ void KWP_ServiceTable_Dispatch(unsigned off, unsigned page, unsigned a0, unsigne
     unsigned roff, rpage, i;
     unsigned char found = 0;
 
-    NRC = KWP_NRC_SERVICE_NOT_SUPPORTED;
+    NRC = KWP_NRC_0x11_SERVICE_NOT_SUPPORTED;
     if (a0 | a1)
         ((fn2)FN(app_if_kwp_dispatch__addr))(a0, a1);
     if (_getbit(kwp_comms_flags, 15)) {
@@ -186,7 +186,7 @@ void KWP_Process_Request(unsigned a0, unsigned a1)
         CLR_COMMS(13);
         CLR_COMMS(11);
         if (MSG_LEN > BUF_LIMIT)
-            NRC = KWP_NRC_GENERAL_REJECT;
+            NRC = KWP_NRC_0x10_GENERAL_REJECT;
         else {
             W(kwp_req_ptr__addr) = BUF_BASE;
             dispatch();
@@ -208,10 +208,10 @@ void KWP_Process_Request(unsigned a0, unsigned a1)
 
             if (NRC == 0) {
                 RESP_LEN = MSG_LEN;
-                r[-1] = REQ_SID | KWP_POSITIVE;
+                r[-1] = REQ_SID | KWP_RESPONSE_0x40_POSITIVE;
             } else {
                 RESP_LEN = 3;
-                r[-1] = KWP_SID_NEGATIVE_RESPONSE;
+                r[-1] = KWP_SID_0x7F_NEGATIVE_RESPONSE;
                 r[0] = REQ_SID;
                 r[1] = NRC;
             }

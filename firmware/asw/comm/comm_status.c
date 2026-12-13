@@ -39,17 +39,17 @@ void KWP_SID17_ReadStatusOfDTC(unsigned r6 __attribute__((c166_regparam("R6"))))
     unsigned mask;
 
     if (U16(kwp_msg_len) != 3) {
-        U8(kwp_nrc) = KWP_NRC_WRONG_LENGTH;
+        U8(kwp_nrc) = KWP_NRC_0x79_WRONG_LENGTH;
         return;
     }
     mask = (unsigned)req[0] << 8 | req[1];
     if ((mask & 0x3FFF) == 0 || mask == 0xFF00) {
-        U8(kwp_nrc) = KWP_NRC_SUBFUNCTION_NOT_SUPPORTED;
+        U8(kwp_nrc) = KWP_NRC_0x12_SUBFUNCTION_NOT_SUPPORTED;
         return;
     }
     n = KWP_CountDTCByStatus(p + 1, mask, r6, p);
     if (n == 0xFF) {
-        U8(kwp_nrc) = KWP_NRC_REQUEST_OUT_OF_RANGE;
+        U8(kwp_nrc) = KWP_NRC_0x31_REQUEST_OUT_OF_RANGE;
     } else if (n == 0xFE) {
         p[0] = 0;
         U16(kwp_msg_len) = 2;

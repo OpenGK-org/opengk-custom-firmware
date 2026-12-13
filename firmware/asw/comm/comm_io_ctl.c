@@ -26,9 +26,9 @@
 #include "bits.h"
 
 #define OK 0x00                              /* a positive response */
-#define COND KWP_NRC_CONDITIONS_NOT_CORRECT
-#define RANGE KWP_NRC_REQUEST_OUT_OF_RANGE
-#define LEN KWP_NRC_WRONG_LENGTH
+#define COND KWP_NRC_0x22_CONDITIONS_NOT_CORRECT
+#define RANGE KWP_NRC_0x31_REQUEST_OUT_OF_RANGE
+#define LEN KWP_NRC_0x79_WRONG_LENGTH
 #define MSG_LEN ZS_U16(kwp_msg_len)
 #define IGN FLAG(lv_igk)
 #define STAND FLAG(lv_es)

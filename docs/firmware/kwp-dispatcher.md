@@ -351,7 +351,7 @@ A `3E 80` request (no response) also sets it to zero.
 
 Use the names, not the numbers. `firmware/inc/kwp_ids.inc` has:
 
-- the sessions (`KWP_SESSION_DEFAULT`, `KWP_SESSION_FLASH_REPROGRAMMING` …), the SIDs (`KWP_SID_…`) and the NRCs (`KWP_NRC_…`);
+- the sessions (`KWP_SESSION_0x81_DEFAULT`, `KWP_SESSION_0x85_FLASH_REPROGRAMMING` …), the SIDs (`KWP_SID_…`) and the NRCs (`KWP_NRC_…`);
 - the IDs of each service, with the value in the name: `KWP_IOCLID_0x15_IMMOBILISER_LAMP` (30h), `KWP_RLID_0x02_AIR_FUEL` (21h), `KWP_WLID_0x90_IMMOBILISER_BLOCK` (3Bh), `KWP_ROUTINE_0x01_ERASE_CALIBRATION` (31h), `KWP_ECUID_0x8E_CALIBRATION_VERSION` (1Ah).
 
 The same byte has a different meaning in each service (`90h` is an I/O control, a read and a write ID). Thus, each service has its own group.
@@ -388,14 +388,14 @@ The code uses these NRCs:
 
 | NRC | name in C (`kwp_ids.h`) | meaning |
 |---|---|---|
-| `10` | `KWP_NRC_GENERAL_REJECT` | generalReject (also for a request that is too long) |
-| `11` | `KWP_NRC_SERVICE_NOT_SUPPORTED` | serviceNotSupported |
-| `12` | `KWP_NRC_SUBFUNCTION_NOT_SUPPORTED` | subFunctionNotSupported |
-| `22` | `KWP_NRC_CONDITIONS_NOT_CORRECT` | conditionsNotCorrect (usually "the engine runs") |
-| `31` | `KWP_NRC_REQUEST_OUT_OF_RANGE` | requestOutOfRange |
-| `33` | `KWP_NRC_SECURITY_ACCESS_DENIED` | securityAccessDenied |
-| `79` | `KWP_NRC_WRONG_LENGTH` | the code uses it for "incorrect length" |
-| `80` | `KWP_NRC_NOT_IN_ACTIVE_SESSION` | serviceNotSupportedInActiveSession |
+| `10` | `KWP_NRC_0x10_GENERAL_REJECT` | generalReject (also for a request that is too long) |
+| `11` | `KWP_NRC_0x11_SERVICE_NOT_SUPPORTED` | serviceNotSupported |
+| `12` | `KWP_NRC_0x12_SUBFUNCTION_NOT_SUPPORTED` | subFunctionNotSupported |
+| `22` | `KWP_NRC_0x22_CONDITIONS_NOT_CORRECT` | conditionsNotCorrect (usually "the engine runs") |
+| `31` | `KWP_NRC_0x31_REQUEST_OUT_OF_RANGE` | requestOutOfRange |
+| `33` | `KWP_NRC_0x33_SECURITY_ACCESS_DENIED` | securityAccessDenied |
+| `79` | `KWP_NRC_0x79_WRONG_LENGTH` | the code uses it for "incorrect length" |
+| `80` | `KWP_NRC_0x80_NOT_IN_ACTIVE_SESSION` | serviceNotSupportedInActiveSession |
 
 ## How to add a service
 

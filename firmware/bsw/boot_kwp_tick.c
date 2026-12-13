@@ -160,12 +160,12 @@ static void idle(void)
         return;
     if (KC(12)) {
         switch (session_type()) {
-        case KWP_SESSION_DEFAULT:
-        case KWP_SESSION_PERIODIC_TX:
+        case KWP_SESSION_0x81_DEFAULT:
+        case KWP_SESSION_0x82_PERIODIC_TX:
             if (TIMER > 0x19)
                 late = 1;
             break;
-        case KWP_SESSION_FLASH_REPROGRAMMING:
+        case KWP_SESSION_0x85_FLASH_REPROGRAMMING:
             if (TIMER > 0x12C)
                 late = 1;
             break;
@@ -175,7 +175,7 @@ static void idle(void)
             late = 1;
     } else if (TIMER > 0x32) {
         late = 1;
-        if (REQ_SID == KWP_SID_START_COMMUNICATION)
+        if (REQ_SID == KWP_SID_0x81_START_COMMUNICATION)
             KWP_Session_ResetToDefault();
     }
     if (late) {
@@ -321,7 +321,7 @@ void KWP_Session_Tick(unsigned a0, unsigned a1)
     }
     sid = SID_BYTE;
     REQ_SID = sid;
-    if (!PC(2) && (!PC(3) || sid != KWP_SID_START_COMMUNICATION)) {
+    if (!PC(2) && (!PC(3) || sid != KWP_SID_0x81_START_COMMUNICATION)) {
         KWP_Session_ResetToDefault();
         goto deferred;
     }
@@ -344,7 +344,7 @@ void KWP_Session_Tick(unsigned a0, unsigned a1)
     }
     if (PC(6)) {
         CLR_PC(6);
-        NRC = KWP_NRC_GENERAL_REJECT;
+        NRC = KWP_NRC_0x10_GENERAL_REJECT;
     } else {
         if (PC(13)) {                       /* the request copied to 0E77CH on */
             REQ_SID = PROG_SID;
@@ -400,7 +400,7 @@ responding:
         return;
     }
     if (KC(7)) {
-        if (session_type() == KWP_SESSION_PERIODIC_TX) {
+        if (session_type() == KWP_SESSION_0x82_PERIODIC_TX) {
             if (KC(12) && TIMER > 0x19)
                 late = 1;
             else if (TIMER > 0x32)
@@ -418,7 +418,7 @@ responding:
     }
     if (PROTO != 1 && PROTO != 8)
         return;
-    REQ_SID &= 0xBF;                                /* without KWP_POSITIVE */
+    REQ_SID &= 0xBF;                                /* without KWP_RESPONSE_0x40_POSITIVE */
     if (PC(13)) {
         BUF_BASE += PROG_LEN - 1;
         MSG_LEN = PROG_LEN;

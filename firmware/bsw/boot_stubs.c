@@ -43,7 +43,7 @@ void BL_Set_fd00_bit10(void)
 /* 11H: service not supported */
 void BL_Set_e661_17(void)
 {
-    B(kwp_nrc__addr) = KWP_NRC_SERVICE_NOT_SUPPORTED;
+    B(kwp_nrc__addr) = KWP_NRC_0x11_SERVICE_NOT_SUPPORTED;
 }
 
 void KWP_Set_TimingCounter_22(void)

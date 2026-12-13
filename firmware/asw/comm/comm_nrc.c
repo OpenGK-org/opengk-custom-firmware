@@ -22,7 +22,7 @@ unsigned char KWP_SID14_ClearGroup(unsigned group)
 
 void Set_kwp_nrc(void)
 {
-    ZS_U8(kwp_nrc) = KWP_NRC_SERVICE_NOT_SUPPORTED;
+    ZS_U8(kwp_nrc) = KWP_NRC_0x11_SERVICE_NOT_SUPPORTED;
 }
 
 void SetBits_kwp_comms_flags(void)
@@ -44,7 +44,7 @@ void KWP_SID14_ClearDiagnosticInformation(void)
     unsigned char r;
 
     if (ZS_U16(kwp_msg_len) != 3) {
-        ZS_U8(kwp_nrc) = KWP_NRC_WRONG_LENGTH;
+        ZS_U8(kwp_nrc) = KWP_NRC_0x79_WRONG_LENGTH;
         return;
     }
     req = (const unsigned char *)ZS_U16(kwp_req_ptr);
@@ -52,7 +52,7 @@ void KWP_SID14_ClearDiagnosticInformation(void)
     if (r == 0xFE)
         ZS_U8(kwp_nrc) = 0;
     else if (r == 0xFF)
-        ZS_U8(kwp_nrc) = KWP_NRC_REQUEST_OUT_OF_RANGE;
+        ZS_U8(kwp_nrc) = KWP_NRC_0x31_REQUEST_OUT_OF_RANGE;
     else
-        ZS_U8(kwp_nrc) = KWP_NRC_CONDITIONS_NOT_CORRECT;
+        ZS_U8(kwp_nrc) = KWP_NRC_0x22_CONDITIONS_NOT_CORRECT;
 }

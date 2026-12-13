@@ -2691,86 +2691,86 @@ kwp_local_regions:
 ; the KWP-on-CAN service table (descriptor kwp_can_svc_table): its sessions (81H default, 85H
 ; programming, 90H), then a record per SID: the handler (far), the SID, a permission byte per session
 kwp_can_sessions:
-        DB      KWP_SESSION_DEFAULT, KWP_SESSION_FLASH_REPROGRAMMING, KWP_SESSION_MFG_90, 0FFH
+        DB      KWP_SESSION_0x81_DEFAULT, KWP_SESSION_0x85_FLASH_REPROGRAMMING, KWP_SESSION_0x90_MFG, 0FFH
 kwp_can_records:
         DW      SOF KWP_OBD_Mode01_02, SEG KWP_OBD_Mode01_02          ; 0xA2914
-        DB      KWP_SID_OBD_CURRENT_DATA,007H,000H,007H
+        DB      KWP_SID_0x01_OBD_CURRENT_DATA,007H,000H,007H
         DW      SOF KWP_OBD_Mode01_02, SEG KWP_OBD_Mode01_02          ; 0xA291C
-        DB      KWP_SID_OBD_FREEZE_FRAME,007H,000H,007H
+        DB      KWP_SID_0x02_OBD_FREEZE_FRAME,007H,000H,007H
         DW      SOF KWP_OBD_Mode03_07, SEG KWP_OBD_Mode03_07          ; 0xA2924
-        DB      KWP_SID_OBD_READ_DTC,007H,000H,007H
+        DB      KWP_SID_0x03_OBD_READ_DTC,007H,000H,007H
         DW      SOF KWP_OBD_Mode04, SEG KWP_OBD_Mode04          ; 0xA292C
-        DB      KWP_SID_OBD_CLEAR_DTC,007H,000H,007H
+        DB      KWP_SID_0x04_OBD_CLEAR_DTC,007H,000H,007H
         DW      SOF KWP_OBD_Mode06_09, SEG KWP_OBD_Mode06_09          ; 0xA2934
-        DB      KWP_SID_OBD_TEST_RESULTS,007H,000H,007H
+        DB      KWP_SID_0x06_OBD_TEST_RESULTS,007H,000H,007H
         DW      SOF KWP_OBD_Mode03_07, SEG KWP_OBD_Mode03_07          ; 0xA293C
-        DB      KWP_SID_OBD_PENDING_DTC,007H,000H,007H
+        DB      KWP_SID_0x07_OBD_PENDING_DTC,007H,000H,007H
         DW      SOF KWP_OBD_Mode06_09, SEG KWP_OBD_Mode06_09          ; 0xA2944
-        DB      KWP_SID_OBD_VEHICLE_INFO,007H,000H,007H
+        DB      KWP_SID_0x09_OBD_VEHICLE_INFO,007H,000H,007H
         DW      SOF KWP_SID12_ReadFreezeFrameData, SEG KWP_SID12_ReadFreezeFrameData          ; 0xA294C
-        DB      KWP_SID_READ_FREEZE_FRAME,007H,000H,007H
+        DB      KWP_SID_0x12_READ_FREEZE_FRAME,007H,000H,007H
         DW      SOF KWP_SID14_ClearDiagnosticInformation, SEG KWP_SID14_ClearDiagnosticInformation          ; 0xA2954
-        DB      KWP_SID_CLEAR_DIAG_INFO,007H,000H,007H
+        DB      KWP_SID_0x14_CLEAR_DIAG_INFO,007H,000H,007H
         DW      SOF KWP_SID17_ReadStatusOfDTC, SEG KWP_SID17_ReadStatusOfDTC          ; 0xA295C
-        DB      KWP_SID_READ_DTC_STATUS,007H,000H,007H
+        DB      KWP_SID_0x17_READ_DTC_STATUS,007H,000H,007H
         DW      SOF KWP_SID18_ReadDTCByStatus, SEG KWP_SID18_ReadDTCByStatus          ; 0xA2964
-        DB      KWP_SID_READ_DTC_BY_STATUS,007H,000H,007H
+        DB      KWP_SID_0x18_READ_DTC_BY_STATUS,007H,000H,007H
         DW      SOF KWP_SID21_ReadDataByLocalId, SEG KWP_SID21_ReadDataByLocalId          ; 0xA296C
-        DB      KWP_SID_READ_DATA_BY_LOCAL_ID,007H,007H,007H
+        DB      KWP_SID_0x21_READ_DATA_BY_LOCAL_ID,007H,007H,007H
         DW      SOF KWP_SID2C_DynamicallyDefineLocalId, SEG KWP_SID2C_DynamicallyDefineLocalId          ; 0xA2974
-        DB      KWP_SID_DEFINE_LOCAL_ID,007H,000H,007H
+        DB      KWP_SID_0x2C_DEFINE_LOCAL_ID,007H,000H,007H
         DW      SOF KWP_SID30_IOControlByLocalId, SEG KWP_SID30_IOControlByLocalId          ; 0xA297C
-        DB      KWP_SID_IO_CONTROL_BY_LOCAL_ID,000H,000H,007H
+        DB      KWP_SID_0x30_IO_CONTROL_BY_LOCAL_ID,000H,000H,007H
         DW      SOF KWP_SID31_StartRoutineByLocalId, SEG KWP_SID31_StartRoutineByLocalId          ; 0xA2984
-        DB      KWP_SID_START_ROUTINE,007H,000H,000H
+        DB      KWP_SID_0x31_START_ROUTINE,007H,000H,000H
         DW      SOF KWP_SID35_RequestUpload, SEG KWP_SID35_RequestUpload          ; 0xA298C
-        DB      KWP_SID_REQUEST_UPLOAD,000H,000H,000H
+        DB      KWP_SID_0x35_REQUEST_UPLOAD,000H,000H,000H
         DW      SOF KWP_SID3B_WriteDataByLocalId, SEG KWP_SID3B_WriteDataByLocalId          ; 0xA2994
-        DB      KWP_SID_WRITE_DATA_BY_LOCAL_ID,000H,007H,000H
+        DB      KWP_SID_0x3B_WRITE_DATA_BY_LOCAL_ID,000H,007H,000H
 kwp_can_records_end:
 ; the KWP-on-K-Line service table (descriptor kwp_kline_svc_table): its sessions (81H, 85H,
 ; 82H, 86H), then a record per SID: the handler (far), the SID, a permission byte per session, a pad
 kwp_kline_sessions:
-        DB      KWP_SESSION_DEFAULT, KWP_SESSION_FLASH_REPROGRAMMING, KWP_SESSION_PERIODIC_TX, KWP_SESSION_DEVELOPMENT
+        DB      KWP_SESSION_0x81_DEFAULT, KWP_SESSION_0x85_FLASH_REPROGRAMMING, KWP_SESSION_0x82_PERIODIC_TX, KWP_SESSION_0x86_DEVELOPMENT
 kwp_kline_records:
         DW      SOF KWP_OBD_Mode01_02, SEG KWP_OBD_Mode01_02          ; 0xA29A0
-        DB      KWP_SID_OBD_CURRENT_DATA,000H,000H,000H,000H,000H
+        DB      KWP_SID_0x01_OBD_CURRENT_DATA,000H,000H,000H,000H,000H
         DW      SOF KWP_OBD_Mode01_02, SEG KWP_OBD_Mode01_02          ; 0xA29AA
-        DB      KWP_SID_OBD_FREEZE_FRAME,000H
+        DB      KWP_SID_0x02_OBD_FREEZE_FRAME,000H
         DB      000H,000H,000H,000H
         DW      SOF KWP_OBD_Mode03_07, SEG KWP_OBD_Mode03_07          ; 0xA29B4
-        DB      KWP_SID_OBD_READ_DTC,000H,000H,000H,000H,000H
+        DB      KWP_SID_0x03_OBD_READ_DTC,000H,000H,000H,000H,000H
         DW      SOF KWP_OBD_Mode04, SEG KWP_OBD_Mode04          ; 0xA29BE
-        DB      KWP_SID_OBD_CLEAR_DTC,000H,000H,000H,000H,000H
+        DB      KWP_SID_0x04_OBD_CLEAR_DTC,000H,000H,000H,000H,000H
         DW      SOF KWP_OBD_Mode06_09, SEG KWP_OBD_Mode06_09          ; 0xA29C8
-        DB      KWP_SID_OBD_TEST_RESULTS,000H,000H,000H
+        DB      KWP_SID_0x06_OBD_TEST_RESULTS,000H,000H,000H
         DB      000H,000H
         DW      SOF KWP_OBD_Mode03_07, SEG KWP_OBD_Mode03_07          ; 0xA29D2
-        DB      KWP_SID_OBD_PENDING_DTC,000H,000H,000H,000H,000H
+        DB      KWP_SID_0x07_OBD_PENDING_DTC,000H,000H,000H,000H,000H
         DW      SOF KWP_OBD_Mode06_09, SEG KWP_OBD_Mode06_09          ; 0xA29DC
-        DB      KWP_SID_OBD_VEHICLE_INFO,000H,000H,000H,000H,000H
+        DB      KWP_SID_0x09_OBD_VEHICLE_INFO,000H,000H,000H,000H,000H
         DW      SOF KWP_SID12_ReadFreezeFrameData, SEG KWP_SID12_ReadFreezeFrameData          ; 0xA29E6
-        DB      KWP_SID_READ_FREEZE_FRAME,007H,000H,000H,000H,000H
+        DB      KWP_SID_0x12_READ_FREEZE_FRAME,007H,000H,000H,000H,000H
         DW      SOF KWP_SID14_ClearDiagnosticInformation, SEG KWP_SID14_ClearDiagnosticInformation          ; 0xA29F0
-        DB      KWP_SID_CLEAR_DIAG_INFO,007H,000H,000H,000H,000H
+        DB      KWP_SID_0x14_CLEAR_DIAG_INFO,007H,000H,000H,000H,000H
         DW      SOF KWP_SID17_ReadStatusOfDTC, SEG KWP_SID17_ReadStatusOfDTC          ; 0xA29FA
-        DB      KWP_SID_READ_DTC_STATUS,007H
+        DB      KWP_SID_0x17_READ_DTC_STATUS,007H
         DB      000H,007H,000H,000H
         DW      SOF KWP_SID18_ReadDTCByStatus, SEG KWP_SID18_ReadDTCByStatus          ; 0xA2A04
-        DB      KWP_SID_READ_DTC_BY_STATUS,007H,000H,007H,000H,000H
+        DB      KWP_SID_0x18_READ_DTC_BY_STATUS,007H,000H,007H,000H,000H
         DW      SOF KWP_SID21_ReadDataByLocalId, SEG KWP_SID21_ReadDataByLocalId          ; 0xA2A0E
-        DB      KWP_SID_READ_DATA_BY_LOCAL_ID,007H,000H,007H,000H,000H
+        DB      KWP_SID_0x21_READ_DATA_BY_LOCAL_ID,007H,000H,007H,000H,000H
         DW      SOF KWP_SID2C_DynamicallyDefineLocalId, SEG KWP_SID2C_DynamicallyDefineLocalId          ; 0xA2A18
-        DB      KWP_SID_DEFINE_LOCAL_ID,007H,000H,000H
+        DB      KWP_SID_0x2C_DEFINE_LOCAL_ID,007H,000H,000H
         DB      000H,000H
         DW      SOF KWP_SID30_IOControlByLocalId, SEG KWP_SID30_IOControlByLocalId          ; 0xA2A22
-        DB      KWP_SID_IO_CONTROL_BY_LOCAL_ID,007H,000H,000H,000H,000H
+        DB      KWP_SID_0x30_IO_CONTROL_BY_LOCAL_ID,007H,000H,000H,000H,000H
         DW      SOF KWP_SID31_StartRoutineByLocalId, SEG KWP_SID31_StartRoutineByLocalId          ; 0xA2A2C
-        DB      KWP_SID_START_ROUTINE,007H,000H,000H,007H,000H
+        DB      KWP_SID_0x31_START_ROUTINE,007H,000H,000H,007H,000H
         DW      SOF KWP_SID3B_WriteDataByLocalId, SEG KWP_SID3B_WriteDataByLocalId          ; 0xA2A36
-        DB      KWP_SID_WRITE_DATA_BY_LOCAL_ID,000H,007H,000H,000H,000H
+        DB      KWP_SID_0x3B_WRITE_DATA_BY_LOCAL_ID,000H,007H,000H,000H,000H
         DW      SOF KWP_SIDBA_MfgReadDTC, SEG KWP_SIDBA_MfgReadDTC          ; 0xA2A40
-        DB      KWP_SID_MFG_READ_DTC,007H,000H,000H,000H,000H
+        DB      KWP_SID_0xBA_MFG_READ_DTC,007H,000H,000H,000H,000H
 kwp_kline_records_end:
 ; the service tables' descriptors (KWP_ServiceTable_Dispatch, KWP_App_Service_Dispatch): the
 ; session count, the record count, a record's length, 0, the sessions' and the records' page:offset

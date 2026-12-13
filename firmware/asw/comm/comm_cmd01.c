@@ -124,7 +124,7 @@ void CCP_Start(void)
 {
     unsigned char i;
 
-    U8(ccp_res_avail) = (U16(bl_selftest) & 0x4000) ? CCP_RES_DAQ : CCP_RES_CAL | CCP_RES_DAQ | CCP_RES_PGM;
+    U8(ccp_res_avail) = (U16(bl_selftest) & 0x4000) ? CCP_RES_0x02_DAQ : CCP_RES_0x01_CAL | CCP_RES_0x02_DAQ | CCP_RES_0x40_PGM;
     if (U8(ccp_resume) != 0) {
         U8(ccp_s_status) = 4;
         for (i = 0; i < 6; i++)
@@ -132,7 +132,7 @@ void CCP_Start(void)
                 LIST(i) = 1;
         STATUS = 3;
         U8(ccp_dto_pid) = 0xFE;
-        NRC = CCP_ERR_COLD_START_REQUEST;
+        NRC = CCP_ERR_0x20_COLD_START_REQUEST;
         U8(ccp_dto_ctr) = 0;
         U8(ccp_dto_7) = 0x55;
         U8(ccp_dto_6) = 0x55;
@@ -159,7 +159,7 @@ static void tail(void)
 
 void _near CCP_Unknown_Cmd(void)
 {
-    NRC = CCP_ERR_UNKNOWN_COMMAND;
+    NRC = CCP_ERR_0x30_UNKNOWN_COMMAND;
 }
 
 /* CONNECT's and TEST's station address: 0001H */
@@ -172,14 +172,14 @@ void CCP_Dispatch(void)
     for (i = 0; i < 5; i++)
         B(0xD78DU + i) = 0x55;
     STATUS = 0;
-    NRC = CCP_ACK;
+    NRC = CCP_ERR_0x00_ACK;
     if (U8(ccp_connected) == 0) {
-        if (U8(ccp_cro_cmd) == CCP_CMD_CONNECT) {
+        if (U8(ccp_cro_cmd) == CCP_CMD_0x01_CONNECT) {
             if (DLC >= 4 && STATION_OK) {
                 STATUS = 3;
                 U8(ccp_connected) = 1;
             }
-        } else if (U8(ccp_cro_cmd) == CCP_CMD_TEST) {
+        } else if (U8(ccp_cro_cmd) == CCP_CMD_0x05_TEST) {
             if (DLC >= 4 && STATION_OK)
                 STATUS = 3;
         }
@@ -188,34 +188,34 @@ void CCP_Dispatch(void)
     }
     if (U8(ccp_connected) == 1) {
         switch ((unsigned char)(U8(ccp_cro_cmd) - 1)) {     /* as the assembly: the code less 1 */
-        case CCP_CMD_CONNECT - 1: CCP_Connect(); break;
-        case CCP_CMD_SET_MTA - 1: CCP_Set_MTA(); break;
-        case CCP_CMD_DNLOAD - 1: CCP_Dnload(); break;
-        case CCP_CMD_UPLOAD - 1: CCP_Upload(); break;
-        case CCP_CMD_TEST - 1: CCP_Test(); break;
-        case CCP_CMD_START_STOP - 1: CCP_Start_Stop(); break;
-        case CCP_CMD_DISCONNECT - 1: CCP_Disconnect(); break;
-        case CCP_CMD_START_STOP_ALL - 1: CCP_Start_Stop_All(); break;
-        case CCP_CMD_GET_ACTIVE_CAL_PAGE - 1: CCP_Get_Active_Cal_Page(); break;
-        case CCP_CMD_SET_S_STATUS - 1: CCP_Set_S_Status(); break;
-        case CCP_CMD_GET_S_STATUS - 1: CCP_Get_S_Status(); break;
-        case CCP_CMD_BUILD_CHKSUM - 1: CCP_Build_Chksum(); break;
-        case CCP_CMD_SHORT_UP - 1: CCP_Short_Up(); break;
-        case CCP_CMD_CLEAR_MEMORY - 1: CCP_Clear_Memory(); break;
-        case CCP_CMD_SELECT_CAL_PAGE - 1: CCP_Select_Cal_Page(); break;
-        case CCP_CMD_GET_SEED - 1: CCP_Get_Seed(); break;
-        case CCP_CMD_UNLOCK - 1: CCP_Unlock(); break;
-        case CCP_CMD_GET_DAQ_SIZE - 1: CCP_Get_DAQ_Size(); break;
-        case CCP_CMD_SET_DAQ_PTR - 1: CCP_Set_DAQ_Ptr(); break;
-        case CCP_CMD_WRITE_DAQ - 1: CCP_Write_DAQ(); break;
-        case CCP_CMD_EXCHANGE_ID - 1: CCP_Exchange_ID(); break;
-        case CCP_CMD_PROGRAM - 1: CCP_Program(); break;
-        case CCP_CMD_MOVE - 1: CCP_Move(); break;
-        case CCP_CMD_GET_CCP_VERSION - 1: CCP_Get_Version(); break;
-        case CCP_CMD_DIAG_SERVICE - 1: CCP_Diag_Service(); break;
-        case CCP_CMD_ACTION_SERVICE - 1: CCP_Action_Service(); break;
-        case CCP_CMD_PROGRAM_6 - 1: CCP_Program_6(); break;
-        case CCP_CMD_DNLOAD_6 - 1: CCP_Dnload_6(); break;
+        case CCP_CMD_0x01_CONNECT - 1: CCP_Connect(); break;
+        case CCP_CMD_0x02_SET_MTA - 1: CCP_Set_MTA(); break;
+        case CCP_CMD_0x03_DNLOAD - 1: CCP_Dnload(); break;
+        case CCP_CMD_0x04_UPLOAD - 1: CCP_Upload(); break;
+        case CCP_CMD_0x05_TEST - 1: CCP_Test(); break;
+        case CCP_CMD_0x06_START_STOP - 1: CCP_Start_Stop(); break;
+        case CCP_CMD_0x07_DISCONNECT - 1: CCP_Disconnect(); break;
+        case CCP_CMD_0x08_START_STOP_ALL - 1: CCP_Start_Stop_All(); break;
+        case CCP_CMD_0x09_GET_ACTIVE_CAL_PAGE - 1: CCP_Get_Active_Cal_Page(); break;
+        case CCP_CMD_0x0C_SET_S_STATUS - 1: CCP_Set_S_Status(); break;
+        case CCP_CMD_0x0D_GET_S_STATUS - 1: CCP_Get_S_Status(); break;
+        case CCP_CMD_0x0E_BUILD_CHKSUM - 1: CCP_Build_Chksum(); break;
+        case CCP_CMD_0x0F_SHORT_UP - 1: CCP_Short_Up(); break;
+        case CCP_CMD_0x10_CLEAR_MEMORY - 1: CCP_Clear_Memory(); break;
+        case CCP_CMD_0x11_SELECT_CAL_PAGE - 1: CCP_Select_Cal_Page(); break;
+        case CCP_CMD_0x12_GET_SEED - 1: CCP_Get_Seed(); break;
+        case CCP_CMD_0x13_UNLOCK - 1: CCP_Unlock(); break;
+        case CCP_CMD_0x14_GET_DAQ_SIZE - 1: CCP_Get_DAQ_Size(); break;
+        case CCP_CMD_0x15_SET_DAQ_PTR - 1: CCP_Set_DAQ_Ptr(); break;
+        case CCP_CMD_0x16_WRITE_DAQ - 1: CCP_Write_DAQ(); break;
+        case CCP_CMD_0x17_EXCHANGE_ID - 1: CCP_Exchange_ID(); break;
+        case CCP_CMD_0x18_PROGRAM - 1: CCP_Program(); break;
+        case CCP_CMD_0x19_MOVE - 1: CCP_Move(); break;
+        case CCP_CMD_0x1B_GET_CCP_VERSION - 1: CCP_Get_Version(); break;
+        case CCP_CMD_0x20_DIAG_SERVICE - 1: CCP_Diag_Service(); break;
+        case CCP_CMD_0x21_ACTION_SERVICE - 1: CCP_Action_Service(); break;
+        case CCP_CMD_0x22_PROGRAM_6 - 1: CCP_Program_6(); break;
+        case CCP_CMD_0x23_DNLOAD_6 - 1: CCP_Dnload_6(); break;
         default: CCP_Unknown_Cmd(); break;
         }
     }
@@ -259,11 +259,11 @@ void _near CCP_Set_MTA(void)
     unsigned long v;
 
     if (DLC < 8) {
-        NRC = CCP_ERR_COMMAND_SYNTAX;
+        NRC = CCP_ERR_0x31_COMMAND_SYNTAX;
         return;
     }
     if (BUF > 1 || D1 != 0) {
-        NRC = CCP_ERR_OUT_OF_RANGE;
+        NRC = CCP_ERR_0x32_OUT_OF_RANGE;
         return;
     }
     v = DATA2_5;
@@ -303,11 +303,11 @@ void _near CCP_Dnload(void)
     unsigned n = BUF, i;
 
     if ((int)DLC < (int)(BUF + 2)) {
-        NRC = CCP_ERR_COMMAND_SYNTAX;
+        NRC = CCP_ERR_0x31_COMMAND_SYNTAX;
         return;
     }
     if (n != 0 && (unsigned char)(CCP_Find_Region(DL, n, 1) & MASK) == 0) {
-        NRC = CCP_ERR_ACCESS_DENIED;
+        NRC = CCP_ERR_0x33_ACCESS_DENIED;
         return;
     }
     if (n != 0) {
@@ -316,7 +316,7 @@ void _near CCP_Dnload(void)
                 set_dl(DL + n);
             } else {
                 PUTFLAG(0, ccp_rsw_write);
-                NRC = CCP_ERR_OUT_OF_RANGE;
+                NRC = CCP_ERR_0x32_OUT_OF_RANGE;
             }
         } else {
             if ((U16(ccp_mta0_lo) & 1) || (n & 1)) {
@@ -346,12 +346,12 @@ void _near CCP_Dnload_6(void)
     unsigned char r;
 
     if (DLC != 8) {
-        NRC = CCP_ERR_COMMAND_SYNTAX;
+        NRC = CCP_ERR_0x31_COMMAND_SYNTAX;
         return;
     }
     r = (unsigned char)CCP_Find_Region(DL, 6, 1);
     if (!(MASK & r)) {
-        NRC = CCP_ERR_ACCESS_DENIED;
+        NRC = CCP_ERR_0x33_ACCESS_DENIED;
         return;
     }
     if (FLAG(ccp_rsw_write)) {
@@ -359,7 +359,7 @@ void _near CCP_Dnload_6(void)
             set_dl(DL + 6);
         } else {
             PUTFLAG(0, ccp_rsw_write);
-            NRC = CCP_ERR_OUT_OF_RANGE;
+            NRC = CCP_ERR_0x32_OUT_OF_RANGE;
         }
     } else {
         unsigned char i;
@@ -391,16 +391,16 @@ void _near CCP_Upload(void)
     unsigned char r;
 
     if (DLC < 3) {
-        NRC = CCP_ERR_COMMAND_SYNTAX;
+        NRC = CCP_ERR_0x31_COMMAND_SYNTAX;
         return;
     }
     r = (unsigned char)CCP_Find_Region(DL, BUF, 0);
     if (r != 0 && !(MASK & r)) {
-        NRC = CCP_ERR_ACCESS_DENIED;
+        NRC = CCP_ERR_0x33_ACCESS_DENIED;
         return;
     }
     if (BUF == 0 || BUF > 5) {
-        NRC = CCP_ERR_OUT_OF_RANGE;
+        NRC = CCP_ERR_0x32_OUT_OF_RANGE;
         return;
     }
     upload(DL, BUF, 0);
@@ -412,16 +412,16 @@ void _near CCP_Short_Up(void)
     unsigned char r;
 
     if (DLC != 8) {
-        NRC = CCP_ERR_COMMAND_SYNTAX;
+        NRC = CCP_ERR_0x31_COMMAND_SYNTAX;
         return;
     }
     r = (unsigned char)CCP_Find_Region(DATA2_5, BUF, 0);
     if (r != 0 && !(MASK & r)) {
-        NRC = CCP_ERR_ACCESS_DENIED;
+        NRC = CCP_ERR_0x33_ACCESS_DENIED;
         return;
     }
     if (D1 != 0 || BUF > 5 || BUF == 0) {
-        NRC = CCP_ERR_OUT_OF_RANGE;
+        NRC = CCP_ERR_0x32_OUT_OF_RANGE;
         return;
     }
     upload(DATA2_5, BUF, 1);
@@ -434,15 +434,15 @@ void _near CCP_Build_Chksum(void)
     unsigned crc;
 
     if (DLC < 6) {
-        NRC = CCP_ERR_COMMAND_SYNTAX;
+        NRC = CCP_ERR_0x31_COMMAND_SYNTAX;
         return;
     }
     if (n > 0x80) {
-        NRC = CCP_ERR_OUT_OF_RANGE;
+        NRC = CCP_ERR_0x32_OUT_OF_RANGE;
         return;
     }
     if (!((unsigned char)CCP_Find_Region(DL, (unsigned)n, 0) & MASK)) {
-        NRC = CCP_ERR_ACCESS_DENIED;
+        NRC = CCP_ERR_0x33_ACCESS_DENIED;
         return;
     }
     crc = Calc_CRC16_Flash(DL, (unsigned)n);
@@ -460,25 +460,25 @@ void _near CCP_Start_Stop(void)
     unsigned odt;
 
     if (DLC < 8) {
-        NRC = CCP_ERR_COMMAND_SYNTAX;
+        NRC = CCP_ERR_0x31_COMMAND_SYNTAX;
         return;
     }
-    if (!(MASK & CCP_RES_DAQ)) {
-        NRC = CCP_ERR_ACCESS_DENIED;
+    if (!(MASK & CCP_RES_0x02_DAQ)) {
+        NRC = CCP_ERR_0x33_ACCESS_DENIED;
         return;
     }
     k = (unsigned char)CCP_Find_DAQ_List(D1);
     odt = (unsigned)D5 << 8 | D4;
     if (b != 0 && (b > 2 || D1 != D3 || ODT_N(k) < D2 || odt == 0)) {
-        NRC = CCP_ERR_OUT_OF_RANGE;
+        NRC = CCP_ERR_0x32_OUT_OF_RANGE;
         return;
     }
     if (k >= 6) {
-        NRC = CCP_ERR_ACCESS_DENIED;
+        NRC = CCP_ERR_0x33_ACCESS_DENIED;
         return;
     }
     if (!(U16(ccp_daq_size_msk) & (1U << k))) {
-        NRC = CCP_ERR_DAQ_INIT_REQUEST;
+        NRC = CCP_ERR_0x22_DAQ_INIT_REQUEST;
         return;
     }
     if (b == 0) {
@@ -502,7 +502,7 @@ void _near CCP_Disconnect(void)
     unsigned char i;
 
     if (DLC < 6) {
-        NRC = CCP_ERR_COMMAND_SYNTAX;
+        NRC = CCP_ERR_0x31_COMMAND_SYNTAX;
         return;
     }
     if (((unsigned)D3 << 8 | D2) != 1)
@@ -524,11 +524,11 @@ void _near CCP_Start_Stop_All(void)
     unsigned char i;
 
     if (DLC < 3) {
-        NRC = CCP_ERR_COMMAND_SYNTAX;
+        NRC = CCP_ERR_0x31_COMMAND_SYNTAX;
         return;
     }
-    if (!(MASK & CCP_RES_DAQ)) {
-        NRC = CCP_ERR_ACCESS_DENIED;
+    if (!(MASK & CCP_RES_0x02_DAQ)) {
+        NRC = CCP_ERR_0x33_ACCESS_DENIED;
         return;
     }
     if (BUF == 0) {
@@ -539,7 +539,7 @@ void _near CCP_Start_Stop_All(void)
             if (LIST(i) == 2)
                 LIST(i) = 1;
     } else {
-        NRC = CCP_ERR_OUT_OF_RANGE;
+        NRC = CCP_ERR_0x32_OUT_OF_RANGE;
     }
     STATUS = 3;
 }
@@ -549,11 +549,11 @@ void _near CCP_Get_DAQ_Size(void)
     unsigned char k;
 
     if (DLC < 8) {
-        NRC = CCP_ERR_COMMAND_SYNTAX;
+        NRC = CCP_ERR_0x31_COMMAND_SYNTAX;
         return;
     }
-    if (!(MASK & CCP_RES_DAQ)) {
-        NRC = CCP_ERR_ACCESS_DENIED;
+    if (!(MASK & CCP_RES_0x02_DAQ)) {
+        NRC = CCP_ERR_0x33_ACCESS_DENIED;
         return;
     }
     k = (unsigned char)CCP_Find_DAQ_List(BUF);
@@ -575,20 +575,20 @@ void _near CCP_Set_DAQ_Ptr(void)
     unsigned char k;
 
     if (DLC < 5) {
-        NRC = CCP_ERR_COMMAND_SYNTAX;
+        NRC = CCP_ERR_0x31_COMMAND_SYNTAX;
         return;
     }
-    if (!(MASK & CCP_RES_DAQ)) {
-        NRC = CCP_ERR_ACCESS_DENIED;
+    if (!(MASK & CCP_RES_0x02_DAQ)) {
+        NRC = CCP_ERR_0x33_ACCESS_DENIED;
         return;
     }
     k = (unsigned char)CCP_Find_DAQ_List(BUF);
     if (k >= 6 || D2 >= 7 || ODT_N(k) < D1) {
-        NRC = CCP_ERR_OUT_OF_RANGE;
+        NRC = CCP_ERR_0x32_OUT_OF_RANGE;
         return;
     }
     if (LIST(k) != 0) {
-        NRC = CCP_ERR_DAQ_BUSY;
+        NRC = CCP_ERR_0x11_DAQ_BUSY;
         return;
     }
     U8(ccp_daq_ptr_list) = k;
@@ -604,25 +604,25 @@ void _near CCP_Write_DAQ(void)
     unsigned char *e;
 
     if (DLC < 8) {
-        NRC = CCP_ERR_COMMAND_SYNTAX;
+        NRC = CCP_ERR_0x31_COMMAND_SYNTAX;
         return;
     }
-    if (!(MASK & CCP_RES_DAQ)) {
-        NRC = CCP_ERR_ACCESS_DENIED;
+    if (!(MASK & CCP_RES_0x02_DAQ)) {
+        NRC = CCP_ERR_0x33_ACCESS_DENIED;
         return;
     }
     p = Resolve_Paged_Addr((unsigned)DATA2_5, (unsigned)(DATA2_5 >> 16));
     if (p == 0 || D1 != 0 || U8(ccp_daq_ptr_elem) >= 7 || (n != 1 && n != 2 && n != 4)) {
-        NRC = CCP_ERR_OUT_OF_RANGE;
+        NRC = CCP_ERR_0x32_OUT_OF_RANGE;
         return;
     }
     if (LIST(U8(ccp_daq_ptr_list)) != 0) {
-        NRC = CCP_ERR_DAQ_BUSY;
+        NRC = CCP_ERR_0x11_DAQ_BUSY;
         return;
     }
     e = (unsigned char *)(ODT_BASE(U8(ccp_daq_ptr_list)) + 16U * U8(ccp_daq_ptr_odt));
     if ((e[0] >> 4) != U8(ccp_daq_ptr_elem) || (e[0] & 15) + n > 7) {
-        NRC = CCP_ERR_OUT_OF_RANGE;
+        NRC = CCP_ERR_0x32_OUT_OF_RANGE;
         return;
     }
     for (i = 0; i < n; i++)
@@ -639,7 +639,7 @@ void _near CCP_Get_Active_Cal_Page(void)
     unsigned long v;
 
     if (DLC < 2) {
-        NRC = CCP_ERR_COMMAND_SYNTAX;
+        NRC = CCP_ERR_0x31_COMMAND_SYNTAX;
         return;
     }
     v = RetC_90000_160();
@@ -656,16 +656,16 @@ void _near CCP_Set_S_Status(void)
     unsigned char b = BUF;
 
     if (DLC < 3) {
-        NRC = CCP_ERR_COMMAND_SYNTAX;
+        NRC = CCP_ERR_0x31_COMMAND_SYNTAX;
         return;
     }
-    if ((b & (CCP_SSTAT_RUN | CCP_SSTAT_STORE | CCP_SSTAT_RESUME | CCP_SSTAT_DAQ | CCP_SSTAT_CAL)) != b) {
-        NRC = CCP_ERR_OUT_OF_RANGE;
+    if ((b & (CCP_SSTAT_0x80_RUN | CCP_SSTAT_0x40_STORE | CCP_SSTAT_0x04_RESUME | CCP_SSTAT_0x02_DAQ | CCP_SSTAT_0x01_CAL)) != b) {
+        NRC = CCP_ERR_0x32_OUT_OF_RANGE;
         return;
     }
     U8(ccp_s_status) = b;
-    PUTFLAG((b & CCP_SSTAT_STORE) && (MASK & CCP_RES_CAL), ccp_store_pend);
-    if ((b & CCP_SSTAT_RESUME) && (MASK & CCP_RES_CAL)) {
+    PUTFLAG((b & CCP_SSTAT_0x40_STORE) && (MASK & CCP_RES_0x01_CAL), ccp_store_pend);
+    if ((b & CCP_SSTAT_0x04_RESUME) && (MASK & CCP_RES_0x01_CAL)) {
         PUTFLAG(1, ccp_resume_pend);
         U8(ccp_resume) = 1;
         U8(ccp_resume_tries) = 0;
@@ -680,7 +680,7 @@ void _near CCP_Set_S_Status(void)
 void _near CCP_Get_S_Status(void)
 {
     if (DLC < 2) {
-        NRC = CCP_ERR_COMMAND_SYNTAX;
+        NRC = CCP_ERR_0x31_COMMAND_SYNTAX;
         return;
     }
     U8(ccp_dto_3) = U8(ccp_s_status);
@@ -691,11 +691,11 @@ void _near CCP_Get_S_Status(void)
 void _near CCP_Select_Cal_Page(void)
 {
     if (DLC < 2) {
-        NRC = CCP_ERR_COMMAND_SYNTAX;
+        NRC = CCP_ERR_0x31_COMMAND_SYNTAX;
         return;
     }
-    if (!(MASK & CCP_RES_CAL) || CCP_Cal_Page_Ok() == 0) {
-        NRC = CCP_ERR_ACCESS_DENIED;
+    if (!(MASK & CCP_RES_0x01_CAL) || CCP_Cal_Page_Ok() == 0) {
+        NRC = CCP_ERR_0x33_ACCESS_DENIED;
         return;
     }
     STATUS = 3;
@@ -706,16 +706,16 @@ void _near CCP_Get_Seed(void)
     unsigned char b = BUF;
 
     if (DLC < 2) {
-        NRC = CCP_ERR_COMMAND_SYNTAX;
+        NRC = CCP_ERR_0x31_COMMAND_SYNTAX;
         return;
     }
     U8(ccp_seed_res) = 0;
     if (b & (b - 1)) {                              /* more than one bit */
-        NRC = CCP_ERR_OUT_OF_RANGE;
+        NRC = CCP_ERR_0x32_OUT_OF_RANGE;
         return;
     }
     if (!(U8(ccp_res_avail) & b)) {
-        NRC = CCP_ERR_NOT_AVAILABLE;
+        NRC = CCP_ERR_0x36_NOT_AVAILABLE;
         return;
     }
     if (MASK & b) {
@@ -743,20 +743,20 @@ void _near CCP_Unlock(void)
     unsigned ok;
 
     if (DLC < 6) {
-        NRC = CCP_ERR_COMMAND_SYNTAX;
+        NRC = CCP_ERR_0x31_COMMAND_SYNTAX;
         return;
     }
     /* the assembly passed ccp_seed_lo, ccp_seed_hi and the request's 32-bit value
        in R12-R15; none of the three checks reads them */
     switch (U8(ccp_seed_res)) {
-    case CCP_RES_CAL: ok = CCP_Key_Ok_Cal(); break;
-    case CCP_RES_DAQ: ok = CCP_Key_Ok_Daq(); break;
-    case CCP_RES_PGM: ok = CCP_Key_Ok_Pgm(); break;
+    case CCP_RES_0x01_CAL: ok = CCP_Key_Ok_Cal(); break;
+    case CCP_RES_0x02_DAQ: ok = CCP_Key_Ok_Daq(); break;
+    case CCP_RES_0x40_PGM: ok = CCP_Key_Ok_Pgm(); break;
     default: ok = 0; break;
     }
     if (ok != 0) {
         MASK |= U8(ccp_seed_res);
-        if (U8(ccp_seed_res) & CCP_RES_CAL)
+        if (U8(ccp_seed_res) & CCP_RES_0x01_CAL)
             Set_ADDRSEL2();
     }
     U8(ccp_dto_3) = MASK;
@@ -766,7 +766,7 @@ void _near CCP_Unlock(void)
 void _near CCP_Exchange_ID(void)
 {
     if (DLC < 2) {
-        NRC = CCP_ERR_COMMAND_SYNTAX;
+        NRC = CCP_ERR_0x31_COMMAND_SYNTAX;
         return;
     }
     set_dl(0xCEC6);
@@ -780,7 +780,7 @@ void _near CCP_Exchange_ID(void)
 void _near CCP_Get_Version(void)
 {
     if (DLC < 4) {
-        NRC = CCP_ERR_COMMAND_SYNTAX;
+        NRC = CCP_ERR_0x31_COMMAND_SYNTAX;
         return;
     }
     U8(ccp_dto_3) = 2;
@@ -790,27 +790,27 @@ void _near CCP_Get_Version(void)
 
 void _near CCP_Clear_Memory(void)
 {
-    NRC = CCP_ERR_NOT_AVAILABLE;
+    NRC = CCP_ERR_0x36_NOT_AVAILABLE;
 }
 
 void _near CCP_Program(void)
 {
-    NRC = CCP_ERR_NOT_AVAILABLE;
+    NRC = CCP_ERR_0x36_NOT_AVAILABLE;
 }
 
 void _near CCP_Move(void)
 {
-    NRC = CCP_ERR_NOT_AVAILABLE;
+    NRC = CCP_ERR_0x36_NOT_AVAILABLE;
 }
 
 void _near CCP_Diag_Service(void)
 {
-    NRC = CCP_ERR_NOT_AVAILABLE;
+    NRC = CCP_ERR_0x36_NOT_AVAILABLE;
 }
 
 void _near CCP_Program_6(void)
 {
-    NRC = CCP_ERR_NOT_AVAILABLE;
+    NRC = CCP_ERR_0x36_NOT_AVAILABLE;
 }
 
 /* ---- the programming routines ---- */
@@ -820,15 +820,15 @@ void _near CCP_Action_Service(void)
     unsigned char r;
 
     if (DLC < 4) {
-        NRC = CCP_ERR_COMMAND_SYNTAX;
+        NRC = CCP_ERR_0x31_COMMAND_SYNTAX;
         return;
     }
     if (BUF < 0x12 || BUF > 0x15) {
-        NRC = CCP_ERR_OUT_OF_RANGE;
+        NRC = CCP_ERR_0x32_OUT_OF_RANGE;
         return;
     }
-    if (!(MASK & CCP_RES_PGM)) {
-        NRC = CCP_ERR_ACCESS_DENIED;
+    if (!(MASK & CCP_RES_0x40_PGM)) {
+        NRC = CCP_ERR_0x33_ACCESS_DENIED;
         return;
     }
     switch (BUF) {
@@ -843,7 +843,7 @@ void _near CCP_Action_Service(void)
         break;
     case CCP_ACTION_0x13_RSW_WRITE:
         if (!FLAG(ccp_eng_idle)) {
-            NRC = CCP_ERR_OUT_OF_RANGE;
+            NRC = CCP_ERR_0x32_OUT_OF_RANGE;
             return;
         }
         PUTFLAG(1, ccp_rsw_write);
@@ -852,7 +852,7 @@ void _near CCP_Action_Service(void)
         break;
     case CCP_ACTION_0x14_CALL_RSW:
         if (!(FLAG(ccp_eng_idle) && FLAG(ccp_rsw_write))) {
-            NRC = CCP_ERR_OUT_OF_RANGE;
+            NRC = CCP_ERR_0x32_OUT_OF_RANGE;
             return;
         }
         U8(ccp_action_res) = call_to_RSW_from_prog_zone(U8(ccp_cro_ctr));

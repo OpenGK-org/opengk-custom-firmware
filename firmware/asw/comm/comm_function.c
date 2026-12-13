@@ -54,7 +54,7 @@ ARM(1A) ARM(1B) ARM(1C) ARM(1D) ARM(1E) ARM(20) ARM(21)
 
 void _near KWP_App_SubFn_0_case(unsigned char id)
 {
-    NRC = LEN == 3 ? KWP_IO_Return_Control(id) : KWP_NRC_WRONG_LENGTH;
+    NRC = LEN == 3 ? KWP_IO_Return_Control(id) : KWP_NRC_0x79_WRONG_LENGTH;
 }
 
 void _near KWP_App_SubFn_1_case(unsigned char id)
@@ -67,7 +67,7 @@ void _near KWP_App_SubFn_1_case(unsigned char id)
 
 void _near KWP_App_SubFn_4_case(unsigned char id)
 {
-    NRC = LEN == 3 ? KWP_IO_Reset_Adaptives(id) : KWP_NRC_WRONG_LENGTH;
+    NRC = LEN == 3 ? KWP_IO_Reset_Adaptives(id) : KWP_NRC_0x79_WRONG_LENGTH;
 }
 
 void _near KWP_App_SubFn_6_case(unsigned char id)
@@ -87,7 +87,7 @@ void _near KWP_App_SubFn_8_case(unsigned char id)
 
 void _near KWP_App_SubFn_reject_NRC12(void)
 {
-    NRC = KWP_NRC_SUBFUNCTION_NOT_SUPPORTED;
+    NRC = KWP_NRC_0x12_SUBFUNCTION_NOT_SUPPORTED;
 }
 
 void KWP_SID30_IOControlByLocalId(void)
@@ -153,7 +153,7 @@ void KWP_SID31_StartRoutineByLocalId(void)
     case KWP_ROUTINE_0x1D_IMMO_LEARN_KEY_3 - FIRST_ROUTINE: KWP_App_Routine_1D_case(p); break;
     case KWP_ROUTINE_0x1E_IMMO_LEARN_KEY_4 - FIRST_ROUTINE: KWP_App_Routine_1E_case(p); break;
     case KWP_ROUTINE_0x20_IMMO_RESET - FIRST_ROUTINE: KWP_App_Routine_20_case(p); break;
-    case KWP_ROUTINE_0x21_IMMO_21 - FIRST_ROUTINE: KWP_App_Routine_21_case(p); break;
+    case KWP_ROUTINE_0x21_IMMO_UNKNOWN - FIRST_ROUTINE: KWP_App_Routine_21_case(p); break;
     default:
         KWP_App_SID_reject_NRC11();
         return;
@@ -165,7 +165,7 @@ void KWP_SID31_StartRoutineByLocalId(void)
 static void bad_len(void)
 {
     PUTFLAG(1, lv_tester_err_imob);
-    NRC = KWP_NRC_GENERAL_REJECT;
+    NRC = KWP_NRC_0x10_GENERAL_REJECT;
 }
 
 /* the lock: the immobiliser locked out for c_dly_lock_imob minutes */
@@ -186,7 +186,7 @@ static void answer(unsigned char *p)
         LEN = 3;
         NRC = 0;
     } else {
-        NRC = KWP_NRC_GENERAL_REJECT;
+        NRC = KWP_NRC_0x10_GENERAL_REJECT;
     }
 }
 
@@ -212,7 +212,7 @@ void _near KWP_App_Routine_13_case(unsigned char *p)
         return;
     }
     if (U8(n_32) != 0) {
-        NRC = KWP_NRC_GENERAL_REJECT;
+        NRC = KWP_NRC_0x10_GENERAL_REJECT;
         return;
     }
     p[0] = U8(imob_sdr_ctr);
@@ -227,7 +227,7 @@ void _near KWP_App_Routine_14_case(unsigned char *p)
         return;
     }
     if (U8(n_32) != 0) {
-        NRC = KWP_NRC_GENERAL_REJECT;
+        NRC = KWP_NRC_0x10_GENERAL_REJECT;
         return;
     }
     p[0] = STATE;
@@ -242,7 +242,7 @@ void _near KWP_App_Routine_15_case(unsigned char *p)
         return;
     }
     if (U8(n_32) != 0 || (STATE != 1 && STATE != 4)) {
-        NRC = KWP_NRC_GENERAL_REJECT;
+        NRC = KWP_NRC_0x10_GENERAL_REJECT;
         return;
     }
     if (STATE == 4) {
@@ -278,7 +278,7 @@ void _near KWP_App_Routine_16_case(unsigned char *p)
             return;
         }
     }
-    NRC = KWP_NRC_GENERAL_REJECT;
+    NRC = KWP_NRC_0x10_GENERAL_REJECT;
     _putbit(0, lv_fmy_imob, 2);
 }
 
@@ -289,7 +289,7 @@ void _near KWP_App_Routine_17_case(unsigned char *p)
         return;
     }
     if (U8(n_32) != 0 || STATE != 1) {
-        NRC = KWP_NRC_GENERAL_REJECT;
+        NRC = KWP_NRC_0x10_GENERAL_REJECT;
         return;
     }
     U16(pin_new_kwp_imob) = (unsigned)p[0] << 8 | p[1];
@@ -305,7 +305,7 @@ void _near KWP_App_Routine_18_case(unsigned char *p)
         return;
     }
     if (U8(n_32) != 0 || STATE != 1) {
-        NRC = KWP_NRC_GENERAL_REJECT;
+        NRC = KWP_NRC_0x10_GENERAL_REJECT;
         return;
     }
     v = (unsigned)p[0] << 8 | p[1];
@@ -332,7 +332,7 @@ void _near KWP_App_Routine_18_case(unsigned char *p)
         if (U8(ctr_imob_nvm_2) < 0xFF)
             U8(ctr_imob_nvm_2)++;
     }
-    NRC = KWP_NRC_GENERAL_REJECT;
+    NRC = KWP_NRC_0x10_GENERAL_REJECT;
     U8(state_lih_imob) = 0;
 }
 
@@ -353,7 +353,7 @@ void _near KWP_App_Routine_19_case(unsigned char *p)
             answer(p);
         }
     } else {
-        NRC = KWP_NRC_GENERAL_REJECT;
+        NRC = KWP_NRC_0x10_GENERAL_REJECT;
     }
     _putbit(0, lv_carb_err, 15);
     _putbit(0, imob_bw, 10);
@@ -372,7 +372,7 @@ void _near KWP_App_Routine_1A_case(unsigned char *p)
         return;
     }
     if (U8(n_32) != 0) {
-        NRC = KWP_NRC_GENERAL_REJECT;
+        NRC = KWP_NRC_0x10_GENERAL_REJECT;
         return;
     }
     if (STATE == 2 || STATE == 3) {
@@ -383,7 +383,7 @@ void _near KWP_App_Routine_1A_case(unsigned char *p)
         return;
     }
     if (STATE != 1) {
-        NRC = KWP_NRC_GENERAL_REJECT;
+        NRC = KWP_NRC_0x10_GENERAL_REJECT;
         return;
     }
     for (i = 0; i < 9; i++)
@@ -402,7 +402,7 @@ void _near KWP_App_Routine_1A_case(unsigned char *p)
         lock();
     if (U8(ctr_imob_nvm_1) < 0xFF)
         U8(ctr_imob_nvm_1)++;
-    NRC = KWP_NRC_GENERAL_REJECT;
+    NRC = KWP_NRC_0x10_GENERAL_REJECT;
 }
 
 /* ---- the key learning, keys 1-4 (k 0-3) ---- */
@@ -418,7 +418,7 @@ static void learn(unsigned char *p, unsigned char k)
     unsigned char done;
 
     if (!TST(imob_bw, 10)) {
-        NRC = KWP_NRC_GENERAL_REJECT;
+        NRC = KWP_NRC_0x10_GENERAL_REJECT;
         U8(imob_learn_act) = 0;
         return;
     }
@@ -432,7 +432,7 @@ static void learn(unsigned char *p, unsigned char k)
     if (U8(n_32) != 0 ||
         (k == 0 ? (STATE != 1 && STATE != 2 && STATE != 3)
                 : (STATE != 1 || U8(imob_data_ctl_key_nr_learn_imob) != k))) {
-        NRC = KWP_NRC_GENERAL_REJECT;
+        NRC = KWP_NRC_0x10_GENERAL_REJECT;
         U8(imob_learn_act) = 0;
         return;
     }
@@ -449,7 +449,7 @@ static void learn(unsigned char *p, unsigned char k)
         if (k == 0)
             SMARTRA_disable();
         U8(smartra_proto_step) = 1;
-        NRC = KWP_NRC_RESPONSE_PENDING;
+        NRC = KWP_NRC_0x78_RESPONSE_PENDING;
         _putbit(1, kwp_comms_flags, 11);
         U16(kwp_buf_base) += LEN;
         _putbit(1, imob_bw, 10);
@@ -491,7 +491,7 @@ static void learn(unsigned char *p, unsigned char k)
         _putbit(1, imob_bw, 10);
         break;
     default:
-        NRC = KWP_NRC_GENERAL_REJECT;
+        NRC = KWP_NRC_0x10_GENERAL_REJECT;
         break;
     }
     U8(imob_key_wr_done) = 0;
@@ -528,7 +528,7 @@ void _near KWP_App_Routine_20_case(unsigned char *p)
         return;
     }
     if (U8(n_32) != 0 || STATE == 2 || !TST(imob_bw, 10)) {
-        NRC = KWP_NRC_GENERAL_REJECT;
+        NRC = KWP_NRC_0x10_GENERAL_REJECT;
         return;
     }
     _putbit(0, imob_bw, 10);
@@ -547,7 +547,7 @@ void _near KWP_App_Routine_20_case(unsigned char *p)
         p[0] = 0xF0;
         NRC = 0;
     } else {
-        NRC = KWP_NRC_GENERAL_REJECT;
+        NRC = KWP_NRC_0x10_GENERAL_REJECT;
     }
 }
 

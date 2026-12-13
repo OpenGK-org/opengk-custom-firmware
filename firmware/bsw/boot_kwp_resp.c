@@ -80,7 +80,7 @@ void BL_KWP_Build_NegResponse(void)
 {
     unsigned char *buf = (unsigned char *)W(kwp_buf_base__addr);
 
-    B(bl_kwp_sid__addr) = KWP_SID_NEGATIVE_RESPONSE;
+    B(bl_kwp_sid__addr) = KWP_SID_0x7F_NEGATIVE_RESPONSE;
     buf[0] = B(kwp_req_sid__addr);
     buf[1] = B(kwp_nrc__addr);
     RESP_PHASE = 3;
@@ -95,7 +95,7 @@ void KWP_Build_PosResponse(void)
 {
     unsigned len = W(kwp_msg_len__addr);
 
-    B(bl_kwp_sid__addr) = B(kwp_req_sid__addr) | KWP_POSITIVE;
+    B(bl_kwp_sid__addr) = B(kwp_req_sid__addr) | KWP_RESPONSE_0x40_POSITIVE;
     if (PCI & 0xC0)
         PCI = 0x80;
     PCI &= 0xC0;

@@ -59,14 +59,14 @@ void KWP_SID21_ReadDataByLocalId(void)
     unsigned total = 0;
 
     if (U16(kwp_msg_len) != 2) {
-        U8(kwp_nrc) = KWP_NRC_WRONG_LENGTH;
+        U8(kwp_nrc) = KWP_NRC_0x79_WRONG_LENGTH;
         return;
     }
     U8(kwp_nrc) = 0;
     if (REQ[0] != KWP_RLID_0xF0_DYNAMIC) {
         KWP_SID21_ResolveLID_Descriptor(REQ[0]);
         if (U16(kwp_lid_desc_ptr) == 0) {
-            U8(kwp_nrc) = KWP_NRC_SUBFUNCTION_NOT_SUPPORTED;
+            U8(kwp_nrc) = KWP_NRC_0x12_SUBFUNCTION_NOT_SUPPORTED;
             return;
         }
         out++;
@@ -81,7 +81,7 @@ void KWP_SID21_ReadDataByLocalId(void)
 
     *(unsigned char *)U16(kwp_buf_base) = REQ[0];
     if (U16(kwp_dyndef_len) == 0) {
-        U8(kwp_nrc) = KWP_NRC_CONDITIONS_NOT_CORRECT;
+        U8(kwp_nrc) = KWP_NRC_0x22_CONDITIONS_NOT_CORRECT;
         return;
     }
     n = U8(kwp_dyndef_count);
@@ -95,7 +95,7 @@ void KWP_SID21_ReadDataByLocalId(void)
         if (fmt == 1) {                                 /* by identifier */
             KWP_SID21_ResolveLID_Descriptor(*def);
             if (U16(kwp_lid_desc_ptr) == 0) {
-                U8(kwp_nrc) = KWP_NRC_SUBFUNCTION_NOT_SUPPORTED;
+                U8(kwp_nrc) = KWP_NRC_0x12_SUBFUNCTION_NOT_SUPPORTED;
             } else {
                 def++;
                 U16(kwp_lid_desc_ptr) = U16(kwp_lid_desc_ptr) - 2 + 2U * *def;
@@ -110,7 +110,7 @@ void KWP_SID21_ReadDataByLocalId(void)
             }
             def += ADDR_SIZE;
         } else {
-            U8(kwp_nrc) = KWP_NRC_SUBFUNCTION_NOT_SUPPORTED;
+            U8(kwp_nrc) = KWP_NRC_0x12_SUBFUNCTION_NOT_SUPPORTED;
         }
         for (j = 0; len != 0 && total <= U16(kwp_buf_limit) && U8(kwp_nrc) == 0; len--, j++, total++) {
             if (fmt == 1)
@@ -130,16 +130,16 @@ void KWP_SID2C_DynamicallyDefineLocalId(void)
     unsigned count = 0;
 
     if (REQ[0] != KWP_RLID_0xF0_DYNAMIC) {
-        U8(kwp_nrc) = KWP_NRC_SUBFUNCTION_NOT_SUPPORTED;
+        U8(kwp_nrc) = KWP_NRC_0x12_SUBFUNCTION_NOT_SUPPORTED;
     } else if (U16(kwp_msg_len) <= 2) {
-        U8(kwp_nrc) = KWP_NRC_WRONG_LENGTH;
+        U8(kwp_nrc) = KWP_NRC_0x79_WRONG_LENGTH;
     } else if (U16(kwp_msg_len) == 3 && REQ[1] == 4) {     /* clear */
         U16(kwp_dyndef_len) = 0;
         U16(kwp_msg_len) = 2;
         U8(kwp_nrc) = 0;
     } else {
         if (U16(kwp_dyndef_len) != 0) {
-            U8(kwp_nrc) = KWP_NRC_UPLOAD_NOT_ACCEPTED;
+            U8(kwp_nrc) = KWP_NRC_0x50_UPLOAD_NOT_ACCEPTED;
         } else {
             off = (unsigned char)(U16(kwp_req_ptr) - RXBUF) - 1;
             U8(kwp_nrc) = 0;
@@ -150,11 +150,11 @@ void KWP_SID2C_DynamicallyDefineLocalId(void)
             else if (mode == 3)
                 rs = ADDR_SIZE + 3;
             else
-                U8(kwp_nrc) = KWP_NRC_CONDITIONS_NOT_CORRECT;
+                U8(kwp_nrc) = KWP_NRC_0x22_CONDITIONS_NOT_CORRECT;
         }
         if (U8(kwp_nrc) == 0) {
             if ((U16(kwp_msg_len) - 2) % rs != 0) {
-                U8(kwp_nrc) = KWP_NRC_WRONG_LENGTH;
+                U8(kwp_nrc) = KWP_NRC_0x79_WRONG_LENGTH;
             } else {
                 count = (U16(kwp_msg_len) - 2) / rs;
                 U8(kwp_dyndef_count) = (unsigned char)count;
@@ -165,19 +165,19 @@ void KWP_SID2C_DynamicallyDefineLocalId(void)
 
             MEM_LEN = req[2];
             if (MEM_LEN == 0 || req[0] != mode)
-                U8(kwp_nrc) = KWP_NRC_CONDITIONS_NOT_CORRECT;
+                U8(kwp_nrc) = KWP_NRC_0x22_CONDITIONS_NOT_CORRECT;
             else if ((unsigned char)count > 1 && req[1] + MEM_LEN - req[1 + rs] != 0)
-                U8(kwp_nrc) = KWP_NRC_CONDITIONS_NOT_CORRECT;                     /* not contiguous */
+                U8(kwp_nrc) = KWP_NRC_0x22_CONDITIONS_NOT_CORRECT;                     /* not contiguous */
             if (U8(kwp_nrc) != 0) {
-                U8(kwp_nrc) = KWP_NRC_CONDITIONS_NOT_CORRECT;
+                U8(kwp_nrc) = KWP_NRC_0x22_CONDITIONS_NOT_CORRECT;
                 break;
             }
             if (mode == 1) {
                 KWP_SID21_ResolveLID_Descriptor(req[3]);
                 if (U16(kwp_lid_desc_ptr) == 0)
-                    U8(kwp_nrc) = KWP_NRC_SUBFUNCTION_NOT_SUPPORTED;
+                    U8(kwp_nrc) = KWP_NRC_0x12_SUBFUNCTION_NOT_SUPPORTED;
                 else if (req[4] + MEM_LEN - 1 > U8(kwp_lid_len) || req[4] == 0)
-                    U8(kwp_nrc) = KWP_NRC_REQUEST_OUT_OF_RANGE;
+                    U8(kwp_nrc) = KWP_NRC_0x31_REQUEST_OUT_OF_RANGE;
             } else if (mode == 3) {
                 /* words: the bootloader reads the table's far address with
                    MOV, which traps at an odd address */
@@ -190,7 +190,7 @@ void KWP_SID2C_DynamicallyDefineLocalId(void)
                 *(unsigned char *)&frame[2] = REGIONS[4];
                 App_CallFar_R5R4(BLK, 3, (unsigned)frame & 0x3FFF, 3, BL_CHECK);
             } else {
-                U8(kwp_nrc) = KWP_NRC_CONDITIONS_NOT_CORRECT;
+                U8(kwp_nrc) = KWP_NRC_0x22_CONDITIONS_NOT_CORRECT;
             }
             count = (count & 0xFF00) | (unsigned char)(count - 1);
             U16(kwp_req_ptr) += rs;
@@ -213,17 +213,17 @@ void KWP_SID3B_WriteDataByLocalId(void)
         return;
     }
     if (!FLAG(lv_igk)) {
-        U8(kwp_nrc) = KWP_NRC_CONDITIONS_NOT_CORRECT;
+        U8(kwp_nrc) = KWP_NRC_0x22_CONDITIONS_NOT_CORRECT;
         return;
     }
     if (U16(kwp_msg_len) != 0x13) {
-        U8(kwp_nrc) = KWP_NRC_WRONG_LENGTH;
+        U8(kwp_nrc) = KWP_NRC_0x79_WRONG_LENGTH;
         return;
     }
     if (KWP_SID3B_WriteBlock90(REQ + 1)) {
         U16(kwp_msg_len) = 2;
         U8(kwp_nrc) = 0;
     } else {
-        U8(kwp_nrc) = KWP_NRC_DOWNLOAD_NOT_ACCEPTED;
+        U8(kwp_nrc) = KWP_NRC_0x40_DOWNLOAD_NOT_ACCEPTED;
     }
 }

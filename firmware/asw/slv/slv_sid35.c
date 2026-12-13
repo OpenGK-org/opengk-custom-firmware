@@ -58,5 +58,5 @@ void Calc_lamb_sp(void)
 /* KWP SID 35H, request upload: "service not supported" (NRC 11H) */
 void KWP_SID35_RequestUpload(void)
 {
-    ZS_U8(kwp_nrc) = KWP_NRC_SERVICE_NOT_SUPPORTED;
+    ZS_U8(kwp_nrc) = KWP_NRC_0x11_SERVICE_NOT_SUPPORTED;
 }
