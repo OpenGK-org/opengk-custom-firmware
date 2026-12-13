@@ -426,8 +426,8 @@ EXTERN  Imob_Lih_Digit:NEAR, Imob_Lih_Press:NEAR, Diag_DTC_Imob:NEAR, Diag_DTC_I
 EXTERN  Power_Latch_End:NEAR, Diag_IGC_Duration:NEAR, Diag_IGC_Misfire:NEAR, Diag_MWSS:NEAR
 EXTERN  Diag_TPS_Det:NEAR, Diag_Thermostat:NEAR, Env_IGA_Adj_Knk:NEAR, LSH_Up_St5_Vb_High:NEAR
 EXTERN  LSH_Up_St2_Hot:NEAR, LSH_Up_St3_Rise:NEAR, LSH_Up_V_Prot:NEAR, LSH_Up_V_Rise:NEAR
-EXTERN  LSH_Up_V_Fall:NEAR, LSH_Up_V_Ctl:NEAR, IVVT_CamAd_Arm_1:NEAR, IVVT_CamAd_Arm_2:NEAR
-EXTERN  IVVT_CamAd_Arm_3:NEAR, IVVT_CamMeas_St0_Init:NEAR, IVVT_CamMeas_St1_WaitMove:NEAR, IVVT_CamMeas_St2_WaitSettle:NEAR
+EXTERN  LSH_Up_V_Fall:NEAR, LSH_Up_V_Ctl:NEAR, IVVT_CamAd_St1_Raw:NEAR, IVVT_CamAd_St3_Fault_Ref:NEAR
+EXTERN  IVVT_CamAd_St0_Ref:NEAR, IVVT_CamMeas_St0_Init:NEAR, IVVT_CamMeas_St1_WaitMove:NEAR, IVVT_CamMeas_St2_WaitSettle:NEAR
 EXTERN  IVVT_CamMeas_St3_Confirm:NEAR, IVVT_CamMeas_St4_Timeout:NEAR, IVVT_CamMeas_St5_Done:NEAR, IVVT_MesStep_Start:NEAR
 EXTERN  IVVT_Rev_Clc_Tick:NEAR, Imob_BW_Update:NEAR, Imob_BuildResponse:NEAR, Imob_CheckKeySignature:NEAR
 EXTERN  Imob_CmdFail_WarnLamp:NEAR, Imob_CommErr_DTC:NEAR, Imob_CommErr_DTC_V2:NEAR, Imob_Ctl_Data:NEAR
@@ -521,7 +521,7 @@ EXTERN  SetBits_lv_cp_set_close:NEAR, SetBits_lv_n_max_isa_err:NEAR, Set_AJ_Act_
 EXTERN  Reset_Lgrd_On_IVVT:NEAR, Set_PWL_State_3:NEAR, Set_Out_AJ:NEAR, Set_Out_FuelReq:NEAR
 EXTERN  Set_Out_FuelReq_2:NEAR, Set_Out_FuelReq_3:NEAR, Set_Out_Latch_B0:NEAR, Set_Out_Latch_B1:NEAR
 EXTERN  Set_Out_Latch_B12:NEAR, Set_Out_Latch_B2:NEAR, Set_Out_Latch_Clr:NEAR, AcComp_Out_Off_Delay:NEAR
-EXTERN  Set_lv_cam_ad_di_ivvt:NEAR, Task_LSH_Down:NEAR, Select_Lam_Bank:NEAR, LSH_Down_Wait_Cat:NEAR
+EXTERN  IVVT_CamAd_St2_Learn_Req:NEAR, Task_LSH_Down:NEAR, Select_Lam_Bank:NEAR, LSH_Down_Wait_Cat:NEAR
 EXTERN  LSH_Down_Vb_High:NEAR, Set_lv_cdn_diag_maf_dif_ch_int:NEAR, LS_Up_Ready_Task:NEAR, Check_LSH_Up_Ready:NEAR
 EXTERN  Set_lv_crk_tooth_err:NEAR, Task_Inputs_Act:NEAR, Task_TQ_Limits:NEAR, Task_TQ_Clu:NEAR
 EXTERN  Set_lv_maf_trim:NEAR, Set_lv_n_max_isa_err:NEAR, Set_t_vs_min_diag:NEAR, Task_LSH_Up_PWM:NEAR
@@ -703,10 +703,10 @@ T_A06B4:
 ; jump table of Calc_IVVT_CamAd_Pos (asw/ivvt/ivvt_cam.c, a switch now): entries are offsets in its 64 KB segment
 ;@jumptable Calc_IVVT_CamAd_Pos
 T_A077E:
-        DW      SOF IVVT_CamAd_Arm_3          ; 0xA077E
-        DW      SOF IVVT_CamAd_Arm_1          ; 0xA0780
-        DW      SOF Set_lv_cam_ad_di_ivvt          ; 0xA0782
-        DW      SOF IVVT_CamAd_Arm_2          ; 0xA0784
+        DW      SOF IVVT_CamAd_St0_Ref          ; 0xA077E
+        DW      SOF IVVT_CamAd_St1_Raw          ; 0xA0780
+        DW      SOF IVVT_CamAd_St2_Learn_Req          ; 0xA0782
+        DW      SOF IVVT_CamAd_St3_Fault_Ref          ; 0xA0784
         DW      SOF Calc_Cam_Ad_IVVT          ; 0xA0786
         DW      POF ip_cyc_min_adh_ivvt, PAG ip_cyc_min_adh_ivvt          ; 0xA0788
         DW      POF ldpm_n_32_1_ivvt, PAG ldpm_n_32_1_ivvt          ; 0xA078C

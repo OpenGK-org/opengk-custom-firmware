@@ -37,10 +37,10 @@
 typedef unsigned char u8;
 typedef signed char s8;
 
-void _near IVVT_CamAd_Arm_1(const unsigned *rec, unsigned m, unsigned s) __asm__("IVVT_CAMAD_ARM_1");
-void _near IVVT_CamAd_Arm_2(const unsigned *rec, unsigned m, unsigned s) __asm__("IVVT_CAMAD_ARM_2");
-void _near IVVT_CamAd_Arm_3(const unsigned *rec, unsigned m, unsigned s) __asm__("IVVT_CAMAD_ARM_3");
-void _near Set_lv_cam_ad_di_ivvt(const unsigned *rec, unsigned m, unsigned s) __asm__("SET_LV_CAM_AD_DI_IVVT");
+void _near IVVT_CamAd_St1_Raw(const unsigned *rec, unsigned m, unsigned s) __asm__("IVVT_CAMAD_ST1_RAW");
+void _near IVVT_CamAd_St3_Fault_Ref(const unsigned *rec, unsigned m, unsigned s) __asm__("IVVT_CAMAD_ST3_FAULT_REF");
+void _near IVVT_CamAd_St0_Ref(const unsigned *rec, unsigned m, unsigned s) __asm__("IVVT_CAMAD_ST0_REF");
+void _near IVVT_CamAd_St2_Learn_Req(const unsigned *rec, unsigned m, unsigned s) __asm__("IVVT_CAMAD_ST2_LEARN_REQ");
 void _near Calc_Cam_Ad_IVVT(const unsigned *rec, unsigned m, unsigned s) __asm__("CALC_CAM_AD_IVVT");
 void SetBits_lv_cam_ad_di_ivvt(void) __asm__("SETBITS_LV_CAM_AD_DI_IVVT");
 
@@ -110,7 +110,7 @@ static void integrate(unsigned m, s8 d, u8 k)
 }
 
 /* state 0: the reference */
-void _near IVVT_CamAd_Arm_3(const unsigned *rec, unsigned m, unsigned s)
+void _near IVVT_CamAd_St0_Ref(const unsigned *rec, unsigned m, unsigned s)
 {
     B(m, 0x14) = REF(rec);
     if (B(m, 0x03) == 0)
@@ -119,7 +119,7 @@ void _near IVVT_CamAd_Arm_3(const unsigned *rec, unsigned m, unsigned s)
 }
 
 /* state 1 */
-void _near IVVT_CamAd_Arm_1(const unsigned *rec, unsigned m, unsigned s)
+void _near IVVT_CamAd_St1_Raw(const unsigned *rec, unsigned m, unsigned s)
 {
     if (B(m, 0x03) == 0) {
         B(m, 0x17) = B(m, 0x02);
@@ -131,7 +131,7 @@ void _near IVVT_CamAd_Arm_1(const unsigned *rec, unsigned m, unsigned s)
 }
 
 /* state 3: the reference while the trip or the cam sensor has failed */
-void _near IVVT_CamAd_Arm_2(const unsigned *rec, unsigned m, unsigned s)
+void _near IVVT_CamAd_St3_Fault_Ref(const unsigned *rec, unsigned m, unsigned s)
 {
     _Bool fail = TST(lv_diag_trip_avl_ivvt, 15) || TST(lv_cam_err, 5);
 
@@ -156,7 +156,7 @@ void _near IVVT_CamAd_Arm_2(const unsigned *rec, unsigned m, unsigned s)
 
 /* state 2: the output, the reference learning request (bit 2, its time),
    the integrator in mode 1 */
-void _near Set_lv_cam_ad_di_ivvt(const unsigned *rec, unsigned m, unsigned s)
+void _near IVVT_CamAd_St2_Learn_Req(const unsigned *rec, unsigned m, unsigned s)
 {
     _Bool ok;
 
@@ -338,10 +338,10 @@ void Calc_IVVT_CamAd_Pos(const unsigned *rec)
     }
     B(m, 0x1E) = ZS_U8(state_ivvt_tran);
     switch (ZS_U16(state_ivvt)) {
-    case 0: IVVT_CamAd_Arm_3(rec, m, s); break;
-    case 1: IVVT_CamAd_Arm_1(rec, m, s); break;
-    case 2: Set_lv_cam_ad_di_ivvt(rec, m, s); break;
-    case 3: IVVT_CamAd_Arm_2(rec, m, s); break;
+    case 0: IVVT_CamAd_St0_Ref(rec, m, s); break;
+    case 1: IVVT_CamAd_St1_Raw(rec, m, s); break;
+    case 2: IVVT_CamAd_St2_Learn_Req(rec, m, s); break;
+    case 3: IVVT_CamAd_St3_Fault_Ref(rec, m, s); break;
     case 4: Calc_Cam_Ad_IVVT(rec, m, s); break;
     default: break;
     }

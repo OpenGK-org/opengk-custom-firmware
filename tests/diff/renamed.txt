@@ -523,3 +523,7 @@ L_BCB50 Imob_LimpHome_Check
 L_BCC10 Imob_Cmd_Dispatch
 L_BCF16 Imob_Cmd_After_Exchange
 L_BCF10 Imob_Cmd_Default
+IVVT_CamAd_Arm_3 IVVT_CamAd_St0_Ref
+IVVT_CamAd_Arm_1 IVVT_CamAd_St1_Raw
+IVVT_CamAd_Arm_2 IVVT_CamAd_St3_Fault_Ref
+Set_lv_cam_ad_di_ivvt IVVT_CamAd_St2_Learn_Req
