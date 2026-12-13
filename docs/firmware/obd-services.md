@@ -8,6 +8,10 @@ The fault memory itself (how a DTC is set and debounced) is in `dtc-manager.md`.
 > in this article against the code. Some of them are possible meanings only.
 > [findings.md](findings.md) has a list of the open questions.
 
+The PIDs and the mode 09 info types have names in `firmware/inc/obd_ids.inc`, with the value in the name:
+`OBD_PID_0x0C_ENGINE_RPM`, `OBD_INFOTYPE_0x02_VIN`. C includes `obd_ids.h`, which the build makes from it.
+The modes are SIDs: `KWP_SID_0x01_OBD_CURRENT_DATA` … (`kwp_ids.inc`).
+
 ## Where the OBD services operate
 
 The OBD modes are KWP services with the SIDs `01h`–`09h`.

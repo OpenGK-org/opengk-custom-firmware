@@ -135,13 +135,13 @@ void KWP_OBD_Mode01_02(unsigned r13 __attribute__((c166_regparam("R13"))))
     unsigned n, fmt2;
     unsigned char *q, r, j;
 
-    if (!(U8(kwp_req_sid) == 1 && U16(kwp_msg_len) >= 2 && U16(kwp_msg_len) <= 7) &&
-        !(U8(kwp_req_sid) == 2 && U16(kwp_msg_len) >= 3 && U16(kwp_msg_len) <= 7)) {
+    if (!(U8(kwp_req_sid) == KWP_SID_0x01_OBD_CURRENT_DATA && U16(kwp_msg_len) >= 2 && U16(kwp_msg_len) <= 7) &&
+        !(U8(kwp_req_sid) == KWP_SID_0x02_OBD_FREEZE_FRAME && U16(kwp_msg_len) >= 3 && U16(kwp_msg_len) <= 7)) {
         NOT_SERVED();
         return;
     }
     U8(kwp_nrc) = 0x7F;
-    fmt2 = U8(kwp_req_sid) != 1;
+    fmt2 = U8(kwp_req_sid) != KWP_SID_0x01_OBD_CURRENT_DATA;
     n = U16(kwp_msg_len) - 1;
     if (fmt2)
         n >>= 1;
@@ -222,7 +222,7 @@ void KWP_OBD_Mode06_09(void)
         return;
     }
     U8(kwp_nrc) = 0x7F;
-    m06 = U8(kwp_req_sid) == 6;
+    m06 = U8(kwp_req_sid) == KWP_SID_0x06_OBD_TEST_RESULTS;
     n = U16(kwp_msg_len) - 1;
     q = REQ + n;
     U16(kwp_buf_base) = (unsigned)q;

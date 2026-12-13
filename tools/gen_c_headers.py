@@ -5,6 +5,7 @@
   firmware/cal/cal.inc        ->  cal.h         calibration labels
   firmware/inc/kwp_ids.inc    ->  kwp_ids.h     KWP2000 sessions, SIDs, NRCs (enums)
   firmware/inc/ccp_ids.inc    ->  ccp_ids.h     CCP commands, errors, resources (enums)
+  firmware/inc/obd_ids.inc    ->  obd_ids.h     OBD PIDs, mode 09 info types (enums)
 
 The .inc files stay the single source of truth (addresses and ;@a2l annotations);
 C modules include these headers and use the same names as the assembly.
@@ -308,6 +309,7 @@ def generate(outdir):
         (os.path.join(FW, "cal", "cal.inc"), os.path.join(outdir, "cal.h"), gen_cal),
         (os.path.join(FW, "inc", "kwp_ids.inc"), os.path.join(outdir, "kwp_ids.h"), gen_enums),
         (os.path.join(FW, "inc", "ccp_ids.inc"), os.path.join(outdir, "ccp_ids.h"), gen_enums),
+        (os.path.join(FW, "inc", "obd_ids.inc"), os.path.join(outdir, "obd_ids.h"), gen_enums),
     ]
     tables = os.path.join(FW, "inc", "tables.inc")
     if os.path.exists(tables):      # not in the trees difftest builds its references from

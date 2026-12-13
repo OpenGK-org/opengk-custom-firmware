@@ -19,6 +19,7 @@
 #include "tables.h"
 #include <c166.h>
 #include "zone_syms.h"
+#include "obd_ids.h"
 #include "cal.h"
 #include "rt.h"
 #include "asw/comm/comm.h"
@@ -58,38 +59,38 @@ unsigned char KWP_ReadRecord_Fmt2(unsigned char *req, unsigned r13)
     if (req[1] != 0)                                /* frame 0 only */
         return 0xFE;
     switch (req[0]) {
-    case 0x00:
+    case OBD_PID_0x00_SUPPORTED_01_20:
         p[0] = FLAG(conf_lam_fitted) ? 0x7E : 0x78;
         p[1] = 0x1F;
         p[2] = 0x80;
         p[3] = 0x03;
         return 5;
-    case 0x02:
+    case OBD_PID_0x02_FREEZE_FRAME_DTC:
         if (U8(obd_ff_mon_id) != 0xFF && FRAME)
             return word(p, Get_DTC_Record_2(U8(obd_ff_mon_id), r13));
         return word(p, 0);
-    case 0x03:
+    case OBD_PID_0x03_FUEL_SYSTEM_STATUS:
         if (!FRAME || !FLAG(conf_lam_fitted))
             return 0xFE;
         p[0] = OBD_Scale_FuelSys(U16(obd_ff_lam_carrier), U8(obd_ff_lam_ready));
         p[1] = 0;
         return 3;
-    case 0x04:
+    case OBD_PID_0x04_ENGINE_LOAD:
         return FRAME ? byte(p, U8(obd_ff_load)) : 0xFE;
-    case 0x05:
+    case OBD_PID_0x05_COOLANT_TEMP:
         return FRAME ? byte(p, OBD_Scale_Temp(U8(obd_ff_tco))) : 0xFE;
-    case 0x06:
+    case OBD_PID_0x06_STFT_B1:
         return FRAME && FLAG(conf_lam_fitted) ? byte(p, OBD_Scale_FuelTrim(U16(obd_ff_ti_lam))) : 0xFE;
-    case 0x07:
+    case OBD_PID_0x07_LTFT_B1:
         return FRAME && FLAG(conf_lam_fitted) ? byte(p, OBD_Scale_FuelTrim(U16(obd_ff_lam_ad))) : 0xFE;
-    case 0x0C:
+    case OBD_PID_0x0C_ENGINE_RPM:
         if (!FRAME)
             return 0xFE;
         OBD_Scale_RPM(p, U16(obd_ff_rpm));
         return 3;
-    case 0x0D:
+    case OBD_PID_0x0D_VEHICLE_SPEED:
         return FRAME ? byte(p, U8(obd_ff_vs)) : 0xFE;
-    case 0x0E: {
+    case OBD_PID_0x0E_TIMING_ADVANCE: {
         unsigned char a;
 
         if (!FRAME)
@@ -97,44 +98,44 @@ unsigned char KWP_ReadRecord_Fmt2(unsigned char *req, unsigned r13)
         a = U8(obd_ff_iga) < 0x17 ? 0x17 : U8(obd_ff_iga);
         return byte(p, (unsigned char)Sat_Sub_U16(0x110, (unsigned char)Mul_Q8_U8(a, 0xC0)));
     }
-    case 0x0F:
+    case OBD_PID_0x0F_INTAKE_AIR_TEMP:
         return FRAME ? byte(p, OBD_Scale_Temp(U8(obd_ff_tia))) : 0xFE;
-    case 0x10:
+    case OBD_PID_0x10_MAF:
         return FRAME ? word(p, Read_MulDiv_MD(U16(obd_ff_maf), 0xDE)) : 0xFE;
-    case 0x11:
+    case OBD_PID_0x11_THROTTLE_POS:
         return FRAME ? byte(p, U8(obd_ff_tps_raw)) : 0xFE;
-    case 0x1F:
+    case OBD_PID_0x1F_RUN_TIME:
         return FRAME ? word(p, U16(obd_ff_tast)) : 0xFE;
-    case 0x20:
+    case OBD_PID_0x20_SUPPORTED_21_40:
         p[0] = 0;
         p[1] = (U8(conf_cp) != 0 ? 4 : 0) | (U8(conf_diagcp) != 0 ? 2 : 0);
         p[2] = 0x20;
         p[3] = 1;
         return 5;
-    case 0x2E:
+    case OBD_PID_0x2E_COMMANDED_PURGE:
         return U8(conf_cp) != 0 && FRAME ? byte(p, (unsigned char)(U16(obd_ff_cp_duty) >> 7)) : 0xFE;
-    case 0x2F:
+    case OBD_PID_0x2F_FUEL_LEVEL:
         return U8(conf_diagcp) != 0 && FRAME ? byte(p, U8(obd_ff_purge_vol)) : 0xFE;
-    case 0x33:
+    case OBD_PID_0x33_BARO_PRESSURE:
         return FRAME ? byte(p, (unsigned char)Sat_HiByte_ff(U16(obd_ff_amp) / 0x79U)) : 0xFE;
-    case 0x40:
+    case OBD_PID_0x40_SUPPORTED_41_60:
         p[0] = 0x7C;
         p[1] = 0;
         p[2] = 0;
         p[3] = 0;
         return 5;
-    case 0x42:
+    case OBD_PID_0x42_MODULE_VOLTAGE:
         return FRAME ? word(p, (unsigned)Div_U32_U32((unsigned long)U8(obd_ff_vbat) * 0x6590U, 0xFF))
                      : 0xFE;
-    case 0x43:
+    case OBD_PID_0x43_ABSOLUTE_LOAD:
         return FRAME ? word(p, U16(obd_ff_maf_ratio)) : 0xFE;
-    case 0x44:
+    case OBD_PID_0x44_COMMANDED_LAMBDA:
         if (!FRAME)
             return 0xFE;
         return word(p, U16(obd_ff_lamb_sp) < 0x800 ? U16(obd_ff_lamb_sp) << 5 : 0xFFFF);
-    case 0x45:
+    case OBD_PID_0x45_RELATIVE_THROTTLE:
         return FRAME ? byte(p, (unsigned char)Div_Ratio_U8_Sat(U16(obd_ff_tps), 0x32E0)) : 0xFE;
-    case 0x46:
+    case OBD_PID_0x46_AMBIENT_AIR_TEMP:
         return FRAME ? byte(p, OBD_Scale_Temp(U8(obd_ff_tam))) : 0xFE;
     default:                                        /* 08H, 09H, 0BH too */
         return 0xFE;

@@ -20,6 +20,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "obd_ids.h"
 #include "cal.h"
 #include "rt.h"
 #include "asw/comm/comm.h"
@@ -64,11 +65,11 @@ unsigned char KWP_OBD_Svc09_VehicleInfo(unsigned char *req)
     if (!FLAG(conf_fmy_obd))
         return RetC_ff_864();
     switch (req[0]) {
-    case 0: return RetC_5_4ba(p);
-    case 2: return KWP_Build_VIN_Response(p);
-    case 4: return KWP_Build_ECUID_Response(p);
-    case 6: return RetC_6_704(p);
-    case 8: return OBD_Build_Mode09_Status(p);
+    case OBD_INFOTYPE_0x00_SUPPORTED: return RetC_5_4ba(p);
+    case OBD_INFOTYPE_0x02_VIN: return KWP_Build_VIN_Response(p);
+    case OBD_INFOTYPE_0x04_CALIBRATION_ID: return KWP_Build_ECUID_Response(p);
+    case OBD_INFOTYPE_0x06_CVN: return RetC_6_704(p);
+    case OBD_INFOTYPE_0x08_IUMPR: return OBD_Build_Mode09_Status(p);
     default: return RetC_fe_85e();
     }
 }

@@ -23,6 +23,7 @@
 #include "tables.h"
 #include <c166.h>
 #include "zone_syms.h"
+#include "obd_ids.h"
 #include "cal.h"
 #include "rt.h"
 #include "asw/comm/comm.h"
@@ -109,46 +110,46 @@ unsigned char KWP_OBD_Svc01_ReadPID(unsigned char *req)
     if (!FLAG(conf_fmy_obd))
         return RetC_ff_93c();
     switch (req[0]) {
-    case 0x00: return OBD_M01_PID00_SupportedPID_01_20(p);
-    case 0x01: return OBD_M01_PID01_MonitorStatus_SinceClear(p);
-    case 0x03: return OBD_M01_PID03_FuelSystemStatus(p);
-    case 0x04: return OBD_M01_PID04_CalcEngineLoad(p);
-    case 0x05: return OBD_M01_PID05_CoolantTemp(p);
-    case 0x06: return OBD_M01_PID06_STFT_B1(p);
-    case 0x07: return OBD_M01_PID07_LTFT_B1(p);
-    case 0x0B: return OBD_M01_PID0B_IntakeMAP_Unsupported(p);
-    case 0x0C: return OBD_M01_PID0C_EngineRPM(p);
-    case 0x0D: return OBD_M01_PID0D_VehicleSpeed(p);
-    case 0x0E: return OBD_M01_PID0E_TimingAdvance(p);
-    case 0x0F: return OBD_M01_PID0F_IntakeAirTemp(p);
-    case 0x10: return OBD_M01_PID10_MAF(p);
-    case 0x11: return OBD_M01_PID11_ThrottlePos(p);
-    case 0x13: return OBD_M01_PID13_O2SensorsPresent(p);
-    case 0x14: return OBD_M01_PID14_O2_B1S1_V_STFT(p);
-    case 0x15: return OBD_M01_PID15_O2_B1S2_V(p);
-    case 0x18: return OBD_M01_PID18_O2_B2S1_Unsupported(p);
-    case 0x19: return OBD_M01_PID19_O2_B2S2_Unsupported(p);
-    case 0x1C: return OBD_M01_PID1C_OBDStandard(p);
-    case 0x1F: return OBD_M01_PID1F_RunTimeSinceStart(p);
-    case 0x20: return OBD_M01_PID20_SupportedPID_21_40(p);
-    case 0x21: return OBD_M01_PID21_DistWithMILOn(p);
-    case 0x2E: return OBD_M01_PID2E_CommandedPurge(p);
-    case 0x2F: return OBD_M01_PID2F_FuelLevel_diagcpVol(p);
-    case 0x30: return OBD_M01_PID30_WarmupsSinceClear(p);
-    case 0x31: return OBD_M01_PID31_DistSinceClear(p);
-    case 0x32: return OBD_M01_PID32_EvapVaporPressure(p);
-    case 0x33: return OBD_M01_PID33_BaroPressure(p);
-    case 0x3C: return OBD_M01_PID3C_CatTemp_B1S1(p);
-    case 0x3E: return OBD_M01_PID3E_CatTemp_B1S2(p);
-    case 0x40: return OBD_M01_PID40_SupportedPID_41_60(p);
-    case 0x41: return OBD_M01_PID41_MonitorStatus_ThisCycle(p);
-    case 0x42: return OBD_M01_PID42_CtrlModuleVoltage(p);
-    case 0x43: return OBD_M01_PID43_AbsoluteLoad(p);
-    case 0x44: return OBD_M01_PID44_CmdEquivRatio(p);
-    case 0x45: return OBD_M01_PID45_RelThrottlePos(p);
-    case 0x46: return OBD_M01_PID46_AmbientAirTemp(p);
-    case 0x4D: return OBD_M01_PID4D_TimeMILOn(p);
-    case 0x4E: return OBD_M01_PID4E_TimeSinceDTCClear(p);
+    case OBD_PID_0x00_SUPPORTED_01_20: return OBD_M01_PID00_SupportedPID_01_20(p);
+    case OBD_PID_0x01_MONITOR_STATUS: return OBD_M01_PID01_MonitorStatus_SinceClear(p);
+    case OBD_PID_0x03_FUEL_SYSTEM_STATUS: return OBD_M01_PID03_FuelSystemStatus(p);
+    case OBD_PID_0x04_ENGINE_LOAD: return OBD_M01_PID04_CalcEngineLoad(p);
+    case OBD_PID_0x05_COOLANT_TEMP: return OBD_M01_PID05_CoolantTemp(p);
+    case OBD_PID_0x06_STFT_B1: return OBD_M01_PID06_STFT_B1(p);
+    case OBD_PID_0x07_LTFT_B1: return OBD_M01_PID07_LTFT_B1(p);
+    case OBD_PID_0x0B_INTAKE_MAP: return OBD_M01_PID0B_IntakeMAP_Unsupported(p);
+    case OBD_PID_0x0C_ENGINE_RPM: return OBD_M01_PID0C_EngineRPM(p);
+    case OBD_PID_0x0D_VEHICLE_SPEED: return OBD_M01_PID0D_VehicleSpeed(p);
+    case OBD_PID_0x0E_TIMING_ADVANCE: return OBD_M01_PID0E_TimingAdvance(p);
+    case OBD_PID_0x0F_INTAKE_AIR_TEMP: return OBD_M01_PID0F_IntakeAirTemp(p);
+    case OBD_PID_0x10_MAF: return OBD_M01_PID10_MAF(p);
+    case OBD_PID_0x11_THROTTLE_POS: return OBD_M01_PID11_ThrottlePos(p);
+    case OBD_PID_0x13_O2_SENSORS_PRESENT: return OBD_M01_PID13_O2SensorsPresent(p);
+    case OBD_PID_0x14_O2_B1S1: return OBD_M01_PID14_O2_B1S1_V_STFT(p);
+    case OBD_PID_0x15_O2_B1S2: return OBD_M01_PID15_O2_B1S2_V(p);
+    case OBD_PID_0x18_O2_B2S1: return OBD_M01_PID18_O2_B2S1_Unsupported(p);
+    case OBD_PID_0x19_O2_B2S2: return OBD_M01_PID19_O2_B2S2_Unsupported(p);
+    case OBD_PID_0x1C_OBD_STANDARD: return OBD_M01_PID1C_OBDStandard(p);
+    case OBD_PID_0x1F_RUN_TIME: return OBD_M01_PID1F_RunTimeSinceStart(p);
+    case OBD_PID_0x20_SUPPORTED_21_40: return OBD_M01_PID20_SupportedPID_21_40(p);
+    case OBD_PID_0x21_DIST_MIL_ON: return OBD_M01_PID21_DistWithMILOn(p);
+    case OBD_PID_0x2E_COMMANDED_PURGE: return OBD_M01_PID2E_CommandedPurge(p);
+    case OBD_PID_0x2F_FUEL_LEVEL: return OBD_M01_PID2F_FuelLevel_diagcpVol(p);
+    case OBD_PID_0x30_WARMUPS_SINCE_CLEAR: return OBD_M01_PID30_WarmupsSinceClear(p);
+    case OBD_PID_0x31_DIST_SINCE_CLEAR: return OBD_M01_PID31_DistSinceClear(p);
+    case OBD_PID_0x32_EVAP_PRESSURE: return OBD_M01_PID32_EvapVaporPressure(p);
+    case OBD_PID_0x33_BARO_PRESSURE: return OBD_M01_PID33_BaroPressure(p);
+    case OBD_PID_0x3C_CAT_TEMP_B1S1: return OBD_M01_PID3C_CatTemp_B1S1(p);
+    case OBD_PID_0x3E_CAT_TEMP_B1S2: return OBD_M01_PID3E_CatTemp_B1S2(p);
+    case OBD_PID_0x40_SUPPORTED_41_60: return OBD_M01_PID40_SupportedPID_41_60(p);
+    case OBD_PID_0x41_MONITOR_STATUS_CYCLE: return OBD_M01_PID41_MonitorStatus_ThisCycle(p);
+    case OBD_PID_0x42_MODULE_VOLTAGE: return OBD_M01_PID42_CtrlModuleVoltage(p);
+    case OBD_PID_0x43_ABSOLUTE_LOAD: return OBD_M01_PID43_AbsoluteLoad(p);
+    case OBD_PID_0x44_COMMANDED_LAMBDA: return OBD_M01_PID44_CmdEquivRatio(p);
+    case OBD_PID_0x45_RELATIVE_THROTTLE: return OBD_M01_PID45_RelThrottlePos(p);
+    case OBD_PID_0x46_AMBIENT_AIR_TEMP: return OBD_M01_PID46_AmbientAirTemp(p);
+    case OBD_PID_0x4D_TIME_MIL_ON: return OBD_M01_PID4D_TimeMILOn(p);
+    case OBD_PID_0x4E_TIME_SINCE_CLEAR: return OBD_M01_PID4E_TimeSinceDTCClear(p);
     default: return RetC_fe_936();
     }
 }
