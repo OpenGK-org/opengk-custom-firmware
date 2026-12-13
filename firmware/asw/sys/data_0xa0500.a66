@@ -12,8 +12,8 @@ $INCLUDE (zone_syms.inc)
 $INCLUDE (boot_syms.inc)
 
 ; calibration labels used here (documented in cal/cal.inc)
-diag_90008                           EQU  090008H
-g_90000                              EQU  090000H
+cal_epk_calib                        EQU  090008H
+cal_epk_chassis                      EQU  090000H
 id_acin_state_cfa                    EQU  098D4CH
 id_cam_sp_afs_lgrd                   EQU  098D5BH
 id_cmb_ivvt                          EQU  098E1BH
@@ -1106,10 +1106,10 @@ T_A0C88:
         DW      SOF tco_sub_St4_PUC_Wait          ; 0xA0C90
         DW      SOF tco_sub_St5_PUC_Subst          ; 0xA0C92
         DB      055H,002H,002H,017H,095H,00CH,028H,000H,001H,000H
-        DW      POF diag_90008, PAG diag_90008          ; 0xA0C9E
+        DW      POF cal_epk_calib, PAG cal_epk_calib          ; 0xA0C9E
         DB      006H,000H,056H,000H,028H,000H,006H,000H,068H,003H,003H,000H,001H,000H
         DB      0B6H,021H,003H,000H,004H,000H
-        DW      POF g_90000, PAG g_90000          ; 0xA0CB6
+        DW      POF cal_epk_chassis, PAG cal_epk_chassis          ; 0xA0CB6
         DB      008H,000H,04EH,000H,028H,000H
         DB      008H,000H,096H,00CH,028H,000H,002H,000H,000H,000H,000H,000H,000H,000H,000H,000H
         DB      0E4H,000H,008H,000H,010H,000H,0E4H,000H,010H,000H,04EH,000H,028H,000H,008H,000H

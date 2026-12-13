@@ -2,7 +2,7 @@
  * The crank and cam timing capture started and stopped with the engine:
  * EngCrank_ArmTimingCapture (the start flags and counters cleared, the
  * cam error and tooth state reset, the segment timing's defaults from
- * lv_crank_906e2 and c_crk_vld_tooth - 1, the trap 60H, PEC channel 7
+ * c_crk_start_dly and c_crk_vld_tooth - 1, the trap 60H, PEC channel 7
  * copying CC24's captures (0FE9EH) to 0FAB4H, then unless the crank error
  * requested a re-learn, CC24 armed (CCM3, CCM6, its interrupt 72H), the
  * angle clock T5/T6, their interrupts, T0 and T7 started) and
@@ -28,7 +28,7 @@
 
 #define U8 ZS_U8
 #define U16 ZS_U16
-#define LV_CRANK_906E2 (*(const unsigned *)lv_crank_906e2__near)    /* 0906E2H (DPP0) */
+#define C_CRK_START_DLY (*(const unsigned *)c_crk_start_dly__near)    /* 0906E2H (DPP0) */
 
 void EngCrank_ArmTimingCapture(void)
 {
@@ -48,7 +48,7 @@ void EngCrank_ArmTimingCapture(void)
     _putbit(1, ccp_engine_flags, 3);
     U8(cam_err_lih) = 0;
     U16(crk_cam_pat_seg1) = 3;
-    U16(crk_start_dly) = LV_CRANK_906E2;
+    U16(crk_start_dly) = C_CRK_START_DLY;
     U8(crk_vld_tooth_n) = c_crk_vld_tooth - 1;
     U8(tooth_nr_cam) = 0;
     _int166(0x60);

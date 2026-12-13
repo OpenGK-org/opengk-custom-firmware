@@ -4,9 +4,11 @@
 ;     MOVBZ R5, DPP0:c_tq_dif_is_ad_min
 
 
-g_90000                              EQU  090000H   ; 148 byte(s)
+; the EPK (firmware/ids.txt): the chassis part, then at 090008H the calibration's ID; the
+; ASW header's copies are at 0A004EH and 0A0056H, compared by CCP EXCHANGE_ID's block list
+cal_epk_chassis                      EQU  090000H   ; 148 byte(s)
 g_90004                              EQU  090004H   ; 1 byte(s)
-diag_90008                           EQU  090008H   ; 1 byte(s)
+cal_epk_calib                        EQU  090008H   ; 1 byte(s)
 diag_90009                           EQU  090009H   ; 1 byte(s)
 diag_9000a                           EQU  09000AH   ; 1 byte(s)
 diag_9000b                           EQU  09000BH   ; 1 byte(s)
@@ -3046,7 +3048,8 @@ c_conf_ad_rst                        EQU  090148H   ; 1 byte(s)
 ;@a2l VALUE UBYTE conv=cv_none fmt=2.0 "Constants Variant Selection"
 c_conf_cat_eff                       EQU  090149H   ; 1 byte(s)
 
-lv_maf_9014a                         EQU  09014AH   ; 1 byte(s)
+; c_conf_maf_dif_ch: 2 sets lv_cdn_diag_maf_dif_ch_int bit 1, 3 clears it (tcu_default.c)
+c_conf_maf_dif_ch                    EQU  09014AH   ; 1 byte(s)
 
 ; [OpenGK CAL export]
 ; c_conf_cp | BYTE @ 0x09014B
@@ -21536,7 +21539,8 @@ c_t_dly_isc_act_pu                   EQU  0906DEH   ; 2 byte(s)
 ;@a2l VALUE UWORD conv=cv_s_4 fmt=6.2 "Constants downstream oxygen sensors signal evaluation"
 c_t_dly_puc_end_vls_down             EQU  0906E0H   ; 2 byte(s)
 
-lv_crank_906e2                       EQU  0906E2H   ; 2 byte(s)
+; c_crk_start_dly: crk_start_dly's start value (sys_capture.c)
+c_crk_start_dly                      EQU  0906E2H   ; 2 byte(s)
 
 ; [OpenGK CAL export]
 ; c_t_dt_is_shift | WORD @ 0x0906E4

@@ -9,7 +9,7 @@
 #include "asw/tcu/tcu.h"
 #include "bits.h"
 
-#define lv_maf_9014a (*(const unsigned char *)0x014AU)     /* calibration, 9014AH */
+#define c_conf_maf_dif_ch (*(const unsigned char *)0x014AU)     /* calibration, 9014AH */
 
 /* a torque request byte (FFh: full, 0: none) as a torque: q * tq_stnd *
    140H / 100H, rounded, at most 7FFFh; also left at can1_tq_scale_tmp */
@@ -72,8 +72,8 @@ void CAN1_SetDefault_WheelSpeeds(void)
    for 3, else left (_putbit) */
 void Calc_MAF_Dif_CH_Upd(void)
 {
-    if (lv_maf_9014a == 2)
+    if (c_conf_maf_dif_ch == 2)
         _putbit(1, lv_cdn_diag_maf_dif_ch_int, 1);
-    else if (lv_maf_9014a == 3)
+    else if (c_conf_maf_dif_ch == 3)
         _putbit(0, lv_cdn_diag_maf_dif_ch_int, 1);
 }
