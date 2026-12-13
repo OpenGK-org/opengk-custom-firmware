@@ -13,8 +13,8 @@
 #include "asw/dtc/dtc.h"
 #include "bits.h"
 
-void Set_lv_inh_fsd_cp_b87e(void) __asm__("SET_LV_INH_FSD_CP_B87E");
-void Set_lv_inh_fsd_cp_b87f(void) __asm__("SET_LV_INH_FSD_CP_B87F");
+void Clr_fsd_Cat_Eff_Unused(void) __asm__("CLR_FSD_CAT_EFF_UNUSED");
+void Clr_fsd_9_Unused(void) __asm__("CLR_FSD_9_UNUSED");
 void ClrBits_lv_inh_fsd_cp(void) __asm__("CLRBITS_LV_INH_FSD_CP");
 void Calc_FSD_Precond_2(void) __asm__("CALC_FSD_PRECOND_2");
 
@@ -30,7 +30,8 @@ static int sensor_err(void)
            TST(ZS_U16(lv_lam_lim_1_err), 0);
 }
 
-void Set_lv_inh_fsd_cp_b87e(void)
+/* nothing calls this one or the next */
+void Clr_fsd_Cat_Eff_Unused(void)
 {
     if (conf_cat_eff == 1) {
         _putbit(0, fsd, 5);
@@ -39,7 +40,7 @@ void Set_lv_inh_fsd_cp_b87e(void)
     }
 }
 
-void Set_lv_inh_fsd_cp_b87f(void)
+void Clr_fsd_9_Unused(void)
 {
     if (!TST(obd_sf, 13))
         _putbit(0, fsd, 9);

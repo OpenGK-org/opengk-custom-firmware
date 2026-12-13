@@ -45,8 +45,8 @@ void Set_IVVT_Cam_M_D0(const unsigned *p) __asm__("SET_IVVT_CAM_M_D0");
 /* ivvt_inci.c */
 _Bool Diag_DTC_AD_Mec_Ref_IVVT(unsigned r) __asm__("DIAG_DTC_AD_MEC_REF_IVVT");
 void Diag_IVVT_CamDif_Inci(void) __asm__("DIAG_IVVT_CAMDIF_INCI");
-_Bool Diag_IVVT_SetDTC_d602(unsigned r) __asm__("DIAG_IVVT_SETDTC_D602");
-_Bool Diag_IVVT_SetDTC_d61e(unsigned r) __asm__("DIAG_IVVT_SETDTC_D61E");
+_Bool Diag_DTC_Tooth_Off_IVVT(unsigned r) __asm__("DIAG_DTC_TOOTH_OFF_IVVT");
+_Bool Diag_DTC_Cam_Dif_IVVT(unsigned r) __asm__("DIAG_DTC_CAM_DIF_IVVT");
 
 /* ivvt_meas.c */
 void Diag_DTC_P0016(const unsigned *rec) __asm__("DIAG_DTC_P0016");

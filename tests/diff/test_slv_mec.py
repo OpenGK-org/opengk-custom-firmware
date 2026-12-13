@@ -55,6 +55,6 @@ def inputs(rng):
 
 TESTS = [Case("Calc_Inj_Pattern", inputs, returns=(), runs=3000),
          Case("Diag_IVVT_Elec_Slv", inputs, returns=(), runs=5000),
-         Case("Diag_IVVT_Trip_d62c", inputs, returns=(), runs=1000),
+         Case("Init_Diag_SLV_IVVT", inputs, returns=(), runs=1000),
          Case("Diag_DTC_SLV_IVVT", inputs, returns=("USR0",), runs=5000),
          Case("Diag_IVVT_Mec_Eval", inputs, returns=(), runs=3000)]

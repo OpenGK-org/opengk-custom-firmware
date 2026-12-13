@@ -2,10 +2,10 @@
  * The main relay's diagnosis over the CAN bus-off state (Diag_CAN_BusOff,
  * DTC 0D568H: the relay on P6.6 switched as the ignition and the bus
  * require, its delay, test and threshold counters rly_bo_dly/_c2b2/_c2b3
- * against the calibration, lv_can_bus_off_err bit 4), the lambda limit's
- * (Diag_Lam_Lim_d1cc, DTC 0D1CCH: the faults that inhibit it, then the
- * coolant temperature against its minimum once the thermostat's diagnosis
- * runs), and the CCP's helpers: the seed (a constant, 54454544H; it sets
+ * against the calibration, lv_can_bus_off_err bit 4), the thermostat's
+ * P0128 (Diag_DTC_P0128, record 0D1CCH, called by th_thermostat.c: the
+ * faults that inhibit it, then the coolant temperature against its
+ * minimum once the thermostat's diagnosis runs), and the CCP's helpers: the seed (a constant, 54454544H; it sets
  * lv_ch bit 2), the key checks for CAL (unless bl_selftest bit 14), DAQ and
  * PGM and SELECT_CAL_PAGE's (always 1), ADDRSEL2's setting on CAL's unlock.
  *
@@ -121,7 +121,7 @@ void Reset_Rly_Main_Diag(void)
     COUNT = 0;
 }
 
-void Diag_Lam_Lim_d1cc(void)
+void Diag_DTC_P0128(void)
 {
     unsigned cam = U16(lv_cam_err), igc = U16(lv_dur_igc_0_err), b4 = U16(lv_er_carb_b4);
     _Bool idle = TST(U16(lv_cdn_diag_maf_dif_ch_int), 14);

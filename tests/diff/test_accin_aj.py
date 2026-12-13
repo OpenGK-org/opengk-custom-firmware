@@ -29,7 +29,7 @@ def inputs(rng):
 
 TESTS = [
     Case("AcComp_OffDelay_Tick", inputs, returns=(), runs=500),
-    Case("Set_lv_act_aj_c7b0", inputs, returns=(), runs=1000),
+    Case("AcComp_Out_Off_Delay", inputs, returns=(), runs=1000),
     Case("Clr_Out_AJ_2", inputs, returns=(), runs=500),
     Case("AccInDelay_SetIfLonger", inputs, returns=("USR0",), runs=3000),
 ]

@@ -77,4 +77,4 @@ def inputs(rng):
 
 TESTS = [Case("DiagCP_SetActive", inputs, returns=(), runs=10000),
          Case("Set_lv_act_diagcps", inputs, returns=(), runs=8000),
-         Case("Set_lv_act_diagcps_43F8", inputs, returns=(), runs=2000)]
+         Case("Calc_T_LS_Frq_Diag", inputs, returns=(), runs=2000)]

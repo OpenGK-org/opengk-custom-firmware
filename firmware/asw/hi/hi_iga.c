@@ -322,5 +322,5 @@ void Task_SpeedLimit_Loss(void)
     Calc_RBM_State();
     Diag_ACP_Sensor();
     Calc_ACP();
-    Set_lv_n_max_isa_err_c903();
+    Set_lv_n_max_isa_err_b12();
 }

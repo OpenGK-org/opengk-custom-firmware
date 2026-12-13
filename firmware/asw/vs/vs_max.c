@@ -26,7 +26,7 @@ static void dtc_d194(void)
         grp &= 0xBFFF;
 }
 
-void Diag_Cam_N_Max_d194(void)
+void Init_Diag_Temp_Stuck(void)
 {
     dtc_d194();
     _putbit(0, lv_n_max_isa_err, 13);

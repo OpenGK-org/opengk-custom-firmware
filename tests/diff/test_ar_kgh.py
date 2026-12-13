@@ -36,5 +36,5 @@ def inputs(rng):
 
 
 TESTS = [Case(f, inputs, returns=(), runs=r) for f, r in
-         (("Set_lv_cp_set_close_d074", 1000), ("Calc_MAF_Kgh_Fac", 3000), ("Calc_MAF_HB", 50),
+         (("Calc_CP_Close_MAF_Puls", 1000), ("Calc_MAF_Kgh_Fac", 3000), ("Calc_MAF_HB", 50),
           ("Calc_MAF_TQI_Ref", 6000))]

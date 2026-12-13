@@ -127,4 +127,4 @@ TESTS = [Case("Diag_MAF_Dif_CH", inputs, returns=(), runs=8000),
          Case("Calc_RBM_MAF_Dif_CH", inputs, returns=(), runs=2000),
          Case("Set_state_rbm_maf_dif_ch", inputs, returns=(), runs=100),
          Case("ClrBits_state_rbm_maf_dif_ch", inputs, returns=(), runs=100),
-         Case("Diag_MAF_TPS_Ratio_d1be", inputs, returns=(), runs=500)]
+         Case("Reset_Eng_State", inputs, returns=(), runs=500)]

@@ -34,7 +34,7 @@ void FuelPump_Out_6(void)
     Output_CC12_P2_12_Disable();
     Init_Msk_Cyl_Tipr();
     ZS_U16(tmr_efp) = c_t_efp;
-    Diag_MAF_TPS_Ratio_d1be();
+    Reset_Eng_State();
     Init_CC5_Output();
     Set_TOIL_Stop();
     Set_TCO_Stop();

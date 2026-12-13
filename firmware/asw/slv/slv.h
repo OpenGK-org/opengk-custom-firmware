@@ -9,7 +9,7 @@
 void Calc_Inj_Pattern(void) __asm__("CALC_INJ_PATTERN");
 void Diag_IVVT_Elec_Slv(void) __asm__("DIAG_IVVT_ELEC_SLV");
 void Diag_IVVT_Mec_Eval(void) __asm__("DIAG_IVVT_MEC_EVAL");
-void Diag_IVVT_Trip_d62c(void) __asm__("DIAG_IVVT_TRIP_D62C");
+void Init_Diag_SLV_IVVT(void) __asm__("INIT_DIAG_SLV_IVVT");
 
 /* slv_sid35.c */
 void Calc_IGA_St(void) __asm__("CALC_IGA_ST");

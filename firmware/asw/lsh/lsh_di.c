@@ -27,11 +27,11 @@
 #include "bits.h"
 
 void Task_LSH_Down(void) __asm__("TASK_LSH_DOWN");
-void _near Set_lv_cam_ad_di_ivvt_b64a(void) __asm__("SET_LV_CAM_AD_DI_IVVT_B64A");
-void _near Set_lv_cam_ad_di_ivvt_b64b(void) __asm__("SET_LV_CAM_AD_DI_IVVT_B64B");
-void _near Set_lv_cam_ad_di_ivvt_b64f(void) __asm__("SET_LV_CAM_AD_DI_IVVT_B64F");
-void _near L_B64D4(void) __asm__("L_B64D4");
-void _near L_B6500(void) __asm__("L_B6500");
+void _near LSH_Down_Wait_Cat(void) __asm__("LSH_DOWN_WAIT_CAT");
+void _near LSH_Down_Vb_High(void) __asm__("LSH_DOWN_VB_HIGH");
+void _near LSH_Down_Restart(void) __asm__("LSH_DOWN_RESTART");
+void _near LSH_Down_Preheat_End(void) __asm__("LSH_DOWN_PREHEAT_END");
+void _near LSH_Down_Duty(void) __asm__("LSH_DOWN_DUTY");
 
 #define DI     lv_cam_ad_di_ivvt
 #define STATE  lam_bank_1_lsh_down_struct_state_lsh_down
@@ -43,31 +43,31 @@ void _near L_B6500(void) __asm__("L_B6500");
 #define R_DOWN lam_bank_1_ls_cur_struct_r_down_ls
 
 /* state 1: on once the catalyst is warm */
-void _near Set_lv_cam_ad_di_ivvt_b64a(void)
+void _near LSH_Down_Wait_Cat(void)
 {
     if (temp_cat_word > c_temp_cat_lsh_down)
         STATE = 2;
 }
 
 /* state 2: preheating, until the resistance is low or its time is up */
-void _near L_B64D4(void)
+void _near LSH_Down_Preheat_End(void)
 {
     if (R_DOWN < c_r_down_min_prev || T == c_t_lsh_down_prev_max)
         STATE = 3;
 }
 
 /* state 5: the battery back below its limit restarts the preheating */
-void _near Set_lv_cam_ad_di_ivvt_b64b(void)
+void _near LSH_Down_Vb_High(void)
 {
     if (vb <= c_vb_lsh_max) {
         T = 0;
         STATE = 2;
     }
-    L_B64D4();
+    LSH_Down_Preheat_End();
 }
 
 /* any other state: back to 2, off */
-void _near Set_lv_cam_ad_di_ivvt_b64f(void)
+void _near LSH_Down_Restart(void)
 {
     STATE = 2;
     T = 0;
@@ -135,7 +135,7 @@ static void control(unsigned char d)
 }
 
 /* the resistance's deviation, the duty by state */
-void _near L_B6500(void)
+void _near LSH_Down_Duty(void)
 {
     unsigned char d;
 
@@ -175,15 +175,15 @@ void Task_LSH_Down(void)
             STATE = 5;
         } else {
             switch (STATE) {
-            case 1: Set_lv_cam_ad_di_ivvt_b64a(); break;
-            case 2: L_B64D4(); break;
+            case 1: LSH_Down_Wait_Cat(); break;
+            case 2: LSH_Down_Preheat_End(); break;
             case 3: break;
             case 4: break;
-            case 5: Set_lv_cam_ad_di_ivvt_b64b(); break;
-            default: Set_lv_cam_ad_di_ivvt_b64f(); break;
+            case 5: LSH_Down_Vb_High(); break;
+            default: LSH_Down_Restart(); break;
             }
         }
-        L_B6500();
+        LSH_Down_Duty();
         if (TST(DI, 12))
             ZS_U16(lshpwm_down_cmp) = (unsigned)(((unsigned long)((unsigned)PWM << 8) * 0x493EU) >> 16);
     }

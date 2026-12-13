@@ -13,7 +13,7 @@
 #include "bits.h"
 
 void AcComp_OffDelay_Tick(void) __asm__("ACCOMP_OFFDELAY_TICK");
-void Set_lv_act_aj_c7b0(void) __asm__("SET_LV_ACT_AJ_C7B0");
+void AcComp_Out_Off_Delay(void) __asm__("ACCOMP_OUT_OFF_DELAY");
 void Clr_Out_AJ_2(void) __asm__("CLR_OUT_AJ_2");
 
 void AcComp_OffDelay_Tick(void)
@@ -22,7 +22,7 @@ void AcComp_OffDelay_Tick(void)
         ZS_U16(tmr_accin_off_dly) = 1;
 }
 
-void Set_lv_act_aj_c7b0(void)
+void AcComp_Out_Off_Delay(void)
 {
     if (TST(lv_cdn_diag_maf_dif_ch_int, 11)) {
         Clr_Out_AJ();

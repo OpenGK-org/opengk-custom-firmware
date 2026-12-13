@@ -6,7 +6,7 @@
 #define ASW_VS_VS_H
 
 /* vs_max.c */
-void Diag_Cam_N_Max_d194(void) __asm__("DIAG_CAM_N_MAX_D194");
+void Init_Diag_Temp_Stuck(void) __asm__("INIT_DIAG_TEMP_STUCK");
 void Diag_DTC_TCO_Rat(void) __asm__("DIAG_DTC_TCO_RAT");
 
 /* vs_seq.c */

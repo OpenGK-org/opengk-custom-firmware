@@ -30,7 +30,7 @@
 #define RP(r) __attribute__((c166_regparam(r)))
 
 void Calc_Cat_Temp_Dly(void) __asm__("CALC_CAT_TEMP_DLY");
-void Set_lv_cam_ad_di_ivvt_b5d8(void) __asm__("SET_LV_CAM_AD_DI_IVVT_B5D8");
+void Select_Lam_Bank(void) __asm__("SELECT_LAM_BANK");
 void LS_Diag_Group_1(unsigned r8 RP("R8"), unsigned r9 RP("R9")) __asm__("LS_DIAG_GROUP_1");
 void LS_Diag_Group_2(unsigned r6 RP("R6"), unsigned r7 RP("R7"), unsigned r8 RP("R8")) __asm__("LS_DIAG_GROUP_2");
 
@@ -106,7 +106,7 @@ static void log_event(unsigned char e)
     evlog_mid(e);
 }
 
-void Set_lv_cam_ad_di_ivvt_b5d8(void)
+void Select_Lam_Bank(void)
 {
     _Bool odd;
 

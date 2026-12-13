@@ -25,6 +25,6 @@ void Calc_MAF_Mdl(void) __asm__("CALC_MAF_MDL");
 void Calc_MAF_HB(void) __asm__("CALC_MAF_HB");
 void Calc_MAF_Kgh_Fac(void) __asm__("CALC_MAF_KGH_FAC");
 void Calc_MAF_TQI_Ref(void) __asm__("CALC_MAF_TQI_REF");
-void Set_lv_cp_set_close_d074(void) __asm__("SET_LV_CP_SET_CLOSE_D074");
+void Calc_CP_Close_MAF_Puls(void) __asm__("CALC_CP_CLOSE_MAF_PULS");
 
 #endif

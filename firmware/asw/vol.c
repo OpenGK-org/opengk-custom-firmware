@@ -16,8 +16,8 @@
 #include "bits.h"
 
 void SetBits_lv_cp_set_close(void) __asm__("SETBITS_LV_CP_SET_CLOSE");
-void Set_lv_cp_set_close_d050(void) __asm__("SET_LV_CP_SET_CLOSE_D050");
-void Set_lv_cp_set_close_d052(void) __asm__("SET_LV_CP_SET_CLOSE_D052");
+void LS_Up_Ready_Task(void) __asm__("LS_UP_READY_TASK");
+void Check_LSH_Up_Ready(void) __asm__("CHECK_LSH_UP_READY");
 
 #define close lv_cp_set_close
 #define amp_rst lv_amp_ad_rst
@@ -27,7 +27,7 @@ void SetBits_lv_cp_set_close(void)
     _putbit(1, close, 12);
 }
 
-void Set_lv_cp_set_close_d050(void)
+void LS_Up_Ready_Task(void)
 {
     if (TST(close, 13)) {
         ZS_U16(tmr_ls_up_carrier) = 1;
@@ -37,7 +37,7 @@ void Set_lv_cp_set_close_d050(void)
     }
 }
 
-void Set_lv_cp_set_close_d052(void)
+void Check_LSH_Up_Ready(void)
 {
     if (lsh_up_bank_1_v_efc_lsh_up > c_v_lsh_up_ls_ready)
         _putbit(1, close, 13);

@@ -129,7 +129,7 @@ unsigned char KWP_ReadRecord_Single(unsigned char *p, unsigned mode)
 /* comm_ret.c */
 unsigned long CCP_Seed(void) __asm__("CCP_SEED");
 void Diag_CAN_BusOff(void) __asm__("DIAG_CAN_BUSOFF");
-void Diag_Lam_Lim_d1cc(void) __asm__("DIAG_LAM_LIM_D1CC");
+void Diag_DTC_P0128(void) __asm__("DIAG_DTC_P0128");
 unsigned CCP_Key_Ok_Cal(void) __asm__("CCP_KEY_OK_CAL");
 void Reset_Rly_Main_Diag(void) __asm__("RESET_RLY_MAIN_DIAG");
 unsigned CCP_Key_Ok_Daq(void) __asm__("CCP_KEY_OK_DAQ");

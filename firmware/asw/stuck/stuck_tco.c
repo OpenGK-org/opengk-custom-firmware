@@ -14,7 +14,7 @@
 /* with lv_pl bit 4: lv_n_max_isa_err bit 12 set when the pressure error
    (bit 14) or lv_n_max_isa_err bit 14 or 15 is, else cleared (_putbit)
    */
-void Set_lv_n_max_isa_err_c903(void)
+void Set_lv_n_max_isa_err_b12(void)
 {
     if (!(lv_pl & BIT(4)))
         return;

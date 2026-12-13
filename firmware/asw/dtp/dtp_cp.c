@@ -17,7 +17,7 @@
 #include "asw/misc/misc.h"
 #include "bits.h"
 
-void DiagCP_SetDTC_d300(unsigned which, unsigned fault) __asm__("DIAGCP_SETDTC_D300");
+void Diag_DTC_DTP_Plaus_Noise(unsigned which, unsigned fault) __asm__("DIAG_DTC_DTP_PLAUS_NOISE");
 
 #define RING ((unsigned *)0xF7EEU)
 #define DTP_RING ((int *)0xF80EU)
@@ -140,7 +140,7 @@ static void window(void)
     } else {
         if (maf_cps_dif_diag > c_maf_cps_dif_min_diag && v_dtp > c_v_dtp_min_con_diag
             && vs_dtp_max_diag > c_vs_dtp_diag)
-            DiagCP_SetDTC_d300(0, v_dtp_dif_diag < c_v_dtp_plaus_con_diag);
+            Diag_DTC_DTP_Plaus_Noise(0, v_dtp_dif_diag < c_v_dtp_plaus_con_diag);
         window_reset();
     }
 }
@@ -158,10 +158,10 @@ void DiagCP_Acq_Dtp(void)
     if (TST(lv_cps_err, 8)) {
         NENA &= 0xFDFF;
     } else if (cdn_dtp_noise_state_diag == 1) {
-        DiagCP_SetDTC_d300(1, 0);
+        Diag_DTC_DTP_Plaus_Noise(1, 0);
         cdn_dtp_noise_state_diag = 3;
     } else if (cdn_dtp_noise_state_diag == 2) {
-        DiagCP_SetDTC_d300(1, 1);
+        Diag_DTC_DTP_Plaus_Noise(1, 1);
         cdn_dtp_noise_state_diag = 4;
     }
     ZS_S16(dtp_sword_old) = dtp_sword;
@@ -189,7 +189,7 @@ void DiagCP_Acq_Dtp(void)
     } while (0)
 
 /* which 0: the plausibility DTC, 1: the noise DTC (debounced here) */
-void DiagCP_SetDTC_d300(unsigned which, unsigned fault)
+void Diag_DTC_DTP_Plaus_Noise(unsigned which, unsigned fault)
 {
     unsigned char f = fault;
 

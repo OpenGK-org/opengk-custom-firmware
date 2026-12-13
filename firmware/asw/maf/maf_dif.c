@@ -5,7 +5,7 @@
  * enough segments, against limits by their count; its readiness monitor
  * (state_rbm_maf_dif_ch, rate_rbm_maf_dif_ch); the torque loss of the
  * cooling fan, ramped (tq_loss_ecf); and the ignition-off reset of the
- * engine state and the adaptations (Diag_MAF_TPS_Ratio_d1be). Replaces
+ * engine state and the adaptations (Reset_Eng_State). Replaces
  * maf_dif.a66. Callers read no registers afterwards (tools/callers.py).
  */
 #include <c166.h>
@@ -223,7 +223,7 @@ void Calc_RBM_MAF_Dif_CH(void)
     rate_rbm_maf_dif_ch = r < 0xFFFF ? (unsigned)r : 0xFFFF;
 }
 
-void Diag_MAF_TPS_Ratio_d1be(void)
+void Reset_Eng_State(void)
 {
     if (TST(lv_pl, 7)) {
         _putbit(0, lv_pl, 7);

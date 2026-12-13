@@ -82,7 +82,7 @@ def setdtc(rng):
 
 
 TESTS = [Case("DiagCP_Acq_Dtp", inputs, returns=(), runs=8000),
-         Case("DiagCP_SetDTC_d300", setdtc, returns=(), runs=3000),
+         Case("Diag_DTC_DTP_Plaus_Noise", setdtc, returns=(), runs=3000),
          Case("Acq_DiagCP_Pressure", inputs, returns=(), near=True, runs=200),
          Case("Fill_DTP_Ring", lambda rng: {"R12": rng.getrandbits(16), ram("idx_dtp_ring"): b(rng.getrandbits(8))},
               returns=(), near=True, runs=200)]

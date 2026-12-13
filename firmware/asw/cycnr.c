@@ -169,7 +169,7 @@ void Set_lv_act_diagcps(void)
 
 /* the check's run time in 10-call steps (lv_act_diagcps bit 11 when
    longer than c_t_ls_frq_diag) */
-void Set_lv_act_diagcps_43F8(void)
+void Calc_T_LS_Frq_Diag(void)
 {
     unsigned bank = ZS_U16(p_lam_bank1);
 

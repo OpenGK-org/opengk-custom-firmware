@@ -17,7 +17,7 @@
 #define amp lv_amp_ad_rst
 #define maf_ref ZS_U16(maf_ref_tqi)
 
-void Set_lv_cp_set_close_d074(void)
+void Calc_CP_Close_MAF_Puls(void)
 {
     Detect_MAF_Puls();
     _putbit(!TST(amp, 11) && !TST(lv_maf_puls, 0) && !TST(lv_cam_err, 3), lv_cp_set_close, 14);

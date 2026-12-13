@@ -114,7 +114,7 @@ void Diag_Thermostat(void)
             _putbit(1, m, 9);
     }
     state_th_diag = TST(b4, 14) ? 2 : TST(m, 7) ? 3 : TST(m, 6) ? 1 : 0;
-    Diag_Lam_Lim_d1cc();
+    Diag_DTC_P0128();
 }
 
 void Calc_Thermostat_Diag_State(void)

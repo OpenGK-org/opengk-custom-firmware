@@ -3,7 +3,7 @@
  * response measurement.
  *
  * Diag_DTC_P0016: the electrical DTC (0D610H) from the two checks behind
- * it, the valve's driver (Diag_IVVT_SetDTC_d602, +0E7H in the cam record)
+ * it, the valve's driver (Diag_DTC_Tooth_Off_IVVT, +0E7H in the cam record)
  * and the cam's mechanical position check (Diag_DTC_AD_Mec_Ref_IVVT, +0E2H: off its
  * reference in states 1 and 4, outside its target band in state 2), with
  * the battery voltage high enough; passed once neither check nor the CAN
@@ -90,7 +90,7 @@ void Diag_IVVT_Elec_SetDTC(void)
         /* the commanded and the read-back output state */
         unsigned char r = **(unsigned **)(m + 0x0A) == **(unsigned **)(m + 0x08) ? 0x10 : 0x11;
 
-        B(m, 0xE7) = Diag_IVVT_SetDTC_d602(r);
+        B(m, 0xE7) = Diag_DTC_Tooth_Off_IVVT(r);
     }
     if (B(m, 0xE7) != 0)
         dtc(8);
@@ -253,7 +253,7 @@ void IVVT_CamMeas_Dispatch(const unsigned *rec)
     } else {
         B(m, 0xE4) = 0;
     }
-    B(m, 0xE3) = Diag_IVVT_SetDTC_d61e(r);
+    B(m, 0xE3) = Diag_DTC_Cam_Dif_IVVT(r);
     r = 0;
     if (!TST(lv_diag_trip_avl_ivvt, 7)) {
         IVVT_CamMeas_Trip();

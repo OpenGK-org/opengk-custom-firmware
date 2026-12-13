@@ -88,7 +88,7 @@ static void dtc(void)
         ZS_U16(dtc_ncpl_6_) &= 0xFFFB;
 }
 
-void Diag_IVVT_Trip_d62c(void)
+void Init_Diag_SLV_IVVT(void)
 {
     _putbit(0, trip, 1);
     _putbit(1, trip, 0);

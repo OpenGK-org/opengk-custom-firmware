@@ -62,7 +62,7 @@ void FuelCut_TrailThrottle(void)
 void FuelPump_Out_3(void)
 {
     relay_on();
-    Diag_MAF_TPS_Ratio_d1be();
+    Reset_Eng_State();
     efp_tmr = c_t_efp;
     Init_CC5_Output();
     Reset_Crk_Sync_Err();
@@ -72,7 +72,7 @@ void FuelPump_Out_3(void)
 void FuelPump_Out_4(void)
 {
     relay_on();
-    Diag_MAF_TPS_Ratio_d1be();
+    Reset_Eng_State();
     if ((state_out_fault & (1U << 13)) && efp_tmr == 0)
         efp_tmr = c_t_efp;
     Diag_DTC_Crk();
@@ -90,7 +90,7 @@ void FuelPump_Out_5(void)
     relay_on();
     max_ecu();
     Init_Msk_Cyl_Tipr();
-    Diag_MAF_TPS_Ratio_d1be();
+    Reset_Eng_State();
     ZS_U16(tmr_trt) = 0;
     stop_temps();
 }

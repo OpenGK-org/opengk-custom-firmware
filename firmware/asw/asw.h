@@ -106,7 +106,7 @@ void Diag_LS_Up_Response(unsigned r8 __attribute__((c166_regparam("R8"))),
 /* cycnr.c */
 void DiagCP_SetActive(void) __asm__("DIAGCP_SETACTIVE");
 void Set_lv_act_diagcps(void) __asm__("SET_LV_ACT_DIAGCPS");
-void Set_lv_act_diagcps_43F8(void) __asm__("SET_LV_ACT_DIAGCPS_43F8");
+void Calc_T_LS_Frq_Diag(void) __asm__("CALC_T_LS_FRQ_DIAG");
 
 /* cyl.c */
 void SeqFuelCut_CylSel(void) __asm__("SEQFUELCUT_CYLSEL");

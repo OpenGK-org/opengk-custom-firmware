@@ -55,7 +55,7 @@ void Set_Out_FuelReq_3(void)
 {
     Reset_MAF_Min_Max();
     Acq_TIA_TCO_Inputs();
-    Diag_Cam_N_Max_d194();
+    Init_Diag_Temp_Stuck();
     Init_N_SP_IS();
     Calc_tam_min_diagcp();
     Set_lv_maf_puls();
@@ -119,7 +119,7 @@ void Set_Out_FuelReq_3(void)
     Acq_TOIL();
     Reset_toil_mes_max_diag();
     IVVT_Task_Group_1();
-    Diag_IVVT_Trip_d62c();
+    Init_Diag_SLV_IVVT();
     Reset_sum_maf_tps_plaus_diag_2();
     Init_GearRatio();
     Calc_ACP_State();
@@ -136,5 +136,5 @@ void Set_Out_FuelReq_3(void)
             _putbit(0, state_out_diag, 13);
     }
     ZS_U16(tmr_efp) = c_t_efp_igk;
-    Diag_MAF_TPS_Ratio_d1be();
+    Reset_Eng_State();
 }

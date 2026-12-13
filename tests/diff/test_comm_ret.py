@@ -4,7 +4,7 @@ Diag_CAN_BusOff: the flag words and P6 random (the relay's pin 6 compared
 afterwards), pwl_dly_ctr 0-2 or random, the delay and test counters 0, 1
 or random, the threshold counter, the battery and ignition voltages
 around their calibrated limits; the DTC record runs as it is on RAM.
-Diag_Lam_Lim_d1cc: the fault words sparse (most runs none of the
+Diag_DTC_P0128: the fault words sparse (most runs none of the
 inhibiting faults), state_th_diag 1 mostly, the coolant temperature
 random, the two minimum tables (equal as calibrated) random.
 The rest: their flag words random.
@@ -79,7 +79,7 @@ def flags(rng):
 
 TESTS = [Case("Diag_CAN_BusOff", bus_off, returns=("P6",), runs=10000),
          Case("Reset_Rly_Main_Diag", bus_off, returns=(), runs=300),
-         Case("Diag_Lam_Lim_d1cc", lam_lim, returns=(), runs=8000),
+         Case("Diag_DTC_P0128", lam_lim, returns=(), runs=8000),
          Case("CCP_Seed", flags, returns=("R4", "R5"), runs=100),
          Case("CCP_Key_Ok_Cal", flags, returns=("R4",), runs=500),
          Case("CCP_Key_Ok_Daq", flags, returns=("R4",), runs=20),

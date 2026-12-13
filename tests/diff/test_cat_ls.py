@@ -94,6 +94,6 @@ def group(rng):
 
 P = ("R6", "R7", "R8", "R9")
 TESTS = [Case("Calc_Cat_Temp_Dly", inputs, returns=(), preserves=P, runs=4000),
-         Case("Set_lv_cam_ad_di_ivvt_b5d8", inputs, returns=(), runs=1000),
+         Case("Select_Lam_Bank", inputs, returns=(), runs=1000),
          Case("LS_Diag_Group_1", group, returns=(), preserves=P, runs=4000),
          Case("LS_Diag_Group_2", group, returns=(), preserves=P, runs=4000)]

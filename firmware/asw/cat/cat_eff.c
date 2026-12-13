@@ -264,6 +264,6 @@ void Diag_Cat_Eff_Main(void)
     SW(0x13A) = d;
 out:
     if (cond() && !TST(cat, 13) && temp_ok())
-        Set_lv_act_diagcps_43F8();
+        Calc_T_LS_Frq_Diag();
     _putbit(!TST(inh, 1), inh, 1);
 }

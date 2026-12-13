@@ -135,7 +135,7 @@ void Calc_AMP_Pred(void)
 {
     Get_IP_Byte_Y_Axis(CAL_AT(ldpm_n_32_ar_red), n_32);
     ZS_U8(pred_fac) = Get_IP_Byte_2D_Table(CAL_AT(ip_pred_fac));
-    Set_lv_cp_set_close_d074();
+    Calc_CP_Close_MAF_Puls();
     Calc_HFM_TimeConst();
 }
 

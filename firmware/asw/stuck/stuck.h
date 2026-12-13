@@ -9,7 +9,7 @@
 void Calc_RBM_TCO_Stuck(void) __asm__("CALC_RBM_TCO_STUCK");
 void ClrBits_state_rbm_tco_stuck(void) __asm__("CLRBITS_STATE_RBM_TCO_STUCK");
 void Reset_state_rbm_tco_stuck(void) __asm__("RESET_STATE_RBM_TCO_STUCK");
-void Set_lv_n_max_isa_err_c903(void) __asm__("SET_LV_N_MAX_ISA_ERR_C903");
+void Set_lv_n_max_isa_err_b12(void) __asm__("SET_LV_N_MAX_ISA_ERR_B12");
 
 /* stuck_toil.c */
 void Calc_RBM_TOil_Stuck(void) __asm__("CALC_RBM_TOIL_STUCK");
