@@ -91,6 +91,7 @@ Confidence levels:
 | P4 | `kwp_cebe`, `kwp_cec0` | Only `CCP_Disconnect` touches them (it clears them). They are not KWP data. | high | **Fixed:** `ccp_cebe`, `ccp_cec0`. Their meaning is still not known. |
 | P5 | `lv_cp_act` bits 2, 3, 4 | CCP uses these bits: bit 2 the region flag, bit 3 "RSW write" (ACTION_SERVICE `13h`), bit 4 "programming ready" (ACTION_SERVICE `12h`). The word has the name of a canister purge bit (see C1). | high | **Fixed:** `flags_fd3a`; `ccp_region_flag`, `ccp_rsw_write`, `ccp_eng_idle`, and the purge's own bits (`cp_hold_lam` … `cp_new`). The words have neutral names by address now; a bit with an A2L name keeps it (an `EQU` member), the others have `BIT` names in `zone_syms.inc`, and the code uses `FLAG`/`PUTFLAG`/`GETFLAG` and the `BIT` symbols. Image and A2L unchanged. |
 | P6 | `CCP_Seed` | It sets `lv_ch` bit 2 each time that it makes a seed. We do not know what bit 2 of this word controls. | low | examine the readers of `lv_ch` bit 2 |
+| P7 | `RSW_Write` (`sys_sub32.a66`) | It accepts targets `082000h`–`087FFFh`, but maps CS2 with `ADDRSEL2 = 0821h`, an 8 KB window (`082000h`–`083FFFh`). Writes at `084000h` and above go to the flash as plain bus writes, which the flash ignores. Tested in the simulator (`5wy19_dev`). | high | document only (ccp.md); a correction (`0803h`, 32 KB at `080000h`, would also cover the boot code at `080000h`–`081FFFh`) needs a decision |
 
 ## OBD services ([obd-services.md](obd-services.md))
 

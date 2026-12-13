@@ -53,7 +53,7 @@ Before `CONNECT`, the ECU answers only `CONNECT` and `TEST` with station address
 | `0E` | BUILD_CHKSUM | see regions | CRC-16, maximum 80h bytes |
 | `0F` | SHORT_UP | see regions | reads 1–5 bytes at an address in the command |
 | `10` | CLEAR_MEMORY | — | not supported (`36h`) |
-| `11` | SELECT_CAL_PAGE | CAL | always accepted |
+| `11` | SELECT_CAL_PAGE | CAL | always accepted, does nothing (see "Calibration pages") |
 | `12` | GET_SEED | — | constant seed |
 | `13` | UNLOCK | — | accepts all keys |
 | `14` | GET_DAQ_SIZE | DAQ | |
@@ -169,7 +169,40 @@ This register maps CS2 at `0x90000`, size 64 KB. Thus, after this, reads and wri
 `CCP_Init_Working_Page` (`comm_build.c`) copies the flash into the RAM at start-up, if `bl_selftest` bit 14 is clear.
 
 **Retail ECUs do not have the CS2 RAM.** Thus, online calibration needs a modified board.
-`SELECT_CAL_PAGE` always gives a positive response. `GET_ACTIVE_CAL_PAGE` always returns `0x90000`.
+
+### Page switching
+
+The firmware does not switch pages.
+`SELECT_CAL_PAGE` does not read the address (`CCP_Cal_Page_Ok` always returns 1), and it does not change `ADDRSEL2`.
+`GET_ACTIVE_CAL_PAGE` always returns `0x90000`.
+After the unlock, the working page stays active until the ECU resets.
+The reference page (the flash) is not available through CCP while CAL is unlocked.
+
+### The CS2 RAM on the development unit
+
+The development unit has a 128 KB SRAM (HY628100B) on CS2.
+Its address lines A0–A16 connect to the CPU's A0–A16. A17 and higher do not connect.
+Thus, each CS2 window reaches one half of the SRAM, which bit A16 of the window's addresses selects:
+
+| `ADDRSEL2` | window | A16 | SRAM half | use in the firmware |
+|---|---|---|---|---|
+| `0904h` | `90000h`–`9FFFFh` | 1 | upper | the working page, after the CAL unlock |
+| `0504h` | `50000h`–`5FFFFh` | 1 | upper | at start-up: the copy of the calibration flash into the working page (about 8 ms) |
+| `0821h` | `82000h`–`83FFFh` | 0 | lower | the RSW (ACTION_SERVICE, below) |
+
+We did a test of this in the simulator with the genuine development firmware (`5wy19_dev` board; its application is the same as ca663057).
+A marker written through one window was visible only through the windows with the same A16.
+
+**A second RAM page at `0x90000` is not possible with `ADDRSEL2` only.**
+All addresses `90000h`–`9FFFFh` have A16 = 1. Thus, the calibration addresses always reach the upper half.
+The lower half is visible only at other addresses (for example, a 128 KB window at `80000h` shows it at `80000h`–`8FFFFh`, over the boot code).
+The 128 KB size is necessary for the RSW: with a 64 KB SRAM, the RSW window would write into the working page (its bytes `2000h`–`3FFFh`).
+
+To get two switchable pages, one of these changes is necessary:
+
+- **Copy:** keep a second page in the lower half, and copy it into the upper half when the tool selects it (about 8 ms for 64 KB). This needs new `SELECT_CAL_PAGE` code, and the lower half is also the RSW area.
+- **Board change:** connect the SRAM's A16 to a free port pin (P4.4 is not used on the 5WY19), not to the CPU's A16. Then a page switch is one pin write. The RSW window follows the pin too.
+- **RAM and flash:** without a hardware change, the firmware can switch between the working page and the reference page: `ADDRSEL2 = 0904h` (RAM) or `FFF0h` (flash). The stock firmware does not do this.
 
 ## SET_S_STATUS: STORE and RESUME
 
@@ -203,8 +236,10 @@ This behaviour stays as it is until the owner decides (see [findings.md](finding
 | `14h` | calls the RSW (reprogramming software) in the external window at `082018h` (`call_to_RSW_from_prog_zone`) |
 | `15h` | compares an ID block (`ccp_id_blocks_2`) and gives the result |
 
-The RSW is code in an external EEPROM. The call occurs only if the signature of the RSW matches.
-Retail ECUs possibly do not have this EEPROM. We did not examine this.
+The RSW is code in the external memory on CS2: on the development unit, the lower half of the SRAM (see above).
+The tool loads it with DNLOAD after `13h`. The call occurs only if the signature of the RSW matches.
+Retail ECUs have no memory on CS2, so the signature never matches.
+`RSW_Write` accepts targets up to `087FFFh`, but the window (`0821h`) is 8 KB: `082000h`–`083FFFh`. Writes at `084000h` and above go to the flash and have no effect (finding P7).
 
 ## Where to find the code
 
