@@ -24,6 +24,7 @@
  * All far. Callers read nothing they leave in registers.
  */
 #include <c166.h>
+#include "tables.h"
 #include <reg167.h>
 #include "zone_syms.h"
 #include "bsw/boot_page.h"
@@ -116,10 +117,10 @@ void KWP_BL_SID_1A_ReadEcuIdentification(void)
         d0 = HW(0x00276UL);
         d1 = HW(0x00278UL);
     } else {
-        a0 = HW(0xA044CUL);
-        a1 = HW(0xA044EUL);
-        d0 = HW(0xA0450UL);
-        d1 = HW(0xA0452UL);
+        a0 = HW(app_if_ecuid_tab_0__addr);
+        a1 = HW(app_if_ecuid_tab_0__addr + 2);
+        d0 = HW(app_if_ecuid_tab_1__addr);
+        d1 = HW(app_if_ecuid_tab_1__addr + 2);
     }
     page = page_of(a0, a1);
     off = a0 & 0x3FFF;
@@ -191,7 +192,7 @@ void KWP_BL_SID_23_ReadMemoryByAddress(void)
         NRC = 0x53;
         return;
     }
-    limit(&l, 0x004C2UL, 0xA0444UL);
+    limit(&l, 0x004C2UL, app_if_rd_mem_regions__addr);
     MEM_REQ = (unsigned)REQ;
     check(&l);
     if (NRC != 0) {
@@ -225,7 +226,7 @@ void KWP_BL_SID_3D_WriteMemoryByAddress(void)
     fmt = REQ[0] & 0xE0;
     LEN_LO = REQ[ASIZE];
     LEN_HI = 0;
-    limit(&l, 0x004DEUL, 0xA0448UL);
+    limit(&l, 0x004DEUL, app_if_wr_mem_regions__addr);
     check(&l);
     if (NRC != 0) {
         if (NRC == 0x22)
@@ -246,10 +247,10 @@ void KWP_BL_SID_3D_WriteMemoryByAddress(void)
             W(flash_src__addr) = (unsigned)REQ;
             W(flash_len__addr) = LEN_LO;
             IEN = 0;
-            ((fn0)FN(0xA046AUL))();
+            ((fn0)FN(app_if_flash_write_pre__addr))();
             ((fn0)FN(0x00286UL))();
             IEN = 1;
-            ((fn0)FN(0xA0476UL))();
+            ((fn0)FN(app_if_flash_write_post__addr))();
             if (_getbit(bl_mode_status_flags, 7))
                 MSG_LEN = 1;
             else

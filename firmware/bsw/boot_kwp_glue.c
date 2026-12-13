@@ -20,6 +20,7 @@
  * ?KWP_Req_Mem_Addr's R4:R5 (no caller).
  */
 #include <c166.h>
+#include "tables.h"
 #include "zone_syms.h"
 #include "bsw/boot.h"
 #include "bsw/boot_page.h"
@@ -65,7 +66,7 @@ typedef void (*fn3)(unsigned, unsigned, unsigned);
 void KWP_Session_ResetToDefault(void)
 {
     if (!IN_BOOT) {
-        ((fn0)FN(0xA0414UL))();
+        ((fn0)FN(app_if_kwp_session_reset__addr))();
         return;
     }
     _putbit(1, kwp_comms_flags, 9);
@@ -102,11 +103,11 @@ void KWP_Setup_CommChannels(unsigned ch)
         return;
     }
     _putbit(0, kwp_comms_flags, 15);
-    if ((unsigned long)HANDLE_TX == ((fn2l)FN(0xA0418UL))(0, 0))
+    if ((unsigned long)HANDLE_TX == ((fn2l)FN(app_if_commobj_handle__addr))(0, 0))
         HANDLE_TX = 0;
-    if ((unsigned long)HANDLE_RX == ((fn2l)FN(0xA0418UL))(1, 0))
+    if ((unsigned long)HANDLE_RX == ((fn2l)FN(app_if_commobj_handle__addr))(1, 0))
         HANDLE_RX = 1;
-    else if ((unsigned long)HANDLE_RX == ((fn2l)FN(0xA0418UL))(2, 0))
+    else if ((unsigned long)HANDLE_RX == ((fn2l)FN(app_if_commobj_handle__addr))(2, 0))
         HANDLE_RX = 2;
     if (_getbit(kwp_comms_flags, 11)) {
         CommObj_SetPendingByHandle(HANDLE_TX);
@@ -125,7 +126,7 @@ void KWP_ServiceTable_Dispatch(unsigned off, unsigned page, unsigned a0, unsigne
 
     NRC = 0x11;
     if (a0 | a1)
-        ((fn2)FN(0xA0410UL))(a0, a1);
+        ((fn2)FN(app_if_kwp_dispatch__addr))(a0, a1);
     if (_getbit(kwp_comms_flags, 15)) {
         _putbit(0, kwp_comms_flags, 15);
         return;
@@ -159,7 +160,7 @@ static void tx_data(unsigned buf)
     if (IN_BOOT)
         CommObj_Tp_SetTxData(HANDLE_TX, buf, BUF_LIMIT);
     else
-        ((fn3)FN(0xA043CUL))(HANDLE_TX, buf, BUF_LIMIT);
+        ((fn3)FN(app_if_tp_set_tx_data__addr))(HANDLE_TX, buf, BUF_LIMIT);
 }
 
 /* a request in a session (kwp_prog_flags bit 9: one is under way; 13: it
@@ -228,13 +229,13 @@ void KWP_Process_Request(unsigned a0, unsigned a1)
                 }
                 if (IN_BOOT) {
                     if (!IN_BOOT)
-                        ((fn0)FN(0xA0420UL))();
+                        ((fn0)FN(app_if_kwp_hook_pre__addr))();
                     CommObj_ClearPendingFlagByHandle(0);
                     CommObj_ClearPendingFlagByHandle(2);
                     if (!IN_BOOT)
-                        ((fn0)FN(0xA0424UL))();
+                        ((fn0)FN(app_if_kwp_hook_post__addr))();
                 } else
-                    ((fn3)FN(0xA041CUL))(2, 0, 0);
+                    ((fn3)FN(app_if_kwp_set_pending__addr))(2, 0, 0);
             }
         }
         CLR_PROG(11);
@@ -244,7 +245,7 @@ void KWP_Process_Request(unsigned a0, unsigned a1)
         if (IN_BOOT)
             CommObj_Tp_Send(HANDLE_TX, RESP_LEN, 0);
         else
-            ((fn3)FN(0xA0434UL))(HANDLE_TX, RESP_LEN, 0);
+            ((fn3)FN(app_if_tp_send__addr))(HANDLE_TX, RESP_LEN, 0);
         CLR_PROG(15);
     }
 }

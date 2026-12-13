@@ -24,6 +24,7 @@
  * erase) or R4.
  */
 #include <c166.h>
+#include "tables.h"
 #include "zone_syms.h"
 #include "bsw/boot.h"
 
@@ -196,7 +197,7 @@ void KWP_BL_SID_31_StartRoutineByLocalId(void)
             return;
         }
         if (!IN_BOOT) {
-            ((fn0)FN(0xA045EUL))();
+            ((fn0)FN(app_if_bl_entry__addr))();
             if (B(bl_entry_refused__addr) != 0) {
                 CLR_KC(11);
                 NRC = 0x22;

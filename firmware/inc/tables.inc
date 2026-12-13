@@ -66,3 +66,39 @@ kwp_local_regions            EQU  0A28FAH
 ; the KWP service tables' descriptors, on CAN and on K-Line (docs/firmware/kwp-dispatcher.md)
 kwp_can_svc_table            EQU  0A2A4AH
 kwp_kline_svc_table          EQU  0A2A56H
+; the application's interface table for the bootloader (asw/sys/sys_spin.a66): a far pointer
+; (offset, segment) or a data word pair per slot; the bootloader's C reads them by these names
+app_if_kwp_dispatch          EQU  0A0410H
+app_if_kwp_session_reset     EQU  0A0414H
+app_if_commobj_handle        EQU  0A0418H
+app_if_kwp_set_pending       EQU  0A041CH
+app_if_kwp_hook_pre          EQU  0A0420H
+app_if_kwp_hook_post         EQU  0A0424H
+app_if_mbx_status            EQU  0A0428H
+app_if_set_pending_by_handle EQU  0A042CH
+app_if_tp_submit_segment     EQU  0A0430H
+app_if_tp_send               EQU  0A0434H
+app_if_clear_pending         EQU  0A0438H
+app_if_tp_set_tx_data        EQU  0A043CH
+app_if_bl_entry_prep         EQU  0A0440H
+app_if_rd_mem_regions        EQU  0A0444H
+app_if_wr_mem_regions        EQU  0A0448H
+app_if_ecuid_tab_0           EQU  0A044CH
+app_if_ecuid_tab_1           EQU  0A0450H
+app_if_app_main              EQU  0A045AH
+app_if_bl_entry              EQU  0A045EH
+app_if_flash_hook_pre        EQU  0A0462H
+app_if_flash_hook_post       EQU  0A0466H
+app_if_flash_write_pre       EQU  0A046AH
+app_if_init_adc              EQU  0A046EH
+app_if_nvm_write             EQU  0A0472H
+app_if_flash_write_post      EQU  0A0476H
+app_if_stop_outputs          EQU  0A047AH
+app_if_can2_rx_read          EQU  0A047EH
+app_if_can2_tx_setup         EQU  0A0482H
+app_if_can2_poll             EQU  0A0486H
+app_if_reserved_0            EQU  0A048AH
+app_if_reserved_1            EQU  0A048EH
+app_if_reserved_2            EQU  0A0492H
+app_if_redund_blk_a          EQU  0A049AH
+app_if_redund_blk_b          EQU  0A04BEH

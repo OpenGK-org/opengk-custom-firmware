@@ -27,6 +27,7 @@
  * GetStatusClass, nothing after the others.
  */
 #include <c166.h>
+#include "tables.h"
 #include "zone_syms.h"
 #include "bsw/boot.h"
 #include "bsw/boot_page.h"
@@ -171,7 +172,7 @@ unsigned char KWP_CommObj_GetStatusClass(unsigned h)
     if (IN_BOOT)
         CommObj_ReadMailboxStatus((unsigned char)h, st);
     else
-        ((fn2)FN(0xA0428UL))((unsigned char)h, (unsigned)st);
+        ((fn2)FN(app_if_mbx_status__addr))((unsigned char)h, (unsigned)st);
     switch (st[2]) {
     case 7:
         return 1;
@@ -209,7 +210,7 @@ void KWP_Comm_ResetRxChannels(unsigned ch)
         SET_COMMS(8);
     if (!IN_BOOT) {
         for (h = 0; h < 3; h++)
-            ((fn1)FN(0xA0438UL))(((fn2c)FN(0xA0418UL))(h, 0));
+            ((fn1)FN(app_if_clear_pending__addr))(((fn2c)FN(app_if_commobj_handle__addr))(h, 0));
     } else {
         CommObj_ClearPendingFlagByHandle(0);
         CommObj_ClearPendingFlagByHandle(1);
@@ -227,7 +228,7 @@ void KWP_OnRxFirstFrame(unsigned ch)
     if (IN_BOOT)
         CommObj_SetPendingByHandle(2);
     else
-        ((fn3)FN(0xA041CUL))(1, 0, 0);
+        ((fn3)FN(app_if_kwp_set_pending__addr))(1, 0, 0);
     CLR_COMMS(8);
     CLR_PROG(12);
     if (timed_out())
@@ -263,8 +264,8 @@ void KWP_OnRequestReceived(unsigned h)
             CommObj_SetPendingByHandle(0);
             CommObj_SetPendingByHandle(2);
         } else {
-            ((fn4)FN(0xA0430UL))((unsigned char)h, 0, kwp_msg_len__addr, BUF_LIMIT);
-            ((fn3)FN(0xA041CUL))(0, 0, 0);
+            ((fn4)FN(app_if_tp_submit_segment__addr))((unsigned char)h, 0, kwp_msg_len__addr, BUF_LIMIT);
+            ((fn3)FN(app_if_kwp_set_pending__addr))(0, 0, 0);
         }
     }
     REC_FMT = REQ[-1];
@@ -296,7 +297,7 @@ void KWP_Response_Flush(unsigned close, unsigned r13)
     if (IN_BOOT)
         CommObj_Tp_SetTxData(HANDLE_TX, 0xE558U, BUF_LIMIT);
     else
-        ((fn3)FN(0xA043CUL))(HANDLE_TX, 0xE558U, BUF_LIMIT);
+        ((fn3)FN(app_if_tp_set_tx_data__addr))(HANDLE_TX, 0xE558U, BUF_LIMIT);
     if (COMMS(11) && (unsigned char)close == 0)
         return;
     CLR_PROG(9);
@@ -306,11 +307,11 @@ void KWP_Response_Flush(unsigned close, unsigned r13)
         SET_COMMS(8);
     if (IN_BOOT) {
         if (!IN_BOOT)
-            ((fn0)FN(0xA0420UL))();
+            ((fn0)FN(app_if_kwp_hook_pre__addr))();
         CommObj_ClearPendingFlagByHandle(0);
         CommObj_ClearPendingFlagByHandle(2);
         if (!IN_BOOT)
-            ((fn0)FN(0xA0424UL))();
+            ((fn0)FN(app_if_kwp_hook_post__addr))();
     } else
-        ((fn3)FN(0xA041CUL))(2, 0, 0);
+        ((fn3)FN(app_if_kwp_set_pending__addr))(2, 0, 0);
 }

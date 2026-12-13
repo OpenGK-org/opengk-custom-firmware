@@ -16,6 +16,7 @@
  * All far. Callers read nothing they leave in registers.
  */
 #include <c166.h>
+#include "tables.h"
 #include "zone_syms.h"
 #include "bsw/boot.h"
 
@@ -39,7 +40,7 @@ void BL_CAN2_Poll_Dispatch(unsigned co, unsigned char *out)
     if (IN_BOOT)
         BL_CAN2_Poll_Status();
     else
-        ((fn0)FN(0xA0486UL))();
+        ((fn0)FN(app_if_can2_poll__addr))();
     *out = B(0xC194U);
 }
 
@@ -51,7 +52,7 @@ void BL_CAN2_Tx_Dispatch(unsigned co, unsigned len, unsigned id)
     if (IN_BOOT)
         BL_CAN2_Tx_SetupMsgObj();
     else
-        ((fn0)FN(0xA0482UL))();
+        ((fn0)FN(app_if_can2_tx_setup__addr))();
 }
 
 void BL_CAN2_Rx_Dispatch(unsigned co, unsigned id, unsigned *data, unsigned char *dlc)
@@ -61,7 +62,7 @@ void BL_CAN2_Rx_Dispatch(unsigned co, unsigned id, unsigned *data, unsigned char
     if (IN_BOOT)
         BL_CAN2_Rx_ReadMsgObj();
     else
-        ((fn0)FN(0xA047EUL))();
+        ((fn0)FN(app_if_can2_rx_read__addr))();
     data[1] = W(bl_can2_rx_dataword1__addr);
     data[0] = W(bl_can2_rx_dataword0__addr);
     *dlc = B(0xC195U);

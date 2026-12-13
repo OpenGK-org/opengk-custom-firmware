@@ -19,6 +19,7 @@
  * touch: the difftest checks R15 is preserved.
  */
 #include <c166.h>
+#include "tables.h"
 #include "bsw/boot.h"
 
 unsigned char _near BL_read_triple_redundant_block(const unsigned char _huge *src, unsigned char *dst,
@@ -92,8 +93,8 @@ unsigned char _near BL_compare_block_mirror_masked(const unsigned char *p, unsig
 }
 
 #define BLK0 0x03FE8UL                  /* page 0 */
-#define PTR1 HL(0xA049AUL)              /* the application's block pointers */
-#define PTR2 HL(0xA04BEUL)
+#define PTR1 HL(app_if_redund_blk_a__addr)              /* the application's block pointers */
+#define PTR2 HL(app_if_redund_blk_b__addr)
 #define RAM0 ((unsigned char *)0xC000U)
 #define RAM1 ((unsigned char *)0xC010U)
 #define RAM2 ((unsigned char *)0xC020U)

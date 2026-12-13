@@ -14,6 +14,15 @@ $INCLUDE (zone_syms.inc)
 $INCLUDE (boot_syms.inc)
 
 PUBLIC  SpinHalt_a040c
+PUBLIC  app_if_app_main, app_if_bl_entry, app_if_bl_entry_prep, app_if_can2_poll
+PUBLIC  app_if_can2_rx_read, app_if_can2_tx_setup, app_if_clear_pending, app_if_commobj_handle
+PUBLIC  app_if_ecuid_tab_0, app_if_ecuid_tab_1, app_if_flash_hook_post, app_if_flash_hook_pre
+PUBLIC  app_if_flash_write_post, app_if_flash_write_pre, app_if_init_adc, app_if_kwp_dispatch
+PUBLIC  app_if_kwp_hook_post, app_if_kwp_hook_pre, app_if_kwp_session_reset, app_if_kwp_set_pending
+PUBLIC  app_if_mbx_status, app_if_nvm_write, app_if_rd_mem_regions, app_if_redund_blk_a
+PUBLIC  app_if_redund_blk_b, app_if_reserved_0, app_if_reserved_1, app_if_reserved_2
+PUBLIC  app_if_set_pending_by_handle, app_if_stop_outputs, app_if_tp_send, app_if_tp_set_tx_data
+PUBLIC  app_if_tp_submit_segment, app_if_wr_mem_regions
 EXTERN  Prepare_BL_Entry:NEAR, NVM_Write_Hooked:NEAR, Resume_After_Flash:NEAR, App_Main:NEAR
 EXTERN  Stop_All_Outputs:NEAR, KWP_CommObj_SetPending:NEAR, KWP_Session_Reset:NEAR, KWP_App_Service_Dispatch:NEAR
 EXTERN  App_CAN2_Tx_SetupMsgObj:NEAR, App_CAN2_Rx_ReadMsgObj:NEAR, App_CAN2_Poll_Status:NEAR, Nop_BL_Hook:NEAR
@@ -26,45 +35,85 @@ S_A040C SECTION CODE AT 0A040CH
 SpinHalt_a040c:
         JMPS SEG SpinHalt_a040c, SOF SpinHalt_a040c
 
+app_if_kwp_dispatch:
         DW      SOF KWP_App_Service_Dispatch, SEG KWP_App_Service_Dispatch          ; 0xA0410
+app_if_kwp_session_reset:
         DW      SOF KWP_Session_Reset, SEG KWP_Session_Reset          ; 0xA0414
+app_if_commobj_handle:
         DW      SOF Pass_0_To_2, SEG Pass_0_To_2          ; 0xA0418
+app_if_kwp_set_pending:
         DW      SOF KWP_CommObj_SetPending, SEG KWP_CommObj_SetPending          ; 0xA041C
+app_if_kwp_hook_pre:
         DW      SOF Nop_KWP_Hook_Pre, SEG Nop_KWP_Hook_Pre          ; 0xA0420
+app_if_kwp_hook_post:
         DW      SOF Nop_KWP_Hook_Post, SEG Nop_KWP_Hook_Post          ; 0xA0424
         ; the bootloader's communication-object entry points
+app_if_mbx_status:
         DW      SOF CommObj_ReadMailboxStatus, SEG CommObj_ReadMailboxStatus          ; 0xA0428
+app_if_set_pending_by_handle:
         DW      SOF CommObj_SetPendingByHandle, SEG CommObj_SetPendingByHandle          ; 0xA042C
+app_if_tp_submit_segment:
         DW      SOF CommObj_Tp_SubmitSegment, SEG CommObj_Tp_SubmitSegment          ; 0xA0430
+app_if_tp_send:
         DW      SOF CommObj_Tp_Send, SEG CommObj_Tp_Send          ; 0xA0434
+app_if_clear_pending:
         DW      SOF CommObj_ClearPendingFlagByHandle, SEG CommObj_ClearPendingFlagByHandle          ; 0xA0438
+app_if_tp_set_tx_data:
         DW      SOF CommObj_Tp_SetTxData, SEG CommObj_Tp_SetTxData          ; 0xA043C
+app_if_bl_entry_prep:
         DW      SOF Prepare_BL_Entry, SEG Prepare_BL_Entry          ; 0xA0440
-        DB      0FAH,028H,028H,000H,00AH,029H,028H,000H
-        ; KWP BL ReadEcuId descriptor-table pointer 0
-        DB      0B6H,01BH
-        ; KWP BL ReadEcuId descriptor-table pointer 1
-        DB      00AH,000H
-        DB      0DAH,01BH,00AH,000H,0FEH,0FDH,0DEH,0E7H,0FEH,0D7H
+; the region tables of 23H ReadMemoryByAddress and 3DH WriteMemoryByAddress (page:offset of
+; their descriptor: table page:offset and count)
+app_if_rd_mem_regions:
+        DB      0FAH,028H,028H,000H
+app_if_wr_mem_regions:
+        DB      00AH,029H,028H,000H
+; the record tables of 1AH ReadEcuIdentification (linear addresses)
+app_if_ecuid_tab_0:
+        DB      0B6H,01BH,00AH,000H
+app_if_ecuid_tab_1:
+        DB      0DAH,01BH,00AH,000H
+        DB      0FEH,0FDH,0DEH,0E7H,0FEH,0D7H
+app_if_app_main:
         DW      SOF App_Main, SEG App_Main          ; 0xA045A
+app_if_bl_entry:
         DW      SOF Prepare_BL_Entry, SEG Prepare_BL_Entry          ; 0xA045E
+app_if_flash_hook_pre:
         DW      SOF Nop_Flash_Hook_Pre, SEG Nop_Flash_Hook_Pre          ; 0xA0462
+app_if_flash_hook_post:
         DW      SOF Nop_Flash_Hook_Post, SEG Nop_Flash_Hook_Post          ; 0xA0466
+app_if_flash_write_pre:
         DW      SOF Reset_ADCIC, SEG Reset_ADCIC          ; 0xA046A
+app_if_init_adc:
         DW      SOF Init_ADC, SEG Init_ADC          ; 0xA046E
+app_if_nvm_write:
         DW      SOF NVM_Write_Hooked, SEG NVM_Write_Hooked          ; 0xA0472
+app_if_flash_write_post:
         DW      SOF Resume_After_Flash, SEG Resume_After_Flash          ; 0xA0476
+app_if_stop_outputs:
         DW      SOF Stop_All_Outputs, SEG Stop_All_Outputs          ; 0xA047A
+app_if_can2_rx_read:
         DW      SOF App_CAN2_Rx_ReadMsgObj, SEG App_CAN2_Rx_ReadMsgObj          ; 0xA047E
+app_if_can2_tx_setup:
         DW      SOF App_CAN2_Tx_SetupMsgObj, SEG App_CAN2_Tx_SetupMsgObj          ; 0xA0482
+app_if_can2_poll:
         DW      SOF App_CAN2_Poll_Status, SEG App_CAN2_Poll_Status          ; 0xA0486
+app_if_reserved_0:
         DW      SOF Nop_BL_Hook, SEG Nop_BL_Hook          ; 0xA048A
+app_if_reserved_1:
         DW      SOF Nop_BL_Hook, SEG Nop_BL_Hook          ; 0xA048E
+app_if_reserved_2:
         DW      SOF Nop_BL_Hook, SEG Nop_BL_Hook          ; 0xA0492
-        DB      052H,000H,00AH,000H,068H,000H,00AH,000H,0FFH,0FFH
+; the redundant blocks' pointers (linear) that the bootloader's start check reads
+; (BL_load_verify_redundant_blocks): 0A0052H, 0A0068H; then 090000H, 09004CH, 09000CH, 090010H
+        DB      052H,000H,00AH,000H
+app_if_redund_blk_a:
+        DB      068H,000H,00AH,000H
         DB      0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH
-        DB      0FFH,0FFH,000H,000H,009H,000H,04CH,000H,009H,000H,00CH,000H,009H,000H,010H,000H
-        DB      009H,000H
+        DB      0FFH,0FFH,0FFH,0FFH
+        DB      000H,000H,009H,000H,04CH,000H,009H,000H,00CH,000H,009H,000H
+app_if_redund_blk_b:
+        DB      010H,000H,009H,000H
 
 S_A040C ENDS
         END

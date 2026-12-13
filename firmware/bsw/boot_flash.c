@@ -24,6 +24,7 @@
  * the application's hooks, bare RETS).
  */
 #include <c166.h>
+#include "tables.h"
 #include <reg167.h>
 #include "zone_syms.h"
 #include "bsw/boot.h"
@@ -202,14 +203,14 @@ static void run_driver(const unsigned char _huge *img, unsigned n)
     for (k = 0; k < t; k++)
         TAIL_RAM[k] = IMG_RETS[k];
     if (!_getbit(bl_mode_status_flags, 5))
-        ((fn0)FN(0xA0462UL))();
+        ((fn0)FN(app_if_flash_hook_pre__addr))();
     WDTCON = 0xCD01;
     _srvwdt();
     /* the erase routine doesn't save R9 (the asm callers saved R6-R9) */
     __asm__ volatile("CALLS 0, 0C000H" ::: "r1", "r2", "r3", "r4", "r5", "r9", "r10", "r11", "r12", "r13",
                      "r14", "r15", "memory");
     if (!_getbit(bl_mode_status_flags, 5))
-        ((fn0)FN(0xA0466UL))();
+        ((fn0)FN(app_if_flash_hook_post__addr))();
     for (k = 0; k < t; k++)
         TAIL_RAM[k] = 0;
     for (k = 0; k < n; k++)

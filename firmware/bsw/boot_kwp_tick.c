@@ -31,6 +31,7 @@
  * Far; callers read nothing they leave.
  */
 #include <c166.h>
+#include "tables.h"
 #include "zone_syms.h"
 #include "bsw/boot.h"
 #include "bsw/boot_page.h"
@@ -189,7 +190,7 @@ static void between(void)
 {
     unsigned t;
 
-    app_hook(0xA0420UL);
+    app_hook(app_if_kwp_hook_pre__addr);
     t = KC(9) ? 0 : TIMER;
     if (PC(9) && t > 0x15) {
         if (PC(7))
@@ -204,7 +205,7 @@ static void between(void)
         }
     }
     _putbit(PC(14), bl_prog_comm_flags, 15);
-    app_hook(0xA0424UL);
+    app_hook(app_if_kwp_hook_post__addr);
 }
 
 /* the K-line's receive: a byte read into a stack word and dropped, both
@@ -300,7 +301,7 @@ void KWP_Session_Tick(unsigned a0, unsigned a1)
     CLR_PC(14);
     CLR_PC(1);
     if (REQ_WR != REQ_RD) {                 /* the checksum wrong: the request dropped */
-        app_hook(0xA0420UL);
+        app_hook(app_if_kwp_hook_pre__addr);
         if (PC(13))
             REQ = COPY_PTR;
         else {
@@ -314,7 +315,7 @@ void KWP_Session_Tick(unsigned a0, unsigned a1)
         CLR_PC(15);
         CLR_PC(5);
         SET_KC(10);
-        app_hook(0xA0424UL);
+        app_hook(app_if_kwp_hook_post__addr);
         goto deferred;
     }
     fmt = SID_BYTE;
@@ -326,7 +327,7 @@ void KWP_Session_Tick(unsigned a0, unsigned a1)
     pci = PCI & 0xC0;
     if (!(pci == 0 || (pci == 0x80 && HDR_TGT == 0x11) || (pci == 0xC0 && HDR_TGT == 0x10)
           || ((pci == 0x40 || pci == 0xC0) && HDR_TGT == 0xFF))) {
-        app_hook(0xA0420UL);                /* not for this ECU (11H physical, 10H functional, FFH): dropped */
+        app_hook(app_if_kwp_hook_pre__addr);                /* not for this ECU (11H physical, 10H functional, FFH): dropped */
         session_baud();
         if (PC(13))
             REQ = COPY_PTR;
@@ -337,7 +338,7 @@ void KWP_Session_Tick(unsigned a0, unsigned a1)
             SET_KC(8);
         }
         SET_KC(10);
-        app_hook(0xA0424UL);
+        app_hook(app_if_kwp_hook_post__addr);
         goto deferred;
     }
     if (PC(6)) {
@@ -373,13 +374,13 @@ void KWP_Session_Tick(unsigned a0, unsigned a1)
     }
     if (KC(11))
         goto deferred;
-    app_hook(0xA0420UL);
+    app_hook(app_if_kwp_hook_pre__addr);
     session_baud();
     SET_KC(9);
     SET_KC(8);
     REQ = BUF_BASE;
     CLR_PC(15);
-    app_hook(0xA0424UL);
+    app_hook(app_if_kwp_hook_post__addr);
 deferred:
     if (!KC(10)) {
         BL_Prog_DeferredResponse_SM();
@@ -428,7 +429,7 @@ responding:
     }
     CLR_KC(10);
     if (!KC(11)) {
-        app_hook(0xA0420UL);
+        app_hook(app_if_kwp_hook_pre__addr);
         session_baud();
         SET_KC(9);
         SET_KC(8);

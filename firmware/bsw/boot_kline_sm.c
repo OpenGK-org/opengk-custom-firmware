@@ -39,6 +39,7 @@
  * Far; callers read nothing it leaves.
  */
 #include <c166.h>
+#include "tables.h"
 #include "zone_syms.h"
 #include "bsw/boot.h"
 
@@ -172,7 +173,7 @@ void BL_Kline_KwpProtocol_SM(void)
             CommObj_SetPendingByHandle(1);
             CommObj_SetPendingByHandle(2);
         } else
-            ((fn3l)FN(0xA041CUL))(4, 0, 0);
+            ((fn3l)FN(app_if_kwp_set_pending__addr))(4, 0, 0);
         _putbit(1, bl_prog_comm_flags, 3);
         _putbit(1, bl_prog_comm_flags, 7);
         _putbit(1, bl_prog_comm_flags, 9);

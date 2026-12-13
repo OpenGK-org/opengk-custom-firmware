@@ -55,34 +55,34 @@ The **functions** can move. The linker then writes their new addresses into the 
 The bootloader is a different link unit. It cannot use the names of the application,
 so it must use the fixed slot addresses.
 
-The bootloader C code uses these slots as numbers, for example `FN(0xA0434UL)`.
-This is a problem, because the numbers do not tell you which function the slot holds
-(see [findings](findings.md) K17).
+Each slot has a label in `sys_spin.a66` and a name in `inc/tables.inc` (`app_if_*`).
+The bootloader C code uses these names, for example `FN(app_if_tp_send__addr)`.
+The build makes sure that each name in `tables.inc` agrees with its label.
 
-| slot | function in this image | the bootloader uses it for |
-|---|---|---|
-| `0xA0410` | `KWP_App_Service_Dispatch` | the application service tables |
-| `0xA0414` | `KWP_Session_Reset` | return to the default session |
-| `0xA0418` | `Pass_0_To_2` | find the CAN channel handles |
-| `0xA041C` | `KWP_CommObj_SetPending` | mark a CAN channel pending |
-| `0xA0420`, `0xA0424` | `Nop_KWP_Hook_Pre`, `Nop_KWP_Hook_Post` | hooks around a session end (empty) |
-| `0xA0428` | `CommObj_ReadMailboxStatus` | transport layer |
-| `0xA042C` | `CommObj_SetPendingByHandle` | transport layer |
-| `0xA0430` | `CommObj_Tp_SubmitSegment` | transport layer |
-| `0xA0434` | `CommObj_Tp_Send` | transport layer: send a response |
-| `0xA0438` | `CommObj_ClearPendingFlagByHandle` | transport layer |
-| `0xA043C` | `CommObj_Tp_SetTxData` | transport layer: set the response buffer |
-| `0xA0440`, `0xA045E` | `Prepare_BL_Entry` | before the bootloader takes control |
-| `0xA0444`–`0xA0459` | data | pointers to the ReadEcuIdentification tables |
-| `0xA045A` | `App_Main` | the start of the application |
-| `0xA0462`, `0xA0466` | `Nop_Flash_Hook_Pre`, `Nop_Flash_Hook_Post` | hooks around the flash driver (empty) |
-| `0xA046A` | `Reset_ADCIC` | before a flash write |
-| `0xA046E` | `Init_ADC` | not examined yet |
-| `0xA0472` | `NVM_Write_Hooked` | not examined yet |
-| `0xA0476` | `Resume_After_Flash` | after a flash write |
-| `0xA047A` | `Stop_All_Outputs` | stop the outputs |
-| `0xA047E`–`0xA0486` | `App_CAN2_Rx_ReadMsgObj`, `App_CAN2_Tx_SetupMsgObj`, `App_CAN2_Poll_Status` | the CAN driver |
-| `0xA048A`–`0xA0492` | `Nop_BL_Hook` | not used (empty) |
+| slot | name | function in this image | the bootloader uses it for |
+|---|---|---|---|
+| `0xA0410` | `app_if_kwp_dispatch` | `KWP_App_Service_Dispatch` | the application service tables |
+| `0xA0414` | `app_if_kwp_session_reset` | `KWP_Session_Reset` | return to the default session |
+| `0xA0418` | `app_if_commobj_handle` | `Pass_0_To_2` | find the CAN channel handles |
+| `0xA041C` | `app_if_kwp_set_pending` | `KWP_CommObj_SetPending` | mark a CAN channel pending |
+| `0xA0420`, `0xA0424` | `app_if_kwp_hook_pre`, `app_if_kwp_hook_post` | `Nop_KWP_Hook_Pre`, `Nop_KWP_Hook_Post` | hooks around a session end (empty) |
+| `0xA0428` | `app_if_mbx_status` | `CommObj_ReadMailboxStatus` | transport layer |
+| `0xA042C` | `app_if_set_pending_by_handle` | `CommObj_SetPendingByHandle` | transport layer |
+| `0xA0430` | `app_if_tp_submit_segment` | `CommObj_Tp_SubmitSegment` | transport layer |
+| `0xA0434` | `app_if_tp_send` | `CommObj_Tp_Send` | transport layer: send a response |
+| `0xA0438` | `app_if_clear_pending` | `CommObj_ClearPendingFlagByHandle` | transport layer |
+| `0xA043C` | `app_if_tp_set_tx_data` | `CommObj_Tp_SetTxData` | transport layer: set the response buffer |
+| `0xA0440`, `0xA045E` | `app_if_bl_entry_prep`, `app_if_bl_entry` | `Prepare_BL_Entry` | before the bootloader takes control |
+| `0xA0444`–`0xA0459` | `app_if_rd_mem_regions` | data | pointers to the ReadEcuIdentification tables |
+| `0xA045A` | `app_if_app_main` | `App_Main` | the start of the application |
+| `0xA0462`, `0xA0466` | `app_if_flash_hook_pre`, `app_if_flash_hook_post` | `Nop_Flash_Hook_Pre`, `Nop_Flash_Hook_Post` | hooks around the flash driver (empty) |
+| `0xA046A` | `app_if_flash_write_pre` | `Reset_ADCIC` | before a flash write |
+| `0xA046E` | `app_if_init_adc` | `Init_ADC` | not examined yet |
+| `0xA0472` | `app_if_nvm_write` | `NVM_Write_Hooked` | not examined yet |
+| `0xA0476` | `app_if_flash_write_post` | `Resume_After_Flash` | after a flash write |
+| `0xA047A` | `app_if_stop_outputs` | `Stop_All_Outputs` | stop the outputs |
+| `0xA047E`–`0xA0486` | `app_if_can2_rx_read`, `app_if_can2_poll` | `App_CAN2_Rx_ReadMsgObj`, `App_CAN2_Tx_SetupMsgObj`, `App_CAN2_Poll_Status` | the CAN driver |
+| `0xA048A`–`0xA0492` | `app_if_reserved_0`, `app_if_reserved_2` | `Nop_BL_Hook` | not used (empty) |
 
 ## Two transports, two pairs of tables
 

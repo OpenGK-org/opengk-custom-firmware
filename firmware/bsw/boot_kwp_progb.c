@@ -22,6 +22,7 @@
  * Far; callers read RL4 after the routine, nothing after 20H.
  */
 #include <c166.h>
+#include "tables.h"
 #include "zone_syms.h"
 #include "bsw/boot.h"
 #include "bsw/boot_page.h"
@@ -231,7 +232,7 @@ unsigned char BL_Routine_VerifyAndRunMTOS(void)
     if (crc != HW(0x0C000UL))
         return 1;
     if (!IN_BOOT)
-        ((fn0)FN(0xA047AUL))();
+        ((fn0)FN(app_if_stop_outputs__addr))();
     ((fn0)0x0000C014UL)();
     return 0;
 }
