@@ -17,7 +17,8 @@ We do not change the code before we record the problem there.
 | foundations | [maps-and-runtime.md](maps-and-runtime.md): calibration access, axes, interpolation, A2L layout | written |
 | | `nvm-and-adaptations.md` | planned |
 | engine position, sensors | [crank-cam-sync.md](crank-cam-sync.md): the 60−2 wheel, synchronisation, speed, limp-home | written |
-| | `air-path-and-load.md`, `ivvt.md` | planned |
+| | [air-path-and-load.md](air-path-and-load.md): MAF, manifold model, load, throttle, engine states | written |
+| | `ivvt.md` | planned |
 | combustion | `fuel-injection.md`, `lambda-control.md`, `ignition-and-knock.md`, `torque-structure.md`, `idle-speed.md` | planned |
 | emissions, OBD monitors | `evap-purge.md`, `catalyst-monitor.md`, `misfire-detection.md`, `dtc-manager.md` | planned |
 | communication | [kwp-dispatcher.md](kwp-dispatcher.md) | written |

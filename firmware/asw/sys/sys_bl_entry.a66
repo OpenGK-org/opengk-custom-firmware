@@ -1,4 +1,4 @@
-; asw/maf/maf_s632.a66
+; asw/sys/sys_bl_entry.a66 (was asw/maf/maf_s632.a66)
 ; The program session's exit (an entry of the bootloader's table at 0A0440H, Phase 4). The MAF
 ; trim, its NVM record and the output test are C since 2026-12-05 (maf_trim.c).
 $MOD167
@@ -9,7 +9,7 @@ $INCLUDE (zone_syms.inc)
 PUBLIC  Prepare_BL_Entry
 EXTERN  Stop_All_Outputs:NEAR
 
-S_MAF_S632 SECTION CODE
+S_SYS_BL_ENTRY SECTION CODE
 
 ; ======== Prepare_BL_Entry  (@0xde05a) ========
         ; ------------------------------------------------------------
@@ -35,5 +35,5 @@ L_DE07A:                 ; 0xde07a
         MOVB bl_entry_refused,RL4
         RETS
 
-S_MAF_S632 ENDS
+S_SYS_BL_ENTRY ENDS
         END
