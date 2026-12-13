@@ -42,13 +42,13 @@ void Can2_Drv_Setup_Objects(void)
     volatile unsigned char *o = (volatile unsigned char *)0xEE10U;
     unsigned char i;
 
-    C2W(0xEE00) = 0x074B;
-    C2W(0xEE04) = 0x3601;
-    C2W(0xEE06) = 0xFFFF;
-    C2W(0xEE08) = 0xFFFF;
-    C2W(0xEE0A) = 0xFFFF;
-    C2W(0xEE0C) = 0xFFFF;
-    C2W(0xEE0E) = 0xFFFF;
+    C2W(0xEE00) = 0x074B;                   /* C2CSR */
+    C2W(0xEE04) = 0x3601;                   /* C2BTR: 500 kbit/s */
+    C2W(0xEE06) = 0xFFFF;                   /* C2GMS */
+    C2W(0xEE08) = 0xFFFF;                   /* C2UGML */
+    C2W(0xEE0A) = 0xFFFF;                   /* C2LGML */
+    C2W(0xEE0C) = 0xFFFF;                   /* C2UMLM */
+    C2W(0xEE0E) = 0xFFFF;                   /* C2LMLM */
     C2W(0xEE02) = 0x0100;                   /* C2PCIR, IPC 001b: RXD P4.7, TXD P4.6, as CAN1 (bus sharing) */
     for (i = 0; i < 0x0F; i++, o += 0x10) {
         volatile unsigned *w = (volatile unsigned *)o;

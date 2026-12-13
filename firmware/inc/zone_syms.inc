@@ -3759,12 +3759,12 @@ C1LGML                       EQU  0EF0AH
 C1UMLM                       EQU  0EF0CH
 C1LMLM                       EQU  0EF0EH
 C1MCR1                       EQU  0EF10H
-C1AR1                        EQU  0EF12H
+C1UAR1                       EQU  0EF12H
 C1MCFG1                      EQU  0EF16H
-C1AR2                        EQU  0EF22H
+C1UAR2                       EQU  0EF22H
 C1MCFG2                      EQU  0EF26H
 C1MCR3                       EQU  0EF30H
-C1AR3                        EQU  0EF32H
+C1UAR3                       EQU  0EF32H
 C1MCFG3                      EQU  0EF36H
 PP0_F038                     EQU  0F038H
 PP1_F03A                     EQU  0F03AH
@@ -5040,7 +5040,9 @@ DSTP4_FCF2                   EQU  0FCF2H
 SRCP7_FCFC                   EQU  0FCFCH
 DSTP7_FCFE                   EQU  0FCFEH
 MDH_FE0C                     EQU  0FE0CH
-ign_cc_stat                  EQU  0FE0FH
+; MDL_HI_FE0F: the high byte of MDL: MULU then MDL_HI_FE0F, MDH gives the product >> 8 (sys_t4.a66), and
+; sys_crank.a66 builds a dividend in it
+MDL_HI_FE0F                  EQU  0FE0FH
 ADDRSEL2_FE1A                EQU  0FE1AH
 PW0_FE30                     EQU  0FE30H
 PW1_FE32                     EQU  0FE32H

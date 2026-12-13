@@ -3,7 +3,7 @@
  * EngCrank_ArmTimingCapture (the start flags and counters cleared, the
  * cam error and tooth state reset, the segment timing's defaults from
  * c_crk_start_dly and c_crk_vld_tooth - 1, the trap 60H, PEC channel 7
- * copying CC24's captures (0FE9EH) to 0FAB4H, then unless the crank error
+ * copying CC15's captures (0FE9EH, the crank input P2.15) to 0FAB4H, then unless the crank error
  * requested a re-learn, CC24 armed (CCM3, CCM6, its interrupt 72H), the
  * angle clock T5/T6, their interrupts, T0 and T7 started) and
  * EngCrank_StopTimingCapture (the same interrupts and timers stopped, the

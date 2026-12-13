@@ -625,7 +625,7 @@ L_A74BC:                 ; 0xa74bc  (pointer target)
         MOV R1,MDL
         MOVBZ MDH,RH5
         MOV MDL,#DATA16 00000H
-        MOVB ign_cc_stat,RL5
+        MOVB MDL_HI_FE0F,RL5
         DIVLU R1
         JMPR cc_NV,L_A74FE
 L_A74FA:                 ; 0xa74fa
@@ -789,7 +789,7 @@ L_A76A4:                 ; 0xa76a4
         MOV R1,MDL
         MOVBZ MDH,RH5
         MOV MDL,#DATA16 00000H
-        MOVB ign_cc_stat,RL5
+        MOVB MDL_HI_FE0F,RL5
         DIVLU R1
         JMPR cc_NV,L_A76C8
 L_A76C4:                 ; 0xa76c4

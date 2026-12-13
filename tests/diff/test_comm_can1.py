@@ -4,7 +4,7 @@ CAN1_Periodic_Task: the flag words random (lv_sched_diag_inh bit 0, the
 ignition, the variant bits, the frames' enables lv_asr_req bits 11-15),
 the CAN1 controller's registers and objects (0EF00H-0EFFFH) random, so
 the objects are received or not and their arbitration is the expected
-one in some runs (C1AR1 0E087H, C1AR2 3EH, C1AR3 602AH), and compared
+one in some runs (C1UAR1 0E087H, C1UAR2 3EH, C1UAR3 602AH), and compared
 after (Case.memory; not the objects' TXRQ pairs, which the simulator
 clears when a frame has gone out, so they depend on the call's length); the
 frames received (0F83CH on) random; the
@@ -54,7 +54,7 @@ def inputs(rng):
     for n in BYTES:
         v[ram(n)] = b(rng.choice((0, 0xFF, rng.getrandbits(8), rng.getrandbits(8))))
     can = bytearray(rng.getrandbits(8) for _ in range(0x100))
-    for off, arb in ((0x12, 0xE087), (0x32, 0x602A), (0x22, 0x003E)):     # C1AR1, C1AR3, C1AR2
+    for off, arb in ((0x12, 0xE087), (0x32, 0x602A), (0x22, 0x003E)):     # C1UAR1, C1UAR3, C1UAR2
         if rng.random() < 0.5:
             can[off:off + 2] = arb.to_bytes(2, "little")
     mx = {n: rng.getrandbits(8) for n in ("c_max_timeout_tcu1", "c_max_timeout_tcs1", "c_t_dly_min_can_diag")}

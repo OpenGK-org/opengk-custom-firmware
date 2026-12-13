@@ -9,7 +9,7 @@ $SEGMENTED
 $INCLUDE (REG167.INC)
 
 ; --- SFRs not in REG167.INC ---
-SFR_F024               DEFR 0F024H
+XPERCON_F024           DEFR 0F024H
 
 ; --- external call/jump targets (other segments) ---
 rt_callfar_via_r5r4    EQU  02000H
@@ -398,8 +398,16 @@ cstart_reset_selftest_ramtest:
         MOV DPP0,#DATA16 024H
         MOV DPP1,#DATA16 028H
         MOV DPP2,#DATA16 025H
+        ; the bus and system set-up (C167CS User's Manual): XPERCON 0C03H CAN1, CAN2 and both XRAMs on;
+        ; SYSCON E30EH segmented, no internal ROM, BHE off, CLKOUT on, bidirectional reset, X-peripherals
+        ; on (and visible on the bus); the windows (ADDRSELx: start, size 4 KB << RGSZ) CS1 1 MB at
+        ; 100000H (the flash again), CS2 4 KB at FFF000H (parked; the CS2 RAM's window is set later),
+        ; CS3 4 KB at 0A000H (the output latch), CS4 4 KB at FFE000H (parked); BUSCONx (BTYP, wait
+        ; states 15 - MCTC): CS0 45BFH 16-bit demultiplexed, no wait state; CS1 858EH 16-bit, 1 wait
+        ; state, write chip select; CS2 052EH 8-bit demultiplexed, 1 wait state; CS3 85AFH 16-bit, no
+        ; wait state, write chip select; CS4 013FH window off (BUSACT 0)
         EXTR #01H
-        MOV SFR_F024,#DATA16 0C03H
+        MOV XPERCON_F024,#DATA16 0C03H
         BFLDH SYSCON,#0FFH,#0E3H
         BFLDL SYSCON,#0FFH,#0EH
         MOV ADDRSEL1,#DATA16 01008H

@@ -222,7 +222,7 @@ static void receive(void)
             } else {
                 rx_tcu();
             }
-        } else if (TST(ASR, 15) && C1W(C1AR1) == 0xE087) {
+        } else if (TST(ASR, 15) && C1W(C1UAR1) == 0xE087) {
             if (TST(ASR, 11) && !TX_OFF) {
                 if (++U8(ctr_can_tcu_to) >= c_max_timeout_tcu1) {
                     U8(dtc_test_result) = 8;
@@ -237,7 +237,7 @@ static void receive(void)
                 U8(ctr_can_tcu_to) = 0;
             }
         } else {
-            C1W(C1AR1) = 0xE087;
+            C1W(C1UAR1) = 0xE087;
             C1W(C1MCFG1) &= 0xFF00;
             C1W(C1MCFG1) |= 0x0080;
             if (U16(ctr_wdt_service) >= 0x0D)
@@ -260,7 +260,7 @@ static void receive(void)
     } else {
         if (U8(ctr_can_tcs_to) < 0xFF)
             U8(ctr_can_tcs_to)++;
-        if (TST(ASR, 13) && C1W(C1AR3) == 0x602A) {
+        if (TST(ASR, 13) && C1W(C1UAR3) == 0x602A) {
             if (TST(ASR, 11) && !TX_OFF) {
                 if (++U8(ctr_can_tcs_arb_to) >= c_max_timeout_tcs1) {
                     U8(dtc_test_result) = 8;
@@ -275,7 +275,7 @@ static void receive(void)
                 U8(ctr_can_tcs_arb_to) = 0;
             }
         } else {
-            C1W(C1AR3) = 0x602A;
+            C1W(C1UAR3) = 0x602A;
             C1W(C1MCFG3) &= 0xFF00;
             C1W(C1MCFG3) |= 0x0080;
             if (U16(ctr_wdt_service) >= 0x31)
@@ -289,7 +289,7 @@ static void receive(void)
         U8(wheel_fr_tcs) = RX(1);
         U8(wheel_rl_tcs) = RX(2);
         U8(wheel_rr_tcs) = RX(3);
-    } else if (TST(ASR, 14) && C1W(C1AR2) == 0x003E) {
+    } else if (TST(ASR, 14) && C1W(C1UAR2) == 0x003E) {
         if (TST(ASR, 11)) {
             if (++U8(ctr_can_abs_to) >= CAN_90242) {
                 U8(ctr_can_abs_to) = 0;
@@ -299,7 +299,7 @@ static void receive(void)
             U8(ctr_can_abs_to) = 0;
         }
     } else {
-        C1W(C1AR2) = 0x003E;
+        C1W(C1UAR2) = 0x003E;
         C1W(C1MCFG2) &= 0xFF00;
         C1W(C1MCFG2) |= 0x0080;
         if (U16(ctr_wdt_service) >= 0x31)

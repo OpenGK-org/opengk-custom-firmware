@@ -245,6 +245,24 @@ Thus, each handler keeps data in its registers from one interrupt to the next.
 For example, `sys_cap.a66` keeps the address of the next step in R3 of the injector bank.
 Thus, you cannot read the code in these modules as usual functions.
 
+## Clocks and on-chip peripherals
+
+The CPU clock (fCPU) is 24 MHz (an 8 MHz crystal, PLL × 3). The settings below are decoded with the C167CS User's Manual:
+
+| peripheral | setting | result |
+|---|---|---|
+| watchdog | `WDTCON = EA01h` in normal operation | 30 ms; the 10 ms scheduler level services it |
+| watchdog | `9201h`, `0101h`, `0001h` in the bootloader; `FF00h` | 150 ms, 348 ms, 350 ms; 21 µs (a forced reset) |
+| CAPCOM timers T1, T8 | `T01CON`, `T78CON` high byte `44h` | fCPU / 128 = 187.5 kHz (5.33 µs) |
+| CAPCOM timers T0, T7 | counter mode | count the overflows of T6: the angle clock |
+| GPT2 timer T6 | `T6CON = 8085h` | down at fCPU / 128, reloaded from `CAPREL` |
+| GPT2 timer T5 | `T5CON` low byte `03h` | fCPU / 32 = 750 kHz |
+| GPT1 timers T2, T4 | gated (`T2CON` `54h` gate low, `T4CON` `DCh` gate high) | the ignition coil current times, gated by the K-Line/W-Line IC |
+| SSC (SPI) | `SSCBR = 17h`, `SSCCON` master, 8 bits, MSB first | 500 kHz, to the output drivers and the knock IC |
+| ASC0 | `S0BG = 9Bh`, `S0CON = 8019h` for the SMARTRA | 4808 baud, 8 data bits, 2 stop bits |
+| CAN1, CAN2 | `CxBTR = 3601h`, `CxPCIR = 0100h` | 500 kbit/s, both on one transceiver (bus sharing) |
+| PEC channel 7 | `PECC7 = 0212h` | 18 word transfers, the destination incremented (the crank captures) |
+
 ## Where to add work
 
 | work | procedure |

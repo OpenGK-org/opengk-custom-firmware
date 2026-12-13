@@ -11,6 +11,9 @@
 ; dispatches by the cylinder's dwell slot (ign_dwell_a, 0FA4EH) through the table at 65AAH.
 ; T4INT_handler, T4 running while a coil charges, fires a coil whose switch-on was at most 177H T1
 ; counts before (its bit 3 or 6 in flags_fd5c set, td_igc_cut marked).
+; The timers (C167CS User's Manual): T2CON 54H gated timer, gate active low, fCPU/128 (its gate
+; P3.7/T2IN comes from the K-Line/W-Line IC's GPIO5); T4CON 0DCH gated timer, gate active high,
+; counting down at fCPU/128 from 2EH (250 us of gate time; the gate P3.5/T4IN is that IC's GPIO6).
 $MOD167
 $SEGMENTED
 $INCLUDE (REG167.INC)
@@ -229,7 +232,7 @@ L_AA69A:                 ; 0xaa69a
         MOV R0,ONES
         JMPR cc_UC,L_AA6B8
 L_AA6B0:                 ; 0xaa6b0
-        MOVB RL0,ign_cc_stat
+        MOVB RL0,MDL_HI_FE0F
         MOVB RH0,MDH
 L_AA6B8:                 ; 0xaa6b8
         CMP R0,#DATA16 0249FH
@@ -256,7 +259,7 @@ L_AA6D6:                 ; 0xaa6d6
         MOV R1,ONES
         JMPR cc_UC,L_AA6F6
 L_AA6EE:                 ; 0xaa6ee
-        MOVB RL1,ign_cc_stat
+        MOVB RL1,MDL_HI_FE0F
         MOVB RH1,MDH
 L_AA6F6:                 ; 0xaa6f6
         SUB R1,R6
@@ -368,7 +371,7 @@ L_AA80E:                 ; 0xaa80e
         MOV R0,ONES
         JMPR cc_UC,L_AA828
 L_AA820:                 ; 0xaa820
-        MOVB RL0,ign_cc_stat
+        MOVB RL0,MDL_HI_FE0F
         MOVB RH0,MDH
 L_AA828:                 ; 0xaa828
         CMP R0,#DATA16 0249FH
@@ -477,7 +480,7 @@ L_AA922:                 ; 0xaa922
         MOV R1,ONES
         JMPR cc_UC,L_AA938
 L_AA930:                 ; 0xaa930
-        MOVB RL1,ign_cc_stat
+        MOVB RL1,MDL_HI_FE0F
         MOVB RH1,MDH
 L_AA938:                 ; 0xaa938
         ADD R1,R3
@@ -894,7 +897,7 @@ L_AAD40:                 ; 0xaad40
         MOV R0,ONES
         JMPR cc_UC,L_AAD5E
 L_AAD56:                 ; 0xaad56
-        MOVB RL0,ign_cc_stat
+        MOVB RL0,MDL_HI_FE0F
         MOVB RH0,MDH
 L_AAD5E:                 ; 0xaad5e
         CMP R0,#DATA16 0249FH
@@ -921,7 +924,7 @@ L_AAD7C:                 ; 0xaad7c
         MOV R1,ONES
         JMPR cc_UC,L_AAD9C
 L_AAD94:                 ; 0xaad94
-        MOVB RL1,ign_cc_stat
+        MOVB RL1,MDL_HI_FE0F
         MOVB RH1,MDH
 L_AAD9C:                 ; 0xaad9c
         SUB R1,R7
@@ -1033,7 +1036,7 @@ L_AAEB4:                 ; 0xaaeb4
         MOV R0,ONES
         JMPR cc_UC,L_AAECE
 L_AAEC6:                 ; 0xaaec6
-        MOVB RL0,ign_cc_stat
+        MOVB RL0,MDL_HI_FE0F
         MOVB RH0,MDH
 L_AAECE:                 ; 0xaaece
         CMP R0,#DATA16 0249FH
@@ -1142,7 +1145,7 @@ L_AAFC8:                 ; 0xaafc8
         MOV R1,ONES
         JMPR cc_UC,L_AAFDE
 L_AAFD6:                 ; 0xaafd6
-        MOVB RL1,ign_cc_stat
+        MOVB RL1,MDL_HI_FE0F
         MOVB RH1,MDH
 L_AAFDE:                 ; 0xaafde
         ADD R1,R3
