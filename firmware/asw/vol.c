@@ -2,7 +2,8 @@
  * Volumetric efficiency correction (intake/coolant temperature against
  * the standard cylinder temperature, filtered; offset and slope over
  * speed, valve overlap and pressure adaptation) and the pressure-up
- * threshold; the purge-close flags of the downstream sensor readiness.
+ * threshold; the upstream sensor's readiness flags (lsh_up_ready,
+ * lv_dly_ls_ready, lv_t_min_ls).
  * Replaces vol.a66. Three are pointer-table targets; callers read no
  * registers afterwards (tools/callers.py).
  */
@@ -15,23 +16,23 @@
 #include "asw/maf/maf.h"
 #include "bits.h"
 
-void SetBits_lv_cp_set_close(void) __asm__("SETBITS_LV_CP_SET_CLOSE");
+void Set_lv_t_min_ls(void) __asm__("SET_LV_T_MIN_LS");
 void LS_Up_Ready_Task(void) __asm__("LS_UP_READY_TASK");
 void Check_LSH_Up_Ready(void) __asm__("CHECK_LSH_UP_READY");
 
-#define close lv_cp_set_close
+#define close flags_fd40
 #define amp_rst lv_amp_ad_rst
 
-void SetBits_lv_cp_set_close(void)
+void Set_lv_t_min_ls(void)
 {
-    _putbit(1, close, 12);
+    PUTFLAG(1, lv_t_min_ls);
 }
 
 void LS_Up_Ready_Task(void)
 {
-    if (TST(close, 13)) {
+    if (FLAG(lsh_up_ready)) {
         ZS_U16(tmr_ls_up_carrier) = 1;
-        _putbit(1, close, 11);
+        PUTFLAG(1, lv_dly_ls_ready);
     } else {
         ZS_U16(tmr_ls_ready) = 0x0A;
     }
@@ -40,19 +41,19 @@ void LS_Up_Ready_Task(void)
 void Check_LSH_Up_Ready(void)
 {
     if (lsh_up_bank_1_v_efc_lsh_up > c_v_lsh_up_ls_ready)
-        _putbit(1, close, 13);
-    ZS_U16(tmr_lsh_up_ready) = TST(close, 13) ? 0 : 1;
+        PUTFLAG(1, lsh_up_ready);
+    ZS_U16(tmr_lsh_up_ready) = FLAG(lsh_up_ready) ? 0 : 1;
 }
 
 void Reset_eff_vol_slop(void)
 {
-    _putbit(1, close, 14);
+    PUTFLAG(1, lv_maf_ctl);
     eff_vol_slop = 0;
     eff_vol_ofs = 0;
     eff_vol_cor = 0;
     eff_vol_cor_mmv = 0;
     prs_up_thr_max = 0;
-    _putbit(0, close, 15);
+    PUTFLAG(0, lv_ar_red_ctl_rst);
     _putbit(0, amp_rst, 0);
     _putbit(0, amp_rst, 1);
     _putbit(0, amp_rst, 2);
@@ -71,14 +72,14 @@ void Calc_Prs_Up_Thr(void)
         _putbit(1, amp_rst, 3);
         _putbit(1, amp_rst, 4);
         _putbit(1, amp_rst, 2);
-        _putbit(1, close, 15);
+        PUTFLAG(1, lv_ar_red_ctl_rst);
         _putbit(1, amp_rst, 0);
         _putbit(1, amp_rst, 6);
     } else {
         _putbit(0, amp_rst, 3);
         _putbit(0, amp_rst, 4);
         _putbit(0, amp_rst, 2);
-        _putbit(0, close, 15);
+        PUTFLAG(0, lv_ar_red_ctl_rst);
         _putbit(FLAG(lv_err_maf_tps_ratio_2), amp_rst, 6);
         _putbit(tps_grd_sam > c_tps_grd_ctl_stop_max || tps_grd_sam < c_tps_grd_ctl_stop_min, amp_rst, 0);
     }

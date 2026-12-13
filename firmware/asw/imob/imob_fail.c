@@ -273,7 +273,7 @@ void _near SMARTRA_eval_comms_result(void)
 void _near SMARTRA_cmd_Init(void)
 {
     _putbit(0, FMY, 0);
-    if (!TST(smartra_comms_status, 12)) {
+    if (!FLAG(smartra_rx_frame)) {
         Imob_Cmd_After_Exchange();
         return;
     }

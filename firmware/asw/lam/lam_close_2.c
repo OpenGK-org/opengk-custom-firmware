@@ -1,12 +1,13 @@
 /*
- * Lambda closed-loop release and the purge close on a wall-film excess.
+ * Lambda closed-loop release, held on a wall-film excess.
  * Replaces lam_close_2.a66.
  *
  * p_lam_bank1 points to the bank's lambda structure: +24H the release
  * delay (cycles), +0AH a signed word (negative: the wall-film check
  * applies). state_lam_ctl bit 10: delay over, bit 0: closed loop, bit 6:
- * closed once. lv_cp_set_close bit 9: wall film over its maximum (purge
- * closed), bit 10: its stop time t_lam_stop (ip_t_lam_stop__tco) taken. Callers read no
+ * closed once. lv_lam_stop_intr: wall film over its maximum (the closed
+ * loop held for t_lam_stop), lam_stop_t_taken: that time
+ * (ip_t_lam_stop__tco) taken. Callers read no
  * registers afterwards beyond R6-R8 (tools/callers.py).
  */
 #include <c166.h>
@@ -17,7 +18,7 @@
 #include "asw/lam/lam.h"
 #include "bits.h"
 
-#define close lv_cp_set_close
+#define close flags_fd40
 #define t_stop ZS_U16(t_lam_stop)
 
 /* |ti_add_wf| over the maximum at the coolant temperature (axis set) */
@@ -28,7 +29,7 @@ static unsigned wf_max(void)
     return a > Get_IP_Word_2D_Table(CAL_AT(ip_ti_wf_max_lam__tco));
 }
 
-void CanPurge_Set_Close_3(void)
+void Calc_Lam_Release(void)
 {
     unsigned *p = (unsigned *)ZS_U16(p_lam_bank1);
 
@@ -44,24 +45,24 @@ void CanPurge_Set_Close_3(void)
 
     Get_IP_Byte_Y_Axis(CAL_AT(ldp_tco_ti_wf_max_lam), tco);
     if ((int)p[0x0A / 2] < 0 && wf_max()) {
-        _putbit(1, close, 9);
-        if (!TST(close, 10)) {
-            _putbit(1, close, 10);
+        PUTFLAG(1, lv_lam_stop_intr);
+        if (!FLAG(lam_stop_t_taken)) {
+            PUTFLAG(1, lam_stop_t_taken);
             Get_IP_Byte_Y_Axis(CAL_AT(ldp_tco_t_lam_stop), tco);
             t_stop = Get_IP_Word_2D_Table(CAL_AT(ip_t_lam_stop__tco));
         }
     } else {
-        _putbit(0, close, 10);
-        if (TST(close, 9) && t_stop != 0 && !wf_max())
+        PUTFLAG(0, lam_stop_t_taken);
+        if (FLAG(lv_lam_stop_intr) && t_stop != 0 && !wf_max())
             t_stop--;
         else
-            _putbit(0, close, 9);
+            PUTFLAG(0, lv_lam_stop_intr);
     }
 
-    if (TST(state_lam_ctl, 10) && TST(close, 11) && TST(state_lam_ctl2, 8) && n_32 > c_lam_n_min &&
+    if (TST(state_lam_ctl, 10) && FLAG(lv_dly_ls_ready) && TST(state_lam_ctl2, 8) && n_32 > c_lam_n_min &&
         !FLAG(lv_st) &&
-        (FLAG(lv_is) ? TST(close, 3) : TST(close, 2)) &&
-        !FLAG(lv_ti_ch) && !TST(close, 9)) {
+        (FLAG(lv_is) ? FLAG(lv_lam_tco_lscl_is) : FLAG(lv_lam_tco_lscl)) &&
+        !FLAG(lv_ti_ch) && !FLAG(lv_lam_stop_intr)) {
         _putbit(1, state_lam_ctl, 0);
         _putbit(1, state_lam_ctl, 6);
     } else {

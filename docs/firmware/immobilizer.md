@@ -30,7 +30,7 @@ A signature byte gives the state of the key data:
 | `ACh` | neutral: no keys learnt |
 | other, or all three copies different | not valid |
 
-**The immobiliser is not active** (`lv_conf_mis` bit 8 and `bl_mode_status_flags` bit 4 set) in these conditions:
+**The immobiliser is not active** (`lv_conf_imob`, `flags_fd8e` bit 8, and `bl_imob_inactive`, `bl_mode_status_flags` bit 4, are set) in these conditions:
 
 - the calibration has no immobiliser (`c_conf_imob` = 0, `Calc_Conf_Mis` in `asw/sys/sys_er.c`),
 - the signature is `ACh` (neutral),
@@ -96,7 +96,7 @@ The immobiliser services are routines of `31h` StartRoutineByLocalId (`KWP_SID31
 | `20h` | reset |
 | `21h` | (not examined) |
 
-**These routines operate only if the immobiliser is not active** (`bl_mode_status_flags` bit 4, see above).
+**These routines operate only if the immobiliser is not active** (`bl_imob_inactive`, see above).
 On an ECU with learnt keys, the handler gives the request to the bootloader table, and the result is a negative response.
 Thus, keys can be learnt only on a neutral ECU or an ECU without immobiliser.
 After incorrect PIN entries, the ECU locks the immobiliser for `c_dly_lock_imob` minutes.

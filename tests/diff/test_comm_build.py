@@ -4,7 +4,7 @@ Each function (far), the callees (the CCP service, the checksum, the
 bootloader's transport layer) as they are. CCP_DAQ_BuildDTO: the list
 0-5, the ODT pointer at one of the ODTs at 0E1BCH (their seven addresses
 in RAM below 0D800H: random ones reach the stacks and the code flash,
-which differ between the images), the count 0-10, ccp_engine_flags bit
+which differ between the images), the count 0-10, flags_fd60 bit
 11 set in most runs, the CAN objects' states (0E02AH on, +0BH) 3, 5 or
 random. The callbacks and the negative response: the messages and flags
 random. CCP_Init_Working_Page: bl_selftest bit 14 set in most runs; the checksum's
@@ -47,12 +47,12 @@ def objs(rng):
 def dto(rng):
     return {"R12": ODTS + 16 * rng.randrange(0, 40), "R13": rng.randint(0, 5),
             "R14": rng.choice((0, 1, 2, 3, 5, 10, rng.getrandbits(4))),
-            ram("ccp_engine_flags"): w(rng.getrandbits(16) | rng.choice((0x800, 0x800, 0x800, 0))),
+            ram("flags_fd60"): w(rng.getrandbits(16) | rng.choice((0x800, 0x800, 0x800, 0))),
             OBJS: objs(rng), ODTS: b"".join(odt(rng) for _ in range(50))}
 
 
 def flags(rng):
-    return {ram("ccp_engine_flags"): w(rng.getrandbits(16)),
+    return {ram("flags_fd60"): w(rng.getrandbits(16)),
             ram("bl_selftest"): w(rng.getrandbits(16) | rng.choice((0x4000, 0x4000, 0x4000, 0)))}
 
 

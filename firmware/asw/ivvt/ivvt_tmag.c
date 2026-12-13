@@ -23,7 +23,7 @@ void Calc_TMag_IVVT(void)
     tmag_ivvt = Get_IP_Byte_3D_Table_DWord_XByte_YByte(IP_TMAG_IVVT, toil, tco);
 }
 
-/* the same; bit 9 of lv_act_cle_slv_ivvt is set when tmag_ivvt moved to
+/* the same; bit 9 of flags_fd0e is set when tmag_ivvt moved to
    another breakpoint of the magnet temperature axis (kept in
    tmag_ivvt_idx), cleared otherwise */
 void Calc_TMag_IVVT_Slv(void)

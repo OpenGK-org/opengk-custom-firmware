@@ -2,9 +2,9 @@
 
 All near (the task entry calls the dispatcher with CALLA, its table reached
 the transitions with JMPI). cp_state 0-7 or random (the switch's range
-and above it), lv_cp_act with bits 7-12 each set in about half the runs,
+and above it), flags_fd3a with bits 7-12 each set in about half the runs,
 cp_norm_deac_state 0, 1, 2 or random, c_t_wait_ramp_open 0, 1 or random; the
-arms' other inputs (lv_fcut_fast, cp_t_state 3 or not, the flow around
+arms' other inputs (flags_fd10, cp_t_state 3 or not, the flow around
 its limit) as in test_cp_purge.py.
 """
 import os
@@ -23,7 +23,7 @@ def w(x):
 
 def inputs(rng):
     lim = rng.getrandbits(16)
-    return {ram("lv_cp_act"): w(rng.getrandbits(16)), ram("lv_fcut_fast"): w(rng.getrandbits(16)),
+    return {ram("flags_fd3a"): w(rng.getrandbits(16)), ram("flags_fd10"): w(rng.getrandbits(16)),
             ram("cp_t_state"): w(rng.choice((3, 3, 0, 1, rng.getrandbits(16)))),
             ram("cp_flow_lim"): w(lim),
             ram("cp_state"): w(rng.choice((0, 1, 1, 2, 2, 3, 4, 5, 6, 7, rng.getrandbits(16)))),

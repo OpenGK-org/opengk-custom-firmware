@@ -8,7 +8,7 @@ command 01H-23H or random; the CRO's length 0-8 around each command's; the reque
 flash's tables at 4CF2H/4D1AH, in RAM where the writes are compared
 (0CED4H-0CED7H for a download; any of the RAM ranges for an upload) or
 the calibration, or anywhere the images agree (the calibration, RAM; not
-the bootloader since it is being rewritten, Phase 4); the region mask's bits, lv_cp_act's, the DAQ
+the bootloader since it is being rewritten, Phase 4); the region mask's bits, flags_fd3a's, the DAQ
 lists' states and their ODTs, the CCP calls' state (ccp_seed_res, ccp_res_avail)
 random or the values looked for. The callees (the region and CRC
 checks, RSW_Write, the bootloader's session check) as they
@@ -111,8 +111,8 @@ def svc(rng):
               REQ: bytes(req),
               ram("ccp_mta0_lo"): w(a), ram("ccp_mta0_hi"): w(a >> 16),
               ram("ccp_prot_mask"): b(rng.choice((0xFF, 0x43, 0x41, 0x02, 0x40, rng.getrandbits(8)))),
-              ram("lv_cp_act"): w(rng.getrandbits(16)),
-              ram("ccp_engine_flags"): w(rng.getrandbits(16)),
+              ram("flags_fd3a"): w(rng.getrandbits(16)),
+              ram("flags_fd60"): w(rng.getrandbits(16)),
               ram("ccp_daq_size_msk"): w(rng.choice((0x3F, rng.getrandbits(16)))),
               ram("ccp_seed_res"): b(rng.choice((1, 2, 0x40, 0, rng.getrandbits(8)))),
               ram("ccp_res_avail"): b(rng.choice((0x43, 2, 0xFF, rng.getrandbits(8)))),

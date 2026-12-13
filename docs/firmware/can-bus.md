@@ -46,7 +46,7 @@ Both controllers use the acceptance masks `FFFFh`. Thus, a message object receiv
 `CAN1_Periodic_Task` (task `30h`, 10 ms level) reads and sends all frames. Thus, each frame goes out each 10 ms.
 
 The ECU finds the variant from the bus.
-If a TCS frame or a TCU frame comes after the start, the task sets `lv_conf_mis` bit 3 (TCS) or bit 10 (TCU).
+If a TCS frame or a TCU frame comes after the start, the task sets `conf_tcs_seen` (TCS, `flags_fd8e` bit 3) or `lv_conf_tcu_can` (TCU, bit 10).
 The task reads these partners only if their bit is set.
 
 The ECU does not send frames in these conditions:
@@ -121,7 +121,7 @@ the ECU sets the default signals (`CAN1_SetDefault_*`) and a timeout DTC.
 
 | byte | content |
 |---|---|
-| 0 | bits 3–7: ambient pressure `amp_can`; bit 1: CAN bus-off or OBD fault; bit 2: `lv_conf_mis` bit 8 |
+| 0 | bits 3–7: ambient pressure `amp_can`; bit 1: CAN bus-off or OBD fault; bit 2: `lv_conf_imob` (`flags_fd8e` bit 8) |
 | 1–2 | fuel consumption (`fco_word_1_`) |
 | 3 | battery voltage `vb` |
 

@@ -20,7 +20,7 @@ void Calc_TI_CO_IS(void)
 {
     unsigned v;
 
-    if (TST(lv_conf_mis, 0) || TST(lv_ecu_stat, 2)) {
+    if (FLAG(conf_lam_fitted) || TST(lv_ecu_stat, 2)) {
         Reset_TI_CO_IS();
         return;
     }

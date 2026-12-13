@@ -3,7 +3,7 @@
  * the actual engine torque and the reference/base torques. Replaces
  * tqi_tqe.a66.
  *
- * lv_act_cle_slv_ivvt bit 10: the set point differs from the base by more
+ * flags_fd0e bit 10: the set point differs from the base by more
  * than the calibrated band (hysteresis); bit 11: the ignition takes the
  * fast set point. The flag bits are written with _putbit (BSET/BCLR).
  * Callers read no registers afterwards (tools/callers.py).
@@ -16,7 +16,6 @@
 #include "asw/tqi/tqi.h"
 #include "bits.h"
 
-#define act lv_act_cle_slv_ivvt
 #define IP_MAF_SP_TQI IP3D(ip3d_maf_sp__near)     /* over n_32, tqi_sp_maf */
 #define IP_TQI_REF    IP3D(ip3d_tqi_ref_3__near)     /* over n_32, maf_word */
 
@@ -25,14 +24,14 @@ static int max0(int a)
     return a > 0 ? a : 0;
 }
 
-/* bit 10 of lv_act_cle_slv_ivvt: d outside lo..hi; it stays set inside
+/* bit 10 of flags_fd0e: d outside lo..hi; it stays set inside
    while d is within the hysteresis of either edge */
 static void band(int d, int lo, int hi, int hys_lo, int hys_hi)
 {
     if (d < lo || d > hi)
-        _putbit(1, act, 10);
-    else if (!(TST(act, 10) && (d < Sat_Add_S16(lo, hys_lo) || d > Sat_Sub_S16(hi, hys_hi))))
-        _putbit(0, act, 10);
+        PUTFLAG(1, lv_tq_intv_req);
+    else if (!(FLAG(lv_tq_intv_req) && (d < Sat_Add_S16(lo, hys_lo) || d > Sat_Sub_S16(hi, hys_hi))))
+        PUTFLAG(0, lv_tq_intv_req);
 }
 
 /* The fast set point tqi_sp_1 against the base corrected by the reserve:
@@ -58,10 +57,10 @@ void Calc_TQI_Sp(void)
         band(d, c_tq_dif_is_1, c_tq_dif_is_2, c_tq_dif_hys_is_1, c_tq_dif_hys_is_2);
     else
         band(d, c_tq_dif_1, c_tq_dif_2, c_tq_dif_hys_1, c_tq_dif_hys_2);
-    _putbit(((TST(act, 10) && FLAG(lv_tq_fast_ena)) || lc_tq_intv_ena_as != 0) &&
-            lc_tq_intv_inh_as == 0, act, 11);
-    tqi_sp_2 = TST(act, 12) ? (int)tqi_req_tra : tqi_bas_cor;
-    tqi_sp_3 = TST(act, 11) ? tqi_sp_1 : tqi_sp_2;
+    PUTFLAG(((FLAG(lv_tq_intv_req) && FLAG(lv_tq_fast_ena)) || lc_tq_intv_ena_as != 0) &&
+            lc_tq_intv_inh_as == 0, lv_tq_intv);
+    tqi_sp_2 = FLAG(lv_tq_add_req) ? (int)tqi_req_tra : tqi_bas_cor;
+    tqi_sp_3 = FLAG(lv_tq_intv) ? tqi_sp_1 : tqi_sp_2;
     tqi_sp = lc_tqi_sp_man_act != 0 ? c_tqi_sp_man : tqi_sp_3;
     if (lc_tqi_sp_man_act != 0)
         tqi_sp_maf_1 = c_tqi_sp_man;

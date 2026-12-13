@@ -18,7 +18,7 @@ void Set_lv_n_max_isa_err_b12(void)
 {
     if (!(lv_pl & BIT(4)))
         return;
-    PUTFLAG((lv_err_pres_mwss & BIT(14)) || (lv_n_max_isa_err & (BIT(14) | BIT(15))), lv_inh_diag_tco_stuck_rng);
+    PUTFLAG((flags_fd18 & BIT(14)) || (lv_n_max_isa_err & (BIT(14) | BIT(15))), lv_inh_diag_tco_stuck_rng);
 }
 
 void Reset_state_rbm_tco_stuck(void)

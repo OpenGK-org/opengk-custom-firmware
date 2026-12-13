@@ -40,7 +40,7 @@ def inputs(rng):
          "cal": {cal(n): b(x) for n, x in c.items()}}
     v["cal"][cal("c_t_gs_act_dly")] = w(rng.choice((0, 1, rng.getrandbits(16))))
     for n in ("lv_crk_tooth_err", "lv_asr_req", "lv_act_aj", "state_out_fault", "state_out_diag",
-              "state_out_req", "lv_conf_mis", "abs_def", "lv_cdn_diag_maf_dif_ch_int", "lv_pl"):
+              "state_out_req", "flags_fd8e", "abs_def", "lv_cdn_diag_maf_dif_ch_int", "lv_pl"):
         v[ram(n)] = w(rng.getrandbits(16))
     return v
 

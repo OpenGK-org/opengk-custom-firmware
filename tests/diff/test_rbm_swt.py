@@ -30,7 +30,7 @@ def calc(kind):
         lim = rng.getrandbits(8)
         return {ram("obd_sf"): sf, ram("ctr_comp_rbm_" + kind): comp, ram("ctr_cdn_rbm_" + kind): cdn,
                 ram("state_rbm_" + kind): bytes([rng.getrandbits(3) if rng.random() < 0.8 else rng.getrandbits(8)]),
-                ram("lv_cat_diag_inh_1"): flags(rng, (7,)), ram("lv_cp_set_close"): flags(rng, (8,)),
+                ram("lv_cat_diag_inh_1"): flags(rng, (7,)), ram("flags_fd40"): flags(rng, (8,)),
                 ram("p_lam_bank1"): BANK, BANK + 0x18A: bytes([(lim + rng.randint(-1, 1)) & 0xFF]),
                 "cal": {cal("c_sum_vls_down_diag_min"): bytes([lim])}}
     return gen

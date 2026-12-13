@@ -27,7 +27,7 @@ def inputs(rng):
     s = crc(data) if rng.random() < 0.7 else rng.getrandbits(16)
     v[BLK + 0x63A] = data + s.to_bytes(2, "little")
     v[ram("lv_ecu_stat")] = (rng.getrandbits(16) & ~rng.choice((4, 4, 0))).to_bytes(2, "little")
-    v[ram("ccp_engine_flags")] = rng.getrandbits(16).to_bytes(2, "little")
+    v[ram("flags_fd60")] = rng.getrandbits(16).to_bytes(2, "little")
     return v
 
 

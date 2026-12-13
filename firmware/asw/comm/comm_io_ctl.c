@@ -101,7 +101,7 @@ static unsigned char outputs(unsigned char id, const unsigned char *d)
 {
     switch (id) {
     case 0x10:
-        if (!TST(lv_conf_mis, 6))
+        if (!FLAG(conf_mil_on))
             return RANGE;
         OUT_REQ(state_out_req, 6);
     case 0x11:
@@ -209,7 +209,7 @@ unsigned char KWP_IO_Output_Test(unsigned id, const unsigned char *d)
         ZS_U16(opg_sp_isa_ext_adj) = *d;
         return OK;
     case 0x90:                                  /* idle injection offset */
-        if (TST(lv_conf_mis, 0))
+        if (FLAG(conf_lam_fitted))
             return RANGE;
         if (!IGN || !IDLE || vs != 0 || tco <= c_tco_min_co_is
             || (lv_cam_err & 0x1085) || (lv_dur_igc_0_err & 0x600F))
@@ -262,7 +262,7 @@ unsigned char KWP_IO_Reset_Config(unsigned id, const unsigned char *d)
 {
     switch ((unsigned char)id) {
     case 0x90:
-        if (TST(lv_conf_mis, 0))
+        if (FLAG(conf_lam_fitted))
             return RANGE;
         if (MSG_LEN != 3)
             return LEN;

@@ -42,7 +42,7 @@ static void save(unsigned k)
 
 void SMARTRA_Save_data_to_EEPROM(void)
 {
-    if (!(lv_conf_mis & (1U << 8)))
+    if (!(flags_fd8e & (1U << 8)))
         return;
     ZS_U8(ctr_dflt_imob_1) = ZS_U8(ctr_imob_nvm_1);
     ZS_U8(ctr_dflt_imob_2) = ZS_U8(ctr_imob_nvm_2);

@@ -58,17 +58,17 @@ void OBD_Set_SysFlags(void)
         }
         if (**(unsigned char **)TAB(idx, 0x12) != 0)
             continue;
-        if (TST(lv_conf_mis, 4))
+        if (FLAG(conf_fmy_obd))
             acc |= REC(idx, 0x0A);
         else if (TST(dtc_status_work, 6))
             acc = 1;
         if (*(const unsigned char *)TAB(idx, -2) != 0)
             _putbit(0, obd_sf, 11);
     }
-    if (!TST(lv_conf_mis, 6))
+    if (!FLAG(conf_mil_on))
         return;
 
-    if (TST(lv_conf_mis, 4))
+    if (FLAG(conf_fmy_obd))
         _putbit((acc & 8) || TST(obd_sf, 3) || (tcu & 8) || FLAG(lv_mis_state_a), obd_sf, 8);
     else
         _putbit(0, obd_sf, 8);
@@ -82,7 +82,7 @@ void OBD_Set_SysFlags(void)
         _putbit(1, obd_sf, 12);
     } else {
         _putbit(0, obd_sf, 12);
-        if (!TST(lv_conf_mis, 4)) {
+        if (!FLAG(conf_fmy_obd)) {
             if (acc != 0 || (tcu & 8)) {
                 mil(1);
                 PUTFLAG(1, lv_mil_on);

@@ -102,7 +102,7 @@ void Diag_DTC_O2H_0(void)
 
 void Diag_DTC_O2H_1(void)
 {
-    if (TST(lv_err_pres_mwss, 2))
+    if (FLAG(lsh_down_obd2_err))
         result = 8;
     if (!held)
         UPDATE(DTC_Update_Immediate, dtc_rec_o2h_1__addr, DTC_DESC(DTC_ID_O2H_1), lam_err, 14, dtc_done_o2h_1, ncpl_1, 0xBFFF);

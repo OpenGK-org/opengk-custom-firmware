@@ -2,7 +2,7 @@
  * Torque reserve coordination and the transmission torque reserve.
  * Replaces tqi_tq.a66.
  *
- * lv_act_cle_slv_ivvt bits: 14 a reserve above the minimum (with
+ * flags_fd0e bits: 14 a reserve above the minimum (with
  * hysteresis), 13 the reserve is requested, 12 the catalyst-heating
  * reserve. The flag bits are written with _putbit (BSET/BCLR).
  * tqi_req_tra_slow is compared signed, as in the assembly.
@@ -17,7 +17,6 @@
 #include "asw/tqi/tqi.h"
 #include "bits.h"
 
-#define act lv_act_cle_slv_ivvt
 #define slow ((int)tqi_req_tra_slow)
 #define IP_MAF_ADD_MAX IP3D(ip3d_maf_sp_2__near)     /* over n_32, tqi_add_max */
 
@@ -53,7 +52,7 @@ int Calc_TQ_Add_Coord(void)
         tq_add_req_ch = 0;
     else
         tq_add_req_ch = max_s(ZS_S16(tq_add_req_ch_ext), tq_add_ch);
-    _putbit(tq_add_req_ch > c_tq_add_min_ch || TST(act, 13), act, 12);
+    PUTFLAG(tq_add_req_ch > c_tq_add_min_ch || FLAG(lv_tq_add_req_1), lv_tq_add_req);
     tqi_add_act_tmp_3 = min_s(Sat_Add_S16(slow, tq_add_req_ch), tqi_add_max);
     t = max_s(MulDiv_Round_S16(eff_iga_bas_cor, slow, eff_iga_min_teg), slow);
     tqi_add_max_teg = min_s(t, tqi_max);
@@ -74,15 +73,15 @@ int Calc_TQ_Add_Coord(void)
         mn = c_tq_add_min;
     }
     if (t > mn)
-        _putbit(1, act, 14);
+        PUTFLAG(1, lv_tq_add_req_2);
     if (t <= Sat_Sub_S16(mn, min_s(mn, hys)))
-        _putbit(0, act, 14);
-    if (lc_inh_tq_add == 0 && TST(act, 14)) {
+        PUTFLAG(0, lv_tq_add_req_2);
+    if (lc_inh_tq_add == 0 && FLAG(lv_tq_add_req_2)) {
         tq_add_req = Max0_S16(t);
-        _putbit(1, act, 13);
+        PUTFLAG(1, lv_tq_add_req_1);
     } else {
         tq_add_req = 0;
-        _putbit(0, act, 13);
+        PUTFLAG(0, lv_tq_add_req_1);
     }
     t = max_s(Sat_Add_S16(slow, tq_add_req), 0);
     t = min_s(t, tqi_add_max_teg);

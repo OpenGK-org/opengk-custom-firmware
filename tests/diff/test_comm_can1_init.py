@@ -21,7 +21,7 @@ def b(x):
 
 def tias(rng):
     v = {ram(n): rng.getrandbits(16).to_bytes(2, "little")
-         for n in ("lv_asr_req", "lv_maf_trim", "lv_conf_mis", "lv_iga_dif_max_er", "cppwm_as")}
+         for n in ("lv_asr_req", "lv_maf_trim", "flags_fd8e", "lv_iga_dif_max_er", "cppwm_as")}
     for n in ("ti_as_0_", "ti_as_1_", "ti_as_2_", "ti_as_3_", "soi_as", "inh_iv_as", "inh_iv_mis", "imob_inj_cut",
               "msk_cyl_igc_off", "msk_inj_cyl_ok"):
         v[ram(n)] = b(rng.getrandbits(8))

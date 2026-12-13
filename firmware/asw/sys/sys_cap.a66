@@ -10,7 +10,7 @@
 ; (step 6), the cylinder's state machine starts over: injector closed, step 0, its compare at the
 ; cylinder's reference angle (CC0 at 6EH, ...) for step 0 to place the start. An open injector is
 ; closed there only when its flag in state_mtv (6, 9, 0CH, 0FH) asks. Then the cylinder's
-; wall-film term: injected this cycle (state_mtv bits 7/0AH/0DH, smartra_comms_status bit 0, set
+; wall-film term: injected this cycle (state_mtv bits 7/0AH/0DH, flags_fd5c bit 0, set
 ; when sys_ti.a66 opens the injector) gives ti_dur_cyl0..3, plus ti_n_pos_rg on the first
 ; injection after a cut; cut, ti_wf_cyl0..3 steps by ti_wf_sync0 (first cycle) or ti_wf_inc,
 ; no higher than 0. prev_state_iv keeps the bit for the next cycle.
@@ -355,7 +355,7 @@ L_A9536:                 ; 0xa9536
         BSET CC3IC.07H
 L_A9542:                 ; 0xa9542
         MOV R0,ti_wf_cyl3
-        JB smartra_comms_status.00H,L_A9566
+        JB inj_done_cyl3,L_A9566
         MOVB RL2,prev_state_iv
         JNB R2.03H,L_A9558
         SUB R0,ti_wf_sync0
@@ -377,9 +377,9 @@ L_A9566:                 ; 0xa9566
 L_A9578:                 ; 0xa9578
         MOV ti_dur_cyl3,R0
         MOVBZ R2,prev_state_iv
-        BMOV R2.03H,smartra_comms_status.00H
+        BMOV R2.03H,inj_done_cyl3
         MOVB prev_state_iv,RL2
-        BCLR smartra_comms_status.00H
+        BCLR inj_done_cyl3
 L_A958A:                 ; 0xa958a
         MOV R3,#SOF CC25_Cyl0
 L_A958E:                 ; 0xa958e
@@ -1194,14 +1194,14 @@ L_A9E08:                 ; 0xa9e08
         JBC state_mtv.03H,L_A9E10
         JMPA cc_UC,L_AA114
 L_A9E10:                 ; 0xa9e10
-        BCMP lv_err_com_resp_imob.0CH,lv_err_com_resp_imob.0CH
+        BCMP crk_slow,crk_slow
         JMPA cc_NC,L_AA0C4
         CMPB ZEROS,msk_cyl_tipr
         JMPA cc_EQ,L_AA0C4
         CMP ZEROS,tipr_bas
         JMPA cc_EQ,L_AA0C4
         MOVBZ R3,tooth_nr_cam
-        BMOV state_mtv.04H,lv_err_com_resp_imob.0DH
+        BMOV state_mtv.04H,cam_edge_seen
         BMOV R2.00H,P2.0EH
         MOVBZ R0,msk_cyl_tipr
         AND R0,#01H
@@ -1211,7 +1211,7 @@ L_A9E10:                 ; 0xa9e10
         MOV R4,#00H
         MOVB RL1,lv_tipr_seq
         JMPR cc_NE,L_A9EB6
-        JB lv_err_com_resp_imob.0DH,L_A9E92
+        JB cam_edge_seen,L_A9E92
         JB R2.00H,L_A9E5C
         MOVBZ R0,cyl_tipr_first_cam_low
         MOVBZ R1,cyl_tipr_fol_cam_low
@@ -1276,7 +1276,7 @@ L_A9ED6:                 ; 0xa9ed6
         MOV R5,#00H
         MOVB RL1,lv_tipr_seq
         JMPR cc_NE,L_A9F58
-        JB lv_err_com_resp_imob.0DH,L_A9F34
+        JB cam_edge_seen,L_A9F34
         JB R2.00H,L_A9EFE
         MOVBZ R0,cyl_tipr_first_cam_low
         MOVBZ R1,cyl_tipr_fol_cam_low
@@ -1341,7 +1341,7 @@ L_A9F78:                 ; 0xa9f78
         MOV R6,#00H
         MOVB RL1,lv_tipr_seq
         JMPR cc_NE,L_A9FFA
-        JB lv_err_com_resp_imob.0DH,L_A9FD6
+        JB cam_edge_seen,L_A9FD6
         JB R2.00H,L_A9FA0
         MOVBZ R0,cyl_tipr_first_cam_low
         MOVBZ R1,cyl_tipr_fol_cam_low
@@ -1406,7 +1406,7 @@ L_AA01A:                 ; 0xaa01a
         MOV R7,#00H
         MOVB RL1,lv_tipr_seq
         JMPR cc_NE,L_AA0A0
-        JB lv_err_com_resp_imob.0DH,L_AA07C
+        JB cam_edge_seen,L_AA07C
         JB R2.00H,L_AA044
         MOVBZ R0,cyl_tipr_first_cam_low
         MOVBZ R1,cyl_tipr_fol_cam_low
@@ -1501,7 +1501,7 @@ L_AA114:                 ; 0xaa114
         MOVB RL2,inj_ic_cyl0
         CMPB RL2,#DATA16 0000AH
         JMPR cc_NE,L_AA1AC
-        BCMP lv_err_com_resp_imob.0DH,state_mtv.04H
+        BCMP cam_edge_seen,state_mtv.04H
         JMPR cc_NN,L_AA188
         MOVBZ R0,soi_tipr
         ADD R0,#DATA16 0006EH
@@ -1557,7 +1557,7 @@ L_AA1A4:                 ; 0xaa1a4
         BSET CC0IC.07H
         JMPR cc_UC,L_AA1F8
 L_AA1AC:                 ; 0xaa1ac
-        JNB lv_err_com_resp_imob.0DH,L_AA1F8
+        JNB cam_edge_seen,L_AA1F8
         CMPB RL2,#DATA16 00010H
         JMPR cc_EQ,L_AA1BC
         CMPB RL2,#DATA16 00012H
@@ -1590,7 +1590,7 @@ L_AA1F8:                 ; 0xaa1f8
         MOVB RL2,inj_ic_cyl1
         CMPB RL2,#DATA16 0000AH
         JMPR cc_NE,L_AA288
-        BCMP lv_err_com_resp_imob.0DH,state_mtv.04H
+        BCMP cam_edge_seen,state_mtv.04H
         JMPR cc_NN,L_AA264
         MOVBZ R0,soi_tipr
         ADD R0,#DATA16 00014H
@@ -1646,7 +1646,7 @@ L_AA280:                 ; 0xaa280
         BSET CC1IC.07H
         JMPR cc_UC,L_AA2D4
 L_AA288:                 ; 0xaa288
-        JNB lv_err_com_resp_imob.0DH,L_AA2D4
+        JNB cam_edge_seen,L_AA2D4
         CMPB RL2,#DATA16 00010H
         JMPR cc_EQ,L_AA298
         CMPB RL2,#DATA16 00012H
@@ -1679,7 +1679,7 @@ L_AA2D4:                 ; 0xaa2d4
         MOVB RL2,inj_ic_cyl2
         CMPB RL2,#DATA16 0000AH
         JMPR cc_NE,L_AA364
-        BCMP lv_err_com_resp_imob.0DH,state_mtv.04H
+        BCMP cam_edge_seen,state_mtv.04H
         JMPR cc_NN,L_AA340
         MOVBZ R0,soi_tipr
         ADD R0,#DATA16 00032H
@@ -1735,7 +1735,7 @@ L_AA35C:                 ; 0xaa35c
         BSET CC2IC.07H
         JMPR cc_UC,L_AA3B0
 L_AA364:                 ; 0xaa364
-        JNB lv_err_com_resp_imob.0DH,L_AA3B0
+        JNB cam_edge_seen,L_AA3B0
         CMPB RL2,#DATA16 00010H
         JMPR cc_EQ,L_AA374
         CMPB RL2,#DATA16 00012H
@@ -1768,7 +1768,7 @@ L_AA3B0:                 ; 0xaa3b0
         MOVB RL2,inj_ic_cyl3
         CMPB RL2,#DATA16 0000AH
         JMPR cc_NE,L_AA440
-        BCMP lv_err_com_resp_imob.0DH,state_mtv.04H
+        BCMP cam_edge_seen,state_mtv.04H
         JMPR cc_NN,L_AA41C
         MOVBZ R0,soi_tipr
         ADD R0,#DATA16 00050H
@@ -1824,7 +1824,7 @@ L_AA438:                 ; 0xaa438
         BSET CC3IC.07H
         JMPR cc_UC,L_AA48C
 L_AA440:                 ; 0xaa440
-        JNB lv_err_com_resp_imob.0DH,L_AA48C
+        JNB cam_edge_seen,L_AA48C
         CMPB RL2,#DATA16 00010H
         JMPR cc_EQ,L_AA450
         CMPB RL2,#DATA16 00012H
@@ -1855,7 +1855,7 @@ L_AA46C:                 ; 0xaa46c
         BSET CC3IC.07H
 L_AA48C:                 ; 0xaa48c
         MOVBZ R3,tooth_nr_cam
-        BMOV state_mtv.04H,lv_err_com_resp_imob.0DH
+        BMOV state_mtv.04H,cam_edge_seen
 L_AA494:                 ; 0xaa494
         POP MDL
         POP MDH

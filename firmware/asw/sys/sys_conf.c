@@ -1,6 +1,6 @@
 /*
  * The lambda and canister purge variant coding: conf_lam (c_conf_lam 1 or
- * 2: a lambda probe, lv_conf_mis bit 0) and conf_cp from c_conf_cp and the
+ * 2: a lambda probe, flags_fd8e bit 0) and conf_cp from c_conf_cp and the
  * probe (1: 1; 2: 1 without the probe, else 2; 3: 3 with c_conf_lam 2,
  * 2 with 1, else 1; anything else 0).
  *
@@ -11,6 +11,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "bits.h"
 #include "cal.h"
 #include "asw/sys/sys.h"
 
@@ -18,7 +19,7 @@ void Calc_Conf_Lam(void)
 {
     _Bool lam = c_conf_lam == 1 || c_conf_lam == 2;
 
-    _putbit(lam, lv_conf_mis, 0);
+    PUTFLAG(lam, conf_lam_fitted);
     ZS_U8(conf_lam) = lam;
 }
 

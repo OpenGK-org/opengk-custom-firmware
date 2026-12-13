@@ -173,7 +173,7 @@ static void start_done(void)
     Reset_ctr_cold_st_3c2();
     Calc_LSH_Up_Init();
     LSH_Down_Heater_Start();
-    CanPurge_Set_Close_4();
+    Reset_LS_Ready();
     Nop_b60cc();
     Lookup_TI_AST_CP();
     Calc_Ctr_Stop_FSD();

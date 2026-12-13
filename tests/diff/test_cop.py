@@ -9,7 +9,7 @@ A8h or not. The NVM block (nvm_blk_off/f892) in RAM at 0D400H for
 Set_Conf_VS's conf_vs (as test_diag_trt); it runs its callees on random
 RAM. Sched_Diag_Tasks isn't run: on random RAM one of its 39 callees runs
 into the bootloader (08835AH). Its calls, in order, and the two
-lv_conf_mis conditions were compared with the assembly's (identical).
+flags_fd8e conditions were compared with the assembly's (identical).
 The NVM block runs past 0D7FFH into the bootloader's code mirrored there:
 that window gets the same random bytes in both images first
 (_syms.mirror).
@@ -62,7 +62,7 @@ def inputs(rng):
          ram("n_32"): b(rng.getrandbits(8)), ram("tco"): b(rng.getrandbits(8)),
          ram("tco_st"): b(rng.getrandbits(8)),
          ram("ti_cop"): w(rng.choice((0, 1, 0x7F0, 0x800, rng.getrandbits(12), rng.getrandbits(16)))),
-         ram("lv_conf_mis"): w(rng.getrandbits(16)), ram("lv_ecu_stat"): w(rng.getrandbits(16)),
+         ram("flags_fd8e"): w(rng.getrandbits(16)), ram("lv_ecu_stat"): w(rng.getrandbits(16)),
          ram("nvm_blk_off"): w(BLK & 0x3FFF), ram("nvm_blk_pag"): w(3),
          BLK + 0x641: b(rng.getrandbits(8)),
          "cal": {cal("c_vs_min_cop"): b(vmin), cal("c_vs_hys_cop"): b(vhys),

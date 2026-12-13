@@ -3,7 +3,7 @@
 ;
 ; ADCINT_handler stores each conversion at 0FA6AH + 2 x its channel and starts the next: a
 ; priority request first (adc_req_prio, its channel from the table at 64AEH), else the next of the
-; scan list at 64A1H (adc_ch_sel; at its end lv_err_com_resp_imob bit 9 marks the ADC idle). A
+; scan list at 64A1H (adc_ch_sel; at its end flags_fd5e bit 9 marks the ADC idle). A
 ; channel 14 result that answers an angle request goes to the cylinder's word at 0FAFEH (counted
 ; at 0F5E2H) for every bit in adc_ang_pend. CC22INT_handler fires at those angles: it moves the
 ; samples due (adc_ang_next) into adc_ang_pend, requests channel 14 (adc_req_prio bit 12) and finds
@@ -25,8 +25,8 @@ ADCINT_handler:
         MOV R0,ADDAT
         SHR R0,#0BH
         BCLR R0.00H
-        JNB lv_err_com_resp_imob.0BH,L_A83BA
-        BCLR lv_err_com_resp_imob.0BH
+        JNB adc_prio_busy,L_A83BA
+        BCLR adc_prio_busy
         CMPB RL0,#DATA16 0000EH
         JMPR cc_NE,L_A83BA
         ATOMIC #02H
@@ -53,7 +53,7 @@ L_A838C:                 ; 0xa838c
 L_A83BA:                 ; 0xa83ba
         ADD R0,#DATA16 0FA6AH
         MOV [R0],ADDAT
-        JNB lv_err_com_resp_imob.0AH,L_A83EA
+        JNB adc_prio_req,L_A83EA
         MOV R1,adc_req_prio
         AND R1,#DATA16 05800H
         PRIOR R0,R1
@@ -61,14 +61,14 @@ L_A83BA:                 ; 0xa83ba
         ROR R1,R0
         AND R1,#DATA16 05800H
         AND adc_req_prio,R1
-        BMOVN lv_err_com_resp_imob.0AH,PSW.03H
-        BSET lv_err_com_resp_imob.0BH
+        BMOVN adc_prio_req,PSW.03H
+        BSET adc_prio_busy
         MOVB RL0,[R0+#064AEH]
         JMPR cc_UC,L_A83FC
 L_A83EA:                 ; 0xa83ea
         MOVBZ R0,adc_ch_sel
         JMPR cc_NE,L_A83F4
-        BSET lv_err_com_resp_imob.09H
+        BSET adc_idle
         JMPR cc_UC,L_A8406
 L_A83F4:                 ; 0xa83f4
         MOVB RL0,[R0+#064A1H]
@@ -76,7 +76,7 @@ L_A83F4:                 ; 0xa83f4
 L_A83FC:                 ; 0xa83fc
         OR R0,#DATA16 00080H
         MOV ADCON,R0
-        BCLR lv_err_com_resp_imob.09H
+        BCLR adc_idle
 L_A8406:                 ; 0xa8406
         POP CP
         RETI
@@ -95,7 +95,7 @@ CC10INT_handler:
         BFLDL CC17IC,#0FFH,#048H
         BFLDL CCM4,#0F0H,#0E0H
         BCLR P3.0CH
-        BCLR lv_err_com_resp_imob.04H
+        BCLR cc17_pulse
         POP CP
         RETI
 
@@ -103,7 +103,7 @@ CC10INT_handler:
 CC17INT_handler:
         SCXT CP,#DATA16 0FC0AH
         NOP
-        JNBS lv_err_com_resp_imob.04H,L_A844C
+        JNBS cc17_pulse,L_A844C
         EXTR #01H
         BFLDL CC17IC,#040H,#00H
         BCLR P2.09H
@@ -139,9 +139,9 @@ CC22INT_handler:
         MOV R1,#DATA16 01000H
         ATOMIC #02H
         OR adc_req_prio,R1
-        BSET lv_err_com_resp_imob.0AH
+        BSET adc_prio_req
         ATOMIC #02H
-        JNB lv_err_com_resp_imob.09H,L_A84A2
+        JNB adc_idle,L_A84A2
         BSET ADCIC.07H
 L_A84A2:                 ; 0xa84a2
         MOV R0,#00H

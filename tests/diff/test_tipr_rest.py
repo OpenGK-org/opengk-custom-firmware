@@ -26,7 +26,7 @@ def inputs(rng):
          ram("state_ivvt"): rng.choice((2, 2, 0, 0x102, rng.getrandbits(16))).to_bytes(2, "little")}
     for n in ("ti_as_0_", "soi_as", "vo_ratio", "maf_fac_alti_mmv", "pwl_dly_ctr"):
         v[ram(n)] = bytes([b(rng)])
-    for n in ("lv_maf_trim", "lv_conf_mis", "n_eng", "maf_word"):
+    for n in ("lv_maf_trim", "flags_fd8e", "n_eng", "maf_word"):
         v[ram(n)] = rng.getrandbits(16).to_bytes(2, "little")
     c = {}
     if rng.random() < 0.4:

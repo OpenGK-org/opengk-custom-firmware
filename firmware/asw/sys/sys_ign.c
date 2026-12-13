@@ -1,6 +1,6 @@
 /*
  * The ignition outputs started and stopped with the engine, and one coil
- * fired by hand: EngIgn_ArmOutputs (smartra_comms_status' coil state bits
+ * fired by hand: EngIgn_ArmOutputs (flags_fd5c' coil state bits
  * cleared, T2 and T4 with their interrupts (2BH, 62H) held off while their
  * control is cleared, the dwell and compare state reset, CC6 and CC7 (the
  * two coils) with compare 0FFFH and interrupts 66H/67H, CC27 (an extended
@@ -22,6 +22,7 @@
 #include <c166.h>
 #include <reg167.h>
 #include "zone_syms.h"
+#include "bits.h"
 #include "asw/sys/sys.h"
 
 #define U8 ZS_U8
@@ -46,9 +47,9 @@
 
 void EngIgn_ArmOutputs(void)
 {
-    _putbit(0, smartra_comms_status, 8);
-    _putbit(0, smartra_comms_status, 9);
-    _putbit(0, smartra_comms_status, 7);
+    PUTFLAG(0, igc_a_meas);
+    PUTFLAG(0, igc_b_meas);
+    PUTFLAG(0, igc_meas_ok);
     _bfld(T2IC, 0xFF, 0);
     _bfld(T2CON, 0xFF, 0);
     _bfld(T2IC, 0xFF, 0x2B);
@@ -61,17 +62,17 @@ void EngIgn_ArmOutputs(void)
     U8(ign_dwell_b) = 0;
     U8(dbl_igc) = 1;
     U8(ign_cmp_a) = 0;
-    _putbit(0, smartra_comms_status, 1);
-    _putbit(0, smartra_comms_status, 3);
-    _putbit(0, smartra_comms_status, 2);
+    PUTFLAG(0, igc_a_pair);
+    PUTFLAG(0, igc_a_cut);
+    PUTFLAG(0, igc_a_on);
     _bfld(CC6IC, 0xFF, 0);
     _bfld(CCM1, 0x0F00, 0);
     CC6 = 0x0FFF;
     _bfld(CC6IC, 0xFF, 0x66);
     U8(ign_cmp_b) = 0;
-    _putbit(0, smartra_comms_status, 4);
-    _putbit(0, smartra_comms_status, 6);
-    _putbit(0, smartra_comms_status, 5);
+    PUTFLAG(0, igc_b_pair);
+    PUTFLAG(0, igc_b_cut);
+    PUTFLAG(0, igc_b_on);
     _bfld(CC7IC, 0xFF, 0);
     _bfld(CCM1, 0xF000, 0);
     CC7 = 0x0FFF;

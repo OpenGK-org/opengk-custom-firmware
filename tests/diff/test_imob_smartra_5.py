@@ -1,7 +1,7 @@
 """asw/imob/imob_smartra_5.c against the assembly it replaced (imob_smartra_5.a66).
 
 The send state 0-6 or random (the switch's range and both sides of it),
-the frame received bit (smartra_comms_status bit 12) mostly set; the
+the frame received bit (flags_fd5c bit 12) mostly set; the
 frame's type 2, 3, 5, 0Ah or random and its bytes the echo (06h), the
 NAK (15h with 04h or not), the "MIKR" signature, a key starting FF FF FF,
 or random, with one bit off in some runs. The four key
@@ -41,7 +41,7 @@ def inputs(rng):
     v = {}
     st = rng.choice((0, 1, 2, 2, 3, 3, 3, 4, 5, 5, 6, rng.getrandbits(8)))
     v[ram("smartra_send_state")] = b(st)
-    v[ram("smartra_comms_status")] = w(rng.getrandbits(16) | (0x1000 if rng.random() < 0.85 else 0))
+    v[ram("flags_fd5c")] = w(rng.getrandbits(16) | (0x1000 if rng.random() < 0.85 else 0))
     typ = pick(rng, 2, 3, 5, 5, 5, 0x0A)
     body = rng.choice(([6, rng.getrandbits(8)], [0x15, 4], [0x15, rng.getrandbits(8)],
                        [0x4D, 0x49, 0x4B, 0x52], [0x4D, 0x49, 0x4B, 0x52], [0xFF, 0xFF, 0xFF, rng.getrandbits(8)],
@@ -87,7 +87,7 @@ def inputs(rng):
     v[ram("imob_learn_act")] = b(pick(rng, 0, 0))
     v[ram("imob_data_ram_ctr_key_fast_imob")] = b(pick(rng, 0, 0x1F, 0x20, 0x21))
     v[ram("smartra_send_req")] = b(pick(rng, 7, 8, 0x0B, 0x0C))
-    for n in ("imob_bw", "lv_fmy_imob", "lv_err_com_resp_imob", "sched_flags"):
+    for n in ("imob_bw", "lv_fmy_imob", "flags_fd5e", "sched_flags"):
         v[ram(n)] = w(rng.getrandbits(16))
     wr = rng.choice((30, 31, rng.getrandbits(5)))
     v[ram("tq_mid_wr")] = b(wr)

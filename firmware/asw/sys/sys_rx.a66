@@ -30,7 +30,7 @@ SMARTRA_tx_to_rx:
 ; ======== SMARTRA_rx_sync  (@0xa8614) ========
 SMARTRA_rx_sync:
         MOV R0,smartra_byte_timer
-        CMP R0,#DATA16 0025BH                   ; the echo later than 25BH: smartra_comms_status bit 14
+        CMP R0,#DATA16 0025BH                   ; the echo later than 25BH: flags_fd5c bit 14
         JMPR cc_UGT,L_A8648
         CMP R0,#00H
         JMPR cc_C,L_A8648
@@ -42,14 +42,14 @@ SMARTRA_rx_sync:
         MOVB smartra_io_subphase,RL0
         JMPR cc_UC,L_A8658
 L_A8636:                 ; 0xa8636
-        BSET lv_err_com_resp_imob.00H
+        BSET flags_fd5e.00H
         MOVB RL0,#02H
         MOVB smartra_comms_phase,RL0
         MOVB RL0,#DATA16 00016H
         MOVB smartra_io_subphase,RL0
         JMPR cc_UC,L_A8658
 L_A8648:                 ; 0xa8648
-        BSET smartra_comms_status.0EH
+        BSET flags_fd5c.0EH
         MOVB RL0,#02H
         MOVB smartra_comms_phase,RL0
         MOVB RL0,#DATA16 00016H
@@ -68,7 +68,7 @@ SMARTRA_rx_len:
         CMPB RL0,#DATA16 00014H                 ; clamp RX length to 0x14 (20); overlong -> set fd5e.0 (framing error)
         JMPR cc_ULE,L_A867A
         MOVB RL0,#DATA16 00014H
-        BSET lv_err_com_resp_imob.00H
+        BSET flags_fd5e.00H
 L_A867A:                 ; 0xa867a
         MOVB smartra_frame_cksum,RL0
         SUBB RL0,#01H
@@ -100,7 +100,7 @@ SMARTRA_rx_cksum_verify:
         MOVB smartra_rx_cksum_rcvd,RL0
         CMPB RL0,smartra_frame_cksum            ; verify trailing checksum == computed; mismatch -> set fd5e.0
         JMPR cc_EQ,L_A86CC
-        BSET lv_err_com_resp_imob.00H
+        BSET flags_fd5e.00H
 L_A86CC:                 ; 0xa86cc
         MOVB RL0,#02H
         MOVB smartra_comms_phase,RL0
@@ -111,7 +111,7 @@ L_A86CC:                 ; 0xa86cc
 
 ; ======== SMARTRA_rx_error  (@0xa86e0) ========
 SMARTRA_rx_error:
-        BSET lv_err_com_resp_imob.00H
+        BSET flags_fd5e.00H
         MOVB RL0,#02H
         MOVB smartra_comms_phase,RL0
         JMPR cc_UC,SMARTRA_isr_epilogue

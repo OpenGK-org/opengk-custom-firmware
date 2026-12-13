@@ -32,7 +32,7 @@ def inputs(rng):
               "eff_iga_min_teg", "eff_iga_bas_cor", "eff_egr_hom", "eff_lamb_bas_cor", "tqi_ref",
               "tqi_req_fast"):
         v[ram(n)] = w(rng)
-    for n in ("lv_lam_fd2c", "lv_asr_req", "lv_asr_act", "lv_fcut_fast", "lv_act_cle_slv_ivvt", "lv_ast",
+    for n in ("lv_lam_fd2c", "lv_asr_req", "lv_asr_act", "flags_fd10", "flags_fd0e", "lv_ast",
               "lv_act_aj", "lv_pl"):
         x = rng.getrandbits(16)
         if rng.random() < 0.5:

@@ -4,7 +4,7 @@
  * counters and pattern reset, CC25 (an extended interrupt control) and CC8
  * armed with CCM6/CCM2, then the four injector channels CC0-CC3 each with
  * its interrupt held at 0 while its compare (0FFFH) and mode (CCM0) are
- * set, then 5CH-5FH; smartra_comms_status bit 0) and EngInj_DisableOutputs
+ * set, then 5CH-5FH; flags_fd5c bit 0) and EngInj_DisableOutputs
  * (each injector channel's interrupt and mode off, its pin P2.0-P2.3 a high
  * push-pull output, its pattern 0EH and duration 0; CC25 and CC8 off; the
  * fuel consumption sums cleared).
@@ -18,6 +18,7 @@
 #include <c166.h>
 #include <reg167.h>
 #include "zone_syms.h"
+#include "bits.h"
 #include "asw/sys/sys.h"
 
 #define U8 ZS_U8
@@ -46,7 +47,7 @@ void EngInj_ArmOutputs(void)
     _putbit(0, state_mtv, 12);
     U8(inj_ic_cyl2) = 0;
     U16(ti_wf_cyl2) = 0;
-    _putbit(1, smartra_comms_status, 0);
+    PUTFLAG(1, inj_done_cyl3);
     _putbit(0, state_mtv, 14);
     _putbit(0, state_mtv, 15);
     U8(inj_ic_cyl3) = 0;

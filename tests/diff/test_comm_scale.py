@@ -2,7 +2,7 @@
 and the mode 09 part of comm_m01_2.a66).
 
 KWP_OBD_Svc09_VehicleInfo (far): the request in RAM, its info type 0-8
-(the even ones more often) or random, mode 01/09 on (lv_conf_mis bit 4)
+(the even ones more often) or random, mode 01/09 on (flags_fd8e bit 4)
 in most runs, the VIN's source (lv_maf_trim bit 0), the calibration's
 VIN and calibration id bytes, the in-use counters at 0C4D0H and their
 count's inputs random; the length in RL4. The scalings (far): the fuel
@@ -33,7 +33,7 @@ def svc(rng):
     t = rng.choice((0, 2, 4, 6, 8, 0, 2, 4, 6, 8, 1, 3, 9, rng.getrandbits(8)))
     c = {cal("c_kwp_io_vin_1"): bytes(rng.getrandbits(8) for _ in range(17))}
     v = {"R12": REQ, REQ: bytes([t]) + bytes(rng.getrandbits(8) for _ in range(3)),
-         ram("lv_conf_mis"): w(rng.getrandbits(16) | rng.choice((0x10, 0x10, 0x10, 0))),
+         ram("flags_fd8e"): w(rng.getrandbits(16) | rng.choice((0x10, 0x10, 0x10, 0))),
          ram("lv_maf_trim"): w(rng.getrandbits(16)), ram("cvn_cal"): w(rng.getrandbits(16)), "cal": c}
     return v
 

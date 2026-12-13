@@ -124,7 +124,7 @@ L_A6F3C:                 ; 0xa6f3c
         JMPR cc_UC,L_A6F78
 L_A6F62:                 ; 0xa6f62
         MOV CAPREL,#DATA16 00016H
-        BSET ccp_engine_flags.05H
+        BSET cam_pec_rearm
         MOV R1,#DATA16 00016H
         MULU R0,R1
         MOVBZ R0,cam_teeth_next
@@ -152,10 +152,10 @@ L_A6F88:                 ; 0xa6f88
         BCLR T78CON.06H
         MOVB first_vld_tooth,ZEROS
         MOVB stop_eng,ONES
-        BCLR ccp_engine_flags.06H
+        BCLR crk_sync
         MOV seg_period_lo,ONES
         MOV seg_period_hi,ONES
-        BCLR lv_err_com_resp_imob.0EH
+        BCLR seg_t5_valid
         MOV seg_period_t5,ONES
         MOV seg_t_mes_bas,ONES
         JMPR cc_UC,L_A6FCC
@@ -252,7 +252,7 @@ L_A709C:                 ; 0xa709c
 L_A70B0:                 ; 0xa70b0
         MOVB cam_1_level,ONES
 L_A70B4:                 ; 0xa70b4
-        BSET ccp_engine_flags.02H
+        BSET crk_edge_seen
         BSET T5CON.06H
         MOV R0,CC14
         JMPR cc_N,L_A70CC
@@ -361,7 +361,7 @@ L_A71DC:                 ; 0xa71dc
         JMPA cc_UGT,L_A731A
         CMP R0,#DATA16 00040H
         JMPA cc_C,L_A731A
-        BSET ccp_engine_flags.02H
+        BSET crk_edge_seen
         SUBB ctr_cam_edge_lih,ONES
         MOVB RL0,ctr_cam_edge_lih
         CMPB RL0,#04H
@@ -388,10 +388,10 @@ L_A7206:                 ; 0xa7206
         BCLR T78CON.06H
         MOVB first_vld_tooth,ZEROS
         MOVB stop_eng,ONES
-        BCLR ccp_engine_flags.06H
+        BCLR crk_sync
         MOV seg_period_lo,ONES
         MOV seg_period_hi,ONES
-        BCLR lv_err_com_resp_imob.0EH
+        BCLR seg_t5_valid
         MOV seg_period_t5,ONES
         MOV seg_t_mes_bas,ONES
         JMPA cc_UC,L_A735E
@@ -409,7 +409,7 @@ L_A7256:                 ; 0xa7256
         BFLDH T5CON,#0F1H,#00H
         MOVB first_vld_tooth,ONES
         MOVB run_eng,ONES
-        BCLR lv_err_com_resp_imob.0CH
+        BCLR crk_slow
         TRAP #060H
         EXTR #01H
         MOV T7,#DATA16 01000H
@@ -476,10 +476,10 @@ L_A731A:                 ; 0xa731a
         BCLR T78CON.06H
         MOVB first_vld_tooth,ZEROS
         MOVB stop_eng,ONES
-        BCLR ccp_engine_flags.06H
+        BCLR crk_sync
         MOV seg_period_lo,ONES
         MOV seg_period_hi,ONES
-        BCLR lv_err_com_resp_imob.0EH
+        BCLR seg_t5_valid
         MOV seg_period_t5,ONES
         MOV seg_t_mes_bas,ONES
         JMPR cc_UC,L_A735E
@@ -529,8 +529,8 @@ L_A73AA:                 ; 0xa73aa
         MOV R4,#SOF L_A73D4
         JMPA cc_UC,L_A806E
 L_A73D4:                 ; 0xa73d4
-        BSET ccp_engine_flags.06H
-        BSET ccp_engine_flags.02H
+        BSET crk_sync
+        BSET crk_edge_seen
         BSET T5CON.06H
         MOV R9,CC15
         MOV R4,#SOF L_A73EA
@@ -570,7 +570,7 @@ L_A7420:                 ; 0xa7420
         JMPR cc_UC,L_A74B8
 L_A744C:                 ; 0xa744c
         BCLR T78CON.06H
-        BCLR lv_err_com_resp_imob.0DH
+        BCLR cam_edge_seen
         MOVB tooth_nr_cam,ZEROS
         MOV R4,#SOF L_A73EA
         MOV CC24,#DATA16 01002H
@@ -578,7 +578,7 @@ L_A744C:                 ; 0xa744c
         MOV T7,#DATA16 01001H
         EXTR #01H
         BFLDL CC24IC,#080H,#00H
-        BSET ccp_engine_flags.02H
+        BSET crk_edge_seen
         MOV R0,#DATA16 08080H
         MOV crk_sync_err,R0
         BSET T78CON.06H
@@ -599,10 +599,10 @@ L_A7476:                 ; 0xa7476
         BCLR T78CON.06H
         MOVB first_vld_tooth,ZEROS
         MOVB stop_eng,ONES
-        BCLR ccp_engine_flags.06H
+        BCLR crk_sync
         MOV seg_period_lo,ONES
         MOV seg_period_hi,ONES
-        BCLR lv_err_com_resp_imob.0EH
+        BCLR seg_t5_valid
         MOV seg_period_t5,ONES
         MOV seg_t_mes_bas,ONES
 L_A74B8:                 ; 0xa74b8
@@ -642,7 +642,7 @@ L_A74FE:                 ; 0xa74fe
         MOV crk_tooth_t,R5
         BCMP R6.00H,R6.01H
         JMPR cc_NN,L_A753A
-        BSET lv_err_com_resp_imob.0DH
+        BSET cam_edge_seen
         JB R6.00H,L_A7530
         MOVB RL0,cam_fall_av_z
         MOVB tooth_nr_cam,RL0
@@ -664,10 +664,10 @@ L_A7548:                 ; 0xa7548
         MOVB run_eng,ONES
         MOV R4,#SOF L_A7656
         MOV R8,CC15
-        BCLR lv_err_com_resp_imob.0CH
+        BCLR crk_slow
         CMP R5,#DATA16 00177H
         JMPR cc_ULE,L_A756A
-        BSET lv_err_com_resp_imob.0CH
+        BSET crk_slow
 L_A756A:                 ; 0xa756a
         SUB CC24,ONES
         CMPB ZEROS,run_eng
@@ -683,7 +683,7 @@ L_A7580:                 ; 0xa7580
         CMP R7,#DATA16 00280H
         JMPR cc_C,L_A75B6
         BCLR T78CON.06H
-        BCLR lv_err_com_resp_imob.0DH
+        BCLR cam_edge_seen
         MOVB tooth_nr_cam,ZEROS
         MOV R4,#SOF L_A73EA
         MOV CC24,#DATA16 01002H
@@ -691,14 +691,14 @@ L_A7580:                 ; 0xa7580
         MOV T7,#DATA16 01001H
         EXTR #01H
         BFLDL CC24IC,#080H,#00H
-        BSET ccp_engine_flags.02H
+        BSET crk_edge_seen
         MOV R0,#DATA16 0C0C0H
         MOV crk_sync_err,R0
         BSET T78CON.06H
         JMPR cc_UC,L_A764C
 L_A75B6:                 ; 0xa75b6
         BCLR T78CON.06H
-        BCLR lv_err_com_resp_imob.0DH
+        BCLR cam_edge_seen
         MOVB tooth_nr_cam,ZEROS
         MOV R4,#SOF L_A73EA
         MOV CC24,#DATA16 01002H
@@ -706,14 +706,14 @@ L_A75B6:                 ; 0xa75b6
         MOV T7,#DATA16 01001H
         EXTR #01H
         BFLDL CC24IC,#080H,#00H
-        BSET ccp_engine_flags.02H
+        BSET crk_edge_seen
         MOV R0,#DATA16 04040H
         MOV crk_sync_err,R0
         BSET T78CON.06H
         JMPR cc_UC,L_A764C
 L_A75E0:                 ; 0xa75e0
         BCLR T78CON.06H
-        BCLR lv_err_com_resp_imob.0DH
+        BCLR cam_edge_seen
         MOVB tooth_nr_cam,ZEROS
         MOV R4,#SOF L_A73EA
         MOV CC24,#DATA16 01002H
@@ -721,7 +721,7 @@ L_A75E0:                 ; 0xa75e0
         MOV T7,#DATA16 01001H
         EXTR #01H
         BFLDL CC24IC,#080H,#00H
-        BSET ccp_engine_flags.02H
+        BSET crk_edge_seen
         MOV R0,#DATA16 08080H
         MOV crk_sync_err,R0
         BSET T78CON.06H
@@ -742,10 +742,10 @@ L_A760A:                 ; 0xa760a
         BCLR T78CON.06H
         MOVB first_vld_tooth,ZEROS
         MOVB stop_eng,ONES
-        BCLR ccp_engine_flags.06H
+        BCLR crk_sync
         MOV seg_period_lo,ONES
         MOV seg_period_hi,ONES
-        BCLR lv_err_com_resp_imob.0EH
+        BCLR seg_t5_valid
         MOV seg_period_t5,ONES
         MOV seg_t_mes_bas,ONES
 L_A764C:                 ; 0xa764c
@@ -766,7 +766,7 @@ L_A7656:                 ; 0xa7656  (pointer target)
         BMOV R6.00H,P2.0EH
         BCMP R6.00H,R6.01H
         JMPR cc_NN,L_A7696
-        BSET lv_err_com_resp_imob.0DH
+        BSET cam_edge_seen
         JB R6.00H,L_A768C
         MOVB RL0,cam_fall_av_z
         MOVB tooth_nr_cam,RL0
@@ -819,7 +819,7 @@ L_A76C8:                 ; 0xa76c8
         MOV R0,[R6+]
         MOV CC24,R0
         MOV R4,[R6+]
-        JNB lv_err_com_resp_imob.0CH,L_A7720
+        JNB crk_slow,L_A7720
         BFLDL CRIC,#0FFH,#073H
 L_A7720:                 ; 0xa7720
         EXTR #01H
@@ -835,7 +835,7 @@ L_A7738:                 ; 0xa7738
         MOVB syn_eng,ONES
         MOV R2,#00H
         BSET irq_evt_enable.0FH
-        BSET smartra_comms_status.01H
+        BSET igc_a_pair
         MOVB RL0,#DATA16 00043H
         MOVB RH0,#06H
         MOVBZ CC6,RL0
@@ -852,7 +852,7 @@ L_A7766:                 ; 0xa7766
         ATOMIC #01H
         BFLDL CC6IC,#080H,#080H
 L_A7770:                 ; 0xa7770
-        BSET smartra_comms_status.04H
+        BSET igc_b_pair
         MOVB RL0,#DATA16 00041H
         MOVB RH0,#04H
         MOVBZ CC7,RL0
@@ -911,7 +911,7 @@ L_A77E8:                 ; 0xa77e8
         MOV R0,[R6+]
         MOV CC24,R0
         MOV R4,[R6+]
-        JNB lv_err_com_resp_imob.0CH,L_A7820
+        JNB crk_slow,L_A7820
         BFLDL CRIC,#0FFH,#073H
 L_A7820:                 ; 0xa7820
         EXTR #01H
@@ -927,7 +927,7 @@ L_A7838:                 ; 0xa7838
         MOVB syn_eng,ONES
         MOV R2,#00H
         BSET irq_evt_enable.0FH
-        BCLR smartra_comms_status.01H
+        BCLR igc_a_pair
         MOVB RL0,#07H
         MOVB RH0,#06H
         MOVBZ CC6,RL0
@@ -944,7 +944,7 @@ L_A7862:                 ; 0xa7862
         ATOMIC #01H
         BFLDL CC6IC,#080H,#080H
 L_A786C:                 ; 0xa786c
-        BCLR smartra_comms_status.04H
+        BCLR igc_b_pair
         MOVB RL0,#05H
         MOVB RH0,#04H
         MOVBZ CC7,RL0
@@ -1002,10 +1002,10 @@ L_A78DE:                 ; 0xa78de
         BCLR T78CON.06H
         MOVB first_vld_tooth,ZEROS
         MOVB stop_eng,ONES
-        BCLR ccp_engine_flags.06H
+        BCLR crk_sync
         MOV seg_period_lo,ONES
         MOV seg_period_hi,ONES
-        BCLR lv_err_com_resp_imob.0EH
+        BCLR seg_t5_valid
         MOV seg_period_t5,ONES
         MOV seg_t_mes_bas,ONES
         JMPR cc_UC,L_A7928
@@ -1030,10 +1030,10 @@ L_A792C:                 ; 0xa792c
         BCLR T78CON.06H
         MOVB first_vld_tooth,ZEROS
         MOVB stop_eng,ONES
-        BCLR ccp_engine_flags.06H
+        BCLR crk_sync
         MOV seg_period_lo,ONES
         MOV seg_period_hi,ONES
-        BCLR lv_err_com_resp_imob.0EH
+        BCLR seg_t5_valid
         MOV seg_period_t5,ONES
         MOV seg_t_mes_bas,ONES
         JMPR cc_UC,L_A7A30
@@ -1053,7 +1053,7 @@ L_A7970:                 ; 0xa7970
         JMPR cc_UC,L_A7A30
 L_A799A:                 ; 0xa799a
         BCLR T78CON.06H
-        BCLR lv_err_com_resp_imob.0DH
+        BCLR cam_edge_seen
         MOVB tooth_nr_cam,ZEROS
         MOV R4,#SOF L_A73EA
         MOV CC24,#DATA16 01002H
@@ -1061,7 +1061,7 @@ L_A799A:                 ; 0xa799a
         MOV T7,#DATA16 01001H
         EXTR #01H
         BFLDL CC24IC,#080H,#00H
-        BSET ccp_engine_flags.02H
+        BSET crk_edge_seen
         MOV R0,#DATA16 04040H
         MOV crk_sync_err,R0
         BSET T78CON.06H
@@ -1082,16 +1082,16 @@ L_A79C4:                 ; 0xa79c4
         BCLR T78CON.06H
         MOVB first_vld_tooth,ZEROS
         MOVB stop_eng,ONES
-        BCLR ccp_engine_flags.06H
+        BCLR crk_sync
         MOV seg_period_lo,ONES
         MOV seg_period_hi,ONES
-        BCLR lv_err_com_resp_imob.0EH
+        BCLR seg_t5_valid
         MOV seg_period_t5,ONES
         MOV seg_t_mes_bas,ONES
         JMPR cc_UC,L_A7A30
 L_A7A08:                 ; 0xa7a08
         BCLR T78CON.06H
-        BCLR lv_err_com_resp_imob.0DH
+        BCLR cam_edge_seen
         MOVB tooth_nr_cam,ZEROS
         MOV R4,#SOF L_A73EA
         MOV CC24,#DATA16 01002H
@@ -1099,7 +1099,7 @@ L_A7A08:                 ; 0xa7a08
         MOV T7,#DATA16 01001H
         EXTR #01H
         BFLDL CC24IC,#080H,#00H
-        BSET ccp_engine_flags.02H
+        BSET crk_edge_seen
         MOV R0,#DATA16 08080H
         MOV crk_sync_err,R0
         BSET T78CON.06H
@@ -1129,7 +1129,7 @@ L_A7A46:                 ; 0xa7a46
         BSET T78CON.06H
         MOVB syn_eng,ONES
         BSET irq_evt_enable.0FH
-        BCLR smartra_comms_status.01H
+        BCLR igc_a_pair
         MOVB RL0,#07H
         MOVB RH0,#06H
         MOVBZ CC6,RL0
@@ -1146,7 +1146,7 @@ L_A7A92:                 ; 0xa7a92
         ATOMIC #01H
         BFLDL CC6IC,#080H,#080H
 L_A7A9C:                 ; 0xa7a9c
-        BCLR smartra_comms_status.04H
+        BCLR igc_b_pair
         MOVB RL0,#05H
         MOVB RH0,#04H
         MOVBZ CC7,RL0
@@ -1204,7 +1204,7 @@ L_A7B0E:                 ; 0xa7b0e
         BSET T78CON.06H
         MOVB syn_eng,ONES
         BSET irq_evt_enable.0FH
-        BSET smartra_comms_status.01H
+        BSET igc_a_pair
         MOVB RL0,#DATA16 00043H
         MOVB RH0,#06H
         MOVBZ CC6,RL0
@@ -1221,7 +1221,7 @@ L_A7B5E:                 ; 0xa7b5e
         ATOMIC #01H
         BFLDL CC6IC,#080H,#080H
 L_A7B68:                 ; 0xa7b68
-        BSET smartra_comms_status.04H
+        BSET igc_b_pair
         MOVB RL0,#DATA16 00041H
         MOVB RH0,#04H
         MOVBZ CC7,RL0
@@ -1282,7 +1282,7 @@ L_A7C08:                 ; 0xa7c08
         MOV crk_tooth_t,R7
 L_A7C0C:                 ; 0xa7c0c
         MOV R8,CC15
-        BCLR ccp_engine_flags.00H
+        BCLR t6_seen
         BCLR T6CON.06H
         MOV R3,R7
         BFLDL T6IC,#080H,#00H
@@ -1297,7 +1297,7 @@ L_A7C28:                 ; 0xa7c28
         JMPR cc_EQ,L_A7C34
         JMPR cc_UC,L_A7C8C
 L_A7C34:                 ; 0xa7c34
-        JBC ccp_engine_flags.00H,L_A7C72
+        JBC t6_seen,L_A7C72
         MOV R7,DSTP7_FCFE
         MOV R0,[R7+#0FFFCH]
         MOV R7,[R7+#0FFFEH]
@@ -1323,20 +1323,20 @@ L_A7C72:                 ; 0xa7c72
         MOVB RL2,#02H
         BCLR T78CON.06H
         BCLR T01CON.06H
-        BCLR lv_err_com_resp_imob.0FH
+        BCLR cc24_req_pend
         BFLDH CCM3,#0F0H,#00H
         ATOMIC #01H
         BFLDL CC15IC,#0FFH,#00H
         BFLDL CRIC,#0FFH,#073H
-        BCLR ccp_engine_flags.04H
-        BSET ccp_engine_flags.01H
+        BCLR flags_fd60.04H
+        BSET flags_fd60.01H
 L_A7C8C:                 ; 0xa7c8c
         JMPA cc_UC,Set_Output_CC24
         CMPB ZEROS,crk_lih_act
         JMPR cc_EQ,L_A7C98
         JMPR cc_UC,L_A7D56
 L_A7C98:                 ; 0xa7c98
-        JBC ccp_engine_flags.00H,L_A7D38
+        JBC t6_seen,L_A7D38
         MOV R3,DSTP7_FCFE
         MOV R0,[R3+#0FFFCH]
         MOV R3,[R3+#0FFFEH]
@@ -1351,14 +1351,14 @@ L_A7CBA:                 ; 0xa7cba
         MOV R8,CC15
         BCLR T78CON.06H
         BCLR T01CON.06H
-        BCLR lv_err_com_resp_imob.0FH
+        BCLR cc24_req_pend
         BFLDH CCM3,#0F0H,#00H
         ATOMIC #01H
         BFLDL CC15IC,#0FFH,#00H
         BFLDL CRIC,#0FFH,#073H
-        BCLR ccp_engine_flags.04H
-        BSET ccp_engine_flags.01H
-        JNB lv_err_com_resp_imob.0CH,L_A7D2C
+        BCLR flags_fd60.04H
+        BSET flags_fd60.01H
+        JNB crk_slow,L_A7D2C
         CMP R3,R7
         JMPR cc_NC,L_A7D2C
         SCXT MDC,#DATA16 00000H
@@ -1397,17 +1397,17 @@ L_A7D2C:                 ; 0xa7d2c
         BFLDL T6IC,#080H,#00H
         JMPR cc_UC,L_A7D56
 L_A7D38:                 ; 0xa7d38
-        JB ccp_engine_flags.01H,L_A7D56
+        JB flags_fd60.01H,L_A7D56
         MOVB RL2,#01H
         BCLR T78CON.06H
         BCLR T01CON.06H
-        BCLR lv_err_com_resp_imob.0FH
+        BCLR cc24_req_pend
         BFLDH CCM3,#0F0H,#00H
         ATOMIC #01H
         BFLDL CC15IC,#0FFH,#00H
         BFLDL CRIC,#0FFH,#073H
-        BCLR ccp_engine_flags.04H
-        BSET ccp_engine_flags.01H
+        BCLR flags_fd60.04H
+        BSET flags_fd60.01H
 L_A7D56:                 ; 0xa7d56
         JMPA cc_UC,Set_Output_CC24
         CMPB ZEROS,crk_lih_act
@@ -1418,11 +1418,11 @@ L_A7D62:                 ; 0xa7d62
         BCLR T6CON.06H
         BSET T01CON.06H
         BSET T78CON.06H
-        JB lv_err_com_resp_imob.0CH,L_A7D74
+        JB crk_slow,L_A7D74
         BFLDL CRIC,#0FFH,#00H
 L_A7D74:                 ; 0xa7d74
         BFLDL T6IC,#080H,#00H
-        BCLR ccp_engine_flags.01H
+        BCLR flags_fd60.01H
 L_A7D7A:                 ; 0xa7d7a
         JMPA cc_UC,Set_Output_CC24
         MOV T0,ZEROS
@@ -1436,11 +1436,11 @@ L_A7D92:                 ; 0xa7d92
         BCLR T6CON.06H
         BSET T01CON.06H
         BSET T78CON.06H
-        JB lv_err_com_resp_imob.0CH,L_A7DA4
+        JB crk_slow,L_A7DA4
         BFLDL CRIC,#0FFH,#00H
 L_A7DA4:                 ; 0xa7da4
         BFLDL T6IC,#080H,#00H
-        BCLR ccp_engine_flags.01H
+        BCLR flags_fd60.01H
 L_A7DAA:                 ; 0xa7daa
         JMPA cc_UC,Set_Output_CC24
         CMPB ZEROS,crk_lih_act
@@ -1473,7 +1473,7 @@ L_A7DE8:                 ; 0xa7de8
         MOV [-R0],R1
         ATOMIC #01H
         BFLDL CC15IC,#0FFH,#07FH
-        BSET ccp_engine_flags.02H
+        BSET crk_edge_seen
         JMPR cc_UC,L_A7E40
 L_A7DFE:                 ; 0xa7dfe
         EXTR #01H
@@ -1491,10 +1491,10 @@ L_A7DFE:                 ; 0xa7dfe
         BCLR T78CON.06H
         MOVB first_vld_tooth,ZEROS
         MOVB stop_eng,ONES
-        BCLR ccp_engine_flags.06H
+        BCLR crk_sync
         MOV seg_period_lo,ONES
         MOV seg_period_hi,ONES
-        BCLR lv_err_com_resp_imob.0EH
+        BCLR seg_t5_valid
         MOV seg_period_t5,ONES
         MOV seg_t_mes_bas,ONES
 L_A7E40:                 ; 0xa7e40
@@ -1519,8 +1519,8 @@ L_A7E72:                 ; 0xa7e72
         MOV R1,t1_hi
         SUB R1,#01H
 L_A7E78:                 ; 0xa7e78
-        JNB ccp_engine_flags.03H,L_A7EF0
-        BCLR ccp_engine_flags.03H
+        JNB crk_first_seg,L_A7EF0
+        BCLR crk_first_seg
         MOV seg_edge_t1_lo,R0
         MOV seg_edge_t1_hi,R1
         SCXT MDC,#DATA16 00000H
@@ -1579,8 +1579,8 @@ L_A7F0C:                 ; 0xa7f0c
         CMP R5,#DATA16 02BF2H
         JMPR cc_ULE,L_A7F72
 L_A7F18:                 ; 0xa7f18
-        JB lv_err_com_resp_imob.0CH,L_A7F22
-        BSET lv_err_com_resp_imob.0CH
+        JB crk_slow,L_A7F22
+        BSET crk_slow
         BFLDL CRIC,#0FFH,#073H
 L_A7F22:                 ; 0xa7f22
         CMP R0,#02H
@@ -1604,16 +1604,16 @@ L_A7F2E:                 ; 0xa7f2e
         BCLR T78CON.06H
         MOVB first_vld_tooth,ZEROS
         MOVB stop_eng,ONES
-        BCLR ccp_engine_flags.06H
+        BCLR crk_sync
         MOV seg_period_lo,ONES
         MOV seg_period_hi,ONES
-        BCLR lv_err_com_resp_imob.0EH
+        BCLR seg_t5_valid
         MOV seg_period_t5,ONES
         MOV seg_t_mes_bas,ONES
         JMPR cc_UC,L_A7F8E
 L_A7F72:                 ; 0xa7f72
-        JNB lv_err_com_resp_imob.0CH,L_A7F8E
-        BCLR lv_err_com_resp_imob.0CH
+        JNB crk_slow,L_A7F8E
+        BCLR crk_slow
         BFLDL CRIC,#0FFH,#00H
         JMPR cc_UC,L_A7F8E
 L_A7F7E:                 ; 0xa7f7e
@@ -1622,7 +1622,7 @@ L_A7F7E:                 ; 0xa7f7e
         MOV R0,seg_period_cam_hi
         MOV seg_period_hi,R0
 L_A7F8E:                 ; 0xa7f8e
-        BMOVN lv_err_com_resp_imob.08H,lv_err_com_resp_imob.08H
+        BMOVN maf_acc_sel,maf_acc_sel
         MOVBZ R0,seg_nr_isr
         EXTP #03H, #01H
         MOVB DPP0:cyl_id_sam_trig,RL0
@@ -1679,8 +1679,8 @@ L_A8012:                 ; 0xa8012
         MOV R1,t5_hi
         SUB R1,#01H
 L_A8018:                 ; 0xa8018
-        JB lv_err_com_resp_imob.0EH,L_A8028
-        BSET lv_err_com_resp_imob.0EH
+        JB seg_t5_valid,L_A8028
+        BSET seg_t5_valid
         MOV seg_edge_t5_lo,R0
         MOV seg_edge_t5_hi,R1
         JMPR cc_UC,L_A8048

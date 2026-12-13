@@ -34,7 +34,7 @@ void Init_Fault_Table_1(void)
 {
     unsigned i;
 
-    if (!TST(lv_conf_mis, 0) || !TST(lv_conf_mis, 1))
+    if (!FLAG(conf_lam_fitted) || !FLAG(conf_cat_eff_on))
         return;
     for (i = 0; i < NR_DTC; i++) {
         OK_1[i >> 4] |= 1U << (i & 15);
@@ -44,7 +44,7 @@ void Init_Fault_Table_1(void)
 
 void Calc_Ready_DC_Ctr(void)
 {
-    if (TST(lv_conf_mis, 0) && TST(lv_conf_mis, 1)) {
+    if (FLAG(conf_lam_fitted) && FLAG(conf_cat_eff_on)) {
         set_all(READY);
         ready_dc_ctr = 0;
     }
@@ -54,7 +54,7 @@ void Calc_Ready_DC_Ctr(void)
 
 void Init_Fault_Table_2(void)
 {
-    if (TST(lv_conf_mis, 0) && TST(lv_conf_mis, 1))
+    if (FLAG(conf_lam_fitted) && FLAG(conf_cat_eff_on))
         set_all(READY_DC);
 }
 

@@ -29,7 +29,7 @@ def inputs(rng):
     v = {ram("nvm_blk_off"): ((BLK & 0x3FFF) | rng.choice((0, 0x4000, 0xC000))).to_bytes(2, "little"),
          ram("nvm_blk_pag"): (3).to_bytes(2, "little"),
          BLK + 0x5AA: rec(rng, 0x40), BLK + 0x5AE: rec(rng, 0x10)}
-    for n in ("lv_ecu_stat", "lv_conf_mis", "abs_def", "lv_asr_req"):
+    for n in ("lv_ecu_stat", "flags_fd8e", "abs_def", "lv_asr_req"):
         x = rng.getrandbits(16)
         if n == "lv_ecu_stat" and rng.random() < 0.7:
             x &= ~4

@@ -141,8 +141,8 @@ void CCP_Start(void)
         if (!TST(kwp_prog_flags, 8))
             QUEUE_HI(0x26);
     }
-    _putbit(0, lv_cp_act, 3);
-    _putbit(0, lv_cp_act, 4);
+    PUTFLAG(0, ccp_rsw_write);
+    PUTFLAG(0, ccp_eng_idle);
 }
 
 /* L_CC708: the response's end */
@@ -310,11 +310,11 @@ void _near CCP_Dnload(void)
         return;
     }
     if (n != 0) {
-        if (TST(lv_cp_act, 3)) {
+        if (FLAG(ccp_rsw_write)) {
             if (RSW_Write(DL, (const unsigned char *)ccp_cro_3__addr, n) == 0) {
                 set_dl(DL + n);
             } else {
-                _putbit(0, lv_cp_act, 3);
+                PUTFLAG(0, ccp_rsw_write);
                 NRC = 0x32;
             }
         } else {
@@ -353,11 +353,11 @@ void _near CCP_Dnload_6(void)
         NRC = 0x33;
         return;
     }
-    if (TST(lv_cp_act, 3)) {
+    if (FLAG(ccp_rsw_write)) {
         if (RSW_Write(DL, (const unsigned char *)ccp_cro_2__addr, 6) == 0) {
             set_dl(DL + 6);
         } else {
-            _putbit(0, lv_cp_act, 3);
+            PUTFLAG(0, ccp_rsw_write);
             NRC = 0x32;
         }
     } else {
@@ -508,7 +508,7 @@ void _near CCP_Disconnect(void)
         return;
     if (BUF == 1) {
         MASK = 0;
-        _putbit(0, lv_cp_act, 2);
+        PUTFLAG(0, ccp_region_flag);
         U16(ccp_cebe) = 0;
         U16(ccp_cec0) = 0;
         for (i = 0; i < 6; i++)
@@ -663,13 +663,13 @@ void _near CCP_Set_S_Status(void)
         return;
     }
     U8(ccp_s_status) = b;
-    _putbit((b & 0x40) && (MASK & 1), ccp_engine_flags, 7);
+    PUTFLAG((b & 0x40) && (MASK & 1), ccp_store_pend);
     if ((b & 4) && (MASK & 1)) {
-        _putbit(1, ccp_engine_flags, 8);
+        PUTFLAG(1, ccp_resume_pend);
         U8(ccp_resume) = 1;
         U8(ccp_resume_tries) = 0;
     } else {
-        _putbit(0, ccp_engine_flags, 8);
+        PUTFLAG(0, ccp_resume_pend);
         U8(ccp_resume_tries) = 0;
         U8(ccp_resume) = 0;
     }
@@ -835,27 +835,27 @@ void _near CCP_Action_Service(void)
         r = Is_Eng_Busy();
         U8(ccp_action_res) = r;
         if (r == 0)
-            _putbit(1, lv_cp_act, 4);
+            PUTFLAG(1, ccp_eng_idle);
         set_dl(ccp_action_res__addr);
         U8(ccp_dto_3) = 1;
         U8(ccp_dto_4) = 0xD1;
         break;
     case 0x13:
-        if (!TST(lv_cp_act, 4)) {
+        if (!FLAG(ccp_eng_idle)) {
             NRC = 0x32;
             return;
         }
-        _putbit(1, lv_cp_act, 3);
+        PUTFLAG(1, ccp_rsw_write);
         U8(ccp_dto_3) = 0;
         U8(ccp_dto_4) = 0;
         break;
     case 0x14:
-        if (!(TST(lv_cp_act, 4) && TST(lv_cp_act, 3))) {
+        if (!(FLAG(ccp_eng_idle) && FLAG(ccp_rsw_write))) {
             NRC = 0x32;
             return;
         }
         U8(ccp_action_res) = call_to_RSW_from_prog_zone(U8(ccp_cro_ctr));
-        _putbit(0, lv_cp_act, 3);
+        PUTFLAG(0, ccp_rsw_write);
         set_dl(ccp_action_res__addr);
         U8(ccp_dto_3) = 1;
         U8(ccp_dto_4) = 0xD2;

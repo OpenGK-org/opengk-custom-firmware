@@ -4,7 +4,7 @@ comm_m01_2.a66).
 
 KWP_OBD_Svc01_ReadPID (far): the request in RAM, its PID 00H-4EH (each
 handled one more often) or random; the length in RL4, the answer in RAM.
-The codings (lv_conf_mis, conf_lam/cp/diagcp) and flags random; the
+The codings (flags_fd8e, conf_lam/cp/diagcp) and flags random; the
 fault memory's ids within the calibrated DTCs (0-65H: the descriptors
 after them are code tables that differ between the images) with their
 records' bit 2; the catalyst and O2 groups' descriptors with bit 4
@@ -44,7 +44,7 @@ def sparse(rng, bits=16):
 def inputs(rng):
     pid = rng.choice(PIDS + PIDS + (rng.randint(0, 0x4E), rng.getrandbits(8)))
     v = {"R12": REQ, REQ: bytes([pid]) + bytes(rng.getrandbits(8) for _ in range(5))}
-    v[ram("lv_conf_mis")] = w(rng.getrandbits(16) | rng.choice((0x10, 0x10, 0x10, 0)))
+    v[ram("flags_fd8e")] = w(rng.getrandbits(16) | rng.choice((0x10, 0x10, 0x10, 0)))
     for n in ("conf_lam", "conf_cp", "conf_diagcp"):
         v[ram(n)] = b(rng.choice((0, 1, 1, 2)))
     for n in ("obd_sf", "lv_pl", "obd_rdy_cont", "lv_cdn_diag_maf_dif_ch_int", "lv_cam_err", "lv_inh_int_puc_1"):

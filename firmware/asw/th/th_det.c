@@ -39,13 +39,13 @@ void ClrBits_state_rbm_th_det(void)
 
 /* With the monitor enabled (obd_sf bit 13): state bit 0 once the coolant
    temperature is above the thermostat opening without a pressure error
-   (lv_err_pres_mwss bit 7), bit 1 once lv_er_carb_b4 bit 15 is set, bit 2
+   (flags_fd18 bit 7), bit 1 once lv_er_carb_b4 bit 15 is set, bit 2
    always; the rate (iumpr.h). */
 void Calc_RBM_Th_Det(void)
 {
     if (!(obd_sf & BIT(13)))
         return;
-    if (!(state & BIT(0)) && tco_sub_byte_1_ > c_tco_th_open && !(lv_err_pres_mwss & BIT(7)))
+    if (!(state & BIT(0)) && tco_sub_byte_1_ > c_tco_th_open && !(flags_fd18 & BIT(7)))
         state |= BIT(0);
     if (!(state & BIT(1)) && (lv_er_carb_b4 & BIT(15)))
         state |= BIT(1);

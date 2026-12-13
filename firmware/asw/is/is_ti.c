@@ -30,7 +30,7 @@ static signed char towards(signed char s, signed char t, unsigned char f)
                                     (unsigned)f << 8) >> 8);
 }
 
-/* lv_err_pres_mwss bit 12: no sensor or actuator error that disables the
+/* flags_fd18 bit 12: no sensor or actuator error that disables the
    correction. ti_is from its map (cold or warm by the coolant temperature
    at start) during the diagnosis with lv_dc_rbm bit 10, else 0; st_ti_is
    follows it at once upwards from 0 and down from below it, filtered

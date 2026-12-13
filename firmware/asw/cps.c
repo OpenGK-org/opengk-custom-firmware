@@ -1,6 +1,6 @@
 /*
  * Canister purge solenoid: the reset, the flow set point and PWM duty
- * (every other call: lv_fcut_fast bit 14 toggles), the flow's dynamics (a
+ * (every other call: flags_fd10 bit 14 toggles), the flow's dynamics (a
  * second-order delay of the relative flow and of the purge air mass, each
  * with its time constant from a map) and the solenoid's adaptation of the
  * duty offset.
@@ -51,7 +51,7 @@ void _near CanPurge_Reset(void)
     maf_cyl_dly_old = maf_cyl;
     ti_lam_cp_1 = 0;
     PUTFLAG(0, lv_ti_lam_cor_cp);
-    _putbit(0, lv_fcut_fast, 12);
+    _putbit(0, flags_fd10, 12);
     lam_p_sum_cp = 0;
     t_di_max_cp = 0;
     t_di_ramp_open_cp = 0;
@@ -67,8 +67,8 @@ void CanPurge_Calc_PWM_Prs(void)
 
     if (conf_cp == 0)
         return;
-    odd = TST(lv_fcut_fast, 14);
-    _putbit(!odd, lv_fcut_fast, 14);
+    odd = FLAG(cps_odd_call);
+    PUTFLAG(!odd, cps_odd_call);
     if (odd)
         return;
     prs_cps = Sat_Sub_S16_v2(amp, map);

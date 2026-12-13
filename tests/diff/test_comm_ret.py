@@ -62,7 +62,7 @@ def lam_lim(rng):
     for n in ("lv_cam_err", "lv_dur_igc_0_err", "lv_lam_lim_1_err"):
         v[ram(n)] = w(sparse(rng))
     v[ram("lv_er_carb_b4")] = w(rng.getrandbits(16) & ~rng.choice((0x10, 0x10, 0)))
-    for n in ("lv_err_pres_mwss", "lv_cdn_diag_maf_dif_ch_int", "dtc_nena_1_", "dtc_ncpl_1_"):
+    for n in ("flags_fd18", "lv_cdn_diag_maf_dif_ch_int", "dtc_nena_1_", "dtc_ncpl_1_"):
         v[ram(n)] = w(rng.getrandbits(16) | rng.choice((0x10, 0x10, 0)))
     v.update({ram("state_th_diag"): w(rng.choice((1, 1, 1, 0, 2, rng.getrandbits(16)))),
               ram("tco_st"): b(rng.getrandbits(8)), ram("tco_mes"): b(rng.getrandbits(8)),

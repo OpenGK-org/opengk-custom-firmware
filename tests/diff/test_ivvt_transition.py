@@ -15,7 +15,7 @@ from difftest import Case                                      # noqa: E402
 
 REF = "1e521a8"     # last commit with the assembly version
 
-FLAGS = ("lv_ct", "lv_dc_rbm", "lv_cp_set_close", "lv_err_tps_det",
+FLAGS = ("lv_ct", "lv_dc_rbm", "flags_fd40", "lv_err_tps_det",
          "lv_diag_trip_avl_ivvt", "lv_cam_ad_di_ivvt")
 CAL = ("c_cam_inh_ivvt", "c_dly_is_ad", "c_sum_cyc_cam_diag_ivvt", "c_tco_ad_max_is",
        "c_tco_ad_min_is", "c_toil_hys_ivvt", "c_toil_min_ivvt", "c_vb_max_ivvt", "c_vb_min_ivvt")

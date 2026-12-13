@@ -29,7 +29,7 @@ def inputs(rng):
     v = {n: rng.getrandbits(16) for n in SFRS}
     v["ADCON"] &= ~0x0380                                        # no conversion running
     for n in ("p_maf_lin_tab", "p_maf_lin_tab_pag", "v_igk_acc", "vb_acc", "acp_avg_acc", "maf_raw",
-              "lv_err_com_resp_imob", "lv_ecu_stat"):
+              "flags_fd5e", "lv_ecu_stat"):
         v[ram(n)] = w(rng.getrandbits(16))
     for n in ("ctr_igk_low", "div_vb_avg", "div_acp_avg", "div_adc_ch1", "div_adc_ch2", "ctr_adc_ch_err",
               "adc_ch_sel"):

@@ -29,8 +29,8 @@ def inputs(rng):
             ram("smartra_cmd"): b(rng.choice((0, 1, 3, 4, 6, 2, 5, rng.getrandbits(8)))),
             ram("imob_resp_ready"): b(rng.choice((0, 0, 1, rng.getrandbits(8)))),
             ram("ans_err_com_imob"): b(rng.choice((3, rng.getrandbits(8)))),
-            ram("smartra_comms_status"): w(rng.getrandbits(16)),
-            ram("lv_err_com_resp_imob"): w(rng.getrandbits(16)),
+            ram("flags_fd5c"): w(rng.getrandbits(16)),
+            ram("flags_fd5e"): w(rng.getrandbits(16)),
             ram("lv_fmy_imob"): w(rng.getrandbits(16)),
             ram("imob_bw"): w(rng.getrandbits(16))}
 

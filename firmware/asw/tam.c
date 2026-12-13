@@ -72,11 +72,11 @@ void TAM_Update_Task(void)
 {
     ZS_U8(tam_prev) = tam;
     Acq_TAM_2();
-    if (TST(lv_err_pres_mwss, 10)) {
+    if (FLAG(tam_min_diagcp_act)) {
         if (tam < tam_min_diagcp)
             tam_min_diagcp = tam;
     } else if (tam != ZS_U8(tam_prev)) {
-        _putbit(1, lv_err_pres_mwss, 11);
+        PUTFLAG(1, tam_chg);
     }
 }
 

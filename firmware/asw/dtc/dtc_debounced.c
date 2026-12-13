@@ -84,7 +84,7 @@ static void trip(unsigned char *rec, const unsigned char *desc, int mil)
             } else {
                 if (mil && !(f & 4) && c == 0)
                     rec[0x0D] = result;
-                if (TST(lv_conf_mis, 7) && (desc[0] & 4))
+                if (FLAG(conf_fmy_type2) && (desc[0] & 4))
                     c = 1;
                 if (mil && id == 0x58)
                     c = 1;

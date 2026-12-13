@@ -935,7 +935,7 @@ L_A9054:                 ; 0xa9054
 L_A905A:                 ; 0xa905a  (pointer target)
         MOVB RL0,msk_inj_cyl_ok
         JB R0.03H,L_A9140
-        BSET smartra_comms_status.00H
+        BSET inj_done_cyl3
         MOVB RL2,#06H
         MOVB inj_ic_cyl3,RL2
         MOV R1,ti_hom_bas_1

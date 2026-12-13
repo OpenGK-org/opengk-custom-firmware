@@ -47,7 +47,7 @@ def inputs(rng):
          ram("state_ivvt"): w(rng.choice((2, 2, rng.getrandbits(16)))),
          ram("lv_ct"): w(rng.getrandbits(16)), ram("lv_cdn_diag_maf_dif_ch_int"): w(rng.getrandbits(16)),
          ram("state_out_req"): w(rng.getrandbits(16) & ~(0x800 if rng.random() < 0.7 else 0)),
-         ram("lv_act_cle_slv_ivvt"): w(rng.getrandbits(16)), ram("ivvtpwm_cle_slv"): b(rng.getrandbits(8)),
+         ram("flags_fd0e"): w(rng.getrandbits(16)), ram("ivvtpwm_cle_slv"): b(rng.getrandbits(8)),
          ram("ivvthpwm_frq"): w(frq),
          ram("ivvt_hpwm_frq_z"): w(rng.choice((frq, frq, rng.getrandbits(16)))),
          ram("ivvt_hpwm_rdy"): b(rng.choice((0, 1))), ram("hld_adj_ivvt_in_1"): b(rng.choice((0, 1))),

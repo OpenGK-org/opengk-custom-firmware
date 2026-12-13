@@ -30,7 +30,7 @@
 
 void LamCtl_Regulation(unsigned bank, unsigned r7 __attribute__((c166_regparam("R7"))))
     __asm__("LAMCTL_REGULATION");
-void _near Set_lv_cp_set_close(unsigned bank) __asm__("SET_LV_CP_SET_CLOSE");
+void _near LamCtl_Open(unsigned bank) __asm__("LAMCTL_OPEN");
 
 #define W(k)  (*(unsigned *)(bank + (k)))
 #define SW(k) (*(int *)(bank + (k)))
@@ -72,7 +72,7 @@ void Reset_Lam_Close(void)
 
 /* the purge valve may close once the coolant is above the minimum for its
    start temperature (the idle-switch map with bit 14) */
-void CanPurge_Set_Close_2(void)
+void Calc_Lam_TCO_Release(void)
 {
     if (conf_lam == 0 || FLAG(lv_es) || FLAG(lv_st))
         return;
@@ -132,7 +132,7 @@ void Calc_Lam_Ctl_Limits(unsigned r7 __attribute__((c166_regparam("R7"))))
     if (TST(ctl, 0))
         LamCtl_Regulation(bank, r7);
     else
-        Set_lv_cp_set_close(bank);
+        LamCtl_Open(bank);
     if (B(0x34) == 1)
         Calc_Lam_MV_Dyw();
     if (B(0x34) != 0)
@@ -157,7 +157,7 @@ void Calc_TI_AD_ADD_MMV(unsigned r6 __attribute__((c166_regparam("R6"))))
     if (!TST(state_out_act, 12) && tco <= c_ti_tco_ad_min) {
         int v;
 
-        _putbit(1, lv_cp_set_close, 5);
+        PUTFLAG(1, ti_ad_held_cold);
         _putbit(0, ctl, 1);
         Get_IP_Byte_Y_Axis(CAL_AT(sstm_tkw_2_8), tco);
         Get_IP_Word_X_Axis(CAL_AT(sst_ti_ad_add_gmw), W(0x18) + 0x8000);
@@ -169,7 +169,7 @@ void Calc_TI_AD_ADD_MMV(unsigned r6 __attribute__((c166_regparam("R6"))))
         SW(0x3E) = Clamp_S16(v, c_ti_ad_fac_min, c_ti_ad_fac_max);
         goto out;
     }
-    _putbit(0, lv_cp_set_close, 5);
+    PUTFLAG(0, ti_ad_held_cold);
     if (!TST(ctl, 0))
         goto out;
     if (!TST(state_out_act, 12) &&
@@ -242,7 +242,7 @@ out:
     Get_Byte_Y_Axis(CAL_AT(ldpm_n_26), n_32);
     {
         /* the stored values while the adaptation is held (cold) */
-        _Bool held = TST(lv_cp_set_close, 5);
+        _Bool held = FLAG(ti_ad_held_cold);
         int fac = held ? SW(0x3E) : SW(0x16);
         int add = held ? SW(0x3C) : SW(0x18);
         unsigned k;
@@ -419,7 +419,7 @@ void LamCtl_Regulation(unsigned bank, unsigned r7 __attribute__((c166_regparam("
     SW(0x44) = Interp_S16(SW(0x44), SW(0x42), (unsigned)c_lam_mv_lpf_crlc << 8);
 }
 
-void _near Set_lv_cp_set_close(unsigned bank)
+void _near LamCtl_Open(unsigned bank)
 {
     W(0x40) = 0;
     W(0x42) = 0;

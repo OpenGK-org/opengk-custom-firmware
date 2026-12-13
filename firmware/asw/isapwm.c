@@ -1,9 +1,9 @@
 /*
  * The idle actuator during catalyst heating with an ignition coil
  * fault (isapwm_lih, opg_av_lih_isa), the idle speed deviation DTCs
- * (records 0D450H high, 0D442H low) and the purge valve close request
- * (lv_cp_set_close bit 0) on any of the faults that falsify the purge
- * diagnosis. Nop_ISAPWM_Task, a pointer-table target, is an empty function as it
+ * (records 0D450H high, 0D442H low) and the idle adaptation's inhibit
+ * (lv_is_ad_inh_obd) on any of the faults that falsify it (coils, cam,
+ * lambda limits, CAN bus-off, the purge valve). Nop_ISAPWM_Task, a pointer-table target, is an empty function as it
  * was in the assembly. Replaces isapwm.a66. Callers read no registers
  * afterwards (tools/callers.py).
  */
@@ -136,7 +136,7 @@ void Diag_IGC_Dur(void)
     }
 }
 
-void CanPurge_Set_Close(void)
+void Calc_IS_AD_Inh(void)
 {
     PUTFLAG(0, lv_is_ad_inh);
     PUTFLAG((lv_dur_igc_0_err & 0x60FF) || (lv_cam_err & 0x7D8F) ||

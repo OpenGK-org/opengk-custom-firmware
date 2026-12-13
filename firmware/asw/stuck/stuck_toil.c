@@ -22,7 +22,7 @@ void Calc_RBM_TOil_Stuck(void)
 {
     if (!(obd_sf & BIT(13)))
         return;
-    if (!(state & BIT(0)) && (lv_err_pres_mwss & BIT(13)))
+    if (!(state & BIT(0)) && (flags_fd18 & BIT(13)))
         state |= BIT(0);
     if (!(state & BIT(1)) &&
         ((lv_cam_err & BIT(12)) || (lv_lam_lim_1_err & BIT(1)) || (lv_lam_lim_1_err & BIT(0)) ||

@@ -292,7 +292,7 @@ unsigned char Calc_Inh_IV_AS(unsigned char lid)
         PUTFLAG(0, lv_opg_sp_isa_ext_adj);
         return 0;
     case 0x90:
-        if (TST(lv_conf_mis, 0))
+        if (FLAG(conf_lam_fitted))
             return 0x31;
         if (!FLAG(lv_igk))
             return 0x22;
@@ -326,7 +326,7 @@ unsigned KWP_App_IOControl_By_LocalId(unsigned char lid, unsigned char *out)
     switch (lid) {
     case 0x10:
         LEN(3)
-        if (!TST(lv_conf_mis, 6)) { nrc = 0x31; break; }
+        if (!FLAG(conf_mil_on)) { nrc = 0x31; break; }
         CAN
         FF(TST(state_out_req, 6));
         break;
@@ -368,11 +368,11 @@ unsigned KWP_App_IOControl_By_LocalId(unsigned char lid, unsigned char *out)
     case 0x79: LEN(3) CAN *out = soi_as; break;
     case 0x7A: LEN(3) CAN *out = inh_iv_as; break;
     case 0x40: LEN(3) CAN *out = FLAG(lv_conf_tcu_can); break;
-    case 0x41: LEN(3) CAN *out = TST(lv_conf_mis, 3); break;
+    case 0x41: LEN(3) CAN *out = FLAG(conf_tcs_seen); break;
     case 0x42: LEN(3) CAN *out = conf_vs <= 2; break;
     case 0x8F: LEN(3) CAN *out = opg_sp_isa_ext_adj; break;
     case 0x90:
-        if (TST(lv_conf_mis, 0)) { nrc = 0x31; break; }
+        if (FLAG(conf_lam_fitted)) { nrc = 0x31; break; }
         LEN(3) CAN
         if (ti_co_is < (int)0xFE00)
             *out = 0;

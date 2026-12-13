@@ -52,12 +52,12 @@ void ClrBits_state_rbm_vls_down_plaus(void)
     plaus &= ~BIT(1);
 }
 
-/* the same with bit 0 once lv_cp_set_close bit 8 is set */
+/* the same with bit 0 once flags_fd40 bit 8 is set */
 void Calc_RBM_VLS_Down_Plaus(void)
 {
     if (!(obd_sf & BIT(13)))
         return;
-    if (!(plaus & BIT(0)) && (lv_cp_set_close & BIT(8)))
+    if (!(plaus & BIT(0)) && (flags_fd40 & BIT(8)))
         plaus |= BIT(0);
     if (!(plaus & BIT(1)) && (lv_cat_diag_inh_1 & BIT(7)))
         plaus |= BIT(1);

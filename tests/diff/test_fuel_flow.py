@@ -1,8 +1,8 @@
 """asw/fuel/fuel_flow.c against the assembly it replaced (tq_fcut.a66 and fuel_flow.a66).
 
-The purge on or off (lv_cp_act bit 5), cp_state 0-7 or random (the
+The purge on or off (flags_fd3a bit 5), cp_state 0-7 or random (the
 switch's range and both sides of it), cp_tra_state 2-9 or random, the
-fast fuel cut bit (lv_fcut_fast bit 6) either way; the flows, air masses
+fast fuel cut bit (flags_fd10 bit 6) either way; the flows, air masses
 and their factors small, large or random (the products saturating or
 not), the step curves of the rate limit constant in some runs, the
 injection factor c_iv_cp and the speed random.
@@ -26,8 +26,8 @@ def val(rng):
 
 
 def inputs(rng):
-    v = {ram("lv_cp_act"): w(rng.getrandbits(16) | (0x20 if rng.random() < 0.85 else 0)),
-         ram("lv_fcut_fast"): w(rng.getrandbits(16)),
+    v = {ram("flags_fd3a"): w(rng.getrandbits(16) | (0x20 if rng.random() < 0.85 else 0)),
+         ram("flags_fd10"): w(rng.getrandbits(16)),
          ram("cp_state"): w(rng.choice((0, 1, 2, 3, 3, 4, 5, 6, 7, rng.getrandbits(16)))),
          ram("cp_tra_state"): w(rng.choice((2, 3, 4, 5, 6, 7, 8, 9, rng.getrandbits(16))))}
     for n in ("cl_mmv_old", "rel_flow_cps_old_min", "maf_cyl", "maf_dly_mmv", "maf_cps_dly", "cl_mmv_di",

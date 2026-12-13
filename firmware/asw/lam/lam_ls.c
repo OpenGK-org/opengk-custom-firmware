@@ -68,21 +68,21 @@ void Reset_LS_Up(void)
     PUTFLAG(0, lv_t_min_ls);
 }
 
-void CanPurge_Set_Close_4(void)
+void Reset_LS_Ready(void)
 {
     if (conf_lam == 0)
         return;
     ZS_U16(tmr_ls_ready) = c_t_dly_ls_ready;
     PUTFLAG(0, lv_dly_ls_ready);
     ZS_U16(tmr_lsh_up_ready) = 1;
-    _putbit(0, lv_cp_set_close, 13);
+    PUTFLAG(0, lsh_up_ready);
     ZS_U16(tmr_ls_tco_st) = Get_IP_Word_2D_Table_DWord_YByte(IP2D(ip2d_t_min_ls__near), tco_st);
     PUTFLAG(0, lv_t_min_ls);
 }
 
 void Acq_LS_Up_Voltage(void)
 {
-    if (!TST(lv_err_com_resp_imob, 5))
+    if (!FLAG(ls_up_cur_meas))
         lam_bank_1_ls_up_vls_up = ADC_VLS;
 }
 
@@ -92,7 +92,7 @@ void Calc_LS_Up_Amplitude(void)
     unsigned i, a, crlc, d;
     int step;
 
-    if (!TST(lv_err_com_resp_imob, 5))
+    if (!FLAG(ls_up_cur_meas))
         W(0x6A) = ADC_VLS;
     B(0x6C) = W(0x6A) >> 2;
     if (FLAG(lv_es) || !FLAG(lv_st_end)) {

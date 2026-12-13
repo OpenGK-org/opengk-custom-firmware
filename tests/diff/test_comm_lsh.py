@@ -71,7 +71,7 @@ def temp(rng):
             ram("lv_cdn_diag_maf_dif_ch_int"): w(rng.getrandbits(16) & (~0x800 if ok else 0xFFFF)),
             ram("lv_cat_diag_inh_1"): w(rng.getrandbits(16) & (~0x800 if ok else 0xFFFF)),
             ram("ls_down_cur_carrier"): w(rng.getrandbits(16) | (1 if ok else 0)),
-            ram("lv_err_pres_mwss"): w(rng.getrandbits(16)), "cal": c}
+            ram("flags_fd18"): w(rng.getrandbits(16)), "cal": c}
 
 
 def rbm(rng):

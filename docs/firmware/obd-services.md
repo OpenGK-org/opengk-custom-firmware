@@ -18,7 +18,7 @@ The KWP dispatcher sends them to the application handlers ([kwp-dispatcher.md](k
 | CAN (`7DFh` functional, `7E0h` physical) | `81h` (default) and `90h` | the usual OBD access |
 | K-Line | none | all permission bytes are 0 (finding K13) |
 
-The OBD services operate only if `lv_conf_mis` bit 4 is set (the OBD variant).
+The OBD services operate only if `conf_fmy_obd` (`flags_fd8e` bit 4) is set (the OBD variant).
 If this bit is clear, each handler returns `FFh`, and the ECU sends no response.
 
 **No response for unsupported items.** OBD does not use negative responses for an unsupported PID.
@@ -73,7 +73,7 @@ The response contains only the supported ones.
 
 Some items change with the variant:
 
-- If `lv_conf_mis` bit 0 is clear, PIDs `03`, `06`, `07`, `14` are not supported (the masks change: `B8 1F A0 13` instead of `BE 1F B8 13`).
+- If `conf_lam_fitted` (`flags_fd8e` bit 0) is clear, PIDs `03`, `06`, `07`, `14` are not supported (the masks change: `B8 1F A0 13` instead of `BE 1F B8 13`).
 - `0B` (intake MAP), `18` and `19` (bank 2 O2 sensors) have handlers, but they always answer "not supported".
 
 The scaling functions are in `asw/comm/comm_scale.c` (`OBD_Scale_RPM`, `OBD_Scale_Temp`, `OBD_Scale_FuelTrim`, `OBD_Scale_FuelSys`).

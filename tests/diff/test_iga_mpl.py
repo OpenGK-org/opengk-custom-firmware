@@ -16,7 +16,7 @@ REF = "1e521a8"     # last commit with the assembly version
 WORDS = ("eff_lamb_av", "eff_egr_hom", "eff_scc_av", "maf_tqi_ref", "tqi_sp",
          "eff_iga_sp_1", "eff_iga_sp", "eff_iga_bas_cor",
          "lv_cdn_diag_maf_dif_ch_int", "lv_ecu_stat", "lv_crk_tooth_err", "lv_pl",
-         "lv_iga_tra_knk", "lv_err_tps_det", "lv_conf_mis", "eng_state_marker",
+         "lv_iga_tra_knk", "lv_err_tps_det", "flags_fd8e", "eng_state_marker",
          "lv_ast", "lv_act_aj", "lv_dc_rbm", "lv_asr_act")
 BYTES = ("ign_mpl_crk_max", "ign_mpl_nr", "mpl_iga_act", "inh_igc", "iga_tra_knk", "ctr_inh_igc_dly",
          "n_32", "maf_word_byte_1_", "iga_tra_fac", "tco", "ctr_iga_cycnr_tra_knk", "tia", "iga_sp",

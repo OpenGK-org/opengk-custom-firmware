@@ -68,20 +68,20 @@ def inputs(rng):
                  cal("c_map_drv1_max_amp_ad_pl"): w(rng.getrandbits(16)),
                  cal("c_tps_min_amp_ad_pl"): w(rng.getrandbits(12)),
                  cal("c_amp_ad_pl_hys"): w(rng.getrandbits(10))}}
-    for n in ("lv_pl", "lv_amp_ad_rst", "lv_cp_set_close", "lv_ct", "lv_cam_ad_di_ivvt", "state_lam_ctl",
+    for n in ("lv_pl", "lv_amp_ad_rst", "flags_fd40", "lv_ct", "lv_cam_ad_di_ivvt", "state_lam_ctl",
               "lv_inh_fsd_cp"):
         v[ram(n)] = w(rng.getrandbits(16))
     if rng.random() < 0.7:
         v[ram("lv_pl")] = w(int.from_bytes(v[ram("lv_pl")], "little") & ~0x10)
         v[ram("lv_amp_ad_rst")] = w(rng.getrandbits(16) & rng.getrandbits(16) & rng.getrandbits(16))
-        v[ram("lv_cp_set_close")] = w((int.from_bytes(v[ram("lv_cp_set_close")], "little") | 0x4000) & ~0x8000)
+        v[ram("flags_fd40")] = w((int.from_bytes(v[ram("flags_fd40")], "little") | 0x4000) & ~0x8000)
     if rng.random() < 0.2:
         # the lambda controller's adaptation, its pulsation on the limits
         lo, hi = rng.randint(-500, 0), rng.randint(1, 500)
         v[ram("pq")] = w(0xFFFF)
         v[ram("lv_pl")] = w(int.from_bytes(v[ram("lv_pl")], "little") & ~0x10)
         v[ram("lv_amp_ad_rst")] = w(int.from_bytes(v[ram("lv_amp_ad_rst")], "little") & ~0x60)
-        v[ram("lv_cp_set_close")] = w(int.from_bytes(v[ram("lv_cp_set_close")], "little") & ~0x4000)
+        v[ram("flags_fd40")] = w(int.from_bytes(v[ram("flags_fd40")], "little") & ~0x4000)
         v[ram("tco")] = b(0xFF)
         v["cal"][cal("c_tco_thd_amp_ad")] = b(0)
         v[ram("lam_bank_1_lam_up_lam_up_carrier")] = w(int.from_bytes(v[ram("lam_bank_1_lam_up_lam_up_carrier")],

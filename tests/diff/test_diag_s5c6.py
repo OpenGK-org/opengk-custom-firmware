@@ -33,14 +33,14 @@ def inputs(rng):
     data = bytes(rng.getrandbits(8) for _ in range(6))
     s = crc(data) if rng.random() < 0.7 else rng.getrandbits(16)
     v[BLK + 0x5C6] = data + s.to_bytes(2, "little")
-    for n in ("lv_ecu_stat", "obd_sf", "lv_fcut_fast"):
+    for n in ("lv_ecu_stat", "obd_sf", "flags_fd10"):
         v[ram(n)] = rng.getrandbits(16).to_bytes(2, "little")
     return v
 
 
 M = [(0xE7A4, 0xE7A6)]
 TESTS = [Case("NVM_Save_s1fa", inputs, returns=(), runs=300, ram_mask=M, watch=(("NVM_FLASH_WRITE", "R14", "R15", "bytes"),)),
-         Case("Calc_Fcut_State", inputs, returns=(), runs=5000),
+         Case("Calc_Dist_MIL_On", inputs, returns=(), runs=5000),
          Case("NVM_Restore_s5c6", inputs, returns=(), runs=2000),
          Case("NVM_Save_s5c6", inputs, returns=(), runs=300, ram_mask=M, watch=(("NVM_FLASH_WRITE", "R14", "R15", "bytes"),)),
          Case("Reset_Dist_MIL_On", inputs, returns=(), runs=50)]

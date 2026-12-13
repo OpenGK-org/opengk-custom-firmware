@@ -38,7 +38,7 @@ def memories(rng):
             # the second fault memory's ids (0CE8CH + 2 i) and the index list Get_DTC_Record_1
             # reads by them (0CE8DH + 2 k), within the calibrated DTCs
             0xCE8C: bytes(rng.randint(0, 0x65) for _ in range(0xCE)),
-            ram("lv_conf_mis"): w(rng.getrandbits(16))}
+            ram("flags_fd8e"): w(rng.getrandbits(16))}
 
 
 def sid18(rng):

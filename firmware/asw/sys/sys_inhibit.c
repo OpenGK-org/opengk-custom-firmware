@@ -73,7 +73,7 @@ void Calc_Cat_Diag_Inhibit_2(void)
     if (ZS_U8(conf_lam) == 0)
         return;
 
-    c = ANY(IGC, 0x000F) || (!TST(lv_conf_mis, 4) && ANY(IGC, 0x00F0)) || TST(ERC, 4);
+    c = ANY(IGC, 0x000F) || (!FLAG(conf_fmy_obd) && ANY(IGC, 0x00F0)) || TST(ERC, 4);
     _putbit(c, INH, 12);
     _putbit(c || TST(LAM, 3) || DONE(dtc_done_o2h_0), PUC, 1);
 
@@ -95,7 +95,7 @@ void Calc_Cat_Diag_Inhibit_2(void)
                 ANY(CPS, B(0) | B(2) | B(3)) || ANY(LAM, B(13) | B(14)), PUC, 4);
     }
     if (ZS_U8(conf_cp) != 0) {
-        c = ANY(CPS, B(5) | B(14) | B(15)) || ANY(IGC, 0x000F) || TST(lv_cp_set_close, 7);
+        c = ANY(CPS, B(5) | B(14) | B(15)) || ANY(IGC, 0x000F) || FLAG(lam_lim_vls_diag);
         _putbit(c, INH, 12);
         _putbit(c || TST(LAM, 7), PUC, 5);
         c = ANY(CAM, B(10) | B(11) | B(12) | B(13) | B(14) | B(2) | B(3) | B(0)) || ANY(LAM, B(0) | B(1)) ||

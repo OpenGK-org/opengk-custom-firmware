@@ -375,7 +375,7 @@ L_AB7F8:                 ; 0xab7f8
         JMPR cc_NC,L_AB802
         MOV maf_min,R0
 L_AB802:                 ; 0xab802
-        JB lv_err_com_resp_imob.08H,L_AB814
+        JB maf_acc_sel,L_AB814
         ADD maf_acc_lo,R0
         ADDC maf_acc_hi,ZEROS
         SUB maf_acc_cnt,ONES
@@ -496,9 +496,9 @@ L_AB94E:                 ; 0xab94e
         MOVB RL0,#01H
         CMPB RL0,div_maf_tick
         JMPR cc_NE,L_AB982
-        JNB lv_err_com_resp_imob.07H,L_AB97E
+        JNB adc_slow_due,L_AB97E
         MOVB RL0,#07H
-        BCLR lv_err_com_resp_imob.07H
+        BCLR adc_slow_due
         ADDB div_adc_ch1,ONES
         JMPR cc_NE,L_AB96C
         MOVB RL0,#02H
@@ -520,7 +520,7 @@ L_AB982:                 ; 0xab982
 L_AB984:                 ; 0xab984
         MOVB adc_ch_sel,RL0
         ATOMIC #02H
-        JNB lv_err_com_resp_imob.09H,L_AB990
+        JNB adc_idle,L_AB990
         BSET ADCIC.07H
 L_AB990:                 ; 0xab990
         JNB kwp_comms_flags.09H,L_AB99A
@@ -576,7 +576,7 @@ L_ABA16:                 ; 0xaba16
         MOVB st_mtv,RL0
         BCLR state_mtv.01H
 L_ABA22:                 ; 0xaba22
-        JB lv_err_com_resp_imob.05H,L_ABA28
+        JB ls_up_cur_meas,L_ABA28
         JMPR cc_UC,L_ABB08
 L_ABA28:                 ; 0xaba28
         MOVBZ R0,state_cur_ls_up
@@ -586,9 +586,9 @@ L_ABA32:                 ; 0xaba32  (pointer target)
         MOV R0,#DATA16 01000H
         ATOMIC #02H
         OR adc_req_prio,R0
-        BSET lv_err_com_resp_imob.0AH
+        BSET adc_prio_req
         ATOMIC #02H
-        JNB lv_err_com_resp_imob.09H,L_ABA46
+        JNB adc_idle,L_ABA46
         BSET ADCIC.07H
 L_ABA46:                 ; 0xaba46
         MOVB RL0,#02H
@@ -616,9 +616,9 @@ L_ABA7E:                 ; 0xaba7e  (pointer target)
         MOV R0,#DATA16 01000H
         ATOMIC #02H
         OR adc_req_prio,R0
-        BSET lv_err_com_resp_imob.0AH
+        BSET adc_prio_req
         ATOMIC #02H
-        JNB lv_err_com_resp_imob.09H,L_ABA98
+        JNB adc_idle,L_ABA98
         BSET ADCIC.07H
 L_ABA98:                 ; 0xaba98
         MOVB RL0,#06H
@@ -651,20 +651,20 @@ L_ABAE4:                 ; 0xabae4
         MOV R0,#DATA16 01000H
         ATOMIC #02H
         OR adc_req_prio,R0
-        BSET lv_err_com_resp_imob.0AH
+        BSET adc_prio_req
         ATOMIC #02H
-        JNB lv_err_com_resp_imob.09H,L_ABAF8
+        JNB adc_idle,L_ABAF8
         BSET ADCIC.07H
 L_ABAF8:                 ; 0xabaf8
         MOVB RL0,#0AH
         MOVB state_cur_ls_up,RL0
         JMPR cc_UC,L_ABB08
 L_ABB00:                 ; 0xabb00  (pointer target)
-        BCLR lv_err_com_resp_imob.05H
+        BCLR ls_up_cur_meas
         MOVB RL0,#00H
         MOVB state_cur_ls_up,RL0
 L_ABB08:                 ; 0xabb08
-        JB lv_err_com_resp_imob.06H,L_ABB0E
+        JB ls_down_cur_meas,L_ABB0E
         JMPR cc_UC,L_ABBEE
 L_ABB0E:                 ; 0xabb0e
         MOVBZ R0,state_cur_ls_down
@@ -674,9 +674,9 @@ L_ABB18:                 ; 0xabb18  (pointer target)
         MOV R0,#DATA16 00800H
         ATOMIC #02H
         OR adc_req_prio,R0
-        BSET lv_err_com_resp_imob.0AH
+        BSET adc_prio_req
         ATOMIC #02H
-        JNB lv_err_com_resp_imob.09H,L_ABB2C
+        JNB adc_idle,L_ABB2C
         BSET ADCIC.07H
 L_ABB2C:                 ; 0xabb2c
         MOVB RL0,#02H
@@ -704,9 +704,9 @@ L_ABB64:                 ; 0xabb64  (pointer target)
         MOV R0,#DATA16 00800H
         ATOMIC #02H
         OR adc_req_prio,R0
-        BSET lv_err_com_resp_imob.0AH
+        BSET adc_prio_req
         ATOMIC #02H
-        JNB lv_err_com_resp_imob.09H,L_ABB7E
+        JNB adc_idle,L_ABB7E
         BSET ADCIC.07H
 L_ABB7E:                 ; 0xabb7e
         MOVB RL0,#06H
@@ -739,16 +739,16 @@ L_ABBCA:                 ; 0xabbca
         MOV R0,#DATA16 00800H
         ATOMIC #02H
         OR adc_req_prio,R0
-        BSET lv_err_com_resp_imob.0AH
+        BSET adc_prio_req
         ATOMIC #02H
-        JNB lv_err_com_resp_imob.09H,L_ABBDE
+        JNB adc_idle,L_ABBDE
         BSET ADCIC.07H
 L_ABBDE:                 ; 0xabbde
         MOVB RL0,#0AH
         MOVB state_cur_ls_down,RL0
         JMPR cc_UC,L_ABBEE
 L_ABBE6:                 ; 0xabbe6  (pointer target)
-        BCLR lv_err_com_resp_imob.06H
+        BCLR ls_down_cur_meas
         MOVB RL0,#00H
         MOVB state_cur_ls_down,RL0
 L_ABBEE:                 ; 0xabbee

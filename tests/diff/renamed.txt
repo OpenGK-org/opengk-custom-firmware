@@ -565,3 +565,10 @@ OBD_Mode09_CountItems OBD_Mode09_Build_IUMPR
 IVVT_Hold_Adjust_2 Outputs_Off
 IVVT_Hold_Adjust Outputs_Start
 xor_routine nvm_crc16
+Calc_Fcut_State Calc_Dist_MIL_On
+CanPurge_Set_Close Calc_IS_AD_Inh
+CanPurge_Set_Close_2 Calc_Lam_TCO_Release
+CanPurge_Set_Close_3 Calc_Lam_Release
+CanPurge_Set_Close_4 Reset_LS_Ready
+Set_lv_cp_set_close LamCtl_Open
+SetBits_lv_cp_set_close Set_lv_t_min_ls

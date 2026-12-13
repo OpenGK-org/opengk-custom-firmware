@@ -70,7 +70,7 @@ def inputs(rng):
               "ti_add_wf_vo", "ti_fl", "ti_cop", "ti_cast", "ti_wup", "ti_rfu", "ti_mv_add"):
         v[ram(n)] = w(word(rng))
     for n in ("lv_cdn_diag_maf_dif_ch_int", "lv_pl", "lv_act_aj", "lv_ast", "lv_ch", "lv_carb_err",
-              "lv_iga_dif_max_er", "lv_n_max_isa_err", "lv_dc_rbm", "lv_conf_mis", "lv_maf_trim", "lv_ct"):
+              "lv_iga_dif_max_er", "lv_n_max_isa_err", "lv_dc_rbm", "flags_fd8e", "lv_maf_trim", "lv_ct"):
         v[ram(n)] = w(rng.getrandbits(16))
     if rng.random() < 0.8:
         v[ram("lv_cdn_diag_maf_dif_ch_int")] = w(int.from_bytes(v[ram("lv_cdn_diag_maf_dif_ch_int")], "little")

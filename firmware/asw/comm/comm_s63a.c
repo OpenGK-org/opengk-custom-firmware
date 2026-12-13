@@ -2,7 +2,7 @@
  * The NVM block's bytes at 63AH/63BH (ccp_resume, ccp_resume_tries: the
  * CCP's RESUME request, SET_S_STATUS bit 2, and its retry count) with their nvm_crc16 sum at 63CH: the
  * restore (cleared when lv_ecu_stat bit 2 is set or the sum is wrong; a
- * pending request sets ccp_engine_flags bit 9 and counts its retries, the
+ * pending request sets flags_fd60 bit 9 and counts its retries, the
  * third clears it) and the save; and the constant 90000H (R4:R5).
  *
  * All far. Callers read nothing else afterwards (tools/callers.py).
@@ -24,7 +24,7 @@ unsigned long RetC_90000_160(void)
 
 void NVM_Restore_s63a(void)
 {
-    _putbit(0, ccp_engine_flags, 9);
+    PUTFLAG(0, ccp_resume_req);
     if (TST(lv_ecu_stat, 2) || NVM_U16(0x63C) != nvm_sum(0x63A, 2)) {
         req = 0;
         tries = 0;
@@ -34,7 +34,7 @@ void NVM_Restore_s63a(void)
     tries = NVM_U8(0x63B);
     if (req == 0)
         return;
-    _putbit(1, ccp_engine_flags, 9);
+    PUTFLAG(1, ccp_resume_req);
     if (tries == 3) {
         req = 0;
         tries = 0;

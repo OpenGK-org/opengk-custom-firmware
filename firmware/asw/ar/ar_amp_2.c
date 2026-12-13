@@ -22,7 +22,6 @@
 int _near Scale_By_TSegAv(unsigned fac, int x, unsigned shift) __asm__("SCALE_BY_TSEGAV");
 
 #define rst lv_amp_ad_rst
-#define close lv_cp_set_close
 #define W(n) ZS_U16(n)
 #define SW(n) ZS_S16(n)
 
@@ -64,7 +63,7 @@ void Calc_AR_Red(void)
         if (ar_red_dif_i_rel != 0)
             ar_red_dif_i_rel = Ramp_Toward_S16(0, ar_red_dif_i_rel, c_lgrd_ar_red_dif_tra);
         ar_red_dif_rel = Sat_Add_S16(ar_red_dif_i_rel, ar_red_dif_p_rel);
-    } else if (TST(close, 15) || !TST(close, 14)) {
+    } else if (FLAG(lv_ar_red_ctl_rst) || !FLAG(lv_maf_ctl)) {
         ar_red_dif_p_rel = 0;
         ar_red_dif_i_rel = 0;
         ar_red_dif_rel = 0;
@@ -137,7 +136,7 @@ void Calc_AMP_Adapt(void)
     }
     if (pq >= c_pq_amp_ad) {
         seg_ctr_amp_ad_pl = 0;
-        if (TST(close, 14)) {                   /* full load: by the model's integral */
+        if (FLAG(lv_maf_ctl)) {                   /* full load: by the model's integral */
             if (n_32 > c_n_amp_ad_min && n_32 < c_n_amp_ad_max && !TST(rst, 14) && !TST(rst, 6)) {
                 if (++W(seg_ctr_amp_ad) == c_seg_ctr_amp_ad) {
                     amp_ad_dif = Read_MD_Signed(amp_mdl_dif_i_mmv, c_amp_ad_cor_crlc);
@@ -168,7 +167,7 @@ void Calc_AMP_Adapt(void)
         if (TST(rst, 6)) {
             amp_ad_dif = 0;
             seg_ctr_amp_ad_pl = 0;
-        } else if (!TST(close, 14)) {
+        } else if (!FLAG(lv_maf_ctl)) {
             amp_estim = 0;
             amp_ad_dif = 0;
             seg_ctr_amp_ad_pl = 0;
@@ -194,7 +193,7 @@ void Calc_AMP_Model_PI(void)
         if (amp_mdl_dif_i != 0)
             amp_mdl_dif_i = Ramp_Toward_S16(0, amp_mdl_dif_i, c_lgrd_amp_mdl_dif_tra << 3);
         amp_mdl_dif = Sat_Add_S16(amp_mdl_dif_p, amp_mdl_dif_i >> 3);
-    } else if (TST(rst, 3) || !TST(close, 14)) {
+    } else if (TST(rst, 3) || !FLAG(lv_maf_ctl)) {
         amp_mdl_dif_p = 0;
         amp_mdl_dif_i = 0;
         amp_mdl_dif = 0;
@@ -255,7 +254,7 @@ void Calc_HFM_TimeConst(void)
     W(crlc_hfm) = Get_IP_Word_2D_Table(CAL_AT(ip_crlc_hfm__t_seg_t_1_ratio));
     W(ar_red_p_rel_1) = 0;
     W(ar_red_i_rel_1) = 0;
-    if (TST(close, 14)) {
+    if (FLAG(lv_maf_ctl)) {
         Get_IP_Byte_Y_Axis(CAL_AT(ldpm_n_32__ar_red), n_32);
         Get_IP_Word_X_Axis(CAL_AT(ldpm_pq__ar_red), pq);
         W(ar_red_p_rel_1) = Get_IP_Word_3D_Table(CAL_AT(ip_ar_red_p_rel_1__n__pq));

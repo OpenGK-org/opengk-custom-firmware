@@ -28,16 +28,16 @@ The intake air temperature (`Acq_TIA_Mes`, `asw/tia.c`) has range, gradient and 
 
 ## Thermostat diagnosis (`asw/th/th_thermostat.c`)
 
-After a cold start (`lv_err_pres_mwss` bit 4), the ECU watches the warm-up:
+After a cold start (`lv_th_diag_act`, `flags_fd18` bit 4), the ECU watches the warm-up:
 the times at part load, at low and high speed and at idle, and the coolant rise.
 When the coolant gets to the opening temperature, the ECU judges the result:
 
-| bit of `lv_err_pres_mwss` | meaning |
+| flag (bit of `flags_fd18`) | meaning |
 |---|---|
-| 6 | done |
-| 5 | passed |
-| 7 | failed or not valid |
-| 9 | the coolant rose too slowly |
+| `lv_th_diag_end` (6) | done |
+| `lv_err_th_det` (5) | the fault: the coolant model got to the opening temperature before the measured coolant |
+| `lv_th_diag_inh` (7) | not valid: the drive was outside the conditions |
+| `lv_tco_de_max_th_diag` (9) | the coolant rose too slowly for a valid result |
 
 `asw/tco.c` has the preconditions (the warm-up time, the minimum coolant temperature for the closed loop).
 `Diag_DTC_P0128` (`asw/comm/comm_ret.c`) sets the thermostat DTC.

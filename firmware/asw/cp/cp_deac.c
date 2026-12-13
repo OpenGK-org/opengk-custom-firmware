@@ -7,7 +7,7 @@
  * of the deactivation state.
  *
  * The state lookup: cp_state 0-6 to its step, out of range back to 1; the
- * transitions out of deactivation and into the ramp by lv_cp_act (bit 9 a
+ * transitions out of deactivation and into the ramp by flags_fd3a (bit 9 a
  * lean step, 7 or 8 a stop, 10 a lean request, 12 an interruption).
  *
  * The assembly dispatched through the table at 46A6H (data_0xa0500.a66)
@@ -27,8 +27,6 @@
 void _near CanPurge_Trans_Deac(void) __asm__("CANPURGE_TRANS_DEAC");
 void _near CanPurge_Trans_Act(void) __asm__("CANPURGE_TRANS_ACT");
 void CanPurge_Ctl_Entry(void) __asm__("CANPURGE_CTL_ENTRY");
-
-#define act lv_cp_act
 
 void CanPurge_Deac_State(void)
 {
@@ -52,7 +50,7 @@ void CanPurge_Ctl_Entry(void)
         return;
     CanPurge_SetAct_3();
     CanPurge_Lookup_State();
-    if (lv_cp_act & (1U << 5)) {
+    if (flags_fd3a & (1U << 5)) {
         CanPurge_Control_SM();
         CanPurge_Calc_RelFlow();
     } else {
@@ -72,7 +70,7 @@ void _near Reset_cp_norm_deac_state(void)
 static void stop(void)
 {
     cp_tra_state = 0;
-    if (TST(act, 7)) {
+    if (FLAG(cp_hold_lam)) {
         ZS_U16(state_cp_ctl) = 0;
         cp_norm_deac_state = 0;
     }
@@ -81,7 +79,7 @@ static void stop(void)
 /* an interruption (bit 12) or the end of a short one: 1 if handled */
 static int interrupted(void)
 {
-    if (TST(act, 12) || cp_norm_deac_state == 1) {
+    if (FLAG(cp_intr) || cp_norm_deac_state == 1) {
         cp_norm_deac_state = 0;
         return 1;
     }
@@ -90,12 +88,12 @@ static int interrupted(void)
 
 void _near CanPurge_Trans_Deac(void)
 {
-    if (TST(act, 9) || TST(act, 7) || TST(act, 8)) {
-        if (!TST(act, 9))
+    if (FLAG(cp_hold_phase) || FLAG(cp_hold_lam) || FLAG(cp_hold_stop)) {
+        if (!FLAG(cp_hold_phase))
             stop();
         return;
     }
-    if (TST(act, 10)) {
+    if (FLAG(cp_hold_lam_state)) {
         cp_state = 2;
         cp_tra_state = 1;
         return;
@@ -109,11 +107,11 @@ void _near CanPurge_Trans_Deac(void)
 
 void _near CanPurge_Trans_Act(void)
 {
-    if (TST(act, 10))
+    if (FLAG(cp_hold_lam_state))
         return;
-    if (TST(act, 9) || TST(act, 7) || TST(act, 8)) {
+    if (FLAG(cp_hold_phase) || FLAG(cp_hold_lam) || FLAG(cp_hold_stop)) {
         cp_state = 1;
-        if (TST(act, 9))
+        if (FLAG(cp_hold_phase))
             cp_tra_state = 2;
         else
             stop();

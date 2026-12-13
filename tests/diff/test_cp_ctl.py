@@ -29,7 +29,7 @@ def inputs(rng):
          "cal": {cal("c_t_di_max_cp"): w(rng.choice((tm, tm + 1, rng.getrandbits(16)))),
                  cal("c_t_di_ramp_open_cp"): w(rng.choice((tr, tr + 1, rng.getrandbits(16)))),
                  cal("c_t_wait_ramp_open"): w(rng.choice((0, rng.getrandbits(16))))}}
-    for n in ("lv_fcut_fast", "lv_cp_act"):
+    for n in ("flags_fd10", "flags_fd3a"):
         v[ram(n)] = w(rng.getrandbits(16))
     return v
 

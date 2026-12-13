@@ -62,7 +62,7 @@ void Calc_Inh_IGC(void)
     }
 }
 
-/* a byte of the n/load table (automatic with lv_conf_mis bit 10) at the
+/* a byte of the n/load table (automatic with flags_fd8e bit 10) at the
    breakpoints found last */
 static unsigned char by_conf(unsigned at_off, unsigned at_pag, unsigned off, unsigned pag)
 {

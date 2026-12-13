@@ -23,6 +23,7 @@
 #include <c166.h>
 #include <reg167.h>
 #include "zone_syms.h"
+#include "bits.h"
 #include "cal.h"
 #include "asw/sys/sys.h"
 
@@ -37,15 +38,15 @@ void EngCrank_ArmTimingCapture(void)
     U8(run_eng) = 0;
     U8(syn_eng) = 0;
     U8(crk_tooth_det) = 0;
-    _putbit(0, ccp_engine_flags, 5);
+    PUTFLAG(0, cam_pec_rearm);
     U8(crk_lih_act) = 0;
     U8(ctr_cam_edge_lih) = 0;
     U16(cam_1_edge_ctr) = 0;
-    _putbit(0, lv_err_com_resp_imob, 15);
-    _putbit(0, lv_err_com_resp_imob, 13);
-    _putbit(0, ccp_engine_flags, 1);
-    _putbit(0, ccp_engine_flags, 4);
-    _putbit(1, ccp_engine_flags, 3);
+    PUTFLAG(0, cc24_req_pend);
+    PUTFLAG(0, cam_edge_seen);
+    _putbit(0, flags_fd60, 1);
+    _putbit(0, flags_fd60, 4);
+    PUTFLAG(1, crk_first_seg);
     U8(cam_err_lih) = 0;
     U16(crk_cam_pat_seg1) = 3;
     U16(crk_start_dly) = C_CRK_START_DLY;
@@ -89,10 +90,10 @@ void EngCrank_StopTimingCapture(void)
     _putbit(0, T78CON, 6);
     U8(first_vld_tooth) = 0;
     U8(stop_eng) = 0xFF;
-    _putbit(0, ccp_engine_flags, 6);
+    PUTFLAG(0, crk_sync);
     U16(seg_period_lo) = 0xFFFF;
     U16(seg_period_hi) = 0xFFFF;
-    _putbit(0, lv_err_com_resp_imob, 14);
+    PUTFLAG(0, seg_t5_valid);
     U16(seg_period_t5) = 0xFFFF;
     U16(seg_t_mes_bas) = 0xFFFF;
 }

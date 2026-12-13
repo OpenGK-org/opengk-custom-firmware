@@ -25,7 +25,7 @@ void Calc_ACP_State(void)
 {
     if (conf_acp != 0) {
         st = 0;
-        _putbit(1, lv_fcut_fast, 5);
+        PUTFLAG(1, acp_grd_high);
     }
 }
 
@@ -48,11 +48,11 @@ void Calc_ACP(void)
 
     d = prev < acp ? (unsigned char)Sat_Sub_U8(acp, prev)
                    : (unsigned char)Sat_Sub_U8(prev, acp);
-    if (!TST(lv_fcut_fast, 5) && d > c_acp_grd_max) {
+    if (!FLAG(acp_grd_high) && d > c_acp_grd_max) {
         acp = prev;
-        _putbit(1, lv_fcut_fast, 5);
+        PUTFLAG(1, acp_grd_high);
     } else {
-        _putbit(0, lv_fcut_fast, 5);
+        PUTFLAG(0, acp_grd_high);
     }
 
     if (FLAG(lv_acp_err)) {

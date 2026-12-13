@@ -2,7 +2,7 @@
 ; ASC0's receive interrupt and the SMARTRA immobilizer frame's transmit steps (the receive steps are
 ; sys_rx.a66).
 ;
-; ASC0 carries both the K-line and the SMARTRA immobilizer's line. Without lv_err_com_resp_imob bit 1
+; ASC0 carries both the K-line and the SMARTRA immobilizer's line. Without flags_fd5e bit 1
 ; (the immobilizer has the line) SMARTRA_asc0_rx_isr gives the byte to the KWP: custom/kwp_fast_rx.a66's
 ; OGK_KwpRxInterrupt, jumped to from the original handler's 14-byte slot. With it, the immobilizer's
 ; half-duplex frame engine runs one step a byte, picked by smartra_io_subphase (even) from the table
@@ -10,8 +10,8 @@
 ; receiving; 0CH the echo 69H, 0EH the length, 10H the payload, 12H the checksum, 14H a byte after
 ; the frame (an error), 16H a byte ignored. A frame, either way, is in smartra_frame_buf (0C51BH):
 ; the length, the code and its data, then their byte sum. A wrong echo, length or sum sets
-; lv_err_com_resp_imob bit 0, an echo outside the byte timer's window (25BH)
-; smartra_comms_status bit 14; smartra_comms_phase follows the frame for
+; flags_fd5e bit 0, an echo outside the byte timer's window (25BH)
+; flags_fd5c bit 14; smartra_comms_phase follows the frame for
 ; SMARTRA_comms_timeout_monitor. The frames are SMARTRA_auth_protocol_sm's and
 ; SMARTRA_runtime_auth_sm's.
 $MOD167
@@ -28,7 +28,7 @@ S_SYS_TX SECTION CODE
 SMARTRA_asc0_rx_isr:
         SCXT CP,#DATA16 0FC12H
         NOP
-        JB lv_err_com_resp_imob.01H,L_A854E
+        JB smartra_rx,L_A854E
         ; Keep the original 14-byte slot; the custom handler retains deferred RX.
         JMPS SEG OGK_KwpRxInterrupt,SOF OGK_KwpRxInterrupt
         NOP

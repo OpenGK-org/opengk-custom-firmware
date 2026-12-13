@@ -2,7 +2,7 @@
 ; RSW_Write: R15 bytes from R14 written into the RSW's external memory on CS2 (linear 82000H-
 ; 87FFFH, R13:R12 the target), CS2 mapped at 82000H (ADDRSEL2 0821H) and interrupts off for each
 ; byte; RL4 1 when the range lies outside, else 0. The CCP's DNLOAD/DNLOAD_6 use it once
-; ACTION_SERVICE 13H has allowed it (lv_cp_act bit 3); see session.a66 for the RSW. The
+; ACTION_SERVICE 13H has allowed it (flags_fd3a bit 3); see session.a66 for the RSW. The
 ; programming-session checks are C since 2026-12-05 (sys_session_chk.c).
 $MOD167
 $SEGMENTED

@@ -184,7 +184,7 @@ void LS_Diag_Group_2(unsigned r6 RP("R6"), unsigned r7 RP("R7"), unsigned r8 RP(
         Calc_RBM_VLS_Up_Frq();
         Calc_RBM_LSH_Up_OBD2();
     }
-    CanPurge_Set_Close_3();
+    Calc_Lam_Release();
     Check_fd66_Stub();
     Calc_LS_Up_Switching();
     if (U8(conf_cat_eff) == 1) {

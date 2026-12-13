@@ -4,7 +4,7 @@
  * the range (record 0D5AEH), stuck (0D5BCH: the measured spread too small
  * where the model's has grown and the thermostat opened), the two
  * plausibility checks against the model and coolant (0D5D8H low, 0D5CAH
- * high) and their summary (0D5E6H). lv_err_pres_mwss bit 13: the stuck
+ * high) and their summary (0D5E6H). flags_fd18 bit 13: the stuck
  * diagnosis done (or abandoned) this drive. Replaces toil_fca.a66.
  * Callers read no registers afterwards (tools/callers.py).
  */
@@ -18,7 +18,6 @@
 #include "bits.h"
 
 #define bus lv_can_bus_off_err
-#define mwss lv_err_pres_mwss
 #define mdl toil_mdl_byte_3_
 #define peak ZS_U8(toil_mdl_max)
 #define result ZS_U8(dtc_test_result)
@@ -32,7 +31,7 @@ void Acq_TOIL_2(void)
     toil_mes = Get_IP_Byte_2D_Table(CAL_AT(ip_toil__v_toil));
     if (mdl > peak)
         peak = mdl;
-    if (TST(bus, 9) || TST(bus, 12) || TST(bus, 11) || (TST(bus, 10) && TST(mwss, 13)))
+    if (TST(bus, 9) || TST(bus, 12) || TST(bus, 11) || (TST(bus, 10) && FLAG(lv_toil_stuck_diag_end)))
         toil = mdl;
     else
         toil = Ramp_Toward_U16(toil_mes, toil, c_toil_grd_max);
@@ -47,7 +46,7 @@ void Reset_toil_mes_max_diag(void)
     toil_mdl_min_diag = mdl;
     toil_mdl_dif_diag = 0;
     toil_mes_dif_diag = 0;
-    _putbit(0, mwss, 13);
+    PUTFLAG(0, lv_toil_stuck_diag_end);
 }
 
 /* the range DTC */
@@ -75,7 +74,7 @@ static void range(void)
     } else {
         dtc_range();
     }
-    _putbit(ZS_U8(dtc_toil_sub) != 0, mwss, 14);
+    PUTFLAG(ZS_U8(dtc_toil_sub) != 0, lv_toil_det_err);
 }
 
 /* the spread of the measured and the modelled temperature this drive */
@@ -97,14 +96,14 @@ static void stuck(void)
 {
     if (tco_st >= c_tco_st_max_toil_stuck_diag || FLAG(lv_es) || FLAG(lv_st))
         return;
-    if (!FLAG(lv_igk) || !FLAG(lv_cdn_vb_min_diag) || TST(mwss, 13)) {
-        _putbit(1, mwss, 13);
+    if (!FLAG(lv_igk) || !FLAG(lv_cdn_vb_min_diag) || FLAG(lv_toil_stuck_diag_end)) {
+        PUTFLAG(1, lv_toil_stuck_diag_end);
         return;
     }
     if (FLAG(lv_tco_err) || FLAG(lv_tco_plaus_err) || FLAG(lv_tco_grd_err) ||
         TST(bus, 9) || TST(bus, 12) || TST(bus, 11)) {
         ZS_U16(dtc_nena_5_) &= 0xFBFF;
-        _putbit(1, mwss, 13);
+        PUTFLAG(1, lv_toil_stuck_diag_end);
         return;
     }
     spreads();
@@ -117,14 +116,14 @@ static void stuck(void)
     _putbit(TST(dtc_status_work, 6), bus, 10);
     if (ZS_U8(dtc_done_toil_stuck) & 0x20)
         ncpl_5 &= 0xFBFF;
-    _putbit(1, mwss, 13);
+    PUTFLAG(1, lv_toil_stuck_diag_end);
 }
 
 static void plaus(void)
 {
     if (!FLAG(lv_igk) || !FLAG(lv_cdn_vb_min_diag) || FLAG(lv_es) ||
         FLAG(lv_st) || FLAG(lv_tco_err) || FLAG(lv_tco_plaus_err) || FLAG(lv_tco_stuck_err) ||
-        FLAG(lv_tco_stuck_rng_err) || TST(mwss, 5) || TST(bus, 9) || TST(bus, 10))
+        FLAG(lv_tco_stuck_rng_err) || FLAG(lv_err_th_det) || TST(bus, 9) || TST(bus, 10))
         return;
     result = tco_st < c_tco_st_min_toil_plaus_l && mdl > c_toil_mdl_plaus_diag_l &&
              toil_mes < c_toil_min_diag_cam_dif_ivvt ? 8 : 0;

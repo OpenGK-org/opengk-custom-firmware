@@ -31,7 +31,7 @@ def inputs(rng):
          "cal": {cal("c_tco_min_fcut_fast"): b(rng.choice((t, t + 1, rng.getrandbits(8)))),
                  cal("c_n_min_fcut_fast"): b(rng.choice((n, n + 1, rng.getrandbits(8)))),
                  cal("c_tq_st_crlc"): b(rng.getrandbits(8))}}
-    for k in ("lv_pl", "lv_maf_puls", "lv_lam_fd2c", "lv_ch", "lv_ct", "lv_fcut_fast", "lv_ast"):
+    for k in ("lv_pl", "lv_maf_puls", "lv_lam_fd2c", "lv_ch", "lv_ct", "flags_fd10", "lv_ast"):
         v[ram(k)] = w(rng.getrandbits(16))
     if rng.random() < 0.5:
         # the start torque map (ip_tq_st, 2x2 words) random: it varies with n_dif_st

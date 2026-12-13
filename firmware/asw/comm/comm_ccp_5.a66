@@ -2,10 +2,10 @@
 ; The CCP calibration page's and SET_S_STATUS's flash side.
 ;
 ; CCP_Resume_On_Start (start-up, diag_trt.c) reloads the DAQ set-up saved by RESUME
-; (CCP_Load_Resume, exec_ccp.c) when ccp_engine_flags bit 9 says there is one.
+; (CCP_Load_Resume, exec_ccp.c) when flags_fd60 bit 9 says there is one.
 ;
 ; CCP_Flash_Store (power-down, sys_stack.a66) carries out the requests SET_S_STATUS left in
-; ccp_engine_flags: bit 7 STORE, bit 8 RESUME. A STORE is dropped when the calibration's
+; flags_fd60: bit 7 STORE, bit 8 RESUME. A STORE is dropped when the calibration's
 ; identification (90010H/90020H/90030H + n) differs from the program's (0A0068H/0A0074H/
 ; 0A0080H + n) at a byte n < 0CH the mask 0FCC0H selects (bit 15 first). A RESUME without a
 ; STORE first copies the reference page into the working page (CCP_Copy_Ref_Page) and adds a
@@ -32,7 +32,7 @@ S_COMM_CCP_5 SECTION CODE
 
 ; ======== CCP_Resume_On_Start  (@0xa68d2) ========
 CCP_Resume_On_Start:
-        JNB ccp_engine_flags.09H,L_A68DA
+        JNB ccp_resume_req,L_A68DA
         CALLS SEG CCP_Load_Resume, SOF CCP_Load_Resume
 L_A68DA:                 ; 0xa68da
         RETS
@@ -41,7 +41,7 @@ L_A68DA:                 ; 0xa68da
 CCP_Flash_Store:
         MOV [-R0],R9
         MOV [-R0],R8
-        JNB ccp_engine_flags.07H,L_A6926
+        JNB ccp_store_pend,L_A6926
         MOV R8,#DATA16 0FCC0H
         MOV R9,#00H
 L_A68EA:                 ; 0xa68ea
@@ -64,23 +64,23 @@ L_A68EA:                 ; 0xa68ea
         CMPB RL4,RL5
         JMPR cc_EQ,L_A691E
 L_A691A:                 ; 0xa691a
-        BCLR ccp_engine_flags.07H
+        BCLR ccp_store_pend
         JMPR cc_UC,L_A6926
 L_A691E:                 ; 0xa691e
         ADD R9,#01H
         CMP R9,#DATA16 0000CH
         JMPR cc_C,L_A68EA
 L_A6926:                 ; 0xa6926
-        JB ccp_engine_flags.07H,L_A692E
-        JNB ccp_engine_flags.08H,L_A69D8
+        JB ccp_store_pend,L_A692E
+        JNB ccp_resume_pend,L_A69D8
 L_A692E:                 ; 0xa692e
-        JNB ccp_engine_flags.08H,L_A693E
-        JB ccp_engine_flags.07H,L_A693E
+        JNB ccp_resume_pend,L_A693E
+        JB ccp_store_pend,L_A693E
         CALLS SEG CCP_Copy_Ref_Page, SOF CCP_Copy_Ref_Page
-        BSET ccp_engine_flags.07H
+        BSET ccp_store_pend
         JMPR cc_UC,L_A6942
 L_A693E:                 ; 0xa693e
-        JNB ccp_engine_flags.07H,L_A6942
+        JNB ccp_store_pend,L_A6942
 L_A6942:                 ; 0xa6942
         MOVB RL4,#DATA16 00065H
         MOVB flash_key_0,RL4
@@ -100,11 +100,11 @@ L_A6942:                 ; 0xa6942
         MOV R5,bl_api_erase_seg
         CALLS SEG App_CallFar_R5R4, SOF App_CallFar_R5R4
         JNB bl_mode_status_flags.08H,L_A69D8
-        JNB ccp_engine_flags.07H,L_A6990
+        JNB ccp_store_pend,L_A6990
         CALLS SEG CCP_Store_Cal_Page, SOF CCP_Store_Cal_Page
-        BCLR ccp_engine_flags.07H
+        BCLR ccp_store_pend
 L_A6990:                 ; 0xa6990
-        JNB ccp_engine_flags.08H,L_A69D8
+        JNB ccp_resume_pend,L_A69D8
         MOVB RL4,#DATA16 00065H
         MOVB flash_key_0,RL4
         MOVB RL5,#DATA16 000ACH
@@ -122,7 +122,7 @@ L_A6990:                 ; 0xa6990
         MOV R5,bl_api_erase_seg
         CALLS SEG App_CallFar_R5R4, SOF App_CallFar_R5R4
         CALLS SEG CCP_Store_Resume, SOF CCP_Store_Resume
-        BCLR ccp_engine_flags.08H
+        BCLR ccp_resume_pend
 L_A69D8:                 ; 0xa69d8
         MOV R8,[R0+]
         MOV R9,[R0+]

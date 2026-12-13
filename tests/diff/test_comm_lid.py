@@ -60,7 +60,7 @@ def common(rng, lids):
          # the idle speed below the scaled byte's saturation (n / 10 < 100h)
          ram("n_sp_is"): w(rng.choice((rng.randint(0, 0xA00), rng.getrandbits(16)))),
          "cal": {cal("c_tco_min_n_asa"): b(tmin)}}
-    for n in ("lv_conf_mis", "lv_maf_trim", "state_out_req", "lv_cdn_diag_maf_dif_ch_int"):
+    for n in ("flags_fd8e", "lv_maf_trim", "state_out_req", "lv_cdn_diag_maf_dif_ch_int"):
         v[ram(n)] = w(rng.getrandbits(16))
     return v
 

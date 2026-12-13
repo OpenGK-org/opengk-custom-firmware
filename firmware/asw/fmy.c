@@ -57,7 +57,7 @@ void Calc_Fmy_Count(void)
 
             if (!(e[0] & 0x40) && (e[0x0A] & 0x20) && !(e[0x0A] & 0x10)
                 && (!(e[0x0A] & 0x08) || ((const unsigned char *)dtc_desc__near)[22U * FF[i]] == 0
-                    || !TST(lv_conf_mis, 4))) {
+                    || !FLAG(conf_fmy_obd))) {
                 if (--e[3] == 0) {
                     Clear_Fault_Slot(FF[i]);
                     delete_slot(i, e);
@@ -85,24 +85,24 @@ void Find_Fmy_Slot(unsigned code, unsigned char slot __attribute__((c166_regpara
 
 void Set_Conf_MIL_FMY(void)
 {
-    _putbit(1, lv_conf_mis, 6);
+    PUTFLAG(1, conf_mil_on);
     switch (c_conf_mil_fmy) {
     case 0:
-        _putbit(0, lv_conf_mis, 6);
+        PUTFLAG(0, conf_mil_on);
         ZS_U8(conf_mil_fmy_sam) = 0;
         break;
     case 2:
-        _putbit(1, lv_conf_mis, 7);
-        _putbit(1, lv_conf_mis, 4);
+        PUTFLAG(1, conf_fmy_type2);
+        PUTFLAG(1, conf_fmy_obd);
         ZS_U8(conf_mil_fmy_sam) = 2;
         break;
     case 3:
-        _putbit(1, lv_conf_mis, 4);
+        PUTFLAG(1, conf_fmy_obd);
         ZS_U8(conf_mil_fmy_sam) = 3;
         break;
     case 4:
-        _putbit(1, lv_conf_mis, 4);
-        _putbit(1, lv_conf_mis, 5);
+        PUTFLAG(1, conf_fmy_obd);
+        PUTFLAG(1, conf_fmy_type4);
         ZS_U8(conf_mil_fmy_sam) = 4;
         break;
     default:

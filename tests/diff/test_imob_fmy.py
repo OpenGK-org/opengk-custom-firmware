@@ -3,12 +3,12 @@ imob_smartra_2.a66 and imob_smartra_3.a66).
 
 SMARTRA_auth_protocol_sm (far, from the task table). The protocol step 0-10
 or random (the switch's range and both sides of it); the communication
-error inputs (smartra_comms_status bits 13-15, the response error bit)
+error inputs (flags_fd5c bits 13-15, the response error bit)
 mostly clear, ans_err_com_imob 0-3 or random, the attempt counter around
 3, lv_fmy_imob bit 11 either way; the negative response's code
 (smartra_tx_len) 1-4, 11h-17h or random in step 8; the key slot to write
 0-3; the activation delay 0 or not. As for imob_smartra_5's test:
-the frame received bit (smartra_comms_status bit 12) mostly set; the
+the frame received bit (flags_fd5c bit 12) mostly set; the
 frame's type 2, 3, 5, 0Ah or random and its bytes the echo (06h), the
 NAK (15h with 04h or not), the "MIKR" signature, a key starting FF FF FF,
 or random, with one bit off in some runs. The four key
@@ -51,7 +51,7 @@ def inputs(rng):
     cs = rng.getrandbits(16) | (0x1000 if rng.random() < 0.85 else 0)
     if rng.random() < 0.8:
         cs &= 0x1FFF
-    v[ram("smartra_comms_status")] = w(cs)
+    v[ram("flags_fd5c")] = w(cs)
     typ = pick(rng, 2, 3, 5, 5, 5, 0x0A)
     body = rng.choice(([6, rng.getrandbits(8)], [0x15, 4], [0x15, rng.getrandbits(8)],
                        [0x4D, 0x49, 0x4B, 0x52], [0x4D, 0x49, 0x4B, 0x52], [0xFF, 0xFF, 0xFF, rng.getrandbits(8)],
@@ -103,7 +103,7 @@ def inputs(rng):
         v[ram(n)] = b(x)
     for n in ("imob_bw", "lv_fmy_imob", "sched_flags"):
         v[ram(n)] = w(rng.getrandbits(16))
-    v[ram("lv_err_com_resp_imob")] = w(rng.getrandbits(16) & (0xFFFF if rng.random() < 0.3 else 0xFFFE))
+    v[ram("flags_fd5e")] = w(rng.getrandbits(16) & (0xFFFF if rng.random() < 0.3 else 0xFFFE))
     v[ram("ans_err_com_imob")] = b(pick(rng, 0, 0, 0, 1, 2, 3))
     v[ram("imob_auth_state")] = b(pick(rng, 0, 2, 3, 3, 4))
     v[ram("imob_key_wr_idx")] = b(rng.choice((0, 1, 2, 3)))

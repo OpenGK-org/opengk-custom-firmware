@@ -119,7 +119,7 @@ void Calc_LS_Down_Sig(void)
     unsigned grd, *slot;
     unsigned char i;
 
-    if (!TST(lv_err_com_resp_imob, 6))
+    if (!FLAG(ls_down_cur_meas))
         W(VLS) = ZS_U16(adc_vls_down) & 0x3FF;
     *(unsigned char *)(bank + VLS8) = W(VLS) >> 2;
     if (FLAG(lv_es) || !FLAG(lv_st_end)) {

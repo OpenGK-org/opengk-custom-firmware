@@ -2,7 +2,7 @@
 
 The gates (lv_ecu_stat bit 9, sched_flags2 bit 14) mostly open and the
 fault flags (lv_can_bus_off_err, lv_cam_err, lv_lam_lim_1_err,
-lv_err_pres_mwss) set a fifth of the time; the measured and modelled oil
+flags_fd18) set a fifth of the time; the measured and modelled oil
 temperatures, their spreads and the coolant drawn around the calibrated
 limits (set in calibration), so every DTC sees both results. The DTC
 records run as they are on random RAM.
@@ -44,7 +44,7 @@ def inputs(rng):
     gate = lambda bit: w(rng.getrandbits(16) | (1 << bit) if rng.random() < 0.85 else 0)  # noqa: E731
     v = {ram("lv_ecu_stat"): gate(9), ram("sched_flags2"): gate(14),
          ram("lv_can_bus_off_err"): flags(rng, p), ram("lv_cam_err"): flags(rng, p),
-         ram("lv_lam_lim_1_err"): flags(rng, p), ram("lv_err_pres_mwss"): flags(rng, p * 2),
+         ram("lv_lam_lim_1_err"): flags(rng, p), ram("flags_fd18"): flags(rng, p * 2),
          ram("lv_cdn_diag_maf_dif_ch_int"): flags(rng, p), ram("lv_pl"): flags(rng, p),
          ram("toil_mes"): near(rng.choice(("c_toil_max_diag", "c_toil_min_diag",
                                            "c_toil_min_diag_cam_dif_ivvt", "c_toil_max_diag_cam_dif_ivvt"))),

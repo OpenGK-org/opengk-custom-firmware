@@ -51,7 +51,7 @@ def inputs(rng):
                  cal("c_t_max_pu"): w(rng.choice((tpu, tpu - 1, rng.getrandbits(16)))),
                  cal("c_tco_min_pu"): b(rng.getrandbits(8)), cal("c_tco_min_puc_st"): b(rng.getrandbits(8)),
                  cal("c_maf_mmv_dif_min_pu"): b(rng.getrandbits(8))}}
-    for n in ("lv_pl", "lv_cdn_diag_maf_dif_ch_int", "lv_ct", "lv_conf_mis", "state_out_fault", "lv_err_tps_det",
+    for n in ("lv_pl", "lv_cdn_diag_maf_dif_ch_int", "lv_ct", "flags_fd8e", "state_out_fault", "lv_err_tps_det",
               "lv_asr_act", "lv_n_max_isa_err", "obd_sf", "abs_def", "lv_ch", "lv_ast", "lv_maf_trim",
               "lv_dur_igc_0_err", "lv_cam_err"):
         v[ram(n)] = w(rng.getrandbits(16))

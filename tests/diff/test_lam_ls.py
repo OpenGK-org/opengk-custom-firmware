@@ -58,8 +58,8 @@ def inputs(rng):
                  cal("c_ctr_vls_up_afl_cyc_min"): w(rng.getrandbits(8)),
                  cal("c_vls_up_mmv_hys_min"): w(rng.getrandbits(8)),
                  cal("c_temp_min_ls_up"): w(rng.getrandbits(16))}}
-    for n in ("lv_err_com_resp_imob", "lv_cdn_diag_maf_dif_ch_int", "lv_pl", "state_lam_ctl", "state_lam_ctl2",
-              "lam_bank_1_ls_up_ls_up_carrier", "lv_cp_set_close", "sched_flags"):
+    for n in ("flags_fd5e", "lv_cdn_diag_maf_dif_ch_int", "lv_pl", "state_lam_ctl", "state_lam_ctl2",
+              "lam_bank_1_ls_up_ls_up_carrier", "flags_fd40", "sched_flags"):
         v[ram(n)] = w(rng.getrandbits(16))
     if rng.random() < 0.7:
         v[ram("lv_cdn_diag_maf_dif_ch_int")] = w(int.from_bytes(v[ram("lv_cdn_diag_maf_dif_ch_int")], "little")
@@ -83,4 +83,4 @@ TESTS = [Case("Calc_LS_Up_Amplitude", inputs, returns=(), runs=8000),
          Case("Acq_LS_Up_Voltage", inputs, returns=(), runs=200),
          Case("Init_LS_Up_Struct", inputs, returns=(), runs=200),
          Case("Reset_LS_Up", inputs, returns=(), runs=200),
-         Case("CanPurge_Set_Close_4", inputs, returns=(), runs=300)]
+         Case("Reset_LS_Ready", inputs, returns=(), runs=300)]

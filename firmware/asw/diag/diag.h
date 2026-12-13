@@ -65,7 +65,7 @@ void NVM_Save_s574(void) __asm__("NVM_SAVE_S574");
 void NVM_Save_s582_CamAd(void) __asm__("NVM_SAVE_S582_CAMAD");
 
 /* diag_s5c6.c */
-void Calc_Fcut_State(void) __asm__("CALC_FCUT_STATE");
+void Calc_Dist_MIL_On(void) __asm__("CALC_DIST_MIL_ON");
 void NVM_Restore_s5c6(void) __asm__("NVM_RESTORE_S5C6");
 void NVM_Save_s1fa(void) __asm__("NVM_SAVE_S1FA");
 void NVM_Save_s5c6(void) __asm__("NVM_SAVE_S5C6");

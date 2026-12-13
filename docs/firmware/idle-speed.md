@@ -79,8 +79,9 @@ The output test (`state_out_req` bit 7) can hold the duty.
 | `0D442h` | `asw/isapwm.c` | idle speed too low |
 | | `Diag_DTC_ISA` | the idle actuator |
 
-If one of these faults is set, the ECU closes the purge valve (`lv_cp_set_close` bit 0),
-because the fault can make the purge diagnosis incorrect.
+`Calc_IS_AD_Inh` (`asw/isapwm.c`) stops the idle adaptation (`lv_is_ad_inh_obd`, `flags_fd40` bit 0)
+if a coil, cam, lambda limit, CAN bus-off or purge valve fault is set.
+These faults can make the adaptation incorrect.
 
 ## Where to find the code
 

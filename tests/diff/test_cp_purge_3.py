@@ -18,7 +18,7 @@ REF = "1e521a8"     # last commit with the assembly version
 WORDS = ("t_ast_min_cp", "t_ast", "t_cp", "t_cp_ad_1", "cl_mmv", "cp_fuel_lim", "cp_flow_lim",
          "lam_bank_1_lam_up_ti_lam", "prs_cps", "cl_mmv_norm_purge_end",
          "lam_bank_1_lam_up_lam_up_carrier", "cp_flow", "lam_bank_1_lam_up_lam_mv")
-FLAGS = ("lv_cp_act", "lv_fcut_fast", "state_out_act", "lv_act_diagcps", "lv_cp_set_close",
+FLAGS = ("flags_fd3a", "flags_fd10", "state_out_act", "lv_act_diagcps", "flags_fd40",
          "lv_inh_int_puc_1", "lv_cam_ad_di_ivvt", "lv_ast", "lv_pl", "lv_cdn_diag_maf_dif_ch_int")
 BYTES = ("conf_cp", "tco_st", "tco", "n_32", "maf_word_byte_1_", "tia", "pat_inh_iv")
 CAL_W = ("c_cl_min_cp", "c_t_1_cp", "c_t_2_cp", "c_t_min_cp", "c_ti_t_ad_1", "c_lam_0_cp_min",

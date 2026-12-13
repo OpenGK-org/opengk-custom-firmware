@@ -57,7 +57,7 @@ void Init_ADC(void)
     U16(maf_raw) = ADDAT2;
     U16(maf_raw) = 0;
     U8(ctr_adc_ch_err) = 0;
-    _putbit(0, lv_err_com_resp_imob, 7);
+    PUTFLAG(0, adc_slow_due);
     for (ch = 0; ch < 0x10; ch++) {
         unsigned t0;
 
@@ -70,7 +70,7 @@ void Init_ADC(void)
     }
     ADDAT = 0;
     U8(adc_ch_sel) = 0x0C;
-    _putbit(1, lv_err_com_resp_imob, 9);
+    PUTFLAG(1, adc_idle);
     _bfld(ADCIC, 0xFF, 0x7A);
 }
 
@@ -94,7 +94,7 @@ void Reset_P3(void)
     _putbit(0, P2, 9);
     _putbit(0, ODP2, 9);
     _putbit(1, DP2, 9);
-    _putbit(0, lv_err_com_resp_imob, 4);
+    PUTFLAG(0, cc17_pulse);
     _bfld(CC10IC, 0xFF, 0x47);
     _bfld(CCM2, 0x0F00, 0x0A00);
 }

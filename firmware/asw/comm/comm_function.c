@@ -131,7 +131,7 @@ void KWP_SID31_StartRoutineByLocalId(void)
     unsigned char *p = REQ;
 
     _putbit(1, kwp_comms_flags, 15);
-    if (!TST(bl_mode_status_flags, 4)) {
+    if (!FLAG(bl_imob_inactive)) {
         ClrBits_kwp_comms_flags();
         return;
     }

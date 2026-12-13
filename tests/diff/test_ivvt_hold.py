@@ -51,7 +51,7 @@ def inputs(rng):
          ram("state_ivvt"): w(rng.choice((2, 2, 2, rng.getrandbits(16)))),
          ram("toil"): b(rng.choice((toil, toil + 1, rng.getrandbits(8)))),
          ram("n_32"): b(rng.choice((n32, n32 - 1, rng.getrandbits(8)))),
-         ram("t_dly_mes_ivvt"): w(tnow), ram("lv_act_cle_slv_ivvt"): w(rng.getrandbits(16)),
+         ram("t_dly_mes_ivvt"): w(tnow), ram("flags_fd0e"): w(rng.getrandbits(16)),
          M + 4: l(t1), M + 0xC6: l(t0), M + 0x14: b(rng.getrandbits(8)),
          M + 0x34: w(rng.choice((2, 3, 3, rng.getrandbits(16)))), M + 0x36: w(rng.choice((0, 0, rng.getrandbits(16)))),
          M + 0x38: small(rng), M + 0x3A: small(rng), M + 0x40: small(rng), M + 0x65: flag(rng),

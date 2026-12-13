@@ -1,7 +1,7 @@
 /*
  * OBD-II mode 09 and the mode 01 scalings: the info-type dispatcher (the
  * request's type 0-8, the answer from the request's next byte on, its
- * length in RL4: 0FEH not supported, 0FFH off, lv_conf_mis bit 4) and its
+ * length in RL4: 0FEH not supported, 0FFH off, flags_fd8e bit 4) and its
  * types (00H the supported types, 02H the VIN from the calibration or,
  * with lv_maf_trim bit 0, from page 0 at 3E1DH, 04H the calibration id at
  * 9004CH, 06H the calibration verification number (cvn_cal), 08H the
@@ -61,7 +61,7 @@ unsigned char KWP_OBD_Svc09_VehicleInfo(unsigned char *req)
 {
     unsigned char *p = req + 1;
 
-    if (!TST(lv_conf_mis, 4))
+    if (!FLAG(conf_fmy_obd))
         return RetC_ff_864();
     switch (req[0]) {
     case 0: return RetC_5_4ba(p);

@@ -10,20 +10,36 @@ bl_prog_comm_flags           DEFA 0FD02H
 kwp_prog_flags               DEFA 0FD04H
 out_latch                    DEFA 0FD06H
 bl_mode_status_flags         DEFA 0FD0AH
+; its bits without an A2L name (names ours, from their users):
+bl_imob_inactive             BIT  bl_mode_status_flags.4 ; the immobiliser not active (with lv_conf_imob; imob_bw.c, sys_er.c); the KWP immobiliser routines need it
 ;@a2l MEASUREMENT UBYTE conv=cv_none_68 mask=0x1 "member of c_lv_ct_lv_iga_er_ad_ena_lv_iga_er_ad_lim_lv_er_std_fdout_lv_drv1_er_fdout_lv_lamb_er_ad_ena"
 lv_ct                        DEFA 0FD0CH
+; flags_fd0e: flags of several users; the A2L name of one bit (below) was its name
+flags_fd0e                   DEFA 0FD0EH
 ;@a2l MEASUREMENT UBYTE conv=cv_none_68 mask=0x1 "member of c_lv_act_cle_slv_ivvt_lv_dly_cle_slv_ivvt_lv_n_max_lv_n_max_req_fcut"
-lv_act_cle_slv_ivvt          DEFA 0FD0EH
+lv_act_cle_slv_ivvt          EQU  0FD0EH
+; flags_fd10: flags of several users; the A2L name of one bit (below) was its name
+flags_fd10                   DEFA 0FD10H
 ;@a2l MEASUREMENT UBYTE conv=cv_none_68 mask=0x1 "member of c_lv_fcut_fast_lv_fcut_tra_lv_intv_cru_lv_intv_vsl_lv_tq_cru_act_lv_ti_lam_cor_cp_lv_ramp_open_end"
-lv_fcut_fast                 DEFA 0FD10H
+lv_fcut_fast                 EQU  0FD10H
+; its bits without an A2L name (names ours, from their users):
+acp_grd_high                 BIT  flags_fd10.5 ; the ambient pressure stepped more than c_acp_grd_max (acp.c)
+cps_odd_call                 BIT  flags_fd10.0EH ; the purge solenoid task's every other call (cps.c)
+dist_mil_cnt                 BIT  flags_fd10.0FH ; the distance with the MIL on counting (diag_s5c6.c)
 ;@a2l MEASUREMENT UBYTE conv=cv_none_68 mask=0x1 "member of c_lv_dc_rbm_lv_igk_cyc_rbm_lv_sel_cyl_lv_pas_ramp_act_i_is"
 lv_dc_rbm                    DEFA 0FD12H
 ;@a2l MEASUREMENT UBYTE conv=cv_none_68 mask=0x2 "member of c_lv_cam_ad_req_ivvt_lv_cam_ad_di_ivvt_lv_trip_act_ivvt_lv_trip_end_ivvt_lv_t_dly_ad_done"
 lv_cam_ad_di_ivvt            DEFA 0FD14H
 ;@a2l MEASUREMENT UBYTE conv=cv_none_68 mask=0x40 "member of c_lv_mtv_req_lv_inh_fsd_cp"
 lv_inh_fsd_cp                DEFA 0FD16H
+; flags_fd18: flags of several users; the A2L name of one bit (below) was its name
+flags_fd18                   DEFA 0FD18H
 ;@a2l MEASUREMENT UBYTE conv=cv_none_68 mask=0x8 "member of c_lv_vls_down_afl_lv_vls_down_afr_lv_err_pres_mwss_lv_th_diag_act_lv_err_th_det_lv_th_diag_end_lv_th_diag_inh"
-lv_err_pres_mwss             DEFA 0FD18H
+lv_err_pres_mwss             EQU  0FD18H
+; its bits without an A2L name (names ours, from their users):
+lsh_down_obd2_err            BIT  flags_fd18.2 ; the downstream heater check's result (comm_lsh.c)
+tam_min_diagcp_act           BIT  flags_fd18.0AH ; the purge diagnosis keeps the minimum ambient temperature (diagcp_intr.c, tam.c)
+tam_chg                      BIT  flags_fd18.0BH ; the ambient temperature changed (tam.c)
 ;@a2l MEASUREMENT UBYTE conv=cv_none_68 mask=0x80 "member of c_lv_tq_tra_lv_tib_dif_pos_lv_pos_vo_chg_lv_carb_err"
 lv_carb_err                  DEFA 0FD1AH
 ;@a2l MEASUREMENT UBYTE conv=cv_none_68 mask=0x10 "member of c_lv_lih_imob_lv_fmy_imob_lv_tester_err_imob"
@@ -58,18 +74,36 @@ lv_n_max_isa_err             DEFA 0FD34H
 lv_err_tps_det               DEFA 0FD36H
 ;@a2l MEASUREMENT UBYTE conv=cv_none_68 mask=0x2 "member of c_lv_vs_diag_act_once_lv_cdn_diag_vs_plaus"
 lv_cdn_diag_vs_plaus         DEFA 0FD38H
-; lv_cp_act: bits 2-4 the CCP's (comm_cmd01.c): 2 the flag of the region an
-; access fell in (CCP_Find_Region), 3 downloads go to the RSW (ACTION_SERVICE
-; 13H), 4 the engine found idle (12H); the others the canister purge's (the
-; A2L names 5 and 6)
+; flags_fd3a: the canister purge's and the CCP's flags (the A2L names bits 5 and 6)
+flags_fd3a                   DEFA 0FD3AH
 ;@a2l MEASUREMENT UBYTE conv=cv_none_68 mask=0x40 "member of c_lv_cp_ena_lv_cp_act"
-lv_cp_act                    DEFA 0FD3AH
+lv_cp_act                    EQU  0FD3AH
+; its bits without an A2L name (names ours, from their users):
+ccp_region_flag              BIT  flags_fd3a.2 ; the flag of the region a CCP access fell in (CCP_Find_Region)
+ccp_rsw_write                BIT  flags_fd3a.3 ; CCP downloads go to the RSW (ACTION_SERVICE 13H)
+ccp_eng_idle                 BIT  flags_fd3a.4 ; the engine found idle (ACTION_SERVICE 12H)
+cp_hold_lam                  BIT  flags_fd3a.7 ; purge held: the lambda controller near its limit (cp_purge_3.c)
+cp_hold_stop                 BIT  flags_fd3a.8 ; purge held: the pressure, the limits or the state
+cp_hold_phase                BIT  flags_fd3a.9 ; purge held: the adaptation phase or the temperatures
+cp_hold_lam_state            BIT  flags_fd3a.0AH ; purge held: the lambda controller's state
+cp_flow_test                 BIT  flags_fd3a.0BH ; the flow test
+cp_intr                      BIT  flags_fd3a.0CH ; an interruption (the ramp open, the maximum purge not ended)
+cp_intr_max                  BIT  flags_fd3a.0DH ; an interruption at the maximum purge's end
+cp_new                       BIT  flags_fd3a.0EH ; a new purge starts
+cp_out_prev                  BIT  flags_fd3a.0FH ; state_out_act bit 13 at the last call
 ;@a2l MEASUREMENT UBYTE conv=cv_none_68 mask=0x8 "member of c_lv_obd_inh_lam_1_lv_inh_int_puc_1_lv_inh_lam_dly_1_lv_obd_auth_cp_close_1_lv_obd_auth_cp_min_1_lv_inh_r_up_ls_1"
 lv_inh_int_puc_1             DEFA 0FD3CH
 ;@a2l MEASUREMENT UBYTE conv=cv_none_68 mask=0x4 "member of c_lv_inh_vls_down_puc_diag_1_lv_inh_fsd_1_lv_cat_diag_inh_1_lv_cat_diag_rbm_inh_1_lv_ls_diag_1_lv_ls_up_rbm_inh_1_lv_ls_down_d"
 lv_cat_diag_inh_1            DEFA 0FD3EH
+; flags_fd40: flags of several users; the A2L name of one bit (below) was its name
+flags_fd40                   DEFA 0FD40H
 ;@a2l MEASUREMENT UBYTE conv=cv_none_68 mask=0x40 "member of c_lv_is_ad_inh_obd_lv_is_ad_inh_lv_lam_tco_lscl_lv_lam_tco_lscl_is_lv_lam_mv_ok_lv_cp_set_close"
-lv_cp_set_close              DEFA 0FD40H
+lv_cp_set_close              EQU  0FD40H
+; its bits without an A2L name (names ours, from their users):
+ti_ad_held_cold              BIT  flags_fd40.5 ; the lambda adaptation held cold: the stored values used (lam_close.c)
+lam_lim_vls_diag             BIT  flags_fd40.7 ; the lambda controller at its limit in the sensor diagnosis (vls_struct.c)
+lam_stop_t_taken             BIT  flags_fd40.0AH ; the lambda stop time t_lam_stop taken for this wall-film excess (lam_close_2.c)
+lsh_up_ready                 BIT  flags_fd40.0DH ; the upstream sensor heater ready (vol.c, lam_ls.c)
 ;@a2l MEASUREMENT UBYTE conv=cv_none_68 mask=0x20 "member of c_lv_ar_red_ctl_stop_lv_ar_red_ad_rst_lv_ar_red_ad_stop_lv_amp_ctl_rst_lv_amp_ctl_stop_lv_amp_ad_rst_lv_amp_ad_stop"
 lv_amp_ad_rst                DEFA 0FD42H
 ;@a2l MEASUREMENT UBYTE conv=cv_none_68 mask=0x1 "member of c_lv_err_maf_tps_ratio_2_lv_sym_err_maf_tps_ratio_lv_maf_tps_ratio_chk_act_lv_tra_state_lv_sov"
@@ -106,27 +140,56 @@ lv_ecu_stat                  DEFA 0FD58H
 ; bits 3-15 the injector interrupts' channel states (sys_cap.a66, sys_ti.a66,
 ; sys_outputs.c)
 state_mtv                    DEFA 0FD5AH
-; smartra_comms_status: three users. Bit 0 cylinder 3's injected-this-cycle
-; flag (sys_ti.a66, sys_cap.a66; cylinders 0-2 have theirs in state_mtv);
-; bits 1-9 the ignition interrupts' coil states (sys_t4.a66, sys_ign.c: 1 the
-; coil pair dbl_igc selects, 2/3 coil A charging and cut, 5/6 coil B's); bits
-; 12-15 the SMARTRA link's (12 a frame received, 13-15 its errors)
-smartra_comms_status         DEFA 0FD5CH
-; lv_err_com_resp_imob: the A2L names bit 0 (the immobilizer's response error,
-; also the SMARTRA receive's); the rest are other users' flags: 1 the SMARTRA
-; transmit's, 4 CC10/CC17's, 5-7 and 9-11 the ADC's and the CC26 interrupt's
-; (sys_call.a66, sys_adcint.a66), 8 the MAF accumulator's half, 12-15 the
-; crank and cam interrupts'
+; flags_fd5c: the ignition interrupts', the injection's and the SMARTRA link's flags
+flags_fd5c                   DEFA 0FD5CH
+; its bits without an A2L name (names ours, from their users):
+inj_done_cyl3                BIT  flags_fd5c.0 ; cylinder 3 injected this cycle (sys_ti.a66, sys_cap.a66; cylinders 0-2 in state_mtv)
+igc_a_pair                   BIT  flags_fd5c.1 ; coil A's cylinder pair (dbl_igc; sys_t4.a66, sys_ign.c)
+igc_a_on                     BIT  flags_fd5c.2 ; coil A switched on (charging)
+igc_a_cut                    BIT  flags_fd5c.3 ; coil A's spark suppressed (inh_igc or the T4 dwell cut)
+igc_b_pair                   BIT  flags_fd5c.4 ; coil B's cylinder pair
+igc_b_on                     BIT  flags_fd5c.5 ; coil B switched on (charging)
+igc_b_cut                    BIT  flags_fd5c.6 ; coil B's spark suppressed
+igc_meas_ok                  BIT  flags_fd5c.7 ; the last coil rise-time measurement valid
+igc_a_meas                   BIT  flags_fd5c.8 ; coil A's rise-time measurement running
+igc_b_meas                   BIT  flags_fd5c.9 ; coil B's rise-time measurement running
+smartra_rx_frame             BIT  flags_fd5c.0CH ; a SMARTRA frame received (sys_smartra.c)
+; flags_fd5e: the SMARTRA link's, the ADC's and the crank interrupts' flags (the A2L names bit 0)
+flags_fd5e                   DEFA 0FD5EH
 ;@a2l MEASUREMENT UBYTE conv=cv_none_68 mask=0x1 "member of c_lv_err_com_resp_imob"
-lv_err_com_resp_imob         DEFA 0FD5EH
-; ccp_engine_flags: two users. Bits 0-6 the crank interrupts' (sys_crank.a66,
-; sys_segment.a66, sys_capture.c: 3 the first segment after the start, 5 the
-; cam start's PEC re-arm pending, 6 the engine in sync); bits 7-14 the CCP's
-; (7 and 8 SET_S_STATUS's STORE and RESUME with CAL unlocked, 9 a RESUME restored
-; from NVM); bits 10-15 the CAN2 stack's (comm_can2_nm.c): 10 the network starting, 11
-; its messages enabled (CCP_DAQ_BuildDTO sends only then), 12 the bus-off timer running,
-; 13 the bus seen up, 14 a bus-off not yet recovered, 15 cleared when messages are enabled
-ccp_engine_flags             DEFA 0FD60H
+lv_err_com_resp_imob         EQU  0FD5EH
+; its bits without an A2L name (names ours, from their users):
+smartra_rx                   BIT  flags_fd5e.1 ; the SMARTRA link has ASC0, receiving (sys_smartra.c, sys_tx.a66)
+smartra_flush_due            BIT  flags_fd5e.2 ; a receive restart due after the transmission
+smartra_tx                   BIT  flags_fd5e.3 ; the SMARTRA link transmitting
+cc17_pulse                   BIT  flags_fd5e.4 ; the CC10/CC17 pulse on P3.12 and P2.9 running (sys_adcint.a66)
+ls_up_cur_meas               BIT  flags_fd5e.5 ; the upstream sensor's heater current measured (cur.c, lam_ls.c)
+ls_down_cur_meas             BIT  flags_fd5e.6 ; the downstream sensor's heater current measured (cur.c, vls_down.c)
+adc_slow_due                 BIT  flags_fd5e.7 ; the slow ADC channels due (sys_main.a66 sets it, sys_call.a66 takes it)
+maf_acc_sel                  BIT  flags_fd5e.8 ; the MAF accumulator half being filled (sys_call.a66, maf_thr.c)
+adc_idle                     BIT  flags_fd5e.9 ; the ADC scan list done (sys_adcint.a66)
+adc_prio_req                 BIT  flags_fd5e.0AH ; an ADC priority request pending
+adc_prio_busy                BIT  flags_fd5e.0BH ; an ADC priority conversion running
+crk_slow                     BIT  flags_fd5e.0CH ; the tooth period over 177H at the crank sync (sys_crank.a66)
+cam_edge_seen                BIT  flags_fd5e.0DH ; the cam level changed between two teeth
+seg_t5_valid                 BIT  flags_fd5e.0EH ; seg_edge_t5_* holds a segment edge (sys_crank.a66)
+cc24_req_pend                BIT  flags_fd5e.0FH ; CC24's request was pending (sys_segment.a66)
+; flags_fd60: the crank interrupts', the CCP's and the CAN2 network's flags
+flags_fd60                   DEFA 0FD60H
+; its bits without an A2L name (names ours, from their users):
+t6_seen                      BIT  flags_fd60.0 ; the angle clock's interrupt (T6) ran since the CC24 chain looked (sys_segment.a66, sys_crank.a66)
+crk_edge_seen                BIT  flags_fd60.2 ; a crank edge since T5's last overflow: T5 counts no stall
+crk_first_seg                BIT  flags_fd60.3 ; the first segment after the start (sys_capture.c)
+cam_pec_rearm                BIT  flags_fd60.5 ; the cam start's PEC re-arm pending
+crk_sync                     BIT  flags_fd60.6 ; the engine in sync
+ccp_store_pend               BIT  flags_fd60.7 ; SET_S_STATUS STORE with CAL unlocked (comm_cmd01.c)
+ccp_resume_pend              BIT  flags_fd60.8 ; SET_S_STATUS RESUME with CAL unlocked
+ccp_resume_req               BIT  flags_fd60.9 ; a RESUME restore from NVM requested (comm_s63a.c)
+can2_nm_start                BIT  flags_fd60.0AH ; the CAN2 network starting (comm_can2_nm_2.c)
+can2_msg_ena                 BIT  flags_fd60.0BH ; the CAN2 messages enabled (CCP_DAQ_BuildDTO sends only then)
+can2_busoff_tmr              BIT  flags_fd60.0CH ; the CAN2 bus-off timer running
+can2_bus_up                  BIT  flags_fd60.0DH ; the CAN2 bus seen up
+can2_busoff                  BIT  flags_fd60.0EH ; a CAN2 bus-off not yet recovered
 ; sched_flags2: flags of many users. 0 and 1 the events Task_Queue_Requests
 ; queues (comm_cmd01.c), 3 the MIL request's SSC transfer, 4 and 5 the output
 ; stage diagnosis's measurement, 6 the SSC busy, 7 the knock IC's echoed sum
@@ -163,8 +226,19 @@ lv_acp_err                   DEFA 0FD86H
 ;@a2l MEASUREMENT UWORD conv=cv_none
 obd_sf                       DEFA 0FD88H
 obd_rdy_cont                 DEFA 0FD8AH
+; flags_fd8e: flags of several users; the A2L name of one bit (below) was its name
+flags_fd8e                   DEFA 0FD8EH
 ;@a2l MEASUREMENT UBYTE conv=cv_none_68 mask=0x4 "member of c_lv_conf_mis"
-lv_conf_mis                  DEFA 0FD8EH
+lv_conf_mis                  EQU  0FD8EH
+; its bits without an A2L name (names ours, from their users):
+conf_lam_fitted              BIT  flags_fd8e.0 ; a lambda probe fitted (c_conf_lam 1 or 2; sys_conf.c)
+conf_cat_eff_on              BIT  flags_fd8e.1 ; the catalyst efficiency monitor configured (c_conf_cat_eff)
+conf_tcs_seen                BIT  flags_fd8e.3 ; a TCS frame seen on CAN1 (kept in NVM at 5AAH)
+conf_fmy_obd                 BIT  flags_fd8e.4 ; the OBD fault memory (c_conf_mil_fmy 2, 3 or 4; fmy.c)
+conf_fmy_type4               BIT  flags_fd8e.5 ; c_conf_mil_fmy 4
+conf_mil_on                  BIT  flags_fd8e.6 ; the MIL driven (c_conf_mil_fmy not 0)
+conf_fmy_type2               BIT  flags_fd8e.7 ; c_conf_mil_fmy 2
+conf_done                    BIT  flags_fd8e.9 ; the variant configuration done (Set_Conf_VS)
 ;@a2l MEASUREMENT UBYTE conv=cv_none_68 mask=0x8 "member of c_lv_conf_mtv"
 lv_conf_mtv                  DEFA 0FD90H
 ; lv_iga_fd92: bit 6 set and cleared with out_latch bit 6 by sys_stack.a66; read by nothing

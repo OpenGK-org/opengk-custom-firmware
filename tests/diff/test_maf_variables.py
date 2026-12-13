@@ -46,7 +46,7 @@ def inputs(rng):
     v[ram("maf_word")] = w(rng.choice((fil + rng.randint(-2 * lgrd - 2, 2 * lgrd + 2), word(rng))))
     v[ram("tia")] = bytes([rng.getrandbits(8)])
     v[ram("n_32")] = bytes([rng.getrandbits(8)])
-    for n, bits, p in (("lv_cp_set_close", (14,), 0.7), ("lv_cdn_diag_maf_dif_ch_int", (11,), 0.3),
+    for n, bits, p in (("flags_fd40", (14,), 0.7), ("lv_cdn_diag_maf_dif_ch_int", (11,), 0.3),
                        ("lv_pl", (4, 9), 0.5), ("lv_err_tps_det", (4, 10), 0.2),
                        ("lv_amp_ad_rst", (11, 13), 0.3), ("lv_cat_diag_inh_1", (15,), 0.2),
                        ("lv_ch", (3,), 0.7), ("lv_ct", (0,), 0.7), ("abs_def", (2,), 0.3),

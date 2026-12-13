@@ -18,7 +18,7 @@ WORDS = ("tqi_bas", "tq_add_req_act_fil_ch", "tqi_req_fast", "tq_dif_p_d_fast_is
          "tqi_min_pu", "eff_iga_av", "eff_scc_av", "eff_lamb_av", "tqi_ref", "tq_loss",
          "maf_word", "eff_lamb_bas_cor", "eff_scc_bas", "eff_iga_bas_cor", "eff_egr_hom",
          "eff_lamb_sp_bas", "eff_iga_min", "eff_iga_bas_cor_knk_fil",
-         "lv_ast", "lv_cdn_diag_maf_dif_ch_int", "lv_act_cle_slv_ivvt", "lv_asr_act")
+         "lv_ast", "lv_cdn_diag_maf_dif_ch_int", "flags_fd0e", "lv_asr_act")
 EDGES = (0, 1, 0x7FFF, 0x8000, 0x8001, 0xFFFF, 0x4000)
 CAL_W = ("c_tq_dif_1", "c_tq_dif_2", "c_tq_dif_hys_1", "c_tq_dif_hys_2", "c_tq_dif_hys_is_1",
          "c_tq_dif_hys_is_2", "c_tq_dif_is_1", "c_tq_dif_is_2", "c_tqi_sp_man")

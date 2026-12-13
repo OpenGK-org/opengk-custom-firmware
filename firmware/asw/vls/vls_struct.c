@@ -188,7 +188,7 @@ void Diag_DTC_VLS_Up_Circuit(void)
             goto high;
         }
         if (!CAM)
-            _putbit(1, lv_cp_set_close, 7);
+            PUTFLAG(1, lam_lim_vls_diag);
         if ((cp_state != 1 && cp_state != 0) || cp_tra_state != 0) {
             B(0x119) = 0;
             goto high;
@@ -217,7 +217,7 @@ void Diag_DTC_VLS_Up_Circuit(void)
             B(0x118) = 0;
             B(0x119) = 0;
             if (!CAM)
-                _putbit(0, lv_cp_set_close, 7);
+                PUTFLAG(0, lam_lim_vls_diag);
         }
         if (!CAM)
             DEB_UP();
@@ -233,7 +233,7 @@ void Diag_DTC_VLS_Up_Circuit(void)
     B(0x118) = 0;
     B(0x119) = 0;
     if (!CAM)
-        _putbit(0, lv_cp_set_close, 7);
+        PUTFLAG(0, lam_lim_vls_diag);
 
 high:
     if (!TST(puc, 9)) {                         /* short to battery */
@@ -289,7 +289,7 @@ high:
             DEB_UP();
     }
 out:
-    PUTFLAG(TST(lv_cp_set_close, 7), lv_cp_set_close);
+    PUTFLAG(FLAG(lam_lim_vls_diag), lv_cp_set_close);
     if (!CAM && (NCPL & 0x0008) && B(0x120) == 0x0E) {
         NCPL &= 0xFFF7;
         if (!TST(lim, 3))

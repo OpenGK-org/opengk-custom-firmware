@@ -34,7 +34,7 @@ The sensor is ready when `state_lam_ctl2` bits 8 and 11 are set.
 
 **Release.** `lam_close_2.c` releases the closed loop after a delay (the structure +24h, in cycles).
 `state_lam_ctl` bit 0 is "closed loop", bit 6 is "closed one time", bit 10 is "delay over".
-If the wall film is above its maximum, the purge valve closes (`lv_cp_set_close` bit 9).
+If the wall film is above its maximum, the closed loop stops for the time `t_lam_stop` (`lv_lam_stop_intr`, `flags_fd40` bit 9).
 
 **Control.** `lam_close.c` is a P-jump / I-ramp controller:
 

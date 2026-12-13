@@ -126,7 +126,7 @@ unsigned char DTC_Status_Proc_4(const unsigned char *rec)
         r |= 0x40;
     else if (!TST(ST, 6) && TST(ST, 5))
         r |= 0x20;
-    if (TST(lv_conf_mis, 4)) {
+    if (FLAG(conf_fmy_obd)) {
         if (rec[0x0A] & 0x08)
             r |= 0x80;
     } else if (TST(ST, 6)) {

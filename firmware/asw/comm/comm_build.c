@@ -123,7 +123,7 @@ unsigned char CCP_DAQ_BuildDTO(const unsigned char *odt, unsigned k, unsigned n)
     unsigned obj, o;
     unsigned char cnt;
 
-    if (!(ccp_engine_flags & (1U << 11)))
+    if (!(flags_fd60 & (1U << 11)))
         return (unsigned char)n;
     obj = DAQ_REC(k);
     cnt = DAQ(k, 2);

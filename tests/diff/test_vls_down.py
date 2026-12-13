@@ -1,7 +1,7 @@
 """asw/vls/vls_down.c against the assembly it replaced (vls_down.a66).
 
 p_lam_bank1 points to a structure in RAM (0CE00H; 0D800H and up is flash).
-The signal (adc_vls_down, or kept when lv_err_com_resp_imob bit 6 holds), the
+The signal (adc_vls_down, or kept when flags_fd5e bit 6 holds), the
 ring index (0..7: the wrap at 6), the ring, its sum (any, so the signed
 division by 6 meets negatives and both ends) and the delay (mostly 0, so
 the envelopes run); the envelopes and their midpoints drawn near the
@@ -46,7 +46,7 @@ def inputs(rng):
          BANK + 0xAA: w(rng.choice((0, 0, 1, 2, word(rng)))), BANK + 0xAC: w(near(vls)),
          BANK + 0xAE: b"".join(w(word(rng)) for _ in range(6)), BANK + 0xBA: w(word(rng)),
          BANK + 0xBC: bytes([rng.choice((0, 1, 4, 5, 6, 7, rng.getrandbits(8)))])}
-    for n, bits, p in (("lv_err_com_resp_imob", (6,), 0.3), ("lv_cdn_diag_maf_dif_ch_int", (11,), 0.2),
+    for n, bits, p in (("flags_fd5e", (6,), 0.3), ("lv_cdn_diag_maf_dif_ch_int", (11,), 0.2),
                        ("lv_pl", (2, 9), 0.6), ("ls_down_cur_carrier", (0, 1, 2, 3), 0.5),
                        ("lv_cam_ad_di_ivvt", (10,), 0.6)):
         v[ram(n)] = flags(rng, bits, p)

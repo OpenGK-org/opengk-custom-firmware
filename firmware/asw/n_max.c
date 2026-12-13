@@ -2,7 +2,7 @@
  * Engine speed limiter: the filtered speed gradient, the predicted speed
  * and the PI torque limit tqi_n_max. Replaces fcut.a66.
  *
- * lv_act_cle_slv_ivvt bits: 3 speed above the limit plus c_add_n_max_fcut
+ * flags_fd0e bits: 3 speed above the limit plus c_add_n_max_fcut
  * (hysteresis down to the limit), 2 the controller acts (the predicted
  * speed above the limit), 4 its I part restarts from the P part; 6, 7 and
  * 5 keep bits 3, 2 and 4 of the last call. The I part is a long whose
@@ -19,7 +19,7 @@
 #include "asw/asw.h"
 #include "bits.h"
 
-#define act lv_act_cle_slv_ivvt
+#define act flags_fd0e
 #define dif_i_hi ZS_S16(tq_n_max_dif_i_hi)
 #define dif_i_lo ZS_U16(tq_n_max_dif_i)
 #define dif_i    ZS_S32(tq_n_max_dif_i)
@@ -56,7 +56,7 @@ void Calc_N_PRED_MAX_LIM(void)
         if (n_grd < thd)
             n_grd_fil = 0;
     }
-    c = TST(act, 2) ? c_crlc_n_grd_fil_2 : c_crlc_n_grd_fil_1;
+    c = FLAG(lv_n_max) ? c_crlc_n_grd_fil_2 : c_crlc_n_grd_fil_1;
     n_grd_fil_fil = (signed char)Sat_S8(Interp_S16(n_grd_fil_fil, n_grd_fil, c));
 
     /* the predicted speed */
@@ -67,28 +67,28 @@ void Calc_N_PRED_MAX_LIM(void)
     else
         n_pred_max_lim = n_eng;
 
-    _putbit(TST(act, 3), act, 6);
+    _putbit(FLAG(lv_n_max_req_fcut), act, 6);
     if (Sat_Add_U16_FFFF(n_max_thd, c_add_n_max_fcut) < n_eng)
-        _putbit(1, act, 3);
+        PUTFLAG(1, lv_n_max_req_fcut);
     else if (n_eng <= n_max_thd)
-        _putbit(0, act, 3);
+        PUTFLAG(0, lv_n_max_req_fcut);
     n_dif_max_lim = (int)Sat_Sub_S16_v2(n_max_thd, n_pred_max_lim);
     tq_n_max_dif_p = Mul_S16_Sat16(n_dif_max_lim, gear_byte(
         CAL_AT(id_fac_n_max_p_at__gear), CAL_AT(id_fac_n_max_p_mt__gear)));
-    _putbit(TST(act, 2), act, 7);
+    _putbit(FLAG(lv_n_max), act, 7);
     if (n_dif_max_lim < 0)
-        _putbit(1, act, 2);
+        PUTFLAG(1, lv_n_max);
     else if (tqi_n_max >= (int)tqi_req_tra)
-        _putbit(0, act, 2);
+        PUTFLAG(0, lv_n_max);
     _putbit(TST(act, 4), act, 5);
-    _putbit((!TST(act, 3) && TST(act, 6)) || (TST(act, 2) && !TST(act, 7)), act, 4);
-    if (!TST(act, 3) && TST(act, 6))
+    _putbit((!FLAG(lv_n_max_req_fcut) && TST(act, 6)) || (FLAG(lv_n_max) && !TST(act, 7)), act, 4);
+    if (!FLAG(lv_n_max_req_fcut) && TST(act, 6))
         p_c5b6 = Sat_Sub_S16((int)(0U - (unsigned)tqi_n_max_ref), tq_n_max_dif_p);
     else
         p_c5b6 = 0;
 
     /* the I part */
-    if (TST(act, 2)) {
+    if (FLAG(lv_n_max)) {
         ip = Mul_S16_Sat16(n_dif_max_lim, FLAG(lv_at)
                                               ? Read_Word_Far(CAL_AT(id_fac_n_max_i_at__gear))
                                               : Read_Word_Far(CAL_AT(id_fac_n_max_i_mt__gear)));
@@ -109,9 +109,9 @@ void Calc_N_PRED_MAX_LIM(void)
     }
     tq_n_max_dif = Sat_Add_S16(dif_i_hi, tq_n_max_dif_p);
     tqi_n_max_1 = Sat_Add_S16(tqi_n_max_ref, tq_n_max_dif);
-    if (TST(act, 3))
+    if (FLAG(lv_n_max_req_fcut))
         tqi_n_max_2 = 0;
-    else if (TST(act, 2))
+    else if (FLAG(lv_n_max))
         tqi_n_max_2 = tqi_n_max_1 < 0 ? 0 : tqi_n_max_1;
     else
         tqi_n_max_2 = c_tqi_max_pas;

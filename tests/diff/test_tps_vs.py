@@ -64,7 +64,7 @@ def inputs(rng):
          ram("vs_cap_ctr1"): b(rng.getrandbits(8)), ram("t_vs_min_learn"): w(rng.choice((0, 1, rng.getrandbits(8)))),
          ram("vs_scale"): w(rng.getrandbits(16)), ram("vs_fac_div"): w(rng.choice((1, 4, rng.getrandbits(16) | 1))),
          ram("lv_ecu_stat"): w(rng.getrandbits(16) & ~0x4000), ram("lv_ct"): w(rng.getrandbits(16)),
-         ram("lv_iga_tra_knk"): w(rng.getrandbits(16)), ram("lv_conf_mis"): w(rng.getrandbits(16)),
+         ram("lv_iga_tra_knk"): w(rng.getrandbits(16)), ram("flags_fd8e"): w(rng.getrandbits(16)),
          ram("tco"): b(rng.getrandbits(8)), ram("n_max_thd"): w(rng.getrandbits(16)),
          ram("n_eng"): w(rng.getrandbits(16)), ram("maf_word_byte_1_"): b(rng.getrandbits(8)),
          ram("t_vs_min_diag"): w(rng.choice((0, 1, 5, 6, rng.getrandbits(16)))),

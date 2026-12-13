@@ -140,7 +140,7 @@ static void restore(void)
     }
     if (SIG == 0xAC) {
         PUTFLAG(1, lv_conf_imob);
-        _putbit(1, bl_mode_status_flags, 4);
+        PUTFLAG(1, bl_imob_inactive);
     }
 }
 
@@ -210,7 +210,7 @@ void Imob_Init(void)
             imob_data_ram_state_imob = 0;
             _putbit(1, BW, 8);
             PUTFLAG(1, lv_conf_imob);
-            _putbit(1, bl_mode_status_flags, 4);
+            PUTFLAG(1, bl_imob_inactive);
             _putbit(1, FMY, 4);
         } else {
             restore();

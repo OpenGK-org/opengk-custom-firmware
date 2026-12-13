@@ -34,7 +34,7 @@ def inputs(rng):
     v[ram("smartra_byte_timer")] = w(rng.choice((lim, lim + 1, lim - 1, 0, rng.getrandbits(16))))
     v[ram("smartra_comms_phase")] = bytes([rng.choice((0, 1, 2, 3, 4, 5, 6, 7, rng.getrandbits(8)))])
     v[ram("smartra_io_subphase")] = bytes([rng.getrandbits(8)])
-    for n in ("smartra_comms_status", "lv_err_com_resp_imob", "lv_ecu_stat", "lv_im_p8_p7"):
+    for n in ("flags_fd5c", "flags_fd5e", "lv_ecu_stat", "lv_im_p8_p7"):
         v[ram(n)] = w(rng.getrandbits(16))
     return v
 

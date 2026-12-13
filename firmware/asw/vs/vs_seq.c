@@ -315,7 +315,7 @@ void Calc_TIA_TCO_Plaus(void)
         _putbit(0, ISA, 10);
     }
     if (FLAG(lv_tco_err) || FLAG(lv_tco_stuck_err) || FLAG(lv_tco_stuck_rng_err) || FLAG(lv_tco_grd_err) ||
-        !TST(lv_conf_mis, 1)) {
+        !FLAG(conf_cat_eff_on)) {
         PUTFLAG(1, lv_tco_plaus_diag_end);
         return;
     }

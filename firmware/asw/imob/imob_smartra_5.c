@@ -37,7 +37,7 @@ void _near SMARTRA_rt_SetCmdFail(void) __asm__("SMARTRA_RT_SETCMDFAIL");
 #define U8(n)  ZS_U8(n)
 #define FRAME U8(smartra_frame_buf)         /* the frame's type: 05h positive */
 #define CODE  U8(smartra_tx_cmd)            /* its first byte: 15h a NAK */
-#define RX    TST(smartra_comms_status, 12) /* a frame received */
+#define RX    FLAG(smartra_rx_frame) /* a frame received */
 
 unsigned long SMARTRA_gen_challenge_lcg(void)
 {

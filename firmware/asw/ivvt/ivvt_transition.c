@@ -43,8 +43,8 @@ void IdleSpeedAdapt_Cond(void)
         is_dly = 0;
     }
     PUTFLAG(tco >= c_tco_ad_min_is && tco <= c_tco_ad_max_is, lv_tco_ad_cnd_is);
-    PUTFLAG(TST(lv_dc_rbm, 10) && TST(lv_ct, 11) && !TST(lv_cp_set_close, 0) &&
-            !TST(lv_err_tps_det, 15) && TST(lv_ct, 12) && !TST(lv_cp_set_close, 1), lv_is_ad_cnd);
+    PUTFLAG(TST(lv_dc_rbm, 10) && TST(lv_ct, 11) && !FLAG(lv_is_ad_inh_obd) &&
+            !TST(lv_err_tps_det, 15) && TST(lv_ct, 12) && !FLAG(lv_is_ad_inh), lv_is_ad_cnd);
 }
 
 void IVVT_Set_Inhibit(void)

@@ -30,7 +30,7 @@ def inputs(rng):
     if rng.random() < 0.3:
         v[ram("eff_vol_cor_mmv")] = (0).to_bytes(2, "little")
     for n in ("lv_err_tps_det", "lv_cam_err", "lv_cat_diag_inh_1", "lv_err_maf_tps_ratio_2",
-              "lv_cp_set_close", "lv_amp_ad_rst"):
+              "flags_fd40", "lv_amp_ad_rst"):
         x = rng.getrandbits(16)
         if rng.random() < 0.5:
             x &= rng.getrandbits(16)
@@ -48,5 +48,5 @@ def inputs(rng):
 
 
 TESTS = [Case(f, inputs, returns=(), runs=r) for f, r in
-         (("SetBits_lv_cp_set_close", 20), ("LS_Up_Ready_Task", 200),
+         (("Set_lv_t_min_ls", 20), ("LS_Up_Ready_Task", 200),
           ("Check_LSH_Up_Ready", 200), ("Reset_eff_vol_slop", 50), ("Calc_Prs_Up_Thr", 5000))]

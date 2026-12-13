@@ -36,7 +36,7 @@ def b(x):
 
 
 def common(rng):
-    return {ram("lv_conf_mis"): w(rng.getrandbits(16) | rng.choice((0x10, 0x10, 0x10, 0))),
+    return {ram("flags_fd8e"): w(rng.getrandbits(16) | rng.choice((0x10, 0x10, 0x10, 0))),
             ram("kwp_dtc_mem_sel"): b(rng.choice((0, 1, 2, rng.getrandbits(8)))),
             ram("conf_cp"): b(rng.choice((0, 1))), ram("conf_diagcp"): b(rng.choice((0, 1)))}
 

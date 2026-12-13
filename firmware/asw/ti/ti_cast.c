@@ -147,7 +147,7 @@ void Calc_TIB(void)
     unsigned base = Mul_Q15_Sat(maf_word, c_ti_fac);
     unsigned char k;
 
-    if (!TST(lv_conf_mis, 0)) {                 /* without catalyst */
+    if (!FLAG(conf_lam_fitted)) {                 /* without catalyst */
         Get_IP_Byte_Y_Axis(CAL_AT(sst_tkw_kf_ti_katv_fak), tco);
         B(ti_fac_not_cat) = Get_IP_Byte_2D_Table(CAL_AT(ip_ti_fac_not_cat__tco));
         Get_IP_Byte_Y_Axis(CAL_AT(sst_n_kf_ti_katv), n_32);

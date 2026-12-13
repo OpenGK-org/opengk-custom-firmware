@@ -46,7 +46,7 @@ def inputs(rng, nmin=0):
     rng.shuffle(perm)
     v = {ram("fmy_f_anz"): b(n), ram("fmy_s_f_anz"): b(n), 0xC3DB: bytes(ids), 0xC441: bytes(perm + ids[n:]),
          ram("lv_pl"): w(rng.getrandbits(16) | (0x800 if rng.random() < 0.8 else 0)),
-         ram("lv_conf_mis"): w(rng.getrandbits(16)), ram("lv_ecu_stat"): w(rng.getrandbits(16) & ~0x4000),
+         ram("flags_fd8e"): w(rng.getrandbits(16)), ram("lv_ecu_stat"): w(rng.getrandbits(16) & ~0x4000),
          ram("nvm_blk_off"): w((BLK & 0x3FFF) | rng.choice((0, 0x4000, 0xC000))), ram("nvm_blk_pag"): w(3),
          "cal": {cal("c_conf_mil_fmy"): b(rng.randint(0, 5))}}
     for i in ids[:6]:

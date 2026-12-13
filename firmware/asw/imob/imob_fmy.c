@@ -5,7 +5,7 @@
  * it, else the challenge), 5 the challenge frame (41h), 6 the response's
  * check, 7 the key written into the table and the DTCs cleared, 8 the
  * negative response's code to its DTC, 9 idle. A communication error
- * (smartra_comms_status bits 13-15, the response error bit) ends the
+ * (flags_fd5c bits 13-15, the response error bit) ends the
  * protocol; after three attempts it sets the DTC at 0D522H. While the
  * activation delay (imob_resp_ready) is out, ans_err_com_imob is 2.
  *
@@ -65,7 +65,7 @@ void SMARTRA_Cipher_Step(void) __asm__("SMARTRA_CIPHER_STEP");
 #define STEP  U8(smartra_proto_step)
 #define FRAME U8(smartra_frame_buf)         /* the frame's type: 05h positive */
 #define CODE  U8(smartra_tx_cmd)            /* its first byte: 15h a NAK */
-#define RX    TST(smartra_comms_status, 12) /* a frame received */
+#define RX    FLAG(smartra_rx_frame) /* a frame received */
 #define DONE  U8(imob_key_wr_done)
 #define CMD   ZS_U8(smartra_cmd)
 #define READY ZS_U8(imob_resp_ready)

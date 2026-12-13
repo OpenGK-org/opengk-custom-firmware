@@ -78,7 +78,7 @@ def inputs(rng):
          ram("state_lam_ctl2"): w(rng.getrandbits(16)),
          ram("lv_cam_ad_di_ivvt"): w(rng.getrandbits(16)),
          ram("lv_lam_lim_1_err"): w(rng.getrandbits(16)),
-         ram("lv_err_com_resp_imob"): w(rng.getrandbits(16) & ~(0x60 if rng.random() < 0.7 else 0)),
+         ram("flags_fd5e"): w(rng.getrandbits(16) & ~(0x60 if rng.random() < 0.7 else 0)),
          ram("maf_kgh"): w(rng.getrandbits(10)),
          ram("teg_dyn"): w(rng.getrandbits(16)), ram("temp_cat_word"): w(rng.getrandbits(16)),
          ram("lsh_up_bank_1_state_lsh_up"): w(rng.choice((4, 4, 4, 3))),

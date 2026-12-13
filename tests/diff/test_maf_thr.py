@@ -33,7 +33,7 @@ def inputs(rng):
     v[ram("ctr_maf_puls")] = bytes([rng.choice((0, 1, 2, 5, 0xFF, rng.getrandbits(8)))])
     for n in ("n_32", "tps"):
         v[ram(n)] = bytes([rng.getrandbits(8)])
-    for n in ("lv_err_com_resp_imob", "lv_cam_err", "lv_maf_puls"):
+    for n in ("flags_fd5e", "lv_cam_err", "lv_maf_puls"):
         v[ram(n)] = rng.getrandbits(16).to_bytes(2, "little")
     c = {}
     for n in ("c_ctr_maf_puls", "c_n_max_puls", "c_tps_min_puls"):

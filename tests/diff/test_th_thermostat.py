@@ -31,7 +31,7 @@ def inputs(rng):
     v = {ram(n): bytes([b(rng)]) for n in BYTES}
     for n in WORDS:
         v[ram(n)] = rng.choice((0, 1, 2, 100, 0xFFFE, 0xFFFF, rng.getrandbits(16))).to_bytes(2, "little")
-    for n in ("lv_err_pres_mwss", "lv_er_carb_b4", "lv_pl", "obd_sf"):
+    for n in ("flags_fd18", "lv_er_carb_b4", "lv_pl", "obd_sf"):
         x = rng.getrandbits(16)
         if rng.random() < 0.5:
             x &= rng.getrandbits(16)

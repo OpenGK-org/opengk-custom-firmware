@@ -1,6 +1,6 @@
 /*
  * Transmission coding flags in the NVM block: 5AAH (40h: TCU present,
- * lv_conf_mis bit 3) and 5AEH (10h: automatic, lv_conf_mis bit 10 and
+ * flags_fd8e bit 3) and 5AEH (10h: automatic, flags_fd8e bit 10 and
  * abs_def bit 4), each with its nvm_crc16 sum in the next word; the CAN
  * ASR/ABS reset. Replaces tcu_s5aa.a66. The saves write the flag byte and
  * the sum from words on the user stack, which the flash write only
@@ -37,17 +37,17 @@ static void save(unsigned k, unsigned char v)
 
 void NVM_Restore_s5aa(void)
 {
-    _putbit(stored(0x5AA, 0x40), lv_conf_mis, 3);
+    PUTFLAG(stored(0x5AA, 0x40), conf_tcs_seen);
 }
 
 void NVM_Save_s5aa(void)
 {
-    save(0x5AA, TST(lv_conf_mis, 3) ? 0x40 : 0x02);
+    save(0x5AA, FLAG(conf_tcs_seen) ? 0x40 : 0x02);
 }
 
 void Reset_lv_conf_mis_59c(void)
 {
-    _putbit(0, lv_conf_mis, 3);
+    PUTFLAG(0, conf_tcs_seen);
     _putbit(1, abs_def, 14);
     _putbit(0, abs_def, 15);
 }

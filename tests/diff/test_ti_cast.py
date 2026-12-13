@@ -41,7 +41,7 @@ def inputs(rng):
          ram("ti_cor_ivvt"): b(rng.getrandbits(8)),
          "cal": {cal("c_ti_min"): w(rng.getrandbits(rng.choice((8, 12, 16)))),
                  cal("lc_ena_vo_cor_pl"): b(rng.choice((0, 1))), cal("c_ti_fac"): w(rng.getrandbits(16))}}
-    for n in ("lv_conf_mis", "lv_act_aj", "lv_cdn_diag_maf_dif_ch_int", "lv_ast", "lv_maf_trim", "lv_crk_tooth_err"):
+    for n in ("flags_fd8e", "lv_act_aj", "lv_cdn_diag_maf_dif_ch_int", "lv_ast", "lv_maf_trim", "lv_crk_tooth_err"):
         v[ram(n)] = w(rng.getrandbits(16))
     if rng.random() < 0.5:
         v["cal"][0x969FA] = rng.randbytes(64)

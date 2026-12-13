@@ -67,4 +67,4 @@ TESTS = [Case("Calc_IGC_Dur_Fault", inputs, returns=(), runs=500),
          Case("Nop_ISAPWM_Task", inputs, returns=(), runs=20),
          Case("Calc_ISA_CatHeat", inputs, returns=(), runs=2000),
          Case("Diag_IGC_Dur", inputs, returns=(), runs=10000),
-         Case("CanPurge_Set_Close", inputs, returns=(), runs=4000)]
+         Case("Calc_IS_AD_Inh", inputs, returns=(), runs=4000)]

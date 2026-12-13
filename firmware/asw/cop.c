@@ -55,16 +55,16 @@ void Sched_Diag_Tasks(unsigned r8 __attribute__((c166_regparam("R8"))))
     Lookup_Lamb_ER_Ad_Fac();
     Learn_TPS_AdMmv_IS();
     Calc_FAC_WF_VO_Fdout();
-    if (TST(lv_conf_mis, 4))
+    if (FLAG(conf_fmy_obd))
         Diag_Coding_MAF_TPS_Plaus();
-    if (TST(lv_conf_mis, 0))
+    if (FLAG(conf_lam_fitted))
         Calc_LS_Up_OBD2_CycNr();
     Calc_TOil_Model();
     Acq_TOIL_2();
     Diag_TOIL();
     Calc_lamb_sp();
     Calc_MAF_Trim_State();
-    Calc_Fcut_State();
+    Calc_Dist_MIL_On();
     Calc_Dist_DTC_Clr();
     IVVT_Task_Group_2();
     Diag_DTC_VB();
@@ -227,7 +227,7 @@ void Set_Conf_VS(void)
     Set_Conf_ACP();
     NVM_Restore_s5aa();
     NVM_Restore_s5ae();
-    _putbit(1, lv_conf_mis, 9);
+    PUTFLAG(1, conf_done);
     conf_vs = TST(lv_ecu_stat, 2) ? 3 : NVM_U8(0x641);
     Calc_VS();
     Calc_Conf_Mis();

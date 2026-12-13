@@ -7,7 +7,7 @@ requested value (cp_vsmdl_8, or the minimum's map when cp_vsmdl_7 is 0)
 and the steps (their curves constant in some runs); the purge's fuel flow
 around cp_fuel_lim; the lambda difference around the correction band (inverted in some runs) and
 the disturbance limit; the disturbance count around its maximum; cl_mmv
-around cl_mmv_old; the ramp's wait timer on its limit; lv_fcut_fast
+around cl_mmv_old; the ramp's wait timer on its limit; flags_fd10
 random.
 """
 import os
@@ -68,7 +68,7 @@ def inputs(rng):
          ram("ti_lam_cp_mmv"): w(rng.choice((lam, rng.getrandbits(16)))),
          ram("cl_mmv"): w(cl), ram("cl_mmv_old"): w(near(rng, cl)),
          ram("fuel_flow_add_ad_cp"): w(rng.choice((0, rng.getrandbits(16)))),
-         ram("t_wait_ramp_open"): w(tw), ram("lv_fcut_fast"): w(rng.getrandbits(16)),
+         ram("t_wait_ramp_open"): w(tw), ram("flags_fd10"): w(rng.getrandbits(16)),
          "cal": c}
     for n in ("rel_flow_cps_old", "rel_flow_cps_dly_mmv", "maf_cyl", "maf_dly_mmv", "n_32", "maf_word_byte_1_",
               "ti_lam_cp_1", "lam_dif_cp"):

@@ -25,7 +25,7 @@ def b(rng):
 def inputs(rng):
     v = {ram(n): b(rng) for n in TEMPS}
     v[0xC3DB] = bytes(rng.randrange(0, 0x60) for _ in range(5))
-    for n in ("lv_n_max_isa_err", "lv_cdn_diag_maf_dif_ch_int", "lv_pl", "lv_conf_mis", "lv_cam_err"):
+    for n in ("lv_n_max_isa_err", "lv_cdn_diag_maf_dif_ch_int", "lv_pl", "flags_fd8e", "lv_cam_err"):
         x = rng.getrandbits(16)
         if rng.random() < 0.5:
             x &= rng.getrandbits(16)

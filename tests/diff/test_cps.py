@@ -1,6 +1,6 @@
 """asw/cps.c against the assembly it replaced (cps.a66).
 
-The purge configuration 0 in some runs, lv_fcut_fast bit 14 either way
+The purge configuration 0 in some runs, flags_fd10 bit 14 either way
 (the duty runs every other call), the purge active or not, the duty and
 its limits around 24Dh and 7DB2h; the flow values, delay states and
 time constants random (the time constant curves constant in some runs);
@@ -33,7 +33,7 @@ def near(rng, x, bits=16):
 def inputs(rng):
     c = {}
     v = {"R9": rng.getrandbits(16)}
-    for n in ("lv_fcut_fast", "lv_cp_act", "lv_act_diagcps", "state_out_act", "state_out_req",
+    for n in ("flags_fd10", "flags_fd3a", "lv_act_diagcps", "state_out_act", "state_out_req",
               "lv_cdn_diag_maf_dif_ch_int"):
         v[ram(n)] = w(rng.getrandbits(16))
     for n in ("rel_flow_cps", "cppwm", "amp", "map", "maf_cyl", "flow_sp_cps_ext", "cp_flow_lim",

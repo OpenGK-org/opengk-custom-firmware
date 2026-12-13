@@ -3,7 +3,7 @@ by then KWP_App_Read_DataBlock_By_RecordId alone: OBD mode 06).
 
 KWP_App_Read_DataBlock_By_RecordId (far): the request in RAM, its test id
 one of the handled ones (each twice as often) or random, the OBD services
-on (lv_conf_mis bit 4) in most runs; the codings, the monitors'
+on (flags_fd8e bit 4) in most runs; the codings, the monitors'
 availability words and done bytes (bit 5) random or set, p_lam_bank1 at a
 record in RAM, the values around their limits (the EVAP leak's against
 c_dtp_dif_min_diagcp, the purge valve's against c_diagcp_dia_max); the
@@ -38,7 +38,7 @@ def b(x):
 def inputs(rng):
     rid = rng.choice(IDS + IDS + (rng.getrandbits(8),))
     v = {"R12": REQ, REQ: bytes([rid]) + bytes(rng.getrandbits(8) for _ in range(3)),
-         ram("lv_conf_mis"): w(rng.getrandbits(16) | rng.choice((0x10, 0x10, 0x10, 0))),
+         ram("flags_fd8e"): w(rng.getrandbits(16) | rng.choice((0x10, 0x10, 0x10, 0))),
          ram("conf_lam"): b(rng.choice((0, 1, 1))), ram("conf_cat_eff"): b(rng.choice((0, 1, 1, 2))),
          ram("conf_diagcp"): b(rng.choice((0, 1, 1))),
          ram("p_lam_bank1"): w(REC), REC + 0x100: bytes(rng.getrandbits(8) for _ in range(0xD0)),

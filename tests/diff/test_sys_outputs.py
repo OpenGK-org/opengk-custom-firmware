@@ -21,7 +21,7 @@ SFRS = ("CC0", "CC1", "CC2", "CC3", "CC25", "CC0IC", "CC1IC", "CC2IC", "CC3IC", 
 
 def inputs(rng):
     v = {n: rng.getrandbits(16) for n in SFRS}
-    for n in ("state_mtv", "smartra_comms_status", "ti_wf_cyl0", "ti_wf_cyl1", "ti_wf_cyl2", "ti_wf_cyl3", "inj_pat_bit",
+    for n in ("state_mtv", "flags_fd5c", "ti_wf_cyl0", "ti_wf_cyl1", "ti_wf_cyl2", "ti_wf_cyl3", "inj_pat_bit",
               "inj_pat_act", "ti_dur_cyl0", "ti_dur_cyl1", "ti_dur_cyl2", "ti_dur_cyl3", "fco_sum_hi", "fco_sum2_lo",
               "fco_sum2_hi", "fco_ti_lo", "fco_ti_hi", "fco_sum", "fco_acc_lo", "fco_acc_hi"):
         v[ram(n)] = rng.getrandbits(16).to_bytes(2, "little")

@@ -17,7 +17,7 @@ REF = "1e521a8"     # last commit with the assembly version
 WORDS = ("cp_state", "cl_mmv", "tq_add_cp", "tqfr_st", "tqfr_bas", "tq_loss_add",
          "tq_loss_1", "tq_loss_2", "n_eng", "maf_cyl_stk", "tqfr_add",
          "tq_dif_is_ad", "tq_loss_req_clu", "lv_cdn_diag_maf_dif_ch_int", "lv_pl",
-         "lv_act_cle_slv_ivvt")
+         "flags_fd0e")
 BYTES = ("tco", "tco_st", "toil")
 EDGES = (0, 1, 4, 0x7FFF, 0x8000, 0x8001, 0xFFFF, 0x4000, 0xC000)
 

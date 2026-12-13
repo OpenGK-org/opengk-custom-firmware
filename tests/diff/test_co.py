@@ -23,7 +23,7 @@ def inputs(rng):
     v[ram("nvm_blk_off")] = off.to_bytes(2, "little")
     v[ram("nvm_blk_pag")] = pag.to_bytes(2, "little")
     v[BLK + 0x63E] = rng.getrandbits(16).to_bytes(2, "little")
-    for n in ("lv_conf_mis", "lv_ecu_stat"):
+    for n in ("flags_fd8e", "lv_ecu_stat"):
         v[ram(n)] = (rng.getrandbits(16) & rng.getrandbits(16)).to_bytes(2, "little")
     return v
 

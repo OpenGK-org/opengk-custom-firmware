@@ -22,7 +22,7 @@ REF = "65188db"
 BLK = 0xD400
 
 FAULTS = ("lv_cam_err", "lv_cps_err", "lv_lam_lim_1_err", "lv_dur_igc_0_err", "lv_er_carb_b4",
-          "lv_conf_mis", "lv_cp_set_close", "lv_acp_err", "lv_can_bus_off_err", "lv_diag_trip_avl_ivvt",
+          "flags_fd8e", "flags_fd40", "lv_acp_err", "lv_can_bus_off_err", "lv_diag_trip_avl_ivvt",
           "lv_pl", "lv_cdn_diag_maf_dif_ch_int", "lv_amp_ad_rst", "lv_err_maf_tps_ratio_2")
 
 

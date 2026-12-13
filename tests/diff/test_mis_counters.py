@@ -16,7 +16,7 @@ from difftest import Case                                      # noqa: E402
 
 REF = "b2563f9"     # last commit with the assembly version
 
-WORDS = ("lv_cdn_diag_maf_dif_ch_int", "lv_act_diagcps", "lv_carb_err", "lv_er_carb_b4", "lv_conf_mis", "obd_sf",
+WORDS = ("lv_cdn_diag_maf_dif_ch_int", "lv_act_diagcps", "lv_carb_err", "lv_er_carb_b4", "flags_fd8e", "obd_sf",
          "lv_cam_err", "lv_dur_igc_0_err", "lv_cps_err", "lv_ecu_stat", "lv_diag_trip_avl_ivvt", "lv_ecu_err",
          "dtc_ncpl_4_", "mis_nr_tdc_er", "mis_nr_tdc_er_hi", "mis_crank_seg", "mis_nr_a_inside_ftp")
 BYTES = ("er_igc_dur_iv_sum", "mis_maf_in_byte_1_", "n_32", "maf_word_byte_1_", "ctr_mis_a", "ctr_mis_b", "mis_a_obd_ctr",

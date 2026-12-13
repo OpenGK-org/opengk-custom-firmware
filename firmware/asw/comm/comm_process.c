@@ -248,7 +248,7 @@ unsigned char KWP_ReadFreezeFrameRecord(unsigned char *out, unsigned rec)
     unsigned w;
     unsigned char a;
 
-    if (!TST(lv_conf_mis, 4))
+    if (!FLAG(conf_fmy_obd))
         return 0xFF;
     if ((unsigned char)rec != 0 || !TST(obd_sf, 4))
         return 0xFE;
@@ -261,7 +261,7 @@ unsigned char KWP_ReadFreezeFrameRecord(unsigned char *out, unsigned rec)
     *out++ = U8(obd_ff_vs);
     *out++ = U8(obd_ff_load);
     *out++ = OBD_Scale_Temp(U8(obd_ff_tco));
-    if (TST(lv_conf_mis, 0)) {
+    if (FLAG(conf_lam_fitted)) {
         *out++ = OBD_Scale_FuelSys(U16(obd_ff_lam_carrier), U8(obd_ff_lam_ready));
         *out++ = 0;
         *out++ = OBD_Scale_FuelTrim(U16(obd_ff_ti_lam));

@@ -220,7 +220,7 @@ static unsigned group3(void)
     unsigned mil = 0;
 
     if (FLAG(lv_cdn_vb_obd1)) {
-        if (TST(lv_conf_mis, 6))
+        if (FLAG(conf_mil_on))
             RELAY(dbc_mil, 12, dtc_cond_mil, dtc_rec_p0650__addr, DTC_DESC(DTC_ID_P0650), c_abc_inc_mil, c_abc_max_mil, lv_ecu_err, 11,
                   dtc_st_mil, dtc_ncpl_4_, 0xF7FF, 0x1000);
         if (FLAG(lv_conf_imob)) {              /* the MIL's CAN message */

@@ -19,7 +19,7 @@ def inputs(rng):
          ram("imob_auth_state"): bytes([rng.choice((0, 1, 2, 3, 4, rng.getrandbits(8)))]),
          ram("ans_err_com_imob"): bytes([rng.choice((0, 0, 1, 2, 3, rng.getrandbits(8)))]),
          ram("smartra_cmd"): bytes([rng.choice((0, 1, 3, 4, 6, rng.getrandbits(8)))])}
-    for n in ("lv_fmy_imob", "imob_bw", "smartra_comms_status", "lv_err_com_resp_imob"):
+    for n in ("lv_fmy_imob", "imob_bw", "flags_fd5c", "flags_fd5e"):
         v[ram(n)] = rng.getrandbits(16).to_bytes(2, "little")
     return v
 

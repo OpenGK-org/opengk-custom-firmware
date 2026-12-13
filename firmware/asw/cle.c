@@ -2,7 +2,7 @@
  * IVVT oil-control solenoid cleaning: a PWM sequence run a calibrated
  * number of cycles when the diagnosis asks for it. Replaces cle.a66.
  *
- * cle_req_ivvt: cleaning requested; lv_act_cle_slv_ivvt bit 1: the start
+ * cle_req_ivvt: cleaning requested; flags_fd0e bit 1: the start
  * time is taken, bit 0: the PWM runs. The flag bits are written with
  * _putbit (BSET/BCLR), as in the assembly. Nop_BL_Hook is an empty function
  * in the last three slots of the bootloader's interface table (0A048AH-

@@ -5,7 +5,7 @@
  * catalyst rate, 39H-3DH the EVAP system, 41H/42H the O2 heaters, 81H the
  * fuel system, A1H-A5H the misfire counts), the answer from the request's
  * next byte on, its length in RL4 counting the id byte; 0FEH an id not
- * supported, 0FFH the OBD services off (lv_conf_mis bit 4).
+ * supported, 0FFH the OBD services off (flags_fd8e bit 4).
  *
  * Each test is 9 bytes: the id (but the first, whose id byte is the
  * request's), the test and unit and scaling ids, then the value, its
@@ -101,7 +101,7 @@ unsigned char KWP_App_Read_DataBlock_By_RecordId(unsigned char *req)
     unsigned char id = req[0], *p = req + 1;
     _Bool ok;
 
-    if (!TST(lv_conf_mis, 4))
+    if (!FLAG(conf_fmy_obd))
         return 0xFF;
     switch (id) {
     case 0x00:
@@ -113,7 +113,7 @@ unsigned char KWP_App_Read_DataBlock_By_RecordId(unsigned char *req)
     case 0x60:
         return mask(p, 0, 1);
     case 0x80:
-        return mask(p, TST(lv_conf_mis, 1) ? 0x80 : 0, 1);
+        return mask(p, FLAG(conf_cat_eff_on) ? 0x80 : 0, 1);
     case 0xA0:
         return mask(p, 0xF8, 0);
 
@@ -137,7 +137,7 @@ unsigned char KWP_App_Read_DataBlock_By_RecordId(unsigned char *req)
              volts(c_vls_down_pue_diag_min), 0xFFFF);
         return 0x12;
     case 0x21:                                      /* the catalyst's rate */
-        if (!TST(lv_conf_mis, 1))
+        if (!FLAG(conf_cat_eff_on))
             return 0xFE;
         test(p, -1, 0xB4, 0x03, RESULTS(NRDY_1(0x8000), dtc_done_m06_misrate), (REC[0x126] * 25U) >> 4, 0,
              (c_cat_max_diag * 25U) >> 4);

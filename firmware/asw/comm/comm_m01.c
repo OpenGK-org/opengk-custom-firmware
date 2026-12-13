@@ -1,7 +1,7 @@
 /*
  * OBD-II mode 01: the PID dispatcher (the request's PID 00H-4EH, the
  * answer from the request's next byte on, its length in RL4; 0FEH a PID
- * not supported, 0FFH mode 01 off, lv_conf_mis bit 4) and its PIDs: the
+ * not supported, 0FFH mode 01 off, flags_fd8e bit 4) and its PIDs: the
  * supported-PID masks, the monitor status since the DTCs were cleared
  * (01H: the confirmed emission DTCs, the catalyst and O2 groups, the
  * readiness) and in this cycle (41H), the fuel system, load, temperatures,
@@ -75,7 +75,6 @@ unsigned char _near OBD_M01_PID4E_TimeSinceDTCClear(unsigned char *p) __asm__("O
 
 #define U8(n) ZS_U8(n)
 #define U16(n) ZS_U16(n)
-#define MIS lv_conf_mis
 #define DIAGCP (U8(conf_diagcp) != 0)
 #define DONE4(n) ((U8(n) & 4) != 0)
 #define FM ((const unsigned char *)fmy_f_list__addr)                   /* the fault memory's ids */
@@ -107,7 +106,7 @@ unsigned char KWP_OBD_Svc01_ReadPID(unsigned char *req)
 {
     unsigned char *p = req + 1;
 
-    if (!TST(MIS, 4))
+    if (!FLAG(conf_fmy_obd))
         return RetC_ff_93c();
     switch (req[0]) {
     case 0x00: return OBD_M01_PID00_SupportedPID_01_20(p);
@@ -158,9 +157,9 @@ unsigned char KWP_OBD_Svc01_ReadPID(unsigned char *req)
 
 unsigned char _near OBD_M01_PID00_SupportedPID_01_20(unsigned char *p)
 {
-    p[0] = TST(MIS, 0) ? 0xBE : 0xB8;
+    p[0] = FLAG(conf_lam_fitted) ? 0xBE : 0xB8;
     p[1] = 0x1F;
-    p[2] = TST(MIS, 0) ? 0xB8 : 0xA0;
+    p[2] = FLAG(conf_lam_fitted) ? 0xB8 : 0xA0;
     p[3] = 0x13;
     return 4;
 }
@@ -188,9 +187,9 @@ unsigned char _near OBD_M01_PID40_SupportedPID_41_60(unsigned char *p)
 /* the monitors supported (byte B), both PIDs */
 static unsigned char supported(void)
 {
-    unsigned char b = TST(MIS, 2) ? 5 : 4;
+    unsigned char b = FLAG(lv_conf_mis) ? 5 : 4;
 
-    if (TST(MIS, 1))
+    if (FLAG(conf_cat_eff_on))
         b |= 2;
     return b;
 }
@@ -198,7 +197,7 @@ static unsigned char supported(void)
 /* the non-continuous monitors supported (byte C) */
 static unsigned char supported_c(void)
 {
-    return (TST(MIS, 1) ? 0x61 : 0) | (DIAGCP ? 4 : 0);
+    return (FLAG(conf_cat_eff_on) ? 0x61 : 0) | (DIAGCP ? 4 : 0);
 }
 
 unsigned char _near OBD_M01_PID01_MonitorStatus_SinceClear(unsigned char *p)
@@ -227,15 +226,15 @@ unsigned char _near OBD_M01_PID01_MonitorStatus_SinceClear(unsigned char *p)
     *p++ = TST(obd_sf, 8) ? (0x80 | n) : (0x7F & n);
 
     b = supported();
-    if (TST(MIS, 2) && FLAG(lv_conf_kobd))
+    if (FLAG(lv_conf_mis) && FLAG(lv_conf_kobd))
         b = TST(obd_rdy_cont, 0) ? b | 0x10 : b & 0xEF;
-    if (TST(MIS, 1) && FLAG(lv_conf_kobd))
+    if (FLAG(conf_cat_eff_on) && FLAG(lv_conf_kobd))
         b = TST(obd_rdy_cont, 1) ? b | 0x20 : b & 0xDF;
     *p++ = b;
     *p++ = supported_c();
 
     b = 0;
-    if (TST(MIS, 1)) {
+    if (FLAG(conf_cat_eff_on)) {
         if (U16(dtc_nrdy_dc_1_) & 0x8000)
             b = 1;
         if (!DONE4(dtc_done_o2_0) && !DONE4(dtc_done_o2_1) && !DONE4(dtc_done_o2_2) &&
@@ -262,7 +261,7 @@ unsigned char _near OBD_M01_PID41_MonitorStatus_ThisCycle(unsigned char *p)
     *p++ = 0;
     *p++ = supported();
     *p++ = supported_c();
-    if (TST(MIS, 1)) {
+    if (FLAG(conf_cat_eff_on)) {
         if (U16(dtc_ncpl_1_) & 0x8000)
             b = 1;
         if (!(OPEN(lv_cps_err, 1, dtc_ncpl_2_, 0x02) || OPEN(lv_cps_err, 2, dtc_ncpl_2_, 0x04) ||
@@ -302,7 +301,7 @@ static unsigned char lam_open(void)
 
 unsigned char _near OBD_M01_PID03_FuelSystemStatus(unsigned char *p)
 {
-    if (!TST(MIS, 0))
+    if (!FLAG(conf_lam_fitted))
         return 0xFE;
     p[0] = OBD_Scale_FuelSys(lam_bank_1_lam_up_lam_up_carrier, lam_open());
     p[1] = 0;
@@ -370,7 +369,7 @@ unsigned char _near OBD_M01_PID46_AmbientAirTemp(unsigned char *p)
 
 unsigned char _near OBD_M01_PID06_STFT_B1(unsigned char *p)
 {
-    if (!TST(MIS, 0))
+    if (!FLAG(conf_lam_fitted))
         return 0xFE;
     p[0] = OBD_Scale_FuelTrim(lam_bank_1_lam_up_ti_lam);
     return 1;
@@ -378,7 +377,7 @@ unsigned char _near OBD_M01_PID06_STFT_B1(unsigned char *p)
 
 unsigned char _near OBD_M01_PID07_LTFT_B1(unsigned char *p)
 {
-    if (!TST(MIS, 0))
+    if (!FLAG(conf_lam_fitted))
         return 0xFE;
     p[0] = OBD_Scale_FuelTrim(lam_bank_1_lam_up_ti_ad_fac_mmv);
     return 1;
@@ -436,13 +435,13 @@ unsigned char _near OBD_M01_PID44_CmdEquivRatio(unsigned char *p)
 
 unsigned char _near OBD_M01_PID13_O2SensorsPresent(unsigned char *p)
 {
-    p[0] = U8(conf_lam) != 1 ? 0 : TST(MIS, 1) ? 3 : 1;
+    p[0] = U8(conf_lam) != 1 ? 0 : FLAG(conf_cat_eff_on) ? 3 : 1;
     return 1;
 }
 
 unsigned char _near OBD_M01_PID14_O2_B1S1_V_STFT(unsigned char *p)
 {
-    if (!TST(MIS, 0))
+    if (!FLAG(conf_lam_fitted))
         return 0xFE;
     p[0] = (unsigned char)Mul_U16_SatByte((unsigned char)(lam_bank_1_ls_up_vls_up >> 2), 0x3EC);
     p[1] = OBD_Scale_FuelTrim(lam_bank_1_lam_up_ti_lam);
@@ -451,7 +450,7 @@ unsigned char _near OBD_M01_PID14_O2_B1S1_V_STFT(unsigned char *p)
 
 unsigned char _near OBD_M01_PID15_O2_B1S2_V(unsigned char *p)
 {
-    if (!TST(MIS, 0))
+    if (!FLAG(conf_lam_fitted))
         return 0xFE;
     p[0] = (unsigned char)Mul_U16_SatByte((unsigned char)(U16(lam_bank_1_ls_down_struct_vls_down) >> 2), 0x3EC);
     p[1] = 0xFF;
@@ -474,9 +473,9 @@ unsigned char _near OBD_M01_PID19_O2_B2S2_Unsupported(unsigned char *p)
 
 unsigned char _near OBD_M01_PID1C_OBDStandard(unsigned char *p)
 {
-    if (TST(MIS, 5))
+    if (FLAG(conf_fmy_type4))
         p[0] = 6;
-    else if (TST(MIS, 4))
+    else if (FLAG(conf_fmy_obd))
         p[0] = DIAGCP ? 1 : 4;
     else
         p[0] = 5;

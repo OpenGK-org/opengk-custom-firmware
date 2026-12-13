@@ -22,7 +22,7 @@ OBD mode 01 shows PIDs `2Eh` (commanded purge), `2Fh` and `32h` (EVAP pressure) 
 
 ### Release (`asw/cp/cp_purge_3.c`)
 
-`CanPurge_State_Ctl` releases the purge (`lv_cp_act` bit 5) if all these conditions are true:
+`CanPurge_State_Ctl` releases the purge (`lv_cp_ena`, `flags_fd3a` bit 5) if all these conditions are true:
 
 - the start is complete (`lv_ast` bit 2 clear, `lv_pl` bit 4 clear),
 - the time after start `t_ast` is more than `t_ast_min`,
@@ -65,17 +65,17 @@ After the interruption, the purge continues in state 3 or 4.
 
 The maximum fuel flow (`ip_fuel_flow_max_cp__n_32__maf`) and the maximum relative flow (`ip_rel_flow_max_cps__n_32__maf`)
 come from maps over engine speed and air mass.
-The purge is held (`lv_cp_act` bits 7–13; the lowest set bit is the reason):
+The purge is held (`flags_fd3a` bits 7–13; the lowest set bit is the reason):
 
-| bit | reason |
-|---|---|
-| 7 | the lambda controller is near its limit (`ip_ti_lam_max_cp__tia`) |
-| 8 | injection inhibited, power-up cut, a close request, low manifold pressure (`prs_cps`), or a limit of 0 |
-| 9 | the adaptation phase, or the temperatures |
-| 10 | the state of the lambda controller |
-| 11–13 | the flow test and the fuel cut-off ramp |
+| bit | flag | reason |
+|---|---|---|
+| 7 | `cp_hold_lam` | the lambda controller is near its limit (`ip_ti_lam_max_cp__tia`) |
+| 8 | `cp_hold_stop` | injection inhibited, power-up cut, a close request, low manifold pressure (`prs_cps`), or a limit of 0 |
+| 9 | `cp_hold_phase` | the adaptation phase, or the temperatures |
+| 10 | `cp_hold_lam_state` | the state of the lambda controller |
+| 11–13 | `cp_flow_test`, `cp_intr`, `cp_intr_max` | the flow test and the fuel cut-off ramp |
 
-Other modules close the purge through `lv_cp_set_close` (example: bit 0 from an idle speed fault, bit 9 from a wall film excess).
+The sensor diagnosis also holds the purge (reason 8): `lam_lim_vls_diag` (`flags_fd40` bit 7) is set while the lambda controller is at its limit.
 
 ### Valve and flow (`asw/cps.c`)
 

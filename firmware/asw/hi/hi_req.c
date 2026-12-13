@@ -44,7 +44,7 @@ void Set_Out_FuelReq_3(void) __asm__("SET_OUT_FUELREQ_3");
    bit 1 says so) */
 void CAN_Init_Task(void)
 {
-    if (TST(lv_conf_mis, 9))
+    if (FLAG(conf_done))
         CAN1_Init();
     CCP_Start();
     if (ZS_U8(lv_sched_diag_inh) & 1)

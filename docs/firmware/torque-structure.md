@@ -39,7 +39,7 @@ limits:             speed limiter (n_max.c, tqi_n_max), torque limits (driv.c)
 | `asw/tq/tq_req.c` | the clutch torque request and the request factor |
 | `asw/tq/tq_gs.c` | the minimum clutch torque, the driver request, the gear-shift reduction |
 | `asw/tqfr.c` | the torque losses, the start friction torque, the purge reserve. The maps are offset by 8000h. |
-| `asw/tqi/tqi_tq.c` | the reserves: catalyst heating and transmission (`lv_act_cle_slv_ivvt` bits 12–14) |
+| `asw/tqi/tqi_tq.c` | the reserves: catalyst heating and transmission (`lv_tq_add_req`, `lv_tq_add_req_1`, `lv_tq_add_req_2`: `flags_fd0e` bits 12–14) |
 | `asw/tqi/tqi_msr.c` | the minimum/maximum selection; ASR fast torque; MSR (engine drag) torque; the trailing throttle minimum (`lv_asr_act` bits) |
 | `asw/n_max.c` | the engine speed limiter: a PI controller on the predicted speed gives `tqi_n_max` |
 | `asw/tqi/tqi_tqe.c` | the indicated torque set point, the decision for a torque intervention, the actual torque and the reference torques |

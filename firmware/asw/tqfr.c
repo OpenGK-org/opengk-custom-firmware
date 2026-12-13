@@ -58,7 +58,7 @@ void Calc_TQ_Loss_Sum(void)
 /* The friction map over n and the cylinder air mass gives tqfr; with the
    additive terms, tqfr_bas. The same map at the reference air mass (when
    calibrated) gives tqfr_mec and the loss the clutch request filters
-   toward. Bit 15 of lv_act_cle_slv_ivvt: tq_loss_1 below the minimum
+   toward. Bit 15 of flags_fd0e: tq_loss_1 below the minimum
    loss map. */
 void Calc_TQ_Loss(void)
 {

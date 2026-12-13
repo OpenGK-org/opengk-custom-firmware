@@ -4,7 +4,7 @@
  * its state, +108H its duty) runs in its PWM and battery windows, the
  * energy (+1AEH) from the catalyst's distance to its set temperature by
  * the air mass, the resistance samples (+1B0H, +1B2H above the threshold,
- * +1ACH the last), the result (lv_err_pres_mwss bit 2) and its DTC; its
+ * +1ACH the last), the result (flags_fd18 bit 2) and its DTC; its
  * rate-based monitor; and the catalyst diagnosis' enable conditions
  * (coolant, heater ready, speed band, catalyst temperature; result in RL4
  * and state_cat_diag bit 7).
@@ -128,7 +128,7 @@ void Calc_LSH_Down_OBD2_Temp(void)
     if (W(r, 0x1B0) < c_tcc_stc_lsh_down_obd2)
         return;
     ST(r) = 7;
-    _putbit(W(r, 0x1B2) > c_frc_stc_lsh_down_obd2, lv_err_pres_mwss, 2);
+    PUTFLAG(W(r, 0x1B2) > c_frc_stc_lsh_down_obd2, lsh_down_obd2_err);
     W(r, 0x1B4) = W(r, 0x1B2);
     Diag_DTC_O2H_1();
 }

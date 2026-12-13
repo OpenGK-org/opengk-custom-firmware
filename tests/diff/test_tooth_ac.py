@@ -1,7 +1,7 @@
 """asw/tooth/tooth_ac.c against the assembly it replaced (tooth_ac.a66).
 
 The flag words random (each tested bit either way about half the time,
-lv_conf_mis bit 13 mostly set); state_acc_dly 0, 1, 2 or random; the
+flags_fd8e bit 13 mostly set); state_acc_dly 0, 1, 2 or random; the
 request delay (t_accin_dly, AccInDelay_SetIfLonger in C) around the new
 delays so both its results occur; speed, engine speed, start time and
 altitude around their limits (set in calibration). The NVM block in RAM
@@ -42,7 +42,7 @@ def inputs(rng):
     near8 = lambda n: b(c[n] + rng.randint(-1, 1) if rng.random() < 0.7 else rng.getrandbits(8))  # noqa: E731
     v = {ram("nvm_blk_off"): w(BLK & 0x3FFF), ram("nvm_blk_pag"): w(3),
          BLK + 0x640: b(rng.choice((0, 0, 1, rng.getrandbits(8)))),
-         ram("lv_conf_mis"): flags(rng, (13,)),
+         ram("flags_fd8e"): flags(rng, (13,)),
          ram("state_acc_dly"): b(rng.choice((0, 0, 1, 2, 2, rng.getrandbits(8)))),
          ram("t_accin_dly"): w(rng.choice((0, c["c_accin_dly_1"], c["c_accin_dly_6"], rng.getrandbits(16)))),
          ram("t_accin_off_dly"): w(rng.choice((0, 0, rng.getrandbits(16)))),

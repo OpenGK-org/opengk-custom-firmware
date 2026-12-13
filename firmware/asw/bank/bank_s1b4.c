@@ -144,7 +144,7 @@ void NVM_Save_s1b4(void)
 void Calc_Conf_CatEff(void)
 {
     if (conf_lam != 0 && c_conf_cat_eff == 1) {
-        _putbit(1, lv_conf_mis, 1);
+        PUTFLAG(1, conf_cat_eff_on);
         conf_cat_eff = 1;
     }
 }

@@ -4,7 +4,7 @@
  * Replaces cp_purge_3.a66.
  *
  * CanPurge_State_Ctl, EvapEmission_Duration_TCP and CanPurge_Calc_Limits
- * are near (CanPurge_SetAct_3 calls them with CALLA). lv_cp_act bits: 5
+ * are near (CanPurge_SetAct_3 calls them with CALLA). flags_fd3a bits: 5
  * purge released, 14 a new purge starts, 6 purge active; 7-13 the reason
  * it is held (the lowest set one; the higher ones cleared with it). The
  * flag bits are written with _putbit (BSET/BCLR), in the assembly's order.
@@ -21,7 +21,6 @@ void _near CanPurge_State_Ctl(void) __asm__("CANPURGE_STATE_CTL");
 void _near EvapEmission_Duration_TCP(void) __asm__("EVAPEMISSION_DURATION_TCP");
 void _near CanPurge_Calc_Limits(void) __asm__("CANPURGE_CALC_LIMITS");
 
-#define act lv_cp_act
 #define carrier lam_bank_1_lam_up_lam_up_carrier
 #define t_ast_min ZS_U16(t_ast_min_cp)
 #define fuel_lim  ZS_U16(cp_fuel_lim)
@@ -29,14 +28,14 @@ void _near CanPurge_Calc_Limits(void) __asm__("CANPURGE_CALC_LIMITS");
 #define flow      ZS_S16(cp_flow)
 
 /* held for the reason of bit b: b set, the higher reasons and bit 6 cleared */
-#define HOLD_7()  do { _putbit(1, act, 7); _putbit(0, act, 8); HOLD_9_CLR(); } while (0)
-#define HOLD_8()  do { _putbit(1, act, 8); HOLD_9_CLR(); } while (0)
-#define HOLD_9_CLR() do { _putbit(0, act, 9); _putbit(0, act, 10); _putbit(0, act, 11); \
-                          _putbit(0, act, 12); _putbit(0, act, 13); _putbit(0, act, 6); } while (0)
-#define HOLD_9()  do { _putbit(1, act, 9); _putbit(0, act, 10); _putbit(0, act, 11); \
-                       _putbit(0, act, 12); _putbit(0, act, 13); _putbit(0, act, 6); } while (0)
-#define HOLD_10() do { _putbit(1, act, 10); _putbit(0, act, 11); _putbit(0, act, 12); \
-                       _putbit(0, act, 13); } while (0)
+#define HOLD_7()  do { PUTFLAG(1, cp_hold_lam); PUTFLAG(0, cp_hold_stop); HOLD_9_CLR(); } while (0)
+#define HOLD_8()  do { PUTFLAG(1, cp_hold_stop); HOLD_9_CLR(); } while (0)
+#define HOLD_9_CLR() do { PUTFLAG(0, cp_hold_phase); PUTFLAG(0, cp_hold_lam_state); PUTFLAG(0, cp_flow_test); \
+                          PUTFLAG(0, cp_intr); PUTFLAG(0, cp_intr_max); PUTFLAG(0, lv_cp_act); } while (0)
+#define HOLD_9()  do { PUTFLAG(1, cp_hold_phase); PUTFLAG(0, cp_hold_lam_state); PUTFLAG(0, cp_flow_test); \
+                       PUTFLAG(0, cp_intr); PUTFLAG(0, cp_intr_max); PUTFLAG(0, lv_cp_act); } while (0)
+#define HOLD_10() do { PUTFLAG(1, cp_hold_lam_state); PUTFLAG(0, cp_flow_test); PUTFLAG(0, cp_intr); \
+                       PUTFLAG(0, cp_intr_max); } while (0)
 
 static inline __attribute__((always_inline)) int ofs(unsigned v)
 {
@@ -61,8 +60,8 @@ void Lookup_TI_AST_CP(void)
 void CanPurge_SetAct(void)
 {
     if (conf_cp != 0) {
-        _putbit(1, act, 14);
-        _putbit(0, act, 6);
+        PUTFLAG(1, cp_new);
+        PUTFLAG(0, lv_cp_act);
     }
 }
 
@@ -70,10 +69,10 @@ void CanPurge_SetAct_3(void)
 {
     CanPurge_State_Ctl();
     EvapEmission_Duration_TCP();
-    if (TST(act, 5) && !FLAG(lv_wait_ramp_open_cp))
+    if (FLAG(lv_cp_ena) && !FLAG(lv_wait_ramp_open_cp))
         CanPurge_Calc_Limits();
     else
-        _putbit(0, act, 11);
+        PUTFLAG(0, cp_flow_test);
 }
 
 /* released after the start time, with the coolant warm, outside the
@@ -82,16 +81,16 @@ void _near CanPurge_State_Ctl(void)
 {
     if (FLAG(lv_ast) || FLAG(lv_es) || FLAG(lv_st) ||
         t_ast <= t_ast_min || tco < c_tco_min_cp) {
-        _putbit(0, act, 5);
-        _putbit(0, act, 6);
+        PUTFLAG(0, lv_cp_ena);
+        PUTFLAG(0, lv_cp_act);
         cp_t_state = 0;
         cp_state = 0;
-        _putbit(1, act, 14);
-        _putbit(0, act, 12);
-        _putbit(0, act, 13);
+        PUTFLAG(1, cp_new);
+        PUTFLAG(0, cp_intr);
+        PUTFLAG(0, cp_intr_max);
         return;
     }
-    _putbit(1, act, 5);
+    PUTFLAG(1, lv_cp_ena);
 }
 
 /* the end of a purge phase: to state 3 with the adaptation time */
@@ -121,13 +120,13 @@ static void phase(unsigned t_max)
    between them */
 void _near EvapEmission_Duration_TCP(void)
 {
-    if (TST(act, 14)) {
-        if (TST(act, 5)) {
+    if (FLAG(cp_new)) {
+        if (FLAG(lv_cp_ena)) {
             cp_t_state = 1;
             cp_state = 1;
             t_cp = 0;
             t_cp_ad_1 = 0;
-            _putbit(0, act, 14);
+            PUTFLAG(0, cp_new);
         }
         return;
     }
@@ -148,7 +147,7 @@ void _near EvapEmission_Duration_TCP(void)
             PUTFLAG(0, lv_ramp_open_end);
             PUTFLAG(0, lv_max_purge_end);
             PUTFLAG(0, lv_ramp_close_end);
-            _putbit(0, act, 13);
+            PUTFLAG(0, cp_intr_max);
             t_cp = 0;
             t_cp_ad_1 = 0;
         }
@@ -167,9 +166,9 @@ void _near CanPurge_Calc_Limits(void)
 {
     int m, inh;
 
-    if (TST(state_out_act, 13) && !TST(act, 15))
+    if (TST(state_out_act, 13) && !FLAG(cp_out_prev))
         PUTFLAG(0, lv_norm_purge_end_1);
-    _putbit(TST(state_out_act, 13), act, 15);
+    PUTFLAG(TST(state_out_act, 13), cp_out_prev);
     Get_IP_Byte_Y_Axis(CAL_AT(ldpm_n_32_ip_rel_flow_min_cps), n_32);
     Get_IP_Byte_X_Axis(CAL_AT(ldpm_maf_ip_rel_flow_min_cps), ZS_U8(maf_word_byte_1_));
     fuel_lim = (unsigned)ofs(Get_IP_Word_3D_Table(CAL_AT(ip_fuel_flow_max_cp__n_32__maf)));
@@ -181,9 +180,9 @@ void _near CanPurge_Calc_Limits(void)
         HOLD_7();
         return;
     }
-    _putbit(0, act, 7);
+    PUTFLAG(0, cp_hold_lam);
     inh = pat_inh_iv != 0 || FLAG(lv_puc);
-    if (inh || TST(lv_cp_set_close, 7) || FLAG(lv_act_diagcps) || FLAG(lv_ramp_close_end) ||
+    if (inh || FLAG(lam_lim_vls_diag) || FLAG(lv_act_diagcps) || FLAG(lv_ramp_close_end) ||
         prs_cps < c_prs_max_1_cps || (cp_state == 1 && prs_cps < c_prs_max_2_cps) ||
         fuel_lim == 0 || flow_lim == 0) {
         if (inh && cp_norm_deac_state == 2 && cp_t_state == 3) {
@@ -193,27 +192,27 @@ void _near CanPurge_Calc_Limits(void)
         HOLD_8();
         return;
     }
-    _putbit(0, act, 8);
+    PUTFLAG(0, cp_hold_stop);
     if ((cp_t_state == 3 && (cp_state == 1 || cp_state == 2)) || FLAG(lv_obd_auth_cp_close_1) ||
         (carrier & 0x10) || (FLAG(lv_is) && tia < c_tia_min_cp)) {
         HOLD_9();
         return;
     }
-    _putbit(0, act, 9);
-    _putbit(1, act, 6);
+    PUTFLAG(0, cp_hold_phase);
+    PUTFLAG(1, lv_cp_act);
     if (FLAG(lv_obd_auth_cp_min_1) || !(carrier & 1) || (carrier & 8) || (carrier & 4) ||
         conf_cp == 1) {
         HOLD_10();
         return;
     }
-    _putbit(0, act, 10);
+    PUTFLAG(0, cp_hold_lam_state);
     if (FLAG(lv_ramp_open_end)) {
-        _putbit(0, act, 11);
+        PUTFLAG(0, cp_flow_test);
         if (FLAG(lv_max_purge_end)) {
-            _putbit(0, act, 12);
-            _putbit(1, act, 13);
+            PUTFLAG(0, cp_intr);
+            PUTFLAG(1, cp_intr_max);
         } else {
-            _putbit(1, act, 12);
+            PUTFLAG(1, cp_intr);
         }
         return;
     }
@@ -221,15 +220,15 @@ void _near CanPurge_Calc_Limits(void)
         HOLD_8();
         return;
     }
-    if (!TST(act, 11) && cp_norm_deac_state != 1) {
+    if (!FLAG(cp_flow_test) && cp_norm_deac_state != 1) {
         flow = lam_bank_1_lam_up_lam_mv;
         Get_IP_Byte_Y_Axis(CAL_AT(ldpm_tia_ip_ti_lam_max_cp), tia);
         m = ofs(Get_IP_Word_2D_Table(CAL_AT(ip_lam_0_cp_max__tia)));
         if (m <= flow || flow <= c_lam_0_cp_min) {
-            _putbit(1, act, 8);
+            PUTFLAG(1, cp_hold_stop);
             to_ad(c_ti_t_ad_1);
         } else {
-            _putbit(1, act, 11);
+            PUTFLAG(1, cp_flow_test);
         }
         return;
     }
@@ -238,9 +237,9 @@ void _near CanPurge_Calc_Limits(void)
         prs_cps > c_prs_max_3_cps &&
         Get_IP_Byte_2D_Table(CAL_AT(ip_maf_cp_tol__n_32)) > ZS_U8(maf_word_byte_1_) &&
         Get_IP_Byte_2D_Table(CAL_AT(ip_maf_cp_bol__n_32)) < ZS_U8(maf_word_byte_1_)) {
-        _putbit(1, act, 11);
+        PUTFLAG(1, cp_flow_test);
         return;
     }
-    _putbit(0, act, 11);
-    _putbit(1, act, 10);
+    PUTFLAG(0, cp_flow_test);
+    PUTFLAG(1, cp_hold_lam_state);
 }

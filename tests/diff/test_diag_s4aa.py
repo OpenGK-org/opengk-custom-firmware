@@ -27,7 +27,7 @@ def inputs(rng):
     data[0x14] = rng.choice((0, 0, 1, rng.getrandbits(8)))
     s = crc(bytes(data)) if rng.random() < 0.7 else rng.getrandbits(16)
     v[BLK + 0x4AA] = bytes(data) + s.to_bytes(2, "little")
-    for n in ("lv_pl", "lv_ecu_stat", "lv_conf_mis", "lv_iga_dif_max_er"):
+    for n in ("lv_pl", "lv_ecu_stat", "flags_fd8e", "lv_iga_dif_max_er"):
         v[ram(n)] = rng.getrandbits(16).to_bytes(2, "little")
     return v
 

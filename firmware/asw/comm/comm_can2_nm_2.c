@@ -17,6 +17,7 @@
 #include "tables.h"
 #include <c166.h>
 #include "zone_syms.h"
+#include "bits.h"
 #include "asw/comm/comm.h"
 
 /* the code flash's constants at 0A2433H/0A2434H, through DPP1 (page 28H) */
@@ -35,11 +36,11 @@ void Can2_NM_Reset_Nodes(void)
 
 void Can2_NM_BusOff(void)
 {
-    _putbit(1, ccp_engine_flags, 12);
+    PUTFLAG(1, can2_busoff_tmr);
     ZS_U16(can2_busoff_timer) = 1;
     Can2_Set_Comm_Mode(0x70);
     Can2_NM_Reset_Nodes();
-    _putbit(1, ccp_engine_flags, 14);
+    PUTFLAG(1, can2_busoff);
     ZS_U16(can2_nm_state) = 0x30;
 }
 
@@ -47,11 +48,11 @@ void Can2_NM_Stop(void)
 {
     ZS_U8(can2_status_req) = 0x1E;
     Can2_Status_Dispatch((unsigned char *)can2_status_req__addr);
-    _putbit(0, ccp_engine_flags, 10);
+    PUTFLAG(0, can2_nm_start);
     Can2_Set_Comm_Mode(0x6E);
-    if (ccp_engine_flags & (1U << 14)) {
+    if (flags_fd60 & (1U << 14)) {
         Can2_NM_Count(CTR);
-        _putbit(0, ccp_engine_flags, 14);
+        PUTFLAG(0, can2_busoff);
     }
     ZS_U16(can2_nm_state) = 0;
 }
@@ -65,7 +66,7 @@ void Can2_NM_Count(unsigned char *p)
 void Can2_NM_BusOff_End(void)
 {
     Can2_NM_Count(CTR);
-    _putbit(0, ccp_engine_flags, 14);
+    PUTFLAG(0, can2_busoff);
     ZS_U8(can2_mode_check_req) = 0x23;
     Can2_Mode_Check((unsigned char *)can2_mode_check_req__addr);
 }

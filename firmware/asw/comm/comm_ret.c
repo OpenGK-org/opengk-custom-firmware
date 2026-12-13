@@ -126,7 +126,7 @@ void Diag_DTC_P0128(void)
     unsigned cam = U16(lv_cam_err), igc = U16(lv_dur_igc_0_err), b4 = U16(lv_er_carb_b4);
     _Bool idle = TST(U16(lv_cdn_diag_maf_dif_ch_int), 14);
 
-    if (!TST(U16(lv_err_pres_mwss), 4))
+    if (!TST(U16(flags_fd18), 4))   /* lv_th_diag_act; through U16 as the assembly reads it */
         return;
     if ((cam & 0x7DAF) || TST(U16(lv_lam_lim_1_err), 0) || (igc & 0x000F) || TST(b4, 4)) {
         _putbit(1, U16(lv_er_carb_b4), 15);
@@ -146,7 +146,7 @@ void Diag_DTC_P0128(void)
     } else if (Get_IP_Byte_2D_Table(CAL_AT(ip_tco_lam_min_is__tco_st)) >= U8(tco_mes)) {
         return;
     }
-    if (TST(U16(lv_err_pres_mwss), 5))
+    if (TST(U16(flags_fd18), 5))    /* lv_err_th_det */
         U8(dtc_test_result) = 8;
     DTC_Update_Immediate(dtc_rec_p0128__addr, DTC_DESC(DTC_ID_P0128));
     _putbit(TST(dtc_status_work, 6), U16(lv_lam_lim_1_err), 2);

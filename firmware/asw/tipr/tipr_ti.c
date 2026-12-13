@@ -13,7 +13,7 @@
 void Reset_ti_ch_9f0(void)
 {
     ti_ch = 0x8000;
-    lv_act_cle_slv_ivvt &= ~BIT(8);
+    flags_fd0e &= ~BIT(8);
 }
 
 void Reset_TI_CH(void)
@@ -24,7 +24,7 @@ void Reset_TI_CH(void)
 /* While heating (lv_ch bit 4): the heating lambda from its map (the idle
    one during the diagnosis), times the factor for the coolant temperature
    and the time after start; 1.0 (400H) with a throttle or ignition error
-   (lv_act_cle_slv_ivvt bit 8 says so). The injection correction is 200H /
+   (flags_fd0e bit 8 says so). The injection correction is 200H /
    that lambda (1.0, 8000H, for lambda 1.0, and when not heating). */
 void Calc_TI_CatHeat(void)
 {

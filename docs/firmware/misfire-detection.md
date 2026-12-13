@@ -65,7 +65,7 @@ OBD mode 06 test IDs `A1h`–`A5h` show the misfire counts (see [obd-services.md
 | ignition coils | `asw/igc.c` | the coil current; with a coil fault, the cylinder is taken out (see [ignition-and-knock.md](ignition-and-knock.md)) |
 | injector outputs | `asw/sys/sys_combustion.c` | `Diag_IV_Combustion`: the output stages; the misfire inhibit bits from `dtc_cond_s1`–`s3` |
 
-Without misfire detection (`lv_conf_mis` bit 2 clear), the coil diagnosis takes over the cylinder cut-off.
+Without misfire detection (`lv_conf_mis`, `flags_fd8e` bit 2, clear), the coil diagnosis takes over the cylinder cut-off.
 
 ## Where to find the code
 

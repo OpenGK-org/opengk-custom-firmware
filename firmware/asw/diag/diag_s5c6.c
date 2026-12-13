@@ -38,14 +38,14 @@ void NVM_Save_s1fa(void)
     save_sum(0x1FA, 4);
 }
 
-void Calc_Fcut_State(void)
+void Calc_Dist_MIL_On(void)
 {
     if (!FLAG(lv_igk) || conf_vs == 3 || !TST(obd_sf, 10)) {
-        _putbit(0, lv_fcut_fast, 15);
+        PUTFLAG(0, dist_mil_cnt);
     } else if ((obd_sf & 0xC000) && !TST(obd_sf, 12)) {
         if (state != 1) {
             Reset_Dist_MIL_On();
-        } else if (TST(lv_fcut_fast, 15)) {
+        } else if (FLAG(dist_mil_cnt)) {
             unsigned now = PULSES, d = now - last;
 
             vs_pulse_nr = d;
@@ -53,14 +53,14 @@ void Calc_Fcut_State(void)
             dist = Sat_Add_U32(dist, Div_U32_U16_Round32((unsigned long)d << 16, ZS_U16(vs_fac)));
         } else {
             last = PULSES;
-            _putbit(1, lv_fcut_fast, 15);
+            PUTFLAG(1, dist_mil_cnt);
         }
     } else if (TST(obd_sf, 11)) {
         Reset_Dist_MIL_On();
     } else if (!TST(obd_sf, 12)) {
         state = 0;
     } else {
-        _putbit(0, lv_fcut_fast, 15);
+        PUTFLAG(0, dist_mil_cnt);
     }
     ctr_km_mil_on = ZS_U16(dist_mil_on_hi);
 }
@@ -75,7 +75,7 @@ void NVM_Restore_s5c6(void)
     ZS_U16(dist_mil_on_hi) = NVM_U16(0x5C8);
     ctr_km_mil_on = ZS_U16(dist_mil_on_hi);
     state = NVM_U8(0x5CA);
-    _putbit(0, lv_fcut_fast, 15);
+    PUTFLAG(0, dist_mil_cnt);
 }
 
 void NVM_Save_s5c6(void)
@@ -91,5 +91,5 @@ void Reset_Dist_MIL_On(void)
     ZS_U16(dist_mil_on) = 0;
     ZS_U16(dist_mil_on_hi) = 0;
     state = 1;
-    _putbit(0, lv_fcut_fast, 15);
+    PUTFLAG(0, dist_mil_cnt);
 }

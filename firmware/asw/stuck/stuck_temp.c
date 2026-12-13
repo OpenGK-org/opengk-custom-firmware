@@ -48,7 +48,7 @@ void Set_lv_n_max_isa_err(void)
 
 void Init_TCO_Sub(void)
 {
-    if (!TST(lv_conf_mis, 1))
+    if (!FLAG(conf_cat_eff_on))
         return;
     PUTFLAG(0, lv_tco_plaus_diag_end);
     ZS_U8(tco_sub_state) = 0;

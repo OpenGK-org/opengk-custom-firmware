@@ -179,7 +179,7 @@ unsigned char KWP_io_adaptive_values_adjustment(unsigned char lid)
 /* isapwm.c */
 void Calc_IGC_Dur_Fault(void) __asm__("CALC_IGC_DUR_FAULT");
 void Calc_ISA_CatHeat(void) __asm__("CALC_ISA_CATHEAT");
-void CanPurge_Set_Close(void) __asm__("CANPURGE_SET_CLOSE");
+void Calc_IS_AD_Inh(void) __asm__("CALC_IS_AD_INH");
 void Diag_IGC_Dur(void) __asm__("DIAG_IGC_DUR");
 
 /* ivs.c */

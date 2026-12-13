@@ -25,7 +25,7 @@ def inputs(rng):
                                        -rng.randrange(0, 0x800) & 0xFFFF,
                                        rng.getrandbits(16))).to_bytes(2, "little")}
     for n in ("lv_inh_int_puc_1", "lv_iga_dif_max_er", "lv_err_tps_det", "lv_iga_tra_knk", "lv_pl",
-              "lv_cp_set_close", "state_lam_ctl", "state_lam_ctl2", "lv_cdn_diag_maf_dif_ch_int",
+              "flags_fd40", "state_lam_ctl", "state_lam_ctl2", "lv_cdn_diag_maf_dif_ch_int",
               "lv_ch"):
         x = rng.getrandbits(16)
         if n in ("lv_inh_int_puc_1", "lv_iga_dif_max_er", "lv_err_tps_det", "lv_iga_tra_knk", "lv_pl",
@@ -37,5 +37,5 @@ def inputs(rng):
     return v
 
 
-TESTS = [Case("CanPurge_Set_Close_3", inputs, returns=(), runs=6000),
+TESTS = [Case("Calc_Lam_Release", inputs, returns=(), runs=6000),
          Case("Clr_Lam_Closed_Once", inputs, returns=(), runs=50)]

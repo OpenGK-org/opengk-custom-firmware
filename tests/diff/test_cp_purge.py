@@ -1,7 +1,7 @@
 """asw/cp/cp_purge.c against the assembly it replaced (cp_purge.a66).
 
 All are near (cp_deac.a66's jump table reaches them with JMPI); the
-harness calls them near. lv_cp_act and lv_fcut_fast random, so every
+harness calls them near. flags_fd3a and flags_fd10 random, so every
 arm runs; cp_t_state 3 or not; the flow around its limit. Also
 cp_deac.a66's dispatcher CanPurge_Lookup_State, through its table at
 0A06A6H (cp_state 0-6 and above), which reaches them with JMPI.
@@ -22,7 +22,7 @@ def w(x):
 
 def inputs(rng):
     lim = rng.getrandbits(16)
-    return {ram("lv_cp_act"): w(rng.getrandbits(16)), ram("lv_fcut_fast"): w(rng.getrandbits(16)),
+    return {ram("flags_fd3a"): w(rng.getrandbits(16)), ram("flags_fd10"): w(rng.getrandbits(16)),
             ram("cp_t_state"): w(rng.choice((3, 3, 0, 1, rng.getrandbits(16)))),
             ram("cp_flow_lim"): w(lim),
             ram("cp_state"): w(rng.choice((0, 1, 2, 3, 4, 5, 6, 7, rng.getrandbits(16)))),

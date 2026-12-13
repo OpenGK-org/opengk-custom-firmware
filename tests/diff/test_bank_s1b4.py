@@ -38,7 +38,7 @@ def inputs(rng):
             BLK + 0x1B4: data + w(s),
             ram("conf_lam"): small(), ram("conf_cat_eff"): small(), ram("conf_ad_rst"): small(),
             ram("lv_ecu_stat"): w(rng.getrandbits(16)), ram("lv_pl"): w(rng.getrandbits(16)),
-            ram("lv_conf_mis"): w(rng.getrandbits(16)),
+            ram("flags_fd8e"): w(rng.getrandbits(16)),
             "cal": {cal("c_ti_ad_add_min"): w(amin), cal("c_ti_ad_add_max"): w(amax),
                     cal("c_ti_ad_fac_min"): w(fmin), cal("c_ti_ad_fac_max"): w(fmax),
                     cal("c_conf_cat_eff"): small()}}

@@ -219,9 +219,9 @@ L_ABDA8:                 ; 0xabda8
         MOV R0,#DATA16 04000H
         ATOMIC #02H
         OR adc_req_prio,R0
-        BSET lv_err_com_resp_imob.0AH
+        BSET adc_prio_req
         ATOMIC #02H
-        JNB lv_err_com_resp_imob.09H,L_ABDF8
+        JNB adc_idle,L_ABDF8
         BSET ADCIC.07H
 L_ABDF8:                 ; 0xabdf8
         JMPR cc_UC,L_ABE32

@@ -92,7 +92,7 @@ void Calc_TRT_Word(void)
         NVM_Restore_s62eb();
         NVM_Restore_s5ce();
         Set_Abc_Crk_Cam_Err();
-        if (!TST(lv_conf_mis, 9))
+        if (!FLAG(conf_done))
             ecu_diag_sf_word &= 0xFFEF;
     }
     if (!FLAG(lv_vb_off_act))

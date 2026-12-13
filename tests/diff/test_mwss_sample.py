@@ -27,7 +27,7 @@ def inputs(rng):
          0xC3DB: bytes(rng.randrange(0, 0x60) for _ in range(5))}
     for n in ("v_max_mwss_diag", "v_min_mwss_diag", "v_dif_max_mwss_diag"):
         v[ram(n)] = b(rng)
-    for n in ("lv_ecu_stat", "lv_err_pres_mwss", "lv_cam_err"):
+    for n in ("lv_ecu_stat", "flags_fd18", "lv_cam_err"):
         v[ram(n)] = rng.getrandbits(16).to_bytes(2, "little")
     c = {}
     for n in ("c_v_thd_mwss", "c_v_thd_min_mwss", "c_v_thd_max_mwss", "c_vs_min_mwss_cnl"):

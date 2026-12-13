@@ -43,7 +43,7 @@ void _near CanPurge_Calc_LamDif_2(void) __asm__("CANPURGE_CALC_LAMDIF_2");
 void _near CanPurge_Ramp_Open(void) __asm__("CANPURGE_RAMP_OPEN");
 void _near Set_cp_state_68c(void) __asm__("SET_CP_STATE_68C");
 
-#define fast lv_fcut_fast
+#define fast flags_fd10
 #define U16(n) ZS_U16(n)
 #define MULT(a, b, c) MulDiv_U16_Round_Sat(a, b, c)
 
@@ -74,7 +74,7 @@ void _near CanPurge_Control_SM(void)
                 resume();
             } else {
                 PUTFLAG(0, lv_ramp_open_end);
-                _putbit(0, lv_cp_act, 12);
+                PUTFLAG(0, cp_intr);
                 if (cp_state == 1) {
                     cp_tra_state = 0;
                 } else {
@@ -249,27 +249,27 @@ void _near CanPurge_Calc_Flow(void)
     if (TST(fast, 12) && (unsigned char)(ZS_U8(lam_p_ctr_save) - lam_p_sum_cp) >= c_lam_p_ctr_max_cp) {
         /* the disturbance's count is up: its injection time if rich */
         if (lam_dif_cp > 0) {
-            _putbit(1, fast, 6);
+            PUTFLAG(1, lv_ti_lam_cor_cp);
             ti_lam_cp_1 = lam_dif_cp;
         }
         lam_dif_cp = 0;
         lam_p_sum_cp = 0;
         _putbit(0, fast, 12);
-        _putbit(1, fast, 7);
+        PUTFLAG(1, lv_ramp_open_end);
         return;
     }
     if (lam_dif_cp > c_lam_dif_max_cp) {
         cl_mmv_old = cl_mmv;
         rel_flow_cps_old = rel_flow_cps_dly_mmv;
         rel_flow_cps_old_min = rel_flow_cps_dly_mmv;
-        _putbit(1, fast, 6);
+        PUTFLAG(1, lv_ti_lam_cor_cp);
         ti_lam_cp_1 = c_lam_dif_max_cp;
     } else if (fuel_flow_add_ad_cp != 0 && lam_dif_cp < (int)(0U - (unsigned)c_lam_dif_max_cp) &&
                cl_mmv < cl_mmv_old) {
         cl_mmv_old = cl_mmv;
     } else {
         ti_lam_cp_1 = 0;
-        _putbit(0, fast, 6);
+        PUTFLAG(0, lv_ti_lam_cor_cp);
     }
     Calc_MAF_Cyl_Delay();
     CanPurge_Calc_FuelFlow();
@@ -288,7 +288,7 @@ void _near CanPurge_Calc_LamDif(void)
 void _near CanPurge_Calc_LamDif_2(void)
 {
     if (rel_flow_cps == 0) {
-        _putbit(1, fast, 8);
+        PUTFLAG(1, lv_ramp_close_end);
         return;
     }
     rel_flow_cps = Sat_Sub_U16(rel_flow_cps, dec_step());
@@ -300,11 +300,11 @@ void _near CanPurge_Ramp_Open(void)
 {
     t_wait_ramp_open++;
     if (t_wait_ramp_open < c_t_wait_ramp_open) {
-        _putbit(1, fast, 11);
+        PUTFLAG(1, lv_wait_ramp_open_cp);
         if (rel_flow_cps != 0)
             rel_flow_cps = Sat_Sub_U16(rel_flow_cps, dec_step());
     } else {
-        _putbit(0, fast, 11);
+        PUTFLAG(0, lv_wait_ramp_open_cp);
         t_wait_ramp_open = 0;
     }
 }

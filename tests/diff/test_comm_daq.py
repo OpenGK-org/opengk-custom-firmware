@@ -1,6 +1,6 @@
 """asw/comm/comm_daq.c against the assembly it replaced (comm_daq.a66).
 
-Each function (far), CCP_DAQ_BuildDTO as it is (ccp_engine_flags bit 11
+Each function (far), CCP_DAQ_BuildDTO as it is (flags_fd60 bit 11
 random: it builds or not). CCP_DAQ_Scheduler and the tasks: the list
 0-5, 6 or a random byte (R12's high byte random in some runs; the
 cylinder seg_nr also 16 or more), its entry running in most runs, its
@@ -47,7 +47,7 @@ def entry(rng):
 
 def common(rng):
     v = {ram("kwp_prog_flags"): w(rng.getrandbits(16) & ~rng.choice((0x100, 0x100, 0))),
-         ram("ccp_engine_flags"): w(rng.getrandbits(16)),
+         ram("flags_fd60"): w(rng.getrandbits(16)),
          ram("ccp_daq_pend"): w(rng.choice((0, 1 << rng.randint(0, 15), rng.getrandbits(16)))),
          ram("seg_nr"): bytes([rng.choice((0, 1, 2, 3, 4, 5, 6, 15, 16, 17, rng.getrandbits(8)))])}
     v[0xE50C] = b"".join(entry(rng) for _ in range(6))

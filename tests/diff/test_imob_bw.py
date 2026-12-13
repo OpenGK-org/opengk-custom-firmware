@@ -9,7 +9,7 @@ signature 39h, ACh or random, the state 0-5 or random, the defaults
 around the counters. The status copy at 0E7E2H (n_32, vs, the status
 word, the learnt-key count, the counters) with its checksum right, wrong
 or 0 (and in some runs a block whose checksum is 0); the session bit
-(lv_ecu_stat bit 0) and lv_conf_mis bit 8 either way, the speeds on the
+(lv_ecu_stat bit 0) and flags_fd8e bit 8 either way, the speeds on the
 security check's limits.
 """
 import os
@@ -76,7 +76,7 @@ def inputs(rng):
     v[0xE7E2] = nv
     v[ram("cks_imob_nvm")] = w(rng.choice((crc(nv), crc(nv), 0, rng.getrandbits(16))))
     v[ram("lv_ecu_stat")] = w(rng.getrandbits(16) | (1 if rng.random() < 0.7 else 0))
-    for n_ in ("lv_conf_mis", "lv_fmy_imob", "imob_bw", "state_out_req", "bl_mode_status_flags"):
+    for n_ in ("flags_fd8e", "lv_fmy_imob", "imob_bw", "state_out_req", "bl_mode_status_flags"):
         v[ram(n_)] = w(rng.getrandbits(16))
     v["cal"] = c
     return v

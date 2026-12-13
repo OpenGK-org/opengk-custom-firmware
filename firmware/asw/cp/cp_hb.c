@@ -46,7 +46,7 @@ void Diag_VS_Purge_Cond(void)
     W(cp_vsdiag_acc5) = 0;
     W(cp_vsdiag_acc6) = 0;
     W(cp_vsdiag_acc7) = 0;
-    lv_cp_act |= BIT(1);
+    flags_fd3a |= BIT(1);
     W(cp_vsmdl_7) = 0;
     W(cp_vsmdl_8) = 0;
     W(lamb_sp_cp) = 0x400;

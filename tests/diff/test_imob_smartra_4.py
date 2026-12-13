@@ -17,7 +17,7 @@ REF = "677d150"     # last commit with the assembly version
 def inputs(rng):
     return {ram("nvm_blk_off"): rng.getrandbits(16).to_bytes(2, "little"),
             ram("nvm_blk_pag"): rng.getrandbits(16).to_bytes(2, "little"),
-            ram("lv_conf_mis"): rng.getrandbits(16).to_bytes(2, "little"),
+            ram("flags_fd8e"): rng.getrandbits(16).to_bytes(2, "little"),
             ram("lv_ecu_stat"): 0}
 
 

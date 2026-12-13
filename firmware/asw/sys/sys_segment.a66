@@ -5,11 +5,11 @@
 ;
 ; T6INT_handler, the angle clock's (T6, reloaded from CAPREL), keeps the angle counts T0 (CAPCOM1)
 ; and T7 (CAPCOM2) in step (ctr_t0_ahead_t7, ctr_t0_behind_t7) and gives CC15 T1's time; when
-; CC24's request was pending (copied into lv_err_com_resp_imob bit 15) and RH2 counts more than
+; CC24's request was pending (copied into flags_fd5e bit 15) and RH2 counts more than
 ; two, the engine stops (crk_sync_err the count). Running on the cam alone it restarts the clock
-; from cam_tooth_t when ccp_engine_flags bit 5 asks, PEC 4 for cam_teeth_next teeth.
+; from cam_tooth_t when flags_fd60 bit 5 asks, PEC 4 for cam_teeth_next teeth.
 ;
-; CRINT_handler (CAPREL's capture/reload interrupt): with ccp_engine_flags bit 1 it counts in RH2
+; CRINT_handler (CAPREL's capture/reload interrupt): with flags_fd60 bit 1 it counts in RH2
 ; and stops the engine past two; else the tooth period from the last two captures of PEC 7's ring
 ; (at DSTP7), kept in crk_tooth_t from 16H on, stops the engine over 186AH.
 ;
@@ -18,7 +18,7 @@
 ;
 ; T5INT_handler counts T5's overflows (t5_hi) and those with T7 unchanged since t7_mark
 ; (ctr_t5_ovf_still): more than 0 in sync on the crank, 16H on the cam alone, and before sync 1
-; with ccp_engine_flags bit 6, else 16H, is a stall and stops the engine.
+; with flags_fd60 bit 6, else 16H, is a stall and stops the engine.
 ;
 ; Trap_Crank_Restart (trap 60H) points CC24's chain (R4 in the bank) at its start: L_A7370 on the
 ; crank, L_A7A3A on the cam alone (crk_lih_act).
@@ -39,14 +39,14 @@ T6INT_handler:
         CMPB ZEROS,crk_lih_act
         JMPA cc_NE,L_A81B6
         MOV R0,R3
-        JB ccp_engine_flags.01H,L_A809E
+        JB flags_fd60.01H,L_A809E
         BCLR T78CON.06H
         BCLR T01CON.06H
         EXTR #01H
-        BMOV lv_err_com_resp_imob.0FH,CC24IC.07H
+        BMOV cc24_req_pend,CC24IC.07H
 L_A809E:                 ; 0xa809e
-        BSET ccp_engine_flags.00H
-        JBC lv_err_com_resp_imob.0FH,L_A80D2
+        BSET t6_seen
+        JBC cc24_req_pend,L_A80D2
         MOV CC15,T1
         CMP T0,T7_F050
         JMPR cc_ULE,L_A80B4
@@ -82,23 +82,23 @@ L_A80D2:                 ; 0xa80d2
         BCLR T78CON.06H
         MOVB first_vld_tooth,ZEROS
         MOVB stop_eng,ONES
-        BCLR ccp_engine_flags.06H
+        BCLR crk_sync
         MOV seg_period_lo,ONES
         MOV seg_period_hi,ONES
-        BCLR lv_err_com_resp_imob.0EH
+        BCLR seg_t5_valid
         MOV seg_period_t5,ONES
         MOV seg_t_mes_bas,ONES
         JMPR cc_UC,L_A81A4
 L_A811E:                 ; 0xa811e
-        JNB ccp_engine_flags.01H,L_A81A4
+        JNB flags_fd60.01H,L_A81A4
         CMP T0,T7_F050
         JMPR cc_NC,L_A81A4
         SUB T0,ONES
         SUBB ctr_t0_behind_t7,ONES
-        JBC ccp_engine_flags.04H,L_A8146
+        JBC flags_fd60.04H,L_A8146
         CMP T0,T7_F050
-        BMOV ccp_engine_flags.04H,PSW.01H
-        JNB ccp_engine_flags.04H,L_A81A4
+        BMOV flags_fd60.04H,PSW.01H
+        JNB flags_fd60.04H,L_A81A4
         MOV R0,#DATA16 00016H
         JMPR cc_UC,L_A81A4
 L_A8146:                 ; 0xa8146
@@ -120,10 +120,10 @@ L_A8146:                 ; 0xa8146
         BCLR T78CON.06H
         MOVB first_vld_tooth,ZEROS
         MOVB stop_eng,ONES
-        BCLR ccp_engine_flags.06H
+        BCLR crk_sync
         MOV seg_period_lo,ONES
         MOV seg_period_hi,ONES
-        BCLR lv_err_com_resp_imob.0EH
+        BCLR seg_t5_valid
         MOV seg_period_t5,ONES
         MOV seg_t_mes_bas,ONES
         JMPR cc_UC,L_A81A4
@@ -143,8 +143,8 @@ L_A81A4:                 ; 0xa81a4
         JMPR cc_UC,L_A81D2
 L_A81B6:                 ; 0xa81b6
         BCLR T6CON.06H
-        JNB ccp_engine_flags.05H,L_A81D2
-        BCLR ccp_engine_flags.05H
+        JNB cam_pec_rearm,L_A81D2
+        BCLR cam_pec_rearm
         MOV CAPREL,cam_tooth_t
         MOV T6,CAPREL
         MOVBZ R10,cam_teeth_next
@@ -158,8 +158,8 @@ L_A81D2:                 ; 0xa81d2
 ; ======== CRINT_handler  (@0xa81d6) ========
 CRINT_handler:
         SCXT CP,#DATA16 0FBEAH
-        JNB ccp_engine_flags.01H,L_A822E
-        BSET lv_err_com_resp_imob.0FH
+        JNB flags_fd60.01H,L_A822E
+        BSET cc24_req_pend
         ADDB RH2,#01H
         CMPB RH2,#02H
         JMPR cc_ULE,L_A8294
@@ -179,10 +179,10 @@ CRINT_handler:
         BCLR T78CON.06H
         MOVB first_vld_tooth,ZEROS
         MOVB stop_eng,ONES
-        BCLR ccp_engine_flags.06H
+        BCLR crk_sync
         MOV seg_period_lo,ONES
         MOV seg_period_hi,ONES
-        BCLR lv_err_com_resp_imob.0EH
+        BCLR seg_t5_valid
         MOV seg_period_t5,ONES
         MOV seg_t_mes_bas,ONES
         JMPR cc_UC,L_A8294
@@ -215,10 +215,10 @@ L_A824C:                 ; 0xa824c
         BCLR T78CON.06H
         MOVB first_vld_tooth,ZEROS
         MOVB stop_eng,ONES
-        BCLR ccp_engine_flags.06H
+        BCLR crk_sync
         MOV seg_period_lo,ONES
         MOV seg_period_hi,ONES
-        BCLR lv_err_com_resp_imob.0EH
+        BCLR seg_t5_valid
         MOV seg_period_t5,ONES
         MOV seg_t_mes_bas,ONES
 L_A8294:                 ; 0xa8294
@@ -229,7 +229,7 @@ L_A8294:                 ; 0xa8294
 T5INT_handler:
         SCXT CP,#DATA16 0F226H
         SUB t5_hi,ONES
-        JBC ccp_engine_flags.02H,L_A831E
+        JBC crk_edge_seen,L_A831E
         MOV R0,T7_F050
         CMP R0,t7_mark
         JMPR cc_NE,L_A831E
@@ -244,7 +244,7 @@ L_A82C2:                 ; 0xa82c2
         MOV R0,#DATA16 00016H
         JMPR cc_UC,L_A82D4
 L_A82C8:                 ; 0xa82c8
-        JNB ccp_engine_flags.06H,L_A82D0
+        JNB crk_sync,L_A82D0
         MOV R0,#01H
         JMPR cc_UC,L_A82D4
 L_A82D0:                 ; 0xa82d0
@@ -267,10 +267,10 @@ L_A82D4:                 ; 0xa82d4
         BCLR T78CON.06H
         MOVB first_vld_tooth,ZEROS
         MOVB stop_eng,ONES
-        BCLR ccp_engine_flags.06H
+        BCLR crk_sync
         MOV seg_period_lo,ONES
         MOV seg_period_hi,ONES
-        BCLR lv_err_com_resp_imob.0EH
+        BCLR seg_t5_valid
         MOV seg_period_t5,ONES
         MOV seg_t_mes_bas,ONES
         JMPR cc_UC,L_A8328

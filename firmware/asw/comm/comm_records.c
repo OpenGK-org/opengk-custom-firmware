@@ -3,7 +3,7 @@
  * frame's PIDs (KWP_ReadRecord_Fmt2: the request's PID and frame 0, the
  * answer from the request's next byte on, its length in RL4 counting the
  * frame byte; 0FEH not supported or no frame stored, obd_sf bit 4; 0FFH
- * the OBD services off, lv_conf_mis bit 4), the stored or pending DTCs
+ * the OBD services off, flags_fd8e bit 4), the stored or pending DTCs
  * (KWP_ReadRecord_Single: mode 3 the confirmed emission DTCs, else the
  * pending ones; their count, then each one's code), and mode 04's clear
  * (KWP_OBD_ClearDiagInfo: the fault memory, freeze frames and readiness,
@@ -53,13 +53,13 @@ unsigned char KWP_ReadRecord_Fmt2(unsigned char *req, unsigned r13)
 {
     unsigned char *p = req + 2;
 
-    if (!TST(lv_conf_mis, 4))
+    if (!FLAG(conf_fmy_obd))
         return 0xFF;
     if (req[1] != 0)                                /* frame 0 only */
         return 0xFE;
     switch (req[0]) {
     case 0x00:
-        p[0] = TST(lv_conf_mis, 0) ? 0x7E : 0x78;
+        p[0] = FLAG(conf_lam_fitted) ? 0x7E : 0x78;
         p[1] = 0x1F;
         p[2] = 0x80;
         p[3] = 0x03;
@@ -69,7 +69,7 @@ unsigned char KWP_ReadRecord_Fmt2(unsigned char *req, unsigned r13)
             return word(p, Get_DTC_Record_2(U8(obd_ff_mon_id), r13));
         return word(p, 0);
     case 0x03:
-        if (!FRAME || !TST(lv_conf_mis, 0))
+        if (!FRAME || !FLAG(conf_lam_fitted))
             return 0xFE;
         p[0] = OBD_Scale_FuelSys(U16(obd_ff_lam_carrier), U8(obd_ff_lam_ready));
         p[1] = 0;
@@ -79,9 +79,9 @@ unsigned char KWP_ReadRecord_Fmt2(unsigned char *req, unsigned r13)
     case 0x05:
         return FRAME ? byte(p, OBD_Scale_Temp(U8(obd_ff_tco))) : 0xFE;
     case 0x06:
-        return FRAME && TST(lv_conf_mis, 0) ? byte(p, OBD_Scale_FuelTrim(U16(obd_ff_ti_lam))) : 0xFE;
+        return FRAME && FLAG(conf_lam_fitted) ? byte(p, OBD_Scale_FuelTrim(U16(obd_ff_ti_lam))) : 0xFE;
     case 0x07:
-        return FRAME && TST(lv_conf_mis, 0) ? byte(p, OBD_Scale_FuelTrim(U16(obd_ff_lam_ad))) : 0xFE;
+        return FRAME && FLAG(conf_lam_fitted) ? byte(p, OBD_Scale_FuelTrim(U16(obd_ff_lam_ad))) : 0xFE;
     case 0x0C:
         if (!FRAME)
             return 0xFE;
@@ -161,7 +161,7 @@ unsigned char KWP_ReadRecord_Single(unsigned char *p, unsigned mode)
 {
     unsigned char i, n = 0;
 
-    if (!TST(lv_conf_mis, 4))
+    if (!FLAG(conf_fmy_obd))
         return 0xFF;
     if (U8(fmy_f_anz) == 0) {
         *p = 0;
@@ -191,7 +191,7 @@ unsigned char KWP_ReadRecord_Single(unsigned char *p, unsigned mode)
 
 unsigned char KWP_OBD_ClearDiagInfo(void)
 {
-    if (!TST(lv_conf_mis, 4))
+    if (!FLAG(conf_fmy_obd))
         return 0xFF;
     if (!FLAG(lv_igk) || !FLAG(lv_es))
         return 0xFD;

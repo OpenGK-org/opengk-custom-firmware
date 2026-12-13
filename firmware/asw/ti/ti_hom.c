@@ -185,7 +185,7 @@ void Calc_TI_Inj_SOI_EOI(void)
             cycnr_st_ast++;
         ti_fac();
 
-        if (TST(lv_conf_mis, 0)) {
+        if (FLAG(conf_lam_fitted)) {
             ti = Mul_Q15_Sat(tib, W(ti_fac_mis));
         } else {
             ti = tib;

@@ -41,7 +41,7 @@ def inputs(rng):
     v = {}
     for n in ("lv_cam_err", "lv_lam_lim_1_err", "lv_dur_igc_0_err", "lv_crk_tooth_err", "lv_n_max_isa_err",
               "lv_ct", "abs_def", "lv_ch", "state_out_fault", "state_out_req", "state_out_diag", "obd_sf",
-              "lv_conf_mis", "lv_inh_fsd_cp", "dtc_status_work"):
+              "flags_fd8e", "lv_inh_fsd_cp", "dtc_status_work"):
         v[ram(n)] = w(rng.getrandbits(16))
     if rng.random() < 0.4:
         for n in ("lv_cam_err", "lv_lam_lim_1_err", "lv_dur_igc_0_err"):

@@ -26,7 +26,7 @@ def inputs(rng):
          ram("state_acp"): bytes([rng.choice((0, 1, 2, 3, rng.getrandbits(8)))]),
          ram("acp"): bytes([b(rng)]), ram("acp_prev"): bytes([b(rng)]),
          ram("v_acp_mes"): rng.choice((0, 0x40, 0x200, 0x3C0, 0x3FF, 0xFFFF, rng.getrandbits(16))).to_bytes(2, "little")}
-    for n in ("lv_fcut_fast", "lv_acp_err"):
+    for n in ("flags_fd10", "lv_acp_err"):
         v[ram(n)] = rng.getrandbits(16).to_bytes(2, "little")
     c = {}
     for n in BYTES:

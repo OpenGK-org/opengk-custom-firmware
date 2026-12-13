@@ -9,7 +9,7 @@
  *
  * The fuel flow's additive adaptation (fuel_flow_add_ad_cp and its
  * delayed twin) by the purge state, and the injection time it adds
- * (ti_add_ad_cp_1); all zero while the purge is off (lv_cp_act bit 5).
+ * (ti_add_ad_cp_1); all zero while the purge is off (flags_fd3a bit 5).
  * The flow's rate limit: towards the target by at most the rising or
  * falling step for the air mass (near; its callers read R4).
  *
@@ -101,7 +101,7 @@ void _near Calc_FuelFlow_Add_CP_3(void)
     unsigned dly;
     unsigned f = ramp(&dly);
 
-    if (lv_fcut_fast & (1U << 6)) {
+    if (flags_fd10 & (1U << 6)) {
         fuel_flow_add_ad_cp = f;
         fuel_flow_add_ad_dly = dly;
     } else {
@@ -125,7 +125,7 @@ void _near Reset_fuel_flow_add_ad_cp(void)
 
 void Calc_FuelFlow_Add_CP(void)
 {
-    if (!(lv_cp_act & (1U << 5))) {
+    if (!(flags_fd3a & (1U << 5))) {
         fuel_flow_add_ad_cp = 0;
         fuel_flow_add_ad_dly = 0;
         ti_add_ad_cp_1 = 0;

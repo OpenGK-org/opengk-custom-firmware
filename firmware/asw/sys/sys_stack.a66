@@ -104,7 +104,7 @@ L_CFEE2:                 ; 0xcfee2
         MOVB RL5,DPP0:c_clr_ad_all
         JMPR cc_EQ,L_CFEF6
 L_CFEEE:                 ; 0xcfeee
-        JNB lv_conf_mis.02H,L_CFEF6
+        JNB flags_fd8e.02H,L_CFEF6
         CALLS SEG Calc_ER_Thd_Adapt, SOF Calc_ER_Thd_Adapt
 L_CFEF6:                 ; 0xcfef6
         MOVB RL4,DPP0:c_clr_ad_ch

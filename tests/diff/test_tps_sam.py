@@ -28,7 +28,7 @@ def inputs(rng):
     v[ram("n_32")] = bytes([b(rng)])
     for n in ("tps_ad_mmv_is", "adc_tps", "tps_av", "n_eng", "lam_bank_1_lam_up_lam_up_carrier"):
         v[ram(n)] = rng.getrandbits(16).to_bytes(2, "little")
-    for n in ("lv_err_tps_det", "lv_ct", "lv_conf_mis"):
+    for n in ("lv_err_tps_det", "lv_ct", "flags_fd8e"):
         v[ram(n)] = rng.getrandbits(16).to_bytes(2, "little")
     c = {}
     for n in ("c_n_min_fl", "c_tps_grd_bol_rpl", "c_tps_grd_min_pu", "c_tps_hys_fl", "c_tps_is", "c_tps_max_is",

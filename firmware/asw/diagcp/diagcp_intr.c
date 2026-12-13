@@ -166,9 +166,9 @@ void _near DiagCP_CDN_Check(void)
     }
     if (TST(RATIO2, 10))
         return;
-    if (!TST(lv_err_pres_mwss, 10) && TST(lv_err_pres_mwss, 11) && t_ast >= c_t_min_diagcp) {
+    if (!FLAG(tam_min_diagcp_act) && FLAG(tam_chg) && t_ast >= c_t_min_diagcp) {
         tam_min_diagcp = tam;
-        _putbit(1, lv_err_pres_mwss, 10);
+        PUTFLAG(1, tam_min_diagcp_act);
     }
     cdn_state_diagcp = DiagCP_IntrState();
     /* the end-of-line test starts at once */

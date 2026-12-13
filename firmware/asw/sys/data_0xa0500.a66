@@ -565,7 +565,7 @@ EXTERN  SMARTRA_proto_SendFrame5:NEAR, SMARTRA_rt_VerifyResp:NEAR, SMARTRA_rx_ck
 EXTERN  SMARTRA_rx_len:NEAR, SMARTRA_rx_payload:NEAR, SMARTRA_rx_sync:NEAR, SMARTRA_tx_cksum:NEAR
 EXTERN  SMARTRA_tx_send_len:NEAR, SMARTRA_tx_payload:NEAR, SMARTRA_tx_payload_last:NEAR, SMARTRA_tx_sync:NEAR
 EXTERN  SMARTRA_tx_to_rx:NEAR, Sched_Diag_Tasks:NEAR, Sched_TempDiag_Task:NEAR, SetBits_lv_cam_ad_di_ivvt:NEAR
-EXTERN  SetBits_lv_cp_set_close:NEAR, SetBits_lv_n_max_isa_err:NEAR, Set_AJ_Act_Max_End:NEAR, Reset_Abc_Crk:NEAR
+EXTERN  Set_lv_t_min_ls:NEAR, SetBits_lv_n_max_isa_err:NEAR, Set_AJ_Act_Max_End:NEAR, Reset_Abc_Crk:NEAR
 EXTERN  Reset_Lgrd_On_IVVT:NEAR, Set_PWL_State_3:NEAR, Set_Out_AJ:NEAR, Set_Out_FuelReq:NEAR
 EXTERN  Set_Out_FuelReq_2:NEAR, Set_Out_FuelReq_3:NEAR, Set_Out_Latch_B0:NEAR, Set_Out_Latch_B1:NEAR
 EXTERN  Set_Out_Latch_B12:NEAR, Set_Out_Latch_B2:NEAR, Set_Out_Latch_Clr:NEAR, AcComp_Out_Off_Delay:NEAR
@@ -2178,7 +2178,7 @@ T_A2158:
         DW      SOF Calc_FSD_Precond_2, SEG Calc_FSD_Precond_2          ; 0xA2198
         DW      SOF LS_Up_Ready_Task, SEG LS_Up_Ready_Task          ; 0xA219C
         DW      SOF Queue_LS_Up_Carrier, SEG Queue_LS_Up_Carrier          ; 0xA21A0
-        DW      SOF SetBits_lv_cp_set_close, SEG SetBits_lv_cp_set_close          ; 0xA21A4
+        DW      SOF Set_lv_t_min_ls, SEG Set_lv_t_min_ls          ; 0xA21A4
         DW      SOF Queue_LSH_Down, SEG Queue_LSH_Down          ; 0xA21A8
         DW      SOF Queue_LS_Down_ReadyCheck, SEG Queue_LS_Down_ReadyCheck          ; 0xA21AC
         DW      SOF AcComp_AccIn_Tick, SEG AcComp_AccIn_Tick          ; 0xA21B0

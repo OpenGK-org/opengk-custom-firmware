@@ -179,8 +179,8 @@ This register maps CS2 at `0x90000`, size 64 KB. Thus, after this, reads and wri
 
 `CCP_Set_S_Status` keeps the request in `ccp_s_status`. If CAL is unlocked, it also does these steps:
 
-- STORE: it sets `ccp_engine_flags` bit 7.
-- RESUME: it sets `ccp_engine_flags` bit 8 and `ccp_resume`.
+- STORE: it sets `ccp_store_pend` (`flags_fd60` bit 7).
+- RESUME: it sets `ccp_resume_pend` (`flags_fd60` bit 8) and `ccp_resume`.
 
 At power-down, `CCP_Flash_Store` (`asw/comm/comm_ccp_5.a66`, `asw/exec.a66`) does this:
 
@@ -199,8 +199,8 @@ This behaviour stays as it is until the owner decides (see [findings.md](finding
 
 | service | does |
 |---|---|
-| `12h` | examines if the engine is stopped (`Is_Eng_Busy`). If yes, it sets "programming ready" (`lv_cp_act` bit 4). |
-| `13h` | after `12h`: DNLOAD to `082000`–`087FFF` now goes through `RSW_Write` (`lv_cp_act` bit 3) |
+| `12h` | examines if the engine is stopped (`Is_Eng_Busy`). If yes, it sets "programming ready" (`ccp_eng_idle`, `flags_fd3a` bit 4). |
+| `13h` | after `12h`: DNLOAD to `082000`–`087FFF` now goes through `RSW_Write` (`ccp_rsw_write`, `flags_fd3a` bit 3) |
 | `14h` | calls the RSW (reprogramming software) in the external window at `082018h` (`call_to_RSW_from_prog_zone`) |
 | `15h` | compares an ID block (`ccp_id_blocks_2`) and gives the result |
 

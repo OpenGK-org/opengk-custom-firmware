@@ -1,6 +1,6 @@
 /*
  * The SMARTRA immobilizer's serial link (ASC0): SMARTRA_flush_RX_buffers
- * (unless a transmission is due (lv_err_com_resp_imob bit 3, then bit 2
+ * (unless a transmission is due (flags_fd5e bit 3, then bit 2
  * set instead), the receive interrupt off, the phase and the timeout flags
  * reset, P3.10 a high push-pull output (TxD), P8.6 high with its image
  * bit, the baud rate 9BH and S0CON 8019H, receiving (bit 1), the receive
@@ -9,7 +9,7 @@
  * its far address at 23EH in page 0, entered through App_CallFar_R5R4
  * with 344H and 0 as its arguments), SMARTRA_comms_timeout_monitor (with
  * the ignition on, per phase 1-6 a byte timeout 14H, 1, 4, 25BH, 4: ends
- * the exchange or retransmits, flagging which in smartra_comms_status bits
+ * the exchange or retransmits, flagging which in flags_fd5c bits
  * 13-15; with it off, a transmission while receiving) and
  * SMARTRA_clear_comms_timeout_flags.
  *
@@ -36,27 +36,25 @@ void _near SMARTRA_Ph6_Frame_Timeout(void) __asm__("SMARTRA_PH6_FRAME_TIMEOUT");
 
 #define U8 ZS_U8
 #define U16 ZS_U16
-#define ERR lv_err_com_resp_imob
-#define ST smartra_comms_status
 #define TIMER U16(smartra_byte_timer)
 /* the bootloader's transmit routine, its far address at 23EH in page 0 */
 #define BL_TX (*(const unsigned long _far *)_mkfp(0x023EU, 0))
 
 void SMARTRA_flush_RX_buffers(void)
 {
-    _putbit(0, ST, 12);
-    if (TST(ERR, 3)) {
-        _putbit(1, ERR, 2);
+    PUTFLAG(0, smartra_rx_frame);
+    if (FLAG(smartra_tx)) {
+        PUTFLAG(1, smartra_flush_due);
         return;
     }
     _bfld(S0RIC, 0xFF, 0);
     U8(smartra_comms_phase) = 0;
     U8(smartra_io_subphase) = 0;
-    _putbit(0, ERR, 2);
-    _putbit(0, ST, 13);
-    _putbit(0, ST, 14);
-    _putbit(0, ST, 15);
-    _putbit(0, ERR, 0);
+    PUTFLAG(0, smartra_flush_due);
+    PUTFLAG(0, lv_err_com_p1max_imob);
+    PUTFLAG(0, lv_err_com_p2max_imob);
+    PUTFLAG(0, lv_err_com_p4max_imob);
+    PUTFLAG(0, lv_err_com_resp_imob);
     _putbit(0, ODP3, 10);
     _putbit(1, DP3, 10);
     _putbit(1, P3, 10);
@@ -64,28 +62,28 @@ void SMARTRA_flush_RX_buffers(void)
     _putbit(1, P8, 6);
     S0BG = 0x009B;
     S0CON = 0x8019;
-    _putbit(1, ERR, 1);
+    PUTFLAG(1, smartra_rx);
     _bfld(S0RIC, 0xFF, 0xD6);
 }
 
 void SMARTRA_tx_begin(void)
 {
     _bfld(S0RIC, 0xFF, 0);
-    _putbit(0, ERR, 1);
+    PUTFLAG(0, smartra_rx);
     U8(smartra_comms_phase) = 3;
-    _putbit(0, ERR, 2);
-    _putbit(1, ERR, 3);
+    PUTFLAG(0, smartra_flush_due);
+    PUTFLAG(1, smartra_tx);
     _putbit(1, lv_im_p8_p7, 6);
     _putbit(0, P8, 6);
     App_CallFar_R5R4(0x0344, 0, 0, 0, BL_TX);
-    _putbit(1, ST, 12);
+    PUTFLAG(1, smartra_rx_frame);
 }
 
 /* the exchange ended: flushed if a transmission is due, else idle */
 static void end(void)
 {
-    _putbit(0, ERR, 3);
-    if (TST(ERR, 2))
+    PUTFLAG(0, smartra_tx);
+    if (FLAG(smartra_flush_due))
         SMARTRA_flush_RX_buffers();
     else
         U8(smartra_comms_phase) = 0;
@@ -113,7 +111,7 @@ void _near SMARTRA_Ph4_Sync_Timeout(void)
 {
     if (TIMER > 4) {
         SMARTRA_tx_begin();
-        _putbit(1, ST, 15);
+        PUTFLAG(1, lv_err_com_p4max_imob);
     }
 }
 
@@ -121,7 +119,7 @@ void _near SMARTRA_Ph5_Echo_Timeout(void)
 {
     if (TIMER > 0x025B) {
         SMARTRA_tx_begin();
-        _putbit(1, ST, 14);
+        PUTFLAG(1, lv_err_com_p2max_imob);
     }
 }
 
@@ -129,14 +127,14 @@ void _near SMARTRA_Ph6_Frame_Timeout(void)
 {
     if (TIMER > 4) {
         SMARTRA_tx_begin();
-        _putbit(1, ST, 13);
+        PUTFLAG(1, lv_err_com_p1max_imob);
     }
 }
 
 void SMARTRA_comms_timeout_monitor(void)
 {
     if (!FLAG(lv_igk)) {
-        if (TST(ERR, 1))
+        if (FLAG(smartra_rx))
             SMARTRA_tx_begin();
         return;
     }
@@ -153,8 +151,8 @@ void SMARTRA_comms_timeout_monitor(void)
 
 void SMARTRA_clear_comms_timeout_flags(void)
 {
-    _putbit(0, ST, 13);
-    _putbit(0, ST, 14);
-    _putbit(0, ST, 15);
-    _putbit(0, ERR, 0);
+    PUTFLAG(0, lv_err_com_p1max_imob);
+    PUTFLAG(0, lv_err_com_p2max_imob);
+    PUTFLAG(0, lv_err_com_p4max_imob);
+    PUTFLAG(0, lv_err_com_resp_imob);
 }

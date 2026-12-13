@@ -27,7 +27,7 @@ void Calc_TQ_Req_Clu(void)
 
 /* fac_tq_cru_sub: the driver's factor, or the (larger) limit at F744H when
    lv_lam_fd2c bit 11 enables it; fac_tq_req: that, or the (smaller) limit
-   at F752H when bit 12 enables it. lv_fcut_fast bits 2-4 say which won.
+   at F752H when bit 12 enables it. flags_fd10 bits 2-4 say which won.
    The flags go through _putbit (BSET/BCLR). */
 void Calc_Fac_TQ_Req(void)
 {
@@ -38,17 +38,17 @@ void Calc_Fac_TQ_Req(void)
         t = tq_f744;
         if (t > fac_tq_req_driv) {
             fac_tq_cru_sub = t;
-            lv_fcut_fast |= BIT(2);
-            lv_fcut_fast |= BIT(4);
+            flags_fd10 |= BIT(2);
+            flags_fd10 |= BIT(4);
         } else {
             fac_tq_cru_sub = fac_tq_req_driv;
-            lv_fcut_fast &= ~BIT(4);
+            flags_fd10 &= ~BIT(4);
             PUTFLAG(tq_f744 == fac_tq_req_driv, lv_intv_cru);
         }
     } else {
         fac_tq_cru_sub = fac_tq_req_driv;
-        lv_fcut_fast &= ~BIT(2);
-        lv_fcut_fast &= ~BIT(4);
+        flags_fd10 &= ~BIT(2);
+        flags_fd10 &= ~BIT(4);
     }
     t = tq_f752;
     lim = (lv_lam_fd2c & BIT(12)) && t < fac_tq_cru_sub;

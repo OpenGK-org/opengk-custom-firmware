@@ -84,15 +84,15 @@ def inputs(rng):
          ram("cp_state"): w(pick(rng, 0, 1, 2)), ram("cp_tra_state"): w(pick(rng, 0, 0)),
          ram("flow_sp_cps"): w(pick(rng, 0, 0)),
          "R6": rng.getrandbits(16), "R7": rng.getrandbits(16)}
-    for n in ("state_lam_ctl", "state_lam_ctl2", "lv_cdn_diag_maf_dif_ch_int", "lv_pl", "lv_conf_mis",
-              "lv_fcut_fast", "lv_cam_ad_di_ivvt", "lv_act_diagcps", "lv_cp_set_close", "state_out_act",
+    for n in ("state_lam_ctl", "state_lam_ctl2", "lv_cdn_diag_maf_dif_ch_int", "lv_pl", "flags_fd8e",
+              "flags_fd10", "lv_cam_ad_di_ivvt", "lv_act_diagcps", "flags_fd40", "state_out_act",
               "lv_err_maf_tps_ratio_2", "lv_maf_puls", "lv_inh_int_puc_1"):
         v[ram(n)] = w(rng.getrandbits(16))
     if rng.random() < 0.5:
         # the adaptation's conditions met
         for n, bits in (("lv_cam_ad_di_ivvt", 0x100), ("state_lam_ctl", 0x21)):
             v[ram(n)] = w(int.from_bytes(v[ram(n)], "little") | bits)
-        for n, bit in (("lv_err_maf_tps_ratio_2", 0x20), ("lv_maf_puls", 1), ("lv_fcut_fast", 0x2000),
+        for n, bit in (("lv_err_maf_tps_ratio_2", 0x20), ("lv_maf_puls", 1), ("flags_fd10", 0x2000),
                        ("lv_inh_int_puc_1", 4)):
             v[ram(n)] = w(int.from_bytes(v[ram(n)], "little") & ~bit)
     # the speed and air mass around the adaptation's ranges
@@ -130,8 +130,8 @@ P = ("R6", "R7", "R8", "R9")
 TESTS = [Case("Calc_Lam_Ctl_Limits", inputs, returns=(), preserves=P, runs=8000),
          Case("LamCtl_Regulation", regulation, returns=(), preserves=P, runs=8000),
          Case("Calc_TI_AD_ADD_MMV", inputs, returns=(), preserves=P, runs=8000),
-         Case("Set_lv_cp_set_close", regulation, returns=(), near=True, runs=300),
-         Case("CanPurge_Set_Close_2", inputs, returns=(), preserves=P, runs=2000),
+         Case("LamCtl_Open", regulation, returns=(), near=True, runs=300),
+         Case("Calc_Lam_TCO_Release", inputs, returns=(), preserves=P, runs=2000),
          Case("Reset_lam_bank_1_lam_up_ti_ad_ad", inputs, returns=(), runs=100),
          Case("Save_TI_Ad_Add_Mmv", inputs, returns=(), runs=100),
          Case("Reset_Lam_Close", inputs, returns=(), runs=100)]

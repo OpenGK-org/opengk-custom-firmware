@@ -1,6 +1,6 @@
 """Part of asw/cp/cp_deac.c against cp_deac.a66, which it came from.
 
-The purge configured or not, lv_cp_act bit 5 either way, the states and
+The purge configured or not, flags_fd3a bit 5 either way, the states and
 flows random; the task entry runs the state lookup and either the
 interruption machine and relative flow or the reset.
 """
@@ -23,7 +23,7 @@ def inputs(rng):
          ram("cp_state"): w(rng.choice((0, 1, 2, 3, 4, 5, 6, rng.getrandbits(16)))),
          ram("cp_norm_deac_state"): w(rng.choice((0, 1, 2, rng.getrandbits(16)))),
          ram("state_cp_ctl"): w(rng.choice((0, 1, 2, rng.getrandbits(16))))}
-    for k in ("lv_cp_act", "lv_fcut_fast", "lv_act_diagcps", "lv_cdn_diag_maf_dif_ch_int"):
+    for k in ("flags_fd3a", "flags_fd10", "lv_act_diagcps", "lv_cdn_diag_maf_dif_ch_int"):
         v[ram(k)] = w(rng.getrandbits(16))
     return v
 

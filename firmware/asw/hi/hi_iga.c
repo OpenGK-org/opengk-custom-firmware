@@ -291,7 +291,7 @@ void Calc_CPU_Load(void)
     Set_lv_diag_trip_avl_ivvt();
     Calc_MAF_Alti_Cor();
     Diag_IGC_Dur();
-    CanPurge_Set_Close_2();
+    Calc_Lam_TCO_Release();
     Set_lv_inh_fsd_cp();
     if (conf_diagcp != 0 && FLAG(lv_pl) && !FLAG(lv_fl) && (cp_state == 4 || cp_state == 5) &&
         t_pl_diagcp > 0)
@@ -303,7 +303,7 @@ void Calc_CPU_Load(void)
         Dec_T_Seg_Ad_Dly();
         Set_lv_er_carb_b4();
     }
-    CanPurge_Set_Close();
+    Calc_IS_AD_Inh();
     IdleSpeedAdapt_Cond();
     Calc_TQ_DIF_IS_AD();
     IVVT_Diag_Group();

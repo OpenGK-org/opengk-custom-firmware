@@ -1,9 +1,11 @@
 /*
- * Thermostat diagnosis: after a cold start (lv_err_pres_mwss bit 4: armed)
- * the warm-up is watched (times at part load, low and high speed, idle;
- * the coolant rise over 40h) until the coolant reaches the opening
- * temperature, then judged: bit 6 done, bit 5 passed, bit 7 failed or not
- * valid, bit 9 the coolant rose too slowly. Replaces th_thermostat.a66.
+ * Thermostat diagnosis: after a cold start (lv_th_diag_act: armed) the
+ * warm-up is watched (times at part load, low and high speed, idle; the
+ * coolant rise over 40h) until the coolant or its model reaches the
+ * opening temperature, then judged: lv_th_diag_end done, lv_err_th_det
+ * the fault (the model got there first), lv_th_diag_inh not valid (the
+ * drive outside the conditions), lv_tco_de_max_th_diag the coolant rose
+ * too slowly for a valid result. Replaces th_thermostat.a66.
  * Diag_Thermostat is a pointer-table target; callers read no registers
  * afterwards (tools/callers.py).
  */
@@ -18,29 +20,31 @@
 
 void Diag_Thermostat(void) __asm__("DIAG_THERMOSTAT");
 
-#define m lv_err_pres_mwss
+#define m flags_fd18
 #define b4 lv_er_carb_b4
 
 /* a time counter, saturating */
 #define COUNT(t) do { if ((t) < 0xFFFF) (t)++; } while (0)
 
-static void passed(int ok)
+/* the result: a fault (lv_err_th_det) when the measured coolant stayed
+   below the opening temperature after the model had passed it */
+static void judged(int fault)
 {
-    if (ok)
-        _putbit(1, m, 5);
+    if (fault)
+        PUTFLAG(1, lv_err_th_det);
     else
-        _putbit(0, m, 5);
-    _putbit(0, m, 7);
-    _putbit(1, m, 6);
+        PUTFLAG(0, lv_err_th_det);
+    PUTFLAG(0, lv_th_diag_inh);
+    PUTFLAG(1, lv_th_diag_end);
     tco_th_diag = tco_mes;
 }
 
 static void judge_vs_min(void)
 {
     if (vs_min_perc_th_diag > c_vs_min_perc_max_th_diag)
-        _putbit(1, m, 7);
+        PUTFLAG(1, lv_th_diag_inh);
     else
-        passed(0);
+        judged(0);
 }
 
 void Diag_Thermostat(void)
@@ -48,9 +52,9 @@ void Diag_Thermostat(void)
     if (!TST(m, 8)) {
         if (tco_st > c_tco_st_min_th_diag && tco_st < c_tco_st_max_th_diag &&
             tia_st > c_tia_st_min_th_diag)
-            _putbit(1, m, 4);
+            PUTFLAG(1, lv_th_diag_act);
         else
-            _putbit(1, m, 7);
+            PUTFLAG(1, lv_th_diag_inh);
         _putbit(1, m, 8);
         t_act_th_diag = 0;
         t_puc_th_diag = 0;
@@ -62,11 +66,11 @@ void Diag_Thermostat(void)
         tco_de_th_diag = 0x40;
         tco_de_ini_th_diag = 0x40;
     }
-    if (TST(m, 6) || TST(b4, 14) || TST(m, 7)) {
-        _putbit(0, m, 4);
+    if (FLAG(lv_th_diag_end) || TST(b4, 14) || FLAG(lv_th_diag_inh)) {
+        PUTFLAG(0, lv_th_diag_act);
         ZS_U16(tmr_thermostat) = 0;
     }
-    if (!TST(m, 4)) {
+    if (!FLAG(lv_th_diag_act)) {
         /* nothing to watch */
     } else if (tco_mes > c_tco_th_open) {
         vs_min_perc_th_diag = (unsigned char)Div_Ratio_U8_Sat(t_vs_min_th_diag, t_act_th_diag);
@@ -85,10 +89,10 @@ void Diag_Thermostat(void)
                  vs_max_perc_th_diag > c_vs_max_perc_max_th_diag ||
                  Get_IP_Byte_2D_Table_DWord_YByte(IP2D(ip2d_vs_min_perc_max_th_diag__near), tia_min_th_diag) < vs_min_perc_th_diag ||
                  tia_de_th_diag < c_tia_de_max_th_diag || tia_min_th_diag < c_tia_st_min_th_diag ||
-                 TST(m, 9))
-            _putbit(1, m, 7);
+                 FLAG(lv_tco_de_max_th_diag))
+            PUTFLAG(1, lv_th_diag_inh);
         else
-            passed(1);
+            judged(1);
     } else {
         COUNT(t_act_th_diag);
         if (FLAG(lv_puc))
@@ -112,9 +116,9 @@ void Diag_Thermostat(void)
             t_tco_de_th_diag--;
         }
         if (tco_de_th_diag < c_tco_de_max_th_diag)
-            _putbit(1, m, 9);
+            PUTFLAG(1, lv_tco_de_max_th_diag);
     }
-    state_th_diag = TST(b4, 14) ? 2 : TST(m, 7) ? 3 : TST(m, 6) ? 1 : 0;
+    state_th_diag = TST(b4, 14) ? 2 : FLAG(lv_th_diag_inh) ? 3 : FLAG(lv_th_diag_end) ? 1 : 0;
     Diag_DTC_P0128();
 }
 
@@ -122,10 +126,10 @@ void Calc_Thermostat_Diag_State(void)
 {
     if (FLAG(lv_dc))
         return;
-    _putbit(0, m, 7);
+    PUTFLAG(0, lv_th_diag_inh);
     _putbit(0, b4, 14);
-    _putbit(0, m, 6);
+    PUTFLAG(0, lv_th_diag_end);
     _putbit(0, m, 8);
     state_th_diag = 0;
-    _putbit(0, m, 9);
+    PUTFLAG(0, lv_tco_de_max_th_diag);
 }

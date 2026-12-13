@@ -240,7 +240,7 @@ L_A40FA:                 ; 0xa40fa
         MOV R4,bl_api_tp_dispatch
         MOV R5,bl_api_tp_dispatch_seg
         CALLS SEG App_CallFar_R5R4, SOF App_CallFar_R5R4
-        BSET lv_err_com_resp_imob.07H
+        BSET adc_slow_due
         MOVB RL4,lv_sched_diag_inh
         ANDB RL4,#01H
         JMPR cc_NE,L_A41A6
@@ -345,7 +345,7 @@ L_A41EA:                 ; 0xa41ea
         ANDB RL4,#DATA16 0001FH
         MOVB tq_hi_rd,RL4
 L_A4244:                 ; 0xa4244
-        JNB lv_conf_mis.09H,L_A427C
+        JNB conf_done,L_A427C
         MOVB RL4,#DATA16 00030H
         MOVBZ R5,tq_mid_wr
         MOVB [R5+#0F64EH],RL4

@@ -58,7 +58,7 @@ void Reset_MAF_Min_Max(void)
 
 void Acq_MAF_Mes(void)
 {
-    if (TST(lv_err_com_resp_imob, 8))
+    if (FLAG(maf_acc_sel))
         AVERAGE(maf_acc_lo, maf_acc_hi, maf_acc_cnt);
     else
         AVERAGE(maf_acc2_lo, maf_acc2_hi, maf_acc2_cnt);

@@ -17,7 +17,7 @@ WORDS = ("n_sp_is_ratio", "tq_conv", "tq_loss_req_clu", "amp", "tq_dif_i_is",
          "n_dif_st", "tq_st", "tq_loss", "tq_max_clu", "opg_av_isa", "tqi_req_tra",
          "tq_req_clu", "tqi_gs_req", "tq_min_clu_1", "tq_min_clu_2", "tq_min_req_pu",
          "lv_cdn_diag_maf_dif_ch_int", "lv_ast", "lv_pl", "lv_ch", "abs_def",
-         "lv_asr_act", "lv_asr_req", "lv_lam_fd2c", "lv_fcut_fast")
+         "lv_asr_act", "lv_asr_req", "lv_lam_fd2c", "flags_fd10")
 BYTES = ("n_32", "tco", "tar_gc", "tqi_tcu_can", "maf_word_byte_1_", "div_tq_min_clu")
 EDGES = (0, 1, 2, 3, 4, 0x7FFF, 0x8000, 0x8001, 0xFFFF, 0xF000, 0x1000, 0xFF)
 

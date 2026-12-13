@@ -165,7 +165,7 @@ static inline void response(const int dn, unsigned r8, unsigned r9, unsigned ban
             }
         }
         if (S(c_t_cur_on_ls_up, c_t_cur_on_ls_down) > 0) {
-            _putbit(1, lv_err_com_resp_imob, S(5, 6));
+            _putbit(1, flags_fd5e, S(5, 6));
             if (dn)
                 ZS_U8(state_cur_ls_down) = 0;
             else
@@ -178,7 +178,7 @@ static inline void response(const int dn, unsigned r8, unsigned r9, unsigned ban
         return;
 
     case 2:
-        if (TST(lv_err_com_resp_imob, S(5, 6)))
+        if (TST(flags_fd5e, S(5, 6)))
             return;
         _putbit(0, fd68, F_ON);
         if (!TST(lv_cam_ad_di_ivvt, 9)) {

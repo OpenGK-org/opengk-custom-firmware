@@ -6,7 +6,7 @@ a message in RAM, its code and parameter bytes from the ones they look
 for (2AH/16H/2DH/2FH/22H/14H/15H/30H; 3, 50H, 64H-67H, 6EH-70H, 8CH,
 96H, the code flash's constant at 0A2432H) or random; the retry limit at
 0A2431H around the count in half the runs; the key bytes at
-0C508H 0FFH, 65H or random; ccp_engine_flags random. For 14H/15H the DAQ
+0C508H 0FFH, 65H or random; flags_fd60 random. For 14H/15H the DAQ
 list 0, 4, 5 or 6 (its callback, a far pointer in the table at 63CCH, is
 called: lists 1 and 2 call the bootloader's transport layer, which loops
 on random RAM, and list 3's pointer is 0). The copy: 0-8 bytes in RAM. Can2_BusOff_Timer_Task: the
@@ -33,7 +33,7 @@ def states(rng):
     v = {}
     for n in ("can2_nm_state", "can2_mode_check_state", "can2_app_state"):
         v[ram(n)] = w(rng.choice((0, 0x10, 0x20, 0x30, 0x20, rng.getrandbits(16))))
-    v[ram("ccp_engine_flags")] = w(rng.getrandbits(16))
+    v[ram("flags_fd60")] = w(rng.getrandbits(16))
     v[0xC508] = bytes(rng.choice((0xFF, 0x65, 0x64, rng.getrandbits(8))) for _ in range(4))
     v[ram("can2_nm_own_state")] = bytes([rng.choice((0x66, 0x67, rng.getrandbits(8)))])
     e = rng.getrandbits(8)

@@ -64,7 +64,7 @@ def inputs(rng):
         v[ram("tq_req_tra_clu")] = w(up1 - 1)
         v[ram("tq_req_tra_old_clu")] = w(up1 - 1)
         v[ram("tq_req_clu")] = w(up1 + rng.randint(0, 1))
-    for n in ("lv_carb_err", "lv_cdn_diag_maf_dif_ch_int", "abs_def", "lv_pl", "lv_asr_act", "lv_err_pres_mwss"):
+    for n in ("lv_carb_err", "lv_cdn_diag_maf_dif_ch_int", "abs_def", "lv_pl", "lv_asr_act", "flags_fd18"):
         v[ram(n)] = w(rng.getrandbits(16))
     if launch and rng.random() < 0.5:
         # rising in range 3, automatic in first gear, the gradient past its minimum

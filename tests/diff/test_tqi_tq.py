@@ -18,7 +18,7 @@ WORDS = ("eff_iga_bas_cor", "tqi_req_tra_slow", "eff_iga_min", "tq_dif_add_is_to
          "n_eng", "tq_add_req_ch_ext", "tq_add_ch", "eff_iga_min_teg", "tq_add_is_bol", "tq_add_tra",
          "tq_add_ext", "tq_add_cp", "tq_add_acc", "tq_add_pste", "tq_add_heat_acc",
          "tq_add_trans", "tqi_bas_max", "tq_loss", "tq_req_dif_tra",
-         "lv_act_cle_slv_ivvt", "lv_fcut_fast", "lv_ast")
+         "flags_fd0e", "flags_fd10", "lv_ast")
 EDGES = (0, 1, 0x7FFF, 0x8000, 0x8001, 0xFFFF, 0x4000, 0x100)
 
 

@@ -69,7 +69,7 @@ void Ign_On_Init(void)
     ZS_U16(smartra_byte_timer) = 0;
     ZS_U8(smartra_comms_phase) = 1;
     Imob_Ign_On();
-    if (lv_conf_mis & (1U << 2))
+    if (flags_fd8e & (1U << 2))
         ClrBits_lv_er_carb_b4();
     Reset_ISA();
     Reset_IVS_Mdl();

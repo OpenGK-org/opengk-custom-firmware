@@ -64,14 +64,14 @@ def inputs(rng):
                  cal("c_tps_grd_dec_sum"): b(rng.getrandbits(4)), cal("c_tps_grd_dec"): b(rng.getrandbits(8)),
                  cal("c_cl_mmv_max_cat_diag"): w(rng.getrandbits(16))}}
     for n in ("lv_inh_fsd_cp", "obd_sf", "state_cat_diag", "lv_cam_ad_di_ivvt", "state_lam_ctl", "state_lam_ctl2",
-              "lv_fcut_fast", "lv_cp_act", "lv_cat_diag_inh_1", "lv_ecu_stat", "abs_def"):
+              "flags_fd10", "flags_fd3a", "lv_cat_diag_inh_1", "lv_ecu_stat", "abs_def"):
         v[ram(n)] = w(rng.getrandbits(16))
     if rng.random() < 0.5:
         flag(v, "obd_sf", 0x2000)
         flag(v, "state_lam_ctl", 1)
         flag(v, "state_cat_diag", 4, 0x2000)
-        flag(v, "lv_fcut_fast", 0, 0x40)
-        flag(v, "lv_cp_act", 0, 0x40)
+        flag(v, "flags_fd10", 0, 0x40)
+        flag(v, "flags_fd3a", 0, 0x40)
         flag(v, "lv_cat_diag_inh_1", 0, 4)
         v[BANK + 0x106] = w(4)
         v[ram("vs")] = b(rng.randint(1, 254))

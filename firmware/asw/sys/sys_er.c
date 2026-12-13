@@ -4,7 +4,7 @@
  * their windows, the pressure above its minimum, no cam, lambda, ignition
  * or crank fault, the adaptation not inhibited) and its state's check
  * (states 1-3 each with their own enable flag); and the misfire coding
- * without an immobiliser (lv_conf_mis bit 8, bl_mode_status_flags bit 4).
+ * without an immobiliser (flags_fd8e bit 8, bl_mode_status_flags bit 4).
  *
  * All far; the predicates return a _Bool in USR0 (osc.c). Callers read
  * nothing else afterwards (tools/callers.py). Replaces sys_er.a66.
@@ -52,6 +52,6 @@ void Calc_Conf_Mis(void)
 {
     if (c_conf_imob == 0) {
         PUTFLAG(1, lv_conf_imob);
-        _putbit(1, bl_mode_status_flags, 4);
+        PUTFLAG(1, bl_imob_inactive);
     }
 }

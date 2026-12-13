@@ -25,7 +25,7 @@ def inputs(rng):
          ram("nvm_blk_pag"): (3).to_bytes(2, "little"), BLK + 0x643: bytes([b(rng)])}
     for n in ("tam", "tia", "tco", "t_tam1", "t_tam2", "vs", "tam_min_diagcp", "nr_pat"):
         v[ram(n)] = bytes([b(rng)])
-    for n in ("lv_ecu_stat", "lv_cdn_diag_maf_dif_ch_int", "lv_pl", "lv_err_pres_mwss", "lv_maf_puls",
+    for n in ("lv_ecu_stat", "lv_cdn_diag_maf_dif_ch_int", "lv_pl", "flags_fd18", "lv_maf_puls",
               "lv_err_tps_det", "teg_inci_1_bf_lv_teg_min_thd", "n_eng", "amp", "eff_iga_av"):
         v[ram(n)] = rng.getrandbits(16).to_bytes(2, "little")
     c = {}

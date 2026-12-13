@@ -133,7 +133,7 @@ static void rx_tcu(void)
     U8(g_sel_disp) = RX(1) & 0x0F;
     U8(f_tcu) = (RX(1) & 0x30) >> 4;
     U8(tcu_obd) = RX(2) & 0x0F;
-    if (TST(lv_conf_mis, 4)) {
+    if (FLAG(conf_fmy_obd)) {
         if (U8(tcu_obd) & 4)
             U8(can_tcu_obd_status) |= 0x08;
         else
@@ -244,7 +244,7 @@ static void receive(void)
                 _putbit(1, ASR, 15);
         }
     }
-    if (!TST(lv_conf_mis, 3))
+    if (!FLAG(conf_tcs_seen))
         return;
     if (CAN1_Rx_ReadObject(2) == 2) {
         U8(ctr_can_tcs_to) = 0;
@@ -387,7 +387,7 @@ static void tx_status_frame(void)
                 U8(can_statusmux_idx) = 2;
             break;
         case 2:
-            if (TST(lv_conf_mis, 4)) {
+            if (FLAG(conf_fmy_obd)) {
                 SCR = 0;
                 _putbit(TST(U16(lv_pl), 11), SCR, 0);
                 _putbit(FLAG(lv_dc), SCR, 1);
@@ -501,7 +501,7 @@ void CAN1_Periodic_Task(void)
     U8(tq_stnd) = c_tq_stnd;
     /* the torque intervention's plausibility */
     if (TST(U16(lv_asr_act), 6) || TST(U16(lv_act_aj), 9)) {
-        if (U8(tqi_tcu_can) < 0xFF || (U8(tqi_tcs_can) < 0xFF && TST(lv_conf_mis, 3))) {
+        if (U8(tqi_tcu_can) < 0xFF || (U8(tqi_tcs_can) < 0xFF && FLAG(conf_tcs_seen))) {
             unsigned req = U8(tqi_tcu_can) >= U8(tqi_tcs_can) ? U16(tqi_asr_req) : U16(tqi_gs_req);
             unsigned char e = (unsigned char)Div_Ratio_U8_Sat(Abs_Diff_S16((int)U16(tqi_av), (int)req), STND320);
 
@@ -520,14 +520,14 @@ void CAN1_Periodic_Task(void)
     }
     /* the variant's objects */
     if (!TST(ABS, 15) || TST(ABS, 14)) {
-        if (!TST(lv_conf_mis, 3) && (C1W(C1MCR3) & 0x0300) == 0x0200)
-            _putbit(1, lv_conf_mis, 3);
+        if (!FLAG(conf_tcs_seen) && (C1W(C1MCR3) & 0x0300) == 0x0200)
+            PUTFLAG(1, conf_tcs_seen);
         if (!TST(ABS, 4) && (C1W(C1MCR1) & 0x0300) == 0x0200) {
             PUTFLAG(1, lv_conf_tcu_can);
             _putbit(1, ABS, 4);
         }
         if (TST(ABS, 14)) {
-            if (TST(lv_conf_mis, 3) && TST(ABS, 4))
+            if (FLAG(conf_tcs_seen) && TST(ABS, 4))
                 _putbit(0, ABS, 14);
         } else if (U16(ctr_wdt_service) >= 1000) {
             _putbit(1, ABS, 15);

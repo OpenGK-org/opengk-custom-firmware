@@ -3,7 +3,7 @@
  * arms (state_acc_dly 1 by vehicle speed, 2 by altitude, 8 the off delay,
  * each through AccInDelay_SetIfLonger, whose USR0 result says it took the
  * longer delay), the request controller (lv_act_aj bits 11/12, the A/C
- * timers), the configuration bit (lv_conf_mis bit 13, kept in the NVM
+ * timers), the configuration bit (flags_fd8e bit 13, kept in the NVM
  * block at 640H) and its save. Replaces tooth_ac.a66. Callers read no
  * registers afterwards (tools/callers.py).
  */

@@ -72,6 +72,8 @@ C_RESERVED = {
 DEF_RE = re.compile(r"^([A-Za-z_?][\w?]*)\s+(EQU|DEFA|DEFR)\s+0*([0-9A-Fa-f]+)H\b")
 A2L_RE = re.compile(r"^;@a2l\s+(MEASUREMENT|VALUE|CURVE|MAP|AXIS)\s+(\w+)")
 MASK_RE = re.compile(r"\bmask=(0x[0-9A-Fa-f]+|\d+)")
+# a named bit of a word: "name BIT word.n" (n decimal, or hex with H)
+BIT_RE = re.compile(r"^([A-Za-z_]\w*)\s+BIT\s+([A-Za-z_]\w*)\.(0*[0-9A-Fa-f]+H|\d+)\b")
 
 
 def parse(path):
@@ -83,6 +85,13 @@ def parse(path):
         if m:
             mk = MASK_RE.search(line)
             pending = (m.group(1), m.group(2), int(mk.group(1), 0) if mk else None)
+            continue
+        m = BIT_RE.match(line)
+        if m:
+            b = m.group(3)
+            out.append((m.group(1), "BIT", (m.group(2), int(b[:-1], 16) if b[-1] in "Hh" else int(b)),
+                        None, None, None))
+            pending = None
             continue
         m = DEF_RE.match(line)
         if m:
@@ -127,6 +136,11 @@ def gen_zone(src, dst):
     seen, lines, public = set(), [], []
     for name, kind, val, a2l, dtype, mask in syms:
         if not usable(name, seen):
+            continue
+        if kind == "BIT":
+            # a named bit (no A2L object): FLAG(name), GETFLAG(name), PUTFLAG(v, name)
+            lines.append("#define %s__word %s" % (name, val[0]))
+            lines.append("#define %s__bit %d" % (name, val[1]))
             continue
         lines.append("#define %s__addr 0x%04XU" % (name, val))
         if mask is not None:

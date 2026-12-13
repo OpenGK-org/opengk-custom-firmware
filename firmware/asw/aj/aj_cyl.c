@@ -19,7 +19,7 @@ void CylCalc_Group_1(void)
 {
     Lookup_IGA_Tra_Fac();
     Calc_Fac_IGA_Max_Knk();
-    if (lv_conf_mis & (1U << 2))
+    if (flags_fd8e & (1U << 2))
         Lookup_Fac_Thd_Er_Tco_Ch();
 }
 

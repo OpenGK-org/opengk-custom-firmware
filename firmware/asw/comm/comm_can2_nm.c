@@ -58,7 +58,7 @@ void Can2_BusOff_Timer_Task(void) __asm__("CAN2_BUSOFF_TIMER_TASK");
 #define U8(n) ZS_U8(n)
 #define U16(n) ZS_U16(n)
 #define AT(n) ((unsigned char *)n##__addr)
-#define FLAGS ccp_engine_flags
+#define FLAGS flags_fd60
 #define STATE U16(can2_nm_state)
 #define ERR U8(can2_nm_err_cnt)
 #define NODE(i) (((unsigned char *)can2_nm_node_0___addr)[i])
@@ -108,9 +108,9 @@ void Can2_NM_Request(unsigned which)
 /* the bus up */
 static void bus_up(_Bool flags2)
 {
-    _putbit(1, FLAGS, 13);
-    _putbit(0, FLAGS, 10);
-    if (flags2 && TST(FLAGS, 14))
+    PUTFLAG(1, can2_bus_up);
+    PUTFLAG(0, can2_nm_start);
+    if (flags2 && FLAG(can2_busoff))
         Can2_NM_BusOff_End();
     STATE = 0x20;
 }
@@ -130,14 +130,14 @@ void Can2_NM_Event(unsigned char *m)
         Can2_Set_Comm_Mode(0x6F);
         U8(can2_busoff_cnt) = 0;
         U8(can2_nm_own_cnt) = 0;
-        _putbit(0, FLAGS, 13);
+        PUTFLAG(0, can2_bus_up);
         ((unsigned char *)can2_nm_node_cnt_0___addr)[0] = 0;
         ((unsigned char *)can2_nm_node_cnt_0___addr)[1] = 0;
         Can2_NM_Reset_Nodes();
-        _putbit(0, FLAGS, 14);
+        PUTFLAG(0, can2_busoff);
         U8(can2_nm_own_miss) = 0;
         U8(can2_nm_c507) = C2430(0);
-        _putbit(1, FLAGS, 10);
+        PUTFLAG(1, can2_nm_start);
         STATE = 0x10;
         break;
     case 0x10:
@@ -198,7 +198,7 @@ void Can2_NM_Event(unsigned char *m)
         case 0x2A:
             if (k == C2430(2)) {
                 if (m[3] == 0x67) {
-                    if (TST(FLAGS, 14))
+                    if (FLAG(can2_busoff))
                         Can2_NM_BusOff_End();
                     U8(can2_nm_own_miss) = 0;
                     if (U8(can2_nm_own_state) != 0x67)
@@ -213,7 +213,7 @@ void Can2_NM_Event(unsigned char *m)
                 }
             } else if (m[3] == 0x64) {
                 NODE(k) = 0x64;
-                if (TST(FLAGS, 14))
+                if (FLAG(can2_busoff))
                     Can2_NM_BusOff_End();
             } else if (m[3] == 0x65) {
                 if (NODE(k) != 0x65) {
@@ -237,17 +237,17 @@ void Can2_NM_Event(unsigned char *m)
                 break;
             }
             Can2_Set_Comm_Mode(0x6F);
-            STATE = TST(FLAGS, 13) ? 0x20 : 0x10;
+            STATE = FLAG(can2_bus_up) ? 0x20 : 0x10;
             break;
         case 0x2D:
-            _putbit(0, FLAGS, 14);
+            PUTFLAG(0, can2_busoff);
             Can2_NM_Count((unsigned char *)can2_busoff_cnt__addr);
             Can2_NM_Stop();
             break;
         case 0x2F:
             if (k == 0x8C) {
-                _putbit(1, FLAGS, 13);
-                _putbit(0, FLAGS, 10);
+                PUTFLAG(1, can2_bus_up);
+                PUTFLAG(0, can2_nm_start);
             } else {
                 ERR++;
             }
@@ -297,7 +297,7 @@ void Can2_Mode_Check(unsigned char *m)
 static void flags_on(void)
 {
     _putbit(0, FLAGS, 15);
-    _putbit(1, FLAGS, 11);
+    PUTFLAG(1, can2_msg_ena);
 }
 
 void Can2_App_Event(unsigned char *m)
@@ -315,10 +315,10 @@ void Can2_App_Event(unsigned char *m)
         switch (m[0]) {
         case 0x22:
             if (m[2] == 0x6E) {
-                _putbit(0, FLAGS, 11);
+                PUTFLAG(0, can2_msg_ena);
                 U16(can2_app_state) = 0;
             } else if (m[2] == 0x70) {
-                _putbit(0, FLAGS, 11);
+                PUTFLAG(0, can2_msg_ena);
                 U16(can2_app_state) = 0x30;
             } else {
                 U8(can2_app_err_cnt)++;
@@ -360,13 +360,13 @@ void Can2_App_Event(unsigned char *m)
 
 void Can2_BusOff_Timer_Task(void)
 {
-    if (!TST(FLAGS, 12))
+    if (!FLAG(can2_busoff_tmr))
         return;
     if (U16(can2_busoff_timer) != 0) {
         U16(can2_busoff_timer)--;
         return;
     }
-    _putbit(0, FLAGS, 12);
+    PUTFLAG(0, can2_busoff_tmr);
     U8(can2_status_req) = 0x1F;
     Can2_Status_Dispatch(AT(can2_status_req));
 }

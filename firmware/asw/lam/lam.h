@@ -10,13 +10,13 @@ void Calc_Lam_Ctl_Limits(unsigned r7 __attribute__((c166_regparam("R7"))))
     __asm__("CALC_LAM_CTL_LIMITS");
 void Calc_TI_AD_ADD_MMV(unsigned r6 __attribute__((c166_regparam("R6"))))
     __asm__("CALC_TI_AD_ADD_MMV");
-void CanPurge_Set_Close_2(void) __asm__("CANPURGE_SET_CLOSE_2");
+void Calc_Lam_TCO_Release(void) __asm__("CALC_LAM_TCO_RELEASE");
 void Save_TI_Ad_Add_Mmv(void) __asm__("SAVE_TI_AD_ADD_MMV");
 void Reset_Lam_Close(void) __asm__("RESET_LAM_CLOSE");
 void Reset_lam_bank_1_lam_up_ti_ad_ad(void) __asm__("RESET_LAM_BANK_1_LAM_UP_TI_AD_AD");
 
 /* lam_close_2.c */
-void CanPurge_Set_Close_3(void) __asm__("CANPURGE_SET_CLOSE_3");
+void Calc_Lam_Release(void) __asm__("CALC_LAM_RELEASE");
 void Clr_Lam_Closed_Once(void) __asm__("CLR_LAM_CLOSED_ONCE");
 
 /* lam_dly.c */
@@ -29,7 +29,7 @@ void Reset_Lam_Dly_T_Dly_I(void) __asm__("RESET_LAM_DLY_T_DLY_I");
 /* lam_ls.c */
 void Calc_LS_Up_Amplitude(void) __asm__("CALC_LS_UP_AMPLITUDE");
 void Calc_LS_Up_Switching(void) __asm__("CALC_LS_UP_SWITCHING");
-void CanPurge_Set_Close_4(void) __asm__("CANPURGE_SET_CLOSE_4");
+void Reset_LS_Ready(void) __asm__("RESET_LS_READY");
 void Init_LS_Up_Struct(void) __asm__("INIT_LS_UP_STRUCT");
 void Reset_LS_Up(void) __asm__("RESET_LS_UP");
 

@@ -56,7 +56,7 @@ def state(rng):
 
 def conf(rng):
     return {"cal": {cal("c_conf_imob"): b(rng.choice((0, 0, 1, rng.getrandbits(8))))},
-            ram("lv_conf_mis"): w(rng.getrandbits(16)), ram("bl_mode_status_flags"): w(rng.getrandbits(16))}
+            ram("flags_fd8e"): w(rng.getrandbits(16)), ram("bl_mode_status_flags"): w(rng.getrandbits(16))}
 
 
 TESTS = [Case("Calc_ER_Adapt_Precond", precond, returns=("USR0",), runs=6000),

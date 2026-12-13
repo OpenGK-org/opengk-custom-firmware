@@ -52,7 +52,7 @@ def inputs(fn):
              ram("kwp_msg_len"): w(rng.choice((4, 4, 3, 3, rng.getrandbits(16)))),
              ram("lv_ecu_stat"): w(int.from_bytes(flags(rng, (9,), ()), "little") & ~0x4000),
              ram("lv_cdn_diag_maf_dif_ch_int"): flags(rng, (11, 14), ()),
-             ram("state_out_req"): flags(rng, (), (0,)), ram("lv_conf_mis"): w(rng.getrandbits(16)),
+             ram("state_out_req"): flags(rng, (), (0,)), ram("flags_fd8e"): w(rng.getrandbits(16)),
              ram("lv_maf_trim"): w(rng.getrandbits(16)), ram("lv_asr_req"): w(rng.getrandbits(16)),
              ram("lv_diag_trip_avl_ivvt"): w(rng.getrandbits(16)),
              ram("lv_iga_dif_max_er"): w(rng.getrandbits(16)),
@@ -71,7 +71,7 @@ def inputs(fn):
         if fn == "KWP_IO_Output_Test" and rng.random() < 0.2:
             # the idle injection offset, its conditions met
             v.update({"R12": 0x90, ram("kwp_msg_len"): w(4), ram("lv_ecu_stat"): w(0x200),
-                      ram("lv_cdn_diag_maf_dif_ch_int"): w(0x4000), ram("lv_conf_mis"): w(0),
+                      ram("lv_cdn_diag_maf_dif_ch_int"): w(0x4000), ram("flags_fd8e"): w(0),
                       ram("vs"): b(0), ram("tco"): b(0xFF), ram("lv_cam_err"): w(0), ram("lv_dur_igc_0_err"): w(0),
                       ram("ti_co_is"): w(rng.choice((-0x200, -0x1FD, -0x1FC, -0x1FB, 0x1F8, 0x1F9, 0x1FA,
                                                      0x1FC, rng.getrandbits(16))))})

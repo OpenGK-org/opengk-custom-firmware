@@ -17,7 +17,7 @@ REF = "3738886"     # last commit with the assembly version
 
 def inputs(rng):
     v = {"R9": 0xD600, ram("ready_dc_ctr"): bytes([rng.choice((0, 1, 2, 5, rng.getrandbits(8)))])}
-    for n in ("lv_conf_mis", "lv_pl"):
+    for n in ("flags_fd8e", "lv_pl"):
         v[ram(n)] = rng.getrandbits(16).to_bytes(2, "little")
     if rng.random() < 0.4:
         v["cal"] = {cal("c_sum_dc_ready"): bytes([rng.choice((0, 1, 2, 5, rng.getrandbits(8)))])}

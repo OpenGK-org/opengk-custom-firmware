@@ -6,7 +6,7 @@ the index R6 brings, within the calibrated DTCs here, and the record is
 the response buffer); the fault memories' ids and index lists within the
 calibrated DTCs (beyond, the codes come from the code tables, which
 differ between the images); the counting routines as they are.
-DTC_Status_Proc_4 (far): a record in RAM, lv_conf_mis bit 4; the status
+DTC_Status_Proc_4 (far): a record in RAM, flags_fd8e bit 4; the status
 in RL4.
 """
 import os
@@ -42,12 +42,12 @@ def sid17(rng):
             ram("fmy_f_anz"): b(rng.randint(0, 5)), ram("fmy_s_f_anz"): b(rng.randint(0, 5)),
             0xC3DB: bytes(rng.randint(0, 0x65) for _ in range(8)),
             0xCE8C: bytes(rng.randint(0, 0x65) if j % 2 == 1 else rng.randint(0, 9) for j in range(0x14)),
-            ram("lv_conf_mis"): w(rng.getrandbits(16))}
+            ram("flags_fd8e"): w(rng.getrandbits(16))}
 
 
 def proc4(rng):
     return {"R12": 0xE380, 0xE380: bytes(rng.getrandbits(8) for _ in range(14)),
-            ram("lv_conf_mis"): w(rng.getrandbits(16))}
+            ram("flags_fd8e"): w(rng.getrandbits(16))}
 
 
 TESTS = [Case("KWP_SID17_ReadStatusOfDTC", sid17, returns=(), runs=8000),
