@@ -43,7 +43,7 @@
 
 static void dtc_d108(void)
 {
-    DTC_Update_Immediate(dtc_rec_maf_dif_ch__addr, DTC_DESC(DTC_ID_MAF_DIF_CH));
+    DTC_Update_Immediate(dtc_rec_maf_dif_ch__addr, DTC_DESC(DTC_ID_0x04_P0505_MAF_DIF_CH));
     PUTFLAG(TST(dtc_status_work, 6), lv_maf_dif_diag_ch_int_err);
     if (B(dtc_done_maf_dif_ch) & 0x20)
         W(dtc_ncpl_0_) &= 0xFFEF;

@@ -57,7 +57,7 @@ void Acq_TPS_Mes_Mon(void)
         _putbit(1, DET, 11);
     }
     if (FLAG(lv_cdn_vb_min_diag)) {
-        DTC_Update_Debounced(dtc_rec_p0123__addr, DTC_DESC(DTC_ID_P0123), c_abc_inc_tps_mes, c_abc_max_tps_mes);
+        DTC_Update_Debounced(dtc_rec_p0123__addr, DTC_DESC(DTC_ID_0x00_P0122_P0123_TPS_CIRCUIT), c_abc_inc_tps_mes, c_abc_max_tps_mes);
         PUTFLAG(TST(dtc_status_work, 6), lv_tps_err);
         if (ZS_U8(dtc_table) & 0x20)
             GRP &= 0xFFFE;
@@ -206,14 +206,14 @@ static int learns(unsigned char v, unsigned char last)
 static void plaus(int fault)
 {
     result = fault ? 8 : 0;
-    DTC_Update_Debounced_OBD(dtc_rec_vs_plaus__addr, DTC_DESC(DTC_ID_VS_PLAUS), 1, 1);
+    DTC_Update_Debounced_OBD(dtc_rec_vs_plaus__addr, DTC_DESC(DTC_ID_0x07_VS_PLAUS), 1, 1);
     PUTFLAG(TST(dtc_status_work, 6), lv_vs_err);
     if (ZS_U8(dtc_done_vs_plaus) & 0x20)
         GRP &= 0xFF7F;
     if (!fault && (FLAG(lv_mwss_err) || (GRP & 0x100)))
         return;
     result = fault ? 8 : 0;
-    DTC_Update_Immediate(dtc_rec_vs__addr, DTC_DESC(DTC_ID_VS));
+    DTC_Update_Immediate(dtc_rec_vs__addr, DTC_DESC(DTC_ID_0x09_P0501_VS));
     _putbit(TST(dtc_status_work, 6), lv_cam_err, 9);
     if (ZS_U8(dtc_done_vs) & 0x20)
         GRP &= 0xFDFF;

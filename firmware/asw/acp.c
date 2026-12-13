@@ -95,7 +95,7 @@ void Diag_ACP_Sensor(void)
         ZS_U8(dtc_test_result) = 2;
     else if (v_acp_mes > c_acp_max_diag)
         ZS_U8(dtc_test_result) = 1;
-    DTC_Update_Debounced(dtc_rec_acp__addr, DTC_DESC(DTC_ID_ACP), c_abc_inc_acp_diag, c_abc_max_acp_diag);
+    DTC_Update_Debounced(dtc_rec_acp__addr, DTC_DESC(DTC_ID_0x65_P0532_P0533_ACP), c_abc_inc_acp_diag, c_abc_max_acp_diag);
     PUTFLAG(TST(dtc_status_work, 6), lv_acp_err);
     if (ZS_U8(dtc_done_acp) & 0x20)
         ZS_U16(dtc_ncpl_6_) &= 0xFFDF;

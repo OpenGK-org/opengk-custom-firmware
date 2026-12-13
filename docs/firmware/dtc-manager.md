@@ -71,11 +71,12 @@ Example (`asw/knks.c`):
 
 ```c
 dtc_test_result = ...;                        /* 0: passed, else the fault type */
-DTC_Update_Debounced(dtc_rec_nl_knk__addr, DTC_DESC(DTC_ID_NL_KNK), c_abc_inc_nl_knk, c_abc_max_nl_knk);
+DTC_Update_Debounced(dtc_rec_nl_knk__addr, DTC_DESC(DTC_ID_0x38_P0325_NL_KNK), c_abc_inc_nl_knk, c_abc_max_nl_knk);
 ```
 
 `dtc_rec_nl_knk` is the record (RAM `0D3E0h`, `zone_syms.inc`).
-`DTC_ID_NL_KNK` is the index of the descriptor (56), and `DTC_DESC` gives its address in `dtc_desc` (`asw/dtc/dtc.h`).
+`DTC_ID_0x38_P0325_NL_KNK` is the index of the descriptor (56), and `DTC_DESC` gives its address in `dtc_desc` (`asw/dtc/dtc.h`).
+Each DTC has a name with its index and its codes: `DTC_ID_0x63_P0562_VB_LOW`. The list of all 102 is `firmware/inc/dtc_ids.inc` (C: `dtc_ids.h`); each entry's comment gives its codes and its record.
 For DTC index i, the record is at `0D0D0h` + 14 × i, and the descriptor at `dtc_desc` + 22 × i.
 
 ## Readiness and drive cycles

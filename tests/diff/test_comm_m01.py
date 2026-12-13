@@ -53,7 +53,7 @@ def inputs(rng):
         v[ram(n)] = w(sparse(rng))
     for n in ("dtc_done_o2_0", "dtc_done_o2_1", "dtc_done_o2_2", "dtc_done_vls_up_puc", "dtc_done_vls_up_stk",
               "dtc_done_vls_down_puc", "dtc_done_o2h_0", "dtc_done_o2h_1", "dtc_done_cp_0", "dtc_done_cp_1",
-              "dtc_done_cp_2", "dtc_done_cp_3", "dtc_done_cp_4", "obd_mon_cat_ena", "obd_mon_o2_ena", "obd_ff_ctl"):
+              "dtc_done_cp_2", "dtc_done_cp_3", "dtc_done_cp_4", "dtc_rec_t_seg", "dtc_rec_mis", "obd_ff_ctl"):
         v[ram(n)] = b(rng.getrandbits(8) & ~rng.choice((4, 4, 0)))
     n = rng.randint(0, 5)
     v[ram("fmy_f_anz")] = b(n)

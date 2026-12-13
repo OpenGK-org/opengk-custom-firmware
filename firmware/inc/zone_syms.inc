@@ -3441,9 +3441,7 @@ dtc_ecu_flags                EQU  0D484H
 dtc_ff_len                   EQU  0D487H
 dtc_done_vin                 EQU  0D492H
 dtc_trip_vin                 EQU  0D494H
-obd_mon_cat_ena              EQU  0D496H
 dtc_done_t_seg               EQU  0D4A0H
-obd_mon_o2_ena               EQU  0D4A4H
 dtc_done_mis                 EQU  0D4AEH
 dtc_trip_mis                 EQU  0D4B0H
 dtc_st_mis_cyl0              EQU  0D4B2H

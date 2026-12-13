@@ -41,12 +41,12 @@ void Diag_IVVT_CamDif_Inci(void)
     ivvt_in_1_struct_diag_mec_inci_ivvt_lv_inh_rbm_cam_dif_ivvt = 0;
     ivvt_in_1_struct_diag_mec_inci_ivvt_lv_inh_diag_cam_dif_ivvt = 1;
     ZS_U8(dtc_abc_ad_mec_ref_ivvt) = 1;
-    DTC_Update_Debounced(dtc_rec_ad_mec_ref_ivvt__addr, DTC_DESC(DTC_ID_AD_MEC_REF_IVVT), c_abc_inc_ad_mec_ref_ivvt, c_abc_max_ad_mec_ref_ivvt);
+    DTC_Update_Debounced(dtc_rec_ad_mec_ref_ivvt__addr, DTC_DESC(DTC_ID_0x5E_AD_MEC_REF_IVVT), c_abc_inc_ad_mec_ref_ivvt, c_abc_max_ad_mec_ref_ivvt);
     DONE_AD_MEC_REF();
     ZS_U8(dtc_abc_tooth_off_ivvt) = 1;
-    DTC_Update_Debounced(dtc_rec_tooth_off_ivvt__addr, DTC_DESC(DTC_ID_TOOTH_OFF_IVVT), c_abc_inc_tooth_off_ivvt, c_abc_max_tooth_off_ivvt);
+    DTC_Update_Debounced(dtc_rec_tooth_off_ivvt__addr, DTC_DESC(DTC_ID_0x5F_TOOTH_OFF_IVVT), c_abc_inc_tooth_off_ivvt, c_abc_max_tooth_off_ivvt);
     DONE_TOOTH_OFF();
-    DTC_Update_Immediate(dtc_rec_cam_dif_ivvt__addr, DTC_DESC(DTC_ID_CAM_DIF_IVVT));
+    DTC_Update_Immediate(dtc_rec_cam_dif_ivvt__addr, DTC_DESC(DTC_ID_0x61_P0011_CAM_DIF_IVVT));
     DONE_CAM_DIF();
     ZS_U8(lv_ivvt_cbc4) = 0;
     ZS_U16(lv_ivvt_cbc6) = 0;
@@ -56,7 +56,7 @@ _Bool Diag_DTC_AD_Mec_Ref_IVVT(unsigned r)
 {
     if ((unsigned char)r != 0) {
         result = (r & 1) ? 8 : 0;
-        DTC_Update_Debounced_OBD(dtc_rec_ad_mec_ref_ivvt__addr, DTC_DESC(DTC_ID_AD_MEC_REF_IVVT), c_abc_inc_ad_mec_ref_ivvt, c_abc_max_ad_mec_ref_ivvt);
+        DTC_Update_Debounced_OBD(dtc_rec_ad_mec_ref_ivvt__addr, DTC_DESC(DTC_ID_0x5E_AD_MEC_REF_IVVT), c_abc_inc_ad_mec_ref_ivvt, c_abc_max_ad_mec_ref_ivvt);
         DONE_AD_MEC_REF();
     }
     return TST(lv_can_bus_off_err, 14);
@@ -66,7 +66,7 @@ _Bool Diag_DTC_Tooth_Off_IVVT(unsigned r)
 {
     if ((unsigned char)r != 0) {
         result = (r & 1) ? 8 : 0;
-        DTC_Update_Debounced_OBD(dtc_rec_tooth_off_ivvt__addr, DTC_DESC(DTC_ID_TOOTH_OFF_IVVT), c_abc_inc_tooth_off_ivvt, c_abc_max_tooth_off_ivvt);
+        DTC_Update_Debounced_OBD(dtc_rec_tooth_off_ivvt__addr, DTC_DESC(DTC_ID_0x5F_TOOTH_OFF_IVVT), c_abc_inc_tooth_off_ivvt, c_abc_max_tooth_off_ivvt);
         DONE_TOOTH_OFF();
     }
     return TST(lv_can_bus_off_err, 15);
@@ -76,7 +76,7 @@ _Bool Diag_DTC_Cam_Dif_IVVT(unsigned r)
 {
     if ((unsigned char)r != 0) {
         result = (r & 1) ? 8 : 0;
-        DTC_Update_Debounced(dtc_rec_cam_dif_ivvt__addr, DTC_DESC(DTC_ID_CAM_DIF_IVVT), c_abc_inc_cam_dif_ivvt, c_abc_max_cam_dif_ivvt);
+        DTC_Update_Debounced(dtc_rec_cam_dif_ivvt__addr, DTC_DESC(DTC_ID_0x61_P0011_CAM_DIF_IVVT), c_abc_inc_cam_dif_ivvt, c_abc_max_cam_dif_ivvt);
         DONE_CAM_DIF();
     }
     return TST(lv_acp_err, 1);

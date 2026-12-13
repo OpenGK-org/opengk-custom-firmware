@@ -54,11 +54,11 @@ void _near Fill_DTP_Ring(int p)
             NCPL &= (keep); \
     } while (0)
 #define SENSOR() do { \
-        DTC_Update_Debounced(dtc_rec_dtp_sens__addr, DTC_DESC(DTC_ID_DTP_SENS), c_abc_inc_dtp_sens, c_abc_max_dtp_sens); \
+        DTC_Update_Debounced(dtc_rec_dtp_sens__addr, DTC_DESC(DTC_ID_0x27_P0452_P0453_DTP_SENS), c_abc_inc_dtp_sens, c_abc_max_dtp_sens); \
         DONE(7, dtc_done_dtp_sens, 0xFF7F); \
     } while (0)
 #define SOV() do { \
-        DTC_Update_Debounced(dtc_rec_sov_mecha__addr, DTC_DESC(DTC_ID_SOV_MECHA), c_abc_inc_sov_mecha, c_abc_max_sov_mecha); \
+        DTC_Update_Debounced(dtc_rec_sov_mecha__addr, DTC_DESC(DTC_ID_0x2F_P0449_SOV_MECHA), c_abc_inc_sov_mecha, c_abc_max_sov_mecha); \
         DONE(15, dtc_done_sov_mecha, 0x7FFF); \
     } while (0)
 
@@ -180,11 +180,11 @@ void DiagCP_Acq_Dtp(void)
 }
 
 #define CON() do { \
-        DTC_Update_Debounced(dtc_rec_dtp_con__addr, DTC_DESC(DTC_ID_DTP_CON), c_abc_inc_dtp_con, c_abc_max_dtp_con); \
+        DTC_Update_Debounced(dtc_rec_dtp_con__addr, DTC_DESC(DTC_ID_0x28_P0451_DTP_CON), c_abc_inc_dtp_con, c_abc_max_dtp_con); \
         DONE(8, dtc_done_dtp_con, 0xFEFF); \
     } while (0)
 #define NOISE() do { \
-        DTC_Update_Immediate(dtc_rec_dtp_noise__addr, DTC_DESC(DTC_ID_DTP_NOISE)); \
+        DTC_Update_Immediate(dtc_rec_dtp_noise__addr, DTC_DESC(DTC_ID_0x29_P0454_DTP_NOISE)); \
         DONE(9, dtc_done_dtp_noise, 0xFDFF); \
     } while (0)
 

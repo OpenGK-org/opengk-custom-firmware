@@ -45,7 +45,7 @@ static unsigned char edge_av(unsigned pos)
 
 static void dtc(void)
 {
-    DTC_Update_Immediate(dtc_rec_cam__addr, DTC_DESC(DTC_ID_CAM));
+    DTC_Update_Immediate(dtc_rec_cam__addr, DTC_DESC(DTC_ID_0x06_P0340_CAM));
     PUTFLAG(TST(dtc_status_work, 6), lv_cam_err);
     if (U8(dtc_done_cam) & 0x20)
         ZS_U16(dtc_ncpl_0_) &= 0xFFBF;

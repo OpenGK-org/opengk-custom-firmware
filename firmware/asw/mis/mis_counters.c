@@ -32,7 +32,7 @@ void Calc_Mis_Inh_IV(void) __asm__("CALC_MIS_INH_IV");
 
 /* cylinder c's misfire DTC (its status into lv_ecu_err bit 7 + c) */
 #define CYL_DTC(c, done) do { \
-        DTC_Update_Debounced(dtc_rec_p0301__addr + 14 * (c), DTC_DESC(DTC_ID_P0301) + 22 * (c), c_abc_max_er, c_abc_max_er); \
+        DTC_Update_Debounced(dtc_rec_p0301__addr + 14 * (c), DTC_DESC(DTC_ID_0x47_P0301_MISFIRE_CYL_1) + 22 * (c), c_abc_max_er, c_abc_max_er); \
         _putbit(TST(dtc_status_work, 6), lv_ecu_err, 7 + (c)); \
         if (U8(done) & 0x20) \
             U16(dtc_ncpl_4_) &= ~(0x80U << (c)); \
@@ -295,7 +295,7 @@ void Diag_DTC_T_Seg(void)
 {
     if (FLAG(lv_seg_ad_lim))
         result = 1;
-    DTC_Update_Debounced(dtc_rec_t_seg__addr, DTC_DESC(DTC_ID_T_SEG), c_abc_inc_t_seg_diag, c_abc_max_t_seg_diag);
+    DTC_Update_Debounced(dtc_rec_t_seg__addr, DTC_DESC(DTC_ID_0x45_P0315_T_SEG), c_abc_inc_t_seg_diag, c_abc_max_t_seg_diag);
     PUTFLAG(TST(dtc_status_work, 6), lv_seg_t_ad_err);
     if (U8(dtc_done_t_seg) & 0x20)
         U16(dtc_ncpl_4_) &= 0xFFDF;
@@ -308,7 +308,7 @@ void Diag_DTC_Mis(void)
 
     if (n >= 2)
         result = 1;
-    DTC_Update_Immediate(dtc_rec_mis__addr, DTC_DESC(DTC_ID_MIS));
+    DTC_Update_Immediate(dtc_rec_mis__addr, DTC_DESC(DTC_ID_0x46_P0300_MIS));
     PUTFLAG(TST(dtc_status_work, 6), lv_mis_mpl_err);
     if (U8(dtc_done_mis) & 0x20)
         U16(dtc_ncpl_4_) &= 0xFFBF;

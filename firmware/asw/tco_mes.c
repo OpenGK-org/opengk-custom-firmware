@@ -48,7 +48,7 @@ void _near tco_sub_St5_PUC_Subst(unsigned k) __asm__("TCO_SUB_ST5_PUC_SUBST");
 
 static void range_dtc(void)
 {
-    DTC_Update_Debounced(dtc_rec_tco__addr, DTC_DESC(DTC_ID_TCO), c_abc_inc_tco, c_abc_max_tco);
+    DTC_Update_Debounced(dtc_rec_tco__addr, DTC_DESC(DTC_ID_0x0C_P0117_P0118_TCO), c_abc_inc_tco, c_abc_max_tco);
     _putbit(TST(dtc_status_work, 6), CAM, 12);
     if (ZS_U8(dtc_done_tco) & 0x20)
         GRP &= 0xEFFF;
@@ -57,7 +57,7 @@ static void range_dtc(void)
 /* the rationality DTC (record 0D1A2H) */
 static void rat_dtc(void)
 {
-    DTC_Update_Immediate(dtc_rec_tco_rat__addr, DTC_DESC(DTC_ID_TCO_RAT));
+    DTC_Update_Immediate(dtc_rec_tco_rat__addr, DTC_DESC(DTC_ID_0x0F_P0116_TCO_RAT));
     _putbit(TST(dtc_status_work, 6), CAM, 15);
     if (ZS_U8(dtc_done_tco_rat) & 0x20)
         GRP &= 0x7FFF;
@@ -220,7 +220,7 @@ static void rationality(void)
         return;
     if (Get_IP_Byte_2D_Table(CAL_AT(ip_tco_mes_dif_min_diag__tco_st)) > tco_mes_dif_diag)
         ZS_U8(dtc_test_result) = 2;
-    DTC_Update_Imm_V2(dtc_rec_tco_sub__addr, DTC_DESC(DTC_ID_TCO_SUB));
+    DTC_Update_Imm_V2(dtc_rec_tco_sub__addr, DTC_DESC(DTC_ID_0x0D_TCO_SUB));
     _putbit(TST(dtc_status_work, 6), CAM, 13);
     if (ZS_U8(dtc_done_tco_sub) & 0x20)
         GRP &= 0xDFFF;
@@ -307,7 +307,7 @@ void _near Acq_TCO_Mes(void)
         ZS_U8(tco_mes_z) = tco_mes;
         if (ZS_U8(tco_mes_grd) > c_tco_mes_grd_max_diag)
             ZS_U8(dtc_test_result) = 2;
-        DTC_Update_Debounced(dtc_rec_tco_grd__addr, DTC_DESC(DTC_ID_TCO_GRD), c_abc_inc_tco_grd_diag, c_abc_max_tco_grd_diag);
+        DTC_Update_Debounced(dtc_rec_tco_grd__addr, DTC_DESC(DTC_ID_0x10_P0119_TCO_GRD), c_abc_inc_tco_grd_diag, c_abc_max_tco_grd_diag);
         _putbit(TST(dtc_status_work, 6), LAM, 0);
         if (ZS_U8(dtc_done_tco_grd) & 0x20)
             ZS_U16(dtc_ncpl_1_) &= 0xFFFE;

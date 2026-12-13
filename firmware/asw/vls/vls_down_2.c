@@ -212,13 +212,13 @@ void Diag_DTC_P0140(void)
     maf_int_pue = 0;
     if (!TST(lv_cam_ad_di_ivvt, 9)) {
         ZS_U8(dtc_test_result) = 0;
-        DTC_Update_Imm_V2(dtc_rec_o2_2__addr, DTC_DESC(DTC_ID_O2_2));
+        DTC_Update_Imm_V2(dtc_rec_o2_2__addr, DTC_DESC(DTC_ID_0x23_O2_2));
         PUTFLAG(TST(dtc_status_work, 6), lv_vls_down_plaus_pue_1_err);
         if (ZS_U8(dtc_done_o2_2) & 0x20)
             ZS_U16(dtc_ncpl_2_) &= 0xFFF7;
         if (!(ZS_U16(dtc_ncpl_1_) & 0x200) && !FLAG(lv_vls_down_1_puc_err) && !(ZS_U16(dtc_ncpl_2_) & 8) &&
             !FLAG(lv_vls_down_plaus_pue_1_err)) {
-            DTC_Update_Immediate(dtc_rec_p0140__addr, DTC_DESC(DTC_ID_P0140));
+            DTC_Update_Immediate(dtc_rec_p0140__addr, DTC_DESC(DTC_ID_0x1A_P0140_O2_B1S2_NO_ACTIVITY));
             PUTFLAG(TST(dtc_status_work, 6), lv_vls_down_plaus_1_err);
             if (ZS_U8(dtc_done_p0140) & 0x20)
                 ZS_U16(dtc_ncpl_1_) &= 0xFBFF;

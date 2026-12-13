@@ -22,7 +22,7 @@ void Calc_MWSS_Vdif(void) __asm__("CALC_MWSS_VDIF");
 void Diag_DTC_MWSS(void)
 {
     result = FLAG(lv_err_pres_mwss) ? 4 : 0;
-    DTC_Update_Debounced_OBD(dtc_rec_mwss__addr, DTC_DESC(DTC_ID_MWSS), c_abc_inc_mwss, c_abc_max_mwss);
+    DTC_Update_Debounced_OBD(dtc_rec_mwss__addr, DTC_DESC(DTC_ID_0x08_MWSS), c_abc_inc_mwss, c_abc_max_mwss);
     PUTFLAG(TST(dtc_status_work, 6), lv_mwss_err);
     if (ZS_U8(dtc_done_mwss) & 0x20)
         grp &= 0xFEFF;
@@ -30,7 +30,7 @@ void Diag_DTC_MWSS(void)
         result = 4;
     else if (!FLAG(lv_vs_err) && !(grp & 0x0080))
         result = 0;
-    DTC_Update_Immediate(dtc_rec_vs__addr, DTC_DESC(DTC_ID_VS));
+    DTC_Update_Immediate(dtc_rec_vs__addr, DTC_DESC(DTC_ID_0x09_P0501_VS));
     _putbit(TST(dtc_status_work, 6), lv_cam_err, 9);
     if (ZS_U8(dtc_done_vs) & 0x20)
         grp &= 0xFDFF;

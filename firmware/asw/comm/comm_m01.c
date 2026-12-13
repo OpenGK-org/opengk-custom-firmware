@@ -23,6 +23,7 @@
 #include "tables.h"
 #include <c166.h>
 #include "zone_syms.h"
+#include "dtc_ids.h"
 #include "obd_ids.h"
 #include "cal.h"
 #include "rt.h"
@@ -82,8 +83,8 @@ unsigned char _near OBD_M01_PID4E_TimeSinceDTCClear(unsigned char *p) __asm__("O
 #define REC0(id) (*(const unsigned char *)(dtc_table__addr + 14U * (id)))
 #define DESC0(id) (*(const unsigned char *)(dtc_desc__near + 22U * (id)))  /* page 28H, DPP1 */
 #define GROUP(i) (*(const unsigned char *)((obd_grp_dtc_ids__near + 0x6U) + (i)))
-#define CAT_DESC (*(const unsigned char *)(dtc_desc__near + 22U * 69))            /* 0A181CH */
-#define O2_DESC (*(const unsigned char *)(dtc_desc__near + 22U * 70))             /* 0A1832H */
+#define T_SEG_DESC (*(const unsigned char *)(dtc_desc__near + 22U * DTC_ID_0x45_P0315_T_SEG))
+#define MIS_DESC (*(const unsigned char *)(dtc_desc__near + 22U * DTC_ID_0x46_P0300_MIS))
 
 /* a word big-endian */
 static unsigned char word(unsigned char *p, unsigned w)
@@ -208,14 +209,16 @@ unsigned char _near OBD_M01_PID01_MonitorStatus_SinceClear(unsigned char *p)
     for (i = 0; i < U8(fmy_f_anz); i++)
         if ((REC0(FM[i]) & 4) && (DESC0(FM[i]) & 0x10))
             n++;
-    if (!(CAT_DESC & 0x10) && (U8(obd_mon_cat_ena) & 0x20)) {
+    /* the misfires (groups 2-5: the cylinders' DTCs): one for any cylinder, with P0315's
+       record debounced; one more for two cylinders or more, with P0300's */
+    if (!(T_SEG_DESC & 0x10) && (U8(dtc_rec_t_seg) & 0x20)) {
         for (i = 0; i < 4; i++)
             if (REC0(GROUP(2 + i)) & 4) {
                 n++;
                 break;
             }
     }
-    if (!(O2_DESC & 0x10) && (U8(obd_mon_o2_ena) & 0x20)) {
+    if (!(MIS_DESC & 0x10) && (U8(dtc_rec_mis) & 0x20)) {
         unsigned char c = 0;
 
         for (i = 0; i < 4; i++)

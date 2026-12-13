@@ -469,7 +469,7 @@ void Reset_Eng_State(void)
         OBD_Readiness_DTC();
         Calc_Fmy_Count();
         PUTFLAG(0, lv_cyc_wup);
-        DTC_Update_Immediate(dtc_rec_tco_lam__addr, DTC_DESC(DTC_ID_TCO_LAM));
+        DTC_Update_Immediate(dtc_rec_tco_lam__addr, DTC_DESC(DTC_ID_0x11_P0125_TCO_LAM));
         PUTFLAG(TST(dtc_status_work, 6), lv_tco_plaus_err);
         if (ZS_U8(dtc_done_tco_lam) & 0x20)
             ZS_U16(dtc_ncpl_1_) &= 0xFFFD;

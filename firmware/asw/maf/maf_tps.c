@@ -25,7 +25,7 @@
 
 static void dtc_maf_range(void)
 {
-    DTC_Update_Debounced(dtc_rec_maf__addr, DTC_DESC(DTC_ID_MAF), c_abc_inc_maf, c_abc_max_maf);
+    DTC_Update_Debounced(dtc_rec_maf__addr, DTC_DESC(DTC_ID_0x02_P0102_P0103_MAF), c_abc_inc_maf, c_abc_max_maf);
     PUTFLAG(TST(dtc_status_work, 6), lv_maf_err);
     if (ZS_U8(dtc_done_maf) & 0x20)
         ZS_U16(dtc_ncpl_0_) &= 0xFFFB;

@@ -33,14 +33,14 @@
 #define RESULT ZS_U8(dtc_test_result)
 
 /* the records: status record, DTC descriptor */
-#define UP dtc_rec_vls_up__addr, DTC_DESC(DTC_ID_VLS_UP)
-#define UP_PUC dtc_rec_vls_up_puc__addr, DTC_DESC(DTC_ID_VLS_UP_PUC)
-#define UP_STK dtc_rec_vls_up_stk__addr, DTC_DESC(DTC_ID_VLS_UP_STK)
-#define UP_B dtc_rec_vls_up_b__addr, DTC_DESC(DTC_ID_VLS_UP_B)
-#define UP_C dtc_rec_vls_up_c__addr, DTC_DESC(DTC_ID_VLS_UP_C)
-#define DOWN dtc_rec_vls_down__addr, DTC_DESC(DTC_ID_VLS_DOWN)
-#define DOWN_PUC dtc_rec_vls_down_puc__addr, DTC_DESC(DTC_ID_VLS_DOWN_PUC)
-#define DOWN_B dtc_rec_p0140__addr, DTC_DESC(DTC_ID_P0140)
+#define UP dtc_rec_vls_up__addr, DTC_DESC(DTC_ID_0x13_P0130_P0131_P0132_VLS_UP)
+#define UP_PUC dtc_rec_vls_up_puc__addr, DTC_DESC(DTC_ID_0x15_VLS_UP_PUC)
+#define UP_STK dtc_rec_vls_up_stk__addr, DTC_DESC(DTC_ID_0x16_VLS_UP_STK)
+#define UP_B dtc_rec_vls_up_b__addr, DTC_DESC(DTC_ID_0x14_P0134_VLS_UP_B)
+#define UP_C dtc_rec_vls_up_c__addr, DTC_DESC(DTC_ID_0x17_P0170_VLS_UP_C)
+#define DOWN dtc_rec_vls_down__addr, DTC_DESC(DTC_ID_0x18_P0136_P0137_P0138_VLS_DOWN)
+#define DOWN_PUC dtc_rec_vls_down_puc__addr, DTC_DESC(DTC_ID_0x19_VLS_DOWN_PUC)
+#define DOWN_B dtc_rec_p0140__addr, DTC_DESC(DTC_ID_0x1A_P0140_O2_B1S2_NO_ACTIVITY)
 
 /* the DTC's bit in dtc_ncpl_1_ cleared when its record is done */
 static void done(unsigned rec, unsigned mask)
@@ -74,7 +74,7 @@ static void clr_nena(unsigned mask)
 void Start_DTC_FSD(void)
 {
     ZS_U8(dtc_abc_fsd) = 1;
-    DTC_Update_Immediate(dtc_rec_fsd__addr, DTC_DESC(DTC_ID_FSD));
+    DTC_Update_Immediate(dtc_rec_fsd__addr, DTC_DESC(DTC_ID_0x24_P0171_P0172_FSD));
     PUTFLAG(TST(dtc_status_work, 6), lv_fsd_1_err);
     if (ZS_U8(dtc_done_fsd) & 0x20)
         ZS_U16(dtc_ncpl_2_) &= 0xFFEF;

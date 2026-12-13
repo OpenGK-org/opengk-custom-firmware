@@ -29,7 +29,7 @@ void DTC_Calc_Activation(unsigned char *rec, const unsigned char *desc) __asm__(
 #define SFF(i) B(0xC441U + (i))
 #define DESC0 0x522EU
 #define MIL_REC ((unsigned char *)dtc_st_ecu_mil__addr)
-#define MIL_DESC ((const unsigned char *)(dtc_desc__near + 22U * 67))
+#define SELFTEST_DESC ((const unsigned char *)DTC_DESC(DTC_ID_0x43_P0605_ECU_ROM))   /* the start-up tests' DTC */
 
 /* the descriptor's DTC code for the fault id, by the result */
 static unsigned dtc_code(unsigned char id)
@@ -135,7 +135,7 @@ void DTC_Calc_Activation_MIL(unsigned mask)
     unsigned char *rec = MIL_REC;
 
     dtc_status_work = rec[0];
-    if (MIL_DESC[0] == 0 || (MIL_DESC[0] & 7))
+    if (SELFTEST_DESC[0] == 0 || (SELFTEST_DESC[0] & 7))
         rec[0x0A] |= 0x20;
     if (!(ecu_diag_sf_word & mask)) {
         if (rec[0x0A] & 0x20)
@@ -156,7 +156,7 @@ void DTC_Calc_Activation_MIL(unsigned mask)
         rec[8] = ZS_U8(trt_word_hi);
         fmy_f_anz++;
         fmy_s_f_anz++;
-        dtc_status_work = (MIL_DESC[0] & 0x10) | 0x28;
+        dtc_status_work = (SELFTEST_DESC[0] & 0x10) | 0x28;
         rec[0x0D] = 8;
     }
     rec[6] |= mask & ecu_diag_sf_word;
@@ -169,6 +169,6 @@ void DTC_Calc_Activation_MIL(unsigned mask)
             rec[2]++;
     }
     result = 8;
-    DTC_Update_Status_MIL((unsigned)rec, (unsigned)MIL_DESC);
+    DTC_Update_Status_MIL((unsigned)rec, (unsigned)SELFTEST_DESC);
     result = 0;
 }

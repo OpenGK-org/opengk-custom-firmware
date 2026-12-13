@@ -102,7 +102,7 @@ static unsigned char tx_torque(int t)
 
 static void tcu_dtc(void)
 {
-    DTC_Update_Debounced(dtc_rec_timeout_tcu1__addr, DTC_DESC(DTC_ID_TIMEOUT_TCU1), c_abc_inc_timeout_tcu1, c_abc_max_timeout_tcu1);
+    DTC_Update_Debounced(dtc_rec_timeout_tcu1__addr, DTC_DESC(DTC_ID_0x56_U0101_TIMEOUT_TCU1), c_abc_inc_timeout_tcu1, c_abc_max_timeout_tcu1);
     _putbit(TST(dtc_status_work, 6), ERR, 6);
     if (U8(dtc_done_timeout_tcu1) & 0x20)
         U16(dtc_ncpl_5_) &= 0xFFBF;
@@ -110,7 +110,7 @@ static void tcu_dtc(void)
 
 static void tcs_dtc(void)
 {
-    DTC_Update_Debounced(dtc_rec_timeout_tcs1__addr, DTC_DESC(DTC_ID_TIMEOUT_TCS1), c_abc_inc_timeout_tcs1, c_abc_max_timeout_tcs1);
+    DTC_Update_Debounced(dtc_rec_timeout_tcs1__addr, DTC_DESC(DTC_ID_0x57_P1609_TIMEOUT_TCS1), c_abc_inc_timeout_tcs1, c_abc_max_timeout_tcs1);
     _putbit(TST(dtc_status_work, 6), ERR, 7);
     if (U8(dtc_done_timeout_tcs1) & 0x20)
         U16(dtc_ncpl_5_) &= 0xFF7F;
@@ -157,7 +157,7 @@ static void rx_tcu(void)
                 U8(can_tcu_obd_status) |= 0x42;
                 U8(can_tcu_obd_status) &= 0xDF;
             }
-            DTC_Update_Immediate(dtc_rec_p0700__addr, DTC_DESC(DTC_ID_P0700));
+            DTC_Update_Immediate(dtc_rec_p0700__addr, DTC_DESC(DTC_ID_0x58_P0700_TCU_MIL_REQUEST));
             _putbit(TST(dtc_status_work, 6), ERR, 8);
             if (U8(dtc_done_p0700) & 0x20)
                 U16(dtc_ncpl_5_) &= 0xFEFF;
@@ -549,7 +549,7 @@ void CAN1_Periodic_Task(void)
             _putbit(0, ABS, 0);
         }
         if (TST(ASR, 11)) {
-            DTC_Update_Debounced(dtc_rec_can_bus_off__addr, DTC_DESC(DTC_ID_CAN_BUS_OFF), c_abc_inc_can_bus_off, c_abc_max_can_bus_off);
+            DTC_Update_Debounced(dtc_rec_can_bus_off__addr, DTC_DESC(DTC_ID_0x55_U0001_CAN_BUS_OFF), c_abc_inc_can_bus_off, c_abc_max_can_bus_off);
             _putbit(TST(dtc_status_work, 6), ERR, 5);
             if (U8(dtc_done_can_bus_off) & 0x20)
                 U16(dtc_ncpl_5_) &= 0xFFDF;

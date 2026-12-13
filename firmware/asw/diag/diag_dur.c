@@ -107,7 +107,7 @@ void Clamp_IGC_Dur_Min_2(void)
         if (U8(msk_inj_cyl_ok) & (1U << (k))) \
             AT_LEAST_2(dbc); \
         else \
-            BLOCK(dbc, n, dtc_rec_p0262__addr + 14 * (k), DTC_DESC(DTC_ID_P0262) + 22 * (k), c_abc_inc_iv, c_abc_max_iv, \
+            BLOCK(dbc, n, dtc_rec_p0262__addr + 14 * (k), DTC_DESC(DTC_ID_0x30_P0261_P0262_INJECTOR_1) + 22 * (k), c_abc_inc_iv, c_abc_max_iv, \
                   lv_dur_igc_0_err, k, done, dtc_ncpl_3_, ~(1U << (k))); \
     } while (0)
 
@@ -117,10 +117,10 @@ static unsigned group1(void)
 
     if (FLAG(lv_cdn_vb_obd1)) {
         if (conf_cp)
-            BLOCK(dbc_cps, 13, dtc_rec_p0445__addr, DTC_DESC(DTC_ID_P0445), c_abc_inc_cps, c_abc_max_cps, lv_cps_err, 5, dtc_st_cps,
+            BLOCK(dbc_cps, 13, dtc_rec_p0445__addr, DTC_DESC(DTC_ID_0x25_P0444_P0445_PURGE_VALVE_CIRCUIT), c_abc_inc_cps, c_abc_max_cps, lv_cps_err, 5, dtc_st_cps,
                   dtc_ncpl_2_, 0xFFDF);
         if (conf_diagcp)
-            BLOCK(dbc_sov, 14, dtc_rec_p0448__addr, DTC_DESC(DTC_ID_P0448), c_abc_inc_sov, c_abc_max_sov, lv_cps_err, 14, dtc_st_sov,
+            BLOCK(dbc_sov, 14, dtc_rec_p0448__addr, DTC_DESC(DTC_ID_0x2E_P0447_P0448_VENT_VALVE_CIRCUIT), c_abc_inc_sov, c_abc_max_sov, lv_cps_err, 14, dtc_st_sov,
                   dtc_ncpl_2_, 0xBFFF);
         if (n_32 < 10 || (ZS_U16(lv_inj_pattern) & 0xFF)) {
             AT_LEAST_2(dbc_igc0);
@@ -133,7 +133,7 @@ static unsigned group1(void)
             COIL(2, 5, dbc_igc2, dtc_st_igc2);
             COIL(3, 7, dbc_igc3, dtc_st_igc3);
         }
-        RELAY(dbc_rly_efp, 13, dtc_cond_rly_efp, dtc_rec_p0230__addr, DTC_DESC(DTC_ID_P0230), c_abc_inc_rly_efp, c_abc_max_rly_efp,
+        RELAY(dbc_rly_efp, 13, dtc_cond_rly_efp, dtc_rec_p0230__addr, DTC_DESC(DTC_ID_0x42_P0230_FUEL_PUMP_RELAY), c_abc_inc_rly_efp, c_abc_max_rly_efp,
               lv_ecu_err, 2, dtc_st_rly_efp, dtc_ncpl_4_, 0xFFFB, 0x2000);
     }
     /* the conditions consumed (bit by bit, as the assembly's BCLRs) */
@@ -183,7 +183,7 @@ static void group2(void)
                         result = 2;
                     else if (TST(dtc_cond_s3, 9))
                         result = 4;
-                    UPDATE(dtc_rec_p0032__addr, DTC_DESC(DTC_ID_P0032), c_abc_inc_lsh_up, c_abc_max_lsh_up, lv_lam_lim_1_err, 11,
+                    UPDATE(dtc_rec_p0032__addr, DTC_DESC(DTC_ID_0x1B_P0031_P0032_O2H_B1S1_CIRCUIT), c_abc_inc_lsh_up, c_abc_max_lsh_up, lv_lam_lim_1_err, 11,
                            dtc_st_lsh_up, dtc_ncpl_1_, 0xF7FF);
                 }
             }
@@ -199,7 +199,7 @@ static void group2(void)
                         result = 2;
                     else if (TST(dtc_cond_s3, 11))
                         result = 4;
-                    UPDATE(dtc_rec_p0038__addr, DTC_DESC(DTC_ID_P0038), c_abc_inc_lsh_down, c_abc_max_lsh_down, lv_lam_lim_1_err, 12,
+                    UPDATE(dtc_rec_p0038__addr, DTC_DESC(DTC_ID_0x1C_P0037_P0038_O2H_B1S2_CIRCUIT), c_abc_inc_lsh_down, c_abc_max_lsh_down, lv_lam_lim_1_err, 12,
                            dtc_st_lsh_down, dtc_ncpl_1_, 0xEFFF);
                 }
             }
@@ -221,7 +221,7 @@ static unsigned group3(void)
 
     if (FLAG(lv_cdn_vb_obd1)) {
         if (FLAG(conf_mil_on))
-            RELAY(dbc_mil, 12, dtc_cond_mil, dtc_rec_p0650__addr, DTC_DESC(DTC_ID_P0650), c_abc_inc_mil, c_abc_max_mil, lv_ecu_err, 11,
+            RELAY(dbc_mil, 12, dtc_cond_mil, dtc_rec_p0650__addr, DTC_DESC(DTC_ID_0x4B_P0650_MIL_CIRCUIT), c_abc_inc_mil, c_abc_max_mil, lv_ecu_err, 11,
                   dtc_st_mil, dtc_ncpl_4_, 0xF7FF, 0x1000);
         if (FLAG(lv_conf_imob)) {              /* the MIL's CAN message */
             if (U8(dbc_mil_imob) != 0) {
@@ -231,16 +231,16 @@ static unsigned group3(void)
                 if (!TST(lv_fmy_imob, 8) && FLAG(lv_mil_imob_err) && (U8(dtc_st_imob) & 0x05))
                     result = 0;
                 else
-                    UPDATE(dtc_rec_p0648__addr, DTC_DESC(DTC_ID_P0648), c_abc_inc_mil_imob, c_abc_max_mil_imob, lv_can_bus_off_err, 1,
+                    UPDATE(dtc_rec_p0648__addr, DTC_DESC(DTC_ID_0x51_P0648_IMOB_LAMP), c_abc_inc_mil_imob, c_abc_max_mil_imob, lv_can_bus_off_err, 1,
                            dtc_st_mil_imob, dtc_ncpl_5_, 0xFFFD);
             }
         }
-        RELAY(dbc_rly_fan_l, 10, dtc_cond_fan_l, dtc_rec_p1624__addr, DTC_DESC(DTC_ID_P1624), c_abc_inc_rly_fan_l, c_abc_max_rly_fan_l,
+        RELAY(dbc_rly_fan_l, 10, dtc_cond_fan_l, dtc_rec_p1624__addr, DTC_DESC(DTC_ID_0x52_P1624), c_abc_inc_rly_fan_l, c_abc_max_rly_fan_l,
               lv_can_bus_off_err, 2, dtc_st_rly_fan_l, dtc_ncpl_5_, 0xFFFB, 0x0400);
-        RELAY(dbc_rly_fan_h, 9, dtc_cond_fan_h, dtc_rec_p1625__addr, DTC_DESC(DTC_ID_P1625), c_abc_inc_rly_fan_h, c_abc_max_rly_fan_h,
+        RELAY(dbc_rly_fan_h, 9, dtc_cond_fan_h, dtc_rec_p1625__addr, DTC_DESC(DTC_ID_0x53_P1625), c_abc_inc_rly_fan_h, c_abc_max_rly_fan_h,
               lv_can_bus_off_err, 3, dtc_st_rly_fan_h, dtc_ncpl_5_, 0xFFF7, 0x0200);
         if (FLAG(lv_conf_acc))
-            RELAY(dbc_rly_ac, 14, dtc_cond_rly_ac, dtc_rec_p1545__addr, DTC_DESC(DTC_ID_P1545), c_abc_inc_rly_accout, c_abc_max_rly_accout,
+            RELAY(dbc_rly_ac, 14, dtc_cond_rly_ac, dtc_rec_p1545__addr, DTC_DESC(DTC_ID_0x41_P1545), c_abc_inc_rly_accout, c_abc_max_rly_accout,
                   lv_ecu_err, 1, dtc_st_rly_ac, dtc_ncpl_4_, 0xFFFD, 0x4000);
     }
     /* the conditions consumed (bit by bit, as the assembly's BCLRs) */
@@ -296,8 +296,8 @@ void Diag_DTC_ISA(void)
     if (FLAG(lv_igk) && FLAG(lv_cdn_vb_obd1)) {
         if (Get_IP_Word_2D_Table_DWord_YByte(IP2D(ip2d_isapwm_min_diag__near), vb) < isapwm_isa
             && Get_IP_Word_2D_Table_DWord_YByte(IP2D(ip2d_isapwm_max_diag__near), vb) > isapwm_isa) {
-            ISA(dbc_isa_1, 8, res_isa_1, dtc_rec_isa_1__addr, DTC_DESC(DTC_ID_ISA_1), c_abc_inc_isa_1, c_abc_max_isa_1, 13, dtc_done_isa_1, 0xDFFF);
-            ISA(dbc_isa_2, 10, res_isa_2, dtc_rec_isa_2__addr, DTC_DESC(DTC_ID_ISA_2), c_abc_inc_isa_2, c_abc_max_isa_2, 14, dtc_done_isa_2, 0xBFFF);
+            ISA(dbc_isa_1, 8, res_isa_1, dtc_rec_isa_1__addr, DTC_DESC(DTC_ID_0x3D_P1505_P1506_ISA_1), c_abc_inc_isa_1, c_abc_max_isa_1, 13, dtc_done_isa_1, 0xDFFF);
+            ISA(dbc_isa_2, 10, res_isa_2, dtc_rec_isa_2__addr, DTC_DESC(DTC_ID_0x3E_P1507_P1508_ISA_2), c_abc_inc_isa_2, c_abc_max_isa_2, 14, dtc_done_isa_2, 0xBFFF);
         } else {
             if (U8(dbc_isa_1) <= c_t_dly_psd_isa)
                 U8(dbc_isa_1) = c_t_dly_psd_isa;

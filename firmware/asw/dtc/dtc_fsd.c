@@ -34,7 +34,7 @@ void Diag_DTC_TCO_Lam(void)
 {
     if (TST(lv_inh_fsd_cp, 8))
         result = 8;
-    UPDATE(DTC_Update_Immediate, dtc_rec_tco_lam__addr, DTC_DESC(DTC_ID_TCO_LAM), lam_err, 1, dtc_done_tco_lam, ncpl_1, 0xFFFD);
+    UPDATE(DTC_Update_Immediate, dtc_rec_tco_lam__addr, DTC_DESC(DTC_ID_0x11_P0125_TCO_LAM), lam_err, 1, dtc_done_tco_lam, ncpl_1, 0xFFFD);
 }
 
 void Diag_Cat_Eff_SetDTC(void)
@@ -42,7 +42,7 @@ void Diag_Cat_Eff_SetDTC(void)
     if (TST(lv_inh_fsd_cp, 10))
         result = 2;
     if (!held)
-        UPDATE(DTC_Update_Immediate, dtc_rec_o2_1__addr, DTC_DESC(DTC_ID_O2_1), cps_err, 2, dtc_done_o2_1, ncpl_2, 0xFFFB);
+        UPDATE(DTC_Update_Immediate, dtc_rec_o2_1__addr, DTC_DESC(DTC_ID_0x22_P0139_O2_1), cps_err, 2, dtc_done_o2_1, ncpl_2, 0xFFFB);
 }
 
 /* the purge flow DTC, and with it the coupled lambda DTC (0D23CH) */
@@ -54,7 +54,7 @@ void Diag_CP_FSD_SetDTC(void)
         result = 8;
     if (held)
         return;
-    UPDATE(DTC_Update_Imm_V2, dtc_rec_o2_2__addr, DTC_DESC(DTC_ID_O2_2), cps_err, 3, dtc_done_o2_2, ncpl_2, 0xFFF7);
+    UPDATE(DTC_Update_Imm_V2, dtc_rec_o2_2__addr, DTC_DESC(DTC_ID_0x23_O2_2), cps_err, 3, dtc_done_o2_2, ncpl_2, 0xFFF7);
     if (fault) {
         if ((ncpl_2 & 8) || !TST(cps_err, 3))
             return;
@@ -62,7 +62,7 @@ void Diag_CP_FSD_SetDTC(void)
     } else if ((ncpl_1 & 0x200) || TST(lam_err, 9) || (ncpl_2 & 8) || TST(cps_err, 3)) {
         return;
     }
-    UPDATE(DTC_Update_Immediate, dtc_rec_p0140__addr, DTC_DESC(DTC_ID_P0140), lam_err, 10, dtc_done_p0140, ncpl_1, 0xFBFF);
+    UPDATE(DTC_Update_Immediate, dtc_rec_p0140__addr, DTC_DESC(DTC_ID_0x1A_P0140_O2_B1S2_NO_ACTIVITY), lam_err, 10, dtc_done_p0140, ncpl_1, 0xFBFF);
 }
 
 void Diag_DTC_Cat_Eff(void)
@@ -71,7 +71,7 @@ void Diag_DTC_Cat_Eff(void)
         result = 2;
     if (held)
         return;
-    UPDATE(DTC_Update_Immediate, dtc_rec_cat_eff__addr, DTC_DESC(DTC_ID_CAT_EFF), lam_err, 15, dtc_done_cat_eff, ncpl_1, 0x7FFF);
+    UPDATE(DTC_Update_Immediate, dtc_rec_cat_eff__addr, DTC_DESC(DTC_ID_0x1F_P0420_CAT_EFF), lam_err, 15, dtc_done_cat_eff, ncpl_1, 0x7FFF);
     if (ZS_U8(sum_obd_diag_ram_sum_cat_eff_1_diag) != 0xFF)
         ZS_U8(sum_obd_diag_ram_sum_cat_eff_1_diag)++;
 }
@@ -81,7 +81,7 @@ void Diag_DTC_O2_0(void)
     if (TST(lv_act_diagcps, 9))
         result = 8;
     if (!held)
-        UPDATE(DTC_Update_Immediate, dtc_rec_o2_0__addr, DTC_DESC(DTC_ID_O2_0), cps_err, 1, dtc_done_o2_0, ncpl_2, 0xFFFD);
+        UPDATE(DTC_Update_Immediate, dtc_rec_o2_0__addr, DTC_DESC(DTC_ID_0x21_P0133_O2_0), cps_err, 1, dtc_done_o2_0, ncpl_2, 0xFFFD);
 }
 
 void Diag_DTC_P1134(void)
@@ -89,7 +89,7 @@ void Diag_DTC_P1134(void)
     if (TST(lv_act_diagcps, 10))
         result = 8;
     if (!held)
-        UPDATE(DTC_Update_Immediate, dtc_rec_p1134__addr, DTC_DESC(DTC_ID_P1134), cps_err, 0, dtc_done_p1134, ncpl_2, 0xFFFE);
+        UPDATE(DTC_Update_Immediate, dtc_rec_p1134__addr, DTC_DESC(DTC_ID_0x20_P1134_O2_B1S1_TRANSITION), cps_err, 0, dtc_done_p1134, ncpl_2, 0xFFFE);
 }
 
 void Diag_DTC_O2H_0(void)
@@ -97,7 +97,7 @@ void Diag_DTC_O2H_0(void)
     if (TST(lv_act_diagcps, 12))
         result = 8;
     if (!held)
-        UPDATE(DTC_Update_Immediate, dtc_rec_o2h_0__addr, DTC_DESC(DTC_ID_O2H_0), lam_err, 13, dtc_done_o2h_0, ncpl_1, 0xDFFF);
+        UPDATE(DTC_Update_Immediate, dtc_rec_o2h_0__addr, DTC_DESC(DTC_ID_0x1D_P0030_O2H_0), lam_err, 13, dtc_done_o2h_0, ncpl_1, 0xDFFF);
 }
 
 void Diag_DTC_O2H_1(void)
@@ -105,7 +105,7 @@ void Diag_DTC_O2H_1(void)
     if (FLAG(lsh_down_obd2_err))
         result = 8;
     if (!held)
-        UPDATE(DTC_Update_Immediate, dtc_rec_o2h_1__addr, DTC_DESC(DTC_ID_O2H_1), lam_err, 14, dtc_done_o2h_1, ncpl_1, 0xBFFF);
+        UPDATE(DTC_Update_Immediate, dtc_rec_o2h_1__addr, DTC_DESC(DTC_ID_0x1E_P0036_O2H_1), lam_err, 14, dtc_done_o2h_1, ncpl_1, 0xBFFF);
 }
 
 void Diag_DTC_FSD(void)
@@ -116,6 +116,6 @@ void Diag_DTC_FSD(void)
         result = 2;
     if (held)
         return;
-    UPDATE(DTC_Update_Immediate, dtc_rec_fsd__addr, DTC_DESC(DTC_ID_FSD), cps_err, 4, dtc_done_fsd, ncpl_2, 0xFFEF);
+    UPDATE(DTC_Update_Immediate, dtc_rec_fsd__addr, DTC_DESC(DTC_ID_0x24_P0171_P0172_FSD), cps_err, 4, dtc_done_fsd, ncpl_2, 0xFFEF);
     DTC_Status_Proc_3(0x24);
 }

@@ -21,7 +21,7 @@ void Init_TCO_Sub(void) __asm__("INIT_TCO_SUB");
 
 static void dtc_d194(void)
 {
-    DTC_Update_Imm_V2(dtc_rec_tia_tco__addr, DTC_DESC(DTC_ID_TIA_TCO));
+    DTC_Update_Imm_V2(dtc_rec_tia_tco__addr, DTC_DESC(DTC_ID_0x0E_TIA_TCO));
     PUTFLAG(TST(dtc_status_work, 6), lv_tco_stuck_rng_err);
     if (ZS_U8(dtc_done_tia_tco) & 0x20)
         grp &= 0xBFFF;
@@ -72,7 +72,7 @@ void Diag_DTC_TCO_Rat(void)
     if (!FLAG(lv_tco_stuck_rng_err))
         return;
     ZS_U8(dtc_test_result) = 2;
-    DTC_Update_Immediate(dtc_rec_tco_rat__addr, DTC_DESC(DTC_ID_TCO_RAT));
+    DTC_Update_Immediate(dtc_rec_tco_rat__addr, DTC_DESC(DTC_ID_0x0F_P0116_TCO_RAT));
     _putbit(TST(dtc_status_work, 6), lv_cam_err, 15);
     if (ZS_U8(dtc_done_tco_rat) & 0x20)
         grp &= 0x7FFF;

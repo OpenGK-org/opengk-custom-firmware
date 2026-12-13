@@ -38,7 +38,7 @@ void Reset_Crk_Sync_Err(void)
 
 static void dtc(void)
 {
-    DTC_Update_Immediate(dtc_rec_crk__addr, DTC_DESC(DTC_ID_CRK));
+    DTC_Update_Immediate(dtc_rec_crk__addr, DTC_DESC(DTC_ID_0x05_P0335_CRK));
     PUTFLAG(TST(dtc_status_work, 6), lv_crk_err);
     if (ZS_U8(dtc_done_crk) & 0x20)
         ZS_U16(dtc_ncpl_0_) &= 0xFFDF;

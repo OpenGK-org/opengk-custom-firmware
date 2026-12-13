@@ -82,7 +82,7 @@ void Diag_IVVT_Elec_Slv(void)
 
 static void dtc(void)
 {
-    DTC_Update_Debounced(dtc_rec_slv_ivvt__addr, DTC_DESC(DTC_ID_SLV_IVVT), c_abc_inc_slv_ivvt, c_abc_max_slv_ivvt);
+    DTC_Update_Debounced(dtc_rec_slv_ivvt__addr, DTC_DESC(DTC_ID_0x62_P0076_P0077_SLV_IVVT), c_abc_inc_slv_ivvt, c_abc_max_slv_ivvt);
     _putbit(TST(dtc_status_work, 6), lv_acp_err, 2);
     if (ZS_U8(dtc_done_slv_ivvt) & 0x20)
         ZS_U16(dtc_ncpl_6_) &= 0xFFFB;

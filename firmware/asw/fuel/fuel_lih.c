@@ -35,7 +35,7 @@ static void ecu_dtc(void)
 {
     if (FLAG(lv_ecu_err)) {
         ZS_U8(dtc_ecu_flags) |= 0x20;
-        DTC_Update_Status_MIL(dtc_rec_p0605__addr, DTC_DESC(DTC_ID_P0605));
+        DTC_Update_Status_MIL(dtc_rec_p0605__addr, DTC_DESC(DTC_ID_0x43_P0605_ECU_ROM));
     }
 }
 

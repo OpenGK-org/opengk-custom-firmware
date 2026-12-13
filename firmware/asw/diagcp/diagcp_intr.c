@@ -92,7 +92,7 @@ void _near DiagCP_SetFaultState(unsigned char r) __asm__("DIAGCP_SETFAULTSTATE")
 /* the leak DTCs: record, DTC table entry, the bit for lv_cps_err and the group;
    TRIP the record's trip counter (+0CH, dtc_debounced.c) */
 #define REC(k)  (dtc_rec_cp_0__addr + 14U * (k))
-#define DTC(k)  (DTC_DESC(DTC_ID_CP_0) + 0x16U * (k))
+#define DTC(k)  (DTC_DESC(DTC_ID_0x2A_P0456_CP_0) + 0x16U * (k))
 #define LEAK_BIT(k) (0x400U << (k))
 #define TRIP(k) (*(volatile unsigned char *)(REC(k) + 12U))     /* dtc_trip_cp_0 ... _3 */
 #define OTHERS(k) (0x3C00U & ~LEAK_BIT(k))
@@ -463,7 +463,7 @@ void _near DiagCP_St5(void)
         ZS_U8(abc_cps_mecha) = c_abc_max_cps_mecha;
         dtp_dif_cor_mod_6_sword = dtp_mv;
         ZS_U8(dtc_test_result) = 8;
-        upd(dtc_rec_cp_4__addr, DTC_DESC(DTC_ID_CP_4), 0x40);
+        upd(dtc_rec_cp_4__addr, DTC_DESC(DTC_ID_0x26_P0441_CP_4), 0x40);
         NENA &= 0xC3FF;
         intr_state_diagcp |= 0x4000;
         _putbit(1, NOK, 13);
@@ -483,7 +483,7 @@ void _near DiagCP_St5(void)
     if (diagcp_mdl_bas > c_diagcp_mdl_bas_min)
         _putbit(1, NOK, 2);
     dtp_dif_cor_mod_6_sword = dtp_mv;
-    upd(dtc_rec_cp_4__addr, DTC_DESC(DTC_ID_CP_4), 0x40);
+    upd(dtc_rec_cp_4__addr, DTC_DESC(DTC_ID_0x26_P0441_CP_4), 0x40);
     M06 &= 0xFFBF;
     stop();
     _putbit(1, NOK, 14);

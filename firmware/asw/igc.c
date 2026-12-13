@@ -35,7 +35,7 @@ static void dtc(unsigned k)
 {
     unsigned rec = dtc_rec_p0351__addr + 0x0EU * k;
 
-    DTC_Update_Debounced(rec, DTC_DESC(DTC_ID_P0351) + 0x16U * k, c_abc_inc_igc, c_abc_max_igc);
+    DTC_Update_Debounced(rec, DTC_DESC(DTC_ID_0x34_P0351_COIL_A) + 0x16U * k, c_abc_inc_igc, c_abc_max_igc);
     /* one bit (BMOV) as the assembly, not a read-modify-write of the word */
     switch (k) {
     case 0: PUTFLAG(TST(dtc_status_work, 6), lv_dur_igc_0_err); break;

@@ -69,7 +69,7 @@ void Calc_ISA_CatHeat(void)
 
 static void dtc_high(void)
 {
-    DTC_Update_Debounced(dtc_rec_isapwm_h__addr, DTC_DESC(DTC_ID_ISAPWM_H), c_abc_inc_isapwm_h, c_abc_max_isapwm_h);
+    DTC_Update_Debounced(dtc_rec_isapwm_h__addr, DTC_DESC(DTC_ID_0x40_P0507_ISAPWM_H), c_abc_inc_isapwm_h, c_abc_max_isapwm_h);
     PUTFLAG(TST(dtc_status_work, 6), lv_isapwm_h_err);
     if (ZS_U8(dtc_done_isapwm_h) & 0x20)
         ZS_U16(dtc_ncpl_4_) &= 0xFFFE;
@@ -77,7 +77,7 @@ static void dtc_high(void)
 
 static void dtc_low(void)
 {
-    DTC_Update_Debounced(dtc_rec_isapwm_l__addr, DTC_DESC(DTC_ID_ISAPWM_L), c_abc_inc_isapwm_l, c_abc_max_isapwm_l);
+    DTC_Update_Debounced(dtc_rec_isapwm_l__addr, DTC_DESC(DTC_ID_0x3F_P0506_ISAPWM_L), c_abc_inc_isapwm_l, c_abc_max_isapwm_l);
     PUTFLAG(TST(dtc_status_work, 6), lv_isapwm_l_err);
     if (ZS_U8(dtc_done_isapwm_l) & 0x20)
         ZS_U16(dtc_ncpl_3_) &= 0x7FFF;

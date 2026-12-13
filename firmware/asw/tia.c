@@ -23,7 +23,7 @@
 /* the range DTC (P0110 family, record 0D15CH) with the result set before */
 static void tia_dtc(void)
 {
-    DTC_Update_Debounced(dtc_rec_tia__addr, DTC_DESC(DTC_ID_TIA), c_abc_inc_tia, c_abc_max_tia);
+    DTC_Update_Debounced(dtc_rec_tia__addr, DTC_DESC(DTC_ID_0x0A_P0112_P0113_TIA), c_abc_inc_tia, c_abc_max_tia);
     PUTFLAG(TST(dtc_status_work, 6), lv_tia_err);
     if (ZS_U8(dtc_done_tia) & 0x20)
         ZS_U16(dtc_ncpl_0_) &= 0xFBFF;
@@ -131,7 +131,7 @@ void _near Acq_TIA_Mes(void)
             r = 8;
     }
     ZS_U8(dtc_test_result) = r;
-    DTC_Update_Debounced(dtc_rec_tia_plaus_diag__addr, DTC_DESC(DTC_ID_TIA_PLAUS_DIAG), c_abc_inc_tia_plaus_diag, c_abc_max_tia_plaus_diag);
+    DTC_Update_Debounced(dtc_rec_tia_plaus_diag__addr, DTC_DESC(DTC_ID_0x0B_P0111_TIA_PLAUS_DIAG), c_abc_inc_tia_plaus_diag, c_abc_max_tia_plaus_diag);
     PUTFLAG(TST(dtc_status_work, 6), lv_tia_plaus_err);
     if (ZS_U8(dtc_done_tia_plaus_diag) & 0x20)
         ZS_U16(dtc_ncpl_0_) &= 0xF7FF;
