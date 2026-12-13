@@ -73,14 +73,14 @@ unsigned char KWP_IO_Execute_Option(unsigned id, const unsigned char *d)
 
     if (MSG_LEN != 4)
         return LEN;
-    if ((unsigned char)id != 0x95 && (unsigned char)id != 0x96)
+    if ((unsigned char)id != KWP_IOCLID_0x95_PURGE_EOL_TEST && (unsigned char)id != KWP_IOCLID_0x96_CVVT_DIAG)
         return RANGE;
     c = *d;
     if ((c & 0xFE) || !(c & 1))
         return RANGE;
     if (!IGN || STAND)
         return COND;
-    if ((unsigned char)id == 0x95)
+    if ((unsigned char)id == KWP_IOCLID_0x95_PURGE_EOL_TEST)
         eol_state_diagcp = 1;
     else
         PUTFLAG(1, lv_ivvt_diag_ext_adj);
@@ -106,31 +106,31 @@ unsigned char KWP_IO_Execute_Option(unsigned id, const unsigned char *d)
 static unsigned char outputs(unsigned char id, const unsigned char *d)
 {
     switch (id) {
-    case 0x10:
+    case KWP_IOCLID_0x10_MIL:
         if (!FLAG(conf_mil_on))
             return RANGE;
         OUT_REQ(state_out_req, 6);
-    case 0x11:
+    case KWP_IOCLID_0x11_CANISTER_CLOSE_VALVE:
         OUT_REQ(lv_maf_trim, 12);
-    case 0x12:
+    case KWP_IOCLID_0x12_FUEL_PUMP_RELAY:
         PAIR_REQ(14, 13);
-    case 0x13:
+    case KWP_IOCLID_0x13_AC_COMPRESSOR_RELAY:
         if (!FLAG(lv_conf_acc))
             return RANGE;
         OUT_REQ(state_out_req, 2);
-    case 0x14:
+    case KWP_IOCLID_0x14_FUEL_PUMP_CONTROL:
         PAIR_REQ(13, 14);
-    case 0x15:
+    case KWP_IOCLID_0x15_IMMOBILISER_LAMP:
         if (!FLAG(lv_conf_imob))
             return RANGE;
         OUT_REQ(state_out_req, 10);
-    case 0x16:
+    case KWP_IOCLID_0x16_CANISTER_CLOSE_LOCK:
         OUT_REQ(state_out_req, 9);
-    case 0x1A:
+    case KWP_IOCLID_0x1A_FAN_RELAY_HIGH:
         OUT_REQ(state_out_req, 3);
-    case 0x1B:
+    case KWP_IOCLID_0x1B_FAN_RELAY_LOW:
         OUT_REQ(state_out_req, 1);
-    case 0x1C:                                  /* the main relay */
+    case KWP_IOCLID_0x1C_MAIN_RELAY:
         if (!IGN || !STAND)
             return COND;
         if (*d) {
@@ -140,25 +140,25 @@ static unsigned char outputs(unsigned char id, const unsigned char *d)
             _putbit(0, state_out_req, 0);
         }
         return OK;
-    case 0x20:
+    case KWP_IOCLID_0x20_PURGE_VALVE:
         if (conf_cp == 0)
             return RANGE;
         OUT_REQ(state_out_req, 8);
-    case 0x23:
+    case KWP_IOCLID_0x23_IDLE_ACTUATOR:
         OUT_REQ(state_out_req, 7);
-    case 0x24:
+    case KWP_IOCLID_0x24_CVVT_VALVE:
         OUT_REQ(state_out_req, 11);
-    case 0x31:
+    case KWP_IOCLID_0x31_COIL_1_4:
         OUT_REQ(lv_maf_trim, 10);
-    case 0x32:
+    case KWP_IOCLID_0x32_COIL_2_3:
         OUT_REQ(lv_maf_trim, 11);
-    case 0x39:
+    case KWP_IOCLID_0x39_INJECTOR_1:
         INH_REQ(0x01);
-    case 0x3A:
+    case KWP_IOCLID_0x3A_INJECTOR_2:
         INH_REQ(0x08);
-    case 0x3B:
+    case KWP_IOCLID_0x3B_INJECTOR_3:
         INH_REQ(0x02);
-    case 0x3C:
+    case KWP_IOCLID_0x3C_INJECTOR_4:
         INH_REQ(0x04);
     default:
         return RANGE + 1;                       /* not an output test */
@@ -175,7 +175,7 @@ unsigned char KWP_IO_Short_Term_Adj(unsigned id, const unsigned char *d)
     if (r != RANGE + 1)
         return r;
     switch (i) {
-    case 0x70:                                  /* all injection times */
+    case KWP_IOCLID_0x70_INJ_TIME_ALL:
         if (!IGN)
             return COND;
         _putbit(1, lv_asr_req, 3);
@@ -185,22 +185,22 @@ unsigned char KWP_IO_Short_Term_Adj(unsigned id, const unsigned char *d)
         ti_as_2_ = r;
         ti_as_3_ = r;
         return OK;
-    case 0x71:
-    case 0x72:
-    case 0x73:
-    case 0x74:                                  /* one cylinder's */
+    case KWP_IOCLID_0x71_INJ_TIME_SLOT_0:
+    case KWP_IOCLID_0x72_INJ_TIME_SLOT_1:
+    case KWP_IOCLID_0x73_INJ_TIME_SLOT_2:
+    case KWP_IOCLID_0x74_INJ_TIME_SLOT_3:
         if (!IGN)
             return COND;
         _putbit(1, lv_asr_req, 3);
         ((unsigned char *)(ti_as_0___addr - 0x71U))[i] = *d;      /* ti_as_0_.. by the id */
         return OK;
-    case 0x79:
+    case KWP_IOCLID_0x79_INJ_START:
         if (!IGN)
             return COND;
         _putbit(1, lv_asr_req, 3);
         soi_as = *d;
         return OK;
-    case 0x7A:
+    case KWP_IOCLID_0x7A_INJ_INHIBIT_MASK:
         if (!IGN)
             return COND;
         _putbit(1, lv_asr_req, 3);
@@ -208,13 +208,13 @@ unsigned char KWP_IO_Short_Term_Adj(unsigned id, const unsigned char *d)
         inh_iv_as = *d;
         ZS_U8(msk_inj_cyl_ok) = inh_iv_as | ZS_U8(imob_inj_cut);
         return OK;
-    case 0x8F:
+    case KWP_IOCLID_0x8F_IDLE_ACTUATOR_POS:
         if (!IGN)
             return COND;
         PUTFLAG(1, lv_opg_sp_isa_ext_adj);
         ZS_U16(opg_sp_isa_ext_adj) = *d;
         return OK;
-    case 0x90:                                  /* idle injection offset */
+    case KWP_IOCLID_0x90_IDLE_CO_ADJUST:
         if (FLAG(conf_lam_fitted))
             return RANGE;
         if (!IGN || !IDLE || vs != 0 || tco <= c_tco_min_co_is
@@ -230,7 +230,7 @@ unsigned char KWP_IO_Short_Term_Adj(unsigned id, const unsigned char *d)
                 ti_co_is = 0x1FC;
         }
         return OK;
-    case 0x91:                                  /* idle speed offset */
+    case KWP_IOCLID_0x91_IDLE_SPEED_ADJUST:
         if (!IGN || !IDLE || tco <= c_tco_min_n_asa)
             return COND;
         if (*d == 0)
@@ -238,7 +238,7 @@ unsigned char KWP_IO_Short_Term_Adj(unsigned id, const unsigned char *d)
         else
             n_sp_is_adj_asa = Sat_Add_U8(n_sp_is_adj_asa, 1);
         return OK;
-    case 0xA0:
+    case KWP_IOCLID_0xA0_DTC_MEMORY_SELECT:
         if (!IGN)
             return COND;
         if (*d == 0)
@@ -267,7 +267,7 @@ unsigned char KWP_IO_Short_Term_Adj(unsigned id, const unsigned char *d)
 unsigned char KWP_IO_Long_Term_Adj(unsigned id, const unsigned char *d)
 {
     switch ((unsigned char)id) {
-    case 0x90:
+    case KWP_IOCLID_0x90_IDLE_CO_ADJUST:
         if (FLAG(conf_lam_fitted))
             return RANGE;
         if (MSG_LEN != 3)
@@ -276,18 +276,18 @@ unsigned char KWP_IO_Long_Term_Adj(unsigned id, const unsigned char *d)
             return COND;
         ZS_U16(ti_co_is_save) = ti_co_is;
         return OK;
-    case 0x91:
+    case KWP_IOCLID_0x91_IDLE_SPEED_ADJUST:
         if (MSG_LEN != 3)
             return LEN;
         if (!IGN || !IDLE || tco <= c_tco_min_n_asa)
             return COND;
         ZS_U8(n_sp_is_adj_asa_save) = n_sp_is_adj_asa;
         return OK;
-    case 0x40:
+    case KWP_IOCLID_0x40_TCU_CODING:
         DO_REQ(Reset_Conf_TCU());
-    case 0x41:
+    case KWP_IOCLID_0x41_TCS_CODING:
         DO_REQ(Reset_Conf_TCS());
-    case 0x42:
+    case KWP_IOCLID_0x42_VS_SOURCE:
         if (MSG_LEN != 4)
             return LEN;
         if (!IGN || c_conf_vs == 0)

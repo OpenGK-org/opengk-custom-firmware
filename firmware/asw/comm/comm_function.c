@@ -39,7 +39,7 @@ void _near KWP_App_SubFn_8_case(unsigned char id) __asm__("KWP_APP_SUBFN_8_CASE"
 void _near KWP_App_SubFn_reject_NRC12(void) __asm__("KWP_APP_SUBFN_REJECT_NRC12");
 void _near ClrBits_kwp_comms_flags(void) __asm__("CLRBITS_KWP_COMMS_FLAGS");
 void _near KWP_App_SID_reject_NRC11(void) __asm__("KWP_APP_SID_REJECT_NRC11");
-#define ARM(n) void _near KWP_App_SID_##n##_case(unsigned char *p) __asm__("KWP_APP_SID_" #n "_CASE");
+#define ARM(n) void _near KWP_App_Routine_##n##_case(unsigned char *p) __asm__("KWP_APP_ROUTINE_" #n "_CASE");
 ARM(12) ARM(13) ARM(14) ARM(15) ARM(16) ARM(17) ARM(18) ARM(19)
 ARM(1A) ARM(1B) ARM(1C) ARM(1D) ARM(1E) ARM(20) ARM(21)
 
@@ -127,6 +127,8 @@ void _near KWP_App_SID_reject_NRC11(void)
     tail();
 }
 
+#define FIRST_ROUTINE KWP_ROUTINE_0x12_IMMO_STATUS_1
+
 void KWP_SID31_StartRoutineByLocalId(void)
 {
     unsigned char *p = REQ;
@@ -136,22 +138,22 @@ void KWP_SID31_StartRoutineByLocalId(void)
         ClrBits_kwp_comms_flags();
         return;
     }
-    switch ((unsigned char)(*p++ - 0x12)) {
-    case 0x00: KWP_App_SID_12_case(p); break;
-    case 0x01: KWP_App_SID_13_case(p); break;
-    case 0x02: KWP_App_SID_14_case(p); break;
-    case 0x03: KWP_App_SID_15_case(p); break;
-    case 0x04: KWP_App_SID_16_case(p); break;
-    case 0x05: KWP_App_SID_17_case(p); break;
-    case 0x06: KWP_App_SID_18_case(p); break;
-    case 0x07: KWP_App_SID_19_case(p); break;
-    case 0x08: KWP_App_SID_1A_case(p); break;
-    case 0x09: KWP_App_SID_1B_case(p); break;
-    case 0x0A: KWP_App_SID_1C_case(p); break;
-    case 0x0B: KWP_App_SID_1D_case(p); break;
-    case 0x0C: KWP_App_SID_1E_case(p); break;
-    case 0x0E: KWP_App_SID_20_case(p); break;
-    case 0x0F: KWP_App_SID_21_case(p); break;
+    switch ((unsigned char)(*p++ - FIRST_ROUTINE)) {      /* as the assembly: the routine less 12H */
+    case KWP_ROUTINE_0x12_IMMO_STATUS_1 - FIRST_ROUTINE: KWP_App_Routine_12_case(p); break;
+    case KWP_ROUTINE_0x13_IMMO_STATUS_2 - FIRST_ROUTINE: KWP_App_Routine_13_case(p); break;
+    case KWP_ROUTINE_0x14_IMMO_STATUS_3 - FIRST_ROUTINE: KWP_App_Routine_14_case(p); break;
+    case KWP_ROUTINE_0x15_IMMO_STATUS_4 - FIRST_ROUTINE: KWP_App_Routine_15_case(p); break;
+    case KWP_ROUTINE_0x16_IMMO_PIN_1 - FIRST_ROUTINE: KWP_App_Routine_16_case(p); break;
+    case KWP_ROUTINE_0x17_IMMO_PIN_2 - FIRST_ROUTINE: KWP_App_Routine_17_case(p); break;
+    case KWP_ROUTINE_0x18_IMMO_PIN_3 - FIRST_ROUTINE: KWP_App_Routine_18_case(p); break;
+    case KWP_ROUTINE_0x19_IMMO_PIN_4 - FIRST_ROUTINE: KWP_App_Routine_19_case(p); break;
+    case KWP_ROUTINE_0x1A_IMMO_SEED - FIRST_ROUTINE: KWP_App_Routine_1A_case(p); break;
+    case KWP_ROUTINE_0x1B_IMMO_LEARN_KEY_1 - FIRST_ROUTINE: KWP_App_Routine_1B_case(p); break;
+    case KWP_ROUTINE_0x1C_IMMO_LEARN_KEY_2 - FIRST_ROUTINE: KWP_App_Routine_1C_case(p); break;
+    case KWP_ROUTINE_0x1D_IMMO_LEARN_KEY_3 - FIRST_ROUTINE: KWP_App_Routine_1D_case(p); break;
+    case KWP_ROUTINE_0x1E_IMMO_LEARN_KEY_4 - FIRST_ROUTINE: KWP_App_Routine_1E_case(p); break;
+    case KWP_ROUTINE_0x20_IMMO_RESET - FIRST_ROUTINE: KWP_App_Routine_20_case(p); break;
+    case KWP_ROUTINE_0x21_IMMO_21 - FIRST_ROUTINE: KWP_App_Routine_21_case(p); break;
     default:
         KWP_App_SID_reject_NRC11();
         return;
@@ -190,7 +192,7 @@ static void answer(unsigned char *p)
 
 /* ---- the immobiliser's status ---- */
 
-void _near KWP_App_SID_12_case(unsigned char *p)
+void _near KWP_App_Routine_12_case(unsigned char *p)
 {
     if (LEN != 2) {
         bad_len();
@@ -203,7 +205,7 @@ void _near KWP_App_SID_12_case(unsigned char *p)
     NRC = 0;
 }
 
-void _near KWP_App_SID_13_case(unsigned char *p)
+void _near KWP_App_Routine_13_case(unsigned char *p)
 {
     if (LEN != 2) {
         bad_len();
@@ -218,7 +220,7 @@ void _near KWP_App_SID_13_case(unsigned char *p)
     NRC = 0;
 }
 
-void _near KWP_App_SID_14_case(unsigned char *p)
+void _near KWP_App_Routine_14_case(unsigned char *p)
 {
     if (LEN != 2) {
         bad_len();
@@ -233,7 +235,7 @@ void _near KWP_App_SID_14_case(unsigned char *p)
     NRC = 0;
 }
 
-void _near KWP_App_SID_15_case(unsigned char *p)
+void _near KWP_App_Routine_15_case(unsigned char *p)
 {
     if (LEN != 2) {
         bad_len();
@@ -254,7 +256,7 @@ void _near KWP_App_SID_15_case(unsigned char *p)
 
 /* ---- the PIN code ---- */
 
-void _near KWP_App_SID_16_case(unsigned char *p)
+void _near KWP_App_Routine_16_case(unsigned char *p)
 {
     if (LEN != 2) {
         bad_len();
@@ -280,7 +282,7 @@ void _near KWP_App_SID_16_case(unsigned char *p)
     _putbit(0, lv_fmy_imob, 2);
 }
 
-void _near KWP_App_SID_17_case(unsigned char *p)
+void _near KWP_App_Routine_17_case(unsigned char *p)
 {
     if (LEN != 4) {
         bad_len();
@@ -294,7 +296,7 @@ void _near KWP_App_SID_17_case(unsigned char *p)
     NRC = 0;
 }
 
-void _near KWP_App_SID_18_case(unsigned char *p)
+void _near KWP_App_Routine_18_case(unsigned char *p)
 {
     unsigned v;
 
@@ -334,7 +336,7 @@ void _near KWP_App_SID_18_case(unsigned char *p)
     U8(state_lih_imob) = 0;
 }
 
-void _near KWP_App_SID_19_case(unsigned char *p)
+void _near KWP_App_Routine_19_case(unsigned char *p)
 {
     if (LEN != 3) {
         bad_len();
@@ -361,7 +363,7 @@ void _near KWP_App_SID_19_case(unsigned char *p)
 
 #define SEED ((unsigned char *)q_imob_seed_material__addr)   /* 0CA1EH: 9 bytes, to imob_mac1 (0CA26H) */
 
-void _near KWP_App_SID_1A_case(unsigned char *p)
+void _near KWP_App_Routine_1A_case(unsigned char *p)
 {
     unsigned char i;
 
@@ -495,29 +497,29 @@ static void learn(unsigned char *p, unsigned char k)
     U8(imob_key_wr_done) = 0;
 }
 
-void _near KWP_App_SID_1B_case(unsigned char *p)
+void _near KWP_App_Routine_1B_case(unsigned char *p)
 {
     learn(p, 0);
 }
 
-void _near KWP_App_SID_1C_case(unsigned char *p)
+void _near KWP_App_Routine_1C_case(unsigned char *p)
 {
     learn(p, 1);
 }
 
-void _near KWP_App_SID_1D_case(unsigned char *p)
+void _near KWP_App_Routine_1D_case(unsigned char *p)
 {
     learn(p, 2);
 }
 
-void _near KWP_App_SID_1E_case(unsigned char *p)
+void _near KWP_App_Routine_1E_case(unsigned char *p)
 {
     learn(p, 3);
 }
 
 /* ---- the reset ---- */
 
-void _near KWP_App_SID_20_case(unsigned char *p)
+void _near KWP_App_Routine_20_case(unsigned char *p)
 {
     unsigned char i;
 
@@ -549,7 +551,7 @@ void _near KWP_App_SID_20_case(unsigned char *p)
     }
 }
 
-void _near KWP_App_SID_21_case(unsigned char *p)
+void _near KWP_App_Routine_21_case(unsigned char *p)
 {
     (void)p;
     if (LEN != 2) {

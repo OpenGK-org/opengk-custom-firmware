@@ -148,16 +148,16 @@ unsigned char _near return_error_code_0x31_out_of_range(void)
 unsigned char KWP_IO_Reset_Adaptives(unsigned char lid)
 {
     switch (lid) {
-    case 0x50: return Reset_Adapt_Group();
-    case 0x51: return Reset_Adapt_Group_2();
-    case 0x52: return KWP_Reset_Adapt_MafGate();
-    case 0x53: return KWP_Reset_TPS_AdMmv();
-    case 0x54: return KWP_Reset_Adapt_LamGate();
-    case 0x55: return KWP_Reset_Adapt_PlGate();
-    case 0x59: return KWP_Reset_IGA_ER_Mem();
-    case 0x5A: return KWP_Reset_CPPWM_AdMem();
-    case 0x5B: return KWP_Reset_ER_Adapt();
-    case 0x5C: return KWP_Reset_Cam_Edges();
+    case KWP_IOCLID_0x50_ADAPT_ALL: return Reset_Adapt_Group();
+    case KWP_IOCLID_0x51_ADAPT_ALTITUDE: return Reset_Adapt_Group_2();
+    case KWP_IOCLID_0x52_ADAPT_KNOCK: return KWP_Reset_Adapt_MafGate();
+    case KWP_IOCLID_0x53_ADAPT_TPS_IDLE: return KWP_Reset_TPS_AdMmv();
+    case KWP_IOCLID_0x54_ADAPT_LAMBDA_COLD: return KWP_Reset_Adapt_LamGate();
+    case KWP_IOCLID_0x55_ADAPT_IDLE_TORQUE: return KWP_Reset_Adapt_PlGate();
+    case KWP_IOCLID_0x59_ADAPT_IGN_ROUGHNESS: return KWP_Reset_IGA_ER_Mem();
+    case KWP_IOCLID_0x5A_ADAPT_PURGE: return KWP_Reset_CPPWM_AdMem();
+    case KWP_IOCLID_0x5B_ADAPT_MISFIRE: return KWP_Reset_ER_Adapt();
+    case KWP_IOCLID_0x5C_ADAPT_CAM_EDGES: return KWP_Reset_Cam_Edges();
     default: return return_error_code_0x31_out_of_range();
     }
 }

@@ -63,7 +63,7 @@ void KWP_SID21_ReadDataByLocalId(void)
         return;
     }
     U8(kwp_nrc) = 0;
-    if (REQ[0] != 0xF0) {
+    if (REQ[0] != KWP_RLID_0xF0_DYNAMIC) {
         KWP_SID21_ResolveLID_Descriptor(REQ[0]);
         if (U16(kwp_lid_desc_ptr) == 0) {
             U8(kwp_nrc) = KWP_NRC_SUBFUNCTION_NOT_SUPPORTED;
@@ -129,7 +129,7 @@ void KWP_SID2C_DynamicallyDefineLocalId(void)
     unsigned char off = 0, mode = 0, rs = 0;
     unsigned count = 0;
 
-    if (REQ[0] != 0xF0) {
+    if (REQ[0] != KWP_RLID_0xF0_DYNAMIC) {
         U8(kwp_nrc) = KWP_NRC_SUBFUNCTION_NOT_SUPPORTED;
     } else if (U16(kwp_msg_len) <= 2) {
         U8(kwp_nrc) = KWP_NRC_WRONG_LENGTH;
@@ -208,7 +208,7 @@ void KWP_SID2C_DynamicallyDefineLocalId(void)
 
 void KWP_SID3B_WriteDataByLocalId(void)
 {
-    if (REQ[0] != 0x90) {
+    if (REQ[0] != KWP_WLID_0x90_IMMOBILISER_BLOCK) {
         _putbit(0, kwp_comms_flags, 15);
         return;
     }

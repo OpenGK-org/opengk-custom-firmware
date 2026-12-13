@@ -832,7 +832,7 @@ void _near CCP_Action_Service(void)
         return;
     }
     switch (BUF) {
-    case 0x12:
+    case CCP_ACTION_0x12_ENGINE_IDLE:
         r = Is_Eng_Busy();
         U8(ccp_action_res) = r;
         if (r == 0)
@@ -841,7 +841,7 @@ void _near CCP_Action_Service(void)
         U8(ccp_dto_3) = 1;
         U8(ccp_dto_4) = 0xD1;
         break;
-    case 0x13:
+    case CCP_ACTION_0x13_RSW_WRITE:
         if (!FLAG(ccp_eng_idle)) {
             NRC = CCP_ERR_OUT_OF_RANGE;
             return;
@@ -850,7 +850,7 @@ void _near CCP_Action_Service(void)
         U8(ccp_dto_3) = 0;
         U8(ccp_dto_4) = 0;
         break;
-    case 0x14:
+    case CCP_ACTION_0x14_CALL_RSW:
         if (!(FLAG(ccp_eng_idle) && FLAG(ccp_rsw_write))) {
             NRC = CCP_ERR_OUT_OF_RANGE;
             return;

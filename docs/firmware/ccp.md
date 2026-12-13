@@ -35,7 +35,7 @@ After KWP `28h` DisableNormalMessageTransmission (`kwp_prog_flags` bit 8), the E
 
 ## The commands
 
-The command codes, the error codes, the resources and the session status bits have names in `firmware/inc/ccp_ids.inc` (`CCP_CMD_CONNECT`, `CCP_ERR_ACCESS_DENIED`, `CCP_RES_CAL`, `CCP_SSTAT_STORE` …).
+The command codes, the error codes, the resources and the session status bits have names in `firmware/inc/ccp_ids.inc` (`CCP_CMD_CONNECT`, `CCP_ERR_ACCESS_DENIED`, `CCP_RES_CAL`, `CCP_SSTAT_STORE` …), and the ACTION_SERVICE services (`CCP_ACTION_0x12_ENGINE_IDLE` …).
 C includes `ccp_ids.h`, which the build makes from it; assembly includes the `.inc`.
 
 Before `CONNECT`, the ECU answers only `CONNECT` and `TEST` with station address `0001h`.

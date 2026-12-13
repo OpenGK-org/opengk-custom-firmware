@@ -349,7 +349,12 @@ A `3E 80` request (no response) also sets it to zero.
 
 ## How to write a handler
 
-Use the names, not the numbers: `firmware/inc/kwp_ids.inc` has the sessions (`KWP_SESSION_DEFAULT`, `KWP_SESSION_FLASH_REPROGRAMMING` …), the SIDs (`KWP_SID_…`) and the NRCs (`KWP_NRC_…`).
+Use the names, not the numbers. `firmware/inc/kwp_ids.inc` has:
+
+- the sessions (`KWP_SESSION_DEFAULT`, `KWP_SESSION_FLASH_REPROGRAMMING` …), the SIDs (`KWP_SID_…`) and the NRCs (`KWP_NRC_…`);
+- the IDs of each service, with the value in the name: `KWP_IOCLID_0x15_IMMOBILISER_LAMP` (30h), `KWP_RLID_0x02_AIR_FUEL` (21h), `KWP_WLID_0x90_IMMOBILISER_BLOCK` (3Bh), `KWP_ROUTINE_0x01_ERASE_CALIBRATION` (31h), `KWP_ECUID_0x8E_CALIBRATION_VERSION` (1Ah).
+
+The same byte has a different meaning in each service (`90h` is an I/O control, a read and a write ID). Thus, each service has its own group.
 C includes `kwp_ids.h` (the build makes it from the `.inc`: each group is an `enum`). Assembly includes `kwp_ids.inc`. The service tables in `data_0xa0500.a66` and `boot_low.a66` use the names.
 
 A handler is a far `void` function without arguments.

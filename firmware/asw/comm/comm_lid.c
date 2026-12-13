@@ -82,7 +82,7 @@ void KWP_SID21_ResolveLID_Descriptor(unsigned char lid)
     U8(kwp_lid_len) = 0;
     U16(kwp_lid_desc_ptr) = 0;
     switch (lid) {
-    case 0x01: {
+    case KWP_RLID_0x01_STATUS: {
         unsigned char syn;
 
         IDS(KWP_LID01_StagingBlock, kwp_lid1_id2, kwp_lid1_id3, kwp_lid1_id4,
@@ -116,7 +116,7 @@ void KWP_SID21_ResolveLID_Descriptor(unsigned char lid)
         desc(0);
         break;
     }
-    case 0x02:
+    case KWP_RLID_0x02_AIR_FUEL:
         IDS(kwp_lid2_id1, kwp_lid2_id2, kwp_lid2_id3, kwp_lid2_id4,
             c_sd_2_b_1, c_sd_2_b_2, c_sd_2_b_3, c_sd_2_b_4);
         U16(kwp_m_maf_kgh) = Mul_Shift_U16_Sat(maf_kgh_mes, 10, 5);
@@ -134,7 +134,7 @@ void KWP_SID21_ResolveLID_Descriptor(unsigned char lid)
         ti_cyls();
         desc(1);
         break;
-    case 0x03:
+    case KWP_RLID_0x03_IGNITION_IDLE:
         IDS(kwp_lid3_id1, kwp_lid3_id2, kwp_lid3_id3, kwp_lid3_id4,
             c_sd_3_b_1, c_sd_3_b_2, c_sd_3_b_3, c_sd_3_b_4);
         U8(kwp_m_lshpwm_up) = lshpwm(lsh_up_bank_1_lshpwm_up);
@@ -152,7 +152,7 @@ void KWP_SID21_ResolveLID_Descriptor(unsigned char lid)
         U8(kwp_m_vs) = Sat_HiByte_ff(MULT(vs, 4, 5));
         desc(2);
         break;
-    case 0x04:
+    case KWP_RLID_0x04_LAMBDA_CATALYST:
         IDS(kwp_lid4_id1, kwp_lid4_id2, kwp_lid4_id3, kwp_lid4_id4,
             c_sd_4_b_1, c_sd_4_b_2, c_sd_4_b_3, c_sd_4_b_4);
         ZS_S16(kwp_m_lam_ad) = MulDiv_Round_S16(0x19, lam_bank_1_lam_up_ti_ad_add_mmv, 0x180);
@@ -161,33 +161,33 @@ void KWP_SID21_ResolveLID_Descriptor(unsigned char lid)
         U8(kwp_m_cat_max) = Sat_HiByte_ff(Mul_Shift_U16_Sat(c_cat_max_diag, 0xFF, 6));
         desc(3);
         break;
-    case 0x05:
+    case KWP_RLID_0x05_LAMBDA_FREQ_DIAG:
         IDS(kwp_lid5_id1, kwp_lid5_id2, kwp_lid5_id3, kwp_lid5_id4,
             c_sd_5_b_1, c_sd_5_b_2, c_sd_5_b_3, c_sd_5_b_4);
         ZS_S16(kwp_m_lam_frq_diag) = Mul_Shift_S16(c_t_dly_i_ad_ls_frq_diag_max, 0x7D, 0x0E);
         desc(4);
         break;
-    case 0x08:
+    case KWP_RLID_0x08_CVVT:
         IDS(kwp_lid8_id1, kwp_lid8_id2, kwp_lid8_id3, kwp_lid8_id4,
             c_sd_8_b_1, c_sd_8_b_2, c_sd_8_b_3, c_sd_8_b_4);
         U16(kwp_m_cam_pos) = Mul_U16_Sat16(ivvt_in_1_struct_pos_ivvt_cam, 0x18) + 0xF00;
         U16(kwp_m_cam_sp) = SatNeg_To_7fff(Mul_U16_Sat16(ivvt_in_struct_sp_ivvt_cam_sp_ivvt, 0x30) + 0x1E00);
         desc(5);
         break;
-    case 0x80:
+    case KWP_RLID_0x80_CVVT_ADAPT:
         IDS(kwp_lid5_id1, kwp_lid5_id2, kwp_lid5_id3, kwp_lid5_id4,
             c_sd_80_b_1, c_sd_80_b_2, c_sd_80_b_3, c_sd_80_b_4);
         ZS_S16(kwp_m_cam_ref_dif) = ivvt_in_1_struct_pos_ivvt_cam_ref_dif_ivvt;
         ZS_S16(kwp_m_cam_ad) = cam_ad_ivvt_in_1;
         desc(6);
         break;
-    case 0x90:
+    case KWP_RLID_0x90_INDEXED:
         if (U8(kwp_lid90_idx) > 3)
             U8(kwp_nrc) = KWP_NRC_SUBFUNCTION_NOT_SUPPORTED;
         else
             desc(7);
         break;
-    case 0x91:
+    case KWP_RLID_0x91_CONDITIONS:
         v = BIT(FLAG(lv_igk), 0) | BIT(FLAG(lv_vb_jump), 1) | BIT(FLAG(lv_cdn_vb_obd1), 2) |
             BIT(FLAG(lv_cdn_vb_obd2), 3) | BIT(FLAG(lv_cdn_vb_min_diag), 4) | BIT(FLAG(lv_vb_off), 5) |
             BIT(FLAG(lv_vb_off_act), 6);
@@ -205,7 +205,7 @@ void KWP_SID21_ResolveLID_Descriptor(unsigned char lid)
         SCRATCH(kwp_lid91_stat5, BIT(FLAG(lv_state_mis_on), 0));
         desc(8);
         break;
-    case 0x92:
+    case KWP_RLID_0x92_MONITOR_STATES:
         SCRATCH(kwp_lid92_stat0, BIT(FLAG(lv_seg_ad_state), 0));
         v = BIT(lam_bank_1_ls_up_obd2_struct_ls_up_obd2_carrier & 1, 0);
         v |= BIT(lam_bank_1_ls_up_obd2_struct_ls_up_obd2_carrier & 2, 1);
@@ -214,7 +214,7 @@ void KWP_SID21_ResolveLID_Descriptor(unsigned char lid)
         SCRATCH(kwp_lid92_stat3, BIT(FLAG(lv_trip_end_ivvt), 0));
         desc(9);
         break;
-    case 0xF1: {
+    case KWP_RLID_0xF1_SUMMARY: {
         unsigned char x;
 
         IDS(kwp_lidf1_id1, kwp_lidf1_id2, kwp_lidf1_id3, kwp_lidf1_id4,
@@ -253,7 +253,7 @@ void KWP_SID21_ResolveLID_Descriptor(unsigned char lid)
 unsigned char KWP_IO_Return_Control(unsigned char lid)
 {
     switch (lid) {
-    case 0x3F:
+    case KWP_IOCLID_0x3F_ALL_OUTPUT_TESTS:
         if (!FLAG(lv_igk))
             return KWP_NRC_CONDITIONS_NOT_CORRECT;
         state_out_req = 0;
@@ -265,7 +265,7 @@ unsigned char KWP_IO_Return_Control(unsigned char lid)
         _putbit(0, lv_maf_trim, 13);
         _putbit(0, lv_maf_trim, 14);
         return 0;
-    case 0x70:
+    case KWP_IOCLID_0x70_INJ_TIME_ALL:
         if (!FLAG(lv_igk))
             return KWP_NRC_CONDITIONS_NOT_CORRECT;
         _putbit(0, lv_asr_req, 3);
@@ -279,7 +279,7 @@ unsigned char KWP_IO_Return_Control(unsigned char lid)
             U8(msk_inj_cyl_ok) = c_inh_iv_as | U8(imob_inj_cut);
         }
         return 0;
-    case 0x8E:
+    case KWP_IOCLID_0x8E_PURGE_DUTY:
         if (conf_cp == 0)
             return KWP_NRC_REQUEST_OUT_OF_RANGE;
         if (!FLAG(lv_igk))
@@ -287,24 +287,24 @@ unsigned char KWP_IO_Return_Control(unsigned char lid)
         _putbit(0, lv_iga_dif_max_er, 15);
         cppwm_as = c_cppwm_as;
         return 0;
-    case 0x8F:
+    case KWP_IOCLID_0x8F_IDLE_ACTUATOR_POS:
         if (!FLAG(lv_igk))
             return KWP_NRC_CONDITIONS_NOT_CORRECT;
         PUTFLAG(0, lv_opg_sp_isa_ext_adj);
         return 0;
-    case 0x90:
+    case KWP_IOCLID_0x90_IDLE_CO_ADJUST:
         if (FLAG(conf_lam_fitted))
             return KWP_NRC_REQUEST_OUT_OF_RANGE;
         if (!FLAG(lv_igk))
             return KWP_NRC_CONDITIONS_NOT_CORRECT;
         ti_co_is = ZS_S16(ti_co_is_save);
         return 0;
-    case 0x91:
+    case KWP_IOCLID_0x91_IDLE_SPEED_ADJUST:
         if (!FLAG(lv_igk) || !FLAG(lv_is) || tco <= c_tco_min_n_asa)
             return KWP_NRC_CONDITIONS_NOT_CORRECT;
         n_sp_is_adj_asa = U8(n_sp_is_adj_asa_save);
         return 0;
-    case 0xA0:
+    case KWP_IOCLID_0xA0_DTC_MEMORY_SELECT:
         if (!FLAG(lv_igk))
             return KWP_NRC_CONDITIONS_NOT_CORRECT;
         U8(kwp_dtc_mem_sel) = 0;
@@ -325,54 +325,54 @@ unsigned KWP_IO_Report_State(unsigned char lid, unsigned char *out)
     unsigned char n = 1;
 
     switch (lid) {
-    case 0x10:
+    case KWP_IOCLID_0x10_MIL:
         LEN(3)
         if (!FLAG(conf_mil_on)) { nrc = KWP_NRC_REQUEST_OUT_OF_RANGE; break; }
         CAN
         FF(TST(state_out_req, 6));
         break;
-    case 0x11: LEN(3) CAN FF(TST(lv_maf_trim, 12)); break;
-    case 0x12: LEN(3) CAN FF(TST(lv_maf_trim, 14)); break;
-    case 0x13:
+    case KWP_IOCLID_0x11_CANISTER_CLOSE_VALVE: LEN(3) CAN FF(TST(lv_maf_trim, 12)); break;
+    case KWP_IOCLID_0x12_FUEL_PUMP_RELAY: LEN(3) CAN FF(TST(lv_maf_trim, 14)); break;
+    case KWP_IOCLID_0x13_AC_COMPRESSOR_RELAY:
         LEN(3)
         if (!FLAG(lv_conf_acc)) { nrc = KWP_NRC_REQUEST_OUT_OF_RANGE; break; }
         CAN
         FF(TST(state_out_req, 2));
         break;
-    case 0x14: LEN(3) CAN FF(TST(lv_maf_trim, 13)); break;
-    case 0x15:
+    case KWP_IOCLID_0x14_FUEL_PUMP_CONTROL: LEN(3) CAN FF(TST(lv_maf_trim, 13)); break;
+    case KWP_IOCLID_0x15_IMMOBILISER_LAMP:
         LEN(3)
         if (!FLAG(lv_conf_imob)) { nrc = KWP_NRC_REQUEST_OUT_OF_RANGE; break; }
         CAN
         FF(TST(state_out_req, 10));
         break;
-    case 0x16: LEN(3) CAN FF(TST(state_out_req, 9)); break;
-    case 0x1A: LEN(3) CAN FF(TST(state_out_req, 3)); break;
-    case 0x1B: LEN(3) CAN FF(TST(state_out_req, 1)); break;
-    case 0x1C: LEN(3) CAN FF(TST(state_out_req, 0)); break;
-    case 0x20:
+    case KWP_IOCLID_0x16_CANISTER_CLOSE_LOCK: LEN(3) CAN FF(TST(state_out_req, 9)); break;
+    case KWP_IOCLID_0x1A_FAN_RELAY_HIGH: LEN(3) CAN FF(TST(state_out_req, 3)); break;
+    case KWP_IOCLID_0x1B_FAN_RELAY_LOW: LEN(3) CAN FF(TST(state_out_req, 1)); break;
+    case KWP_IOCLID_0x1C_MAIN_RELAY: LEN(3) CAN FF(TST(state_out_req, 0)); break;
+    case KWP_IOCLID_0x20_PURGE_VALVE:
         if (conf_diagcp == 0) { nrc = KWP_NRC_REQUEST_OUT_OF_RANGE; break; }
         LEN(3) CAN FF(TST(state_out_req, 8));
         break;
-    case 0x23: LEN(3) CAN FF(TST(state_out_req, 7)); break;
-    case 0x24: LEN(3) CAN FF(TST(state_out_req, 11)); break;
-    case 0x31: LEN(3) CAN FF(TST(lv_maf_trim, 10)); break;
-    case 0x32: LEN(3) CAN FF(TST(lv_maf_trim, 11)); break;
-    case 0x39: LEN(3) CAN FF(inh_iv_as & 1); break;
-    case 0x3A: LEN(3) CAN FF(inh_iv_as & 8); break;
-    case 0x3B: LEN(3) CAN FF(inh_iv_as & 2); break;
-    case 0x3C: LEN(3) CAN FF(inh_iv_as & 4); break;
-    case 0x71: case 0x72: case 0x73: case 0x74:
+    case KWP_IOCLID_0x23_IDLE_ACTUATOR: LEN(3) CAN FF(TST(state_out_req, 7)); break;
+    case KWP_IOCLID_0x24_CVVT_VALVE: LEN(3) CAN FF(TST(state_out_req, 11)); break;
+    case KWP_IOCLID_0x31_COIL_1_4: LEN(3) CAN FF(TST(lv_maf_trim, 10)); break;
+    case KWP_IOCLID_0x32_COIL_2_3: LEN(3) CAN FF(TST(lv_maf_trim, 11)); break;
+    case KWP_IOCLID_0x39_INJECTOR_1: LEN(3) CAN FF(inh_iv_as & 1); break;
+    case KWP_IOCLID_0x3A_INJECTOR_2: LEN(3) CAN FF(inh_iv_as & 8); break;
+    case KWP_IOCLID_0x3B_INJECTOR_3: LEN(3) CAN FF(inh_iv_as & 2); break;
+    case KWP_IOCLID_0x3C_INJECTOR_4: LEN(3) CAN FF(inh_iv_as & 4); break;
+    case KWP_IOCLID_0x71_INJ_TIME_SLOT_0: case KWP_IOCLID_0x72_INJ_TIME_SLOT_1: case KWP_IOCLID_0x73_INJ_TIME_SLOT_2: case KWP_IOCLID_0x74_INJ_TIME_SLOT_3:
         /* ti_as_0_-3_ (0F50FH-0F512H) */
         LEN(3) CAN *out = ((unsigned char *)(ti_as_0___addr - 0x71U))[lid];
         break;
-    case 0x79: LEN(3) CAN *out = soi_as; break;
-    case 0x7A: LEN(3) CAN *out = inh_iv_as; break;
-    case 0x40: LEN(3) CAN *out = FLAG(lv_conf_tcu_can); break;
-    case 0x41: LEN(3) CAN *out = FLAG(conf_tcs_seen); break;
-    case 0x42: LEN(3) CAN *out = conf_vs <= 2; break;
-    case 0x8F: LEN(3) CAN *out = opg_sp_isa_ext_adj; break;
-    case 0x90:
+    case KWP_IOCLID_0x79_INJ_START: LEN(3) CAN *out = soi_as; break;
+    case KWP_IOCLID_0x7A_INJ_INHIBIT_MASK: LEN(3) CAN *out = inh_iv_as; break;
+    case KWP_IOCLID_0x40_TCU_CODING: LEN(3) CAN *out = FLAG(lv_conf_tcu_can); break;
+    case KWP_IOCLID_0x41_TCS_CODING: LEN(3) CAN *out = FLAG(conf_tcs_seen); break;
+    case KWP_IOCLID_0x42_VS_SOURCE: LEN(3) CAN *out = conf_vs <= 2; break;
+    case KWP_IOCLID_0x8F_IDLE_ACTUATOR_POS: LEN(3) CAN *out = opg_sp_isa_ext_adj; break;
+    case KWP_IOCLID_0x90_IDLE_CO_ADJUST:
         if (FLAG(conf_lam_fitted)) { nrc = KWP_NRC_REQUEST_OUT_OF_RANGE; break; }
         LEN(3) CAN
         if (ti_co_is < (int)0xFE00)
@@ -382,7 +382,7 @@ unsigned KWP_IO_Report_State(unsigned char lid, unsigned char *out)
         else
             *out = (unsigned)(ti_co_is + 0x8000) >> 2;
         break;
-    case 0x91:
+    case KWP_IOCLID_0x91_IDLE_SPEED_ADJUST:
         LEN(3)
         if (!FLAG(lv_igk) || !FLAG(lv_is) || tco <= c_tco_min_n_asa) {
             nrc = KWP_NRC_CONDITIONS_NOT_CORRECT;
@@ -390,7 +390,7 @@ unsigned KWP_IO_Report_State(unsigned char lid, unsigned char *out)
         }
         *out = Sat_Add_U8(n_sp_is_adj_asa >> 1, 0x80);
         break;
-    case 0x95:
+    case KWP_IOCLID_0x95_PURGE_EOL_TEST:
         if (*out++ != 1) { nrc = KWP_NRC_REQUEST_OUT_OF_RANGE; break; }
         LEN(4)
         out[0] = (unsigned char)dtp_sword;
@@ -402,7 +402,7 @@ unsigned KWP_IO_Report_State(unsigned char lid, unsigned char *out)
         out[6] = eol_state_diagcp;
         n = 8;
         break;
-    case 0x96:
+    case KWP_IOCLID_0x96_CVVT_DIAG:
         if (*out++ != 1) { nrc = KWP_NRC_REQUEST_OUT_OF_RANGE; break; }
         LEN(4)
         out[0] = ivvt_in_struct_sp_ivvt_cam_sp_ivvt;
@@ -414,7 +414,7 @@ unsigned KWP_IO_Report_State(unsigned char lid, unsigned char *out)
         out[6] = FLAG(lv_inh_diag_trip_ivvt);
         n = 8;
         break;
-    case 0xA0:
+    case KWP_IOCLID_0xA0_DTC_MEMORY_SELECT:
         LEN(3) CAN
         if (U8(kwp_dtc_mem_sel) == 0)
             *out = 0;

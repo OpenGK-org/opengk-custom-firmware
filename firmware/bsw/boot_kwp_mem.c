@@ -127,7 +127,7 @@ void KWP_BL_SID_1A_ReadEcuIdentification(void)
     off = a0 & 0x3FFF;
     dpage = page_of(d0, d1);
     dlo = d0 & 0x3FFF;
-    if (opt == 0x81) {
+    if (opt == KWP_ECUID_0x81_RAW_TABLE) {
         do {
             REQ++;
             *REQ = page_byte(page, off);
@@ -136,7 +136,7 @@ void KWP_BL_SID_1A_ReadEcuIdentification(void)
         } while (*REQ != 0xFF);
     } else {
         for (idx = 0; page_byte(page, off) != 0xFF; idx++) {
-            if (opt == 0x80 || page_byte(page, off + 1) == opt) {
+            if (opt == KWP_ECUID_0x80_ALL || page_byte(page, off + 1) == opt) {
                 SRC_LO = off;
                 SRC_HI = page;
                 DST_LO = dlo;

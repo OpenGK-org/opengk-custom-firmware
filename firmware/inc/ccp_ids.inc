@@ -68,3 +68,10 @@ CCP_SSTAT_DAQ                    EQU  002H
 CCP_SSTAT_RESUME                 EQU  004H
 CCP_SSTAT_STORE                  EQU  040H
 CCP_SSTAT_RUN                    EQU  080H
+
+;@enum ccp_action
+; the services of ACTION_SERVICE (21h, PGM): ccp.md
+CCP_ACTION_0x12_ENGINE_IDLE      EQU  012H   ; the engine stopped: programming ready
+CCP_ACTION_0x13_RSW_WRITE        EQU  013H   ; DNLOAD to 082000H-087FFFH goes through RSW_Write
+CCP_ACTION_0x14_CALL_RSW         EQU  014H   ; call the RSW at 082018H
+CCP_ACTION_0x15_COMPARE_ID       EQU  015H   ; compare an ID block (ccp_id_blocks_2)

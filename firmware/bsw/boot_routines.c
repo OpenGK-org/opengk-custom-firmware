@@ -208,7 +208,7 @@ void KWP_BL_SID_31_StartRoutineByLocalId(void)
         }
         CLR_KC(11);
         PROG_STATE = 2;
-        if (REQ[0] == 0) {              /* 00H: the application */
+        if (REQ[0] == KWP_ROUTINE_0x00_ERASE_PROGRAM) {   /* else 01H: the calibration */
             W(0xE7AEU) = 0x0010;        /* 0A0010H, 2 bytes */
             W(0xE7B0U) = 0x0A;
             W(0xE7B2U) = 2;
@@ -226,7 +226,7 @@ void KWP_BL_SID_31_StartRoutineByLocalId(void)
         return;
     }
     switch (REQ[0]) {
-    case 0x02:                          /* the checksum */
+    case KWP_ROUTINE_0x02_CHECKSUM:
         if (!allowed(4)) {
             NRC = KWP_NRC_SECURITY_ACCESS_DENIED;
             return;
@@ -243,7 +243,7 @@ void KWP_BL_SID_31_StartRoutineByLocalId(void)
             pending();
         }
         return;
-    case 0x03:                          /* the checksum's bits */
+    case KWP_ROUTINE_0x03_CHECKSUM_STATUS:          /* the checksum's bits */
         if (!allowed(4)) {
             NRC = KWP_NRC_SECURITY_ACCESS_DENIED;
             return;
@@ -253,13 +253,13 @@ void KWP_BL_SID_31_StartRoutineByLocalId(void)
         REQ[2] = (unsigned char)r;
         MSG_LEN = 4;
         return;
-    case 0x04:
+    case KWP_ROUTINE_0x04_CLEAR_FUSE:
         BL_Routine_ProgramLevelFlag(0x3E00, 0);
         return;
-    case 0x05:
+    case KWP_ROUTINE_0x05_CLEAR_FUSE_2:
         BL_Routine_ProgramLevelFlag(0x3FBE, 0);
         return;
-    case 0xFA:                          /* the MTOS loader */
+    case KWP_ROUTINE_0xFA_MTOS_LOADER:
         if (!allowed(2)) {
             NRC = KWP_NRC_SECURITY_ACCESS_DENIED;
             return;

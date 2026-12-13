@@ -483,11 +483,11 @@ EXTERN  Imob_CmdFail_WarnLamp:NEAR, Imob_CommErr_DTC:NEAR, Imob_CommErr_DTC_V2:N
 EXTERN  Imob_Handle_FrameR:NEAR, Imob_Ign_Delay:NEAR, Imob_LockState:NEAR, Imob_SecuritySpeedCheck:NEAR
 EXTERN  Imob_SetFmy_2:NEAR, Imob_State_Tick:NEAR, Imob_ValidateKey:NEAR, Imob_ValidateKey_Fmy:NEAR
 EXTERN  Imob_WarnLamp_Dly:NEAR, Init_Misfire_Counters:NEAR, Init_TCO_Sub:NEAR, KWP_OBD_Mode03_07:NEAR
-EXTERN  KWP_OBD_Mode04:NEAR, KWP_OBD_Mode01_02:NEAR, KWP_OBD_Mode06_09:NEAR, KWP_App_SID_12_case:NEAR
-EXTERN  KWP_App_SID_13_case:NEAR, KWP_App_SID_14_case:NEAR, KWP_App_SID_15_case:NEAR, KWP_App_SID_16_case:NEAR
-EXTERN  KWP_App_SID_17_case:NEAR, KWP_App_SID_18_case:NEAR, KWP_App_SID_19_case:NEAR, KWP_App_SID_1A_case:NEAR
-EXTERN  KWP_App_SID_1B_case:NEAR, KWP_App_SID_1C_case:NEAR, KWP_App_SID_1D_case:NEAR, KWP_App_SID_1E_case:NEAR
-EXTERN  KWP_App_SID_20_case:NEAR, KWP_App_SID_21_case:NEAR, KWP_App_SID_reject_NRC11:NEAR, KWP_App_SubFn_0_case:NEAR
+EXTERN  KWP_OBD_Mode04:NEAR, KWP_OBD_Mode01_02:NEAR, KWP_OBD_Mode06_09:NEAR, KWP_App_Routine_12_case:NEAR
+EXTERN  KWP_App_Routine_13_case:NEAR, KWP_App_Routine_14_case:NEAR, KWP_App_Routine_15_case:NEAR, KWP_App_Routine_16_case:NEAR
+EXTERN  KWP_App_Routine_17_case:NEAR, KWP_App_Routine_18_case:NEAR, KWP_App_Routine_19_case:NEAR, KWP_App_Routine_1A_case:NEAR
+EXTERN  KWP_App_Routine_1B_case:NEAR, KWP_App_Routine_1C_case:NEAR, KWP_App_Routine_1D_case:NEAR, KWP_App_Routine_1E_case:NEAR
+EXTERN  KWP_App_Routine_20_case:NEAR, KWP_App_Routine_21_case:NEAR, KWP_App_SID_reject_NRC11:NEAR, KWP_App_SubFn_0_case:NEAR
 EXTERN  KWP_App_SubFn_1_case:NEAR, KWP_App_SubFn_4_case:NEAR, KWP_App_SubFn_6_case:NEAR, KWP_App_SubFn_7_case:NEAR
 EXTERN  KWP_App_SubFn_8_case:NEAR, KWP_App_SubFn_reject_NRC12:NEAR, KWP_SID30_IOControlByLocalId:NEAR, KWP_Build_ECUID_Response:NEAR
 EXTERN  KWP_Build_VIN_Response:NEAR, KWP_Ch2_Rx_Func_Done:NEAR, CCP_Connect:NEAR, CCP_Set_MTA:NEAR
@@ -2132,22 +2132,22 @@ T_A2138:
         ; 0x16->0e59da 0x17->0e58d6
         ; 0x18->0e57d2 0x19->0e595c 0x1A->0e4f74 0x1B->0e5204 0x1C->0e538a 0x1D->0e54f8 0x1E->0e5666
         ; 0x1F->0e5a70(reject) 0x20->0e5120 0x21->0e5a50.
-        DW      SOF KWP_App_SID_12_case          ; 0xA2138
-        DW      SOF KWP_App_SID_13_case          ; 0xA213A
-        DW      SOF KWP_App_SID_14_case          ; 0xA213C
-        DW      SOF KWP_App_SID_15_case          ; 0xA213E
-        DW      SOF KWP_App_SID_16_case          ; 0xA2140
-        DW      SOF KWP_App_SID_17_case          ; 0xA2142
-        DW      SOF KWP_App_SID_18_case          ; 0xA2144
-        DW      SOF KWP_App_SID_19_case          ; 0xA2146
-        DW      SOF KWP_App_SID_1A_case          ; 0xA2148
-        DW      SOF KWP_App_SID_1B_case          ; 0xA214A
-        DW      SOF KWP_App_SID_1C_case          ; 0xA214C
-        DW      SOF KWP_App_SID_1D_case          ; 0xA214E
-        DW      SOF KWP_App_SID_1E_case          ; 0xA2150
+        DW      SOF KWP_App_Routine_12_case          ; 0xA2138
+        DW      SOF KWP_App_Routine_13_case          ; 0xA213A
+        DW      SOF KWP_App_Routine_14_case          ; 0xA213C
+        DW      SOF KWP_App_Routine_15_case          ; 0xA213E
+        DW      SOF KWP_App_Routine_16_case          ; 0xA2140
+        DW      SOF KWP_App_Routine_17_case          ; 0xA2142
+        DW      SOF KWP_App_Routine_18_case          ; 0xA2144
+        DW      SOF KWP_App_Routine_19_case          ; 0xA2146
+        DW      SOF KWP_App_Routine_1A_case          ; 0xA2148
+        DW      SOF KWP_App_Routine_1B_case          ; 0xA214A
+        DW      SOF KWP_App_Routine_1C_case          ; 0xA214C
+        DW      SOF KWP_App_Routine_1D_case          ; 0xA214E
+        DW      SOF KWP_App_Routine_1E_case          ; 0xA2150
         DW      SOF KWP_App_SID_reject_NRC11          ; 0xA2152
-        DW      SOF KWP_App_SID_20_case          ; 0xA2154
-        DW      SOF KWP_App_SID_21_case          ; 0xA2156
+        DW      SOF KWP_App_Routine_20_case          ; 0xA2154
+        DW      SOF KWP_App_Routine_21_case          ; 0xA2156
 
 ; jump table of SMARTRA_comms_timeout_monitor (asw/sys/sys_smartra.c): entries are offsets in its 64 KB segment
 ;@jumptable SMARTRA_comms_timeout_monitor
