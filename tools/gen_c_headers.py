@@ -310,11 +310,13 @@ def generate(outdir):
     targets = [
         (os.path.join(FW, "inc", "zone_syms.inc"), os.path.join(outdir, "zone_syms.h"), gen_zone),
         (os.path.join(FW, "cal", "cal.inc"), os.path.join(outdir, "cal.h"), gen_cal),
-        (os.path.join(FW, "inc", "kwp_ids.inc"), os.path.join(outdir, "kwp_ids.h"), gen_enums),
-        (os.path.join(FW, "inc", "ccp_ids.inc"), os.path.join(outdir, "ccp_ids.h"), gen_enums),
-        (os.path.join(FW, "inc", "obd_ids.inc"), os.path.join(outdir, "obd_ids.h"), gen_enums),
-        (os.path.join(FW, "inc", "dtc_ids.inc"), os.path.join(outdir, "dtc_ids.h"), gen_enums),
     ]
+    # the named codes; not in the older trees difftest builds its references from (it
+    # gives them this script)
+    for name in ("kwp_ids", "ccp_ids", "obd_ids", "dtc_ids"):
+        src = os.path.join(FW, "inc", name + ".inc")
+        if os.path.exists(src):
+            targets.append((src, os.path.join(outdir, name + ".h"), gen_enums))
     tables = os.path.join(FW, "inc", "tables.inc")
     if os.path.exists(tables):      # not in the trees difftest builds its references from
         targets.append((tables, os.path.join(outdir, "tables.h"), gen_tables))
