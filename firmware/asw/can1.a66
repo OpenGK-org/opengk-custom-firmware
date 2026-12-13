@@ -21,9 +21,10 @@ Reset_CAN_ABS:
         RETS
 
 ; ======== CAN1_Rx_ReadObject  (@0xd76c4) ========
-        ; CAN1_Rx_ReadObject(objIdx): RECEIVE path (previously mis-named 'transmit'). Gates on C1MCRn MSGVAL
-        ; set (&0x300==0x200), copies the received message object data @0xEF16+idx*0x10 into RAM parse buffer
-        ; @0xf83c, returns objIdx on success (else 0xff). CAN1_Periodic_Task reads objIdx 0 (TCU), 2
+        ; CAN1_Rx_ReadObject(objIdx): RECEIVE path (previously mis-named 'transmit'). Gates on C1MCRn NEWDAT
+        ; set (&0x300==0x200, a new frame), clears it (0FDFFH) and copies the object's configuration byte and
+        ; 8 data bytes (@0xEF16+idx*0x10) into RAM @0xf83c (can1_rx_cfg, can1_rx_d0-d7), twice if NEWDAT came
+        ; back during the copy; returns objIdx on success (else 0xff, no new frame). CAN1_Periodic_Task reads objIdx 0 (TCU), 2
         ; (TCS/ESP), 1 (ABS wheel speeds) then parses 0xf83c.
 CAN1_Rx_ReadObject:
         MOV R4,R12

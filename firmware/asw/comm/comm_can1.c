@@ -47,11 +47,14 @@ void CAN1_Periodic_Task(void) __asm__("CAN1_PERIODIC_TASK");
 #define ABS U16(abs_def)
 #define ERR U16(lv_can_bus_off_err)
 #define IGN TST(lv_ecu_stat, 9)
-#define PROG TST(U16(kwp_prog_flags), 8)
+/* KWP 28H DisableNormalMessageTransmission (bit 8; 29H clears it): no frames sent,
+   no timeout DTCs */
+#define TX_OFF TST(U16(kwp_prog_flags), 8)
 #define STND320 ((unsigned)U8(tq_stnd) * 320U)              /* the standard torque, x 5 << 6 */
-/* the received frame (0F83CH on) and the one sent (0F832H on) */
-#define RX1 U8(can1_rx_b1)
-#define RX(n) U8(can1_rx_b##n)
+/* the received frame (0F83CH: its configuration byte, then data bytes 0-7,
+   can1_rx_d0-d7) and the one sent (0F832H: the configuration byte, DLC << 4 |
+   8 for transmit, then can1_tx_b0-b7) */
+#define RX(n) U8(can1_rx_d##n)                       /* data byte n (0-7) of the frame read */
 #define TXB(n) U8(can1_tx_b##n)
 /* the ABS frame's timeout, an unnamed calibration byte at 090242H (DPP0) */
 #define CAN_90242 (*(const unsigned char *)can_90242__near)
@@ -139,18 +142,18 @@ static void rx_tcu(void)
 {
     unsigned char g, f;
 
-    g = RX1 & 7;
+    g = RX(0) & 7;
     U8(tar_gc) = g;
     U8(can_gear_tcu) = g;
     _putbit(g != 0, ABS, 2);
-    _putbit((RX1 & 0x08) != 0, ASR, 5);
+    _putbit((RX(0) & 0x08) != 0, ASR, 5);
     _putbit(TST(ASR, 5), ABS, 11);
-    _putbit((RX1 & 0x10) != 0, ABS, 6);
-    _putbit((RX1 & 0x20) != 0, ABS, 7);
-    U8(swi_cc) = (RX1 & 0xC0) >> 6;
-    U8(g_sel_disp) = RX(2) & 0x0F;
-    U8(f_tcu) = (RX(2) & 0x30) >> 4;
-    U8(tcu_obd) = RX(3) & 0x0F;
+    _putbit((RX(0) & 0x10) != 0, ABS, 6);
+    _putbit((RX(0) & 0x20) != 0, ABS, 7);
+    U8(swi_cc) = (RX(0) & 0xC0) >> 6;
+    U8(g_sel_disp) = RX(1) & 0x0F;
+    U8(f_tcu) = (RX(1) & 0x30) >> 4;
+    U8(tcu_obd) = RX(2) & 0x0F;
     if (TST(lv_conf_mis, 4)) {
         if (U8(tcu_obd) & 4)
             U8(can_tcu_obd_status) |= 0x08;
@@ -183,21 +186,21 @@ static void rx_tcu(void)
     } else {
         U8(can_tcu_obd_status) = (U8(tcu_obd) & 4) ? 0x08 : 0;
     }
-    _putbit((RX(3) & 0x10) != 0, ABS, 3);
+    _putbit((RX(2) & 0x10) != 0, ABS, 3);
     _putbit(TST(ABS, 3), ABS, 1);
-    U8(tqi_tcu_can) = RX(4);
-    U16(tqi_gs_req) = rx_torque(RX(4));
-    U8(toil_gb) = RX(5);
-    _putbit(RX(5) == 0xFF, ASR, 8);
-    U16(n_tur_conv) = (unsigned)RX(7) << 8;
-    U16(n_tur_conv) = (unsigned)(RX(6) + U16(n_tur_conv)) >> 2;
-    _putbit(RX(7) == 0xFF && RX(6) == 0xFF, ASR, 9);
+    U8(tqi_tcu_can) = RX(3);
+    U16(tqi_gs_req) = rx_torque(RX(3));
+    U8(toil_gb) = RX(4);
+    _putbit(RX(4) == 0xFF, ASR, 8);
+    U16(n_tur_conv) = (unsigned)RX(6) << 8;
+    U16(n_tur_conv) = (unsigned)(RX(5) + U16(n_tur_conv)) >> 2;
+    _putbit(RX(6) == 0xFF && RX(5) == 0xFF, ASR, 9);
 }
 
 /* object 2: the TCS */
 static void rx_tcs(void)
 {
-    SCR = RX1;
+    SCR = RX(0);
     _putbit(TST(SCR, 0), ASR, 4);
     _putbit(TST(ASR, 4), ABS, 13);
     _putbit(TST(SCR, 7), ABS, 5);
@@ -208,22 +211,22 @@ static void rx_tcs(void)
         _putbit(0, ASR, 7);
         _putbit(0, ASR, 6);
     }
-    SCR = RX(2);
+    SCR = RX(1);
     _putbit(TST(SCR, 0), ABS, 12);
-    U8(wheel) = RX(3);
-    U8(tqi_tcs_can) = RX(4);
-    U16(tqi_asr_req) = rx_torque(RX(4));
+    U8(wheel) = RX(2);
+    U8(tqi_tcs_can) = RX(3);
+    U16(tqi_asr_req) = rx_torque(RX(3));
     if (lc_tqi_msr_req_man != 0) {
         U16(tqi_msr_req) = c_tqi_msr_req_man;
     } else if (lc_inh_msr == 0) {
-        U8(tqi_msr_can) = RX(5);
-        U16(tqi_msr_req) = rx_torque(RX(5));
+        U8(tqi_msr_can) = RX(4);
+        U16(tqi_msr_req) = rx_torque(RX(4));
     } else {
         U8(tqi_msr_can) = 0;
         U16(tqi_msr_req) = rx_torque(0);
     }
-    U8(tqi_slw_tcs_can) = RX(6);
-    U16(tqi_asr_slw_req) = rx_torque(RX(6));
+    U8(tqi_slw_tcs_can) = RX(5);
+    U16(tqi_asr_slw_req) = rx_torque(RX(5));
 }
 
 /* the frames received */
@@ -232,7 +235,7 @@ static void receive(void)
     if (TST(ABS, 4)) {
         if (CAN1_Rx_ReadObject(0) == 0) {
             U8(ctr_can_tcu_to) = 0;
-            if (TST(ASR, 11) && !PROG)
+            if (TST(ASR, 11) && !TX_OFF)
                 tcu_dtc();
             if (TST(ERR, 6)) {
                 _putbit(1, ASR, 10);
@@ -241,7 +244,7 @@ static void receive(void)
                 rx_tcu();
             }
         } else if (TST(ASR, 15) && C1W(C1AR1) == 0xE087) {
-            if (TST(ASR, 11) && !PROG) {
+            if (TST(ASR, 11) && !TX_OFF) {
                 if (++U8(ctr_can_tcu_to) >= c_max_timeout_tcu1) {
                     U8(dtc_test_result) = 8;
                     tcu_dtc();
@@ -267,7 +270,7 @@ static void receive(void)
     if (CAN1_Rx_ReadObject(2) == 2) {
         U8(ctr_can_tcs_to) = 0;
         U8(ctr_can_tcs_arb_to) = 0;
-        if (TST(ASR, 11) && !PROG)
+        if (TST(ASR, 11) && !TX_OFF)
             tcs_dtc();
         if (TST(ERR, 7)) {
             _putbit(1, ASR, 10);
@@ -279,7 +282,7 @@ static void receive(void)
         if (U8(ctr_can_tcs_to) < 0xFF)
             U8(ctr_can_tcs_to)++;
         if (TST(ASR, 13) && C1W(C1AR3) == 0x602A) {
-            if (TST(ASR, 11) && !PROG) {
+            if (TST(ASR, 11) && !TX_OFF) {
                 if (++U8(ctr_can_tcs_arb_to) >= c_max_timeout_tcs1) {
                     U8(dtc_test_result) = 8;
                     tcs_dtc();
@@ -303,10 +306,10 @@ static void receive(void)
     /* object 1: the ABS */
     if (CAN1_Rx_ReadObject(1) == 1) {
         U8(ctr_can_abs_to) = 0;
-        U8(wheel_fl_tcs) = RX1;
-        U8(wheel_fr_tcs) = RX(2);
-        U8(wheel_rl_tcs) = RX(3);
-        U8(wheel_rr_tcs) = RX(4);
+        U8(wheel_fl_tcs) = RX(0);
+        U8(wheel_fr_tcs) = RX(1);
+        U8(wheel_rl_tcs) = RX(2);
+        U8(wheel_rr_tcs) = RX(3);
     } else if (TST(ASR, 14) && C1W(C1AR2) == 0x003E) {
         if (TST(ASR, 11)) {
             if (++U8(ctr_can_abs_to) >= CAN_90242) {
@@ -592,7 +595,7 @@ void CAN1_Periodic_Task(void)
     if (!TST(ASR, 12)) {
         if (U16(ctr_wdt_service) >= 0x0B)
             _putbit(1, ASR, 12);
-    } else if (!PROG) {
+    } else if (!TX_OFF) {
         tx_torque_frame();
         tx_status_frame();
         tx_ambient_frame();

@@ -4462,13 +4462,15 @@ can1_tx_b4                   EQU  0F837H
 can1_tx_b5                   EQU  0F838H
 can1_tx_b6                   EQU  0F839H
 can1_tx_b7                   EQU  0F83AH
-can1_rx_b1                   EQU  0F83DH
-can1_rx_b2                   EQU  0F83EH
-can1_rx_b3                   EQU  0F83FH
-can1_rx_b4                   EQU  0F840H
-can1_rx_b5                   EQU  0F841H
-can1_rx_b6                   EQU  0F842H
-can1_rx_b7                   EQU  0F843H
+can1_rx_cfg                  EQU  0F83CH
+can1_rx_d0                   EQU  0F83DH
+can1_rx_d1                   EQU  0F83EH
+can1_rx_d2                   EQU  0F83FH
+can1_rx_d3                   EQU  0F840H
+can1_rx_d4                   EQU  0F841H
+can1_rx_d5                   EQU  0F842H
+can1_rx_d6                   EQU  0F843H
+can1_rx_d7                   EQU  0F844H
 cycnr_hys_pu                 EQU  0F846H
 ;@a2l MEASUREMENT UWORD conv=cv_s fmt=6.1
 t_ast                        EQU  0F848H
