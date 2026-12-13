@@ -1,91 +1,104 @@
 # Calibration, maps and the runtime library
 
-How the application reads its calibration: scalars, curves (2D) and maps (3D).
-It covers how an axis lookup and the interpolation work, what the label
-prefixes mean, and how the firmware's map layout lines up with the A2L. Most of
-the other articles assume this one.
+This article tells you how the application reads its calibration:
+scalars, curves (2D) and maps (3D).
+It describes the axis search, the interpolation and the label prefixes.
+It also compares the map layout in the firmware with the map layout in the A2L.
+Most of the other articles use the information in this article.
 
-> Reverse-engineered firmware: names and readings below are checked against the
-> code, but some are still inferences. Doubts go to [findings.md](findings.md).
+> This firmware is reverse-engineered. We examined the names and the descriptions
+> in this article against the code. Some of them are possible meanings only.
+> [findings.md](findings.md) has a list of the open questions.
 
-## Where calibration lives and how code reaches it
+## The location of the calibration and the access to it
 
-The calibration is the 64 KB at `0x90000`–`0x9FFFF` (`cal/opengk01.dat`,
-labels in `cal/cal.inc`). The application keeps three data page pointers fixed:
+The calibration is the 64 KB at `0x90000`–`0x9FFFF`.
+The data is in `cal/opengk01.dat`. The labels are in `cal/cal.inc`.
+The application keeps the four data page pointers at fixed values:
 
-| DPP | page | linear | holds |
+| DPP | page | linear | contents |
 |---|---|---|---|
 | DPP0 | 24h | `0x90000`–`0x93FFF` | calibration, first 16 KB |
-| DPP1 | 28h | `0xA0000`–`0xA3FFF` | the application's constant tables (`inc/tables.inc`) |
+| DPP1 | 28h | `0xA0000`–`0xA3FFF` | the constant tables of the application (`inc/tables.inc`) |
 | DPP2 | 25h | `0x94000`–`0x97FFF` | calibration, second 16 KB |
 | DPP3 | 03h | `0xC000`–`0xFFFF` | RAM and SFRs |
 
-From C (`build/gen/include/cal.h`, generated from `cal.inc`):
+C code uses the macros in `build/gen/include/cal.h`. The build makes this file from `cal.inc`.
 
-| you need | use | note |
+| data | macro | note |
 |---|---|---|
-| a scalar below `0x98000` | `CAL_U8(c_x)`, `CAL_U16(c_x)`, `CAL_S8`, `CAL_S16` | a 16-bit access through DPP0/DPP2: fast |
-| a scalar anywhere | `CAL_HU8(c_x)` … `CAL_HS16` | `EXTS` access, independent of the DPPs |
-| a curve, map or axis | `CAL_AT(ip_x)` | expands to the page offset and page that `Get_IP_*` takes |
+| a scalar below `0x98000` | `CAL_U8(c_x)`, `CAL_U16(c_x)`, `CAL_S8`, `CAL_S16` | a 16-bit access through DPP0 or DPP2. This access is fast. |
+| a scalar at all addresses | `CAL_HU8(c_x)` … `CAL_HS16` | an `EXTS` access. It does not use the DPPs. |
+| a curve, a map or an axis | `CAL_AT(ip_x)` | gives the page offset and the page. `Get_IP_*` uses these two values. |
 
-The 297 labels from `0x98000` up (pages 26h/27h) have no `__near` form, because no
-DPP maps them. `CAL_U8` doesn't compile for them, which is intended.
+The 297 labels from `0x98000` (pages 26h and 27h) have no `__near` form.
+No DPP points to these pages.
+Thus, `CAL_U8` gives a compiler error for these labels. This is correct.
 
 ## Label prefixes
 
-| prefix | what | count |
+| prefix | item | quantity |
 |---|---|---|
-| `c_` | scalar | ~1500 |
-| `ip_` | curve or map, **interpolated** | ~470 |
-| `id_` | curve or map, usually read **at a breakpoint** (no interpolation; `Read_Word_Far`, `Get_Word_*`) | ~100 |
-| `ldp_` | an axis used by one table | ~430 |
-| `ldpm_` | an axis shared by several tables | ~260 |
+| `c_` | scalar | approximately 1500 |
+| `ip_` | curve or map, **interpolated** | approximately 470 |
+| `id_` | curve or map, usually read **at a breakpoint** (no interpolation; `Read_Word_Far`, `Get_Word_*`) | approximately 100 |
+| `ldp_` | an axis for one table | approximately 430 |
+| `ldpm_` | an axis for more than one table | approximately 260 |
 | `lc_`, `sst_`, `sstm_` | other OEM groups (see `cal.inc`) | |
-| `g_9xxxx` | not identified yet; the name is the address | ~70 |
+| `g_9xxxx` | not identified. The name is the address. | approximately 70 |
 
-A table's name usually lists its inputs: `ip_er_std_thd__maf__n_32` is "ER
-standard deviation threshold" over MAF and N_32. Each label has an `;@a2l`
-line above it in `cal.inc` with its type, conversion, axes and description, and
-`tools/gen_a2l.py` builds the A2L from those lines.
+The name of a table usually shows its inputs.
+Example: `ip_er_std_thd__maf__n_32` is the "ER standard deviation threshold" for MAF and N_32.
 
-The `*_pts` labels marked "[OpenGK inferred axis]" in `cal.inc` point at an
-axis's first breakpoint. No code uses them.
+In `cal.inc`, each label has an `;@a2l` line above it.
+This line gives the type, the conversion, the axes and the description.
+`tools/gen_a2l.py` makes the A2L from these lines.
 
-## Axis format
+In `cal.inc`, some labels have the mark "[OpenGK inferred axis]" and end in `*_pts`.
+Each of these labels points to the first breakpoint of an axis.
+No code uses these labels.
+
+## The axis format
 
 ```
 byte axis:  n (byte), then n ascending breakpoints (bytes)        1 + n bytes
 word axis:  n (word), then n ascending breakpoints (words)        2 + 2n bytes
 ```
 
-The breakpoint count is stored in the axis itself, in the axis's own width.
-The A2L describes it the same way (`NO_AXIS_PTS_X 1 UWORD` in `RL_AXIS_UWORD`).
-A **byte axis compares only the low byte of the input**, so an input above 255
-is *not* clipped to the last breakpoint. It wraps. A caller has to scale or
-saturate it first.
+The axis contains its number of breakpoints. This number has the same width as the breakpoints.
+The A2L uses the same format (`NO_AXIS_PTS_X 1 UWORD` in `RL_AXIS_UWORD`).
+
+**A byte axis uses only the low byte of the input.**
+Thus, if the input is more than 255, the result is *not* the last breakpoint.
+The input wraps.
+The caller must scale or limit the input before the lookup.
 
 ## The lookup
 
-There are two styles. Both use the same search and interpolation (`asw/rt/ip.h`).
+There are two methods. Both use the same search and the same interpolation (`asw/rt/ip.h`).
 
-**Search** (`ip_find`): for input *x* on an axis of *n* breakpoints *b₀ … bₙ₋₁*
+**Search** (`ip_find`). The input is *x*. The axis has *n* breakpoints *b₀ … bₙ₋₁*.
 
-- `x ≤ b₀` gives index 0 and fraction 0, so the result is clamped to the first value;
-- `x ≥ bₙ₋₁` gives index n−1 and fraction 0, so the result is clamped to the last value;
-- otherwise the breakpoint at or below *x*, and
+- If `x ≤ b₀`: the index is 0 and the fraction is 0. The result is the first value.
+- If `x ≥ bₙ₋₁`: the index is n−1 and the fraction is 0. The result is the last value.
+- All other inputs: the index of the breakpoint at or below *x*, and
   `frac = (x − bᵢ) · 65536 / (bᵢ₊₁ − bᵢ)`.
 
-**Interpolation** (`ip_lerp`): `y₀ ± |y₁ − y₀| · frac / 65536`, **rounded half
-up**, in unsigned arithmetic either way. A fraction of 0 doesn't read the
-neighbour. A map interpolates along the row first (in both rows when
-needed), then between the rows, rounding at each step. Results can therefore
-differ by one count from a tool that interpolates in floating point and
-rounds once.
+**Interpolation** (`ip_lerp`): `y₀ ± |y₁ − y₀| · frac / 65536`.
 
-### Style 1: the split lookup (axes, then table)
+- The result is **rounded half up**.
+- The calculation is unsigned for the two directions.
+- If the fraction is 0, the function does not read the adjacent value.
+- A map interpolates along the row first (in two rows if necessary). Then it interpolates between the rows.
+  It rounds after each step.
 
-This is the common style (340 axis calls, 312 table reads). The axis searches leave
-their result in RAM, and the table read picks it up from there:
+Thus, a result can be different by one count from a tool that uses floating point and rounds one time.
+
+### Method 1: the split lookup (first the axes, then the table)
+
+Most code uses this method (340 axis calls, 312 table reads).
+The axis search keeps its result in RAM. The table read uses the result from RAM.
+Example from `asw/iga/iga_er.c`:
 
 ```c
 Get_IP_Word_Y_Axis(CAL_AT(ldp_maf_ip_er_std_thd), maf_word);   /* rows    -> ip_idx,   ip_frac   */
@@ -93,21 +106,26 @@ Get_IP_Byte_X_Axis(CAL_AT(ldp_n_32_ip_er_std_thd), n_32);      /* columns -> ip_
 v = Get_IP_Word_3D_Table(CAL_AT(ip_er_std_thd__maf__n_32));
 ```
 
-(from `asw/iga/iga_er.c`). A curve needs only the Y axis and
-`Get_IP_*_2D_Table`. `_Byte_`/`_Word_` in each name is the width of that axis or table.
+A curve needs only the Y axis and `Get_IP_*_2D_Table`.
+In each function name, `_Byte_` or `_Word_` gives the width of the axis or the table.
 
-The RAM in between (`ip_idx`, `ip_frac`, `ip_idx_x`, `ip_frac_x`, `ip_n_x`) is
-**shared by everyone**. That works because every lookup runs in the scheduler
-loop, where tasks don't interrupt each other. No interrupt handler does a lookup.
-**Don't add one to an ISR**: it would corrupt a lookup that a task has half
-finished.
+**All code uses the same RAM** for the results (`ip_idx`, `ip_frac`, `ip_idx_x`, `ip_frac_x`, `ip_n_x`).
+This is safe for these reasons:
 
-An axis result can be reused. Search an axis once and read several tables that
-share it (`ldpm_` axes exist for this).
+- All lookups run in the scheduler loop.
+- In the scheduler loop, one task cannot interrupt a different task.
+- No interrupt handler does a lookup.
 
-### Style 2: the descriptor lookup (one call)
+**Do not add a lookup to an ISR.**
+It can change the RAM while a task is between its axis search and its table read.
 
-There are 173 call sites. A small descriptor in page 28h names the table and its axes:
+You can use one axis result more than one time.
+Do the search one time. Then read all the tables that use that axis (`ldpm_` axes are for this).
+
+### Method 2: the descriptor lookup (one call)
+
+There are 173 calls of this type.
+A small descriptor in page 28h gives the table and its axes:
 
 ```
 curve: data offset, data page, axis offset, axis page                         (struct ip2d)
@@ -119,71 +137,82 @@ v = Get_IP_Word_2D_Table_DWord_YByte(IP2D(ip2d_tia_t_is__near), tia_st);        
 v = Get_IP_Word_3D_Table_DWord_XByte_YByte(IP3D(ip3d_cam_meas_max__near), n_32, toil);  /* asw/ivvt/ivvt_meas.c */
 ```
 
-The descriptors live in `asw/sys/data_0xa0500.a66` (`DW POF x, PAG x`), and the
-ones C uses by name are in `inc/tables.inc`. Descriptors have no RAM in between, so
-they don't have the sharing issue of the split lookup.
+The descriptors are in `asw/sys/data_0xa0500.a66` (`DW POF x, PAG x`).
+`inc/tables.inc` has the descriptors that C code uses by name.
+This method keeps no results in RAM. Thus, the problem of the split lookup does not apply.
 
-**Watch the OEM's X/Y names in the 3D function names.** R13 goes with axis 1 (the
-rows) and R14 with axis 2 (along a row). In `…_XByte_YWord`, **X is axis 2** with
-byte breakpoints and Y is axis 1 with words. That's backwards from what the name
-suggests, but it's how the OEM named them (`asw/rt/rt_ip3d.c` keeps the names).
+**Be careful with X and Y in the names of the 3D functions.**
+R13 is the input for axis 1 (the rows).
+R14 is the input for axis 2 (along a row).
+In `…_XByte_YWord`, **X is axis 2**, with byte breakpoints.
+Y is axis 1, with word breakpoints.
+The OEM used these names. `asw/rt/rt_ip3d.c` keeps them.
 
-### Not interpolated
+### Lookups without interpolation
 
-`Get_Word_Y_Axis`/`Get_Byte_*_Axis` (`sys_axis.c`) search without a fraction,
-and `Read_Table_Indexed`, `Read_Word_Far` and `Read_Byte_Far` (`sys_far.c`) read at that
-index. `Get_Word_2D_Table_DWord_*` and `Get_*_3D_Table_DWord_*` (`sys_dword.c`,
-`sys_tab3d.c`) are the descriptor versions. Most `id_` tables are read this way:
-the value of the breakpoint at or below the input, a step function.
+- `Get_Word_Y_Axis` and `Get_Byte_*_Axis` (`sys_axis.c`) search without a fraction.
+- `Read_Table_Indexed`, `Read_Word_Far` and `Read_Byte_Far` (`sys_far.c`) read the table at that index.
+- `Get_Word_2D_Table_DWord_*` and `Get_*_3D_Table_DWord_*` (`sys_dword.c`, `sys_tab3d.c`)
+  are the descriptor versions.
+
+The code reads most `id_` tables with these functions.
+The result is the value of the breakpoint at or below the input (a step function).
 
 ## Maps in memory and in the A2L
 
-A map is stored **row by row**. There is one row per row-axis breakpoint, and each row
-holds one value per column-axis breakpoint. In the split lookup the row axis is
-the **Y** axis call and the columns are the **X** axis call.
+The firmware keeps a map **row after row**.
+There is one row for each breakpoint of the row axis.
+Each row has one value for each breakpoint of the column axis.
+In the split lookup, the **Y** axis call searches the row axis.
+The **X** axis call searches the column axis.
 
-The A2L uses `COLUMN_DIR` with its **X axis = the firmware's row axis**. For
-`ip_er_std_thd__maf__n_32`:
+The A2L uses `COLUMN_DIR`. **Its X axis is the row axis of the firmware.**
+Example, `ip_er_std_thd__maf__n_32`:
 
 | | firmware | A2L |
 |---|---|---|
 | MAF (8 breakpoints) | row axis, `Get_IP_Word_Y_Axis` | X (`x=ldp_maf_ip_er_std_thd`) |
 | N_32 (8 breakpoints) | along a row, `Get_IP_Byte_X_Axis` | Y (`y=ldp_n_32_ip_er_std_thd`) |
 
-A tuning tool shows MAF across and N_32 down, and the bytes in flash run along
-N_32. This is consistent, so the A2L displays the maps correctly. It matters
-when you read raw bytes or add a map by hand: in the `;@a2l MAP` line, `x=`
-is the axis you search with the **Y**-axis call.
+A tuning tool shows MAF horizontally and N_32 vertically.
+In the flash, the bytes go along N_32.
+These two layouts agree. Thus, the A2L shows the maps correctly.
 
-## Arithmetic helpers
+This is important if you read the bytes directly or add a map manually.
+In the `;@a2l MAP` line, `x=` is the axis that you search with the **Y** axis call.
 
-`inc/rt.h` declares the rest of the runtime library (`asw/rt/rt_sat.c`,
-`asw/sys/sys_mul.c`, `sys_div.c`), which lives in the fixed segment at `0xFE200`:
+## Arithmetic functions
 
-- saturating add/subtract: `Sat_Add_U16`, `Sat_Add_S16`, `Sat_Add_U8`, `Sat_Sub_*` …
+`inc/rt.h` declares the other functions of the runtime library
+(`asw/rt/rt_sat.c`, `asw/sys/sys_mul.c`, `sys_div.c`).
+These functions are in the fixed segment at `0xFE200`:
+
+- add and subtract with saturation: `Sat_Add_U16`, `Sat_Add_S16`, `Sat_Add_U8`, `Sat_Sub_*` …
 - fixed-point multiply with saturation: `Mul_Q15_Sat`, `Mul_S16_Q9_Sat`, `Mul_Q8_U8` …
-  (the Qn says where the binary point of the second factor is)
-- multiply-divide with rounding: `MulDiv_U16`, `MulDiv_U16_Round_Sat`, `Div_U32_U16_Round` …
-- clamps and ramps: `Clamp_U16`, `Min_S16`, `Ramp_Toward_U16` (one step towards a target)
-- `Interp_U16`/`Interp_S16`: the same rounding interpolation as the maps, for your own pairs
+  (Qn gives the position of the binary point of the second factor)
+- multiply and divide with rounding: `MulDiv_U16`, `MulDiv_U16_Round_Sat`, `Div_U32_U16_Round` …
+- limits and ramps: `Clamp_U16`, `Min_S16`, `Ramp_Toward_U16` (one step to a target)
+- `Interp_U16` and `Interp_S16`: the same interpolation and rounding as the maps, for your own values
 
-The "8-bit" ones return a word in which only the low byte is defined. Each
-function's definition documents its exact rounding and limits. Use those
-instead of writing your own, because the difftests compare against them.
+The "8-bit" functions return a word. Only the low byte of this word has a defined value.
+The definition of each function gives its rounding and its limits.
+Use these functions. Do not write new versions.
+They use the same rounding as the OEM code.
 
-## Adding your own map
+## How to add a map
 
-1. Find free space in the calibration (the erased area at the end: `0x996CE`
-   up, which is outside DPP reach, so use `CAL_AT`/`CAL_H*`).
-2. Add the axis and the table to `cal/cal.inc` with `;@a2l AXIS …` and `;@a2l MAP …`
-   lines (copy an existing pair; mind `x=` as above), and their bytes to
-   `cal/opengk01.dat`.
-3. Look it up with the split style, Y axis first:
+1. Find free space in the calibration.
+   The erased area at the end (from `0x996CE`) is available.
+   No DPP points to this area. Thus, use `CAL_AT` or `CAL_H*`.
+2. Add the axes and the table to `cal/cal.inc` with `;@a2l AXIS …` and `;@a2l MAP …` lines.
+   Copy a pair that is already in the file. Be careful with `x=` (see above).
+   Add their bytes to `cal/opengk01.dat`.
+3. Do the lookup with the split method. Search the Y axis first:
    ```c
    Get_IP_Word_Y_Axis(CAL_AT(ldp_my_rows), row_input);
    Get_IP_Byte_X_Axis(CAL_AT(ldp_my_cols), col_input);
    v = Get_IP_Word_3D_Table(CAL_AT(ip_my_map__rows__cols));
    ```
-4. The calibration checksum zones (README, *How the build works*) end at
-   `0x996CD`. A table above that isn't covered by the calibration CRC. Either
-   extend the zone or accept that.
+4. The calibration checksum zones end at `0x996CD` (README, *How the build works*).
+   The calibration CRC does not include a table above this address.
+   Make the zone larger, or accept this condition.

@@ -1,15 +1,19 @@
 # How the firmware works
 
-Explanations module by module. Each article answers one question a
-reader comes with ("how is a KWP request dispatched?", "how do I add a CAN
-message?") and covers the 3–6 module directories involved.
+These articles describe the firmware, one subject at a time.
+Each article gives the answer to one question.
+Examples: "How does the firmware send a KWP request to a service?" and "How do I add a CAN message?".
+Each article covers 3 to 6 module directories.
 
-Doubts and suspected misnamings found while writing them go to
-[findings.md](findings.md), not into the code directly.
+The articles use ASD-STE100 Simplified Technical English.
+
+While we write an article, we examine the code.
+We record possible errors and incorrect names in [findings.md](findings.md).
+We do not change the code before we record the problem there.
 
 | section | article | status |
 |---|---|---|
-| orientation | [architecture.md](architecture.md): reset to application, scheduler, interrupts | written |
+| orientation | [architecture.md](architecture.md): from reset to the application, scheduler, interrupts | written |
 | foundations | [maps-and-runtime.md](maps-and-runtime.md): calibration access, axes, interpolation, A2L layout | written |
 | | `nvm-and-adaptations.md` | planned |
 | engine position, sensors | `crank-cam-sync.md`, `air-path-and-load.md`, `ivvt.md` | planned |
