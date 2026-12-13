@@ -13,6 +13,7 @@
  * Get_DTC_StatusBits declare an unsigned char result (tools/callers.py).
  * Replaces comm_readiness.a66.
  */
+#include "tables.h"
 #include <c166.h>
 #include "zone_syms.h"
 #include "cal.h"
@@ -23,8 +24,8 @@
 
 void OBD_Readiness_Grp1(void) __asm__("OBD_READINESS_GRP1");
 
-#define DESC0(id) (((const unsigned char *)0x522EU)[22U * (unsigned char)(id)])
-#define GROUP ((const unsigned char *)0x5AF2U)
+#define DESC0(id) (((const unsigned char *)dtc_desc__near)[22U * (unsigned char)(id)])
+#define GROUP ((const unsigned char *)obd_grp_dtc_ids__near)
 #define REC(id) ((unsigned char *)dtc_table__addr + 14U * (id))
 #define LIST_A ((unsigned char *)obd_grp_list_0__addr)
 #define LIST_B ((unsigned char *)obd_grp_list_1__addr)

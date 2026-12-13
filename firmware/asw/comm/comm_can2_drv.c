@@ -40,6 +40,7 @@
  * `c166_regparam`). Replaces comm_ccp_2.a66, which named these the CCP's
  * connect, security and DAQ services.
  */
+#include "tables.h"
 #include <c166.h>
 #include <reg167.h>
 #include "zone_syms.h"
@@ -59,7 +60,7 @@ unsigned char Can2_Drv_Bus_State(unsigned char *cmd) __asm__("CAN2_DRV_BUS_STATE
 #define TXQ ((unsigned *)can2_txq_0___addr)                           /* the transmit queues' heads, 15 */
 #define OBJ_DESC ((unsigned *)can2_obj_desc_0___addr)                      /* each object's descriptor */
 #define DESC 0x6378U                                        /* 0A2378H (DPP1), 10 bytes each */
-#define BITS ((const unsigned *)0x6358U)                    /* 0A2358H, page 28H (DPP1) */
+#define BITS ((const unsigned *)can2_bit_clr_tab__near)                    /* 0A2358H, page 28H (DPP1) */
 #define IND ((unsigned char *)can2_drv_ind__addr)
 #define STATUS ((unsigned char *)can2_drv_status_ind__addr)
 

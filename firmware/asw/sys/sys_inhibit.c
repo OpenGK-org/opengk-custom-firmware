@@ -14,6 +14,7 @@
  * those scratch bits end as they did. All far; callers read nothing
  * afterwards (tools/callers.py). Replaces sys_inhibit.a66.
  */
+#include "tables.h"
 #include <c166.h>
 #include "zone_syms.h"
 #include "cal.h"
@@ -34,7 +35,7 @@
 #define CAT_EFF (ZS_U8(conf_cat_eff) == 1)
 #define DONE(x) ((ZS_U8(x) & 0x10) != 0)
 #define RBM_FLAGS ((unsigned char *)sn_rbm_cat_diag__addr)              /* 19 bytes */
-#define RBM_PTR(i) (*(unsigned *const *)(0x46C0U + 4U * (i))) /* page 28H, DPP1 */
+#define RBM_PTR(i) (*(unsigned *const *)(rbm_mon_tab__near + 4U * (i))) /* page 28H, DPP1 */
 
 void Calc_Cat_Diag_Inhibit(void)
 {

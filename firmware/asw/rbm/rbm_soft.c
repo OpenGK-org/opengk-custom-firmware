@@ -12,6 +12,7 @@
  * pointer (no effect). Replaces rbm_soft.a66. Callers read no registers
  * afterwards (tools/callers.py).
  */
+#include "tables.h"
 #include <c166.h>
 #include "zone_syms.h"
 #include "cal.h"
@@ -24,7 +25,7 @@ void RBM_Inc_CDN_Ctr(void) __asm__("RBM_INC_CDN_CTR");
 void Calc_RBM_DriveCond(void) __asm__("CALC_RBM_DRIVECOND");
 
 #define NMON 0x13
-#define MON(i) ((unsigned *)((const unsigned *)0x46C0)[2 * (i)])    /* num, den, flags */
+#define MON(i) ((unsigned *)((const unsigned *)rbm_mon_tab__near)[2 * (i)])    /* num, den, flags */
 #define FLAGS(i) (*(unsigned char *)(MON(i) + 2))
 #define COND(i) (((unsigned char *)sn_rbm_cat_diag__addr)[i])
 #define ST state_dc_rbm

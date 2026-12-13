@@ -11,6 +11,7 @@
  * MOVBZ drops it); Count_DTC_By_Status_2 and Read_FreezeFrame_1 return
  * their result (tools/callers.py).
  */
+#include "tables.h"
 #include <c166.h>
 #include "zone_syms.h"
 #include "rt.h"
@@ -30,7 +31,7 @@ void DTC_Status_Tick(unsigned char *rec) __asm__("DTC_STATUS_TICK");
 
 typedef void (*handler)(void);
 
-#define DTC(k, off) (*(const unsigned *)(0x5230U + 22U * (k) + (off)))
+#define DTC(k, off) (*(const unsigned *)((dtc_desc__near + 0x2U) + 22U * (k) + (off)))
 #define FF_LIST ((unsigned char *)fmy_f_list__addr)
 #define FF_STATE ((unsigned char *)fmy_s_f_list__addr)
 #define FM_A ((unsigned char *)fmy_rec__addr)          /* 14-byte records */

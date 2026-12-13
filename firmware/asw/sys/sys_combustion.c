@@ -29,6 +29,7 @@
  * All far; callers read nothing these leave (tools/callers.py). Replaces
  * sys_combustion.a66.
  */
+#include "tables.h"
 #include <c166.h>
 #include <reg167.h>
 #include "zone_syms.h"
@@ -52,7 +53,7 @@ void _near Eng_St_Inh(void) __asm__("ENG_ST_INH");
 #define ST U8(st_eng_pwr)
 #define INH U8(lv_sched_diag_inh)
 #define IGN TST(lv_ecu_stat, 9)
-#define IV_MASK ((const unsigned *)0x6344U)                 /* 0A2344H, page 28H (DPP1) */
+#define IV_MASK ((const unsigned *)iv_mask_tab__near)                 /* 0A2344H, page 28H (DPP1) */
 
 void Diag_IV_Combustion(void)
 {

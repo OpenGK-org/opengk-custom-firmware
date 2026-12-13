@@ -10,6 +10,12 @@ $SEGMENTED
 $INCLUDE (REG167.INC)
 $INCLUDE (zone_syms.inc)
 $INCLUDE (boot_syms.inc)
+; the tables the C reads (firmware/inc/tables.inc)
+PUBLIC  rbm_mon_tab, ip3d_cam_meas_max, ip2d_tia_spread_max, ip2d_tia_t_is, ccp_id_blocks, ccp_id_blocks_2
+PUBLIC  ccp_regions_1, ccp_regions_0, ccp_crc16_tab, ccp_odt_tab, ccp_resume_regions, ccp_daq_list_ids
+PUBLIC  can1_obj_template, dtc_desc, obd_grp_dtc_ids, kwp_lid_ptr_tab, kwp_lid_len_tab, iv_mask_tab
+PUBLIC  can2_bit_clr_tab, can2_drv_desc, can2_msg_tab, can2_obj_data, can2_nm_cfg, ccp_daq_rec_tab
+PUBLIC  tipr_cyl_cfg, seg_tab, kwp_crc_tab, kwp_local_regions
 
 ; calibration labels used here (documented in cal/cal.inc)
 cal_epk_calib                        EQU  090008H
@@ -664,6 +670,8 @@ T_A06B4:
         DW      SOF CanPurge_Calc_LamDif_2          ; 0xA06BC
         DW      SOF CanPurge_Ramp_Open          ; 0xA06BE
         ; RBM/IUMPR ratio table: 19 x {ptr16->RAM(num_w,denom_w,doneflags_b), bin_id8, pad8}
+; rbm_mon_tab: the rate-based monitors: per monitor a near pointer to its words, 4 bytes apart
+rbm_mon_tab:
         DB      01AH,0CFH,000H,000H
         ; RBM ratio ptr-table entry 1 (see ip_rbm_ratio_ptrtab)
         DB      020H,0CFH,001H,000H,026H,0CFH,001H,000H,02CH,0CFH,002H,000H
@@ -708,6 +716,8 @@ T_A077E:
         DW      SOF IVVT_CamAd_St2_Learn_Req          ; 0xA0782
         DW      SOF IVVT_CamAd_St3_Fault_Ref          ; 0xA0784
         DW      SOF Calc_Cam_Ad_IVVT          ; 0xA0786
+; ip3d_cam_meas_max: a 3D map's descriptor over n_32 and toil (ivvt_meas.c)
+ip3d_cam_meas_max:
         DW      POF ip_cyc_min_adh_ivvt, PAG ip_cyc_min_adh_ivvt          ; 0xA0788
         DW      POF ldpm_n_32_1_ivvt, PAG ldpm_n_32_1_ivvt          ; 0xA078C
         DW      POF ldpm_toil_3_ivvt, PAG ldpm_toil_3_ivvt          ; 0xA0790
@@ -1082,8 +1092,12 @@ T_A093A:
         DW      POF ip_fac_tco_sub_inc_slow__tco_sub__maf_kgh, PAG ip_fac_tco_sub_inc_slow__tco_sub__maf_kgh          ; 0xA0C62
         DW      POF ldpm_tco_sub_fac_tco_sub_inc, PAG ldpm_tco_sub_fac_tco_sub_inc          ; 0xA0C66
         DW      POF ldpm_maf_kgh_fac_tco_sub_inc, PAG ldpm_maf_kgh_fac_tco_sub_inc          ; 0xA0C6A
+; ip2d_tia_spread_max: a 2D map's descriptor over tia_st (tia.c)
+ip2d_tia_spread_max:
         DW      POF ip_tia_dif_min_max_tia_plaus_diag__tia_st, PAG ip_tia_dif_min_max_tia_plaus_diag__tia_st          ; 0xA0C6E
         DW      POF ldp_tia_st, PAG ldp_tia_st          ; 0xA0C72
+; ip2d_tia_t_is: a 2D map's descriptor over tia_st (tia.c)
+ip2d_tia_t_is:
         DW      POF ip_t_is_diag__tia_st, PAG ip_t_is_diag__tia_st          ; 0xA0C76
         DW      POF ldp_tia_st_t_is_diag, PAG ldp_tia_st_t_is_diag          ; 0xA0C7A
 
@@ -1105,24 +1119,39 @@ T_A0C88:
         DW      SOF tco_sub_St3_Hold          ; 0xA0C8E
         DW      SOF tco_sub_St4_PUC_Wait          ; 0xA0C90
         DW      SOF tco_sub_St5_PUC_Subst          ; 0xA0C92
-        DB      055H,002H,002H,017H,095H,00CH,028H,000H,001H,000H
+        DB      055H,002H,002H,017H
+; ccp_id_blocks: EXCHANGE_ID's (page offset, page, length) blocks
+ccp_id_blocks:
+        DB      095H,00CH,028H,000H,001H,000H
         DW      POF cal_epk_calib, PAG cal_epk_calib          ; 0xA0C9E
         DB      006H,000H,056H,000H,028H,000H,006H,000H,068H,003H,003H,000H,001H,000H
         DB      0B6H,021H,003H,000H,004H,000H
         DW      POF cal_epk_chassis, PAG cal_epk_chassis          ; 0xA0CB6
         DB      008H,000H,04EH,000H,028H,000H
-        DB      008H,000H,096H,00CH,028H,000H,002H,000H,000H,000H,000H,000H,000H,000H,000H,000H
+        DB      008H,000H,096H,00CH,028H,000H,002H,000H,000H,000H,000H,000H,000H,000H
+; ccp_id_blocks_2: ACTION_SERVICE's (page offset, page, length) blocks
+ccp_id_blocks_2:
+        DB      000H,000H
         DB      0E4H,000H,008H,000H,010H,000H,0E4H,000H,010H,000H,04EH,000H,028H,000H,008H,000H
         DB      068H,000H
         DB      028H,000H,00CH,000H                 ; 0xA0CE2: data (page 28H, 0CH), not a code pointer  ;@reloc-ok page 28H and count 0CH
         DB      0E8H,03FH,000H,000H,008H,000H,000H,000H,000H,000H
-        DB      000H,000H,0D4H,0CEH,000H,000H,0D7H,0CEH,000H,000H,003H,000H,000H,000H,009H,000H
+        DB      000H,000H
+; ccp_regions_1: the CCP's download regions: start, end, id, flag (comm_ccp_region.c)
+ccp_regions_1:
+        DB      0D4H,0CEH,000H,000H,0D7H,0CEH,000H,000H,003H,000H,000H,000H,009H,000H
         DB      00FH,000H,009H,000H,003H,000H,000H,020H,008H,000H,0FFH,07FH,008H,000H,040H,000H
-        DB      000H,000H,009H,000H,0FFH,0FFH,009H,000H,001H,000H,0C6H,0CEH,000H,000H,001H,0CFH
+        DB      000H,000H,009H,000H,0FFH,0FFH,009H,000H,001H,000H
+; ccp_regions_0: the CCP's upload and checksum regions
+ccp_regions_0:
+        DB      0C6H,0CEH,000H,000H,001H,0CFH
         DB      000H,000H,000H,000H,000H,0C0H,000H,000H,0FFH,0D7H,000H,000H,043H,000H,000H,0E0H
         DB      000H,000H,0FFH,0E7H,000H,000H,043H,000H,000H,0F2H,000H,000H,0FFH,0FDH,000H,000H
         DB      043H,000H,000H,020H,008H,000H,0EFH,07FH,008H,000H,043H,000H,000H,000H,009H,000H
-        DB      0FFH,0FFH,009H,000H,043H,000H,000H,000H,021H,010H,042H,020H,063H,030H,084H,040H
+        DB      0FFH,0FFH,009H,000H,043H,000H
+; ccp_crc16_tab: BUILD_CHKSUM's CRC-16 table, polynomial 1021H
+ccp_crc16_tab:
+        DB      000H,000H,021H,010H,042H,020H,063H,030H,084H,040H
         DB      0A5H,050H,0C6H,060H,0E7H,070H,008H,081H,029H,091H,04AH,0A1H,06BH,0B1H,08CH,0C1H
         DB      0ADH,0D1H,0CEH,0E1H,0EFH,0F1H,031H,012H,010H,002H,073H,032H,052H,022H,0B5H,052H
         DB      094H,042H,0F7H,072H,0D6H,062H,039H,093H,018H,083H,07BH,0B3H,05AH,0A3H,0BDH,0D3H
@@ -1154,12 +1183,21 @@ T_A0C88:
         DB      08BH,0ADH,0E8H,09DH,0C9H,08DH,026H,07CH,007H,06CH,064H,05CH,045H,04CH,0A2H,03CH
         DB      083H,02CH,0E0H,01CH,0C1H,00CH,01FH,0EFH,03EH,0FFH,05DH,0CFH,07CH,0DFH,09BH,0AFH
         DB      0BAH,0BFH,0D9H,08FH,0F8H,09FH,017H,06EH,036H,07EH,055H,04EH,074H,05EH,093H,02EH
-        DB      0B2H,03EH,0D1H,00EH,0F0H,01EH,0BCH,0E1H,009H,000H,0FFH,000H,04CH,0E2H,009H,010H
+        DB      0B2H,03EH,0D1H,00EH,0F0H,01EH
+; ccp_odt_tab: the DAQ lists' ODTs: base, count, first PID, 6 bytes a list
+ccp_odt_tab:
+        DB      0BCH,0E1H,009H,000H,0FFH,000H,04CH,0E2H,009H,010H
         DB      0FFH,000H,0DCH,0E2H,009H,020H,0FFH,000H,06CH,0E3H,009H,030H,0FFH,000H,0FCH,0E3H
-        DB      009H,060H,00AH,000H,08CH,0E4H,008H,070H,000H,000H,0BCH,0E1H,090H,000H,04CH,0E2H
+        DB      009H,060H,00AH,000H,08CH,0E4H,008H,070H,000H,000H
+; ccp_resume_regions: RESUME's (destination, length) pairs (exec_ccp.c)
+ccp_resume_regions:
+        DB      0BCH,0E1H,090H,000H,04CH,0E2H
         DB      090H,000H,0DCH,0E2H,090H,000H,06CH,0E3H,090H,000H,0FCH,0E3H,090H,000H,08CH,0E4H
         DB      080H,000H,00CH,0E5H,030H,000H,0B6H,0E1H,004H,000H,0BAH,0E1H,002H,000H,000H,000H
-        DB      000H,000H,001H,002H,003H,004H,01EH,01FH
+        DB      000H,000H
+; ccp_daq_list_ids: the DAQ list numbers 1-4, 30, 31
+ccp_daq_list_ids:
+        DB      001H,002H,003H,004H,01EH,01FH
 
 ; jump table of CCP_Dispatch (asw/comm/comm_cmd01.a66): entries are offsets in its 64 KB segment
 ;@jumptable CCP_Dispatch
@@ -1260,6 +1298,8 @@ T_A105E:
         DW      POF ldp_vs_ip_ti_cop_vs_mt, PAG ldp_vs_ip_ti_cop_vs_mt          ; 0xA10A8
         DW      POF ip_ti_cop_vs_at__vs, PAG ip_ti_cop_vs_at__vs          ; 0xA10AC
         DW      POF ldp_vs_ip_ti_cop_vs_at, PAG ldp_vs_ip_ti_cop_vs_at          ; 0xA10B0
+; can1_obj_template: CAN1's 15 message objects, 16 bytes each
+can1_obj_template:
         DB      095H,055H,087H,0E0H,0FFH,0FFH,080H,000H,000H,000H,0FFH,0FFH
         DB      000H,000H,000H,000H,095H,055H,03EH,000H,0FFH,0FFH,080H,000H,000H,000H,000H,000H
         DB      000H,000H,000H,000H,095H,055H,02AH,060H,0FFH,0FFH,080H,000H,000H,000H,0FFH,000H
@@ -1317,6 +1357,8 @@ T_A11F8:
         DW      POF ldpm_n_ip_t_min_pu_dt, PAG ldpm_n_ip_t_min_pu_dt          ; 0xA1222
         DW      POF ip_t_min_pu_mt_dt, PAG ip_t_min_pu_mt_dt          ; 0xA1226
         DW      POF ldpm_n_ip_t_min_pu_dt, PAG ldpm_n_ip_t_min_pu_dt          ; 0xA122A
+; dtc_desc: the DTC descriptors, 22 bytes each, by DTC id
+dtc_desc:
         DB      012H,000H
         DB      023H,001H,022H,001H,023H,001H,04BH,0C2H,02BH,0CCH,0A4H,0F4H,0B7H,0F4H
         DW      SOF Nop_da69e, SEG Nop_da69e          ; 0xA123E
@@ -1623,7 +1665,10 @@ T_A11F8:
         DB      07AH,002H,000H,000H,032H,005H
         DB      033H,005H,033H,005H,04BH,0C2H,0A4H,0F4H,01EH,0C2H,01DH,0C2H
         DW      SOF Nop_da69e, SEG Nop_da69e          ; 0xA1AEC
-        DB      044H,002H,047H,048H,049H,04AH,024H,017H,01FH,024H,047H,048H,049H,04AH
+        DB      044H,002H
+; obd_grp_dtc_ids: the DTC ids of the OBD groups (comm_readiness.c, comm_obd.c)
+obd_grp_dtc_ids:
+        DB      047H,048H,049H,04AH,024H,017H,01FH,024H,047H,048H,049H,04AH
 
 ; jump table of KWP_OBD_Svc01_ReadPID (asw/comm/comm_m01.a66): entries are offsets in its 64 KB segment
 ;@jumptable KWP_OBD_Svc01_ReadPID
@@ -1805,7 +1850,10 @@ T_A1B9C:
         DB      026H,0F9H,027H,0F9H,033H,0F5H,0A4H,0F4H,0ABH,0F4H,038H,0F9H,039H,0F9H,01CH,0F9H
         DB      01EH,0F9H,020H,0F9H,022H,0F9H,006H,05CH,006H,05CH,006H,05CH,006H,05CH,05CH,0F5H
         DB      006H,05CH,05DH,0F5H,006H,05CH,006H,05CH,006H,05CH,05EH,0F5H,05FH,0F5H,03BH,0F5H
-        DB      0B0H,0CAH,0B1H,0CAH,006H,05CH,006H,05CH,042H,0F5H,008H,05CH
+        DB      0B0H,0CAH,0B1H,0CAH,006H,05CH,006H,05CH,042H,0F5H
+; kwp_lid_ptr_tab: the local identifiers' data pointers (comm_lid.c)
+kwp_lid_ptr_tab:
+        DB      008H,05CH
         ; SID21 LID02 descriptor pointer table
         DB      050H,05CH
         ; SID21 LID03 descriptor pointer table
@@ -1826,6 +1874,8 @@ T_A1B9C:
         DB      0CCH,05FH
         ; SID21 LIDF1 descriptor pointer table
         DB      09AH,060H
+; kwp_lid_len_tab: and their lengths
+kwp_lid_len_tab:
         DB      024H,03AH,02FH,02DH,040H,018H,01EH,011H,0A1H,067H,028H,0FFH
 
 ; jump table of KWP_io_adaptive_values_adjustment (asw/int.a66): entries are offsets in its 64 KB segment
@@ -2025,6 +2075,8 @@ T_A2158:
         DW      SOF BL_Kline_TxByte_Handler, SEG BL_Kline_TxByte_Handler          ; 0xA2338
         DW      SOF BL_Kline_OnRxIrq, SEG BL_Kline_OnRxIrq          ; 0xA233C
         DW      SOF ?BL_Kline_ChannelOp, SEG ?BL_Kline_ChannelOp          ; 0xA2340
+; iv_mask_tab: the injection valves' bit masks (sys_combustion.c)
+iv_mask_tab:
         DB      002H,000H,008H,000H,020H,000H,080H,000H
 
 ; jump table of g_a4ef8 (asw/sys/sys_combustion.a66): entries are offsets in its 64 KB segment
@@ -2036,14 +2088,22 @@ T_A234C:
         DW      SOF Eng_St_Ign_Off          ; 0xA2352
         DW      SOF Eng_St_Off          ; 0xA2354
         DW      SOF Eng_St_Inh          ; 0xA2356
+; can2_bit_clr_tab: 16 masks, each clearing one bit from the top (Can2_Drv_Take_Pending)
+can2_bit_clr_tab:
         DB      0FFH,07FH,0FFH,0BFH,0FFH,0DFH,0FFH,0EFH
         DB      0FFH,0F7H,0FFH,0FBH,0FFH,0FDH,0FFH,0FEH,07FH,0FFH,0BFH,0FFH,0DFH,0FFH,0EFH,0FFH
-        DB      0F7H,0FFH,0FBH,0FFH,0FDH,0FFH,0FEH,0FFH,0D4H,020H,000H,000H,010H,0EEH,0ECH,063H
+        DB      0F7H,0FFH,0FBH,0FFH,0FDH,0FFH,0FEH,0FFH
+; can2_drv_desc: the CAN2 driver's 8 descriptors, 10 bytes each
+can2_drv_desc:
+        DB      0D4H,020H,000H,000H,010H,0EEH,0ECH,063H
         DB      06CH,0E1H,0D4H,000H,000H,000H,020H,0EEH,0C8H,063H,06EH,0E1H,0D4H,040H,000H,000H
         DB      030H,0EEH,0F8H,063H,070H,0E1H,0D4H,060H,000H,000H,040H,0EEH,004H,064H,072H,0E1H
         DB      0D4H,080H,000H,000H,050H,0EEH,010H,064H,074H,0E1H,0FDH,000H,000H,000H,060H,0EEH
         DB      01CH,064H,076H,0E1H,0FCH,000H,000H,000H,070H,0EEH,0D4H,063H,078H,0E1H,0FBH,0E0H
-        DB      000H,000H,080H,0EEH,0E0H,063H,07AH,0E1H,000H,000H,001H,008H
+        DB      000H,000H,080H,0EEH,0E0H,063H,07AH,0E1H
+; can2_msg_tab: the CAN2 interaction layer's 8 messages, 12 bytes each
+can2_msg_tab:
+        DB      000H,000H,001H,008H
         DW      SOF Can2_CCP_CRO_Received, SEG Can2_CCP_CRO_Received          ; 0xA23CC
         DB      001H,000H,082H,063H,001H,000H,001H,008H
         DW      SOF Can2_Diag_Rx_Phys, SEG Can2_Diag_Rx_Phys          ; 0xA23D8
@@ -2060,8 +2120,16 @@ T_A234C:
         DW      SOF Can2_CCP_DAQ_Sent, SEG Can2_CCP_DAQ_Sent          ; 0xA2414
         DB      001H,000H,0A0H,063H,007H,003H,001H,008H
         DW      SOF Can2_Diag_Tx_Confirm, SEG Can2_Diag_Tx_Confirm          ; 0xA2420
-        DB      001H,000H,0AAH,063H,000H,000H,000H,000H,000H,000H,000H,000H
-        DB      080H,014H,002H,001H,0FFH,0FFH,02AH,0E0H,010H,004H,000H,000H,02AH,0E0H,010H,004H
+        DB      001H,000H,0AAH,063H
+; can2_obj_data: a CAN2 object's initial 8 data bytes
+can2_obj_data:
+        DB      000H,000H,000H,000H,000H,000H,000H,000H
+; can2_nm_cfg: the CAN2 network management's constants (3, then the step and limit)
+can2_nm_cfg:
+        DB      080H,014H,002H,001H,0FFH,0FFH
+; ccp_daq_rec_tab: the DAQ lists' transmit records: first, count, message, overrun
+ccp_daq_rec_tab:
+        DB      02AH,0E0H,010H,004H,000H,000H,02AH,0E0H,010H,004H
         DB      000H,000H,02AH,0E0H,010H,004H,000H,000H,02AH,0E0H,010H,004H,000H,000H,0EAH,0E0H
         DB      008H,005H,001H,000H,04AH,0E1H,001H,006H,001H,000H,001H,000H,0AEH,07DH,002H,000H
         DB      044H,07EH,019H,000H,0B8H,07FH,020H,000H,044H,07EH,037H,000H,0B8H,07FH,038H,000H
@@ -2299,8 +2367,16 @@ T_A25E4:
         DW      SOF L_ABE46          ; 0xA25E4
         DW      SOF L_ABEA8          ; 0xA25E6
         DW      SOF L_ABEE2          ; 0xA25E8
-        DB      0F0H,001H,002H,003H,000H,001H
-        DB      002H,003H,000H,001H,002H,0FFH,000H,000H,0C1H,0C0H,081H,0C1H,040H,001H,001H,0C3H
+; tipr_cyl_cfg: the cylinder mask for the injection pattern restart (sys_spin_2.c)
+tipr_cyl_cfg:
+        DB      0F0H,001H,002H,003H,000H
+; seg_tab: per segment its knock zone, cylinder and previous segment (crank.c)
+seg_tab:
+        DB      001H
+        DB      002H,003H,000H,001H,002H,0FFH
+; kwp_crc_tab: a reflected CRC table (comm_crc.c)
+kwp_crc_tab:
+        DB      000H,000H,0C1H,0C0H,081H,0C1H,040H,001H,001H,0C3H
         DB      0C0H,003H,080H,002H,041H,0C2H,001H,0C6H,0C0H,006H,080H,007H,041H,0C7H,000H,005H
         DB      0C1H,0C5H,081H,0C4H,040H,004H,001H,0CCH,0C0H,00CH,080H,00DH,041H,0CDH,000H,00FH
         DB      0C1H,0CFH,081H,0CEH,040H,00EH,000H,00AH,0C1H,0CAH,081H,0CBH,040H,00BH,001H,0C9H
@@ -2336,7 +2412,7 @@ T_A25E4:
         DB      000H,000H,001H,001H,000H,000H,006H,000H,010H,000H,001H,000H,000H,000H,000H,000H
         DB      000H,000H
         DW      SOF KWP_Ch0_Resp_Flush, SEG KWP_Ch0_Resp_Flush          ; 0xA2812
-        DW      SOF shared_rets_8b4a4, SEG shared_rets_8b4a4          ; 0xA2816
+        DW      SOF KWP_Disp_Nop, SEG KWP_Disp_Nop          ; 0xA2816
         DW      SOF KWP_Ch0_Reset_Rx, SEG KWP_Ch0_Reset_Rx          ; 0xA281A
         DB      000H,000H
         DB      002H,008H,006H,000H,01FH,000H,001H,000H,000H,000H,000H,000H,000H,000H
@@ -2346,7 +2422,7 @@ T_A25E4:
         DB      000H,0FFH,000H,000H,001H,000H
         DB      001H,000H,001H,001H,000H,000H,000H,000H,000H,000H
         DW      SOF KWP_Comms_Tick, SEG KWP_Comms_Tick          ; 0xA284A
-        DW      SOF shared_rets_8b4a4, SEG shared_rets_8b4a4          ; 0xA284E
+        DW      SOF KWP_Disp_Nop, SEG KWP_Disp_Nop          ; 0xA284E
         DW      SOF KWP_Ch2_Reset_Rx, SEG KWP_Ch2_Reset_Rx          ; 0xA2852
         DB      006H,002H,000H,000H,0FFH,0FFH,0FFH,0FFH,007H,002H
         DB      001H,000H,0FFH,0FFH,0FFH,0FFH,008H,002H,002H,000H,0FFH,0FFH,0FFH,0FFH,003H,003H
@@ -2358,7 +2434,10 @@ T_A25E4:
         DB      000H,000H,0FFH,0E7H,000H,000H,007H,000H,000H,0E8H,000H,000H,087H,0F4H,000H,000H
         DB      002H,000H,088H,0F4H,000H,000H,0FFH,0FDH,000H,000H,007H,000H,000H,0FEH,000H,000H
         DB      0FFH,0FFH,008H,000H,002H,000H,000H,000H,009H,000H,00EH,000H,009H,000H,007H,000H
-        DB      00FH,000H,009H,000H,0FFH,0FFH,00FH,000H,006H,000H,082H,028H
+        DB      00FH,000H,009H,000H,0FFH,0FFH,00FH,000H,006H,000H
+; kwp_local_regions: the local identifiers' memory regions (comm_local.c)
+kwp_local_regions:
+        DB      082H,028H
         DB      028H,000H,00CH,000H                 ; 0xA28FC: the region table's page (28H) and count (0CH)  ;@reloc-ok page 28H and count 0CH
         DB      000H,0C0H,000H,000H,0FFH,0C1H,000H,000H,002H,000H,000H,029H,028H,000H,001H,000H
         DB      081H,085H,090H,0FFH

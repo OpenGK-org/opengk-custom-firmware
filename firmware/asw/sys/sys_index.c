@@ -9,10 +9,11 @@
  * All far. Callers read RL4/R4 (the results) and R9, which is saved
  * (tools/callers.py). Replaces sys_index.a66.
  */
+#include "tables.h"
 #include <c166.h>
 #include "asw/sys/sys.h"
 
-#define CMDS ((const unsigned char *)0x4FA2U)          /* page 28H, DPP1 */
+#define CMDS ((const unsigned char *)ccp_daq_list_ids__near)          /* page 28H, DPP1 */
 #define DPP ((volatile unsigned *)0xFE00U)             /* DPP0-DPP3 */
 
 unsigned CCP_Find_DAQ_List(unsigned id)

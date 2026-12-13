@@ -26,6 +26,9 @@ zone_syms.h, for `name EQU addr` (16-bit addresses):
   - `DEFA` words and `DEFR` registers: lvalues (volatile unsigned int) at
     their addresses, as macros.
 
+tables.h, for the application's constant tables in page 28H (inc/tables.inc):
+  `name__addr` (linear) and `name__near` (through DPP1 = 28h).
+
 cal.h, for linear calibration addresses (0x90000..0x9FFFF):
   - every label: `name__addr` (linear), CAL_POF(name) / CAL_PAG(name) for the
     page:offset pairs the Get_IP_* runtime takes;
@@ -209,6 +212,24 @@ def gen_cal(src, dst):
     return len(lines)
 
 
+def gen_tables(src, dst):
+    """tables.h: the application's constant tables in page 28H (firmware/inc/tables.inc):
+    `name__addr` (linear) and `name__near` (through DPP1)."""
+    seen, lines = set(), []
+    for name, kind, val, *_ in parse(src):
+        if kind != "EQU" or not usable(name, seen):
+            continue
+        lines.append("#define %s__addr 0x%05XUL" % (name, val))
+        nv = near_view(val)
+        if nv is not None:
+            lines.append("#define %s__near 0x%04XU" % (name, nv))
+    with open(dst, "w") as f:
+        f.write(HEAD % ("inc/tables.inc", "TABLES_H", "TABLES_H"))
+        f.write("\n".join(lines))
+        f.write("\n\n#endif\n")
+    return len(lines)
+
+
 def gen_boot(src, dst):
     """boot_syms.h: `name__addr`, the linear address of each of the bootloader's
     entry points (build/gen/inc/boot_syms.inc, written by its link)."""
@@ -228,6 +249,7 @@ def generate(outdir):
     targets = [
         (os.path.join(FW, "inc", "zone_syms.inc"), os.path.join(outdir, "zone_syms.h"), gen_zone),
         (os.path.join(FW, "cal", "cal.inc"), os.path.join(outdir, "cal.h"), gen_cal),
+        (os.path.join(FW, "inc", "tables.inc"), os.path.join(outdir, "tables.h"), gen_tables),
     ]
     boot = os.path.join(layout.GEN_ASM_INC, "boot_syms.inc")
     if os.path.exists(boot):        # the boot link writes it (tools/build.py)

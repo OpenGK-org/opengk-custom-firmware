@@ -6,6 +6,7 @@
  * product. Callers read no registers afterwards
  * (tools/callers.py).
  */
+#include "tables.h"
 #include <c166.h>
 #include "zone_syms.h"
 #include "rt.h"
@@ -16,7 +17,7 @@ void Calc_N_Grd(void) __asm__("CALC_N_GRD");
 #define SEG_T ((unsigned *)t_seg_0___addr)            /* per segment, 4 */
 /* 01 02 03 00 01 02: from segment s, the next (s + 1), the one after and the
    previous (s - 1) */
-#define SEG_TAB ((const unsigned char *)0x65EFU)
+#define SEG_TAB ((const unsigned char *)seg_tab__near)
 #define tim_lo ZS_U16(seg_period_lo)
 #define tim_hi ZS_U16(seg_period_hi)
 #define t_sum ZS_U16(t_seg_rev)                /* this segment and the one before */

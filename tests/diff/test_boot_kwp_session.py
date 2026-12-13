@@ -41,6 +41,6 @@ TESTS = [Case("KWP_BL_SID_82_StopCommunication", base, returns=(), watch=("KWP_I
          Case("KWP_BL_SID_20_StopDiagnosticSession", base, returns=(), runs=500),
          Case("KWP_Rx_Buffers_Reset", base, returns=(), watch=("COMMOBJ_CLEARPENDINGFLAGBYHANDLE",),
               stubs=("COMMOBJ_CLEARPENDINGFLAGBYHANDLE",), runs=200),
-         Case("?KWP_Helper_db92", base, returns=(),
+         Case("?KWP_RxBuf_Reset_BySession", base, returns=(),
               watch=("KWP_RXBUF_RESET_CLRFD04", "KWP_RXBUF_RESET_CLRFD02"), runs=500),
          Case("BL_Kline_SetBaudrate", baud, returns=("S0BG",), runs=1000)]

@@ -20,6 +20,7 @@
  * conf/conf_m01.a66 and the PIDs 30H-4EH of comm_m01_2.a66 (the KWP record
  * services there stay).
  */
+#include "tables.h"
 #include <c166.h>
 #include "zone_syms.h"
 #include "cal.h"
@@ -79,10 +80,10 @@ unsigned char _near OBD_M01_PID4E_TimeSinceDTCClear(unsigned char *p) __asm__("O
 #define DONE4(n) ((U8(n) & 4) != 0)
 #define FM ((const unsigned char *)fmy_f_list__addr)                   /* the fault memory's ids */
 #define REC0(id) (*(const unsigned char *)(dtc_table__addr + 14U * (id)))
-#define DESC0(id) (*(const unsigned char *)(0x522EU + 22U * (id)))  /* page 28H, DPP1 */
-#define GROUP(i) (*(const unsigned char *)(0x5AF8U + (i)))
-#define CAT_DESC (*(const unsigned char *)0x581CU)            /* 0A181CH */
-#define O2_DESC (*(const unsigned char *)0x5832U)             /* 0A1832H */
+#define DESC0(id) (*(const unsigned char *)(dtc_desc__near + 22U * (id)))  /* page 28H, DPP1 */
+#define GROUP(i) (*(const unsigned char *)((obd_grp_dtc_ids__near + 0x6U) + (i)))
+#define CAT_DESC (*(const unsigned char *)(dtc_desc__near + 22U * 69))            /* 0A181CH */
+#define O2_DESC (*(const unsigned char *)(dtc_desc__near + 22U * 70))             /* 0A1832H */
 
 /* a word big-endian */
 static unsigned char word(unsigned char *p, unsigned w)

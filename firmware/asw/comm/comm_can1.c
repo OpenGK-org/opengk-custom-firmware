@@ -25,6 +25,7 @@
  * through `volatile`. All far; callers read nothing these leave
  * (tools/callers.py). Replaces comm_can1.a66.
  */
+#include "tables.h"
 #include <c166.h>
 #include "zone_syms.h"
 #include "cal.h"
@@ -53,8 +54,8 @@ void CAN1_Periodic_Task(void) __asm__("CAN1_PERIODIC_TASK");
 #define RX(n) U8(can1_rx_b##n)
 #define TXB(n) U8(can1_tx_b##n)
 /* the ABS frame's timeout, an unnamed calibration byte at 090242H (DPP0) */
-#define CAN_90242 (*(const unsigned char *)0x0242U)
-#define TEMPLATE ((const unsigned *)0x50B4U)                /* 0A10B4H (DPP1), 15 x 16 bytes */
+#define CAN_90242 (*(const unsigned char *)can_90242__near)
+#define TEMPLATE ((const unsigned *)can1_obj_template__near)                /* 0A10B4H (DPP1), 15 x 16 bytes */
 #define OBJECTS ((volatile unsigned *)0xEF10U)              /* the message objects */
 
 void Calc_TI_AS(void)

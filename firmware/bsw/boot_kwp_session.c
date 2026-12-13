@@ -25,7 +25,7 @@
 
 void KWP_BL_SID_82_StopCommunication(void) __asm__("KWP_BL_SID_82_STOPCOMMUNICATION");
 void KWP_BL_SID_20_StopDiagnosticSession(void) __asm__("KWP_BL_SID_20_STOPDIAGNOSTICSESSION");
-void KWP_RxBuf_Reset_BySession(void) __asm__("?KWP_HELPER_DB92");
+void KWP_RxBuf_Reset_BySession(void) __asm__("?KWP_RXBUF_RESET_BYSESSION");
 
 #define B(a) (*(unsigned char *)(a))
 #define W(a) (*(unsigned *)(a))

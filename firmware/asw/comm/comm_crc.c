@@ -7,10 +7,11 @@
  * Far; its callers read only R4 afterwards (tools/callers.py). Split from
  * comm_magic.a66 (now comm_nvm.a66).
  */
+#include "tables.h"
 #include <c166.h>
 #include "nvm.h"
 
-#define TABLE ((const unsigned *)0x65F6U)                  /* 0A25F6H (DPP1) */
+#define TABLE ((const unsigned *)kwp_crc_tab__near)                  /* 0A25F6H (DPP1) */
 
 unsigned xor_routine(unsigned pof, unsigned pag, unsigned n)
 {

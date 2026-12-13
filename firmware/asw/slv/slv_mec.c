@@ -21,7 +21,7 @@ _Bool Diag_DTC_SLV_IVVT(unsigned char code) __asm__("DIAG_DTC_SLV_IVVT");
 
 #define trip lv_diag_trip_avl_ivvt
 #define tra lv_iga_tra_knk
-#define PATTERN(n) (*(const unsigned *)(0x1D8AU + 2U * (n)))   /* 91D8AH, through DPP0 */
+#define PATTERN(n) (*(const unsigned *)(id_pat_inh_iv__near + 2U * (n)))   /* 91D8AH, through DPP0 */
 
 void Calc_Inj_Pattern(void)
 {

@@ -103,8 +103,8 @@ void BL_CAN2_Poll_Status(void)
         if (RECOVERY == 0) {
             CAN1[0] = 0x41;
             RECOVERY = 1;
-            BL_CAN2_ReloadMailboxCfg_EF00();
-            BL_CAN2_Init_CommObjects_0xEE00();
+            BL_CAN1_Reload();
+            BL_CAN2_Reload();
         }
     } else if (OBJ_IDX == 1) {
         o = object();

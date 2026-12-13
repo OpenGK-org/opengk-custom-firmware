@@ -43,22 +43,22 @@ static void load(volatile unsigned char *can, unsigned objects)
     *(volatile unsigned *)can = 0;
 }
 
-void _near BL_CAN2_ReloadMailboxCfg_EF00(void)
+void _near BL_CAN1_Reload(void)
 {
     load((volatile unsigned char *)0xEF00U, 0x062C);
 }
 
-void _near BL_CAN2_LoadMailboxCfg_EF00(void)
+void _near BL_CAN1_Load(void)
 {
     load((volatile unsigned char *)0xEF00U, 0x062C);
 }
 
-void _near BL_CAN2_Init_CommObjects_0xEE00(void)
+void _near BL_CAN2_Reload(void)
 {
     load((volatile unsigned char *)0xEE00U, 0x071C);
 }
 
-void _near BL_CAN2_LoadMailboxCfg_EE00(void)
+void _near BL_CAN2_Load(void)
 {
     load((volatile unsigned char *)0xEE00U, 0x071C);
 }

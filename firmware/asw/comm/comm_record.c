@@ -12,12 +12,13 @@
  * callers read R4 (tools/callers.py). The byte arguments come as words
  * (only their low byte counts, as in the assembly).
  */
+#include "tables.h"
 #include "zone_syms.h"
 #include "asw/comm/comm.h"
 
 void Nop_da69e(void) __asm__("NOP_DA69E");
 
-#define DTC_TAB   ((const unsigned *)0x5230U)
+#define DTC_TAB   ((const unsigned *)(dtc_desc__near + 0x2U))
 #define FM_A      ((const unsigned char *)fmy_rec__addr)   /* 14-byte entries */
 #define FM_B      ((const unsigned char *)fmy_rec_bk__addr)
 #define FM_B_IDX  ((const unsigned char *)(fmy_rec_bk_idx__addr + 1U))   /* 2 bytes an entry */

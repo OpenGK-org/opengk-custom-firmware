@@ -44,6 +44,7 @@
  * (tools/callers.py). Replaces comm_ccp.a66, which named it the CCP's
  * programming and DAQ service.
  */
+#include "tables.h"
 #include <c166.h>
 #include "zone_syms.h"
 #include "asw/comm/comm.h"
@@ -55,7 +56,7 @@ void Can2_Isr_Task(void) __asm__("CAN2_ISR_TASK");
 #define U16(n) ZS_U16(n)
 #define W(a) (*(unsigned *)(a))
 #define AT(n) ((unsigned char *)n##__addr)
-#define DESC(k) (*(const unsigned *)(0x63D2U + 12U * (k)))       /* page 28H, DPP1 */
+#define DESC(k) (*(const unsigned *)((can2_msg_tab__near + 0xAU) + 12U * (k)))       /* page 28H, DPP1 */
 #define LIST_ST(k) (((unsigned char *)can2_msg_state_0___addr)[k])                /* the message's state */
 #define BLK_LEN(k) (((unsigned char *)can2_rx_buf_0___addr)[10U * (k)])         /* its received data */
 #define BLK(k) ((unsigned char *)can2_rx_buf_0___addr + 1U + 10U * (k))

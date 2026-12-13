@@ -34,7 +34,7 @@ unsigned char _near RetC_fe_85e(void) __asm__("RETC_FE_85E");
 unsigned char _near RetC_ff_864(void) __asm__("RETC_FF_864");
 
 #define M09 ((const unsigned char *)obd_m09_b0__addr)          /* 0C4D0H, 32 bytes */
-#define ECUID ((const unsigned char *)0x004CU)                /* 9004CH, 12 bytes (DPP0) */
+#define ECUID ((const unsigned char *)cal_ecu_id__near)                /* 9004CH, 12 bytes (DPP0) */
 /* the calibration's VIN: c_kwp_io_vin_1 at 207H, _2-_9 at 210H-217H,
    _10-_17 at 208H-20FH */
 #define VIN_PAGE0(i) (*(const unsigned char _far *)_mkfp(0x3E1DU + (i), 0))

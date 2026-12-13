@@ -8,6 +8,7 @@
  * The items go out big-endian. The functions return 0 in RL4, as the
  * assembly did (comm_scale.c reads it after OBD_Mode09_CountItems).
  */
+#include "tables.h"
 #include "zone_syms.h"
 #include "rt.h"
 #include "asw/rbm/rbm.h"
@@ -18,7 +19,7 @@ unsigned char Reset_RBM_Ctrs(void) __asm__("RESET_RBM_CTRS");
 
 struct rbm_ctr { unsigned comp, cdn; };
 struct rbm_mem { struct rbm_ctr *ctr; unsigned char grp, pad; };
-#define RBM_MEM ((const struct rbm_mem *)0x46C0U)
+#define RBM_MEM ((const struct rbm_mem *)rbm_mon_tab__near)
 #define RBM_N   19
 
 /* the counters' ratio, scaled by 2004h; FFFFh without conditions */

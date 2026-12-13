@@ -32,6 +32,7 @@
  * (tools/callers.py; "R7 on entry" of CCP_DAQ_BuildDTO is its push).
  * Replaces comm_build.a66, which named CCP_Send_CRM KWP_Build_NegResponse.
  */
+#include "tables.h"
 #include <c166.h>
 #include "zone_syms.h"
 #include "boot_syms.h"
@@ -54,8 +55,8 @@ typedef void (*tp_fn)(unsigned char obj);
 #define U16(n) ZS_U16(n)
 #define B(a) (*(unsigned char *)(a))
 #define MSG ((unsigned char *)can2_il_req__addr)            /* 0D740H */
-#define DAQ(k, i) (*(const unsigned char *)(0x6436U + 6U * (k) + (i)))  /* page 28H, DPP1 */
-#define DAQ_REC(k) (*(const unsigned *)(0x6436U + 6U * (k)))
+#define DAQ(k, i) (*(const unsigned char *)(ccp_daq_rec_tab__near + 6U * (k) + (i)))  /* page 28H, DPP1 */
+#define DAQ_REC(k) (*(const unsigned *)(ccp_daq_rec_tab__near + 6U * (k)))
 #define REC_LINK(o) (*(unsigned *)(o))
 #define REC_STATE(o) B((o) + 0x0B)
 

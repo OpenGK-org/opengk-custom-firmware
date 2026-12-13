@@ -10,12 +10,13 @@
  * afterwards. Split from exec.a66, which keeps the bootloader exec magic
  * and parameters (Phase 4).
  */
+#include "tables.h"
 #include <c166.h>
 #include "nvm.h"
 
 void CCP_Load_Resume(void) __asm__("CCP_LOAD_RESUME");
 
-#define REGIONS ((const unsigned *)0x4F7AU)                 /* 0A0F7AH (DPP1): dest, length */
+#define REGIONS ((const unsigned *)ccp_resume_regions__near)                 /* 0A0F7AH (DPP1): dest, length */
 #define IMAGE(k) (*(const unsigned _huge *)(0x88000UL + (k)))
 
 void CCP_Load_Resume(void)

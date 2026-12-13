@@ -6,6 +6,7 @@
  * canister purge). Callers read R4 (RL4 from the lookup) and nothing else
  * (tools/callers.py).
  */
+#include "tables.h"
 #include <c166.h>
 #include "zone_syms.h"
 #include "asw/comm/comm.h"
@@ -16,9 +17,9 @@ struct region {
     unsigned char id, flag;
 };
 _Static_assert(sizeof(struct region) == 10, "the OEM table layout");
-#define REGIONS_0 ((const struct region *)0x4D1A)   /* sel 0: 6 regions */
-#define REGIONS_1 ((const struct region *)0x4CF2)   /* else: 4 regions */
-#define CRC_TABLE ((const unsigned *)0x4D56)        /* 256 words */
+#define REGIONS_0 ((const struct region *)ccp_regions_0__near)   /* sel 0: 6 regions */
+#define REGIONS_1 ((const struct region *)ccp_regions_1__near)   /* else: 4 regions */
+#define CRC_TABLE ((const unsigned *)ccp_crc16_tab__near)        /* 256 words */
 
 /* RL4: the id of the first region that holds addr .. addr + len - 1 (32-bit
    arithmetic), 0 when none does; lv_cp_act bit 2 from that region's flag.

@@ -29,6 +29,7 @@
  * sys_spin_2.a66, whose section was fixed at 0A3BBCH in the page-28H block
  * although only far calls by name reach it: it moves to region A.
  */
+#include "tables.h"
 #include <c166.h>
 #include <reg167.h>
 #include "zone_syms.h"
@@ -38,7 +39,7 @@ void Init_SSC_Ints(void) __asm__("INIT_SSC_INTS");
 
 #define U8 ZS_U8
 #define U16 ZS_U16
-#define TIPR_CYL (*(const unsigned char *)0x65EAU)                  /* 0A25EAH, page 28H (DPP1): 0F0H */
+#define TIPR_CYL (*(const unsigned char *)tipr_cyl_cfg__near)                  /* 0A25EAH, page 28H (DPP1): 0F0H */
 #define LATCH (*(volatile unsigned _far *)_mkfp(0x2000U, 2))       /* 0A000H, external */
 
 /* out_latch written to the latch, uninterrupted */

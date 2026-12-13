@@ -94,8 +94,8 @@ void KWP_Disp_EnterProg_Ch1(void)
 
 void BL_CAN_Init_Mailboxes(void)
 {
-    BL_CAN2_LoadMailboxCfg_EF00();
-    BL_CAN2_LoadMailboxCfg_EE00();
+    BL_CAN1_Load();
+    BL_CAN2_Load();
     DP4 |= 0x40;
 }
 

@@ -5,6 +5,8 @@ $MOD167
 $SEGMENTED
 $INCLUDE (REG167.INC)
 $INCLUDE (zone_syms.inc)
+; the tables the C reads (firmware/inc/tables.inc)
+PUBLIC  asw_hdr_variant, asw_id_block
 
 
 S_A0000 SECTION CODE AT 0A0000H
@@ -24,6 +26,8 @@ S_A0000 SECTION CODE AT 0A0000H
         DB      000H,000H,00EH,000H,00BH,05EH,00EH,000H                    ;@reloc-ok written by tools/build.py
         DB      000H,0E2H,00FH,000H,033H,0FFH,00FH,000H                    ;@reloc-ok written by tools/build.py
         DB      0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH                    ; (7th zone)
+; asw_hdr_variant: a variant byte: 0A8H inhibits the diagnosis when the IDs differ (cop.c)
+asw_hdr_variant:
         DB      000H,0FFH
 
         ; ------------------------------------------------------------
@@ -33,6 +37,8 @@ S_A0000 SECTION CODE AT 0A0000H
         ; 0xA005C (10) with the values in firmware/ids.txt: change them there.
         ; ------------------------------------------------------------
         ; data @0xa004e (92 bytes)
+; asw_id_block: the identification block (tools/build.py writes its IDs)
+asw_id_block:
         DB      04FH,050H,045H,04EH,047H,04BH,030H,031H,04FH,047H,030H,030H,030H,031H,04FH,050H
         DB      045H,04EH,047H,04BH,030H,030H,030H,031H,02DH,02DH,031H,031H,031H,04FH,047H,030H
         DB      030H,030H,030H,031H,030H,031H,031H,031H,031H,04FH,047H,030H,030H,030H,030H,031H

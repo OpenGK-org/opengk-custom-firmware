@@ -3,13 +3,14 @@
  * speeds when their frames are missing. Replaces tcu_default.a66. Callers
  * read no registers afterwards (tools/callers.py).
  */
+#include "cal.h"
 #include <c166.h>
 #include "zone_syms.h"
 #include "rt.h"
 #include "asw/tcu/tcu.h"
 #include "bits.h"
 
-#define c_conf_maf_dif_ch (*(const unsigned char *)0x014AU)     /* calibration, 9014AH */
+#define c_conf_maf_dif_ch (*(const unsigned char *)c_conf_maf_dif_ch__near)     /* calibration, 9014AH */
 
 /* a torque request byte (FFh: full, 0: none) as a torque: q * tq_stnd *
    140H / 100H, rounded, at most 7FFFh; also left at can1_tq_scale_tmp */

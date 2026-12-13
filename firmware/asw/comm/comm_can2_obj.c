@@ -18,6 +18,7 @@
  * are the CAN controller's, in its order. All far; callers read only the
  * registers they save (tools/callers.py). Replaces comm_objects.a66.
  */
+#include "tables.h"
 #include <c166.h>
 #include <reg167.h>
 #include "zone_syms.h"
@@ -26,7 +27,7 @@
 #define C2W(a) (*(volatile unsigned *)(a))
 #define TXQ ((unsigned *)can2_txq_0___addr)                   /* the transmit queues' heads */
 #define OBJ_DESC ((unsigned **)can2_obj_desc_0___addr)             /* each object's descriptor */
-#define DATA ((const unsigned char *)0x6428U)               /* 0A2428H, page 28H (DPP1) */
+#define DATA ((const unsigned char *)can2_obj_data__near)               /* 0A2428H, page 28H (DPP1) */
 
 void Can2_Drv_Start(void)
 {

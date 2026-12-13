@@ -8,6 +8,7 @@
  * passes the R8 it arrives with on to Set_Conf_VIN_Diag (see vin.c). Callers
  * read no registers afterwards (tools/callers.py).
  */
+#include "tables.h"
 #include <c166.h>
 #include "zone_syms.h"
 #include "cal.h"
@@ -188,8 +189,8 @@ void Calc_COP_IGA_TI(void)
 
 /* the calibration's identification (90008H..9000DH) against the
    program's (0A0056H..0A005BH, through DPP1) */
-#define ID_CAL(i) (*(const unsigned char *)(0x0008 + (i)))
-#define ID_PRG(i) (*(const unsigned char *)(0x4056 + (i)))
+#define ID_CAL(i) (*(const unsigned char *)(cal_epk_calib__near + (i)))
+#define ID_PRG(i) (*(const unsigned char *)((asw_id_block__near + 0x8U) + (i)))
 
 void Calc_ECU_Diag_SF(void)
 {
@@ -202,7 +203,7 @@ void Calc_ECU_Diag_SF(void)
         ecu_diag_sf_word &= 0xFFDF;
     } else {
         ecu_diag_sf_word |= 0x20;
-        if (*(const unsigned char *)0x404C == 0xA8)
+        if (*(const unsigned char *)asw_hdr_variant__near == 0xA8)
             ZS_U8(lv_sched_diag_inh) |= 1;
         else
             ZS_U8(lv_sched_diag_inh) &= 0xFE;

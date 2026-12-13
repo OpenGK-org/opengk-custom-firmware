@@ -197,6 +197,17 @@ if r is not None:
         code = set(public.values())
         public.update({sym.name: sym.value for sym in r.all_symbols
                        if sym.kind == "equ" and sym.exported and sym.value in code})
+        # firmware/inc/tables.inc names the page-28H tables the C reads through DPP1:
+        # each must be where its label is
+        import re as _re
+        upper = {n.upper(): v for n, v in public.items()}
+        for line in open(os.path.join(FW_DIR, "inc", "tables.inc")):
+            m = _re.match(r"^(\w+)\s+EQU\s+0?([0-9A-Fa-f]+)H", line)
+            if m and upper.get(m.group(1).upper()) != int(m.group(2), 16):
+                print("ERROR: inc/tables.inc: %s is 0%sH, its label %s" % (
+                    m.group(1), m.group(2),
+                    "is at 0%05XH" % upper[m.group(1).upper()] if m.group(1).upper() in upper else "is missing"))
+                fail = True
         with open(output_base + ".syms.json", "w") as sf:
             json.dump(dict(sorted(public.items())), sf, indent=0)
         with open(output_base + ".map", "w") as mf:

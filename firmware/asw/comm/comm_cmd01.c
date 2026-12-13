@@ -31,6 +31,7 @@
  * comm_flash.a66 and comm_flash_2.a66 to comm_flash_8.a66, which named
  * it the KWP flash services.
  */
+#include "tables.h"
 #include <c166.h>
 #include "zone_syms.h"
 #include "asw/asw.h"
@@ -86,9 +87,9 @@ CMD(CCP_Dnload_6, "CCP_DNLOAD_6")
 #define D4 U8(ccp_cro_6)
 #define D5 U8(ccp_cro_7)
 #define LIST(k) B(0xE50CU + 8U * (k))
-#define ODT_BASE(k) (*(const unsigned *)(0x4F56U + 6U * (k)))  /* page 28H, DPP1 */
-#define ODT_N(k) (*(const unsigned char *)(0x4F58U + 6U * (k)))
-#define ODT_FIRST(k) (*(const unsigned char *)(0x4F59U + 6U * (k)))
+#define ODT_BASE(k) (*(const unsigned *)(ccp_odt_tab__near + 6U * (k)))  /* page 28H, DPP1 */
+#define ODT_N(k) (*(const unsigned char *)((ccp_odt_tab__near + 0x2U) + 6U * (k)))
+#define ODT_FIRST(k) (*(const unsigned char *)((ccp_odt_tab__near + 0x3U) + 6U * (k)))
 
 /* MTA0, a linear address in two words */
 #define DL ((unsigned long)U16(ccp_mta0_hi) << 16 | U16(ccp_mta0_lo))
@@ -768,7 +769,7 @@ void _near CCP_Exchange_ID(void)
         return;
     }
     set_dl(0xCEC6);
-    U8(ccp_dto_3) = (unsigned char)Flash_Compare_Block((unsigned char *)ccp_id_buf__addr, (const unsigned *)0x4C98U);
+    U8(ccp_dto_3) = (unsigned char)Flash_Compare_Block((unsigned char *)ccp_id_buf__addr, (const unsigned *)ccp_id_blocks__near);
     U8(ccp_dto_4) = 0xD7;
     U8(ccp_dto_5) = U8(ccp_res_avail);
     U8(ccp_dto_6) = MASK ^ U8(ccp_res_avail);
@@ -861,7 +862,7 @@ void _near CCP_Action_Service(void)
         break;
     default:
         set_dl(0xCEC6);
-        U8(ccp_dto_3) = (unsigned char)Flash_Compare_Block((unsigned char *)ccp_id_buf__addr, (const unsigned *)0x4CCEU);
+        U8(ccp_dto_3) = (unsigned char)Flash_Compare_Block((unsigned char *)ccp_id_buf__addr, (const unsigned *)ccp_id_blocks_2__near);
         U8(ccp_dto_4) = 0xD3;
         break;
     }

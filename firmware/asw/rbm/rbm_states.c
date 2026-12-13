@@ -3,11 +3,11 @@
  * inhibit. Replaces rbm_states.a66. Callers read no registers afterwards
  * (tools/callers.py).
  */
+#include "cal.h"
 #include "zone_syms.h"
 #include "asw/rbm/rbm.h"
 #include "bits.h"
 
-#define lc_inh_dc_rbm (*(const unsigned char *)0x046BU)    /* calibration, 9046BH */
 #define ctr           ZS_U8(ctr_rbm_snapshot)
 
 #define SN(m) ZS_U8(sn_rbm_##m) = ZS_U8(state_rbm_##m)

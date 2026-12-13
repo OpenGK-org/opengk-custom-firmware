@@ -26,6 +26,7 @@
  * reads nothing afterwards (tools/callers.py). Replaces tia.a66 and
  * sub.a66.
  */
+#include "tables.h"
 #include <c166.h>
 #include "zone_syms.h"
 #include "cal.h"
@@ -128,7 +129,7 @@ void _near Acq_TIA_Mes(void)
         else
             ZS_U8(t_vs_min_tia_plaus)--;
     }
-    if (Get_IP_Word_2D_Table_DWord_YByte((const struct ip2d *)0x4C76U, tia_st) < t_is)
+    if (Get_IP_Word_2D_Table_DWord_YByte((const struct ip2d *)ip2d_tia_t_is__near, tia_st) < t_is)
         _putbit(1, ISA, 10);
     if (!TST(lv_cam_err, 10) && !TST(lv_cam_err, 7) && !TST(lv_cam_err, 8) && !TST(lv_cam_err, 12) &&
         !TST(lv_lam_lim_1_err, 1) && !TST(lv_cam_err, 13) && !TST(lv_cam_err, 14) &&
@@ -157,7 +158,7 @@ void _near Acq_TIA_Mes(void)
         unsigned char spread = Abs_Dif_Wrap(tia_max_tia_plaus_diag,
                                                                       tia_min_tia_plaus_diag);
 
-        if (spread < Get_IP_Byte_2D_Table_DWord_YByte((const struct ip2d *)0x4C6EU, tia_st))
+        if (spread < Get_IP_Byte_2D_Table_DWord_YByte((const struct ip2d *)ip2d_tia_spread_max__near, tia_st))
             r = 8;
     }
     ZS_U8(dtc_test_result) = r;

@@ -56,9 +56,9 @@ def pending(rng):
     return v
 
 
-TESTS = [Case("BL_CAN2_ReloadMailboxCfg_EF00", templates, returns=(), memory=CAN, near=True, runs=50),
-         Case("BL_CAN2_Init_CommObjects_0xEE00", templates, returns=(), memory=CAN, near=True, runs=50),
-         Case("BL_CAN2_LoadMailboxCfg_EF00", templates, returns=(), memory=CAN, near=True, runs=50),
-         Case("BL_CAN2_LoadMailboxCfg_EE00", templates, returns=(), memory=CAN, near=True, runs=50),
+TESTS = [Case("BL_CAN1_Reload", templates, returns=(), memory=CAN, near=True, runs=50),
+         Case("BL_CAN2_Reload", templates, returns=(), memory=CAN, near=True, runs=50),
+         Case("BL_CAN1_Load", templates, returns=(), memory=CAN, near=True, runs=50),
+         Case("BL_CAN2_Load", templates, returns=(), memory=CAN, near=True, runs=50),
          Case("CommObj_ReadMailboxStatus", status, returns=(), runs=1000),
          Case("CommObj_ClearPendingFlagByHandle", pending, returns=(), runs=2000)]

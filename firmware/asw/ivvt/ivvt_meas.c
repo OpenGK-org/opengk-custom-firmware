@@ -32,6 +32,7 @@
  * Replaces ivvt_elec.a66 and
  * ivvt_meas.a66.
  */
+#include "tables.h"
 #include <c166.h>
 #include "zone_syms.h"
 #include "cal.h"
@@ -248,7 +249,7 @@ void IVVT_CamMeas_Dispatch(const unsigned *rec)
         }
         if (B(s, 0x0C) != 0 &&
             (B(s, 4) <= CAMMEAS ||
-             W(s, 0x14) >= Get_IP_Word_3D_Table_DWord_XByte_YByte((const struct ip3d *)0x4788, n_32, toil)))
+             W(s, 0x14) >= Get_IP_Word_3D_Table_DWord_XByte_YByte((const struct ip3d *)ip3d_cam_meas_max__near, n_32, toil)))
             r = cam_dif(m, s);
     } else {
         B(m, 0xE4) = 0;

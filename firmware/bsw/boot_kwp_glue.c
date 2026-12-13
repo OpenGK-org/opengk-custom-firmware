@@ -16,7 +16,7 @@
  * The application's pointer table (0A0410H on, the asm read it through
  * DPP1 at 4410H) gives the session set-up (0A0414H) and the channel
  * lookup (0A0418H). All far; callers read nothing it leaves, but
- * ?KWP_Helper_ed26's R4:R5 (no caller).
+ * ?KWP_Req_Mem_Addr's R4:R5 (no caller).
  */
 #include <c166.h>
 #include "zone_syms.h"
@@ -24,7 +24,7 @@
 #include "bsw/boot_page.h"
 
 void KWP_Setup_CommChannels(unsigned ch) __asm__("KWP_SETUP_COMMCHANNELS");
-unsigned long KWP_Helper_ed26(void) __asm__("?KWP_HELPER_ED26");
+unsigned long KWP_Req_Mem_Addr(void) __asm__("?KWP_REQ_MEM_ADDR");
 void KWP_Process_Request(unsigned a0, unsigned a1) __asm__("KWP_PROCESS_REQUEST");
 
 typedef void (*fn0)(void);
@@ -142,7 +142,7 @@ void KWP_ServiceTable_Dispatch(unsigned off, unsigned page, unsigned a0, unsigne
 }
 
 /* the memory request's address (0E7CEH, 32 bits) */
-unsigned long KWP_Helper_ed26(void)
+unsigned long KWP_Req_Mem_Addr(void)
 {
     return (unsigned long)W(bl_mem_addr_hi__addr) << 16 | W(bl_mem_addr__addr);
 }

@@ -13,10 +13,10 @@ unsigned char _near Compare_start_of_PRG_zone_to_hardcoded_values_rets_bool_rl4(
     __asm__("COMPARE_START_OF_PRG_ZONE_TO_HARDCODED_VALUES_RETS_BOOL_RL4");
 
 /* boot_can.c */
-void _near BL_CAN2_Init_CommObjects_0xEE00(void) __asm__("BL_CAN2_INIT_COMMOBJECTS_0XEE00");
-void _near BL_CAN2_LoadMailboxCfg_EE00(void) __asm__("BL_CAN2_LOADMAILBOXCFG_EE00");
-void _near BL_CAN2_LoadMailboxCfg_EF00(void) __asm__("BL_CAN2_LOADMAILBOXCFG_EF00");
-void _near BL_CAN2_ReloadMailboxCfg_EF00(void) __asm__("BL_CAN2_RELOADMAILBOXCFG_EF00");
+void _near BL_CAN2_Reload(void) __asm__("BL_CAN2_RELOAD");
+void _near BL_CAN2_Load(void) __asm__("BL_CAN2_LOAD");
+void _near BL_CAN1_Load(void) __asm__("BL_CAN1_LOAD");
+void _near BL_CAN1_Reload(void) __asm__("BL_CAN1_RELOAD");
 void CommObj_ClearPendingFlagByHandle(unsigned h) __asm__("COMMOBJ_CLEARPENDINGFLAGBYHANDLE");
 void CommObj_ReadMailboxStatus(unsigned h, unsigned char *out) __asm__("COMMOBJ_READMAILBOXSTATUS");
 

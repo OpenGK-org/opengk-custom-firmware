@@ -283,7 +283,7 @@ BOOTLOW SECTION CODE AT 00000H
         DW      SOF KWP_SecAccess_SetPenaltyDelay, SEG KWP_SecAccess_SetPenaltyDelay          ; 0x00206
         DW      SOF BL_Check_Address_Range_Access, SEG BL_Check_Address_Range_Access          ; 0x0020A
         DW      SOF KWP_SelectServiceTable, SEG KWP_SelectServiceTable          ; 0x0020E
-        DW      SOF shared_rets_8ed24, SEG shared_rets_8ed24          ; 0x00212
+        DW      SOF BL_Nop_Api, SEG BL_Nop_Api          ; 0x00212
         DW      SOF KWP_Check_ServicePermission, SEG KWP_Check_ServicePermission          ; 0x00216
         DW      SOF BL_EnterProgrammingSession, SEG BL_EnterProgrammingSession          ; 0x0021A
         DW      SOF KWP_Response_Flush, SEG KWP_Response_Flush          ; 0x0021E
@@ -310,13 +310,13 @@ BOOTLOW SECTION CODE AT 00000H
         DW      SOF BL_Crc_Verify_Step, SEG BL_Crc_Verify_Step          ; 0x0027E
         DW      SOF BL_Flash_Erase, SEG BL_Flash_Erase          ; 0x00282
         DW      SOF BL_Flash_Write, SEG BL_Flash_Write          ; 0x00286
-        DW      SOF shared_rets_89b76, SEG shared_rets_89b76          ; 0x0028A
-        DW      SOF shared_rets_89b76, SEG shared_rets_89b76          ; 0x0028E
-        DW      SOF shared_rets_89b76, SEG shared_rets_89b76          ; 0x00292
-        DW      SOF shared_rets_89b76, SEG shared_rets_89b76          ; 0x00296
-        DW      SOF shared_rets_89b76, SEG shared_rets_89b76          ; 0x0029A
-        DW      SOF shared_rets_89b76, SEG shared_rets_89b76          ; 0x0029E
-        DW      SOF shared_rets_89b76, SEG shared_rets_89b76          ; 0x002A2
+        DW      SOF BL_Nop_Api_Reserved, SEG BL_Nop_Api_Reserved          ; 0x0028A
+        DW      SOF BL_Nop_Api_Reserved, SEG BL_Nop_Api_Reserved          ; 0x0028E
+        DW      SOF BL_Nop_Api_Reserved, SEG BL_Nop_Api_Reserved          ; 0x00292
+        DW      SOF BL_Nop_Api_Reserved, SEG BL_Nop_Api_Reserved          ; 0x00296
+        DW      SOF BL_Nop_Api_Reserved, SEG BL_Nop_Api_Reserved          ; 0x0029A
+        DW      SOF BL_Nop_Api_Reserved, SEG BL_Nop_Api_Reserved          ; 0x0029E
+        DW      SOF BL_Nop_Api_Reserved, SEG BL_Nop_Api_Reserved          ; 0x002A2
         DB      028H,03FH,000H,000H,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,060H,0C1H,000H,000H
         DB      0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH
         DB      0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH
@@ -341,7 +341,7 @@ BOOTLOW SECTION CODE AT 00000H
         DB      058H,0E5H,004H,001H,001H,000H,0AEH,0C1H,007H,000H,000H,000H,001H,001H,000H,000H
         DB      006H,000H,010H,000H,001H,000H,000H,000H,000H,000H,000H,000H
         DW      SOF KWP_Disp_RespFlush_Ch0, SEG KWP_Disp_RespFlush_Ch0          ; 0x00388
-        DW      SOF shared_rets_8b4a4, SEG shared_rets_8b4a4          ; 0x0038C
+        DW      SOF KWP_Disp_Nop, SEG KWP_Disp_Nop          ; 0x0038C
         DW      SOF KWP_Disp_ResetRx_Ch0, SEG KWP_Disp_ResetRx_Ch0          ; 0x00390
         DB      000H,000H,000H,000H,006H,000H,01FH,000H,001H,000H,000H,000H,000H,000H,000H,000H
         DW      SOF KWP_Disp_EnterProg_Ch1, SEG KWP_Disp_EnterProg_Ch1          ; 0x003A4
@@ -349,7 +349,7 @@ BOOTLOW SECTION CODE AT 00000H
         DW      SOF KWP_Disp_ResetRx_Ch1, SEG KWP_Disp_ResetRx_Ch1          ; 0x003AC
         DB      000H,0FFH,000H,000H,001H,000H,001H,000H,001H,001H,000H,000H,000H,000H,000H,000H
         DW      SOF KWP_Dispatch_TesterPresentProg, SEG KWP_Dispatch_TesterPresentProg          ; 0x003C0
-        DW      SOF shared_rets_8b4a4, SEG shared_rets_8b4a4          ; 0x003C4
+        DW      SOF KWP_Disp_Nop, SEG KWP_Disp_Nop          ; 0x003C4
         DW      SOF KWP_Disp_ResetRx_Ch2, SEG KWP_Disp_ResetRx_Ch2          ; 0x003C8
         DB      001H,000H,000H,000H,0FFH,0FFH,0FFH,0FFH,002H,000H,001H,000H,0FFH,0FFH,0FFH,0FFH
         DB      003H,000H,002H,000H,0FFH,0FFH,0FFH,0FFH,003H,003H,000H,002H,078H,003H,000H,000H

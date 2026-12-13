@@ -23,6 +23,7 @@
  * All far, entries of the SID table; callers read nothing afterwards
  * (tools/callers.py). Replaces comm_local.a66.
  */
+#include "tables.h"
 #include <c166.h>
 #include "zone_syms.h"
 #include "asw/asw.h"
@@ -47,8 +48,8 @@ void KWP_SID3B_WriteDataByLocalId(void) __asm__("KWP_SID3B_WRITEDATABYLOCALID");
 #define ADDR_SIZE U8(bl_addr_size)
 /* the far address of the bootloader's range check, page 0 */
 #define BL_CHECK (*(const unsigned long _far *)_mkfp(0x020AU, 0))
-#define REGIONS ((const unsigned char *)0x68FAU)       /* 0A28FAH, page 28H (DPP1) */
-#define REGIONS_W ((const unsigned *)0x68FAU)
+#define REGIONS ((const unsigned char *)kwp_local_regions__near)       /* 0A28FAH, page 28H (DPP1) */
+#define REGIONS_W ((const unsigned *)kwp_local_regions__near)
 
 void KWP_SID21_ReadDataByLocalId(void)
 {

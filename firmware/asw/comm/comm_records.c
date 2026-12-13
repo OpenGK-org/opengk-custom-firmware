@@ -16,6 +16,7 @@
  * caller left, passed on. Replaces the record services of comm_m01_2.a66
  * (KWP_App_Read_DataBlock_By_RecordId stays there).
  */
+#include "tables.h"
 #include <c166.h>
 #include "zone_syms.h"
 #include "cal.h"
@@ -31,7 +32,7 @@
 #define FM ((const unsigned char *)fmy_f_list__addr)                   /* the fault memory's ids */
 #define REC0(id) (*(const unsigned char *)(dtc_table__addr + 14U * (id)))
 #define REC2(id) (*(const unsigned char *)((dtc_table__addr + 2U) + 14U * (id)))
-#define DESC0(id) (*(const unsigned char *)(0x522EU + 22U * (id)))  /* page 28H, DPP1 */
+#define DESC0(id) (*(const unsigned char *)(dtc_desc__near + 22U * (id)))  /* page 28H, DPP1 */
 
 /* a word big-endian, the length with the frame byte */
 static unsigned char word(unsigned char *p, unsigned w)

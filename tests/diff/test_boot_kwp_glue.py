@@ -99,5 +99,5 @@ TESTS = [Case("KWP_Init_ProgrammingSession", flags, returns=(), runs=500,
               watch=(("KWP_App_Service_Dispatch", 2),), stubs=("KWP_App_Service_Dispatch",)),
          Case("KWP_Process_Request", request, returns=(), runs=3000, watch=REQ_CALLEES,
               stubs=tuple(n for n, _ in REQ_CALLEES)),
-         Case("?KWP_Helper_ed26", lambda rng: {0xE7CE: bytes(rng.getrandbits(8) for _ in range(4))},
+         Case("?KWP_Req_Mem_Addr", lambda rng: {0xE7CE: bytes(rng.getrandbits(8) for _ in range(4))},
               returns=("R4", "R5"), runs=100)]

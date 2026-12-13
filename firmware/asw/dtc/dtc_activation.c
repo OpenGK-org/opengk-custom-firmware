@@ -12,6 +12,7 @@
  * Replaces dtc_activation.a66. Callers read no registers afterwards
  * (tools/callers.py).
  */
+#include "tables.h"
 #include <c166.h>
 #include "zone_syms.h"
 #include "rt.h"
@@ -28,7 +29,7 @@ void DTC_Calc_Activation(unsigned char *rec, const unsigned char *desc) __asm__(
 #define SFF(i) B(0xC441U + (i))
 #define DESC0 0x522EU
 #define MIL_REC ((unsigned char *)dtc_st_ecu_mil__addr)
-#define MIL_DESC ((const unsigned char *)0x57F0U)
+#define MIL_DESC ((const unsigned char *)(dtc_desc__near + 22U * 67))
 
 /* the descriptor's DTC code for the fault id, by the result */
 static unsigned dtc_code(unsigned char id)

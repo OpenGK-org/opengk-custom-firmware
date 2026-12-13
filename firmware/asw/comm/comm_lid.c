@@ -13,6 +13,7 @@
  * read RL4 after Calc_Inh_IV_AS and R4 after the I/O control
  * (tools/callers.py).
  */
+#include "tables.h"
 #include <c166.h>
 #include "zone_syms.h"
 #include "cal.h"
@@ -25,8 +26,8 @@
 #define MULT(a, b, c) MulDiv_U16_Round_Sat(a, b, c)
 
 /* page 28H: the descriptors */
-#define LID_LEN(i) (((const unsigned char *)0x6100U)[i])
-#define LID_PTR(i) (((const unsigned *)0x60EAU)[i])
+#define LID_LEN(i) (((const unsigned char *)kwp_lid_len_tab__near)[i])
+#define LID_PTR(i) (((const unsigned *)kwp_lid_ptr_tab__near)[i])
 
 #define U8(n)  ZS_U8(n)
 #define U16(n) ZS_U16(n)

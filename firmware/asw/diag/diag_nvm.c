@@ -11,6 +11,7 @@
  * from the assembly. Callers read no registers afterwards
  * (tools/callers.py).
  */
+#include "tables.h"
 #include <c166.h>
 #include "zone_syms.h"
 #include "cal.h"
@@ -154,7 +155,7 @@ void Set_Conf_Ad_Rst(void)
     conf_ad_rst = c_conf_ad_rst;
 }
 
-#define SERIAL(i) (*(const unsigned char *)(0x4050 + (i)))
+#define SERIAL(i) (*(const unsigned char *)((asw_id_block__near + 0x2U) + (i)))
 
 unsigned _near Parse_Serial_Nibbles(void)
 {

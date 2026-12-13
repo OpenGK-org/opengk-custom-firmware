@@ -13,6 +13,7 @@
  * through tmp32_lo. Replaces diag_s4c2.a66. Callers read no registers
  * afterwards (tools/callers.py).
  */
+#include "tables.h"
 #include <c166.h>
 #include "zone_syms.h"
 #include "cal.h"
@@ -26,8 +27,8 @@
 #define RDY ((unsigned *)dtc_nrdy_0___addr)                        /* the readiness words, 4C2H.. */
 #define FF_LIST ((unsigned char *)fmy_f_list__addr)               /* the freeze-frame DTC ids */
 #define OBD_FF ((unsigned char *)obd_ff_rpm__addr)      /* 36 bytes */
-#define DTC_FLAGS(id) (((const unsigned char *)0x522E)[22 * (id)])
-#define FF_PTR ((const unsigned *)0x46C0)               /* 19 pointers, 4 bytes apart */
+#define DTC_FLAGS(id) (((const unsigned char *)dtc_desc__near)[22 * (id)])
+#define FF_PTR ((const unsigned *)rbm_mon_tab__near)               /* 19 pointers, 4 bytes apart */
 #define TMP ZS_U16(tmp32_lo)
 
 /* frame f (0-3): in RAM at 0D69AH + 20H f, in the block at 4D2H + 20H f */

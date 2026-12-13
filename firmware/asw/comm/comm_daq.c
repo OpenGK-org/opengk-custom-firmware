@@ -16,6 +16,7 @@
  * read RL4 (the results) and R9, which is saved (tools/callers.py; its
  * "R7 on entry" of CCP_DAQ_BuildDTO is the push). Replaces comm_daq.a66.
  */
+#include "tables.h"
 #include <c166.h>
 #include "zone_syms.h"
 #include "asw/comm/comm.h"
@@ -29,8 +30,8 @@ void CCP_DAQ_Task_D(void) __asm__("CCP_DAQ_TASK_D");
 void CCP_ODT_Init_2(unsigned char *p, unsigned n, unsigned odt) __asm__("CCP_ODT_INIT_2");
 
 #define LIST(k) ((unsigned char *)ccp_daq_list_0___addr + 8U * (k))
-#define ODT_BASE(k) (*(const unsigned *)(0x4F56U + 6U * (k)))  /* page 28H, DPP1 */
-#define ODT_BASE5 (*(const unsigned *)0x4F74U)
+#define ODT_BASE(k) (*(const unsigned *)(ccp_odt_tab__near + 6U * (k)))  /* page 28H, DPP1 */
+#define ODT_BASE5 (*(const unsigned *)(ccp_odt_tab__near + 0x1EU))
 #define PENDING ZS_U16(ccp_daq_pend)
 
 unsigned CCP_DAQ_Scheduler(unsigned k)

@@ -44,6 +44,7 @@
  * R6-R9 (tools/callers.py). Replaces comm_ccp_3.a66, which named it the
  * CCP's command side.
  */
+#include "tables.h"
 #include <c166.h>
 #include "zone_syms.h"
 #include "asw/comm/comm.h"
@@ -61,11 +62,11 @@ void Can2_BusOff_Timer_Task(void) __asm__("CAN2_BUSOFF_TIMER_TASK");
 #define STATE U16(can2_nm_state)
 #define ERR U8(can2_nm_err_cnt)
 #define NODE(i) (((unsigned char *)can2_nm_node_0___addr)[i])
-#define C2430(i) (*(const unsigned char *)(0x6430U + (i)))       /* page 28H, DPP1 */
+#define C2430(i) (*(const unsigned char *)(can2_nm_cfg__near + (i)))       /* page 28H, DPP1 */
 
 typedef void (*cb_fn)(void);
-#define DAQ_CB(k) ((cb_fn)((unsigned long)*(const unsigned *)(0x63CEU + 12U * (k)) << 16 | \
-                           *(const unsigned *)(0x63CCU + 12U * (k))))
+#define DAQ_CB(k) ((cb_fn)((unsigned long)*(const unsigned *)((can2_msg_tab__near + 0x6U) + 12U * (k)) << 16 | \
+                           *(const unsigned *)((can2_msg_tab__near + 0x4U) + 12U * (k))))
 
 static void copy(unsigned char *dst, const unsigned char *src, unsigned n)
 {

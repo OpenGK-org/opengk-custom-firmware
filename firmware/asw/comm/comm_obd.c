@@ -14,6 +14,7 @@
  * bit 0 before reading it; NVM_Save_s1c2's "RH4" is Parse_Serial_Nibbles,
  * C since diag_nvm.c, which doesn't read it). Replaces comm_obd.a66.
  */
+#include "tables.h"
 #include <c166.h>
 #include "zone_syms.h"
 #include "cal.h"
@@ -24,7 +25,7 @@
 
 #define U8(a) (*(unsigned char *)(a))
 #define REC0(id) U8(0xD0DAU + 14U * (id))
-#define GROUP ((const unsigned char *)0x5AF8U)           /* page 28H, DPP1 */
+#define GROUP ((const unsigned char *)(obd_grp_dtc_ids__near + 0x6U))           /* page 28H, DPP1 */
 #define DONE(i) (*(unsigned *)(dtc_nrdy_dc_0___addr + 2U * (i)))
 
 void Set_Conf_KWP_IO_VIN(void)

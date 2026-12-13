@@ -11,6 +11,7 @@
  * registers afterwards beyond R6-R9 (tools/callers.py; the RH1 after
  * DTC_Capture_FreezeFrame is NVM_Write_Block's false find).
  */
+#include "tables.h"
 #include <c166.h>
 #include "zone_syms.h"
 #include "cal.h"
@@ -55,7 +56,7 @@ void Calc_Fmy_Count(void)
             unsigned char *e = ENTRY(FF[i]);
 
             if (!(e[0] & 0x40) && (e[0x0A] & 0x20) && !(e[0x0A] & 0x10)
-                && (!(e[0x0A] & 0x08) || ((const unsigned char *)0x522EU)[22U * FF[i]] == 0
+                && (!(e[0x0A] & 0x08) || ((const unsigned char *)dtc_desc__near)[22U * FF[i]] == 0
                     || !TST(lv_conf_mis, 4))) {
                 if (--e[3] == 0) {
                     Clear_Fault_Slot(FF[i]);

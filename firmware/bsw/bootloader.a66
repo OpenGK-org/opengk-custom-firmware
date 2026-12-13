@@ -179,9 +179,9 @@ PUBLIC NMITRAP_handler
 PUBLIC NMITRAP_handler_F432
 PUBLIC NMITRAP_handler_F436
 PUBLIC NMITRAP_handler_F43A
-PUBLIC shared_rets_89b76
-PUBLIC shared_rets_8b4a4
-PUBLIC shared_rets_8ed24
+PUBLIC BL_Nop_Api_Reserved
+PUBLIC KWP_Disp_Nop
+PUBLIC BL_Nop_Api
 ; called from the bootloader's C (firmware/bsw/*.c)
 PUBLIC BL_Kline_ProtoState6
 PUBLIC BL_FlashDriver_RamImage_Program
@@ -214,7 +214,7 @@ EXTERN BL_Routine_VerifyAndRunMTOS:FAR       ; firmware/bsw/boot_kwp_progb.c
 EXTERN KWP_BL_SID_20_StopDiagSession_progB:FAR       ; firmware/bsw/boot_kwp_progb.c
 EXTERN KWP_Session_Tick:FAR       ; firmware/bsw/boot_kwp_tick.c
 EXTERN KWP_Process_Request:FAR       ; firmware/bsw/boot_kwp_glue.c
-EXTERN ?KWP_Helper_ed26:FAR       ; firmware/bsw/boot_kwp_glue.c
+EXTERN ?KWP_Req_Mem_Addr:FAR       ; firmware/bsw/boot_kwp_glue.c
 EXTERN KWP_ServiceTable_Dispatch:FAR       ; firmware/bsw/boot_kwp_glue.c
 EXTERN KWP_Setup_CommChannels:FAR       ; firmware/bsw/boot_kwp_glue.c
 EXTERN KWP_Init_ProgrammingSession:FAR       ; firmware/bsw/boot_kwp_glue.c
@@ -273,7 +273,7 @@ EXTERN BL_Flash_Guard_Bank10_Pre_RetOk:FAR       ; firmware/bsw/boot_flash.c
 EXTERN BL_Flash_Guard_Bank9_Post_RetOk:FAR       ; firmware/bsw/boot_flash.c
 EXTERN BL_Flash_Guard_Bank9_Pre_RetOk:FAR       ; firmware/bsw/boot_flash.c
 EXTERN BL_Kline_SetBaudrate:FAR       ; firmware/bsw/boot_kwp_session.c
-EXTERN ?KWP_Helper_db92:FAR       ; firmware/bsw/boot_kwp_session.c
+EXTERN ?KWP_RxBuf_Reset_BySession:FAR       ; firmware/bsw/boot_kwp_session.c
 EXTERN KWP_Rx_Buffers_Reset:FAR       ; firmware/bsw/boot_kwp_session.c
 EXTERN KWP_BL_SID_20_StopDiagnosticSession:FAR       ; firmware/bsw/boot_kwp_session.c
 EXTERN KWP_BL_SID_82_StopCommunication:FAR       ; firmware/bsw/boot_kwp_session.c
@@ -296,10 +296,10 @@ EXTERN BL_Set_e661_17:FAR       ; firmware/bsw/boot_stubs.c
 EXTERN BL_Set_fd00_bit10:FAR       ; firmware/bsw/boot_stubs.c
 EXTERN CommObj_ClearPendingFlagByHandle:FAR       ; firmware/bsw/boot_can.c
 EXTERN CommObj_ReadMailboxStatus:FAR       ; firmware/bsw/boot_can.c
-EXTERN BL_CAN2_LoadMailboxCfg_EE00:FAR       ; firmware/bsw/boot_can.c
-EXTERN BL_CAN2_LoadMailboxCfg_EF00:FAR       ; firmware/bsw/boot_can.c
-EXTERN BL_CAN2_Init_CommObjects_0xEE00:FAR       ; firmware/bsw/boot_can.c
-EXTERN BL_CAN2_ReloadMailboxCfg_EF00:FAR       ; firmware/bsw/boot_can.c
+EXTERN BL_CAN2_Load:FAR       ; firmware/bsw/boot_can.c
+EXTERN BL_CAN1_Load:FAR       ; firmware/bsw/boot_can.c
+EXTERN BL_CAN2_Reload:FAR       ; firmware/bsw/boot_can.c
+EXTERN BL_CAN1_Reload:FAR       ; firmware/bsw/boot_can.c
 EXTERN KWP_BL_SID_11_ECUReset:FAR       ; firmware/bsw/boot_kwp_svc.c
 EXTERN KWP_BL_SID_28_29_CommunicationControl:FAR       ; firmware/bsw/boot_kwp_svc.c
 EXTERN KWP_BL_SID_3E_TesterPresent:FAR       ; firmware/bsw/boot_kwp_svc.c
@@ -553,11 +553,11 @@ L_81D4:              ; 0x881d4
         MOV R1,#DATA16 0FDFEH
         MOV R2,bl_4454
         MOV R3,#02H
-        MOV R4,#DATA16 SOF BL_Clear_Ram_E000
+        MOV R4,#DATA16 SOF BL_Cstart_Fill_Xram
         JMPA cc_UC,_BL_Cstart_StackFill
 
-; ======== BL_Clear_Ram_E000  (@0x881f6) ========
-BL_Clear_Ram_E000:
+; ======== BL_Cstart_Fill_Xram  (@0x881f6) ========
+BL_Cstart_Fill_Xram:
         MOV R0,#DATA16 0E000H
         MOV R1,#DATA16 0E7DEH
         MOV R2,04456H
@@ -1259,8 +1259,8 @@ L_9560:              ; 0x89560
         CALLS 008H,BL_Crc_Verify_Step
         JMPA cc_UC,L_9466
 
-; ======== shared_ret_near_8956c  (@0x8956c) ========
-shared_ret_near_8956c:
+; ======== BL_Unreached_Ret  (@0x8956c) ========
+BL_Unreached_Ret:
         RET
 
 ; ---- BL_Timer1_Init (@0x8956e): C since 2026-12-08, firmware/bsw/boot_session.c
@@ -1328,8 +1328,8 @@ L_95B6:              ; 0x895b6
 ; ---- BL_Kline_ASC0_Shutdown (@0x89a30): C since 2026-12-08, firmware/bsw/boot_kline_drv.c
 
 
-; ======== shared_rets_89a64  (@0x89a64) ========
-shared_rets_89a64:
+; ======== BL_Unreached_Rets_1  (@0x89a64) ========
+BL_Unreached_Rets_1:
         RETS
 
 ; ---- BL_Kline_CalcBaudrateReload (@0x89a66): C since 2026-12-08, firmware/bsw/boot_kline_drv.c
@@ -1350,8 +1350,8 @@ shared_rets_89a64:
 ; ---- BL_Kline_TxByte_FromBuf (@0x89b62): C since 2026-12-08, firmware/bsw/boot_kline_io.c
 
 
-; ======== shared_rets_89b76  (@0x89b76) ========
-shared_rets_89b76:
+; ======== BL_Nop_Api_Reserved  (@0x89b76) ========
+BL_Nop_Api_Reserved:
         RETS
 
 ; ---- BL_Routine_VerifyAndRunMTOS (@0x89b78): C since 2026-12-09, firmware/bsw/boot_kwp_progb.c
@@ -1381,8 +1381,8 @@ shared_rets_89b76:
 ; ---- ?CommObj_Helper1 (@0x8a47a): C since 2026-12-09, firmware/bsw/boot_commobj.c
 
 
-; ======== shared_rets_8a4bc  (@0x8a4bc) ========
-shared_rets_8a4bc:
+; ======== BL_Unreached_Rets_2  (@0x8a4bc) ========
+BL_Unreached_Rets_2:
         RETS
 
 ; ---- CommObj_ReadMailboxStatus (@0x8a4be): C since 2026-12-08, firmware/bsw/boot_can.c
@@ -1412,8 +1412,8 @@ shared_rets_8a4bc:
 ; ---- CommObj_Tp_Dispatch (@0x8b34c): C since 2026-12-09, firmware/bsw/boot_commobj.c
 
 
-; ======== shared_rets_8b4a4  (@0x8b4a4) ========
-shared_rets_8b4a4:
+; ======== KWP_Disp_Nop  (@0x8b4a4) ========
+KWP_Disp_Nop:
         RETS
 
 ; ---- CommObj_Service_All (@0x8b4a6): C since 2026-12-09, firmware/bsw/boot_commobj.c
@@ -1627,7 +1627,7 @@ L_D02A:              ; where custom/kwp_program_rx.a66 returns when done
 ; ---- KWP_Init_ProgrammingSession (@0x8dafa): C since 2026-12-08, firmware/bsw/boot_kwp_glue.c
 
 
-; ---- ?KWP_Helper_db92 (@0x8db92): C since 2026-12-08, firmware/bsw/boot_kwp_session.c
+; ---- ?KWP_RxBuf_Reset_BySession (@0x8db92): C since 2026-12-08, firmware/bsw/boot_kwp_session.c
 
 
 ; ---- KWP_SecAccess_GrantFromFlashFlags (@0x8dbb8): C since 2026-12-08, firmware/bsw/boot_secacc.c
@@ -1687,11 +1687,11 @@ L_D02A:              ; where custom/kwp_program_rx.a66 returns when done
 ; ---- KWP_SelectServiceTable (@0x8ecf6): C since 2026-12-08, firmware/bsw/boot_kwp_resp.c
 
 
-; ======== shared_rets_8ed24  (@0x8ed24) ========
-shared_rets_8ed24:
+; ======== BL_Nop_Api  (@0x8ed24) ========
+BL_Nop_Api:
         RETS
 
-; ---- ?KWP_Helper_ed26 (@0x8ed26): C since 2026-12-08, firmware/bsw/boot_kwp_glue.c
+; ---- ?KWP_Req_Mem_Addr (@0x8ed26): C since 2026-12-08, firmware/bsw/boot_kwp_glue.c
 
 
 ; ---- KWP_Setup_CommChannels (@0x8ed38): C since 2026-12-08, firmware/bsw/boot_kwp_glue.c
@@ -1736,10 +1736,10 @@ shared_rets_8ed24:
 ; ---- BL_RamMirror_Copy8 (@0x8f20e): C since 2026-12-08, firmware/bsw/boot_session.c
 
 
-; ---- BL_CAN2_ReloadMailboxCfg_EF00 (@0x8f22e): C since 2026-12-08, firmware/bsw/boot_can.c
+; ---- BL_CAN1_Reload (@0x8f22e): C since 2026-12-08, firmware/bsw/boot_can.c
 
 
-; ---- BL_CAN2_Init_CommObjects_0xEE00 (@0x8f276): C since 2026-12-08, firmware/bsw/boot_can.c
+; ---- BL_CAN2_Reload (@0x8f276): C since 2026-12-08, firmware/bsw/boot_can.c
 
 
 ; ---- BL_CAN_Init_Mailboxes (@0x8f2be): C since 2026-12-08, firmware/bsw/boot_stubs.c
@@ -1754,10 +1754,10 @@ shared_rets_8ed24:
 ; ---- BL_CAN2_Poll_Dispatch (@0x8f362): C since 2026-12-08, firmware/bsw/boot_can_dispatch.c
 
 
-; ---- BL_CAN2_LoadMailboxCfg_EF00 (@0x8f39e): C since 2026-12-08, firmware/bsw/boot_can.c
+; ---- BL_CAN1_Load (@0x8f39e): C since 2026-12-08, firmware/bsw/boot_can.c
 
 
-; ---- BL_CAN2_LoadMailboxCfg_EE00 (@0x8f3e6): C since 2026-12-08, firmware/bsw/boot_can.c
+; ---- BL_CAN2_Load (@0x8f3e6): C since 2026-12-08, firmware/bsw/boot_can.c
 
 
 ; ======== NMITRAP_handler  (@0x8f42e) ========

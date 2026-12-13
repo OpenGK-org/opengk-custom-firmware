@@ -9,6 +9,7 @@
  * registers afterwards beyond R6-R9, and USR0 after
  * Calc_Mis_Rate_FromFault (tools/callers.py, mis_counters).
  */
+#include "tables.h"
 #include <c166.h>
 #include "zone_syms.h"
 #include "rt.h"
@@ -132,7 +133,7 @@ void Eval_DTC_Status(unsigned id)
     if (r[0] & 0x20)
         return;
     r[0] |= 0x20;
-    if (!(((const unsigned char *)0x522EU)[22U * i] & 0x60))
+    if (!(((const unsigned char *)dtc_desc__near)[22U * i] & 0x60))
         return;
     k = Get_DTC_StatusBits(i);
     if (k < 4) {
