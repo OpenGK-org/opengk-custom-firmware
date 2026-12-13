@@ -1,8 +1,9 @@
 /*
  * 31H StartRoutineByLocalId and its flash routines: BL_Routine_EraseOrInit
- * (through the running MTOS driver, the program zone's header in bank 9 or the
- * calibration's in bank 10 cleared, then the driver over page 0's address
- * table, 318H or 300H) and the checksum routine (BL_Routine_ComputeChecksum:
+ * (the application's validity marks cleared first: the program zone's header
+ * at 0A0000H or the signature at 09FFF0H; then the sectors of page 0's address
+ * table erased: 300H, six sectors 0A0000H-0F0000H, the whole application; or
+ * 318H, one sector 090000H, the calibration) and the checksum routine (BL_Routine_ComputeChecksum:
  * the redundant blocks, the application's signature at 09FFF0H and the
  * program zone's start checked, the missing signatures written once the
  * checks passed; the result's bits for the tester).
@@ -12,8 +13,8 @@
  * is the write's result. The 4 bytes written are on the stack, passed as
  * a near pointer (DPP3), as the asm's were.
  *
- * 31H: the routine in the request: 00H/01H the erase of bank 10's/9's
- * header region (the Hyundai level unlocked, the session's preconditions;
+ * 31H: the routine in the request: 00H the erase of the application
+ * (0A0000H-0FFFFFH), 01H of the calibration (090000H-09FFFFH) (the Hyundai level unlocked, the session's preconditions;
  * answered 78H first, run on the next call), 02H the checksum (78H first, the result once the CRCs ran),
  * 03H the checksum's bits in the response, 04H/05H the levels' flags,
  * 0FAH the MTOS loader (the Siemens level). While the application runs,
@@ -39,7 +40,7 @@ typedef void (*fn0)(void);
 
 #define PROG_STATE  B(0xE7C1U)
 #define DL_SUBSTATE B(0xE7C4U)
-#define MTOS_STATE  B(0xC18DU)
+#define DL_AREA     B(0xC18DU)          /* bl_dl_area: the download range's class */
 #define CRC_STATUS  W(crc_status__addr)
 #define ARM  B(flash_key_0__addr)
 #define ARM1 B(flash_key_1__addr)
@@ -56,8 +57,10 @@ typedef void (*fn0)(void);
 #define SET_KC(n) _putbit(1, kwp_comms_flags, n)
 #define CLR_KC(n) _putbit(0, kwp_comms_flags, n)
 
-/* which (low byte) 0: bank 9's header (driver state 2), 1: bank 10's
-   (state 1); RL4 the driver's result over the address table, 0 refused */
+/* which (low byte) 0: the calibration (its signature cleared, the sector
+   090000H erased; the download area 2), 1: the application (its header
+   cleared, 0A0000H-0F0000H erased; area 1); RL4 the erase's result over the
+   address table, 0 refused */
 unsigned char _near BL_Routine_EraseOrInit(unsigned which)
 {
     unsigned buf[2];
@@ -73,7 +76,7 @@ unsigned char _near BL_Routine_EraseOrInit(unsigned which)
     BL_Flash_ClassifyOpAddrRange();
     buf[0] = 0;
     buf[1] = 0;
-    if ((unsigned char)which == 0 && MTOS_STATE == 2) {
+    if ((unsigned char)which == 0 && DL_AREA == 2) {
         ARM3 = 0x35;
         if (BL_check_app_signature_09fff0() == 1) {
             if (BL_Flash_Guard_Bank9_Pre_RetOk() == 0 || BL_Flash_Guard_Bank9_Post_RetOk() == 0)
@@ -83,7 +86,7 @@ unsigned char _near BL_Routine_EraseOrInit(unsigned which)
                 goto out;
         }
         r = BL_Flash_Erase_Table(0x0318, 0, 1);
-    } else if ((unsigned char)which == 1 && MTOS_STATE == 1) {
+    } else if ((unsigned char)which == 1 && DL_AREA == 1) {
         ARM3 = 0x35;
         if (Compare_start_of_PRG_zone_to_hardcoded_values_rets_bool_rl4() == 1) {
             if (BL_Flash_Guard_Bank10_Pre_RetOk() == 0 || BL_Flash_Guard_Bank10_Post_RetOk() == 0)
@@ -183,7 +186,7 @@ void KWP_BL_SID_31_StartRoutineByLocalId(void)
         return;
     }
     NRC = 0;
-    if (REQ[0] <= 1) {                  /* erase bank 9's or bank 10's region */
+    if (REQ[0] <= 1) {                  /* erase the application or the calibration */
         if (!allowed(4)) {
             NRC = 0x33;
             return;
@@ -203,13 +206,13 @@ void KWP_BL_SID_31_StartRoutineByLocalId(void)
         }
         CLR_KC(11);
         PROG_STATE = 2;
-        if (REQ[0] == 0) {              /* 00H: bank 10's region */
+        if (REQ[0] == 0) {              /* 00H: the application */
             W(0xE7AEU) = 0x0010;        /* 0A0010H, 2 bytes */
             W(0xE7B0U) = 0x0A;
             W(0xE7B2U) = 2;
             W(0xE7B4U) = 0;
             s = BL_Routine_EraseOrInit(1);
-        } else {                        /* 01H: bank 9's */
+        } else {                        /* 01H: the calibration */
             W(0xE7AEU) = 0;             /* 090000H, 2 bytes */
             W(0xE7B0U) = 0x09;
             W(0xE7B2U) = 2;

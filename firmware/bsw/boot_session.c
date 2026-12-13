@@ -5,7 +5,7 @@
  * buffer's 8-byte copy.
  *
  * The programming state (0E7C1H): 1 entered, 2 downloading; its download
- * substate at 0E7C4H, the MTOS driver's state at 0C18DH, bl_entry_refused at 0E7C3H.
+ * substate at 0E7C4H, the download range's class (bl_dl_area) at 0C18DH, bl_entry_refused at 0E7C3H.
  *
  * Timer1_Init, Transfer_Finalize and RamMirror_Copy8 are near (RET); the
  * others far. KWP_Check_ServicePermission is also the application's (through
@@ -30,7 +30,7 @@ void KWP_Check_ServicePermission(unsigned off, unsigned page) __asm__("KWP_CHECK
 #define B(a) (*(unsigned char *)(a))
 #define PROG_STATE   B(0xE7C1U)
 #define DL_SUBSTATE  B(0xE7C4U)
-#define MTOS_DRIVER  B(0xC18DU)
+#define DL_AREA      B(0xC18DU)         /* bl_dl_area */
 #define E7C3         B(bl_entry_refused__addr)
 #define SESSION      B(kwp_session_state__addr)
 #define SESSION_IDX  B(kwp_session_type_idx__addr)
@@ -47,7 +47,7 @@ void BL_EnterProgrammingSession(void)
 {
     DL_SUBSTATE = 0;
     PROG_STATE = 1;
-    MTOS_DRIVER = 0;
+    DL_AREA = 0;
     E7C3 = 1;
 }
 

@@ -9,12 +9,13 @@
  * The flash driver's parameters: the target (flash_dst_lo/hi, linear), the
  * source (flash_src, near) and the length (flash_len); the erase reports in
  * bl_mode_status_flags bit 8 (done), the write in bit 7. The download: the programming
- * state (0E7C1H: 2 downloading), its substate (0E7C4H: 1 a program or
- * calibration area, 2 an MTOS image into RAM), the MTOS driver's state
- * (0C18DH), the size left (0E7B2H/0E7B4H).
+ * state (0E7C1H: 2 downloading), its substate (0E7C4H: 1 into the
+ * calibration, 2 into the application), the download range's class
+ * (bl_dl_area, 0C18DH; it was named an MTOS driver state), the size left
+ * (0E7B2H/0E7B4H).
  *
  * BL_Flash_Erase_Table, Download_Setup and ClassifyOpAddrRange (the
- * download's range classified for the MTOS driver) are near (RET), the rest
+ * download's range classified) are near (RET), the rest
  * far.
  * The driver routines keep to their own stack frames, so the wrappers don't
  * stack their arguments as the assembly did. Callers read RL4 after the
@@ -46,10 +47,10 @@ void BL_Flash_Write(void) __asm__("BL_FLASH_WRITE");
 #define LEN         W(flash_len__addr)
 #define PROG_STATE   B(0xE7C1U)
 #define DL_SUBSTATE  B(0xE7C4U)
-#define MTOS_DRIVER  B(0xC18DU)
+#define DL_AREA      B(0xC18DU)         /* bl_dl_area */
 #define SIZE_LO      W(0xE7B2U)
 #define SIZE_HI      W(0xE7B4U)
-#define PROG_SESSION B(st_eng_pwr__addr)
+#define ENG_STATE    B(st_eng_pwr__addr)         /* 0 or 5: the engine stopped or idle */
 
 unsigned char BL_Flash_Guard_Bank9_Pre_RetOk(void) { return 1; }
 unsigned char BL_Flash_Guard_Bank9_Post_RetOk(void) { return 1; }
@@ -94,8 +95,8 @@ unsigned char _near BL_Flash_Erase_Table(unsigned off, unsigned page, unsigned n
     return ok;
 }
 
-/* 1 when a download starts: into a program or calibration area (substate 1)
-   or, with the MTOS driver loaded, into RAM (2) */
+/* 1 when a download starts: into the calibration (substate 1) or the
+   application (substate 2); 0 for any other range */
 unsigned char _near BL_Download_Setup(void)
 {
     if (PROG_STATE != 2 || !_getbit(bl_mode_status_flags, 5) || DL_SUBSTATE != 0)
@@ -104,7 +105,7 @@ unsigned char _near BL_Download_Setup(void)
         DL_SUBSTATE = 1;
         return 1;
     }
-    if (MTOS_DRIVER != 1)
+    if (DL_AREA != 1)
         return 0;
     DL_SUBSTATE = 2;
     return 1;
@@ -113,7 +114,7 @@ unsigned char _near BL_Download_Setup(void)
 /* answered when the download is complete (nothing left of its size) */
 void KWP_BL_SID_37_RequestTransferExit(void)
 {
-    if (PROG_SESSION != 0 && PROG_SESSION != 5) {
+    if (ENG_STATE != 0 && ENG_STATE != 5) {
         B(kwp_nrc__addr) = 0x22;
         return;
     }
@@ -128,8 +129,8 @@ void KWP_BL_SID_37_RequestTransferExit(void)
 }
 
 /* the download's range (start 0E7B0H:0E7AEH, the bank word with the block
-   counter's byte above it; size 0E7B4H:0E7B2H) classified for the MTOS
-   driver (mtos_driver_state, also returned): 2 bank 9 below its signature
+   counter's byte above it; size 0E7B4H:0E7B2H) classified (bl_dl_area, also
+   returned): 2 the calibration below its signature
    (09FFF0H), 1 from 0A0010H to 0FFFFFH unless it ends in a protected spot,
    3 page 0's 3E00H-3FFFH, 0 the signatures (09FFF0H-09FFFFH,
    0A0000H-0A000FH) or anything else */
@@ -157,8 +158,8 @@ unsigned char _near BL_Flash_ClassifyOpAddrRange(void)
         st = e <= 0x3FFFUL ? 3 : 0;
     else
         st = 0;
-    MTOS_DRIVER = st;
-    return MTOS_DRIVER;
+    DL_AREA = st;
+    return DL_AREA;
 }
 
 /* the RAM flash driver: its images in the bootloader (seg 8), the program

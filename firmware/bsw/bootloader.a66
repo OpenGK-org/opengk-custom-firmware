@@ -61,7 +61,7 @@ crc_ecu_end            EQU  0C182H
 crc_boot_end           EQU  0C186H
 crc_cal_end            EQU  0C18AH
 adc_c18c               EQU  0C18CH
-mtos_driver_state      EQU  0C18DH
+bl_dl_area             EQU  0C18DH
 crc_boot_blk           EQU  0C18FH
 crc_ecu_blk            EQU  0C190H
 crc_cal_blk            EQU  0C191H

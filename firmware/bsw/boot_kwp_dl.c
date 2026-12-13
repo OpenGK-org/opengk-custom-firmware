@@ -39,7 +39,7 @@ unsigned char _near BL_Program_TransferBlock(unsigned char *src, unsigned len) _
 #define ASIZE     B(bl_addr_size__addr)
 #define PROG_STATE  B(0xE7C1U)
 #define DL_SUBSTATE B(0xE7C4U)
-#define MTOS_STATE  B(0xC18DU)          /* mtos_driver_state */
+#define DL_AREA     B(0xC18DU)          /* bl_dl_area: 1 application, 2 calibration */
 #define ADDR_LO   B(0xE7AEU)            /* the target: lo, mid, bank */
 #define ADDR_MID  B(0xE7AFU)
 #define ADDR_BANK B(0xE7B0U)
@@ -56,7 +56,8 @@ unsigned char _near BL_Program_TransferBlock(unsigned char *src, unsigned len) _
 #define ARM2 B(flash_key_2__addr)
 #define ARM3 B(flash_key_3__addr)
 
-static int prog_session(void)
+/* the engine stopped or idle (st_eng_pwr 0 or 5); not a session check */
+static int engine_idle(void)
 {
     unsigned char s = ENG_STATE;
 
@@ -92,7 +93,7 @@ void KWP_BL_SID_34_RequestDownload(void)
 {
     unsigned char *r, fmt;
 
-    if (!prog_session()) {
+    if (!engine_idle()) {
         NRC = 0x22;
         return;
     }
@@ -144,11 +145,11 @@ unsigned char _near BL_Program_TransferBlock(unsigned char *src, unsigned len)
             ARM2 = 0xCA;
             BL_Flash_ClassifyOpAddrRange();
             if (DL_SUBSTATE == 1) {
-                if (MTOS_STATE == 2) {
+                if (DL_AREA == 2) {
                     ARM3 = 0x35;
                     r = 2;
                 }
-            } else if (MTOS_STATE == 1) {
+            } else if (DL_AREA == 1) {
                 ARM3 = 0x35;
                 r = 2;
             }
@@ -179,7 +180,7 @@ void KWP_BL_SID_36_TransferData(void)
 {
     unsigned char r;
 
-    if (!prog_session()) {
+    if (!engine_idle()) {
         NRC = 0x22;
         return;
     }
@@ -210,7 +211,7 @@ void KWP_BL_SID_3B_WriteDataByLocalId(void)
     }
     ARM = 0x53;
     ARM1 = 0xAC;
-    if (!prog_session()) {
+    if (!engine_idle()) {
         NRC = 0x22;
         goto out;
     }

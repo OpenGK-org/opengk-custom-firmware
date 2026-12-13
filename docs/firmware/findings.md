@@ -101,3 +101,14 @@ Confidence levels:
 | O3 | `asw/comm/comm_m01.c` `OBD_M01_PID3E_CatTemp_B2S1` | In SAE J1979, PID `3Eh` is catalyst temperature **bank 1 sensor 2**. `3Dh` is bank 2 sensor 1. | high | **Fixed:** `OBD_M01_PID3E_CatTemp_B1S2`. |
 | O4 | `asw/rbm/rbm_tmp.c` `OBD_Mode09_CountItems` | It counts nothing. It makes the 32-byte IUMPR record of mode 09 type `08` and always returns 0. Thus, the `FDh` path in `OBD_Build_Mode09_Status` never occurs. (If it did occur, `KWP_OBD_Mode06_09` would use `FDh` as a length.) | high | **Fixed:** `OBD_Mode09_Build_IUMPR`; the comment in `comm_scale.c`. |
 
+## Bootloader ([bootloader.md](bootloader.md))
+
+| # | location | finding | confidence | proposal |
+|---|---|---|---|---|
+| B1 | RAM `0C18Dh` (`mtos_driver_state`; `MTOS_STATE`, `MTOS_DRIVER` in `boot_kwp_dl.c`, `boot_routines.c`, `boot_flash.c`, `boot_session.c`) | It is not a state of an MTOS driver. `BL_Flash_ClassifyOpAddrRange` writes the class of the download range there: 0 refused, 1 application, 2 calibration, 3 boot info. The download substate (`0E7C4h`) is 1 for the calibration and 2 for the application; the comment said "an MTOS image into RAM". | high | **Fixed:** `bl_dl_area`, `DL_AREA`; the comments. |
+| B2 | `boot_routines.c`, the comments of `31 00`/`31 01` and `BL_Routine_EraseOrInit` | They said "the erase of bank 10's/9's header region", and the file header had the two banks the wrong way round. `31 00` erases the full application (`0xA0000`–`0xFFFFF`, six sectors); `31 01` erases the calibration sector (`0x90000`). Each first clears the validity mark. | high | **Fixed:** the comments. |
+| B3 | `KWP_BL_SID_37_RequestTransferExit` | It examines `SIZE_LO \| SIZE_HI`, but not `SIZE_MID`. Thus, if a multiple of 256 bytes remains (for example `000100h`), the ECU accepts the exit. The assembly does the same. The final `31 02` CRC check still finds an incomplete download. | high | document only; a correction changes the image |
+| B4 | `boot_kwp_dl.c` `prog_session()`, `boot_flash.c` `PROG_SESSION` | They examine the engine state (`st_eng_pwr` 0 or 5), not the session. | high | **Fixed:** `engine_idle()`, `ENG_STATE`. |
+| B5 | security bytes in page 0 | The seeds and keys are constant bytes in flash (`0x3E01`–`0x3E04`, `0x3F5C`–`0x3F63`). `23h` reads page 0 only with the Siemens level. But CCP UPLOAD reads all addresses outside its regions without security (P2), page 0 included. Thus, a CCP tool can read the Hyundai key, then unlock the programming services. | high | the owner decides (see P2) |
+| B6 | `31 04`, `31 05`, `3B FA` | These write to page 0: the fuse bytes (to `00h`) and the Hyundai seed and key. A flash bit changes only from 1 to 0. Thus, these changes are permanent until the boot sector is erased. | high | document only (done) |
+

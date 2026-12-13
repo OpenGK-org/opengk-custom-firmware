@@ -25,5 +25,5 @@ We do not change the code before we record the problem there.
 | | [ccp.md](ccp.md): commands, security, memory access, DAQ, calibration pages | written |
 | | [obd-services.md](obd-services.md): OBD modes 01–09, the KWP fault memory services | written |
 | body, vehicle | `immobilizer.md`, `thermal.md`, `vehicle-inputs.md` | planned |
-| bootloader | `bootloader.md` | planned |
+| bootloader | [bootloader.md](bootloader.md): start-up, security, programming, flash protection, memory services | written |
 | custom additions | `../airflow.md`, `../boost-estimate.md`, compressed KWP transfers | to move here |
