@@ -16,7 +16,7 @@ chassis      GK20G4GC
 calibration  OGC001
 
 # Application software version (10). 0xA005C, 0x8D "Program code version".
-asw          OGA0.1.0
+asw          OGA0.1.1
 
 # Boot software version (10), firmware/bsw. 0x3FDA, 0x8C "Bootloader version".
 boot         OGB0.1.0

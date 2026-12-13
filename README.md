@@ -213,7 +213,7 @@ SID 0x1A). They are set in one place, `firmware/ids.txt`:
 ```
 chassis      GK20G4GC
 calibration  OGC001
-asw          OGA0.1.0
+asw          OGA0.1.1
 boot         OGB0.1.0
 ```
 
