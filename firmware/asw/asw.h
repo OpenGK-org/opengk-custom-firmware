@@ -143,7 +143,7 @@ void Set_state_iv(void) __asm__("SET_STATE_IV");
 void Calc_TI_RFU(void) __asm__("CALC_TI_RFU");
 unsigned char Lookup_Alti_Cor_MMV(void) __asm__("LOOKUP_ALTI_COR_MMV");
 
-/* fcut.c */
+/* n_max.c (was fcut.c) */
 void Calc_N_PRED_MAX_LIM(void) __asm__("CALC_N_PRED_MAX_LIM");
 unsigned Reset_pv_av_h(void) __asm__("RESET_PV_AV_H");
 void Set_TQI_N_Max(void) __asm__("SET_TQI_N_MAX");

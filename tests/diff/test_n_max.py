@@ -1,4 +1,4 @@
-"""asw/fcut.c against the assembly it replaced (asw/fcut.a66).
+"""asw/n_max.c (was asw/fcut.c) against the assembly it replaced (asw/fcut.a66).
 
 The inputs are the RAM variables (speed, gradients, the limiter state,
 often at the edges), the flag words and the calibration; the maps are the

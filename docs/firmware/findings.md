@@ -133,3 +133,11 @@ Confidence levels:
 | V1 | 55 C files (example: `ivvt_transition.c` `IP2D(0x4528)`, `vo.c` `IP3D(0x470C)`) | 168 map descriptors in page 28h are used by their address, not by a name. This breaks the rule "no raw addresses" of the README. The descriptors are in `data_0xa0500.a66` as `DW POF x, PAG x`, so the map that each one points to is known. Example: `0x4528` (`0xA0528`) is `ip_toil_max_ivvt` over `ldpm_n_32_3_ivvt`. | high | a tool that gives each descriptor a label from its data map (for example `ip2d_toil_max_ivvt`), adds it to `inc/tables.inc`, and replaces the numbers in the C. The image must stay byte-identical. |
 | V2 | `asw/ivvt/ivvt_inci.c` comment | It named `ivvt_elec.a66`, which no longer exists. | high | **Fixed:** `ivvt_meas.c (was ivvt_elec.a66)`. |
 
+## Fuel injection ([fuel-injection.md](fuel-injection.md))
+
+| # | location | finding | confidence | proposal |
+|---|---|---|---|---|
+| F1 | `asw/comm/comm_can1.c` `Calc_TI_AS` | The after-start injection times are in the CAN1 module. They have no relation to CAN. To move a function to a different file changes the module sizes and the layout. Thus, the image is then not byte-identical. | high | move to `asw/ti/` in a commit that accepts a new layout |
+| F2 | `asw/fcut.c` | The file is the engine speed limiter (a PI torque limit), not a fuel cut-off. | high | **Fixed:** `asw/n_max.c` (test `test_n_max.py`). |
+| F3 | `lv_act_cle_slv_ivvt` | The speed limiter uses bits 2–7, and the torque reserve uses bits 12–14. The word has the name of one IVVT bit (see C1). | high (the uses) | name the bits as part of C1 |
+

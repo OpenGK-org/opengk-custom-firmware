@@ -19,7 +19,8 @@ We do not change the code before we record the problem there.
 | engine position, sensors | [crank-cam-sync.md](crank-cam-sync.md): the 60−2 wheel, synchronisation, speed, limp-home | written |
 | | [air-path-and-load.md](air-path-and-load.md): MAF, manifold model, load, throttle, engine states | written |
 | | [ivvt.md](ivvt.md): the intake cam phaser: states, set point, position, OCV, diagnosis | written |
-| combustion | `fuel-injection.md`, `lambda-control.md`, `ignition-and-knock.md`, `torque-structure.md`, `idle-speed.md` | planned |
+| combustion | [fuel-injection.md](fuel-injection.md): base time, corrections, wall film, outputs, cut-off | written |
+| | `lambda-control.md`, `ignition-and-knock.md`, `torque-structure.md`, `idle-speed.md` | planned |
 | emissions, OBD monitors | `evap-purge.md`, `catalyst-monitor.md`, `misfire-detection.md`, `dtc-manager.md` | planned |
 | communication | [kwp-dispatcher.md](kwp-dispatcher.md) | written |
 | | [kwp-transports.md](kwp-transports.md): K-Line (ISO 14230) and CAN (ISO 15765) | written |

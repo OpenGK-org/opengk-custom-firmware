@@ -62,7 +62,7 @@ region B 0xB0000 0xC0000
     asw/ivvt/ivvt_ocv.c
     asw/ivvt/ivvt_freq.c
     asw/lamb/lamb_afl.c
-    asw/fcut.c
+    asw/n_max.c
     asw/tipr/tipr_ti.c
     asw/ivs.c
     asw/driv.c
