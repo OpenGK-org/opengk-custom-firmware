@@ -112,3 +112,10 @@ Confidence levels:
 | B5 | security bytes in page 0 | The seeds and keys are constant bytes in flash (`0x3E01`–`0x3E04`, `0x3F5C`–`0x3F63`). `23h` reads page 0 only with the Siemens level. But CCP UPLOAD reads all addresses outside its regions without security (P2), page 0 included. Thus, a CCP tool can read the Hyundai key, then unlock the programming services. | high | the owner decides (see P2) |
 | B6 | `31 04`, `31 05`, `3B FA` | These write to page 0: the fuse bytes (to `00h`) and the Hyundai seed and key. A flash bit changes only from 1 to 0. Thus, these changes are permanent until the boot sector is erased. | high | document only (done) |
 
+## Crank and cam ([crank-cam-sync.md](crank-cam-sync.md))
+
+| # | location | finding | confidence | proposal |
+|---|---|---|---|---|
+| Y1 | `idx_knk_load_zone`, `ctr_cyl_knk` (from `seg_tab` in `Calc_Seg_Timing`) | `seg_tab` is the rotating list `1 2 3 0 1 2`. Thus, `idx_knk_load_zone` = (segment + 1) mod 4 and `ctr_cyl_knk` = (segment + 2) mod 4. The names say "knock load zone" and "knock cylinder counter", but the values are segment numbers. The knock window code (`knk_iga.c`) and `Queue_Segment_Tasks` use the first one to select per segment. The `seg_tab` comment says "its knock zone, cylinder and previous segment". | medium | examine in the knock article; then rename (for example `seg_next`, `seg_cyl_knk`) |
+| Y2 | `asw/cycnr.c` | The file has the O2 sensor response diagnoses of bank 1, not a cycle number. | high | rename the file in the lambda article (for example `lam/lam_resp_diag.c`) |
+
