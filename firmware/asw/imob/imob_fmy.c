@@ -70,7 +70,7 @@ void SMARTRA_Cipher_Step(void) __asm__("SMARTRA_CIPHER_STEP");
 #define CMD   ZS_U8(smartra_cmd)
 #define READY ZS_U8(imob_resp_ready)
 #define REQ ZS_U8(smartra_send_req)
-#define BYTE (*(unsigned char *)(0xC298U + REQ))
+#define BYTE (*(unsigned char *)(imob_tx_src0__addr - 4U + REQ))   /* requests 4-11 */
 
 /* after an exchange: the command and the answer error from the status */
 void Imob_Cmd_After_Exchange(void)
@@ -264,7 +264,7 @@ void _near Imob_ValidateKey_Fmy(void)
         unsigned char i;
 
         for (i = 0; i < 4; i++) {
-            const unsigned char *k = (const unsigned char *)(0xCA0CU + 4U * i);
+            const unsigned char *k = (const unsigned char *)(imob_key_table__addr + 4U * i);
 
             if (k[0] == 0xFF && k[1] == 0xFF && k[2] == 0xFF && k[3] == 0xFF)
                 continue;
@@ -334,13 +334,13 @@ void _near SMARTRA_auth_step7_WriteKey_arm(void)
 
     if (U8(imob_key_wr_idx) == 0)
         SMARTRA_disable();
-    k = (unsigned char *)(0xCA0CU + 4U * U8(imob_key_wr_idx));
+    k = (unsigned char *)(imob_key_table__addr + 4U * U8(imob_key_wr_idx));
     k[0] = U8(imob_new_key0);
-    k = (unsigned char *)(0xCA0CU + 4U * U8(imob_key_wr_idx));
+    k = (unsigned char *)(imob_key_table__addr + 4U * U8(imob_key_wr_idx));
     k[1] = U8(imob_new_key1);
-    k = (unsigned char *)(0xCA0CU + 4U * U8(imob_key_wr_idx));
+    k = (unsigned char *)(imob_key_table__addr + 4U * U8(imob_key_wr_idx));
     k[2] = U8(imob_new_key2);
-    k = (unsigned char *)(0xCA0CU + 4U * U8(imob_key_wr_idx));
+    k = (unsigned char *)(imob_key_table__addr + 4U * U8(imob_key_wr_idx));
     k[3] = U8(imob_new_key3);
     U16(key_imob_1) = U16(imob_key_table);
     U16(key_imob_1_hi) = U16(imob_key_tab_c);

@@ -60,7 +60,7 @@ void Can2_BusOff_Timer_Task(void) __asm__("CAN2_BUSOFF_TIMER_TASK");
 #define FLAGS ccp_engine_flags
 #define STATE U16(can2_nm_state)
 #define ERR U8(can2_nm_err_cnt)
-#define NODE(i) (((unsigned char *)0xC508U)[i])
+#define NODE(i) (((unsigned char *)can2_nm_node_0___addr)[i])
 #define C2430(i) (*(const unsigned char *)(0x6430U + (i)))       /* page 28H, DPP1 */
 
 typedef void (*cb_fn)(void);
@@ -130,8 +130,8 @@ void Can2_NM_Event(unsigned char *m)
         U8(can2_busoff_cnt) = 0;
         U8(can2_nm_own_cnt) = 0;
         _putbit(0, FLAGS, 13);
-        ((unsigned char *)0xC50CU)[0] = 0;
-        ((unsigned char *)0xC50CU)[1] = 0;
+        ((unsigned char *)can2_nm_node_cnt_0___addr)[0] = 0;
+        ((unsigned char *)can2_nm_node_cnt_0___addr)[1] = 0;
         Can2_NM_Reset_Nodes();
         _putbit(0, FLAGS, 14);
         U8(can2_nm_own_miss) = 0;
@@ -153,7 +153,7 @@ void Can2_NM_Event(unsigned char *m)
             } else if (m[3] == 0x65) {
                 if (NODE(k) == 0xFF) {
                     NODE(k) = 0x65;
-                    Can2_NM_Count((unsigned char *)0xC50CU + k);
+                    Can2_NM_Count((unsigned char *)can2_nm_node_cnt_0___addr + k);
                 }
             } else {
                 ERR++;
@@ -205,7 +205,7 @@ void Can2_NM_Event(unsigned char *m)
                 } else if (m[3] == 0x66) {
                     if (U8(can2_nm_own_state) != 0x66 && ++U8(can2_nm_own_miss) >= C2430(1)) {
                         U8(can2_nm_own_state) = 0x66;
-                        Can2_NM_Count((unsigned char *)0xC50BU);
+                        Can2_NM_Count((unsigned char *)can2_nm_own_cnt__addr);
                     }
                 } else {
                     ERR++;
@@ -217,7 +217,7 @@ void Can2_NM_Event(unsigned char *m)
             } else if (m[3] == 0x65) {
                 if (NODE(k) != 0x65) {
                     NODE(k) = 0x65;
-                    Can2_NM_Count((unsigned char *)0xC50CU + k);
+                    Can2_NM_Count((unsigned char *)can2_nm_node_cnt_0___addr + k);
                 }
             } else {
                 ERR++;
@@ -240,7 +240,7 @@ void Can2_NM_Event(unsigned char *m)
             break;
         case 0x2D:
             _putbit(0, FLAGS, 14);
-            Can2_NM_Count((unsigned char *)0xC50FU);
+            Can2_NM_Count((unsigned char *)can2_busoff_cnt__addr);
             Can2_NM_Stop();
             break;
         case 0x2F:

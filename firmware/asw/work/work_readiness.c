@@ -21,8 +21,8 @@
 #include "bits.h"
 
 #define ST dtc_status_work
-#define FF ((unsigned char *)0xC3DBU)
-#define ENTRY(id) ((unsigned char *)0xD0D0U + 14U * (id))
+#define FF ((unsigned char *)fmy_f_list__addr)
+#define ENTRY(id) ((unsigned char *)fmy_rec__addr + 14U * (id))
 #define DESC0(id) (((const unsigned char *)0x522EU)[22U * (id)])
 #define GRP(list, k) ((unsigned char *)(list) + 8U * (k))
 #define LIST_A 0xD69AU

@@ -15,8 +15,8 @@
 #include "bits.h"
 
 #define NR_DTC 0x66
-#define READY ((unsigned *)0xF854U)
-#define READY_DC ((unsigned *)0xD70AU)
+#define READY ((unsigned *)dtc_nrdy_0___addr)
+#define READY_DC ((unsigned *)dtc_nrdy_dc_0___addr)
 #define OK_1 ((unsigned *)dtc_ncpl_0___addr)
 #define OK_2 ((unsigned *)dtc_nena_0___addr)
 #define STATUS(dst, i) (ZS_U8(dst) = Get_Diag_Status_Bits(i))

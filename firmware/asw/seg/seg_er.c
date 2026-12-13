@@ -18,8 +18,8 @@
 
 #define iga lv_iga_dif_max_er
 #define THD ((unsigned *)seg_ad_mmv_0___addr)
-#define SEG_N ((unsigned *)0xD078U)
-#define SEG_MAF ((unsigned *)0xD080U)
+#define SEG_N ((unsigned *)mis_seg_n_0___addr)
+#define SEG_MAF ((unsigned *)mis_seg_maf_0___addr)
 #define SEG_T ((unsigned *)seg_t_mes_er_0___addr)
 #define MIS_NEW ((unsigned *)ctr_mis_dc_cyl_0___addr)
 #define MIS_AV ((unsigned *)ctr_mis_dc_mmv_cyl_0___addr)

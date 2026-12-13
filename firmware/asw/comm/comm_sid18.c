@@ -23,9 +23,9 @@ void KWP_SID18_ReadDTCByStatus(void) __asm__("KWP_SID18_READDTCBYSTATUS");
 
 #define U8(n) ZS_U8(n)
 #define U16(n) ZS_U16(n)
-#define LIST_A ((const unsigned char *)0xC3DBU)
-#define LIST_S ((const unsigned char *)0xC441U)
-#define LIST_B ((const unsigned char *)0xCE8CU)               /* 2 bytes an entry */
+#define LIST_A ((const unsigned char *)fmy_f_list__addr)
+#define LIST_S ((const unsigned char *)fmy_s_f_list__addr)
+#define LIST_B ((const unsigned char *)fmy_rec_bk_idx__addr)               /* 2 bytes an entry */
 
 unsigned char KWP_GetDTCRecordByStatus(unsigned char *out, unsigned filter, unsigned idx,
                                        unsigned r6 __attribute__((c166_regparam("R6"))),
@@ -53,9 +53,9 @@ unsigned char KWP_GetDTCRecordByStatus(unsigned char *out, unsigned filter, unsi
     w = Get_DTC_Record_1(k, filter);
     out[1] = (unsigned char)w;
     if (U8(kwp_dtc_mem_sel) == 0)
-        out[2] = DTC_Status_Proc_4((const unsigned char *)0xD0D0U + 14U * k);
+        out[2] = DTC_Status_Proc_4((const unsigned char *)fmy_rec__addr + 14U * k);
     else if (U8(kwp_dtc_mem_sel) == 1)
-        out[2] = DTC_Status_Proc_4((const unsigned char *)0xCE00U + 14U * LIST_B[2U * i]);
+        out[2] = DTC_Status_Proc_4((const unsigned char *)fmy_rec_bk__addr + 14U * LIST_B[2U * i]);
     return n;
 }
 

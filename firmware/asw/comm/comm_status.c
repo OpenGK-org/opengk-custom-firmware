@@ -78,10 +78,10 @@ unsigned char KWP_CountDTCByStatus(unsigned char *out, unsigned mask,
     w = Get_DTC_Record_1(k, mask);
     *out++ = (unsigned char)w;
     if (U8(kwp_dtc_mem_sel) == 0) {
-        r9 = (const unsigned char *)0xD0D0U + 14U * k;
+        r9 = (const unsigned char *)fmy_rec__addr + 14U * k;
         *out++ = DTC_Status_Proc_4(r9);
     } else if (U8(kwp_dtc_mem_sel) == 1) {
-        r9 = (const unsigned char *)0xCE00U + 14U * k;
+        r9 = (const unsigned char *)fmy_rec_bk__addr + 14U * k;
         *out++ = DTC_Status_Proc_4(r9);
     }
     *out++ = r9[4];

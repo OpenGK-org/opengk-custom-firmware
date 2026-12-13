@@ -23,8 +23,8 @@
 #include "asw/diag/diag.h"
 #include "bits.h"
 
-#define RDY ((unsigned *)0xF854)                        /* the readiness words, 4C2H.. */
-#define FF_LIST ((unsigned char *)0xC3DB)               /* the freeze-frame DTC ids */
+#define RDY ((unsigned *)dtc_nrdy_0___addr)                        /* the readiness words, 4C2H.. */
+#define FF_LIST ((unsigned char *)fmy_f_list__addr)               /* the freeze-frame DTC ids */
 #define OBD_FF ((unsigned char *)obd_ff_rpm__addr)      /* 36 bytes */
 #define DTC_FLAGS(id) (((const unsigned char *)0x522E)[22 * (id)])
 #define FF_PTR ((const unsigned *)0x46C0)               /* 19 pointers, 4 bytes apart */

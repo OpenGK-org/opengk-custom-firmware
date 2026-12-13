@@ -903,6 +903,8 @@ mis_segt_inh                 EQU  0C3B7H
 t_seg_ad_dly                 EQU  0C3B8H
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=3.0
 iv_off_er                    EQU  0C3B9H
+; mis_iv_off_dly_0_: per segment, the calls an injection valve stays off after misfire (seg_er_2.c)
+mis_iv_off_dly_0_            EQU  0C3BAH
 mis_er_cfg                   EQU  0C3BEH
 n_32_z_er                    EQU  0C3BFH
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=2.0
@@ -941,6 +943,10 @@ n_grd_z0                     EQU  0C3D7H
 n_grd_z1                     EQU  0C3D8H
 n_grd_z2                     EQU  0C3D9H
 n_grd_z3                     EQU  0C3DAH
+; fmy_f_list: the fault memory's DTC ids (fmy_f_anz of them)
+fmy_f_list                   EQU  0C3DBH
+; fmy_s_f_list: the second fault list's ids (fmy_s_f_anz)
+fmy_s_f_list                 EQU  0C441H
 ; g_c4a7: written only: cleared by diag_trt.c when the scheduler's diagnosis is inhibited
 g_c4a7                       EQU  0C4A7H
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=3.0
@@ -1077,12 +1083,18 @@ can2_nm_err_cnt              EQU  0C504H
 can2_mode_err_cnt            EQU  0C505H
 can2_app_err_cnt             EQU  0C506H
 can2_nm_c507                 EQU  0C507H
+; can2_nm_node_0_: the CAN2 network management's three node states
+can2_nm_node_0_              EQU  0C508H
 can2_nm_own_state            EQU  0C50AH
 can2_nm_own_cnt              EQU  0C50BH
+; can2_nm_node_cnt_0_: their counters
+can2_nm_node_cnt_0_          EQU  0C50CH
 can2_nm_own_miss             EQU  0C50EH
 can2_busoff_cnt              EQU  0C50FH
 can2_drv_err_cnt             EQU  0C510H
 can2_il_err_cnt              EQU  0C511H
+; can2_msg_state_0_: the CAN2 messages' states (comm_can2_il.c)
+can2_msg_state_0_            EQU  0C512H
 can2_status_err_cnt          EQU  0C51AH
 smartra_frame_buf            EQU  0C51BH
 smartra_tx_cmd               EQU  0C51CH
@@ -1109,6 +1121,8 @@ iga_er_ad_cor_dly_ctr        EQU  0C532H
 er_std_av_lo                 EQU  0C534H
 ;@a2l MEASUREMENT SWORD conv=cv_1_per_s2 fmt=7.2
 er_std_av_sword_1_           EQU  0C536H
+; er_fil_0_: the filtered roughness per segment, longs (iga_er.c)
+er_fil_0_                    EQU  0C540H
 ;@a2l MEASUREMENT SWORD conv=cv_1_per_s2 fmt=7.2
 er_std_0_                    EQU  0C558H
 ;@a2l MEASUREMENT SWORD conv=cv_1_per_s2 fmt=7.2
@@ -1640,6 +1654,8 @@ lam_bank_1_ls_up_drv1_vls_up_mmv EQU  0C7C8H
 lam_bank_1_ls_up_drv1_vls_up_mmv_min EQU  0C7CAH
 ;@a2l MEASUREMENT UWORD conv=cv_v_per_10ms fmt=5.3
 lam_bank_1_ls_up_drv1_vls_up_abs_max EQU  0C7CCH
+; lam_bank_1_ls_up_vls_steps: the up sensor's last six steps (lam_ls.c)
+lam_bank_1_ls_up_vls_steps   EQU  0C7D0H
 lam_bank_1_ls_up_vls_step_sum EQU  0C7DCH
 lam_bank_1_ls_up_vls_step_idx EQU  0C7DEH
 ;@a2l MEASUREMENT UBYTE conv=cv_s_4 fmt=4.2
@@ -1664,6 +1680,8 @@ lam_bank_1_ls_down_struct_drv1_vls_down_mmv EQU  0C7F0H
 lam_bank_1_ls_down_struct_drv1_vls_down_mmv_min EQU  0C7F2H
 ;@a2l MEASUREMENT UWORD conv=cv_v_per_10ms fmt=5.3
 lam_bank_1_ls_down_struct_drv1_vls_down_abs_max EQU  0C7F4H
+; lam_bank_1_ls_down_struct_vls_steps: the down sensor's last six steps
+lam_bank_1_ls_down_struct_vls_steps EQU  0C7FAH
 lam_bank_1_ls_down_struct_vls_step_sum EQU  0C806H
 lam_bank_1_ls_down_struct_vls_step_idx EQU  0C808H
 ;@a2l MEASUREMENT UWORD conv=cv_none fmt=5.0
@@ -1947,6 +1965,8 @@ t_mtv_operate                EQU  0C93AH
 n_eng                        EQU  0C93CH
 ;@a2l MEASUREMENT UWORD conv=cv_ms fmt=7.3
 t_seg_av                     EQU  0C93EH
+; t_seg_0_: the four segments' periods (crank.c SEG_T)
+t_seg_0_                     EQU  0C940H
 t_seg_rev                    EQU  0C948H
 t_seg_rev_prev               EQU  0C94AH
 ;@a2l MEASUREMENT UWORD conv=cv_rpm_3 fmt=4.0
@@ -2085,6 +2105,8 @@ vo_slow_wf_z3                EQU  0C9F2H
 crk_mis_seg_max_osc          EQU  0C9F4H
 ;@a2l MEASUREMENT UWORD conv=cv_us fmt=5.0
 drv0_er_sum_osc              EQU  0C9F6H
+; drv0_er_thd_seg_0_: the roughness thresholds per segment (osc.c)
+drv0_er_thd_seg_0_           EQU  0C9F8H
 ;@a2l MEASUREMENT UWORD conv=cv_us fmt=5.0
 drv0_er_thd_osc_sam          EQU  0CA00H
 drv0_er_prev                 EQU  0CA02H
@@ -2252,6 +2274,8 @@ opg_sp_isa                   EQU  0CAB4H
 opg_sp_tra_st_mdl_isa        EQU  0CAB6H
 ;@a2l MEASUREMENT UWORD conv=cv_none_92 fmt=7.5
 rate_rbm_cam_dif_ivvt_in     EQU  0CAB8H
+; cam_edges_b: the cam edges' second 16 words (cam_nvmy.c)
+cam_edges_b                  EQU  0CABAH
 ;@a2l MEASUREMENT UBYTE conv=cv_none_68
 ivvt_in_1_struct_ivvt_lv_inh_ivvt EQU  0CADAH
 ;@a2l MEASUREMENT UBYTE conv=cv_degcrk_4 fmt=7.3
@@ -2760,6 +2784,10 @@ p_vs_meas                    EQU  0CDF8H
 vs_fac_div                   EQU  0CDFAH
 vs_scale                     EQU  0CDFCH
 t_vs_min_learn               EQU  0CDFEH
+; fmy_rec_bk: the backed-up fault entries, ten of 14 bytes (backup.c)
+fmy_rec_bk                   EQU  0CE00H
+; fmy_rec_bk_idx: per backed-up entry two bytes: its id, then its state
+fmy_rec_bk_idx               EQU  0CE8CH
 ;@a2l MEASUREMENT SWORD conv=cv_ms fmt=7.2
 ti_ad_add_mmv_1_backup       EQU  0CEA0H
 ;@a2l MEASUREMENT SWORD conv=cv_pct fmt=6.2
@@ -2784,6 +2812,8 @@ ccp_seed_lo                  EQU  0CEC2H
 ccp_seed_lo_byte_1_          EQU  0CEC3H
 ccp_seed_hi                  EQU  0CEC4H
 ccp_seed_hi_byte_1_          EQU  0CEC5H
+; ccp_id_buf: CCP EXCHANGE_ID's buffer of the identification blocks
+ccp_id_buf                   EQU  0CEC6H
 kwp_dl_crc0                  EQU  0CED4H
 kwp_dl_crc1                  EQU  0CED5H
 kwp_dl_crc2                  EQU  0CED6H
@@ -3075,6 +3105,10 @@ mis_nr_tdc_er                EQU  0D070H
 mis_nr_tdc_er_hi             EQU  0D072H
 mis_maf_dif_dly              EQU  0D074H
 maf_min_er                   EQU  0D076H
+; mis_seg_n_0_: the speed per segment (seg_er.c)
+mis_seg_n_0_                 EQU  0D078H
+; mis_seg_maf_0_: the air mass per segment (seg_er.c)
+mis_seg_maf_0_               EQU  0D080H
 ;@a2l MEASUREMENT UWORD conv=cv_none fmt=5.0
 ctr_mis_tot_dc               EQU  0D090H
 ;@a2l MEASUREMENT ULONG conv=cv_none_73 fmt=10.0
@@ -3132,6 +3166,8 @@ t_is                         EQU  0D0CCH
 fmy_f_anz                    EQU  0D0CEH
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=3.0
 fmy_s_f_anz                  EQU  0D0CFH
+; fmy_rec: the fault memory's 14-byte entries; dtc_table is their +0AH
+fmy_rec                      EQU  0D0D0H
 dtc_abc_tps_mes              EQU  0D0D1H
 dtc_table                    EQU  0D0DAH
 dtc_done_p0121               EQU  0D0E8H
@@ -3333,6 +3369,14 @@ obd_ff_tia                   EQU  0D696H
 obd_ff_tps_raw               EQU  0D697H
 obd_ff_mon_id                EQU  0D698H
 obd_ff_src                   EQU  0D699H
+; obd_grp_list_0: the grouped DTCs' 8-byte entries, groups 0-3 (comm_readiness.c)
+obd_grp_list_0               EQU  0D69AH
+obd_grp_list_1               EQU  0D6BAH
+obd_grp_list_2               EQU  0D6DAH
+; obd_grp_list_3: groups 4-5
+obd_grp_list_3               EQU  0D6FAH
+; dtc_nrdy_dc_0_: the drive cycle's readiness words
+dtc_nrdy_dc_0_               EQU  0D70AH
 dtc_nrdy_dc_1_               EQU  0D70CH
 dtc_nrdy_dc_2_               EQU  0D70EH
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=3.0
@@ -3353,6 +3397,8 @@ t_act_mil                    EQU  0D728H
 t_dtc_clr                    EQU  0D72AH
 ;@a2l MEASUREMENT UWORD conv=cv_v_5 fmt=5.3
 v_maf_trim                   EQU  0D72CH
+; vin: the VIN, 17 bytes (sys_vin.c)
+vin                          EQU  0D72EH
 kwp_lid90_idx                EQU  0D73FH
 can2_il_req                  EQU  0D740H
 can2_il_req_msg              EQU  0D742H
@@ -3400,6 +3446,8 @@ ccp_dto_dlc                  EQU  0D792H
 can2_app_notify_req          EQU  0D794H
 can2_app_notify_req_2        EQU  0D796H
 can2_il_state                EQU  0D798H
+; can2_rx_buf_0_: the received messages, 10 bytes each: the length, the data
+can2_rx_buf_0_               EQU  0D79AH
 can2_drv_req                 EQU  0D7B8H
 can2_drv_req_2               EQU  0D7BAH
 can2_il_ctl_req              EQU  0D7BCH
@@ -3450,15 +3498,23 @@ can2_drv_status_ind          EQU  0E164H
 can2_drv_bus_state           EQU  0E166H
 can2_drv_state               EQU  0E168H
 can2_obj_mask                EQU  0E16AH
+; can2_txq_0_: the CAN2 transmit queues' heads, one per object
+can2_txq_0_                  EQU  0E16CH
+; can2_obj_desc_0_: each CAN2 object's driver descriptor
+can2_obj_desc_0_             EQU  0E18AH
 can2_il_tx_req               EQU  0E1A8H
 can2_il_tx_req_desc          EQU  0E1AAH
 can2_il_tx_req_len           EQU  0E1ACH
+; can2_il_tx_req_data: can2_il_tx_req's data bytes
+can2_il_tx_req_data          EQU  0E1ADH
 can2_il_tx_req_ptr           EQU  0E1AEH
 kwp_dl_crc_snap0             EQU  0E1B6H
 kwp_dl_crc_snap1             EQU  0E1B7H
 kwp_dl_crc_snap2             EQU  0E1B8H
 kwp_dl_crc_snap3             EQU  0E1B9H
 ccp_daq_size_msk             EQU  0E1BAH
+; ccp_daq_list_0_: the CCP DAQ lists' state, 8 bytes each (comm_daq.c)
+ccp_daq_list_0_              EQU  0E50CH
 kwp_buf_limit                EQU  0E546H
 kwp_msg_len                  EQU  0E548H
 kwp_timing_counter           EQU  0E54AH
@@ -3603,6 +3659,8 @@ fac_vvt_1                    EQU  0F392H
 maf_fac_tia                  EQU  0F393H
 ;@a2l MEASUREMENT UBYTE conv=cv_mg_per_tdc_2 fmt=4.0
 maf_add_isa                  EQU  0F394H
+; knk_maps: four knock maps of 3CH bytes (knk_maps.c)
+knk_maps                     EQU  0F395H
 ;@a2l MEASUREMENT UBYTE conv=cv_degcrk_6 fmt=6.2
 iga_ad2_knk                  EQU  0F485H
 iga_mv_adj_knk_s             EQU  0F486H
@@ -4100,6 +4158,10 @@ tq_mid_rd                    EQU  0F62AH
 tq_mid_wr                    EQU  0F62BH
 tq_lo_rd                     EQU  0F62CH
 tq_lo_wr                     EQU  0F62DH
+; tq_hi_ring: the scheduler's high ring, 32 bytes
+tq_hi_ring                   EQU  0F62EH
+; tq_lo_ring: the scheduler's low ring, 32 bytes
+tq_lo_ring                   EQU  0F66EH
 div_maf_tick                 EQU  0F68EH
 div_sched_fast               EQU  0F68FH
 div_sched_med                EQU  0F690H
@@ -4129,6 +4191,8 @@ cppwm_ad_mem                 EQU  0F6AAH
 flow_cor_cps_old             EQU  0F6ACH
 rbm_swap_tmp                 EQU  0F6AEH
 rbm_swap_tmp_byte_1_         EQU  0F6AFH
+; cam_edges_a: the cam edges' first 16 words (cam_nvmy.c)
+cam_edges_a                  EQU  0F6B0H
 ;@a2l MEASUREMENT UWORD conv=cv_degcrk_20 fmt=7.3
 cam_ref_ivvt_in_1            EQU  0F6D0H
 cam_ref_ivvt_in_1_byte_1_    EQU  0F6D1H
@@ -4364,6 +4428,10 @@ eff_vol_cor                  EQU  0F7E8H
 ;@a2l MEASUREMENT UWORD conv=cv_none_19 fmt=7.5
 eff_vol_cor_mmv              EQU  0F7EAH
 maf_ref_tqi                  EQU  0F7ECH
+; dtp_ring: the tank pressure sensor's 16 samples (dtp_cp.c)
+dtp_ring                     EQU  0F7EEH
+; dtp_sword_ring: the tank pressure's 4-entry ring (dtp_cp.c)
+dtp_sword_ring               EQU  0F80EH
 ;@a2l MEASUREMENT UWORD conv=cv_none_87 fmt=6.4
 fac_thd_ad_er                EQU  0F816H
 ;@a2l MEASUREMENT SWORD conv=cv_per_mill fmt=6.3
@@ -4415,6 +4483,8 @@ ctr_bol_st                   EQU  0F850H
 ecu_diag_sf_word             EQU  0F852H
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=3.0
 ecu_diag_sf_byte_1_          EQU  0F853H
+; dtc_nrdy_0_: the readiness words (dtc_nrdy_1_.. follow)
+dtc_nrdy_0_                  EQU  0F854H
 ; dtc_nrdy_ (0F854H-0F860H): a bitmap over the DTC indices like dtc_ncpl_, a
 ; test not ready since the DTCs were cleared; dtc_nrdy_dc_ (0D70AH-0D716H) all
 ; set on a clear and its copy once ready_dc_ctr reaches c_sum_dc_ready (cod.c's

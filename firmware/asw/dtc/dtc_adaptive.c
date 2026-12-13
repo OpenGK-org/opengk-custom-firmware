@@ -31,17 +31,17 @@ void DTC_Status_Tick(unsigned char *rec) __asm__("DTC_STATUS_TICK");
 typedef void (*handler)(void);
 
 #define DTC(k, off) (*(const unsigned *)(0x5230U + 22U * (k) + (off)))
-#define FF_LIST ((unsigned char *)0xC3DBU)
-#define FF_STATE ((unsigned char *)0xC441U)
-#define FM_A ((unsigned char *)0xD0D0U)          /* 14-byte records */
-#define FLAGS ((unsigned *)0xFD7AU)
+#define FF_LIST ((unsigned char *)fmy_f_list__addr)
+#define FF_STATE ((unsigned char *)fmy_s_f_list__addr)
+#define FM_A ((unsigned char *)fmy_rec__addr)          /* 14-byte records */
+#define FLAGS ((unsigned *)lv_cam_err__addr)
 
 unsigned char Reset_Adaptive_LearnedValues(void)
 {
     unsigned char *p;
     unsigned i;
 
-    for (p = (unsigned char *)0xD0CEU; p < (unsigned char *)0xD668U; p++)
+    for (p = (unsigned char *)fmy_f_anz__addr; p < (unsigned char *)dtc_fmy_cfm_0___addr; p++)
         *p = 0;
     for (i = 0x65; i != 0; i--) {
         ((handler)((unsigned long)DTC(i, 16) << 16 | DTC(i, 14)))();

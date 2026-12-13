@@ -41,7 +41,7 @@ void NVM_Restore_s3da(void)
 
         SLOT(i) = i;
         ID(i) = NVM_U8(0x3DA + i);
-        rec = (unsigned char *)(0xCE00U + 14U * SLOT(i));
+        rec = (unsigned char *)(fmy_rec_bk__addr + 14U * SLOT(i));
         for (j = 0; j < 14; j++)
             rec[j] = NVM_U8(0x3E4 + 14U * i + j);
     }
@@ -89,8 +89,8 @@ void Diag_VS_Plaus(void)
         if (TST(VS, 3) || TST(VS, 2)) {
             /* both addresses first: a slot index of 0AH or more puts the
                record over the slot table itself, as the assembly copies */
-            unsigned char *dst = (unsigned char *)(0xCE00U + 14U * SLOT((unsigned char)r12));
-            const unsigned char *src = (const unsigned char *)(0xD0D0U + 14U * FM(k));
+            unsigned char *dst = (unsigned char *)(fmy_rec_bk__addr + 14U * SLOT((unsigned char)r12));
+            const unsigned char *src = (const unsigned char *)(fmy_rec__addr + 14U * FM(k));
 
             for (j = 0; j < 14; j++)
                 dst[j] = src[j];

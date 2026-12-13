@@ -24,8 +24,8 @@
 #include "asw/comm/comm.h"
 
 #define C2W(a) (*(volatile unsigned *)(a))
-#define TXQ ((unsigned *)0xE16CU)                   /* the transmit queues' heads */
-#define OBJ_DESC ((unsigned **)0xE18AU)             /* each object's descriptor */
+#define TXQ ((unsigned *)can2_txq_0___addr)                   /* the transmit queues' heads */
+#define OBJ_DESC ((unsigned **)can2_obj_desc_0___addr)             /* each object's descriptor */
 #define DATA ((const unsigned char *)0x6428U)               /* 0A2428H, page 28H (DPP1) */
 
 void Can2_Drv_Start(void)

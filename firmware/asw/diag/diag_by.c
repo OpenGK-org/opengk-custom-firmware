@@ -14,8 +14,8 @@
 #include "asw/diag/diag.h"
 
 #define N_DTC     10
-#define DTC_IDX(i) (((unsigned char *)0xCE8DU)[2 * (i)])
-#define DTC_REC(i) ((unsigned char *)0xCE00U + 14 * (i))
+#define DTC_IDX(i) (((unsigned char *)(fmy_rec_bk_idx__addr + 1U))[2 * (i)])
+#define DTC_REC(i) ((unsigned char *)fmy_rec_bk__addr + 14 * (i))
 #define DTC_TAB   ((const unsigned *)0x5230U)     /* the descriptors' codes, 0BH words an entry */
 #define stored    ZS_U8(nr_dtc_stored)                /* number of stored DTCs */
 

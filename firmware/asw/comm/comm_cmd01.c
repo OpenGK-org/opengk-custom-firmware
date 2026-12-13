@@ -113,9 +113,9 @@ static inline __attribute__((always_inline)) void queue(unsigned char *q, unsign
         *rd = (*rd + 1) & 0x1F;
     }
 }
-#define QUEUE_LO(e) queue((unsigned char *)0xF66EU, (unsigned char *)tq_lo_wr__addr, \
+#define QUEUE_LO(e) queue((unsigned char *)tq_lo_ring__addr, (unsigned char *)tq_lo_wr__addr, \
                           (unsigned char *)tq_lo_rd__addr, e, 1U << 3)
-#define QUEUE_HI(e) queue((unsigned char *)0xF62EU, (unsigned char *)tq_hi_wr__addr, \
+#define QUEUE_HI(e) queue((unsigned char *)tq_hi_ring__addr, (unsigned char *)tq_hi_wr__addr, \
                           (unsigned char *)tq_hi_rd__addr, e, 1U << 1)
 
 void CCP_Start(void)
@@ -768,7 +768,7 @@ void _near CCP_Exchange_ID(void)
         return;
     }
     set_dl(0xCEC6);
-    U8(ccp_dto_3) = (unsigned char)Flash_Compare_Block((unsigned char *)0xCEC6U, (const unsigned *)0x4C98U);
+    U8(ccp_dto_3) = (unsigned char)Flash_Compare_Block((unsigned char *)ccp_id_buf__addr, (const unsigned *)0x4C98U);
     U8(ccp_dto_4) = 0xD7;
     U8(ccp_dto_5) = U8(ccp_res_avail);
     U8(ccp_dto_6) = MASK ^ U8(ccp_res_avail);
@@ -861,7 +861,7 @@ void _near CCP_Action_Service(void)
         break;
     default:
         set_dl(0xCEC6);
-        U8(ccp_dto_3) = (unsigned char)Flash_Compare_Block((unsigned char *)0xCEC6U, (const unsigned *)0x4CCEU);
+        U8(ccp_dto_3) = (unsigned char)Flash_Compare_Block((unsigned char *)ccp_id_buf__addr, (const unsigned *)0x4CCEU);
         U8(ccp_dto_4) = 0xD3;
         break;
     }

@@ -24,10 +24,10 @@ void Calc_ER_Adapt_Mem(void) __asm__("CALC_ER_ADAPT_MEM");
 void Queue_ER_Adapt_Mem(void) __asm__("QUEUE_ER_ADAPT_MEM");
 
 #define carb lv_carb_err
-#define FF(i) (*(unsigned char *)(0xC3DBU + (i)))                  /* the fault memory list */
-#define REC(idx, k) (*(unsigned char *)(0xD0D0U + 14U * (idx) + (k)))  /* the DTC records */
+#define FF(i) (*(unsigned char *)(fmy_f_list__addr + (i)))                  /* the fault memory list */
+#define REC(idx, k) (*(unsigned char *)(fmy_rec__addr + 14U * (idx) + (k)))  /* the DTC records */
 #define TAB(idx, k) (0x5230U + 22U * (idx) + (k))                    /* the DTC table, DPP1 */
-#define THD(seg) (*(unsigned *)(0xC9F8U + 2U * (seg)))               /* per-segment thresholds */
+#define THD(seg) (*(unsigned *)(drv0_er_thd_seg_0___addr + 2U * (seg)))               /* per-segment thresholds */
 #define tcu ZS_U8(can_tcu_obd_status)
 
 /* the MIL output (state_out_fault/diag bit 12) */

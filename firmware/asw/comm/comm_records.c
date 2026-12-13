@@ -28,9 +28,9 @@
 #define U8(n) ZS_U8(n)
 #define U16(n) ZS_U16(n)
 #define FRAME TST(obd_sf, 4)
-#define FM ((const unsigned char *)0xC3DBU)                   /* the fault memory's ids */
-#define REC0(id) (*(const unsigned char *)(0xD0DAU + 14U * (id)))
-#define REC2(id) (*(const unsigned char *)(0xD0DCU + 14U * (id)))
+#define FM ((const unsigned char *)fmy_f_list__addr)                   /* the fault memory's ids */
+#define REC0(id) (*(const unsigned char *)(dtc_table__addr + 14U * (id)))
+#define REC2(id) (*(const unsigned char *)((dtc_table__addr + 2U) + 14U * (id)))
 #define DESC0(id) (*(const unsigned char *)(0x522EU + 22U * (id)))  /* page 28H, DPP1 */
 
 /* a word big-endian, the length with the frame byte */

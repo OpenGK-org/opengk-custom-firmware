@@ -77,8 +77,8 @@ unsigned char _near OBD_M01_PID4E_TimeSinceDTCClear(unsigned char *p) __asm__("O
 #define MIS lv_conf_mis
 #define DIAGCP (U8(conf_diagcp) != 0)
 #define DONE4(n) ((U8(n) & 4) != 0)
-#define FM ((const unsigned char *)0xC3DBU)                   /* the fault memory's ids */
-#define REC0(id) (*(const unsigned char *)(0xD0DAU + 14U * (id)))
+#define FM ((const unsigned char *)fmy_f_list__addr)                   /* the fault memory's ids */
+#define REC0(id) (*(const unsigned char *)(dtc_table__addr + 14U * (id)))
 #define DESC0(id) (*(const unsigned char *)(0x522EU + 22U * (id)))  /* page 28H, DPP1 */
 #define GROUP(i) (*(const unsigned char *)(0x5AF8U + (i)))
 #define CAT_DESC (*(const unsigned char *)0x581CU)            /* 0A181CH */

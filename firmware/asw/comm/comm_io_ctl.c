@@ -186,7 +186,7 @@ unsigned char KWP_IO_Output_Test(unsigned id, const unsigned char *d)
         if (!IGN)
             return COND;
         _putbit(1, lv_asr_req, 3);
-        ((unsigned char *)0xF49EU)[i] = *d;      /* ti_as_0_.. */
+        ((unsigned char *)(ti_as_0___addr - 0x71U))[i] = *d;      /* ti_as_0_.. by the id */
         return OK;
     case 0x79:
         if (!IGN)

@@ -21,8 +21,8 @@
 /* the code flash's constants at 0A2433H/0A2434H, through DPP1 (page 28H) */
 #define STEP  (*(const unsigned char *)0x6433U)
 #define LIMIT (*(const unsigned char *)0x6434U)
-#define NODES ((unsigned char *)0xC508U)
-#define CTR ((unsigned char *)0xC50FU)
+#define NODES ((unsigned char *)can2_nm_node_0___addr)
+#define CTR ((unsigned char *)can2_busoff_cnt__addr)
 
 void Can2_NM_Reset_Nodes(void)
 {

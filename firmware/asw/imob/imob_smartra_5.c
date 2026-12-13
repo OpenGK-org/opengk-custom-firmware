@@ -130,7 +130,7 @@ void _near Imob_ValidateKey(void)
         unsigned char i;
 
         for (i = 0; i < 4; i++) {
-            const unsigned char *k = (const unsigned char *)(0xCA0CU + 4U * i);
+            const unsigned char *k = (const unsigned char *)(imob_key_table__addr + 4U * i);
 
             if (k[0] == 0xFF && k[1] == 0xFF && k[2] == 0xFF && k[3] == 0xFF)
                 continue;

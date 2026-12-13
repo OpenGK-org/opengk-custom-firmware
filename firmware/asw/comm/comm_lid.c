@@ -359,7 +359,7 @@ unsigned KWP_App_IOControl_By_LocalId(unsigned char lid, unsigned char *out)
     case 0x3C: LEN(3) CAN FF(inh_iv_as & 4); break;
     case 0x71: case 0x72: case 0x73: case 0x74:
         /* ti_as_0_-3_ (0F50FH-0F512H) */
-        LEN(3) CAN *out = ((unsigned char *)0xF49EU)[lid];
+        LEN(3) CAN *out = ((unsigned char *)(ti_as_0___addr - 0x71U))[lid];
         break;
     case 0x79: LEN(3) CAN *out = soi_as; break;
     case 0x7A: LEN(3) CAN *out = inh_iv_as; break;

@@ -24,9 +24,9 @@
 
 #define B(a) (*(unsigned char *)(a))
 #define W(a) (*(unsigned *)(a))
-#define FF ((unsigned char *)0xC3DBU)
-#define SFF ((unsigned char *)0xC441U)
-#define ENTRY(id) ((unsigned char *)0xD0D0U + 14U * (id))
+#define FF ((unsigned char *)fmy_f_list__addr)
+#define SFF ((unsigned char *)fmy_s_f_list__addr)
+#define ENTRY(id) ((unsigned char *)fmy_rec__addr + 14U * (id))
 #define MAX_F 0x1E
 #define CNT ZS_U8(tmp32_lo)
 
@@ -133,7 +133,7 @@ void NVM_Restore_s210(void)
         if (e[0] & 0x40) {                      /* its error bit */
             unsigned char id = FF[k];
 
-            ((volatile unsigned *)0xFD7AU)[id >> 4] |= 1U << (id & 15);
+            ((volatile unsigned *)lv_cam_err__addr)[id >> 4] |= 1U << (id & 15);
         }
     }
 }

@@ -58,8 +58,8 @@ static unsigned clear(const unsigned *map, unsigned i)
 unsigned char Get_Diag_Status_Bits(unsigned i)
 {
     i = (unsigned char)i;
-    return (unsigned char)(clear((const unsigned *)0xF854U, i) |
-                           clear((const unsigned *)0xD70AU, i) << 1 |
+    return (unsigned char)(clear((const unsigned *)dtc_nrdy_0___addr, i) |
+                           clear((const unsigned *)dtc_nrdy_dc_0___addr, i) << 1 |
                            clear((const unsigned *)dtc_ncpl_0___addr, i) << 2 |
                            clear((const unsigned *)dtc_nena_0___addr, i) << 3);
 }

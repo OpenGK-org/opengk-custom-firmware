@@ -25,11 +25,11 @@ void OBD_Readiness_Grp1(void) __asm__("OBD_READINESS_GRP1");
 
 #define DESC0(id) (((const unsigned char *)0x522EU)[22U * (unsigned char)(id)])
 #define GROUP ((const unsigned char *)0x5AF2U)
-#define REC(id) ((unsigned char *)0xD0DAU + 14U * (id))
-#define LIST_A ((unsigned char *)0xD69AU)
-#define LIST_B ((unsigned char *)0xD6BAU)
-#define LIST_C ((unsigned char *)0xD6DAU)
-#define LIST_D ((unsigned char *)0xD6FAU)
+#define REC(id) ((unsigned char *)dtc_table__addr + 14U * (id))
+#define LIST_A ((unsigned char *)obd_grp_list_0__addr)
+#define LIST_B ((unsigned char *)obd_grp_list_1__addr)
+#define LIST_C ((unsigned char *)obd_grp_list_2__addr)
+#define LIST_D ((unsigned char *)obd_grp_list_3__addr)
 #define FF ((unsigned char *)obd_ff_rpm__addr)          /* 36 bytes */
 
 static void zero(unsigned char *p, unsigned n)

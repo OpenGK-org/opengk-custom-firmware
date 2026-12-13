@@ -56,9 +56,9 @@ void Can2_Isr_Task(void) __asm__("CAN2_ISR_TASK");
 #define W(a) (*(unsigned *)(a))
 #define AT(n) ((unsigned char *)n##__addr)
 #define DESC(k) (*(const unsigned *)(0x63D2U + 12U * (k)))       /* page 28H, DPP1 */
-#define LIST_ST(k) (((unsigned char *)0xC512U)[k])                /* the message's state */
-#define BLK_LEN(k) (((unsigned char *)0xD79AU)[10U * (k)])         /* its received data */
-#define BLK(k) ((unsigned char *)0xD79BU + 10U * (k))
+#define LIST_ST(k) (((unsigned char *)can2_msg_state_0___addr)[k])                /* the message's state */
+#define BLK_LEN(k) (((unsigned char *)can2_rx_buf_0___addr)[10U * (k)])         /* its received data */
+#define BLK(k) ((unsigned char *)can2_rx_buf_0___addr + 1U + 10U * (k))
 #define move Mem_Copy
 
 void Can2_Init(void)
@@ -70,7 +70,7 @@ void Can2_Init(void)
 
 void Can2_Isr_Task(void)
 {
-    Can2_Drv_Service((unsigned char *)0xFAF4U, 0);
+    Can2_Drv_Service((unsigned char *)can2_isr_op__addr, 0);
 }
 
 void Can2_Status_Dispatch(unsigned char *m)
@@ -161,7 +161,7 @@ unsigned char Can2_IL_Service(unsigned char *m)
         U8(can2_il_tx_req) = 0x12;
         U16(can2_il_tx_req_desc) = DESC(k);
         U8(can2_il_tx_req_len) = m[3];
-        move((unsigned char *)0xE1ADU, m + 4, m[3]);
+        move((unsigned char *)can2_il_tx_req_data__addr, m + 4, m[3]);
         r = Can2_Drv_Service(AT(can2_il_tx_req), 0);
         break;
     case 0x28:

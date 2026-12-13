@@ -20,9 +20,9 @@ void Diag_IGC_Misfire(void) __asm__("DIAG_IGC_MISFIRE");
 
 #define TST(w, n) (((w) & (1U << (n))) != 0)
 #define U8(n) ZS_U8(n)
-#define RAW(c) (*(unsigned *)(0xFA42U + 2U * (c)))
-#define DUR(c) (*(unsigned *)(0xF700U + 2U * (c)))
-#define DUR8(c) (*(unsigned char *)(0xC2E6U + (c)))
+#define RAW(c) (*(unsigned *)(dur_igc_raw_0___addr + 2U * (c)))
+#define DUR(c) (*(unsigned *)(v_dur_igc_0___addr + 2U * (c)))
+#define DUR8(c) (*(unsigned char *)(v_dur_igc_envd_0___addr + (c)))
 #define BIT(c) (1U << ((c) & 15U))
 #define hold U8(dly_igc_diag)
 #define off U8(msk_cyl_igc_off)

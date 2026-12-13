@@ -22,7 +22,7 @@ void Calc_Fac_IGA_Max_Knk(void)
     _putbit(tco > c_tco_min_ad2_knk && tco < c_tco_max_ad2_knk, lv_cam_ad_avl_nvmy_ivvt, 12);
 }
 
-#define MAPS ((unsigned char *)0xF395U)    /* 4 maps of 3CH bytes */
+#define MAPS ((unsigned char *)knk_maps__addr)    /* 4 maps of 3CH bytes */
 
 void Clamp_IGA_Knk_Maps(void)
 {

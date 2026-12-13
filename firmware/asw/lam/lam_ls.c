@@ -52,7 +52,7 @@ void Init_LS_Up_Struct(void)
     ZS_U16(lam_bank_1_ls_up_drv1_vls_up_mmv_min) = 0;
     ZS_U16(lam_bank_1_ls_up_drv1_vls_up_mmv) = 0;
     for (i = 0; i <= 5; i++)
-        ((unsigned *)0xC7D0)[i] = 0;
+        ((unsigned *)lam_bank_1_ls_up_vls_steps__addr)[i] = 0;
 }
 
 void Reset_LS_Up(void)

@@ -21,8 +21,8 @@
 #define avl lv_cam_ad_avl_nvmy_ivvt
 #define last ZS_U8(cam_nvmy_mes_prev)        /* the previous measurement */
 #define last2 ZS_U8(cam_nvmy_mes_prev2)       /* the one before */
-#define EDGES_A ((unsigned *)0xF6B0U)   /* 16 edge words, twice */
-#define EDGES_B ((unsigned *)0xCABAU)
+#define EDGES_A ((unsigned *)cam_edges_a__addr)   /* 16 edge words, twice */
+#define EDGES_B ((unsigned *)cam_edges_b__addr)
 
 static unsigned char dif(unsigned char a, unsigned char b)
 {

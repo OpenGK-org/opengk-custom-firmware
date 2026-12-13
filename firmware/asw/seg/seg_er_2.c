@@ -32,7 +32,7 @@ void _near Advance_Buffer_2(unsigned *p, unsigned n, unsigned x) __asm__("ADVANC
 #define IGA  lv_iga_dif_max_er
 #define ACT  lv_act_diagcps
 #define CYL  ZS_U8(mis_er_cyl_bit)
-#define SNAP ((u8 *)0xC3C2U)                    /* the ignition angles by segment */
+#define SNAP ((u8 *)mis_iga_snap0__addr)                    /* the ignition angles by segment */
 #define SEGT ((unsigned *)er_seg_t0__addr)              /* the segment times t0-t7 */
 #define AT   TST(abs_def, 4)
 
@@ -91,7 +91,7 @@ void _near Calc_ER_Thd_Adapt_2(void)
     for (i = 1; i <= 3; i++) {
         int p = Mul_Div_S16(i, (int)d0, 4);
         int x = Sat_Sub_S16((int)Sat_Sub_S16_v2(((unsigned *)seg_t_mes_er_0___addr)[i], ZS_U16(seg_t_mes_er_0_)), p);
-        int *c = (int *)0xF81AU + (i - 1);
+        int *c = (int *)seg_ad_mmv_1___addr + (i - 1);
 
         x = Div_Q16_Round(Shl6_Sat_S16(x), ZS_U16(seg_t_mes_er_0_));
         x = Interp_S16(*c, x, k);
@@ -138,7 +138,7 @@ void _near Calc_Mis_Detect_Cond(void)
             if (mx < d)
                 mx = d;
         }
-        SNAP[seg_nr] = ((u8 *)0xF5A8U)[seg_nr];
+        SNAP[seg_nr] = ((u8 *)iga_er_seg__addr)[seg_nr];
         if (mx > c_iga_dif_max_er)
             ZS_U8(mis_iga_dif_ctr) = c_iga_dif_cycnr_er;
         if (ZS_U8(mis_iga_dif_ctr) != 0) {
@@ -151,21 +151,21 @@ void _near Calc_Mis_Detect_Cond(void)
         unsigned r;
 
         for (r = 0; r < 4; r++)
-            SNAP[r] = ((u8 *)0xF5A8U)[seg_nr];
+            SNAP[r] = ((u8 *)iga_er_seg__addr)[seg_nr];
         _putbit(1, IGA, 5);
     }
     _putbit(ZS_U16(mis_maf_dif_dly) != 0 || TST(lv_n_max_isa_err, 2) || TST(IGA, 4) ||
                 (tco_st < c_tco_st_min_er && tco < c_tco_min_er) || t_ast < c_t_ast_dly_er,
             IGA, 2);
     if (ZS_U8(mis_er_cfg) & CYL) {
-        u8 *c = (u8 *)0xC3BAU + seg_nr_er;
+        u8 *c = (u8 *)mis_iv_off_dly_0___addr + seg_nr_er;
 
         if (*c != 0)
             (*c)--;
         else
             ZS_U8(iv_off_er) &= ~CYL;
     } else {
-        ((u8 *)0xC3BAU)[seg_nr_er] = 2;
+        ((u8 *)mis_iv_off_dly_0___addr)[seg_nr_er] = 2;
         ZS_U8(iv_off_er) |= CYL;
     }
     _putbit(1, ACT, 15);
@@ -242,7 +242,7 @@ void _near Calc_ER_Av_Seg(void)
 
             mis_state_er |= CYL;
             ((unsigned *)mis_sum_er_0___addr)[seg_nr_er]++;
-            ctr = (unsigned *)0xD096U + seg_nr_er;
+            ctr = (unsigned *)ctr_mis_dc_cyl_0___addr + seg_nr_er;
             if (*ctr < 0xFFFF)
                 (*ctr)++;
             if (ctr_mis_tot_dc < 0xFFFF)

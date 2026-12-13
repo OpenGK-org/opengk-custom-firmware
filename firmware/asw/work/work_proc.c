@@ -17,7 +17,7 @@
 #include "asw/work/work.h"
 #include "bits.h"
 
-#define REC(id) ((unsigned char *)0xD0DAU + 14U * (id))
+#define REC(id) ((unsigned char *)dtc_table__addr + 14U * (id))
 #define LIST_A 0xD69AU
 #define LIST_B 0xD6BAU
 #define LIST_C 0xD6DAU

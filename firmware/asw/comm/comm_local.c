@@ -37,7 +37,7 @@ void KWP_SID3B_WriteDataByLocalId(void) __asm__("KWP_SID3B_WRITEDATABYLOCALID");
 #define U16 ZS_U16
 #define REQ ((unsigned char *)U16(kwp_req_ptr))
 #define RXBUF 0xE558U                                   /* the request buffer */
-#define DYNDEF ((unsigned char *)0xE666U)               /* F0H's definition: kwp_dyndef_rec_fmt, ... */
+#define DYNDEF ((unsigned char *)kwp_dyndef_rec_fmt__addr)               /* F0H's definition: kwp_dyndef_rec_fmt, ... */
 #define DESC ((unsigned *)U16(kwp_lid_desc_ptr))        /* the variables' addresses */
 /* the range check's parameter block (page 3) */
 #define BLK 0x27C8U                                     /* kwp_range_chk_ptr, 0E7C8H */

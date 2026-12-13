@@ -18,10 +18,10 @@
 void Nop_da69e(void) __asm__("NOP_DA69E");
 
 #define DTC_TAB   ((const unsigned *)0x5230U)
-#define FM_A      ((const unsigned char *)0xD0D0U)   /* 14-byte entries */
-#define FM_B      ((const unsigned char *)0xCE00U)
-#define FM_B_IDX  ((const unsigned char *)0xCE8DU)   /* 2 bytes an entry */
-#define FF_LIST   ((const unsigned char *)0xC3DBU)
+#define FM_A      ((const unsigned char *)fmy_rec__addr)   /* 14-byte entries */
+#define FM_B      ((const unsigned char *)fmy_rec_bk__addr)
+#define FM_B_IDX  ((const unsigned char *)(fmy_rec_bk_idx__addr + 1U))   /* 2 bytes an entry */
+#define FF_LIST   ((const unsigned char *)fmy_f_list__addr)
 
 /* the code of DTC k for the status byte s */
 static unsigned dtc_code(unsigned char k, unsigned char s)

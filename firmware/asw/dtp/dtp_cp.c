@@ -19,8 +19,8 @@
 
 void Diag_DTC_DTP_Plaus_Noise(unsigned which, unsigned fault) __asm__("DIAG_DTC_DTP_PLAUS_NOISE");
 
-#define RING ((unsigned *)0xF7EEU)
-#define DTP_RING ((int *)0xF80EU)
+#define RING ((unsigned *)dtp_ring__addr)
+#define DTP_RING ((int *)dtp_sword_ring__addr)
 #define IDX ZS_U8(idx_cp_prs_ring)
 #define DTP_IDX ZS_U8(idx_dtp_ring)
 #define result ZS_U8(dtc_test_result)

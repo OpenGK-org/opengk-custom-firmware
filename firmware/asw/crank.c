@@ -13,7 +13,7 @@
 
 void Calc_N_Grd(void) __asm__("CALC_N_GRD");
 
-#define SEG_T ((unsigned *)0xC940U)            /* per segment, 4 */
+#define SEG_T ((unsigned *)t_seg_0___addr)            /* per segment, 4 */
 /* 01 02 03 00 01 02: from segment s, the next (s + 1), the one after and the
    previous (s - 1) */
 #define SEG_TAB ((const unsigned char *)0x65EFU)

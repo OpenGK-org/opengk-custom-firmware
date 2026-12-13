@@ -25,7 +25,7 @@
 #define U8(a) (*(unsigned char *)(a))
 #define REC0(id) U8(0xD0DAU + 14U * (id))
 #define GROUP ((const unsigned char *)0x5AF8U)           /* page 28H, DPP1 */
-#define DONE(i) (*(unsigned *)(0xD70AU + 2U * (i)))
+#define DONE(i) (*(unsigned *)(dtc_nrdy_dc_0___addr + 2U * (i)))
 
 void Set_Conf_KWP_IO_VIN(void)
 {

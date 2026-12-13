@@ -56,8 +56,8 @@ unsigned char Can2_Drv_Bus_State(unsigned char *cmd) __asm__("CAN2_DRV_BUS_STATE
 #define U16 ZS_U16
 #define MASK() _putbit(0, XP1IC, 6)
 #define UNMASK() _putbit(1, XP1IC, 6)
-#define TXQ ((unsigned *)0xE16CU)                           /* the transmit queues' heads, 15 */
-#define OBJ_DESC ((unsigned *)0xE18AU)                      /* each object's descriptor */
+#define TXQ ((unsigned *)can2_txq_0___addr)                           /* the transmit queues' heads, 15 */
+#define OBJ_DESC ((unsigned *)can2_obj_desc_0___addr)                      /* each object's descriptor */
 #define DESC 0x6378U                                        /* 0A2378H (DPP1), 10 bytes each */
 #define BITS ((const unsigned *)0x6358U)                    /* 0A2358H, page 28H (DPP1) */
 #define IND ((unsigned char *)can2_drv_ind__addr)
@@ -85,7 +85,7 @@ void Can2_IL_Init(void)
     unsigned char i;
 
     for (i = 0; i < 8; i++)
-        ((unsigned char *)0xC512U)[i] = 0;
+        ((unsigned char *)can2_msg_state_0___addr)[i] = 0;
     ZS_U16(can2_il_state) = 0;
 }
 

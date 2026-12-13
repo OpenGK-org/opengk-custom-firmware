@@ -17,7 +17,7 @@
 
 _Bool Is_Block_Erased(unsigned off, unsigned pag) __asm__("IS_BLOCK_ERASED");
 
-#define VIN ((unsigned char *)0xD72EU)                  /* 17 bytes */
+#define VIN ((unsigned char *)vin__addr)                  /* 17 bytes */
 #define IDX ZS_U8(kwp_lid90_idx)
 
 _Bool Is_Block_Erased(unsigned off, unsigned pag)

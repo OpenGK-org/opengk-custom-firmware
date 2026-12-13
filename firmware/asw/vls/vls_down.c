@@ -67,7 +67,7 @@ void Init_LS_Down(void)
     lam_bank_1_ls_down_struct_drv1_vls_down_mmv_min = 0;
     lam_bank_1_ls_down_struct_drv1_vls_down_mmv = 0;
     for (i = 0; i <= 5; i++)
-        ((volatile unsigned *)0xC7FA)[i] = 0;
+        ((volatile unsigned *)lam_bank_1_ls_down_struct_vls_steps__addr)[i] = 0;
     ZS_U16(tmr_ls_down_ready) = 1;
 }
 

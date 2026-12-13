@@ -169,8 +169,8 @@ static void group2(void)
         unsigned i;
 
         for (i = 0; i < conf_lam; i++) {
-            const unsigned char *up = (const unsigned char *)0xC916U;
-            const unsigned char *down = (const unsigned char *)0xC74CU;
+            const unsigned char *up = (const unsigned char *)lsh_up_bank_1_state_lsh_up__addr;
+            const unsigned char *down = (const unsigned char *)lamb_sp_z__addr;
 
             if (i == 0 && !(U8(dtc_st_lsh_up) & 0x10) && up[2] > c_pwm_lsh_up_min && up[2] < c_pwm_lsh_up_max) {
                 if (U8(dbc_lsh_up) != 0) {

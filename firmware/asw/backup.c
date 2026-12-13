@@ -22,9 +22,9 @@
 #include "asw/asw.h"
 #include "bits.h"
 
-#define SHADOW ((unsigned char *)0xCE00)               /* ten 14-byte entries */
-#define SH_IDX(i) (*(unsigned char *)(0xCE8C + 2 * (i)))
-#define SH_ST(i) (*(unsigned char *)(0xCE8D + 2 * (i)))
+#define SHADOW ((unsigned char *)fmy_rec_bk__addr)               /* ten 14-byte entries */
+#define SH_IDX(i) (*(unsigned char *)(fmy_rec_bk_idx__addr + 2 * (i)))
+#define SH_ST(i) (*(unsigned char *)((fmy_rec_bk_idx__addr + 1U) + 2 * (i)))
 #define SEG_BK ((unsigned *)seg_ad_mmv_backup_0___addr)
 #define SEG_AD ((unsigned *)seg_ad_mmv_0___addr)
 #define KNK_BK ((unsigned char *)knks_cmd_gain_ad_backup_0___addr)
