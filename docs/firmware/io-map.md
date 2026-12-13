@@ -22,6 +22,11 @@ ones are free. Use it when you want to connect your own device to the ECU.
 | an SPI device | the SPI bus and a spare latch output (IC3 Q2, Q5 or Q7) as its chip select | the latch has three free outputs |
 | a general digital pin | P3.1, P4.4 ("SPARE PIN 2"), P6.5 | not connected and not used |
 
+"SPARE PIN 1" and "SPARE PIN 2" are only the names of the nets in the schematic. In the
+board file, these nets have the MCU pad only (pin 42 and pin 89): no track, no via and no
+connector pin. The same is true for all the other free MCU pins. To use one, solder a wire
+directly to the MCU pin (0.65 mm pitch) or to the next part on its path.
+
 Every free MCU pin is a 5 V CMOS pin with no protection. To connect it to the vehicle wiring,
 add a filter, a series resistor and a clamp, as the board does for its own inputs
 (for example 30 kΩ and 100 nF on the A/C inputs). An MCU pin cannot drive a load: use a
