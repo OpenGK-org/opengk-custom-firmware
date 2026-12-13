@@ -94,4 +94,8 @@ void IVVT_State_Transition(void) __asm__("IVVT_STATE_TRANSITION");
 void Reset_state_ivvt(void) __asm__("RESET_STATE_IVVT");
 void Start_Tmr_IVVT_Toil(void) __asm__("START_TMR_IVVT_TOIL");
 
+/* ivvt_tmag.c */
+void Calc_TMag_IVVT(void) __asm__("CALC_TMAG_IVVT");
+void Calc_TMag_IVVT_Slv(void) __asm__("CALC_TMAG_IVVT_SLV");
+
 #endif

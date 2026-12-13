@@ -3,10 +3,9 @@
  * steady conditions the set point's difference to the measured air mass
  * and to the intake model, integrated (32 bits, within +-1F3FE0CH) until
  * enough segments, against limits by their count; its readiness monitor
- * (state_rbm_maf_dif_ch, rate_rbm_maf_dif_ch); the torque loss of the
- * cooling fan, ramped (tq_loss_ecf); and the ignition-off reset of the
- * engine state and the adaptations (Reset_Eng_State). Replaces
- * maf_dif.a66. Callers read no registers afterwards (tools/callers.py).
+ * (state_rbm_maf_dif_ch, rate_rbm_maf_dif_ch). Replaces maf_dif.a66. (The
+ * cooling fan's torque loss is in cfa.c now, the ignition-off reset of the
+ * engine state, Reset_Eng_State, in maf_pu.c.) Callers read no registers afterwards (tools/callers.py).
  */
 #include <c166.h>
 #include "zone_syms.h"
@@ -41,33 +40,6 @@
 #define MAF_SP_Z ((unsigned *)maf_sp_z0__addr)           /* z0..z3 */
 #define N_GRD_Z ((signed char *)n_grd_z0__addr)
 #define INT_LIM 0x01F3FE0CL
-
-void Calc_TQ_Loss_ECF(void)
-{
-    unsigned m;
-    int t;
-
-    if (n_32 <= c_n_min_tq_loss_ecf) {
-        tq_loss_ecf = 0;
-        return;
-    }
-    Get_IP_Byte_Y_Axis(CAL_AT(ldpm_state_cfa), state_cfa);
-    m = MulDiv_U16_Round_Sat((unsigned char)Read_Byte_Far(CAL_AT(id_pow_loss_ecf)), 0x17DF, n_eng);
-    if (m > 0x7FFF)
-        m = 0x7FFF;
-    t = -(int)m;
-    /* towards it by at most c_lgrd_tq_loss_ecf a call */
-    if (t < tq_loss_ecf) {
-        if ((int)((unsigned)tq_loss_ecf - (unsigned)t) > c_lgrd_tq_loss_ecf)
-            tq_loss_ecf -= c_lgrd_tq_loss_ecf;
-        else
-            tq_loss_ecf = t;
-    } else if ((int)((unsigned)t - (unsigned)tq_loss_ecf) > c_lgrd_tq_loss_ecf) {
-        tq_loss_ecf += c_lgrd_tq_loss_ecf;
-    } else {
-        tq_loss_ecf = t;
-    }
-}
 
 static void dtc_d108(void)
 {
@@ -222,105 +194,4 @@ void Calc_RBM_MAF_Dif_CH(void)
         state_rbm_maf_dif_ch |= 4;
     r = Div_U32_U16_Round32((unsigned long)ctr_comp_rbm_maf_dif_ch << 16, ctr_cdn_rbm_maf_dif_ch) >> 3;
     rate_rbm_maf_dif_ch = r < 0xFFFF ? (unsigned)r : 0xFFFF;
-}
-
-void Reset_Eng_State(void)
-{
-    if (TST(lv_pl, 7)) {
-        _putbit(0, lv_pl, 7);
-        PUTFLAG(0, lv_rest);
-        tco_rest = 0xFF;
-        PUTFLAG(1, lv_st_es);
-    }
-    PUTFLAG(0, lv_puc_req);
-    PUTFLAG(0, lv_puc);
-    PUTFLAG(0, lv_pu);
-    PUTFLAG(0, lv_pl);
-    _putbit(0, cdn, 14);
-    PUTFLAG(0, lv_st);
-    _putbit(1, cdn, 11);
-    W(ctr_bol_st) = 0;
-    _putbit(1, lv_pl, 8);
-    eng_state = 0;
-    eng_state_marker = 0x8000;
-    PUTFLAG(0, lv_st_end);
-    Calc_prs_ex();
-    PUTFLAG(0, lv_pu_puc_tra_fast);
-    Call_Calc_N_Grd();
-    maf_word = 0;
-    maf_kgh = 0;
-    Set_lv_maf_puls();
-    Init_Knock_State();
-    Calc_TI_Hom_Base();
-    Reset_Cam_Diag();
-    if (FLAG(lv_conf_mis))
-        W(tmr_mis_min_pu) = 0;
-    B(state_fuel_req) &= 0xFD;
-    if (B(state_fuel_req) == 0) {
-        _putbit(1, state_out_fault, 13);
-        if (!TST(state_out_req, 4))
-            _putbit(1, state_out_diag, 13);
-    } else {
-        _putbit(0, state_out_fault, 13);
-        if (!TST(state_out_req, 4))
-            _putbit(0, state_out_diag, 13);
-    }
-    _putbit(0, cdn, 13);
-    Reset_lv_ch();
-    Reset_ti_ch_9f0();
-    ClrBits_lv_carb_err();
-    Reset_ER_Std_Av();
-    Reset_ti_er_ad();
-    Reset_iga_er_ad_add();
-    ClrBits_lv_ch();
-    Reset_mpl_iga_act();
-    Calc_Eff_SCC_Av();
-    Reset_tq_msr_int();
-    if (conf_diagcp != 0) {
-        if (!TST(state_out_req, 9))
-            W(maf_pwm_cmp) = (unsigned)(((unsigned long)W(maf_pwm_base) * 0x20C) >> 16);
-        PUTFLAG(0, lv_sov);
-        state_diagcp = 0x0D;
-        t_diagcp = 0;
-        t_pl_diagcp = 0;
-        W(tmr_step_diagcp) = 0;
-        _putbit(0, lv_err_maf_tps_ratio_2, 6);
-        _putbit(0, lv_err_maf_tps_ratio_2, 7);
-        _putbit(0, lv_err_maf_tps_ratio_2, 8);
-        _putbit(0, lv_err_maf_tps_ratio_2, 9);
-        PUTFLAG(0, lv_act_diagcps);
-        _putbit(0, lv_err_maf_tps_ratio_2, 10);
-    }
-    AcComp_AccIn_Reset();
-    Clr_Out_AJ();
-    t_ast = 0;
-    if (!FLAG(lv_igk)) {
-        Calc_LS_Down_OBD2_PUC();
-        Diag_DTC_P0140();
-        Calc_Cat_Eff_Ratio();
-        if (FLAG(lv_conf_mis)) {
-            PUTFLAG(0, lv_er_carb_b4);
-            B(mis_b4_obd_ctr_save) = mis_b4_obd_ctr;
-            Init_Misfire_Counters();
-        }
-        Init_Fault_Table_1();
-        OBD_Readiness_DTC();
-        Calc_Fmy_Count();
-        PUTFLAG(0, lv_cyc_wup);
-        DTC_Update_Immediate(dtc_rec_tco_lam__addr, DTC_DESC(DTC_ID_TCO_LAM));
-        PUTFLAG(TST(dtc_status_work, 6), lv_tco_plaus_err);
-        if (B(dtc_done_tco_lam) & 0x20)
-            W(dtc_ncpl_1_) &= 0xFFFD;
-    }
-    W(tmr_tia_tco_diag) = 0;
-    Reset_LS_State_Group_1();
-    Calc_FSD_OBD2_Ratio();
-    Reset_WallFilm_TI();
-    Reset_Cam_Edge_Diag();
-    IVVT_Reset_CamSp();
-    Acq_TOIL();
-    Reset_sum_maf_tps_plaus_diag_2();
-    ClrBits_lv_dc_rbm();
-    Reset_Ctr_Ad_Dyw();
-    Reset_T_Ast_OBD();
 }

@@ -236,3 +236,32 @@ void Set_Out_Latch_B2(void) { relays(1, 0, 0); }
 void Set_Out_Latch_B1(void) { relays(0, 0, 1); }
 void Set_Out_Latch_B12(void) { relays(1, 0, 1); }
 void Set_Out_Latch_B0(void) { relays(0, 1, 0); }
+
+/* the torque loss of the cooling fan (tq_loss_ecf), ramped (moved here from
+   maf/maf_dif.c) */
+void Calc_TQ_Loss_ECF(void)
+{
+    unsigned m;
+    int t;
+
+    if (n_32 <= c_n_min_tq_loss_ecf) {
+        tq_loss_ecf = 0;
+        return;
+    }
+    Get_IP_Byte_Y_Axis(CAL_AT(ldpm_state_cfa), state_cfa);
+    m = MulDiv_U16_Round_Sat((unsigned char)Read_Byte_Far(CAL_AT(id_pow_loss_ecf)), 0x17DF, n_eng);
+    if (m > 0x7FFF)
+        m = 0x7FFF;
+    t = -(int)m;
+    /* towards it by at most c_lgrd_tq_loss_ecf a call */
+    if (t < tq_loss_ecf) {
+        if ((int)((unsigned)tq_loss_ecf - (unsigned)t) > c_lgrd_tq_loss_ecf)
+            tq_loss_ecf -= c_lgrd_tq_loss_ecf;
+        else
+            tq_loss_ecf = t;
+    } else if ((int)((unsigned)t - (unsigned)tq_loss_ecf) > c_lgrd_tq_loss_ecf) {
+        tq_loss_ecf += c_lgrd_tq_loss_ecf;
+    } else {
+        tq_loss_ecf = t;
+    }
+}

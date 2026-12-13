@@ -8,6 +8,7 @@
 /* ti_cast.c */
 void Calc_AST_Enrich_2(void) __asm__("CALC_AST_ENRICH_2");
 unsigned Calc_TI_Base_Map(void) __asm__("CALC_TI_BASE_MAP");
+void Calc_TI_AS(void) __asm__("CALC_TI_AS");
 void Calc_TI_CAST(void) __asm__("CALC_TI_CAST");
 void Calc_TI_WUP(void) __asm__("CALC_TI_WUP");
 void Calc_TIB(void) __asm__("CALC_TIB");

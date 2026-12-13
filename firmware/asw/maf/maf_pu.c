@@ -43,6 +43,13 @@
 #include "asw/vls/vls.h"
 #include "asw/vs/vs.h"
 #include "bits.h"
+#include "tables.h"
+#include "asw/dtc/dtc.h"
+#include "asw/knk/knk.h"
+#include "asw/mis/mis.h"
+#include "asw/tq/tq.h"
+#include "asw/tqi/tqi.h"
+#include "asw/work/work.h"
 
 void Calc_t_min_pu(void) __asm__("CALC_T_MIN_PU");
 
@@ -375,4 +382,107 @@ void Calc_t_min_pu(void)
         t_min_pu = at ? c_t_min_pu_at : c_t_min_pu;
     else
         t_min_pu = Get_IP_Word_2D_Table_DWord_YByte(IP2D(at ? 0x521E : 0x5226), n_32);
+}
+
+/* the ignition-off reset of the engine state and the adaptations (moved here
+   from maf_dif.c) */
+void Reset_Eng_State(void)
+{
+    if (TST(lv_pl, 7)) {
+        _putbit(0, lv_pl, 7);
+        PUTFLAG(0, lv_rest);
+        tco_rest = 0xFF;
+        PUTFLAG(1, lv_st_es);
+    }
+    PUTFLAG(0, lv_puc_req);
+    PUTFLAG(0, lv_puc);
+    PUTFLAG(0, lv_pu);
+    PUTFLAG(0, lv_pl);
+    _putbit(0, cdn, 14);
+    PUTFLAG(0, lv_st);
+    _putbit(1, cdn, 11);
+    ZS_U16(ctr_bol_st) = 0;
+    _putbit(1, lv_pl, 8);
+    eng_state = 0;
+    eng_state_marker = 0x8000;
+    PUTFLAG(0, lv_st_end);
+    Calc_prs_ex();
+    PUTFLAG(0, lv_pu_puc_tra_fast);
+    Call_Calc_N_Grd();
+    maf_word = 0;
+    maf_kgh = 0;
+    Set_lv_maf_puls();
+    Init_Knock_State();
+    Calc_TI_Hom_Base();
+    Reset_Cam_Diag();
+    if (FLAG(lv_conf_mis))
+        ZS_U16(tmr_mis_min_pu) = 0;
+    ZS_U8(state_fuel_req) &= 0xFD;
+    if (ZS_U8(state_fuel_req) == 0) {
+        _putbit(1, state_out_fault, 13);
+        if (!TST(state_out_req, 4))
+            _putbit(1, state_out_diag, 13);
+    } else {
+        _putbit(0, state_out_fault, 13);
+        if (!TST(state_out_req, 4))
+            _putbit(0, state_out_diag, 13);
+    }
+    _putbit(0, cdn, 13);
+    Reset_lv_ch();
+    Reset_ti_ch_9f0();
+    ClrBits_lv_carb_err();
+    Reset_ER_Std_Av();
+    Reset_ti_er_ad();
+    Reset_iga_er_ad_add();
+    ClrBits_lv_ch();
+    Reset_mpl_iga_act();
+    Calc_Eff_SCC_Av();
+    Reset_tq_msr_int();
+    if (conf_diagcp != 0) {
+        if (!TST(state_out_req, 9))
+            ZS_U16(maf_pwm_cmp) = (unsigned)(((unsigned long)ZS_U16(maf_pwm_base) * 0x20C) >> 16);
+        PUTFLAG(0, lv_sov);
+        state_diagcp = 0x0D;
+        t_diagcp = 0;
+        t_pl_diagcp = 0;
+        ZS_U16(tmr_step_diagcp) = 0;
+        _putbit(0, lv_err_maf_tps_ratio_2, 6);
+        _putbit(0, lv_err_maf_tps_ratio_2, 7);
+        _putbit(0, lv_err_maf_tps_ratio_2, 8);
+        _putbit(0, lv_err_maf_tps_ratio_2, 9);
+        PUTFLAG(0, lv_act_diagcps);
+        _putbit(0, lv_err_maf_tps_ratio_2, 10);
+    }
+    AcComp_AccIn_Reset();
+    Clr_Out_AJ();
+    t_ast = 0;
+    if (!FLAG(lv_igk)) {
+        Calc_LS_Down_OBD2_PUC();
+        Diag_DTC_P0140();
+        Calc_Cat_Eff_Ratio();
+        if (FLAG(lv_conf_mis)) {
+            PUTFLAG(0, lv_er_carb_b4);
+            ZS_U8(mis_b4_obd_ctr_save) = mis_b4_obd_ctr;
+            Init_Misfire_Counters();
+        }
+        Init_Fault_Table_1();
+        OBD_Readiness_DTC();
+        Calc_Fmy_Count();
+        PUTFLAG(0, lv_cyc_wup);
+        DTC_Update_Immediate(dtc_rec_tco_lam__addr, DTC_DESC(DTC_ID_TCO_LAM));
+        PUTFLAG(TST(dtc_status_work, 6), lv_tco_plaus_err);
+        if (ZS_U8(dtc_done_tco_lam) & 0x20)
+            ZS_U16(dtc_ncpl_1_) &= 0xFFFD;
+    }
+    ZS_U16(tmr_tia_tco_diag) = 0;
+    Reset_LS_State_Group_1();
+    Calc_FSD_OBD2_Ratio();
+    Reset_WallFilm_TI();
+    Reset_Cam_Edge_Diag();
+    IVVT_Reset_CamSp();
+    Acq_TOIL();
+    Reset_sum_maf_tps_plaus_diag_2();
+    ClrBits_lv_dc_rbm();
+    Reset_Ctr_Ad_Dyw();
+    Reset_T_Ast_OBD();
 }

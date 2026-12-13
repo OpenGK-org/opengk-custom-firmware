@@ -1,7 +1,7 @@
 /*
- * IVVT solenoid magnet temperature model, the driver torque-request
- * factors (pedal/TPS and the minimum from the air mass) and the indicated
- * torque limits. Replaces driv.a66.
+ * The driver torque-request factors (pedal/TPS and the minimum from the air
+ * mass) and the indicated torque limits. Replaces driv.a66. (The IVVT
+ * solenoid magnet temperature model was here: it is in ivvt/ivvt_tmag.c.)
  *
  * The flag bit is written with _putbit (BSET/BCLR), as in
  * the assembly. Callers read no registers afterwards
@@ -15,35 +15,12 @@
 #include "asw/asw.h"
 #include "bits.h"
 
-#define tmag_idx ZS_U8(tmag_ivvt_idx)
-
 /* descriptors in page 28H */
-#define IP_TMAG_IVVT       IP3D(ip3d_tmag_ivvt__near)  /* over toil, tco */
 #define IP_FAC_DRIV_PAS    IP3D(ip3d_fac_tq_req_driv_pas__near)  /* over n_fil_driv, pv_av_h */
 #define IP_FAC_DRIV_ACT    IP3D(ip3d_fac_tq_req_driv_act__near)  /* over n_eng, pv_av_h */
 #define IP_FAC_DRIV_AT     IP3D(ip3d_fac_tq_req_driv_at__near)  /* over n_eng, pv_av_h */
 #define IP_TQI_MIN_MAF     IP3D(ip3d_tqi_ref__near)  /* over n_32, maf_min_cor */
 #define IP_TQI_REF_MAX     IP3D(ip3d_tqi_ref_2__near)  /* over n_32, maf_max_cor */
-
-void Calc_TMag_IVVT(void)
-{
-    tmag_ivvt = Get_IP_Byte_3D_Table_DWord_XByte_YByte(IP_TMAG_IVVT, toil, tco);
-}
-
-/* the same; bit 9 of lv_act_cle_slv_ivvt is set when tmag_ivvt moved to
-   another breakpoint of the magnet temperature axis (kept in
-   tmag_ivvt_idx), cleared otherwise */
-void Calc_TMag_IVVT_Slv(void)
-{
-    tmag_ivvt = Get_IP_Byte_3D_Table_DWord_XByte_YByte(IP_TMAG_IVVT, toil, tco);
-    if (FLAG(lv_chg_tmag_ivvt))
-        PUTFLAG(0, lv_chg_tmag_ivvt);
-    Get_IP_Byte_Y_Axis(CAL_AT(ldpm_tmag_ivvt_1_ivvt), tmag_ivvt);
-    if (ZS_U8(ip_idx) != tmag_idx) {
-        PUTFLAG(1, lv_chg_tmag_ivvt);
-        tmag_idx = ZS_U8(ip_idx);
-    }
-}
 
 /* the torque-request factor from the pedal: the automatic map (abs_def
    bit 4), or the active and passive maps blended by the vehicle-speed

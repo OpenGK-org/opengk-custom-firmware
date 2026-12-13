@@ -66,6 +66,7 @@ region B 0xB0000 0xC0000
     asw/tipr/tipr_ti.c
     asw/ivs.c
     asw/driv.c
+    asw/ivvt/ivvt_tmag.c
     asw/tqi/tqi_tqe.c
     asw/tqi/tqi_tq.c
     asw/tqfr.c
@@ -122,6 +123,7 @@ region B 0xB0000 0xC0000
     asw/stuck/stuck_toil.c
     asw/tra.c
     asw/red.c
+    asw/vb.c
     asw/wf.c
     asw/ti/ti_vo.c
     asw/osc.c
@@ -202,6 +204,7 @@ region C 0xC0000 0xD0000
     asw/rng.c
     asw/plaus/plaus_tia.c
     asw/tia.c
+    asw/tco_mes.c
     asw/tps/tps_sam.c
     asw/tps/tps_mmv.c
     asw/tps/tps_vs.c

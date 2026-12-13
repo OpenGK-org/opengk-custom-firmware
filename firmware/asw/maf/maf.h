@@ -7,14 +7,13 @@
 
 /* maf_dif.c */
 void Calc_RBM_MAF_Dif_CH(void) __asm__("CALC_RBM_MAF_DIF_CH");
-void Calc_TQ_Loss_ECF(void) __asm__("CALC_TQ_LOSS_ECF");
 void ClrBits_state_rbm_maf_dif_ch(void) __asm__("CLRBITS_STATE_RBM_MAF_DIF_CH");
 void Diag_DTC_MAF_Dif_Ch(void) __asm__("DIAG_DTC_MAF_DIF_CH");
 void Diag_MAF_Dif_CH(void) __asm__("DIAG_MAF_DIF_CH");
-void Reset_Eng_State(void) __asm__("RESET_ENG_STATE");
 void Set_state_rbm_maf_dif_ch(void) __asm__("SET_STATE_RBM_MAF_DIF_CH");
 
 /* maf_pu.c */
+void Reset_Eng_State(void) __asm__("RESET_ENG_STATE");
 void Calc_MAF_Dif_CH_Cond(void) __asm__("CALC_MAF_DIF_CH_COND");
 void Calc_PL_State_FromVS(void) __asm__("CALC_PL_STATE_FROMVS");
 void Calc_t_pu(void) __asm__("CALC_T_PU");

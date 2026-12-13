@@ -13,6 +13,7 @@
 #include "asw/bank/bank.h"
 #include "asw/cam/cam.h"
 #include "asw/comm/comm.h"
+#include "asw/ti/ti.h"
 #include "asw/diag/diag.h"
 #include "asw/diagcp/diagcp.h"
 #include "asw/dtc/dtc.h"

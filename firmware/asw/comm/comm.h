@@ -13,7 +13,6 @@ void CCP_Send_CRM(void) __asm__("CCP_SEND_CRM");
 void Call_Can2_Init_Tx_Records(void) __asm__("CALL_CAN2_INIT_TX_RECORDS");
 
 /* comm_can1.c */
-void Calc_TI_AS(void) __asm__("CALC_TI_AS");
 void CAN1_Init(void) __asm__("CAN1_INIT");
 
 /* comm_can2_il.c */

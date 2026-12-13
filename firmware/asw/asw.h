@@ -44,6 +44,7 @@ unsigned char CAN1_Tx_SendObject(unsigned char obj) __asm__("CAN1_TX_SENDOBJECT"
 unsigned char Can2_Drv_Get_BusOff(unsigned char *cmd) __asm__("CAN2_DRV_GET_BUSOFF");
 
 /* cfa.c */
+void Calc_TQ_Loss_ECF(void) __asm__("CALC_TQ_LOSS_ECF");
 void Calc_VS_STATE_CFA(void) __asm__("CALC_VS_STATE_CFA");
 void Reset_state_cfa_is(void) __asm__("RESET_STATE_CFA_IS");
 
@@ -119,8 +120,6 @@ void _near CanPurge_Control_SM(void) __asm__("CANPURGE_CONTROL_SM");
 
 /* driv.c */
 void Calc_Fac_TQ_Req_TPS(void) __asm__("CALC_FAC_TQ_REQ_TPS");
-void Calc_TMag_IVVT(void) __asm__("CALC_TMAG_IVVT");
-void Calc_TMag_IVVT_Slv(void) __asm__("CALC_TMAG_IVVT_SLV");
 void Calc_TQI_Max(void) __asm__("CALC_TQI_MAX");
 
 /* dyw.c */
@@ -232,8 +231,10 @@ void Calc_ISA_PWL_State(void) __asm__("CALC_ISA_PWL_STATE");
 
 /* red.c */
 void Calc_Fac_CH_Red(void) __asm__("CALC_FAC_CH_RED");
-void Diag_DTC_VB(void) __asm__("DIAG_DTC_VB");
 void Reset_fac_ch_red(void) __asm__("RESET_FAC_CH_RED");
+
+/* vb.c */
+void Diag_DTC_VB(void) __asm__("DIAG_DTC_VB");
 
 /* rng.c */
 void Calc_RBM_TCO_Stuck_Rng(void) __asm__("CALC_RBM_TCO_STUCK_RNG");
@@ -280,8 +281,10 @@ void Calc_RBM_TCO_Plaus(void) __asm__("CALC_RBM_TCO_PLAUS");
 void ClrBits_state_rbm_tco_plaus(void) __asm__("CLRBITS_STATE_RBM_TCO_PLAUS");
 void Reset_state_rbm_tco_plaus(void) __asm__("RESET_STATE_RBM_TCO_PLAUS");
 
-/* tia.c */
+/* tco_mes.c */
 void _near Acq_TCO_Mes(void) __asm__("ACQ_TCO_MES");
+
+/* tia.c */
 void _near Acq_TIA_Mes(void) __asm__("ACQ_TIA_MES");
 
 /* tpspwm.c */

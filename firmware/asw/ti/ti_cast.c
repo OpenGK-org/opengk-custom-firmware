@@ -167,3 +167,25 @@ void Calc_TIB(void)
     }
     tib = Mul_Q15_Sat(base, (unsigned)(unsigned char)Add_Clamp_U8(k, ti_cor_ivvt) << 8);
 }
+
+/* the after-start injection: the cylinders' times, the start of injection and
+   their inhibit mask from the calibration unless the traction control holds
+   them (lv_asr_req bit 3); the canister purge's after-start duty (moved here
+   from comm/comm_can1.c) */
+void Calc_TI_AS(void)
+{
+    if (!TST(ZS_U16(lv_asr_req), 3)) {
+        ZS_U8(ti_as_0_) = c_ti_as_0;
+        ZS_U8(ti_as_1_) = c_ti_as_1;
+        ZS_U8(ti_as_2_) = c_ti_as_2;
+        ZS_U8(ti_as_3_) = c_ti_as_3;
+        ZS_U8(soi_as) = c_soi_as;
+        if (!TST(ZS_U16(lv_maf_trim), 9)) {
+            ZS_U8(inh_iv_as) = c_inh_iv_as;
+            ZS_U8(msk_inj_cyl_ok) = FLAG(lv_conf_mis) ? ZS_U8(inh_iv_as) | ZS_U8(inh_iv_mis) | ZS_U8(imob_inj_cut)
+                                                     : c_inh_iv_as | ZS_U8(msk_cyl_igc_off) | ZS_U8(imob_inj_cut);
+        }
+    }
+    if (!TST(ZS_U16(lv_iga_dif_max_er), 15))
+        ZS_U16(cppwm_as) = c_cppwm_as;
+}
