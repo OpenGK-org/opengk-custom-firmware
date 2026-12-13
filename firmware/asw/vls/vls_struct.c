@@ -33,14 +33,14 @@
 #define RESULT ZS_U8(dtc_test_result)
 
 /* the records: status record, DTC descriptor */
-#define UP 0xD1DA, 0x53D0
-#define UP_PUC 0xD1F6, 0x53FC
-#define UP_STK 0xD204, 0x5412
-#define UP_B 0xD1E8, 0x53E6
-#define UP_C 0xD212, 0x5428
-#define DOWN 0xD220, 0x543E
-#define DOWN_PUC 0xD22E, 0x5454
-#define DOWN_B 0xD23C, 0x546A
+#define UP dtc_rec_vls_up__addr, DTC_DESC(DTC_ID_VLS_UP)
+#define UP_PUC dtc_rec_vls_up_puc__addr, DTC_DESC(DTC_ID_VLS_UP_PUC)
+#define UP_STK dtc_rec_vls_up_stk__addr, DTC_DESC(DTC_ID_VLS_UP_STK)
+#define UP_B dtc_rec_vls_up_b__addr, DTC_DESC(DTC_ID_VLS_UP_B)
+#define UP_C dtc_rec_vls_up_c__addr, DTC_DESC(DTC_ID_VLS_UP_C)
+#define DOWN dtc_rec_vls_down__addr, DTC_DESC(DTC_ID_VLS_DOWN)
+#define DOWN_PUC dtc_rec_vls_down_puc__addr, DTC_DESC(DTC_ID_VLS_DOWN_PUC)
+#define DOWN_B dtc_rec_p0140__addr, DTC_DESC(DTC_ID_P0140)
 
 /* the DTC's bit in dtc_ncpl_1_ cleared when its record is done */
 static void done(unsigned rec, unsigned mask)
@@ -74,7 +74,7 @@ static void clr_nena(unsigned mask)
 void Start_DTC_FSD(void)
 {
     ZS_U8(dtc_abc_fsd) = 1;
-    DTC_Update_Immediate(0xD2C8, 0x5546);
+    DTC_Update_Immediate(dtc_rec_fsd__addr, DTC_DESC(DTC_ID_FSD));
     _putbit(TST(dtc_status_work, 6), lv_cps_err, 4);
     if (ZS_U8(dtc_done_fsd) & 0x20)
         ZS_U16(dtc_ncpl_2_) &= 0xFFEF;
@@ -102,29 +102,29 @@ void Diag_DTC_VLS_Up(void)
     RESULT = 0;
     ZS_U8(dtc_flg_vls_up) = 1;
     DEB_UP();
-    done(0xD1DA, 0xFFF7);
+    done(dtc_rec_vls_up__addr, 0xFFF7);
     ZS_U8(dtc_flg_vls_up_puc) = 1;
     deb_obd(UP_PUC, c_abc_inc_vls_up_puc, c_abc_max_vls_up_puc, 5);
-    done(0xD1F6, 0xFFDF);
+    done(dtc_rec_vls_up_puc__addr, 0xFFDF);
     ZS_U8(dtc_flg_vls_up_stk) = 1;
     deb_obd(UP_STK, c_abc_inc_vls_up_stk, c_abc_max_vls_up_stk, 6);
-    done(0xD204, 0xFFBF);
+    done(dtc_rec_vls_up_stk__addr, 0xFFBF);
     ZS_U8(dtc_flg_vls_up_b) = 1;
     imm(UP_B, 4);
-    done(0xD1E8, 0xFFEF);
+    done(dtc_rec_vls_up_b__addr, 0xFFEF);
     ZS_U8(dtc_flg_vls_up_c) = 1;
     imm(UP_C, 7);
-    done(0xD212, 0xFF7F);
+    done(dtc_rec_vls_up_c__addr, 0xFF7F);
     if (conf_cat_eff != 1)
         return;
     ZS_U16(dtc_mux_vls_down) = mux(ZS_U8(dtc_st_vls_down));
     ZS_U8(dtc_vls_down_sub) = 0;
     ZS_U8(dtc_flg_vls_down) = 1;
     DEB_DOWN();
-    done(0xD220, 0xFEFF);
+    done(dtc_rec_vls_down__addr, 0xFEFF);
     ZS_U8(dtc_flg_vls_down_puc) = 1;
     deb_obd(DOWN_PUC, c_abc_inc_vls_down_puc, c_abc_max_vls_down_puc, 9);
-    done(0xD22E, 0xFDFF);
+    done(dtc_rec_vls_down_puc__addr, 0xFDFF);
     ZS_U8(dtc_vls_down_rst) = 0;
     _putbit(0, lv_cp_set_close, 8);
 }
@@ -134,7 +134,7 @@ static void up_c(int proc)
 {
     Eval_DTC_Status(0x17);
     imm(UP_C, 7);
-    done(0xD212, 0xFF7F);
+    done(dtc_rec_vls_up_c__addr, 0xFF7F);
     if (proc)
         DTC_Status_Proc_3(0x17);
 }
@@ -207,7 +207,7 @@ void Diag_DTC_VLS_Up_Circuit(void)
             RESULT = 2;
             if (!CAM) {
                 DEB_UP();
-                done(0xD1DA, 0xFFF7);
+                done(dtc_rec_vls_up__addr, 0xFFF7);
             }
             goto high;
         }
@@ -243,7 +243,7 @@ high:
             RESULT = 1;
             if (!CAM) {
                 DEB_UP();
-                done(0xD1DA, 0xFFF7);
+                done(dtc_rec_vls_up__addr, 0xFFF7);
             }
         } else if (W(0x110) == 2 && !CAM) {
             DEB_UP();
@@ -261,7 +261,7 @@ high:
         RESULT = 4;
         if (!CAM) {
             deb(UP, c_abc_max_vls_up, c_abc_max_vls_up, 3);
-            done(0xD1DA, 0xFFF7);
+            done(dtc_rec_vls_up__addr, 0xFFF7);
         }
         goto out;
     }
@@ -277,7 +277,7 @@ high:
             RESULT = 4;
             if (!CAM) {
                 DEB_UP();
-                done(0xD1DA, 0xFFF7);
+                done(dtc_rec_vls_up__addr, 0xFFF7);
             }
         } else {
             B(0x114)++;
@@ -319,7 +319,7 @@ static void up_b(unsigned char result)
     if (result)
         RESULT = result;
     imm(UP_B, 4);
-    done(0xD1E8, 0xFFEF);
+    done(dtc_rec_vls_up_b__addr, 0xFFEF);
 }
 
 void Diag_DTC_VLS_Up_PUC(void)
@@ -338,14 +338,14 @@ void Diag_DTC_VLS_Up_PUC(void)
         if (CAM)
             return;
         deb_obd(UP_PUC, c_abc_inc_vls_up_puc, c_abc_max_vls_up_puc, 5);
-        done(0xD1F6, 0xFFDF);
+        done(dtc_rec_vls_up_puc__addr, 0xFFDF);
         if (!(NCPL & 0x0020) && TST(lim, 5))
             up_b(1);
     } else {
         if (CAM)
             return;
         deb_obd(UP_PUC, c_abc_inc_vls_up_puc, c_abc_max_vls_up_puc, 5);
-        done(0xD1F6, 0xFFDF);
+        done(dtc_rec_vls_up_puc__addr, 0xFFDF);
         if (!(NCPL & 0x0020) && !TST(lim, 5) && !(NCPL & 0x0040) && !TST(lim, 6))
             up_b(0);
     }
@@ -368,14 +368,14 @@ void Diag_DTC_VLS_Up_Stk(void)
         if (CAM)
             return;
         deb_obd(UP_STK, c_abc_inc_vls_up_stk, c_abc_max_vls_up_stk, 6);
-        done(0xD204, 0xFFBF);
+        done(dtc_rec_vls_up_stk__addr, 0xFFBF);
         if (!(NCPL & 0x0040) && TST(lim, 6))
             up_b(2);
     } else {
         if (CAM)
             return;
         deb_obd(UP_STK, c_abc_inc_vls_up_stk, c_abc_max_vls_up_stk, 6);
-        done(0xD204, 0xFFBF);
+        done(dtc_rec_vls_up_stk__addr, 0xFFBF);
         if (!(NCPL & 0x0040) && !TST(lim, 6) && !(NCPL & 0x0020) && !TST(lim, 5))
             up_b(0);
     }
@@ -415,7 +415,7 @@ void Diag_DTC_VLS_Down(void)
                     RESULT = 2;
                     if (!CAM) {
                         DEB_DOWN();
-                        done(0xD220, 0xFEFF);
+                        done(dtc_rec_vls_down__addr, 0xFEFF);
                     }
                 } else if (!CAM) {
                     DEB_DOWN();
@@ -436,7 +436,7 @@ void Diag_DTC_VLS_Down(void)
             RESULT = 1;
             if (!CAM) {
                 DEB_DOWN();
-                done(0xD220, 0xFEFF);
+                done(dtc_rec_vls_down__addr, 0xFEFF);
             }
         } else if (W(0x112) == 2 && !CAM) {
             DEB_DOWN();
@@ -464,7 +464,7 @@ void Diag_DTC_VLS_Down(void)
                 RESULT = 4;
                 if (!CAM) {
                     DEB_DOWN();
-                    done(0xD220, 0xFEFF);
+                    done(dtc_rec_vls_down__addr, 0xFEFF);
                 }
             } else if (W(0x112) == 3 && !CAM) {
                 DEB_DOWN();
@@ -500,19 +500,19 @@ void Diag_DTC_VLS_Down_PUC(void)
         RESULT = 8;
         if (!CAM) {
             deb_obd(DOWN_PUC, c_abc_inc_vls_down_puc, c_abc_max_vls_down_puc, 9);
-            done(0xD22E, 0xFDFF);
+            done(dtc_rec_vls_down_puc__addr, 0xFDFF);
             if (!(NCPL & 0x0200) && TST(lim, 9)) {
                 RESULT = 1;
                 imm(DOWN_B, 10);
-                done(0xD23C, 0xFBFF);
+                done(dtc_rec_p0140__addr, 0xFBFF);
             }
         }
     } else if (!CAM) {
         deb_obd(DOWN_PUC, c_abc_inc_vls_down_puc, c_abc_max_vls_down_puc, 9);
-        done(0xD22E, 0xFDFF);
+        done(dtc_rec_vls_down_puc__addr, 0xFDFF);
         if (!(NCPL & 0x0200) && !TST(lim, 9) && !(ZS_U16(dtc_ncpl_2_) & 0x0008) && !TST(lv_cps_err, 3)) {
             imm(DOWN_B, 10);
-            done(0xD23C, 0xFBFF);
+            done(dtc_rec_p0140__addr, 0xFBFF);
         }
     }
     /* the CPS closes after as many down resets as the debounce needs */

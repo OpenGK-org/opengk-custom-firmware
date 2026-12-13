@@ -30,9 +30,9 @@
 void Diag_DTC_Imob(void)
 {
     result = 0;
-    DTC(0xD506, 0x58CC, 13, dtc_done_imob_b, 0xDFFF);
-    DTC(0xD4F8, 0x58B6, 12, dtc_done_imob_a, 0xEFFF);
-    DTC(0xD514, 0x58E2, 14, dtc_done_imob_c, 0xBFFF);
+    DTC(dtc_rec_imob_b__addr, DTC_DESC(DTC_ID_IMOB_B), 13, dtc_done_imob_b, 0xDFFF);
+    DTC(dtc_rec_imob_a__addr, DTC_DESC(DTC_ID_IMOB_A), 12, dtc_done_imob_a, 0xEFFF);
+    DTC(dtc_rec_imob_c__addr, DTC_DESC(DTC_ID_IMOB_C), 14, dtc_done_imob_c, 0xBFFF);
     _putbit(0, imob_bw, 8);
     ans_err_com_imob = 0;
     _putbit(1, imob_bw, 1);
@@ -88,7 +88,7 @@ void Diag_DTC_Imob_D(void)
     }
     if (auth >= 3)
         result = ans_err_com_imob == 2 || TST(lv_fmy_imob, 11) ? 8 : 2;
-    DTC(0xD522, 0x58F8, 15, dtc_done_imob_d, 0x7FFF);
+    DTC(dtc_rec_imob_d__addr, DTC_DESC(DTC_ID_IMOB_D), 15, dtc_done_imob_d, 0x7FFF);
     if (TST(imob_bw, 2)) {
         _putbit(0, imob_bw, 2);
         Imob_Update_WarnLamp(0);

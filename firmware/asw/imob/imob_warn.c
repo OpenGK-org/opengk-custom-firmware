@@ -36,7 +36,7 @@ void Imob_DTC_update_comms(void)
         U8(dtc_test_result) = 4;
     if (TST(fmy, 4) || TST(fmy, 14))
         U8(dtc_test_result) = 8;
-    DTC_Update_Immediate(0xD530, 0x590E);
+    DTC_Update_Immediate(dtc_rec_p1696__addr, DTC_DESC(DTC_ID_P1696));
     _putbit(TST(dtc_status_work, 6), lv_can_bus_off_err, 0);
     if (U8(dtc_done_p1696) & 0x20)
         U16(dtc_ncpl_5_) &= 0xFFFE;

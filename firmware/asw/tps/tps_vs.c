@@ -57,7 +57,7 @@ void Acq_TPS_Mes_Mon(void)
         _putbit(1, DET, 11);
     }
     if (TST(sched_flags2, 14)) {
-        DTC_Update_Debounced(0xD0D0, 0x522E, c_abc_inc_tps_mes, c_abc_max_tps_mes);
+        DTC_Update_Debounced(dtc_rec_p0123__addr, DTC_DESC(DTC_ID_P0123), c_abc_inc_tps_mes, c_abc_max_tps_mes);
         _putbit(TST(dtc_status_work, 6), lv_cam_err, 0);
         if (ZS_U8(dtc_table) & 0x20)
             GRP &= 0xFFFE;
@@ -206,14 +206,14 @@ static int learns(unsigned char v, unsigned char last)
 static void plaus(int fault)
 {
     result = fault ? 8 : 0;
-    DTC_Update_Debounced_OBD(0xD132, 0x52C8, 1, 1);
+    DTC_Update_Debounced_OBD(dtc_rec_vs_plaus__addr, DTC_DESC(DTC_ID_VS_PLAUS), 1, 1);
     _putbit(TST(dtc_status_work, 6), lv_cam_err, 7);
     if (ZS_U8(dtc_done_vs_plaus) & 0x20)
         GRP &= 0xFF7F;
     if (!fault && (TST(lv_cam_err, 8) || (GRP & 0x100)))
         return;
     result = fault ? 8 : 0;
-    DTC_Update_Immediate(0xD14E, 0x52F4);
+    DTC_Update_Immediate(dtc_rec_vs__addr, DTC_DESC(DTC_ID_VS));
     _putbit(TST(dtc_status_work, 6), lv_cam_err, 9);
     if (ZS_U8(dtc_done_vs) & 0x20)
         GRP &= 0xFDFF;

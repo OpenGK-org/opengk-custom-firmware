@@ -95,7 +95,7 @@ static void monitor(unsigned bank)
             if (!TST(lv_cam_ad_di_ivvt, 9))
                 Eval_DTC_Status(0x24);
             ZS_U8(dtc_abc_fsd) = 1;
-            DTC_Update_Immediate(0xD2C8, 0x5546);
+            DTC_Update_Immediate(dtc_rec_fsd__addr, DTC_DESC(DTC_ID_FSD));
             _putbit(TST(dtc_status_work, 6), lv_cps_err, 4);
             if (ZS_U8(dtc_done_fsd) & 0x20)
                 ZS_U16(dtc_ncpl_2_) &= 0xFFEF;

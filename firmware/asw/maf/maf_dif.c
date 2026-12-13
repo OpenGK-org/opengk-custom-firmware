@@ -71,7 +71,7 @@ void Calc_TQ_Loss_ECF(void)
 
 static void dtc_d108(void)
 {
-    DTC_Update_Immediate(0xD108, 0x5286);
+    DTC_Update_Immediate(dtc_rec_maf_dif_ch__addr, DTC_DESC(DTC_ID_MAF_DIF_CH));
     _putbit(TST(dtc_status_work, 6), lv_cam_err, 4);
     if (B(dtc_done_maf_dif_ch) & 0x20)
         W(dtc_ncpl_0_) &= 0xFFEF;
@@ -307,7 +307,7 @@ void Reset_Eng_State(void)
         OBD_Readiness_DTC();
         Calc_Fmy_Count();
         _putbit(0, lv_pl, 11);
-        DTC_Update_Immediate(0xD1BE, 0x53A4);
+        DTC_Update_Immediate(dtc_rec_tco_lam__addr, DTC_DESC(DTC_ID_TCO_LAM));
         _putbit(TST(dtc_status_work, 6), lv_lam_lim_1_err, 1);
         if (B(dtc_done_tco_lam) & 0x20)
             W(dtc_ncpl_1_) &= 0xFFFD;

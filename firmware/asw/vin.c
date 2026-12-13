@@ -60,7 +60,7 @@ void Set_Conf_VIN_Diag(unsigned r8 __attribute__((c166_regparam("R8"))))
         ZS_U8(dtc_test_result) = 8;
         ZS_U8(dtc_trip_vin) = 3;
         ZS_U8(dtc_done_vin) = 0x2C;
-        DTC_Update_Immediate(0xD488, 0x5806);
+        DTC_Update_Immediate(dtc_rec_vin__addr, DTC_DESC(DTC_ID_VIN));
         _putbit(TST(dtc_status_work, 6), lv_ecu_err, 4);
         if (ZS_U8(dtc_done_vin) & 0x20)
             ZS_U16(dtc_ncpl_4_) &= 0xFFEF;

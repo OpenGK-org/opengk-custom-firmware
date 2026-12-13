@@ -265,7 +265,7 @@ void Acq_TIA_TCO_Inputs(void)
     else
         tia = tia_mes;
     U8(dtc_abc_tia_plaus_diag) = 1;
-    DTC_Update_Debounced(0xD16A, 0x5320, c_abc_inc_tia_plaus_diag, c_abc_max_tia_plaus_diag);
+    DTC_Update_Debounced(dtc_rec_tia_plaus_diag__addr, DTC_DESC(DTC_ID_TIA_PLAUS_DIAG), c_abc_inc_tia_plaus_diag, c_abc_max_tia_plaus_diag);
     _putbit(TST(dtc_status_work, 6), lv_cam_err, 11);
     if (U8(dtc_done_tia_plaus_diag) & 0x20)
         U16(dtc_ncpl_0_) &= 0xF7FF;

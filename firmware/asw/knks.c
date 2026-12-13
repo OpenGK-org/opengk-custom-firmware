@@ -115,7 +115,7 @@ void Diag_Knks_SetDTC(void)
         return;
     if (TST(err, 4) || TST(err, 2))
         ZS_U8(dtc_test_result) = 8;
-    DTC_Update_Debounced(0xD3E0, 0x56FE, c_abc_inc_nl_knk, c_abc_max_nl_knk);
+    DTC_Update_Debounced(dtc_rec_nl_knk__addr, DTC_DESC(DTC_ID_NL_KNK), c_abc_inc_nl_knk, c_abc_max_nl_knk);
     _putbit(TST(dtc_status_work, 6), lv_dur_igc_0_err, 8);
     if (ZS_U8(dtc_done_nl_knk) & 0x20)
         ZS_U16(dtc_ncpl_3_) &= 0xFEFF;

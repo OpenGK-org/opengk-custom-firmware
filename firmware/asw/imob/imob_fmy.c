@@ -113,19 +113,19 @@ void Imob_CommErr_DTC(void)
     ans_err_com_imob = 3;
     switch (ZS_U8(smartra_tx_len)) {
     case 1:
-        DTC(1, 0xD506, 0x58CC, 13, dtc_done_imob_b, 0xDFFF);
+        DTC(1, dtc_rec_imob_b__addr, DTC_DESC(DTC_ID_IMOB_B), 13, dtc_done_imob_b, 0xDFFF);
         break;
     case 2:
-        DTC(4, 0xD4F8, 0x58B6, 12, dtc_done_imob_a, 0xEFFF);
+        DTC(4, dtc_rec_imob_a__addr, DTC_DESC(DTC_ID_IMOB_A), 12, dtc_done_imob_a, 0xEFFF);
         break;
     case 3:
-        DTC(4, 0xD514, 0x58E2, 14, dtc_done_imob_c, 0xBFFF);
+        DTC(4, dtc_rec_imob_c__addr, DTC_DESC(DTC_ID_IMOB_C), 14, dtc_done_imob_c, 0xBFFF);
         break;
     case 4:
-        DTC(8, 0xD4F8, 0x58B6, 12, dtc_done_imob_a, 0xEFFF);
+        DTC(8, dtc_rec_imob_a__addr, DTC_DESC(DTC_ID_IMOB_A), 12, dtc_done_imob_a, 0xEFFF);
         break;
     case 0x11: case 0x12: case 0x13: case 0x14: case 0x15: case 0x16: case 0x17:
-        DTC(1, 0xD4F8, 0x58B6, 12, dtc_done_imob_a, 0xEFFF);
+        DTC(1, dtc_rec_imob_a__addr, DTC_DESC(DTC_ID_IMOB_A), 12, dtc_done_imob_a, 0xEFFF);
         break;
     }
     CMD = 1;
@@ -165,10 +165,10 @@ static void dtc(unsigned rec, unsigned tab, unsigned m)
         U16(dtc_ncpl_4_) &= ~m;
 }
 
-#define DTC_A() dtc(0xD4F8, 0x58B6, 0x1000)
-#define DTC_B() dtc(0xD506, 0x58CC, 0x2000)
-#define DTC_C() dtc(0xD514, 0x58E2, 0x4000)
-#define DTC_D() dtc(0xD522, 0x58F8, 0x8000)
+#define DTC_A() dtc(dtc_rec_imob_a__addr, DTC_DESC(DTC_ID_IMOB_A), 0x1000)
+#define DTC_B() dtc(dtc_rec_imob_b__addr, DTC_DESC(DTC_ID_IMOB_B), 0x2000)
+#define DTC_C() dtc(dtc_rec_imob_c__addr, DTC_DESC(DTC_ID_IMOB_C), 0x4000)
+#define DTC_D() dtc(dtc_rec_imob_d__addr, DTC_DESC(DTC_ID_IMOB_D), 0x8000)
 
 static void next(unsigned char step)
 {

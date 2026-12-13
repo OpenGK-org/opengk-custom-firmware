@@ -66,7 +66,7 @@ void _near IVVT_CamMeas_Trip(void) __asm__("IVVT_CAMMEAS_TRIP");
 static void dtc(unsigned char res)
 {
     ZS_U8(dtc_test_result) = res;
-    DTC_Update_Immediate(0xD610, 0x5A6E);
+    DTC_Update_Immediate(dtc_rec_p0016__addr, DTC_DESC(DTC_ID_P0016));
     _putbit(TST(dtc_status_work, 6), lv_acp_err, 0);
     if (ZS_U8(dtc_done_p0016) & 0x20)
         ZS_U16(dtc_ncpl_6_) &= 0xFFFE;

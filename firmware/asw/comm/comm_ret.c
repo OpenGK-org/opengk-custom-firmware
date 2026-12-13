@@ -32,7 +32,7 @@
 /* the bus-off DTC: debounced, its state in lv_can_bus_off_err bit 4 */
 static void bus_off_dtc(void)
 {
-    DTC_Update_Debounced(0xD568, 0x5966, 1, 1);
+    DTC_Update_Debounced(dtc_rec_p0560__addr, DTC_DESC(DTC_ID_P0560), 1, 1);
     _putbit(TST(dtc_status_work, 6), U16(lv_can_bus_off_err), 4);
     if (U8(dtc_done_p0560) & 0x20)
         U16(dtc_ncpl_5_) &= 0xFFEF;
@@ -148,7 +148,7 @@ void Diag_DTC_P0128(void)
     }
     if (TST(U16(lv_err_pres_mwss), 5))
         U8(dtc_test_result) = 8;
-    DTC_Update_Immediate(0xD1CC, 0x53BA);
+    DTC_Update_Immediate(dtc_rec_p0128__addr, DTC_DESC(DTC_ID_P0128));
     _putbit(TST(dtc_status_work, 6), U16(lv_lam_lim_1_err), 2);
     if (U8(dtc_done_p0128) & 0x20)
         U16(dtc_ncpl_1_) &= 0xFFFB;

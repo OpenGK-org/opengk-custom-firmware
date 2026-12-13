@@ -53,7 +53,7 @@ void Reset_toil_mes_max_diag(void)
 /* the range DTC */
 static void dtc_range(void)
 {
-    DTC_Update_Debounced(0xD5AE, 0x59D4, c_abc_inc_toil, c_abc_max_toil);
+    DTC_Update_Debounced(dtc_rec_toil__addr, DTC_DESC(DTC_ID_TOIL), c_abc_inc_toil, c_abc_max_toil);
     _putbit(TST(dtc_status_work, 6), bus, 9);
     if (ZS_U8(dtc_done_toil) & 0x20)
         ncpl_5 &= 0xFDFF;
@@ -113,7 +113,7 @@ static void stuck(void)
     if (tco_sub_byte_1_ <= c_tco_th_open && tco_mes <= c_tco_th_open)
         return;
     result = Get_IP_Byte_2D_Table_DWord_YByte(IP2D(ip2d_toil_mes_dif_min_diag__near), tco_st) > toil_mes_dif_diag ? 8 : 0;
-    DTC_Update_Debounced_OBD(0xD5BC, 0x59EA, CAL_U8(c_inc_toil_stuck), CAL_U8(c_max_toil_stuck));
+    DTC_Update_Debounced_OBD(dtc_rec_toil_stuck__addr, DTC_DESC(DTC_ID_TOIL_STUCK), CAL_U8(c_inc_toil_stuck), CAL_U8(c_max_toil_stuck));
     _putbit(TST(dtc_status_work, 6), bus, 10);
     if (ZS_U8(dtc_done_toil_stuck) & 0x20)
         ncpl_5 &= 0xFBFF;
@@ -128,12 +128,12 @@ static void plaus(void)
         return;
     result = tco_st < c_tco_st_min_toil_plaus_l && mdl > c_toil_mdl_plaus_diag_l &&
              toil_mes < c_toil_min_diag_cam_dif_ivvt ? 8 : 0;
-    DTC_Update_Debounced_OBD(0xD5D8, 0x5A16, c_abc_inc_toil_plaus_l, c_abc_max_toil_plaus_l);
+    DTC_Update_Debounced_OBD(dtc_rec_toil_plaus_l__addr, DTC_DESC(DTC_ID_TOIL_PLAUS_L), c_abc_inc_toil_plaus_l, c_abc_max_toil_plaus_l);
     _putbit(TST(dtc_status_work, 6), bus, 12);
     if (ZS_U8(dtc_done_toil_plaus_l) & 0x20)
         ncpl_5 &= 0xEFFF;
     result = tco < c_tco_min_toil_plaus_h && toil_mes > c_toil_max_diag_cam_dif_ivvt ? 8 : 0;
-    DTC_Update_Debounced_OBD(0xD5CA, 0x5A00, c_abc_inc_toil_plaus_h, c_abc_max_toil_plaus_h);
+    DTC_Update_Debounced_OBD(dtc_rec_toil_plaus_h__addr, DTC_DESC(DTC_ID_TOIL_PLAUS_H), c_abc_inc_toil_plaus_h, c_abc_max_toil_plaus_h);
     _putbit(TST(dtc_status_work, 6), bus, 11);
     if (ZS_U8(dtc_done_toil_plaus_h) & 0x20)
         ncpl_5 &= 0xF7FF;
@@ -146,7 +146,7 @@ void Diag_TOIL(void)
     stuck();
     plaus();
     result = TST(bus, 10) || TST(bus, 12) || TST(bus, 11) ? 8 : 0;
-    DTC_Update_Immediate(0xD5E6, 0x5A2C);
+    DTC_Update_Immediate(dtc_rec_toil_rat__addr, DTC_DESC(DTC_ID_TOIL_RAT));
     _putbit(TST(dtc_status_work, 6), bus, 13);
     if (ZS_U8(dtc_done_toil_rat) & 0x20)
         ncpl_5 &= 0xDFFF;
