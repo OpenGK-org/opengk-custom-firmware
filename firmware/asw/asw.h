@@ -111,7 +111,7 @@ void Calc_T_LS_Frq_Diag(void) __asm__("CALC_T_LS_FRQ_DIAG");
 /* cyl.c */
 void SeqFuelCut_CylSel(void) __asm__("SEQFUELCUT_CYLSEL");
 
-/* di.c */
+/* cp/cp_flow.c (was di.c) */
 void _near Calc_MAF_Cyl_Delay(void) __asm__("CALC_MAF_CYL_DELAY");
 void _near CanPurge_Calc_FuelFlow(void) __asm__("CANPURGE_CALC_FUELFLOW");
 void _near CanPurge_Calc_RelFlow(void) __asm__("CANPURGE_CALC_RELFLOW");

@@ -188,3 +188,10 @@ Confidence levels:
 | H2 | `asw/maf/maf_dif.c` | It also has the torque loss of the cooling fan (`Calc_TQ_Loss_ECF`) and `Reset_Eng_State`. | high | as H1 |
 | H3 | `lv_err_pres_mwss` | The thermostat diagnosis (bits 4–9) and the oil stuck check (bit 13) use this word. It has the name of a wheel speed sensor bit (see C1). | high (the uses) | name the bits as part of C1 |
 
+## Vehicle inputs ([vehicle-inputs.md](vehicle-inputs.md))
+
+| # | location | finding | confidence | proposal |
+|---|---|---|---|---|
+| W1 | `asw/vs/` | `vs_max.c` has the stuck-in-range diagnosis of the temperature sensors (DTC records `0D194h`, `0D1A2h`). `vs_seq.c` has a task sequence and the engine speed limit in limp-home. The vehicle speed itself is in `asw/tps/tps_vs.c`. | high | reorganise the directory (the declarations in `vs/vs.h` must move too) |
+| W2 | `asw/di.c` | It is the relative flow of the canister purge (`CanPurge_Calc_RelFlow`) and its interruption state machine. | high | **Fixed:** `asw/cp/cp_flow.c`; the tests `test_cp_flow.py` and `test_cp_flow_rel.py` (was `test_di.py`). |
+

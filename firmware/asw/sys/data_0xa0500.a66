@@ -660,7 +660,7 @@ T_A06A6:
         DW      SOF CanPurge_State_Upd          ; 0xA06B0
         DW      SOF CanPurge_State_Upd_2          ; 0xA06B2
 
-; jump table of CanPurge_Calc_RelFlow (asw/di.a66): entries are offsets in its 64 KB segment
+; jump table of CanPurge_Calc_RelFlow (asw/cp/cp_flow.c, was asw/di.a66): entries are offsets in its 64 KB segment
 ;@jumptable CanPurge_Calc_RelFlow
 T_A06B4:
         DW      SOF CanPurge_Calc_Flow_4          ; 0xA06B4

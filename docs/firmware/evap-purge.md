@@ -44,6 +44,23 @@ If a condition fails, all purge states go back to 0.
 A purge phase ends early at low load (`cl_mmv` < `c_cl_min_cp`).
 In the adaptation phase the purge is closed, and the lambda adaptation can learn without the vapour.
 
+### The relative flow (`asw/cp/cp_flow.c`)
+
+`CanPurge_Calc_RelFlow` calculates the relative purge flow by `cp_state`:
+
+| `cp_state` | flow |
+|---|---|
+| 1 | closing |
+| 2 | to its minimum, or to the requested value |
+| 3 | integrating, while the lambda disturbance permits |
+| 4 | from the vapour concentration |
+| 5 | closing at the rate of the air mass |
+| 6 | waiting for the ramp |
+
+It also calculates the lambda disturbance that the purge causes (`lam_dif_cp`, `ti_lam_cp_1`).
+An interruption (`cp_norm_deac_state` 1 or 2) holds the purge and saves its values.
+After the interruption, the purge continues in state 3 or 4.
+
 ### Limits and hold reasons (`CanPurge_Calc_Limits`)
 
 The maximum fuel flow (`ip_fuel_flow_max_cp__n_32__maf`) and the maximum relative flow (`ip_rel_flow_max_cps__n_32__maf`)
@@ -121,6 +138,7 @@ The 5 ms scheduler step fills the pressure ring if `conf_diagcp` is set (see [ar
 | subject | file |
 |---|---|
 | purge task, states | `asw/cp/cp_deac.c`, `asw/cp/cp_purge.c` |
+| relative flow, interruption | `asw/cp/cp_flow.c` |
 | release, phases, limits | `asw/cp/cp_purge_3.c` |
 | valve, flow, adaptation | `asw/cps.c` |
 | fuel of the purge | `asw/fuel/fuel_flow.c` |

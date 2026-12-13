@@ -1,4 +1,4 @@
-"""asw/di.c against the assembly it replaced (di.a66, rel.a66 and cp_purge_2.a66).
+"""asw/cp/cp_flow.c (was asw/di.c) against the assembly it replaced (di.a66, rel.a66 and cp_purge_2.a66).
 
 The dispatcher and each arm, near (cp_deac.c calls the dispatcher with
 CALLA, its table reached the arms with JMPI). cp_state 0-7 or random,

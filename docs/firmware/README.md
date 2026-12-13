@@ -35,6 +35,6 @@ We do not change the code before we record the problem there.
 | | [obd-services.md](obd-services.md): OBD modes 01–09, the KWP fault memory services | written |
 | body, vehicle | [immobilizer.md](immobilizer.md): SMARTRA authentication, key learning, limp-home code, KWP routines | written |
 | | [thermal.md](thermal.md): coolant, thermostat, oil, fan, A/C, fuel pump | written |
-| | `vehicle-inputs.md` | planned |
+| | [vehicle-inputs.md](vehicle-inputs.md): vehicle speed, gear, wheel speeds, VIN, ambient temperature | written |
 | bootloader | [bootloader.md](bootloader.md): start-up, security, programming, flash protection, memory services | written |
 | custom additions | `../airflow.md`, `../boost-estimate.md`, compressed KWP transfers | to move here |
