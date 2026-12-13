@@ -10,6 +10,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "tables.h"
 #include "cal.h"
 #include "rt.h"
 #include "asw/ivvt/ivvt.h"
@@ -36,7 +37,7 @@ static void tables(void)
     Get_IP_Byte_Y_Axis(CAL_AT(ldpm_vb_ivvtpwm), vb);
     ivvthpwm_frq = Get_IP_Word_2D_Table(CAL_AT(ip_frq_ivvthpwm));
     ivvtepwm_frq = Get_IP_Word_2D_Table(CAL_AT(ip_frq_ivvtpwm));
-    t = Get_IP_Byte_2D_Table_DWord_YByte(IP2D(0x45BE), tmag_ivvt);
+    t = Get_IP_Byte_2D_Table_DWord_YByte(IP2D(ip2d_fac_tmag_ivvtpwm__near), tmag_ivvt);
     fac_cor_ivvtpwm = Mul_S16_Q7_Sat(Get_IP_Byte_2D_Table(CAL_AT(ip_fac_vb_ivvtpwm)), t);
 }
 

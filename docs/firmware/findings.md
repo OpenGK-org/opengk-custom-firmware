@@ -130,7 +130,7 @@ Confidence levels:
 
 | # | location | finding | confidence | proposal |
 |---|---|---|---|---|
-| V1 | 55 C files (example: `ivvt_transition.c` `IP2D(0x4528)`, `vo.c` `IP3D(0x470C)`) | 168 map descriptors in page 28h are used by their address, not by a name. This breaks the rule "no raw addresses" of the README. The descriptors are in `data_0xa0500.a66` as `DW POF x, PAG x`, so the map that each one points to is known. Example: `0x4528` (`0xA0528`) is `ip_toil_max_ivvt` over `ldpm_n_32_3_ivvt`. | high | a tool that gives each descriptor a label from its data map (for example `ip2d_toil_max_ivvt`), adds it to `inc/tables.inc`, and replaces the numbers in the C. The image must stay byte-identical. |
+| V1 | 55 C files (example: `ivvt_transition.c` `IP2D(0x4528)`, `vo.c` `IP3D(0x470C)`) | 168 map descriptors in page 28h are used by their address, not by a name. This breaks the rule "no raw addresses" of the README. The descriptors are in `data_0xa0500.a66` as `DW POF x, PAG x`, so the map that each one points to is known. Example: `0x4528` (`0xA0528`) is `ip_toil_max_ivvt` over `ldpm_n_32_3_ivvt`. | high | **Fixed:** 166 descriptors got a label named after their map (for example `ip2d_toil_max_ivvt`) in `data_0xa0500.a66` and a line in `inc/tables.inc`. The C uses `IP2D(name__near)`; no descriptor number is left. Note: the older hand-made name `ip3d_cam_meas_max` points to the map `ip_cyc_min_adh_ivvt`; it was kept. |
 | V2 | `asw/ivvt/ivvt_inci.c` comment | It named `ivvt_elec.a66`, which no longer exists. | high | **Fixed:** `ivvt_meas.c (was ivvt_elec.a66)`. |
 
 ## Fuel injection ([fuel-injection.md](fuel-injection.md))

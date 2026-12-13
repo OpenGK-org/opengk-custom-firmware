@@ -7,6 +7,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "tables.h"
 #include "cal.h"
 #include "rt.h"
 #include "asw/asw.h"
@@ -17,10 +18,10 @@
 #define loss_2 ZS_S16(tq_loss_2)
 
 /* descriptors in page 28H */
-#define IP_TQFR_ST_INI  IP2D(0x466A)    /* over tco_st */
-#define IP_TQFR_ST_DEC  IP2D(0x4672)    /* over tco_st */
-#define IP_TQFR_ADD     IP3D(0x465E)    /* over tco, toil */
-#define IP_TQ_C672      IP3D(0x467A)    /* over n_eng, tco */
+#define IP_TQFR_ST_INI  IP2D(ip2d_tqfr_st__near)    /* over tco_st */
+#define IP_TQFR_ST_DEC  IP2D(ip2d_tqfr_dec_st__near)    /* over tco_st */
+#define IP_TQFR_ADD     IP3D(ip3d_tqfr_add__near)    /* over tco, toil */
+#define IP_TQ_C672      IP3D(ip3d_tq_loss_lim__near)    /* over n_eng, tco */
 
 /* a map value without its 8000h offset */
 static inline __attribute__((always_inline)) int ofs(unsigned v)

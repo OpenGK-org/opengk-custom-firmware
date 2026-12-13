@@ -8,6 +8,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "tables.h"
 #include "cal.h"
 #include "rt.h"
 #include "asw/ar/ar.h"
@@ -25,8 +26,8 @@ void Calc_CP_Close_MAF_Puls(void)
 
 void Calc_MAF_Kgh_Fac(void)
 {
-    unsigned char f = Get_IP_Byte_3D_Table_DWord_XWord_YWord(IP3D(0x4FF6), n_eng, tps_seg);
-    unsigned g = Get_IP_Byte_2D_Table_DWord_YWord(IP2D(0x5002), maf_bas);
+    unsigned char f = Get_IP_Byte_3D_Table_DWord_XWord_YWord(IP3D(ip3d_maf_kgh_mes_fac__near), n_eng, tps_seg);
+    unsigned g = Get_IP_Byte_2D_Table_DWord_YWord(IP2D(ip2d_fac_maf_trim_cor__near), maf_bas);
     unsigned d = Sat_Sub_S16_v2(0x80, fac_maf_trim);
     long m = MulDiv_S16_PSW(Mul_S16_S32((int)d, g), f);
     unsigned long u = m < 0 ? 0UL - (unsigned long)m : (unsigned long)m;

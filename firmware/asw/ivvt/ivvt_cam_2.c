@@ -3,6 +3,7 @@
  * registers afterwards (tools/callers.py).
  */
 #include "zone_syms.h"
+#include "tables.h"
 #include "cal.h"
 #include "rt.h"
 #include "asw/ivvt/ivvt.h"
@@ -14,8 +15,8 @@
 #define add_pl  ZS_U16(cam_sp_add_ch_pl_ivvt_in)    /* the additive at part load */
 #define state   ZS_U16(state_ivvt)      /* (read as a word, as the assembly does) */
 
-#define IP_PV_MIN    IP2D(0x47B6)       /* over n_eng, not interpolated */
-#define IP_FAC_PL    IP3D(0x47AA)       /* over n_eng, maf_ivvt */
+#define IP_PV_MIN    IP2D(ip2d_pv_av_fl_ivvt_2__near)       /* over n_eng, not interpolated */
+#define IP_FAC_PL    IP3D(ip3d_fac_cam_sp_add_ch_pl_ivvt__near)       /* over n_eng, maf_ivvt */
 
 void Calc_Cam_Sp_Add(void)
 {

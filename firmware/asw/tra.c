@@ -12,6 +12,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "tables.h"
 #include "cal.h"
 #include "rt.h"
 #include "asw/asw.h"
@@ -78,7 +79,7 @@ static int step(int d, int up)
 
 void Calc_TQ_Tra_Ramp(void)
 {
-    unsigned char k = Get_IP_Byte_2D_Table_DWord_YByte(IP2D(0x486C), pv_av);
+    unsigned char k = Get_IP_Byte_2D_Table_DWord_YByte(IP2D(ip2d_fac_t_tra__near), pv_av);
     int d = 0;
 
     switch (RANGE) {

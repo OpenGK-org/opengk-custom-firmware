@@ -12,6 +12,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "tables.h"
 #include "cal.h"
 #include "rt.h"
 #include "asw/asw.h"
@@ -26,11 +27,11 @@ void Set_AJ_Act_Max_End(void) __asm__("SET_AJ_ACT_MAX_END");
 #define conv_stp ZS_S16(tq_conv_step)
 #define aj_ctr   ZS_U8(tq_conv_aj_ctr)
 
-#define IP_TQ_ADD_CH_LO  IP3D(0x4BFA)   /* over n_32, tqi_req_tra */
-#define IP_FAC_CH        IP3D(0x4C06)   /* over t_ast, tco_st */
-#define IP_TQ_ADD_CH_IS  IP3D(0x4C12)   /* over n_32, tqi_req_tra */
-#define IP_N_TUR_CONV    IP3D(0x4C1E)   /* over gr_at, vs */
-#define IP_FAC_TQ_TRA    IP3D(0x4C2A)   /* over t_tq_conv_tra, toil_gb_inter */
+#define IP_TQ_ADD_CH_LO  IP3D(ip3d_tq_add_ch__near)   /* over n_32, tqi_req_tra */
+#define IP_FAC_CH        IP3D(ip3d_fac_tq_add_ch__near)   /* over t_ast, tco_st */
+#define IP_TQ_ADD_CH_IS  IP3D(ip3d_tq_add_ch_is__near)   /* over n_32, tqi_req_tra */
+#define IP_N_TUR_CONV    IP3D(ip3d_n_tur_conv__near)   /* over gr_at, vs */
+#define IP_FAC_TQ_TRA    IP3D(ip3d_fac_tq_conv_tra__near)   /* over t_tq_conv_tra, toil_gb_inter */
 
 static inline __attribute__((always_inline)) int ofs(unsigned v)
 {

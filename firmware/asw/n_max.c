@@ -13,6 +13,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "tables.h"
 #include "cal.h"
 #include "rt.h"
 #include "asw/asw.h"
@@ -23,8 +24,8 @@
 #define dif_i_lo ZS_U16(tq_n_max_dif_i)
 #define dif_i    ZS_S32(tq_n_max_dif_i)
 #define p_c5b6   ZS_S16(tq_n_max_i_start)
-#define IP_N_GRD_THD IP2D(0x45C6)   /* over n_32 */
-#define IP_PV_AV     IP2D(0x45CE)   /* over tps_av */
+#define IP_N_GRD_THD IP2D(ip2d_n_grd_thd__near)   /* over n_32 */
+#define IP_PV_AV     IP2D(ip2d_pv_av_tps_av__near)   /* over tps_av */
 
 void Set_TQI_N_Max(void)
 {

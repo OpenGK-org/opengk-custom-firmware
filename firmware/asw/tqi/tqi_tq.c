@@ -11,6 +11,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "tables.h"
 #include "cal.h"
 #include "rt.h"
 #include "asw/tqi/tqi.h"
@@ -18,7 +19,7 @@
 
 #define act lv_act_cle_slv_ivvt
 #define slow ((int)tqi_req_tra_slow)
-#define IP_MAF_ADD_MAX IP3D(0x4652)     /* over n_32, tqi_add_max */
+#define IP_MAF_ADD_MAX IP3D(ip3d_maf_sp_2__near)     /* over n_32, tqi_add_max */
 
 static int max_s(int a, int b)
 {

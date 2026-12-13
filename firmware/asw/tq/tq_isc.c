@@ -11,6 +11,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "tables.h"
 #include "cal.h"
 #include "rt.h"
 #include "asw/tq/tq.h"
@@ -104,7 +105,7 @@ void Calc_TQ_DIF_P_D_IS(void)
             break;
         n_grd_p_d_is = lc_n_grd_fil_p_d_inh_as ? n_grd : N_GRD_F8;
         if (DT) {
-            unsigned p = Get_IP_Word_3D_Table_DWord_XByte_YWord(IP3D(0x4740), OFS(n_dif_cor),
+            unsigned p = Get_IP_Word_3D_Table_DWord_XByte_YWord(IP3D(ip3d_p_d_dt_is__near), OFS(n_dif_cor),
                                                                 (unsigned char)(n_grd_p_d_is + 0x80));
             unsigned f;
 
@@ -118,9 +119,9 @@ void Calc_TQ_DIF_P_D_IS(void)
         } else {
             unsigned char g;
 
-            fac_n_grd_is = Get_IP_Byte_3D_Table_DWord_XWord_YByte(IP3D(0x4758), tco, t_ast);
+            fac_n_grd_is = Get_IP_Byte_3D_Table_DWord_XWord_YByte(IP3D(ip3d_fac_n_grd_is__near), tco, t_ast);
             g = Mul_S8_Q7_Sat((unsigned)(int)n_grd_p_d_is, fac_n_grd_is);
-            tq_dif_p_d_is = (int)OFS(Get_IP_Word_3D_Table_DWord_XByte_YWord(IP3D(0x474C), OFS(n_dif_cor),
+            tq_dif_p_d_is = (int)OFS(Get_IP_Word_3D_Table_DWord_XByte_YWord(IP3D(ip3d_p_d_is__near), OFS(n_dif_cor),
                                                                             (unsigned char)(0x80 + g)));
         }
         break;
@@ -245,7 +246,7 @@ void Calc_TQ_DIF_I_IS(void)
             Get_IP_Word_Y_Axis(CAL_AT(ldp_n_dif_cor__tq_i_dt_is), OFS(n_dif_cor));
             tq_add_i_is = (int)OFS(Get_IP_Word_2D_Table(CAL_AT(ip_tq_i_dt_is)));
         } else {
-            tq_add_i_is = (int)OFS(Get_IP_Word_3D_Table_DWord_XByte_YWord(IP3D(0x4764), OFS(n_dif_cor),
+            tq_add_i_is = (int)OFS(Get_IP_Word_3D_Table_DWord_XByte_YWord(IP3D(ip3d_tq_i_is__near), OFS(n_dif_cor),
                                                                           (unsigned char)(n_grd_i_is + 0x80)));
         }
         I_ACC = Sat_Add_S32(I_ACC, (long)((unsigned long)(long)tq_add_i_is << 8));

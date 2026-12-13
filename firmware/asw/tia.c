@@ -203,11 +203,11 @@ static unsigned step(void)
 
     if (((unsigned)tia_st << 8) > c_tco_st_tco_sub_min &&
         Abs_Diff_U16((unsigned)tco_st << 8, (unsigned)tia_st << 8) < c_tia_tco_dif_min_tco_sub) {
-        a = Get_IP_Word_2D_Table_DWord_YWord(IP2D(0x4C46), maf_kgh);
-        return Read_MulDiv_MD(a, Get_IP_Byte_3D_Table_DWord_XWord_YWord(IP3D(0x4C56), WORD, maf_kgh));
+        a = Get_IP_Word_2D_Table_DWord_YWord(IP2D(ip2d_tco_sub_inc_diag_fast__near), maf_kgh);
+        return Read_MulDiv_MD(a, Get_IP_Byte_3D_Table_DWord_XWord_YWord(IP3D(ip3d_fac_tco_sub_inc_fast__near), WORD, maf_kgh));
     }
-    a = Get_IP_Word_2D_Table_DWord_YWord(IP2D(0x4C4E), maf_kgh);
-    return Read_MulDiv_MD(a, Get_IP_Byte_3D_Table_DWord_XWord_YWord(IP3D(0x4C62), WORD, maf_kgh));
+    a = Get_IP_Word_2D_Table_DWord_YWord(IP2D(ip2d_tco_sub_inc_diag_slow__near), maf_kgh);
+    return Read_MulDiv_MD(a, Get_IP_Byte_3D_Table_DWord_XWord_YWord(IP3D(ip3d_fac_tco_sub_inc_slow__near), WORD, maf_kgh));
 }
 
 static _Bool pl_cut(void)

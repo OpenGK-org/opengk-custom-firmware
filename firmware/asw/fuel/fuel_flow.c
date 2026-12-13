@@ -23,6 +23,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "tables.h"
 #include "cal.h"
 #include "rt.h"
 #include "asw/fuel/fuel.h"
@@ -49,7 +50,7 @@ void Calc_TQ_St(void)
 {
     if (TST(lv_ast, 5))
         return;
-    tq_st_1 = Get_IP_Word_3D_Table_DWord_XByte_YWord(IP3D(0x4686), n_dif_st + 0x8000U, tco) - 0x8000U;
+    tq_st_1 = Get_IP_Word_3D_Table_DWord_XByte_YWord(IP3D(ip3d_tq_st__near), n_dif_st + 0x8000U, tco) - 0x8000U;
     if (tq_st_1 >= tq_st)
         tq_st = tq_st_1;
     else

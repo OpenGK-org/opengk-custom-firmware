@@ -15,6 +15,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "tables.h"
 #include "cal.h"
 #include "rt.h"
 #include "asw/is/is.h"
@@ -81,7 +82,7 @@ static unsigned creep(unsigned base)
 {
     if (vs <= c_vs_min_crp)
         return base;
-    return Sat_Sub_U16(base, Get_IP_Word_3D_Table_DWord_XByte_YByte(IP3D(0x4A52), tco, tco_st));
+    return Sat_Sub_U16(base, Get_IP_Word_3D_Table_DWord_XByte_YByte(IP3D(ip3d_n_sp_ofs_vs_mt__near), tco, tco_st));
 }
 
 /* the selection with the catalyst-heating additions */
@@ -94,7 +95,7 @@ static unsigned sel_ch(unsigned base)
 
 static unsigned ramp_rate_dif(void)
 {
-    return Get_IP_Byte_2D_Table_DWord_YWord(IP2D(0x4A4A), n_sp_is_dif + 0x8000U);
+    return Get_IP_Byte_2D_Table_DWord_YWord(IP2D(ip2d_n_sp_lgrd__near), n_sp_is_dif + 0x8000U);
 }
 
 void Calc_N_SP_IS_Sel(void)
@@ -129,9 +130,9 @@ void Calc_N_SP_IS_Sel(void)
     if (!TST(puls, 5))
         W(n_sp_is_add_vb) = 0;
     else if (!TST(abs_def, 2))
-        W(n_sp_is_add_vb) = Get_IP_Word_2D_Table_DWord_YByte(IP2D(0x4A42), vb_mmv) >> 2;
+        W(n_sp_is_add_vb) = Get_IP_Word_2D_Table_DWord_YByte(IP2D(ip2d_n_sp_add_vb_min_vb__near), vb_mmv) >> 2;
     else if (vs < c_dri_vs_min_vb)
-        W(n_sp_is_add_vb) = Get_IP_Word_2D_Table_DWord_YByte(IP2D(0x4A3A), vb_mmv) >> 2;
+        W(n_sp_is_add_vb) = Get_IP_Word_2D_Table_DWord_YByte(IP2D(ip2d_dri_n_sp_add_min_vb__near), vb_mmv) >> 2;
     else
         W(n_sp_is_add_vb) = 0;
     if (vs != 0 && !TST(lv_cam_err, 8))
@@ -240,7 +241,7 @@ void Calc_N_SP_Add_Cat(void)
     Get_IP_Byte_Y_Axis(CAL_AT(ldpm_tco__n_sp_add_cat), tco);
     Get_IP_Word_X_Axis(CAL_AT(ldpm_amp__n_sp_add_cat), amp);
     W(n_sp_is_add_ch1) = Get_IP_Word_3D_Table(CAL_AT(ip_n_sp_add_cat_at_dri));
-    k = Get_IP_Byte_2D_Table_DWord_YWord(IP2D(0x4A32), t_ast);
+    k = Get_IP_Byte_2D_Table_DWord_YWord(IP2D(ip2d_fac_n_sp_add_cat__near), t_ast);
     W(n_sp_is_add_ch0) = Read_MulDiv_MD(Get_IP_Word_3D_Table(CAL_AT(ip_n_sp_add_cat_at)), k);
     W(n_sp_is_add_conv) = Read_MulDiv_MD(Get_IP_Word_3D_Table(CAL_AT(ip_n_sp_add_cat_mt)), k);
 }

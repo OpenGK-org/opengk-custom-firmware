@@ -6,12 +6,13 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "tables.h"
 #include "cal.h"
 #include "rt.h"
 #include "asw/ivvt/ivvt.h"
 #include "bits.h"
 
-#define IP_FAC_VVT_1 IP2D(0x4A0A)     /* over vo_1, not interpolated */
+#define IP_FAC_VVT_1 IP2D(ip2d_fac_vvt__near)     /* over vo_1, not interpolated */
 
 /* the cam position (modulo 3C0H) plus its reference correction and the
    speed's correction (offset 8000H, saturated), less 809FH (not below 0),

@@ -53,6 +53,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "tables.h"
 #include "cal.h"
 #include "rt.h"
 #include "asw/asw.h"
@@ -470,7 +471,7 @@ void _near DiagCP_St5(void)
         return;
     }
     diagcp_mdl_bas = Calc_DiagCP_Scale(tot_dif_sig_bas);
-    diagcp_mdl_estim = Get_IP_Word_3D_Table_DWord_XByte_YWord(IP3D(0x502E), diagcp_mdl_bas, tam);
+    diagcp_mdl_estim = Get_IP_Word_3D_Table_DWord_XByte_YWord(IP3D(ip3d_diagcp_mdl_estim__near), diagcp_mdl_bas, tam);
     if (intr_state_diagcp & 4) {
         DiagCP_SetFaultState(0);
         return;
@@ -554,8 +555,8 @@ static void evac_grd(void)
     a = Div_S32_S16_Round((long)dtp_dif_cor_sword * 8, c_t_1_diagcp);
     b = Div_S32_S16_Round((long)dtp_dif_act_grd_diagcp * 16, (int)t_dtp_grd_diagcp);
     dtp_grd = Sat_Sub_S16(b, a);
-    f = Get_IP_Byte_2D_Table_DWord_YWord(IP2D(0x5042), diagcp_mdl_bas);
-    g = Get_IP_Byte_2D_Table_DWord_YWord(IP2D(0x503A), (unsigned)dtp_grd + 0x8000U);
+    f = Get_IP_Byte_2D_Table_DWord_YWord(IP2D(ip2d_fac_diagcp_vol__near), diagcp_mdl_bas);
+    g = Get_IP_Byte_2D_Table_DWord_YWord(IP2D(ip2d_diagcp_vol__near), (unsigned)dtp_grd + 0x8000U);
     diagcp_vol = (unsigned char)Mul_S16_Q7_Sat(g, f);
     maf_mmv_diagcp = Interp_U16(maf_mmv_diagcp, maf_word, (unsigned)c_maf_mmv_crlc_diagcp << 8);
     if (Abs_Diff_U16(maf_mmv_diagcp, maf_word) >= c_maf_mmv_diagcp) {
@@ -881,7 +882,7 @@ void _near DiagCP_VapCheck_Fault(void)
             unsigned sp;
 
             t_vap_chk++;
-            sp = Get_IP_Word_2D_Table_DWord_YByte(IP2D(0x504A), diagcp_vol_cor);
+            sp = Get_IP_Word_2D_Table_DWord_YByte(IP2D(ip2d_maf_cps_sp_vap_chk__near), diagcp_vol_cor);
             if (sp > flow_sp_cps_vap_chk)
                 flow_sp_cps_vap_chk = Sat_Add_U16_FFFF(flow_sp_cps_vap_chk, c_maf_cps_sp_inc_vap_chk);
             else
@@ -901,7 +902,7 @@ void _near DiagCP_VapCheck_Fault(void)
 
             cl_vap_chk = r < c_cl_max_cp ? r : c_cl_max_cp;
         }
-        k = Get_IP_Word_3D_Table_DWord_XByte_YByte(IP3D(0x5052), n_32, ZS_U8(maf_word_byte_1_));
+        k = Get_IP_Word_3D_Table_DWord_XByte_YByte(IP3D(ip3d_cl_crlc_ramp_open_vap_chk__near), n_32, ZS_U8(maf_word_byte_1_));
         cl_mmv_vap_chk = Interp_U16(cl_mmv_vap_chk, cl_vap_chk, k);
         if (t_dtp_grd_vap_chk == 0) {
             cl_mmv_vap_chk_grd = Sat_Sub_U16(cl_vap_chk, cl_vap_chk_tmp);

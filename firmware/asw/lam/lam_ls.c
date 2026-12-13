@@ -12,6 +12,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "tables.h"
 #include "cal.h"
 #include "rt.h"
 #include "asw/asw.h"
@@ -75,7 +76,7 @@ void CanPurge_Set_Close_4(void)
     _putbit(0, lv_cp_set_close, 11);
     ZS_U16(tmr_lsh_up_ready) = 1;
     _putbit(0, lv_cp_set_close, 13);
-    ZS_U16(tmr_ls_tco_st) = Get_IP_Word_2D_Table_DWord_YByte(IP2D(0x4FEE), tco_st);
+    ZS_U16(tmr_ls_tco_st) = Get_IP_Word_2D_Table_DWord_YByte(IP2D(ip2d_t_min_ls__near), tco_st);
     _putbit(0, lv_cp_set_close, 12);
 }
 

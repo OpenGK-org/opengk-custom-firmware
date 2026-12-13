@@ -6,6 +6,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "tables.h"
 #include "cal.h"
 #include "rt.h"
 #include "asw/asw.h"
@@ -43,7 +44,7 @@ void Calc_ACP(void)
     if (v_acp_mes > c_acp_max_diag || v_acp_mes < c_acp_min_diag)
         acp = 0;
     else
-        acp = Get_IP_Byte_2D_Table_DWord_YWord(IP2D(0x469E), v_acp_mes);
+        acp = Get_IP_Byte_2D_Table_DWord_YWord(IP2D(ip2d_acp__near), v_acp_mes);
 
     d = prev < acp ? (unsigned char)Sat_Sub_U8(acp, prev)
                    : (unsigned char)Sat_Sub_U8(prev, acp);

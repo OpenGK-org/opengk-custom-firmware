@@ -9,6 +9,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "tables.h"
 #include "cal.h"
 #include "rt.h"
 #include "asw/comm/comm.h"
@@ -80,9 +81,9 @@ void Diag_Thermostat(void)
         if (tco_mes >= c_tco_wup_min_th_diag)
             judge_vs_min();
         else if (puc_perc_th_diag > c_puc_perc_max_th_diag ||
-                 Get_IP_Byte_2D_Table_DWord_YByte(IP2D(0x47FC), tia_min_th_diag) < load_min_perc_th_diag ||
+                 Get_IP_Byte_2D_Table_DWord_YByte(IP2D(ip2d_load_min_perc_max_th_diag__near), tia_min_th_diag) < load_min_perc_th_diag ||
                  vs_max_perc_th_diag > c_vs_max_perc_max_th_diag ||
-                 Get_IP_Byte_2D_Table_DWord_YByte(IP2D(0x47F4), tia_min_th_diag) < vs_min_perc_th_diag ||
+                 Get_IP_Byte_2D_Table_DWord_YByte(IP2D(ip2d_vs_min_perc_max_th_diag__near), tia_min_th_diag) < vs_min_perc_th_diag ||
                  tia_de_th_diag < c_tia_de_max_th_diag || tia_min_th_diag < c_tia_st_min_th_diag ||
                  TST(m, 9))
             _putbit(1, m, 7);

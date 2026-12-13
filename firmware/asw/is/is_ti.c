@@ -4,6 +4,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "tables.h"
 #include "cal.h"
 #include "rt.h"
 #include "asw/is/is.h"
@@ -11,8 +12,8 @@
 
 #define st ZS_S8(st_ti_is)        /* the filtered correction */
 
-#define IP_TI_IS_COLD IP3D(0x4844)  /* over n_dif_cor, tq_add_ch (offset 8000H) */
-#define IP_TI_IS_WARM IP3D(0x4850)
+#define IP_TI_IS_COLD IP3D(ip3d_ti_is_1__near)  /* over n_dif_cor, tq_add_ch (offset 8000H) */
+#define IP_TI_IS_WARM IP3D(ip3d_ti_is_2__near)
 
 void Reset_TI_IS(void)
 {

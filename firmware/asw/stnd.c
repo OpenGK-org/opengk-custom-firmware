@@ -10,6 +10,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "tables.h"
 #include "cal.h"
 #include "rt.h"
 #include "nvm.h"
@@ -38,7 +39,7 @@ void Calc_Ratio_TQI_Bas_Stnd(void)
     r1 = q > 0xFF ? 0xFF : (unsigned char)q;
     d = (unsigned char)Sat_Sub_U8(iga_ref, iga_bas);
     ZS_U8(iga_dif_ref_bas) = d;
-    eff_iga_bas = Get_IP_Word_2D_Table_DWord_YByte(IP2D(0x4BC6), d);
+    eff_iga_bas = Get_IP_Word_2D_Table_DWord_YByte(IP2D(ip2d_ipm_eff_iga_3__near), d);
     q = ratio(eff_iga_bas_cor, eff_iga_bas);
     r2_inter = q > 0xFF ? 0xFF : (q & 0xFF);
     if (tco > c_tco_min_ratio_tqi_bas_max_stnd && n_32 > c_n_min_ratio_tqi_bas_max_stnd &&

@@ -3,17 +3,18 @@
  * registers afterwards (tools/callers.py).
  */
 #include "zone_syms.h"
+#include "tables.h"
 #include "rt.h"
 #include "asw/asw.h"
 #include "bits.h"
 
 /* the maps and curves (descriptors in page 28H) */
-#define IP_OPG_ST_ABS   IP3D(0x4804)    /* over n_eng, tco: with abs_def bit 4 */
-#define IP_OPG_ST       IP3D(0x4810)    /* the same without */
-#define IP_FAC_AMP      IP3D(0x482C)    /* over n_eng, amp */
-#define IP_FAC_TIA      IP2D(0x4824)    /* over tia */
-#define IP_OPG_PV       IP2D(0x481C)    /* over pv_av */
-#define IP_OPG_SP_ST    IP3D(0x4838)    /* over n_eng, opg_rel_st */
+#define IP_OPG_ST_ABS   IP3D(ip3d_opg_rel_st_isa_at__near)    /* over n_eng, tco: with abs_def bit 4 */
+#define IP_OPG_ST       IP3D(ip3d_opg_rel_st_isa_mt__near)    /* the same without */
+#define IP_FAC_AMP      IP3D(ip3d_fac_amp_opg_st_isa__near)    /* over n_eng, amp */
+#define IP_FAC_TIA      IP2D(ip2d_fac_tia_opg_st_isa__near)    /* over tia */
+#define IP_OPG_PV       IP2D(ip2d_opg_rel_st_isa_pv__near)    /* over pv_av */
+#define IP_OPG_SP_ST    IP3D(ip3d_opg_sp_st_isa__near)    /* over n_eng, opg_rel_st */
 
 void Set_opg_sp_st_isa(void)
 {

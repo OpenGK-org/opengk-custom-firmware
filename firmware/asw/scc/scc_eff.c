@@ -7,6 +7,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "tables.h"
 #include "cal.h"
 #include "rt.h"
 #include "asw/fuel/fuel.h"
@@ -99,6 +100,6 @@ void Calc_Eff_SCC_Pattern(void)
     if (Sat_Sub_U16(eff_scc_sp, eff_scc_sp_hys) > c_eff_scc_sp_hys ||
         ONE - c_eff_scc_sp_hys <= eff_scc_sp || eff_scc_sp < eff_scc_sp_hys)
         eff_scc_sp_hys = eff_scc_sp;
-    nr_pat_scc = (unsigned char)Get_Byte_2D_Table_DWord_YWord(IP2D(0x4C36), eff_scc_sp_hys);
+    nr_pat_scc = (unsigned char)Get_Byte_2D_Table_DWord_YWord(IP2D(ip2d_nr_pat_scc__near), eff_scc_sp_hys);
     Calc_Inj_Pattern();
 }

@@ -14,6 +14,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "tables.h"
 #include "cal.h"
 #include "rt.h"
 #include "asw/sys/sys.h"
@@ -61,7 +62,7 @@ void Calc_ISA_Opening_Sp(void)
         TRA = U16(opg_sp_st_isa);
         sp = TRA;
     } else if (TST(KNK, 9)) {
-        unsigned step = Get_IP_Word_3D_Table_DWord_XByte_YWord(IP3D(0x49F2), U16(n_eng), tco);
+        unsigned step = Get_IP_Word_3D_Table_DWord_XByte_YWord(IP3D(ip3d_opg_sp_lgrd_st_isa__near), U16(n_eng), tco);
 
         if (Abs_Diff_U16(TRA, MDL) < step || (TST(KNK, 11) && TRA < MDL) || (TST(KNK, 10) && TRA > MDL) ||
             TST(lv_pl, 0)) {
@@ -88,7 +89,7 @@ void Calc_ISA_Opening_Sp(void)
         if (TST(lv_cdn_diag_maf_dif_ch_int, 11))
             sp = TST(lv_ecu_stat, 9) ? c_opg_sp_es_isa : U16(opg_sp_pwl_isa);
         else if (TST(lv_err_tps_det, 5) && !TST(lv_ct, 0))
-            sp = Get_IP_Word_2D_Table_DWord_YWord(IP2D(0x49EA), U16(n_eng));
+            sp = Get_IP_Word_2D_Table_DWord_YWord(IP2D(ip2d_opg_sp_lih_isa__near), U16(n_eng));
         else if (lc_opg_sp_st_isa == 0)
             sp = MDL;
         U16(opg_sp_isa) = Sat_Add_S16_v2(sp, c_opg_ofs_isa_man);
@@ -98,7 +99,7 @@ void Calc_ISA_Opening_Sp(void)
         U16(isapwm_isa) = U16(isapwm_lih);
         sp = U16(opg_av_lih_isa);
     } else {
-        U16(isapwm_isa) = Get_IP_Word_3D_Table_DWord_XByte_YWord(IP3D(0x49FE), U16(opg_sp_isa), vb);
+        U16(isapwm_isa) = Get_IP_Word_3D_Table_DWord_XByte_YWord(IP3D(ip3d_isapwm_isa__near), U16(opg_sp_isa), vb);
         sp = U16(opg_sp_isa);
     }
     outputs(U16(isapwm_isa));

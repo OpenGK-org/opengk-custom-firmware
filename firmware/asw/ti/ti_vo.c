@@ -8,6 +8,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "tables.h"
 #include "cal.h"
 #include "rt.h"
 #include "asw/asw.h"
@@ -22,8 +23,8 @@
 #define tib_acc ZS_U32(tib_int_vo_lo)
 #define fb ZS_S32(ti_vo_fb_lo)
 #define acc ZS_S32(ti_vo_acc_lo)
-#define IP_FAST IP3D(0x48A8)
-#define IP_SLOW IP3D(0x48B4)
+#define IP_FAST IP3D(ip3d_ti_dif_wf_pos_vo_chg__near)
+#define IP_SLOW IP3D(ip3d_ti_dif_wf_neg_vo_chg__near)
 
 static void clear_delays(void)
 {
@@ -44,8 +45,8 @@ void Init_WF_VO(void)
 
 void Calc_Fac_WF_VO(void)
 {
-    fac_tco_st_cor_wf_pos_vo = Get_IP_Word_2D_Table_DWord_YByte(IP2D(0x4880), tco_st);
-    fac_tco_st_cor_wf_neg_vo = Get_IP_Word_2D_Table_DWord_YByte(IP2D(0x4888), tco_st);
+    fac_tco_st_cor_wf_pos_vo = Get_IP_Word_2D_Table_DWord_YByte(IP2D(ip2d_fac_tco_st_cor_wf_pos_vo__near), tco_st);
+    fac_tco_st_cor_wf_neg_vo = Get_IP_Word_2D_Table_DWord_YByte(IP2D(ip2d_fac_tco_st_cor_wf_neg_vo__near), tco_st);
 }
 
 void WallFilm_VO_Comp(void)
@@ -95,7 +96,7 @@ void WallFilm_VO_Comp(void)
     if (!TST(lv_pl, 2))
         tib_acc = Sat_Add_U32(tib_acc, tib);
     tib_int = (unsigned)(tib_acc >> 9);
-    fac_tib_cor = Get_IP_Word_2D_Table_DWord_YWord(IP2D(0x48C0), tib);
+    fac_tib_cor = Get_IP_Word_2D_Table_DWord_YWord(IP2D(ip2d_fac_tib_cor__near), tib);
 
     {
         unsigned fac = TST(carb, 5) ? fac_tco_st_cor_wf_pos_vo : fac_tco_st_cor_wf_neg_vo;
@@ -117,7 +118,7 @@ void WallFilm_VO_Comp(void)
 void Calc_FAC_WF_VO_Fdout(void)
 {
     if (lc_tib_int_fdout_ena == 0)
-        fac_wf_vo_fdout = Get_IP_Byte_3D_Table_DWord_XWord_YByte(IP3D(0x489C), tco, tib);
+        fac_wf_vo_fdout = Get_IP_Byte_3D_Table_DWord_XWord_YByte(IP3D(ip3d_fac_wf_vo_tco_fdout__near), tco, tib);
     else
-        fac_wf_vo_fdout = Get_IP_Byte_3D_Table_DWord_XByte_YWord(IP3D(0x4890), tib_int, tco_st);
+        fac_wf_vo_fdout = Get_IP_Byte_3D_Table_DWord_XByte_YWord(IP3D(ip3d_fac_wf_vo_tib_int_fdout__near), tib_int, tco_st);
 }

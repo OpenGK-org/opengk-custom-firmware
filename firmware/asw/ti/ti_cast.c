@@ -12,6 +12,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "tables.h"
 #include "cal.h"
 #include "rt.h"
 #include "asw/asw.h"
@@ -44,8 +45,8 @@ void Calc_TI_WUP(void)
     Get_IP_Byte_X_Axis(CAL_AT(ldp_tco_fac_alti_ip_ti_fac_wup), tco_st);
     /* the fuel-evaporation share, by coolant and vehicle speed, and speed
        and the manifold pressure's distance to ambient */
-    evap = (unsigned)(mul3(Get_IP_Byte_3D_Table_DWord_XByte_YByte(IP3D(0x4B4A), tco, vo),
-                           Get_IP_Byte_3D_Table_DWord_XWord_YByte(IP3D(0x4B56), n_32, map_amp_dif),
+    evap = (unsigned)(mul3(Get_IP_Byte_3D_Table_DWord_XByte_YByte(IP3D(ip3d_ti_vo_wup__near), tco, vo),
+                           Get_IP_Byte_3D_Table_DWord_XWord_YByte(IP3D(ip3d_fac_ti_vo_wup__near), n_32, map_amp_dif),
                            fac_wf_vo_fdout) >> 14) + 0x80;
 
     /* the warm-up factor of the start (or, with A/C, the other one) */

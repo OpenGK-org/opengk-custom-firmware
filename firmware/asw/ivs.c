@@ -4,15 +4,16 @@
  * (tools/callers.py).
  */
 #include "zone_syms.h"
+#include "tables.h"
 #include "cal.h"
 #include "rt.h"
 #include "asw/asw.h"
 
 #define opg_mdl ZS_U16(opg_mdl_ivs)          /* the filtered opening */
 
-#define IP_PRS_DROP     IP2D(0x45D6)    /* over maf_kgh_sp */
-#define IP_OPG_BAS_ISA  IP3D(0x45E6)    /* over n_eng, ar_red_sp_isa */
-#define IP_OPG_CRLC     IP2D(0x45DE)    /* over maf_ratio_isa, byte */
+#define IP_PRS_DROP     IP2D(ip2d_amp_dec__near)    /* over maf_kgh_sp */
+#define IP_OPG_BAS_ISA  IP3D(ip3d_opg_sp_mdl_bas_isa__near)    /* over n_eng, ar_red_sp_isa */
+#define IP_OPG_CRLC     IP2D(ip2d_crlc_opg_sp_mdl_isa__near)    /* over maf_ratio_isa, byte */
 
 void Reset_IVS_Mdl(void)
 {

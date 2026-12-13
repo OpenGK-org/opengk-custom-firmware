@@ -11,6 +11,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "tables.h"
 #include "cal.h"
 #include "rt.h"
 #include "asw/ivvt/ivvt.h"
@@ -22,8 +23,8 @@ void Set_IVVT_Released(void) __asm__("SET_IVVT_RELEASED");
 #define st_tran ZS_U16(state_ivvt_tran)
 #define is_dly  ZS_U8(ctr_dly_is_ad)
 #define ivvt_dly ZS_U8(ctr_cyc_cam_diag_ivvt)
-#define IP_TOIL_RED  IP2D(0x4528)   /* over n_32 */
-#define IP_F980      IP2D(0x4520)   /* over toil */
+#define IP_TOIL_RED  IP2D(ip2d_toil_max_ivvt__near)   /* over n_32 */
+#define IP_F980      IP2D(ip2d_dly_st_ivvt__near)   /* over toil */
 
 /* lv_ct bit 12: n near its set point for c_dly_is_ad calls; bit 11: the
    coolant in the adaptation window; bit 10: both, with the other

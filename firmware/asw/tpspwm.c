@@ -3,6 +3,7 @@
  * tpspwm.a66. Callers read no registers afterwards (tools/callers.py).
  */
 #include "zone_syms.h"
+#include "tables.h"
 #include "cal.h"
 #include "rt.h"
 #include "asw/asw.h"
@@ -11,7 +12,7 @@
 #define PP2 ZS_SFR16(PP2_F03C)            /* PWM channel 2 period (ESFR) */
 #define PW2 ZS_SFR16(PW2_FE34)            /* PWM channel 2 pulse width */
 
-#define IP_TQ_LOSS_TRANS IP3D(0x4B62)   /* over toil_gb_inter, n_32 */
+#define IP_TQ_LOSS_TRANS IP3D(ip3d_tq_loss_trans_at__near)   /* over toil_gb_inter, n_32 */
 
 /* tpspwm, the duty cycle in 1/10000H: 0 with a cam error (bits 0, 1), E8F5h
    above the wide-open position, CCCh (5 %) at idle (lv_ct bit 0), else

@@ -13,6 +13,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "tables.h"
 #include "cal.h"
 #include "rt.h"
 #include "asw/diag/diag.h"
@@ -293,8 +294,8 @@ void Diag_DTC_CPS(void)
 void Diag_DTC_ISA(void)
 {
     if (TST(lv_ecu_stat, 9) && TST(lv_ecu_stat, 11)) {
-        if (Get_IP_Word_2D_Table_DWord_YByte(IP2D(0x5094), vb) < isapwm_isa
-            && Get_IP_Word_2D_Table_DWord_YByte(IP2D(0x509C), vb) > isapwm_isa) {
+        if (Get_IP_Word_2D_Table_DWord_YByte(IP2D(ip2d_isapwm_min_diag__near), vb) < isapwm_isa
+            && Get_IP_Word_2D_Table_DWord_YByte(IP2D(ip2d_isapwm_max_diag__near), vb) > isapwm_isa) {
             ISA(dbc_isa_1, 8, res_isa_1, 0xD426, 0x576C, c_abc_inc_isa_1, c_abc_max_isa_1, 13, dtc_done_isa_1, 0xDFFF);
             ISA(dbc_isa_2, 10, res_isa_2, 0xD434, 0x5782, c_abc_inc_isa_2, c_abc_max_isa_2, 14, dtc_done_isa_2, 0xBFFF);
         } else {

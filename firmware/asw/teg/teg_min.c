@@ -4,6 +4,7 @@
  * (tools/callers.py).
  */
 #include "zone_syms.h"
+#include "tables.h"
 #include "cal.h"
 #include "rt.h"
 #include "asw/teg/teg.h"
@@ -13,8 +14,8 @@
 #define DIAG_ACTIVE BIT(11)     /* lv_cdn_diag_maf_dif_ch_int */
 
 /* the curves (descriptors in page 28H) */
-#define IP_IGA_DIF_MIN_TEG_BAS IP2D(0x49CE)    /* over teg_dyn_hys */
-#define IP_EFF_IGA_MIN_TEG     IP2D(0x49D6)    /* over iga_dif_min_teg */
+#define IP_IGA_DIF_MIN_TEG_BAS IP2D(ip2d_iga_dif_min_teg__near)    /* over teg_dyn_hys */
+#define IP_EFF_IGA_MIN_TEG     IP2D(ip2d_ipm_eff_iga_2__near)    /* over iga_dif_min_teg */
 
 void Reset_iga_min_teg(void)
 {

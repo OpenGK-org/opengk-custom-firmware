@@ -11,6 +11,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "tables.h"
 #include "cal.h"
 #include "rt.h"
 #include "asw/iga/iga.h"
@@ -20,8 +21,8 @@
 #define inh_dly ZS_U8(ctr_inh_igc_dly)
 #define knk_fac ZS_U8(iga_tra_fac)
 #define knk_cyc ZS_U8(ctr_iga_cycnr_tra_knk)
-#define IP_IGA_DIF_SP IP2D(0x49BA)  /* over eff_iga_sp */
-#define IP_TQI_REF    IP3D(0x49C2)  /* over n_32, maf_tqi_ref */
+#define IP_IGA_DIF_SP IP2D(ip2d_iga_dif_sp__near)  /* over eff_iga_sp */
+#define IP_TQI_REF    IP3D(ip3d_tqi_ref_4__near)  /* over n_32, maf_tqi_ref */
 
 void Reset_ign_mpl_crk_max(void)
 {

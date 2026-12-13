@@ -11,6 +11,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "tables.h"
 #include "cal.h"
 #include "rt.h"
 #include "asw/asw.h"
@@ -19,7 +20,7 @@
 void Nop_BL_Hook(void) __asm__("NOP_BL_HOOK");
 
 #define cle_req ZS_U8(cle_req_ivvt)
-#define IP_PWM_CLE IP2D(0x45A8)     /* over ctr_step_cle_slv_ivvt */
+#define IP_PWM_CLE IP2D(ip2d_ivvtpwm_cle_slv__near)     /* over ctr_step_cle_slv_ivvt */
 
 void Set_ctr_cyc_cle_slv_ivvt(void)
 {

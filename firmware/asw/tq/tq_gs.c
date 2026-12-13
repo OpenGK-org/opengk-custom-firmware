@@ -8,17 +8,18 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "tables.h"
 #include "cal.h"
 #include "rt.h"
 #include "asw/tq/tq.h"
 #include "bits.h"
 
 /* descriptors in page 28H */
-#define IP_FAC_N_DIF_IS  IP2D(0x4B6E)   /* over n_sp_is_ratio */
-#define IP_TQI_MIN_PU    IP3D(0x4B76)   /* over n_32, tco */
-#define IP_TQI_MIN_AMP   IP2D(0x4B82)   /* over amp */
-#define IP_TQI_GS_DEC    IP3D(0x4B8A)   /* over n_32, maf_word_byte_1_ */
-#define IP_TQI_GS_DEC_ASR IP3D(0x4B96)
+#define IP_FAC_N_DIF_IS  IP2D(ip2d_fac_n_dif_is__near)   /* over n_sp_is_ratio */
+#define IP_TQI_MIN_PU    IP3D(ip3d_tqi_min_req_pu__near)   /* over n_32, tco */
+#define IP_TQI_MIN_AMP   IP2D(ip2d_tqi_min_req_pu_ofs_amp__near)   /* over amp */
+#define IP_TQI_GS_DEC    IP3D(ip3d_tqi_gs_min_fast_dec__near)   /* over n_32, maf_word_byte_1_ */
+#define IP_TQI_GS_DEC_ASR IP3D(ip3d_tqi_gs_min_fast_dec_esp__near)
 
 #define tq_ctr ZS_U8(div_tq_min_clu)
 

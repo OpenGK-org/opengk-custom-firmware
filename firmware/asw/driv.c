@@ -9,6 +9,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "tables.h"
 #include "cal.h"
 #include "rt.h"
 #include "asw/asw.h"
@@ -17,12 +18,12 @@
 #define tmag_idx ZS_U8(tmag_ivvt_idx)
 
 /* descriptors in page 28H */
-#define IP_TMAG_IVVT       IP3D(0x45F2)  /* over toil, tco */
-#define IP_FAC_DRIV_PAS    IP3D(0x45FE)  /* over n_fil_driv, pv_av_h */
-#define IP_FAC_DRIV_ACT    IP3D(0x460A)  /* over n_eng, pv_av_h */
-#define IP_FAC_DRIV_AT     IP3D(0x4616)  /* over n_eng, pv_av_h */
-#define IP_TQI_MIN_MAF     IP3D(0x4622)  /* over n_32, maf_min_cor */
-#define IP_TQI_REF_MAX     IP3D(0x462E)  /* over n_32, maf_max_cor */
+#define IP_TMAG_IVVT       IP3D(ip3d_tmag_ivvt__near)  /* over toil, tco */
+#define IP_FAC_DRIV_PAS    IP3D(ip3d_fac_tq_req_driv_pas__near)  /* over n_fil_driv, pv_av_h */
+#define IP_FAC_DRIV_ACT    IP3D(ip3d_fac_tq_req_driv_act__near)  /* over n_eng, pv_av_h */
+#define IP_FAC_DRIV_AT     IP3D(ip3d_fac_tq_req_driv_at__near)  /* over n_eng, pv_av_h */
+#define IP_TQI_MIN_MAF     IP3D(ip3d_tqi_ref__near)  /* over n_32, maf_min_cor */
+#define IP_TQI_REF_MAX     IP3D(ip3d_tqi_ref_2__near)  /* over n_32, maf_max_cor */
 
 void Calc_TMag_IVVT(void)
 {

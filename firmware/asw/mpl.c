@@ -4,6 +4,7 @@
  * (tools/callers.py).
  */
 #include "zone_syms.h"
+#include "tables.h"
 #include "cal.h"
 #include "rt.h"
 #include "asw/asw.h"
@@ -12,8 +13,8 @@
 #define NR_IS ZS_U8(nr_mpl_is)
 #define NR_ST ZS_U8(nr_mpl_st)
 
-#define IP_TD_BAS  IP3D(0x450C)     /* over vb, n_32 */
-#define IP_TD_MPL  IP2D(0x4518)     /* over vb */
+#define IP_TD_BAS  IP3D(ip3d_td__near)     /* over vb, n_32 */
+#define IP_TD_MPL  IP2D(ip2d_td_mpl__near)     /* over vb */
 
 /* a dwell time in timer ticks: t * 6000H >> 15, bits 0-15 (the assembly
    saturated above 15553H, which a word never is) */

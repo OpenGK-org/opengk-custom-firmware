@@ -13,16 +13,17 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "tables.h"
 #include "cal.h"
 #include "rt.h"
 #include "asw/tqi/tqi.h"
 #include "bits.h"
 
 #define asr lv_asr_act
-#define IP_TQI_MIN_PU  IP3D(0x4BA2)     /* over n_32, tco */
-#define IP_TQI_ADD_PUC IP2D(0x4BAE)     /* over n_32 */
-#define IP_TQI_MIN_AMP IP2D(0x4BB6)     /* over amp */
-#define IP_MSR_CAN_THD IP2D(0x4BBE)     /* over n_32 */
+#define IP_TQI_MIN_PU  IP3D(ip3d_tqi_min_pu__near)     /* over n_32, tco */
+#define IP_TQI_ADD_PUC IP2D(ip2d_tqi_add_puc__near)     /* over n_32 */
+#define IP_TQI_MIN_AMP IP2D(ip2d_tqi_min_pu_ofs_amp__near)     /* over amp */
+#define IP_MSR_CAN_THD IP2D(ip2d_tqi_msr_can_max__near)     /* over n_32 */
 
 static inline __attribute__((always_inline)) int ofs(unsigned v)
 {

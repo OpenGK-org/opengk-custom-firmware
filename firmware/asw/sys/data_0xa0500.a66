@@ -11,6 +11,48 @@ $INCLUDE (REG167.INC)
 $INCLUDE (zone_syms.inc)
 $INCLUDE (boot_syms.inc)
 ; the tables the C reads (firmware/inc/tables.inc)
+PUBLIC  ip3d_td, ip2d_td_mpl, ip2d_dly_st_ivvt, ip2d_toil_max_ivvt
+PUBLIC  ip2d_pv_av_fl_ivvt, ip2d_cmb_ivvt, ip3d_cam_sp_afs_lgrd, ip3d_cyc_min_adh_ivvt
+PUBLIC  ip2d_ivvthpwm_adh, ip3d_ivvthpwm_ad_chg, ip2d_ivvthpwm_cor_drift_ad, ip2d_cyc_min_drift_ad_ivvt
+PUBLIC  ip2d_ivvtpwm_cle_slv, ip2d_fac_tmag_ivvtpwm, ip2d_n_grd_thd, ip2d_pv_av_tps_av
+PUBLIC  ip2d_amp_dec, ip2d_crlc_opg_sp_mdl_isa, ip3d_opg_sp_mdl_bas_isa, ip3d_tmag_ivvt
+PUBLIC  ip3d_fac_tq_req_driv_pas, ip3d_fac_tq_req_driv_act, ip3d_fac_tq_req_driv_at, ip3d_tqi_ref
+PUBLIC  ip3d_tqi_ref_2, ip3d_maf_sp, ip3d_tqi_ref_3, ip3d_maf_sp_2
+PUBLIC  ip3d_tqfr_add, ip2d_tqfr_st, ip2d_tqfr_dec_st, ip3d_tq_loss_lim
+PUBLIC  ip3d_tq_st, ip2d_acp, ip3d_iga_bas_amp_cor, ip3d_iga_bas_ofs_ivvt
+PUBLIC  ip2d_iga_bas_fac_ivvt, ip3d_iga_ref_ofs_ivvt, ip2d_iga_ref_fac_ivvt, ip3d_p_d_dt_is
+PUBLIC  ip3d_p_d_is, ip3d_fac_n_grd_is, ip3d_tq_i_is, ip2d_sum_cam_ad_ivvt
+PUBLIC  ip3d_fac_cam_sp_add_ch_pl_ivvt, ip2d_pv_av_fl_ivvt_2, ip3d_pq_stat, ip3d_ar_red_isa
+PUBLIC  ip2d_vs_min_perc_max_th_diag, ip2d_load_min_perc_max_th_diag, ip3d_opg_rel_st_isa_at, ip3d_opg_rel_st_isa_mt
+PUBLIC  ip2d_opg_rel_st_isa_pv, ip2d_fac_tia_opg_st_isa, ip3d_fac_amp_opg_st_isa, ip3d_opg_sp_st_isa
+PUBLIC  ip3d_ti_is_1, ip3d_ti_is_2, ip2d_toil_mdl_dif_min_diag, ip2d_toil_mes_dif_min_diag
+PUBLIC  ip2d_fac_t_tra, ip3d_fac_tq_add_cor_ch, ip2d_fac_tco_st_cor_wf_pos_vo, ip2d_fac_tco_st_cor_wf_neg_vo
+PUBLIC  ip3d_fac_wf_vo_tib_int_fdout, ip3d_fac_wf_vo_tco_fdout, ip3d_ti_dif_wf_pos_vo_chg, ip3d_ti_dif_wf_neg_vo_chg
+PUBLIC  ip2d_fac_tib_cor, ip3d_n_dif_ref_lpf_aj_min, ip2d_n_dif_ref_lpf_aj_max, ip3d_n_gear_shift_ofs
+PUBLIC  ip2d_gr_mt, ip2d_gr_mt_rng_1, ip2d_gr_mt_rng_2, ip3d_crlc_n_vs_ratio_fil
+PUBLIC  ip2d_ipm_eff_iga, ip2d_iga_lgrd_ast, ip3d_iga_dif_min_bas, ip3d_iga_dif_min
+PUBLIC  ip2d_fac_iga_dif_min, ip2d_iga_dif_sp, ip3d_tqi_ref_4, ip2d_iga_dif_min_teg
+PUBLIC  ip2d_ipm_eff_iga_2, ip2d_opg_sp_lih_isa, ip3d_opg_sp_lgrd_st_isa, ip3d_isapwm_isa
+PUBLIC  ip2d_fac_vvt, ip2d_rev_nr_clc_ivvt, ip3d_ar_red_isa_2, ip3d_ar_red_thr
+PUBLIC  ip2d_fac_n_sp_add_cat, ip2d_dri_n_sp_add_min_vb, ip2d_n_sp_add_vb_min_vb, ip2d_n_sp_lgrd
+PUBLIC  ip3d_n_sp_ofs_vs_mt, ip3d_int_teg, ip3d_int_teg_thd, ip2d_ctr_cold_st
+PUBLIC  ip3d_ipm_teg_1, ip2d_ipm_add_teg_iga, ip2d_fac_lamb_teg, ip2d_fac_scc_teg
+PUBLIC  ip2d_add_teg_stat_scc, ip2d_fac_vs_teg_1, ip2d_crlc_teg_inc_1, ip2d_crlc_teg_dec_1
+PUBLIC  ip2d_teg_subt_st, ip2d_dec_teg_subt, ip3d_int_teg_cat_down_thd, ip3d_add_teg_exo
+PUBLIC  ip2d_crlc_teg_down_inc_1, ip2d_crlc_teg_down_dec_1, ip2d_teg_down_subt_st, ip2d_dec_teg_down_subt
+PUBLIC  ip3d_teg_s_1, ip2d_crlc_teg_inc_s_1, ip2d_crlc_teg_dec_s_1, ip3d_add_teg_exo_s
+PUBLIC  ip3d_ti_vo_wup, ip3d_fac_ti_vo_wup, ip3d_tq_loss_trans_at, ip2d_fac_n_dif_is
+PUBLIC  ip3d_tqi_min_req_pu, ip2d_tqi_min_req_pu_ofs_amp, ip3d_tqi_gs_min_fast_dec, ip3d_tqi_gs_min_fast_dec_esp
+PUBLIC  ip3d_tqi_min_pu, ip2d_tqi_add_puc, ip2d_tqi_min_pu_ofs_amp, ip2d_tqi_msr_can_max
+PUBLIC  ip2d_ipm_eff_iga_3, ip3d_fac_tq_aj, ip2d_n_dif_aj_thd_ac_mt, ip2d_n_dif_aj_thd_deacc_mt
+PUBLIC  ip2d_n_dif_aj_thd_ac_at, ip2d_n_dif_aj_thd_deacc_at, ip3d_tq_add_ch, ip3d_fac_tq_add_ch
+PUBLIC  ip3d_tq_add_ch_is, ip3d_n_tur_conv, ip3d_fac_tq_conv_tra, ip2d_nr_pat_scc
+PUBLIC  ip2d_accin_dly_st, ip2d_tco_sub_inc_diag_fast, ip2d_tco_sub_inc_diag_slow, ip3d_fac_tco_sub_inc_fast
+PUBLIC  ip3d_fac_tco_sub_inc_slow, ip2d_t_min_ls, ip3d_maf_kgh_mes_fac, ip2d_fac_maf_trim_cor
+PUBLIC  ip2d_tps_seg_maf_max, ip2d_maf_tps_plaus_diag_2, ip3d_opg_sp_lim_isa, ip2d_maf_mdl_dif_opg_lim_isa
+PUBLIC  ip3d_diagcp_mdl_estim, ip2d_diagcp_vol, ip2d_fac_diagcp_vol, ip2d_maf_cps_sp_vap_chk
+PUBLIC  ip3d_cl_crlc_ramp_open_vap_chk, ip2d_isapwm_min_diag, ip2d_isapwm_max_diag, ip3d_on_cfa_es
+PUBLIC  ip3d_tq_add_ch_is_2, ip2d_soi_ast
 PUBLIC  rbm_mon_tab, ip3d_cam_meas_max, ip2d_tia_spread_max, ip2d_tia_t_is, ccp_id_blocks, ccp_id_blocks_2
 PUBLIC  ccp_regions_1, ccp_regions_0, ccp_crc16_tab, ccp_odt_tab, ccp_resume_regions, ccp_daq_list_ids
 PUBLIC  can1_obj_template, dtc_desc, obd_grp_dtc_ids, kwp_lid_ptr_tab, kwp_lid_len_tab, iv_mask_tab
@@ -541,35 +583,47 @@ EXTERN  tco_sub_St2_IS2_Deb:NEAR, tco_sub_St3_Hold:NEAR, tco_sub_St4_PUC_Wait:NE
 S_A0500 SECTION CODE AT 0A0500H
 
         DB      014H,032H,050H,06EH,000H,000H,000H,001H,000H,001H,001H,001H
+ip3d_td:
         DW      POF ip_td__vb__n_32, PAG ip_td__vb__n_32          ; 0xA050C
         DW      POF ldpm_vb_1, PAG ldpm_vb_1          ; 0xA0510
         DW      POF ldp_n_32_ip_td, PAG ldp_n_32_ip_td          ; 0xA0514
+ip2d_td_mpl:
         DW      POF ip_td_mpl__vb, PAG ip_td_mpl__vb          ; 0xA0518
         DW      POF ldpm_vb_1, PAG ldpm_vb_1          ; 0xA051C
+ip2d_dly_st_ivvt:
         DW      POF id_dly_st_ivvt, PAG id_dly_st_ivvt          ; 0xA0520
         DW      POF ldpm_toil_2_ivvt, PAG ldpm_toil_2_ivvt          ; 0xA0524
+ip2d_toil_max_ivvt:
         DW      POF ip_toil_max_ivvt, PAG ip_toil_max_ivvt          ; 0xA0528
         DW      POF ldpm_n_32_3_ivvt, PAG ldpm_n_32_3_ivvt          ; 0xA052C
+ip2d_pv_av_fl_ivvt:
         DW      POF id_pv_av_fl_ivvt, PAG id_pv_av_fl_ivvt          ; 0xA0530
         DW      POF ldpm_n_1_ivvt, PAG ldpm_n_1_ivvt          ; 0xA0534
+ip2d_cmb_ivvt:
         DW      POF id_cmb_ivvt, PAG id_cmb_ivvt          ; 0xA0538
         DW      POF ldp_state_cmb_ctl_id_cmb_ivvt, PAG ldp_state_cmb_ctl_id_cmb_ivvt          ; 0xA053C
+ip3d_cam_sp_afs_lgrd:
         DW      POF id_cam_sp_afs_lgrd, PAG id_cam_sp_afs_lgrd          ; 0xA0540
         DW      POF ldpm_n_1_ivvt, PAG ldpm_n_1_ivvt          ; 0xA0544
         DW      POF ldp_maf_ivvt_grd, PAG ldp_maf_ivvt_grd          ; 0xA0548
         DB      02EH,001H,035H,001H
         DW      POF ip_ivvthpwm_adh_cyc_in, PAG ip_ivvthpwm_adh_cyc_in          ; 0xA0550
+ip3d_cyc_min_adh_ivvt:
         DW      POF ip_cyc_min_adh_ivvt, PAG ip_cyc_min_adh_ivvt          ; 0xA0554
         DW      POF ldpm_n_32_1_ivvt, PAG ldpm_n_32_1_ivvt          ; 0xA0558
         DW      POF ldpm_toil_3_ivvt, PAG ldpm_toil_3_ivvt          ; 0xA055C
+ip2d_ivvthpwm_adh:
         DW      POF ip_ivvthpwm_adh, PAG ip_ivvthpwm_adh          ; 0xA0560
         DW      POF ldpm_cam_dif_ivvt, PAG ldpm_cam_dif_ivvt          ; 0xA0564
+ip3d_ivvthpwm_ad_chg:
         DW      POF ip_ivvthpwm_ad_chg, PAG ip_ivvthpwm_ad_chg          ; 0xA0568
         DW      POF ldpm_cam_mdl_dif_ivvt, PAG ldpm_cam_mdl_dif_ivvt          ; 0xA056C
         DW      POF ldpm_toil_3_ivvt, PAG ldpm_toil_3_ivvt          ; 0xA0570
         DB      02EH,001H,01CH,001H
+ip2d_ivvthpwm_cor_drift_ad:
         DW      POF id_ivvthpwm_cor_drift_ad, PAG id_ivvthpwm_cor_drift_ad          ; 0xA0578
         DW      POF ldp_vel_drift_ip_ivvthpwm_cor, PAG ldp_vel_drift_ip_ivvthpwm_cor          ; 0xA057C
+ip2d_cyc_min_drift_ad_ivvt:
         DW      POF ip_cyc_min_drift_ad_ivvt, PAG ip_cyc_min_drift_ad_ivvt          ; 0xA0580
         DW      POF ldpm_n_32_1_ivvt, PAG ldpm_n_32_1_ivvt          ; 0xA0584
         DB      02EH,001H,035H,001H
@@ -580,59 +634,80 @@ S_A0500 SECTION CODE AT 0A0500H
         DW      POF ip_t_fac_adc_ivvt_in, PAG ip_t_fac_adc_ivvt_in          ; 0xA059C
         DW      POF ip_t_sum_min_ivvt_in, PAG ip_t_sum_min_ivvt_in          ; 0xA05A0
         DW      POF ip_t_add_imp_ivvt_in, PAG ip_t_add_imp_ivvt_in          ; 0xA05A4
+ip2d_ivvtpwm_cle_slv:
         DW      POF id_ivvtpwm_cle_slv, PAG id_ivvtpwm_cle_slv          ; 0xA05A8
         DW      POF ldp_ctr_step_id_ivvtpwm_cle, PAG ldp_ctr_step_id_ivvtpwm_cle          ; 0xA05AC
         DB      02EH,001H,01CH,001H,02EH,001H,035H,001H,0FFH,001H,0FEH,001H,068H,009H
+ip2d_fac_tmag_ivvtpwm:
         DW      POF ip_fac_tmag_ivvtpwm, PAG ip_fac_tmag_ivvtpwm          ; 0xA05BE
         DW      POF ldp_tmag_ivvt_ip_fac_tmag, PAG ldp_tmag_ivvt_ip_fac_tmag          ; 0xA05C2
+ip2d_n_grd_thd:
         DW      POF ip_n_grd_thd__n_32, PAG ip_n_grd_thd__n_32          ; 0xA05C6
         DW      POF ldp_n_n_grd_thd, PAG ldp_n_n_grd_thd          ; 0xA05CA
+ip2d_pv_av_tps_av:
         DW      POF ip_pv_av_tps_av, PAG ip_pv_av_tps_av          ; 0xA05CE
         DW      POF ldp_tps_av_ip_pv_av_tps_av, PAG ldp_tps_av_ip_pv_av_tps_av          ; 0xA05D2
+ip2d_amp_dec:
         DW      POF ip_amp_dec, PAG ip_amp_dec          ; 0xA05D6
         DW      POF ldp_maf_thr_ip_amp_dec, PAG ldp_maf_thr_ip_amp_dec          ; 0xA05DA
+ip2d_crlc_opg_sp_mdl_isa:
         DW      POF ip_crlc_opg_sp_mdl_isa, PAG ip_crlc_opg_sp_mdl_isa          ; 0xA05DE
         DW      POF ldp_maf_ratio_ip_crlc_opg_isa, PAG ldp_maf_ratio_ip_crlc_opg_isa          ; 0xA05E2
+ip3d_opg_sp_mdl_bas_isa:
         DW      POF ip_opg_sp_mdl_bas_isa, PAG ip_opg_sp_mdl_bas_isa          ; 0xA05E6
         DW      POF ldpm_n_ar_red_isa, PAG ldpm_n_ar_red_isa          ; 0xA05EA
         DW      POF ldp_ar_red_sp_isa_ip_opg_sp_isa, PAG ldp_ar_red_sp_isa_ip_opg_sp_isa          ; 0xA05EE
+ip3d_tmag_ivvt:
         DW      POF ip_tmag_ivvt, PAG ip_tmag_ivvt          ; 0xA05F2
         DW      POF ldp_toil_ip_tmag_ivvt, PAG ldp_toil_ip_tmag_ivvt          ; 0xA05F6
         DW      POF ldp_tco_ip_tmag_ivvt, PAG ldp_tco_ip_tmag_ivvt          ; 0xA05FA
+ip3d_fac_tq_req_driv_pas:
         DW      POF ip_fac_tq_req_driv_pas, PAG ip_fac_tq_req_driv_pas          ; 0xA05FE
         DW      POF ldp_n_fil_driv_fac_tq_driv_pas, PAG ldp_n_fil_driv_fac_tq_driv_pas          ; 0xA0602
         DW      POF ldp_pv_av_h_fac_tq_req_driv_pas, PAG ldp_pv_av_h_fac_tq_req_driv_pas          ; 0xA0606
+ip3d_fac_tq_req_driv_act:
         DW      POF ip_fac_tq_req_driv_act, PAG ip_fac_tq_req_driv_act          ; 0xA060A
         DW      POF ldp_n_fac_tq_req_driv_act, PAG ldp_n_fac_tq_req_driv_act          ; 0xA060E
         DW      POF ldp_pv_av_h_fac_tq_req_driv_act, PAG ldp_pv_av_h_fac_tq_req_driv_act          ; 0xA0612
+ip3d_fac_tq_req_driv_at:
         DW      POF ip_fac_tq_req_driv_at, PAG ip_fac_tq_req_driv_at          ; 0xA0616
         DW      POF ldp_n_fac_tq_req_driv_at, PAG ldp_n_fac_tq_req_driv_at          ; 0xA061A
         DW      POF ldp_pv_av_h_fac_tq_req_driv_at, PAG ldp_pv_av_h_fac_tq_req_driv_at          ; 0xA061E
+ip3d_tqi_ref:
         DW      POF ip_tqi_ref, PAG ip_tqi_ref          ; 0xA0622
         DW      POF ldpm_n_32_100, PAG ldpm_n_32_100          ; 0xA0626
         DW      POF ldpm_maf_100, PAG ldpm_maf_100          ; 0xA062A
+ip3d_tqi_ref_2:
         DW      POF ip_tqi_ref, PAG ip_tqi_ref          ; 0xA062E
         DW      POF ldpm_n_32_100, PAG ldpm_n_32_100          ; 0xA0632
         DW      POF ldpm_maf_100, PAG ldpm_maf_100          ; 0xA0636
+ip3d_maf_sp:
         DW      POF ip_maf_sp, PAG ip_maf_sp          ; 0xA063A
         DW      POF ldpm_n_32_100, PAG ldpm_n_32_100          ; 0xA063E
         DW      POF ldp_tqi_sp_maf__maf_sp, PAG ldp_tqi_sp_maf__maf_sp          ; 0xA0642
+ip3d_tqi_ref_3:
         DW      POF ip_tqi_ref, PAG ip_tqi_ref          ; 0xA0646
         DW      POF ldpm_n_32_100, PAG ldpm_n_32_100          ; 0xA064A
         DW      POF ldpm_maf_100, PAG ldpm_maf_100          ; 0xA064E
+ip3d_maf_sp_2:
         DW      POF ip_maf_sp, PAG ip_maf_sp          ; 0xA0652
         DW      POF ldpm_n_32_100, PAG ldpm_n_32_100          ; 0xA0656
         DW      POF ldp_tqi_sp_maf__maf_sp, PAG ldp_tqi_sp_maf__maf_sp          ; 0xA065A
+ip3d_tqfr_add:
         DW      POF ip_tqfr_add, PAG ip_tqfr_add          ; 0xA065E
         DW      POF ldp_tco__tqfr_add, PAG ldp_tco__tqfr_add          ; 0xA0662
         DW      POF ldp_toil__tqfr_add, PAG ldp_toil__tqfr_add          ; 0xA0666
+ip2d_tqfr_st:
         DW      POF ip_tqfr_st, PAG ip_tqfr_st          ; 0xA066A
         DW      POF ldp_tco_st__tqfr_st, PAG ldp_tco_st__tqfr_st          ; 0xA066E
+ip2d_tqfr_dec_st:
         DW      POF ip_tqfr_dec_st, PAG ip_tqfr_dec_st          ; 0xA0672
         DW      POF ldp_tco_st_tqfr_dec_st, PAG ldp_tco_st_tqfr_dec_st          ; 0xA0676
+ip3d_tq_loss_lim:
         DW      POF ip_tq_loss_lim, PAG ip_tq_loss_lim          ; 0xA067A
         DW      POF ldp_n_tq_loss_lim, PAG ldp_n_tq_loss_lim          ; 0xA067E
         DW      POF ldp_tco_tq_loss_lim, PAG ldp_tco_tq_loss_lim          ; 0xA0682
+ip3d_tq_st:
         DW      POF ip_tq_st, PAG ip_tq_st          ; 0xA0686
         DW      POF ldp_n_dif_st_tq_st, PAG ldp_n_dif_st_tq_st          ; 0xA068A
         DW      POF ldp_tco_tq_st, PAG ldp_tco_tq_st          ; 0xA068E
@@ -646,6 +721,7 @@ T_A0692:
         DW      SOF Calc_Fuel_Flow_Add_Ad          ; 0xA0698
         DW      SOF Calc_Fuel_Flow_Add_Ad          ; 0xA069A
         DW      SOF Reset_fuel_flow_add_ad_cp          ; 0xA069C
+ip2d_acp:
         DW      POF ip_acp__v_acp_mes, PAG ip_acp__v_acp_mes          ; 0xA069E
         DW      POF ldp_v_acp_mes, PAG ldp_v_acp_mes          ; 0xA06A2
 
@@ -679,31 +755,41 @@ rbm_mon_tab:
         DB      04AH,0CFH,004H,000H,050H,0CFH,004H,000H,056H,0CFH,004H,000H,05CH,0CFH,004H,000H
         DB      062H,0CFH,004H,000H,068H,0CFH,004H,000H,06EH,0CFH,004H,000H,074H,0CFH,004H,000H
         DB      07AH,0CFH,004H,000H,080H,0CFH,004H,000H,086H,0CFH,004H,000H
+ip3d_iga_bas_amp_cor:
         DW      POF ip_iga_bas_amp_cor, PAG ip_iga_bas_amp_cor          ; 0xA070C
         DW      POF ldp_n_32_ip_iga_bas_amp_cor, PAG ldp_n_32_ip_iga_bas_amp_cor          ; 0xA0710
         DW      POF ldp_amp_ip_iga_bas_amp_cor, PAG ldp_amp_ip_iga_bas_amp_cor          ; 0xA0714
+ip3d_iga_bas_ofs_ivvt:
         DW      POF ip_iga_bas_ofs_ivvt, PAG ip_iga_bas_ofs_ivvt          ; 0xA0718
         DW      POF ldp_n_32__iga_bas_ofs_ivvt, PAG ldp_n_32__iga_bas_ofs_ivvt          ; 0xA071C
         DW      POF ldp_maf_hb__iga_bas_ofs_ivvt, PAG ldp_maf_hb__iga_bas_ofs_ivvt          ; 0xA0720
+ip2d_iga_bas_fac_ivvt:
         DW      POF ip_iga_bas_fac_ivvt, PAG ip_iga_bas_fac_ivvt          ; 0xA0724
         DW      POF ldp_vo_ratio__iga_bas_fac_ivvt, PAG ldp_vo_ratio__iga_bas_fac_ivvt          ; 0xA0728
+ip3d_iga_ref_ofs_ivvt:
         DW      POF ip_iga_ref_ofs_ivvt, PAG ip_iga_ref_ofs_ivvt          ; 0xA072C
         DW      POF ldp_n_32__iga_ref_ofs_ivvt, PAG ldp_n_32__iga_ref_ofs_ivvt          ; 0xA0730
         DW      POF ldp_maf_hb__iga_ref_ofs_ivvt, PAG ldp_maf_hb__iga_ref_ofs_ivvt          ; 0xA0734
+ip2d_iga_ref_fac_ivvt:
         DW      POF ip_iga_ref_fac_ivvt, PAG ip_iga_ref_fac_ivvt          ; 0xA0738
         DW      POF ldp_vo_ratio__iga_ref_fac_ivvt, PAG ldp_vo_ratio__iga_ref_fac_ivvt          ; 0xA073C
+ip3d_p_d_dt_is:
         DW      POF ip_p_d_dt_is, PAG ip_p_d_dt_is          ; 0xA0740
         DW      POF ldp_n_dif_cor_p_d_dt_is, PAG ldp_n_dif_cor_p_d_dt_is          ; 0xA0744
         DW      POF ldp_n_grd_p_d_dt_is, PAG ldp_n_grd_p_d_dt_is          ; 0xA0748
+ip3d_p_d_is:
         DW      POF ip_p_d_is, PAG ip_p_d_is          ; 0xA074C
         DW      POF ldp_n_dif_cor_p_d_is, PAG ldp_n_dif_cor_p_d_is          ; 0xA0750
         DW      POF ldp_n_grd_p_d_is, PAG ldp_n_grd_p_d_is          ; 0xA0754
+ip3d_fac_n_grd_is:
         DW      POF ip_fac_n_grd_is, PAG ip_fac_n_grd_is          ; 0xA0758
         DW      POF ldp_tco__fac_n_grd_is, PAG ldp_tco__fac_n_grd_is          ; 0xA075C
         DW      POF ldp_t_ast__fac_n_grd_is, PAG ldp_t_ast__fac_n_grd_is          ; 0xA0760
+ip3d_tq_i_is:
         DW      POF ip_tq_i_is, PAG ip_tq_i_is          ; 0xA0764
         DW      POF ldp_n_dif_cor_tq_i_is, PAG ldp_n_dif_cor_tq_i_is          ; 0xA0768
         DW      POF ldp_n_grd_tq_i_is, PAG ldp_n_grd_tq_i_is          ; 0xA076C
+ip2d_sum_cam_ad_ivvt:
         DW      POF id_sum_cam_ad_ivvt, PAG id_sum_cam_ad_ivvt          ; 0xA0770
         DW      POF ldpm_toil_2_ivvt, PAG ldpm_toil_2_ivvt          ; 0xA0774
         DB      02EH,001H,031H,001H,0D5H,003H
@@ -732,9 +818,11 @@ T_A079E:
         DW      SOF IVVT_CamMeas_St3_Confirm          ; 0xA07A4
         DW      SOF IVVT_CamMeas_St4_Timeout          ; 0xA07A6
         DW      SOF IVVT_CamMeas_St5_Done          ; 0xA07A8
+ip3d_fac_cam_sp_add_ch_pl_ivvt:
         DW      POF ip_fac_cam_sp_add_ch_pl_ivvt, PAG ip_fac_cam_sp_add_ch_pl_ivvt          ; 0xA07AA
         DW      POF ldpm_n_2_ivvt, PAG ldpm_n_2_ivvt          ; 0xA07AE
         DW      POF ldpm_maf_ivvt_1_ivvt, PAG ldpm_maf_ivvt_1_ivvt          ; 0xA07B2
+ip2d_pv_av_fl_ivvt_2:
         DW      POF id_pv_av_fl_ivvt, PAG id_pv_av_fl_ivvt          ; 0xA07B6
         DW      POF ldpm_n_1_ivvt, PAG ldpm_n_1_ivvt          ; 0xA07BA
 
@@ -764,63 +852,86 @@ T_A07D2:
         DW      SOF LSH_Up_V_Fall          ; 0xA07D6
         DW      SOF LSH_Up_V_Ctl          ; 0xA07D8
         DW      SOF LSH_Up_V_Prot          ; 0xA07DA
+ip3d_pq_stat:
         DW      POF ip_pq_stat, PAG ip_pq_stat          ; 0xA07DC
         DW      POF ldp_fac_1_pq_ip_pq_stat, PAG ldp_fac_1_pq_ip_pq_stat          ; 0xA07E0
         DW      POF ldp_fac_2_pq_ip_pq_stat, PAG ldp_fac_2_pq_ip_pq_stat          ; 0xA07E4
+ip3d_ar_red_isa:
         DW      POF ip_ar_red_isa, PAG ip_ar_red_isa          ; 0xA07E8
         DW      POF ldp_opg_av_isa_ip_ar_red_isa, PAG ldp_opg_av_isa_ip_ar_red_isa          ; 0xA07EC
         DW      POF ldpm_n_ar_red_isa, PAG ldpm_n_ar_red_isa          ; 0xA07F0
+ip2d_vs_min_perc_max_th_diag:
         DW      POF ip_vs_min_perc_max_th_diag, PAG ip_vs_min_perc_max_th_diag          ; 0xA07F4
         DW      POF ldpm_tia_min_th_diag, PAG ldpm_tia_min_th_diag          ; 0xA07F8
+ip2d_load_min_perc_max_th_diag:
         DW      POF ip_load_min_perc_max_th_diag, PAG ip_load_min_perc_max_th_diag          ; 0xA07FC
         DW      POF ldpm_tia_min_th_diag, PAG ldpm_tia_min_th_diag          ; 0xA0800
+ip3d_opg_rel_st_isa_at:
         DW      POF ip_opg_rel_st_isa_at, PAG ip_opg_rel_st_isa_at          ; 0xA0804
         DW      POF ldpm_n_1_thro, PAG ldpm_n_1_thro          ; 0xA0808
         DW      POF ldpm_tco_1_thro, PAG ldpm_tco_1_thro          ; 0xA080C
+ip3d_opg_rel_st_isa_mt:
         DW      POF ip_opg_rel_st_isa_mt, PAG ip_opg_rel_st_isa_mt          ; 0xA0810
         DW      POF ldpm_n_1_thro, PAG ldpm_n_1_thro          ; 0xA0814
         DW      POF ldpm_tco_1_thro, PAG ldpm_tco_1_thro          ; 0xA0818
+ip2d_opg_rel_st_isa_pv:
         DW      POF ip_opg_rel_st_isa_pv, PAG ip_opg_rel_st_isa_pv          ; 0xA081C
         DW      POF ldp_pv_av_ip_opg_rel_st_isa_pv, PAG ldp_pv_av_ip_opg_rel_st_isa_pv          ; 0xA0820
+ip2d_fac_tia_opg_st_isa:
         DW      POF ip_fac_tia_opg_st_isa, PAG ip_fac_tia_opg_st_isa          ; 0xA0824
         DW      POF ldp_tia_ip_fac_tia_opg_st_isa, PAG ldp_tia_ip_fac_tia_opg_st_isa          ; 0xA0828
+ip3d_fac_amp_opg_st_isa:
         DW      POF ip_fac_amp_opg_st_isa, PAG ip_fac_amp_opg_st_isa          ; 0xA082C
         DW      POF ldpm_n_1_thro, PAG ldpm_n_1_thro          ; 0xA0830
         DW      POF ldp_amp_ip_fac_amp_opg_st_isa, PAG ldp_amp_ip_fac_amp_opg_st_isa          ; 0xA0834
+ip3d_opg_sp_st_isa:
         DW      POF ip_opg_sp_st_isa, PAG ip_opg_sp_st_isa          ; 0xA0838
         DW      POF ldpm_n_1_thro, PAG ldpm_n_1_thro          ; 0xA083C
         DW      POF ldp_opg_rel_st_ip_opg_sp_st_isa, PAG ldp_opg_rel_st_ip_opg_sp_st_isa          ; 0xA0840
+ip3d_ti_is_1:
         DW      POF ip_ti_is_1, PAG ip_ti_is_1          ; 0xA0844
         DW      POF ldpm_n_dif_cor_ip_ti_is, PAG ldpm_n_dif_cor_ip_ti_is          ; 0xA0848
         DW      POF ldpm_tq_add_ch_ip_ti_is, PAG ldpm_tq_add_ch_ip_ti_is          ; 0xA084C
+ip3d_ti_is_2:
         DW      POF ip_ti_is_2, PAG ip_ti_is_2          ; 0xA0850
         DW      POF ldpm_n_dif_cor_ip_ti_is, PAG ldpm_n_dif_cor_ip_ti_is          ; 0xA0854
         DW      POF ldpm_tq_add_ch_ip_ti_is, PAG ldpm_tq_add_ch_ip_ti_is          ; 0xA0858
+ip2d_toil_mdl_dif_min_diag:
         DW      POF ip_toil_mdl_dif_min_diag, PAG ip_toil_mdl_dif_min_diag          ; 0xA085C
         DW      POF ldpm_tco_st__toil_dif_diag, PAG ldpm_tco_st__toil_dif_diag          ; 0xA0860
+ip2d_toil_mes_dif_min_diag:
         DW      POF ip_toil_mes_dif_min_diag, PAG ip_toil_mes_dif_min_diag          ; 0xA0864
         DW      POF ldpm_tco_st__toil_dif_diag, PAG ldpm_tco_st__toil_dif_diag          ; 0xA0868
+ip2d_fac_t_tra:
         DW      POF ip_fac_t_tra, PAG ip_fac_t_tra          ; 0xA086C
         DW      POF ldp_pv_av_ip_fac_t_tra, PAG ldp_pv_av_ip_fac_t_tra          ; 0xA0870
+ip3d_fac_tq_add_cor_ch:
         DW      POF ip_fac_tq_add_cor_ch, PAG ip_fac_tq_add_cor_ch          ; 0xA0874
         DW      POF ldp_tia_fac_tq_add_cor_ch, PAG ldp_tia_fac_tq_add_cor_ch          ; 0xA0878
         DW      POF ldp_amp_ip_fac_tq_add_cor_ch, PAG ldp_amp_ip_fac_tq_add_cor_ch          ; 0xA087C
+ip2d_fac_tco_st_cor_wf_pos_vo:
         DW      POF ip_fac_tco_st_cor_wf_pos_vo, PAG ip_fac_tco_st_cor_wf_pos_vo          ; 0xA0880
         DW      POF ldp_tco_st_ip_fac_tco_st_cor, PAG ldp_tco_st_ip_fac_tco_st_cor          ; 0xA0884
+ip2d_fac_tco_st_cor_wf_neg_vo:
         DW      POF ip_fac_tco_st_cor_wf_neg_vo, PAG ip_fac_tco_st_cor_wf_neg_vo          ; 0xA0888
         DW      POF ldp_tco_st_ip_fac_tco_st_cor, PAG ldp_tco_st_ip_fac_tco_st_cor          ; 0xA088C
+ip3d_fac_wf_vo_tib_int_fdout:
         DW      POF ip_fac_wf_vo_tib_int_fdout, PAG ip_fac_wf_vo_tib_int_fdout          ; 0xA0890
         DW      POF ldp_tib_int_ip_fac_wf_vo_tib_int, PAG ldp_tib_int_ip_fac_wf_vo_tib_int          ; 0xA0894
         DW      POF ldpm_tco_st_ip_fac_wf_vo_tib_int, PAG ldpm_tco_st_ip_fac_wf_vo_tib_int          ; 0xA0898
+ip3d_fac_wf_vo_tco_fdout:
         DW      POF ip_fac_wf_vo_tco_fdout, PAG ip_fac_wf_vo_tco_fdout          ; 0xA089C
         DW      POF ldp_tco_ip_fac_wf_vo_tco_fdout, PAG ldp_tco_ip_fac_wf_vo_tco_fdout          ; 0xA08A0
         DW      POF ldpm_tib_ip_fac_wf_vo_tib_int, PAG ldpm_tib_ip_fac_wf_vo_tib_int          ; 0xA08A4
+ip3d_ti_dif_wf_pos_vo_chg:
         DW      POF ip_ti_dif_wf_pos_vo_chg, PAG ip_ti_dif_wf_pos_vo_chg          ; 0xA08A8
         DW      POF ldpm_vo_1_wf_vo_cor, PAG ldpm_vo_1_wf_vo_cor          ; 0xA08AC
         DW      POF ldpm_n_32_wf_vo_cor, PAG ldpm_n_32_wf_vo_cor          ; 0xA08B0
+ip3d_ti_dif_wf_neg_vo_chg:
         DW      POF ip_ti_dif_wf_neg_vo_chg, PAG ip_ti_dif_wf_neg_vo_chg          ; 0xA08B4
         DW      POF ldpm_vo_1_wf_vo_cor, PAG ldpm_vo_1_wf_vo_cor          ; 0xA08B8
         DW      POF ldpm_n_32_wf_vo_cor, PAG ldpm_n_32_wf_vo_cor          ; 0xA08BC
+ip2d_fac_tib_cor:
         DW      POF ip_fac_tib_cor, PAG ip_fac_tib_cor          ; 0xA08C0
         DW      POF ldp_tib_ip_fac_tib_cor, PAG ldp_tib_ip_fac_tib_cor          ; 0xA08C4
         DB      001H,001H,000H,001H,001H,001H,001H,000H
@@ -890,124 +1001,174 @@ T_A093A:
         DW      SOF SMARTRA_Send_Frame          ; 0xA0940
         DW      SOF SMARTRA_rt_VerifyResp          ; 0xA0942
         DB      044H,006H
+ip3d_n_dif_ref_lpf_aj_min:
         DW      POF ip_n_dif_ref_lpf_aj_min, PAG ip_n_dif_ref_lpf_aj_min          ; 0xA0946
         DW      POF ldp_gear_ip_n_dif_lpf_aj_min, PAG ldp_gear_ip_n_dif_lpf_aj_min          ; 0xA094A
         DW      POF ldp_toil_ip_n_gear_shift_ofs, PAG ldp_toil_ip_n_gear_shift_ofs          ; 0xA094E
+ip2d_n_dif_ref_lpf_aj_max:
         DW      POF ip_n_dif_ref_lpf_aj_max, PAG ip_n_dif_ref_lpf_aj_max          ; 0xA0952
         DW      POF ldpm_vs_ip_n_dif_ref_lpf_aj, PAG ldpm_vs_ip_n_dif_ref_lpf_aj          ; 0xA0956
+ip3d_n_gear_shift_ofs:
         DW      POF ip_n_gear_shift_ofs, PAG ip_n_gear_shift_ofs          ; 0xA095A
         DW      POF ldp_maf_ip_n_gear_shift_ofs, PAG ldp_maf_ip_n_gear_shift_ofs          ; 0xA095E
         DW      POF ldp_gear_ip_n_dif_lpf_aj_min, PAG ldp_gear_ip_n_dif_lpf_aj_min          ; 0xA0962
+ip2d_gr_mt:
         DW      POF id_gr_mt, PAG id_gr_mt          ; 0xA0966
         DW      POF ldp_n_vs_ratio_id_gr_mt, PAG ldp_n_vs_ratio_id_gr_mt          ; 0xA096A
+ip2d_gr_mt_rng_1:
         DW      POF id_gr_mt_rng_1, PAG id_gr_mt_rng_1          ; 0xA096E
         DW      POF ldp_n_vs_ratio_fil_id_mt_rng_1, PAG ldp_n_vs_ratio_fil_id_mt_rng_1          ; 0xA0972
+ip2d_gr_mt_rng_2:
         DW      POF id_gr_mt_rng_2, PAG id_gr_mt_rng_2          ; 0xA0976
         DW      POF ldp_n_vs_ratio_fil_id_mt_rng_2, PAG ldp_n_vs_ratio_fil_id_mt_rng_2          ; 0xA097A
+ip3d_crlc_n_vs_ratio_fil:
         DW      POF id_crlc_n_vs_ratio_fil, PAG id_crlc_n_vs_ratio_fil          ; 0xA097E
         DW      POF ldp_n_32_id_crlc_n_vs_ratio, PAG ldp_n_32_id_crlc_n_vs_ratio          ; 0xA0982
         DW      POF ldp_gr_mt_id_crlc_n_vs_ratio, PAG ldp_gr_mt_id_crlc_n_vs_ratio          ; 0xA0986
+ip2d_ipm_eff_iga:
         DW      POF ipm_eff_iga__iga_dif, PAG ipm_eff_iga__iga_dif          ; 0xA098A
         DW      POF ldpm_iga_dif__eff_iga, PAG ldpm_iga_dif__eff_iga          ; 0xA098E
+ip2d_iga_lgrd_ast:
         DW      POF ip_iga_lgrd_ast, PAG ip_iga_lgrd_ast          ; 0xA0992
         DW      POF ldpm_tco_iga_temp, PAG ldpm_tco_iga_temp          ; 0xA0996
+ip3d_iga_dif_min_bas:
         DW      POF ip_iga_dif_min_bas, PAG ip_iga_dif_min_bas          ; 0xA099A
         DW      POF ldpm_n_32__iga, PAG ldpm_n_32__iga          ; 0xA099E
         DW      POF ldpm_maf_hb__iga, PAG ldpm_maf_hb__iga          ; 0xA09A2
+ip3d_iga_dif_min:
         DW      POF ip_iga_dif_min__tco__vo, PAG ip_iga_dif_min__tco__vo          ; 0xA09A6
         DW      POF ldpm_tco__iga_temp_fac, PAG ldpm_tco__iga_temp_fac          ; 0xA09AA
         DW      POF ldp_vo_ip_iga_dif_min, PAG ldp_vo_ip_iga_dif_min          ; 0xA09AE
+ip2d_fac_iga_dif_min:
         DW      POF ip_fac_iga_dif_min, PAG ip_fac_iga_dif_min          ; 0xA09B2
         DW      POF ldp_cycnr_ast__fac_iga_dif_min, PAG ldp_cycnr_ast__fac_iga_dif_min          ; 0xA09B6
+ip2d_iga_dif_sp:
         DW      POF ip_iga_dif_sp__eff_iga_sp, PAG ip_iga_dif_sp__eff_iga_sp          ; 0xA09BA
         DW      POF ldp_eff_iga_sp_iga_dif_sp, PAG ldp_eff_iga_sp_iga_dif_sp          ; 0xA09BE
+ip3d_tqi_ref_4:
         DW      POF ip_tqi_ref, PAG ip_tqi_ref          ; 0xA09C2
         DW      POF ldpm_n_32_100, PAG ldpm_n_32_100          ; 0xA09C6
         DW      POF ldpm_maf_100, PAG ldpm_maf_100          ; 0xA09CA
+ip2d_iga_dif_min_teg:
         DW      POF ip_iga_dif_min_teg__teg, PAG ip_iga_dif_min_teg__teg          ; 0xA09CE
         DW      POF ldp_teg_dyn_hys, PAG ldp_teg_dyn_hys          ; 0xA09D2
+ip2d_ipm_eff_iga_2:
         DW      POF ipm_eff_iga__iga_dif, PAG ipm_eff_iga__iga_dif          ; 0xA09D6
         DW      POF ldpm_iga_dif__eff_iga, PAG ldpm_iga_dif__eff_iga          ; 0xA09DA
         DW      POF ip_isapwm_isa, PAG ip_isapwm_isa          ; 0xA09DE
         DW      POF ldp_opg_sp_isa_ip_isapwm_isa, PAG ldp_opg_sp_isa_ip_isapwm_isa          ; 0xA09E2
         DW      POF ldp_vb_ip_isapwm_isa, PAG ldp_vb_ip_isapwm_isa          ; 0xA09E6
+ip2d_opg_sp_lih_isa:
         DW      POF ip_opg_sp_lih_isa, PAG ip_opg_sp_lih_isa          ; 0xA09EA
         DW      POF ldp_n_ip_opg_sp_lih_isa, PAG ldp_n_ip_opg_sp_lih_isa          ; 0xA09EE
+ip3d_opg_sp_lgrd_st_isa:
         DW      POF ip_opg_sp_lgrd_st_isa, PAG ip_opg_sp_lgrd_st_isa          ; 0xA09F2
         DW      POF ldp_n_ip_opg_sp_lgrd_st_isa, PAG ldp_n_ip_opg_sp_lgrd_st_isa          ; 0xA09F6
         DW      POF ldp_tco_ip_opg_sp_lgrd_st_isa, PAG ldp_tco_ip_opg_sp_lgrd_st_isa          ; 0xA09FA
+ip3d_isapwm_isa:
         DW      POF ip_isapwm_isa, PAG ip_isapwm_isa          ; 0xA09FE
         DW      POF ldp_opg_sp_isa_ip_isapwm_isa, PAG ldp_opg_sp_isa_ip_isapwm_isa          ; 0xA0A02
         DW      POF ldp_vb_ip_isapwm_isa, PAG ldp_vb_ip_isapwm_isa          ; 0xA0A06
+ip2d_fac_vvt:
         DW      POF ip_fac_vvt__vo_1, PAG ip_fac_vvt__vo_1          ; 0xA0A0A
         DW      POF ldpm_vo__eff_vol, PAG ldpm_vo__eff_vol          ; 0xA0A0E
+ip2d_rev_nr_clc_ivvt:
         DW      POF id_rev_nr_clc_ivvt, PAG id_rev_nr_clc_ivvt          ; 0xA0A12
         DW      POF ldpm_n_32_4_ivvt, PAG ldpm_n_32_4_ivvt          ; 0xA0A16
+ip3d_ar_red_isa_2:
         DW      POF ip_ar_red_isa, PAG ip_ar_red_isa          ; 0xA0A1A
         DW      POF ldp_opg_av_isa_ip_ar_red_isa, PAG ldp_opg_av_isa_ip_ar_red_isa          ; 0xA0A1E
         DW      POF ldpm_n_ar_red_isa, PAG ldpm_n_ar_red_isa          ; 0xA0A22
+ip3d_ar_red_thr:
         DW      POF ip_ar_red_thr, PAG ip_ar_red_thr          ; 0xA0A26
         DW      POF ldp_tps_seg_ip_ar_red_thr, PAG ldp_tps_seg_ip_ar_red_thr          ; 0xA0A2A
         DW      POF ldpm_n_ar_red_isa, PAG ldpm_n_ar_red_isa          ; 0xA0A2E
+ip2d_fac_n_sp_add_cat:
         DW      POF ip_fac_n_sp_add_cat, PAG ip_fac_n_sp_add_cat          ; 0xA0A32
         DW      POF ldp_t_ast__fac_n_sp_add_cat, PAG ldp_t_ast__fac_n_sp_add_cat          ; 0xA0A36
+ip2d_dri_n_sp_add_min_vb:
         DW      POF ip_dri_n_sp_add_min_vb__vb_mmv, PAG ip_dri_n_sp_add_min_vb__vb_mmv          ; 0xA0A3A
         DW      POF ldp_vb_mmv_n_sp_add_vb_min_vb, PAG ldp_vb_mmv_n_sp_add_vb_min_vb          ; 0xA0A3E
+ip2d_n_sp_add_vb_min_vb:
         DW      POF ip_n_sp_add_vb_min_vb__vb_mmv, PAG ip_n_sp_add_vb_min_vb__vb_mmv          ; 0xA0A42
         DW      POF ldp_vb_mmv_n_sp_add_vb_min_vb, PAG ldp_vb_mmv_n_sp_add_vb_min_vb          ; 0xA0A46
+ip2d_n_sp_lgrd:
         DW      POF ip_n_sp_lgrd__n_sp_is_dif, PAG ip_n_sp_lgrd__n_sp_is_dif          ; 0xA0A4A
         DW      POF ldp_n_sp_is_dif, PAG ldp_n_sp_is_dif          ; 0xA0A4E
+ip3d_n_sp_ofs_vs_mt:
         DW      POF ip_n_sp_ofs_vs_mt__tco__tco_st, PAG ip_n_sp_ofs_vs_mt__tco__tco_st          ; 0xA0A52
         DW      POF ldpm_tco_4, PAG ldpm_tco_4          ; 0xA0A56
         DW      POF ldpm_tco_st_n_sp_is, PAG ldpm_tco_st_n_sp_is          ; 0xA0A5A
+ip3d_int_teg:
         DW      POF ip_int_teg, PAG ip_int_teg          ; 0xA0A5E
         DW      POF ldp_eff_iga_av__int_teg, PAG ldp_eff_iga_av__int_teg          ; 0xA0A62
         DW      POF ldp_maf_kgh__int_teg, PAG ldp_maf_kgh__int_teg          ; 0xA0A66
+ip3d_int_teg_thd:
         DW      POF ip_int_teg_thd, PAG ip_int_teg_thd          ; 0xA0A6A
         DW      POF ldpm_tco_st_1_extd, PAG ldpm_tco_st_1_extd          ; 0xA0A6E
         DW      POF ldpm_tia_1_extd, PAG ldpm_tia_1_extd          ; 0xA0A72
+ip2d_ctr_cold_st:
         DW      POF id_ctr_cold_st, PAG id_ctr_cold_st          ; 0xA0A76
         DW      POF ldp_ctr_cold_st__ctr_cold_st, PAG ldp_ctr_cold_st__ctr_cold_st          ; 0xA0A7A
+ip3d_ipm_teg_1:
         DW      POF ipm_teg_1, PAG ipm_teg_1          ; 0xA0A7E
         DW      POF ldpm_n_32_1_extd, PAG ldpm_n_32_1_extd          ; 0xA0A82
         DW      POF ldpm_maf_1_extd, PAG ldpm_maf_1_extd          ; 0xA0A86
+ip2d_ipm_add_teg_iga:
         DW      POF ipm_add_teg_iga, PAG ipm_add_teg_iga          ; 0xA0A8A
         DW      POF ldp_pow_dif__add_teg_iga, PAG ldp_pow_dif__add_teg_iga          ; 0xA0A8E
+ip2d_fac_lamb_teg:
         DW      POF ip_fac_lamb_teg, PAG ip_fac_lamb_teg          ; 0xA0A92
         DW      POF ldp_lamb_sp__fac_lamb_teg, PAG ldp_lamb_sp__fac_lamb_teg          ; 0xA0A96
+ip2d_fac_scc_teg:
         DW      POF id_fac_scc_teg, PAG id_fac_scc_teg          ; 0xA0A9A
         DW      POF ldp_nr_pat_scc_teg__fac_scc_teg, PAG ldp_nr_pat_scc_teg__fac_scc_teg          ; 0xA0A9E
+ip2d_add_teg_stat_scc:
         DW      POF ip_add_teg_stat_scc, PAG ip_add_teg_stat_scc          ; 0xA0AA2
         DW      POF ldp_maf_kgh__add_teg_stat_scc, PAG ldp_maf_kgh__add_teg_stat_scc          ; 0xA0AA6
+ip2d_fac_vs_teg_1:
         DW      POF ip_fac_vs_teg_1, PAG ip_fac_vs_teg_1          ; 0xA0AAA
         DW      POF ldpm_vs_1_extd, PAG ldpm_vs_1_extd          ; 0xA0AAE
+ip2d_crlc_teg_inc_1:
         DW      POF id_crlc_teg_inc_1, PAG id_crlc_teg_inc_1          ; 0xA0AB2
         DW      POF ldpm_maf_kgh_1_extd, PAG ldpm_maf_kgh_1_extd          ; 0xA0AB6
+ip2d_crlc_teg_dec_1:
         DW      POF id_crlc_teg_dec_1, PAG id_crlc_teg_dec_1          ; 0xA0ABA
         DW      POF ldpm_maf_kgh_1_extd, PAG ldpm_maf_kgh_1_extd          ; 0xA0ABE
+ip2d_teg_subt_st:
         DW      POF ip_teg_subt_st, PAG ip_teg_subt_st          ; 0xA0AC2
         DW      POF ldpm_tco_st_2_extd, PAG ldpm_tco_st_2_extd          ; 0xA0AC6
+ip2d_dec_teg_subt:
         DW      POF ip_dec_teg_subt, PAG ip_dec_teg_subt          ; 0xA0ACA
         DW      POF ldpm_maf_kgh_2_extd, PAG ldpm_maf_kgh_2_extd          ; 0xA0ACE
+ip3d_int_teg_cat_down_thd:
         DW      POF ip_int_teg_cat_down_thd, PAG ip_int_teg_cat_down_thd          ; 0xA0AD2
         DW      POF ldpm_tco_st_1_extd, PAG ldpm_tco_st_1_extd          ; 0xA0AD6
         DW      POF ldpm_tia_1_extd, PAG ldpm_tia_1_extd          ; 0xA0ADA
+ip3d_add_teg_exo:
         DW      POF ip_add_teg_exo, PAG ip_add_teg_exo          ; 0xA0ADE
         DW      POF ldp_lamb_sp__add_teg_exo, PAG ldp_lamb_sp__add_teg_exo          ; 0xA0AE2
         DW      POF ldp_maf_kgh__add_teg_exo, PAG ldp_maf_kgh__add_teg_exo          ; 0xA0AE6
+ip2d_crlc_teg_down_inc_1:
         DW      POF id_crlc_teg_down_inc_1, PAG id_crlc_teg_down_inc_1          ; 0xA0AEA
         DW      POF ldpm_maf_kgh_3_extd, PAG ldpm_maf_kgh_3_extd          ; 0xA0AEE
+ip2d_crlc_teg_down_dec_1:
         DW      POF id_crlc_teg_down_dec_1, PAG id_crlc_teg_down_dec_1          ; 0xA0AF2
         DW      POF ldpm_maf_kgh_3_extd, PAG ldpm_maf_kgh_3_extd          ; 0xA0AF6
+ip2d_teg_down_subt_st:
         DW      POF ip_teg_down_subt_st, PAG ip_teg_down_subt_st          ; 0xA0AFA
         DW      POF ldpm_tco_st_2_extd, PAG ldpm_tco_st_2_extd          ; 0xA0AFE
+ip2d_dec_teg_down_subt:
         DW      POF ip_dec_teg_down_subt, PAG ip_dec_teg_down_subt          ; 0xA0B02
         DW      POF ldpm_maf_kgh_2_extd, PAG ldpm_maf_kgh_2_extd          ; 0xA0B06
+ip3d_teg_s_1:
         DW      POF ip_teg_s_1, PAG ip_teg_s_1          ; 0xA0B0A
         DW      POF ldpm_mff_sp_s_1_extd, PAG ldpm_mff_sp_s_1_extd          ; 0xA0B0E
         DW      POF ldpm_n_32_2_extd, PAG ldpm_n_32_2_extd          ; 0xA0B12
+ip2d_crlc_teg_inc_s_1:
         DW      POF id_crlc_teg_inc_s_1, PAG id_crlc_teg_inc_s_1          ; 0xA0B16
         DW      POF ldpm_maf_kgh_4_extd, PAG ldpm_maf_kgh_4_extd          ; 0xA0B1A
+ip2d_crlc_teg_dec_s_1:
         DW      POF id_crlc_teg_dec_s_1, PAG id_crlc_teg_dec_s_1          ; 0xA0B1E
         DW      POF ldpm_maf_kgh_4_extd, PAG ldpm_maf_kgh_4_extd          ; 0xA0B22
         DW      POF ip_fac_teg_dui_s, PAG ip_fac_teg_dui_s          ; 0xA0B26
@@ -1016,79 +1177,109 @@ T_A093A:
         DW      POF ip_fac_teg_exo_dui, PAG ip_fac_teg_exo_dui          ; 0xA0B32
         DW      POF ldpm_eoi_dui_po_1_extd, PAG ldpm_eoi_dui_po_1_extd          ; 0xA0B36
         DW      POF ldpm_mff_sp_2_dui_1_extd, PAG ldpm_mff_sp_2_dui_1_extd          ; 0xA0B3A
+ip3d_add_teg_exo_s:
         DW      POF ip_add_teg_exo_s, PAG ip_add_teg_exo_s          ; 0xA0B3E
         DW      POF ldpm_mff_sp_s_1_extd, PAG ldpm_mff_sp_s_1_extd          ; 0xA0B42
         DW      POF ldpm_n_32_2_extd, PAG ldpm_n_32_2_extd          ; 0xA0B46
+ip3d_ti_vo_wup:
         DW      POF ip_ti_vo_wup, PAG ip_ti_vo_wup          ; 0xA0B4A
         DW      POF ldpm_tco__ti_wup, PAG ldpm_tco__ti_wup          ; 0xA0B4E
         DW      POF ldp_vo__ti_vo_wup, PAG ldp_vo__ti_vo_wup          ; 0xA0B52
+ip3d_fac_ti_vo_wup:
         DW      POF ip_fac_ti_vo_wup, PAG ip_fac_ti_vo_wup          ; 0xA0B56
         DW      POF ldpm_n_32__ti_wup, PAG ldpm_n_32__ti_wup          ; 0xA0B5A
         DW      POF ldp_map_amp_dif__fac_ti_vo_wup, PAG ldp_map_amp_dif__fac_ti_vo_wup          ; 0xA0B5E
+ip3d_tq_loss_trans_at:
         DW      POF ip_tq_loss_trans_at, PAG ip_tq_loss_trans_at          ; 0xA0B62
         DW      POF ldp_toil_gb_inter_ip_tq_loss_trans_at, PAG ldp_toil_gb_inter_ip_tq_loss_trans_at          ; 0xA0B66
         DW      POF ldp_n_32_ip_tq_loss_trans_at, PAG ldp_n_32_ip_tq_loss_trans_at          ; 0xA0B6A
+ip2d_fac_n_dif_is:
         DW      POF ip_fac_n_dif_is, PAG ip_fac_n_dif_is          ; 0xA0B6E
         DW      POF ldp_n_sp_is_ratio, PAG ldp_n_sp_is_ratio          ; 0xA0B72
+ip3d_tqi_min_req_pu:
         DW      POF ip_tqi_min_req_pu, PAG ip_tqi_min_req_pu          ; 0xA0B76
         DW      POF ldpm_n_32__tqi_min_pu, PAG ldpm_n_32__tqi_min_pu          ; 0xA0B7A
         DW      POF ldpm_tco__tqi_min_pu, PAG ldpm_tco__tqi_min_pu          ; 0xA0B7E
+ip2d_tqi_min_req_pu_ofs_amp:
         DW      POF ip_tqi_min_req_pu_ofs_amp, PAG ip_tqi_min_req_pu_ofs_amp          ; 0xA0B82
         DW      POF ldpm_amp_ip_tqi_min_pu_ofs, PAG ldpm_amp_ip_tqi_min_pu_ofs          ; 0xA0B86
+ip3d_tqi_gs_min_fast_dec:
         DW      POF ip_tqi_gs_min_fast_dec, PAG ip_tqi_gs_min_fast_dec          ; 0xA0B8A
         DW      POF ldpm_n_32__tqi_gs_min, PAG ldpm_n_32__tqi_gs_min          ; 0xA0B8E
         DW      POF ldpm_maf_hb__tqi_gs_min, PAG ldpm_maf_hb__tqi_gs_min          ; 0xA0B92
+ip3d_tqi_gs_min_fast_dec_esp:
         DW      POF ip_tqi_gs_min_fast_dec_esp, PAG ip_tqi_gs_min_fast_dec_esp          ; 0xA0B96
         DW      POF ldpm_n_32__tqi_gs_min, PAG ldpm_n_32__tqi_gs_min          ; 0xA0B9A
         DW      POF ldpm_maf_hb__tqi_gs_min, PAG ldpm_maf_hb__tqi_gs_min          ; 0xA0B9E
+ip3d_tqi_min_pu:
         DW      POF ip_tqi_min_pu, PAG ip_tqi_min_pu          ; 0xA0BA2
         DW      POF ldpm_n_32__tqi_min_pu, PAG ldpm_n_32__tqi_min_pu          ; 0xA0BA6
         DW      POF ldpm_tco__tqi_min_pu, PAG ldpm_tco__tqi_min_pu          ; 0xA0BAA
+ip2d_tqi_add_puc:
         DW      POF ip_tqi_add_puc, PAG ip_tqi_add_puc          ; 0xA0BAE
         DW      POF ldpm_n_32__tqi_min_pu, PAG ldpm_n_32__tqi_min_pu          ; 0xA0BB2
+ip2d_tqi_min_pu_ofs_amp:
         DW      POF ip_tqi_min_pu_ofs_amp, PAG ip_tqi_min_pu_ofs_amp          ; 0xA0BB6
         DW      POF ldpm_amp_ip_tqi_min_pu_ofs, PAG ldpm_amp_ip_tqi_min_pu_ofs          ; 0xA0BBA
+ip2d_tqi_msr_can_max:
         DW      POF ip_tqi_msr_can_max, PAG ip_tqi_msr_can_max          ; 0xA0BBE
         DW      POF ldp_n_32_tqi_msr_can_max, PAG ldp_n_32_tqi_msr_can_max          ; 0xA0BC2
+ip2d_ipm_eff_iga_3:
         DW      POF ipm_eff_iga__iga_dif, PAG ipm_eff_iga__iga_dif          ; 0xA0BC6
         DW      POF ldpm_iga_dif__eff_iga, PAG ldpm_iga_dif__eff_iga          ; 0xA0BCA
+ip3d_fac_tq_aj:
         DW      POF ip_fac_tq_aj, PAG ip_fac_tq_aj          ; 0xA0BCE
         DW      POF ldp_n_32__fac_tq_aj, PAG ldp_n_32__fac_tq_aj          ; 0xA0BD2
         DW      POF ldp_gr_mt_2, PAG ldp_gr_mt_2          ; 0xA0BD6
+ip2d_n_dif_aj_thd_ac_mt:
         DW      POF id_n_dif_aj_thd_ac_mt, PAG id_n_dif_aj_thd_ac_mt          ; 0xA0BDA
         DW      POF ldpm_gr_mt_2, PAG ldpm_gr_mt_2          ; 0xA0BDE
+ip2d_n_dif_aj_thd_deacc_mt:
         DW      POF id_n_dif_aj_thd_deacc_mt, PAG id_n_dif_aj_thd_deacc_mt          ; 0xA0BE2
         DW      POF ldpm_gr_mt_2, PAG ldpm_gr_mt_2          ; 0xA0BE6
+ip2d_n_dif_aj_thd_ac_at:
         DW      POF id_n_dif_aj_thd_ac_at, PAG id_n_dif_aj_thd_ac_at          ; 0xA0BEA
         DW      POF ldpm_gr_at_2, PAG ldpm_gr_at_2          ; 0xA0BEE
+ip2d_n_dif_aj_thd_deacc_at:
         DW      POF id_n_dif_aj_thd_deacc_at, PAG id_n_dif_aj_thd_deacc_at          ; 0xA0BF2
         DW      POF ldpm_gr_at_2, PAG ldpm_gr_at_2          ; 0xA0BF6
+ip3d_tq_add_ch:
         DW      POF ip_tq_add_ch, PAG ip_tq_add_ch          ; 0xA0BFA
         DW      POF ldp_n_32__tq_add_ch, PAG ldp_n_32__tq_add_ch          ; 0xA0BFE
         DW      POF ldp_tqi_req_tra__tq_add_ch, PAG ldp_tqi_req_tra__tq_add_ch          ; 0xA0C02
+ip3d_fac_tq_add_ch:
         DW      POF ip_fac_tq_add_ch, PAG ip_fac_tq_add_ch          ; 0xA0C06
         DW      POF ldp_t_ast__fac_tq_add_ch, PAG ldp_t_ast__fac_tq_add_ch          ; 0xA0C0A
         DW      POF ldp_tco__fac_tq_add_ch, PAG ldp_tco__fac_tq_add_ch          ; 0xA0C0E
+ip3d_tq_add_ch_is:
         DW      POF ip_tq_add_ch_is, PAG ip_tq_add_ch_is          ; 0xA0C12
         DW      POF ldp_n_32__tq_add_ch_is, PAG ldp_n_32__tq_add_ch_is          ; 0xA0C16
         DW      POF ldp_tqi_req_tra__tq_add_ch_is, PAG ldp_tqi_req_tra__tq_add_ch_is          ; 0xA0C1A
+ip3d_n_tur_conv:
         DW      POF ip_n_tur_conv, PAG ip_n_tur_conv          ; 0xA0C1E
         DW      POF ldp_gr_at_n_tur_conv, PAG ldp_gr_at_n_tur_conv          ; 0xA0C22
         DW      POF ldp_vs_n_tur_conv, PAG ldp_vs_n_tur_conv          ; 0xA0C26
+ip3d_fac_tq_conv_tra:
         DW      POF ip_fac_tq_conv_tra, PAG ip_fac_tq_conv_tra          ; 0xA0C2A
         DW      POF ldp_t_tq_conv_tra_fac_tq_conv_tra, PAG ldp_t_tq_conv_tra_fac_tq_conv_tra          ; 0xA0C2E
         DW      POF ldp_toil_gb_inter_fac_tq_conv_tra, PAG ldp_toil_gb_inter_fac_tq_conv_tra          ; 0xA0C32
+ip2d_nr_pat_scc:
         DW      POF id_nr_pat_scc, PAG id_nr_pat_scc          ; 0xA0C36
         DW      POF ldp_eff_scc_sp__nr_pat_scc, PAG ldp_eff_scc_sp__nr_pat_scc          ; 0xA0C3A
+ip2d_accin_dly_st:
         DW      POF ip_accin_dly_st, PAG ip_accin_dly_st          ; 0xA0C3E
         DW      POF ldp_n_32_ip_accin_dly_st, PAG ldp_n_32_ip_accin_dly_st          ; 0xA0C42
+ip2d_tco_sub_inc_diag_fast:
         DW      POF ip_tco_sub_inc_diag_fast__maf_kgh, PAG ip_tco_sub_inc_diag_fast__maf_kgh          ; 0xA0C46
         DW      POF sst_lm_kg_h_kf_tkw_ers_inc, PAG sst_lm_kg_h_kf_tkw_ers_inc          ; 0xA0C4A
+ip2d_tco_sub_inc_diag_slow:
         DW      POF ip_tco_sub_inc_diag_slow__maf_kgh, PAG ip_tco_sub_inc_diag_slow__maf_kgh          ; 0xA0C4E
         DW      POF sst_lm_kg_h_kf_tkw_ers_inc, PAG sst_lm_kg_h_kf_tkw_ers_inc          ; 0xA0C52
+ip3d_fac_tco_sub_inc_fast:
         DW      POF ip_fac_tco_sub_inc_fast__tco_sub__maf_kgh, PAG ip_fac_tco_sub_inc_fast__tco_sub__maf_kgh          ; 0xA0C56
         DW      POF ldpm_tco_sub_fac_tco_sub_inc, PAG ldpm_tco_sub_fac_tco_sub_inc          ; 0xA0C5A
         DW      POF ldpm_maf_kgh_fac_tco_sub_inc, PAG ldpm_maf_kgh_fac_tco_sub_inc          ; 0xA0C5E
+ip3d_fac_tco_sub_inc_slow:
         DW      POF ip_fac_tco_sub_inc_slow__tco_sub__maf_kgh, PAG ip_fac_tco_sub_inc_slow__tco_sub__maf_kgh          ; 0xA0C62
         DW      POF ldpm_tco_sub_fac_tco_sub_inc, PAG ldpm_tco_sub_fac_tco_sub_inc          ; 0xA0C66
         DW      POF ldpm_maf_kgh_fac_tco_sub_inc, PAG ldpm_maf_kgh_fac_tco_sub_inc          ; 0xA0C6A
@@ -1237,31 +1428,43 @@ T_A0FA8:
         DW      SOF CCP_Action_Service          ; 0xA0FE8
         DW      SOF CCP_Program_6          ; 0xA0FEA
         DW      SOF CCP_Dnload_6          ; 0xA0FEC
+ip2d_t_min_ls:
         DW      POF ip_t_min_ls__tco_st, PAG ip_t_min_ls__tco_st          ; 0xA0FEE
         DW      POF ldp_tco_st_ip_t_min_ls__tco_st, PAG ldp_tco_st_ip_t_min_ls__tco_st          ; 0xA0FF2
+ip3d_maf_kgh_mes_fac:
         DW      POF ip_maf_kgh_mes_fac, PAG ip_maf_kgh_mes_fac          ; 0xA0FF6
         DW      POF ldp_n_maf_kgh_mes_fac, PAG ldp_n_maf_kgh_mes_fac          ; 0xA0FFA
         DW      POF ldp_tps_seg_maf_kgh_mes_fac, PAG ldp_tps_seg_maf_kgh_mes_fac          ; 0xA0FFE
+ip2d_fac_maf_trim_cor:
         DW      POF ip_fac_maf_trim_cor, PAG ip_fac_maf_trim_cor          ; 0xA1002
         DW      POF ldp_maf_bas_ip_fac_maf_trim_cor, PAG ldp_maf_bas_ip_fac_maf_trim_cor          ; 0xA1006
+ip2d_tps_seg_maf_max:
         DW      POF ip_tps_seg_maf_max, PAG ip_tps_seg_maf_max          ; 0xA100A
         DW      POF ldpm_n_32_tps_seg_maf_max, PAG ldpm_n_32_tps_seg_maf_max          ; 0xA100E
+ip2d_maf_tps_plaus_diag_2:
         DW      POF ip_maf_tps_plaus_diag_2, PAG ip_maf_tps_plaus_diag_2          ; 0xA1012
         DW      POF ldpm_n_32_tps_seg_maf_max, PAG ldpm_n_32_tps_seg_maf_max          ; 0xA1016
+ip3d_opg_sp_lim_isa:
         DW      POF ip_opg_sp_lim_isa, PAG ip_opg_sp_lim_isa          ; 0xA101A
         DW      POF ldp_tps_av_ip_opg_sp_lim_isa, PAG ldp_tps_av_ip_opg_sp_lim_isa          ; 0xA101E
         DW      POF ldp_tco_ip_opg_sp_lim_isa, PAG ldp_tco_ip_opg_sp_lim_isa          ; 0xA1022
+ip2d_maf_mdl_dif_opg_lim_isa:
         DW      POF ip_maf_mdl_dif_opg_lim_isa, PAG ip_maf_mdl_dif_opg_lim_isa          ; 0xA1026
         DW      POF ldpm_n_32_tps_seg_maf_max, PAG ldpm_n_32_tps_seg_maf_max          ; 0xA102A
+ip3d_diagcp_mdl_estim:
         DW      POF ip_diagcp_mdl_estim, PAG ip_diagcp_mdl_estim          ; 0xA102E
         DW      POF ldp_diagcp_mdl_bas_ip_diagcp_mdl_estim, PAG ldp_diagcp_mdl_bas_ip_diagcp_mdl_estim          ; 0xA1032
         DW      POF ldp_tam_ip_diagcp_mdl_estim, PAG ldp_tam_ip_diagcp_mdl_estim          ; 0xA1036
+ip2d_diagcp_vol:
         DW      POF ip_diagcp_vol, PAG ip_diagcp_vol          ; 0xA103A
         DW      POF ldp_dtp_grd__diagcp_vol, PAG ldp_dtp_grd__diagcp_vol          ; 0xA103E
+ip2d_fac_diagcp_vol:
         DW      POF ip_fac_diagcp_vol, PAG ip_fac_diagcp_vol          ; 0xA1042
         DW      POF ldp_diagcp_mdl_bas_ip_fac_diagcp_vol, PAG ldp_diagcp_mdl_bas_ip_fac_diagcp_vol          ; 0xA1046
+ip2d_maf_cps_sp_vap_chk:
         DW      POF ip_maf_cps_sp_vap_chk, PAG ip_maf_cps_sp_vap_chk          ; 0xA104A
         DW      POF ldp_diagcp_vol_cor_ip_maf_cps_sp_vap_chk, PAG ldp_diagcp_vol_cor_ip_maf_cps_sp_vap_chk          ; 0xA104E
+ip3d_cl_crlc_ramp_open_vap_chk:
         DW      POF ip_cl_crlc_ramp_open_vap_chk, PAG ip_cl_crlc_ramp_open_vap_chk          ; 0xA1052
         DW      POF ldp_n_32_ip_cl_crlc_ramp_open, PAG ldp_n_32_ip_cl_crlc_ramp_open          ; 0xA1056
         DW      POF ldp_maf_ip_cl_crlc_ramp_open, PAG ldp_maf_ip_cl_crlc_ramp_open          ; 0xA105A
@@ -1290,8 +1493,10 @@ T_A105E:
         DW      POF ip_fac_thd_er_tco_ch_at, PAG ip_fac_thd_er_tco_ch_at          ; 0xA1088
         DW      POF ldpm_tco__fac_thd_er, PAG ldpm_tco__fac_thd_er          ; 0xA108C
         DW      POF ldpm_tq_add_ch__fac_thd_er, PAG ldpm_tq_add_ch__fac_thd_er          ; 0xA1090
+ip2d_isapwm_min_diag:
         DW      POF ip_isapwm_min_diag, PAG ip_isapwm_min_diag          ; 0xA1094
         DW      POF ldpm_vb_ip_isapwm_diag, PAG ldpm_vb_ip_isapwm_diag          ; 0xA1098
+ip2d_isapwm_max_diag:
         DW      POF ip_isapwm_max_diag, PAG ip_isapwm_max_diag          ; 0xA109C
         DW      POF ldpm_vb_ip_isapwm_diag, PAG ldpm_vb_ip_isapwm_diag          ; 0xA10A0
         DW      POF ip_ti_cop_vs_mt__vs, PAG ip_ti_cop_vs_mt__vs          ; 0xA10A4
@@ -1316,6 +1521,7 @@ can1_obj_template:
         DB      020H,000H,000H,000H,095H,055H,062H,0C0H,0FFH,0FFH,088H,000H,000H,000H,000H,000H
         DB      000H,000H,000H,000H,055H,055H,0FFH,0FFH,0FFH,0FFH,000H,000H,000H,000H,000H,000H
         DB      000H,000H,000H,000H
+ip3d_on_cfa_es:
         DW      POF id_on_cfa_es__tco__tia, PAG id_on_cfa_es__tco__tia          ; 0xA11A4
         DW      POF ldp_tco_ip_on_cfa_es, PAG ldp_tco_ip_on_cfa_es          ; 0xA11A8
         DW      POF ldp_tia_ip_on_cfa_es, PAG ldp_tia_ip_on_cfa_es          ; 0xA11AC
@@ -1350,6 +1556,7 @@ T_A11F8:
         DW      POF ldp_nr_seg_ip_maf_dif_diag_ch_1, PAG ldp_nr_seg_ip_maf_dif_diag_ch_1          ; 0xA1206
         DW      POF ip_maf_dif_diag_ch_int_2, PAG ip_maf_dif_diag_ch_int_2          ; 0xA120A
         DW      POF ldp_nr_seg_ip_maf_dif_diag_ch_2, PAG ldp_nr_seg_ip_maf_dif_diag_ch_2          ; 0xA120E
+ip3d_tq_add_ch_is_2:
         DW      POF ip_tq_add_ch_is, PAG ip_tq_add_ch_is          ; 0xA1212
         DW      POF ldp_n_32__tq_add_ch_is, PAG ldp_n_32__tq_add_ch_is          ; 0xA1216
         DW      POF ldp_tqi_req_tra__tq_add_ch_is, PAG ldp_tqi_req_tra__tq_add_ch_is          ; 0xA121A
@@ -1765,6 +1972,7 @@ T_A1B9C:
         DW      SOF RetC_6_704          ; 0xA1BA8
         DW      SOF RetC_fe_85e          ; 0xA1BAA
         DW      SOF OBD_Build_Mode09_Status          ; 0xA1BAC
+ip2d_soi_ast:
         DW      POF ip_soi_ast__cycnr_st_ast, PAG ip_soi_ast__cycnr_st_ast          ; 0xA1BAE
         DW      POF ldp_cycnr_st_ast_ip_soi_ast, PAG ldp_cycnr_st_ast_ip_soi_ast          ; 0xA1BB2
         DB      003H,08AH,06AH,003H,08BH,044H,003H,08CH,06CH,003H

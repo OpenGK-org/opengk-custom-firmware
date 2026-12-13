@@ -12,6 +12,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "tables.h"
 #include "cal.h"
 #include "rt.h"
 #include "asw/ar/ar.h"
@@ -20,8 +21,8 @@
 #include "bits.h"
 
 #define ctr ZS_U8(ctr_maf_puls)
-#define IP_AR_RED_THR IP3D(0x4A26)
-#define IP_AR_RED_ISA IP3D(0x4A1A)
+#define IP_AR_RED_THR IP3D(ip3d_ar_red_thr__near)
+#define IP_AR_RED_ISA IP3D(ip3d_ar_red_isa_2__near)
 
 void Reset_ar_red_bas_thr_ivs(void)
 {

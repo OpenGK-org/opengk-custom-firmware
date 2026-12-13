@@ -10,6 +10,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "tables.h"
 #include "cal.h"
 #include "rt.h"
 #include "asw/asw.h"
@@ -129,7 +130,7 @@ void IVVT_Diag_Group(void)
 void IVVT_Rev_Clc_Tick(void)
 {
     rev++;
-    if ((unsigned char)Get_Byte_2D_Table_DWord_YByte(IP2D(0x4A12), n_32) <= rev) {
+    if ((unsigned char)Get_Byte_2D_Table_DWord_YByte(IP2D(ip2d_rev_nr_clc_ivvt__near), n_32) <= rev) {
         _putbit(1, lv_cam_ad_avl_nvmy_ivvt, 4);
         rev = 0;
     } else {

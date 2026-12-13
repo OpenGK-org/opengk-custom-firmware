@@ -12,6 +12,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "tables.h"
 #include "cal.h"
 #include "rt.h"
 #include "asw/asw.h"
@@ -26,29 +27,29 @@ void Set_ctr_cold_st(void) __asm__("SET_CTR_COLD_ST");
 #define fac_tmp ZS_U8(teg_fac_tmp)
 #define TEG_MAX 0x7FF0U
 
-#define IP_INT_TEG      IP3D(0x4A5E)    /* over eff_iga_av, maf_kgh */
-#define IP_INT_MIN      IP3D(0x4A6A)    /* over tco_st, tia */
-#define IP_FAC_COLD     IP2D(0x4A76)    /* over ctr_cold_st */
-#define IP_TEG_BAS      IP3D(0x4A7E)    /* over n_32, load */
-#define IP_TEG_POW      IP2D(0x4A8A)    /* over the power loss */
-#define IP_TEG_LAMB     IP2D(0x4A92)    /* over lambda */
-#define IP_FAC_SCC      IP2D(0x4A9A)    /* over nr_pat_scc_teg_1 */
-#define IP_TEG_TCO      IP2D(0x4AA2)    /* over maf_kgh */
-#define IP_FAC_VS       IP2D(0x4AAA)    /* over vs */
-#define IP_CRLC_UP_INC  IP2D(0x4AB2)
-#define IP_CRLC_UP_DEC  IP2D(0x4ABA)
-#define IP_SUBT_ST      IP2D(0x4AC2)    /* over tco_st */
-#define IP_SUBT_DEC     IP2D(0x4ACA)
-#define IP_INT_DOWN_MIN IP3D(0x4AD2)    /* over tco_st, tia */
-#define IP_EXO          IP3D(0x4ADE)    /* over lambda, maf_kgh */
-#define IP_CRLC_DN_INC  IP2D(0x4AEA)
-#define IP_CRLC_DN_DEC  IP2D(0x4AF2)
-#define IP_DOWN_SUBT_ST IP2D(0x4AFA)    /* over tco_st */
-#define IP_DOWN_SUBT_DEC IP2D(0x4B02)
-#define IP_TEG_S        IP3D(0x4B0A)    /* over teg_load_idx, n_32 */
-#define IP_CRLC_UP_INC_S IP2D(0x4B16)
-#define IP_CRLC_UP_DEC_S IP2D(0x4B1E)
-#define IP_EXO_S        IP3D(0x4B3E)    /* over teg_load_idx, n_32 */
+#define IP_INT_TEG      IP3D(ip3d_int_teg__near)    /* over eff_iga_av, maf_kgh */
+#define IP_INT_MIN      IP3D(ip3d_int_teg_thd__near)    /* over tco_st, tia */
+#define IP_FAC_COLD     IP2D(ip2d_ctr_cold_st__near)    /* over ctr_cold_st */
+#define IP_TEG_BAS      IP3D(ip3d_ipm_teg_1__near)    /* over n_32, load */
+#define IP_TEG_POW      IP2D(ip2d_ipm_add_teg_iga__near)    /* over the power loss */
+#define IP_TEG_LAMB     IP2D(ip2d_fac_lamb_teg__near)    /* over lambda */
+#define IP_FAC_SCC      IP2D(ip2d_fac_scc_teg__near)    /* over nr_pat_scc_teg_1 */
+#define IP_TEG_TCO      IP2D(ip2d_add_teg_stat_scc__near)    /* over maf_kgh */
+#define IP_FAC_VS       IP2D(ip2d_fac_vs_teg_1__near)    /* over vs */
+#define IP_CRLC_UP_INC  IP2D(ip2d_crlc_teg_inc_1__near)
+#define IP_CRLC_UP_DEC  IP2D(ip2d_crlc_teg_dec_1__near)
+#define IP_SUBT_ST      IP2D(ip2d_teg_subt_st__near)    /* over tco_st */
+#define IP_SUBT_DEC     IP2D(ip2d_dec_teg_subt__near)
+#define IP_INT_DOWN_MIN IP3D(ip3d_int_teg_cat_down_thd__near)    /* over tco_st, tia */
+#define IP_EXO          IP3D(ip3d_add_teg_exo__near)    /* over lambda, maf_kgh */
+#define IP_CRLC_DN_INC  IP2D(ip2d_crlc_teg_down_inc_1__near)
+#define IP_CRLC_DN_DEC  IP2D(ip2d_crlc_teg_down_dec_1__near)
+#define IP_DOWN_SUBT_ST IP2D(ip2d_teg_down_subt_st__near)    /* over tco_st */
+#define IP_DOWN_SUBT_DEC IP2D(ip2d_dec_teg_down_subt__near)
+#define IP_TEG_S        IP3D(ip3d_teg_s_1__near)    /* over teg_load_idx, n_32 */
+#define IP_CRLC_UP_INC_S IP2D(ip2d_crlc_teg_inc_s_1__near)
+#define IP_CRLC_UP_DEC_S IP2D(ip2d_crlc_teg_dec_s_1__near)
+#define IP_EXO_S        IP3D(ip3d_add_teg_exo_s__near)    /* over teg_load_idx, n_32 */
 
 void Set_ctr_cold_st(void)
 {

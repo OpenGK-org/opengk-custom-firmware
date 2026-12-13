@@ -6,6 +6,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "tables.h"
 #include "cal.h"
 #include "rt.h"
 #include "asw/asw.h"
@@ -50,7 +51,7 @@ void Calc_Fac_CH_Red(void)
         } else {
             fac_ch_red_acin = 0x40;
         }
-        fac_ch_red_cor = Get_IP_Byte_3D_Table_DWord_XWord_YByte(IP3D(0x4874), tia, amp);
+        fac_ch_red_cor = Get_IP_Byte_3D_Table_DWord_XWord_YByte(IP3D(ip3d_fac_tq_add_cor_ch__near), tia, amp);
     }
     a = Mul_U16_Sat16(fac_ch_red_dri, fac_ch_red_cor);
     b = Mul_U16_Sat16(fac_ch_red_acin, fac_ch_red_at);

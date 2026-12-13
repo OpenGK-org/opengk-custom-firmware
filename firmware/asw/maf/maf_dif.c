@@ -10,6 +10,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "tables.h"
 #include "cal.h"
 #include "rt.h"
 #include "asw/asw.h"
@@ -151,7 +152,7 @@ void Diag_MAF_Dif_CH(void)
     maf_mes_fil_dif_diag_ch = Sat_Sub_S16_v2(maf_mes_fil, W(maf_mes_fil_z));
     maf_im_mdl_dif_diag_ch = Sat_Sub_S16_v2(maf_im_mdl, W(maf_im_mdl_z));
     n_grd_diag_ch = Sat_Sub_S16(n_grd, N_GRD_Z[3]) >> 2;
-    tq = Mul_S16_Q23(Get_IP_Word_3D_Table_DWord_XWord_YByte(IP3D(0x5212), n_32, tqi_req_tra) + 0x8000U,
+    tq = Mul_S16_Q23(Get_IP_Word_3D_Table_DWord_XWord_YByte(IP3D(ip3d_tq_add_ch_is_2__near), n_32, tqi_req_tra) + 0x8000U,
                      (unsigned)fac_ch_red << 2);
     tq = Sat_Sub_S16(tq, c_tq_add_ch_diag_hys);
 

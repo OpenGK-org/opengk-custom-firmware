@@ -10,6 +10,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "tables.h"
 #include "cal.h"
 #include "rt.h"
 #include "asw/dtc/dtc.h"
@@ -107,11 +108,11 @@ static void stuck(void)
         return;
     }
     spreads();
-    if (Get_IP_Byte_2D_Table_DWord_YByte(IP2D(0x485C), tco_st) >= toil_mdl_dif_diag)
+    if (Get_IP_Byte_2D_Table_DWord_YByte(IP2D(ip2d_toil_mdl_dif_min_diag__near), tco_st) >= toil_mdl_dif_diag)
         return;
     if (tco_sub_byte_1_ <= c_tco_th_open && tco_mes <= c_tco_th_open)
         return;
-    result = Get_IP_Byte_2D_Table_DWord_YByte(IP2D(0x4864), tco_st) > toil_mes_dif_diag ? 8 : 0;
+    result = Get_IP_Byte_2D_Table_DWord_YByte(IP2D(ip2d_toil_mes_dif_min_diag__near), tco_st) > toil_mes_dif_diag ? 8 : 0;
     DTC_Update_Debounced_OBD(0xD5BC, 0x59EA, CAL_U8(c_inc_toil_stuck), CAL_U8(c_max_toil_stuck));
     _putbit(TST(dtc_status_work, 6), bus, 10);
     if (ZS_U8(dtc_done_toil_stuck) & 0x20)

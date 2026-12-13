@@ -7,6 +7,7 @@
  * no registers afterwards (tools/callers.py).
  */
 #include "zone_syms.h"
+#include "tables.h"
 #include "cal.h"
 #include "rt.h"
 #include "asw/iga/iga.h"
@@ -16,9 +17,9 @@
 #define IGA_EXT_REQ ((const signed char *)iga_adj_knk_s_0___addr)   /* 4 bytes */
 
 /* descriptors in page 28H */
-#define IP_IGA_MIN      IP3D(0x499A)    /* over n_32, maf_word_byte_1_ */
-#define IP_IGA_MIN_TCO  IP3D(0x49A6)    /* over tco, vo */
-#define IP_IGA_MIN_ST   IP2D(0x49B2)    /* over cycnr_st_ast */
+#define IP_IGA_MIN      IP3D(ip3d_iga_dif_min_bas__near)    /* over n_32, maf_word_byte_1_ */
+#define IP_IGA_MIN_TCO  IP3D(ip3d_iga_dif_min__near)    /* over tco, vo */
+#define IP_IGA_MIN_ST   IP2D(ip2d_fac_iga_dif_min__near)    /* over cycnr_st_ast */
 
 /* v (a 16-bit sum) limited to 0-FFh */
 static unsigned char clamp_u8(unsigned v)

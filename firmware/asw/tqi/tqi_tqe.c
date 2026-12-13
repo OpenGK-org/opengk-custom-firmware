@@ -10,14 +10,15 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "tables.h"
 #include "cal.h"
 #include "rt.h"
 #include "asw/tqi/tqi.h"
 #include "bits.h"
 
 #define act lv_act_cle_slv_ivvt
-#define IP_MAF_SP_TQI IP3D(0x463A)     /* over n_32, tqi_sp_maf */
-#define IP_TQI_REF    IP3D(0x4646)     /* over n_32, maf_word */
+#define IP_MAF_SP_TQI IP3D(ip3d_maf_sp__near)     /* over n_32, tqi_sp_maf */
+#define IP_TQI_REF    IP3D(ip3d_tqi_ref_3__near)     /* over n_32, maf_word */
 
 static int max0(int a)
 {

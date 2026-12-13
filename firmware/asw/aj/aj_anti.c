@@ -12,6 +12,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "tables.h"
 #include "cal.h"
 #include "rt.h"
 #include "asw/aj/aj.h"
@@ -103,7 +104,7 @@ void Calc_AntiJerk_Filt(void)
     } else {
         unsigned char gear = TST(abs_def, 4) ? 8 : gr_mt > 7 ? 7 : gr_mt;
         int r = MulDiv_S16_Sat_v2(n_dif_aj,
-                                  Get_IP_Word_3D_Table_DWord_XByte_YByte(IP3D(0x4BCE), n_32, gear) + 0x8000U,
+                                  Get_IP_Word_3D_Table_DWord_XByte_YByte(IP3D(ip3d_fac_tq_aj__near), n_32, gear) + 0x8000U,
                                   0x200);
 
         tq_dif_aj = r >= c_tq_dif_aj_max_thd || r <= c_tq_dif_aj_min_thd ? r : 0;
@@ -147,11 +148,11 @@ void Calc_Act_AJ(void)
         ZS_U16(tmr_act_max_aj) = 0;
     } else {
         if (TST(abs_def, 4)) {
-            S16(n_dif_aj_thd_ac) = Get_Word_2D_Table_DWord_YByte(IP2D(0x4BEA), gr_at);
-            S16(n_dif_aj_thd_deacc) = Get_Word_2D_Table_DWord_YByte(IP2D(0x4BF2), gr_at);
+            S16(n_dif_aj_thd_ac) = Get_Word_2D_Table_DWord_YByte(IP2D(ip2d_n_dif_aj_thd_ac_at__near), gr_at);
+            S16(n_dif_aj_thd_deacc) = Get_Word_2D_Table_DWord_YByte(IP2D(ip2d_n_dif_aj_thd_deacc_at__near), gr_at);
         } else {
-            S16(n_dif_aj_thd_ac) = Get_Word_2D_Table_DWord_YByte(IP2D(0x4BDA), gr_mt);
-            S16(n_dif_aj_thd_deacc) = Get_Word_2D_Table_DWord_YByte(IP2D(0x4BE2), gr_mt);
+            S16(n_dif_aj_thd_ac) = Get_Word_2D_Table_DWord_YByte(IP2D(ip2d_n_dif_aj_thd_ac_mt__near), gr_mt);
+            S16(n_dif_aj_thd_deacc) = Get_Word_2D_Table_DWord_YByte(IP2D(ip2d_n_dif_aj_thd_deacc_mt__near), gr_mt);
         }
         if (n_dif_aj < S16(n_dif_aj_thd_ac) || n_dif_aj > S16(n_dif_aj_thd_deacc))
             _putbit(1, aj, 1);

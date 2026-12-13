@@ -7,6 +7,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "tables.h"
 #include "rt.h"
 #include "asw/accin/accin.h"
 #include "asw/tooth/tooth.h"
@@ -29,7 +30,7 @@ void AcComp_Out_Off_Delay(void)
         return;
     }
     _putbit(0, lv_act_aj, 13);
-    ZS_U16(tmr_accout_off) = Get_IP_Word_2D_Table_DWord_YByte(IP2D(0x4C3E), n_32);
+    ZS_U16(tmr_accout_off) = Get_IP_Word_2D_Table_DWord_YByte(IP2D(ip2d_accin_dly_st__near), n_32);
 }
 
 /* the output's fault and diagnosis bits, unless bit 11 holds it */

@@ -14,6 +14,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "tables.h"
 #include "cal.h"
 #include "rt.h"
 #include "asw/asw.h"
@@ -33,7 +34,7 @@ void Calc_IGA_Av_Gen(void) __asm__("CALC_IGA_AV_GEN");
 #define AS ((const signed char *)&c_iga_as_0)
 #define st_ramp ZS_U8(iga_st_ramp)
 #define step ZS_U8(div_eff_iga)                 /* the angle chain's steps, 0-9 */
-#define EFF(d) Get_IP_Word_2D_Table_DWord_YByte(IP2D(0x498A), (unsigned char)(d))
+#define EFF(d) Get_IP_Word_2D_Table_DWord_YByte(IP2D(ip2d_ipm_eff_iga__near), (unsigned char)(d))
 
 /* every cylinder at v */
 static void all(unsigned char v)
@@ -72,7 +73,7 @@ void Init_IGA_St_Ramp(void)
 {
     st_ramp = iga_st;
     ZS_U16(iga_st_ramp_x10) = Mul_U16_Sat16(iga_st, 10);
-    ZS_U8(iga_st_ramp_dec) = Get_IP_Byte_2D_Table_DWord_YByte(IP2D(0x4992), tco);
+    ZS_U8(iga_st_ramp_dec) = Get_IP_Byte_2D_Table_DWord_YByte(IP2D(ip2d_iga_lgrd_ast__near), tco);
 }
 
 void ClrBits_lv_ch(void)

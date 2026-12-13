@@ -14,6 +14,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "tables.h"
 #include "cal.h"
 #include "rt.h"
 #include "asw/ivvt/ivvt.h"
@@ -41,9 +42,9 @@ void Reset_Lgrd_On_IVVT(void) __asm__("RESET_LGRD_ON_IVVT");
 #define maf_z1    ZS_U16(maf_ivvt_z1)
 #define maf_z2    ZS_U16(maf_ivvt_z2)
 
-#define IP_PV_FL     IP2D(0x4530)       /* over n_eng */
-#define IP_SP_SRC    IP2D(0x4538)       /* at 0: the set point's source */
-#define IP_SP_GRD    IP3D(0x4540)       /* over n_eng, maf_ivvt_grd */
+#define IP_PV_FL     IP2D(ip2d_pv_av_fl_ivvt__near)       /* over n_eng */
+#define IP_SP_SRC    IP2D(ip2d_cmb_ivvt__near)       /* at 0: the set point's source */
+#define IP_SP_GRD    IP3D(ip3d_cam_sp_afs_lgrd__near)       /* over n_eng, maf_ivvt_grd */
 
 /* the set points that follow the current one, or the start value */
 static void sp_set(unsigned char v)

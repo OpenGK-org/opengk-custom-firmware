@@ -4,11 +4,12 @@
  * (tools/callers.py).
  */
 #include "zone_syms.h"
+#include "tables.h"
 #include "rt.h"
 #include "asw/asw.h"
 
-#define IP_AR_RED_MAX_ISA IP3D(0x47E8)   /* over FFFFh, n_eng */
-#define IP_PQ_AVL         IP3D(0x47DC)   /* over a factor, fac_2_pq */
+#define IP_AR_RED_MAX_ISA IP3D(ip3d_ar_red_isa__near)   /* over FFFFh, n_eng */
+#define IP_PQ_AVL         IP3D(ip3d_pq_stat__near)   /* over a factor, fac_2_pq */
 
 /* the MAF for p less the volumetric offset (not below 0): * C000H / (4 *
    speed), rounded */

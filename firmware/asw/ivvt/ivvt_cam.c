@@ -29,6 +29,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "tables.h"
 #include "cal.h"
 #include "rt.h"
 #include "asw/ivvt/ivvt.h"
@@ -291,7 +292,7 @@ void _near Calc_Cam_Ad_IVVT(const unsigned *rec, unsigned m, unsigned s)
     if (B(m, 0x1D) < 2) {
         B(m, 0x1D)++;
     } else {
-        lim = (u8)Get_Byte_2D_Table_DWord_YByte(IP2D(0x4770), toil);
+        lim = (u8)Get_Byte_2D_Table_DWord_YByte(IP2D(ip2d_sum_cam_ad_ivvt__near), toil);
         if (B(m, 0x03) == 0)
             learn(rec, m, lim);
         else

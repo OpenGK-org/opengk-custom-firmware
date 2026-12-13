@@ -13,6 +13,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "tables.h"
 #include "cal.h"
 #include "rt.h"
 #include "asw/asw.h"
@@ -251,7 +252,7 @@ void Calc_TI_Inj_SOI_EOI(void)
             if (!TST(lv_ct, 0)) {
                 soi_ast = 0x80;
             } else {
-                soi_ast = Get_IP_Byte_2D_Table_DWord_YWord(IP2D(0x5BAE), cycnr_st_ast);
+                soi_ast = Get_IP_Byte_2D_Table_DWord_YWord(IP2D(ip2d_soi_ast__near), cycnr_st_ast);
                 s -= (int)soi_ast - 0x80;
             }
         }

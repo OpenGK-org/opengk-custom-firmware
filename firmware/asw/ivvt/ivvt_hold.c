@@ -14,6 +14,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "tables.h"
 #include "cal.h"
 #include "rt.h"
 #include "asw/ivvt/ivvt.h"
@@ -65,7 +66,7 @@ void IVVT_MesStep_b(void)
 /* the hold duty's step from the cam's speed (+40H) and the oil temperature */
 static unsigned duty_step(unsigned m)
 {
-    return Get_IP_Word_3D_Table_DWord_XByte_YByte(IP3D(0x4568), (unsigned char)uabs(MW(0x40)), toil);
+    return Get_IP_Word_3D_Table_DWord_XByte_YByte(IP3D(ip3d_ivvthpwm_ad_chg__near), (unsigned char)uabs(MW(0x40)), toil);
 }
 
 void Calc_IVVT_CamAd_Hold(const unsigned *p)
@@ -120,12 +121,12 @@ void Calc_IVVT_CamAd_Hold(const unsigned *p)
             MW(0xB4) = 0;
             MW(0xB0) = T_NOW;
         }
-        CYC_MIN = Get_IP_Word_3D_Table_DWord_XByte_YByte(IP3D(0x4554), n_32, toil);
+        CYC_MIN = Get_IP_Word_3D_Table_DWord_XByte_YByte(IP3D(ip3d_cyc_min_adh_ivvt__near), n_32, toil);
         if (MB(0xBA) == 0 && MW(0xAC) >= CYC_MIN) {
             if ((unsigned char)Abs_Dif_Wrap(MB(0x14), SB(4)) <= 2
                 || (MW(0x3A) >> 15) != (MW(0xB2) >> 15)) {
                 /* settled or crossed: the result */
-                unsigned t = Get_IP_Word_2D_Table_DWord_YWord(IP2D(0x4560), MW(0x3A) + 0xA0);
+                unsigned t = Get_IP_Word_2D_Table_DWord_YWord(IP2D(ip2d_ivvthpwm_adh__near), MW(0x3A) + 0xA0);
 
                 if ((int)MW(0xB4) >= 0)
                     MW(0xB6) = Sat_Sub_S16_Min(MW(0xB4), t);
@@ -213,7 +214,7 @@ static void response(unsigned m, unsigned s)
             T_RESP);
         r7 = (unsigned char)Sat_HiByte_ff(Sel_Ovf_U16((unsigned)q, (unsigned)(q >> 16)));
     }
-    DUTY_STEP = Get_Word_2D_Table_DWord_YByte(IP2D(0x4578), (unsigned char)r7);
+    DUTY_STEP = Get_Word_2D_Table_DWord_YByte(IP2D(ip2d_ivvthpwm_cor_drift_ad__near), (unsigned char)r7);
     if (s == INTAKE_S) {
         if (MB(0x14) > MB(0xD0)) {
             MW(0xCA) = r7;
@@ -248,7 +249,7 @@ void Calc_IVVT_HPWM_Adapt(const unsigned *p)
             MB(0xCF) = 0;
             MW(0xCC) = 0;
         }
-    } else if (MW(0x34) == 3 && MB(0xCF) >= Get_IP_Byte_2D_Table_DWord_YByte(IP2D(0x4580), n_32)) {
+    } else if (MW(0x34) == 3 && MB(0xCF) >= Get_IP_Byte_2D_Table_DWord_YByte(IP2D(ip2d_cyc_min_drift_ad_ivvt__near), n_32)) {
         response(m, s);
     } else if (MB(0xBA) != 0 && MW(0x34) == 2) {
         unsigned r7 = 0;

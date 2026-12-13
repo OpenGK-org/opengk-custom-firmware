@@ -13,6 +13,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "tables.h"
 #include "cal.h"
 #include "rt.h"
 #include "asw/asw.h"
@@ -66,7 +67,7 @@ void DriveTrain_Engaged(void)
             t_n_rise_gear_shift = c_t_n_rise_gear_shift;
         }
         if (Sat_Add_U16_FFFF(n_gear_shift_beg,
-                             Get_IP_Word_3D_Table_DWord_XByte_YWord(IP3D(0x495A), maf_word, gear)) < n_eng &&
+                             Get_IP_Word_3D_Table_DWord_XByte_YWord(IP3D(ip3d_n_gear_shift_ofs__near), maf_word, gear)) < n_eng &&
             t_n_rise_gear_shift != 0) {
             _putbit(1, lv_ch, 10);
             _putbit(1, lv_ch, 11);
@@ -96,7 +97,7 @@ void DriveTrain_Engaged(void)
 
         if (!open && pv_av < c_pv_av_dt_close_max) {
             r = Abs_S16(n_dif_ref_lpf_aj);
-            open = r > Get_IP_Word_3D_Table_DWord_XByte_YByte(IP3D(0x4946), gear, toil);
+            open = r > Get_IP_Word_3D_Table_DWord_XByte_YByte(IP3D(ip3d_n_dif_ref_lpf_aj_min__near), gear, toil);
         }
         if (open || TST(lv_ch, 10))
             _putbit(0, lv_ch, 6);
@@ -116,7 +117,7 @@ void DriveTrain_Engaged(void)
                 t_dt_trans = 0;
             }
         } else {
-            r = Get_IP_Word_2D_Table_DWord_YByte(IP2D(0x4952), vs);
+            r = Get_IP_Word_2D_Table_DWord_YByte(IP2D(ip2d_n_dif_ref_lpf_aj_max__near), vs);
             if (pv_av > c_pv_av_dt_open_min && n_vs_ratio_fil < c_n_vs_ratio_fil_min &&
                 Abs_S16(n_dif_ref_lpf_aj) < r) {
                 if (TST(lv_ch, 8))
@@ -250,12 +251,12 @@ void GearRatio_Detect(void)
             if (TST(lv_ch, 6)) {
                 gr_mt = 0;
             } else {
-                gr_sub = Get_Byte_2D_Table_DWord_YWord(IP2D(0x4966), n_vs_ratio);
+                gr_sub = Get_Byte_2D_Table_DWord_YWord(IP2D(ip2d_gr_mt__near), n_vs_ratio);
                 accept(c_gear_dly_1, c_gear_dly_2, 0);
             }
         } else {
             n_vs_ratio_fil = Interp_U16(n_vs_ratio_fil, n_vs_ratio,
-                                        Get_Word_3D_Table_DWord_XByte_YByte(IP3D(0x497E), n_32, gr_mt));
+                                        Get_Word_3D_Table_DWord_XByte_YByte(IP3D(ip3d_crlc_n_vs_ratio_fil__near), n_32, gr_mt));
             if (gr_mt == 0) {
                 t_gr_chg_lim = 0;
                 _putbit(1, lv_ch, 12);
@@ -283,14 +284,14 @@ void GearRatio_Detect(void)
             }
             if (!TST(lv_ch, 6) && lc_dt_cs_use == 0 && pv_av <= c_pv_av_gear_min) {
                 gr_mt = 0;
-                gr_sub = Get_Byte_2D_Table_DWord_YWord(IP2D(0x496E), n_vs_ratio_fil);
+                gr_sub = Get_Byte_2D_Table_DWord_YWord(IP2D(ip2d_gr_mt_rng_1__near), n_vs_ratio_fil);
             } else {
                 if (TST(lv_ch, 12)) {
-                    gr_sub = Get_Byte_2D_Table_DWord_YWord(IP2D(0x496E), n_vs_ratio_fil);
+                    gr_sub = Get_Byte_2D_Table_DWord_YWord(IP2D(ip2d_gr_mt_rng_1__near), n_vs_ratio_fil);
                     if (gr_sub == B(gr_mt_last) && gr_mt == 0)
-                        gr_sub = Get_Byte_2D_Table_DWord_YWord(IP2D(0x4976), n_vs_ratio_fil);
+                        gr_sub = Get_Byte_2D_Table_DWord_YWord(IP2D(ip2d_gr_mt_rng_2__near), n_vs_ratio_fil);
                 } else {
-                    gr_sub = Get_Byte_2D_Table_DWord_YWord(IP2D(0x4976), n_vs_ratio_fil);
+                    gr_sub = Get_Byte_2D_Table_DWord_YWord(IP2D(ip2d_gr_mt_rng_2__near), n_vs_ratio_fil);
                 }
                 accept(c_gear_dly_3, c_gear_dly_4, 1);
             }

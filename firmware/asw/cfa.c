@@ -13,6 +13,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "tables.h"
 #include "cal.h"
 #include "rt.h"
 #include "asw/asw.h"
@@ -96,7 +97,7 @@ static void after_run(void)
             if (tco < c_tco_on_cfa_es) {
                 _putbit(0, cdn, 2);
             } else {
-                unsigned char t = Get_Byte_3D_Table_DWord_XByte_YByte(IP3D(0x51A4), tco, tia);
+                unsigned char t = Get_Byte_3D_Table_DWord_XByte_YByte(IP3D(ip3d_on_cfa_es__near), tco, tia);
 
                 if (t != 0) {
                     ZS_U16(tmr_cfa_after_run) = t;

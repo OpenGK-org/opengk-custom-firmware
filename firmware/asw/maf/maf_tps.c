@@ -10,6 +10,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "tables.h"
 #include "cal.h"
 #include "rt.h"
 #include "asw/dtc/dtc.h"
@@ -72,7 +73,7 @@ void Diag_MAF_Sensor(void)
 static int ratio_out(void)
 {
     if (!TST(err2, 3) ||
-        Get_IP_Word_2D_Table_DWord_YByte(IP2D(0x500A), n_32) < tps_seg) {
+        Get_IP_Word_2D_Table_DWord_YByte(IP2D(ip2d_tps_seg_maf_max__near), n_32) < tps_seg) {
         if (Read_MulDiv_MD(maf_max_tot, c_fac_ratio_max) < maf_cyl_stk &&
             Read_MulDiv_MD(maf_max_tot, c_fac_ratio_max_diag) > maf_mes)
             return 1;
@@ -103,7 +104,7 @@ void Diag_MAF_TPS_Ratio(void)
     _putbit(TST(err2, 2) && sum_maf_tps_plaus_diag_2 <= c_sum_maf_tps_plaus_min_diag_2 && ratio_out(),
             amp, 15);
     _putbit(TST(err2, 2) && sum_maf_tps_plaus_diag_1 == 0 &&
-            Abs_S16(maf_mdl_dif) > Get_IP_Word_2D_Table_DWord_YByte(IP2D(0x5012), n_32),
+            Abs_S16(maf_mdl_dif) > Get_IP_Word_2D_Table_DWord_YByte(IP2D(ip2d_maf_tps_plaus_diag_2__near), n_32),
             err2, 0);
     _putbit(TST(amp, 15) && (unsigned char)Sat_Sub_U8(ZS_U8(tps_mes), ad_hi) > c_tps_max_ratio,
             err2, 1);
@@ -123,7 +124,7 @@ void Diag_MAF_TPS_Ratio(void)
     either_dtc();
 
     /* the idle actuator opening limit while the MAF falls short of the model */
-    if ((int)(Get_IP_Word_2D_Table_DWord_YByte(IP2D(0x5026), n_32) + 0x8000U) > maf_mdl_dif) {
+    if ((int)(Get_IP_Word_2D_Table_DWord_YByte(IP2D(ip2d_maf_mdl_dif_opg_lim_isa__near), n_32) + 0x8000U) > maf_mdl_dif) {
         if (cyc != 0)
             cyc--;
     } else {
@@ -132,7 +133,7 @@ void Diag_MAF_TPS_Ratio(void)
     if (cyc != 0 && ar_red_dif_rel >= c_ar_red_dif_rel_opg_lim_isa)
         opg_sp_lim_isa = 0xFFFF;
     else if (n_eng > n_sp_is)
-        opg_sp_lim_isa = Get_IP_Word_3D_Table_DWord_XByte_YWord(IP3D(0x501A), tps_av, tco);
+        opg_sp_lim_isa = Get_IP_Word_3D_Table_DWord_XByte_YWord(IP3D(ip3d_opg_sp_lim_isa__near), tps_av, tco);
     else
         opg_sp_lim_isa = 0xFFFF;
 }

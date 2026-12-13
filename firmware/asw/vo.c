@@ -4,16 +4,17 @@
  * afterwards (tools/callers.py).
  */
 #include "zone_syms.h"
+#include "tables.h"
 #include "cal.h"
 #include "rt.h"
 #include "asw/asw.h"
 #include "bits.h"
 
-#define IP_IGA_AMP      IP3D(0x470C)    /* over n_32, amp */
-#define IP_FAC_BAS_VVT  IP2D(0x4724)    /* over vo_ratio */
-#define IP_IGA_BAS_VVT  IP3D(0x4718)    /* over n_32, maf_word_byte_1_ */
-#define IP_FAC_REF_VVT  IP2D(0x4738)
-#define IP_IGA_REF_VVT  IP3D(0x472C)
+#define IP_IGA_AMP      IP3D(ip3d_iga_bas_amp_cor__near)    /* over n_32, amp */
+#define IP_FAC_BAS_VVT  IP2D(ip2d_iga_bas_fac_ivvt__near)    /* over vo_ratio */
+#define IP_IGA_BAS_VVT  IP3D(ip3d_iga_bas_ofs_ivvt__near)    /* over n_32, maf_word_byte_1_ */
+#define IP_FAC_REF_VVT  IP2D(ip2d_iga_ref_fac_ivvt__near)
+#define IP_IGA_REF_VVT  IP3D(ip3d_iga_ref_ofs_ivvt__near)
 
 void Set_iga_bas_amp_cor(void)
 {
