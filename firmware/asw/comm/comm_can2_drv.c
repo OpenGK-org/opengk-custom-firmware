@@ -59,7 +59,10 @@ unsigned char Can2_Drv_Bus_State(unsigned char *cmd) __asm__("CAN2_DRV_BUS_STATE
 #define UNMASK() _putbit(1, XP1IC, 6)
 #define TXQ ((unsigned *)can2_txq_0___addr)                           /* the transmit queues' heads, 15 */
 #define OBJ_DESC ((unsigned *)can2_obj_desc_0___addr)                      /* each object's descriptor */
-#define DESC 0x6378U                                        /* 0A2378H (DPP1), 10 bytes each */
+#define DESC can2_drv_desc__near                           /* 0A2378H (DPP1), 10 bytes each */
+/* the number of descriptors and messages, from where their tables end (data_0xa0500.a66) */
+#define CAN2_N_DESC ((can2_msg_tab__near - can2_drv_desc__near) / 10U)
+#define CAN2_N_MSG  ((can2_obj_data__near - can2_msg_tab__near) / 12U)
 #define BITS ((const unsigned *)can2_bit_clr_tab__near)                    /* 0A2358H, page 28H (DPP1) */
 #define IND ((unsigned char *)can2_drv_ind__addr)
 #define STATUS ((unsigned char *)can2_drv_status_ind__addr)
@@ -70,7 +73,7 @@ void Can2_Drv_Init(void)
 
     for (i = 0; i < 0x0F; i++)
         TXQ[i] = 0;
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < CAN2_N_DESC; i++) {
         unsigned k = ((*(const unsigned *)(d + 4) - 0xEE10U) & 0xF0) >> 4;
 
         OBJ_DESC[k] = d;
@@ -85,7 +88,7 @@ void Can2_IL_Init(void)
 {
     unsigned char i;
 
-    for (i = 0; i < 8; i++)
+    for (i = 0; i < CAN2_N_MSG; i++)                    /* the states: 8 bytes of RAM from 0C512H */
         ((unsigned char *)can2_msg_state_0___addr)[i] = 0;
     ZS_U16(can2_il_state) = 0;
 }

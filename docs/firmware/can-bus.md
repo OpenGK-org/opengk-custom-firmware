@@ -219,12 +219,18 @@ The interaction layer has 8 messages (the table at `0xA23C8`, 12 bytes each):
 
 ### How to add a CAN2 message
 
-This is a large change. The descriptor table (`0xA2378`) and the message table (`0xA23C8`) have exactly 8 entries.
-The code uses the number 8 in its loops.
-To add a message, you must make the two tables longer, move the data after them and change the loops.
+This is a large change, but the code now calculates the number of messages from the tables:
+`CAN2_N_DESC` and `CAN2_N_MSG` (`comm_can2_drv.c`) come from where `can2_drv_desc` and `can2_msg_tab` end.
 
-Thus, for messages to other control units, use CAN1.
-Refer to [findings.md](findings.md) C3.
+To add a message, do these steps:
+
+1. Add a descriptor (10 bytes) at the end of `can2_drv_desc` and a message entry (12 bytes) at the end of `can2_msg_tab` (`asw/sys/data_0xa0500.a66`).
+   The descriptor fields are still raw numbers: the arbitration word, the message object (`0EE10h` + 10h × n), the near pointer to the message entry and the transmit queue head (`0E16Ch` + 2 × n).
+2. The tables move the data after them (`can2_obj_data` and the next tables). Change their addresses in `inc/tables.inc`. The build shows each address that is not correct.
+3. Find free RAM for the larger arrays: the message states (8 bytes at `0C512h`) and the object map (`can2_obj_desc_*`).
+4. The controller has 15 message objects. Use a free one.
+
+For messages to other control units, CAN1 is easier (see above).
 
 ## Where to find the code
 
