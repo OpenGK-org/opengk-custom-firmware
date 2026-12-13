@@ -58,7 +58,7 @@ def inputs(rng):
 
 
 TESTS = [Case(f, inputs, returns=(), runs=r) for f, r in
-         (("Build_DAQ_SignalList", 2000), ("Calc_CDN_Diag_MAF_Cond", 500), ("Task_Inputs_Act", 500),
+         (("Queue_Segment_Tasks", 2000), ("Calc_CDN_Diag_MAF_Cond", 500), ("Task_Inputs_Act", 500),
           ("Task_TQ_Limits", 500), ("Task_TQ_Clu", 500), ("Calc_CPU_Load", 500),
           ("Task_TqConverter", 500), ("Task_COP_IGA_TI", 300), ("Task_TI_Reset", 200), ("Task_Idle_Gear", 300),
           ("Task_TQI_Coord", 300), ("Task_TQ_Control", 300), ("Task_AirPath_ISA", 300),

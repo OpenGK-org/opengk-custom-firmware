@@ -409,7 +409,7 @@ ldpm_vs_ip_n_dif_ref_lpf_aj          EQU  098194H
 ldpm_vs_state_cfa_id_state_cfa       EQU  098006H
 sst_lm_kg_h_kf_tkw_ers_inc           EQU  09843CH
 
-EXTERN  AcComp_AccIn_Dly5:NEAR, AcComp_AccIn_Tick:NEAR, AcComp_OffDelay_Tick:NEAR, Build_DAQ_SignalList:NEAR
+EXTERN  AcComp_AccIn_Dly5:NEAR, AcComp_AccIn_Tick:NEAR, AcComp_OffDelay_Tick:NEAR, Queue_Segment_Tasks:NEAR
 EXTERN  CAN1_Periodic_Task:NEAR, CAN_Init_Task:NEAR, CCP_DAQ_Task_A:NEAR, CCP_DAQ_Task_B:NEAR
 EXTERN  CCP_DAQ_Task_C:NEAR, CCP_DAQ_Task_D:NEAR, Calc_CDN_Diag_MAF_Cond:NEAR, Calc_CPU_Load:NEAR
 EXTERN  Calc_Cam_Ad_IVVT:NEAR, Calc_CatHeat_State_2:NEAR, Calc_Cat_Eff_Ratio:NEAR, Calc_Cyl_Select_Case:NEAR
@@ -2066,7 +2066,7 @@ T_A2158:
         DW      SOF TAM_Update_Task, SEG TAM_Update_Task          ; 0xA2318
         DW      SOF IVVT_Rev_Clc_Tick, SEG IVVT_Rev_Clc_Tick          ; 0xA231C
         DW      SOF IVVT_MesStep_Start, SEG IVVT_MesStep_Start          ; 0xA2320
-        DW      SOF Build_DAQ_SignalList, SEG Build_DAQ_SignalList          ; 0xA2324
+        DW      SOF Queue_Segment_Tasks, SEG Queue_Segment_Tasks          ; 0xA2324
         DW      SOF Task_TI_Reset, SEG Task_TI_Reset          ; 0xA2328
         DW      SOF Task_Queue_Requests, SEG Task_Queue_Requests          ; 0xA232C
         DW      SOF Can2_Isr_Task, SEG Can2_Isr_Task          ; 0xA2330

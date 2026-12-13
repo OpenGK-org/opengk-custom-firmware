@@ -2804,10 +2804,10 @@ cp_vsmdl_6                   EQU  0CEB2H
 cp_vsmdl_7                   EQU  0CEB6H
 cp_vsmdl_8                   EQU  0CEB8H
 teg_load_idx                 EQU  0CEBCH
-; kwp_cebe: written only: cleared, as is kwp_cec0, by a CCP DISCONNECT that ends the session (comm_cmd01.c)
-kwp_cebe                     EQU  0CEBEH
-; kwp_cec0: written only: cleared by comm_cmd01.c with kwp_cebe
-kwp_cec0                     EQU  0CEC0H
+; ccp_cebe: written only: cleared, as is ccp_cec0, by a CCP DISCONNECT that ends the session (comm_cmd01.c)
+ccp_cebe                     EQU  0CEBEH
+; ccp_cec0: written only: cleared by comm_cmd01.c with ccp_cebe
+ccp_cec0                     EQU  0CEC0H
 ccp_seed_lo                  EQU  0CEC2H
 ccp_seed_lo_byte_1_          EQU  0CEC3H
 ccp_seed_hi                  EQU  0CEC4H

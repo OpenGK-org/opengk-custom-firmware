@@ -5,7 +5,7 @@
  * A/C step every fourth call, the torque converter's every other one, the
  * power-up cut's hysteresis count, the CPU load maximum, the purge
  * diagnosis' part-load timer) and the list of the tasks a segment queues
- * (Build_DAQ_SignalList: the 32-entry rings at 0F62EH (high) and 0F64EH
+ * (Queue_Segment_Tasks: the 32-entry rings at 0F62EH (high) and 0F64EH
  * (middle); a full ring drops its oldest entry and sets sched_flags bit 1
  * or 2). Replaces hi_iga.a66. Callers read no registers afterwards
  * (tools/callers.py).
@@ -45,7 +45,7 @@
 #include "bits.h"
 #include "evlog.h"
 
-void Build_DAQ_SignalList(void) __asm__("BUILD_DAQ_SIGNALLIST");
+void Queue_Segment_Tasks(void) __asm__("QUEUE_SEGMENT_TASKS");
 void Task_TI_Reset(void) __asm__("TASK_TI_RESET");
 void Calc_CDN_Diag_MAF_Cond(void) __asm__("CALC_CDN_DIAG_MAF_COND");
 void Task_COP_IGA_TI(void) __asm__("TASK_COP_IGA_TI");
@@ -77,7 +77,7 @@ static void push_mid(unsigned char id)
     evlog_mid(id);
 }
 
-void Build_DAQ_SignalList(void)
+void Queue_Segment_Tasks(void)
 {
     if (TST(cdn, 11) && !TST(sched_flags2, 15))
         push_hi(0x1C);

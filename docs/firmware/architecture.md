@@ -156,7 +156,7 @@ A task is a far `void` function in the **task table** at `0xA2218`. The task cod
 | 12 | LS_Diag_Group_1 | 2C | OBD_Set_SysFlags | 40 | TAM_Update_Task |
 | 13 | LS_Diag_Group_2 | 2D | Calc_CatHeat_State_2 | 41 | IVVT_Rev_Clc_Tick |
 | 14 | Calc_LS_Up_Carrier | | | 42 | IVVT_MesStep_Start |
-| 15 | Task_LSH_Down | | | 43 | Build_DAQ_SignalList |
+| 15 | Task_LSH_Down | | | 43 | Queue_Segment_Tasks |
 | 16 | Calc_LSH_Up_Loop | | | | |
 
 The tick table above does not show all codes. Other code puts these tasks in the rings:
@@ -199,7 +199,7 @@ It uses the table at `0xA2324`:
 
 | bit | source | function |
 |---|---|---|
-| 15 | crank interrupt (`sys_crank.a66`) | `Build_DAQ_SignalList` |
+| 15 | crank interrupt (`sys_crank.a66`), once per crank segment | `Queue_Segment_Tasks`: it puts the tasks of the segment in the high and middle rings (ignition `1Dh`–`21h`, injection `22h`, segment DAQ `27h`, knock `2Bh`, …) |
 | 14 | crank interrupt | `Task_TI_Reset` |
 | 13 | `sched_flags2` events (CCP receive, DAQ sent) | `Task_Queue_Requests` |
 | 12 | CAN2 driver | `Can2_Isr_Task` |

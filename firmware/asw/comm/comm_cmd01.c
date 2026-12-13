@@ -509,8 +509,8 @@ void _near CCP_Disconnect(void)
     if (BUF == 1) {
         MASK = 0;
         _putbit(0, lv_cp_act, 2);
-        U16(kwp_cebe) = 0;
-        U16(kwp_cec0) = 0;
+        U16(ccp_cebe) = 0;
+        U16(ccp_cec0) = 0;
         for (i = 0; i < 6; i++)
             LIST(i) = LIST(i) == 1 ? 3 : 0;
     }
