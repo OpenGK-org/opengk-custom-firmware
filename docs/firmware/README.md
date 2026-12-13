@@ -34,6 +34,7 @@ We do not change the code before we record the problem there.
 | | [ccp.md](ccp.md): commands, security, memory access, DAQ, calibration pages | written |
 | | [obd-services.md](obd-services.md): OBD modes 01–09, the KWP fault memory services | written |
 | body, vehicle | [immobilizer.md](immobilizer.md): SMARTRA authentication, key learning, limp-home code, KWP routines | written |
-| | `thermal.md`, `vehicle-inputs.md` | planned |
+| | [thermal.md](thermal.md): coolant, thermostat, oil, fan, A/C, fuel pump | written |
+| | `vehicle-inputs.md` | planned |
 | bootloader | [bootloader.md](bootloader.md): start-up, security, programming, flash protection, memory services | written |
 | custom additions | `../airflow.md`, `../boost-estimate.md`, compressed KWP transfers | to move here |

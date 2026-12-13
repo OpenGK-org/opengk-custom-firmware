@@ -180,3 +180,11 @@ Confidence levels:
 |---|---|---|---|---|
 | G1 | `lv_conf_mis` bit 8, `bl_mode_status_flags` bit 4 | Both mean "the immobiliser is not active". `bl_mode_status_flags` is the bootloader flag word, but only the application uses bit 4. | high | name the bits as part of C1 |
 
+## Thermal ([thermal.md](thermal.md))
+
+| # | location | finding | confidence | proposal |
+|---|---|---|---|---|
+| H1 | `asw/tia.c` | The file also has the coolant temperature acquisition (`Acq_TCO_Mes`), its substitute model and DTCs. | high | split into `tco` in a commit that accepts a new layout (as F1) |
+| H2 | `asw/maf/maf_dif.c` | It also has the torque loss of the cooling fan (`Calc_TQ_Loss_ECF`) and `Reset_Eng_State`. | high | as H1 |
+| H3 | `lv_err_pres_mwss` | The thermostat diagnosis (bits 4–9) and the oil stuck check (bit 13) use this word. It has the name of a wheel speed sensor bit (see C1). | high (the uses) | name the bits as part of C1 |
+
