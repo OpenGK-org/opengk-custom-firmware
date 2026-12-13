@@ -126,3 +126,10 @@ Confidence levels:
 | L1 | `asw/maf/maf_s632.a66` | It contained only `Prepare_BL_Entry`, the hand-over to the bootloader. It has no relation to the MAF. | high | **Fixed:** `asw/sys/sys_bl_entry.a66`, section `S_SYS_BL_ENTRY`. |
 | L2 | `lv_cp_set_close` bit 14 | `Calc_MAF_Variables` uses this bit to select the measured air mass (set) or the model (clear). The word has the name of a canister purge bit (see C1). | high (the use) | name the bit as part of C1 |
 
+## IVVT ([ivvt.md](ivvt.md))
+
+| # | location | finding | confidence | proposal |
+|---|---|---|---|---|
+| V1 | 55 C files (example: `ivvt_transition.c` `IP2D(0x4528)`, `vo.c` `IP3D(0x470C)`) | 168 map descriptors in page 28h are used by their address, not by a name. This breaks the rule "no raw addresses" of the README. The descriptors are in `data_0xa0500.a66` as `DW POF x, PAG x`, so the map that each one points to is known. Example: `0x4528` (`0xA0528`) is `ip_toil_max_ivvt` over `ldpm_n_32_3_ivvt`. | high | a tool that gives each descriptor a label from its data map (for example `ip2d_toil_max_ivvt`), adds it to `inc/tables.inc`, and replaces the numbers in the C. The image must stay byte-identical. |
+| V2 | `asw/ivvt/ivvt_inci.c` comment | It named `ivvt_elec.a66`, which no longer exists. | high | **Fixed:** `ivvt_meas.c (was ivvt_elec.a66)`. |
+

@@ -2,7 +2,7 @@
  * IVVT diagnosis DTCs: mechanical reference adaptation (record 0D5F4H),
  * tooth offset (0D602H), cam difference (0D61EH). Replaces ivvt_inci.a66.
  * The three setters take a result byte (0: no test, bit 0: failed) and
- * return the DTC's status in USR0 (_Bool), which ivvt_elec.a66 reads after
+ * return the DTC's status in USR0 (_Bool), which ivvt_meas.c (was ivvt_elec.a66) reads after
  * the call. Callers read no registers otherwise (tools/callers.py).
  */
 #include <c166.h>
