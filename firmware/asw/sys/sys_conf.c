@@ -7,7 +7,7 @@
  * Both far; Set_Conf_VS (cop.c) calls them and reads nothing they leave.
  * Split from sys_stack.a66, which keeps Power_Latch_End (the reset
  * after a reprogramming: the watchdog loops and SRST) and
- * Push_To_System_Stack.
+ * App_CallFar_R5R4.
  */
 #include <c166.h>
 #include "zone_syms.h"

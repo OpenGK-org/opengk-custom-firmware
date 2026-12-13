@@ -6,7 +6,7 @@
  * bit, the baud rate 9BH and S0CON 8019H, receiving (bit 1), the receive
  * interrupt 0D6H), SMARTRA_tx_begin (the receive interrupt off, phase 3,
  * transmitting (bit 3), P8.6 low, then the bootloader's transmit routine,
- * its far address at 23EH in page 0, entered through Push_To_System_Stack
+ * its far address at 23EH in page 0, entered through App_CallFar_R5R4
  * with 344H and 0 as its arguments), SMARTRA_comms_timeout_monitor (with
  * the ignition on, per phase 1-6 a byte timeout 14H, 1, 4, 25BH, 4: ends
  * the exchange or retransmits, flagging which in smartra_comms_status bits
@@ -77,7 +77,7 @@ void SMARTRA_tx_begin(void)
     _putbit(1, ERR, 3);
     _putbit(1, lv_im_p8_p7, 6);
     _putbit(0, P8, 6);
-    Push_To_System_Stack(0x0344, 0, 0, 0, BL_TX);
+    App_CallFar_R5R4(0x0344, 0, 0, 0, BL_TX);
     _putbit(1, ST, 12);
 }
 

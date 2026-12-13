@@ -32,7 +32,7 @@ $INCLUDE (zone_syms.inc)
 
 PUBLIC  NVM_Open, NVM_Overwrite_Word, NVM_Write_Block, NVM_Write_Hooked, NVM_First_Blank
 EXTERN  NVM_Mark_Blank:NEAR, NVM_Find_Newest:NEAR, Calc_ECU_Diag_SF_2:NEAR, NVM_Flash_Erase:NEAR
-EXTERN  NVM_Flash_Write:NEAR, Push_To_System_Stack:NEAR, NVM_First_Used:NEAR
+EXTERN  NVM_Flash_Write:NEAR, App_CallFar_R5R4:NEAR, NVM_First_Used:NEAR
 EXTERN  xor_routine:NEAR
 
 S_COMM_NVM SECTION CODE
@@ -633,7 +633,7 @@ NVM_Write_Hooked:
         BCLR PSW.0BH
         MOV R4,DPP1:0A046AH
         MOV R5,DPP1:0A046CH
-        CALLS SEG Push_To_System_Stack, SOF Push_To_System_Stack
+        CALLS SEG App_CallFar_R5R4, SOF App_CallFar_R5R4
         MOV R12,#DATA16 0005CH
         MOV R13,#DATA16 00028H
         MOV R14,#DATA16 0AC53H
@@ -641,7 +641,7 @@ NVM_Write_Hooked:
         BMOVN bl_mode_status_flags.07H,lv_ecu_stat.03H
         MOV R4,DPP1:0A0476H
         MOV R5,DPP1:0A0478H
-        CALLS SEG Push_To_System_Stack, SOF Push_To_System_Stack
+        CALLS SEG App_CallFar_R5R4, SOF App_CallFar_R5R4
         RETS
 
 ; ======== NVM_Overwrite_Word  (@0xde6bc) ========
@@ -650,7 +650,7 @@ NVM_Overwrite_Word:
         BCLR PSW.0BH
         MOV R4,DPP1:0A046AH
         MOV R5,DPP1:0A046CH
-        CALLS SEG Push_To_System_Stack, SOF Push_To_System_Stack
+        CALLS SEG App_CallFar_R5R4, SOF App_CallFar_R5R4
         MOVB RL4,#DATA16 00065H
         MOVB flash_key_0,RL4
         MOVB RL5,#DATA16 000ACH
@@ -675,7 +675,7 @@ NVM_Overwrite_Word:
         CALLS SEG NVM_Flash_Write, SOF NVM_Flash_Write
         MOV R4,DPP1:0A0476H
         MOV R5,DPP1:0A0478H
-        CALLS SEG Push_To_System_Stack, SOF Push_To_System_Stack
+        CALLS SEG App_CallFar_R5R4, SOF App_CallFar_R5R4
         ADD R0,#02H
         RETS
 

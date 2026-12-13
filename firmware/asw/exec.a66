@@ -20,7 +20,7 @@ $INCLUDE (REG167.INC)
 $INCLUDE (zone_syms.inc)
 
 PUBLIC  CCP_Store_Cal_Page, CCP_Store_Resume
-EXTERN  Push_To_System_Stack:NEAR, xor_routine:NEAR
+EXTERN  App_CallFar_R5R4:NEAR, xor_routine:NEAR
 
 S_EXEC SECTION CODE
 
@@ -77,7 +77,7 @@ L_A6B58:                 ; 0xa6b58
         EXTP #00H, #02H
         MOV R4,bl_api_write
         MOV R5,bl_api_write_seg
-        CALLS SEG Push_To_System_Stack, SOF Push_To_System_Stack
+        CALLS SEG App_CallFar_R5R4, SOF App_CallFar_R5R4
         MOV R4,R9
         MOV R5,#00H
         MOV R10,[R0]
@@ -115,7 +115,7 @@ L_A6BAE:                 ; 0xa6bae
         EXTP #00H, #02H
         MOV R4,bl_api_write
         MOV R5,bl_api_write_seg
-        CALLS SEG Push_To_System_Stack, SOF Push_To_System_Stack
+        CALLS SEG App_CallFar_R5R4, SOF App_CallFar_R5R4
 L_A6BFE:                 ; 0xa6bfe
         MOVB flash_key_3,ZEROS
         MOVB flash_key_2,ZEROS
@@ -173,7 +173,7 @@ L_A6C74:                 ; 0xa6c74
         EXTP #00H, #02H
         MOV R4,bl_api_write
         MOV R5,bl_api_write_seg
-        CALLS SEG Push_To_System_Stack, SOF Push_To_System_Stack
+        CALLS SEG App_CallFar_R5R4, SOF App_CallFar_R5R4
         JNB bl_mode_status_flags.07H,L_A6CAE
         MOV R4,[R9+#02H]
         MOV R5,#00H
@@ -201,7 +201,7 @@ L_A6CAE:                 ; 0xa6cae
         EXTP #00H, #02H
         MOV R4,bl_api_write
         MOV R5,bl_api_write_seg
-        CALLS SEG Push_To_System_Stack, SOF Push_To_System_Stack
+        CALLS SEG App_CallFar_R5R4, SOF App_CallFar_R5R4
         MOV R4,#DATA16 08002H
         MOV R5,#08H
         MOV flash_dst_lo,R4
@@ -214,7 +214,7 @@ L_A6CAE:                 ; 0xa6cae
         EXTP #00H, #02H
         MOV R4,bl_api_write
         MOV R5,bl_api_write_seg
-        CALLS SEG Push_To_System_Stack, SOF Push_To_System_Stack
+        CALLS SEG App_CallFar_R5R4, SOF App_CallFar_R5R4
 L_A6D18:                 ; 0xa6d18
         MOVB flash_key_3,ZEROS
         MOVB flash_key_2,ZEROS

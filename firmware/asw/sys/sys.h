@@ -89,9 +89,9 @@ void Stop_SSC_Outputs(void) __asm__("STOP_SSC_OUTPUTS");
 
 /* sys_stack.a66 */
 /* a far jump to target (R4:R5), whose arguments are a, b, c and d (R12-R15) */
-void Push_To_System_Stack(unsigned a, unsigned b, unsigned c, unsigned d,
+void App_CallFar_R5R4(unsigned a, unsigned b, unsigned c, unsigned d,
                           unsigned long target __attribute__((c166_regparam("R4"))))
-    __asm__("PUSH_TO_SYSTEM_STACK");
+    __asm__("APP_CALLFAR_R5R4");
 
 /* sys_sub32.a66 */
 unsigned char RSW_Write(unsigned long addr, const unsigned char *src, unsigned n)

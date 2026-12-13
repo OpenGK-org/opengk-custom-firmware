@@ -23,7 +23,7 @@ EXTERN  Calc_FCO:NEAR, Calc_IGA_ER_Adapt:NEAR, Calc_Lamb_ER_Adapt:NEAR, Calc_N_S
 EXTERN  Calc_TRT_Word:NEAR, Compare_Buffers_Eq:NEAR, Diag_CRC16:NEAR, Diag_Output_SecAir:NEAR
 EXTERN  Div_Frac_U16_Q16:NEAR, EngIgn_DisableOutputs:NEAR, EngInj_DisableOutputs:NEAR, IVVT_Hold_Adjust:NEAR
 EXTERN  Init_ECU_Ports:NEAR, KWP_Session_Reset:NEAR, Store_With_Check:NEAR, Output_CC5_P2_5_Enable:NEAR
-EXTERN  Push_To_System_Stack:NEAR, Init_Msk_Cyl_Tipr:NEAR, Reset_CC10IC:NEAR, Reset_CC29IC:NEAR
+EXTERN  App_CallFar_R5R4:NEAR, Init_Msk_Cyl_Tipr:NEAR, Reset_CC10IC:NEAR, Reset_CC29IC:NEAR
 EXTERN  Reset_MIL_Req:NEAR, Init_SSC_Ints:NEAR, Init_Knock_IC_Frame:NEAR, Reset_Output_Stage_Diag:NEAR
 EXTERN  Reset_Relay_Diag:NEAR, Reset_P3:NEAR, Init_ADC:NEAR, Debounce_Port_Inputs:NEAR
 EXTERN  Stop_SSC_Outputs:NEAR
@@ -239,7 +239,7 @@ L_A40FA:                 ; 0xa40fa
         EXTP #00H, #02H
         MOV R4,bl_api_tp_dispatch
         MOV R5,bl_api_tp_dispatch_seg
-        CALLS SEG Push_To_System_Stack, SOF Push_To_System_Stack
+        CALLS SEG App_CallFar_R5R4, SOF App_CallFar_R5R4
         BSET lv_err_com_resp_imob.07H
         MOVB RL4,lv_sched_diag_inh
         ANDB RL4,#01H
@@ -310,7 +310,7 @@ L_A41A8:                 ; 0xa41a8
         MOV DPP0,#DATA16 00024H
         MOV R4,R10
         MOV R5,R11
-        CALLS SEG Push_To_System_Stack, SOF Push_To_System_Stack
+        CALLS SEG App_CallFar_R5R4, SOF App_CallFar_R5R4
         JMPR cc_UC,L_A41EA
 L_A41E2:                 ; 0xa41e2
         MOVBZ R4,RL6
@@ -644,7 +644,7 @@ L_A45BC:                 ; 0xa45bc
         MOV DPP0,#DATA16 00024H
         MOV R4,R10
         MOV R5,R11
-        CALLS SEG Push_To_System_Stack, SOF Push_To_System_Stack
+        CALLS SEG App_CallFar_R5R4, SOF App_CallFar_R5R4
         JMPR cc_UC,L_A45FE
 L_A45F6:                 ; 0xa45f6
         MOVBZ R4,RL6
@@ -798,7 +798,7 @@ L_A4792:                 ; 0xa4792
         MOV DPP0,#DATA16 00024H
         MOV R4,R10
         MOV R5,R11
-        CALLS SEG Push_To_System_Stack, SOF Push_To_System_Stack
+        CALLS SEG App_CallFar_R5R4, SOF App_CallFar_R5R4
         JMPR cc_UC,L_A47D4
 L_A47CC:                 ; 0xa47cc
         MOVBZ R4,RL6
@@ -887,7 +887,7 @@ L_A4894:                 ; 0xa4894
         MOV DPP0,#DATA16 00024H
         MOV R4,R10
         MOV R5,R11
-        CALLS SEG Push_To_System_Stack, SOF Push_To_System_Stack
+        CALLS SEG App_CallFar_R5R4, SOF App_CallFar_R5R4
         JMPR cc_UC,L_A48D6
 L_A48CE:                 ; 0xa48ce
         MOVBZ R4,RL6
@@ -909,7 +909,7 @@ L_A48E0:                 ; 0xa48e0
         MOV R10,R4
         MOV R4,[R10+#06324H]
         MOV R5,[R10+#06326H]
-        CALLS SEG Push_To_System_Stack, SOF Push_To_System_Stack
+        CALLS SEG App_CallFar_R5R4, SOF App_CallFar_R5R4
 L_A4902:                 ; 0xa4902
         MOV R4,can_sched_flags0
         JMPR cc_NE,L_A48E0
@@ -927,7 +927,7 @@ L_A4902:                 ; 0xa4902
         MOV R10,R4
         MOV R4,[R10+#06218H]
         MOV R5,[R10+#0621AH]
-        CALLS SEG Push_To_System_Stack, SOF Push_To_System_Stack
+        CALLS SEG App_CallFar_R5R4, SOF App_CallFar_R5R4
         JMPA cc_UC,L_A40F2
 L_A493A:                 ; 0xa493a
         MOVB RL6,tq_mid_rd
@@ -944,7 +944,7 @@ L_A493A:                 ; 0xa493a
         MOV R10,R4
         MOV R4,[R10+#06218H]
         MOV R5,[R10+#0621AH]
-        CALLS SEG Push_To_System_Stack, SOF Push_To_System_Stack
+        CALLS SEG App_CallFar_R5R4, SOF App_CallFar_R5R4
         JMPA cc_UC,L_A40F2
 L_A496C:                 ; 0xa496c
         MOVB RL6,tq_lo_rd
@@ -961,7 +961,7 @@ L_A496C:                 ; 0xa496c
         MOV R10,R4
         MOV R4,[R10+#06218H]
         MOV R5,[R10+#0621AH]
-        CALLS SEG Push_To_System_Stack, SOF Push_To_System_Stack
+        CALLS SEG App_CallFar_R5R4, SOF App_CallFar_R5R4
         JMPA cc_UC,L_A40F2
 L_A499E:                 ; 0xa499e
         SUB ctr_cpu_idle,ONES
@@ -1031,7 +1031,7 @@ L_A4A38:                 ; 0xa4a38
         EXTP #00H, #02H
         MOV R4,bl_api_commobj_init
         MOV R5,bl_api_commobj_init_seg
-        CALLS SEG Push_To_System_Stack, SOF Push_To_System_Stack
+        CALLS SEG App_CallFar_R5R4, SOF App_CallFar_R5R4
         CALLS SEG KWP_Session_Reset, SOF KWP_Session_Reset
         MOV R4,#DATA16 0FFEEH
         MOV c_p3_max_kwp,R4
@@ -1039,7 +1039,7 @@ L_A4A38:                 ; 0xa4a38
         EXTP #00H, #02H
         MOV R4,bl_api_set_penalty_dly
         MOV R5,bl_api_set_penalty_dly_seg
-        CALLS SEG Push_To_System_Stack, SOF Push_To_System_Stack
+        CALLS SEG App_CallFar_R5R4, SOF App_CallFar_R5R4
         BCLR sched_flags.04H
 L_A4A96:                 ; 0xa4a96
         JNB sched_flags.04H,L_A4A96

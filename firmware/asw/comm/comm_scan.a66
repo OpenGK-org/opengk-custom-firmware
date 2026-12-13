@@ -27,7 +27,7 @@ $INCLUDE (boot_syms.inc)
 
 PUBLIC  NVM_Mark_Blank, NVM_Scan_Sector, NVM_Find_Newest, Compare_Array_Bytes, NVM_Flash_Erase, NVM_Flash_Write
 PUBLIC  KWP_Set_Buffer, Nop_Flash_Hook_Pre, KWP_Reset_Req_Buf, NVM_First_Used, Flash_Blank_Check
-EXTERN  Push_To_System_Stack:NEAR, xor_routine:NEAR
+EXTERN  App_CallFar_R5R4:NEAR, xor_routine:NEAR
 PUBLIC  Nop_Flash_Hook_Post
 
 S_COMM_SCAN SECTION CODE
@@ -591,7 +591,7 @@ NVM_Flash_Write:
         EXTP #00H, #02H
         MOV R4,bl_api_write
         MOV R5,bl_api_write_seg
-        CALLS SEG Push_To_System_Stack, SOF Push_To_System_Stack
+        CALLS SEG App_CallFar_R5R4, SOF App_CallFar_R5R4
         JB bl_mode_status_flags.07H,L_DEC6E
         BSET lv_ecu_stat.03H
 L_DEC6E:                 ; 0xdec6e
@@ -607,7 +607,7 @@ NVM_Flash_Erase:
         EXTP #00H, #02H
         MOV R4,bl_api_erase
         MOV R5,bl_api_erase_seg
-        CALLS SEG Push_To_System_Stack, SOF Push_To_System_Stack
+        CALLS SEG App_CallFar_R5R4, SOF App_CallFar_R5R4
         ADD R0,#04H
         RETS
 

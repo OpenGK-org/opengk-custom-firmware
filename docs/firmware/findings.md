@@ -9,6 +9,8 @@ they can still be found in history; **Fixed** says what each one is now.
 Confidence: **high** means read directly in the code; **medium** means
 inferred from how it is used; **low** means a hunch worth checking.
 
+## KWP dispatcher ([kwp-dispatcher.md](kwp-dispatcher.md))
+
 | # | where | finding | confidence | proposal |
 |---|---|---|---|---|
 | K1 | `bsw/boot_routines.c` `KWP_BL_SID_31_StartRoutineByAddress` | SID 31h is **StartRoutineByLocalIdentifier**. ByAddress is 38h. The handler switches on a routine id (`00`/`01` erase, `FA` MTOS loader), not an address. | high | rename `KWP_BL_SID_31_StartRoutineByLocalId`. **Fixed: `KWP_BL_SID_31_StartRoutineByLocalId`.** |
@@ -27,3 +29,15 @@ inferred from how it is used; **low** means a hunch worth checking.
 | K14 | `comm_function.c` `KWP_SID31_StartRoutineByLocalId` | The immobiliser routines 12h–21h answer only while `bl_mode_status_flags` bit 4 is set. That bit is set when `c_conf_imob == 0` or the immobiliser NVM signature is bad/virgin (`imob_bw.c`, `sys_er.c`). So key learning and PIN entry over KWP would be **refused on a car with a working coded immobiliser**. That's either intended (learn only when uncoded) or the bit means something else. | low | trace bit 4's other readers before the immobiliser article |
 | K15 | `asw/sys/data_0xa0500.a66` service table descriptors (`0xA2A4A`, `0xA2A56`) | The record count and record list addresses are raw `DB` bytes, not symbols. Adding a record or moving the tables silently breaks dispatch. | high | make the descriptors symbolic (`DW SOF/SEG`, count from a label difference). **Fixed: `kwp_can_svc_table` / `kwp_kline_svc_table` with record lists between labels; the count comes from the label difference, and the tasks load the descriptors by name (`inc/tables.inc` checks the addresses).** |
 | K16 | session `90h` (CAN) | It is non-standard. It is the only CAN session with 30h I/O control and the OBD modes, and its P3 is 5000. Its purpose is unknown. | — | open question |
+
+## Architecture ([architecture.md](architecture.md))
+
+| # | where | finding | confidence | proposal |
+|---|---|---|---|---|
+| A1 | `asw/sys/sys_stack.a66` `Push_To_System_Stack` | It pushes R5:R4 and returns through them, so it is a **far call through R5:R4**, the application's copy of page 0's `rt_callfar_via_r5r4`. The scheduler calls every task through it. | high | rename `App_CallFar_R5R4`. **Fixed: `App_CallFar_R5R4`.** |
+| A2 | `can_sched_flags0/1/2` (RAM `0FDB0H`…) | These are the **interrupt-deferred events**: pending, overrun and enable mask. Their bits come from the crank interrupts (15, 14), the scheduler events (13), the CAN2 driver (12) and the serial port (11–8). Only one source is CAN. | high | rename `irq_evt_pending`, `irq_evt_overrun`, `irq_evt_enable` |
+| A3 | `bsw/bootloader.a66` cstart | The reset code checks the words at linear `0x4FFF0` (page 13H:3FF0H; through the 512 KB mirror, the flash's **`0xCFFF0`**, inside the application's movable code) for `A55Ah C956h` and then jumps to `0x48004` (≡ `0xC8004`) **with no other check**. The old comment said "0x3ff0", which is wrong. Today the bytes are erased. A layout change that puts those four bytes there would make the ECU jump into the middle of the application at reset. | high (the address), unknown (the intent) | comment fixed. **Proposal:** a build check that fails if `image[0x4FFF0:0x4FFF4] == 5A A5 56 C9`, or keep `0xCFFF0`–`0xCFFF3` erased in `layout.txt` |
+| A4 | security-access penalty | The application ticks the penalty at 1 s (task 37h at the 1 s level). The bootloader ticks it every 2 s. The same 10-tick delay is therefore **10 s in the application and 20 s in the bootloader**. | high | document only (`bootloader.md`) |
+| A5 | flag words named after their first user: `smartra_comms_status`, `lv_err_com_resp_imob`, `ccp_engine_flags` | `smartra_comms_status` bits 0, 1, 3 and 6 are injection/ignition state (`sys_ti`, `sys_t4`, `sys_cap`). Bits 13–15 are the SMARTRA's. `lv_err_com_resp_imob` bit 7 is set on every scheduler tick, and bit 15 holds a crank error. `ccp_engine_flags` bits 1 and 5 steer the crank interrupts. | high (the uses), medium (the meanings) | name the bits (`zone_syms.inc` bit names) as each owning article settles them; rename the words to neutral names |
+| A6 | `asw/comm/comm_pwm3.a66`, `comm_pwm3_rst.c` | These are in `comm/`, but they hold the vehicle-speed captures, the software PWM outputs (purge valve, MAF output, immobiliser lamp, O2 heaters), knock IC commands and timer overflow counts, none of which is communication. | high | move to `sys/` (e.g. `sys_ccpwm.a66`) |
+| A7 | event table `0xA2324` | Only 8 entries (bits 15–8). Other data follows it directly, so bits 7–0 can't be used without moving the table. | high | document only |

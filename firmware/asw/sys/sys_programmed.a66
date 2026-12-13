@@ -10,7 +10,7 @@ $INCLUDE (REG167.INC)
 $INCLUDE (zone_syms.inc)
 
 PUBLIC  Write_VIN_Block
-EXTERN  Resume_After_Flash:NEAR, Push_To_System_Stack:NEAR, Reset_ADCIC:NEAR
+EXTERN  Resume_After_Flash:NEAR, App_CallFar_R5R4:NEAR, Reset_ADCIC:NEAR
 
 S_SYS_PROGRAMMED SECTION CODE
 
@@ -43,7 +43,7 @@ Write_VIN_Block:
         EXTP #00H, #02H
         MOV R4,bl_api_write
         MOV R5,bl_api_write_seg
-        CALLS SEG Push_To_System_Stack, SOF Push_To_System_Stack
+        CALLS SEG App_CallFar_R5R4, SOF App_CallFar_R5R4
         CALLS SEG Resume_After_Flash, SOF Resume_After_Flash
         MOVB flash_key_3,ZEROS
         MOVB flash_key_2,ZEROS

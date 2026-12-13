@@ -3,7 +3,7 @@
  * 200h calibration) by the bits crc_status collects. Replaces crc.a66.
  *
  * The bootloader's handler, through its pointer at 27EH in page 0, runs
- * first (a far call through ___c166_icall, as Push_To_System_Stack did).
+ * first (a far call through ___c166_icall, as App_CallFar_R5R4 did).
  * Init_CRC_Checks is a pointer-table target; callers read no registers
  * afterwards (tools/callers.py).
  */

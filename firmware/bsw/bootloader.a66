@@ -383,7 +383,9 @@ L_8030:              ; 0x88030
         ;   - CPU/bus config: SYSCON, BUSCON0/ADDRSEL (0xfe18..), CP/SP/STKUN/STKOV, DPP regs, einit.
         ;   - Register self-test: loads all GPRs with 0x5555, folds them, verifies -> dead-loop @0x8814a on
         ; fail.
-        ;   - Clock/ID sanity: checks 0x3ff0 for app magic 0xa55a/0xc956; on match jmps 0x48004 (seg4 app).
+        ;   - A shortcut: the words at page 13H:3FF0H (linear 4FFF0H, the flash's 0CFFF0H through the
+        ;     512 KB mirror, inside the application's movable code) A55AH C956H -> JMPS 04:8004H
+        ;     (0C8004H), no checks at all (docs/firmware/findings.md A3).
         ;   - Watchdog service (srvwdt), calls Compare_start_of_PRG_zone... (0x88bca).
         ;   - RAM march/pattern tests: inline worker @0x882fe, invoked per region (E000-E7DE, C000-D7FE, ...)
         ;     via jmpa/jmpr with return addr in r4, returning through `jmpi [r4]`; results OR'd into r15

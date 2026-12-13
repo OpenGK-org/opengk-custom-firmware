@@ -8,7 +8,7 @@
 ; the CPU (SRST) once the ignition voltage isn't low (lv_ecu_stat bit 14). lv_iga_dif_max_er bit 6
 ; marks it under way.
 ;
-; Push_To_System_Stack is a far call through R5:R4: it pushes them as a return address, its RETS
+; App_CallFar_R5R4 is a far call through R5:R4: it pushes them as a return address, its RETS
 ; jumps there, and the target's RETS returns to the caller's CALLS. The lambda / canister purge variant coding is C since 2026-12-05
 ; (sys_conf.c).
 $MOD167
@@ -31,7 +31,7 @@ c_clr_ad_toil_stop                   EQU  090143H
 c_clr_ad_tps                         EQU  090144H
 c_clr_fmy                            EQU  090145H
 
-PUBLIC  Power_Latch_End, Push_To_System_Stack
+PUBLIC  Power_Latch_End, App_CallFar_R5R4
 EXTERN  NVM_Write_Block:NEAR, CCP_Flash_Store:NEAR, Calc_Cam_Ref_Edges:NEAR, Calc_ER_Thd_Adapt:NEAR
 EXTERN  Calc_TPS_AD_MMV_IS:NEAR, Stop_All_Outputs:NEAR, Init_IGA_Knk_Adapt:NEAR, OBD_Readiness_Grp4:NEAR
 EXTERN  Reset_Adaptive_LearnedValues:NEAR, Reset_CC10IC:NEAR, CC26_Start:NEAR, Reset_TQ_Dif_IS_Ad:NEAR
@@ -210,8 +210,8 @@ L_CFFF6:                 ; 0xcfff6
         MOV R9,[R0+]
         RETS
 
-; ======== Push_To_System_Stack  (@0xcfffa) ========
-Push_To_System_Stack:
+; ======== App_CallFar_R5R4  (@0xcfffa) ========
+App_CallFar_R5R4:
         PUSH R5
         PUSH R4
         RETS

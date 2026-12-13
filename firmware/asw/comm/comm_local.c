@@ -11,7 +11,7 @@
  *
  * The bootloader's range check (BL_Check_Address_Range_Access, its far
  * address at 20AH in page 0) is reached as the assembly did, through
- * Push_To_System_Stack with the address in R4:R5; it reads its parameter
+ * App_CallFar_R5R4 with the address in R4:R5; it reads its parameter
  * block at 0E7C8H (kwp_range_chk_ptr, bl_mem_len, bl_mem_addr,
  * bl_addr_size, the NRC's address) and the 5 bytes copied from 0A28FAH
  * (the table of allowed regions: its far address, word-aligned since the
@@ -187,7 +187,7 @@ void KWP_SID2C_DynamicallyDefineLocalId(void)
                 frame[0] = REGIONS_W[0];
                 frame[1] = REGIONS_W[1];
                 *(unsigned char *)&frame[2] = REGIONS[4];
-                Push_To_System_Stack(BLK, 3, (unsigned)frame & 0x3FFF, 3, BL_CHECK);
+                App_CallFar_R5R4(BLK, 3, (unsigned)frame & 0x3FFF, 3, BL_CHECK);
             } else {
                 U8(kwp_nrc) = 0x22;
             }

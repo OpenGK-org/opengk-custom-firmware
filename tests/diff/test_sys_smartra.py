@@ -5,7 +5,7 @@ interrupt registers, P3/P8 and their direction and open-drain registers
 random before (interrupts are off: requests stay pending) and compared
 after. The phase 0-7 or random, the byte timer around each phase's limit
 (14H, 1, 4, 25BH), the ignition (lv_ecu_stat bit 9) and the link's flags
-random; the bootloader's transmit routine (through Push_To_System_Stack)
+random; the bootloader's transmit routine (through App_CallFar_R5R4)
 runs as it is, its call compared.
 """
 import os
@@ -20,7 +20,7 @@ REF = "a6f3e62"
 SFRS = ("S0RIC", "S0CON", "S0BG", "P3", "DP3", "ODP3", "P8")
 # the transmit routine (q_BL_Kline_BaudSelect_w) takes R12 and R13 alone: the C
 # passes 0 in R14/R15, the assembly its own leftovers
-WATCH = (("Push_To_System_Stack", 2), ("SMARTRA_tx_begin",), ("SMARTRA_flush_RX_buffers",))
+WATCH = (("App_CallFar_R5R4", 2), ("SMARTRA_tx_begin",), ("SMARTRA_flush_RX_buffers",))
 
 
 def w(x):

@@ -26,7 +26,7 @@ $INCLUDE (REG167.INC)
 $INCLUDE (zone_syms.inc)
 
 PUBLIC  CCP_Flash_Store, CCP_Copy_Ref_Page, CCP_Resume_On_Start
-EXTERN  CCP_Store_Cal_Page:NEAR, CCP_Store_Resume:NEAR, CCP_Load_Resume:NEAR, Push_To_System_Stack:NEAR
+EXTERN  CCP_Store_Cal_Page:NEAR, CCP_Store_Resume:NEAR, CCP_Load_Resume:NEAR, App_CallFar_R5R4:NEAR
 
 S_COMM_CCP_5 SECTION CODE
 
@@ -98,7 +98,7 @@ L_A6942:                 ; 0xa6942
         EXTP #00H, #02H
         MOV R4,bl_api_erase
         MOV R5,bl_api_erase_seg
-        CALLS SEG Push_To_System_Stack, SOF Push_To_System_Stack
+        CALLS SEG App_CallFar_R5R4, SOF App_CallFar_R5R4
         JNB bl_mode_status_flags.08H,L_A69D8
         JNB ccp_engine_flags.07H,L_A6990
         CALLS SEG CCP_Store_Cal_Page, SOF CCP_Store_Cal_Page
@@ -120,7 +120,7 @@ L_A6990:                 ; 0xa6990
         EXTP #00H, #02H
         MOV R4,bl_api_erase
         MOV R5,bl_api_erase_seg
-        CALLS SEG Push_To_System_Stack, SOF Push_To_System_Stack
+        CALLS SEG App_CallFar_R5R4, SOF App_CallFar_R5R4
         CALLS SEG CCP_Store_Resume, SOF CCP_Store_Resume
         BCLR ccp_engine_flags.08H
 L_A69D8:                 ; 0xa69d8
