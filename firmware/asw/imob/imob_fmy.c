@@ -10,7 +10,7 @@
  * activation delay (imob_resp_ready) is out, ans_err_com_imob is 2.
  *
  * Also the communication-error DTCs and the command that follows an
- * exchange (L_BCF16: retry while the response is pending, else fail with
+ * exchange (Imob_Cmd_After_Exchange: retry while the response is pending, else fail with
  * lv_fmy_imob bit 11), the fault memory's reset and DTC update; the event
  * log entry 3Bh with the one-shot scheduler request, while the send
  * request is at most 0Bh; and one cipher byte step (eight clock bits;
@@ -20,18 +20,18 @@
  * registers on entry: callers.py's RH2/RH3/RH6 there are byte values
  * combined with word XOR/AND and only their low byte used.
  *
- * L_BCF10 and L_BCF16 were labels inside Imob_CommErr_DTC:
+ * Imob_Cmd_Default and Imob_Cmd_After_Exchange were labels inside Imob_CommErr_DTC:
  * imob_smartra.a66 jumped to them (`JMPA`; imob_fail.c calls them), the
- * table at 0A0918H holds L_BCF16's offset and imob_dtc.c calls
+ * table at 0A0918H holds Imob_Cmd_After_Exchange's offset and imob_dtc.c calls
  * it; none of them passes anything, so they are functions here. They stay
  * in segment B with imob_smartra.
  *
  * The assembly was imob_fmy.a66's dispatcher, jumping through the table at
  * 4928H (data_0xa0500.a66) into arms in imob_smartra_2.a66 and
- * imob_smartra_3.a66 that ended in imob_smartra_3.a66's tail L_BD656,
+ * imob_smartra_3.a66 that ended in imob_smartra_3.a66's tail SMARTRA_auth_step9_Nop,
  * which popped the R6 it pushed; that kept the three in assembly. Here
  * the dispatcher is a switch over near arms; the table still holds their
- * offsets (L_BD656's too, an empty near function now), so they stay at
+ * offsets (SMARTRA_auth_step9_Nop's too, an empty near function now), so they stay at
  * imob_fmy.a66's place in the layout. Called from the task table (far);
  * nothing reads registers afterwards, nor after the others
  * (tools/callers.py). Replaces imob_fmy.a66,
@@ -56,7 +56,7 @@ void _near SMARTRA_proto_SendFrame5(void) __asm__("SMARTRA_PROTO_SENDFRAME5");
 void _near SMARTRA_auth_step6_VerifyResp_arm(void) __asm__("SMARTRA_AUTH_STEP6_VERIFYRESP_ARM");
 void _near SMARTRA_auth_step7_WriteKey_arm(void) __asm__("SMARTRA_AUTH_STEP7_WRITEKEY_ARM");
 void _near Imob_CommErr_DTC_V2(void) __asm__("IMOB_COMMERR_DTC_V2");
-void _near L_BD656(void) __asm__("L_BD656");
+void _near SMARTRA_auth_step9_Nop(void) __asm__("SMARTRA_AUTH_STEP9_NOP");
 void Queue_SMARTRA_Cipher_Step(void) __asm__("QUEUE_SMARTRA_CIPHER_STEP");
 void SMARTRA_Cipher_Step(void) __asm__("SMARTRA_CIPHER_STEP");
 
@@ -73,7 +73,7 @@ void SMARTRA_Cipher_Step(void) __asm__("SMARTRA_CIPHER_STEP");
 #define BYTE (*(unsigned char *)(0xC298U + REQ))
 
 /* after an exchange: the command and the answer error from the status */
-void L_BCF16(void)
+void Imob_Cmd_After_Exchange(void)
 {
     if (CMD == 0)
         return;
@@ -129,13 +129,13 @@ void Imob_CommErr_DTC(void)
         break;
     }
     CMD = 1;
-    L_BCF16();
+    Imob_Cmd_After_Exchange();
 }
 
-void L_BCF10(void)
+void Imob_Cmd_Default(void)
 {
     CMD = 4;
-    L_BCF16();
+    Imob_Cmd_After_Exchange();
 }
 
 void Reset_lv_fmy_imob(void)
@@ -388,7 +388,7 @@ void _near Imob_CommErr_DTC_V2(void)
 }
 
 /* the table's entry for step 9 (nothing to do) */
-void _near L_BD656(void)
+void _near SMARTRA_auth_step9_Nop(void)
 {
 }
 

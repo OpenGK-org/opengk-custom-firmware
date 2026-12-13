@@ -3,7 +3,7 @@
  * transitions into and out of purging (cp_state, cp_tra_state,
  * cp_norm_deac_state, lv_fcut_fast bits 6-12). All are near: cp_deac.c's
  * switch calls them (its assembly reached them through a jump table);
- * L_B1FEE, the shared return it jumped to, is an empty near function as it
+ * Nop_CP_Purge, the shared return it jumped to, is an empty near function as it
  * was in the assembly (a bare RET). Replaces cp_purge.a66.
  * Callers read no registers afterwards (tools/callers.py).
  */
@@ -14,7 +14,7 @@
 #include "asw/cp/cp.h"
 #include "bits.h"
 
-void _near L_B1FEE(void) __asm__("L_B1FEE");
+void _near Nop_CP_Purge(void) __asm__("NOP_CP_PURGE");
 
 #define act lv_cp_act
 #define fast lv_fcut_fast
@@ -124,6 +124,6 @@ void _near Set_cp_state_fe8(void)
     cp_state = 1;
 }
 
-void _near L_B1FEE(void)
+void _near Nop_CP_Purge(void)
 {
 }

@@ -16,7 +16,7 @@ $INCLUDE (boot_syms.inc)
 PUBLIC  SpinHalt_a040c
 EXTERN  Prepare_BL_Entry:NEAR, NVM_Write_Hooked:NEAR, Resume_After_Flash:NEAR, App_Main:NEAR
 EXTERN  Stop_All_Outputs:NEAR, KWP_CommObj_SetPending:NEAR, KWP_Session_Reset:NEAR, KWP_App_Service_Dispatch:NEAR
-EXTERN  App_CAN2_Tx_SetupMsgObj:NEAR, App_CAN2_Rx_ReadMsgObj:NEAR, App_CAN2_Poll_Status:NEAR, L_AFFFE:NEAR
+EXTERN  App_CAN2_Tx_SetupMsgObj:NEAR, App_CAN2_Rx_ReadMsgObj:NEAR, App_CAN2_Poll_Status:NEAR, Nop_BL_Hook:NEAR
 EXTERN  Nop_Flash_Hook_Post:NEAR, Nop_Flash_Hook_Pre:NEAR, Nop_KWP_Hook_Pre:NEAR, Nop_KWP_Hook_Post:NEAR
 EXTERN  Pass_0_To_2:NEAR, Reset_ADCIC:NEAR, Init_ADC:NEAR
 
@@ -58,9 +58,9 @@ SpinHalt_a040c:
         DW      SOF App_CAN2_Rx_ReadMsgObj, SEG App_CAN2_Rx_ReadMsgObj          ; 0xA047E
         DW      SOF App_CAN2_Tx_SetupMsgObj, SEG App_CAN2_Tx_SetupMsgObj          ; 0xA0482
         DW      SOF App_CAN2_Poll_Status, SEG App_CAN2_Poll_Status          ; 0xA0486
-        DW      SOF L_AFFFE, SEG L_AFFFE          ; 0xA048A
-        DW      SOF L_AFFFE, SEG L_AFFFE          ; 0xA048E
-        DW      SOF L_AFFFE, SEG L_AFFFE          ; 0xA0492
+        DW      SOF Nop_BL_Hook, SEG Nop_BL_Hook          ; 0xA048A
+        DW      SOF Nop_BL_Hook, SEG Nop_BL_Hook          ; 0xA048E
+        DW      SOF Nop_BL_Hook, SEG Nop_BL_Hook          ; 0xA0492
         DB      052H,000H,00AH,000H,068H,000H,00AH,000H,0FFH,0FFH
         DB      0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH,0FFH
         DB      0FFH,0FFH,000H,000H,009H,000H,04CH,000H,009H,000H,00CH,000H,009H,000H,010H,000H

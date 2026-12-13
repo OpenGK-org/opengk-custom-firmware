@@ -2,7 +2,7 @@
 (imob_dd506bbbbbbb.a66).
 
 The counters and the answer byte are small or random, the flag words
-random; the DTC records and L_BCF16 run as they are.
+random; the DTC records and Imob_Cmd_After_Exchange run as they are.
 """
 import os
 import sys

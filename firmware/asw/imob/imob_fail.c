@@ -42,8 +42,8 @@ void _near Imob_Lih_Digit(void) __asm__("IMOB_LIH_DIGIT");
 void _near Imob_Lih_Press(void) __asm__("IMOB_LIH_PRESS");
 void _near Imob_Learn_Result(void) __asm__("IMOB_LEARN_RESULT");
 void _near Imob_LockState(void) __asm__("IMOB_LOCKSTATE");
-void _near L_BCB50(void) __asm__("L_BCB50");
-void _near L_BCC10(void) __asm__("L_BCC10");
+void _near Imob_LimpHome_Check(void) __asm__("IMOB_LIMPHOME_CHECK");
+void _near Imob_Cmd_Dispatch(void) __asm__("IMOB_CMD_DISPATCH");
 void _near SMARTRA_runtime_cmd_sm(void) __asm__("SMARTRA_RUNTIME_CMD_SM");
 void _near SMARTRA_cmd_Init(void) __asm__("SMARTRA_CMD_INIT");
 void _near SMARTRA_eval_comms_result(void) __asm__("SMARTRA_EVAL_COMMS_RESULT");
@@ -266,7 +266,7 @@ void _near SMARTRA_eval_comms_result(void)
     SMARTRA_flush_RX_buffers();
     CMD = 2;
     U8(smartra_send_state) = 1;
-    L_BCF16();
+    Imob_Cmd_After_Exchange();
 }
 
 /* command 1: the presence query */
@@ -274,7 +274,7 @@ void _near SMARTRA_cmd_Init(void)
 {
     _putbit(0, FMY, 0);
     if (!TST(smartra_comms_status, 12)) {
-        L_BCF16();
+        Imob_Cmd_After_Exchange();
         return;
     }
     U8(smartra_frame_buf) = 2;
@@ -286,12 +286,12 @@ void _near SMARTRA_cmd_Init(void)
 void _near SMARTRA_cmd_RuntimeAuth(void)
 {
     SMARTRA_runtime_auth_sm();
-    L_BCF16();
+    Imob_Cmd_After_Exchange();
 }
 
 /* the run-time command state machine: a retry after a communication
    error, stopped with the ignition off */
-void _near L_BCC10(void)
+void _near Imob_Cmd_Dispatch(void)
 {
     if (imob_data_ram_state_imob == 1 && TST(FMY, 1))
         CMD = 5;
@@ -308,7 +308,7 @@ void _near L_BCC10(void)
             _putbit(1, BW, 8);
     }
     switch (CMD) {
-    case 0: L_BCF16(); break;
+    case 0: Imob_Cmd_After_Exchange(); break;
     case 1: SMARTRA_cmd_Init(); break;
     case 2: SMARTRA_cmd_RuntimeAuth(); break;
     case 3: Diag_DTC_Imob(); break;
@@ -316,12 +316,12 @@ void _near L_BCC10(void)
     case 5: SMARTRA_cmd_Arm_2(); break;
     case 6: Diag_DTC_Imob_D(); break;
     case 7: Imob_CommErr_DTC(); break;
-    default: L_BCF10(); break;
+    default: Imob_Cmd_Default(); break;
     }
 }
 
 /* the warning lamp in limp-home, its end, the security wait and speed */
-void _near L_BCB50(void)
+void _near Imob_LimpHome_Check(void)
 {
     if (TST(FMY, 1) && !TST(lv_cdn_diag_maf_dif_ch_int, 11))
         _putbit(1, FMY, 7);
@@ -350,7 +350,7 @@ void _near L_BCB50(void)
             _putbit(1, BW, 8);
         }
     }
-    L_BCC10();
+    Imob_Cmd_Dispatch();
 }
 
 /* state 2: the learn result */
@@ -365,7 +365,7 @@ void _near Imob_Learn_Result(void)
         _putbit(1, BW, 8);
         _putbit(0, BW, 1);
     }
-    L_BCC10();
+    Imob_Cmd_Dispatch();
 }
 
 /* states 3 and 4: the run-time check */
@@ -375,7 +375,7 @@ void _near SMARTRA_runtime_cmd_sm(void)
     _putbit(0, FMY, 1);
     _putbit(0, BW, 1);
     _putbit(1, BW, 8);
-    L_BCC10();
+    Imob_Cmd_Dispatch();
 }
 
 /* states 1-4 */
@@ -394,12 +394,12 @@ void _near Imob_State_Dispatch(void)
             default: break;
             }
         }
-        L_BCB50();
+        Imob_LimpHome_Check();
         break;
     case 2: Imob_Learn_Result(); break;
     case 3:
     case 4: SMARTRA_runtime_cmd_sm(); break;
-    default: L_BCC10(); break;
+    default: Imob_Cmd_Dispatch(); break;
     }
 }
 

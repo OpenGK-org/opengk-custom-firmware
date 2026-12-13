@@ -24,16 +24,16 @@
 #include "bits.h"
 
 void Calc_LSH_Up_Loop(void) __asm__("CALC_LSH_UP_LOOP");
-void _near IGC_Dur_Arm_0(void) __asm__("IGC_DUR_ARM_0");
-void _near IGC_Dur_Arm_1(void) __asm__("IGC_DUR_ARM_1");
-void _near IGC_Dur_Arm_2(void) __asm__("IGC_DUR_ARM_2");
-void _near IGC_Dur_Arm_3(void) __asm__("IGC_DUR_ARM_3");
-void _near IGC_Dur_Arm_4(void) __asm__("IGC_DUR_ARM_4");
-void _near IGC_Dur_Arm_5(void) __asm__("IGC_DUR_ARM_5");
-void _near IGC_Dur_Arm_6(void) __asm__("IGC_DUR_ARM_6");
-void _near L_B68E2(void) __asm__("L_B68E2");
-void _near L_B6956(void) __asm__("L_B6956");
-void _near L_B69AC(void) __asm__("L_B69AC");
+void _near LSH_Up_St5_Vb_High(void) __asm__("LSH_UP_ST5_VB_HIGH");
+void _near LSH_Up_St2_Hot(void) __asm__("LSH_UP_ST2_HOT");
+void _near LSH_Up_St3_Rise(void) __asm__("LSH_UP_ST3_RISE");
+void _near LSH_Up_V_Prot(void) __asm__("LSH_UP_V_PROT");
+void _near LSH_Up_V_Rise(void) __asm__("LSH_UP_V_RISE");
+void _near LSH_Up_V_Fall(void) __asm__("LSH_UP_V_FALL");
+void _near LSH_Up_V_Ctl(void) __asm__("LSH_UP_V_CTL");
+void _near LSH_Up_St1_Warming(void) __asm__("LSH_UP_ST1_WARMING");
+void _near LSH_Up_Voltage(void) __asm__("LSH_UP_VOLTAGE");
+void _near LSH_Up_V_Reduced(void) __asm__("LSH_UP_V_REDUCED");
 
 #define STATE lsh_up_bank_1_state_lsh_up
 #define T     lsh_up_bank_1_t_lsh_up
@@ -51,7 +51,7 @@ static unsigned char v_ctl(void)
 
 /* state 1: warming, until the rise time (3) or, past the temperature
    threshold, the sensor hot (2) */
-void _near L_B68E2(void)
+void _near LSH_Up_St1_Warming(void)
 {
     if (T > c_t_lsh_rise)
         STATE = 3;
@@ -60,18 +60,18 @@ void _near L_B68E2(void)
 }
 
 /* state 5: the battery back below its limit starts warming again */
-void _near IGC_Dur_Arm_0(void)
+void _near LSH_Up_St5_Vb_High(void)
 {
     if (vb <= c_vb_prot_max) {
         T = 0;
         V = ZS_U8(v_efc_lsh_up_ini);
         STATE = 1;
     }
-    L_B68E2();
+    LSH_Up_St1_Warming();
 }
 
 /* state 2: the sensor cold again */
-void _near IGC_Dur_Arm_1(void)
+void _near LSH_Up_St2_Hot(void)
 {
     if (TST(lv_maf_puls, 13)) {
         STATE = 1;
@@ -80,14 +80,14 @@ void _near IGC_Dur_Arm_1(void)
 }
 
 /* state 3: controlled once the voltage is below the map's */
-void _near IGC_Dur_Arm_2(void)
+void _near LSH_Up_St3_Rise(void)
 {
     if (V < v_ctl())
         STATE = 4;
 }
 
 /* the voltage by state */
-void _near IGC_Dur_Arm_4(void)
+void _near LSH_Up_V_Rise(void)
 {
     unsigned char lim;
 
@@ -97,23 +97,23 @@ void _near IGC_Dur_Arm_4(void)
         V = lim;
 }
 
-void _near L_B69AC(void)
+void _near LSH_Up_V_Reduced(void)
 {
     V = c_v_efc_red;
 }
 
-void _near IGC_Dur_Arm_5(void)
+void _near LSH_Up_V_Fall(void)
 {
     V = (unsigned char)Sat_Sub_U8(V, c_dec_v_efc);
 }
 
-void _near IGC_Dur_Arm_6(void)
+void _near LSH_Up_V_Ctl(void)
 {
     V = v_ctl();
     T = 0;
 }
 
-void _near IGC_Dur_Arm_3(void)
+void _near LSH_Up_V_Prot(void)
 {
     T = 0;
     V = c_v_efc_lsh_up_prot;
@@ -121,14 +121,14 @@ void _near IGC_Dur_Arm_3(void)
 
 /* the voltage by state, then held at its limit for t_lsh_up_lim once it
    has stayed above the tolerance for t_lsh_up_tol */
-void _near L_B6956(void)
+void _near LSH_Up_Voltage(void)
 {
     switch (STATE) {
-    case 1: IGC_Dur_Arm_4(); break;
-    case 2: L_B69AC(); break;
-    case 3: IGC_Dur_Arm_5(); break;
-    case 4: IGC_Dur_Arm_6(); break;
-    case 5: IGC_Dur_Arm_3(); break;
+    case 1: LSH_Up_V_Rise(); break;
+    case 2: LSH_Up_V_Reduced(); break;
+    case 3: LSH_Up_V_Fall(); break;
+    case 4: LSH_Up_V_Ctl(); break;
+    case 5: LSH_Up_V_Prot(); break;
     default: STATE = 2; break;
     }
     if (LIM != 0) {
@@ -163,15 +163,15 @@ void Calc_LSH_Up_Loop(void)
             STATE = 5;
         } else {
             switch (STATE) {
-            case 1: L_B68E2(); break;
-            case 2: IGC_Dur_Arm_1(); break;
-            case 3: IGC_Dur_Arm_2(); break;
+            case 1: LSH_Up_St1_Warming(); break;
+            case 2: LSH_Up_St2_Hot(); break;
+            case 3: LSH_Up_St3_Rise(); break;
             case 4: break;
-            case 5: IGC_Dur_Arm_0(); break;
+            case 5: LSH_Up_St5_Vb_High(); break;
             default: STATE = 2; break;
             }
         }
-        L_B6956();
+        LSH_Up_Voltage();
     }
     Set_LSH_Up_PWM();
 }

@@ -424,9 +424,9 @@ EXTERN  DiagCP_Task_Group:NEAR, DiagCP_VapCheck:NEAR, DiagCP_VapCheck_Fault:NEAR
 EXTERN  Imob_State_Dispatch:NEAR, Imob_Lih_Start:NEAR, Imob_Lih_First_Press:NEAR, Imob_Lih_Pause:NEAR
 EXTERN  Imob_Lih_Digit:NEAR, Imob_Lih_Press:NEAR, Diag_DTC_Imob:NEAR, Diag_DTC_Imob_D:NEAR
 EXTERN  Power_Latch_End:NEAR, Diag_IGC_Duration:NEAR, Diag_IGC_Misfire:NEAR, Diag_MWSS:NEAR
-EXTERN  Diag_TPS_Det:NEAR, Diag_Thermostat:NEAR, Env_IGA_Adj_Knk:NEAR, IGC_Dur_Arm_0:NEAR
-EXTERN  IGC_Dur_Arm_1:NEAR, IGC_Dur_Arm_2:NEAR, IGC_Dur_Arm_3:NEAR, IGC_Dur_Arm_4:NEAR
-EXTERN  IGC_Dur_Arm_5:NEAR, IGC_Dur_Arm_6:NEAR, IVVT_CamAd_Arm_1:NEAR, IVVT_CamAd_Arm_2:NEAR
+EXTERN  Diag_TPS_Det:NEAR, Diag_Thermostat:NEAR, Env_IGA_Adj_Knk:NEAR, LSH_Up_St5_Vb_High:NEAR
+EXTERN  LSH_Up_St2_Hot:NEAR, LSH_Up_St3_Rise:NEAR, LSH_Up_V_Prot:NEAR, LSH_Up_V_Rise:NEAR
+EXTERN  LSH_Up_V_Fall:NEAR, LSH_Up_V_Ctl:NEAR, IVVT_CamAd_Arm_1:NEAR, IVVT_CamAd_Arm_2:NEAR
 EXTERN  IVVT_CamAd_Arm_3:NEAR, IVVT_CamMeas_St0_Init:NEAR, IVVT_CamMeas_St1_WaitMove:NEAR, IVVT_CamMeas_St2_WaitSettle:NEAR
 EXTERN  IVVT_CamMeas_St3_Confirm:NEAR, IVVT_CamMeas_St4_Timeout:NEAR, IVVT_CamMeas_St5_Done:NEAR, IVVT_MesStep_Start:NEAR
 EXTERN  IVVT_Rev_Clc_Tick:NEAR, Imob_BW_Update:NEAR, Imob_BuildResponse:NEAR, Imob_CheckKeySignature:NEAR
@@ -454,9 +454,9 @@ EXTERN  KWP_Reset_CPPWM_AdMem:NEAR, KWP_Reset_Cam_Edges:NEAR, KWP_Reset_ER_Adapt
 EXTERN  KWP_Reset_TPS_AdMmv:NEAR, KWP_SID12_ReadFreezeFrameData:NEAR, KWP_SID14_ClearDiagnosticInformation:NEAR, KWP_SID17_ReadStatusOfDTC:NEAR
 EXTERN  KWP_SID18_ReadDTCByStatus:NEAR, KWP_SID21_ReadDataByLocalId:NEAR, KWP_SID2C_DynamicallyDefineLocalId:NEAR, KWP_SID31_StartRoutineByLocalId:NEAR
 EXTERN  KWP_SID35_RequestUpload:NEAR, KWP_SID3B_WriteDataByLocalId:NEAR, KWP_SIDBA_MfgReadDTC:NEAR, KWP_Tx_Setup:NEAR
-EXTERN  LS_Diag_Group_1:NEAR, LS_Diag_Group_2:NEAR, LS_Down_ReadyCheck:NEAR, L_A35DA:NEAR
-EXTERN  L_A35F6:NEAR, L_A35FA:NEAR, L_A3614:NEAR, L_A3624:NEAR
-EXTERN  L_A3636:NEAR, Eng_St_Inh:NEAR, Eng_St_Ready:NEAR, Eng_St_Sync:NEAR
+EXTERN  LS_Diag_Group_1:NEAR, LS_Diag_Group_2:NEAR, LS_Down_ReadyCheck:NEAR, SMARTRA_Ph1_Rx_Timeout:NEAR
+EXTERN  SMARTRA_Ph2_Tx_Start:NEAR, SMARTRA_Ph3_Tx_Timeout:NEAR, SMARTRA_Ph4_Sync_Timeout:NEAR, SMARTRA_Ph5_Echo_Timeout:NEAR
+EXTERN  SMARTRA_Ph6_Frame_Timeout:NEAR, Eng_St_Inh:NEAR, Eng_St_Ready:NEAR, Eng_St_Sync:NEAR
 EXTERN  Eng_St_Run:NEAR, Eng_St_Ign_Off:NEAR, Eng_St_Off:NEAR, Can2_Isr_Task:NEAR
 EXTERN  Can2_BusOff_Timer_Task:NEAR, Can2_CCP_CRO_Received:NEAR, Can2_CCP_DAQ_Sent:NEAR, Can2_Diag_Tx_Confirm:NEAR
 EXTERN  Can2_Diag_Rx_Phys:NEAR, Can2_Diag_Rx_Func:NEAR, Can2_CCP_Send_CRM_Task:NEAR, L_A8706:NEAR
@@ -487,10 +487,10 @@ EXTERN  L_AB72A:NEAR, L_AB73A:NEAR, L_AB75C:NEAR, L_AB77E:NEAR
 EXTERN  L_ABA32:NEAR, L_ABA4E:NEAR, L_ABA7E:NEAR, L_ABAA0:NEAR
 EXTERN  L_ABAD0:NEAR, L_ABB00:NEAR, L_ABB18:NEAR, L_ABB34:NEAR
 EXTERN  L_ABB64:NEAR, L_ABB86:NEAR, L_ABBB6:NEAR, L_ABBE6:NEAR
-EXTERN  L_ABE46:NEAR, L_ABEA8:NEAR, L_ABEE2:NEAR, L_AE6B2:NEAR
-EXTERN  LSH_Down_Preheat_End:NEAR, LSH_Down_Duty:NEAR, L_B68E2:NEAR, L_B6956:NEAR
-EXTERN  L_B69AC:NEAR, L_BCF16:NEAR, L_BD656:NEAR
-EXTERN  L_CD90C:NEAR, L_D3586:NEAR, Queue_LS_Up_Carrier:NEAR, Queue_LS_Down_ReadyCheck:NEAR
+EXTERN  L_ABE46:NEAR, L_ABEA8:NEAR, L_ABEE2:NEAR, Set_IVVT_Released:NEAR
+EXTERN  LSH_Down_Preheat_End:NEAR, LSH_Down_Duty:NEAR, LSH_Up_St1_Warming:NEAR, LSH_Up_Voltage:NEAR
+EXTERN  LSH_Up_V_Reduced:NEAR, Imob_Cmd_After_Exchange:NEAR, SMARTRA_auth_step9_Nop:NEAR
+EXTERN  Nop_ISAPWM_Task:NEAR, DiagCP_State_Nop:NEAR, Queue_LS_Up_Carrier:NEAR, Queue_LS_Down_ReadyCheck:NEAR
 EXTERN  Queue_OBD_Set_SysFlags:NEAR, Queue_SMARTRA_Cipher_Step:NEAR, Queue_Imob_Comms_Check:NEAR, Queue_DiagCP_Task_Group:NEAR
 EXTERN  Queue_LSH_Up_PWM:NEAR, Queue_LSH_Down:NEAR, Queue_CatHeat_State:NEAR, Queue_ER_Adapt_Mem:NEAR
 EXTERN  Queue_DiagCP_Evap_Counters:NEAR, Queue_Diag_Thermostat:NEAR, Queue_LSH_Up_Loop:NEAR, Task_Queue_Requests:NEAR
@@ -740,20 +740,20 @@ T_A07BE:
 ; jump table of Calc_LSH_Up_Loop (asw/lsh/lsh_dur.c, a switch now): entries are offsets in its 64 KB segment
 ;@jumptable Calc_LSH_Up_Loop
 T_A07C8:
-        DW      SOF L_B68E2          ; 0xA07C8
-        DW      SOF IGC_Dur_Arm_1          ; 0xA07CA
-        DW      SOF IGC_Dur_Arm_2          ; 0xA07CC
-        DW      SOF L_B6956          ; 0xA07CE
-        DW      SOF IGC_Dur_Arm_0          ; 0xA07D0
+        DW      SOF LSH_Up_St1_Warming          ; 0xA07C8
+        DW      SOF LSH_Up_St2_Hot          ; 0xA07CA
+        DW      SOF LSH_Up_St3_Rise          ; 0xA07CC
+        DW      SOF LSH_Up_Voltage          ; 0xA07CE
+        DW      SOF LSH_Up_St5_Vb_High          ; 0xA07D0
 
-; jump table of IGC_Dur_Arm_2 (asw/lsh/lsh_dur.c, a switch now): entries are offsets in its 64 KB segment
-;@jumptable IGC_Dur_Arm_2
+; jump table of LSH_Up_St3_Rise (asw/lsh/lsh_dur.c, a switch now): entries are offsets in its 64 KB segment
+;@jumptable LSH_Up_St3_Rise
 T_A07D2:
-        DW      SOF IGC_Dur_Arm_4          ; 0xA07D2
-        DW      SOF L_B69AC          ; 0xA07D4
-        DW      SOF IGC_Dur_Arm_5          ; 0xA07D6
-        DW      SOF IGC_Dur_Arm_6          ; 0xA07D8
-        DW      SOF IGC_Dur_Arm_3          ; 0xA07DA
+        DW      SOF LSH_Up_V_Rise          ; 0xA07D2
+        DW      SOF LSH_Up_V_Reduced          ; 0xA07D4
+        DW      SOF LSH_Up_V_Fall          ; 0xA07D6
+        DW      SOF LSH_Up_V_Ctl          ; 0xA07D8
+        DW      SOF LSH_Up_V_Prot          ; 0xA07DA
         DW      POF ip_pq_stat, PAG ip_pq_stat          ; 0xA07DC
         DW      POF ldp_fac_1_pq_ip_pq_stat, PAG ldp_fac_1_pq_ip_pq_stat          ; 0xA07E0
         DW      POF ldp_fac_2_pq_ip_pq_stat, PAG ldp_fac_2_pq_ip_pq_stat          ; 0xA07E4
@@ -849,7 +849,7 @@ T_A090C:
 ; jump table of SMARTRA_runtime_cmd_sm (asw/imob/imob_fail.c, a switch now): entries are offsets in its 64 KB segment
 ;@jumptable SMARTRA_runtime_cmd_sm
 T_A0918:
-        DW      SOF L_BCF16          ; 0xA0918
+        DW      SOF Imob_Cmd_After_Exchange          ; 0xA0918
         DW      SOF SMARTRA_cmd_Init          ; 0xA091A
         DW      SOF SMARTRA_cmd_RuntimeAuth          ; 0xA091C
         DW      SOF Diag_DTC_Imob          ; 0xA091E
@@ -869,7 +869,7 @@ T_A0928:
         DW      SOF SMARTRA_auth_step6_VerifyResp_arm          ; 0xA0932
         DW      SOF SMARTRA_auth_step7_WriteKey_arm          ; 0xA0934
         DW      SOF Imob_CommErr_DTC_V2          ; 0xA0936
-        DW      SOF L_BD656          ; 0xA0938
+        DW      SOF SMARTRA_auth_step9_Nop          ; 0xA0938
 
 ; jump table of SMARTRA_runtime_auth_sm (asw/imob/imob_smartra_5.a66): entries are offsets in its 64 KB segment
 ;@jumptable SMARTRA_runtime_auth_sm
@@ -1241,9 +1241,9 @@ T_A105E:
         DW      SOF DiagCP_St7_EvacLeakMeas          ; 0xA106C
         DW      SOF DiagCP_St8          ; 0xA106E
         DW      SOF DiagCP_St9_ModelEval          ; 0xA1070
-        DW      SOF L_D3586          ; 0xA1072
-        DW      SOF L_D3586          ; 0xA1074
-        DW      SOF L_D3586          ; 0xA1076
+        DW      SOF DiagCP_State_Nop          ; 0xA1072
+        DW      SOF DiagCP_State_Nop          ; 0xA1074
+        DW      SOF DiagCP_State_Nop          ; 0xA1076
         DW      SOF DiagCP_VapCheck_Fault          ; 0xA1078
         DW      SOF DiagCP_VapCheck          ; 0xA107A
         DW      POF ip_fac_thd_er_tco_ch_mt, PAG ip_fac_thd_er_tco_ch_mt          ; 0xA107C
@@ -1508,10 +1508,10 @@ T_A11F8:
         DW      SOF Nop_da69e, SEG Nop_da69e          ; 0xA1792
         DB      055H,002H,012H,000H,006H,005H,006H,005H,006H,005H
         DB      04BH,0C2H,002H,0F5H,0B5H,0F4H,009H,0F5H
-        DW      SOF L_CD90C, SEG L_CD90C          ; 0xA17A8
+        DW      SOF Nop_ISAPWM_Task, SEG Nop_ISAPWM_Task          ; 0xA17A8
         DB      056H,002H,012H,000H
         DB      007H,005H,007H,005H,007H,005H,04BH,0C2H,002H,0F5H,0B5H,0F4H,009H,0F5H
-        DW      SOF L_CD90C, SEG L_CD90C          ; 0xA17BE
+        DW      SOF Nop_ISAPWM_Task, SEG Nop_ISAPWM_Task          ; 0xA17BE
         DB      056H,002H,000H,000H,045H,015H,045H,015H,045H,015H,04BH,0C2H,02BH,0CCH
         DB      0A4H,0F4H,074H,0F5H
         DW      SOF Nop_da69e, SEG Nop_da69e          ; 0xA17D4
@@ -1898,12 +1898,12 @@ T_A2158:
         ; state machine @ 0a35c0. Phase handlers at 0a35da/0a35f6/0a35fa/0a3614/0a3624/0a3636 check elapsed
         ; time (smartra_byte_timer) and
         ; flush RX (SMARTRA_flush_RX_buffers). This is the SMARTRA side of the ASC0 line shared with KWP2000.
-        DW      SOF L_A35DA          ; 0xA2158
-        DW      SOF L_A35F6          ; 0xA215A
-        DW      SOF L_A35FA          ; 0xA215C
-        DW      SOF L_A3614          ; 0xA215E
-        DW      SOF L_A3624          ; 0xA2160
-        DW      SOF L_A3636          ; 0xA2162
+        DW      SOF SMARTRA_Ph1_Rx_Timeout          ; 0xA2158
+        DW      SOF SMARTRA_Ph2_Tx_Start          ; 0xA215A
+        DW      SOF SMARTRA_Ph3_Tx_Timeout          ; 0xA215C
+        DW      SOF SMARTRA_Ph4_Sync_Timeout          ; 0xA215E
+        DW      SOF SMARTRA_Ph5_Echo_Timeout          ; 0xA2160
+        DW      SOF SMARTRA_Ph6_Frame_Timeout          ; 0xA2162
         DW      SOF Queue_SMARTRA_Cipher_Step, SEG Queue_SMARTRA_Cipher_Step          ; 0xA2164
         DW      SOF Set_Out_AJ, SEG Set_Out_AJ          ; 0xA2168
         DW      SOF AcComp_AccIn_Dly5, SEG AcComp_AccIn_Dly5          ; 0xA216C
@@ -1938,7 +1938,7 @@ T_A2158:
         DW      SOF Queue_DiagCP_Evap_Counters, SEG Queue_DiagCP_Evap_Counters          ; 0xA21E0
         DW      SOF Calc_Mis_Inh_IV, SEG Calc_Mis_Inh_IV          ; 0xA21E4
         DW      SOF Queue_Diag_Thermostat, SEG Queue_Diag_Thermostat          ; 0xA21E8
-        DW      SOF L_AE6B2, SEG L_AE6B2          ; 0xA21EC
+        DW      SOF Set_IVVT_Released, SEG Set_IVVT_Released          ; 0xA21EC
         DW      SOF SetBits_lv_cam_ad_di_ivvt, SEG SetBits_lv_cam_ad_di_ivvt          ; 0xA21F0
         DW      SOF Set_Out_FuelReq_2, SEG Set_Out_FuelReq_2          ; 0xA21F4
         DW      SOF Power_Latch_End, SEG Power_Latch_End          ; 0xA21F8

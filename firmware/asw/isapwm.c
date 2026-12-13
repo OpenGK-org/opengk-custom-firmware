@@ -3,7 +3,7 @@
  * fault (isapwm_lih, opg_av_lih_isa), the idle speed deviation DTCs
  * (records 0D450H high, 0D442H low) and the purge valve close request
  * (lv_cp_set_close bit 0) on any of the faults that falsify the purge
- * diagnosis. L_CD90C, a pointer-table target, is an empty function as it
+ * diagnosis. Nop_ISAPWM_Task, a pointer-table target, is an empty function as it
  * was in the assembly. Replaces isapwm.a66. Callers read no registers
  * afterwards (tools/callers.py).
  */
@@ -15,7 +15,7 @@
 #include "asw/dtc/dtc.h"
 #include "bits.h"
 
-void L_CD90C(void) __asm__("L_CD90C");
+void Nop_ISAPWM_Task(void) __asm__("NOP_ISAPWM_TASK");
 
 #define coil1 ZS_U8(res_isa_1)
 #define coil2 ZS_U8(res_isa_2)
@@ -29,7 +29,7 @@ void Calc_IGC_Dur_Fault(void)
         coil2 = ZS_U8(dtc_rec_isa_2) & 0x0F;
 }
 
-void L_CD90C(void)
+void Nop_ISAPWM_Task(void)
 {
 }
 

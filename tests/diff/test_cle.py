@@ -41,4 +41,4 @@ def inputs(rng):
 
 TESTS = [Case("Set_ctr_cyc_cle_slv_ivvt", inputs, returns=(), runs=20),
          Case("IVVT_OCV_CleanSlv", inputs, returns=(), runs=5000),
-         Case("L_AFFFE", inputs, returns=(), runs=10)]
+         Case("Nop_BL_Hook", inputs, returns=(), runs=10)]

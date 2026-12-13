@@ -48,7 +48,7 @@ def inputs(rng):
 
 
 TESTS = [Case("Calc_IGA_Av", inputs, returns=(), runs=300),
-         Case("L_C0028", inputs, returns=(), runs=300),
+         Case("Reset_Eff_IGA_Av", inputs, returns=(), runs=300),
          Case("Init_IGA_St_Ramp", inputs, returns=(), runs=1000),
          Case("ClrBits_lv_ch", inputs, returns=(), runs=100),
          Case("Calc_IGA_AV_CYL", inputs, returns=(), runs=8000),

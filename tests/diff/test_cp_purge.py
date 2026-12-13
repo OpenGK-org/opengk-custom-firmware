@@ -31,5 +31,5 @@ def inputs(rng):
 
 TESTS = [Case(f, inputs, returns=(), runs=r, near=True) for f, r in
          (("CanPurge_Calc_LamSum", 3000), ("CanPurge_Calc_Flow_2", 3000), ("CanPurge_State_Upd", 1000),
-          ("CanPurge_State_Upd_2", 1000), ("Set_cp_state_fe8", 50), ("L_B1FEE", 20),
+          ("CanPurge_State_Upd_2", 1000), ("Set_cp_state_fe8", 50), ("Nop_CP_Purge", 20),
           ("CanPurge_Lookup_State", 3000))]

@@ -5,7 +5,7 @@
  * state_ivvt: 0 off, 1 active, 2 reduced (oil too cold for the speed),
  * 3 fault, 4 adaptation; state_ivvt_tran gives the transition taken
  * (1-0EH). Both are words (the header declares bytes). lv_ct bit 13:
- * IVVT released (L_AE6B2, a pointer target, sets it). The flag bits are
+ * IVVT released (Set_IVVT_Released, a pointer target, sets it). The flag bits are
  * written with _putbit (BSET/BCLR), as in the assembly. Callers read no
  * registers afterwards (tools/callers.py).
  */
@@ -16,7 +16,7 @@
 #include "asw/ivvt/ivvt.h"
 #include "bits.h"
 
-void L_AE6B2(void) __asm__("L_AE6B2");
+void Set_IVVT_Released(void) __asm__("SET_IVVT_RELEASED");
 
 #define st      ZS_U16(state_ivvt)
 #define st_tran ZS_U16(state_ivvt_tran)
@@ -140,7 +140,7 @@ void IVVT_State_Transition(void)
     }
 }
 
-void L_AE6B2(void)
+void Set_IVVT_Released(void)
 {
     _putbit(1, lv_ct, 13);
 }

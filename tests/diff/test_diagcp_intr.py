@@ -2,7 +2,7 @@
 diagcp_cp.a66, dtp_st6.a66, diagcp_st7.a66 and vap.a66).
 
 Through the dispatcher alone: the arms of the assembly ended in vap.a66's
-L_D3586, which popped the dispatcher's R8/R9 and returned far for it, so
+DiagCP_State_Nop, which popped the dispatcher's R8/R9 and returned far for it, so
 they can't be called on their own. state_diagcp 0-16 or random. In most
 runs the interruption state is clear (no fault bits, the purge and lambda
 ready, no speed), so the state's arm runs. Biased: the timer flags (ratio-2

@@ -4,8 +4,9 @@
  *
  * cle_req_ivvt: cleaning requested; lv_act_cle_slv_ivvt bit 1: the start
  * time is taken, bit 0: the PWM runs. The flag bits are written with
- * _putbit (BSET/BCLR), as in the assembly. L_AFFFE is an empty function
- * that sys_spin.a66's pointer table calls. Callers read no registers
+ * _putbit (BSET/BCLR), as in the assembly. Nop_BL_Hook is an empty function
+ * in the last three slots of the bootloader's interface table (0A048AH-
+ * 0A0492H, sys_spin.a66). Callers read no registers
  * afterwards (tools/callers.py).
  */
 #include <c166.h>
@@ -15,7 +16,7 @@
 #include "asw/asw.h"
 #include "bits.h"
 
-void L_AFFFE(void) __asm__("L_AFFFE");
+void Nop_BL_Hook(void) __asm__("NOP_BL_HOOK");
 
 #define cle_req ZS_U8(cle_req_ivvt)
 #define IP_PWM_CLE IP2D(0x45A8)     /* over ctr_step_cle_slv_ivvt */
@@ -76,6 +77,6 @@ void IVVT_OCV_CleanSlv(void)
     }
 }
 
-void L_AFFFE(void)
+void Nop_BL_Hook(void)
 {
 }

@@ -1,7 +1,7 @@
 /*
  * Immobiliser DTCs (records 0D506H, 0D4F8H, 0D514H, 0D522H) and the
  * SMARTRA command arming. Replaces imob_dd506bbbbbbb.a66. Each ends in
- * L_BCF16 (imob_fmy.c), which the assembly jumped to: a tail that
+ * Imob_Cmd_After_Exchange (imob_fmy.c), which the assembly jumped to: a tail that
  * touches no stack and returns, so calling it does the same. All four are
  * pointer-table targets.
  */
@@ -40,7 +40,7 @@ void Diag_DTC_Imob(void)
     _putbit(0, lv_fmy_imob, 1);
     _putbit(0, imob_bw, 9);
     cmd = 6;
-    L_BCF16();
+    Imob_Cmd_After_Exchange();
 }
 
 void SMARTRA_cmd_Arm(void)
@@ -52,7 +52,7 @@ void SMARTRA_cmd_Arm(void)
         _putbit(0, imob_bw, 1);
     }
     cmd = 6;
-    L_BCF16();
+    Imob_Cmd_After_Exchange();
 }
 
 void SMARTRA_cmd_Arm_2(void)
@@ -61,7 +61,7 @@ void SMARTRA_cmd_Arm_2(void)
     _putbit(0, imob_bw, 8);
     _putbit(1, imob_bw, 1);
     cmd = 0;
-    L_BCF16();
+    Imob_Cmd_After_Exchange();
 }
 
 /* the communication fault: reported after three bad authentications */
@@ -94,5 +94,5 @@ void Diag_DTC_Imob_D(void)
         Imob_Update_WarnLamp(0);
     }
     cmd = 0;
-    L_BCF16();
+    Imob_Cmd_After_Exchange();
 }

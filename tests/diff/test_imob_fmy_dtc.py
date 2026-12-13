@@ -3,7 +3,7 @@
 smartra_tx_len (the error subcode) each value Imob_CommErr_DTC knows and
 random ones; smartra_cmd 0, 1, 3, 4, 6 or random; imob_resp_ready 0, 1 or
 random; ans_err_com_imob 3 or random; the communication status bits and
-the DTC records random. L_BCF10 and L_BCF16 entered as their callers do.
+the DTC records random. Imob_Cmd_Default and Imob_Cmd_After_Exchange entered as their callers do.
 """
 import os
 import sys
@@ -36,5 +36,5 @@ def inputs(rng):
 
 
 TESTS = [Case(fn, inputs, returns=(), runs=r) for fn, r in
-         (("Imob_CommErr_DTC", 4000), ("L_BCF10", 1000), ("L_BCF16", 2000),
+         (("Imob_CommErr_DTC", 4000), ("Imob_Cmd_Default", 1000), ("Imob_Cmd_After_Exchange", 2000),
           ("Reset_lv_fmy_imob", 100), ("Imob_DTC_Fmy", 300))]

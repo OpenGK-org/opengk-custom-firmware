@@ -24,8 +24,8 @@ void SMARTRA_cmd_Arm_2(void) __asm__("SMARTRA_CMD_ARM_2");
 /* imob_fmy.c */
 void Imob_CommErr_DTC(void) __asm__("IMOB_COMMERR_DTC");
 void Imob_DTC_Fmy(void) __asm__("IMOB_DTC_FMY");
-void L_BCF10(void) __asm__("L_BCF10");
-void L_BCF16(void) __asm__("L_BCF16");
+void Imob_Cmd_Default(void) __asm__("IMOB_CMD_DEFAULT");
+void Imob_Cmd_After_Exchange(void) __asm__("IMOB_CMD_AFTER_EXCHANGE");
 void Reset_lv_fmy_imob(void) __asm__("RESET_LV_FMY_IMOB");
 
 /* imob_smartra_4.c */

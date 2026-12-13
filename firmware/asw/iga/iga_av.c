@@ -7,7 +7,7 @@
  * offset is 0; the manual angle (lc_iga_man_act) or, during the start
  * (lv_ch bit 15), the start angle and its ramp (iga_st_ramp) instead.
  * Calc_EFF_IGA runs the angle chain and turns the angle differences into
- * efficiencies through the table at 498AH. Replaces iga_av.a66; L_C0028 is
+ * efficiencies through the table at 498AH. Replaces iga_av.a66; Reset_Eff_IGA_Av is
  * Calc_IGA_Av's tail (the two table words that once named it, at 0A0CE2H
  * and 0A28FCH, are data: page 28H and a count). Callers read no registers
  * afterwards (tools/callers.py).
@@ -22,7 +22,7 @@
 #include "asw/teg/teg.h"
 #include "bits.h"
 
-void L_C0028(void) __asm__("L_C0028");
+void Reset_Eff_IGA_Av(void) __asm__("RESET_EFF_IGA_AV");
 void Calc_IGA_AV_CYL(void) __asm__("CALC_IGA_AV_CYL");
 void Calc_IGA_Av_Gen(void) __asm__("CALC_IGA_AV_GEN");
 
@@ -59,10 +59,10 @@ void Calc_IGA_Av(void)
     AV[3] = c_iga_ini;
     for (i = 0; i < 4; i++)
         INV[i] = ~c_iga_ini;
-    L_C0028();
+    Reset_Eff_IGA_Av();
 }
 
-void L_C0028(void)
+void Reset_Eff_IGA_Av(void)
 {
     eff_iga_av = 0x8000;
     _putbit(lc_iga_st_ena != 0, lv_iga_tra_knk, 0);

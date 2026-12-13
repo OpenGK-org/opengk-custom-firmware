@@ -43,9 +43,9 @@
  * The assembly was diagcp_intr.a66's dispatcher, jumping through the
  * table at 505EH (data_0xa0500.a66) into arms in diagcp_cp.a66,
  * dtp_st6.a66, diagcp_st7.a66 and vap.a66 that all ended in vap.a66's
- * L_D3586 popping the R8/R9 the dispatcher pushed. Here the dispatcher is
+ * DiagCP_State_Nop popping the R8/R9 the dispatcher pushed. Here the dispatcher is
  * a switch over near arms; the table still holds their offsets (and
- * L_D3586's, an empty near function now), so they stay at
+ * DiagCP_State_Nop's, an empty near function now), so they stay at
  * diagcp_intr.a66's place in the layout. plaus_tps.c calls the dispatcher
  * (far). Callers read nothing afterwards (tools/callers.py). Replaces
  * diagcp_intr.a66, diagcp_cp.a66, dtp_st6.a66, diagcp_st7.a66 and
@@ -75,7 +75,7 @@ void _near DiagCP_St9_ModelEval(void) __asm__("DIAGCP_ST9_MODELEVAL");
 void _near DiagCP_VapCheck_Fault(void) __asm__("DIAGCP_VAPCHECK_FAULT");
 void _near DiagCP_VapCheck(void) __asm__("DIAGCP_VAPCHECK");
 void _near DiagCP_Noise_Abort(void) __asm__("DIAGCP_NOISE_ABORT");
-void _near L_D3586(void) __asm__("L_D3586");
+void _near DiagCP_State_Nop(void) __asm__("DIAGCP_STATE_NOP");
 unsigned long _near DiagCP_Calc_DtpDyw(unsigned lim) __asm__("DIAGCP_CALC_DTPDYW");
 unsigned char _near DiagCP_IntrState(void) __asm__("DIAGCP_INTRSTATE");
 void _near DiagCP_SetFaultState(unsigned char r) __asm__("DIAGCP_SETFAULTSTATE");
@@ -983,7 +983,7 @@ void _near DiagCP_Noise_Abort(void)
 }
 
 /* the table's entry for states 11-13 (nothing to do) */
-void _near L_D3586(void)
+void _near DiagCP_State_Nop(void)
 {
 }
 
