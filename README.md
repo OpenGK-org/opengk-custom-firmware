@@ -30,7 +30,7 @@ for the CPU address space.
 ```bash
 pip install -r requirements.txt          # openc166, pinned
 make clang                               # C166 clang, pinned (Linux x86-64; else set C166_CLANG)
-make                                     # -> build/out/opengk01.bin + .a2l + .hex
+make                                     # -> build/out/opengk01.bin + .a2l + .dbc + .hex
 ```
 
 | Command | What it does |
@@ -46,6 +46,7 @@ make                                     # -> build/out/opengk01.bin + .a2l + .h
 | `python3 tools/build.py -v` | build, printing every assembler warning |
 | `python3 tools/checksum.py <image> [--fix]` | check (or fix) the checksums of any image |
 | `python3 tools/gen_a2l.py [-o file]` | regenerate only the A2L |
+| `python3 tools/gen_dbc.py [-o file]` | regenerate only the DBC (the CAN frames; `make` also checks them against the image) |
 | `python3 tools/build.py --layout F -o out.bin` | build with another module layout |
 | `python3 tools/layout_shuffle.py` | write a scrambled layout (relocation test) |
 
@@ -57,8 +58,8 @@ request: it installs the pinned openc166 from `requirements.txt` and the C166
 clang (`tools/fetch_clang.sh`), runs `make`, builds the seed & key DLLs,
 verifies the checksums, checks for references into movable code (`make reloc`),
 runs the differential tests, validates the A2L with a2ltool, checks its DAQ lists
-and checksum against the firmware (`make ccp`) and uploads `opengk01-<commit>.bin` /
-`.a2l`, `opengk01-<commit>_8mbit.bin` / `.hex`,
+and checksum against the firmware (`make ccp`), validates the DBC with cantools and uploads `opengk01-<commit>.bin` /
+`.a2l` / `.dbc`, `opengk01-<commit>_8mbit.bin` / `.hex`,
 `opengk_seedkey.dll` / `opengk_seedkey_x86.dll` plus `SHA256SUMS` as a workflow
 artifact.
 

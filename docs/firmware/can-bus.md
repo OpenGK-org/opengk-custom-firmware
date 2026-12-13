@@ -141,6 +141,23 @@ the ECU sets the default signals (`CAN1_SetDefault_*`) and a timeout DTC.
 | 4–5 | `ctr_igk_cyc_rbm` (IUMPR ignition cycle counter) |
 | 6–7 | `ctr_cdn_obd_rbm` (IUMPR general denominator) |
 
+### The DBC file
+
+The build writes a CAN database, `build/out/opengk01.dbc`, next to the A2L. Each release includes it.
+It has all the CAN1 frames with their signals, and the CAN2 frames (CCP, KWP) with no signals.
+Use it with a CAN tool (for example SavvyCAN or cantools) to decode a bus log.
+
+`tools/gen_dbc.py` makes the file:
+
+- The frame layouts are in the table `FRAMES` in `tools/gen_dbc.py`.
+- If a signal is a copy of a RAM variable, the table gives the name of the variable.
+  The factor, the offset and the unit then come from the `;@a2l MEASUREMENT` conversion of that variable. Thus, the DBC and the A2L agree.
+- The build compares the table with the image: the identifier, the DLC and the direction of each CAN1 object in `can1_obj_template`, and the identifiers in `can2_msg_tab`.
+  If they are different, the build stops with `DBC FAILED`.
+
+The DBC uses the byte numbers of this article and the Intel byte order. The torque bytes are a percentage of the standard torque (320 × `tq_stnd`).
+Byte 0 of `329h` is a multiplexed signal: bits 6–7 (`StatusMuxId`) select the content of bits 0–5.
+
 ### The helper functions (`asw/can1.a66`)
 
 | function | does |
@@ -179,7 +196,8 @@ the ECU sets the default signals (`CAN1_SetDefault_*`) and a timeout DTC.
    ```
 4. **Call it** in `CAN1_Periodic_Task`, after the other `tx_*_frame` calls, in the block `else if (!TX_OFF)`.
    The frame then goes out each 10 ms. For a slower rate, use a counter.
-5. Build the firmware. The image changes. This is correct.
+5. Add the frame and its signals to `FRAMES` in `tools/gen_dbc.py`. If you do not do this, the build stops (`DBC FAILED`).
+6. Build the firmware. The image changes. This is correct.
    Use a CAN tool to make sure that the frame is on the bus.
 
 ### How to add a frame that the ECU receives (CAN1)
@@ -198,6 +216,7 @@ the ECU sets the default signals (`CAN1_SetDefault_*`) and a timeout DTC.
    ```
    You need a RAM byte for the counter. Use a free address and give it a name in `zone_syms.inc`.
 4. The task runs each 10 ms. If the sender sends faster, the ECU reads only the latest frame.
+5. Add the frame and its signals to `FRAMES` in `tools/gen_dbc.py`.
 
 ## CAN2: CCP and diagnostics
 
@@ -249,6 +268,7 @@ To add a message, do these steps:
 3. Find free RAM for the message states: 8 bytes at `0C512h` hold one byte for each message.
    A ninth message stops the build (`can2_states_fit` in `comm_can2_drv.c`) until you move `can2_msg_state_0_` to free RAM.
    The object map and the transmit queues have a place for all 15 objects.
+4. Add the message to `FRAMES` in `tools/gen_dbc.py`.
 
 For messages to other control units, CAN1 is easier (see above).
 
@@ -264,4 +284,5 @@ For messages to other control units, CAN1 is easier (see above).
 | CAN2 network management | `asw/comm/comm_can2_nm.c`, `comm_can2_nm_2.c` |
 | CAN2 application side (CCP, KWP notifications) | `asw/comm/comm_build.c` |
 | CAN2 interrupt | `XP1INT_handler` in `asw/sys/sys_ccpwm.a66` |
+| the DBC file | `tools/gen_dbc.py` |
 | bootloader CAN | `bsw/boot_can.c`, `bsw/boot_can2_obj.c`, `bsw/boot_can_dispatch.c` |

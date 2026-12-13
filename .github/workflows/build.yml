@@ -60,6 +60,11 @@ jobs:
       - name: A2L DAQ lists and checksum against the firmware (CCP in the simulator)
         run: python3 tools/ccp_daq.py
 
+      - name: Validate DBC (cantools, strict)
+        run: |
+          pip install cantools==45.3.1
+          python3 -c "import cantools; db = cantools.database.load_file('build/out/opengk01.dbc', strict=True); print(len(db.messages), 'messages')"
+
       - name: Package
         run: |
           if [[ "$GITHUB_REF" == refs/tags/* ]]; then v="$GITHUB_REF_NAME"; else v="$(git rev-parse --short HEAD)"; fi
@@ -68,6 +73,7 @@ jobs:
           cp build/out/opengk01_8mbit.bin "dist/opengk01-${v}_8mbit.bin"
           cp build/out/opengk01_8mbit.hex "dist/opengk01-${v}_8mbit.hex"
           cp build/out/opengk01.a2l "dist/opengk01-$v.a2l"
+          cp build/out/opengk01.dbc "dist/opengk01-$v.dbc"
           cp build/out/opengk_seedkey.dll build/out/opengk_seedkey_x86.dll dist/
           (cd dist && sha256sum -- * > SHA256SUMS)
           cat dist/SHA256SUMS

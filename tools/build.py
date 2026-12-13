@@ -22,6 +22,7 @@ Usage:
   python3 tools/build.py                 build -> build/out/opengk01.bin
   python3 tools/build.py --no-checksum   leave stored checksums as assembled
   python3 tools/build.py --no-a2l        skip the A2L (tools/gen_a2l.py, from the ;@a2l annotations)
+                                         and the DBC (tools/gen_dbc.py)
   python3 tools/build.py --layout F      place the modules per F instead of firmware/layout.txt
 """
 import argparse
@@ -57,7 +58,7 @@ QUIET = {"A62", "A78", "A80", "A134"}
 ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
 ap.add_argument("-o", "--output", default=os.path.join(REPO, "build", "out", "opengk01.bin"))
 ap.add_argument("--no-checksum", action="store_true")
-ap.add_argument("--no-a2l", action="store_true", help="don't generate the A2L next to the image")
+ap.add_argument("--no-a2l", action="store_true", help="don't generate the A2L and the DBC next to the image")
 ap.add_argument("--layout", default=None, help="module layout (default firmware/layout.txt)")
 ap.add_argument("-v", "--verbose", action="store_true", help="print every warning")
 args = ap.parse_args()
@@ -302,3 +303,15 @@ if not args.no_a2l:
     except gen_a2l.A2LError as e:
         sys.exit("A2L FAILED: %s" % e)
     print("a2l   %s: %s" % (os.path.relpath(a2l, os.getcwd()), ", ".join("%d %s" % (v, k) for k, v in st.items())))
+
+# ---- DBC ------------------------------------------------------------------------------
+# the bus frames (tools/gen_dbc.py), checked against the CAN tables in this image;
+# the scalings come from the ;@a2l conversions
+if not args.no_a2l:
+    import gen_dbc
+    dbc = output_base + ".dbc"
+    try:
+        st = gen_dbc.generate(dbc, img=img, symbols=asw_symbols)
+    except (gen_dbc.DBCError, gen_a2l.A2LError) as e:
+        sys.exit("DBC FAILED: %s" % e)
+    print("dbc   %s: %s" % (os.path.relpath(dbc, os.getcwd()), ", ".join("%d %s" % (v, k) for k, v in st.items())))
