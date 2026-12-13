@@ -14,6 +14,7 @@ We do not change the code before we record the problem there.
 | section | article | status |
 |---|---|---|
 | orientation | [architecture.md](architecture.md): from reset to the application, scheduler, interrupts | written |
+| | [io-map.md](io-map.md): the pins, drivers and connector pins: used and free, for your own devices | written |
 | foundations | [maps-and-runtime.md](maps-and-runtime.md): calibration access, axes, interpolation, A2L layout | written |
 | | [nvm-and-adaptations.md](nvm-and-adaptations.md): the NVM in the flash, power-down write, the data of each module | written |
 | engine position, sensors | [crank-cam-sync.md](crank-cam-sync.md): the 60−2 wheel, synchronisation, speed, limp-home | written |
