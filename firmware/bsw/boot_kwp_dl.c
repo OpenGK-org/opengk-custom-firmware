@@ -220,12 +220,12 @@ void KWP_BL_SID_3B_WriteDataByLocalId(void)
     ARM3 = 0x35;
     id = *REQ++;
     switch (id) {
-    case 0x8A: want = 0x0C; lo = 0x7FE2; seg = 0x09; len = 0x0A; break;
-    case 0x8B: want = 0x06; lo = 0x7FEC; seg = 0x09; len = 0x04; break;
-    case 0x90: want = 0x13; lo = 0x008C; seg = 0x0A; len = 0x11; break;
-    case 0x98: want = 0x0C; lo = 0x00A9; seg = 0x0A; len = 0x0A; break;
-    case 0x99: want = 0x06; lo = 0x00B3; seg = 0x0A; len = 0x04; break;
-    case 0xFA: want = 0x06; lo = 0x3E01; seg = 0x00; len = 0x04; break;
+    case KWP_WLID_0x8A_CAL_TESTER_CODE: want = 0x0C; lo = 0x7FE2; seg = 0x09; len = 0x0A; break;
+    case KWP_WLID_0x8B_CAL_PROG_DATE: want = 0x06; lo = 0x7FEC; seg = 0x09; len = 0x04; break;
+    case KWP_WLID_0x90_VIN: want = 0x13; lo = 0x008C; seg = 0x0A; len = 0x11; break;
+    case KWP_WLID_0x98_TESTER_CODE: want = 0x0C; lo = 0x00A9; seg = 0x0A; len = 0x0A; break;
+    case KWP_WLID_0x99_PROG_DATE: want = 0x06; lo = 0x00B3; seg = 0x0A; len = 0x04; break;
+    case KWP_WLID_0xFA_SECURITY_KEY: want = 0x06; lo = 0x3E01; seg = 0x00; len = 0x04; break;
     default:
         NRC = KWP_NRC_0x12_SUBFUNCTION_NOT_SUPPORTED;
         goto done;
@@ -235,7 +235,7 @@ void KWP_BL_SID_3B_WriteDataByLocalId(void)
     else
         NRC = KWP_NRC_0x79_WRONG_LENGTH;
 done:
-    if (NRC != 0x12 && NRC != 0x79) {
+    if (NRC != KWP_NRC_0x12_SUBFUNCTION_NOT_SUPPORTED && NRC != KWP_NRC_0x79_WRONG_LENGTH) {
         if (WRITTEN) {
             MSG_LEN = 2;
             NRC = 0;

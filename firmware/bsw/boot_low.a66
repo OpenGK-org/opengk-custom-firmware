@@ -375,8 +375,11 @@ BOOTLOW SECTION CODE AT 00000H
         DB      009H,000H,00EH,000H,009H,000H,007H,000H,00FH,000H,009H,000H,0FFH,0FFH,00FH,000H
         DB      002H,000H,090H,004H,000H,000H
 
-        ; data @0x4c6 (14 bytes)
-        DB      005H,000H,05CH,03FH,000H,000H,001H,03EH,000H,000H,0FDH,001H,004H,002H
+        ; data @0x4c6 (14 bytes): the security levels' seeds (4C8H: a linear address each), their
+        ; 27h sub-functions (4D0H) and their seed lengths (4D2H)
+        DB      005H,000H,05CH,03FH,000H,000H,001H,03EH,000H,000H
+        DB      KWP_SECACC_0xFD_SIEMENS_SEED, KWP_SECACC_0x01_HYUNDAI_SEED
+        DB      004H,002H
 
         ; data @0x4d4 (16 bytes)
         DB      000H,0C0H,000H,000H,0FFH,0C1H,000H,000H,002H,000H,0D4H,004H,000H,000H,001H,000H

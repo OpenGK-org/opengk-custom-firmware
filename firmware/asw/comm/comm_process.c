@@ -56,7 +56,7 @@ void KWP_SIDBA_MfgReadDTC(unsigned r6 __attribute__((c166_regparam("R6"))))
     }
     U8(kwp_nrc) = 0;
     group = (unsigned)REQ[1] << 8 | REQ[2];
-    if (group != 0 && group != 0xFF00) {
+    if (group != KWP_DTC_GROUP_0x0000_POWERTRAIN && group != KWP_DTC_GROUP_0xFF00_ALL) {
         U8(kwp_nrc) = (group & 0x3FFF) != 0 ? KWP_NRC_0x12_SUBFUNCTION_NOT_SUPPORTED : KWP_NRC_0x31_REQUEST_OUT_OF_RANGE;
         return;
     }

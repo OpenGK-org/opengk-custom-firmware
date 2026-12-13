@@ -144,15 +144,21 @@ KWP_RLID_0x04_LAMBDA_CATALYST            EQU  004H   ; the lambda adaptation, ex
 KWP_RLID_0x05_LAMBDA_FREQ_DIAG           EQU  005H
 KWP_RLID_0x08_CVVT                       EQU  008H   ; the cam position and its set point
 KWP_RLID_0x80_CVVT_ADAPT                 EQU  080H   ; the cam's reference difference and adaptation
-KWP_RLID_0x90_INDEXED                    EQU  090H   ; a block chosen by kwp_lid90_idx (0-3)
+KWP_RLID_0x90_VIN                        EQU  090H   ; the VIN (page 0 at 3E1DH), while kwp_lid90_idx (its write count) is 3 or less
 KWP_RLID_0x91_CONDITIONS                 EQU  091H   ; the voltage, A/C and engine-state flags
 KWP_RLID_0x92_MONITOR_STATES             EQU  092H   ; the segment adaptation, O2 sensor and CVVT trip states
 KWP_RLID_0xF0_DYNAMIC                    EQU  0F0H   ; the one 2Ch defined
 KWP_RLID_0xF1_SUMMARY                    EQU  0F1H   ; a compact set of the live values
 
 ;@enum kwp_wlid
-; the local IDs of 3Bh WriteDataByLocalId in the application
-KWP_WLID_0x90_IMMOBILISER_BLOCK          EQU  090H   ; KWP_SID3B_WriteBlock90
+; the local IDs of 3Bh WriteDataByLocalId: the application's (90h) and the bootloader's (all, in
+; KWP_BL_SID_3B_WriteDataByLocalId: each written to a fixed place in flash; most are also 1Ah options)
+KWP_WLID_0x90_VIN                        EQU  090H   ; the VIN: the application's (KWP_SID3B_WriteBlock90, at most 3 writes) or the bootloader's (17 bytes at 0A008CH)
+KWP_WLID_0x8A_CAL_TESTER_CODE            EQU  08AH   ; 10 bytes at 097FE2H, with the calibration
+KWP_WLID_0x8B_CAL_PROG_DATE              EQU  08BH   ; 4 bytes at 097FECH
+KWP_WLID_0x98_TESTER_CODE                EQU  098H   ; ISO's repairShopCodeOrTesterSerialNumber: 10 bytes at 0A00A9H
+KWP_WLID_0x99_PROG_DATE                  EQU  099H   ; ISO's programmingDate: 4 bytes at 0A00B3H
+KWP_WLID_0xFA_SECURITY_KEY               EQU  0FAH   ; 4 bytes at 3E01H in page 0 (permanent)
 
 ;@enum kwp_routine
 ; the routines of 31h StartRoutineByLocalId: the bootloader's (00h-05h, FAh) and the
@@ -184,7 +190,66 @@ KWP_ROUTINE_0xFA_MTOS_LOADER             EQU  0FAH
 ; the options of 1Ah ReadEcuIdentification (the records in page 0's tables; ids.txt sets the strings)
 KWP_ECUID_0x80_ALL                       EQU  080H   ; every record
 KWP_ECUID_0x81_RAW_TABLE                 EQU  081H   ; the record table itself
+KWP_ECUID_0x8A_CAL_TESTER_CODE           EQU  08AH   ; 3Bh 8Ah writes it
+KWP_ECUID_0x8B_CAL_PROG_DATE             EQU  08BH
 KWP_ECUID_0x8C_BOOT_VERSION              EQU  08CH
 KWP_ECUID_0x8D_PROGRAM_VERSION           EQU  08DH
 KWP_ECUID_0x8E_CALIBRATION_VERSION       EQU  08EH
 KWP_ECUID_0x8F_CALIBRATION_LAYOUT        EQU  08FH
+KWP_ECUID_0x90_VIN                       EQU  090H
+KWP_ECUID_0x91_VM_HW_NUMBER              EQU  091H   ; ISO's vehicleManufacturerECUHardwareNumber (12 bytes, erased here)
+KWP_ECUID_0x92_SUPPLIER_HW_NUMBER        EQU  092H   ; ISO's systemSupplierECUHardwareNumber (12 bytes, erased here)
+KWP_ECUID_0x98_TESTER_CODE               EQU  098H
+KWP_ECUID_0x99_PROG_DATE                 EQU  099H
+
+;@enum kwp_tpi
+; the timing parameter identifiers of 83h AccessTimingParameters
+KWP_TPI_0x00_READ_LIMITS                 EQU  000H
+KWP_TPI_0x01_SET_DEFAULT                 EQU  001H
+KWP_TPI_0x02_READ_ACTIVE                 EQU  002H
+KWP_TPI_0x03_SET_GIVEN                   EQU  003H
+
+;@enum kwp_tester_present
+; the option of 3Eh TesterPresent (none: answered)
+KWP_TP_0x00_ANSWER                       EQU  000H   ; answered, with the 00
+KWP_TP_0x80_NO_ANSWER                    EQU  080H
+
+;@enum kwp_response_required
+; the option of 28h/29h (Disable/EnableNormalMessageTransmission)
+KWP_RESP_REQ_0x01_YES                    EQU  001H
+KWP_RESP_REQ_0x02_NO                     EQU  002H
+
+;@enum kwp_dtc_status
+; the status filter of 18h ReadDTCByStatus (comm_sid18.c)
+KWP_DTC_STATUS_0x00_STORED               EQU  000H
+KWP_DTC_STATUS_0x01_UNSERVED             EQU  001H   ; accepted, answers no DTC
+KWP_DTC_STATUS_0x02_PENDING              EQU  002H
+KWP_DTC_STATUS_0x03_UNSERVED             EQU  003H   ; accepted, answers no DTC
+KWP_DTC_STATUS_0xFA_SECOND_MEMORY        EQU  0FAH   ; the second fault memory's
+KWP_DTC_STATUS_0xFB_UNSERVED             EQU  0FBH   ; accepted, answers no DTC
+
+;@enum kwp_dtc_group
+; the group of DTCs (2 bytes) of 14h, 18h and BAh
+KWP_DTC_GROUP_0x0000_POWERTRAIN          EQU  00000H
+KWP_DTC_GROUP_0xFF00_ALL                 EQU  0FF00H
+
+;@enum kwp_secacc
+; the sub-functions of 27h SecurityAccess (page 0's level table at 4D0H): request the seed, and
+; the seed + 1, send the key
+KWP_SECACC_0x01_HYUNDAI_SEED             EQU  001H   ; erase and program (31 00/01)
+KWP_SECACC_0x02_HYUNDAI_KEY              EQU  002H
+KWP_SECACC_0xFD_SIEMENS_SEED             EQU  0FDH   ; MTOS execution (31 FA), memory reads
+KWP_SECACC_0xFE_SIEMENS_KEY              EQU  0FEH
+
+;@enum kwp_define_mode
+; the definition modes of 2Ch DynamicallyDefineLocalId (local ID F0h, comm_local.c)
+KWP_DEFINE_0x01_BY_LOCAL_ID              EQU  001H
+KWP_DEFINE_0x03_BY_MEMORY                EQU  003H
+KWP_DEFINE_0x04_CLEAR                    EQU  004H
+
+;@enum kwp_baud
+; the baud rate option of 10h StartDiagnosticSession on K-Line (boot_kwp_progb.c)
+KWP_BAUD_0x01_TABLE_1                    EQU  001H   ; 01h-05h: an index into page 0's rate table at 408H
+KWP_BAUD_0x05_TABLE_5                    EQU  005H
+KWP_BAUD_0x06_GIVEN                      EQU  006H   ; then the rate in 3 bytes (at most 1 030 000)
+

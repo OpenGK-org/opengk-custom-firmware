@@ -291,7 +291,9 @@ def gen_enums(src, dst):
         m = re.match(r"^(\w+)\s+EQU\s+0*([0-9A-Fa-f]+)H\b\s*(?:;\s*(.*))?$", line)
         if m and cur:
             name, val, com = m.group(1), int(m.group(2), 16), m.group(3)
-            out.append("    %s = 0x%02X,%s" % (name, val, "    /* %s */" % com if com else ""))
+            digits = re.search(r"_0x([0-9A-Fa-f]+)_", name)      # as wide as the name's value
+            width = len(digits.group(1)) if digits else 2
+            out.append("    %s = 0x%0*X,%s" % (name, width, val, "    /* %s */" % com if com else ""))
         elif line.startswith("; ") and cur and out[-1].endswith("{"):
             out.append("    /* %s */" % line[2:])
     if cur:

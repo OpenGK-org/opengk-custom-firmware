@@ -49,9 +49,9 @@ void KWP_BL_SID_3E_TesterPresent(void)
             NRC = KWP_NRC_0x79_WRONG_LENGTH;
         return;
     }
-    if (REQ[0] == 0)
+    if (REQ[0] == KWP_TP_0x00_ANSWER)
         LEN = 2;
-    else if (REQ[0] == 0x80)
+    else if (REQ[0] == KWP_TP_0x80_NO_ANSWER)
         _putbit(1, kwp_comms_flags, 10);
     else
         NRC = KWP_NRC_0x12_SUBFUNCTION_NOT_SUPPORTED;
@@ -62,10 +62,10 @@ void KWP_BL_SID_28_29_CommunicationControl(void)
 {
     NRC = KWP_NRC_0x22_CONDITIONS_NOT_CORRECT;
     if (LEN == 2) {
-        if (REQ[0] == 1) {
+        if (REQ[0] == KWP_RESP_REQ_0x01_YES) {
             LEN = 1;
             NRC = 0;
-        } else if (REQ[0] == 2) {
+        } else if (REQ[0] == KWP_RESP_REQ_0x02_NO) {
             NRC = 0;
             _putbit(1, kwp_comms_flags, 10);
         }

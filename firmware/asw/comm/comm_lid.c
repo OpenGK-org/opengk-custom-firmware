@@ -181,7 +181,7 @@ void KWP_SID21_ResolveLID_Descriptor(unsigned char lid)
         ZS_S16(kwp_m_cam_ad) = cam_ad_ivvt_in_1;
         desc(6);
         break;
-    case KWP_RLID_0x90_INDEXED:
+    case KWP_RLID_0x90_VIN:
         if (U8(kwp_lid90_idx) > 3)
             U8(kwp_nrc) = KWP_NRC_0x12_SUBFUNCTION_NOT_SUPPORTED;
         else

@@ -6,7 +6,7 @@
  * of 3 + bl_addr_size bytes, each a length and an address, big-endian),
  * 2CH, define F0H (its records checked: contiguous, within the
  * identifier's variables or, by memory, through the bootloader's range
- * check; 04H clears it), and 3BH, write identifier 90H (the immobilizer's
+ * check; 04H clears it), and 3BH, write identifier 90H (the VIN's
  * block, KWP_SID3B_WriteBlock90, USR0 the result) with the ignition on.
  *
  * The bootloader's range check (BL_Check_Address_Range_Access, its far
@@ -133,7 +133,7 @@ void KWP_SID2C_DynamicallyDefineLocalId(void)
         U8(kwp_nrc) = KWP_NRC_0x12_SUBFUNCTION_NOT_SUPPORTED;
     } else if (U16(kwp_msg_len) <= 2) {
         U8(kwp_nrc) = KWP_NRC_0x79_WRONG_LENGTH;
-    } else if (U16(kwp_msg_len) == 3 && REQ[1] == 4) {     /* clear */
+    } else if (U16(kwp_msg_len) == 3 && REQ[1] == KWP_DEFINE_0x04_CLEAR) {
         U16(kwp_dyndef_len) = 0;
         U16(kwp_msg_len) = 2;
         U8(kwp_nrc) = 0;
@@ -145,9 +145,9 @@ void KWP_SID2C_DynamicallyDefineLocalId(void)
             U8(kwp_nrc) = 0;
             U16(kwp_req_ptr)++;
             mode = REQ[0];
-            if (mode == 1)
+            if (mode == KWP_DEFINE_0x01_BY_LOCAL_ID)
                 rs = 5;
-            else if (mode == 3)
+            else if (mode == KWP_DEFINE_0x03_BY_MEMORY)
                 rs = ADDR_SIZE + 3;
             else
                 U8(kwp_nrc) = KWP_NRC_0x22_CONDITIONS_NOT_CORRECT;
@@ -172,13 +172,13 @@ void KWP_SID2C_DynamicallyDefineLocalId(void)
                 U8(kwp_nrc) = KWP_NRC_0x22_CONDITIONS_NOT_CORRECT;
                 break;
             }
-            if (mode == 1) {
+            if (mode == KWP_DEFINE_0x01_BY_LOCAL_ID) {
                 KWP_SID21_ResolveLID_Descriptor(req[3]);
                 if (U16(kwp_lid_desc_ptr) == 0)
                     U8(kwp_nrc) = KWP_NRC_0x12_SUBFUNCTION_NOT_SUPPORTED;
                 else if (req[4] + MEM_LEN - 1 > U8(kwp_lid_len) || req[4] == 0)
                     U8(kwp_nrc) = KWP_NRC_0x31_REQUEST_OUT_OF_RANGE;
-            } else if (mode == 3) {
+            } else if (mode == KWP_DEFINE_0x03_BY_MEMORY) {
                 /* words: the bootloader reads the table's far address with
                    MOV, which traps at an odd address */
                 unsigned frame[3];
@@ -208,7 +208,7 @@ void KWP_SID2C_DynamicallyDefineLocalId(void)
 
 void KWP_SID3B_WriteDataByLocalId(void)
 {
-    if (REQ[0] != KWP_WLID_0x90_IMMOBILISER_BLOCK) {
+    if (REQ[0] != KWP_WLID_0x90_VIN) {
         _putbit(0, kwp_comms_flags, 15);
         return;
     }

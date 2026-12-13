@@ -78,7 +78,7 @@ void KWP_BL_SID_83_AccessTimingParameters(void)
 
     NRC = KWP_NRC_0x12_SUBFUNCTION_NOT_SUPPORTED;
     switch (*REQ) {
-    case 0x00:                          /* readLimits */
+    case KWP_TPI_0x00_READ_LIMITS:
         if (MSG_LEN != 2) {
             NRC = KWP_NRC_0x79_WRONG_LENGTH;
             return;
@@ -87,7 +87,7 @@ void KWP_BL_SID_83_AccessTimingParameters(void)
         if (limits(OUT, 0x00))
             NRC = 0;
         return;
-    case 0x01:                          /* setToDefault */
+    case KWP_TPI_0x01_SET_DEFAULT:
         if (_getbit(kwp_comms_flags, PENDING)) {
             THR_A = 0x19;
             THR_B = 0x37;
@@ -108,7 +108,7 @@ void KWP_BL_SID_83_AccessTimingParameters(void)
         NRC = 0;
         MSG_LEN = 2;
         return;
-    case 0x02:                          /* readActive */
+    case KWP_TPI_0x02_READ_ACTIVE:
         if (MSG_LEN != 2) {
             NRC = KWP_NRC_0x79_WRONG_LENGTH;
             return;
@@ -123,7 +123,7 @@ void KWP_BL_SID_83_AccessTimingParameters(void)
             put5(p, 0x32, 0x02, 0x6E, 0x14, 0x0A);
         }
         return;
-    case 0x03:                          /* setGiven */
+    case KWP_TPI_0x03_SET_GIVEN:
         if (_getbit(kwp_comms_flags, PENDING)) {
             if (_getbit(kwp_comms_flags, GIVEN)) {
                 t = session_type();

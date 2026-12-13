@@ -352,7 +352,8 @@ A `3E 80` request (no response) also sets it to zero.
 Use the names, not the numbers. `firmware/inc/kwp_ids.inc` has:
 
 - the sessions (`KWP_SESSION_0x81_DEFAULT`, `KWP_SESSION_0x85_FLASH_REPROGRAMMING` …), the SIDs (`KWP_SID_…`) and the NRCs (`KWP_NRC_…`);
-- the IDs of each service, with the value in the name: `KWP_IOCLID_0x15_IMMOBILISER_LAMP` (30h), `KWP_RLID_0x02_AIR_FUEL` (21h), `KWP_WLID_0x90_IMMOBILISER_BLOCK` (3Bh), `KWP_ROUTINE_0x01_ERASE_CALIBRATION` (31h), `KWP_ECUID_0x8E_CALIBRATION_VERSION` (1Ah).
+- the IDs of each service, with the value in the name: `KWP_IOCLID_0x15_IMMOBILISER_LAMP` (30h), `KWP_RLID_0x02_AIR_FUEL` (21h), `KWP_WLID_0x99_PROG_DATE` (3Bh), `KWP_ROUTINE_0x01_ERASE_CALIBRATION` (31h), `KWP_ECUID_0x8E_CALIBRATION_VERSION` (1Ah);
+- the other parameters: `KWP_SECACC_0xFD_SIEMENS_SEED` (27h), `KWP_TPI_0x02_READ_ACTIVE` (83h), `KWP_TP_0x80_NO_ANSWER` (3Eh), `KWP_RESP_REQ_0x02_NO` (28h/29h), `KWP_DTC_STATUS_0x02_PENDING` and `KWP_DTC_GROUP_0xFF00_ALL` (18h), `KWP_DEFINE_0x03_BY_MEMORY` (2Ch), `KWP_BAUD_0x06_GIVEN` (10h).
 
 The same byte has a different meaning in each service (`90h` is an I/O control, a read and a write ID). Thus, each service has its own group.
 C includes `kwp_ids.h` (the build makes it from the `.inc`: each group is an `enum`). Assembly includes `kwp_ids.inc`. The service tables in `data_0xa0500.a66` and `boot_low.a66` use the names.

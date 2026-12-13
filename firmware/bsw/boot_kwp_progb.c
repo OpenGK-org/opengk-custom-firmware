@@ -113,7 +113,7 @@ void KWP_BL_SID_10_StartDiagSession_progB(void)
         CLR_KC(13);
         return;
     }
-    if (!(len == 2 || len == 3 || (len == 6 && r[1] == 6))) {
+    if (!(len == 2 || len == 3 || (len == 6 && r[1] == KWP_BAUD_0x06_GIVEN))) {
         NRC = KWP_NRC_0x79_WRONG_LENGTH;
         return;
     }

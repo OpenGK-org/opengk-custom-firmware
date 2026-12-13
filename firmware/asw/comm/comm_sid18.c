@@ -73,17 +73,17 @@ void KWP_SID18_ReadDTCByStatus(void)
     }
     req = (const unsigned char *)U16(kwp_req_ptr);
     group = (unsigned)req[1] << 8 | req[2];
-    if (group != 0 && group != 0xFF00) {
+    if (group != KWP_DTC_GROUP_0x0000_POWERTRAIN && group != KWP_DTC_GROUP_0xFF00_ALL) {
         U8(kwp_nrc) = KWP_NRC_0x31_REQUEST_OUT_OF_RANGE;
         return;
     }
     switch (req[0]) {
-    case 0x00: f = 0; break;
-    case 0x01: f = 1; break;
-    case 0x02: f = 3; break;
-    case 0x03: f = 4; break;
-    case 0xFA: f = 5; break;
-    case 0xFB: f = 6; break;
+    case KWP_DTC_STATUS_0x00_STORED: f = 0; break;
+    case KWP_DTC_STATUS_0x01_UNSERVED: f = 1; break;
+    case KWP_DTC_STATUS_0x02_PENDING: f = 3; break;
+    case KWP_DTC_STATUS_0x03_UNSERVED: f = 4; break;
+    case KWP_DTC_STATUS_0xFA_SECOND_MEMORY: f = 5; break;
+    case KWP_DTC_STATUS_0xFB_UNSERVED: f = 6; break;
     default:
         U8(kwp_nrc) = KWP_NRC_0x12_SUBFUNCTION_NOT_SUPPORTED;
         return;
