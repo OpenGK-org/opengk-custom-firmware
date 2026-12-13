@@ -1,6 +1,6 @@
 """asw/sys/sys_adjust.c against sys_adjust.a66.
 
-IVVT_Hold_Adjust, IVVT_Hold_Adjust_2 and Reset_MIL_Req: the ports,
+Outputs_Start, Outputs_Off and Reset_MIL_Req: the ports,
 their direction and open-drain registers, the PWM module's periods,
 duties and control, the CAPCOM modes, compares and interrupt control
 registers random before (interrupts are off: a request stays pending)
@@ -43,7 +43,7 @@ def inputs(rng):
 
 
 TESTS = [Case(f, inputs, returns=SFRS, runs=300) for f in
-         ("IVVT_Hold_Adjust", "IVVT_Hold_Adjust_2", "Reset_MIL_Req")]
+         ("Outputs_Start", "Outputs_Off", "Reset_MIL_Req")]
 
 # Stop_All_Outputs and Resume_After_Flash: the calls they make, in order
 # (the callees run as they are). T1 runs: the secondary air's diagnosis
@@ -51,7 +51,7 @@ TESTS = [Case(f, inputs, returns=SFRS, runs=300) for f in
 # bits 13/14 clear or set before.
 CALLS = tuple((n,) for n in (
     "Reset_Relay_Diag", "Diag_Output_SecAir", "Init_ECU_Ports", "EngInj_DisableOutputs", "EngIgn_DisableOutputs",
-    "EngCrank_StopTimingCapture", "IVVT_Hold_Adjust_2", "Output_CC5_P2_5_Enable", "Output_CC12_P2_12_Disable",
+    "EngCrank_StopTimingCapture", "Outputs_Off", "Output_CC5_P2_5_Enable", "Output_CC12_P2_12_Disable",
     "Reset_CC28IC_e22", "Stop_SSC_Outputs", "Reset_CC29IC", "Reset_ADCIC", "CC26_Stop",
     "CC26_Start", "Init_ADC"))
 

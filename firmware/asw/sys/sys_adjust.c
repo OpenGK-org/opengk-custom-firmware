@@ -1,12 +1,12 @@
 /*
- * The outputs' start-up and shut-down: IVVT_Hold_Adjust (the PWM module's
+ * The outputs' start-up and shut-down: Outputs_Start (the PWM module's
  * four channels on P7.0-P7.3: periods 5DBH, 5DBH, 0EA5H, 4E1H, duties 0
  * but channel 3's, from PW3; the IVVT hold PWM's frequency 12CH and
  * divider; CAPCOM outputs on P8.0/P8.1 (CC19, CCM4), P2.11 (CC11, the
  * canister purge's period 249FH), P8.5 (CC21 at T8, the MAF's 493EH) and
  * P2.4 (CC4, the immobilizer's 493EH), each compare at its timer's count
  * plus the period less a duty of 0, and their interrupts),
- * IVVT_Hold_Adjust_2 (all of that switched off, the ports left at their
+ * Outputs_Off (all of that switched off, the ports left at their
  * idle levels), Stop_All_Outputs (waits up to 0BBH T1 counts for the
  * secondary air's output diagnosis to finish, twice around its reset,
  * then with interrupts off the ports' initialisation and every output
@@ -23,7 +23,7 @@
  * All far; callers read nothing they leave (tools/callers.py; the fuel
  * pump's initialisation ends in the bootloader, assumed to read R12-R15,
  * which these don't change). The unlabeled, unreachable MULU/ATOMIC
- * words after IVVT_Hold_Adjust_2 are gone. Replaces sys_adjust.a66.
+ * words after Outputs_Off are gone. Replaces sys_adjust.a66.
  */
 #include <c166.h>
 #include <reg167.h>
@@ -34,8 +34,8 @@
 
 void Resume_After_Flash(void) __asm__("RESUME_AFTER_FLASH");
 void Stop_All_Outputs(void) __asm__("STOP_ALL_OUTPUTS");
-void IVVT_Hold_Adjust(void) __asm__("IVVT_HOLD_ADJUST");
-void IVVT_Hold_Adjust_2(void) __asm__("IVVT_HOLD_ADJUST_2");
+void Outputs_Start(void) __asm__("OUTPUTS_START");
+void Outputs_Off(void) __asm__("OUTPUTS_OFF");
 void Reset_MIL_Req(void) __asm__("RESET_MIL_REQ");
 
 #define U8 ZS_U8
@@ -72,7 +72,7 @@ void Stop_All_Outputs(void)
     EngInj_DisableOutputs();
     EngIgn_DisableOutputs();
     EngCrank_StopTimingCapture();
-    IVVT_Hold_Adjust_2();
+    Outputs_Off();
     Output_CC5_P2_5_Enable();
     Output_CC12_P2_12_Disable();
     Reset_CC28IC_e22();
@@ -82,7 +82,7 @@ void Stop_All_Outputs(void)
     CC26_Stop();
 }
 
-void IVVT_Hold_Adjust(void)
+void Outputs_Start(void)
 {
     PWMIC = 0x64;
     _putbit(0, ODP7, 0);
@@ -177,7 +177,7 @@ void IVVT_Hold_Adjust(void)
     _bfld(CC4IC, 0xFF, 0x4B);
 }
 
-void IVVT_Hold_Adjust_2(void)
+void Outputs_Off(void)
 {
     PWMIC = 0;
     PWMCON0 &= 0xEEEE;

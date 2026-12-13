@@ -21,7 +21,7 @@ PUBLIC  T1_T8_Start
 EXTERN  Read_Far_U32_R10:NEAR, CCP_Init_Working_Page:NEAR, Can2_NM_Request:NEAR, Can2_Init:NEAR
 EXTERN  Calc_FCO:NEAR, Calc_IGA_ER_Adapt:NEAR, Calc_Lamb_ER_Adapt:NEAR, Calc_N_SP_Add_Cat:NEAR
 EXTERN  Calc_TRT_Word:NEAR, Compare_Buffers_Eq:NEAR, Diag_CRC16:NEAR, Diag_Output_SecAir:NEAR
-EXTERN  Div_Frac_U16_Q16:NEAR, EngIgn_DisableOutputs:NEAR, EngInj_DisableOutputs:NEAR, IVVT_Hold_Adjust:NEAR
+EXTERN  Div_Frac_U16_Q16:NEAR, EngIgn_DisableOutputs:NEAR, EngInj_DisableOutputs:NEAR, Outputs_Start:NEAR
 EXTERN  Init_ECU_Ports:NEAR, KWP_Session_Reset:NEAR, Store_With_Check:NEAR, Output_CC5_P2_5_Enable:NEAR
 EXTERN  App_CallFar_R5R4:NEAR, Init_Msk_Cyl_Tipr:NEAR, Reset_CC10IC:NEAR, Reset_CC29IC:NEAR
 EXTERN  Reset_MIL_Req:NEAR, Init_SSC_Ints:NEAR, Init_Knock_IC_Frame:NEAR, Reset_Output_Stage_Diag:NEAR
@@ -1014,7 +1014,7 @@ App_Main:
         CALLS SEG Init_Msk_Cyl_Tipr, SOF Init_Msk_Cyl_Tipr
 L_A4A38:                 ; 0xa4a38
         CALLS SEG Output_CC5_P2_5_Enable, SOF Output_CC5_P2_5_Enable
-        CALLS SEG IVVT_Hold_Adjust, SOF IVVT_Hold_Adjust
+        CALLS SEG Outputs_Start, SOF Outputs_Start
         CALLS SEG Reset_MIL_Req, SOF Reset_MIL_Req
         MOV R12,#00H
         CALLS SEG Can2_NM_Request, SOF Can2_NM_Request

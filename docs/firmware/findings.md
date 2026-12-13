@@ -149,3 +149,10 @@ Confidence levels:
 | Q2 | `asw/red.c` | Besides the charge reduction factors, it has the battery voltage DTCs (records `0D63Ah`, `0D648h`). | high | move to a module for the battery voltage, as F1 |
 | Q3 | `docs/firmware/architecture.md` | The article did not give the overflow bit of the high ring (`sched_flags` bit 1). | high | **Fixed.** |
 
+## Idle speed ([idle-speed.md](idle-speed.md))
+
+| # | location | finding | confidence | proposal |
+|---|---|---|---|---|
+| I1 | `asw/sys/sys_adjust.c` `IVVT_Hold_Adjust`, `IVVT_Hold_Adjust_2` | They set up (or stop) all four channels of the PWM module and the CAPCOM outputs (O2 heaters, purge valve, MAF output, immobiliser lamp) at start and at shut-down. Only one of these outputs is the IVVT valve. | high | **Fixed:** `Outputs_Start`, `Outputs_Off`. |
+| I2 | `asw/tpspwm.c` | "Throttle actuator PWM output". We did not examine if this ECU drives a throttle actuator, or if the name is incorrect. | low | examine the output and its pin |
+
