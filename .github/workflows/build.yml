@@ -47,10 +47,35 @@ jobs:
       - name: No numeric references into movable code
         run: make reloc
 
+      # The reference images (one per old commit in tests/diff/) took ~55 min to
+      # build on each run. They depend only on the commit and on the tools in the key;
+      # difftest.py rebuilds an image whose ref.stamp does not match.
+      - name: Restore the reference images
+        id: refs
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            build/ref/*/build/out/opengk01.bin
+            build/ref/*/build/out/opengk01.syms.json
+            build/ref/*/build/out/ref.stamp
+          key: difftest-refs-${{ hashFiles('tools/build.py', 'tools/layout.py', 'tools/cc.py', 'tools/gen_c_headers.py', 'tools/fetch_clang.sh', 'requirements.txt') }}-${{ hashFiles('tests/diff/*.py') }}
+          restore-keys: |
+            difftest-refs-${{ hashFiles('tools/build.py', 'tools/layout.py', 'tools/cc.py', 'tools/gen_c_headers.py', 'tools/fetch_clang.sh', 'requirements.txt') }}-
+
       - name: Differential tests (C against the assembly it replaced, in the simulator)
         # one test file per runner core; alone, the suite outgrew the 6 h job limit
         timeout-minutes: 240
         run: python3 tools/difftest.py --jobs "$(nproc)"
+
+      - name: Save the reference images
+        if: always() && steps.refs.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            build/ref/*/build/out/opengk01.bin
+            build/ref/*/build/out/opengk01.syms.json
+            build/ref/*/build/out/ref.stamp
+          key: ${{ steps.refs.outputs.cache-primary-key }}
 
       - name: Validate A2L (a2ltool, pinned + hash-checked)
         run: |

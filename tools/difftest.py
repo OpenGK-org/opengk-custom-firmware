@@ -52,10 +52,12 @@ import argparse
 import dataclasses
 import glob
 import importlib.util
+import hashlib
 import json
 import os
 import random
 import re
+import shutil
 import subprocess
 import sys
 import tarfile
@@ -519,6 +521,29 @@ def compare(case, ref, new, rng, verbose=False):
     return failures, steps
 
 
+REF_TOOLS = ("build.py", "layout.py", "cc.py", "gen_c_headers.py")   # copied into each reference
+_stamp = []
+
+
+def ref_stamp():
+    """What a reference image depends on besides its commit: this checkout's REF_TOOLS,
+    the openc166 version and the C166 clang. A reference with another stamp is rebuilt
+    (CI restores the images from a cache: .github/workflows/build.yml)."""
+    if not _stamp:
+        import cc
+        import openc166
+        h = hashlib.sha256()
+        for f in REF_TOOLS:
+            p = os.path.join(HERE, f)
+            h.update(f.encode() + b"\0" + (open(p, "rb").read() if os.path.exists(p) else b"") + b"\0")
+        h.update(("openc166 %s\0" % openc166.__version__).encode())
+        c = cc.clang()
+        if c:
+            h.update(subprocess.run([c, "--version"], capture_output=True).stdout)
+        _stamp.append(h.hexdigest())
+    return _stamp[0]
+
+
 def build_ref(ref):
     """the image for a reference: a path, or a commit built into build/ref/<commit>."""
     if os.path.exists(ref):
@@ -527,16 +552,21 @@ def build_ref(ref):
                             capture_output=True, text=True, check=True).stdout.strip()
     out = os.path.join(REPO, "build", "ref", commit)
     img = os.path.join(out, "build", "out", "opengk01.bin")
+    stamp = os.path.join(out, "build", "out", "ref.stamp")
     if os.path.exists(img) and os.path.exists(os.path.splitext(img)[0] + ".syms.json"):
-        return img
-    print("ref   building %s into %s" % (commit, os.path.relpath(out, REPO)))
+        # an image built before the stamps existed has none: it is kept, as before
+        if not os.path.exists(stamp) or open(stamp).read().strip() == ref_stamp():
+            return img
+        print("ref   %s was built with other tools: rebuilding" % commit, flush=True)
+        shutil.rmtree(out)
+    print("ref   building %s into %s" % (commit, os.path.relpath(out, REPO)), flush=True)
     tar = subprocess.run(["git", "archive", commit], cwd=REPO, capture_output=True, check=True).stdout
     os.makedirs(out, exist_ok=True)
     tarfile.open(fileobj=io.BytesIO(tar)).extractall(out, filter="data")
     # the reference's own build script, with this checkout's tools for the symbol table
     # (old commits don't write one): tools/build.py from here, firmware/ from there
     tools = os.path.join(out, "tools")
-    for f in ("build.py", "layout.py", "cc.py", "gen_c_headers.py"):
+    for f in REF_TOOLS:
         if os.path.exists(os.path.join(HERE, f)):
             open(os.path.join(tools, f), "wb").write(open(os.path.join(HERE, f), "rb").read())
     # the reference's tree has no build/tools: give it this checkout's C166 clang
@@ -548,6 +578,8 @@ def build_ref(ref):
                        capture_output=True, text=True, env=env)
     if r.returncode != 0:
         raise SystemExit("reference build of %s failed:\n%s%s" % (commit, r.stdout[-2000:], r.stderr[-2000:]))
+    with open(stamp, "w") as f:
+        f.write(ref_stamp() + "\n")
     return img
 
 
