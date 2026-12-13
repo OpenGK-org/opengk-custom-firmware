@@ -114,7 +114,9 @@ A download cannot write the validity marks (header and signature). Only `31 02` 
 
 `36h` TransferData writes one block through `BL_Program_TransferBlock` and the flash driver.
 `37h` RequestTransferExit is positive if no data remains.
-It examines only the low byte and the high byte of the remaining size (finding B3).
+It examines only the low byte and the high byte of the remaining size.
+Thus, if a multiple of 256 bytes remains (for example `000100h`), it also accepts the exit.
+The stock bootloader does the same, and we keep it: the final `31 02` check finds an incomplete download.
 
 ### Check and validity marks (`31 02`, `31 03`)
 

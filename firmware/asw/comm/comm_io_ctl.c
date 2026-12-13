@@ -1,11 +1,16 @@
 /*
- * KWP application handlers (sub-functions 6, 7 and 8): the tester's
- * output tests and adjustments. Each returns the negative response code
+ * KWP application handlers for SID 30h, by the ISO 14230-3 control
+ * parameter: 06 executeControlOption (KWP_IO_Execute_Option: 95h the
+ * purge diagnosis's end-of-line test, 96h the IVVT diagnosis), 07
+ * shortTermAdjustment (KWP_IO_Short_Term_Adj: the output tests 10h-3Ch,
+ * the injection and idle adjustments) and 08 longTermAdjustment
+ * (KWP_IO_Long_Term_Adj: the idle offsets 90h/91h, the TCU, TCS and
+ * vehicle speed coding resets 40h-42h). Each returns the negative response code
  * (0 accepted, 22h conditions not correct, 31h out of range, 79h wrong
  * length); id is the local identifier, d the first data byte. The output
  * tests need the ignition on (lv_ecu_stat bit 9), most of them the engine at
  * standstill (lv_cdn_diag_maf_dif_ch_int bit 11) or idle (bit 14) and no
- * test of all outputs (state_out_req bit 0) running; an accepted request
+ * main relay test (state_out_req bit 0) running; an accepted request
  * sets lv_maf_trim bit 8. Replaces ti_maf.a66. Callers read only RL4
  * afterwards (tools/callers.py).
  */
@@ -27,11 +32,11 @@
 #define IGN FLAG(lv_igk)
 #define STAND FLAG(lv_es)
 #define IDLE FLAG(lv_is)
-#define ALL_OUT TST(state_out_req, 0)
+#define MAIN_RLY TST(state_out_req, 0)           /* the main relay test (1Ch) */
 
 /* an output request: w.n follows d (a macro: _putbit's bit is a constant) */
 #define OUT_REQ(w, n) do { \
-        if (!IGN || !STAND || ALL_OUT) \
+        if (!IGN || !STAND || MAIN_RLY) \
             return COND; \
         if (*d) { \
             _putbit(1, lv_maf_trim, 8); \
@@ -61,7 +66,7 @@
         return OK; \
     } while (0)
 
-unsigned char KWP_IO_Inj_Inhibit(unsigned id, const unsigned char *d)
+unsigned char KWP_IO_Execute_Option(unsigned id, const unsigned char *d)
 {
     unsigned char c;
 
@@ -83,7 +88,7 @@ unsigned char KWP_IO_Inj_Inhibit(unsigned id, const unsigned char *d)
 
 /* the paired valve tests (12h, 14h): state_out_req bit 4 until both off */
 #define PAIR_REQ(mine, other) do { \
-        if (!IGN || !STAND || ALL_OUT) \
+        if (!IGN || !STAND || MAIN_RLY) \
             return COND; \
         if (*d) { \
             _putbit(1, lv_maf_trim, 8); \
@@ -124,7 +129,7 @@ static unsigned char outputs(unsigned char id, const unsigned char *d)
         OUT_REQ(state_out_req, 3);
     case 0x1B:
         OUT_REQ(state_out_req, 1);
-    case 0x1C:                                  /* all outputs */
+    case 0x1C:                                  /* the main relay */
         if (!IGN || !STAND)
             return COND;
         if (*d) {
@@ -159,7 +164,7 @@ static unsigned char outputs(unsigned char id, const unsigned char *d)
     }
 }
 
-unsigned char KWP_IO_Output_Test(unsigned id, const unsigned char *d)
+unsigned char KWP_IO_Short_Term_Adj(unsigned id, const unsigned char *d)
 {
     unsigned char i = id, r;
 
@@ -258,7 +263,7 @@ unsigned char KWP_IO_Output_Test(unsigned id, const unsigned char *d)
         return OK; \
     } while (0)
 
-unsigned char KWP_IO_Reset_Config(unsigned id, const unsigned char *d)
+unsigned char KWP_IO_Long_Term_Adj(unsigned id, const unsigned char *d)
 {
     switch ((unsigned char)id) {
     case 0x90:
@@ -278,9 +283,9 @@ unsigned char KWP_IO_Reset_Config(unsigned id, const unsigned char *d)
         ZS_U8(n_sp_is_adj_asa_save) = n_sp_is_adj_asa;
         return OK;
     case 0x40:
-        DO_REQ(Reset_lv_conf_mis_69a());
+        DO_REQ(Reset_Conf_TCU());
     case 0x41:
-        DO_REQ(Reset_lv_conf_mis_59c());
+        DO_REQ(Reset_Conf_TCS());
     case 0x42:
         if (MSG_LEN != 4)
             return LEN;

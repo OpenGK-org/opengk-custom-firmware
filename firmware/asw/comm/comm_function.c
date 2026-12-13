@@ -53,12 +53,12 @@ ARM(1A) ARM(1B) ARM(1C) ARM(1D) ARM(1E) ARM(20) ARM(21)
 
 void _near KWP_App_SubFn_0_case(unsigned char id)
 {
-    NRC = LEN == 3 ? Calc_Inh_IV_AS(id) : 0x79;
+    NRC = LEN == 3 ? KWP_IO_Return_Control(id) : 0x79;
 }
 
 void _near KWP_App_SubFn_1_case(unsigned char id)
 {
-    unsigned r = KWP_App_IOControl_By_LocalId(id, REQ);
+    unsigned r = KWP_IO_Report_State(id, REQ);
 
     NRC = (unsigned char)(r >> 8);
     LEN = NRC == 0 ? (r & 0xFF) + 3 : 3;
@@ -66,22 +66,22 @@ void _near KWP_App_SubFn_1_case(unsigned char id)
 
 void _near KWP_App_SubFn_4_case(unsigned char id)
 {
-    NRC = LEN == 3 ? KWP_io_adaptive_values_adjustment(id) : 0x79;
+    NRC = LEN == 3 ? KWP_IO_Reset_Adaptives(id) : 0x79;
 }
 
 void _near KWP_App_SubFn_6_case(unsigned char id)
 {
-    NRC = KWP_IO_Inj_Inhibit(id, REQ);
+    NRC = KWP_IO_Execute_Option(id, REQ);
 }
 
 void _near KWP_App_SubFn_7_case(unsigned char id)
 {
-    NRC = KWP_IO_Output_Test(id, REQ);
+    NRC = KWP_IO_Short_Term_Adj(id, REQ);
 }
 
 void _near KWP_App_SubFn_8_case(unsigned char id)
 {
-    NRC = KWP_IO_Reset_Config(id, REQ);
+    NRC = KWP_IO_Long_Term_Adj(id, REQ);
 }
 
 void _near KWP_App_SubFn_reject_NRC12(void)

@@ -239,7 +239,7 @@ This behaviour stays as it is until the owner decides (see [findings.md](finding
 The RSW is code in the external memory on CS2: on the development unit, the lower half of the SRAM (see above).
 The tool loads it with DNLOAD after `13h`. The call occurs only if the signature of the RSW matches.
 Retail ECUs have no memory on CS2, so the signature never matches.
-`RSW_Write` accepts targets up to `087FFFh`, but the window (`0821h`) is 8 KB: `082000h`–`083FFFh`. Writes at `084000h` and above go to the flash and have no effect (finding P7).
+`RSW_Write` accepts targets up to `087FFFh`, but the window (`0821h`) is 8 KB: `082000h`–`083FFFh`. Writes at `084000h` and above go to the flash and have no effect (finding P7, set aside).
 
 ## Where to find the code
 

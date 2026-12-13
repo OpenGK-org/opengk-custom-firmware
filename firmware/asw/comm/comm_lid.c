@@ -10,7 +10,7 @@
  * left them. The LID 80h identification bytes go to LID 5's (as in the
  * original). A descriptor is the entry count at 6100H+n and the pointer
  * table's address at 60EAH+2n (page 28H). Replaces bitasm.a66. Callers
- * read RL4 after Calc_Inh_IV_AS and R4 after the I/O control
+ * read RL4 after KWP_IO_Return_Control and R4 after the I/O control
  * (tools/callers.py).
  */
 #include "tables.h"
@@ -249,7 +249,7 @@ void KWP_SID21_ResolveLID_Descriptor(unsigned char lid)
     }
 }
 
-unsigned char Calc_Inh_IV_AS(unsigned char lid)
+unsigned char KWP_IO_Return_Control(unsigned char lid)
 {
     switch (lid) {
     case 0x3F:
@@ -318,7 +318,7 @@ unsigned char Calc_Inh_IV_AS(unsigned char lid)
 #define CAN    if (!FLAG(lv_igk)) { nrc = 0x22; break; }
 #define FF(c)  (*out = (c) ? 0xFF : 0)
 
-unsigned KWP_App_IOControl_By_LocalId(unsigned char lid, unsigned char *out)
+unsigned KWP_IO_Report_State(unsigned char lid, unsigned char *out)
 {
     unsigned nrc = 0;
     unsigned char n = 1;

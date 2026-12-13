@@ -2086,10 +2086,10 @@ kwp_lid_ptr_tab:
 kwp_lid_len_tab:
         DB      024H,03AH,02FH,02DH,040H,018H,01EH,011H,0A1H,067H,028H,0FFH
 
-; jump table of KWP_io_adaptive_values_adjustment (asw/int.a66): entries are offsets in its 64 KB segment
-;@jumptable KWP_io_adaptive_values_adjustment
+; jump table of KWP_IO_Reset_Adaptives (asw/int.a66): entries are offsets in its 64 KB segment
+;@jumptable KWP_IO_Reset_Adaptives
 T_A210C:
-        ; KWP local-identifier jump table (near 0x610c), used by KWP_io_adaptive_values_adjustment @ 0e44e8.
+        ; KWP local-identifier jump table (near 0x610c), used by KWP_IO_Reset_Adaptives @ 0e44e8.
         ; Index = localId-0x50 (local IDs 0x50..0x5C) for the routine/IO-control (SID 0x30/0x31)
         ; adaptive-values services.
         DW      SOF Reset_Adapt_Group          ; 0xA210C

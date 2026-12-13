@@ -31,9 +31,9 @@ void Init_DTC_Shadow_Table(void) __asm__("INIT_DTC_SHADOW_TABLE");
 void NVM_Save_s3da(void) __asm__("NVM_SAVE_S3DA");
 
 /* comm/comm_lid.c */
-unsigned char Calc_Inh_IV_AS(unsigned char lid) __asm__("CALC_INH_IV_AS");
-unsigned KWP_App_IOControl_By_LocalId(unsigned char lid, unsigned char *out)
-    __asm__("KWP_APP_IOCONTROL_BY_LOCALID");
+unsigned char KWP_IO_Return_Control(unsigned char lid) __asm__("KWP_IO_RETURN_CONTROL");
+unsigned KWP_IO_Report_State(unsigned char lid, unsigned char *out)
+    __asm__("KWP_IO_REPORT_STATE");
 void KWP_SID21_ResolveLID_Descriptor(unsigned char lid) __asm__("KWP_SID21_RESOLVELID_DESCRIPTOR");
 
 /* can1.a66 */
@@ -173,8 +173,8 @@ void GearRatio_Detect(void) __asm__("GEARRATIO_DETECT");
 void Init_GearRatio(void) __asm__("INIT_GEARRATIO");
 
 /* comm/comm_adapt_reset.c */
-unsigned char KWP_io_adaptive_values_adjustment(unsigned char lid)
-    __asm__("KWP_IO_ADAPTIVE_VALUES_ADJUSTMENT");
+unsigned char KWP_IO_Reset_Adaptives(unsigned char lid)
+    __asm__("KWP_IO_RESET_ADAPTIVES");
 
 /* isapwm.c */
 void Calc_IGC_Dur_Fault(void) __asm__("CALC_IGC_DUR_FAULT");

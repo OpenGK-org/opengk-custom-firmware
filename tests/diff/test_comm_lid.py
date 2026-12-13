@@ -2,7 +2,7 @@
 
 SID 21h's local identifiers: each supported one (and random ones), LID
 90h's index 0-6; the status bits random, the values scaled from random
-RAM. Calc_Inh_IV_AS and the I/O control: each local identifier they
+RAM. KWP_IO_Return_Control and the I/O control: each local identifier they
 know (and random ones), the request length 3, 4 or random, the session
 bit (lv_ecu_stat bit 9) set in most runs, the configuration bits random, the
 values on their limits (ti_co_is, the coolant temperature on its minimum,
@@ -78,5 +78,5 @@ def io(rng):
 
 
 TESTS = [Case("KWP_SID21_ResolveLID_Descriptor", sid21, returns=(), runs=4000),
-         Case("Calc_Inh_IV_AS", inh, returns=("RL4",), runs=2000),
-         Case("KWP_App_IOControl_By_LocalId", io, returns=("R4",), runs=6000)]
+         Case("KWP_IO_Return_Control", inh, returns=("RL4",), runs=2000),
+         Case("KWP_IO_Report_State", io, returns=("R4",), runs=6000)]

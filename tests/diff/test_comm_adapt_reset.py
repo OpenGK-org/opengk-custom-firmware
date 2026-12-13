@@ -28,4 +28,4 @@ def inputs(rng):
             ram("conf_lam"): bytes([rng.choice((0, 1, rng.getrandbits(8)))])}
 
 
-TESTS = [Case("KWP_io_adaptive_values_adjustment", inputs, returns=("RL4",), runs=6000)]
+TESTS = [Case("KWP_IO_Reset_Adaptives", inputs, returns=("RL4",), runs=6000)]

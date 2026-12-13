@@ -144,7 +144,7 @@ unsigned char _near return_error_code_0x31_out_of_range(void)
     return 0x31;
 }
 
-unsigned char KWP_io_adaptive_values_adjustment(unsigned char lid)
+unsigned char KWP_IO_Reset_Adaptives(unsigned char lid)
 {
     switch (lid) {
     case 0x50: return Reset_Adapt_Group();

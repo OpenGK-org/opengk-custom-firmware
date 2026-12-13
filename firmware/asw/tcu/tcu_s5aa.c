@@ -45,7 +45,7 @@ void NVM_Save_s5aa(void)
     save(0x5AA, FLAG(conf_tcs_seen) ? 0x40 : 0x02);
 }
 
-void Reset_lv_conf_mis_59c(void)
+void Reset_Conf_TCS(void)
 {
     PUTFLAG(0, conf_tcs_seen);
     _putbit(1, abs_def, 14);
@@ -68,7 +68,7 @@ void NVM_Save_s5ae(void)
     save(0x5AE, FLAG(lv_at) ? 0x10 : 0x08);
 }
 
-void Reset_lv_conf_mis_69a(void)
+void Reset_Conf_TCU(void)
 {
     PUTFLAG(0, lv_conf_tcu_can);
     PUTFLAG(0, lv_at);

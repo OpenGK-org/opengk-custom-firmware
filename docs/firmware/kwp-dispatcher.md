@@ -262,6 +262,51 @@ Differences between K-Line and CAN:
 - Only CAN has 28h and 29h.
 - Only K-Line has 81h–83h (the ISO 14230 communication services).
 
+## 30h InputOutputControlByLocalId
+
+The request is `30 <local ID> <control parameter> [data]`.
+`KWP_SID30_IOControlByLocalId` (`comm_function.c`) selects the handler by the control parameter.
+The control parameters are the ISO 14230-3 ones:
+
+| parameter | ISO meaning | handler | local IDs |
+|---|---|---|---|
+| `00` | returnControlToECU | `KWP_IO_Return_Control` (`comm_lid.c`) | `3F` (all output tests off), `70`, `8E`, `8F`, `90`, `91`, `A0` |
+| `01` | reportCurrentState | `KWP_IO_Report_State` (`comm_lid.c`) | the output tests, `40`–`42`, `70`–`7A`, `8F`–`96`, `A0` |
+| `04` | resetToDefault | `KWP_IO_Reset_Adaptives` (`comm_adapt_reset.c`) | `50`–`5C`: the adaptive values, one group each |
+| `06` | executeControlOption | `KWP_IO_Execute_Option` (`comm_io_ctl.c`) | `95` the purge diagnosis's end-of-line test, `96` the IVVT diagnosis |
+| `07` | shortTermAdjustment | `KWP_IO_Short_Term_Adj` (`comm_io_ctl.c`) | the output tests below, `70`–`7A` (injection), `8F`–`91`, `A0` (idle) |
+| `08` | longTermAdjustment | `KWP_IO_Long_Term_Adj` (`comm_io_ctl.c`) | `40`, `41`, `42` (the coding resets), `90`, `91` (the idle offsets) |
+
+The other parameters (`02`, `03`, `05`) and higher values give NRC `12h`.
+
+The output tests (`07`, data `01` on, `00` off; `01` reads the state back).
+They need the ignition on and the engine stopped, and the main relay test must not be in progress:
+
+| local ID | output | condition |
+|---|---|---|
+| `10` | check engine light (MIL) | a MIL is configured (`conf_mil_on`) |
+| `11` | EVAP canister close valve | |
+| `12` | fuel pump relay | |
+| `13` | A/C compressor relay | an A/C is configured (`lv_conf_acc`) |
+| `14` | fuel pump control | |
+| `15` | immobiliser lamp | an immobiliser is configured (`lv_conf_imob`) |
+| `16` | canister close valve lock | |
+| `1A` | cooling fan relay, high | |
+| `1B` | cooling fan relay, low | |
+| `1C` | main relay | |
+| `20` | canister purge valve | a purge valve is configured (`conf_cp`) |
+| `23` | idle speed actuator | |
+| `24` | CVVT valve | |
+| `31` | ignition coil 1 and 4 | |
+| `32` | ignition coil 2 and 3 | |
+| `39`–`3C` | injector, cylinder 1–4 | |
+
+The coding resets (`08`): `40` clears the TCU coding (`lv_conf_tcu_can`, `lv_at`), `41` clears the TCS coding (`conf_tcs_seen`).
+Then the ECU learns again from the CAN frames that it receives if the car is MT or AT, and if it has TCS.
+`42` sets the vehicle speed source.
+
+`30` (fuel cut-off of the 4 cylinders, on engines without CVVT) and `33` (coils of a V6) are not in this firmware: they give NRC `31h`.
+
 ## Sessions
 
 `10h StartDiagnosticSession` (on CAN: `KWP_BL_SID_10_StartDiagnosticSession`) does these steps:
