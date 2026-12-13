@@ -3751,7 +3751,7 @@ can2_csr                     EQU  0EE00H
 can2_intid                   EQU  0EE02H
 C1CSR                        EQU  0EF00H
 can1_sr                      EQU  0EF01H
-C1IR                         EQU  0EF02H
+C1PCIR                       EQU  0EF02H
 C1BTR                        EQU  0EF04H
 C1GMS                        EQU  0EF06H
 C1UGML                       EQU  0EF08H

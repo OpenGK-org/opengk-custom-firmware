@@ -63,7 +63,7 @@ void CAN1_Init(void)
     unsigned i;
 
     C1W(C1CSR) = 0x0741;
-    C1W(C1IR) = 0x0100;
+    C1W(C1PCIR) = 0x0100;                   /* the pins P4.7 (RXD) and P4.6 (TXD), as CAN2: one transceiver */
     C1W(C1BTR) = 0x3601;
     C1W(C1GMS) = 0xFFFF;
     C1W(C1UGML) = 0xFFFF;

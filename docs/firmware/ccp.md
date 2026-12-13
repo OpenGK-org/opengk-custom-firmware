@@ -48,7 +48,7 @@ Before `CONNECT`, the ECU answers only `CONNECT` and `TEST` with station address
 | `07` | DISCONNECT | — | "end of session" also locks all resources again |
 | `08` | START_STOP_ALL | DAQ | |
 | `09` | GET_ACTIVE_CAL_PAGE | — | always `0x90000` |
-| `0C` | SET_S_STATUS | (CAL for STORE and RESUME) | **dangerous, see below** |
+| `0C` | SET_S_STATUS | (CAL for STORE and RESUME) | STORE and RESUME only with the CS2 RAM, see below |
 | `0D` | GET_S_STATUS | — | |
 | `0E` | BUILD_CHKSUM | see regions | CRC-16, maximum 80h bytes |
 | `0F` | SHORT_UP | see regions | reads 1–5 bytes at an address in the command |
@@ -171,11 +171,13 @@ This register maps CS2 at `0x90000`, size 64 KB. Thus, after this, reads and wri
 **Retail ECUs do not have the CS2 RAM.** Thus, online calibration needs a modified board.
 `SELECT_CAL_PAGE` always gives a positive response. `GET_ACTIVE_CAL_PAGE` always returns `0x90000`.
 
-## SET_S_STATUS: a dangerous command
+## SET_S_STATUS: STORE and RESUME
 
-> **WARNING:** Do not send `SET_S_STATUS` with STORE (`40h`) or RESUME (`04h`).
-> On a retail ECU, the next power-down erases the calibration.
-> With RESUME, it also erases the bootloader.
+STORE and RESUME operate only if CAL is unlocked.
+`CCP_Start` offers CAL only if the start-up RAM test passed:
+`ccp_res_avail` is `43h` (CAL, DAQ, PGM), or `02h` (DAQ only) if `bl_selftest` bit 14 is set (no RAM on CS2).
+Thus, a retail ECU (no RAM) cannot unlock CAL, and STORE and RESUME have no effect on it.
+A development unit with the SRAM on CS2 offers CAL. The simulator shows both: `5wy19` gives `02h`, `5wy19_dev` gives `43h`.
 
 `CCP_Set_S_Status` keeps the request in `ccp_s_status`. If CAL is unlocked, it also does these steps:
 
@@ -185,11 +187,8 @@ This register maps CS2 at `0x90000`, size 64 KB. Thus, after this, reads and wri
 At power-down, `CCP_Flash_Store` (`asw/comm/comm_ccp_5.a66`, `asw/exec.a66`) does this:
 
 - **STORE:** it erases the calibration sector at `0x90000`. Then it writes the working page into it, from the CS2 window.
-  Without the CS2 RAM, it writes the data from an empty bus.
 - **RESUME:** it does the same. It also erases the sector at `0x88000` to keep the DAQ set-up there.
-  On this flash (Am29F400BB), `0x88000`–`0x8FFFF` is one 32 KB sector: **the bootloader**.
-
-No code examines if the CS2 RAM is installed.
+  On the production flash (Am29F400BB), `0x88000`–`0x8FFFF` is the bootloader's sector. On a development unit, make sure of the flash map before you use RESUME.
 The README section *SET_S_STATUS at power-down* has the same warning.
 This behaviour stays as it is until the owner decides (see [findings.md](findings.md) P1).
 

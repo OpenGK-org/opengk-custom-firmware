@@ -16,7 +16,7 @@ The KWP dispatcher sends them to the application handlers ([kwp-dispatcher.md](k
 | transport | sessions that permit OBD | note |
 |---|---|---|
 | CAN (`7DFh` functional, `7E0h` physical) | `81h` (default) and `90h` | the usual OBD access |
-| K-Line | none | all permission bytes are 0 (finding K13) |
+| K-Line | none | all permission bytes are 0: the ECU answers `7F xx 80` (tested in the simulator, finding K13) |
 
 The OBD services operate only if `conf_fmy_obd` (`flags_fd8e` bit 4) is set (the OBD variant).
 If this bit is clear, each handler returns `FFh`, and the ECU sends no response.

@@ -349,10 +349,10 @@ UNLOCK 0x13) is the set OEM A2Ls of this Siemens CCP stack declare.
 the working page there, read from the CS2 window, and RESUME (0x04) does the same and
 also erases the sector at 0x88000 to save the DAQ set-up in it. On this flash
 (am29f400bb) 0x88000-0x8FFFF is one 32 KB sector, the bootloader's: a RESUME erases the
-bootloader. Nothing checks that the CS2 RAM is fitted: CAL is offered unless
-`bl_selftest` bit 14 is set, and in the simulator it is clear after a boot (resources
-43H). On a board without the RAM, STORE would fill the calibration from an empty bus.
-Don't send SET_S_STATUS with STORE or RESUME.
+bootloader. Both need CAL, which is offered only when the start-up test found the RAM
+on CS2 (`bl_selftest` bit 14 clear): a production ECU has none and offers DAQ only
+(resources 02H), so STORE and RESUME do nothing there. A development unit with the SRAM
+(the simulator's `5wy19_dev`, resources 43H) does them; check its flash map before RESUME.
 
 **Seed & key:** the A2L's CCP block names `opengk_seedkey.dll` for the CAL, DAQ and
 PGM privileges. The firmware sends a fixed seed and accepts any key, so the DLL

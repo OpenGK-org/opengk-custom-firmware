@@ -15,13 +15,18 @@ The CCP protocol is in `ccp.md`.
 | | CAN1 | CAN2 |
 |---|---|---|
 | registers | `0EF00h` | `0EE00h` |
-| use | powertrain bus: TCU, TCS, ABS | CCP and KWP diagnostics |
+| use | the powertrain messages: TCU, TCS, ABS | CCP and KWP diagnostics |
 | bit timing | `BTR = 3601h`: 500 kbit/s (calculated for 24 MHz) | `BTR = 3601h`: 500 kbit/s (calculated for 24 MHz) |
 | software | one module, `asw/comm/comm_can1.c` and `asw/can1.a66` | a stack of four layers, `asw/comm/comm_can2_*.c`, `comm_build.c` |
-| message objects | 15, from the template `can1_obj_template` | 15, from 8 descriptors at `0xA2378` |
+| message objects | 15, from the template `can1_obj_template` | 15, from the 8 descriptors in `can2_drv_desc` |
 | rate | `CAN1_Periodic_Task`, each 10 ms | event-driven (interrupt → event bit 12 → `Can2_Isr_Task`) |
 
-We did not examine if the two controllers connect to the same wires.
+**The two controllers are on the same bus.**
+The 5WY19 board has one CAN transceiver (PCA82C250, connector pins a7 CAN High and a6 CAN Low).
+Its RXD goes to P4.7 and its TXD comes from P4.6 (through a 74HC08 gate with its other input at 5 V).
+The C167CS can connect both controllers to these two pins, and the firmware writes the same value (`0100h`) to `C1PCIR` and `C2PCIR`.
+Thus, the powertrain messages, CCP and the KWP diagnostics share one bus at 500 kbit/s.
+An identifier must be unique across both controllers, and a frame that one controller sends, the other controller can also receive.
 
 Both controllers use the acceptance masks `FFFFh`. Thus, a message object receives only its exact identifier.
 

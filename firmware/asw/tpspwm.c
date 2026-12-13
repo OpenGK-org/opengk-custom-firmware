@@ -1,6 +1,9 @@
 /*
- * Throttle actuator PWM output and the transient torque loss. Replaces
- * tpspwm.a66. Callers read no registers afterwards (tools/callers.py).
+ * The throttle position as a PWM signal for the idle air control valve
+ * (PWM channel 2 on P7.2, through an open-collector stage to connector pin
+ * b33, "TPS PWM Out" in the 5WY19 schematic; a signal, not the valve's
+ * drive) and the
+ * transient torque loss. Replaces tpspwm.a66. Callers read no registers afterwards (tools/callers.py).
  */
 #include "zone_syms.h"
 #include "tables.h"
