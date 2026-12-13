@@ -14,7 +14,7 @@
  * Get_DTC_Record_2, which returns its caller's R13 when kwp_dtc_mem_sel is
  * neither 0 nor 1: R13 is Fmt2's own second parameter, the R13 its
  * caller left, passed on. Replaces the record services of comm_m01_2.a66
- * (KWP_App_Read_DataBlock_By_RecordId stays there).
+ * (KWP_OBD_Svc06_ReadMonitor stays there).
  */
 #include "tables.h"
 #include <c166.h>

@@ -9,7 +9,8 @@ The fault memory itself (how a DTC is set and debounced) is in `dtc-manager.md`.
 > [findings.md](findings.md) has a list of the open questions.
 
 The PIDs and the mode 09 info types have names in `firmware/inc/obd_ids.inc`, with the value in the name:
-`OBD_PID_0x0C_ENGINE_RPM`, `OBD_INFOTYPE_0x02_VIN`. C includes `obd_ids.h`, which the build makes from it.
+`OBD_PID_0x0C_ENGINE_RPM`, `OBD_INFOTYPE_0x02_VIN`, and for mode 06 the monitor IDs (`OBD_MID_0xA2_MISFIRE_CYL_1`) and the test IDs (`OBD_TID_0x0C_MISFIRE_COUNT`).
+C includes `obd_ids.h`, which the build makes from it.
 The modes are SIDs: `KWP_SID_0x01_OBD_CURRENT_DATA` … (`kwp_ids.inc`).
 
 ## Where the OBD services operate
@@ -118,7 +119,7 @@ The ECU also calls it at power-down if `c_clr_fmy` is 1, and at start-up if `lv_
 
 ## Mode 06: test results
 
-`KWP_OBD_Mode06_09` calls `KWP_App_Read_DataBlock_By_RecordId` (`asw/comm/comm_m01_2.c`).
+`KWP_OBD_Mode06_09` calls `KWP_OBD_Svc06_ReadMonitor` (`asw/comm/comm_m01_2.c`).
 
 | test ID | monitor |
 |---|---|

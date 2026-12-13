@@ -1,7 +1,7 @@
 """asw/comm/comm_m01_2.c against the assembly it replaced (comm_m01_2.a66,
-by then KWP_App_Read_DataBlock_By_RecordId alone: OBD mode 06).
+by then KWP_OBD_Svc06_ReadMonitor alone: OBD mode 06).
 
-KWP_App_Read_DataBlock_By_RecordId (far): the request in RAM, its test id
+KWP_OBD_Svc06_ReadMonitor (far): the request in RAM, its test id
 one of the handled ones (each twice as often) or random, the OBD services
 on (flags_fd8e bit 4) in most runs; the codings, the monitors'
 availability words and done bytes (bit 5) random or set, p_lam_bank1 at a
@@ -59,4 +59,4 @@ def inputs(rng):
     return v
 
 
-TESTS = [Case("KWP_App_Read_DataBlock_By_RecordId", inputs, returns=("RL4",), runs=12000)]
+TESTS = [Case("KWP_OBD_Svc06_ReadMonitor", inputs, returns=("RL4",), runs=12000)]

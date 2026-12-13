@@ -228,7 +228,7 @@ void KWP_OBD_Mode06_09(void)
     U16(kwp_buf_base) = (unsigned)q;
     for (j = 0; j < n; j++) {
         *q = REQ[j];
-        r = m06 ? KWP_App_Read_DataBlock_By_RecordId(q) : KWP_OBD_Svc09_VehicleInfo(q);
+        r = m06 ? KWP_OBD_Svc06_ReadMonitor(q) : KWP_OBD_Svc09_VehicleInfo(q);
         if (r == 0xFF || r == 0xFE) {
             q--;
         } else {

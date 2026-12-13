@@ -77,8 +77,8 @@ void Reset_temp_dif_lsh_up_obd2(void) __asm__("RESET_TEMP_DIF_LSH_UP_OBD2");
 unsigned char KWP_OBD_Svc01_ReadPID(unsigned char *req) __asm__("KWP_OBD_SVC01_READPID");
 
 /* comm_m01_2.c */
-unsigned char KWP_App_Read_DataBlock_By_RecordId(unsigned char *req)
-    __asm__("KWP_APP_READ_DATABLOCK_BY_RECORDID");
+unsigned char KWP_OBD_Svc06_ReadMonitor(unsigned char *req)
+    __asm__("KWP_OBD_SVC06_READMONITOR");
 
 /* comm_nvm.a66 */
 void NVM_Open(unsigned pof, unsigned pag) __asm__("NVM_OPEN");

@@ -1,11 +1,12 @@
 /*
  * OBD-II mode 06, the on-board monitoring test results
- * (KWP_App_Read_DataBlock_By_RecordId): the request's test id (00H, 20H
+ * (KWP_OBD_Svc06_ReadMonitor): the request's monitor id (OBDMID) (00H, 20H
  * ... A0H the supported ids; 01H/02H the O2 sensors and catalyst, 21H the
  * catalyst rate, 39H-3DH the EVAP system, 41H/42H the O2 heaters, 81H the
  * fuel system, A1H-A5H the misfire counts), the answer from the request's
- * next byte on, its length in RL4 counting the id byte; 0FEH an id not
- * supported, 0FFH the OBD services off (flags_fd8e bit 4).
+ * next byte on (each test: the test id OBD_TID_*, the unit and scaling
+ * id, the value and its limits), its length in RL4 counting the id byte; 0FEH an id not
+ * supported, 0FFH the OBD services off (conf_fmy_obd).
  *
  * Each test is 9 bytes: the id (but the first, whose id byte is the
  * request's), the test and unit and scaling ids, then the value, its
@@ -20,6 +21,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "obd_ids.h"
 #include "cal.h"
 #include "asw/comm/comm.h"
 #include "asw/misc/misc.h"
@@ -91,12 +93,12 @@ static unsigned char misfire(unsigned char *p, unsigned char id, unsigned grp, u
 {
     _Bool ok = !(U16(dtc_nrdy_4_) & grp) || (st & 0x20);
 
-    p = test(p, -1, 0x0C, 0x24, ok, ctr, 0, 0xFFFF);
-    test(p, id, 0x0B, 0x24, ok, mmv, 0, 0xFFFF);
+    p = test(p, -1, OBD_TID_0x0C_MISFIRE_COUNT, 0x24, ok, ctr, 0, 0xFFFF);
+    test(p, id, OBD_TID_0x0B_MISFIRE_EWMA, 0x24, ok, mmv, 0, 0xFFFF);
     return 0x12;
 }
 
-unsigned char KWP_App_Read_DataBlock_By_RecordId(unsigned char *req)
+unsigned char KWP_OBD_Svc06_ReadMonitor(unsigned char *req)
 {
     unsigned char id = req[0], *p = req + 1;
     _Bool ok;
@@ -104,97 +106,97 @@ unsigned char KWP_App_Read_DataBlock_By_RecordId(unsigned char *req)
     if (!FLAG(conf_fmy_obd))
         return 0xFF;
     switch (id) {
-    case 0x00:
+    case OBD_MID_0x00_SUPPORTED_01_20:
         return mask(p, U8(conf_lam) == 0 ? 0 : U8(conf_cat_eff) == 1 ? 0xC0 : 0x80, 1);
-    case 0x20:
+    case OBD_MID_0x20_SUPPORTED_21_40:
         return mask(p, 0x80, U8(conf_diagcp) != 0 ? 0xF9 : 0);
-    case 0x40:
+    case OBD_MID_0x40_SUPPORTED_41_60:
         return mask(p, 0xC0, 1);
-    case 0x60:
+    case OBD_MID_0x60_SUPPORTED_61_80:
         return mask(p, 0, 1);
-    case 0x80:
+    case OBD_MID_0x80_SUPPORTED_81_A0:
         return mask(p, FLAG(conf_cat_eff_on) ? 0x80 : 0, 1);
-    case 0xA0:
+    case OBD_MID_0xA0_SUPPORTED_A1_C0:
         return mask(p, 0xF8, 0);
 
-    case 0x01:                                      /* the upstream O2 sensor */
+    case OBD_MID_0x01_O2_B1S1:                                      /* the upstream O2 sensor */
         if (U8(conf_lam) == 0)
             return 0xFE;
         ok = RESULTS(NRDY_2(0x02), dtc_done_m06_o2up);
-        p = test(p, -1, 0x01, 0x0A, ok, volts(c_vls_afl), 0, 0xFFFF);
-        p = test(p, id, 0x02, 0x0A, ok, volts(c_vls_afr), 0, 0xFFFF);
-        p = test(p, id, 0x82, 0x84, ok, ok ? cyc(ZS_S8(lam_bank_1_ls_up_obd2_struct_vls_cyc_dif_mod_6)) : 0, ok ? cyc(c_vls_cyc_dif_min) : 0,
+        p = test(p, -1, OBD_TID_0x01_RICH_LEAN_THRESHOLD, 0x0A, ok, volts(c_vls_afl), 0, 0xFFFF);
+        p = test(p, id, OBD_TID_0x02_LEAN_RICH_THRESHOLD, 0x0A, ok, volts(c_vls_afr), 0, 0xFFFF);
+        p = test(p, id, OBD_TID_0x82_O2_CYCLE_DIFF, 0x84, ok, ok ? cyc(ZS_S8(lam_bank_1_ls_up_obd2_struct_vls_cyc_dif_mod_6)) : 0, ok ? cyc(c_vls_cyc_dif_min) : 0,
                  ok ? cyc(c_vls_cyc_dif_max) : 0);
-        p = test(p, id, 0x87, 0x20, ok, REC[0x17A] * 4U, 0, c_vls_cyc_afr_ratio_mv_max * 4U);
-        test(p, id, 0x88, 0x20, ok, REC[0x179] * 4U, 0, c_vls_cyc_afl_ratio_mv_max * 4U);
+        p = test(p, id, OBD_TID_0x87_O2_RATIO_AFR, 0x20, ok, REC[0x17A] * 4U, 0, c_vls_cyc_afr_ratio_mv_max * 4U);
+        test(p, id, OBD_TID_0x88_O2_RATIO_AFL, 0x20, ok, REC[0x179] * 4U, 0, c_vls_cyc_afl_ratio_mv_max * 4U);
         return 0x2D;
-    case 0x02:                                      /* the catalyst, the downstream sensor */
+    case OBD_MID_0x02_O2_B1S2:                                      /* the catalyst, the downstream sensor */
         if (U8(conf_cat_eff) != 1)
             return 0xFE;
-        p = test(p, -1, 0x85, 0x20, RESULTS(NRDY_2(0x04), dtc_done_m06_cat), REC[0x18F] * 2U, 0,
+        p = test(p, -1, OBD_TID_0x85_CAT_DOWNSTREAM_CYCLES, 0x20, RESULTS(NRDY_2(0x04), dtc_done_m06_cat), REC[0x18F] * 2U, 0,
                  c_cycnr_vls_down_max * 2U);
-        test(p, id, 0x86, 0x0A, RESULTS(NRDY_2(0x08), dtc_done_m06_o2dn), volts(RECW(0x196)),
+        test(p, id, OBD_TID_0x86_O2_DOWNSTREAM_V, 0x0A, RESULTS(NRDY_2(0x08), dtc_done_m06_o2dn), volts(RECW(0x196)),
              volts(c_vls_down_pue_diag_min), 0xFFFF);
         return 0x12;
-    case 0x21:                                      /* the catalyst's rate */
+    case OBD_MID_0x21_CATALYST_B1:                                      /* the catalyst's rate */
         if (!FLAG(conf_cat_eff_on))
             return 0xFE;
-        test(p, -1, 0xB4, 0x03, RESULTS(NRDY_1(0x8000), dtc_done_m06_misrate), (REC[0x126] * 25U) >> 4, 0,
+        test(p, -1, OBD_TID_0xB4_CATALYST, 0x03, RESULTS(NRDY_1(0x8000), dtc_done_m06_misrate), (REC[0x126] * 25U) >> 4, 0,
              (c_cat_max_diag * 25U) >> 4);
         return 9;
-    case 0x39:                                      /* the EVAP leak */
-    case 0x3A:
+    case OBD_MID_0x39_EVAP_0150:                                      /* the EVAP leak */
+    case OBD_MID_0x3A_EVAP_0090:
         if (U8(conf_diagcp) == 0)
             return 0xFE;
         ok = RESULTS(NRDY_2(0x1000), dtc_done_m06_cp_dtp) && ZS_S16(dtp_mv_mod_6_sword) < c_dtp_dif_min_diagcp;
-        test(p, -1, 0xA2, 0xFE, ok, (unsigned)(ZS_S16(dtp_mv_mod_6_sword) / 2), 0xC000,
+        test(p, -1, OBD_TID_0xA2_EVAP, 0xFE, ok, (unsigned)(ZS_S16(dtp_mv_mod_6_sword) / 2), 0xC000,
              (unsigned)(c_dtp_dif_diagcp / 2));
         return 9;
-    case 0x3B:
+    case OBD_MID_0x3B_EVAP_0040:
         if (U8(conf_diagcp) == 0)
             return 0xFE;
-        test(p, -1, 0xA2, 0x03, RESULTS(NRDY_2(0x0800), dtc_done_m06_cp_dia), dia(U8(diagcp_dia_mod_6)), 0,
+        test(p, -1, OBD_TID_0xA2_EVAP, 0x03, RESULTS(NRDY_2(0x0800), dtc_done_m06_cp_dia), dia(U8(diagcp_dia_mod_6)), 0,
              dia(c_diagcp_dia_max));
         return 9;
-    case 0x3C:
+    case OBD_MID_0x3C_EVAP_0020:
         if (U8(conf_diagcp) == 0)
             return 0xFE;
         ok = RESULTS(NRDY_2(0x0400), dtc_done_m06_cp_dia2) && U8(diagcp_dia_mod_6) < c_diagcp_dia_max;
-        test(p, -1, 0xA2, 0x03, ok, dia(U8(diagcp_dia_mod_6)), 0, dia(c_diagcp_dia_min));
+        test(p, -1, OBD_TID_0xA2_EVAP, 0x03, ok, dia(U8(diagcp_dia_mod_6)), 0, dia(c_diagcp_dia_min));
         return 9;
-    case 0x3D:
+    case OBD_MID_0x3D_PURGE_FLOW:
         if (U8(conf_diagcp) == 0)
             return 0xFE;
-        test(p, -1, 0xA8, 0xFE, RESULTS(NRDY_2(0x0040), dtc_done_m06_cp_cps),
+        test(p, -1, OBD_TID_0xA8_PURGE_FLOW, 0xFE, RESULTS(NRDY_2(0x0040), dtc_done_m06_cp_cps),
              (unsigned)(ZS_S16(dtp_dif_cor_mod_6_sword) / 2), (unsigned)(c_dtp_dif_cps_diagcp / 2), 0x4000);
         return 9;
-    case 0x41:                                      /* the O2 heaters */
-        test(p, -1, 0xB0, 0x24, RESULTS(NRDY_1(0x2000), dtc_done_m06_lsh_up), RECW(0x1A6), 0,
+    case OBD_MID_0x41_O2_HEATER_B1S1:                                      /* the O2 heaters */
+        test(p, -1, OBD_TID_0xB0_O2_HEATER, 0x24, RESULTS(NRDY_1(0x2000), dtc_done_m06_lsh_up), RECW(0x1A6), 0,
              c_frc_stc_lsh_up_obd2);
         return 9;
-    case 0x42:
-        test(p, -1, 0xB0, 0x24, RESULTS(NRDY_1(0x4000), dtc_done_m06_lsh_down), RECW(0x1B4), 0,
+    case OBD_MID_0x42_O2_HEATER_B1S2:
+        test(p, -1, OBD_TID_0xB0_O2_HEATER, 0x24, RESULTS(NRDY_1(0x4000), dtc_done_m06_lsh_down), RECW(0x1B4), 0,
              c_frc_stc_lsh_down_obd2);
         return 9;
-    case 0x81:                                      /* the fuel system */
+    case OBD_MID_0x81_FUEL_SYSTEM_B1:                                      /* the fuel system */
         ok = RESULTS(NRDY_2(0x0010), dtc_done_m06_fsd);
-        p = test(p, -1, 0xF0, 0x11, ok, RECW(0x1BE) / 5U, 0, c_t_sum_max_max_fsd / 5U);
-        test(p, id, 0xF1, 0x11, ok, RECW(0x1C0) / 5U, 0, c_t_sum_min_max_fsd / 5U);
+        p = test(p, -1, OBD_TID_0xF0_FUEL_SUM_MAX, 0x11, ok, RECW(0x1BE) / 5U, 0, c_t_sum_max_max_fsd / 5U);
+        test(p, id, OBD_TID_0xF1_FUEL_SUM_MIN, 0x11, ok, RECW(0x1C0) / 5U, 0, c_t_sum_min_max_fsd / 5U);
         return 0x12;
-    case 0xA1:                                      /* the misfires */
+    case OBD_MID_0xA1_MISFIRE_GENERAL:                                      /* the misfires */
         ok = !((U16(dtc_nrdy_4_) & 0x0080) && !DONE(dtc_st_mis_cyl0)) &&
              !((U16(dtc_nrdy_4_) & 0x0100) && !DONE(dtc_st_mis_cyl1)) &&
              !((U16(dtc_nrdy_4_) & 0x0200) && !DONE(dtc_st_mis_cyl2)) &&
              !((U16(dtc_nrdy_4_) & 0x0400) && !DONE(dtc_st_mis_cyl3));
-        test(p, -1, 0x0C, 0x24, ok, U16(ctr_mis_tot_dc), 0, 0xFFFF);
+        test(p, -1, OBD_TID_0x0C_MISFIRE_COUNT, 0x24, ok, U16(ctr_mis_tot_dc), 0, 0xFFFF);
         return 9;
-    case 0xA2:
+    case OBD_MID_0xA2_MISFIRE_CYL_1:
         return misfire(p, id, 0x0080, U8(dtc_st_mis_cyl0), U16(ctr_mis_dc_cyl_0_), U16(ctr_mis_dc_mmv_cyl_0_));
-    case 0xA3:
+    case OBD_MID_0xA3_MISFIRE_CYL_2:
         return misfire(p, id, 0x0400, U8(dtc_st_mis_cyl3), U16(ctr_mis_dc_cyl_3_), U16(ctr_mis_dc_mmv_cyl_3_));
-    case 0xA4:
+    case OBD_MID_0xA4_MISFIRE_CYL_3:
         return misfire(p, id, 0x0100, U8(dtc_st_mis_cyl1), U16(ctr_mis_dc_cyl_1_), U16(ctr_mis_dc_mmv_cyl_1_));
-    case 0xA5:
+    case OBD_MID_0xA5_MISFIRE_CYL_4:
         return misfire(p, id, 0x0200, U8(dtc_st_mis_cyl2), U16(ctr_mis_dc_cyl_2_), U16(ctr_mis_dc_mmv_cyl_2_));
     default:
         return 0xFE;
