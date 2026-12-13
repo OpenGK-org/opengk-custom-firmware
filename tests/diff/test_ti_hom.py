@@ -65,7 +65,7 @@ def inputs(rng):
     v["T1"] = rng.getrandbits(16)
     for n in ("inj_ic_cyl0", "inj_ic_cyl1", "inj_ic_cyl2", "inj_ic_cyl3"):
         v[ram(n)] = b(2 * rng.randrange(10))
-    for n in ("tib", "wf_sync_fac0", "wf_sync_fac1", "ti_ch", "ti_er_ad", "ti_fac_mis", "ti_co_is", "n_C93C",
+    for n in ("tib", "wf_sync_fac0", "wf_sync_fac1", "ti_ch", "ti_er_ad", "ti_fac_mis", "ti_co_is", "n_eng",
               "lam_bank_1_lam_up_ti_ad_add_mmv_rel", "ti_add_ad_cp_1", "ti_add_ad_diagcp", "ti_add_wf",
               "ti_add_wf_vo", "ti_fl", "ti_cop", "ti_cast", "ti_wup", "ti_rfu", "ti_mv_add"):
         v[ram(n)] = w(word(rng))

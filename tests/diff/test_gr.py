@@ -42,7 +42,7 @@ def inputs(rng):
          ram("t_n_rise_gear_shift"): b(rng.choice((0, 1, rng.getrandbits(8)))),
          ram("vs"): b(rng.choice((vsmin, vsmin + 1, vsmin - 1, rng.getrandbits(8)))),
          ram("vs_word"): w(rng.choice((0, rng.getrandbits(16), rng.getrandbits(8)))),
-         ram("n_C93C"): w(rng.getrandbits(16)), ram("n_32"): b(rng.getrandbits(8)),
+         ram("n_eng"): w(rng.getrandbits(16)), ram("n_32"): b(rng.getrandbits(8)),
          ram("n_grd"): b(rng.choice((grd, -grd, 0, rng.getrandbits(8)))),
          ram("pv_av"): b(rng.choice((0, 0, rng.getrandbits(8)))),
          ram("maf_word"): w(rng.getrandbits(16)), ram("toil"): b(rng.getrandbits(8)),

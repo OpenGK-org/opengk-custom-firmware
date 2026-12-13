@@ -54,7 +54,7 @@ void CCP_Resume_On_Start(void) __asm__("CCP_RESUME_ON_START");
 void CCP_Start(void) __asm__("CCP_START");
 
 /* comm_daq.c */
-void Advance_Buffer_Ptr(unsigned char *p, unsigned n, unsigned odt) __asm__("ADVANCE_BUFFER_PTR");
+void CCP_ODT_Init(unsigned char *p, unsigned n, unsigned odt) __asm__("CCP_ODT_INIT");
 unsigned Flash_Compare_Block(unsigned char *dst, const unsigned *blk)
     __asm__("FLASH_COMPARE_BLOCK");
 

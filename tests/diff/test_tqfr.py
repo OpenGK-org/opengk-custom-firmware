@@ -15,7 +15,7 @@ from difftest import Case                                      # noqa: E402
 REF = "1e521a8"     # last commit with the assembly version
 
 WORDS = ("cp_state", "cl_mmv", "tq_add_cp", "tqfr_st", "tqfr_bas", "tq_loss_add",
-         "tq_loss_1", "tq_loss_2", "n_C93C", "maf_cyl_stk", "tqfr_add",
+         "tq_loss_1", "tq_loss_2", "n_eng", "maf_cyl_stk", "tqfr_add",
          "tq_dif_is_ad", "tq_loss_req_clu", "lv_cdn_diag_maf_dif_ch_int", "lv_pl",
          "lv_act_cle_slv_ivvt")
 BYTES = ("tco", "tco_st", "toil")

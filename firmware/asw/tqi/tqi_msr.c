@@ -111,7 +111,7 @@ void Calc_TQI_ASR_FAST(void)
     if (TST(lv_pl, 0) && !TST(lv_asr_req, 10) && !TST(lv_dur_igc_0_err, 0) &&
         !TST(lv_dur_igc_0_err, 1) && !TST(lv_dur_igc_0_err, 2) && !TST(lv_dur_igc_0_err, 3) &&
         !TST(lv_cam_err, 2) && !TST(lv_cam_err, 3) && !TST(lv_cps_err, 5) &&
-        Sat_Add_U16_FFFF(n_sp_is, c_n_add_asr) < n_C93C && tqi_tcs_can < 0xFF &&
+        Sat_Add_U16_FFFF(n_sp_is, c_n_add_asr) < n_eng && tqi_tcs_can < 0xFF &&
         TST(lv_asr_req, 4)) {
         _putbit(1, asr, 7);
         tqi_asr_fast = tqi_asr_req;

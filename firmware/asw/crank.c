@@ -1,6 +1,6 @@
 /*
  * Crank segment timing: the segment period (t_seg_av, 2/3 of the 32-bit
- * capture), the speed n_C93C/n_32 and the speed gradient n_grd. Replaces
+ * capture), the speed n_eng/n_32 and the speed gradient n_grd. Replaces
  * crank.a66. The segment's table row is at 65EFH (page 28H, through DPP1).
  * The assembly's PRIOR is 16 - __builtin_clz here and its mul32 a long
  * product. Callers read no registers afterwards
@@ -27,7 +27,7 @@ void Calc_N_Grd(void)
     unsigned i;
 
     n_32 = 0;
-    n_C93C = 0;
+    n_eng = 0;
     for (i = 0; i < 4; i++)
         SEG_T[i] = 0xFFFF;
     t_seg_av = 0xFFFF;
@@ -58,15 +58,15 @@ void Calc_Seg_Timing(void)
         unsigned sh = 16 - __builtin_clz(tim_hi);
         unsigned p = Lsr_U32_Ovf((unsigned long)tim_hi << 16 | tim_lo, sh);
 
-        n_C93C = Div_U32_U16_Round(Lsr_U32(0x0055D4A8UL, sh), p);
+        n_eng = Div_U32_U16_Round(Lsr_U32(0x0055D4A8UL, sh), p);
         t = 0xFFFF;
     } else {
-        n_C93C = Div_U32_U16_Round(0x0055D4A8UL, tim_lo);
+        n_eng = Div_U32_U16_Round(0x0055D4A8UL, tim_lo);
         t = tim_lo > 0xBFFF ? 0xFFFF : (unsigned)((unsigned long)tim_lo * 0xAAAAU >> 15);
     }
     SEG_T[seg_nr] = t;
     t_seg_av = t;
-    n_32 = n_C93C < 0x1FE0 ? (unsigned char)(n_C93C >> 5) : 0xFF;
+    n_32 = n_eng < 0x1FE0 ? (unsigned char)(n_eng >> 5) : 0xFF;
 
     ZS_U8(n_grd_prev) = (unsigned char)n_grd;
     t_sum = Sat_Add_U16_FFFF(t, SEG_T[ZS_U8(seg_nr_prev)]);

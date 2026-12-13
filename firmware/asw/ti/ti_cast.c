@@ -118,7 +118,7 @@ unsigned Calc_TI_Base_Map(void)
         B(ti_deac_cst) = Get_IP_Byte_3D_Table(CAL_AT(ip_ti_deac_cst_at__cycnr__tco));
     else
         B(ti_deac_cst) = Get_IP_Byte_3D_Table(CAL_AT(ip_ti_deac_cst__cycnr__tco));
-    Get_IP_Word_Y_Axis(CAL_AT(sstm_n_2_5), n_C93C);
+    Get_IP_Word_Y_Axis(CAL_AT(sstm_n_2_5), n_eng);
     Get_IP_Byte_X_Axis(CAL_AT(sstm_tkw_1_5), tco_st);
     if (AT)
         t = Get_IP_Word_3D_Table(CAL_AT(ip_ti_cst_at__n__tco_st));
@@ -156,11 +156,11 @@ void Calc_TIB(void)
         return;
     }
     if (!TST(lv_cdn_diag_maf_dif_ch_int, 14)) {
-        Get_IP_Word_Y_Axis(CAL_AT(ldpm_n_2_3), n_C93C);
+        Get_IP_Word_Y_Axis(CAL_AT(ldpm_n_2_3), n_eng);
         Get_IP_Word_X_Axis(CAL_AT(ldpm_maf_1_3), maf_word);
         k = Get_IP_Byte_3D_Table(CAL_AT(ip_ti_cor__n__maf));
     } else {
-        Get_IP_Word_Y_Axis(CAL_AT(ldp_n_ip_ti_cor_is), n_C93C);
+        Get_IP_Word_Y_Axis(CAL_AT(ldp_n_ip_ti_cor_is), n_eng);
         Get_IP_Word_X_Axis(CAL_AT(ldp_maf_ip_ti_cor_is), maf_word);
         k = Get_IP_Byte_3D_Table(CAL_AT(ip_ti_cor_is__n__maf));
     }

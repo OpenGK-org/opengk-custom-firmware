@@ -61,15 +61,15 @@ void Calc_N_PRED_MAX_LIM(void)
     /* the predicted speed */
     Get_IP_Byte_Y_Axis(CAL_AT(ldpm_gear), gear);
     if (n_grd_fil_fil > 0)
-        n_pred_max_lim = Sat_Add_S16_v2(n_C93C, Mul_S16_Sat16(n_grd_fil_fil, gear_byte(
+        n_pred_max_lim = Sat_Add_S16_v2(n_eng, Mul_S16_Sat16(n_grd_fil_fil, gear_byte(
             CAL_AT(id_t_n_max_pred_at__gear), CAL_AT(id_t_n_max_pred_mt__gear))));
     else
-        n_pred_max_lim = n_C93C;
+        n_pred_max_lim = n_eng;
 
     _putbit(TST(act, 3), act, 6);
-    if (Sat_Add_U16_FFFF(n_max_thd, c_add_n_max_fcut) < n_C93C)
+    if (Sat_Add_U16_FFFF(n_max_thd, c_add_n_max_fcut) < n_eng)
         _putbit(1, act, 3);
-    else if (n_C93C <= n_max_thd)
+    else if (n_eng <= n_max_thd)
         _putbit(0, act, 3);
     n_dif_max_lim = (int)Sat_Sub_S16_v2(n_max_thd, n_pred_max_lim);
     tq_n_max_dif_p = Mul_S16_Sat16(n_dif_max_lim, gear_byte(

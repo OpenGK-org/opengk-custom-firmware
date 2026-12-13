@@ -15,7 +15,7 @@ from difftest import Case                                      # noqa: E402
 REF = "1e521a8"     # last commit with the assembly version
 
 WORDS = ("eff_iga_bas_cor", "tqi_req_tra_slow", "eff_iga_min", "tq_dif_add_is_tol", "tqi_max",
-         "n_C93C", "lv_tq_f73c", "tq_add_ch", "eff_iga_min_teg", "tq_add_is_bol", "tq_add_tra",
+         "n_eng", "lv_tq_f73c", "tq_add_ch", "eff_iga_min_teg", "tq_add_is_bol", "tq_add_tra",
          "lv_tq_f742", "tq_add_cp", "tq_add_acc", "tq_add_pste", "tq_add_heat_acc",
          "tq_add_trans", "tqi_bas_max", "tq_loss", "tq_req_dif_tra",
          "lv_act_cle_slv_ivvt", "lv_fcut_fast", "lv_ast")

@@ -33,5 +33,5 @@ def inputs(rng):
 
 
 TESTS = [Case(f, inputs, returns=(), runs=r) for f, r in
-         (("Calc_prs_ex", 50), ("Calc_prs_ex_c47b", 3000), ("Calc_Seg_T_Mes", 1000),
+         (("Calc_prs_ex", 50), ("Calc_prs_ex_Model", 3000), ("Calc_Seg_T_Mes", 1000),
           ("Set_state_iv", 50))]

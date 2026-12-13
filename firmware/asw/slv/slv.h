@@ -13,7 +13,7 @@ void Diag_IVVT_Trip_d62c(void) __asm__("DIAG_IVVT_TRIP_D62C");
 
 /* slv_sid35.c */
 void Calc_IGA_St(void) __asm__("CALC_IGA_ST");
-void Calc_IGA_ST_FF28(void) __asm__("CALC_IGA_ST_FF28");
+void Calc_IGA_St_Map(void) __asm__("CALC_IGA_ST_MAP");
 void Calc_lamb_sp(void) __asm__("CALC_LAMB_SP");
 void Calc_maf_sp(void) __asm__("CALC_MAF_SP");
 void Set_lv_diag_trip_avl_ivvt(void) __asm__("SET_LV_DIAG_TRIP_AVL_IVVT");

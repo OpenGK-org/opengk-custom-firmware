@@ -28,7 +28,7 @@ def inputs(rng):
     v[ram("st_tran_last_ivvt")] = bytes([rng.choice((0, 3, 8, 0x0B, rng.getrandbits(8)))])
     v[ram("lgrd_on_ivvt")] = bytes([rng.choice((0, 1, rng.getrandbits(8)))])
     for n in ("lv_cdn_diag_maf_dif_ch_int", "lv_dc_rbm", "lv_ct", "lv_cam_ad_di_ivvt",
-              "n_C93C", "maf_ivvt", "maf_ivvt_z1", "maf_ivvt_z2", "tmr_ivvt_lgrd"):
+              "n_eng", "maf_ivvt", "maf_ivvt_z1", "maf_ivvt_z2", "tmr_ivvt_lgrd"):
         v[ram(n)] = rng.getrandbits(16).to_bytes(2, "little")
     for n in ("pv_av", "tco", "tco_st"):
         v[ram(n)] = bytes([rng.getrandbits(8)])

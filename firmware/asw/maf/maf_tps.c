@@ -131,7 +131,7 @@ void Diag_MAF_TPS_Ratio(void)
     }
     if (cyc != 0 && ar_red_dif_rel >= c_ar_red_dif_rel_opg_lim_isa)
         opg_sp_lim_isa = 0xFFFF;
-    else if (n_C93C > n_sp_is)
+    else if (n_eng > n_sp_is)
         opg_sp_lim_isa = Get_IP_Word_3D_Table_DWord_XByte_YWord(IP3D(0x501A), tps_av, tco);
     else
         opg_sp_lim_isa = 0xFFFF;

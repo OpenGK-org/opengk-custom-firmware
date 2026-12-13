@@ -136,7 +136,7 @@ void OBD_Readiness_Grp2(unsigned id)
         _putbit((DESC0(id) & 0x60) != 0, obd_sf, 6);
     }
     ZS_U8(obd_ff_lam_ready) = lam_ready();
-    ZS_U16(obd_ff_rpm) = n_C93C;
+    ZS_U16(obd_ff_rpm) = n_eng;
     ZS_U8(obd_ff_misc) = 0;
     ctl = ZS_U8(obd_ff_ctl);
     sat_lo = (ctl & 0x40) && (ctl & 6);                  /* the frame's maf at 0 */

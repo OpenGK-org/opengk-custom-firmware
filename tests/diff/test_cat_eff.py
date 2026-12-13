@@ -47,7 +47,7 @@ def inputs(rng):
          BANK + 0x13E: w(rng.choice((0, 1, rng.getrandbits(6)))),
          BANK + 0x142: w(rng.choice((0, 1, rng.getrandbits(8)))), BANK + 0x144: w(rng.getrandbits(16)),
          BANK + 0x106: w(rng.choice((4, 4, rng.getrandbits(16)))),
-         ram("n_C93C"): w(rng.getrandbits(16)), ram("n_mmv_cat"): w(rng.getrandbits(16)),
+         ram("n_eng"): w(rng.getrandbits(16)), ram("n_mmv_cat"): w(rng.getrandbits(16)),
          ram("maf_word"): w(rng.getrandbits(16)), ram("maf_mmv_cat"): w(rng.getrandbits(16)),
          ram("maf_kgh"): w(rng.getrandbits(16)), ram("tps_grd_abs"): b(rng.getrandbits(8)),
          ram("vs"): b(rng.getrandbits(8)), ram("n_32"): b(rng.getrandbits(8)), ram("tco"): b(rng.getrandbits(8)),

@@ -26,7 +26,7 @@ void CCP_DAQ_Task_A(void) __asm__("CCP_DAQ_TASK_A");
 void CCP_DAQ_Task_B(void) __asm__("CCP_DAQ_TASK_B");
 void CCP_DAQ_Task_C(void) __asm__("CCP_DAQ_TASK_C");
 void CCP_DAQ_Task_D(void) __asm__("CCP_DAQ_TASK_D");
-void Advance_Buffer_Ptr_C966(unsigned char *p, unsigned n, unsigned odt) __asm__("ADVANCE_BUFFER_PTR_C966");
+void CCP_ODT_Init_2(unsigned char *p, unsigned n, unsigned odt) __asm__("CCP_ODT_INIT_2");
 
 #define LIST(k) ((unsigned char *)0xE50CU + 8U * (k))
 #define ODT_BASE(k) (*(const unsigned *)(0x4F56U + 6U * (k)))  /* page 28H, DPP1 */
@@ -105,12 +105,12 @@ static void fill(unsigned char *p, unsigned n, unsigned odt)
     }
 }
 
-void Advance_Buffer_Ptr(unsigned char *p, unsigned n, unsigned odt)
+void CCP_ODT_Init(unsigned char *p, unsigned n, unsigned odt)
 {
     fill(p, n, odt);
 }
 
-void Advance_Buffer_Ptr_C966(unsigned char *p, unsigned n, unsigned odt)
+void CCP_ODT_Init_2(unsigned char *p, unsigned n, unsigned odt)
 {
     fill(p, n, odt);
 }

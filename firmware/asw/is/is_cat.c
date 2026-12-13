@@ -102,7 +102,7 @@ void Calc_N_SP_IS_Sel(void)
     unsigned base, m;
     unsigned char a;
 
-    if (n_C93C > c_n_max_idle_calc)
+    if (n_eng > c_n_max_idle_calc)
         goto out;
     if (TST(lv_im_acin, 4))
         base = !AT ? BASE[3] : TST(lv_act_aj, 6) ? BASE[5] : BASE[4];
@@ -191,7 +191,7 @@ void Calc_N_SP_IS_Sel(void)
     Get_IP_Byte_Y_Axis(CAL_AT(ldp_tco_ip_fac_n_sp_is), tco);
     a = Mul_Q8_U8(n_sp_is_adj_asa, Get_IP_Byte_2D_Table(CAL_AT(ip_fac_n_sp_is__tco)));
     n_sp_is = Sat_Add_U16_FFFF(m, a);
-    n_sp_is_ratio = Div_Frac_U16_Q16(n_C93C, n_sp_is << 3);
+    n_sp_is_ratio = Div_Frac_U16_Q16(n_eng, n_sp_is << 3);
 out:
     _putbit(TST(lv_diag_trip_avl_ivvt, 2), puls, 11);
 }
@@ -206,7 +206,7 @@ void Calc_N_SP_IS_Base(void)
     BASE[3] = Get_IP_Word_3D_Table(CAL_AT(ip_acin_n_sp_is_mt));
     BASE[4] = Get_IP_Word_3D_Table(CAL_AT(ip_acin_n_sp_is_at));
     BASE[5] = Get_IP_Word_3D_Table(CAL_AT(ip_dri_acin_n_sp_is));
-    if (n_C93C > c_n_max_idle_calc)
+    if (n_eng > c_n_max_idle_calc)
         return;
     Get_IP_Byte_Y_Axis(CAL_AT(ldpm_tco_9), tco);
     n_max_tol_st = Get_IP_Byte_2D_Table(CAL_AT(ip_n_max_tol_st));
@@ -250,10 +250,10 @@ void Calc_N_SP_IS_Cor(void)
     unsigned f, d, hi, v;
     int low;
 
-    if (lc_n_sp_is_cor_calc == 0 || n_C93C > c_n_max_idle_calc)
+    if (lc_n_sp_is_cor_calc == 0 || n_eng > c_n_max_idle_calc)
         return;
     f = c_fac_n_sp_is_cor < 0x80 ? c_fac_n_sp_is_cor : 0x80;
-    n_sp_is_cor_2 = Mul_Frac_Sat_x2(n_C93C, f);
+    n_sp_is_cor_2 = Mul_Frac_Sat_x2(n_eng, f);
     d = Sat_Sub_U16(n_sp_is_cor_2, n_sp_is);
     n_sp_is_cor_add = d < c_n_sp_is_add_lpf_thd ? d : c_n_sp_is_add_lpf_thd;
     hi = n_sp_is + c_n_sp_is_add_lpf_thd;
@@ -263,7 +263,7 @@ void Calc_N_SP_IS_Cor(void)
     n_sp_is_cor_add_lp_inp = low ? n_sp_is_cor_add : 0;
     n_sp_is_cor_add_mmv = Interp_U16(n_sp_is_cor_add_mmv, n_sp_is_cor_add_lp_inp,
                                      (unsigned)c_crlc_n_sp_is_cor << 8);
-    if ((unsigned)(n_sp_is + c_n_sp_is_add_act_min) < n_C93C) {
+    if ((unsigned)(n_sp_is + c_n_sp_is_add_act_min) < n_eng) {
         if (low) {
             n_sp_is_cor_1 = n_sp_is_cor_2;
         } else {
@@ -284,9 +284,9 @@ void Calc_N_DIF(void)
 {
     unsigned frac;
 
-    if (n_C93C > c_n_max_idle_calc)
+    if (n_eng > c_n_max_idle_calc)
         return;
-    n_dif = n_sp_is - n_C93C;
+    n_dif = n_sp_is - n_eng;
     if (TST(lv_cdn_diag_maf_dif_ch_int, 14)) {
         if (TST(puls, 3)) {
             /* filtered only while falling, slowly below -150 */
@@ -322,6 +322,6 @@ void Calc_N_DIF(void)
     if (lc_n_sp_is_cor_calc == 0)
         n_dif_cor = n_dif - Read_MD_Signed(n_dif_mmv, c_n_dif_fac);
     else
-        n_dif_cor = n_sp_is_cor - n_C93C;
-    n_dif_st = ((unsigned)n_max_tol_st << 5) - n_C93C;
+        n_dif_cor = n_sp_is_cor - n_eng;
+    n_dif_st = ((unsigned)n_max_tol_st << 5) - n_eng;
 }

@@ -16,7 +16,7 @@ from difftest import Case                                      # noqa: E402
 REF = "1e521a8"     # last commit with the assembly version
 
 BANK = 0xC600
-WORDS = ("maf_word", "maf_kgh", "n_mmv_dyw", "n_C93C", "maf_mmv_dyw", "maf_int_dyw",
+WORDS = ("maf_word", "maf_kgh", "n_mmv_dyw", "n_eng", "maf_mmv_dyw", "maf_int_dyw",
          "ctr_ad_dyw", "state_lam_ctl2", "lv_cam_ad_di_ivvt", "obd_sf", "state_lam_ctl")
 BYTES = ("n_32", "maf_word_byte_1_", "t_dly_n_maf_dyw")
 EDGES = (0, 1, 0x3FF, 0x7FFF, 0x8000, 0xFFFF, 0xFC01)

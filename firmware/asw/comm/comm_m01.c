@@ -391,7 +391,7 @@ unsigned char _near OBD_M01_PID0B_IntakeMAP_Unsupported(unsigned char *p)
 
 unsigned char _near OBD_M01_PID0C_EngineRPM(unsigned char *p)
 {
-    OBD_Scale_RPM(p, n_C93C);
+    OBD_Scale_RPM(p, n_eng);
     return 2;
 }
 

@@ -67,7 +67,7 @@ void Calc_TI_Cor_IVVT(void)
         ti_cor_ivvt = 0;
         return;
     }
-    Get_IP_Word_Y_Axis(CAL_AT(ldpm_n_2_3), n_C93C);
+    Get_IP_Word_Y_Axis(CAL_AT(ldpm_n_2_3), n_eng);
     Get_IP_Word_X_Axis(CAL_AT(ldpm_maf_1_3), maf_word);
     ofs = (unsigned char)(Get_IP_Byte_3D_Table(CAL_AT(ip_ti_ofs_ivvt__n__maf)) + 0x80);
     Get_IP_Byte_Y_Axis(CAL_AT(ldp_vo_ratio), vo_ratio);

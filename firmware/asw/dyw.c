@@ -96,15 +96,15 @@ void _near Reset_Lam_Dly_P(unsigned char *b)
 void Calc_DynWatch_DYW(void)
 {
     if (!TST(obd_sf, 13)) {
-        n_mmv_dyw = n_C93C;
+        n_mmv_dyw = n_eng;
         maf_mmv_dyw = maf_word;
         return;
     }
-    n_mmv_dyw = Interp_U16(n_mmv_dyw, n_C93C, c_n_crlc_dyw);
-    if (Abs_Diff_U16(n_C93C, n_mmv_dyw) < c_n_dyw) {
+    n_mmv_dyw = Interp_U16(n_mmv_dyw, n_eng, c_n_crlc_dyw);
+    if (Abs_Diff_U16(n_eng, n_mmv_dyw) < c_n_dyw) {
         _putbit(1, di_ivvt, 8);
     } else {
-        n_mmv_dyw = n_C93C;
+        n_mmv_dyw = n_eng;
         _putbit(0, di_ivvt, 8);
     }
     maf_mmv_dyw = Interp_U16(maf_mmv_dyw, maf_word, c_maf_crlc_dyw);

@@ -357,7 +357,7 @@ static unsigned mul_shift_u16_sat(unsigned a, unsigned b, unsigned s)
 unsigned Mul_Shift_U16_Sat32(unsigned a, unsigned b, unsigned s)
     __attribute__((alias("mul_shift_u16_sat")));
 
-/* sign(a) * (|a| * b >> 16) (Mul_S16_Hi_EAA0 is the same function) */
+/* sign(a) * (|a| * b >> 16) (Mul_S16_Hi_2 is the same function) */
 static int mul_s16_hi(int a, unsigned b)
 {
     if (a < 0)
@@ -451,7 +451,7 @@ unsigned Mul_Frac_U16_Sat(unsigned a, unsigned b)
     return p >> 24 ? 0xFFFF : (unsigned)(p >> 8);
 }
 
-int Mul_S16_Hi_EAA0(int a, unsigned b) __attribute__((alias("mul_s16_hi")));
+int Mul_S16_Hi_2(int a, unsigned b) __attribute__((alias("mul_s16_hi")));
 
 /* Mul_Frac_U16_Sat(a, b << 1), the shift in 16 bits */
 unsigned Mul_Frac_Sat_x2(unsigned a, unsigned b)

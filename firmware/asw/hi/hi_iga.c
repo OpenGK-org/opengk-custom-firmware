@@ -315,7 +315,7 @@ void Task_SpeedLimit_Loss(void)
 {
     EngSpeedLimit_Coord();
     Calc_TQ_FR_St();
-    Calc_prs_ex_c47b();
+    Calc_prs_ex_Model();
     Calc_Fac_CH_Red();
     Calc_TQ_Add_CH();
     Calc_TQ_Loss_ECF();

@@ -20,7 +20,7 @@
 #define IP_TQFR_ST_INI  IP2D(0x466A)    /* over tco_st */
 #define IP_TQFR_ST_DEC  IP2D(0x4672)    /* over tco_st */
 #define IP_TQFR_ADD     IP3D(0x465E)    /* over tco, toil */
-#define IP_TQ_C672      IP3D(0x467A)    /* over n_C93C, tco */
+#define IP_TQ_C672      IP3D(0x467A)    /* over n_eng, tco */
 
 /* a map value without its 8000h offset */
 static inline __attribute__((always_inline)) int ofs(unsigned v)
@@ -63,7 +63,7 @@ void Calc_TQ_Loss(void)
 {
     int add, t;
 
-    Get_IP_Word_Y_Axis(CAL_AT(ldpm_n_100), n_C93C);
+    Get_IP_Word_Y_Axis(CAL_AT(ldpm_n_100), n_eng);
     Get_IP_Word_X_Axis(CAL_AT(ldp_maf_cyl__tqfr), maf_cyl_stk);
     tqfr = ofs(Get_IP_Word_3D_Table(CAL_AT(ip_tqfr)));
     add = Sat_Add_S16(Sat_Add_S16(tqfr_add, tqfr_st), tq_dif_is_ad);
@@ -77,7 +77,7 @@ void Calc_TQ_Loss(void)
     }
     tq_loss_req_clu = Interp_S16(tq_loss_req_clu, t,
                                  (unsigned)c_crlc_tq_loss_req_clu << 8);
-    loss_2 = ofs(Get_IP_Word_3D_Table_DWord_XByte_YWord(IP_TQ_C672, n_C93C, tco));
+    loss_2 = ofs(Get_IP_Word_3D_Table_DWord_XByte_YWord(IP_TQ_C672, n_eng, tco));
     _putbit(tq_loss_1 < loss_2, lv_act_cle_slv_ivvt, 15);
 }
 

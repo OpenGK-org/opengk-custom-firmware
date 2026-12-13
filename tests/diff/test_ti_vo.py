@@ -49,5 +49,5 @@ def inputs(rng):
 
 
 TESTS = [Case(f, inputs, returns=(), runs=r) for f, r in
-         (("Calc_Fac_WF_VO_Fdout_B95A", 50), ("Calc_Fac_WF_VO", 300), ("WallFilm_VO_Comp", 8000),
+         (("Init_WF_VO", 50), ("Calc_Fac_WF_VO", 300), ("WallFilm_VO_Comp", 8000),
           ("Calc_FAC_WF_VO_Fdout", 1000))]

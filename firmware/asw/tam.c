@@ -3,7 +3,7 @@
  * long enough, never above the intake or coolant temperature at start,
  * 11h-B8h), its NVM byte at 643H, the exhaust temperature correction
  * reset and the full-load injection add. Replaces tam.a66.
- * Calc_TAM_Min_DiagCP_9958 is a pointer-table target; callers read no
+ * TAM_Update_Task is a pointer-table target; callers read no
  * registers afterwards (RH4 only by the AND/MOVBZ false find,
  * tools/callers.py).
  */
@@ -18,7 +18,7 @@
 void Set_tam(void) __asm__("SET_TAM");
 void Acq_TAM(void) __asm__("ACQ_TAM");
 void Acq_TAM_2(void) __asm__("ACQ_TAM_2");
-void Calc_TAM_Min_DiagCP_9958(void) __asm__("CALC_TAM_MIN_DIAGCP_9958");
+void TAM_Update_Task(void) __asm__("TAM_UPDATE_TASK");
 
 void Set_tam(void)
 {
@@ -68,7 +68,7 @@ void Acq_TAM_2(void)
         tam = 0xB8;
 }
 
-void Calc_TAM_Min_DiagCP_9958(void)
+void TAM_Update_Task(void)
 {
     ZS_U8(tam_prev) = tam;
     Acq_TAM_2();
@@ -118,7 +118,7 @@ void Calc_TI_FL(void)
         ti_fl = 0;
         return;
     }
-    Get_IP_Word_Y_Axis(CAL_AT(sstm_n_2_3), n_C93C);
+    Get_IP_Word_Y_Axis(CAL_AT(sstm_n_2_3), n_eng);
     Get_IP_Word_X_Axis(CAL_AT(ldp_amp_ip_ti_fl), amp);
     ti_fl = (unsigned)Get_IP_Byte_3D_Table(CAL_AT(ip_ti_fl__n__amp)) << 4;
 }

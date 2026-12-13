@@ -62,7 +62,7 @@ void Calc_ER_Seg_Nr(void)
     cyl_bit = (unsigned char)(1U << (s & 15));
     ZS_U16(mis_crank_seg) = SEG_N[seg_nr_er];
     ZS_U16(mis_maf_in) = SEG_MAF[seg_nr_er];
-    SEG_N[seg_nr_er] = n_C93C;
+    SEG_N[seg_nr_er] = n_eng;
     SEG_MAF[seg_nr_er] = maf_word;
     Calc_Mis_Detect_Cond();
     Calc_ER_Av_Seg();

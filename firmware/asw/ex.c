@@ -19,7 +19,7 @@ void Calc_prs_ex(void)
 
 /* prs_ex follows amp plus a load term (maf_thr squared over the maps),
    filtered by c_fac_prs_ex */
-void Calc_prs_ex_c47b(void)
+void Calc_prs_ex_Model(void)
 {
     unsigned char f;
     unsigned v;

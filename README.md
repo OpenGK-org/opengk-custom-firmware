@@ -263,7 +263,7 @@ n_32                            EQU  0C24BH
 
 *dtype* is `UBYTE SBYTE UWORD SWORD ULONG SLONG`; `fmt=5.1` means `"%5.1"`; a quoted
 string at the end is the description; `name=` sets the A2L name when the code can't
-use it (`n_C93C` is `n` in the A2L, because `N` is a PSW flag in A166). Since `%` starts
+use it (`n_eng` is `n` in the A2L, because `N` is a PSW flag in A166). Since `%` starts
 a macro call in A166 even inside comments, annotations write it as `&pct;`.
 
 `firmware/inc/a2l.inc` holds what isn't attached to a symbol: project and module

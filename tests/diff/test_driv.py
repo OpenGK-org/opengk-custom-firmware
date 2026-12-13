@@ -13,7 +13,7 @@ from difftest import Case                                      # noqa: E402
 
 REF = "1e521a8"     # last commit with the assembly version
 
-WORDS = ("n_C93C", "pv_av_h", "n_fil_driv", "fac_slop_driv", "eff_iga_bas_cor",
+WORDS = ("n_eng", "pv_av_h", "n_fil_driv", "fac_slop_driv", "eff_iga_bas_cor",
          "eff_lamb_bas_cor", "maf_min_cor", "tq_loss_req_clu", "tq_min_clu", "tq_max_clu",
          "tqi_bas", "tq_loss", "maf_max_cor", "eff_tot_bas", "fac_tq_req_tqi_bas",
          "lv_act_cle_slv_ivvt", "abs_def", "lv_err_tps_det")

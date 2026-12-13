@@ -8,7 +8,7 @@ last and next ODT small and around each other, kwp_prog_flags bit 8
 clear in most, the pending bits 0, one or random; the ODTs at 0E1BCH
 with addresses into RAM below 0D800H (random ones reach the register
 bank, the stacks or the code flash, which differ between the images).
-Advance_Buffer_Ptr(_C966): 0-4 ODTs into the compared RAM.
+CCP_ODT_Init(_C966): 0-4 ODTs into the compared RAM.
 Flash_Compare_Block: up to four blocks (page offset random, page one of
 the calibration's, the images' own, or RAM below 0D800H, away from
 the register bank and stacks; length 1-8) from a list in RAM into a buffer.
@@ -84,6 +84,6 @@ TESTS = [Case("CCP_DAQ_Scheduler", sched, returns=("RL4",), runs=4000, watch=("C
          Case("CCP_DAQ_Task_B", common, returns=(), runs=2000),
          Case("CCP_DAQ_Task_C", common, returns=(), runs=2000),
          Case("CCP_DAQ_Task_D", common, returns=(), runs=3000),
-         Case("Advance_Buffer_Ptr", fill, returns=(), runs=500),
-         Case("Advance_Buffer_Ptr_C966", fill, returns=(), runs=200),
+         Case("CCP_ODT_Init", fill, returns=(), runs=500),
+         Case("CCP_ODT_Init_2", fill, returns=(), runs=200),
          Case("Flash_Compare_Block", blocks, returns=("R4",), runs=2000)]

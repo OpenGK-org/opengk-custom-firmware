@@ -218,11 +218,11 @@ void Calc_TI_AD_ADD_MMV(unsigned r6 __attribute__((c166_regparam("R6"))))
     {
         _Bool upd = 1;
 
-        if (n_C93C < c_ti_n_ad_add_max && maf_word < c_ti_maf_ad_add_max) {
+        if (n_eng < c_ti_n_ad_add_max && maf_word < c_ti_maf_ad_add_max) {
             int t = Mul_S16_Hi(Mul_S16_Hi(SW(0x42), tib), r6);
 
             SW(0x18) = Clamp_S16(Sat_Add_S16(SW(0x18), t), c_ti_ad_add_min, c_ti_ad_add_max);
-        } else if (n_C93C < c_ti_n_ad_fac_max && n_C93C > c_ti_n_ad_fac_min &&
+        } else if (n_eng < c_ti_n_ad_fac_max && n_eng > c_ti_n_ad_fac_min &&
                    maf_word < c_ti_maf_ad_fac_max && maf_word > c_ti_maf_ad_fac_min) {
             int t = Mul_S16_Hi(SW(0x42), r6);
 
@@ -249,7 +249,7 @@ out:
 
         SW(0x1A) = Read_MD_Signed(fac, (unsigned char)Read_Byte_Far(CAL_AT(id_ti_ad_fac__n)));
         k = (unsigned char)Read_Byte_Far(CAL_AT(id_ti_ad_add__n));
-        SW(0x1C) = Read_MD_Signed(MulDiv_Round_S16(c_ti_n_ad_add_max, add, n_C93C), k);
+        SW(0x1C) = Read_MD_Signed(MulDiv_Round_S16(c_ti_n_ad_add_max, add, n_eng), k);
     }
     SW(0x1E) = Div_Q16_Round(SW(0x1C), tib << 1);
     W(0x0A) = W(0x40);

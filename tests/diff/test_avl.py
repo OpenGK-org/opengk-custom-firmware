@@ -11,7 +11,7 @@ from _syms import ram  # noqa: E402
 
 REF = "b2d4414"     # last commit with the assembly version
 EDGES = (0, 1, 0x7FFF, 0x8000, 0xFFFF, 0x100, 0x800)
-NAMES = ("n_C93C", "ar_red_ad_fac_cor", "ar_red_dif_i_rel_mmv", "ar_red_bas_thr_ivs", "ar_red_ad_add",
+NAMES = ("n_eng", "ar_red_ad_fac_cor", "ar_red_dif_i_rel_mmv", "ar_red_bas_thr_ivs", "ar_red_ad_add",
          "maf_mdl_con_1", "eff_vol_slop", "prs_up_thr_ivs", "eff_vol_ofs", "maf_word", "prs_up_thr_max")
 
 

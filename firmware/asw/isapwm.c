@@ -125,9 +125,9 @@ void Diag_IGC_Dur(void)
         return;
     }
 
-    if (Sat_Add_U16_FFFF(n_sp_is, c_n_dif_max_diag) < n_C93C) {
+    if (Sat_Add_U16_FFFF(n_sp_is, c_n_dif_max_diag) < n_eng) {
         deviation(1);
-    } else if (Sat_Sub_U16(n_sp_is, c_n_dif_min_diag) > n_C93C) {
+    } else if (Sat_Sub_U16(n_sp_is, c_n_dif_min_diag) > n_eng) {
         deviation(0);
     } else {
         t_dly_isapwm_diag = 0;

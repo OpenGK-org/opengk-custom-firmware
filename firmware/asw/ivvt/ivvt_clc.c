@@ -41,9 +41,9 @@ void Reset_Lgrd_On_IVVT(void) __asm__("RESET_LGRD_ON_IVVT");
 #define maf_z1    ZS_U16(maf_ivvt_z1)
 #define maf_z2    ZS_U16(maf_ivvt_z2)
 
-#define IP_PV_FL     IP2D(0x4530)       /* over n_C93C */
+#define IP_PV_FL     IP2D(0x4530)       /* over n_eng */
 #define IP_SP_SRC    IP2D(0x4538)       /* at 0: the set point's source */
-#define IP_SP_GRD    IP3D(0x4540)       /* over n_C93C, maf_ivvt_grd */
+#define IP_SP_GRD    IP3D(0x4540)       /* over n_eng, maf_ivvt_grd */
 
 /* the set points that follow the current one, or the start value */
 static void sp_set(unsigned char v)
@@ -90,7 +90,7 @@ static void sp_base(void)
     unsigned a;
 
     if (TST(lv_cdn_diag_maf_dif_ch_int, 14)) {
-        Get_IP_Word_Y_Axis(CAL_AT(ldpm_n_2_ivvt), n_C93C);
+        Get_IP_Word_Y_Axis(CAL_AT(ldpm_n_2_ivvt), n_eng);
         Get_IP_Word_X_Axis(CAL_AT(ldpm_maf_ivvt_1_ivvt), maf_ivvt);
         if (inh == 0 && add_on != 0) {
             a = Get_IP_Byte_3D_Table(CAL_AT(ip_cam_sp_tco_2_is_ivvt_in));
@@ -98,14 +98,14 @@ static void sp_base(void)
                                                 a, (unsigned)(int)fac_is);
         }
     } else if (TST(lv_ct, 14)) {
-        Get_IP_Word_Y_Axis(CAL_AT(ldpm_n_1_ivvt), n_C93C);
+        Get_IP_Word_Y_Axis(CAL_AT(ldpm_n_1_ivvt), n_eng);
         if (inh == 0 && add_on != 0) {
             a = Get_IP_Byte_2D_Table(CAL_AT(ip_cam_sp_tco_2_fl_ivvt_in));
             sp_afs = (unsigned char)Ramp_S16_Q5(Get_IP_Byte_2D_Table(CAL_AT(ip_cam_sp_tco_1_fl_ivvt_in)),
                                                 a, (unsigned)(int)fac_pl);
         }
     } else {
-        Get_IP_Word_Y_Axis(CAL_AT(ldpm_n_1_ivvt), n_C93C);
+        Get_IP_Word_Y_Axis(CAL_AT(ldpm_n_1_ivvt), n_eng);
         Get_IP_Word_X_Axis(CAL_AT(ldpm_maf_ivvt_2_ivvt), maf_ivvt);
         if (inh == 0 && add_on != 0) {
             a = Get_IP_Byte_3D_Table(CAL_AT(ip_cam_sp_tco_2_pl_ivvt_in));
@@ -160,7 +160,7 @@ void Calc_Cam_Sp_Ctl(void)
         on_tran();
     last_tran = (unsigned char)st_tran;
     if ((st == 4 && TST(lv_dc_rbm, 15)) || st == 2) {
-        _putbit((unsigned char)Get_Byte_2D_Table_DWord_YWord(IP_PV_FL, n_C93C) < pv_av, lv_ct, 14);
+        _putbit((unsigned char)Get_Byte_2D_Table_DWord_YWord(IP_PV_FL, n_eng) < pv_av, lv_ct, 14);
         if (TST(lv_cam_ad_di_ivvt, 4)) {
             if (inh == 0)
                 sp_clc = ivvt_in_struct_diag_mec_cam_ivvt_cam_sp_trip_ivvt;
@@ -172,7 +172,7 @@ void Calc_Cam_Sp_Ctl(void)
                                                                                        : maf_z2);
                 if (inh == 0) {
                     v = (unsigned char)Get_Byte_3D_Table_DWord_XWord_YWord(
-                        IP_SP_GRD, n_C93C, (unsigned)maf_ivvt_grd + 0x8000U);
+                        IP_SP_GRD, n_eng, (unsigned)maf_ivvt_grd + 0x8000U);
                     r = (unsigned char)Max_U16(sp_afs, (unsigned char)Sat_Sub_U8(sp_clc, v));
                     if (add_on != 0)
                         r = lim_ff(Sat_Add_S16_v2(r, ivvt_in_struct_sp_add_ivvt_cam_sp_add_ivvt));

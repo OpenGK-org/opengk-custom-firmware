@@ -55,7 +55,7 @@ void Calc_VO_Sp(void)
         return;
     base = (int)(((unsigned)c_cam_op_in + c_cam_op_ex) >> 1) + 0xC8;
     vo_ini = base - c_cam_ini_in - c_cam_ini_ex;
-    Get_IP_Word_Y_Axis(CAL_AT(ldpm_n_1_ivvt), n_C93C);
+    Get_IP_Word_Y_Axis(CAL_AT(ldpm_n_1_ivvt), n_eng);
     Get_IP_Word_X_Axis(CAL_AT(ldpm_maf_ivvt_2_ivvt), maf_ivvt);
     vo_sp = base - Get_IP_Byte_3D_Table(CAL_AT(ip_cam_sp_tco_2_pl_ivvt_in)) - c_cam_ini_ex;
     if (vo_sp < c_vo_min && (int)ZS_U16(vo_iga) < c_vo_min) {

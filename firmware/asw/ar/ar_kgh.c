@@ -25,7 +25,7 @@ void Set_lv_cp_set_close_d074(void)
 
 void Calc_MAF_Kgh_Fac(void)
 {
-    unsigned char f = Get_IP_Byte_3D_Table_DWord_XWord_YWord(IP3D(0x4FF6), n_C93C, tps_seg);
+    unsigned char f = Get_IP_Byte_3D_Table_DWord_XWord_YWord(IP3D(0x4FF6), n_eng, tps_seg);
     unsigned g = Get_IP_Byte_2D_Table_DWord_YWord(IP2D(0x5002), maf_bas);
     unsigned d = Sat_Sub_S16_v2(0x80, fac_maf_trim);
     long m = MulDiv_S16_PSW(Mul_S16_S32((int)d, g), f);

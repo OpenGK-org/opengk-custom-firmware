@@ -34,7 +34,7 @@ def inputs(rng):
     t_on, t_off = rng.getrandbits(8), rng.getrandbits(8)
     vb_on, vb_off = rng.getrandbits(8), rng.getrandbits(8)
     tco, tco_prev = rng.getrandbits(8), rng.getrandbits(8)
-    v = {ram("n_C93C"): w(n), ram("n_sp_is"): w(near()), ram("lv_n_sp_is_sel"): w(near()),
+    v = {ram("n_eng"): w(n), ram("n_sp_is"): w(near()), ram("lv_n_sp_is_sel"): w(near()),
          0xCCC8: b"".join(w(near()) for _ in range(6)),
          ram("n_sp_is_add_ch0"): w(rng.getrandbits(9)), ram("n_sp_is_add_ch1"): w(rng.getrandbits(9)),
          ram("n_sp_is_add_conv"): w(rng.getrandbits(9)),
@@ -77,7 +77,7 @@ def inputs(rng):
         # the speed difference on -150 with the filter running
         nsp = rng.randint(0x200, 0x1800)
         v[ram("n_sp_is")] = w(nsp)
-        v[ram("n_C93C")] = w(nsp + 150 + rng.randint(-1, 1))
+        v[ram("n_eng")] = w(nsp + 150 + rng.randint(-1, 1))
         v[ram("n_dif_3")] = w(-rng.randint(151, 400))
         v["cal"][cal("c_n_max_idle_calc")] = w(0xFFFF)
         v[ram("lv_cdn_diag_maf_dif_ch_int")] = w(int.from_bytes(v[ram("lv_cdn_diag_maf_dif_ch_int")], "little")
@@ -88,7 +88,7 @@ def inputs(rng):
         # n_sp_is_cor_2 is the speed)
         nsp, thd = rng.randint(0x200, 0x1800), rng.getrandbits(9)
         v[ram("n_sp_is")] = w(nsp)
-        v[ram("n_C93C")] = w(nsp + thd + rng.randint(-1, 1))
+        v[ram("n_eng")] = w(nsp + thd + rng.randint(-1, 1))
         v["cal"].update({cal("c_n_max_idle_calc"): w(0xFFFF), cal("c_fac_n_sp_is_cor"): b(0x80),
                          cal("c_n_sp_is_add_lpf_thd"): w(thd), cal("lc_n_sp_is_cor_calc"): b(1)})
         v[ram("lv_ct")] = w(int.from_bytes(v[ram("lv_ct")], "little") | 1)

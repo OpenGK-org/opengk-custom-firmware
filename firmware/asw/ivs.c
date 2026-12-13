@@ -11,7 +11,7 @@
 #define opg_mdl ZS_U16(opg_mdl_ivs)          /* the filtered opening */
 
 #define IP_PRS_DROP     IP2D(0x45D6)    /* over maf_kgh_sp */
-#define IP_OPG_BAS_ISA  IP3D(0x45E6)    /* over n_C93C, ar_red_sp_isa */
+#define IP_OPG_BAS_ISA  IP3D(0x45E6)    /* over n_eng, ar_red_sp_isa */
 #define IP_OPG_CRLC     IP2D(0x45DE)    /* over maf_ratio_isa, byte */
 
 void Reset_IVS_Mdl(void)
@@ -31,7 +31,7 @@ void Calc_AirPath_Sp(void)
 {
     unsigned m, t;
 
-    maf_kgh_sp = MulDiv_U16_Round_Sat(maf_sp, n_C93C << 2, 0xC000);
+    maf_kgh_sp = MulDiv_U16_Round_Sat(maf_sp, n_eng << 2, 0xC000);
     amp_mdl_ivs = Sat_Add_S16_v2(amp, amp_mdl_dif_i_mmv);
     prs_up_thr_ivs = Sat_Sub_U16(amp_mdl_ivs,
                                          Get_IP_Word_2D_Table_DWord_YWord(IP_PRS_DROP, maf_kgh_sp));
@@ -50,7 +50,7 @@ void Calc_AirPath_Sp(void)
                                  (unsigned)(ar_red_ad_fac_cor >> 1) + (unsigned)(ar_red_dif_i_rel_mmv >> 1) +
                                      0x8000U);
     ar_red_sp_isa = Sat_Sub_U16(ar_red_sp, ar_red_bas_thr_ivs);
-    opg_sp_mdl_bas_isa = Get_IP_Word_3D_Table_DWord_XWord_YWord(IP_OPG_BAS_ISA, n_C93C, ar_red_sp_isa);
+    opg_sp_mdl_bas_isa = Get_IP_Word_3D_Table_DWord_XWord_YWord(IP_OPG_BAS_ISA, n_eng, ar_red_sp_isa);
     maf_ratio_isa = Div_Frac_U16_Q16(maf_min_cor, maf_max_cor);
     ZS_U8(crlc_opg_sp_mdl_isa) = Get_IP_Byte_2D_Table_DWord_YWord(IP_OPG_CRLC, maf_ratio_isa);
     opg_mdl = Interp_U16(opg_mdl, opg_sp_mdl_bas_isa, (unsigned)ZS_U8(crlc_opg_sp_mdl_isa) << 8);

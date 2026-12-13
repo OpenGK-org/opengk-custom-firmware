@@ -32,7 +32,7 @@ def inputs(rng):
          ram("cp_tra_state"): w(rng.choice((2, 3, 4, 5, 6, 7, 8, 9, rng.getrandbits(16))))}
     for n in ("cl_mmv_old", "rel_flow_cps_old_min", "maf_cyl", "maf_dly_mmv", "maf_cps_dly", "cl_mmv_di",
               "cl_mmv", "maf_cps_dly_2_mmv", "fuel_flow_add_ad_cp", "fuel_flow_add_ad_dly", "ti_add_ad_cp_1",
-              "n_C93C"):
+              "n_eng"):
         v[ram(n)] = w(val(rng))
     c = {cal("c_iv_cp"): w(val(rng))}
     if rng.random() < 0.6:

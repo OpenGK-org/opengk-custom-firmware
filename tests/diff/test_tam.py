@@ -26,7 +26,7 @@ def inputs(rng):
     for n in ("tam", "tia", "tco", "t_tam1", "t_tam2", "vs", "tam_min_diagcp", "nr_pat"):
         v[ram(n)] = bytes([b(rng)])
     for n in ("lv_ecu_stat", "lv_cdn_diag_maf_dif_ch_int", "lv_pl", "lv_err_pres_mwss", "lv_maf_puls",
-              "lv_err_tps_det", "teg_inci_1_bf_lv_teg_min_thd", "n_C93C", "amp", "eff_iga_av"):
+              "lv_err_tps_det", "teg_inci_1_bf_lv_teg_min_thd", "n_eng", "amp", "eff_iga_av"):
         v[ram(n)] = rng.getrandbits(16).to_bytes(2, "little")
     c = {}
     for n in ("c_t_tam1", "c_t_tam2", "c_tam_ofs", "c_vs_tam_min"):
@@ -38,6 +38,6 @@ def inputs(rng):
 
 
 TESTS = [Case(f, inputs, returns=(), runs=r) for f, r in
-         (("Set_tam", 20), ("Acq_TAM", 1000), ("Acq_TAM_2", 6000), ("Calc_TAM_Min_DiagCP_9958", 3000),
+         (("Set_tam", 20), ("Acq_TAM", 1000), ("Acq_TAM_2", 6000), ("TAM_Update_Task", 3000),
           ("Restore_TAM_NVM", 1000), ("NVM_Save_s643", 200), ("Calc_tam_min_diagcp", 500),
           ("Calc_TEG_Cor", 2000), ("Calc_TI_FL", 1000))]

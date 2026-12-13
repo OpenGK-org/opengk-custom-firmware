@@ -17,7 +17,7 @@ BYTES = ("tco_st", "tia_st", "tco_mes", "tco_sub_byte_1_", "vs", "tia", "tia_min
          "tco_de_ini_th_diag", "puc_perc_th_diag", "load_min_perc_th_diag", "vs_min_perc_th_diag",
          "vs_max_perc_th_diag", "tia_de_th_diag")
 WORDS = ("t_act_th_diag", "t_puc_th_diag", "t_load_min_th_diag", "t_vs_max_th_diag", "t_vs_min_th_diag",
-         "t_tco_de_th_diag", "maf_kgh", "n_C93C")
+         "t_tco_de_th_diag", "maf_kgh", "n_eng")
 CALB = ("c_puc_perc_max_th_diag", "c_tco_de_max_th_diag", "c_tco_st_max_th_diag", "c_tco_st_min_th_diag",
         "c_tco_th_open", "c_tco_wup_min_th_diag", "c_tia_de_max_th_diag", "c_tia_st_min_th_diag",
         "c_vs_max_perc_max_th_diag", "c_vs_max_th_diag", "c_vs_min_perc_max_th_diag", "c_vs_min_th_diag")

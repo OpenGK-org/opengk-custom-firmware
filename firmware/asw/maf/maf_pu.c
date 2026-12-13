@@ -238,7 +238,7 @@ void Calc_MAF_Dif_CH_Cond(void)
         }
         if (!TST(lv_ct, 0))
             return;
-        if (n_C93C < n_sp_is_max) {
+        if (n_eng < n_sp_is_max) {
             _putbit(0, lv_pl, 0);
             _putbit(1, cdn, 14);
             state(2, 0x20);
@@ -265,7 +265,7 @@ void Calc_MAF_Dif_CH_Cond(void)
             return;
         }
         latch13();
-        if (n_C93C < n_sp_is_max) {
+        if (n_eng < n_sp_is_max) {
             _putbit(0, lv_pl, 1);
             _putbit(0, lv_pl, 5);
             _putbit(1, cdn, 14);
@@ -301,7 +301,7 @@ void Calc_MAF_Dif_CH_Cond(void)
         if (!latch13() && n_32 >= n_min_pl_cond)
             return;
         _putbit(0, lv_pl, 2);
-        if (n_C93C >= n_sp_is_max) {
+        if (n_eng >= n_sp_is_max) {
             power_up(0x200);
         } else {
             _putbit(0, lv_pl, 5);
@@ -323,7 +323,7 @@ void Calc_MAF_Dif_CH_Cond(void)
             state(3, 0x10);
             return;
         }
-        if (n_C93C >= n_sp_is_max) {
+        if (n_eng >= n_sp_is_max) {
             _putbit(0, cdn, 14);
             _putbit(1, lv_pl, 5);
             power_up(0x40);

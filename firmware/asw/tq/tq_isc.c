@@ -323,7 +323,7 @@ void Calc_ISC_StateReq(void)
         n_grd_fil_isc_act_ast = HI8(REQ_ACC);
         if (n_grd_fil_isc_act_ast < 0) {
             _putbit(1, lv_dc_rbm, 13);
-            if (Sat_Add_S16_v2(n_sp_is, c_n_dif_isc_act_ast) > n_C93C)
+            if (Sat_Add_S16_v2(n_sp_is, c_n_dif_isc_act_ast) > n_eng)
                 _putbit(1, lv_dc_rbm, 10);
         } else if (TST(lv_dc_rbm, 13)) {
             _putbit(1, lv_dc_rbm, 10);
@@ -365,7 +365,7 @@ void Calc_TQ_Add_IS_Pred(void)
     int bol;
 
     if (IDLE) {
-        Get_IP_Word_Y_Axis(CAL_AT(ldp_n_t_n_dif_ofs_pred), n_C93C);
+        Get_IP_Word_Y_Axis(CAL_AT(ldp_n_t_n_dif_ofs_pred), n_eng);
         t_n_dif_ofs_pred = Get_IP_Byte_2D_Table(CAL_AT(ip_t_n_dif_ofs_pred__n));
         n_dif_ofs_pred = Mul_S16_Sat16(n_grd, t_n_dif_ofs_pred);
         N_DIF_OFS = Sat_Sub_S16(n_dif, n_dif_ofs_pred);

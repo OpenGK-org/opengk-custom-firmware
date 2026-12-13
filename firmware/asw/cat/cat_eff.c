@@ -60,7 +60,7 @@ void Calc_Cat_MMV(void)
     if (!TST(inh, 1))
         return;
     if (!TST(obd_sf, 13)) {
-        n_mmv_cat = n_C93C;
+        n_mmv_cat = n_eng;
         maf_mmv_cat = maf_word;
         ZS_S16(lam_bank_1_cat_eff_struct_lam_mv_mmv_cat) = lam_bank_1_lam_up_lam_mv;
         return;
@@ -76,12 +76,12 @@ void Calc_Cat_MMV(void)
         stable = 0;
     }
     if (!TST(lv_cam_ad_di_ivvt, 9)) {
-        n_mmv_cat = Interp_U16(n_mmv_cat, n_C93C, c_n_crlc_cat);
+        n_mmv_cat = Interp_U16(n_mmv_cat, n_eng, c_n_crlc_cat);
         maf_mmv_cat = Interp_U16(maf_mmv_cat, maf_word, c_maf_crlc_cat);
-        if (Abs_Diff_U16(n_C93C, n_mmv_cat) < c_n_dyw_cat) {
+        if (Abs_Diff_U16(n_eng, n_mmv_cat) < c_n_dyw_cat) {
             _putbit(1, inh, 3);
         } else {
-            n_mmv_cat = n_C93C;
+            n_mmv_cat = n_eng;
             _putbit(0, inh, 3);
         }
         if (Abs_Diff_U16(maf_word, maf_mmv_cat) >= c_maf_dyw_cat) {

@@ -33,7 +33,7 @@ def inputs(rng):
     cb = {n: rng.choice((n32, n32 + 1, rng.getrandbits(8)))
           for n in ("c_n_max_bol_st", "c_n_max_inf", "c_n_min_lgrd_pu", "c_n_min_puc_diag")}
     grd = rng.getrandbits(8)
-    v = {ram("n_32"): b(n32), ram("n_C93C"): w(near(nmax, 1)), ram("n_sp_is_max"): w(nmax),
+    v = {ram("n_32"): b(n32), ram("n_eng"): w(near(nmax, 1)), ram("n_sp_is_max"): w(nmax),
          ram("n_grd"): b(grd), ram("n_hys_pu"): b(rng.getrandbits(6)),
          ram("n_min_pl_cond"): b(rng.choice((n32, n32 + 1, n32 - 1, rng.getrandbits(8)))),
          ram("t_pu"): w(tpu), ram("t_min_pu"): w(rng.choice((tpu, tpu - 1, tpu + 1, tmin, rng.getrandbits(16)))),
@@ -69,7 +69,7 @@ def inputs(rng):
         # (lv_pl bit 6 by n_grd against c_n_grd_min_pu, on and next to it)
         v[ram("lv_pl")] = w((int.from_bytes(v[ram("lv_pl")], "little") & ~0x1F) | 1)
         v[ram("lv_ct")] = w(int.from_bytes(v[ram("lv_ct")], "little") | 1)
-        v[ram("n_C93C")] = w(nmax)
+        v[ram("n_eng")] = w(nmax)
         v[ram("lv_err_tps_det")] = w(int.from_bytes(v[ram("lv_err_tps_det")], "little") | 0x80)
         v[ram("tco")] = b(rng.randint(1, 255))
         v[ram("n_32")] = b(rng.randint(0, 254))

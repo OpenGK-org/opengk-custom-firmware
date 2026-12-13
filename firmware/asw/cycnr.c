@@ -140,7 +140,7 @@ void Set_lv_act_diagcps(void)
     map = Get_IP_Word_3D_Table(CAL_AT(ip_t_vls_cyc_afr_max__n_32__maf));
     t = (unsigned)B(0x6D) << 8;
     if (W(0x2C) == 0 && W(0x28) != 0 && SW(0x30) > 0)
-        t = Sub_Floor0_S16(t, Mul_S16_Hi_EAA0(Sat_Sub_S16_Min(SW(0x30), SW(0x2E)), fac));
+        t = Sub_Floor0_S16(t, Mul_S16_Hi_2(Sat_Sub_S16_Min(SW(0x30), SW(0x2E)), fac));
     B(0x151) = ratio(t, map);
     W(0x154) = Sat_Add_U16_FFFF(W(0x154), B(0x151));
     W(0x172) = Sat_Add_U16_FFFF(W(0x172), B(0x6D));
@@ -149,9 +149,9 @@ void Set_lv_act_diagcps(void)
     /* lean half-cycle, plus it */
     map = Get_IP_Word_3D_Table(CAL_AT(ip_t_vls_cyc_afl_max__n_32__maf));
     if (W(0x2C) != 0)
-        t = Sat_Add_S16_v2((unsigned)B(0x6E) << 8, Mul_S16_Hi_EAA0(SW(0x32), fac));
+        t = Sat_Add_S16_v2((unsigned)B(0x6E) << 8, Mul_S16_Hi_2(SW(0x32), fac));
     else
-        t = Sat_Add_U16_FFFF((unsigned)B(0x6E) << 8, Mul_S16_Hi_EAA0(SW(0x2E), fac));
+        t = Sat_Add_U16_FFFF((unsigned)B(0x6E) << 8, Mul_S16_Hi_2(SW(0x2E), fac));
     B(0x150) = ratio(t, map);
     W(0x152) = Sat_Add_U16_FFFF(W(0x152), B(0x150));
 

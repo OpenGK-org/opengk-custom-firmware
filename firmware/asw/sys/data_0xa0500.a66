@@ -411,7 +411,7 @@ EXTERN  Calc_ER_Adapt_Mem:NEAR, Calc_FSD_Precond_2:NEAR, Calc_Fac_MTV:NEAR, Calc
 EXTERN  Calc_FuelFlow_Add_CP_v2:NEAR, Calc_IGA_AV_CYL:NEAR, Calc_IGA_Adj_Knk:NEAR, Calc_IGA_Av_Gen:NEAR
 EXTERN  Calc_IGA_St:NEAR, Calc_IGC_Dur_Fault:NEAR, Calc_LSH_Up_Loop:NEAR, Calc_LS_Up_Carrier:NEAR
 EXTERN  Calc_LS_Up_OBD2_Freq:NEAR, Calc_MWSS_Vdif:NEAR, Calc_Mis_Inh_IV:NEAR, Calc_Seg_T_Mes:NEAR
-EXTERN  Calc_TAM_Min_DiagCP_9958:NEAR, Calc_TI_Inj_SOI_EOI:NEAR, CanPurgeSol_Adapt:NEAR, CanPurge_Calc_Flow:NEAR
+EXTERN  TAM_Update_Task:NEAR, Calc_TI_Inj_SOI_EOI:NEAR, CanPurgeSol_Adapt:NEAR, CanPurge_Calc_Flow:NEAR
 EXTERN  CanPurge_Calc_Flow_2:NEAR, CanPurge_Calc_Flow_3:NEAR, CanPurge_Calc_Flow_4:NEAR, CanPurge_Calc_LamDif:NEAR
 EXTERN  CanPurge_Calc_LamDif_2:NEAR, CanPurge_Calc_LamSum:NEAR, CanPurge_Calc_PWM_Prs:NEAR, CanPurge_Ctl_Entry:NEAR
 EXTERN  CanPurge_Ramp_Open:NEAR, CanPurge_State_Upd:NEAR, CanPurge_State_Upd_2:NEAR, CanPurge_Trans_Act:NEAR
@@ -515,7 +515,7 @@ EXTERN  SMARTRA_auth_step6_VerifyResp_arm:NEAR, SMARTRA_auth_step7_WriteKey_arm:
 EXTERN  SMARTRA_cmd_Init:NEAR, SMARTRA_cmd_RuntimeAuth:NEAR, SMARTRA_comms_timeout_monitor:NEAR, SMARTRA_proto_SendFrame3:NEAR
 EXTERN  SMARTRA_proto_SendFrame5:NEAR, SMARTRA_rt_VerifyResp:NEAR, SMARTRA_rx_cksum_verify:NEAR, SMARTRA_rx_error:NEAR
 EXTERN  SMARTRA_rx_len:NEAR, SMARTRA_rx_payload:NEAR, SMARTRA_rx_sync:NEAR, SMARTRA_tx_cksum:NEAR
-EXTERN  SMARTRA_tx_len_8570:NEAR, SMARTRA_tx_payload:NEAR, SMARTRA_tx_payload_last:NEAR, SMARTRA_tx_sync:NEAR
+EXTERN  SMARTRA_tx_send_len:NEAR, SMARTRA_tx_payload:NEAR, SMARTRA_tx_payload_last:NEAR, SMARTRA_tx_sync:NEAR
 EXTERN  SMARTRA_tx_to_rx:NEAR, Sched_Diag_Tasks:NEAR, Sched_TempDiag_Task:NEAR, SetBits_lv_cam_ad_di_ivvt:NEAR
 EXTERN  SetBits_lv_cp_set_close:NEAR, SetBits_lv_n_max_isa_err:NEAR, Set_AJ_Act_Max_End:NEAR, Reset_Abc_Crk:NEAR
 EXTERN  Reset_Lgrd_On_IVVT:NEAR, Set_PWL_State_3:NEAR, Set_Out_AJ:NEAR, Set_Out_FuelReq:NEAR
@@ -2013,7 +2013,7 @@ T_A2158:
         DW      SOF Imob_WarnLamp_Dly, SEG Imob_WarnLamp_Dly          ; 0xA230C
         DW      SOF Diag_MWSS, SEG Diag_MWSS          ; 0xA2310
         DW      SOF Diag_Thermostat, SEG Diag_Thermostat          ; 0xA2314
-        DW      SOF Calc_TAM_Min_DiagCP_9958, SEG Calc_TAM_Min_DiagCP_9958          ; 0xA2318
+        DW      SOF TAM_Update_Task, SEG TAM_Update_Task          ; 0xA2318
         DW      SOF IVVT_Rev_Clc_Tick, SEG IVVT_Rev_Clc_Tick          ; 0xA231C
         DW      SOF IVVT_MesStep_Start, SEG IVVT_MesStep_Start          ; 0xA2320
         DW      SOF Build_DAQ_SignalList, SEG Build_DAQ_SignalList          ; 0xA2324
@@ -2075,7 +2075,7 @@ T_A234C:
 ;@jumptable SMARTRA_asc0_rx_isr
 T_A24BE:
         DW      SOF SMARTRA_tx_sync          ; 0xA24BE
-        DW      SOF SMARTRA_tx_len_8570          ; 0xA24C0
+        DW      SOF SMARTRA_tx_send_len          ; 0xA24C0
         DW      SOF SMARTRA_tx_payload          ; 0xA24C2
         DW      SOF SMARTRA_tx_payload_last          ; 0xA24C4
         DW      SOF SMARTRA_tx_cksum          ; 0xA24C6

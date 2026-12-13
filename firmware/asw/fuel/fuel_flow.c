@@ -138,5 +138,5 @@ void Calc_FuelFlow_Add_CP(void)
     case 5: Calc_Fuel_Flow_Add_Ad(); break;
     case 6: Reset_fuel_flow_add_ad_cp(); break;
     }
-    ti_add_ad_cp_1 = MulDiv_U16_Round_Sat(fuel_flow_add_ad_cp >> 4, c_iv_cp >> 5, n_C93C);
+    ti_add_ad_cp_1 = MulDiv_U16_Round_Sat(fuel_flow_add_ad_cp >> 4, c_iv_cp >> 5, n_eng);
 }

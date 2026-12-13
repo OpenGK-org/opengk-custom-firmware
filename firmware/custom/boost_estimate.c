@@ -21,7 +21,7 @@ void OGK_EstimateBoost(void)
     map_est = 0;
     boost_est = 0;
 
-    if (n_C93C == 0)
+    if (n_eng == 0)
         return;
     if (ZS_TEST(lv_maf_err) || ZS_TEST(lv_maf_plaus_err) ||
         ZS_TEST(lv_err_maf_det) || ZS_TEST(lv_err_maf_plaus_det) ||

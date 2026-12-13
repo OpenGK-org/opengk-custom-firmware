@@ -7,14 +7,14 @@
 #include "rt.h"
 #include "asw/asw.h"
 
-#define IP_AR_RED_MAX_ISA IP3D(0x47E8)   /* over FFFFh, n_C93C */
+#define IP_AR_RED_MAX_ISA IP3D(0x47E8)   /* over FFFFh, n_eng */
 #define IP_PQ_AVL         IP3D(0x47DC)   /* over a factor, fac_2_pq */
 
 /* the MAF for p less the volumetric offset (not below 0): * C000H / (4 *
    speed), rounded */
 static unsigned maf_of(unsigned p)
 {
-    return MulDiv_U16_Round_Sat(Sat_Sub_U16(p, eff_vol_ofs), 0xC000, n_C93C << 2);
+    return MulDiv_U16_Round_Sat(Sat_Sub_U16(p, eff_vol_ofs), 0xC000, n_eng << 2);
 }
 
 /* the same for r * x >> 16 */
@@ -32,7 +32,7 @@ void Calc_AR_Red_Avl(void)
     unsigned f, r;
     unsigned long slop7 = (unsigned long)eff_vol_slop << 7;
 
-    ar_red_max_avl_isa = Get_IP_Word_3D_Table_DWord_XWord_YWord(IP_AR_RED_MAX_ISA, 0xFFFF, n_C93C);
+    ar_red_max_avl_isa = Get_IP_Word_3D_Table_DWord_XWord_YWord(IP_AR_RED_MAX_ISA, 0xFFFF, n_eng);
     f = Sat_Add_S16_v2(0x8000, ar_red_ad_fac_cor >> 1);
     f = Sat_Add_S16_v2(f, ar_red_dif_i_rel_mmv >> 1);
     ar_red_min_avl = Sat_Add_S16_v2(Mul_Q15_Sat(ar_red_bas_thr_ivs, f), ar_red_ad_add);

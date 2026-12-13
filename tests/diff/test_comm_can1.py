@@ -26,7 +26,7 @@ REF = "f12c090"
 WORDS = ("lv_asr_req", "lv_asr_act", "lv_act_aj", "abs_def", "lv_conf_mis", "lv_ecu_stat", "lv_can_bus_off_err",
          "kwp_prog_flags", "dtc_status_work", "dtc_ncpl_5_", "lv_cam_err", "lv_pl", "state_out_fault",
          "lv_lam_lim_1_err", "lv_ct", "lv_cdn_diag_maf_dif_ch_int", "obd_sf", "lv_cat_diag_inh_1", "dtc_nrdy_5_",
-         "kwp_bitasm_scratch", "tqi_av", "tqi_av_ems", "tq_loss", "tqi_asr_req", "tqi_gs_req", "n_C93C",
+         "kwp_bitasm_scratch", "tqi_av", "tqi_av_ems", "tq_loss", "tqi_asr_req", "tqi_gs_req", "n_eng",
          "fco_word_1_", "ctr_igk_cyc_rbm", "ctr_cdn_obd_rbm", "n_tur_conv", "tqi_msr_req", "tqi_asr_slw_req",
          "can1_tq_scale_tmp")
 BYTES = ("tqi_tcu_can", "tqi_tcs_can", "tqi_msr_can", "tq_intv_rel_err", "state_tq_intv", "dtc_done_can_bus_off", "dtc_done_timeout_tcu1",
@@ -50,7 +50,7 @@ def inputs(rng):
     # the torques at 0 and the engine speed at the frame's saturation in some runs
     for n in ("tqi_av", "tqi_av_ems", "tq_loss"):
         v[ram(n)] = w(rng.choice((0, 1, 0xFFFF, rng.getrandbits(16), rng.getrandbits(16))))
-    v[ram("n_C93C")] = w(rng.choice((0x3FFF, 0x4000, rng.getrandbits(14), rng.getrandbits(16))))
+    v[ram("n_eng")] = w(rng.choice((0x3FFF, 0x4000, rng.getrandbits(14), rng.getrandbits(16))))
     for n in BYTES:
         v[ram(n)] = b(rng.choice((0, 0xFF, rng.getrandbits(8), rng.getrandbits(8))))
     can = bytearray(rng.getrandbits(8) for _ in range(0x100))

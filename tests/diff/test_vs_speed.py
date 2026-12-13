@@ -64,7 +64,7 @@ def inputs(rng):
     c[cal("ip_wheel_grd_mmv_thd__vs_rr")] = w(rng.getrandbits(rng.choice((4, 8, 16)))) * 8
     v.update({ram("vs"): b(vs), ram("tco"): b(t), ram("n_32"): b(n32), ram("gr_mt"): b(gm), ram("gr_at"): b(ga),
               ram("t_n_max_vs_0"): w(tm), ram("vs_max"): b(rng.getrandbits(8)),
-              ram("n_C93C"): w(rng.getrandbits(16)), ram("pat_inh_iv"): b(rng.choice((8, 8, 0, rng.getrandbits(8)))),
+              ram("n_eng"): w(rng.getrandbits(16)), ram("pat_inh_iv"): b(rng.choice((8, 8, 0, rng.getrandbits(8)))),
               ram("tmr_efp_vs"): w(rng.choice((0, 1, rng.getrandbits(16)))),
               ram("state_fuel_req"): b(rng.choice((0, 4, 5, rng.getrandbits(8)))),
               ram("crk_lih_act"): b(rng.choice((0, 1))),
@@ -102,7 +102,7 @@ def inputs(rng):
         # the speed ratio 100h (vs_max / vs = 1/8): n_max_vs_max just above 1FE0h
         v[ram("vs")] = b(8)
         v[ram("vs_max")] = b(1)
-        v[ram("n_C93C")] = w(rng.randint(0xFEF0, 0xFFA0))
+        v[ram("n_eng")] = w(rng.randint(0xFEF0, 0xFFA0))
     if rng.random() < 0.3:
         # the temperature curves constant, on the range limits
         tl = rng.getrandbits(8)

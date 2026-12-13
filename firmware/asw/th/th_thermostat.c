@@ -100,7 +100,7 @@ void Diag_Thermostat(void)
             COUNT(t_vs_max_th_diag);
         if (tia < tia_min_th_diag)
             tia_min_th_diag = tia;
-        if (n_C93C > c_n_max_th_diag && t_tco_de_th_diag == 0) {
+        if (n_eng > c_n_max_th_diag && t_tco_de_th_diag == 0) {
             t_tco_de_th_diag = c_t_tco_de_th_diag;
             tco_de_ini_th_diag = tco_mes;
             tco_de_th_diag = (unsigned char)Sat_HiByte_ff(

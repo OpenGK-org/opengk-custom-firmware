@@ -24,7 +24,7 @@ def inputs(rng):
     v = {}
     for n in ("tia", "tco", "n_32", "lsh_up_bank_1_v_efc_lsh_up"):
         v[ram(n)] = bytes([rng.choice((0, 0x28, 0x40, 0x60, 0x80, 0xFF, rng.getrandbits(8)))])
-    for n in ("tps_grd_sam", "eff_vol_cor_mmv", "maf_word", "n_C93C", "vo", "amp_ad", "amp", "amp_mdl",
+    for n in ("tps_grd_sam", "eff_vol_cor_mmv", "maf_word", "n_eng", "vo", "amp_ad", "amp", "amp_mdl",
               "maf_thr"):
         v[ram(n)] = w(rng)
     if rng.random() < 0.3:

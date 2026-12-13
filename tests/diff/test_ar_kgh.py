@@ -19,7 +19,7 @@ def inputs(rng):
     near = lambda: rng.choice((base, (base + rng.randrange(-40, 41)) & 0xFFFF, 0, 0xFFFF,
                                rng.getrandbits(16))).to_bytes(2, "little")
     v = {ram("maf_word"): near(), ram("maf_sp"): near(), ram("maf_tqi_ref"): near(),
-         ram("n_C93C"): rng.getrandbits(16).to_bytes(2, "little"),
+         ram("n_eng"): rng.getrandbits(16).to_bytes(2, "little"),
          ram("tps_seg"): rng.getrandbits(16).to_bytes(2, "little"),
          ram("maf_bas"): rng.getrandbits(16).to_bytes(2, "little"),
          ram("fac_maf_trim"): bytes([rng.choice((0, 0x80, 0xFF, rng.getrandbits(8)))])}

@@ -19,8 +19,8 @@
 /* descriptors in page 28H */
 #define IP_TMAG_IVVT       IP3D(0x45F2)  /* over toil, tco */
 #define IP_FAC_DRIV_PAS    IP3D(0x45FE)  /* over n_fil_driv, pv_av_h */
-#define IP_FAC_DRIV_ACT    IP3D(0x460A)  /* over n_C93C, pv_av_h */
-#define IP_FAC_DRIV_AT     IP3D(0x4616)  /* over n_C93C, pv_av_h */
+#define IP_FAC_DRIV_ACT    IP3D(0x460A)  /* over n_eng, pv_av_h */
+#define IP_FAC_DRIV_AT     IP3D(0x4616)  /* over n_eng, pv_av_h */
 #define IP_TQI_MIN_MAF     IP3D(0x4622)  /* over n_32, maf_min_cor */
 #define IP_TQI_REF_MAX     IP3D(0x462E)  /* over n_32, maf_max_cor */
 
@@ -51,15 +51,15 @@ static void fac_pv(void)
 {
     if (TST(abs_def, 4) && lc_inh_fac_tq_req_driv_at == 0) {
         fac_tq_req_driv_at = Get_IP_Word_3D_Table_DWord_XWord_YWord(IP_FAC_DRIV_AT,
-                                                                    n_C93C, pv_av_h);
+                                                                    n_eng, pv_av_h);
         fac_tq_req_pv = fac_tq_req_driv_at;
         return;
     }
-    n_fil_driv = Interp_U16(n_fil_driv, n_C93C, (unsigned)c_fil_n_driv << 8);
+    n_fil_driv = Interp_U16(n_fil_driv, n_eng, (unsigned)c_fil_n_driv << 8);
     fac_tq_req_driv_pas = Get_IP_Word_3D_Table_DWord_XWord_YWord(IP_FAC_DRIV_PAS,
                                                                  n_fil_driv, pv_av_h);
     fac_tq_req_driv_act = Get_IP_Word_3D_Table_DWord_XWord_YWord(IP_FAC_DRIV_ACT,
-                                                                 n_C93C, pv_av_h);
+                                                                 n_eng, pv_av_h);
     if (vs < c_vs_thd_min)
         fac_slop_driv = Sat_Sub_U16(fac_slop_driv, c_fac_slop_driv_dec);
     else if (vs > c_vs_thd_max)

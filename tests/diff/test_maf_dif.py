@@ -48,7 +48,7 @@ def inputs(rng):
          ram("maf_dif_diag_ch_int_1"): l32(integ()), ram("maf_dif_diag_ch_int_2"): l32(integ()),
          ram("nr_seg_ctr_maf_dif_diag_ch_1"): w(rng.choice((nseg, nseg + 1, rng.getrandbits(16)))),
          ram("nr_seg_ctr_maf_dif_diag_ch_2"): w(rng.choice((0xFFFF, nseg, nseg + 1, rng.getrandbits(16)))),
-         ram("n_32"): b(rng.getrandbits(8)), ram("n_C93C"): w(rng.getrandbits(16)),
+         ram("n_32"): b(rng.getrandbits(8)), ram("n_eng"): w(rng.getrandbits(16)),
          ram("state_cfa"): b(rng.getrandbits(8)), ram("tq_loss_ecf"): w(rng.getrandbits(16)),
          ram("tqi_req_tra"): w(rng.getrandbits(16)), ram("fac_ch_red"): b(rng.getrandbits(8)),
          ram("tq_add_ch"): w(rng.getrandbits(16)), ram("n_dif"): w(rng.getrandbits(16)),

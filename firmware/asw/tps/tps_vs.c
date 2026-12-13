@@ -109,7 +109,7 @@ void Acq_TPS_Mes_Mon(void)
     }
     ZS_U8(tps_mes_prev) = tps_mes;
     _putbit(TST(DET, 4) || TST(lv_amp_ad_rst, 13) || TST(lv_err_maf_tps_ratio_2, 1) || TST(DET, 10), DET, 5);
-    Get_IP_Word_Y_Axis(CAL_AT(ldp_n_ip_maf_max_isa), n_C93C);
+    Get_IP_Word_Y_Axis(CAL_AT(ldp_n_ip_maf_max_isa), n_eng);
     maf_tps_diag = Sat_Sub_U16(maf_kgh, Mul_U16_Hi(Get_IP_Word_2D_Table(CAL_AT(ip_maf_max_isa__n)), opg_av_isa));
     if (TST(lv_amp_ad_rst, 11)) {
         tps_sub_diag = c_tps_sub_diag;
@@ -260,7 +260,7 @@ void Calc_VS_ConfLearn(void)
             if (old != 0)
                 DIAG_T = 0;
             if (TST(lv_ecu_stat, 11) && !TST(lv_ct, 0) && !TST(lv_iga_tra_knk, 13) && tco > c_tco_vs_min_diag
-                && Sat_Sub_U16(n_max_thd, c_n_vs_max_hys_diag) > n_C93C
+                && Sat_Sub_U16(n_max_thd, c_n_vs_max_hys_diag) > n_eng
                 && ((CONF10 && ZS_U8(maf_word_byte_1_) >= c_maf_vs_min_diag_at && n_32 >= c_n_vs_min_diag_at)
                     || (!CONF10 && ZS_U8(maf_word_byte_1_) >= c_maf_vs_min_diag && n_32 >= c_n_vs_min_diag))) {
                 _putbit(1, lv_cdn_diag_vs_plaus, 1);
@@ -286,7 +286,7 @@ void Calc_VS_ConfLearn(void)
     if (TST(lv_cdn_diag_vs_plaus, 1))
         _putbit(1, lv_cdn_diag_vs_plaus, 0);
     if (!CONF10 && !(lv_cam_err & 0x01A0) && vs != 0)
-        crk_vs_n_ratio_osc = MulDiv_U16_Round_Sat((unsigned)vs << 8, 0x13EC, n_C93C) >> 8;
+        crk_vs_n_ratio_osc = MulDiv_U16_Round_Sat((unsigned)vs << 8, 0x13EC, n_eng) >> 8;
     else
         crk_vs_n_ratio_osc = 0;
 }

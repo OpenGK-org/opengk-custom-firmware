@@ -13,7 +13,7 @@ from difftest import Case                                      # noqa: E402
 
 REF = "1e521a8"     # last commit with the assembly version
 
-WORDS = ("tqi_n_max", "n_C93C", "n_pred_max_lim", "n_max_thd", "n_dif_max_lim",
+WORDS = ("tqi_n_max", "n_eng", "n_pred_max_lim", "n_max_thd", "n_dif_max_lim",
          "tq_n_max_dif_p", "tqi_req_tra", "tqi_n_max_ref", "g_c5b6", "tq_n_max_inp_i",
          "tqi_n_max_1", "tq_n_max_dif_i_hi", "tq_n_max_dif_i", "tqi_av", "tqi_n_max_2", "tps_av",
          "lv_act_cle_slv_ivvt", "abs_def")
@@ -31,7 +31,7 @@ def inputs(rng):
     if rng.random() < 0.5:      # speed near the limit
         t = rng.randrange(0x1000, 0xF000)
         v[ram("n_max_thd")] = t.to_bytes(2, "little")
-        v[ram("n_C93C")] = (t + rng.randrange(-300, 300)).to_bytes(2, "little")
+        v[ram("n_eng")] = (t + rng.randrange(-300, 300)).to_bytes(2, "little")
     c = {}
     for n in ("c_add_n_max_fcut", "c_crlc_n_grd_fil_1", "c_crlc_n_grd_fil_2",
               "c_tqi_max_pas", "c_tqi_n_max_inc"):

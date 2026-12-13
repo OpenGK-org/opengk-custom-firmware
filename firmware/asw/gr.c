@@ -59,14 +59,14 @@ void DriveTrain_Engaged(void)
     }
 
     /* the speed rising after a shift (bit 10), from its start (bit 11) */
-    if (pv_av == 0 && vs > c_vs_n_rise_gear_shift && n_C93C > c_n_rise_gear_shift && TST(lv_ch, 6)) {
+    if (pv_av == 0 && vs > c_vs_n_rise_gear_shift && n_eng > c_n_rise_gear_shift && TST(lv_ch, 6)) {
         if (TST(lv_ch, 11)) {
-            n_gear_shift_beg = n_C93C;
+            n_gear_shift_beg = n_eng;
             _putbit(0, lv_ch, 11);
             t_n_rise_gear_shift = c_t_n_rise_gear_shift;
         }
         if (Sat_Add_U16_FFFF(n_gear_shift_beg,
-                             Get_IP_Word_3D_Table_DWord_XByte_YWord(IP3D(0x495A), maf_word, gear)) < n_C93C &&
+                             Get_IP_Word_3D_Table_DWord_XByte_YWord(IP3D(0x495A), maf_word, gear)) < n_eng &&
             t_n_rise_gear_shift != 0) {
             _putbit(1, lv_ch, 10);
             _putbit(1, lv_ch, 11);
@@ -92,7 +92,7 @@ void DriveTrain_Engaged(void)
         }
     } else if (TST(lv_ch, 6)) {                 /* engaged: open on a shift */
         int open = B(gr_mt_prev) != 0 && gr_mt != B(gr_mt_prev) &&
-                   (((unsigned)c_n_32_gr_max << 5) < n_C93C || tqi_req_driv < c_tqi_req_driv_gr_min);
+                   (((unsigned)c_n_32_gr_max << 5) < n_eng || tqi_req_driv < c_tqi_req_driv_gr_min);
 
         if (!open && pv_av < c_pv_av_dt_close_max) {
             r = Abs_S16(n_dif_ref_lpf_aj);
@@ -240,7 +240,7 @@ void GearRatio_Detect(void)
         gr_mt = 0;
         B(gr_sub_prev) = 0;
         gr_sub = 0;
-    } else if ((n_vs_ratio = Div_Frac_U16_Q16(n_C93C >> 1, vs_word)) == 0xFFFF) {
+    } else if ((n_vs_ratio = Div_Frac_U16_Q16(n_eng >> 1, vs_word)) == 0xFFFF) {
         n_vs_ratio_fil = 0xFFFF;
         gr_mt = 0;
         B(gr_sub_prev) = 0;

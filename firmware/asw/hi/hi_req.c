@@ -69,7 +69,7 @@ void Set_Out_FuelReq_3(void)
     Call_CanPurge_Calc_PWM_Prs();
     Calc_Cat_Diag_Inhibit();
     Reset_ign_mpl_crk_max();
-    Calc_IGA_ST_FF28();
+    Calc_IGA_St_Map();
     Calc_IGA_Av();
     Set_iga_sp();
     Set_iga_bas_amp_cor();
@@ -99,7 +99,7 @@ void Set_Out_FuelReq_3(void)
     ZS_U8(dly_igc_diag) = 0x14;
     Call_Calc_TPS_PWM();
     Calc_TPS_ErrSubst();
-    Calc_Fac_WF_VO_Fdout_B95A();
+    Init_WF_VO();
     Calc_WallFilm_Seg();
     ZS_U16(tmr_trt) = 0x168;
     ZS_U16(tmr_obd_sys_flags) = 1;

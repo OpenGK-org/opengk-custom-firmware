@@ -21,7 +21,7 @@ void Calc_TI_Pos_WallFilm(void) __asm__("CALC_TI_POS_WALLFILM");
 /* ti_vo.c */
 void Calc_Fac_WF_VO(void) __asm__("CALC_FAC_WF_VO");
 void Calc_FAC_WF_VO_Fdout(void) __asm__("CALC_FAC_WF_VO_FDOUT");
-void Calc_Fac_WF_VO_Fdout_B95A(void) __asm__("CALC_FAC_WF_VO_FDOUT_B95A");
+void Init_WF_VO(void) __asm__("INIT_WF_VO");
 void WallFilm_VO_Comp(void) __asm__("WALLFILM_VO_COMP");
 
 #endif

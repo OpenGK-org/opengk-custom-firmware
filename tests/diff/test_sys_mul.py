@@ -249,7 +249,7 @@ TESTS = [
     Case("Mul_Q8_U8", mul((0x100, 0x10000)), returns=B, runs=N),
     Case("MulDiv_S16_Sat_v2", muldiv(signed_a=True, signed_b=True, signed_c=True), returns=W, runs=NM),
     Case("Mul_Frac_U16_Sat", mul((0x1000000,)), returns=W, runs=N),
-    Case("Mul_S16_Hi_EAA0", mul((0x10000, 0x40000000), signed_a=True), returns=W, runs=N),
+    Case("Mul_S16_Hi_2", mul((0x10000, 0x40000000), signed_a=True), returns=W, runs=N),
     Case("Mul_Frac_Sat_x2", mul((0x800000, 0x1000000)), returns=W, runs=N),
     Case("Read_MD_Signed", mul((0x100, 0x1000000), signed_a=True), returns=W, runs=N),
     Case("MulAdd_U32_Sat", dword_times(32), returns=D, runs=NM),

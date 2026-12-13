@@ -150,7 +150,7 @@ unsigned Mul_S8_Q7_Sat(unsigned a, unsigned b) __asm__("MUL_S8_Q7_SAT");
 unsigned Mul_Q8_U8(unsigned a, unsigned b) __asm__("MUL_Q8_U8");
 int MulDiv_S16_Sat_v2(int a, int b, int c) __asm__("MULDIV_S16_SAT_V2");
 unsigned Mul_Frac_U16_Sat(unsigned a, unsigned b) __asm__("MUL_FRAC_U16_SAT");
-int Mul_S16_Hi_EAA0(int a, unsigned b) __asm__("MUL_S16_HI_EAA0");
+int Mul_S16_Hi_2(int a, unsigned b) __asm__("MUL_S16_HI_2");
 unsigned Mul_Frac_Sat_x2(unsigned a, unsigned b) __asm__("MUL_FRAC_SAT_X2");
 int Read_MD_Signed(int a, unsigned b) __asm__("READ_MD_SIGNED");
 unsigned long MulAdd_U32_Sat(unsigned long x, unsigned c) __asm__("MULADD_U32_SAT");

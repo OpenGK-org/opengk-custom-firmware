@@ -55,7 +55,7 @@ def inputs(rng):
          ram("tco"): b(rng.getrandbits(8)), ram("t_ast"): w(rng.getrandbits(16)),
          ram("tq_add_ch"): w(sword(rng)), ram("st_isc_req"): w(sword(rng)),
          ram("n_grd_fil_isc_act_ast"): b(rng.choice((0, 1, 0xFF, rng.getrandbits(8)))),
-         ram("n_sp_is"): w(rng.getrandbits(16)), ram("n_C93C"): w(rng.getrandbits(16)),
+         ram("n_sp_is"): w(rng.getrandbits(16)), ram("n_eng"): w(rng.getrandbits(16)),
          ram("t_dly_isc_act_pu"): w(rng.choice((0, 1, 2, rng.getrandbits(16)))),
          ram("vs"): b(rng.choice((0, rng.getrandbits(8)))), ram("n_dif"): w(sword(rng)),
          ram("tq_add_is_bol"): w(sword(rng)), ram("tqi_req_tra"): w(rng.getrandbits(16)),

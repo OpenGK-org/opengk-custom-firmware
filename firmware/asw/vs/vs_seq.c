@@ -141,7 +141,7 @@ void EngSpeedLimit_Coord(void)
     }
     /* the speed ratio */
     vs_ratio = Div_Frac_U16_Q16((unsigned)U8(vs_max) << 3, (unsigned)vs << 8);
-    n_max_vs_max = Mul_Shift_U16_Sat32(n_C93C, vs_ratio, 11);
+    n_max_vs_max = Mul_Shift_U16_Sat32(n_eng, vs_ratio, 11);
     if (n_max_vs_max > 0x1FE0)
         n_max_vs_max = 0x1FE0;
     if (vs_ratio <= 0x7FF) {

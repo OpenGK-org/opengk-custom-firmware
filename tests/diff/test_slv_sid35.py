@@ -27,7 +27,7 @@ def near(rng, v):
 
 
 def iga(rng):
-    return {ram("n_C93C"): rng.getrandbits(16), ram("tco"): bytes([rng.getrandbits(8)]),
+    return {ram("n_eng"): rng.getrandbits(16), ram("tco"): bytes([rng.getrandbits(8)]),
             ram("lv_pl"): flag(rng, 4, 0.7)}
 
 
@@ -44,7 +44,7 @@ def lamb(rng):
 
 
 TESTS = [
-    Case("Calc_IGA_ST_FF28", iga, returns=(), runs=1500),
+    Case("Calc_IGA_St_Map", iga, returns=(), runs=1500),
     Case("Calc_IGA_St", iga, returns=(), runs=1500),
     Case("Set_lv_diag_trip_avl_ivvt", trip, returns=(), runs=2000),
     Case("Calc_maf_sp", returns=(), runs=100),

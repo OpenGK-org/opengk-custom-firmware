@@ -71,7 +71,7 @@ void Calc_MAF_MMV_Dly(void)
     int steady;
 
     if (!TST(obd_sf, 13)) {
-        n_mmv_dly = n_C93C;
+        n_mmv_dly = n_eng;
         maf_mmv_dly = maf_word;
         lam_bank_1_lam_dly_lam_mv_mmv_dly = lam_bank_1_lam_up_lam_mv;
         return;
@@ -91,7 +91,7 @@ void Calc_MAF_MMV_Dly(void)
 
     /* engine speed and air mass, the same way (bit 7) */
     if (!TST(lv_cam_ad_di_ivvt, 9)) {
-        n_mmv_dly = Interp_U16(n_mmv_dly, n_C93C, c_n_crlc_dly);
+        n_mmv_dly = Interp_U16(n_mmv_dly, n_eng, c_n_crlc_dly);
         maf_mmv_dly = Interp_U16(maf_mmv_dly, maf_word, c_maf_crlc_dly);
         if (Abs_Diff_U16(maf_word, maf_mmv_dly) < c_maf_dyw_dly) {
             _putbit(1, lv_cam_ad_di_ivvt, 7);
@@ -99,8 +99,8 @@ void Calc_MAF_MMV_Dly(void)
             maf_mmv_dly = maf_word;
             _putbit(0, lv_cam_ad_di_ivvt, 7);
         }
-        if (Abs_Diff_U16(n_C93C, n_mmv_dly) >= c_n_dyw_dly) {
-            n_mmv_dly = n_C93C;
+        if (Abs_Diff_U16(n_eng, n_mmv_dly) >= c_n_dyw_dly) {
+            n_mmv_dly = n_eng;
             _putbit(0, lv_cam_ad_di_ivvt, 7);
         }
     }

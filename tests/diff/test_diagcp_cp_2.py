@@ -26,7 +26,7 @@ def inputs(rng):
          ram("cp_vsdiag_lim"): rng.getrandbits(16).to_bytes(2, "little")}
     for n in ("diagcp_vol", "tam"):
         v[ram(n)] = bytes([rng.getrandbits(8)])
-    for n in ("amp", "cl_mmv_norm_purge_end", "cl_mmv", "maf_cps_dly", "n_C93C", "lv_act_diagcps",
+    for n in ("amp", "cl_mmv_norm_purge_end", "cl_mmv", "maf_cps_dly", "n_eng", "lv_act_diagcps",
               "lv_fcut_fast"):
         v[ram(n)] = rng.getrandbits(16).to_bytes(2, "little")
     c = {}

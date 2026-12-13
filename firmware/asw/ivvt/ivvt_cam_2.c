@@ -14,8 +14,8 @@
 #define add_pl  ZS_U16(cam_sp_add_ch_pl_ivvt_in)    /* the additive at part load */
 #define state   ZS_U16(state_ivvt)      /* (read as a word, as the assembly does) */
 
-#define IP_PV_MIN    IP2D(0x47B6)       /* over n_C93C, not interpolated */
-#define IP_FAC_PL    IP3D(0x47AA)       /* over n_C93C, maf_ivvt */
+#define IP_PV_MIN    IP2D(0x47B6)       /* over n_eng, not interpolated */
+#define IP_FAC_PL    IP3D(0x47AA)       /* over n_eng, maf_ivvt */
 
 void Calc_Cam_Sp_Add(void)
 {
@@ -55,10 +55,10 @@ void Calc_Cam_Sp_Add_2(void)
         v = 0;
     } else if (lv_cdn_diag_maf_dif_ch_int & BIT(14)) {
         v = (int)add_is;
-    } else if ((unsigned char)Get_Byte_2D_Table_DWord_YWord(IP_PV_MIN, n_C93C) < pv_av) {
+    } else if ((unsigned char)Get_Byte_2D_Table_DWord_YWord(IP_PV_MIN, n_eng) < pv_av) {
         v = 0;
     } else {
-        f = Get_IP_Byte_3D_Table_DWord_XWord_YWord(IP_FAC_PL, n_C93C, maf_ivvt);
+        f = Get_IP_Byte_3D_Table_DWord_XWord_YWord(IP_FAC_PL, n_eng, maf_ivvt);
         if (inh)
             return;
         v = Read_MD_Signed((int)add_pl, f);

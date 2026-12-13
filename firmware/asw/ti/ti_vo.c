@@ -35,7 +35,7 @@ static void clear_delays(void)
     }
 }
 
-void Calc_Fac_WF_VO_Fdout_B95A(void)
+void Init_WF_VO(void)
 {
     fac_wf_vo_fdout = 0x80;
     _putbit(0, carb, 6);

@@ -56,7 +56,7 @@ void Calc_AntiJerk_Filt(void)
         return;
     }
     if (TST(aj, 2)) {
-        n_ref_aj_sword_1_ = n_C93C;
+        n_ref_aj_sword_1_ = n_eng;
         S16(n_ref_aj_lo) = 0;
         n_dif_ref_aj = 0;
         S16(n_dif_ref_aj_x1) = 0;
@@ -78,7 +78,7 @@ void Calc_AntiJerk_Filt(void)
 
         S16(n_dif_ref_aj_x2) = S16(n_dif_ref_aj_x1);
         S16(n_dif_ref_aj_x1) = n_dif_ref_aj;
-        inter = Sat_Sub_S16_Min(n_ref_aj_sword_1_, n_C93C);
+        inter = Sat_Sub_S16_Min(n_ref_aj_sword_1_, n_eng);
         n_dif_ref_aj_inter = inter;
         n_dif_ref_aj = inter > 0x1FF ? 0x1FF : inter < -0x200 ? -0x200 : inter;
 
@@ -137,8 +137,8 @@ void Calc_Act_AJ(void)
         case 4: mode = TST(lv_cdn_diag_vs_plaus, 5); break;
         default: mode = 0; break;
         }
-        _putbit(!TST(aj, 5) && !TST(aj, 3) && !TST(lv_dc_rbm, 10) && n_C93C < c_n_thd_max_aj &&
-                n_C93C > c_n_thd_min_aj && mode != 0, aj, 4);
+        _putbit(!TST(aj, 5) && !TST(aj, 3) && !TST(lv_dc_rbm, 10) && n_eng < c_n_thd_max_aj &&
+                n_eng > c_n_thd_min_aj && mode != 0, aj, 4);
     }
 
     if (ZS_U8(aj_act_max_end) != 0 || !TST(aj, 4)) {

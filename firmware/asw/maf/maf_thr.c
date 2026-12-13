@@ -32,14 +32,14 @@ void Reset_ar_red_bas_thr_ivs(void)
 
 void Reset_ar_red_bas_thr(void)
 {
-    ar_red_bas_thr = Get_IP_Word_3D_Table_DWord_XWord_YWord(IP_AR_RED_THR, tps_seg, n_C93C);
-    ar_red_bas_isa = Get_IP_Word_3D_Table_DWord_XWord_YWord(IP_AR_RED_ISA, opg_av_isa, n_C93C);
+    ar_red_bas_thr = Get_IP_Word_3D_Table_DWord_XWord_YWord(IP_AR_RED_THR, tps_seg, n_eng);
+    ar_red_bas_isa = Get_IP_Word_3D_Table_DWord_XWord_YWord(IP_AR_RED_ISA, opg_av_isa, n_eng);
     ar_red_bas = Sat_Add_U16_FFFF(ar_red_bas_thr, ar_red_bas_isa);
 }
 
 void Calc_AR_Red_Bas_Thr(void)
 {
-    ar_red_bas_thr_ivs = Get_IP_Word_3D_Table_DWord_XWord_YWord(IP_AR_RED_THR, tps_av, n_C93C);
+    ar_red_bas_thr_ivs = Get_IP_Word_3D_Table_DWord_XWord_YWord(IP_AR_RED_THR, tps_av, n_eng);
 }
 
 void Reset_MAF_Min_Max(void)
@@ -64,8 +64,8 @@ void Acq_MAF_Mes(void)
     Calc_MAF_Kgh_Fac();
     ZS_U16(maf_kgh_mes_sam) = maf_kgh_mes;
     maf_kgh_mes = Mul_Frac_Sat_x2(maf_kgh_mes_bas, maf_kgh_mes_fac);
-    maf_mes = MulDiv_U16_Round_Sat(maf_kgh_mes, 0xC000, n_C93C << 2);
-    maf_puls = MulDiv_U16_Round_Sat(maf_max - maf_min, 0xC000, n_C93C << 2);
+    maf_mes = MulDiv_U16_Round_Sat(maf_kgh_mes, 0xC000, n_eng << 2);
+    maf_puls = MulDiv_U16_Round_Sat(maf_max - maf_min, 0xC000, n_eng << 2);
     maf_min = 0xFFFF;
     maf_max = 0;
 }

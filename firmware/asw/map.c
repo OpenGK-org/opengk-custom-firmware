@@ -73,7 +73,7 @@ void _near Acq_AMP_Mes(void)
 /* the cylinder flow per stroke at map */
 static unsigned per_stroke(unsigned m)
 {
-    return MulDiv_U16_Round_Sat(m, 0xC000, n_C93C << 2);
+    return MulDiv_U16_Round_Sat(m, 0xC000, n_eng << 2);
 }
 
 /* The cylinder, EGR and throttle flows at the modelled pressure, the
@@ -117,6 +117,6 @@ void _near Calc_AirCharge_Model(void)
     map_pred = t;
     map_fg_pred = t - map_egr_pred;
     maf_pred_kgh = Mul_Shift_S16(Sat_Add_S16(map_drv1, drv1_z), Mul_U16_Hi(eff_vol_slop, f), 11);
-    maf_pred = MulDiv_Round_S16(0xC000, maf_pred_kgh, n_C93C << 2);
+    maf_pred = MulDiv_Round_S16(0xC000, maf_pred_kgh, n_eng << 2);
     OGK_EstimateBoost();
 }

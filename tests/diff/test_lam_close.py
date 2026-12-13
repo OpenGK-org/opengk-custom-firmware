@@ -97,7 +97,7 @@ def inputs(rng):
             v[ram(n)] = w(int.from_bytes(v[ram(n)], "little") & ~bit)
     # the speed and air mass around the adaptation's ranges
     nn, mm = rng.getrandbits(16), rng.getrandbits(16)
-    v[ram("n_C93C")] = w(nn)
+    v[ram("n_eng")] = w(nn)
     v[ram("maf_word")] = w(mm)
     for k in ("c_ti_n_ad_add_max", "c_ti_n_ad_fac_max", "c_ti_n_ad_fac_min"):
         c[cal(k)] = w(rng.choice((near(rng, nn, 1), rng.getrandbits(16))))

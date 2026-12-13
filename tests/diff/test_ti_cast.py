@@ -37,7 +37,7 @@ def inputs(rng):
          ram("cycnr_st_ast"): w(rng.getrandbits(16)), ram("tco_eng_start"): b(rng.getrandbits(8)),
          ram("maf_as_base"): b(rng.getrandbits(8)),
          ram("maf_wf_init"): w(rng.choice((0xFFFF, 0xFFFE, 0, rng.getrandbits(16)))),
-         ram("n_C93C"): w(rng.getrandbits(16)), ram("maf_word"): w(rng.getrandbits(16)),
+         ram("n_eng"): w(rng.getrandbits(16)), ram("maf_word"): w(rng.getrandbits(16)),
          ram("ti_cor_ivvt"): b(rng.getrandbits(8)),
          "cal": {cal("c_ti_min"): w(rng.getrandbits(rng.choice((8, 12, 16)))),
                  cal("lc_ena_vo_cor_pl"): b(rng.choice((0, 1))), cal("c_ti_fac"): w(rng.getrandbits(16))}}

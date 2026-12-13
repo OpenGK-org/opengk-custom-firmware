@@ -374,7 +374,7 @@ static void tx_torque_frame(void)
     TXB(0) = (unsigned char)SCR;
     U8(tqi_acor_can) = tx_torque((int)U16(tqi_av));
     TXB(1) = U8(tqi_acor_can);
-    v = U16(n_C93C) > 0x3FFF ? 0xFFFF : U16(n_C93C) << 2;
+    v = U16(n_eng) > 0x3FFF ? 0xFFFF : U16(n_eng) << 2;
     U8(can1_tx_b2) = (unsigned char)v;
     TXB(3) = (unsigned char)(v >> 8);
     U8(tqi_can) = tx_torque((int)U16(tqi_av_ems));

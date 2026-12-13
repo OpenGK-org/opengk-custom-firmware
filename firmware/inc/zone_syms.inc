@@ -1939,7 +1939,7 @@ fac_mtv                      EQU  0C936H
 t_mtv_hold                   EQU  0C938H
 t_mtv_operate                EQU  0C93AH
 ;@a2l MEASUREMENT UWORD conv=cv_rpm_3 fmt=4.0 name=n
-n_C93C                       EQU  0C93CH
+n_eng                        EQU  0C93CH
 ;@a2l MEASUREMENT UWORD conv=cv_ms fmt=7.3
 t_seg_av                     EQU  0C93EH
 t_seg_rev                    EQU  0C948H

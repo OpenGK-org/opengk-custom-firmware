@@ -28,7 +28,7 @@ def b(rng):
 def inputs(rng):
     v = {}
     for n in ("maf_kgh_mes", "tps_grd_sam", "tps_seg", "maf_max_tot", "maf_cyl_stk", "maf_mes", "maf_mdl_dif",
-              "ar_red_dif_rel", "n_C93C", "n_sp_is", "tps_av", "sum_maf_tps_plaus_diag_1",
+              "ar_red_dif_rel", "n_eng", "n_sp_is", "tps_av", "sum_maf_tps_plaus_diag_1",
               "sum_maf_tps_plaus_diag_2", "lam_bank_1_lam_up_ti_lam"):
         v[ram(n)] = w(rng)
     for n in ("n_32", "res_isa_2", "res_isa_1", "obd_ff_ctl", "dtc_abc_maf", "tps_mes", "ctr_cycnr_opg_lim_isa", "tco"):

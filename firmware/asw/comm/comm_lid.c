@@ -115,8 +115,8 @@ void KWP_SID21_ResolveLID_Descriptor(unsigned char lid)
         IDS(kwp_lid2_id1, kwp_lid2_id2, kwp_lid2_id3, kwp_lid2_id4,
             c_sd_2_b_1, c_sd_2_b_2, c_sd_2_b_3, c_sd_2_b_4);
         U16(kwp_m_maf_kgh) = Mul_Shift_U16_Sat(maf_kgh_mes, 10, 5);
-        U16(kwp_m_maf_max) = Mul_Shift_U16_Sat(MULT(maf_max_cor, n_C93C << 2, 0xC000), 10, 5);
-        U16(kwp_m_maf_min) = Mul_Shift_U16_Sat(MULT(maf_min_cor, n_C93C << 2, 0xC000), 10, 5);
+        U16(kwp_m_maf_max) = Mul_Shift_U16_Sat(MULT(maf_max_cor, n_eng << 2, 0xC000), 10, 5);
+        U16(kwp_m_maf_min) = Mul_Shift_U16_Sat(MULT(maf_min_cor, n_eng << 2, 0xC000), 10, 5);
         U16(kwp_m_map) = MULT(map, 0x100, 0x78);
         U16(kwp_m_maf_load) = MULT((unsigned char)MAF_Load_U8(maf_mes), 0x32, 3);
         U16(kwp_m_tps) = MULT(tps_ad_mmv_is, 0x400, 0x3FF);
@@ -137,7 +137,7 @@ void KWP_SID21_ResolveLID_Descriptor(unsigned char lid)
         U8(kwp_m_lam_dly) = Sat_S8(Div_Q16_Round(lam_bank_1_lam_dly_t_lam_dly, 0x200));
         U8(kwp_m_n_sp_is) = Sat_HiByte_ff(n_sp_is / 10U);
         U16(kwp_m_maf_isa) = maf_ratio_isa >> 1;
-        U16(kwp_m_rpm_w) = n_C93C << 2;
+        U16(kwp_m_rpm_w) = n_eng << 2;
         U8(kwp_m_toil) = Sat_HiByte_ff(MULT((unsigned char)Sat_Add_U8(toil, 8), 4, 3));
         U16(kwp_m_knk_lvl) = MULT(toil_mdl_byte_3_ * 20U + 0x1237, 0x20, 0x0F);
         U8(kwp_m_iga_cyl1) = iga(iga_av_0);
@@ -224,7 +224,7 @@ void KWP_SID21_ResolveLID_Descriptor(unsigned char lid)
         BYTE(kwp_lidf1_stat1, v);
         U16(kwp_m_maf_kgh) = Div_U32_U16_Round((unsigned long)maf_kgh * 0x4FFFU, 0xFFFF);
         U8(kwp_m_pv_av) = pv_av;
-        U16(kwp_m_rpm_w) = Mul_U16_Sat16(n_C93C, 4);
+        U16(kwp_m_rpm_w) = Mul_U16_Sat16(n_eng, 4);
         U8(kwp_m_vbat) = Sat_HiByte_ff(Div_U32_U16_Round((unsigned long)vb * 0xFFU, 0xAB));
         U16(kwp_m_cppwm2) = Div_U32_U16_Round((unsigned long)cppwm * 0xFFFFU, 0x7DD3);
         ti_cyls();

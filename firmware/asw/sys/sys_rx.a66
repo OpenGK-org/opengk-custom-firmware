@@ -11,10 +11,6 @@ PUBLIC  SMARTRA_tx_cksum, SMARTRA_tx_to_rx
 S_SYS_RX SECTION CODE
 
 ; ======== SMARTRA_tx_cksum  (@0xa85f0) ========
-        ; ------------------------------------------------------------
-        ; SMARTRA RX ISR per-phase handler. Reached via jmpi [r0] @0x0a8556 (RAM jump table @0x64be). S0RBUF
-        ; 0xFEB2=in, S0TBUF 0xFEB0=out, frame buf 0xc51b, sub-phase 0xf5b8/0xf5ba.
-        ; ------------------------------------------------------------
 SMARTRA_tx_cksum:
         MOVB S0TBUF,smartra_frame_cksum
         MOV smartra_byte_timer,ZEROS
@@ -23,10 +19,6 @@ SMARTRA_tx_cksum:
         JMPA cc_UC,SMARTRA_isr_epilogue
 
 ; ======== SMARTRA_tx_to_rx  (@0xa8602) ========
-        ; ------------------------------------------------------------
-        ; SMARTRA RX ISR per-phase handler. Reached via jmpi [r0] @0x0a8556 (RAM jump table @0x64be). S0RBUF
-        ; 0xFEB2=in, S0TBUF 0xFEB0=out, frame buf 0xc51b, sub-phase 0xf5b8/0xf5ba.
-        ; ------------------------------------------------------------
 SMARTRA_tx_to_rx:
         MOVB RL0,#05H
         MOVB smartra_comms_phase,RL0
@@ -38,7 +30,7 @@ SMARTRA_tx_to_rx:
 ; ======== SMARTRA_rx_sync  (@0xa8614) ========
 SMARTRA_rx_sync:
         MOV R0,smartra_byte_timer
-        CMP R0,#DATA16 0025BH                   ; inter-byte timeout: timer > 0x25b -> set fd5c.14 (timeout)
+        CMP R0,#DATA16 0025BH                   ; the echo later than 25BH: smartra_comms_status bit 14
         JMPR cc_UGT,L_A8648
         CMP R0,#00H
         JMPR cc_C,L_A8648

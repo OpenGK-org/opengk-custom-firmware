@@ -8,12 +8,12 @@
 #include "bits.h"
 
 /* the maps and curves (descriptors in page 28H) */
-#define IP_OPG_ST_ABS   IP3D(0x4804)    /* over n_C93C, tco: with abs_def bit 4 */
+#define IP_OPG_ST_ABS   IP3D(0x4804)    /* over n_eng, tco: with abs_def bit 4 */
 #define IP_OPG_ST       IP3D(0x4810)    /* the same without */
-#define IP_FAC_AMP      IP3D(0x482C)    /* over n_C93C, amp */
+#define IP_FAC_AMP      IP3D(0x482C)    /* over n_eng, amp */
 #define IP_FAC_TIA      IP2D(0x4824)    /* over tia */
 #define IP_OPG_PV       IP2D(0x481C)    /* over pv_av */
-#define IP_OPG_SP_ST    IP3D(0x4838)    /* over n_C93C, opg_rel_st */
+#define IP_OPG_SP_ST    IP3D(0x4838)    /* over n_eng, opg_rel_st */
 
 void Set_opg_sp_st_isa(void)
 {
@@ -31,10 +31,10 @@ void Calc_ISA_Opening_Start(void)
     if (!(lv_pl & BIT(4)))
         return;
     o = Get_IP_Word_3D_Table_DWord_XByte_YWord((abs_def & BIT(4)) ? IP_OPG_ST_ABS : IP_OPG_ST,
-                                               n_C93C, tco);
-    f_amp = Get_IP_Byte_3D_Table_DWord_XWord_YWord(IP_FAC_AMP, n_C93C, amp);
+                                               n_eng, tco);
+    f_amp = Get_IP_Byte_3D_Table_DWord_XWord_YWord(IP_FAC_AMP, n_eng, amp);
     f_tia = Get_IP_Byte_2D_Table_DWord_YByte(IP_FAC_TIA, tia);
     o = Sat_Add_U16_FFFF(o, Get_IP_Word_2D_Table_DWord_YByte(IP_OPG_PV, pv_av));
     opg_rel_st = Mul_Frac_Sat_x2(Mul_Frac_Sat_x2(o, f_tia), f_amp);
-    opg_sp_st_isa = Get_IP_Word_3D_Table_DWord_XWord_YWord(IP_OPG_SP_ST, n_C93C, opg_rel_st);
+    opg_sp_st_isa = Get_IP_Word_3D_Table_DWord_XWord_YWord(IP_OPG_SP_ST, n_eng, opg_rel_st);
 }

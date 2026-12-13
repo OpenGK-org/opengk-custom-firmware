@@ -560,7 +560,7 @@ void _near CCP_Get_DAQ_Size(void)
         U8(ccp_dto_3) = 0;
     } else {
         LIST(k) = 0;
-        Advance_Buffer_Ptr((unsigned char *)ODT_BASE(k), ODT_N(k), ODT_FIRST(k));
+        CCP_ODT_Init((unsigned char *)ODT_BASE(k), ODT_N(k), ODT_FIRST(k));
         U16(ccp_daq_size_msk) |= 1U << k;
         U8(ccp_dto_3) = ODT_N(k);
         U8(ccp_dto_4) = ODT_FIRST(k);

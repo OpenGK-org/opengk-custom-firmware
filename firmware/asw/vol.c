@@ -101,7 +101,7 @@ void Calc_Prs_Up_Thr(void)
         eff_vol_cor_mmv = eff_vol_cor;
     }
 
-    Get_IP_Word_Y_Axis(CAL_AT(ldpm_n_eff_vol), n_C93C);
+    Get_IP_Word_Y_Axis(CAL_AT(ldpm_n_eff_vol), n_eng);
     Get_IP_Word_X_Axis(CAL_AT(ldpm_vo__eff_vol), vo);
     ofs = Get_IP_Word_3D_Table(CAL_AT(ip_eff_vol_ofs__n__vo));
     slop = Get_IP_Word_3D_Table(CAL_AT(ip_eff_vol_slop__n__vo));

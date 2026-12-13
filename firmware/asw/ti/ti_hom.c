@@ -189,7 +189,7 @@ void Calc_TI_Inj_SOI_EOI(void)
         } else {
             ti = tib;
             lam_bank_1_lam_up_ti_ad_add_mmv_rel =
-                Clamp_S16_SignedLimit(MulDiv_Round_S16(c_ti_n_ad_add_max, ti_co_is, n_C93C), c_ti_ad_add_max);
+                Clamp_S16_SignedLimit(MulDiv_Round_S16(c_ti_n_ad_add_max, ti_co_is, n_eng), c_ti_ad_add_max);
         }
         ti = Sat_Add_S16_v2(ti, lam_bank_1_lam_up_ti_ad_add_mmv_rel);
         ti = Mul_Shift_U16_Sat32(ti, ti_fac_cor, 12);

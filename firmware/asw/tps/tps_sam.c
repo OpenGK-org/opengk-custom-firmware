@@ -108,7 +108,7 @@ void Calc_TPS_GRD_SAM(void)
         unsigned char fl;
 
         /* full load (bit 6, with hysteresis) and its release (bit 2) */
-        Get_Word_Y_Axis(CAL_AT(sstm_n_2_3), n_C93C);
+        Get_Word_Y_Axis(CAL_AT(sstm_n_2_3), n_eng);
         fl = (unsigned char)Read_Byte_Far(CAL_AT(id_tps_fl__n));
         if (fl <= tps) {
             if (!TST(det, 6)) {

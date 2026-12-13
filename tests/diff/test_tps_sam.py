@@ -26,7 +26,7 @@ def inputs(rng):
     for n in ("tps_sam_1", "tps_sam_2", "tps_sam_3", "tps_sam_4", "tps_mes_diag", "tps_sub_diag"):
         v[ram(n)] = bytes([b(rng, t)])
     v[ram("n_32")] = bytes([b(rng)])
-    for n in ("tps_ad_mmv_is", "adc_tps", "tps_av", "n_C93C", "lam_bank_1_lam_up_lam_up_carrier"):
+    for n in ("tps_ad_mmv_is", "adc_tps", "tps_av", "n_eng", "lam_bank_1_lam_up_lam_up_carrier"):
         v[ram(n)] = rng.getrandbits(16).to_bytes(2, "little")
     for n in ("lv_err_tps_det", "lv_ct", "lv_conf_mis"):
         v[ram(n)] = rng.getrandbits(16).to_bytes(2, "little")

@@ -28,7 +28,7 @@ def inputs(rng):
         v[ram(p + "_cnt")] = cnt.to_bytes(2, "little")
         v[ram(p + "_lo")] = (s & 0xFFFF).to_bytes(2, "little")
         v[ram(p + "_hi")] = (s >> 16).to_bytes(2, "little")
-    for n in ("maf_max", "maf_min", "maf_puls", "maf_dif", "n_C93C", "tps_seg", "tps_av", "opg_av_isa"):
+    for n in ("maf_max", "maf_min", "maf_puls", "maf_dif", "n_eng", "tps_seg", "tps_av", "opg_av_isa"):
         v[ram(n)] = w(rng)
     v[ram("ctr_maf_puls")] = bytes([rng.choice((0, 1, 2, 5, 0xFF, rng.getrandbits(8)))])
     for n in ("n_32", "tps"):

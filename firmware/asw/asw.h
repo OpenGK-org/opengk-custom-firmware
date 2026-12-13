@@ -136,7 +136,7 @@ void _near Calc_Slop_MMV(void) __asm__("CALC_SLOP_MMV");
 
 /* ex.c */
 void Calc_prs_ex(void) __asm__("CALC_PRS_EX");
-void Calc_prs_ex_c47b(void) __asm__("CALC_PRS_EX_C47B");
+void Calc_prs_ex_Model(void) __asm__("CALC_PRS_EX_MODEL");
 void Set_state_iv(void) __asm__("SET_STATE_IV");
 
 /* fco.c */

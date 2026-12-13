@@ -13,9 +13,9 @@
 void KWP_SID35_RequestUpload(void) __asm__("KWP_SID35_REQUESTUPLOAD");
 
 /* the start ignition angle over the speed and the coolant temperature */
-void Calc_IGA_ST_FF28(void)
+void Calc_IGA_St_Map(void)
 {
-    Get_IP_Word_Y_Axis(CAL_AT(sstm_n_2_5), n_C93C);
+    Get_IP_Word_Y_Axis(CAL_AT(sstm_n_2_5), n_eng);
     Get_IP_Byte_X_Axis(CAL_AT(sstm_tkw_1_5), tco);
     iga_st = Get_IP_Byte_3D_Table(CAL_AT(ip_iga_st__n__tco_st));
 }
@@ -24,7 +24,7 @@ void Calc_IGA_ST_FF28(void)
 void Calc_IGA_St(void)
 {
     if (lv_pl & BIT(4))
-        Calc_IGA_ST_FF28();
+        Calc_IGA_St_Map();
 }
 
 /* the IVVT diagnosis trip is available with the oil temperature above its

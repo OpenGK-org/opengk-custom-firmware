@@ -44,7 +44,7 @@ def inputs(rng):
          ram("cppwm"): w(rng.getrandbits(16) >> rng.randint(0, 8)),
          ram("t_dly_isapwm_diag"): w(rng.choice((dly2, dly2 - 1, 0, rng.getrandbits(16)))),
          ram("n_sp_is"): w(n_sp),
-         ram("n_C93C"): w(rng.choice((n_sp + dmax + rng.randint(-2, 2), n_sp - dmin + rng.randint(-2, 2),
+         ram("n_eng"): w(rng.choice((n_sp + dmax + rng.randint(-2, 2), n_sp - dmin + rng.randint(-2, 2),
                                       n_sp, rng.getrandbits(16)))),
          ram("lv_ecu_stat"): flags(rng, (9, 11), 0.85),
          ram("lv_ct"): flags(rng, (0,), 0.8),
