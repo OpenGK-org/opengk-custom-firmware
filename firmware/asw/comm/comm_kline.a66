@@ -8,8 +8,8 @@
 ; reset, the timings (thresholds 19H and 37H, P3 1388H), the request buffer at 0E559H (0FFH
 ; long), the security levels the flash grants (App_SecAccess_GrantFromFlashFlags), the memory
 ; request's pointers and address size 3, the bootloader's programming-session entry, the K-line
-; (KWP_KLine_Init) and the communication objects. KWP_KLine_Init sets the K-line's rate (the
-; reload for 0F0H, the bootloader's get-baud and set-baud) and its receive and error interrupts.
+; (KWP_KLine_Init) and the communication objects. KWP_KLine_Init sets the K-line's rate (240
+; baud, 0F0H, to read the fast-init wake-up as 0E0H; the bootloader's get-baud and set-baud) and its receive and error interrupts.
 ;
 ; KWP_P3_Timeout_Check (a scheduler task) ends a running session (kwp_comms_flags bit 8) once
 ; kwp_timing_counter reaches kwp_session_p3_timeout, between the application's hooks at 0A0420H and

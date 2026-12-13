@@ -531,7 +531,7 @@ EXTERN  IVVT_CamAd_St2_Learn_Req:NEAR, Task_LSH_Down:NEAR, Select_Lam_Bank:NEAR,
 EXTERN  LSH_Down_Vb_High:NEAR, Set_lv_cdn_diag_maf_dif_ch_int:NEAR, LS_Up_Ready_Task:NEAR, Check_LSH_Up_Ready:NEAR
 EXTERN  Set_lv_crk_tooth_err:NEAR, Task_Inputs_Act:NEAR, Task_TQ_Limits:NEAR, Task_TQ_Clu:NEAR
 EXTERN  Set_lv_maf_trim:NEAR, Set_lv_n_max_isa_err:NEAR, Set_t_vs_min_diag:NEAR, Task_LSH_Up_PWM:NEAR
-EXTERN  KWP_Penalty_Tick_Task:NEAR, KWP_Ch0_Reset_Rx:NEAR, KWP_Ch0_Resp_Flush:NEAR, KWP_Ch1_Std_Session:NEAR
+EXTERN  KWP_Penalty_Tick_Task:NEAR, KWP_Ch0_Reset_Rx:NEAR, KWP_Ch0_Resp_Flush:NEAR, KWP_Ch1_Rx_FirstFrame:NEAR
 EXTERN  KWP_Ch1_Reset_Rx:NEAR, KWP_Ch2_Reset_Rx:NEAR, KWP_Process_Req_Task:NEAR, KWP_Session_Tick_Task:NEAR
 EXTERN  Task_AirPath_ISA:NEAR, Task_COP_IGA_TI:NEAR, Task_IV_Combustion:NEAR, Task_Idle_Gear:NEAR
 EXTERN  Task_SpeedLimit_Loss:NEAR, Task_TI_Reset:NEAR, Task_TQI_Coord:NEAR, Task_TQ_Control:NEAR
@@ -2417,7 +2417,7 @@ kwp_crc_tab:
         DB      000H,000H
         DB      002H,008H,006H,000H,01FH,000H,001H,000H,000H,000H,000H,000H,000H,000H
         DW      SOF KWP_Ch1_Rx_Phys_Done, SEG KWP_Ch1_Rx_Phys_Done          ; 0xA282E
-        DW      SOF KWP_Ch1_Std_Session, SEG KWP_Ch1_Std_Session          ; 0xA2832
+        DW      SOF KWP_Ch1_Rx_FirstFrame, SEG KWP_Ch1_Rx_FirstFrame          ; 0xA2832
         DW      SOF KWP_Ch1_Reset_Rx, SEG KWP_Ch1_Reset_Rx          ; 0xA2836
         DB      000H,0FFH,000H,000H,001H,000H
         DB      001H,000H,001H,001H,000H,000H,000H,000H,000H,000H

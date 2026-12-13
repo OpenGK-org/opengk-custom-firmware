@@ -90,7 +90,7 @@ void BL_Routine_ProgramLevelFlag(unsigned lo, unsigned seg) __asm__("BL_ROUTINE_
 /* boot_kwp_entry.c */
 void KWP_Comm_ResetRxChannels(unsigned ch) __asm__("KWP_COMM_RESETRXCHANNELS");
 void KWP_OnRequestReceived(unsigned h) __asm__("KWP_ONREQUESTRECEIVED");
-void KWP_Enter_StandardSession(unsigned ch) __asm__("KWP_ENTER_STANDARDSESSION");
+void KWP_OnRxFirstFrame(unsigned ch) __asm__("KWP_ONRXFIRSTFRAME");
 void KWP_Response_Flush(unsigned close, unsigned r13) __asm__("KWP_RESPONSE_FLUSH");
 
 /* boot_kwp_glue.c */

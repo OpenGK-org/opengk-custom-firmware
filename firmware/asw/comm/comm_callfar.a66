@@ -3,7 +3,7 @@
 ; descriptors around 0A2812H-0A2852H, three slots each, R12 the channel), each calling a bootloader
 ; entry (page 0's table, bl_api_*): channel 0, the responses (7E8H): KWP_Ch0_Resp_Flush (sent) and
 ; KWP_Ch0_Reset_Rx; channel 1, the physical requests (7E0H): KWP_Ch1_Rx_Phys_Done (a request
-; complete: KWP_OnRequestReceived), KWP_Ch1_Std_Session and KWP_Ch1_Reset_Rx; channel 2, the
+; complete: KWP_OnRequestReceived), KWP_Ch1_Rx_FirstFrame and KWP_Ch1_Reset_Rx; channel 2, the
 ; functional requests (7DFH): KWP_Ch2_Rx_Func_Done and KWP_Ch2_Reset_Rx. Unless kwp_prog_flags
 ; bit 9 or 14 or kwp_comms_flags bit 11 is set, KWP_Ch2_Rx_Func_Done submits the request at 0E558H
 ; to the transport layer (in session state 0, or with its bit 1); a TesterPresent (3EH 80H, no
@@ -21,7 +21,7 @@ $INCLUDE (boot_syms.inc)
 
 EXTERN  kwp_can_svc_table:BYTE
 
-PUBLIC  KWP_Ch2_Rx_Func_Done, KWP_Ch1_Rx_Phys_Done, KWP_Reset_Req_Buf_BL, KWP_Ch0_Reset_Rx, KWP_Ch0_Resp_Flush, KWP_Ch1_Std_Session
+PUBLIC  KWP_Ch2_Rx_Func_Done, KWP_Ch1_Rx_Phys_Done, KWP_Reset_Req_Buf_BL, KWP_Ch0_Reset_Rx, KWP_Ch0_Resp_Flush, KWP_Ch1_Rx_FirstFrame
 PUBLIC  KWP_Ch1_Reset_Rx, KWP_Ch2_Reset_Rx, KWP_Process_Req_Task
 
 S_COMM_CALLFAR SECTION CODE
@@ -45,12 +45,12 @@ KWP_Ch0_Resp_Flush:
         CALLS SEG rt_callfar_via_r5r4, SOF rt_callfar_via_r5r4
         RETS
 
-; ======== KWP_Ch1_Std_Session  (@0xded4c) ========
-KWP_Ch1_Std_Session:
+; ======== KWP_Ch1_Rx_FirstFrame  (@0xded4c) ========
+KWP_Ch1_Rx_FirstFrame:
         MOV R12,#01H
         EXTP #00H, #02H
-        MOV R4,bl_api_std_session
-        MOV R5,bl_api_std_session_seg
+        MOV R4,bl_api_on_rx_first_frame
+        MOV R5,bl_api_on_rx_first_frame_seg
         CALLS SEG rt_callfar_via_r5r4, SOF rt_callfar_via_r5r4
         RETS
 
@@ -60,8 +60,8 @@ KWP_Ch1_Rx_Phys_Done:
         BCLR kwp_prog_flags.07H
         MOV R12,#01H
         EXTP #00H, #02H
-        MOV R4,bl_api_prog_session
-        MOV R5,bl_api_prog_session_seg
+        MOV R4,bl_api_on_request
+        MOV R5,bl_api_on_request_seg
         CALLS SEG rt_callfar_via_r5r4, SOF rt_callfar_via_r5r4
         RETS
 
@@ -115,8 +115,8 @@ L_DEDE6:                 ; 0xdede6
         BSET kwp_prog_flags.07H
         MOV R12,#02H
         EXTP #00H, #02H
-        MOV R4,bl_api_prog_session
-        MOV R5,bl_api_prog_session_seg
+        MOV R4,bl_api_on_request
+        MOV R5,bl_api_on_request_seg
         CALLS SEG rt_callfar_via_r5r4, SOF rt_callfar_via_r5r4
 L_DEE02:                 ; 0xdee02
         MOV R6,[R0+]

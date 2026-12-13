@@ -206,10 +206,10 @@ bl_api_resp_flush            EQU  0021EH
 bl_api_resp_flush_seg        EQU  00220H
 bl_api_reset_rx              EQU  00222H
 bl_api_reset_rx_seg          EQU  00224H
-bl_api_std_session           EQU  00226H
-bl_api_std_session_seg       EQU  00228H
-bl_api_prog_session          EQU  0022AH
-bl_api_prog_session_seg      EQU  0022CH
+bl_api_on_rx_first_frame     EQU  00226H
+bl_api_on_rx_first_frame_seg EQU  00228H
+bl_api_on_request            EQU  0022AH
+bl_api_on_request_seg        EQU  0022CH
 bl_api_process_req           EQU  0022EH
 bl_api_process_req_seg       EQU  00230H
 bl_api_session_tick          EQU  00232H

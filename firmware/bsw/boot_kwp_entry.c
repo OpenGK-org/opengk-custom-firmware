@@ -1,7 +1,7 @@
 /*
  * The bootloader's KWP session entries: 10H StartDiagnosticSession (comms
  * table A), the tester-present dispatch, a channel's status class, the
- * receive channels' reset, the channels' callbacks KWP_Enter_StandardSession
+ * receive channels' reset, the channels' callbacks KWP_OnRxFirstFrame
  * (its second slot: see docs/firmware/findings.md K9) and
  * KWP_OnRequestReceived (a request is complete: its SID taken, the timer
  * restarted, kwp_prog_flags bits 9/13 set; the session reset to the
@@ -32,7 +32,7 @@
 #include "bsw/boot_page.h"
 
 void KWP_BL_SID_10_StartDiagnosticSession(void) __asm__("KWP_BL_SID_10_STARTDIAGNOSTICSESSION");
-void KWP_Dispatch_TesterPresentProg(void) __asm__("KWP_DISPATCH_TESTERPRESENTPROG");
+void KWP_Disp_Rx_Func_Done_Ch2(void) __asm__("KWP_DISP_RX_FUNC_DONE_CH2");
 unsigned char KWP_CommObj_GetStatusClass(unsigned h) __asm__("KWP_COMMOBJ_GETSTATUSCLASS");
 
 typedef void (*fn0)(void);
@@ -143,7 +143,7 @@ void KWP_BL_SID_10_StartDiagnosticSession(void)
 
 /* a tester present (3E 80) in the standard session keeps it; anything else
    enters the programming session on channel 2 */
-void KWP_Dispatch_TesterPresentProg(void)
+void KWP_Disp_Rx_Func_Done_Ch2(void)
 {
     unsigned char kept = 0;
 
@@ -217,7 +217,7 @@ void KWP_Comm_ResetRxChannels(unsigned ch)
     }
 }
 
-void KWP_Enter_StandardSession(unsigned ch)
+void KWP_OnRxFirstFrame(unsigned ch)
 {
     (void)ch;
     session_init();

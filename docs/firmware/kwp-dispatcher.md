@@ -278,8 +278,8 @@ Differences between K-Line and CAN:
 | all other (90, 82, 86) | 5000 | |
 
 The unit of these values is one `kwp_timing_counter` tick.
-The unit is possibly one millisecond. Then 5000 is the usual P3max of 5 s.
-This is not confirmed.
+The unit is one millisecond. `CC26INT_handler` increments the counter each 1 ms
+(in the bootloader: its 1 ms loop step). Thus, 5000 is the usual P3max of 5 s.
 
 Each session change also calls `KWP_SecAccess_GrantFromFlashFlags`.
 This call removes all levels that seed and key unlocked.

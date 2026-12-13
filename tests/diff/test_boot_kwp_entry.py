@@ -66,7 +66,7 @@ CALLEES = (("CommObj_Tp_SubmitSegment", 4), ("CommObj_Tp_SetTxData", 3), ("CommO
            ("CommObj_ClearPendingFlagByHandle", 1))
 W = dict(watch=CALLEES, stubs=tuple(n for n, _ in CALLEES))
 TESTS = [Case(f, inputs, returns=r, runs=2000, **W)
-         for f, r in (("KWP_BL_SID_10_StartDiagnosticSession", ()), ("KWP_Dispatch_TesterPresentProg", ()),
+         for f, r in (("KWP_BL_SID_10_StartDiagnosticSession", ()), ("KWP_Disp_Rx_Func_Done_Ch2", ()),
                       ("KWP_CommObj_GetStatusClass", ("RL4",)), ("KWP_Comm_ResetRxChannels", ()),
-                      ("KWP_Enter_StandardSession", ()), ("KWP_OnRequestReceived", ()),
+                      ("KWP_OnRxFirstFrame", ()), ("KWP_OnRequestReceived", ()),
                       ("KWP_Response_Flush", ()))]

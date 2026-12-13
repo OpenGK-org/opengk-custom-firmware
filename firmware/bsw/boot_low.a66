@@ -288,7 +288,7 @@ BOOTLOW SECTION CODE AT 00000H
         DW      SOF BL_EnterProgrammingSession, SEG BL_EnterProgrammingSession          ; 0x0021A
         DW      SOF KWP_Response_Flush, SEG KWP_Response_Flush          ; 0x0021E
         DW      SOF KWP_Comm_ResetRxChannels, SEG KWP_Comm_ResetRxChannels          ; 0x00222
-        DW      SOF KWP_Enter_StandardSession, SEG KWP_Enter_StandardSession          ; 0x00226
+        DW      SOF KWP_OnRxFirstFrame, SEG KWP_OnRxFirstFrame          ; 0x00226
         DW      SOF KWP_OnRequestReceived, SEG KWP_OnRequestReceived          ; 0x0022A
         DW      SOF KWP_Process_Request, SEG KWP_Process_Request          ; 0x0022E
         DW      SOF KWP_Session_Tick, SEG KWP_Session_Tick          ; 0x00232
@@ -344,11 +344,11 @@ BOOTLOW SECTION CODE AT 00000H
         DW      SOF KWP_Disp_Nop, SEG KWP_Disp_Nop          ; 0x0038C
         DW      SOF KWP_Disp_ResetRx_Ch0, SEG KWP_Disp_ResetRx_Ch0          ; 0x00390
         DB      000H,000H,000H,000H,006H,000H,01FH,000H,001H,000H,000H,000H,000H,000H,000H,000H
-        DW      SOF KWP_Disp_EnterProg_Ch1, SEG KWP_Disp_EnterProg_Ch1          ; 0x003A4
-        DW      SOF KWP_Disp_EnterStd_Ch1, SEG KWP_Disp_EnterStd_Ch1          ; 0x003A8
+        DW      SOF KWP_Disp_Rx_Phys_Done_Ch1, SEG KWP_Disp_Rx_Phys_Done_Ch1          ; 0x003A4
+        DW      SOF KWP_Disp_Rx_FirstFrame_Ch1, SEG KWP_Disp_Rx_FirstFrame_Ch1          ; 0x003A8
         DW      SOF KWP_Disp_ResetRx_Ch1, SEG KWP_Disp_ResetRx_Ch1          ; 0x003AC
         DB      000H,0FFH,000H,000H,001H,000H,001H,000H,001H,001H,000H,000H,000H,000H,000H,000H
-        DW      SOF KWP_Dispatch_TesterPresentProg, SEG KWP_Dispatch_TesterPresentProg          ; 0x003C0
+        DW      SOF KWP_Disp_Rx_Func_Done_Ch2, SEG KWP_Disp_Rx_Func_Done_Ch2          ; 0x003C0
         DW      SOF KWP_Disp_Nop, SEG KWP_Disp_Nop          ; 0x003C4
         DW      SOF KWP_Disp_ResetRx_Ch2, SEG KWP_Disp_ResetRx_Ch2          ; 0x003C8
         DB      001H,000H,000H,000H,0FFH,0FFH,0FFH,0FFH,002H,000H,001H,000H,0FFH,0FFH,0FFH,0FFH

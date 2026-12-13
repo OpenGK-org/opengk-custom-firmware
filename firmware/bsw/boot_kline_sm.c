@@ -3,7 +3,8 @@
  * reached through j_BL_Kline_KwpProtocol_SM): each call takes the channel's
  * status and one received byte, then by bl_kline_proto_state (0E782H):
  *
- *   0     the wake byte 0E0H: the K-line at the session's rate (28A0H
+ *   0     the wake byte 0E0H (the ISO 14230 fast-init wake-up pattern, 25 ms
+ *         low, read as E0H at 240 baud): the K-line at 10400 baud (28A0H
  *         through BL_Kline_GetAchievableBaudrate_Wrapper), session 1, security from the flash's
  *         flags, the timings' defaults, the request buffer at 0E559H, the
  *         CAN mailboxes 1/2 pending (or the application's hook at 0A041CH)
@@ -12,7 +13,8 @@
  *         gap's timeout (the receive off, bit 0 restart)
  *   2-5   the target and source address, the length byte, the SID
  *   6     a request's data bytes (an assembly routine: see below)
- *   7     the checksum: session 4, the programming session's 300000 baud
+ *   7     the checksum: session 4; the UART at 300000 baud until the
+ *         response starts (the session's rate set again then, boot_kwp_tick.c)
  *   8     the turnaround (thr_a): the receive off, the response's turn
  *   9-15  the response's bytes sent, each once its echo came back (the
  *         status's bit 6 clear and the byte read back the one sent), else
@@ -65,8 +67,8 @@ typedef unsigned long (*fn3l)(unsigned, unsigned, unsigned);
 #define REC_FMT   B(kwp_req_sid__addr)
 #define E765      B(kwp_e765__addr)
 #define PCI       B(0xE76AU)
-#define RST_PREV  B(0xE76BU)
-#define RST       B(0xE76CU)
+#define HDR_TGT   B(0xE76BU)            /* kwp_hdr_tgt: the target address */
+#define HDR_SRC   B(0xE76CU)            /* kwp_hdr_src: the source address */
 #define LEN_EXT   B(0xE76DU)
 #define TICK_A0   W(0xE76EU)
 #define TICK_A1   W(0xE770U)
@@ -224,7 +226,7 @@ void BL_Kline_KwpProtocol_SM(void)
             break;
         }
         REQ_WR += b;
-        RST_PREV = b;
+        HDR_TGT = b;
         restart();
         STATE = 3;
         break;
@@ -235,7 +237,7 @@ void BL_Kline_KwpProtocol_SM(void)
             break;
         }
         REQ_WR += b;
-        RST = b;
+        HDR_SRC = b;
         restart();
         STATE = PC(8) ? 4 : 5;
         break;
@@ -289,7 +291,7 @@ void BL_Kline_KwpProtocol_SM(void)
         }
         SESSION = 4;
         restart();
-        set_baud(baud(0x93E0, 4));      /* 300000 baud */
+        set_baud(baud(0x93E0, 4));      /* 300000 baud until the response */
         _putbit(0, bl_prog_comm_flags, 9);
         _putbit(1, bl_prog_comm_flags, 14);
         _putbit(1, bl_prog_comm_flags, 15);
@@ -310,7 +312,7 @@ void BL_Kline_KwpProtocol_SM(void)
     case 9:
         if (!echoed(st, b))
             break;
-        send(RST_PREV);
+        send(HDR_TGT);
         STATE = 0x0A;
         restart();
         break;
@@ -318,7 +320,7 @@ void BL_Kline_KwpProtocol_SM(void)
     case 10:
         if (!echoed(st, b))
             break;
-        send(RST);
+        send(HDR_SRC);
         restart();
         STATE = PC(8) ? 0x0B : 0x0C;
         break;

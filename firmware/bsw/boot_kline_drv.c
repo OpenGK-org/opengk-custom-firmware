@@ -232,7 +232,8 @@ void BL_Kline_Service_Dispatch(unsigned r12, unsigned r13, unsigned r14, unsigne
         ((fn4)FN(0x00236UL))(r12, r13, r14, r15);
 }
 
-/* the protocol's state reset, channel 0 at the baud rate 0F0H asks for */
+/* the protocol's state reset, channel 0 at 240 baud (0F0H): at that rate the
+   ISO 14230 fast-init wake-up pattern (25 ms low) reads as one byte, 0E0H */
 void BL_Kline_InitBaud_Default(void)
 {
     unsigned long r;

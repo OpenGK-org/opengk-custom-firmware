@@ -21,12 +21,12 @@
 void BL_Set_fd00_bit10(void) __asm__("BL_SET_FD00_BIT10");
 void BL_Set_e661_17(void) __asm__("BL_SET_E661_17");
 void KWP_BL_SID_3E_TesterPresent_progB(void) __asm__("KWP_BL_SID_3E_TESTERPRESENT_PROGB");
-void KWP_Disp_EnterStd_Ch1(void) __asm__("KWP_DISP_ENTERSTD_CH1");
+void KWP_Disp_Rx_FirstFrame_Ch1(void) __asm__("KWP_DISP_RX_FIRSTFRAME_CH1");
 void KWP_Disp_ResetRx_Ch0(void) __asm__("KWP_DISP_RESETRX_CH0");
 void KWP_Disp_ResetRx_Ch1(void) __asm__("KWP_DISP_RESETRX_CH1");
 void KWP_Disp_ResetRx_Ch2(void) __asm__("KWP_DISP_RESETRX_CH2");
 void KWP_Disp_RespFlush_Ch0(void) __asm__("KWP_DISP_RESPFLUSH_CH0");
-void KWP_Disp_EnterProg_Ch1(void) __asm__("KWP_DISP_ENTERPROG_CH1");
+void KWP_Disp_Rx_Phys_Done_Ch1(void) __asm__("KWP_DISP_RX_PHYS_DONE_CH1");
 void BL_CAN_Init_Mailboxes(void) __asm__("BL_CAN_INIT_MAILBOXES");
 void KWP_CheckSessionTimeout(void) __asm__("KWP_CHECKSESSIONTIMEOUT");
 unsigned long q_BL_Kline_BaudSelect_w(unsigned a, unsigned b) __asm__("Q_BL_KLINE_BAUDSELECT_W");
@@ -60,9 +60,9 @@ void KWP_BL_SID_3E_TesterPresent_progB(void)
     B(kwp_nrc__addr) = 0;
 }
 
-void KWP_Disp_EnterStd_Ch1(void)
+void KWP_Disp_Rx_FirstFrame_Ch1(void)
 {
-    KWP_Enter_StandardSession(1);
+    KWP_OnRxFirstFrame(1);
 }
 
 void KWP_Disp_ResetRx_Ch0(void)
@@ -85,7 +85,7 @@ void KWP_Disp_RespFlush_Ch0(void)
     KWP_Response_Flush(0, 0);
 }
 
-void KWP_Disp_EnterProg_Ch1(void)
+void KWP_Disp_Rx_Phys_Done_Ch1(void)
 {
     B(kwp_commobj_handle_tx__addr) = 0;
     _putbit(0, kwp_prog_flags, 7);

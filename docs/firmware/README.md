@@ -20,7 +20,8 @@ We do not change the code before we record the problem there.
 | combustion | `fuel-injection.md`, `lambda-control.md`, `ignition-and-knock.md`, `torque-structure.md`, `idle-speed.md` | planned |
 | emissions, OBD monitors | `evap-purge.md`, `catalyst-monitor.md`, `misfire-detection.md`, `dtc-manager.md` | planned |
 | communication | [kwp-dispatcher.md](kwp-dispatcher.md) | written |
-| | `kwp-transports.md`, `obd-services.md`, `can-bus.md`, `ccp.md` | planned |
+| | [kwp-transports.md](kwp-transports.md): K-Line (ISO 14230) and CAN (ISO 15765) | written |
+| | `obd-services.md`, `can-bus.md`, `ccp.md` | planned |
 | body, vehicle | `immobilizer.md`, `thermal.md`, `vehicle-inputs.md` | planned |
 | bootloader | `bootloader.md` | planned |
 | custom additions | `../airflow.md`, `../boost-estimate.md`, compressed KWP transfers | to move here |

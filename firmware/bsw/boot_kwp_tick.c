@@ -55,9 +55,9 @@ typedef unsigned long (*fn3l)(unsigned, unsigned, unsigned);
 #define TIMER     W(kwp_timing_counter__addr)
 #define SID_BYTE  B(bl_kwp_sid__addr)
 #define REC_FMT   B(kwp_req_sid__addr)
-#define PCI       B(0xE76AU)            /* kwp_resp_pci_byte */
-#define RST_PREV  B(0xE76BU)            /* kwp_resp_state_timer_prev */
-#define RST       B(0xE76CU)
+#define PCI       B(0xE76AU)            /* kwp_hdr_fmt */
+#define HDR_TGT   B(0xE76BU)            /* kwp_hdr_tgt: the target address */
+#define HDR_SRC   B(0xE76CU)            /* kwp_hdr_src: the source address */
 #define TICK_A0   W(0xE76EU)
 #define TICK_A1   W(0xE770U)
 #define RELOAD_LO W(bl_kline_baud_reload_lo__addr)
@@ -106,7 +106,8 @@ static void session_baud(void)
         ((fn3l)FN(0x0024EUL))(0, RELOAD_LO, RELOAD_HI);
 }
 
-/* 300000 baud for the programming session's responses */
+/* 300000 baud while the response waits for P2min: the session's rate is
+   set again (session_baud) before its first byte goes out */
 static void fast_baud(void)
 {
     unsigned long r;
@@ -132,9 +133,9 @@ static void response(void)
    then the deferred response's state machine */
 static void send_response(void)
 {
-    if (!PC(1) && RST == 0x11) {
-        RST = RST_PREV;
-        RST_PREV = 0x11;
+    if (!PC(1) && HDR_SRC == 0x11) {
+        HDR_SRC = HDR_TGT;
+        HDR_TGT = 0x11;
     }
     PHASE = (unsigned char)MSG_LEN;
     RESP_PTR = BUF_BASE;
@@ -298,7 +299,7 @@ void KWP_Session_Tick(unsigned a0, unsigned a1)
         goto deferred;
     CLR_PC(14);
     CLR_PC(1);
-    if (REQ_WR != REQ_RD) {                 /* a request half read */
+    if (REQ_WR != REQ_RD) {                 /* the checksum wrong: the request dropped */
         app_hook(0xA0420UL);
         if (PC(13))
             REQ = COPY_PTR;
@@ -323,9 +324,9 @@ void KWP_Session_Tick(unsigned a0, unsigned a1)
         goto deferred;
     }
     pci = PCI & 0xC0;
-    if (!(pci == 0 || (pci == 0x80 && RST_PREV == 0x11) || (pci == 0xC0 && RST_PREV == 0x10)
-          || ((pci == 0x40 || pci == 0xC0) && RST_PREV == 0xFF))) {
-        app_hook(0xA0420UL);                /* the request's echo isn't the one sent */
+    if (!(pci == 0 || (pci == 0x80 && HDR_TGT == 0x11) || (pci == 0xC0 && HDR_TGT == 0x10)
+          || ((pci == 0x40 || pci == 0xC0) && HDR_TGT == 0xFF))) {
+        app_hook(0xA0420UL);                /* not for this ECU (11H physical, 10H functional, FFH): dropped */
         session_baud();
         if (PC(13))
             REQ = COPY_PTR;
