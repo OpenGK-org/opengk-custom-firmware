@@ -162,3 +162,9 @@ Confidence levels:
 |---|---|---|---|---|
 | E1 | `lv_fcut_fast` bits 6–12, 14 | The purge state machine (`cp_purge.c`, `cp_purge_3.c`) and the solenoid (`cps.c`) use these bits. The word has the name of a fuel cut-off bit (see C1). | high (the uses) | name the bits as part of C1 |
 
+## DTC manager ([dtc-manager.md](dtc-manager.md))
+
+| # | location | finding | confidence | proposal |
+|---|---|---|---|---|
+| D1 | 57 calls of `DTC_Update_*` | They give the record and the descriptor as numbers, for example `DTC_Update_Debounced(0xD3E0, 0x56FE, …)`. The README convention has names for DTC records (`dtc_rec_…`, `dtc_done_…`), but the calls do not use them. The descriptors (22 bytes in `dtc_desc`) have no names. | high | a tool: one name for each descriptor (from its DTC code, for example `dtc_desc_p0325`) and the record names in the calls. Do it with V1. |
+
