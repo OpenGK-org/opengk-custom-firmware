@@ -91,7 +91,7 @@ Fuel collects on the intake port walls. The ECU models two films:
 |---|---|---|
 | fast fuel cut-off enable | `asw/fuel/fuel_flow.c` | part load, warm, closed throttle, no torque request, above a speed |
 | sequential cut-off | `asw/cyl.c` | the number of cylinders that are cut (`nr_sel_cyl`) and the pattern (`nr_pat_sel_cyl`); the anti-jerk hold |
-| engine speed limit | `asw/fcut.c` | a PI controller makes the torque limit `tqi_n_max` from the predicted speed. The torque structure then cuts. |
+| engine speed limit | `asw/n_max.c` | a PI controller makes the torque limit `tqi_n_max` from the predicted speed. The torque structure then cuts. |
 | purge fuel | `asw/fuel/fuel_flow.c` | the fuel flow of the canister purge and its adaptation (`ti_add_ad_cp_1`), see `evap-purge.md` |
 
 ## Where to find the code
