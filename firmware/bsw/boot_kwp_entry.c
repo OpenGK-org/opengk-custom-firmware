@@ -29,6 +29,7 @@
 #include <c166.h>
 #include "tables.h"
 #include "zone_syms.h"
+#include "kwp_ids.h"
 #include "bsw/boot.h"
 #include "bsw/boot_page.h"
 
@@ -116,19 +117,19 @@ void KWP_BL_SID_10_StartDiagnosticSession(void)
         return;
     }
     if (MSG_LEN != 2) {
-        NRC = 0x79;
+        NRC = KWP_NRC_WRONG_LENGTH;
         return;
     }
-    NRC = 0x22;
+    NRC = KWP_NRC_CONDITIONS_NOT_CORRECT;
     for (i = 0; i < HB(0x00604UL); i++) {
         if (page_byte(HW(0x0060AUL), HW(0x00608UL) + i) != *REQ)
             continue;
         NRC = 0;
         SESSION_IDX = i;
-        if (*REQ == 0x81) {
+        if (*REQ == KWP_SESSION_DEFAULT) {
             P3 = 0xFFEE;
             THR_B = 0;
-        } else if (*REQ == 0x85) {
+        } else if (*REQ == KWP_SESSION_FLASH_REPROGRAMMING) {
             P3 = 60000;
             THR_B = 0;
             BL_EnterProgrammingSession();

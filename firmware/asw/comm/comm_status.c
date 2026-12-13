@@ -16,6 +16,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "kwp_ids.h"
 #include "asw/comm/comm.h"
 #include "asw/diag/diag.h"
 #include "asw/dtc/dtc.h"
@@ -38,17 +39,17 @@ void KWP_SID17_ReadStatusOfDTC(unsigned r6 __attribute__((c166_regparam("R6"))))
     unsigned mask;
 
     if (U16(kwp_msg_len) != 3) {
-        U8(kwp_nrc) = 0x79;
+        U8(kwp_nrc) = KWP_NRC_WRONG_LENGTH;
         return;
     }
     mask = (unsigned)req[0] << 8 | req[1];
     if ((mask & 0x3FFF) == 0 || mask == 0xFF00) {
-        U8(kwp_nrc) = 0x12;
+        U8(kwp_nrc) = KWP_NRC_SUBFUNCTION_NOT_SUPPORTED;
         return;
     }
     n = KWP_CountDTCByStatus(p + 1, mask, r6, p);
     if (n == 0xFF) {
-        U8(kwp_nrc) = 0x31;
+        U8(kwp_nrc) = KWP_NRC_REQUEST_OUT_OF_RANGE;
     } else if (n == 0xFE) {
         p[0] = 0;
         U16(kwp_msg_len) = 2;

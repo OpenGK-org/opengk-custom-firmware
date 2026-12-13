@@ -5,6 +5,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "kwp_ids.h"
 #include "cal.h"
 #include "rt.h"
 #include "asw/slv/slv.h"
@@ -57,5 +58,5 @@ void Calc_lamb_sp(void)
 /* KWP SID 35H, request upload: "service not supported" (NRC 11H) */
 void KWP_SID35_RequestUpload(void)
 {
-    ZS_U8(kwp_nrc) = 0x11;
+    ZS_U8(kwp_nrc) = KWP_NRC_SERVICE_NOT_SUPPORTED;
 }

@@ -26,6 +26,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "kwp_ids.h"
 #include "rt.h"
 #include "asw/comm/comm.h"
 #include "bits.h"
@@ -50,22 +51,22 @@ void KWP_SIDBA_MfgReadDTC(unsigned r6 __attribute__((c166_regparam("R6"))))
     unsigned char n, j;
 
     if (U16(kwp_msg_len) != 4) {
-        U8(kwp_nrc) = 0x79;
+        U8(kwp_nrc) = KWP_NRC_WRONG_LENGTH;
         return;
     }
     U8(kwp_nrc) = 0;
     group = (unsigned)REQ[1] << 8 | REQ[2];
     if (group != 0 && group != 0xFF00) {
-        U8(kwp_nrc) = (group & 0x3FFF) != 0 ? 0x12 : 0x31;
+        U8(kwp_nrc) = (group & 0x3FFF) != 0 ? KWP_NRC_SUBFUNCTION_NOT_SUPPORTED : KWP_NRC_REQUEST_OUT_OF_RANGE;
         return;
     }
     if (REQ[0] != 0) {
-        U8(kwp_nrc) = 0x12;
+        U8(kwp_nrc) = KWP_NRC_SUBFUNCTION_NOT_SUPPORTED;
         return;
     }
     n = KWP_GetDTCRecordByStatus(REQ, 3, 0xFF, r6, 0);   /* the count: no DTC used */
     if (n == 0xFF) {
-        U8(kwp_nrc) = 0x12;
+        U8(kwp_nrc) = KWP_NRC_SUBFUNCTION_NOT_SUPPORTED;
         return;
     }
     *REQ = n;
@@ -85,14 +86,14 @@ void KWP_SID12_ReadFreezeFrameData(void)
     unsigned char r;
 
     if (U16(kwp_msg_len) != 3) {
-        U8(kwp_nrc) = 0x79;
+        U8(kwp_nrc) = KWP_NRC_WRONG_LENGTH;
         return;
     }
     U8(kwp_nrc) = 0;
     if (TST(kwp_comms_flags, 11))                   /* the next frame of FFH */
         REQ[2]++;
     else if (REQ[1] != 0)
-        U8(kwp_nrc) = 0x12;
+        U8(kwp_nrc) = KWP_NRC_SUBFUNCTION_NOT_SUPPORTED;
     else
         REQ[2] = REQ[0] == 0xFF ? 0 : REQ[0];
     if (U8(kwp_nrc) != 0)
@@ -100,9 +101,9 @@ void KWP_SID12_ReadFreezeFrameData(void)
     do {
         r = KWP_ReadFreezeFrameRecord(REQ + 3, REQ[2]);
         if (r == 0xFE) {
-            U8(kwp_nrc) = 0x22;
+            U8(kwp_nrc) = KWP_NRC_CONDITIONS_NOT_CORRECT;
         } else if (r == 0xFF) {
-            U8(kwp_nrc) = 0x11;
+            U8(kwp_nrc) = KWP_NRC_SERVICE_NOT_SUPPORTED;
         } else {
             U16(kwp_msg_len) = r + 3U;
             U8(kwp_nrc) = 0;
@@ -199,7 +200,7 @@ void KWP_OBD_Mode04(void)
     }
     r = KWP_OBD_ClearDiagInfo();
     if (r == 0xFD) {
-        U8(kwp_nrc) = 0x22;
+        U8(kwp_nrc) = KWP_NRC_CONDITIONS_NOT_CORRECT;
     } else if (r == 0xFF) {
         NOT_SERVED();
     } else {

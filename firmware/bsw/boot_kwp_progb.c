@@ -24,6 +24,7 @@
 #include <c166.h>
 #include "tables.h"
 #include "zone_syms.h"
+#include "kwp_ids.h"
 #include "bsw/boot.h"
 #include "bsw/boot_page.h"
 
@@ -105,7 +106,7 @@ void KWP_BL_SID_10_StartDiagSession_progB(void)
         RELOAD_HI = CUR_HI;
         session_baud();
         CLR_KC(12);
-        if (*(unsigned char *)REQ != 0x82) {
+        if (*(unsigned char *)REQ != KWP_SESSION_PERIODIC_TX) {
             THR_A = 0x19;
             KWP_SecAccess_GrantFromFlashFlags();
         }
@@ -113,14 +114,14 @@ void KWP_BL_SID_10_StartDiagSession_progB(void)
         return;
     }
     if (!(len == 2 || len == 3 || (len == 6 && r[1] == 6))) {
-        NRC = 0x79;
+        NRC = KWP_NRC_WRONG_LENGTH;
         return;
     }
     if (len == 3 && (r[1] < 1 || r[1] > 5)) {
-        NRC = 0x31;
+        NRC = KWP_NRC_REQUEST_OUT_OF_RANGE;
         return;
     }
-    NRC = 0x22;
+    NRC = KWP_NRC_CONDITIONS_NOT_CORRECT;
     for (i = 0; i < HB(0x00610UL) && !found; i++) {
         if (session_type_at(i) != *(unsigned char *)REQ)
             continue;
@@ -135,7 +136,7 @@ void KWP_BL_SID_10_StartDiagSession_progB(void)
             r = (unsigned char *)REQ;
             want = (unsigned long)r[2] << 16 | (unsigned)r[3] << 8 | r[4];
             if (want > 0x0FB770UL)
-                NRC = 0x22;
+                NRC = KWP_NRC_CONDITIONS_NOT_CORRECT;
             else {
                 cur = baud_for((unsigned)want, (unsigned)(want >> 16));
                 CUR_LO = (unsigned)cur;
@@ -145,7 +146,7 @@ void KWP_BL_SID_10_StartDiagSession_progB(void)
                 else
                     dev = q_rt_udiv32((unsigned)((CUR_LO - (unsigned)want) * 1000U), want);
                 if (dev > 0x14)
-                    NRC = 0x22;
+                    NRC = KWP_NRC_CONDITIONS_NOT_CORRECT;
             }
             goto checked;
         }
@@ -153,14 +154,14 @@ void KWP_BL_SID_10_StartDiagSession_progB(void)
         CUR_HI = (unsigned)(cur >> 16);
 checked:
         if (NRC == 0) {
-            if (*(unsigned char *)REQ == 0x82) {
+            if (*(unsigned char *)REQ == KWP_SESSION_PERIODIC_TX) {
                 if (DRIVER_RDY == 1) {
                     SET_KC(11);
                     SET_PC(13);
                     for (n = MSG_LEN - 1; n > 0; n--)
                         B(BUF_BASE + n - 1) = B(REQ + n - 1);
                 } else
-                    NRC = 0x31;
+                    NRC = KWP_NRC_REQUEST_OUT_OF_RANGE;
             } else {
                 P3 = 5000;
                 THR_B = 0x37;
@@ -172,7 +173,7 @@ checked:
         if (NRC == 0) {
             SET_KC(13);
             SESSION_IDX = i;
-            if (*(unsigned char *)REQ == 0x85)
+            if (*(unsigned char *)REQ == KWP_SESSION_FLASH_REPROGRAMMING)
                 BL_EnterProgrammingSession();
         }
         found = 1;

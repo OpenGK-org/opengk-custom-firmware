@@ -22,6 +22,7 @@
 #include <c166.h>
 #include "tables.h"
 #include "zone_syms.h"
+#include "kwp_ids.h"
 #include "bsw/boot.h"
 #include "bsw/boot_page.h"
 
@@ -40,7 +41,7 @@ typedef void (*fn3)(unsigned, unsigned, unsigned);
 #define IN_BOOT _getbit(bl_mode_status_flags, 5)
 
 #define NRC       B(kwp_nrc__addr)
-#define REC_FMT   B(kwp_req_sid__addr)
+#define REQ_SID   B(kwp_req_sid__addr)
 #define HANDLE_RX B(0xE78EU)
 #define HANDLE_TX B(kwp_commobj_handle_tx__addr)
 #define MSG_LEN   W(kwp_msg_len__addr)
@@ -124,7 +125,7 @@ void KWP_ServiceTable_Dispatch(unsigned off, unsigned page, unsigned a0, unsigne
     unsigned roff, rpage, i;
     unsigned char found = 0;
 
-    NRC = 0x11;
+    NRC = KWP_NRC_SERVICE_NOT_SUPPORTED;
     if (a0 | a1)
         ((fn2)FN(app_if_kwp_dispatch__addr))(a0, a1);
     if (_getbit(kwp_comms_flags, 15)) {
@@ -134,7 +135,7 @@ void KWP_ServiceTable_Dispatch(unsigned off, unsigned page, unsigned a0, unsigne
     roff = page_word(page, off + 8);
     rpage = page_word(page, off + 0x0A);
     for (i = 0; i < page_byte(page, off + 1) && !found; i++) {
-        if (page_byte(rpage, roff + 4) == REC_FMT) {
+        if (page_byte(rpage, roff + 4) == REQ_SID) {
             ((fn2)FN(0x00216UL))(roff + 5, rpage);
             if (NRC == 0)
                 ((fn0)((unsigned long)page_word(rpage, roff + 2) << 16 | page_word(rpage, roff)))();
@@ -185,7 +186,7 @@ void KWP_Process_Request(unsigned a0, unsigned a1)
         CLR_COMMS(13);
         CLR_COMMS(11);
         if (MSG_LEN > BUF_LIMIT)
-            NRC = 0x10;
+            NRC = KWP_NRC_GENERAL_REJECT;
         else {
             W(kwp_req_ptr__addr) = BUF_BASE;
             dispatch();
@@ -207,11 +208,11 @@ void KWP_Process_Request(unsigned a0, unsigned a1)
 
             if (NRC == 0) {
                 RESP_LEN = MSG_LEN;
-                r[-1] = REC_FMT | 0x40;
+                r[-1] = REQ_SID | KWP_POSITIVE;
             } else {
                 RESP_LEN = 3;
-                r[-1] = 0x7F;
-                r[0] = REC_FMT;
+                r[-1] = KWP_SID_NEGATIVE_RESPONSE;
+                r[0] = REQ_SID;
                 r[1] = NRC;
             }
             tx_data(BUF_BASE - 1);

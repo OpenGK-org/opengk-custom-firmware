@@ -16,6 +16,7 @@
 #include "tables.h"
 #include <c166.h>
 #include "zone_syms.h"
+#include "kwp_ids.h"
 #include "cal.h"
 #include "rt.h"
 #include "asw/asw.h"
@@ -182,7 +183,7 @@ void KWP_SID21_ResolveLID_Descriptor(unsigned char lid)
         break;
     case 0x90:
         if (U8(kwp_lid90_idx) > 3)
-            U8(kwp_nrc) = 0x12;
+            U8(kwp_nrc) = KWP_NRC_SUBFUNCTION_NOT_SUPPORTED;
         else
             desc(7);
         break;
@@ -254,7 +255,7 @@ unsigned char KWP_IO_Return_Control(unsigned char lid)
     switch (lid) {
     case 0x3F:
         if (!FLAG(lv_igk))
-            return 0x22;
+            return KWP_NRC_CONDITIONS_NOT_CORRECT;
         state_out_req = 0;
         inh_iv_as = 0;
         _putbit(0, lv_maf_trim, 9);
@@ -266,7 +267,7 @@ unsigned char KWP_IO_Return_Control(unsigned char lid)
         return 0;
     case 0x70:
         if (!FLAG(lv_igk))
-            return 0x22;
+            return KWP_NRC_CONDITIONS_NOT_CORRECT;
         _putbit(0, lv_asr_req, 3);
         ti_as_0_ = c_ti_as_0;
         ti_as_1_ = c_ti_as_1;
@@ -280,42 +281,42 @@ unsigned char KWP_IO_Return_Control(unsigned char lid)
         return 0;
     case 0x8E:
         if (conf_cp == 0)
-            return 0x31;
+            return KWP_NRC_REQUEST_OUT_OF_RANGE;
         if (!FLAG(lv_igk))
-            return 0x22;
+            return KWP_NRC_CONDITIONS_NOT_CORRECT;
         _putbit(0, lv_iga_dif_max_er, 15);
         cppwm_as = c_cppwm_as;
         return 0;
     case 0x8F:
         if (!FLAG(lv_igk))
-            return 0x22;
+            return KWP_NRC_CONDITIONS_NOT_CORRECT;
         PUTFLAG(0, lv_opg_sp_isa_ext_adj);
         return 0;
     case 0x90:
         if (FLAG(conf_lam_fitted))
-            return 0x31;
+            return KWP_NRC_REQUEST_OUT_OF_RANGE;
         if (!FLAG(lv_igk))
-            return 0x22;
+            return KWP_NRC_CONDITIONS_NOT_CORRECT;
         ti_co_is = ZS_S16(ti_co_is_save);
         return 0;
     case 0x91:
         if (!FLAG(lv_igk) || !FLAG(lv_is) || tco <= c_tco_min_n_asa)
-            return 0x22;
+            return KWP_NRC_CONDITIONS_NOT_CORRECT;
         n_sp_is_adj_asa = U8(n_sp_is_adj_asa_save);
         return 0;
     case 0xA0:
         if (!FLAG(lv_igk))
-            return 0x22;
+            return KWP_NRC_CONDITIONS_NOT_CORRECT;
         U8(kwp_dtc_mem_sel) = 0;
         return 0;
     default:        /* 60h, 80h and the rest */
-        return 0x31;
+        return KWP_NRC_REQUEST_OUT_OF_RANGE;
     }
 }
 
 /* the request's length, then the tester's session */
-#define LEN(n) if (U16(kwp_msg_len) != (n)) { nrc = 0x79; break; }
-#define CAN    if (!FLAG(lv_igk)) { nrc = 0x22; break; }
+#define LEN(n) if (U16(kwp_msg_len) != (n)) { nrc = KWP_NRC_WRONG_LENGTH; break; }
+#define CAN    if (!FLAG(lv_igk)) { nrc = KWP_NRC_CONDITIONS_NOT_CORRECT; break; }
 #define FF(c)  (*out = (c) ? 0xFF : 0)
 
 unsigned KWP_IO_Report_State(unsigned char lid, unsigned char *out)
@@ -326,7 +327,7 @@ unsigned KWP_IO_Report_State(unsigned char lid, unsigned char *out)
     switch (lid) {
     case 0x10:
         LEN(3)
-        if (!FLAG(conf_mil_on)) { nrc = 0x31; break; }
+        if (!FLAG(conf_mil_on)) { nrc = KWP_NRC_REQUEST_OUT_OF_RANGE; break; }
         CAN
         FF(TST(state_out_req, 6));
         break;
@@ -334,14 +335,14 @@ unsigned KWP_IO_Report_State(unsigned char lid, unsigned char *out)
     case 0x12: LEN(3) CAN FF(TST(lv_maf_trim, 14)); break;
     case 0x13:
         LEN(3)
-        if (!FLAG(lv_conf_acc)) { nrc = 0x31; break; }
+        if (!FLAG(lv_conf_acc)) { nrc = KWP_NRC_REQUEST_OUT_OF_RANGE; break; }
         CAN
         FF(TST(state_out_req, 2));
         break;
     case 0x14: LEN(3) CAN FF(TST(lv_maf_trim, 13)); break;
     case 0x15:
         LEN(3)
-        if (!FLAG(lv_conf_imob)) { nrc = 0x31; break; }
+        if (!FLAG(lv_conf_imob)) { nrc = KWP_NRC_REQUEST_OUT_OF_RANGE; break; }
         CAN
         FF(TST(state_out_req, 10));
         break;
@@ -350,7 +351,7 @@ unsigned KWP_IO_Report_State(unsigned char lid, unsigned char *out)
     case 0x1B: LEN(3) CAN FF(TST(state_out_req, 1)); break;
     case 0x1C: LEN(3) CAN FF(TST(state_out_req, 0)); break;
     case 0x20:
-        if (conf_diagcp == 0) { nrc = 0x31; break; }
+        if (conf_diagcp == 0) { nrc = KWP_NRC_REQUEST_OUT_OF_RANGE; break; }
         LEN(3) CAN FF(TST(state_out_req, 8));
         break;
     case 0x23: LEN(3) CAN FF(TST(state_out_req, 7)); break;
@@ -372,7 +373,7 @@ unsigned KWP_IO_Report_State(unsigned char lid, unsigned char *out)
     case 0x42: LEN(3) CAN *out = conf_vs <= 2; break;
     case 0x8F: LEN(3) CAN *out = opg_sp_isa_ext_adj; break;
     case 0x90:
-        if (FLAG(conf_lam_fitted)) { nrc = 0x31; break; }
+        if (FLAG(conf_lam_fitted)) { nrc = KWP_NRC_REQUEST_OUT_OF_RANGE; break; }
         LEN(3) CAN
         if (ti_co_is < (int)0xFE00)
             *out = 0;
@@ -384,13 +385,13 @@ unsigned KWP_IO_Report_State(unsigned char lid, unsigned char *out)
     case 0x91:
         LEN(3)
         if (!FLAG(lv_igk) || !FLAG(lv_is) || tco <= c_tco_min_n_asa) {
-            nrc = 0x22;
+            nrc = KWP_NRC_CONDITIONS_NOT_CORRECT;
             break;
         }
         *out = Sat_Add_U8(n_sp_is_adj_asa >> 1, 0x80);
         break;
     case 0x95:
-        if (*out++ != 1) { nrc = 0x31; break; }
+        if (*out++ != 1) { nrc = KWP_NRC_REQUEST_OUT_OF_RANGE; break; }
         LEN(4)
         out[0] = (unsigned char)dtp_sword;
         out[1] = dtp_sbyte_1_;
@@ -402,7 +403,7 @@ unsigned KWP_IO_Report_State(unsigned char lid, unsigned char *out)
         n = 8;
         break;
     case 0x96:
-        if (*out++ != 1) { nrc = 0x31; break; }
+        if (*out++ != 1) { nrc = KWP_NRC_REQUEST_OUT_OF_RANGE; break; }
         LEN(4)
         out[0] = ivvt_in_struct_sp_ivvt_cam_sp_ivvt;
         out[1] = ivvt_in_1_struct_pos_ivvt_cam;
@@ -421,7 +422,7 @@ unsigned KWP_IO_Report_State(unsigned char lid, unsigned char *out)
             *out = 1;
         break;
     default:        /* 8Eh and the rest */
-        nrc = 0x31;
+        nrc = KWP_NRC_REQUEST_OUT_OF_RANGE;
         break;
     }
     return nrc << 8 | n;

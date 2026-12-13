@@ -27,6 +27,7 @@
 #include "tables.h"
 #include <reg167.h>
 #include "zone_syms.h"
+#include "kwp_ids.h"
 #include "bsw/boot_page.h"
 
 void BL_Append_EcuId_Record(void) __asm__("BL_APPEND_ECUID_RECORD");
@@ -107,7 +108,7 @@ void KWP_BL_SID_1A_ReadEcuIdentification(void)
     unsigned char opt, idx;
 
     if (MSG_LEN != 2) {
-        NRC = 0x79;
+        NRC = KWP_NRC_WRONG_LENGTH;
         return;
     }
     opt = *REQ;
@@ -146,7 +147,7 @@ void KWP_BL_SID_1A_ReadEcuIdentification(void)
             off += page_byte(page, off);
         }
     }
-    NRC = MSG_LEN > 2 ? 0 : 0x12;
+    NRC = MSG_LEN > 2 ? 0 : KWP_NRC_SUBFUNCTION_NOT_SUPPORTED;
     REQ = (unsigned char *)BUF_BASE;
 }
 
@@ -181,7 +182,7 @@ void KWP_BL_SID_23_ReadMemoryByAddress(void)
     unsigned off, page;
 
     if (ASIZE + 2 != MSG_LEN) {
-        NRC = 0x79;
+        NRC = KWP_NRC_WRONG_LENGTH;
         return;
     }
     out = (unsigned char *)BUF_BASE;
@@ -219,7 +220,7 @@ void KWP_BL_SID_3D_WriteMemoryByAddress(void)
     unsigned long a;
 
     if (REQ[ASIZE] + 5 != MSG_LEN) {
-        NRC = 0x79;
+        NRC = KWP_NRC_WRONG_LENGTH;
         return;
     }
     MEM_REQ = (unsigned)REQ;
@@ -230,7 +231,7 @@ void KWP_BL_SID_3D_WriteMemoryByAddress(void)
     check(&l);
     if (NRC != 0) {
         if (NRC == 0x22)
-            NRC = 0x42;
+            NRC = KWP_NRC_CANT_DOWNLOAD_TO_ADDRESS;
         return;
     }
     REQ += ASIZE + 1;
@@ -254,9 +255,9 @@ void KWP_BL_SID_3D_WriteMemoryByAddress(void)
             if (_getbit(bl_mode_status_flags, 7))
                 MSG_LEN = 1;
             else
-                NRC = 0x40;
+                NRC = KWP_NRC_DOWNLOAD_NOT_ACCEPTED;
         } else
-            NRC = 0x22;
+            NRC = KWP_NRC_CONDITIONS_NOT_CORRECT;
     } else {
         a = (unsigned long)ADDR_HI << 16 | ADDR_LO;
         while ((LEN_LO | LEN_HI) != 0) {
@@ -322,7 +323,7 @@ void BL_Check_Address_Range_Access(unsigned moff, unsigned mpage, unsigned loff,
 #define N_FLAGS PB(tpage, toff + 0x12)
 #define LEVELS  (*(unsigned char *)PW(mpage, moff + 0x0C))
 
-    *nrc = 0x22;
+    *nrc = KWP_NRC_CONDITIONS_NOT_CORRECT;
     put_l(mpage, moff + 6, 0);
     for (n = PB(mpage, moff + 0x0A); n > 0; n--) {
         unsigned req = PW(mpage, moff);
@@ -346,7 +347,7 @@ void BL_Check_Address_Range_Access(unsigned moff, unsigned mpage, unsigned loff,
                 if (T_END + 1 != N_START || COUNT == 0)
                     break;
                 if ((LEVELS & T_FLAGS & N_FLAGS) == 0) {
-                    *nrc = 0x33;
+                    *nrc = KWP_NRC_SECURITY_ACCESS_DENIED;
                     COUNT = 0;
                     continue;
                 }
@@ -368,7 +369,7 @@ void BL_Check_Address_Range_Access(unsigned moff, unsigned mpage, unsigned loff,
             done = 1;
             continue;
         }
-        *nrc = (LEVELS & T_FLAGS) ? 0 : 0x33;
+        *nrc = (LEVELS & T_FLAGS) ? 0 : KWP_NRC_SECURITY_ACCESS_DENIED;
         done = 1;
     }
 }

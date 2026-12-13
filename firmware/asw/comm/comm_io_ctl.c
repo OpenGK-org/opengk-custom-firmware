@@ -16,6 +16,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "kwp_ids.h"
 #include "cal.h"
 #include "rt.h"
 #include "asw/comm/comm.h"
@@ -24,10 +25,10 @@
 #include "asw/tps/tps.h"
 #include "bits.h"
 
-#define OK 0x00
-#define COND 0x22
-#define RANGE 0x31
-#define LEN 0x79
+#define OK 0x00                              /* a positive response */
+#define COND KWP_NRC_CONDITIONS_NOT_CORRECT
+#define RANGE KWP_NRC_REQUEST_OUT_OF_RANGE
+#define LEN KWP_NRC_WRONG_LENGTH
 #define MSG_LEN ZS_U16(kwp_msg_len)
 #define IGN FLAG(lv_igk)
 #define STAND FLAG(lv_es)

@@ -11,6 +11,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "kwp_ids.h"
 #include "asw/dtc/dtc.h"
 
 void Set_kwp_nrc(void) __asm__("SET_KWP_NRC");
@@ -21,7 +22,7 @@ unsigned char KWP_SID14_ClearGroup(unsigned group)
 
 void Set_kwp_nrc(void)
 {
-    ZS_U8(kwp_nrc) = 0x11;
+    ZS_U8(kwp_nrc) = KWP_NRC_SERVICE_NOT_SUPPORTED;
 }
 
 void SetBits_kwp_comms_flags(void)
@@ -43,7 +44,7 @@ void KWP_SID14_ClearDiagnosticInformation(void)
     unsigned char r;
 
     if (ZS_U16(kwp_msg_len) != 3) {
-        ZS_U8(kwp_nrc) = 0x79;
+        ZS_U8(kwp_nrc) = KWP_NRC_WRONG_LENGTH;
         return;
     }
     req = (const unsigned char *)ZS_U16(kwp_req_ptr);
@@ -51,7 +52,7 @@ void KWP_SID14_ClearDiagnosticInformation(void)
     if (r == 0xFE)
         ZS_U8(kwp_nrc) = 0;
     else if (r == 0xFF)
-        ZS_U8(kwp_nrc) = 0x31;
+        ZS_U8(kwp_nrc) = KWP_NRC_REQUEST_OUT_OF_RANGE;
     else
-        ZS_U8(kwp_nrc) = 0x22;
+        ZS_U8(kwp_nrc) = KWP_NRC_CONDITIONS_NOT_CORRECT;
 }

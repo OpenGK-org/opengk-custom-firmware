@@ -23,6 +23,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "kwp_ids.h"
 #include "bsw/boot.h"
 
 void KWP_P2Timer_Tick(void) __asm__("KWP_P2TIMER_TICK");
@@ -79,7 +80,7 @@ void BL_KWP_Build_NegResponse(void)
 {
     unsigned char *buf = (unsigned char *)W(kwp_buf_base__addr);
 
-    B(bl_kwp_sid__addr) = 0x7F;
+    B(bl_kwp_sid__addr) = KWP_SID_NEGATIVE_RESPONSE;
     buf[0] = B(kwp_req_sid__addr);
     buf[1] = B(kwp_nrc__addr);
     RESP_PHASE = 3;
@@ -94,7 +95,7 @@ void KWP_Build_PosResponse(void)
 {
     unsigned len = W(kwp_msg_len__addr);
 
-    B(bl_kwp_sid__addr) = B(kwp_req_sid__addr) | 0x40;
+    B(bl_kwp_sid__addr) = B(kwp_req_sid__addr) | KWP_POSITIVE;
     if (PCI & 0xC0)
         PCI = 0x80;
     PCI &= 0xC0;

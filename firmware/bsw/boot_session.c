@@ -21,6 +21,7 @@
 #include <c166.h>
 #include <reg167.h>
 #include "zone_syms.h"
+#include "kwp_ids.h"
 #include "bsw/boot.h"
 #include "bsw/boot_page.h"
 
@@ -79,11 +80,11 @@ void KWP_Check_ServicePermission(unsigned off, unsigned page)
     unsigned char p = page_byte(page, a) & 7;
 
     if (p == 0)
-        B(kwp_nrc__addr) = 0x80;
+        B(kwp_nrc__addr) = KWP_NRC_NOT_IN_ACTIVE_SESSION;
     else if (p & ZS_U8(secacc_unlocked_bits))
         B(kwp_nrc__addr) = 0;
     else
-        B(kwp_nrc__addr) = 0x33;
+        B(kwp_nrc__addr) = KWP_NRC_SECURITY_ACCESS_DENIED;
 }
 
 void _near BL_RamMirror_Copy8(unsigned char *dst, const unsigned char *src)

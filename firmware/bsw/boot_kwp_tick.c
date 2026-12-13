@@ -33,6 +33,7 @@
 #include <c166.h>
 #include "tables.h"
 #include "zone_syms.h"
+#include "kwp_ids.h"
 #include "bsw/boot.h"
 #include "bsw/boot_page.h"
 
@@ -55,7 +56,7 @@ typedef unsigned long (*fn3l)(unsigned, unsigned, unsigned);
 #define NRC       B(kwp_nrc__addr)
 #define TIMER     W(kwp_timing_counter__addr)
 #define SID_BYTE  B(bl_kwp_sid__addr)
-#define REC_FMT   B(kwp_req_sid__addr)
+#define REQ_SID   B(kwp_req_sid__addr)           /* the request's SID */
 #define PCI       B(0xE76AU)            /* kwp_hdr_fmt */
 #define HDR_TGT   B(0xE76BU)            /* kwp_hdr_tgt: the target address */
 #define HDR_SRC   B(0xE76CU)            /* kwp_hdr_src: the source address */
@@ -71,7 +72,7 @@ typedef unsigned long (*fn3l)(unsigned, unsigned, unsigned);
 #define PROG_LEN  B(0xE781U)            /* kwp_prog_msg_len */
 #define PROTO     B(bl_kline_proto_state__addr)
 #define PROG_PHASE B(0xE785U)
-#define PROG_FMT  B(0xE786U)
+#define PROG_SID  B(0xE786U)
 #define SUBSTATE  B(0xE783U)            /* bl_kline_proto_substate */
 #define DRIVER_RDY B(0xE784U)           /* bl_flash_driver_ready */
 #define THR_A     B(kwp_timing_thr_a__addr)            /* the P2 thresholds */
@@ -159,12 +160,12 @@ static void idle(void)
         return;
     if (KC(12)) {
         switch (session_type()) {
-        case 0x81:
-        case 0x82:
+        case KWP_SESSION_DEFAULT:
+        case KWP_SESSION_PERIODIC_TX:
             if (TIMER > 0x19)
                 late = 1;
             break;
-        case 0x85:
+        case KWP_SESSION_FLASH_REPROGRAMMING:
             if (TIMER > 0x12C)
                 late = 1;
             break;
@@ -174,7 +175,7 @@ static void idle(void)
             late = 1;
     } else if (TIMER > 0x32) {
         late = 1;
-        if (REC_FMT == 0x81)
+        if (REQ_SID == KWP_SID_START_COMMUNICATION)
             KWP_Session_ResetToDefault();
     }
     if (late) {
@@ -279,7 +280,7 @@ void BL_Prog_DeferredResponse_SM(void)
 
 void KWP_Session_Tick(unsigned a0, unsigned a1)
 {
-    unsigned char fmt, pci, late = 0;
+    unsigned char sid, pci, late = 0;
     unsigned n;
 
     TICK_A0 = a0;
@@ -318,9 +319,9 @@ void KWP_Session_Tick(unsigned a0, unsigned a1)
         app_hook(app_if_kwp_hook_post__addr);
         goto deferred;
     }
-    fmt = SID_BYTE;
-    REC_FMT = fmt;
-    if (!PC(2) && (!PC(3) || fmt != 0x81)) {
+    sid = SID_BYTE;
+    REQ_SID = sid;
+    if (!PC(2) && (!PC(3) || sid != KWP_SID_START_COMMUNICATION)) {
         KWP_Session_ResetToDefault();
         goto deferred;
     }
@@ -343,10 +344,10 @@ void KWP_Session_Tick(unsigned a0, unsigned a1)
     }
     if (PC(6)) {
         CLR_PC(6);
-        NRC = 0x10;
+        NRC = KWP_NRC_GENERAL_REJECT;
     } else {
         if (PC(13)) {                       /* the request copied to 0E77CH on */
-            REC_FMT = PROG_FMT;
+            REQ_SID = PROG_SID;
             if (MSG_LEN > 2)
                 REQ -= MSG_LEN - 2;
             for (n = 0; (unsigned char)n < MSG_LEN - 1; n = (unsigned char)(n + 1)) {
@@ -399,7 +400,7 @@ responding:
         return;
     }
     if (KC(7)) {
-        if (session_type() == 0x82) {
+        if (session_type() == KWP_SESSION_PERIODIC_TX) {
             if (KC(12) && TIMER > 0x19)
                 late = 1;
             else if (TIMER > 0x32)
@@ -417,7 +418,7 @@ responding:
     }
     if (PROTO != 1 && PROTO != 8)
         return;
-    REC_FMT &= 0xBF;
+    REQ_SID &= 0xBF;                                /* without KWP_POSITIVE */
     if (PC(13)) {
         BUF_BASE += PROG_LEN - 1;
         MSG_LEN = PROG_LEN;

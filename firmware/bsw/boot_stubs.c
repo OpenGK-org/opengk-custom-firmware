@@ -16,6 +16,7 @@
 #include <c166.h>
 #include <reg167.h>
 #include "zone_syms.h"
+#include "kwp_ids.h"
 #include "bsw/boot.h"
 
 void BL_Set_fd00_bit10(void) __asm__("BL_SET_FD00_BIT10");
@@ -42,7 +43,7 @@ void BL_Set_fd00_bit10(void)
 /* 11H: service not supported */
 void BL_Set_e661_17(void)
 {
-    B(kwp_nrc__addr) = 0x11;
+    B(kwp_nrc__addr) = KWP_NRC_SERVICE_NOT_SUPPORTED;
 }
 
 void KWP_Set_TimingCounter_22(void)

@@ -14,6 +14,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "kwp_ids.h"
 
 void KWP_BL_SID_81_StartCommunication(void) __asm__("KWP_BL_SID_81_STARTCOMMUNICATION");
 void KWP_BL_SID_3E_TesterPresent(void) __asm__("KWP_BL_SID_3E_TESTERPRESENT");
@@ -45,7 +46,7 @@ void KWP_BL_SID_3E_TesterPresent(void)
     NRC = 0;
     if (LEN != 2) {
         if (LEN != 1)
-            NRC = 0x79;
+            NRC = KWP_NRC_WRONG_LENGTH;
         return;
     }
     if (REQ[0] == 0)
@@ -53,13 +54,13 @@ void KWP_BL_SID_3E_TesterPresent(void)
     else if (REQ[0] == 0x80)
         _putbit(1, kwp_comms_flags, 10);
     else
-        NRC = 0x12;
+        NRC = KWP_NRC_SUBFUNCTION_NOT_SUPPORTED;
 }
 
 /* 01: answered; 02: no response; else 22H */
 void KWP_BL_SID_28_29_CommunicationControl(void)
 {
-    NRC = 0x22;
+    NRC = KWP_NRC_CONDITIONS_NOT_CORRECT;
     if (LEN == 2) {
         if (REQ[0] == 1) {
             LEN = 1;
@@ -77,7 +78,7 @@ void KWP_BL_SID_28_29_CommunicationControl(void)
 void KWP_BL_SID_11_ECUReset(void)
 {
     if (!_getbit(bl_mode_status_flags, 5) && ENG_STATE != 0 && ENG_STATE != 5) {
-        NRC = 0x22;
+        NRC = KWP_NRC_CONDITIONS_NOT_CORRECT;
         return;
     }
     if (_getbit(kwp_comms_flags, 13)) {
@@ -86,9 +87,9 @@ void KWP_BL_SID_11_ECUReset(void)
         return;
     }
     if (LEN != 2) {
-        NRC = 0x79;
+        NRC = KWP_NRC_WRONG_LENGTH;
     } else if (REQ[0] != 1) {
-        NRC = 0x12;
+        NRC = KWP_NRC_SUBFUNCTION_NOT_SUPPORTED;
     } else {
         LEN = 1;
         NRC = 0;

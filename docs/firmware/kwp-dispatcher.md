@@ -349,6 +349,9 @@ A `3E 80` request (no response) also sets it to zero.
 
 ## How to write a handler
 
+Use the names, not the numbers: `firmware/inc/kwp_ids.inc` has the sessions (`KWP_SESSION_DEFAULT`, `KWP_SESSION_FLASH_REPROGRAMMING` …), the SIDs (`KWP_SID_…`) and the NRCs (`KWP_NRC_…`).
+C includes `kwp_ids.h` (the build makes it from the `.inc`: each group is an `enum`). Assembly includes `kwp_ids.inc`. The service tables in `data_0xa0500.a66` and `boot_low.a66` use the names.
+
 A handler is a far `void` function without arguments.
 The handler and the dispatcher use these items:
 
@@ -378,16 +381,16 @@ The tester then gets `C1 EF 8F`.
 
 The code uses these NRCs:
 
-| NRC | meaning |
-|---|---|
-| `10` | generalReject (also for a request that is too long) |
-| `11` | serviceNotSupported |
-| `12` | subFunctionNotSupported |
-| `22` | conditionsNotCorrect (usually "the engine runs") |
-| `31` | requestOutOfRange |
-| `33` | securityAccessDenied |
-| `79` | the code uses it for "incorrect length" |
-| `80` | serviceNotSupportedInActiveSession |
+| NRC | name in C (`kwp_ids.h`) | meaning |
+|---|---|---|
+| `10` | `KWP_NRC_GENERAL_REJECT` | generalReject (also for a request that is too long) |
+| `11` | `KWP_NRC_SERVICE_NOT_SUPPORTED` | serviceNotSupported |
+| `12` | `KWP_NRC_SUBFUNCTION_NOT_SUPPORTED` | subFunctionNotSupported |
+| `22` | `KWP_NRC_CONDITIONS_NOT_CORRECT` | conditionsNotCorrect (usually "the engine runs") |
+| `31` | `KWP_NRC_REQUEST_OUT_OF_RANGE` | requestOutOfRange |
+| `33` | `KWP_NRC_SECURITY_ACCESS_DENIED` | securityAccessDenied |
+| `79` | `KWP_NRC_WRONG_LENGTH` | the code uses it for "incorrect length" |
+| `80` | `KWP_NRC_NOT_IN_ACTIVE_SESSION` | serviceNotSupportedInActiveSession |
 
 ## How to add a service
 

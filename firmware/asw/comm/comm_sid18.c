@@ -17,6 +17,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "kwp_ids.h"
 #include "asw/comm/comm.h"
 
 void KWP_SID18_ReadDTCByStatus(void) __asm__("KWP_SID18_READDTCBYSTATUS");
@@ -67,13 +68,13 @@ void KWP_SID18_ReadDTCByStatus(void)
 
     U8(kwp_nrc) = 0;
     if (U16(kwp_msg_len) != 4) {
-        U8(kwp_nrc) = 0x79;
+        U8(kwp_nrc) = KWP_NRC_WRONG_LENGTH;
         return;
     }
     req = (const unsigned char *)U16(kwp_req_ptr);
     group = (unsigned)req[1] << 8 | req[2];
     if (group != 0 && group != 0xFF00) {
-        U8(kwp_nrc) = 0x31;
+        U8(kwp_nrc) = KWP_NRC_REQUEST_OUT_OF_RANGE;
         return;
     }
     switch (req[0]) {
@@ -84,12 +85,12 @@ void KWP_SID18_ReadDTCByStatus(void)
     case 0xFA: f = 5; break;
     case 0xFB: f = 6; break;
     default:
-        U8(kwp_nrc) = 0x12;
+        U8(kwp_nrc) = KWP_NRC_SUBFUNCTION_NOT_SUPPORTED;
         return;
     }
     n = KWP_GetDTCRecordByStatus(p, f, 0xFF, f, 0);    /* the count: no DTC used */
     if (n == 0xFF) {
-        U8(kwp_nrc) = 0x12;
+        U8(kwp_nrc) = KWP_NRC_SUBFUNCTION_NOT_SUPPORTED;
         return;
     }
     *p++ = n;

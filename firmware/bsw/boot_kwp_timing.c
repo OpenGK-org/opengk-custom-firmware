@@ -15,6 +15,7 @@
  */
 #include <c166.h>
 #include "zone_syms.h"
+#include "kwp_ids.h"
 #include "bsw/boot_page.h"
 
 void KWP_BL_SID_83_AccessTimingParameters(void) __asm__("KWP_BL_SID_83_ACCESSTIMINGPARAMETERS");
@@ -64,9 +65,9 @@ static int eq5(const unsigned char *r, unsigned char a, unsigned char b, unsigne
 static int limits(unsigned char *p, unsigned char first82)
 {
     switch (session_type()) {
-    case 0x81: put5(p, 0x04, 0x01, 0x0A, 0x14, 0x00); return 1;
-    case 0x82: p[0] = first82; put5(p, 0x0C, 0x01, 0x00, 0x01, 0x00); return 1;
-    case 0x85: put5(p, 0x00, 0x0C, 0x0A, 0x78, 0x00); return 1;
+    case KWP_SESSION_DEFAULT: put5(p, 0x04, 0x01, 0x0A, 0x14, 0x00); return 1;
+    case KWP_SESSION_PERIODIC_TX: p[0] = first82; put5(p, 0x0C, 0x01, 0x00, 0x01, 0x00); return 1;
+    case KWP_SESSION_FLASH_REPROGRAMMING: put5(p, 0x00, 0x0C, 0x0A, 0x78, 0x00); return 1;
     }
     return 0;
 }
@@ -75,11 +76,11 @@ void KWP_BL_SID_83_AccessTimingParameters(void)
 {
     unsigned char t;
 
-    NRC = 0x12;
+    NRC = KWP_NRC_SUBFUNCTION_NOT_SUPPORTED;
     switch (*REQ) {
     case 0x00:                          /* readLimits */
         if (MSG_LEN != 2) {
-            NRC = 0x79;
+            NRC = KWP_NRC_WRONG_LENGTH;
             return;
         }
         MSG_LEN = 7;
@@ -96,7 +97,7 @@ void KWP_BL_SID_83_AccessTimingParameters(void)
             return;
         }
         if (MSG_LEN != 2) {
-            NRC = 0x79;
+            NRC = KWP_NRC_WRONG_LENGTH;
             return;
         }
         if (_getbit(bl_prog_comm_flags, 13)) {
@@ -109,7 +110,7 @@ void KWP_BL_SID_83_AccessTimingParameters(void)
         return;
     case 0x02:                          /* readActive */
         if (MSG_LEN != 2) {
-            NRC = 0x79;
+            NRC = KWP_NRC_WRONG_LENGTH;
             return;
         }
         MSG_LEN = 7;
@@ -126,11 +127,11 @@ void KWP_BL_SID_83_AccessTimingParameters(void)
         if (_getbit(kwp_comms_flags, PENDING)) {
             if (_getbit(kwp_comms_flags, GIVEN)) {
                 t = session_type();
-                if (t == 0x81) {
+                if (t == KWP_SESSION_DEFAULT) {
                     THR_A = 0x02;
                     THR_B = 0x05;
                     P3_LIMIT = 0x1388;
-                } else if (t == 0x85) {
+                } else if (t == KWP_SESSION_FLASH_REPROGRAMMING) {
                     THR_A = 0x00;
                     THR_B = 0x05;
                     P3_LIMIT = 0x7530;
@@ -140,27 +141,27 @@ void KWP_BL_SID_83_AccessTimingParameters(void)
             return;
         }
         if (MSG_LEN != 7) {
-            NRC = 0x79;
+            NRC = KWP_NRC_WRONG_LENGTH;
             return;
         }
-        NRC = 0x22;
+        NRC = KWP_NRC_CONDITIONS_NOT_CORRECT;
         MSG_LEN = 2;
         switch (session_type()) {
-        case 0x81:
+        case KWP_SESSION_DEFAULT:
             if (eq5(REQ, 0x04, 0x01, 0x0A, 0x14, 0x00)) {
                 _putbit(1, kwp_comms_flags, PENDING);
                 NRC = 0;
                 _putbit(1, kwp_comms_flags, GIVEN);
             }
             break;
-        case 0x82:
+        case KWP_SESSION_PERIODIC_TX:
             if (eq5(REQ, 0x0C, 0x01, 0x00, 0x01, 0x00)) {
                 *OUT = 3;
                 _putbit(1, kwp_comms_flags, GIVEN);
                 NRC = 0;
             }
             break;
-        case 0x85:
+        case KWP_SESSION_FLASH_REPROGRAMMING:
             if (eq5(REQ, 0x00, 0x0C, 0x0A, 0x78, 0x00)) {
                 _putbit(1, kwp_comms_flags, GIVEN);
                 _putbit(1, kwp_comms_flags, PENDING);

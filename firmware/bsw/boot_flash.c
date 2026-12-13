@@ -27,6 +27,7 @@
 #include "tables.h"
 #include <reg167.h>
 #include "zone_syms.h"
+#include "kwp_ids.h"
 #include "bsw/boot.h"
 #include "bsw/boot_page.h"
 
@@ -116,15 +117,15 @@ unsigned char _near BL_Download_Setup(void)
 void KWP_BL_SID_37_RequestTransferExit(void)
 {
     if (ENG_STATE != 0 && ENG_STATE != 5) {
-        B(kwp_nrc__addr) = 0x22;
+        B(kwp_nrc__addr) = KWP_NRC_CONDITIONS_NOT_CORRECT;
         return;
     }
     if (W(kwp_msg_len__addr) != 1) {
-        B(kwp_nrc__addr) = 0x79;
+        B(kwp_nrc__addr) = KWP_NRC_WRONG_LENGTH;
         return;
     }
     if (BL_Transfer_Finalize() != 5 || (SIZE_LO | SIZE_HI) != 0)
-        B(kwp_nrc__addr) = 0x22;
+        B(kwp_nrc__addr) = KWP_NRC_CONDITIONS_NOT_CORRECT;
     else
         B(kwp_nrc__addr) = 0;
 }

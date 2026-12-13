@@ -3,6 +3,8 @@
 
   firmware/inc/zone_syms.inc  ->  zone_syms.h   RAM variables, bit-addressable words, SFRs
   firmware/cal/cal.inc        ->  cal.h         calibration labels
+  firmware/inc/kwp_ids.inc    ->  kwp_ids.h     KWP2000 sessions, SIDs, NRCs (enums)
+  firmware/inc/ccp_ids.inc    ->  ccp_ids.h     CCP commands, errors, resources (enums)
 
 The .inc files stay the single source of truth (addresses and ;@a2l annotations);
 C modules include these headers and use the same names as the assembly.
@@ -270,11 +272,42 @@ def gen_boot(src, dst):
     return len(lines)
 
 
+
+def gen_enums(src, dst):
+    """kwp_ids.inc, ccp_ids.inc: each ";@enum name" group of EQUs becomes a C enum, the EQU's
+    comment its comment."""
+    guard = os.path.basename(dst).upper().replace(".", "_")
+    out, cur = [], None
+    for raw in open(src, encoding="utf-8"):
+        line = raw.rstrip("\n")
+        m = re.match(r"^;@enum\s+(\w+)", line)
+        if m:
+            if cur:
+                out.append("};\n")
+            cur = m.group(1)
+            out.append("enum %s {" % cur)
+            continue
+        m = re.match(r"^(\w+)\s+EQU\s+0*([0-9A-Fa-f]+)H\b\s*(?:;\s*(.*))?$", line)
+        if m and cur:
+            name, val, com = m.group(1), int(m.group(2), 16), m.group(3)
+            out.append("    %s = 0x%02X,%s" % (name, val, "    /* %s */" % com if com else ""))
+        elif line.startswith("; ") and cur and out[-1].endswith("{"):
+            out.append("    /* %s */" % line[2:])
+    if cur:
+        out.append("};\n")
+    with open(dst, "w") as f:
+        f.write(HEAD % ("inc/" + os.path.basename(src), guard, guard))
+        f.write("\n" + "\n".join(out) + "\n#endif\n")
+    return len(out)
+
+
 def generate(outdir):
     os.makedirs(outdir, exist_ok=True)
     targets = [
         (os.path.join(FW, "inc", "zone_syms.inc"), os.path.join(outdir, "zone_syms.h"), gen_zone),
         (os.path.join(FW, "cal", "cal.inc"), os.path.join(outdir, "cal.h"), gen_cal),
+        (os.path.join(FW, "inc", "kwp_ids.inc"), os.path.join(outdir, "kwp_ids.h"), gen_enums),
+        (os.path.join(FW, "inc", "ccp_ids.inc"), os.path.join(outdir, "ccp_ids.h"), gen_enums),
     ]
     tables = os.path.join(FW, "inc", "tables.inc")
     if os.path.exists(tables):      # not in the trees difftest builds its references from
