@@ -27,7 +27,7 @@ def inh(rng):
         v[ram(name)] = w
     v[ram("obd_sf")] = rng.getrandbits(16) | (1 << 13) if rng.random() < 0.85 else rng.getrandbits(16)
     v[ram("lv_cat_diag_inh_1")] = rng.getrandbits(16) & ~(1 << 14) if rng.random() < 0.8 else rng.getrandbits(16)
-    v[ram("lv_cat_c383")] = bytes([rng.choice((0, 8, 9, 10, rng.getrandbits(8)))])
+    v[ram("ctr_rbm_snapshot")] = bytes([rng.choice((0, 8, 9, 10, rng.getrandbits(8)))])
     v["cal"] = {LC_INH_DC_RBM: bytes([0 if rng.random() < 0.7 else rng.getrandbits(8)])}
     return v
 

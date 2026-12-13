@@ -230,7 +230,7 @@ void Calc_IGA_Adj_Knk(void)
     else
         max = (unsigned)(int)ZS_S8(iga_adj_knk_max_diag) << 8;
     if (TST(lv_ch, 3) && !TST(lv_err_tps_det, 2))
-        max = max - ((unsigned)(int)ZS_S8(lv_lam_c32b) << 8) + 0x8000;
+        max = max - ((unsigned)(int)ZS_S8(iga_knk_max_cor_ext) << 8) + 0x8000;
     else
         max += 0x8000;
     if (max > 0x8000)

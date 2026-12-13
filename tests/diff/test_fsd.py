@@ -59,7 +59,7 @@ def inputs(rng):
          ram("state_cat_diag"): flags(rng, off=(10, 11, 12), p=0.5),
          ram("lv_cam_ad_di_ivvt"): flags(rng, off=(9,), p=0.7),
          ram("cp_state"): w(rng.choice((0, 1, 4, 4, rng.getrandbits(16)))),
-         ram("g_c253"): bytes([rng.choice((0x31, 0x32, 0x33, rng.getrandbits(8)))]),
+         ram("ctr_fsd_stop_tick"): bytes([rng.choice((0x31, 0x32, 0x33, rng.getrandbits(8)))]),
          ram("ctr_stop_fsd_new"): bytes([rng.choice((stop, stop - 1 & 0xFF, rng.getrandbits(8)))]),
          ram("conf_cat_eff"): bytes([rng.choice((1, 1, 0, rng.getrandbits(8)))]),
          "cal": {cal("c_lam_max_fsd"): w(lam_max), cal("c_lam_min_fsd"): w(lam_min),

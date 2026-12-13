@@ -8,7 +8,7 @@
 #include "bits.h"
 
 #define lc_inh_dc_rbm (*(const unsigned char *)0x046BU)    /* calibration, 9046BH */
-#define ctr           ZS_U8(lv_cat_c383)
+#define ctr           ZS_U8(ctr_rbm_snapshot)
 
 #define SN(m) ZS_U8(sn_rbm_##m) = ZS_U8(state_rbm_##m)
 

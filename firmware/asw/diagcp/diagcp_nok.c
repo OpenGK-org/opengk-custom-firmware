@@ -21,7 +21,6 @@ void DiagCP_Collect_Reset(void) __asm__("DIAGCP_COLLECT_RESET");
 
 #define err2 lv_err_maf_tps_ratio_2
 #define nok  lv_diagcp_cdn_nok
-#define c_g_9014d (*(const unsigned char *)g_9014d__near)
 
 void Reset_lv_err_maf_tps_ratio_2_110(void)
 {
@@ -39,7 +38,7 @@ void DiagCP_Set_Config(void)
 {
     unsigned char c;
 
-    ZS_U8(g_c396) = c_g_9014d;
+    ZS_U8(conf_diagcp_vol) = CAL_U8(c_conf_diagcp_vol);
     c = c_conf_diagcp;
     if ((c == 1 || c == 2) && conf_cp != 0 && conf_cp != 1) {
         conf_diagcp = c;

@@ -14,7 +14,7 @@ from difftest import Case                                      # noqa: E402
 REF = "1e521a8"     # last commit with the assembly version
 
 WORDS = ("tqi_n_max", "n_eng", "n_pred_max_lim", "n_max_thd", "n_dif_max_lim",
-         "tq_n_max_dif_p", "tqi_req_tra", "tqi_n_max_ref", "g_c5b6", "tq_n_max_inp_i",
+         "tq_n_max_dif_p", "tqi_req_tra", "tqi_n_max_ref", "tq_n_max_i_start", "tq_n_max_inp_i",
          "tqi_n_max_1", "tq_n_max_dif_i_hi", "tq_n_max_dif_i", "tqi_av", "tqi_n_max_2", "tps_av",
          "lv_act_cle_slv_ivvt", "abs_def")
 BYTES = ("n_32", "n_grd", "n_grd_fil", "n_grd_fil_fil", "gear")

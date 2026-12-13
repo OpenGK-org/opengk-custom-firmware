@@ -168,7 +168,7 @@ void OBD_Readiness_Grp2(unsigned id)
     ZS_U8(obd_ff_vs) = vs;
     ZS_U16(obd_ff_lam_carrier) = lam_bank_1_lam_up_lam_up_carrier;
     ZS_S16(obd_ff_lam_ad) = lam_bank_1_lam_up_ti_ad_fac_mmv;
-    ZS_U8(obd_ff_iga) = ZS_U8(lv_iga_f5a9);
+    ZS_U8(obd_ff_iga) = ZS_U8(iga_av_1_inv);
     ZS_U8(obd_ff_tia) = tia_mes;
     ZS_U8(obd_ff_tps_raw) = tps_mes;
     ZS_U8(obd_ff_mon_id) = id;

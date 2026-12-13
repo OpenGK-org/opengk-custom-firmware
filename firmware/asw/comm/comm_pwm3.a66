@@ -226,7 +226,7 @@ L_ABDA8:                 ; 0xabda8
 L_ABDF8:                 ; 0xabdf8
         JMPR cc_UC,L_ABE32
 L_ABDFA:                 ; 0xabdfa
-        MOV R1,g_fa88
+        MOV R1,adc_knk
         AND R1,#DATA16 003FFH
         MOVBZ R0,knk_cyl_idx
         MOVB RL0,[R0+#065EDH]

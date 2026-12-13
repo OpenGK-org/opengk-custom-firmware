@@ -85,7 +85,7 @@ void CanPurge_Calc_PWM_Prs(void)
         d = 0x24D;
     }
     if (TST(state_out_act, 11))
-        d = (unsigned)ZS_U8(lv_cp_f561) << 7;
+        d = (unsigned)ZS_U8(cppwm_cps_test) << 7;
     if (d > 0x7DB2)
         cppwm_cps = 0x7DB2;
     else if (d < 0x24D)

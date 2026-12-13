@@ -43,8 +43,8 @@ static void dtc_tps(void)
 
 static void publish(void)
 {
-    ZS_U8(lv_maf_c385) = TST(amp, 12);
-    ZS_U8(lv_maf_c386) = TST(amp, 13);
+    ZS_U8(amp_b12_nvm) = TST(amp, 12);
+    ZS_U8(amp_b13_nvm) = TST(amp, 13);
 }
 
 void Diag_MAF_TPS_Plaus_1(void)

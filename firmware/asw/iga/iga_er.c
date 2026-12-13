@@ -22,7 +22,7 @@
 void Calc_IGA_ER_Adapt(void) __asm__("CALC_IGA_ER_ADAPT");
 
 #define ct lv_ct
-#define tco_fac  ZS_U8(lv_tco_c204)
+#define tco_fac  ZS_U8(fac_iga_er_ad_tco)
 #define std_av_lo ZS_U16(er_std_av_lo)
 #define std_av    ZS_U32(er_std_av_lo)        /* er_std_av_sword_1_ : er_std_av_lo */
 #define ER_RAW  ((int *)er_stnd_0___addr)        /* per segment */

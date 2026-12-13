@@ -43,7 +43,7 @@ def inputs(rng):
               "cppwm_ad_mem", "prs_cps"):
         v[ram(n)] = w(rng.choice((0, rng.getrandbits(16), rng.getrandbits(rng.choice((4, 8, 12))))))
     v[ram("conf_cp")] = b(rng.choice((0, 1, 1, rng.getrandbits(8))))
-    v[ram("lv_cp_f561")] = b(rng.choice((4, 0xFB, rng.getrandbits(8))))
+    v[ram("cppwm_cps_test")] = b(rng.choice((4, 0xFB, rng.getrandbits(8))))
     v[ram("cps_ad_step_ctr")] = b(rng.choice((0, 1, 2, 3, rng.getrandbits(8))))
     v[ram("cp_state")] = w(rng.choice((4, 4, 3, rng.getrandbits(16))))
     c[cal("lc_cps_ad_ena")] = b(rng.choice((0, 1, 1)))

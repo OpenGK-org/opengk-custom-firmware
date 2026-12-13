@@ -52,7 +52,7 @@ def inputs(rng):
         v[ram(n)] = flags(rng, bits, p)
     if rng.random() < 0.5:     # lv_pl bit 2 (after start) mostly clear here
         v[ram("lv_pl")] = w(int.from_bytes(v[ram("lv_pl")], "little") & ~4)
-    v[ram("g_c244")] = bytes([rng.choice((9, 10, 11, rng.getrandbits(8)))])
+    v[ram("ctr_ls_down_ready")] = bytes([rng.choice((9, 10, 11, rng.getrandbits(8)))])
     v[ram("lam_bank_1_ls_down_struct_ls_down_carrier")] = w(word(rng))
     v[ram("lam_bank_1_ls_down_struct_vls_down")] = w(near(vls))
     v[ram("temp_cat_word")] = w(word(rng))

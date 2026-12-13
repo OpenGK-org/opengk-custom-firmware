@@ -202,7 +202,7 @@ void Calc_LS_Down_OBD2_PUC(void)
     lam_bank_1_ls_down_obd2_struct_cycnr_ratio_vls_down = 0;
     lam_bank_1_ls_down_obd2_struct_cycnr_quo_vls_down = 0;
     lam_bank_1_ls_down_obd2_struct_ls_down_obd2_carrier &= 0xFE7F;
-    ZS_U8(obd_c8cc) = 2;
+    ZS_U8(lam_bank_1_ls_down_obd2_struct_state_vls_down_puc) = 2;
 }
 
 void Diag_DTC_P0140(void)
@@ -236,5 +236,5 @@ void Diag_DTC_P0140(void)
     lam_bank_1_ls_down_obd2_struct_vls_down_pue = 0;
     _putbit(0, lv_err_pres_mwss, 0);
     _putbit(0, lv_err_pres_mwss, 1);
-    ZS_U8(diag_c8dc) = 1;
+    ZS_U8(lam_bank_1_ls_down_obd2_struct_state_vls_down_pue) = 1;
 }

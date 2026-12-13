@@ -16,7 +16,7 @@
 
 void LS_Down_ReadyCheck(void) __asm__("LS_DOWN_READYCHECK");
 
-#define ctr ZS_U8(g_c244)
+#define ctr ZS_U8(ctr_ls_down_ready)
 
 /* the bank structure's fields, at their byte offsets */
 #define W(k)  (*(unsigned *)(bank + (k)))
@@ -61,8 +61,8 @@ void Init_LS_Down(void)
     lam_bank_1_ls_down_struct_vls_down_bol = c_vls_down_ini_max;
     lam_bank_1_ls_down_struct_vls_down_tol = c_vls_down_ini_min;
     lam_bank_1_ls_down_struct_vls_down_mmv_hys = c_vls_down_mmv_hys_min;
-    ZS_U8(g_c808) = 0;
-    ZS_U16(g_c806) = 0;
+    ZS_U8(lam_bank_1_ls_down_struct_vls_step_idx) = 0;
+    ZS_U16(lam_bank_1_ls_down_struct_vls_step_sum) = 0;
     lam_bank_1_ls_down_struct_drv1_vls_down_abs_max = 0;
     lam_bank_1_ls_down_struct_drv1_vls_down_mmv_min = 0;
     lam_bank_1_ls_down_struct_drv1_vls_down_mmv = 0;

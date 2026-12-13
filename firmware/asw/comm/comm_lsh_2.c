@@ -34,7 +34,7 @@
 void Reset_temp_dif_lsh_up_obd2(void)
 {
     ZS_U16(temp_dif_lsh_up_obd2) = 0;
-    ZS_U8(obd_c8f6) = 0;
+    ZS_U8(lam_bank_1_lsh_up_obd2_struct_t_dly_lsh_up_obd2) = 0;
     U16(O(frc_stc_lsh_up_obd2)) = 0;
     U16(O(tcc_stc_lsh_up_obd2)) = 0;
     U16(O(pow_int_lsh_up_obd2)) = 0;

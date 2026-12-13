@@ -3085,7 +3085,7 @@ c_conf_cp                            EQU  09014BH   ; 1 byte(s)
 ;@a2l VALUE UBYTE conv=cv_none fmt=2.0 "Constants Variant Selection"
 c_conf_diagcp                        EQU  09014CH   ; 1 byte(s)
 
-g_9014d                              EQU  09014DH   ; 1 byte(s)
+c_conf_diagcp_vol                    EQU  09014DH   ; 1 byte(s)
 
 ; [OpenGK CAL export]
 ; c_conf_imob | BYTE @ 0x09014E

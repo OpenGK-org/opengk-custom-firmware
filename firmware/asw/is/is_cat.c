@@ -187,7 +187,7 @@ void Calc_N_SP_IS_Sel(void)
         m = SEL;
         RAMP = SEL << 2;
     }
-    m = Sat_Add_U16_FFFF(m, W(lv_lam_f756));
+    m = Sat_Add_U16_FFFF(m, W(n_sp_is_add_ext));
     Get_IP_Byte_Y_Axis(CAL_AT(ldp_tco_ip_fac_n_sp_is), tco);
     a = Mul_Q8_U8(n_sp_is_adj_asa, Get_IP_Byte_2D_Table(CAL_AT(ip_fac_n_sp_is__tco)));
     n_sp_is = Sat_Add_U16_FFFF(m, a);

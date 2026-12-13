@@ -18,7 +18,7 @@ WORDS = ("fac_tq_req_clu", "iga_er_ad_cor_dly_ctr", "er_std_av_sword_1_", "er_st
          "lamb_er_ad_mem", "er_av", "drv1_er", "drv1_er_stnd", "drv1_er_seg_dly_ctr",
          "lv_lam_fd2c", "lv_ct", "lv_carb_err", "lv_err_tps_det", "lv_act_diagcps",
          "lv_cdn_diag_maf_dif_ch_int")
-BYTES = ("iga_er_ad_mem", "iga_er_ad_clc", "iga_er_ad_cor", "lv_tco_c204", "iga_er_ad_add",
+BYTES = ("iga_er_ad_mem", "iga_er_ad_clc", "iga_er_ad_cor", "fac_iga_er_ad_tco", "iga_er_ad_add",
          "iga_er_ad_lim", "tco", "n_32")
 CAL_B = ("c_drv1_er_seg_dly_dec", "c_er_dif_max_crlc", "c_er_fac_neg", "c_er_fac_pos",
          "c_er_stnd_crlc", "c_iga_er_ad_cor_dec", "c_iga_er_ad_lgrd")

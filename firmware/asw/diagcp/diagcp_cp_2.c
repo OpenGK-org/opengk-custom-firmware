@@ -50,7 +50,7 @@ unsigned _near DiagCP_Calc_Vol(unsigned ar)
     unsigned s;
     unsigned long q;
 
-    if (ZS_U8(g_c396) == 1)
+    if (ZS_U8(conf_diagcp_vol) == 1)
         diagcp_vol = (unsigned char)(ZS_U16(cp_vsdiag_lim) >> 8);
     Get_IP_Byte_Y_Axis(CAL_AT(ldp_diagcp_vol__diagcp_vol_cor), diagcp_vol);
     cor = Get_IP_Byte_2D_Table(CAL_AT(ip_diagcp_vol_cor));

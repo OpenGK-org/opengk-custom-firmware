@@ -22,7 +22,7 @@ def inputs(rng):
     return {ram("lv_ast"): ast, ram("n_32"): b(rng), ram("maf_word_byte_1_"): b(rng), ram("tia"): b(rng),
             ram("tco"): b(rng), ram("lamb_sp"): rng.getrandbits(16),
             ram("iga_ref"): bytes([rng.choice((0, 1, 0xFE, 0xFF, rng.getrandbits(8)))]),
-            ram("lv_lam_f494"): b(rng), ram("iga_ref_temp_cor"): b(rng), ram("iga_ref_vvt_cor"): b(rng),
+            ram("iga_ref_cor_ext"): b(rng), ram("iga_ref_temp_cor"): b(rng), ram("iga_ref_vvt_cor"): b(rng),
             ram("fac_iga_ref_temp"): b(rng), ram("fac_iga_bas_temp"): b(rng)}
 
 

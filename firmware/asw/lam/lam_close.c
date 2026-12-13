@@ -47,8 +47,8 @@ void Reset_lam_bank_1_lam_up_ti_ad_ad(void)
 
 void Save_TI_Ad_Add_Mmv(void)
 {
-    ZS_U16(g_c788) = lam_bank_1_lam_up_ti_ad_add_mmv;
-    ZS_U16(g_c78a) = lam_bank_1_lam_up_ti_ad_add_mmv;
+    ZS_U16(lam_bank_1_lam_up_ti_ad_add_cold) = lam_bank_1_lam_up_ti_ad_add_mmv;
+    ZS_U16(lam_bank_1_lam_up_ti_ad_fac_cold) = lam_bank_1_lam_up_ti_ad_add_mmv;
 }
 
 void Reset_Lam_Close(void)
@@ -61,8 +61,8 @@ void Reset_Lam_Close(void)
     lam_bank_1_lam_up_lam_up_carrier = 0;
     lam_bank_1_lam_up_lam_p_ctr = 0;
     lam_bank_1_lam_up_lam_ctr_cycnr = 0;
-    ZS_U16(g_c782) = 0;
-    ZS_U16(g_c784) = 0;
+    ZS_U16(lam_bank_1_lam_up_t_lam_lim) = 0;
+    ZS_U16(lam_bank_1_lam_up_cycnr_cps_close) = 0;
     lam_bank_1_lam_up_lam_mv_lpf = 0;
     lam_bank_1_lam_up_lam_mv = 0;
     lam_bank_1_lam_up_lam = 0;

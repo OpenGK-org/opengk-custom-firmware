@@ -21,7 +21,7 @@ void Calc_Cyl_Select_Seq(void) __asm__("CALC_CYL_SELECT_SEQ");
 void Calc_Cyl_Select_Case(void) __asm__("CALC_CYL_SELECT_CASE");
 
 #define dc lv_dc_rbm
-#define step ZS_U8(lv_cyl_c230)
+#define step ZS_U8(ctr_sel_cyl_step)
 
 /* the cut pattern for this case and number of cylinders */
 static void pattern(void)

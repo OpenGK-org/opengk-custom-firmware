@@ -49,7 +49,7 @@ def inputs(rng):
          ram("t_dly_vb_on"): w(rng.choice((2 * t_on, 2 * t_on - 1, rng.getrandbits(9)))),
          ram("t_dly_vb_off"): w(rng.choice((2 * t_off, 2 * t_off - 1, rng.getrandbits(9)))),
          ram("state_cfa"): b(rng.choice((3, 3, rng.getrandbits(8)))),
-         ram("lv_lam_f756"): w(rng.getrandbits(8)), ram("n_sp_is_adj_asa"): b(rng.getrandbits(8)),
+         ram("n_sp_is_add_ext"): w(rng.getrandbits(8)), ram("n_sp_is_adj_asa"): b(rng.getrandbits(8)),
          ram("amp"): w(rng.getrandbits(16)), ram("t_ast"): w(rng.getrandbits(16)),
          ram("n_sp_is_cor_add_mmv"): w(rng.getrandbits(10)), ram("n_sp_is_cor_2"): w(near()),
          ram("n_dif_3"): w(rng.choice((sp - n, rng.getrandbits(16)))), ram("n_dif_1"): w(rng.getrandbits(16)),

@@ -22,7 +22,7 @@ def w(rng):
 def inputs(rng):
     v = {"R12": w(rng), "R13": w(rng), "R14": w(rng), "R15": w(rng),
          ram("tot_sum_dtp"): w(rng).to_bytes(2, "little"),
-         ram("g_c396"): bytes([rng.choice((0, 1))]),
+         ram("conf_diagcp_vol"): bytes([rng.choice((0, 1))]),
          ram("cp_vsdiag_lim"): rng.getrandbits(16).to_bytes(2, "little")}
     for n in ("diagcp_vol", "tam"):
         v[ram(n)] = bytes([rng.getrandbits(8)])

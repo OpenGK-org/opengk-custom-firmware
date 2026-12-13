@@ -28,7 +28,7 @@ def b(x):
 def inputs(rng):
     grd, dif, tps, maf = rng.randint(-60, 60), rng.randint(-500, 500), rng.getrandbits(8), rng.getrandbits(16)
     v = {ram("case_sel_cyl"): b(rng.choice((0, 0, 1, 2, 3, rng.getrandbits(8)))),
-         ram("lv_cyl_c230"): b(rng.choice((0, 3, 4, rng.getrandbits(8)))),
+         ram("ctr_sel_cyl_step"): b(rng.choice((0, 3, 4, rng.getrandbits(8)))),
          ram("nr_sel_cyl"): b(rng.choice((1, 7, 8, 9, rng.getrandbits(8)))),
          ram("t_fcut_aj"): b(rng.choice((0, 1, 2, rng.getrandbits(8)))),
          ram("nr_pat"): b(rng.getrandbits(4)), ram("nr_pat_sel_cyl"): b(rng.getrandbits(4)),

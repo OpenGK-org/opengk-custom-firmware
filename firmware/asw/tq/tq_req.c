@@ -8,8 +8,8 @@
 #include "asw/tq/tq.h"
 #include "bits.h"
 
-#define tq_f744 ZS_U16(lv_tq_f744)     /* a factor limit (compared with fac_tq_req_driv) */
-#define tq_f752 ZS_U16(lv_tq_f752)
+#define tq_f744 ZS_U16(fac_tq_cru_lim)     /* a factor limit (compared with fac_tq_req_driv) */
+#define tq_f752 ZS_U16(fac_tq_req_lim)
 
 /* fac_tq_req, at most 8000h (1.0), places the clutch torque request between
    the minimum and maximum clutch torque; tqi_min_req is the minimum less

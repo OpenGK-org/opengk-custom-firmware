@@ -101,7 +101,7 @@ void Backup_ER_Adapt_Seg(void)
         for (i = 0; i < 4; i++)
             KNK_BK[i] = 0;
     }
-    B(g_c362) = 4;                              /* the assembly's loop counter */
+    B(ctr_knk_backup) = 4;                              /* the assembly's loop counter */
 }
 
 /* the backup takes the value when it is not the initial one */

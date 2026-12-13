@@ -250,7 +250,7 @@ void Calc_HFM_TimeConst(void)
 
     Get_IP_Word_Y_Axis(CAL_AT(ldp_maf_kgh_t_1_hfm), maf_kgh);
     r = Div_Frac_U16_Q16(t_seg_av >> 1, Get_IP_Word_2D_Table(CAL_AT(ip_t_1_hfm__maf_kgh)));
-    W(lv_maf_cc96) = r;
+    W(ratio_t_seg_t_1_hfm) = r;
     Get_IP_Word_Y_Axis(CAL_AT(ldp_t_seg_t_1_ratio_crlc_hfm), r);
     W(crlc_hfm) = Get_IP_Word_2D_Table(CAL_AT(ip_crlc_hfm__t_seg_t_1_ratio));
     W(ar_red_p_rel_1) = 0;

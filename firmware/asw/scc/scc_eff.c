@@ -69,7 +69,7 @@ void Calc_Eff_SCC_Pattern(void)
     if (lc_ena_eff_scc_bas_man != 0)
         eff_scc_bas = c_eff_scc_bas_man;
     else if (TST(lv_lam_fd2c, 14))
-        eff_scc_bas = ZS_U16(lv_lam_f758);
+        eff_scc_bas = ZS_U16(eff_scc_bas_ext);
     else
         eff_scc_bas = ONE;
     fac_iga_min_teg_iga_bas = eff_scc_bas < ONE || fcut_total() ? ONE : c_fac_iga_min_teg_iga_bas;

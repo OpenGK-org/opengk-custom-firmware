@@ -17,7 +17,7 @@
 #include "bits.h"
 
 #define tk lv_iga_tra_knk
-#define inh_dly ZS_U8(g_f38b)
+#define inh_dly ZS_U8(ctr_inh_igc_dly)
 #define knk_fac ZS_U8(iga_tra_fac)
 #define knk_cyc ZS_U8(ctr_iga_cycnr_tra_knk)
 #define IP_IGA_DIF_SP IP2D(0x49BA)  /* over eff_iga_sp */

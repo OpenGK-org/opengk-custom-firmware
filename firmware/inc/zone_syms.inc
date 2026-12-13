@@ -167,6 +167,7 @@ obd_rdy_cont                 DEFA 0FD8AH
 lv_conf_mis                  DEFA 0FD8EH
 ;@a2l MEASUREMENT UBYTE conv=cv_none_68 mask=0x8 "member of c_lv_conf_mtv"
 lv_conf_mtv                  DEFA 0FD90H
+; lv_iga_fd92: bit 6 set and cleared with out_latch bit 6 by sys_stack.a66; read by nothing
 lv_iga_fd92                  DEFA 0FD92H
 state_out_diag               DEFA 0FD94H
 state_out_fault              DEFA 0FD96H
@@ -254,7 +255,7 @@ iga_er_ad_add                EQU  0C201H
 iga_er_ad_cor                EQU  0C202H
 ;@a2l MEASUREMENT SBYTE conv=cv_degcrk_2 fmt=6.3
 iga_er_ad_lim                EQU  0C203H
-lv_tco_c204                  EQU  0C204H
+fac_iga_er_ad_tco            EQU  0C204H
 ;@a2l MEASUREMENT UBYTE conv=cv_degcrk_7 fmt=5.1
 iga_ref_cor                  EQU  0C205H
 ;@a2l MEASUREMENT SBYTE conv=cv_degcrk_2 fmt=4.1
@@ -321,7 +322,7 @@ t_osc_dt                     EQU  0C22DH
 nr_sel_cyl                   EQU  0C22EH
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=1.0
 case_sel_cyl                 EQU  0C22FH
-lv_cyl_c230                  EQU  0C230H
+ctr_sel_cyl_step             EQU  0C230H
 n_grd_fil_isc_hi             EQU  0C231H
 ;@a2l MEASUREMENT SBYTE conv=cv_rpm_per_s fmt=5.0
 n_grd_p_d_is                 EQU  0C232H
@@ -352,7 +353,7 @@ div_ls_diag_10a              EQU  0C240H
 div_ls_diag_2                EQU  0C241H
 div_ls_diag_10b              EQU  0C242H
 div_ls_diag_100              EQU  0C243H
-g_c244                       EQU  0C244H
+ctr_ls_down_ready            EQU  0C244H
 ;@a2l MEASUREMENT UBYTE conv=cv_degc_3 fmt=6.2
 temp_ls_ini                  EQU  0C245H
 v_efc_lsh_up_ini             EQU  0C246H
@@ -371,7 +372,7 @@ seg_nr_prev                  EQU  0C250H
 seg_nr                       EQU  0C251H
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=2.0
 state_rbm_cat_diag           EQU  0C252H
-g_c253                       EQU  0C253H
+ctr_fsd_stop_tick            EQU  0C253H
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=2.0
 state_rbm_tco_plaus          EQU  0C254H
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=2.0
@@ -523,7 +524,9 @@ ctr_mis_b_startup            EQU  0C2B1H
 rly_bo_test                  EQU  0C2B2H
 rly_bo_thd                   EQU  0C2B3H
 rly_bo_dly                   EQU  0C2B4H
+; g_c2b5: written only: cleared by Init_CRC_Checks (crc.c), as is g_c2b6
 g_c2b5                       EQU  0C2B5H
+; g_c2b6: written only: cleared by Init_CRC_Checks (crc.c)
 g_c2b6                       EQU  0C2B6H
 state_fuel_req               EQU  0C2B8H
 ;@a2l MEASUREMENT UBYTE conv=cv_s_4 fmt=4.2
@@ -632,6 +635,7 @@ cam_ad_avl_nvm_z             EQU  0C2F7H
 cam_ad_save_nvm              EQU  0C2F8H
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=2.0
 ctr_rev_clc_ivvt             EQU  0C2F9H
+; lv_knk_c2fa: read by knk_iga.c and knks.c as a degraded-mode condition; only ever cleared, so 0
 lv_knk_c2fa                  EQU  0C2FAH
 ;@a2l MEASUREMENT UBYTE conv=cv_s fmt=4.1
 dly_iga_adj_knk_diag         EQU  0C2FBH
@@ -693,12 +697,12 @@ teg_fac_tmp                  EQU  0C327H
 ti_deac_cst                  EQU  0C328H
 ti_fac_not_cat               EQU  0C329H
 div_tq_min_clu               EQU  0C32AH
-lv_lam_c32b                  EQU  0C32BH
+iga_knk_max_cor_ext          EQU  0C32BH
 ;@a2l MEASUREMENT UBYTE conv=cv_none_2 fmt=5.3
 ratio_tqi_bas_max_stnd       EQU  0C32CH
 ;@a2l MEASUREMENT UBYTE conv=cv_none_2 fmt=5.3
 ratio_tqi_bas_max_stnd_1     EQU  0C32DH
-lv_tq_c32e                   EQU  0C32EH
+iga_dif_ref_bas              EQU  0C32EH
 lv_act_aj_1_prev             EQU  0C32FH
 lv_act_aj_5_prev             EQU  0C330H
 t_pas_aj_dly                 EQU  0C331H
@@ -771,7 +775,7 @@ nr_dtc_stored                EQU  0C35FH
 kwp_dtc_mem_sel              EQU  0C360H
 ;@a2l MEASUREMENT UBYTE conv=cv_none_5 fmt=5.3
 cat_diag_clc_1_backup        EQU  0C361H
-g_c362                       EQU  0C362H
+ctr_knk_backup               EQU  0C362H
 ;@a2l MEASUREMENT UBYTE conv=cv_mg_per_stk fmt=6.1
 maf_sp_hb                    EQU  0C363H
 lv_teg_coldst                EQU  0C364H
@@ -805,10 +809,10 @@ sn_rbm_dtp_noise             EQU  0C37FH
 sn_rbm_maf_dif_ch            EQU  0C380H
 sn_rbm_tco_stuck_rng         EQU  0C381H
 sn_rbm_tia_plaus             EQU  0C382H
-lv_cat_c383                  EQU  0C383H
+ctr_rbm_snapshot             EQU  0C383H
 dtc_vls_down_rst             EQU  0C384H
-lv_maf_c385                  EQU  0C385H
-lv_maf_c386                  EQU  0C386H
+amp_b12_nvm                  EQU  0C385H
+amp_b13_nvm                  EQU  0C386H
 ctr_cycnr_opg_lim_isa        EQU  0C387H
 ;@a2l MEASUREMENT UBYTE conv=cv_none_95
 state_diagcp                 EQU  0C388H
@@ -837,7 +841,7 @@ state_rbm_cps_mecha          EQU  0C393H
 state_rbm_leak_small         EQU  0C394H
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=2.0
 state_rbm_leak_large         EQU  0C395H
-g_c396                       EQU  0C396H
+conf_diagcp_vol              EQU  0C396H
 idx_dtp_ring                 EQU  0C397H
 ;@a2l MEASUREMENT UBYTE conv=cv_none_72
 cdn_state_diagcp             EQU  0C398H
@@ -937,6 +941,7 @@ n_grd_z0                     EQU  0C3D7H
 n_grd_z1                     EQU  0C3D8H
 n_grd_z2                     EQU  0C3D9H
 n_grd_z3                     EQU  0C3DAH
+; g_c4a7: written only: cleared by diag_trt.c when the scheduler's diagnosis is inhibited
 g_c4a7                       EQU  0C4A7H
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=3.0
 mis_a_obd_ctr                EQU  0C4A8H
@@ -1189,7 +1194,7 @@ tq_n_max_dif_p               EQU  0C5B0H
 tqi_n_max_1                  EQU  0C5B2H
 ;@a2l MEASUREMENT SWORD conv=cv_nm_2 fmt=7.2
 tqi_n_max_2                  EQU  0C5B4H
-g_c5b6                       EQU  0C5B6H
+tq_n_max_i_start             EQU  0C5B6H
 ;@a2l MEASUREMENT UWORD conv=cv_rpm_3 fmt=4.0
 n_pred_max_lim               EQU  0C5B8H
 ;@a2l MEASUREMENT SWORD conv=cv_nm_2 fmt=7.2
@@ -1589,10 +1594,10 @@ lam_bank_1_lam_up_lam_p_ctr  EQU  0C76EH
 lam_bank_1_lam_up_lam_ctr_cycnr EQU  0C770H
 ;@a2l MEASUREMENT UWORD conv=cv_ms_10 fmt=7.2
 lam_bank_1_lam_up_t_lam_dly_pos EQU  0C774H
-g_c782                       EQU  0C782H
-g_c784                       EQU  0C784H
-g_c788                       EQU  0C788H
-g_c78a                       EQU  0C78AH
+lam_bank_1_lam_up_t_lam_lim  EQU  0C782H
+lam_bank_1_lam_up_cycnr_cps_close EQU  0C784H
+lam_bank_1_lam_up_ti_ad_add_cold EQU  0C788H
+lam_bank_1_lam_up_ti_ad_fac_cold EQU  0C78AH
 ;@a2l MEASUREMENT SWORD conv=cv_ms_4 fmt=7.2
 lam_bank_1_lam_dly_t_lam_dly EQU  0C794H
 ;@a2l MEASUREMENT SWORD conv=cv_ms_4 fmt=7.2
@@ -1635,8 +1640,8 @@ lam_bank_1_ls_up_drv1_vls_up_mmv EQU  0C7C8H
 lam_bank_1_ls_up_drv1_vls_up_mmv_min EQU  0C7CAH
 ;@a2l MEASUREMENT UWORD conv=cv_v_per_10ms fmt=5.3
 lam_bank_1_ls_up_drv1_vls_up_abs_max EQU  0C7CCH
-g_c7dc                       EQU  0C7DCH
-g_c7de                       EQU  0C7DEH
+lam_bank_1_ls_up_vls_step_sum EQU  0C7DCH
+lam_bank_1_ls_up_vls_step_idx EQU  0C7DEH
 ;@a2l MEASUREMENT UBYTE conv=cv_s_4 fmt=4.2
 lam_bank_1_ls_up_t_afl_lock  EQU  0C7DFH
 ;@a2l MEASUREMENT UWORD conv=cv_none fmt=5.0
@@ -1659,8 +1664,8 @@ lam_bank_1_ls_down_struct_drv1_vls_down_mmv EQU  0C7F0H
 lam_bank_1_ls_down_struct_drv1_vls_down_mmv_min EQU  0C7F2H
 ;@a2l MEASUREMENT UWORD conv=cv_v_per_10ms fmt=5.3
 lam_bank_1_ls_down_struct_drv1_vls_down_abs_max EQU  0C7F4H
-g_c806                       EQU  0C806H
-g_c808                       EQU  0C808H
+lam_bank_1_ls_down_struct_vls_step_sum EQU  0C806H
+lam_bank_1_ls_down_struct_vls_step_idx EQU  0C808H
 ;@a2l MEASUREMENT UWORD conv=cv_none fmt=5.0
 lam_bank_1_ls_cur_struct_ls_cur_carrier EQU  0C80AH
 lam_bank_1_ls_cur_struct_state_r_up_ls EQU  0C80CH
@@ -1749,7 +1754,7 @@ lam_bank_1_cat_eff_struct_cat_diag EQU  0C872H
 lam_bank_1_cat_eff_struct_lam_mv_mmv_cat EQU  0C874H
 ;@a2l MEASUREMENT UWORD conv=cv_g_2 fmt=7.2
 lam_bank_1_cat_eff_struct_maf_int_ldc_cat EQU  0C876H
-lv_cat_c878                  EQU  0C878H
+lam_bank_1_cat_eff_struct_ctr_tps_grd_dec EQU  0C878H
 ;@a2l MEASUREMENT UWORD conv=cv_degtps_per_s_2 fmt=8.1
 lam_bank_1_cat_eff_struct_tps_grd_sum EQU  0C87AH
 ;@a2l MEASUREMENT UBYTE conv=cv_none_5 fmt=5.3
@@ -1760,11 +1765,11 @@ lam_bank_1_cat_eff_struct_vls_cyc_step EQU  0C87DH
 lam_bank_1_cat_eff_struct_vls_cat_sum EQU  0C87EH
 ;@a2l MEASUREMENT UWORD conv=cv_v_5 fmt=4.2
 lam_bank_1_cat_eff_struct_vls_cat_mv EQU  0C880H
-lv_cat_c882                  EQU  0C882H
+lam_bank_1_cat_eff_struct_vls_cat_dev_max EQU  0C882H
 ;@a2l MEASUREMENT UWORD conv=cv_v_ms fmt=6.2
 lam_bank_1_cat_eff_struct_vls_cat_dif_sum EQU  0C884H
-lv_cat_c886                  EQU  0C886H
-lv_cat_c88a                  EQU  0C88AH
+lam_bank_1_cat_eff_struct_vls_cat_dev_last EQU  0C886H
+lam_bank_1_cat_eff_struct_vls_cat_n EQU  0C88AH
 ;@a2l MEASUREMENT UBYTE conv=cv_none_5 fmt=4.2
 lam_bank_1_cat_eff_struct_vls_cat_ratio EQU  0C88CH
 ;@a2l MEASUREMENT UWORD conv=cv_none fmt=5.0
@@ -1774,8 +1779,8 @@ lam_bank_1_cat_eff_struct_vls_cat_ratio_sum EQU  0C890H
 cp_vsdiag_max                EQU  0C892H
 ;@a2l MEASUREMENT UWORD conv=cv_none fmt=5.0
 lam_bank_1_ls_up_obd2_struct_ls_up_obd2_carrier EQU  0C894H
-obd_c896                     EQU  0C896H
-obd_c898                     EQU  0C898H
+lam_bank_1_ls_up_obd2_struct_state_vls_frq EQU  0C896H
+lam_bank_1_ls_up_obd2_struct_vls_frq_prev EQU  0C898H
 ;@a2l MEASUREMENT UWORD conv=cv_none fmt=5.0
 lam_bank_1_ls_up_obd2_struct_sum_cyc EQU  0C89AH
 ;@a2l MEASUREMENT UBYTE conv=cv_none_5 fmt=5.3
@@ -1826,13 +1831,13 @@ lam_bank_1_ls_up_obd2_struct_t_vls_cyc_afr_sum EQU  0C8BEH
 lam_bank_1_ls_up_obd2_struct_t_vls_cyc_afr_sum_max EQU  0C8C0H
 ;@a2l MEASUREMENT UWORD conv=cv_s fmt=6.1
 lam_bank_1_ls_up_obd2_struct_t_ls_frq_diag EQU  0C8C2H
-obd_c8c4                     EQU  0C8C4H
+lam_bank_1_ls_up_obd2_struct_div_t_ls_frq_diag EQU  0C8C4H
 lam_bank_1_ls_up_obd2_struct_vls_cycnr_afl_ratio_mv_mod_6 EQU  0C8C5H
 lam_bank_1_ls_up_obd2_struct_vls_cycnr_afr_ratio_mv_mod_6 EQU  0C8C6H
 lam_bank_1_ls_up_obd2_struct_vls_cyc_dif_mod_6 EQU  0C8C7H
 ;@a2l MEASUREMENT UWORD conv=cv_none fmt=5.0
 lam_bank_1_ls_down_obd2_struct_ls_down_obd2_carrier EQU  0C8CAH
-obd_c8cc                     EQU  0C8CCH
+lam_bank_1_ls_down_obd2_struct_state_vls_down_puc EQU  0C8CCH
 ;@a2l MEASUREMENT UWORD conv=cv_v_5 fmt=4.2
 lam_bank_1_ls_down_obd2_struct_vls_down_tran_puc EQU  0C8CEH
 ;@a2l MEASUREMENT UBYTE conv=cv_ms_13 fmt=4.0
@@ -1847,7 +1852,7 @@ lam_bank_1_ls_down_obd2_struct_ctr_cycnr_quo_vls_down_sum EQU  0C8D8H
 lam_bank_1_ls_down_obd2_struct_cycnr_ratio_vls_down EQU  0C8DAH
 ;@a2l MEASUREMENT UBYTE conv=cv_none_2 fmt=5.3
 lam_bank_1_ls_down_obd2_struct_cycnr_ratio_vls_down_mod_6 EQU  0C8DBH
-diag_c8dc                    EQU  0C8DCH
+lam_bank_1_ls_down_obd2_struct_state_vls_down_pue EQU  0C8DCH
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=3.0
 lam_bank_1_ls_down_obd2_struct_ctr_vls_down_diag_pue EQU  0C8DDH
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=3.0
@@ -1873,7 +1878,7 @@ lam_bank_1_lsh_up_obd2_struct_frc_stc_lsh_up_obd2 EQU  0C8F0H
 lam_bank_1_lsh_up_obd2_struct_frc_stc_lsh_up_obd2_mod_6 EQU  0C8F2H
 ;@a2l MEASUREMENT UBYTE conv=cv_none_103
 lam_bank_1_lsh_up_obd2_struct_state_lsh_up_obd2 EQU  0C8F4H
-obd_c8f6                     EQU  0C8F6H
+lam_bank_1_lsh_up_obd2_struct_t_dly_lsh_up_obd2 EQU  0C8F6H
 ;@a2l MEASUREMENT UWORD conv=cv_none fmt=5.0
 lam_bank_1_lsh_down_obd2_struct_ctr_cycnr_r_lsh_down_obd2 EQU  0C8F8H
 ;@a2l MEASUREMENT UWORD conv=cv_j fmt=5.0
@@ -1885,7 +1890,7 @@ lam_bank_1_lsh_down_obd2_struct_frc_stc_lsh_down_obd2 EQU  0C8FEH
 lam_bank_1_lsh_down_obd2_struct_frc_stc_lsh_down_obd2_mod_6 EQU  0C900H
 ;@a2l MEASUREMENT UBYTE conv=cv_none_103
 lam_bank_1_lsh_down_obd2_struct_state_lsh_down_obd2 EQU  0C902H
-obd_c904                     EQU  0C904H
+lam_bank_1_lsh_down_obd2_struct_t_dly_lsh_down_obd2 EQU  0C904H
 lv_cp_diag_stat              EQU  0C906H
 ;@a2l MEASUREMENT UWORD conv=cv_none fmt=5.0
 lam_bank_1_fsd_obd2_struct_fsd_obd2_carrier EQU  0C908H
@@ -2294,10 +2299,14 @@ ivvt_in_1_struct_diag_mec_ivvt_lv_err_tooth_off EQU  0CBC1H
 ivvt_in_1_struct_diag_mec_inci_ivvt_lv_inh_diag_cam_dif_ivvt EQU  0CBC2H
 ;@a2l MEASUREMENT UBYTE conv=cv_none_68
 ivvt_in_1_struct_diag_mec_inci_ivvt_lv_inh_rbm_cam_dif_ivvt EQU  0CBC3H
+; lv_ivvt_cbc4: written only: cleared, as is lv_ivvt_cbc6, by Diag_IVVT_CamDif_Inci (ivvt_inci.c)
 lv_ivvt_cbc4                 EQU  0CBC4H
+; lv_ivvt_cbc6: written only: cleared by Diag_IVVT_CamDif_Inci (ivvt_inci.c)
 lv_ivvt_cbc6                 EQU  0CBC6H
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=3.0
 ivvt_in_1_struct_diag_el_ivvt_ctr_diag_slv_ivvt EQU  0CBC8H
+; lv_ivvt_cbca: byte 0 of the second cam record (0CBCAH, p_ivvt_cam_s): ivvt_clc.c's set point for a
+; source other than 0 and 1; nothing writes it by this name
 lv_ivvt_cbca                 EQU  0CBCAH
 ;@a2l MEASUREMENT UBYTE conv=cv_degcrk_4 fmt=7.3
 ivvt_in_struct_sp_afl_ivvt_cam_sp_clc_afl_ivvt EQU  0CBCCH
@@ -2456,7 +2465,7 @@ amp_mdl_dif_i                EQU  0CC8EH
 amp_mdl_dif_i_mmv            EQU  0CC90H
 ar_red_ad_add_prev           EQU  0CC92H
 ar_red_ad_fac_prev           EQU  0CC94H
-lv_maf_cc96                  EQU  0CC96H
+ratio_t_seg_t_1_hfm          EQU  0CC96H
 ;@a2l MEASUREMENT UWORD conv=cv_kg_per_h_2 fmt=7.2
 maf_mdl                      EQU  0CC98H
 ;@a2l MEASUREMENT UWORD conv=cv_hpa fmt=7.2
@@ -2767,7 +2776,9 @@ cp_vsmdl_6                   EQU  0CEB2H
 cp_vsmdl_7                   EQU  0CEB6H
 cp_vsmdl_8                   EQU  0CEB8H
 teg_load_idx                 EQU  0CEBCH
+; kwp_cebe: written only: cleared, as is kwp_cec0, by a CCP DISCONNECT that ends the session (comm_cmd01.c)
 kwp_cebe                     EQU  0CEBEH
+; kwp_cec0: written only: cleared by comm_cmd01.c with kwp_cebe
 kwp_cec0                     EQU  0CEC0H
 ccp_seed_lo                  EQU  0CEC2H
 ccp_seed_lo_byte_1_          EQU  0CEC3H
@@ -3465,8 +3476,9 @@ kwp_session_state            EQU  0E660H
 kwp_nrc                      EQU  0E661H
 kwp_record_fmt               EQU  0E662H
 kwp_dyndef_count             EQU  0E665H
-kwp_e666                     EQU  0E666H
+kwp_dyndef_rec_fmt           EQU  0E666H
 kwp_dyndef_fmt               EQU  0E668H
+; kwp_e765: cleared by KWP_Session_Reset (comm_kline.a66); the bootloader names it too
 kwp_e765                     EQU  0E765H
 bl_kline_baud_reload_lo      EQU  0E772H
 bl_kline_baud_reload_hi      EQU  0E774H
@@ -3497,6 +3509,7 @@ flash_key_2                  EQU  0E7BEH
 flash_key_3                  EQU  0E7BFH
 bl_entry_refused             EQU  0E7C3H
 st_eng_pwr                   EQU  0E7C5H
+; imob_e7c6: read only (imob_fail.c: the security wait starts while it is 0); nothing writes it
 imob_e7c6                    EQU  0E7C6H
 kwp_range_chk_ptr            EQU  0E7C8H
 bl_mem_len                   EQU  0E7CAH
@@ -3574,7 +3587,7 @@ nr_pat_scc_teg_1             EQU  0F387H
 iga_tra_knk                  EQU  0F388H
 iga_tra_fac                  EQU  0F389H
 ctr_iga_cycnr_tra_knk        EQU  0F38AH
-g_f38b                       EQU  0F38BH
+ctr_inh_igc_dly              EQU  0F38BH
 ;@a2l MEASUREMENT UBYTE conv=cv_degcrk_7 fmt=5.1
 iga_st                       EQU  0F38CH
 st_isa_pwl                   EQU  0F38DH
@@ -3609,7 +3622,7 @@ ti_tco_wup                   EQU  0F490H
 ti_tco_wup_asr               EQU  0F491H
 ti_ast_rest                  EQU  0F492H
 ti_st_rest                   EQU  0F493H
-lv_lam_f494                  EQU  0F494H
+iga_ref_cor_ext              EQU  0F494H
 lv_lam_f495                  EQU  0F495H
 ;@a2l MEASUREMENT UBYTE conv=cv_s_4 fmt=4.2
 t_acc_fast                   EQU  0F49EH
@@ -3863,7 +3876,7 @@ kwp_m_lam_dly_pos            EQU  0F55DH
 kwp_m_lam_dly_t              EQU  0F55EH
 kwp_m_lam_dly_i              EQU  0F55FH
 kwp_lid_len                  EQU  0F560H
-lv_cp_f561                   EQU  0F561H
+cppwm_cps_test               EQU  0F561H
 ;@a2l MEASUREMENT UBYTE conv=cv_v_3 fmt=5.2
 vb                           EQU  0F574H
 ;@a2l MEASUREMENT UBYTE conv=cv_v_3 fmt=5.2
@@ -3942,7 +3955,7 @@ ign_mpl_nr                   EQU  0F5A2H
 inh_igc                      EQU  0F5A3H
 ign_cc_3                     EQU  0F5A5H
 iga_er_seg                   EQU  0F5A8H
-lv_iga_f5a9                  EQU  0F5A9H
+iga_av_1_inv                 EQU  0F5A9H
 ;@a2l MEASUREMENT UBYTE conv=cv_none fmt=3.0
 td_igc_cut                   EQU  0F5ACH
 ign_cmp_a                    EQU  0F5ADH
@@ -4200,18 +4213,21 @@ maf_wf_init                  EQU  0F736H
 ti_cst                       EQU  0F738H
 ;@a2l MEASUREMENT UWORD conv=cv_pct fmt=5.2
 tpspwm                       EQU  0F73AH
-lv_tq_f73c                   EQU  0F73CH
+tq_add_req_ch_ext            EQU  0F73CH
 lv_lam_f740                  EQU  0F740H
-lv_tq_f742                   EQU  0F742H
-lv_tq_f744                   EQU  0F744H
+tq_add_ext                   EQU  0F742H
+fac_tq_cru_lim               EQU  0F744H
 lamb_mv_max                  EQU  0F746H
+; g_f748: written only: tq_max_clu at the start (Init_TQ_GS_Run, tq_gs.c)
 g_f748                       EQU  0F748H
 lv_lam_f74a                  EQU  0F74AH
+; lv_lam_f74e: written only, 8000H, by Init_TQ_Lamb_Defaults (tq_gs.c), as are lv_lam_f74a (FFFFH),
+; lv_lam_f495 (61H), lv_lam_f754 and lv_lam_f740 (7FFFH) and lv_lam_cd44 (400H): read by nothing
 lv_lam_f74e                  EQU  0F74EH
-lv_tq_f752                   EQU  0F752H
+fac_tq_req_lim               EQU  0F752H
 lv_lam_f754                  EQU  0F754H
-lv_lam_f756                  EQU  0F756H
-lv_lam_f758                  EQU  0F758H
+n_sp_is_add_ext              EQU  0F756H
+eff_scc_bas_ext              EQU  0F758H
 ;@a2l MEASUREMENT UWORD conv=cv_nm_2 fmt=7.2
 tqi_gs_fast_dec              EQU  0F75AH
 ;@a2l MEASUREMENT UWORD conv=cv_nm_2 fmt=7.2
@@ -4341,6 +4357,7 @@ eff_vol_ofs                  EQU  0F7E0H
 eff_vol_slop                 EQU  0F7E2H
 ;@a2l MEASUREMENT UWORD conv=cv_mg_per_stk_2 fmt=7.2
 maf_tqi_ref                  EQU  0F7E4H
+; g_f7e6: written only: 1B8AH from Reset_MAF_Min_Max (maf_thr.c)
 g_f7e6                       EQU  0F7E6H
 ;@a2l MEASUREMENT UWORD conv=cv_none_19 fmt=7.5
 eff_vol_cor                  EQU  0F7E8H
@@ -4464,6 +4481,7 @@ fco_rest_lo                  EQU  0F8B6H
 fco_rest_hi                  EQU  0F8B8H
 ;@a2l MEASUREMENT UWORD conv=cv_ms fmt=6.2
 ti1                          EQU  0F8BAH
+; lv_ti_f8bc: written only: cleared with ti1 and ti_cyl_sam (ti_hom.c)
 lv_ti_f8bc                   EQU  0F8BCH
 ip_frac                      EQU  0F8BEH
 ip_frac_x                    EQU  0F8C0H
@@ -4687,7 +4705,7 @@ adc_tco                      EQU  0FA80H
 adc_mwss                     EQU  0FA82H
 adc_acp                      EQU  0FA84H
 adc_tia                      EQU  0FA86H
-g_fa88                       EQU  0FA88H
+adc_knk                      EQU  0FA88H
 p_maf_lin_tab                EQU  0FA8AH
 p_maf_lin_tab_pag            EQU  0FA8CH
 maf_acc_lo                   EQU  0FA8EH

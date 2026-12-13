@@ -71,7 +71,8 @@ void Calc_TQ_Min_Clu(void)
 
 /* The defaults of words other modules read as inputs (iga_ref.c, knk_iga.c,
    is_cat.c, scc_eff.c, tq_req.c, tqi_tq.c) that nothing else in this variant
-   writes: the lv_lam_ and lv_tq_ placeholders here stay at these values. */
+   writes: those (the *_ext words) and the lv_lam_ ones nothing reads stay at
+   these values. */
 void Init_TQ_Lamb_Defaults(void)
 {
     ZS_U16(lv_lam_f74e) = 0x8000;
@@ -80,8 +81,8 @@ void Init_TQ_Lamb_Defaults(void)
     ZS_U16(lv_lam_f74a) = 0xFFFF;
     ZS_U8(lv_lam_f495) = 0x61;
     _putbit(1, lv_ast, 6);
-    ZS_U8(lv_lam_f494) = 0;
-    ZS_U8(lv_lam_c32b) = 0;
+    ZS_U8(iga_ref_cor_ext) = 0;
+    ZS_U8(iga_knk_max_cor_ext) = 0;
     _putbit(1, lv_ast, 9);
     _putbit(1, lv_fcut_fast, 4);
     ZS_U16(lv_lam_f754) = 0x7FFF;
@@ -92,9 +93,9 @@ void Init_TQ_Lamb_Defaults(void)
     eff_egr_hom = 0x8000;
     _putbit(0, lv_lam_fd2c, 9);
     _putbit(0, lv_lam_fd2c, 13);
-    ZS_U16(lv_lam_f756) = 0;
+    ZS_U16(n_sp_is_add_ext) = 0;
     _putbit(0, lv_lam_fd2c, 14);
-    ZS_U16(lv_lam_f758) = 0x8000;
+    ZS_U16(eff_scc_bas_ext) = 0x8000;
     _putbit(0, lv_lam_fd2c, 10);
 }
 

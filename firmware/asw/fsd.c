@@ -18,7 +18,7 @@
 
 #define inh lv_inh_fsd_cp
 #define cat state_cat_diag
-#define ticks ZS_U8(g_c253)
+#define ticks ZS_U8(ctr_fsd_stop_tick)
 
 /* the bank 1 structure (p_lam_bank1, read once on entry as the assembly
    kept it in R7): words at byte offsets, the countdown a byte */

@@ -46,8 +46,8 @@ void Init_LS_Up_Struct(void)
     lam_bank_1_ls_up_vls_bol = c_vls_ini_max;
     ZS_U16(lam_bank_1_ls_up_vls_tol) = c_vls_ini_min;
     lam_bank_1_ls_up_vls_up_mmv_hys = c_vls_up_mmv_hys_min;
-    ZS_U8(g_c7de) = 0;
-    ZS_U16(g_c7dc) = 0;
+    ZS_U8(lam_bank_1_ls_up_vls_step_idx) = 0;
+    ZS_U16(lam_bank_1_ls_up_vls_step_sum) = 0;
     lam_bank_1_ls_up_drv1_vls_up_abs_max = 0;
     ZS_U16(lam_bank_1_ls_up_drv1_vls_up_mmv_min) = 0;
     ZS_U16(lam_bank_1_ls_up_drv1_vls_up_mmv) = 0;

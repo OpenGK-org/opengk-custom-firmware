@@ -34,7 +34,7 @@ void Calc_IGA_Ref_Cor(void)
 {
     if (!(lv_ast & BIT(6)))
         return;
-    iga_ref_cor = clamp8(iga_ref + ZS_S8(lv_lam_f494) + iga_ref_temp_cor + iga_ref_vvt_cor);
+    iga_ref_cor = clamp8(iga_ref + ZS_S8(iga_ref_cor_ext) + iga_ref_temp_cor + iga_ref_vvt_cor);
 }
 
 /* the temperature factors for the air and coolant temperatures */

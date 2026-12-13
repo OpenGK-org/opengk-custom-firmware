@@ -52,7 +52,7 @@ def inputs(rng):
          ram("lv_ecu_stat"): w(rng.getrandbits(16) & ~0x4004 | (0x200 if rng.random() < 0.9 else 0)),
          ram("lv_cam_ad_avl_nvmy_ivvt"): w(rng.getrandbits(16)),
          ram("lv_iga_tra_knk"): w(rng.getrandbits(16)), ram("lv_ch"): w(rng.getrandbits(16)),
-         ram("lv_err_tps_det"): w(rng.getrandbits(16)), ram("lv_lam_c32b"): b(rng.getrandbits(8)),
+         ram("lv_err_tps_det"): w(rng.getrandbits(16)), ram("iga_knk_max_cor_ext"): b(rng.getrandbits(8)),
          ram("fac_iga_max_knk"): b(rng.getrandbits(8)),
          ram("iga_ad2_knk"): b(rng.choice((0x80, 0x7F, rng.getrandbits(8)))),
          ram("iga_mv_knk"): b(rng.choice((0x80, rng.getrandbits(8)))),

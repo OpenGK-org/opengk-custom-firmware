@@ -51,7 +51,7 @@ int Calc_TQ_Add_Coord(void)
     if (lc_inh_tq_add_ch != 0)
         tq_add_req_ch = 0;
     else
-        tq_add_req_ch = max_s(ZS_S16(lv_tq_f73c), tq_add_ch);
+        tq_add_req_ch = max_s(ZS_S16(tq_add_req_ch_ext), tq_add_ch);
     _putbit(tq_add_req_ch > c_tq_add_min_ch || TST(act, 13), act, 12);
     tqi_add_act_tmp_3 = min_s(Sat_Add_S16(slow, tq_add_req_ch), tqi_add_max);
     t = max_s(MulDiv_Round_S16(eff_iga_bas_cor, slow, eff_iga_min_teg), slow);
@@ -59,7 +59,7 @@ int Calc_TQ_Add_Coord(void)
 
     /* the other reserves */
     t = max_s(tq_add_is_bol, tq_add_tra);
-    t = max_s(t, ZS_S16(lv_tq_f742));
+    t = max_s(t, ZS_S16(tq_add_ext));
     t = max_s(t, tq_add_cp);
     t = max_s(t, tq_add_acc);
     t = max_s(t, tq_add_pste);

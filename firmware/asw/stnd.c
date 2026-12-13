@@ -37,7 +37,7 @@ void Calc_Ratio_TQI_Bas_Stnd(void)
     q = ratio(amp, c_amp_ratio_tqi_bas_max_stnd);
     r1 = q > 0xFF ? 0xFF : (unsigned char)q;
     d = (unsigned char)Sat_Sub_U8(iga_ref, iga_bas);
-    ZS_U8(lv_tq_c32e) = d;
+    ZS_U8(iga_dif_ref_bas) = d;
     eff_iga_bas = Get_IP_Word_2D_Table_DWord_YByte(IP2D(0x4BC6), d);
     q = ratio(eff_iga_bas_cor, eff_iga_bas);
     r2_inter = q > 0xFF ? 0xFF : (q & 0xFF);

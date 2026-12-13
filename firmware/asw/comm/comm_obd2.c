@@ -33,10 +33,10 @@ void Calc_LS_Up_OBD2_Freq(void)
     _putbit(0, state_cat_diag, 1);
     _putbit(0, lv_act_diagcps, 11);
     U16(O(t_ls_frq_diag)) = 0;
-    U8(obd_c8c4) = 0;
+    U8(lam_bank_1_ls_up_obd2_struct_div_t_ls_frq_diag) = 0;
     U16(O(ls_up_obd2_carrier)) = 0;
-    U8(obd_c896) = 0;
-    U16(obd_c898) = 0;
+    U8(lam_bank_1_ls_up_obd2_struct_state_vls_frq) = 0;
+    U16(lam_bank_1_ls_up_obd2_struct_vls_frq_prev) = 0;
     U16(O(sum_cyc)) = 0;
     U8(O(vls_cyc_afl_ratio)) = 0;
     U8(O(vls_cyc_afr_ratio)) = 0;
