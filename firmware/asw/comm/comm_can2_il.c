@@ -2,7 +2,7 @@
  * The CAN2 stack (the controller at 0EE00H, the one CCP and the CAN
  * diagnostics use) is four layers, bottom up: the driver (comm_can2_drv.c,
  * comm_can2_tx.c, comm_can2_obj.c, Can2_Drv_Get_BusOff in can2.a66; its
- * interrupt XP1INT_handler in comm_pwm3.a66), the interaction layer (here),
+ * interrupt XP1INT_handler in sys_ccpwm.a66), the interaction layer (here),
  * the network management (comm_can2_nm.c, comm_can2_nm_2.c) and the
  * application's events (Can2_App_Event, comm_can2_nm.c). The layers call
  * each other with a request record: +0 the service, +2 a parameter, +3 on

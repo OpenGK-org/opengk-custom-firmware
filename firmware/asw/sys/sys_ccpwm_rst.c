@@ -8,7 +8,7 @@
  * page-28H trampolines (misc_spin.a66).
  *
  * `_interrupt(-1)` handlers that use no general register (tools/cc.py; see
- * docs/c-migration.md, interrupt handlers). Split from comm_pwm3.a66.
+ * docs/c-migration.md, interrupt handlers). Split from sys_ccpwm.a66.
  */
 #include <c166.h>
 #include <reg167.h>

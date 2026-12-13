@@ -5,7 +5,7 @@
 ; working page and state, the ports, T1, the ADC, the SSC and its devices (the output stages,
 ; the relay driver, the knock IC's frame), CC26's and CC10's interrupts; with them on, the port
 ; inputs, the NVM (Calc_TRT_Word, which opens it and restores every module's data), the outputs,
-; the CCP's command entry, the CAN scheduler flags and the KWP session. Then Sched_Main_Loop, which
+; the CCP's command entry, the interrupt-deferred event masks (irq_evt_*) and the KWP session. Then Sched_Main_Loop, which
 ; never returns (its own comment says how it runs the tasks).
 ;
 ; Read_T1_Extended reads T1 with t1_hi above it (T1INT_handler's overflow count) as one 32-bit
@@ -899,11 +899,11 @@ L_A48D6:                 ; 0xa48d6
         JMPR cc_C,L_A4894
         JMPR cc_UC,L_A4902
 L_A48E0:                 ; 0xa48e0
-        MOV R4,can_sched_flags0
+        MOV R4,irq_evt_pending
         PRIOR R9,R4
         MOV R4,#DATA16 07FFFH
         ROR R4,R9
-        AND can_sched_flags0,R4
+        AND irq_evt_pending,R4
         MOV R4,R9
         SHL R4,#02H
         MOV R10,R4
@@ -911,7 +911,7 @@ L_A48E0:                 ; 0xa48e0
         MOV R5,[R10+#06326H]
         CALLS SEG App_CallFar_R5R4, SOF App_CallFar_R5R4
 L_A4902:                 ; 0xa4902
-        MOV R4,can_sched_flags0
+        MOV R4,irq_evt_pending
         JMPR cc_NE,L_A48E0
         MOVB RL6,tq_hi_rd
         CMPB RL6,tq_hi_wr
@@ -1018,13 +1018,13 @@ L_A4A38:                 ; 0xa4a38
         CALLS SEG Reset_MIL_Req, SOF Reset_MIL_Req
         MOV R12,#00H
         CALLS SEG Can2_NM_Request, SOF Can2_NM_Request
-        BSET can_sched_flags2.0CH
-        BSET can_sched_flags2.0DH
+        BSET irq_evt_enable.0CH
+        BSET irq_evt_enable.0DH
         CALLS SEG Reset_CC29IC, SOF Reset_CC29IC
-        BSET can_sched_flags2.0BH
-        BSET can_sched_flags2.0AH
-        BSET can_sched_flags2.09H
-        BSET can_sched_flags2.08H
+        BSET irq_evt_enable.0BH
+        BSET irq_evt_enable.0AH
+        BSET irq_evt_enable.09H
+        BSET irq_evt_enable.08H
         CALLS SEG Init_Sched_Dividers, SOF Init_Sched_Dividers
         MOV R12,#DATA16 0286EH
         MOV R13,#DATA16 00028H

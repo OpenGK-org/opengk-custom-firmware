@@ -45,8 +45,8 @@ region A 0xA3F1A 0xB0000
     asw/sys/sys_ivvt.a66
     asw/sys/sys_call_rst.c
     asw/sys/sys_call.a66
-    asw/comm/comm_pwm3_rst.c
-    asw/comm/comm_pwm3.a66
+    asw/sys/sys_ccpwm_rst.c
+    asw/sys/sys_ccpwm.a66
     @0xAD900
     asw/iga/iga_er.c
     asw/lamb/lamb_er.c

@@ -20,7 +20,7 @@ SFRS = ("S0TIC", "S0TBIC", "S0EIC")
 
 def inputs(rng):
     v = {n: rng.getrandbits(16) for n in SFRS}
-    for n in ("can_sched_flags0", "can_sched_flags1", "can_sched_flags2"):
+    for n in ("irq_evt_pending", "irq_evt_overrun", "irq_evt_enable"):
         v[ram(n)] = rng.getrandbits(16).to_bytes(2, "little")
     for i in range(1, 16):
         v["R%d" % i] = rng.getrandbits(16)

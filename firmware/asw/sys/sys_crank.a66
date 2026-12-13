@@ -448,9 +448,9 @@ L_A72B4:                 ; 0xa72b4
         MOV PECC4,R0
         MOV T6CON,#DATA16 08085H
         BSET T6CON.06H
-        BSET can_sched_flags2.0EH
-        BOR can_sched_flags1.0EH,can_sched_flags0.0EH
-        BMOV can_sched_flags0.0EH,can_sched_flags2.0EH
+        BSET irq_evt_enable.0EH
+        BOR irq_evt_overrun.0EH,irq_evt_pending.0EH
+        BMOV irq_evt_pending.0EH,irq_evt_enable.0EH
         MOVB crk_step_cnt,ZEROS
         SUBB crk_step_cnt,ONES
         CMPB ZEROS,run_eng
@@ -562,9 +562,9 @@ L_A7420:                 ; 0xa7420
         MOVBZ R2,crk_vld_tooth_n
         MOV R4,#SOF L_A74BC
         SUB CC24,ONES
-        BSET can_sched_flags2.0EH
-        BOR can_sched_flags1.0EH,can_sched_flags0.0EH
-        BMOV can_sched_flags0.0EH,can_sched_flags2.0EH
+        BSET irq_evt_enable.0EH
+        BOR irq_evt_overrun.0EH,irq_evt_pending.0EH
+        BMOV irq_evt_pending.0EH,irq_evt_enable.0EH
         MOVB crk_step_cnt,ZEROS
         SUBB crk_step_cnt,ONES
         JMPR cc_UC,L_A74B8
@@ -834,7 +834,7 @@ L_A7738:                 ; 0xa7738
         BSET T78CON.06H
         MOVB syn_eng,ONES
         MOV R2,#00H
-        BSET can_sched_flags2.0FH
+        BSET irq_evt_enable.0FH
         BSET smartra_comms_status.01H
         MOVB RL0,#DATA16 00043H
         MOVB RH0,#06H
@@ -926,7 +926,7 @@ L_A7838:                 ; 0xa7838
         BSET T78CON.06H
         MOVB syn_eng,ONES
         MOV R2,#00H
-        BSET can_sched_flags2.0FH
+        BSET irq_evt_enable.0FH
         BCLR smartra_comms_status.01H
         MOVB RL0,#07H
         MOVB RH0,#06H
@@ -1128,7 +1128,7 @@ L_A7A46:                 ; 0xa7a46
         BSET T01CON.06H
         BSET T78CON.06H
         MOVB syn_eng,ONES
-        BSET can_sched_flags2.0FH
+        BSET irq_evt_enable.0FH
         BCLR smartra_comms_status.01H
         MOVB RL0,#07H
         MOVB RH0,#06H
@@ -1203,7 +1203,7 @@ L_A7B0E:                 ; 0xa7b0e
         BSET T01CON.06H
         BSET T78CON.06H
         MOVB syn_eng,ONES
-        BSET can_sched_flags2.0FH
+        BSET irq_evt_enable.0FH
         BSET smartra_comms_status.01H
         MOVB RL0,#DATA16 00043H
         MOVB RH0,#06H
@@ -1628,8 +1628,8 @@ L_A7F8E:                 ; 0xa7f8e
         MOVB DPP0:cyl_id_sam_trig,RL0
         MOVB RL0,[R0+#065EFH]
         MOVB seg_nr_isr,RL0
-        BOR can_sched_flags1.0FH,can_sched_flags0.0FH
-        BMOV can_sched_flags0.0FH,can_sched_flags2.0FH
+        BOR irq_evt_overrun.0FH,irq_evt_pending.0FH
+        BMOV irq_evt_pending.0FH,irq_evt_enable.0FH
         MOV R0,seg_period_t5
         MOV seg_t_mes_bas,R0
         JMPR cc_UC,Set_Output_CC24

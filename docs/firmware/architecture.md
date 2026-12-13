@@ -191,8 +191,8 @@ The usual method is `tmr_efp = c_t_efp` (fuel pump prime, unit 100 ms).
 ### Interrupt-deferred events
 
 Some interrupts have too much work for an ISR.
-Such an interrupt sets a bit in `can_sched_flags0` and returns.
-These flags are not only for CAN, although the name says CAN (see [findings](findings.md) A2).
+Such an interrupt sets a bit in `irq_evt_pending` and returns.
+The interrupts of different sources use these bits (the old name `can_sched_flags0` was incorrect, see [findings](findings.md) A2).
 
 The loop first runs the **highest** pending bit, before the three rings.
 It uses the table at `0xA2324`:
@@ -210,9 +210,9 @@ It uses the table at `0xA2324`:
 
 Two more words operate with these flags:
 
-- `can_sched_flags2` is the **enable mask**. An ISR copies its bit from this word.
+- `irq_evt_enable` is the **enable mask**. An ISR copies its bit from this word.
   Thus, a disabled event does not become pending.
-- `can_sched_flags1` records **overruns**. If the event is still pending, the ISR sets its bit in this word.
+- `irq_evt_overrun` records **overruns**. If the event is still pending, the ISR sets its bit in this word.
 
 ## The interrupts
 
@@ -234,9 +234,9 @@ The handlers are synchronised to the crank. The scheduler does not do this work.
 | CC16 | `sys_ivvt.a66` | the PWM of the IVVT valve |
 | CC26 | `sys_call.a66` | the 1 ms MAF sample and the scheduler tick |
 | SSC, XP2 | `sys_call.a66` | data transfer with the knock IC, the relay driver and the output stage driver |
-| CC30, CC13 | `comm_pwm3.a66` | vehicle speed inputs |
-| CC11, CC21, CC4, CC19, CC5, CC29 | `comm_pwm3.a66` | software PWM: purge valve, MAF output, immobiliser lamp, O2 heaters; knock IC commands |
-| T1, T8, CC28 | `comm_pwm3_rst.c` | timer overflow counts |
+| CC30, CC13 | `sys_ccpwm.a66` | vehicle speed inputs |
+| CC11, CC21, CC4, CC19, CC5, CC29 | `sys_ccpwm.a66` | software PWM: purge valve, MAF output, immobiliser lamp, O2 heaters; knock IC commands |
+| T1, T8, CC28 | `sys_ccpwm_rst.c` | timer overflow counts |
 | S0 (serial) | `sys_s0_rst.c`, `custom/kwp_fast_rx.a66` | K-Line: acknowledge and set an event |
 
 Some handlers (injection, crank) use **their own register banks**.

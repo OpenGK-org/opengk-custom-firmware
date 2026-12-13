@@ -67,7 +67,7 @@ def ccp(rng):
     v["R12"] = 0xE300
     v["R6"] = rng.getrandbits(16)                              # Conn_Security's result where no handler sets it
     v[ram("can2_drv_state")] = w(rng.choice((0, 0x20, 0x30, 0x20, 0x30, rng.getrandbits(16))))
-    for n in ("sched_flags2", "can_sched_flags0", "can_sched_flags1", "can_sched_flags2",
+    for n in ("sched_flags2", "irq_evt_pending", "irq_evt_overrun", "irq_evt_enable",
               "can2_obj_mask", "can2_drv_err_cnt", "can2_drv_bus_state", "can2_last_obj_id"):
         v[ram(n)] = rnd(rng, 2)
     v["XP1IC"] = rng.choice((0, 0x40)) | rng.getrandbits(2)

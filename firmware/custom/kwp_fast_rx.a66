@@ -67,8 +67,8 @@ Sent:
         JMPS SEG SMARTRA_isr_epilogue,SOF SMARTRA_isr_epilogue
 Deferred:
         ; Original scheduler handoff for all other receive events.
-        BOR can_sched_flags1.09H,can_sched_flags0.09H
-        BMOV can_sched_flags0.09H,can_sched_flags2.09H
+        BOR irq_evt_overrun.09H,irq_evt_pending.09H
+        BMOV irq_evt_pending.09H,irq_evt_enable.09H
         JMPS SEG SMARTRA_isr_epilogue,SOF SMARTRA_isr_epilogue
 OGK_KwpRxInterruptEnd:
 OGK_FAST_KWP ENDS

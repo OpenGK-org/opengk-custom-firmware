@@ -1,11 +1,11 @@
-; asw/comm/comm_pwm3.a66
+; asw/sys/sys_ccpwm.a66
 ; Capture/compare (CCx) interrupt handlers. CC30INT_handler and CC13INT_handler capture the vehicle
 ; speed inputs 1 (P7.6, on T8) and 2 (P2.13, on T1): every vs1_div/vs2_div-th edge they add the
 ; edges to the pulse counter and put the period since the last capture (32 bits, the timer with
 ; t8_hi/t1_hi above it) into the 16-entry ring at 0FB08H/0FB4EH at vs1_wr/vs2_wr. Their
 ; measuring structures (vs1_state, 0CDE0H; vs2_state, 0CDECH) are described in tps_vs.c.
 ; The counting and acknowledging ones (T1INT_handler, T8INT_handler, CC28INT_handler) are C
-; since 2026-12-06 (comm_pwm3_rst.c).
+; since 2026-12-06 (sys_ccpwm_rst.c).
 ;
 ; The software PWM outputs, each a compare that toggles its pin and re-arms itself by the period
 ; less or plus the on-time: CC11 the purge solenoid (P2.11, cps_pwm_cmp), CC21 the MAF output's
@@ -30,7 +30,7 @@ PUBLIC  XP1INT_handler, CC11INT_handler, CC12INT_handler, CC13INT_handler, CC19I
 PUBLIC  CC29INT_handler, CC30INT_handler, CC4INT_handler, CC5INT_handler, PWMINT_handler
 PUBLIC  L_ABE46, L_ABEA8, L_ABEE2
 
-S_COMM_PWM3 SECTION CODE
+S_SYS_CCPWM SECTION CODE
 
 ; ======== CC12INT_handler  (@0xabbfe) ========
 CC12INT_handler:
@@ -584,11 +584,11 @@ L_AC14A:                 ; 0xac14a
         JMPR cc_UC,L_AC070
 L_AC158:                 ; 0xac158
         JNB R6.01H,L_AC164
-        BOR can_sched_flags1.0CH,can_sched_flags0.0CH
-        BMOV can_sched_flags0.0CH,can_sched_flags2.0CH
+        BOR irq_evt_overrun.0CH,irq_evt_pending.0CH
+        BMOV irq_evt_pending.0CH,irq_evt_enable.0CH
 L_AC164:                 ; 0xac164
         POP CP
         RETI
 
-S_COMM_PWM3 ENDS
+S_SYS_CCPWM ENDS
         END

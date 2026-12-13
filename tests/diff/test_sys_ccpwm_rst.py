@@ -1,5 +1,5 @@
-"""asw/comm/comm_pwm3_rst.c and asw/sys/sys_call_rst.c against the
-assembly they were split from (comm_pwm3.a66, sys_call.a66).
+"""asw/sys/sys_ccpwm_rst.c and asw/sys/sys_call_rst.c against the
+assembly they were split from (sys_ccpwm.a66, sys_call.a66).
 
 The handlers, called as interrupts (RETI): the counters, ssc_req and the
 control registers they change random before and compared after; all

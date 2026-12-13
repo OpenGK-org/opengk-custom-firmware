@@ -60,13 +60,13 @@ typedef void (*tp_fn)(unsigned char obj);
 #define REC_LINK(o) (*(unsigned *)(o))
 #define REC_STATE(o) B((o) + 0x0B)
 
-/* sched_flags2 bit n, and the CAN scheduler's bit 13 moved on */
+/* sched_flags2 bit n, and the interrupt-deferred event 13 (irq_evt_*) moved on */
 static inline __attribute__((always_inline)) void sched(unsigned n)
 {
     sched_flags2 |= 1U << n;
-    if (can_sched_flags0 & 0x2000)                  /* BOR */
-        can_sched_flags1 |= 0x2000;
-    _putbit((can_sched_flags2 & 0x2000) != 0, can_sched_flags0, 13);
+    if (irq_evt_pending & 0x2000)                  /* BOR */
+        irq_evt_overrun |= 0x2000;
+    _putbit((irq_evt_enable & 0x2000) != 0, irq_evt_pending, 13);
 }
 
 void Call_Can2_Init_Tx_Records(void)

@@ -17,8 +17,8 @@
  * 0AH, 0CH bus-off (to 30H), 0DH only clears its event; 30H bus-off: 1BH,
  * 19H the objects set up again, 1CH, 0DH the bus back (to 20H), 0CH only
  * clears its event; anything else counted in can2_drv_err_cnt. Then, for
- * the interrupt's events, can_sched_flags1 bit 12 ORed with
- * can_sched_flags0's and that from can_sched_flags2's.
+ * the interrupt's events, irq_evt_overrun bit 12 ORed with
+ * irq_evt_pending's and that from irq_evt_enable's.
  *
  * Can2_Drv_Take_Pending: the highest bit of an object mask, its object's
  * index from the top (0 for none), the bit cleared through the mask table
@@ -243,9 +243,9 @@ unsigned char Can2_Drv_Service(unsigned char *cmd, unsigned r6 __attribute__((c1
         break;
     }
     if (op == 0 && cmd[2] != 0) {
-        if (TST(can_sched_flags0, 12))
-            _putbit(1, can_sched_flags1, 12);
-        _putbit(TST(can_sched_flags2, 12), can_sched_flags0, 12);
+        if (TST(irq_evt_pending, 12))
+            _putbit(1, irq_evt_overrun, 12);
+        _putbit(TST(irq_evt_enable, 12), irq_evt_pending, 12);
     }
     return res;
 }

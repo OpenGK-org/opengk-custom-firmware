@@ -237,5 +237,5 @@ Refer to [findings.md](findings.md) C3.
 | CAN2 interaction layer, `Can2_Init`, `Can2_Isr_Task` | `asw/comm/comm_can2_il.c` |
 | CAN2 network management | `asw/comm/comm_can2_nm.c`, `comm_can2_nm_2.c` |
 | CAN2 application side (CCP, KWP notifications) | `asw/comm/comm_build.c` |
-| CAN2 interrupt | `XP1INT_handler` in `asw/comm/comm_pwm3.a66` |
+| CAN2 interrupt | `XP1INT_handler` in `asw/sys/sys_ccpwm.a66` |
 | bootloader CAN | `bsw/boot_can.c`, `bsw/boot_can2_obj.c`, `bsw/boot_can_dispatch.c` |

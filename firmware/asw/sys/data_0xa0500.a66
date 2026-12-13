@@ -2361,7 +2361,7 @@ T_A25D8:
         DW      SOF L_ABBB6          ; 0xA25E0
         DW      SOF L_ABBE6          ; 0xA25E2
 
-; jump table of CC19INT_handler (asw/comm/comm_pwm3.a66): entries are offsets in its 64 KB segment
+; jump table of CC19INT_handler (asw/sys/sys_ccpwm.a66): entries are offsets in its 64 KB segment
 ;@jumptable CC19INT_handler
 T_A25E4:
         DW      SOF L_ABE46          ; 0xA25E4
