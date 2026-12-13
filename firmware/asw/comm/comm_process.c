@@ -187,7 +187,8 @@ void KWP_OBD_Mode03_07(void)
     U16(kwp_req_ptr) = U16(kwp_buf_base);
 }
 
-/* mode 04: the learned values' reset */
+/* mode 04: clear the emission-related diagnostic information (fault memory,
+   freeze frames, readiness, monitor states) */
 void KWP_OBD_Mode04(void)
 {
     unsigned char r;
@@ -196,7 +197,7 @@ void KWP_OBD_Mode04(void)
         NOT_SERVED();
         return;
     }
-    r = KWP_ClearLearnedValues();
+    r = KWP_OBD_ClearDiagInfo();
     if (r == 0xFD) {
         U8(kwp_nrc) = 0x22;
     } else if (r == 0xFF) {

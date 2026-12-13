@@ -2,7 +2,7 @@
 ; Power_Latch_End, a scheduler task, ends the power latch after the ignition is off: once the delay
 ; has run out (pwl_dly_ctr 0) or while the immobilizer learns (imob_learn_act 1), else it keeps the
 ; ECU on (tmr_max_ecu 1). It clears the adaptations the calibration's switches select (c_clr_ad_*,
-; or all with c_clr_ad_all; c_clr_fmy 1 the learned values), stops every output, writes the NVM
+; or all with c_clr_ad_all; c_clr_fmy 1 the fault memory, DTC_Clear_FaultMemory), stops every output, writes the NVM
 ; (NVM_Write_Block, unless lv_sched_diag_inh bit 0) and the CCP's STORE/RESUME (CCP_Flash_Store),
 ; then drops the main relay (out_latch bit 6 for 249FH T1 counts, then P4.5 for 753H) and resets
 ; the CPU (SRST) once the ignition voltage isn't low (lv_ecu_stat bit 14). lv_iga_dif_max_er bit 6
@@ -34,7 +34,7 @@ c_clr_fmy                            EQU  090145H
 PUBLIC  Power_Latch_End, App_CallFar_R5R4
 EXTERN  NVM_Write_Block:NEAR, CCP_Flash_Store:NEAR, Calc_Cam_Ref_Edges:NEAR, Calc_ER_Thd_Adapt:NEAR
 EXTERN  Calc_TPS_AD_MMV_IS:NEAR, Stop_All_Outputs:NEAR, Init_IGA_Knk_Adapt:NEAR, OBD_Readiness_Grp4:NEAR
-EXTERN  Reset_Adaptive_LearnedValues:NEAR, Reset_CC10IC:NEAR, CC26_Start:NEAR, Reset_TQ_Dif_IS_Ad:NEAR
+EXTERN  DTC_Clear_FaultMemory:NEAR, Reset_CC10IC:NEAR, CC26_Start:NEAR, Reset_TQ_Dif_IS_Ad:NEAR
 EXTERN  Reset_cppwm_ad_mem:NEAR, Reset_ctr_cold_st_b96:NEAR, Reset_iga_er_ad_mem:NEAR, Init_ADC:NEAR
 EXTERN  Set_maf_fac_alti_mmv:NEAR, Call_Reset_amp_ad:NEAR
 
@@ -54,7 +54,7 @@ L_CFE6E:                 ; 0xcfe6e
         MOVB RL4,DPP0:c_clr_fmy
         CMPB RL4,#01H
         JMPR cc_NE,L_CFE7E
-        CALLS SEG Reset_Adaptive_LearnedValues, SOF Reset_Adaptive_LearnedValues
+        CALLS SEG DTC_Clear_FaultMemory, SOF DTC_Clear_FaultMemory
 L_CFE7E:                 ; 0xcfe7e
         MOVB RL4,DPP0:c_clr_ad_maf
         JMPR cc_NE,L_CFE8A

@@ -508,7 +508,7 @@ EXTERN  OBD_M01_PID13_O2SensorsPresent:NEAR, OBD_M01_PID14_O2_B1S1_V_STFT:NEAR, 
 EXTERN  OBD_M01_PID19_O2_B2S2_Unsupported:NEAR, OBD_M01_PID1C_OBDStandard:NEAR, OBD_M01_PID1F_RunTimeSinceStart:NEAR, OBD_M01_PID20_SupportedPID_21_40:NEAR
 EXTERN  OBD_M01_PID21_DistWithMILOn:NEAR, OBD_M01_PID2E_CommandedPurge:NEAR, OBD_M01_PID2F_FuelLevel_diagcpVol:NEAR, OBD_M01_PID30_WarmupsSinceClear:NEAR
 EXTERN  OBD_M01_PID31_DistSinceClear:NEAR, OBD_M01_PID32_EvapVaporPressure:NEAR, OBD_M01_PID33_BaroPressure:NEAR, OBD_M01_PID3C_CatTemp_B1S1:NEAR
-EXTERN  OBD_M01_PID3E_CatTemp_B2S1:NEAR, OBD_M01_PID40_SupportedPID_41_60:NEAR, OBD_M01_PID41_MonitorStatus_ThisCycle:NEAR, OBD_M01_PID42_CtrlModuleVoltage:NEAR
+EXTERN  OBD_M01_PID3E_CatTemp_B1S2:NEAR, OBD_M01_PID40_SupportedPID_41_60:NEAR, OBD_M01_PID41_MonitorStatus_ThisCycle:NEAR, OBD_M01_PID42_CtrlModuleVoltage:NEAR
 EXTERN  OBD_M01_PID43_AbsoluteLoad:NEAR, OBD_M01_PID44_CmdEquivRatio:NEAR, OBD_M01_PID45_RelThrottlePos:NEAR, OBD_M01_PID46_AmbientAirTemp:NEAR
 EXTERN  OBD_M01_PID4D_TimeMILOn:NEAR, OBD_M01_PID4E_TimeSinceDTCClear:NEAR, OBD_Set_SysFlags:NEAR, Calc_Eng_Pwr_State:NEAR
 EXTERN  Reset_Adapt_Group:NEAR, Reset_Adapt_Group_2:NEAR, Reset_CAN_AsrAbs:NEAR, Reset_Rly_Main_Diag:NEAR
@@ -1735,7 +1735,7 @@ T_A1AFE:
         DW      SOF RetC_fe_936          ; 0xA1B74
         DW      SOF OBD_M01_PID3C_CatTemp_B1S1          ; 0xA1B76
         DW      SOF RetC_fe_936          ; 0xA1B78
-        DW      SOF OBD_M01_PID3E_CatTemp_B2S1          ; 0xA1B7A
+        DW      SOF OBD_M01_PID3E_CatTemp_B1S2          ; 0xA1B7A
         DW      SOF RetC_fe_936          ; 0xA1B7C
         DW      SOF OBD_M01_PID40_SupportedPID_41_60          ; 0xA1B7E
         DW      SOF OBD_M01_PID41_MonitorStatus_ThisCycle          ; 0xA1B80

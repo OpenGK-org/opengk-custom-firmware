@@ -1,12 +1,12 @@
 /*
- * DTC table helpers: the adaptive reset (all fault memory and the DTCs'
+ * DTC table helpers: the fault memory's clear (DTC_Clear_FaultMemory: all fault memory and the DTCs'
  * own reset handlers), a status tick, the search by code and the
  * freeze-frame code. Replaces dtc_adaptive.a66.
  *
  * The DTC table is at 5230H in page 28H (through DPP1): 66h entries of 22
  * bytes, the codes at +0/+2/+4 (by status: 1 and 8, 2, other) and the
  * entry's reset handler as a far pointer at +14/+16 (called through
- * ___c166_icall, as App_CallFar_R5R4 did). Reset_Adaptive_LearnedValues
+ * ___c166_icall, as App_CallFar_R5R4 did). DTC_Clear_FaultMemory
  * returns 0 in RL4 (callers read RH4 only by a false find: an AND whose
  * MOVBZ drops it); Count_DTC_By_Status_2 and Read_FreezeFrame_1 return
  * their result (tools/callers.py).
@@ -37,7 +37,7 @@ typedef void (*handler)(void);
 #define FM_A ((unsigned char *)fmy_rec__addr)          /* 14-byte records */
 #define FLAGS ((unsigned *)lv_cam_err__addr)
 
-unsigned char Reset_Adaptive_LearnedValues(void)
+unsigned char DTC_Clear_FaultMemory(void)
 {
     unsigned char *p;
     unsigned i;

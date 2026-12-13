@@ -50,7 +50,7 @@ def ratio(rng):
 
 
 TESTS = [
-    Case("OBD_Mode09_CountItems", counters, returns=("RL4",), runs=2000),
+    Case("OBD_Mode09_Build_IUMPR", counters, returns=("RL4",), runs=2000),
     Case("Calc_RBM_Ratio_Tmp", ratio, returns=("RL4",), runs=2000),
     Case("Reset_RBM_Ctrs", counters, returns=("RL4",), runs=200),
 ]

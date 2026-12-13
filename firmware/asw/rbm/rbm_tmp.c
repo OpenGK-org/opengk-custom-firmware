@@ -6,7 +6,7 @@
  * The 19 members are listed at 46C0H in page 28H (through DPP1): a pointer
  * to the member's counter pair (completions, conditions) and its group.
  * The items go out big-endian. The functions return 0 in RL4, as the
- * assembly did (comm_scale.c reads it after OBD_Mode09_CountItems).
+ * assembly did (comm_scale.c reads it after OBD_Mode09_Build_IUMPR).
  */
 #include "tables.h"
 #include "zone_syms.h"
@@ -81,7 +81,7 @@ unsigned char Calc_RBM_Ratio_Tmp(unsigned grp, unsigned char *dst)
 
 /* the 32-byte mode 09 record: the two counters (byte-swapped through rbm_swap_tmp, as the
    assembly), then the four groups at 4, 12, 20 and 28 */
-unsigned char OBD_Mode09_CountItems(unsigned char *dst)
+unsigned char OBD_Mode09_Build_IUMPR(unsigned char *dst)
 {
     unsigned char i;
 

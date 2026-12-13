@@ -5,9 +5,9 @@
  * frame byte; 0FEH not supported or no frame stored, obd_sf bit 4; 0FFH
  * the OBD services off, lv_conf_mis bit 4), the stored or pending DTCs
  * (KWP_ReadRecord_Single: mode 3 the confirmed emission DTCs, else the
- * pending ones; their count, then each one's code), and the learned
- * values' reset (KWP_ClearLearnedValues: with the engine off and the
- * ignition on, else 0FDH).
+ * pending ones; their count, then each one's code), and mode 04's clear
+ * (KWP_OBD_ClearDiagInfo: the fault memory, freeze frames and readiness,
+ * DTC_Clear_FaultMemory, with the engine off and the ignition on, else 0FDH).
  *
  * All far, called from comm_process.c, which reads only RL4 afterwards
  * (tools/callers.py). KWP_ReadRecord_Fmt2's DTC (PID 02H) comes from
@@ -189,12 +189,12 @@ unsigned char KWP_ReadRecord_Single(unsigned char *p, unsigned mode)
     return 1 + n;
 }
 
-unsigned char KWP_ClearLearnedValues(void)
+unsigned char KWP_OBD_ClearDiagInfo(void)
 {
     if (!TST(lv_conf_mis, 4))
         return 0xFF;
     if (!TST(lv_ecu_stat, 9) || !TST(lv_cdn_diag_maf_dif_ch_int, 11))
         return 0xFD;
-    Reset_Adaptive_LearnedValues();
+    DTC_Clear_FaultMemory();
     return 0;
 }

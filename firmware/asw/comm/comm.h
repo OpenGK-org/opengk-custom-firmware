@@ -121,7 +121,7 @@ unsigned Get_DTC_Record_2(unsigned i, unsigned r13) __asm__("GET_DTC_RECORD_2");
 unsigned Read_FreezeFrame_2(unsigned i) __asm__("READ_FREEZEFRAME_2");
 
 /* comm_records.c */
-unsigned char KWP_ClearLearnedValues(void) __asm__("KWP_CLEARLEARNEDVALUES");
+unsigned char KWP_OBD_ClearDiagInfo(void) __asm__("KWP_OBD_CLEARDIAGINFO");
 unsigned char KWP_ReadRecord_Fmt2(unsigned char *req, unsigned r13) __asm__("KWP_READRECORD_FMT2");
 unsigned char KWP_ReadRecord_Single(unsigned char *p, unsigned mode)
     __asm__("KWP_READRECORD_SINGLE");

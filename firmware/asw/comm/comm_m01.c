@@ -62,7 +62,7 @@ unsigned char _near OBD_M01_PID31_DistSinceClear(unsigned char *p) __asm__("OBD_
 unsigned char _near OBD_M01_PID32_EvapVaporPressure(unsigned char *p) __asm__("OBD_M01_PID32_EVAPVAPORPRESSURE");
 unsigned char _near OBD_M01_PID33_BaroPressure(unsigned char *p) __asm__("OBD_M01_PID33_BAROPRESSURE");
 unsigned char _near OBD_M01_PID3C_CatTemp_B1S1(unsigned char *p) __asm__("OBD_M01_PID3C_CATTEMP_B1S1");
-unsigned char _near OBD_M01_PID3E_CatTemp_B2S1(unsigned char *p) __asm__("OBD_M01_PID3E_CATTEMP_B2S1");
+unsigned char _near OBD_M01_PID3E_CatTemp_B1S2(unsigned char *p) __asm__("OBD_M01_PID3E_CATTEMP_B1S2");
 unsigned char _near OBD_M01_PID40_SupportedPID_41_60(unsigned char *p) __asm__("OBD_M01_PID40_SUPPORTEDPID_41_60");
 unsigned char _near OBD_M01_PID41_MonitorStatus_ThisCycle(unsigned char *p) __asm__("OBD_M01_PID41_MONITORSTATUS_THISCYCLE");
 unsigned char _near OBD_M01_PID42_CtrlModuleVoltage(unsigned char *p) __asm__("OBD_M01_PID42_CTRLMODULEVOLTAGE");
@@ -140,7 +140,7 @@ unsigned char KWP_OBD_Svc01_ReadPID(unsigned char *req)
     case 0x32: return OBD_M01_PID32_EvapVaporPressure(p);
     case 0x33: return OBD_M01_PID33_BaroPressure(p);
     case 0x3C: return OBD_M01_PID3C_CatTemp_B1S1(p);
-    case 0x3E: return OBD_M01_PID3E_CatTemp_B2S1(p);
+    case 0x3E: return OBD_M01_PID3E_CatTemp_B1S2(p);
     case 0x40: return OBD_M01_PID40_SupportedPID_41_60(p);
     case 0x41: return OBD_M01_PID41_MonitorStatus_ThisCycle(p);
     case 0x42: return OBD_M01_PID42_CtrlModuleVoltage(p);
@@ -552,7 +552,7 @@ unsigned char _near OBD_M01_PID3C_CatTemp_B1S1(unsigned char *p)
     return word(p, cat_temp(U16(temp_cat_mdl_1)));
 }
 
-unsigned char _near OBD_M01_PID3E_CatTemp_B2S1(unsigned char *p)
+unsigned char _near OBD_M01_PID3E_CatTemp_B1S2(unsigned char *p)
 {
     return word(p, cat_temp(U16(teg_cat_down_mdl_1)));
 }

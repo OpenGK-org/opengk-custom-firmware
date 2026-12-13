@@ -10,7 +10,7 @@ on to Get_DTC_Record_2, which returns it when kwp_dtc_mem_sel is neither 0 nor
 memory's index list (kwp_dtc_mem_sel 1). KWP_ReadRecord_Single: mode 3, 7 or
 random (R13's high byte random in some runs), the fault memory's ids
 within the calibrated DTCs and their records' status and trip counter
-around the conditions. KWP_ClearLearnedValues: the flags random, the adaptive reset's ring index
+around the conditions. KWP_OBD_ClearDiagInfo: the flags random, the fault memory clear's ring index
 and fault count in range (see test_comm_nrc).
 """
 import os
@@ -74,11 +74,11 @@ def single(rng):
 def clear(rng):
     v = common(rng)
     v.update({ram("lv_ecu_stat"): w(rng.getrandbits(16)), ram("lv_cdn_diag_maf_dif_ch_int"): w(rng.getrandbits(16)),
-              # the adaptive reset reaches DiagCP_Acq_Dtp and Calc_Fmy_Count, which need these in range
+              # the fault memory clear reaches DiagCP_Acq_Dtp and Calc_Fmy_Count, which need these in range
               ram("idx_cp_prs_ring"): b(rng.randrange(16)), ram("fmy_f_anz"): b(rng.randrange(6))})
     return v
 
 
 TESTS = [Case("KWP_ReadRecord_Fmt2", fmt2, returns=("RL4",), runs=8000),
          Case("KWP_ReadRecord_Single", single, returns=("RL4",), runs=6000),
-         Case("KWP_ClearLearnedValues", clear, returns=("RL4",), runs=500)]
+         Case("KWP_OBD_ClearDiagInfo", clear, returns=("RL4",), runs=500)]

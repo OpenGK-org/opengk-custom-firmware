@@ -92,3 +92,12 @@ Confidence levels:
 | P5 | `lv_cp_act` bits 2, 3, 4 | CCP uses these bits: bit 2 the region flag, bit 3 "RSW write" (ACTION_SERVICE `13h`), bit 4 "programming ready" (ACTION_SERVICE `12h`). The word has the name of a canister purge bit (see C1). | high | name the bits as part of C1 |
 | P6 | `CCP_Seed` | It sets `lv_ch` bit 2 each time that it makes a seed. We do not know what bit 2 of this word controls. | low | examine the readers of `lv_ch` bit 2 |
 
+## OBD services ([obd-services.md](obd-services.md))
+
+| # | location | finding | confidence | proposal |
+|---|---|---|---|---|
+| O1 | `asw/dtc/dtc_adaptive.c` `Reset_Adaptive_LearnedValues`, `asw/comm/comm_records.c` `KWP_ClearLearnedValues` | They do not reset adaptations. They clear the full fault memory, the freeze frames, the state of each DTC, the readiness, the OBD status and the IUMPR monitor states. OBD mode 04 and KWP `14h` use them. The comments said "the learned values' reset". | high | **Fixed:** `DTC_Clear_FaultMemory`, `KWP_OBD_ClearDiagInfo`; the comments in `comm_records.c`, `comm_nrc.c`, `comm_process.c`, `dtc_adaptive.c`, `sys_stack.a66` and two tests. |
+| O2 | `asw/comm/comm_nrc.c` `Compare_r9_to_0xff00_return_rl6_xFE_xFD_or_xFF` | The name described the instructions, not the function: it is the group check and the clear of KWP `14h`. | high | **Fixed:** `KWP_SID14_ClearGroup`. |
+| O3 | `asw/comm/comm_m01.c` `OBD_M01_PID3E_CatTemp_B2S1` | In SAE J1979, PID `3Eh` is catalyst temperature **bank 1 sensor 2**. `3Dh` is bank 2 sensor 1. | high | **Fixed:** `OBD_M01_PID3E_CatTemp_B1S2`. |
+| O4 | `asw/rbm/rbm_tmp.c` `OBD_Mode09_CountItems` | It counts nothing. It makes the 32-byte IUMPR record of mode 09 type `08` and always returns 0. Thus, the `FDh` path in `OBD_Build_Mode09_Status` never occurs. (If it did occur, `KWP_OBD_Mode06_09` would use `FDh` as a length.) | high | **Fixed:** `OBD_Mode09_Build_IUMPR`; the comment in `comm_scale.c`. |
+

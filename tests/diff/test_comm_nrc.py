@@ -2,7 +2,7 @@
 
 Each function (far, from the KWP tables). Service 14h: the length 3 or
 not, the request (at 0E500H) the group 0FF00H, 0000H, one bit off or
-random; the adaptive reset's inputs random (its ring
+random; the fault memory clear's inputs random (its ring
 indexes in range). The group check with R12 the
 same groups; its result compared in RL4.
 """
@@ -27,7 +27,7 @@ def group(rng):
 
 
 def ranges(rng):
-    """the adaptive reset reaches DiagCP_Acq_Dtp and Calc_Fmy_Count, which
+    """the fault memory clear reaches DiagCP_Acq_Dtp and Calc_Fmy_Count, which
     loop over these: keep them in range"""
     return {ram("idx_cp_prs_ring"): bytes([rng.randrange(16)]), ram("fmy_f_anz"): bytes([rng.randrange(6)])}
 
@@ -46,4 +46,4 @@ def cmp(rng):
 TESTS = [Case("Set_kwp_nrc", returns=(), runs=50),
          Case("SetBits_kwp_comms_flags", returns=(), runs=50),
          Case("KWP_SID14_ClearDiagnosticInformation", sid14, returns=(), runs=3000),
-         Case("Compare_r9_to_0xff00_return_rl6_xFE_xFD_or_xFF", cmp, returns=("RL4",), runs=2000)]
+         Case("KWP_SID14_ClearGroup", cmp, returns=("RL4",), runs=2000)]

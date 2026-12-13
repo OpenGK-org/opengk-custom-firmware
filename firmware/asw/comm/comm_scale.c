@@ -5,9 +5,10 @@
  * types (00H the supported types, 02H the VIN from the calibration or,
  * with lv_maf_trim bit 0, from page 0 at 3E1DH, 04H the calibration id at
  * 9004CH, 06H the calibration verification number (cvn_cal), 08H the
- * in-use performance counters at 0C4D0H when OBD_Mode09_CountItems finds
- * none pending, else 0FDH); and the scalings the mode 01 PIDs use (fuel
- * system status, fuel trim, temperature, engine speed, load).
+ * in-use performance counters, the 32-byte record OBD_Mode09_Build_IUMPR
+ * makes at 0C4D0H (it always returns 0, so the 0FDH path is never
+ * taken)); and the scalings the mode 01 PIDs use (fuel system status, fuel
+ * trim, temperature, engine speed, load).
  *
  * The dispatcher is a far function (comm_process.c calls it) and becomes
  * a switch; the types, which the table at 0A1B9CH still lists by offset,
@@ -121,7 +122,7 @@ unsigned char _near RetC_6_704(unsigned char *p)
 
 unsigned char _near OBD_Build_Mode09_Status(unsigned char *p)
 {
-    ZS_U8(obd_m09_count) = OBD_Mode09_CountItems((unsigned char *)obd_m09_b0__addr);
+    ZS_U8(obd_m09_count) = OBD_Mode09_Build_IUMPR((unsigned char *)obd_m09_b0__addr);
     if (ZS_U8(obd_m09_count) != 0)
         return 0xFD;
     *p++ = 0x10;

@@ -12,7 +12,7 @@ void DTC_Update_Immediate(unsigned rec, unsigned desc) __asm__("DTC_UPDATE_IMMED
 /* dtc_adaptive.c */
 unsigned char Count_DTC_By_Status_2(unsigned code) __asm__("COUNT_DTC_BY_STATUS_2");
 unsigned Read_FreezeFrame_1(unsigned i) __asm__("READ_FREEZEFRAME_1");
-unsigned char Reset_Adaptive_LearnedValues(void) __asm__("RESET_ADAPTIVE_LEARNEDVALUES");
+unsigned char DTC_Clear_FaultMemory(void) __asm__("DTC_CLEAR_FAULTMEMORY");
 
 /* dtc_debounced.c */
 void DTC_Update_Debounced(unsigned rec, unsigned desc, unsigned inc, unsigned max)

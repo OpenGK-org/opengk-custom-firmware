@@ -1,11 +1,11 @@
 /*
  * KWP: the negative response code 11h, the request-handled flag, and
  * service 14h (clear diagnostic information): the group 0FF00H or 0000H
- * resets the adaptive values (NRC 0 on success, 22h when the reset
+ * clears the fault memory, DTC_Clear_FaultMemory (NRC 0 on success, 22h when the clear
  * refused), another group 31h, a wrong length 79h.
  *
  * The service functions are reached through the KWP tables (far
- * pointers); Compare_r9_to_0xff00_return_rl6_xFE_xFD_or_xFF's one caller
+ * pointers); KWP_SID14_ClearGroup's one caller
  * is here and reads its result in RL4 (tools/callers.py). Replaces
  * comm_nrc.a66.
  */
@@ -16,8 +16,8 @@
 void Set_kwp_nrc(void) __asm__("SET_KWP_NRC");
 void SetBits_kwp_comms_flags(void) __asm__("SETBITS_KWP_COMMS_FLAGS");
 void KWP_SID14_ClearDiagnosticInformation(void) __asm__("KWP_SID14_CLEARDIAGNOSTICINFORMATION");
-unsigned char Compare_r9_to_0xff00_return_rl6_xFE_xFD_or_xFF(unsigned group)
-    __asm__("COMPARE_R9_TO_0XFF00_RETURN_RL6_XFE_XFD_OR_XFF");
+unsigned char KWP_SID14_ClearGroup(unsigned group)
+    __asm__("KWP_SID14_CLEARGROUP");
 
 void Set_kwp_nrc(void)
 {
@@ -29,12 +29,12 @@ void SetBits_kwp_comms_flags(void)
     _putbit(1, kwp_comms_flags, 10);
 }
 
-/* 0FEh the adaptive values reset, 0FDh refused, 0FFh another group */
-unsigned char Compare_r9_to_0xff00_return_rl6_xFE_xFD_or_xFF(unsigned group)
+/* 0FEh the fault memory cleared, 0FDh refused, 0FFh another group */
+unsigned char KWP_SID14_ClearGroup(unsigned group)
 {
     if (group != 0xFF00 && group != 0)
         return 0xFF;
-    return Reset_Adaptive_LearnedValues() == 0 ? 0xFE : 0xFD;
+    return DTC_Clear_FaultMemory() == 0 ? 0xFE : 0xFD;
 }
 
 void KWP_SID14_ClearDiagnosticInformation(void)
@@ -47,7 +47,7 @@ void KWP_SID14_ClearDiagnosticInformation(void)
         return;
     }
     req = (const unsigned char *)ZS_U16(kwp_req_ptr);
-    r = Compare_r9_to_0xff00_return_rl6_xFE_xFD_or_xFF((unsigned)req[0] << 8 | req[1]);
+    r = KWP_SID14_ClearGroup((unsigned)req[0] << 8 | req[1]);
     if (r == 0xFE)
         ZS_U8(kwp_nrc) = 0;
     else if (r == 0xFF)

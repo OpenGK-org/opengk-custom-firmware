@@ -24,6 +24,6 @@ void Reset_state_rbm_ls_down_swt(void) __asm__("RESET_STATE_RBM_LS_DOWN_SWT");
 void Reset_state_rbm_vls_down_plaus(void) __asm__("RESET_STATE_RBM_VLS_DOWN_PLAUS");
 
 /* rbm_tmp.c */
-unsigned char OBD_Mode09_CountItems(unsigned char *dst) __asm__("OBD_MODE09_COUNTITEMS");
+unsigned char OBD_Mode09_Build_IUMPR(unsigned char *dst) __asm__("OBD_MODE09_BUILD_IUMPR");
 
 #endif

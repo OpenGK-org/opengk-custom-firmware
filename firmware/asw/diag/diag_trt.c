@@ -84,7 +84,7 @@ void Calc_TRT_Word(void)
         NVM_Restore_s1ce_MisCtr();
         Restore_OBD_Stat();
         if (TST(lv_pl, 12))
-            Reset_Adaptive_LearnedValues();
+            DTC_Clear_FaultMemory();
         Restore_TAM_NVM();
         Set_opg_sp_st_isa();
         NVM_Restore_s62e();
