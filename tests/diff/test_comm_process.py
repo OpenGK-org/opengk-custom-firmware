@@ -8,9 +8,9 @@ KWP_SIDBA_MfgReadDTC: the selector 0 or random, the group 0, FF00H or
 other, the count in R6 (kwp_dtc_mem_sel neither 0 nor 1) and the buffer's limit
 short in some runs. KWP_SID12_ReadFreezeFrameData: the record FFH, 0 or
 random, the frame counter around its wrap, kwp_comms_flags random.
-KWP_App_Process_Records_0a2ffc: modes 01/02, up to 6 PIDs; kwp_dtc_mem_sel 0 or
+KWP_OBD_Mode01_02: modes 01/02, up to 6 PIDs; kwp_dtc_mem_sel 0 or
 1 for mode 02, where the assembly passed on the R13 KWP_ReadRecord_Fmt2
-left. KWP_App_Process_Records_0a31b0: modes 06/09, up to 6 ids.
+left. KWP_OBD_Mode06_09: modes 06/09, up to 6 ids.
 """
 import os
 import sys
@@ -58,7 +58,7 @@ def req(rng, body, length, fmt=None):
          ram("kwp_msg_len"): w(length), ram("kwp_nrc"): b(rng.getrandbits(8)),
          ram("kwp_comms_flags"): w(rng.getrandbits(16))}
     if fmt is not None:
-        v[ram("kwp_record_fmt")] = b(fmt)
+        v[ram("kwp_req_sid")] = b(fmt)
     return v
 
 
@@ -131,8 +131,8 @@ def frame(rng):
 
 TESTS = [Case("KWP_SIDBA_MfgReadDTC", sidba, returns=(), runs=6000),
          Case("KWP_SID12_ReadFreezeFrameData", sid12, returns=(), runs=6000),
-         Case("KWP_App_Process_Records_0a2ffc", records_12, returns=(), runs=8000),
-         Case("KWP_App_Process_Record_0a312c", record_37, returns=(), runs=3000),
-         Case("KWP_App_Process_Record_0a316a", record_04, returns=(), runs=1000),
-         Case("KWP_App_Process_Records_0a31b0", records_69, returns=(), runs=8000),
+         Case("KWP_OBD_Mode01_02", records_12, returns=(), runs=8000),
+         Case("KWP_OBD_Mode03_07", record_37, returns=(), runs=3000),
+         Case("KWP_OBD_Mode04", record_04, returns=(), runs=1000),
+         Case("KWP_OBD_Mode06_09", records_69, returns=(), runs=8000),
          Case("KWP_ReadFreezeFrameRecord", frame, returns=("RL4",), runs=4000)]

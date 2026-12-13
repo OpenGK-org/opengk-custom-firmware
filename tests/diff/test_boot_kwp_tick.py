@@ -72,7 +72,7 @@ def inputs(rng):
             "R12": rng.getrandbits(16), "R13": rng.getrandbits(16)}
 
 
-CALLEES = (("KWP_ServiceTable_Dispatch", 4), ("KWP_Init_ProgrammingSession", 0),
+CALLEES = (("KWP_ServiceTable_Dispatch", 4), ("KWP_Session_ResetToDefault", 0),
            ("BL_Prog_DeferredResponse_SM", 0))
 TESTS = [Case("KWP_Session_Tick", inputs, returns=(), runs=4000,
               watch=CALLEES + (("BL_Kline_SetBaudrate_Wrapper", 3),), stubs=tuple(n for n, _ in CALLEES))]

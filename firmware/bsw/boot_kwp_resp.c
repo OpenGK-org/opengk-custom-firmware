@@ -15,7 +15,8 @@
  * application's CCP_Send_CRM (comm_build.c) was named KWP_Build_NegResponse
  * too, and the bootloader's C names reach it through boot_syms.inc.
  * KWP_SelectServiceTable is only in page 0's table (20EH), which nothing
- * reads; it returns the session's table (604H for session 2, 610H for 3) in
+ * reads; it returns a transport's service table (604H, CAN, for 2; 610H,
+ * K-Line, for 3: not session tables) in
  * R4:R5 as the assembly did (that also left it in R14:R15).
  */
 #include <c166.h>
@@ -76,7 +77,7 @@ void BL_KWP_Build_NegResponse(void)
     unsigned char *buf = (unsigned char *)W(kwp_buf_base__addr);
 
     B(bl_kwp_sid__addr) = 0x7F;
-    buf[0] = B(kwp_record_fmt__addr);
+    buf[0] = B(kwp_req_sid__addr);
     buf[1] = B(kwp_nrc__addr);
     RESP_PHASE = 3;
     if (PCI & 0xC0)
@@ -90,7 +91,7 @@ void KWP_Build_PosResponse(void)
 {
     unsigned len = W(kwp_msg_len__addr);
 
-    B(bl_kwp_sid__addr) = B(kwp_record_fmt__addr) | 0x40;
+    B(bl_kwp_sid__addr) = B(kwp_req_sid__addr) | 0x40;
     if (PCI & 0xC0)
         PCI = 0x80;
     PCI &= 0xC0;

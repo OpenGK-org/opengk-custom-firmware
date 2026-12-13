@@ -17,7 +17,7 @@
  * the assembly passed on without setting are `c166_regparam` parameters:
  * KWP_SIDBA_MfgReadDTC's R6 (the count KWP_GetDTCRecordByStatus returns
  * when kwp_dtc_mem_sel is neither 0 nor 1), and the R13 that
- * KWP_App_Process_Records_0a2ffc passes to KWP_ReadRecord_Fmt2 (then
+ * KWP_OBD_Mode01_02 passes to KWP_ReadRecord_Fmt2 (then
  * Get_DTC_Record_2's result): the assembly passed the R13 the previous
  * call left for the second PID on, this passes its own each time.
  * KWP_ReadFreezeFrameRecord passes its R13 (the record, 0) to both
@@ -32,11 +32,11 @@
 
 void KWP_SIDBA_MfgReadDTC(unsigned r6 __attribute__((c166_regparam("R6")))) __asm__("KWP_SIDBA_MFGREADDTC");
 void KWP_SID12_ReadFreezeFrameData(void) __asm__("KWP_SID12_READFREEZEFRAMEDATA");
-void KWP_App_Process_Records_0a2ffc(unsigned r13 __attribute__((c166_regparam("R13"))))
-    __asm__("KWP_APP_PROCESS_RECORDS_0A2FFC");
-void KWP_App_Process_Record_0a312c(void) __asm__("KWP_APP_PROCESS_RECORD_0A312C");
-void KWP_App_Process_Record_0a316a(void) __asm__("KWP_APP_PROCESS_RECORD_0A316A");
-void KWP_App_Process_Records_0a31b0(void) __asm__("KWP_APP_PROCESS_RECORDS_0A31B0");
+void KWP_OBD_Mode01_02(unsigned r13 __attribute__((c166_regparam("R13"))))
+    __asm__("KWP_OBD_MODE01_02");
+void KWP_OBD_Mode03_07(void) __asm__("KWP_OBD_MODE03_07");
+void KWP_OBD_Mode04(void) __asm__("KWP_OBD_MODE04");
+void KWP_OBD_Mode06_09(void) __asm__("KWP_OBD_MODE06_09");
 unsigned char KWP_ReadFreezeFrameRecord(unsigned char *out, unsigned rec) __asm__("KWP_READFREEZEFRAMERECORD");
 
 #define U8(n) ZS_U8(n)
@@ -129,18 +129,18 @@ void KWP_SID12_ReadFreezeFrameData(void)
 
 /* modes 01/02: each requested PID (mode 02: PID and frame) answered after
    the request */
-void KWP_App_Process_Records_0a2ffc(unsigned r13 __attribute__((c166_regparam("R13"))))
+void KWP_OBD_Mode01_02(unsigned r13 __attribute__((c166_regparam("R13"))))
 {
     unsigned n, fmt2;
     unsigned char *q, r, j;
 
-    if (!(U8(kwp_record_fmt) == 1 && U16(kwp_msg_len) >= 2 && U16(kwp_msg_len) <= 7) &&
-        !(U8(kwp_record_fmt) == 2 && U16(kwp_msg_len) >= 3 && U16(kwp_msg_len) <= 7)) {
+    if (!(U8(kwp_req_sid) == 1 && U16(kwp_msg_len) >= 2 && U16(kwp_msg_len) <= 7) &&
+        !(U8(kwp_req_sid) == 2 && U16(kwp_msg_len) >= 3 && U16(kwp_msg_len) <= 7)) {
         NOT_SERVED();
         return;
     }
     U8(kwp_nrc) = 0x7F;
-    fmt2 = U8(kwp_record_fmt) != 1;
+    fmt2 = U8(kwp_req_sid) != 1;
     n = U16(kwp_msg_len) - 1;
     if (fmt2)
         n >>= 1;
@@ -169,7 +169,7 @@ void KWP_App_Process_Records_0a2ffc(unsigned r13 __attribute__((c166_regparam("R
 }
 
 /* modes 03/07: the DTCs */
-void KWP_App_Process_Record_0a312c(void)
+void KWP_OBD_Mode03_07(void)
 {
     unsigned char r;
 
@@ -177,7 +177,7 @@ void KWP_App_Process_Record_0a312c(void)
         NOT_SERVED();
         return;
     }
-    r = KWP_ReadRecord_Single(REQ, U8(kwp_record_fmt));
+    r = KWP_ReadRecord_Single(REQ, U8(kwp_req_sid));
     if (r == 0xFF) {
         NOT_SERVED();
     } else {
@@ -188,7 +188,7 @@ void KWP_App_Process_Record_0a312c(void)
 }
 
 /* mode 04: the learned values' reset */
-void KWP_App_Process_Record_0a316a(void)
+void KWP_OBD_Mode04(void)
 {
     unsigned char r;
 
@@ -210,7 +210,7 @@ void KWP_App_Process_Record_0a316a(void)
 
 /* modes 06/09: each requested id answered after the request (the
    answer's length counts the id) */
-void KWP_App_Process_Records_0a31b0(void)
+void KWP_OBD_Mode06_09(void)
 {
     unsigned n;
     unsigned char *q, r, j, m06;
@@ -220,7 +220,7 @@ void KWP_App_Process_Records_0a31b0(void)
         return;
     }
     U8(kwp_nrc) = 0x7F;
-    m06 = U8(kwp_record_fmt) == 6;
+    m06 = U8(kwp_req_sid) == 6;
     n = U16(kwp_msg_len) - 1;
     q = REQ + n;
     U16(kwp_buf_base) = (unsigned)q;

@@ -54,7 +54,7 @@ typedef unsigned long (*fn3l)(unsigned, unsigned, unsigned);
 #define NRC       B(kwp_nrc__addr)
 #define TIMER     W(kwp_timing_counter__addr)
 #define SID_BYTE  B(bl_kwp_sid__addr)
-#define REC_FMT   B(kwp_record_fmt__addr)
+#define REC_FMT   B(kwp_req_sid__addr)
 #define PCI       B(0xE76AU)            /* kwp_resp_pci_byte */
 #define RST_PREV  B(0xE76BU)            /* kwp_resp_state_timer_prev */
 #define RST       B(0xE76CU)
@@ -173,7 +173,7 @@ static void idle(void)
     } else if (TIMER > 0x32) {
         late = 1;
         if (REC_FMT == 0x81)
-            KWP_Init_ProgrammingSession();
+            KWP_Session_ResetToDefault();
     }
     if (late) {
         PROTO = 1;
@@ -192,7 +192,7 @@ static void between(void)
     t = KC(9) ? 0 : TIMER;
     if (PC(9) && t > 0x15) {
         if (PC(7))
-            KWP_Init_ProgrammingSession();
+            KWP_Session_ResetToDefault();
         else {
             PROTO = 1;
             REQ = BUF_BASE;
@@ -283,7 +283,7 @@ void KWP_Session_Tick(unsigned a0, unsigned a1)
     TICK_A0 = a0;
     TICK_A1 = a1;
     if (PC(0)) {
-        KWP_Init_ProgrammingSession();
+        KWP_Session_ResetToDefault();
         return;
     }
     if (!PC(15) && !PC(9)) {
@@ -319,7 +319,7 @@ void KWP_Session_Tick(unsigned a0, unsigned a1)
     fmt = SID_BYTE;
     REC_FMT = fmt;
     if (!PC(2) && (!PC(3) || fmt != 0x81)) {
-        KWP_Init_ProgrammingSession();
+        KWP_Session_ResetToDefault();
         goto deferred;
     }
     pci = PCI & 0xC0;
@@ -385,7 +385,7 @@ deferred:
         return;
     }
     if (PC(3))
-        KWP_Init_ProgrammingSession();
+        KWP_Session_ResetToDefault();
     else if (PC(13) || !KC(11))
         PROTO = 1;
     CLR_KC(10);

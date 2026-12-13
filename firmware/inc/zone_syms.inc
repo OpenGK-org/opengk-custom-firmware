@@ -3530,7 +3530,7 @@ kwp_timing_thr_a             EQU  0E65EH
 kwp_timing_thr_b             EQU  0E65FH
 kwp_session_state            EQU  0E660H
 kwp_nrc                      EQU  0E661H
-kwp_record_fmt               EQU  0E662H
+kwp_req_sid                  EQU  0E662H
 kwp_dyndef_count             EQU  0E665H
 kwp_dyndef_rec_fmt           EQU  0E666H
 kwp_dyndef_fmt               EQU  0E668H

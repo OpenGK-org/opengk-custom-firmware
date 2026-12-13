@@ -62,7 +62,7 @@ typedef unsigned long (*fn3l)(unsigned, unsigned, unsigned);
 #define THR_A     B(kwp_timing_thr_a__addr)
 #define THR_B     B(kwp_timing_thr_b__addr)
 #define SESSION   B(kwp_session_state__addr)
-#define REC_FMT   B(kwp_record_fmt__addr)
+#define REC_FMT   B(kwp_req_sid__addr)
 #define E765      B(kwp_e765__addr)
 #define PCI       B(0xE76AU)
 #define RST_PREV  B(0xE76BU)

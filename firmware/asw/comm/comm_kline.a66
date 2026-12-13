@@ -26,6 +26,8 @@ $INCLUDE (REG167.INC)
 $INCLUDE (zone_syms.inc)
 $INCLUDE (boot_syms.inc)
 
+EXTERN  kwp_kline_svc_table:BYTE
+
 PUBLIC  App_SecAccess_GrantFromFlashFlags, KWP_KLine_Init, KWP_P3_Timeout_Check, KWP_Session_Reset, KWP_Set_CommsFlags, KWP_Session_Tick_Task
 EXTERN  KWP_Set_Buffer:NEAR, KWP_Reset_Req_Buf:NEAR, KWP_Reset_Req_Buf_BL:NEAR
 
@@ -114,8 +116,8 @@ L_DEF0C:                 ; 0xdef0c
 
 ; ======== KWP_Session_Tick_Task  (@0xdef0e) ========
 KWP_Session_Tick_Task:
-        MOV R12,#DATA16 02A56H
-        MOV R13,#DATA16 00028H
+        MOV R12,#POF kwp_kline_svc_table
+        MOV R13,#PAG kwp_kline_svc_table
         EXTP #00H, #02H
         MOV R4,bl_api_session_tick
         MOV R5,bl_api_session_tick_seg

@@ -1,13 +1,14 @@
 /*
- * The bootloader's KWP glue: the programming session's (re)start, the
- * communication channels' set-up after a session change, the service
+ * The bootloader's KWP glue: the session's reset to the default session
+ * (the bootloader's own, or the application's KWP_Session_Reset through
+ * 0A0414H), the communication channels' set-up after a session change, the service
  * table's dispatch, a request's processing (the service, its response
  * framed and sent), and a helper that reads the memory request's address.
  *
  * The service table (page:offset, its descriptor: +1 the record count, +2
  * a record's length, +8 page:offset... the records: +0 the handler (far),
- * +4 the record format it serves, +5 its permission data): the record for
- * kwp_record_fmt is checked by page 0's permission routine (216H:
+ * +4 the SID it serves, +5 its permission data): the record for
+ * kwp_req_sid is checked by page 0's permission routine (216H:
  * KWP_Check_ServicePermission, page:offset of the record's +5), and its
  * handler runs when the NRC stays 0. The application's permission gate
  * (0A0410H) runs first for a non-zero argument pair; kwp_comms_flags bit 15
@@ -38,7 +39,7 @@ typedef void (*fn3)(unsigned, unsigned, unsigned);
 #define IN_BOOT _getbit(bl_mode_status_flags, 5)
 
 #define NRC       B(kwp_nrc__addr)
-#define REC_FMT   B(kwp_record_fmt__addr)
+#define REC_FMT   B(kwp_req_sid__addr)
 #define HANDLE_RX B(0xE78EU)
 #define HANDLE_TX B(kwp_commobj_handle_tx__addr)
 #define MSG_LEN   W(kwp_msg_len__addr)
@@ -58,9 +59,10 @@ typedef void (*fn3)(unsigned, unsigned, unsigned);
 #define SET_PROG(n)   _putbit(1, kwp_prog_flags, n)
 #define CLR_PROG(n)   _putbit(0, kwp_prog_flags, n)
 
-/* in the bootloader: the session's state reset, K-line at the default
-   rate, the programming session entered; else the application's set-up */
-void KWP_Init_ProgrammingSession(void)
+/* in the bootloader: back to the default session (state reset, P3 5000,
+   the security grant, the K-line at the default rate, the bootloader's
+   programming state armed); else the application's reset (0A0414H) */
+void KWP_Session_ResetToDefault(void)
 {
     if (!IN_BOOT) {
         ((fn0)FN(0xA0414UL))();
@@ -90,13 +92,13 @@ void KWP_Init_ProgrammingSession(void)
     B(kwp_session_state__addr) = 0;
 }
 
-/* channel 0: the programming session again; else the handles the
+/* channel 0: the session reset to the default; else the handles the
    application's lookup gives for channels 0-2, then their pending flags */
 void KWP_Setup_CommChannels(unsigned ch)
 {
     if (ch == 0) {
         KWP_SecAccess_SetPenaltyDelay(0);
-        KWP_Init_ProgrammingSession();
+        KWP_Session_ResetToDefault();
         return;
     }
     _putbit(0, kwp_comms_flags, 15);

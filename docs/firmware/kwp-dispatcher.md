@@ -44,7 +44,7 @@ diagnostic sessions:
 |---|---|---|
 | application task | `KWP_Process_Req_Task` | `KWP_Session_Tick_Task` |
 | bootloader entry | `KWP_Process_Request` (page 0 `22EH`) | `KWP_Session_Tick` (page 0 `232H`) |
-| application table | `0xA2A4A`: 17 services, 8-byte records | `0xA2A56`: 17 services, 10-byte records |
+| application table | `kwp_can_svc_table` (`0xA2A4A`): 17 services, 8-byte records | `kwp_kline_svc_table` (`0xA2A56`): 17 services, 10-byte records |
 | bootloader table | page 0 `0x604`: 15 services | page 0 `0x610`: 16 services |
 | sessions (index 0,1,2,3) | `81` `85` `90` | `81` `85` `82` `86` |
 
@@ -66,7 +66,7 @@ descriptor                          record (8 bytes CAN, 10 bytes K-Line)
 +8  page:offset of the first record
 ```
 
-For example, the application's CAN descriptor at `0xA2A4A` is
+For example, the application's CAN descriptor `kwp_can_svc_table` (`0xA2A4A`) is
 `03 11 08 00 | 10 29 28 00 | 14 29 28 00`. That means 3 sessions, 17 records of
 8 bytes, the session list at `28:2910` (`81 85 90 FF`) and the records from
 `28:2914` (linear `0xA2914`).
@@ -90,7 +90,7 @@ level. `SecurityAccess` (27h) grants them, as do the erased-fuse bytes in page 0
 ## Dispatch: the application first, then the bootloader
 
 `KWP_ServiceTable_Dispatch` (`bsw/boot_kwp_glue.c`) handles one request, using
-`kwp_record_fmt` (the request's SID; see [findings](findings.md)):
+`kwp_req_sid` (the request's SID):
 
 ```
 kwp_nrc = 11h                                   ; serviceNotSupported, unless someone claims it
@@ -133,10 +133,10 @@ security level is needed. When a SID is in both tables, the application row wins
 
 | SID | service | handler | 81 | 85 | 90 |
 |---|---|---|---|---|---|
-| 01 02 | OBD mode 1/2 (PIDs, freeze frame) | app `KWP_App_Process_Records_0a2ffc` | 7 | · | 7 |
-| 03 07 | OBD mode 3/7 (DTCs) | app `KWP_App_Process_Record_0a312c` | 7 | · | 7 |
-| 04 | OBD mode 4 (clear) | app `KWP_App_Process_Record_0a316a` | 7 | · | 7 |
-| 06 09 | OBD mode 6/9 (tests, vehicle info) | app `KWP_App_Process_Records_0a31b0` | 7 | · | 7 |
+| 01 02 | OBD mode 1/2 (PIDs, freeze frame) | app `KWP_OBD_Mode01_02` | 7 | · | 7 |
+| 03 07 | OBD mode 3/7 (DTCs) | app `KWP_OBD_Mode03_07` | 7 | · | 7 |
+| 04 | OBD mode 4 (clear) | app `KWP_OBD_Mode04` | 7 | · | 7 |
+| 06 09 | OBD mode 6/9 (tests, vehicle info) | app `KWP_OBD_Mode06_09` | 7 | · | 7 |
 | 10 | StartDiagnosticSession | boot `KWP_BL_SID_10_StartDiagnosticSession` | 7 | 7 | 7 |
 | 11 | ECUReset | boot `KWP_BL_SID_11_ECUReset` | · | 4 | 7 |
 | 12 | ReadFreezeFrameData | app `KWP_SID12_ReadFreezeFrameData` | 7 | · | 7 |
@@ -150,7 +150,7 @@ security level is needed. When a SID is in both tables, the application row wins
 | 27 | SecurityAccess | boot `boot_secacc.c` | · | 7 | 7 |
 | 28 29 | Disable/EnableNormalMessageTransmission | boot | · | 7 | 7 |
 | 2C | DynamicallyDefineLocalId | app | 7 | · | 7 |
-| 30 | InputOutputControlByLocalId | app `KWP_App_SubFunction_Dispatcher` | · | · | 7 |
+| 30 | InputOutputControlByLocalId | app `KWP_SID30_IOControlByLocalId` | · | · | 7 |
 | 31 | StartRoutineByLocalId | app (immobiliser) → boot | 7 | 7\* | 7\* |
 | 34 | RequestDownload | boot, via the custom DownloadGate `08F604h` | · | 4 | · |
 | 35 | RequestUpload | app `KWP_SID35_RequestUpload` | · | · | · |
@@ -242,8 +242,8 @@ A handler is a far `void` function with no arguments. Its contract with the disp
 |---|---|
 | `kwp_req_ptr` | points at the first byte **after** the SID |
 | `kwp_msg_len` | request length **including** the SID |
-| `kwp_record_fmt` | the SID |
-| response data | written over the request, starting at `kwp_buf_base` (the byte after the SID). Restore `kwp_req_ptr = kwp_buf_base` if you advanced it, as `KWP_App_SubFunction_Dispatcher` does |
+| `kwp_req_sid` | the SID |
+| response data | written over the request, starting at `kwp_buf_base` (the byte after the SID). Restore `kwp_req_ptr = kwp_buf_base` if you advanced it, as `KWP_SID30_IOControlByLocalId` does |
 | `kwp_msg_len` (out) | response length **including** the response SID |
 | `kwp_nrc` (out) | 0 for a positive response, otherwise the NRC |
 | `kwp_comms_flags` bit 10 | set it to send nothing (as `3E 80` does) |
@@ -269,17 +269,20 @@ serviceNotSupportedInActiveSession.
 
 1. **Write the handler** in C under `asw/comm/` (or `custom/`), declare it, and
    follow the contract above.
-2. **Give it a record.** The records are plain bytes in
-   `asw/sys/data_0xa0500.a66`. The handler pointers are symbolic (`DW SOF x, SEG x`),
-   but **the descriptors at `0xA2A4A` / `0xA2A56` are raw bytes**: the
-   record count and the page:offset of the record list are hard-coded.
-   That leaves two safe options:
+2. **Give it a record.** The tables are in `asw/sys/data_0xa0500.a66`:
+   `kwp_can_records` … `kwp_can_records_end` and `kwp_kline_records` …
+   `kwp_kline_records_end`. Their descriptors (`kwp_can_svc_table`,
+   `kwp_kline_svc_table`) work out the record count and the addresses from
+   those labels, so the tables can grow. You have two options:
    - **Reuse a dead record.** CAN's 35h record is never permitted. Point it at your
-     handler, change its SID byte to yours and set the permission bytes.
-   - **Append a record.** Add it right after the table's last record, raise the
-     count byte (`+1`) in the descriptor, and check that nothing after the
-     table moved. This needs care, because the K-Line records are followed
-     directly by the descriptors.
+     handler, change its SID byte to yours and set the permission bytes. Nothing
+     moves.
+   - **Append a record** just before the table's `_end` label. The K-Line table
+     and the descriptors after it move. Update their addresses in
+     `inc/tables.inc`; the build reports any address that no longer matches its
+     label. `S_A0500` is a fixed section, so the build also tells you if it would
+     run into the next one. The four bytes after the descriptors (`"6621"`) have
+     no known reader yet, so check that before relying on their address.
 3. **Choose the permissions** per session column. Use `07` for open access
    and `04` to require the Hyundai level.
 4. If the SID already exists in the **bootloader's** table and you only want to

@@ -1,24 +1,27 @@
 ; asw/comm/comm_callfar.a66
-; The application's callbacks for the bootloader's three KWP communication channels (their
-; descriptors around 0A2812H-0A2852H, R12 the channel), each calling a bootloader entry (page
-; 0's table, bl_api_*): channel 0 KWP_Ch0_Resp_Flush and KWP_Ch0_Reset_Rx; channel 1 KWP_Tx_Setup
-; (the programming session's entry), KWP_Ch1_Std_Session and KWP_Ch1_Reset_Rx; channel 2
-; KWP_Comms_Tick and KWP_Ch2_Reset_Rx. Unless kwp_prog_flags bit 9 or 14 or kwp_comms_flags bit
-; 11 is set, KWP_Comms_Tick submits the request at 0E558H to the transport layer (in session state
-; 0, or with its bit 1); a TesterPresent (3EH 80H, no response) restarts the session's timing
-; (kwp_comms_flags bit 9, kwp_timing_counter), anything else enters the programming session's
-; entry for channel 2.
+; The application's callbacks for the bootloader's three KWP-on-CAN channels (ISO 15765; their
+; descriptors around 0A2812H-0A2852H, three slots each, R12 the channel), each calling a bootloader
+; entry (page 0's table, bl_api_*): channel 0, the responses (7E8H): KWP_Ch0_Resp_Flush (sent) and
+; KWP_Ch0_Reset_Rx; channel 1, the physical requests (7E0H): KWP_Ch1_Rx_Phys_Done (a request
+; complete: KWP_OnRequestReceived), KWP_Ch1_Std_Session and KWP_Ch1_Reset_Rx; channel 2, the
+; functional requests (7DFH): KWP_Ch2_Rx_Func_Done and KWP_Ch2_Reset_Rx. Unless kwp_prog_flags
+; bit 9 or 14 or kwp_comms_flags bit 11 is set, KWP_Ch2_Rx_Func_Done submits the request at 0E558H
+; to the transport layer (in session state 0, or with its bit 1); a TesterPresent (3EH 80H, no
+; response) restarts the session's timing (kwp_comms_flags bit 9, kwp_timing_counter), anything
+; else goes to KWP_OnRequestReceived with kwp_prog_flags bit 7 set (functional: no NRC 11H/12H).
 ;
 ; KWP_Process_Req_Task (a scheduler task) has the bootloader process a request with the
-; application's table at 0A2A4AH. KWP_Reset_Req_Buf_BL resets the request buffer (0E559H, 0FFH
-; long) and bl_prog_comm_flags.
+; application's CAN service table at 0A2A4AH. KWP_Reset_Req_Buf_BL resets the request buffer
+; (0E559H, 0FFH long) and bl_prog_comm_flags.
 $MOD167
 $SEGMENTED
 $INCLUDE (REG167.INC)
 $INCLUDE (zone_syms.inc)
 $INCLUDE (boot_syms.inc)
 
-PUBLIC  KWP_Comms_Tick, KWP_Tx_Setup, KWP_Reset_Req_Buf_BL, KWP_Ch0_Reset_Rx, KWP_Ch0_Resp_Flush, KWP_Ch1_Std_Session
+EXTERN  kwp_can_svc_table:BYTE
+
+PUBLIC  KWP_Ch2_Rx_Func_Done, KWP_Ch1_Rx_Phys_Done, KWP_Reset_Req_Buf_BL, KWP_Ch0_Reset_Rx, KWP_Ch0_Resp_Flush, KWP_Ch1_Std_Session
 PUBLIC  KWP_Ch1_Reset_Rx, KWP_Ch2_Reset_Rx, KWP_Process_Req_Task
 
 S_COMM_CALLFAR SECTION CODE
@@ -51,8 +54,8 @@ KWP_Ch1_Std_Session:
         CALLS SEG rt_callfar_via_r5r4, SOF rt_callfar_via_r5r4
         RETS
 
-; ======== KWP_Tx_Setup  (@0xded60) ========
-KWP_Tx_Setup:
+; ======== KWP_Ch1_Rx_Phys_Done  (@0xded60) ========
+KWP_Ch1_Rx_Phys_Done:
         MOVB kwp_commobj_handle_tx,ZEROS
         BCLR kwp_prog_flags.07H
         MOV R12,#01H
@@ -71,8 +74,8 @@ KWP_Ch1_Reset_Rx:
         CALLS SEG rt_callfar_via_r5r4, SOF rt_callfar_via_r5r4
         RETS
 
-; ======== KWP_Comms_Tick  (@0xded8e) ========
-KWP_Comms_Tick:
+; ======== KWP_Ch2_Rx_Func_Done  (@0xded8e) ========
+KWP_Ch2_Rx_Func_Done:
         MOV [-R0],R6
         MOVB RL6,#00H
         JB kwp_prog_flags.0EH,L_DED9E
@@ -130,8 +133,8 @@ KWP_Ch2_Reset_Rx:
 
 ; ======== KWP_Process_Req_Task  (@0xdee1a) ========
 KWP_Process_Req_Task:
-        MOV R12,#DATA16 02A4AH
-        MOV R13,#DATA16 00028H
+        MOV R12,#POF kwp_can_svc_table
+        MOV R13,#PAG kwp_can_svc_table
         EXTP #00H, #02H
         MOV R4,bl_api_process_req
         MOV R5,bl_api_process_req_seg

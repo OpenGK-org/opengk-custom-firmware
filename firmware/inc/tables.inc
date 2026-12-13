@@ -63,3 +63,6 @@ seg_tab                      EQU  0A25EFH
 kwp_crc_tab                  EQU  0A25F6H
 ; the local identifiers' memory regions (comm_local.c)
 kwp_local_regions            EQU  0A28FAH
+; the KWP service tables' descriptors, on CAN and on K-Line (docs/firmware/kwp-dispatcher.md)
+kwp_can_svc_table            EQU  0A2A4AH
+kwp_kline_svc_table          EQU  0A2A56H

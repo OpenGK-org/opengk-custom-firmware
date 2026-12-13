@@ -27,7 +27,7 @@
 #include "bits.h"
 #include "evlog.h"
 
-void KWP_App_SubFunction_Dispatcher(void) __asm__("KWP_APP_SUBFUNCTION_DISPATCHER");
+void KWP_SID30_IOControlByLocalId(void) __asm__("KWP_SID30_IOCONTROLBYLOCALID");
 void KWP_SID31_StartRoutineByLocalId(void) __asm__("KWP_SID31_STARTROUTINEBYLOCALID");
 void _near KWP_App_SubFn_0_case(unsigned char id) __asm__("KWP_APP_SUBFN_0_CASE");
 void _near KWP_App_SubFn_1_case(unsigned char id) __asm__("KWP_APP_SUBFN_1_CASE");
@@ -89,7 +89,7 @@ void _near KWP_App_SubFn_reject_NRC12(void)
     NRC = 0x12;
 }
 
-void KWP_App_SubFunction_Dispatcher(void)
+void KWP_SID30_IOControlByLocalId(void)
 {
     unsigned char id = REQ[0], sub = REQ[1];
 

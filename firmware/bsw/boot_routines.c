@@ -28,7 +28,7 @@
 
 unsigned char _near BL_Routine_EraseOrInit(unsigned which) __asm__("BL_ROUTINE_ERASEORINIT");
 unsigned _near BL_Routine_ComputeChecksum(void) __asm__("BL_ROUTINE_COMPUTECHECKSUM");
-void KWP_BL_SID_31_StartRoutineByAddress(void) __asm__("KWP_BL_SID_31_STARTROUTINEBYADDRESS");
+void KWP_BL_SID_31_StartRoutineByLocalId(void) __asm__("KWP_BL_SID_31_STARTROUTINEBYLOCALID");
 
 typedef void (*fn0)(void);
 
@@ -173,7 +173,7 @@ static void pending(void)
     BUF_BASE += MSG_LEN;
 }
 
-void KWP_BL_SID_31_StartRoutineByAddress(void)
+void KWP_BL_SID_31_StartRoutineByLocalId(void)
 {
     unsigned r;
     unsigned char s;

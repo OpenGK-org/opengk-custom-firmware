@@ -1,7 +1,7 @@
 ; asw/comm/comm_permission.a66
 ; KWP_App_Service_Dispatch, page 0's table entry 0A0410H, which the bootloader's dispatch runs
 ; before its own: in the application's service table (R12/R13 its descriptor: +1 the record
-; count, +2 a record's length, +8 the records) the record for kwp_record_fmt, its permission
+; count, +2 a record's length, +8 the records) the record for kwp_req_sid, its permission
 ; checked by the bootloader's KWP_Check_ServicePermission (the record's +5) and its handler (+0)
 ; run when kwp_nrc stays 0, kwp_comms_flags bit 15 telling the bootloader to skip its table. RL6 1
 ; when a record matched.
@@ -42,7 +42,7 @@ L_DFC24:                 ; 0xdfc24
         EXTP R9, #02H
         MOVB RL4,[R8+#04H]
         NOP
-        CMPB RL4,kwp_record_fmt
+        CMPB RL4,kwp_req_sid
         JMPR cc_NE,L_DFC54
         MOV R12,R8
         MOV R13,R9

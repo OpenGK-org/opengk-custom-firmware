@@ -1,7 +1,7 @@
 """bsw/boot_kwp_session.c against the assembly it replaced (bootloader.a66).
 
 The flag words random (kwp_comms_flags bit 13 either way), R12-R15 random.
-StopCommunication: KWP_Init_ProgrammingSession returns at once and is
+StopCommunication: KWP_Session_ResetToDefault returns at once and is
 watched (R12-R15 at its entry). The buffers' reset: the pending-flag clears
 return at once and are watched in order. The reset by session: the session
 state 0, 2, 4, 6 or random, the two resets watched. The baud rate: the
@@ -36,8 +36,8 @@ def baud(rng):
     return v
 
 
-TESTS = [Case("KWP_BL_SID_82_StopCommunication", base, returns=(), watch=("KWP_INIT_PROGRAMMINGSESSION",),
-              stubs=("KWP_INIT_PROGRAMMINGSESSION",), runs=500),
+TESTS = [Case("KWP_BL_SID_82_StopCommunication", base, returns=(), watch=("KWP_SESSION_RESETTODEFAULT",),
+              stubs=("KWP_SESSION_RESETTODEFAULT",), runs=500),
          Case("KWP_BL_SID_20_StopDiagnosticSession", base, returns=(), runs=500),
          Case("KWP_Rx_Buffers_Reset", base, returns=(), watch=("COMMOBJ_CLEARPENDINGFLAGBYHANDLE",),
               stubs=("COMMOBJ_CLEARPENDINGFLAGBYHANDLE",), runs=200),

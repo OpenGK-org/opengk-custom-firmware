@@ -1,8 +1,11 @@
 /*
  * The bootloader's KWP session entries: 10H StartDiagnosticSession (comms
  * table A), the tester-present dispatch, a channel's status class, the
- * receive channels' reset, entering the standard and the programming
- * session, and the response's flush.
+ * receive channels' reset, the channels' callbacks KWP_Enter_StandardSession
+ * (its second slot: see docs/firmware/findings.md K9) and
+ * KWP_OnRequestReceived (a request is complete: its SID taken, the timer
+ * restarted, kwp_prog_flags bits 9/13 set; the session reset to the
+ * default only when P2/P3 ran out), and the response's flush.
  *
  * kwp_session_state (0E660H): 0 none, bit 1 a session (2 standard); the
  * receive buffer at 0E559H (its SID byte at 0E558H), 0FFH long. The
@@ -59,7 +62,7 @@ typedef void (*fn4)(unsigned, unsigned, unsigned, unsigned);
 #define THR_A     B(kwp_timing_thr_a__addr)
 #define THR_B     B(kwp_timing_thr_b__addr)
 #define STATE     B(kwp_session_state__addr)
-#define REC_FMT   B(kwp_record_fmt__addr)
+#define REC_FMT   B(kwp_req_sid__addr)
 #define ARG0      W(kwp_req_arg0__addr)
 #define ARG1      W(kwp_req_arg1__addr)
 #define HANDLE_RX B(0xE78EU)
@@ -157,7 +160,7 @@ void KWP_Dispatch_TesterPresentProg(void)
     if (kept == 0) {
         HANDLE_TX = 0;
         SET_PROG(7);
-        KWP_Enter_ProgrammingSession(2);
+        KWP_OnRequestReceived(2);
     }
 }
 
@@ -231,7 +234,7 @@ void KWP_Enter_StandardSession(unsigned ch)
         SET_PROG(12);
 }
 
-void KWP_Enter_ProgrammingSession(unsigned h)
+void KWP_OnRequestReceived(unsigned h)
 {
     unsigned char was7 = 0;
 
@@ -245,7 +248,7 @@ void KWP_Enter_ProgrammingSession(unsigned h)
     if (PROG(12)) {
         if (PROG(7))
             was7 = 1;
-        KWP_Init_ProgrammingSession();
+        KWP_Session_ResetToDefault();
         if (was7)
             SET_PROG(7);
         THR_A = 0;

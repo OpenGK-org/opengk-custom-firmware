@@ -15,7 +15,7 @@ PUBLIC  rbm_mon_tab, ip3d_cam_meas_max, ip2d_tia_spread_max, ip2d_tia_t_is, ccp_
 PUBLIC  ccp_regions_1, ccp_regions_0, ccp_crc16_tab, ccp_odt_tab, ccp_resume_regions, ccp_daq_list_ids
 PUBLIC  can1_obj_template, dtc_desc, obd_grp_dtc_ids, kwp_lid_ptr_tab, kwp_lid_len_tab, iv_mask_tab
 PUBLIC  can2_bit_clr_tab, can2_drv_desc, can2_msg_tab, can2_obj_data, can2_nm_cfg, ccp_daq_rec_tab
-PUBLIC  tipr_cyl_cfg, seg_tab, kwp_crc_tab, kwp_local_regions
+PUBLIC  tipr_cyl_cfg, seg_tab, kwp_crc_tab, kwp_local_regions, kwp_can_svc_table, kwp_kline_svc_table
 
 ; calibration labels used here (documented in cal/cal.inc)
 cal_epk_calib                        EQU  090008H
@@ -439,15 +439,15 @@ EXTERN  IVVT_Rev_Clc_Tick:NEAR, Imob_BW_Update:NEAR, Imob_BuildResponse:NEAR, Im
 EXTERN  Imob_CmdFail_WarnLamp:NEAR, Imob_CommErr_DTC:NEAR, Imob_CommErr_DTC_V2:NEAR, Imob_Ctl_Data:NEAR
 EXTERN  Imob_Handle_FrameR:NEAR, Imob_Ign_Delay:NEAR, Imob_LockState:NEAR, Imob_SecuritySpeedCheck:NEAR
 EXTERN  Imob_SetFmy_2:NEAR, Imob_State_Tick:NEAR, Imob_ValidateKey:NEAR, Imob_ValidateKey_Fmy:NEAR
-EXTERN  Imob_WarnLamp_Dly:NEAR, Init_Misfire_Counters:NEAR, Init_TCO_Sub:NEAR, KWP_App_Process_Record_0a312c:NEAR
-EXTERN  KWP_App_Process_Record_0a316a:NEAR, KWP_App_Process_Records_0a2ffc:NEAR, KWP_App_Process_Records_0a31b0:NEAR, KWP_App_SID_12_case:NEAR
+EXTERN  Imob_WarnLamp_Dly:NEAR, Init_Misfire_Counters:NEAR, Init_TCO_Sub:NEAR, KWP_OBD_Mode03_07:NEAR
+EXTERN  KWP_OBD_Mode04:NEAR, KWP_OBD_Mode01_02:NEAR, KWP_OBD_Mode06_09:NEAR, KWP_App_SID_12_case:NEAR
 EXTERN  KWP_App_SID_13_case:NEAR, KWP_App_SID_14_case:NEAR, KWP_App_SID_15_case:NEAR, KWP_App_SID_16_case:NEAR
 EXTERN  KWP_App_SID_17_case:NEAR, KWP_App_SID_18_case:NEAR, KWP_App_SID_19_case:NEAR, KWP_App_SID_1A_case:NEAR
 EXTERN  KWP_App_SID_1B_case:NEAR, KWP_App_SID_1C_case:NEAR, KWP_App_SID_1D_case:NEAR, KWP_App_SID_1E_case:NEAR
 EXTERN  KWP_App_SID_20_case:NEAR, KWP_App_SID_21_case:NEAR, KWP_App_SID_reject_NRC11:NEAR, KWP_App_SubFn_0_case:NEAR
 EXTERN  KWP_App_SubFn_1_case:NEAR, KWP_App_SubFn_4_case:NEAR, KWP_App_SubFn_6_case:NEAR, KWP_App_SubFn_7_case:NEAR
-EXTERN  KWP_App_SubFn_8_case:NEAR, KWP_App_SubFn_reject_NRC12:NEAR, KWP_App_SubFunction_Dispatcher:NEAR, KWP_Build_ECUID_Response:NEAR
-EXTERN  KWP_Build_VIN_Response:NEAR, KWP_Comms_Tick:NEAR, CCP_Connect:NEAR, CCP_Set_MTA:NEAR
+EXTERN  KWP_App_SubFn_8_case:NEAR, KWP_App_SubFn_reject_NRC12:NEAR, KWP_SID30_IOControlByLocalId:NEAR, KWP_Build_ECUID_Response:NEAR
+EXTERN  KWP_Build_VIN_Response:NEAR, KWP_Ch2_Rx_Func_Done:NEAR, CCP_Connect:NEAR, CCP_Set_MTA:NEAR
 EXTERN  CCP_Dnload:NEAR, CCP_Upload:NEAR, CCP_Test:NEAR, CCP_Start_Stop:NEAR
 EXTERN  CCP_Disconnect:NEAR, CCP_Start_Stop_All:NEAR, CCP_Get_Active_Cal_Page:NEAR, CCP_Set_S_Status:NEAR
 EXTERN  CCP_Get_S_Status:NEAR, CCP_Build_Chksum:NEAR, CCP_Short_Up:NEAR, CCP_Clear_Memory:NEAR
@@ -459,7 +459,7 @@ EXTERN  KWP_P3_Timeout_Check:NEAR, KWP_Reset_Adapt_LamGate:NEAR, KWP_Reset_Adapt
 EXTERN  KWP_Reset_CPPWM_AdMem:NEAR, KWP_Reset_Cam_Edges:NEAR, KWP_Reset_ER_Adapt:NEAR, KWP_Reset_IGA_ER_Mem:NEAR
 EXTERN  KWP_Reset_TPS_AdMmv:NEAR, KWP_SID12_ReadFreezeFrameData:NEAR, KWP_SID14_ClearDiagnosticInformation:NEAR, KWP_SID17_ReadStatusOfDTC:NEAR
 EXTERN  KWP_SID18_ReadDTCByStatus:NEAR, KWP_SID21_ReadDataByLocalId:NEAR, KWP_SID2C_DynamicallyDefineLocalId:NEAR, KWP_SID31_StartRoutineByLocalId:NEAR
-EXTERN  KWP_SID35_RequestUpload:NEAR, KWP_SID3B_WriteDataByLocalId:NEAR, KWP_SIDBA_MfgReadDTC:NEAR, KWP_Tx_Setup:NEAR
+EXTERN  KWP_SID35_RequestUpload:NEAR, KWP_SID3B_WriteDataByLocalId:NEAR, KWP_SIDBA_MfgReadDTC:NEAR, KWP_Ch1_Rx_Phys_Done:NEAR
 EXTERN  LS_Diag_Group_1:NEAR, LS_Diag_Group_2:NEAR, LS_Down_ReadyCheck:NEAR, SMARTRA_Ph1_Rx_Timeout:NEAR
 EXTERN  SMARTRA_Ph2_Tx_Start:NEAR, SMARTRA_Ph3_Tx_Timeout:NEAR, SMARTRA_Ph4_Sync_Timeout:NEAR, SMARTRA_Ph5_Echo_Timeout:NEAR
 EXTERN  SMARTRA_Ph6_Frame_Timeout:NEAR, Eng_St_Inh:NEAR, Eng_St_Ready:NEAR, Eng_St_Sync:NEAR
@@ -1898,8 +1898,8 @@ T_A210C:
         DW      SOF KWP_Reset_ER_Adapt          ; 0xA2122
         DW      SOF KWP_Reset_Cam_Edges          ; 0xA2124
 
-; jump table of KWP_App_SubFunction_Dispatcher (asw/comm/comm_function.a66): entries are offsets in its 64 KB segment
-;@jumptable KWP_App_SubFunction_Dispatcher
+; jump table of KWP_SID30_IOControlByLocalId (asw/comm/comm_function.a66): entries are offsets in its 64 KB segment
+;@jumptable KWP_SID30_IOControlByLocalId
 T_A2126:
         ; KWP app sub-function jump table (near 0x6126), used by the sub-dispatcher @ 0e4e38. Index 0..8.
         ; Near entries: 0->0e4e62 1->0e4e80 2->0e4ef8 3->0e4ef8 4->0e4eaa 5->0e4ef8 6->0e4ec8 7->0e4ed8
@@ -2416,12 +2416,12 @@ kwp_crc_tab:
         DW      SOF KWP_Ch0_Reset_Rx, SEG KWP_Ch0_Reset_Rx          ; 0xA281A
         DB      000H,000H
         DB      002H,008H,006H,000H,01FH,000H,001H,000H,000H,000H,000H,000H,000H,000H
-        DW      SOF KWP_Tx_Setup, SEG KWP_Tx_Setup          ; 0xA282E
+        DW      SOF KWP_Ch1_Rx_Phys_Done, SEG KWP_Ch1_Rx_Phys_Done          ; 0xA282E
         DW      SOF KWP_Ch1_Std_Session, SEG KWP_Ch1_Std_Session          ; 0xA2832
         DW      SOF KWP_Ch1_Reset_Rx, SEG KWP_Ch1_Reset_Rx          ; 0xA2836
         DB      000H,0FFH,000H,000H,001H,000H
         DB      001H,000H,001H,001H,000H,000H,000H,000H,000H,000H
-        DW      SOF KWP_Comms_Tick, SEG KWP_Comms_Tick          ; 0xA284A
+        DW      SOF KWP_Ch2_Rx_Func_Done, SEG KWP_Ch2_Rx_Func_Done          ; 0xA284A
         DW      SOF KWP_Disp_Nop, SEG KWP_Disp_Nop          ; 0xA284E
         DW      SOF KWP_Ch2_Reset_Rx, SEG KWP_Ch2_Reset_Rx          ; 0xA2852
         DB      006H,002H,000H,000H,0FFH,0FFH,0FFH,0FFH,007H,002H
@@ -2440,20 +2440,24 @@ kwp_local_regions:
         DB      082H,028H
         DB      028H,000H,00CH,000H                 ; 0xA28FC: the region table's page (28H) and count (0CH)  ;@reloc-ok page 28H and count 0CH
         DB      000H,0C0H,000H,000H,0FFH,0C1H,000H,000H,002H,000H,000H,029H,028H,000H,001H,000H
+; the KWP-on-CAN service table (descriptor kwp_can_svc_table): its sessions (81H default, 85H
+; programming, 90H), then a record per SID: the handler (far), the SID, a permission byte per session
+kwp_can_sessions:
         DB      081H,085H,090H,0FFH
-        DW      SOF KWP_App_Process_Records_0a2ffc, SEG KWP_App_Process_Records_0a2ffc          ; 0xA2914
+kwp_can_records:
+        DW      SOF KWP_OBD_Mode01_02, SEG KWP_OBD_Mode01_02          ; 0xA2914
         DB      001H,007H,000H,007H
-        DW      SOF KWP_App_Process_Records_0a2ffc, SEG KWP_App_Process_Records_0a2ffc          ; 0xA291C
+        DW      SOF KWP_OBD_Mode01_02, SEG KWP_OBD_Mode01_02          ; 0xA291C
         DB      002H,007H,000H,007H
-        DW      SOF KWP_App_Process_Record_0a312c, SEG KWP_App_Process_Record_0a312c          ; 0xA2924
+        DW      SOF KWP_OBD_Mode03_07, SEG KWP_OBD_Mode03_07          ; 0xA2924
         DB      003H,007H,000H,007H
-        DW      SOF KWP_App_Process_Record_0a316a, SEG KWP_App_Process_Record_0a316a          ; 0xA292C
+        DW      SOF KWP_OBD_Mode04, SEG KWP_OBD_Mode04          ; 0xA292C
         DB      004H,007H,000H,007H
-        DW      SOF KWP_App_Process_Records_0a31b0, SEG KWP_App_Process_Records_0a31b0          ; 0xA2934
+        DW      SOF KWP_OBD_Mode06_09, SEG KWP_OBD_Mode06_09          ; 0xA2934
         DB      006H,007H,000H,007H
-        DW      SOF KWP_App_Process_Record_0a312c, SEG KWP_App_Process_Record_0a312c          ; 0xA293C
+        DW      SOF KWP_OBD_Mode03_07, SEG KWP_OBD_Mode03_07          ; 0xA293C
         DB      007H,007H,000H,007H
-        DW      SOF KWP_App_Process_Records_0a31b0, SEG KWP_App_Process_Records_0a31b0          ; 0xA2944
+        DW      SOF KWP_OBD_Mode06_09, SEG KWP_OBD_Mode06_09          ; 0xA2944
         DB      009H,007H,000H,007H
         DW      SOF KWP_SID12_ReadFreezeFrameData, SEG KWP_SID12_ReadFreezeFrameData          ; 0xA294C
         DB      012H,007H,000H,007H
@@ -2467,29 +2471,35 @@ kwp_local_regions:
         DB      021H,007H,007H,007H
         DW      SOF KWP_SID2C_DynamicallyDefineLocalId, SEG KWP_SID2C_DynamicallyDefineLocalId          ; 0xA2974
         DB      02CH,007H,000H,007H
-        DW      SOF KWP_App_SubFunction_Dispatcher, SEG KWP_App_SubFunction_Dispatcher          ; 0xA297C
+        DW      SOF KWP_SID30_IOControlByLocalId, SEG KWP_SID30_IOControlByLocalId          ; 0xA297C
         DB      030H,000H,000H,007H
         DW      SOF KWP_SID31_StartRoutineByLocalId, SEG KWP_SID31_StartRoutineByLocalId          ; 0xA2984
         DB      031H,007H,000H,000H
         DW      SOF KWP_SID35_RequestUpload, SEG KWP_SID35_RequestUpload          ; 0xA298C
         DB      035H,000H,000H,000H
         DW      SOF KWP_SID3B_WriteDataByLocalId, SEG KWP_SID3B_WriteDataByLocalId          ; 0xA2994
-        DB      03BH,000H,007H,000H,081H,085H,082H,086H
-        DW      SOF KWP_App_Process_Records_0a2ffc, SEG KWP_App_Process_Records_0a2ffc          ; 0xA29A0
+        DB      03BH,000H,007H,000H
+kwp_can_records_end:
+; the KWP-on-K-Line service table (descriptor kwp_kline_svc_table): its sessions (81H, 85H,
+; 82H, 86H), then a record per SID: the handler (far), the SID, a permission byte per session, a pad
+kwp_kline_sessions:
+        DB      081H,085H,082H,086H
+kwp_kline_records:
+        DW      SOF KWP_OBD_Mode01_02, SEG KWP_OBD_Mode01_02          ; 0xA29A0
         DB      001H,000H,000H,000H,000H,000H
-        DW      SOF KWP_App_Process_Records_0a2ffc, SEG KWP_App_Process_Records_0a2ffc          ; 0xA29AA
+        DW      SOF KWP_OBD_Mode01_02, SEG KWP_OBD_Mode01_02          ; 0xA29AA
         DB      002H,000H
         DB      000H,000H,000H,000H
-        DW      SOF KWP_App_Process_Record_0a312c, SEG KWP_App_Process_Record_0a312c          ; 0xA29B4
+        DW      SOF KWP_OBD_Mode03_07, SEG KWP_OBD_Mode03_07          ; 0xA29B4
         DB      003H,000H,000H,000H,000H,000H
-        DW      SOF KWP_App_Process_Record_0a316a, SEG KWP_App_Process_Record_0a316a          ; 0xA29BE
+        DW      SOF KWP_OBD_Mode04, SEG KWP_OBD_Mode04          ; 0xA29BE
         DB      004H,000H,000H,000H,000H,000H
-        DW      SOF KWP_App_Process_Records_0a31b0, SEG KWP_App_Process_Records_0a31b0          ; 0xA29C8
+        DW      SOF KWP_OBD_Mode06_09, SEG KWP_OBD_Mode06_09          ; 0xA29C8
         DB      006H,000H,000H,000H
         DB      000H,000H
-        DW      SOF KWP_App_Process_Record_0a312c, SEG KWP_App_Process_Record_0a312c          ; 0xA29D2
+        DW      SOF KWP_OBD_Mode03_07, SEG KWP_OBD_Mode03_07          ; 0xA29D2
         DB      007H,000H,000H,000H,000H,000H
-        DW      SOF KWP_App_Process_Records_0a31b0, SEG KWP_App_Process_Records_0a31b0          ; 0xA29DC
+        DW      SOF KWP_OBD_Mode06_09, SEG KWP_OBD_Mode06_09          ; 0xA29DC
         DB      009H,000H,000H,000H,000H,000H
         DW      SOF KWP_SID12_ReadFreezeFrameData, SEG KWP_SID12_ReadFreezeFrameData          ; 0xA29E6
         DB      012H,007H,000H,000H,000H,000H
@@ -2505,16 +2515,26 @@ kwp_local_regions:
         DW      SOF KWP_SID2C_DynamicallyDefineLocalId, SEG KWP_SID2C_DynamicallyDefineLocalId          ; 0xA2A18
         DB      02CH,007H,000H,000H
         DB      000H,000H
-        DW      SOF KWP_App_SubFunction_Dispatcher, SEG KWP_App_SubFunction_Dispatcher          ; 0xA2A22
+        DW      SOF KWP_SID30_IOControlByLocalId, SEG KWP_SID30_IOControlByLocalId          ; 0xA2A22
         DB      030H,007H,000H,000H,000H,000H
         DW      SOF KWP_SID31_StartRoutineByLocalId, SEG KWP_SID31_StartRoutineByLocalId          ; 0xA2A2C
         DB      031H,007H,000H,000H,007H,000H
         DW      SOF KWP_SID3B_WriteDataByLocalId, SEG KWP_SID3B_WriteDataByLocalId          ; 0xA2A36
         DB      03BH,000H,007H,000H,000H,000H
         DW      SOF KWP_SIDBA_MfgReadDTC, SEG KWP_SIDBA_MfgReadDTC          ; 0xA2A40
-        DB      0BAH,007H,000H,000H,000H,000H,003H,011H,008H,000H,010H,029H
-        DB      028H,000H,014H,029H,028H,000H,004H,011H,00AH,000H,09CH,029H,028H,000H,0A0H,029H
-        DB      028H,000H,036H,036H,032H,031H
+        DB      0BAH,007H,000H,000H,000H,000H
+kwp_kline_records_end:
+; the service tables' descriptors (KWP_ServiceTable_Dispatch, KWP_App_Service_Dispatch): the
+; session count, the record count, a record's length, 0, the sessions' and the records' page:offset
+kwp_can_svc_table:
+        DB      3, (kwp_can_records_end - kwp_can_records) / 8, 8, 0
+        DW      POF kwp_can_sessions, PAG kwp_can_sessions
+        DW      POF kwp_can_records, PAG kwp_can_records
+kwp_kline_svc_table:
+        DB      4, (kwp_kline_records_end - kwp_kline_records) / 10, 10, 0
+        DW      POF kwp_kline_sessions, PAG kwp_kline_sessions
+        DW      POF kwp_kline_records, PAG kwp_kline_records
+        DB      036H,036H,032H,031H
 
 S_A0500 ENDS
         END

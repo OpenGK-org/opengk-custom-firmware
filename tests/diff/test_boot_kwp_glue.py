@@ -9,7 +9,7 @@ the handles 0-2 or random, the application's lookup (0A0418H) runs, the
 pending flags' set and clear and the restart are stubbed and watched (the
 handle). The dispatch: a service table in RAM (0C500H: 1-4 records of 8,
 10 or 12 bytes at 0C520H, page 3, each serving a format 0-3, its handler
-a stub in RAM at 0C5A0H that sets bit 14 of 0FD0AH), kwp_record_fmt 0-3 or random, the
+a stub in RAM at 0C5A0H that sets bit 14 of 0FD0AH), kwp_req_sid 0-3 or random, the
 argument pair 0 or random (the application's permission gate, stubbed and
 watched); page 0's permission check (216H) runs on the records' data.
 The request's processing: the session state, the message length against
@@ -88,10 +88,10 @@ def request(rng):
 
 RESTART = ("BL_EnterProgrammingSession", "BL_Kline_InitBaud_Default", "KWP_Rx_Buffers_Reset", "KWP_Session_Reset")
 CH = (("CommObj_SetPendingByHandle", 1), ("CommObj_ClearPendingFlagByHandle", 1),
-      ("KWP_Init_ProgrammingSession", 0))
+      ("KWP_Session_ResetToDefault", 0))
 REQ_CALLEES = (("KWP_ServiceTable_Dispatch", 4), ("CommObj_Tp_SetTxData", 3), ("CommObj_Tp_Send", 3),
                ("CommObj_ClearPendingFlagByHandle", 1), ("KWP_CommObj_SetPending", 3))
-TESTS = [Case("KWP_Init_ProgrammingSession", flags, returns=(), runs=500,
+TESTS = [Case("KWP_Session_ResetToDefault", flags, returns=(), runs=500,
               watch=tuple((n, 0) for n in RESTART), stubs=RESTART),
          Case("KWP_Setup_CommChannels", channels, returns=(), runs=1500,
               watch=CH, stubs=tuple(n for n, _ in CH)),

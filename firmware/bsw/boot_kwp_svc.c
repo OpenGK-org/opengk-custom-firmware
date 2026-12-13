@@ -25,7 +25,7 @@ void KWP_BL_SID_11_ECUReset(void) __asm__("KWP_BL_SID_11_ECURESET");
 #define REQ    ((unsigned char *)W(kwp_req_ptr__addr))
 #define LEN    W(kwp_msg_len__addr)
 #define NRC    B(kwp_nrc__addr)
-#define FMT    B(kwp_record_fmt__addr)
+#define FMT    B(kwp_req_sid__addr)
 #define ENG_STATE B(st_eng_pwr__addr)
 
 /* EFH 8FH: the key bytes */

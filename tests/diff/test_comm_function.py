@@ -9,7 +9,7 @@ combinations, the key being learnt 0-4, the SMARTRA write's result 0-5,
 the counters at and around their limits, the seed (all of it or but one byte) and
 the PIN matching the request in some runs, the warning lamp's delay
 (imob_lamp_code) 0 in half, the event queue full or not; the callees as
-they are. KWP_App_SubFunction_Dispatcher (far): the local id random,
+they are. KWP_SID30_IOControlByLocalId (far): the local id random,
 the sub-function 0-9 or random, the length 3 or not, the handlers as
 they are.
 """
@@ -79,4 +79,4 @@ def subfn(rng):
 
 
 TESTS = [Case("KWP_SID31_StartRoutineByLocalId", sid31, returns=(), runs=12000),
-         Case("KWP_App_SubFunction_Dispatcher", subfn, returns=(), runs=4000)]
+         Case("KWP_SID30_IOControlByLocalId", subfn, returns=(), runs=4000)]

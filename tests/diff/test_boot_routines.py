@@ -102,5 +102,5 @@ W = dict(watch=((WR, "R12", "R15", "bytes"), (WR, 0xE7BC, 4), ("BL_Flash_Erase_A
          stubs=(WR, "BL_Flash_Erase_At"))
 TESTS = [Case("BL_Routine_EraseOrInit", inputs, returns=("RL4",), runs=2000, near=True, **W),
          Case("BL_Routine_ComputeChecksum", inputs, returns=("R4",), runs=2000, near=True, **W),
-         Case("KWP_BL_SID_31_StartRoutineByAddress", routine, returns=(), runs=3000,
+         Case("KWP_BL_SID_31_StartRoutineByLocalId", routine, returns=(), runs=3000,
               watch=SID31, stubs=tuple(n for n, *_ in SID31[2:]) + (WR,))]

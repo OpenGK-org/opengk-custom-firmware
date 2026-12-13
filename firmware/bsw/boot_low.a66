@@ -289,7 +289,7 @@ BOOTLOW SECTION CODE AT 00000H
         DW      SOF KWP_Response_Flush, SEG KWP_Response_Flush          ; 0x0021E
         DW      SOF KWP_Comm_ResetRxChannels, SEG KWP_Comm_ResetRxChannels          ; 0x00222
         DW      SOF KWP_Enter_StandardSession, SEG KWP_Enter_StandardSession          ; 0x00226
-        DW      SOF KWP_Enter_ProgrammingSession, SEG KWP_Enter_ProgrammingSession          ; 0x0022A
+        DW      SOF KWP_OnRequestReceived, SEG KWP_OnRequestReceived          ; 0x0022A
         DW      SOF KWP_Process_Request, SEG KWP_Process_Request          ; 0x0022E
         DW      SOF KWP_Session_Tick, SEG KWP_Session_Tick          ; 0x00232
         DW      SOF j_BL_Kline_KwpProtocol_SM, SEG j_BL_Kline_KwpProtocol_SM          ; 0x00236
@@ -396,7 +396,7 @@ BOOTLOW SECTION CODE AT 00000H
         DW      SOF KWP_BL_SID_28_29_CommunicationControl, SEG KWP_BL_SID_28_29_CommunicationControl          ; 0x00520
         ; SID 0x34: DownloadGate at 0x08F604 selects compressed or ordinary downloads.
         DB      029H,000H,007H,007H
-        DW      SOF KWP_BL_SID_31_StartRoutineByAddress, SEG KWP_BL_SID_31_StartRoutineByAddress          ; 0x00528
+        DW      SOF KWP_BL_SID_31_StartRoutineByLocalId, SEG KWP_BL_SID_31_StartRoutineByLocalId          ; 0x00528
         DB      031H,007H,007H,007H,004H,0F6H,008H,000H
         ; SID 0x36: TransferGate at 0x08F608 validates/decodes compressed programming blocks.
         DB      034H,000H,004H,000H,008H,0F6H,008H,000H,036H,000H,004H,000H
@@ -419,7 +419,7 @@ BOOTLOW SECTION CODE AT 00000H
         DB      020H,007H,007H,007H,007H,000H,000H,0F6H,008H,000H,023H,007H,007H,007H,000H,000H
         DW      SOF KWP_BL_SID_27_SecurityAccess, SEG KWP_BL_SID_27_SecurityAccess          ; 0x00596
         DB      027H,007H,007H,000H,007H,000H
-        DW      SOF KWP_BL_SID_31_StartRoutineByAddress, SEG KWP_BL_SID_31_StartRoutineByAddress          ; 0x005A0
+        DW      SOF KWP_BL_SID_31_StartRoutineByLocalId, SEG KWP_BL_SID_31_StartRoutineByLocalId          ; 0x005A0
         ; Mirror SID 0x34 DownloadGate here; the SID 0x36 pointer follows on the next row.
         DB      031H,007H,007H,000H,007H,000H,004H,0F6H,008H,000H,034H,000H,004H,000H,000H,000H
         ; Complete the second table's SID 0x36 TransferGate pointer (0x08F608).
@@ -439,11 +439,14 @@ BOOTLOW SECTION CODE AT 00000H
         DW      SOF KWP_BL_SID_83_AccessTimingParameters, SEG KWP_BL_SID_83_AccessTimingParameters          ; 0x005FA
         DB      083H,007H,007H,007H,000H,000H
 
-        ; data @0x604 (16 bytes)
+        ; data @0x604 (16 bytes): the KWP-on-CAN service table's descriptor (3 sessions, 0FH
+        ; records of 8 bytes, the sessions at 4E4H, the records at 4E8H), then the K-Line one's at 610H
+        ; (4 sessions, 10H records of 0AH bytes)
         DB      003H,00FH,008H,000H,0E4H,004H,000H,000H,0E8H,004H,000H,000H,004H,010H,00AH,000H
 
         ; ------------------------------------------------------------
-        ; KWP session-type descriptor table (idx by session_type_idx)
+        ; the rest of the K-Line service table's descriptor at 610H: its session list's (560H) and
+        ; its records' (564H) page:offset
         ; ------------------------------------------------------------
         ; data @0x614 (2 bytes)
         DB      060H,005H

@@ -61,12 +61,12 @@ def inputs(rng):
 
 
 CALLEES = (("CommObj_Tp_SubmitSegment", 4), ("CommObj_Tp_SetTxData", 3), ("CommObj_SetPendingByHandle", 1),
-           ("KWP_Init_ProgrammingSession", 0), ("KWP_ServiceTable_Dispatch", 4),
+           ("KWP_Session_ResetToDefault", 0), ("KWP_ServiceTable_Dispatch", 4),
            ("BL_EnterProgrammingSession", 0), ("KWP_CommObj_SetPending", 3),
            ("CommObj_ClearPendingFlagByHandle", 1))
 W = dict(watch=CALLEES, stubs=tuple(n for n, _ in CALLEES))
 TESTS = [Case(f, inputs, returns=r, runs=2000, **W)
          for f, r in (("KWP_BL_SID_10_StartDiagnosticSession", ()), ("KWP_Dispatch_TesterPresentProg", ()),
                       ("KWP_CommObj_GetStatusClass", ("RL4",)), ("KWP_Comm_ResetRxChannels", ()),
-                      ("KWP_Enter_StandardSession", ()), ("KWP_Enter_ProgrammingSession", ()),
+                      ("KWP_Enter_StandardSession", ()), ("KWP_OnRequestReceived", ()),
                       ("KWP_Response_Flush", ()))]

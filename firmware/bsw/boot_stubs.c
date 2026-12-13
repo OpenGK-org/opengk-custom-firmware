@@ -89,7 +89,7 @@ void KWP_Disp_EnterProg_Ch1(void)
 {
     B(kwp_commobj_handle_tx__addr) = 0;
     _putbit(0, kwp_prog_flags, 7);
-    KWP_Enter_ProgrammingSession(1);
+    KWP_OnRequestReceived(1);
 }
 
 void BL_CAN_Init_Mailboxes(void)
@@ -103,7 +103,7 @@ void BL_CAN_Init_Mailboxes(void)
 void KWP_CheckSessionTimeout(void)
 {
     if (_getbit(kwp_comms_flags, 8) && W(kwp_timing_counter__addr) >= W(kwp_session_p3_timeout__addr))
-        KWP_Init_ProgrammingSession();
+        KWP_Session_ResetToDefault();
 }
 
 unsigned long q_BL_Kline_GetChannelStatus(unsigned a)

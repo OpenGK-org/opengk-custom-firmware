@@ -196,7 +196,7 @@ void KWP_SID2C_DynamicallyDefineLocalId(void)
         }
         if (U8(kwp_nrc) == 0) {
             U16(kwp_dyndef_len) = U16(kwp_msg_len);
-            U8(kwp_dyndef_rec_fmt) = U8(kwp_record_fmt);
+            U8(kwp_dyndef_rec_fmt) = U8(kwp_req_sid);
             for (count = 1; count < U16(kwp_msg_len); count++)
                 DYNDEF[count] = ((unsigned char *)RXBUF)[off + count];
             U16(kwp_msg_len) = 2;

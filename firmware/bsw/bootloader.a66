@@ -102,7 +102,7 @@ kwp_timing_thr_a       EQU  0E65EH
 kwp_timing_thr_b       EQU  0E65FH
 kwp_session_state      EQU  0E660H
 kwp_nrc                EQU  0E661H
-kwp_record_fmt         EQU  0E662H
+kwp_req_sid            EQU  0E662H
 kwp_ecuid_rec_idx      EQU  0E664H
 kwp_e765               EQU  0E765H
 secacc_subfn_state     EQU  0E766H
@@ -209,7 +209,7 @@ EXTERN ?CommObj_Helper2:FAR       ; firmware/bsw/boot_commobj.c
 EXTERN CommObj_Manager_Init:FAR       ; firmware/bsw/boot_commobj.c
 EXTERN BL_Crc_Verify_Step:FAR       ; firmware/bsw/boot_crc.c
 EXTERN KWP_BL_SID_10_StartDiagSession_progB:FAR       ; firmware/bsw/boot_kwp_progb.c
-EXTERN KWP_BL_SID_31_StartRoutineByAddress:FAR       ; firmware/bsw/boot_routines.c
+EXTERN KWP_BL_SID_31_StartRoutineByLocalId:FAR       ; firmware/bsw/boot_routines.c
 EXTERN BL_Routine_VerifyAndRunMTOS:FAR       ; firmware/bsw/boot_kwp_progb.c
 EXTERN KWP_BL_SID_20_StopDiagSession_progB:FAR       ; firmware/bsw/boot_kwp_progb.c
 EXTERN KWP_Session_Tick:FAR       ; firmware/bsw/boot_kwp_tick.c
@@ -217,9 +217,9 @@ EXTERN KWP_Process_Request:FAR       ; firmware/bsw/boot_kwp_glue.c
 EXTERN ?KWP_Req_Mem_Addr:FAR       ; firmware/bsw/boot_kwp_glue.c
 EXTERN KWP_ServiceTable_Dispatch:FAR       ; firmware/bsw/boot_kwp_glue.c
 EXTERN KWP_Setup_CommChannels:FAR       ; firmware/bsw/boot_kwp_glue.c
-EXTERN KWP_Init_ProgrammingSession:FAR       ; firmware/bsw/boot_kwp_glue.c
+EXTERN KWP_Session_ResetToDefault:FAR       ; firmware/bsw/boot_kwp_glue.c
 EXTERN KWP_Response_Flush:FAR       ; firmware/bsw/boot_kwp_entry.c
-EXTERN KWP_Enter_ProgrammingSession:FAR       ; firmware/bsw/boot_kwp_entry.c
+EXTERN KWP_OnRequestReceived:FAR       ; firmware/bsw/boot_kwp_entry.c
 EXTERN KWP_Enter_StandardSession:FAR       ; firmware/bsw/boot_kwp_entry.c
 EXTERN KWP_Comm_ResetRxChannels:FAR       ; firmware/bsw/boot_kwp_entry.c
 EXTERN KWP_CommObj_GetStatusClass:FAR       ; firmware/bsw/boot_kwp_entry.c
@@ -1467,7 +1467,7 @@ KWP_Disp_Nop:
 ; ---- KWP_Enter_StandardSession (@0x8b92e): C since 2026-12-08, firmware/bsw/boot_kwp_entry.c
 
 
-; ---- KWP_Enter_ProgrammingSession (@0x8b9c4): C since 2026-12-08, firmware/bsw/boot_kwp_entry.c
+; ---- KWP_OnRequestReceived (@0x8b9c4): C since 2026-12-08, firmware/bsw/boot_kwp_entry.c
 
 
 ; ---- KWP_Response_Flush (@0x8bada): C since 2026-12-08, firmware/bsw/boot_kwp_entry.c
@@ -1624,7 +1624,7 @@ L_D02A:              ; where custom/kwp_program_rx.a66 returns when done
 ; ---- KWP_CheckSessionTimeout (@0x8dae6): C since 2026-12-08, firmware/bsw/boot_stubs.c
 
 
-; ---- KWP_Init_ProgrammingSession (@0x8dafa): C since 2026-12-08, firmware/bsw/boot_kwp_glue.c
+; ---- KWP_Session_ResetToDefault (@0x8dafa): C since 2026-12-08, firmware/bsw/boot_kwp_glue.c
 
 
 ; ---- ?KWP_RxBuf_Reset_BySession (@0x8db92): C since 2026-12-08, firmware/bsw/boot_kwp_session.c
@@ -1663,7 +1663,7 @@ L_D02A:              ; where custom/kwp_program_rx.a66 returns when done
 ; ---- BL_Routine_ProgramLevelFlag (@0x8e4b2): C since 2026-12-08, firmware/bsw/boot_kwp_dl.c
 
 
-; ---- KWP_BL_SID_31_StartRoutineByAddress (@0x8e538): C since 2026-12-09, firmware/bsw/boot_routines.c
+; ---- KWP_BL_SID_31_StartRoutineByLocalId (@0x8e538): C since 2026-12-09, firmware/bsw/boot_routines.c
 
 
 ; ---- KWP_BL_SID_34_RequestDownload (@0x8e7d0): C since 2026-12-08, firmware/bsw/boot_kwp_dl.c

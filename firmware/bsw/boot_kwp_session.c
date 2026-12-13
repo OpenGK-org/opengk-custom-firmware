@@ -8,7 +8,7 @@
  * none), the timing thresholds (0E65EH, 0E65FH), the session's type index
  * (0E65CH). The communication objects 0-2 are the CAN channels' mailboxes.
  *
- * All far. 82H calls KWP_Init_ProgrammingSession, which reads R12-R15 on
+ * All far. 82H calls KWP_Session_ResetToDefault, which reads R12-R15 on
  * entry as tools/callers.py traces them (indirect calls further on): the
  * code before that call doesn't touch them. The only read of R5 after the
  * baud setting is the MUL R5,R0 in the erased bytes of KWP_Session_Tick,
@@ -46,7 +46,7 @@ void KWP_BL_SID_82_StopCommunication(void)
         return;
     }
     B(0xE784U) = 0;                     /* bl_flash_driver_ready */
-    KWP_Init_ProgrammingSession();
+    KWP_Session_ResetToDefault();
     BL_EnterProgrammingSession();
     _putbit(0, kwp_comms_flags, 13);
 }
