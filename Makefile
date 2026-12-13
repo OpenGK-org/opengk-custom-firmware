@@ -1,6 +1,6 @@
 PYTHON ?= python3
 
-.PHONY: all build check reloc difftest kwp headers tools clang seedkey clean
+.PHONY: all build check reloc difftest kwp ccp headers tools clang seedkey clean
 
 all: build
 
@@ -22,6 +22,10 @@ reloc:
 KWP_REF ?= build/out/opengk01.bin
 kwp:
 	$(PYTHON) tools/kwp_session.py --ref $(KWP_REF) --new build/out/opengk01.bin
+
+# the A2L's CCP DAQ lists against the firmware: sizes, CAN IDs and rates, in the simulator
+ccp:
+	$(PYTHON) tools/ccp_daq.py
 
 # differential tests of rewritten functions in the simulator (tests/diff/)
 # JOBS test files at a time (one process each)

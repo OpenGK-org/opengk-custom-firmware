@@ -21,13 +21,35 @@
 ; Seed & key: tools/seedkey (key = seed; the firmware accepts any key)
 ; Optional commands: the set the Siemens CCP stack declares in OEM A2Ls of this
 ; family (same CRO/DTO IDs); GET_SEED 0x12 / UNLOCK 0x13 make tools use seed & key.
-;@a2l CCP station=0x01 cro=0x6A0 dto=0x6A1 baud=500000 seed_key=opengk_seedkey.dll optional_cmd=0x01,0x02,0x03,0x04,0x05,0x06,0x07,0x08,0x09,0x0C,0x0D,0x0E,0x0F,0x10,0x11,0x12,0x13,0x14,0x15,0x16,0x17,0x18,0x19,0x1B,0x20,0x21,0x22,0x23
+;@a2l CCP station=0x01 cro=0x6A0 dto=0x6A1 baud=500000 seed_key=opengk_seedkey.dll daq_mode=BURST optional_cmd=0x01,0x02,0x03,0x04,0x05,0x06,0x07,0x08,0x09,0x0C,0x0D,0x0E,0x0F,0x10,0x11,0x12,0x13,0x14,0x15,0x16,0x17,0x18,0x19,0x1B,0x20,0x21,0x22,0x23
 ; Calibration pages (SELECT_CAL_PAGE).  Both live at 0x90000: the working page
 ; is the RAM on chip select CS2, which the firmware maps over the calibration
 ; flash with ADDRSEL2 = 0x0904 (0x90000, 64 KB; see exec.a66, bootloader.a66)
 ; and copies back to flash.  CS2 is not populated on retail boards.
 ;@a2l CCP_PAGE 1 "Working page" 0x90000 0x10000 RAM RAM_INIT_BY_ECU FLASH_BACK
 ;@a2l CCP_PAGE 2 "Reference page" 0x90000 0x10000 FLASH DEFAULT
+;
+; DAQ lists (comm_cmd01.c, comm_daq.c, comm_build.c).  The six lists are numbered 1-4, 30
+; and 31 (the table at 0xA0FA2); each has its ODTs (16 bytes: up to 7 elements of 1, 2 or
+; 4 bytes, 7 bytes in all; the address extension 0) at the table 0xA0F56 gives, 9 ODTs
+; (list 31: 8), and its first PID there.  START_STOP takes only the list's own number as
+; its event channel and ignores the prescaler.  Lists 1-4 are sent on 0x6A2, one list a
+; segment (task 27H: list 1 on segment 0 ... list 4 on segment 3, so each once in the
+; 720-degree cycle); list 30 on 0x6A3 every 10 ms, all its ODTs (task 28H); list 31 on
+; 0x6A4 every 10 ms, one ODT a time in turn (task 29H).  ODTs that find no free transmit
+; record are sent when the frames before them are (task 2AH).
+;@a2l CCP_DAQ 1 "Segment 0" length=9 can_id=0x6A2 raster=1 first_pid=0x00 cse=102 rate=1
+;@a2l CCP_DAQ 2 "Segment 1" length=9 can_id=0x6A2 raster=2 first_pid=0x10 cse=102 rate=1
+;@a2l CCP_DAQ 3 "Segment 2" length=9 can_id=0x6A2 raster=3 first_pid=0x20 cse=102 rate=1
+;@a2l CCP_DAQ 4 "Segment 3" length=9 can_id=0x6A2 raster=4 first_pid=0x30 cse=102 rate=1
+;@a2l CCP_DAQ 30 "10 ms" length=9 can_id=0x6A3 raster=30 first_pid=0x60 cse=4 rate=1
+;@a2l CCP_DAQ 31 "10 ms, one ODT each" length=8 can_id=0x6A4 raster=31 first_pid=0x70 cse=4 rate=1
+;@a2l CCP_RASTER 1 "Segment 0" "seg_0" cse=102 rate=1
+;@a2l CCP_RASTER 2 "Segment 1" "seg_1" cse=102 rate=1
+;@a2l CCP_RASTER 3 "Segment 2" "seg_2" cse=102 rate=1
+;@a2l CCP_RASTER 4 "Segment 3" "seg_3" cse=102 rate=1
+;@a2l CCP_RASTER 30 "10 ms" "10ms" cse=4 rate=1
+;@a2l CCP_RASTER 31 "10 ms, one ODT each" "10ms_odt" cse=4 rate=1
 ;
 ; ---- conversions ----
 ;@a2l CONV cv_pct LINEAR 0.00152587890625 0 "&pct;"

@@ -36,6 +36,7 @@ make                                     # -> build/out/opengk01.bin + .a2l + .h
 | `make check` | `build`, then validate the A2L with a2ltool (see below) |
 | `make reloc` | list numeric references into movable code (should say `open: none`) |
 | `make difftest` | `build`, then compare the C functions with the assembly they replaced, in the simulator |
+| `make ccp` | the A2L's CCP DAQ lists against the firmware in the simulator: each list's size and first PID, and the 10 ms lists' CAN IDs and rates |
 | `make kwp` | a scripted KWP2000 session (bootloader, application, a full flash) in the simulator; `KWP_REF=<image>` compares the answers with another build |
 | `make seedkey` | build the CCP seed & key DLLs (needs MinGW-w64) |
 | `make clean` | remove `build/out/` |
@@ -129,6 +130,7 @@ tools/
   difftest.py                  differential tests in the simulator (tests/diff/)
   callers.py                   what callers read after a call, and a function on entry
   kwp_session.py               scripted KWP2000 sessions in the simulator (make kwp)
+  ccp_daq.py                   the A2L's DAQ lists against the firmware's CCP (make ccp)
   gen_a2l.py                   A2L generator (reads the ;@a2l annotations)
 build/                         outputs (not committed)
 ```
@@ -298,9 +300,25 @@ CI runs the same check before packaging, so an invalid A2L never reaches a relea
 **CCP:** station 0x01, CRO 0x6A0, DTO 0x6A1, 500 kbit/s (from the CAN message-object
 table at 0xA2378, which also has DAQ IDs 0x6A2-0x6A4). The slave's command
 processor is `firmware/asw/comm/comm_cmd01.c` (`CCP_Dispatch`, one `CCP_<command>`
-per command of CCP 2.1), the DAQ lists' sending `comm_daq.c`. DAQ lists and checksum
-aren't described yet, so INCA measures by polling. **EPK:** at 0x90000, the
+per command of CCP 2.1), the DAQ lists' sending `comm_daq.c`. **EPK:** at 0x90000, the
 `chassis` and `calibration` fields of `firmware/ids.txt` (`GK20G4GCOGC001`).
+
+**DAQ lists:** the A2L declares the six the firmware has (`CCP_DAQ`/`CCP_RASTER` in
+`firmware/inc/a2l.inc`), each with its own event channel. The channel number is the
+list number, because START_STOP refuses any other:
+
+| List | Event | ODTs | First PID | DTO ID |
+|---|---|---|---|---|
+| 1-4 | segment 0-3 (each once per 720°) | 9 | 00H, 10H, 20H, 30H | 0x6A2 |
+| 30 | 10 ms, the whole list | 9 | 60H | 0x6A3 |
+| 31 | 10 ms, one ODT per event in turn | 8 | 70H | 0x6A4 |
+
+An ODT takes up to 7 bytes, in elements of 1, 2 or 4 bytes, from RAM (address
+extension 0). The firmware ignores the prescaler, so `REDUCTION_ALLOWED` isn't
+declared. On list 31 each ODT comes every 10 ms × the number of ODTs in use. `make ccp`
+checks the declaration against the firmware in the simulator: each list's size and
+first PID, and lists 30 and 31 streaming. The segment lists need a turning engine,
+so for them it checks only the size. The checksum (`CHECKSUM_PARAM`) isn't declared yet.
 
 **Calibration pages:** two pages, both at 0x90000 (64 KB), declared with `CCP_PAGE`:
 page 1 "Working page" (RAM, initialised by the ECU, flash-back) and page 2
@@ -507,7 +525,7 @@ Other things to know:
 ## Roadmap
 
 - Custom calibration parameters in the free calibration space.
-- CCP DAQ lists (event channels, ODT sizes) and checksum in the A2L.
+- The CCP checksum (BUILD_CHKSUM's CRC-16, `comm_ccp_region.c`) in the A2L.
 - Choose real file names; KWP/comm is probably split too finely (37 modules).
 - Name the remaining placeholder labels (`L_xxxxx`, `T_xxxxx` jump tables).
 
