@@ -73,6 +73,16 @@ Thus, if the input is more than 255, the result is *not* the last breakpoint.
 The input wraps.
 The caller must scale or limit the input before the lookup.
 
+`tools/check_byte_axes.py` lists the C calls that give a wider value to a byte axis.
+Use it after you add a lookup in custom code.
+In the stock firmware, it lists five calls. They do not cause a problem with this calibration:
+
+- `ti_cast.c` gives `vo`, the valve overlap. With this calibration, `vo` is not more than 173.
+  If you change `c_cam_op_in`, `c_cam_op_ex` or `c_cam_ini_ex`, make sure that
+  `(c_cam_op_in + c_cam_op_ex) / 2 + 200 - c_cam_ini_ex` stays below 256.
+- `mis_counters.c` and `seg_er_2.c` (three calls) give the engine speed / 32. It wraps at 8192 rpm or more (an over-rev only).
+- `teg_cold.c` gives `load`. Both callers give byte values.
+
 ## The lookup
 
 There are two methods. Both use the same search and the same interpolation (`asw/rt/ip.h`).
