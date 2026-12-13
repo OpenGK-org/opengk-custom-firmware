@@ -156,3 +156,9 @@ Confidence levels:
 | I1 | `asw/sys/sys_adjust.c` `IVVT_Hold_Adjust`, `IVVT_Hold_Adjust_2` | They set up (or stop) all four channels of the PWM module and the CAPCOM outputs (O2 heaters, purge valve, MAF output, immobiliser lamp) at start and at shut-down. Only one of these outputs is the IVVT valve. | high | **Fixed:** `Outputs_Start`, `Outputs_Off`. |
 | I2 | `asw/tpspwm.c` | "Throttle actuator PWM output". We did not examine if this ECU drives a throttle actuator, or if the name is incorrect. | low | examine the output and its pin |
 
+## EVAP ([evap-purge.md](evap-purge.md))
+
+| # | location | finding | confidence | proposal |
+|---|---|---|---|---|
+| E1 | `lv_fcut_fast` bits 6–12, 14 | The purge state machine (`cp_purge.c`, `cp_purge_3.c`) and the solenoid (`cps.c`) use these bits. The word has the name of a fuel cut-off bit (see C1). | high (the uses) | name the bits as part of C1 |
+
