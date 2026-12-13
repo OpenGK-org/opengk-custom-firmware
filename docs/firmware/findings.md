@@ -1,0 +1,28 @@
+# Findings: what the docs work turned up
+
+Misnamings, misreadings and surprises found while writing `docs/firmware/`.
+Each entry gives the evidence and a confidence level. Renames are made in
+separate commits after review, because they touch C, asm, `zone_syms.inc`
+and the A2L. Until then the articles use the current names and point here.
+
+Confidence: **high** means read directly in the code; **medium** means
+inferred from how it is used; **low** means a hunch worth checking.
+
+| # | where | finding | confidence | proposal |
+|---|---|---|---|---|
+| K1 | `bsw/boot_routines.c` `KWP_BL_SID_31_StartRoutineByAddress` | SID 31h is **StartRoutineByLocalIdentifier**. ByAddress is 38h. The handler switches on a routine id (`00`/`01` erase, `FA` MTOS loader), not an address. | high | rename `KWP_BL_SID_31_StartRoutineByLocalId` |
+| K2 | `asw/comm/comm_function.c` `KWP_App_SubFunction_Dispatcher` | It is the handler for SID **30h InputOutputControlByLocalIdentifier** (the CAN and K-Line tables both list it under 30h). Its "sub-function" byte is the I/O control parameter. | high | rename `KWP_SID30_IOControlByLocalId`; the `SubFn_n_case` arms after the parameter they serve |
+| K3 | same, arms 0/1/4/6/7/8 | It is unclear which ISO 14230-3 control parameter each arm implements. 0 (returnControlToECU) calls `Calc_Inh_IV_AS`, 1 (reportCurrentState) calls a function named `..._IOControl_By_LocalId`, and 4 (resetToDefault) calls `KWP_io_adaptive_values_adjustment`. The names and the standard meanings don't line up well. | medium | check each arm's effect against the standard |
+| K4 | `asw/comm/comm_process.c` `KWP_App_Process_Records_0a2ffc`, `_Record_0a312c`, `_Record_0a316a`, `_Records_0a31b0` | These are the OBD mode handlers (01/02, 03/07, 04, 06/09); the file comment already says so. The address-based names hide that. | high | `KWP_OBD_Mode01_02`, `KWP_OBD_Mode03_07`, `KWP_OBD_Mode04`, `KWP_OBD_Mode06_09` |
+| K5 | `kwp_record_fmt` (RAM) | It holds the **request SID**: the table match compares it with the record's SID byte, and the response is `kwp_record_fmt \| 40h` or `7F kwp_record_fmt NRC`. | high | `kwp_req_sid` |
+| K6 | `bsw/boot_kwp_entry.c` `KWP_Enter_ProgrammingSession` | This is the CAN channels' **"request received"** callback. It saves the SID, sets "new request" (`kwp_prog_flags` 13) and restarts the timer. It only re-initialises the session if P2/P3 timed out. Nothing about it is specific to the programming session. | high | `KWP_OnRequestReceived` |
+| K7 | `bsw/boot_kwp_glue.c` `KWP_Init_ProgrammingSession` | It resets the session to **default** (P3 5000, SecurityAccess re-granted). In the application it jumps to `0xA0414` = `KWP_Session_Reset`. | high | `KWP_Session_ResetToDefault` |
+| K8 | `asw/comm/comm_callfar.a66` `KWP_Tx_Setup`, `KWP_Comms_Tick` | These are the **physical (7E0h)** and **functional (7DFh)** channels' rx-complete callbacks (`comm_build.c` routes 7E0h → channel 1 and 7DFh → channel 2). Neither sets up transmission or ticks anything. `KWP_Comms_Tick` handles a functional `3E 80` by itself and gives anything else to the request path with `kwp_prog_flags` bit 7 set ("functional"), which suppresses the 11h/12h negative responses. | high | `KWP_Ch1_Rx_Phys_Done`, `KWP_Ch2_Rx_Func_Done` |
+| K9 | `bsw/boot_kwp_entry.c` `KWP_Enter_StandardSession` | This is the second callback slot of channel 1 (the three slots seem to be done / started / aborted). It sets `kwp_prog_flags` 14 and marks the channel pending, which looks like "multi-frame reception started", not a session change. | medium | confirm the slot semantics in `boot_commobj.c`, then rename |
+| K10 | `bsw/boot_kwp_resp.c` `KWP_SelectServiceTable` | It returns `604h` for 2 and `610h` for 3. Those are the **CAN** and **K-Line** tables, not session tables. It has no caller. | medium | reword the comment; consider `KWP_TableForTransport` |
+| K11 | `bsw/boot_low.a66` comment at `0x614` ("KWP session-type descriptor table") | `0x614`–`0x61B` is the second half of the K-Line table's **descriptor** at `0x610` (session list at `0x560`, records at `0x564`). | high | fix the comment |
+| K12 | `asw/sys/data_0xa0500.a66` CAN table, SID 35h record | All permission bytes are `00`, so **RequestUpload is unreachable** (NRC 80h in every session). Probably intentional in the stock firmware. It's a free record for a custom service. | high | document only (done) |
+| K13 | K-Line application table, SIDs 01–09 | All permission bytes are `00`, so the OBD modes **aren't served on K-Line**. Worth confirming with a scan tool on a K-Line-only setup. | high (code), unverified on car | document only (done) |
+| K14 | `comm_function.c` `KWP_SID31_StartRoutineByLocalId` | The immobiliser routines 12h–21h answer only while `bl_mode_status_flags` bit 4 is set. That bit is set when `c_conf_imob == 0` or the immobiliser NVM signature is bad/virgin (`imob_bw.c`, `sys_er.c`). So key learning and PIN entry over KWP would be **refused on a car with a working coded immobiliser**. That's either intended (learn only when uncoded) or the bit means something else. | low | trace bit 4's other readers before the immobiliser article |
+| K15 | `asw/sys/data_0xa0500.a66` service table descriptors (`0xA2A4A`, `0xA2A56`) | The record count and record list addresses are raw `DB` bytes, not symbols. Adding a record or moving the tables silently breaks dispatch. | high | make the descriptors symbolic (`DW SOF/SEG`, count from a label difference) |
+| K16 | session `90h` (CAN) | It is non-standard. It is the only CAN session with 30h I/O control and the OBD modes, and its P3 is 5000. Its purpose is unknown. | — | open question |
