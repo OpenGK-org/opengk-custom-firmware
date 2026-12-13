@@ -137,7 +137,7 @@ Confidence levels:
 
 | # | location | finding | confidence | proposal |
 |---|---|---|---|---|
-| F1 | `asw/comm/comm_can1.c` `Calc_TI_AS` | The after-start injection times are in the CAN1 module. They have no relation to CAN. To move a function to a different file changes the module sizes and the layout. Thus, the image is then not byte-identical. | high | move to `asw/ti/` in a commit that accepts a new layout |
+| F1 | `asw/comm/comm_can1.c` `Calc_TI_AS` | The after-start injection times are in the CAN1 module. They have no relation to CAN. To move a function to a different file changes the module sizes and the layout. Thus, the image is then not byte-identical. | high | **Fixed:** `asw/ti/ti_cast.c`. The image changed (new layout); the A2L did not, and the full difftest, `make kwp` and `make ccp` pass. |
 | F2 | `asw/fcut.c` | The file is the engine speed limiter (a PI torque limit), not a fuel cut-off. | high | **Fixed:** `asw/n_max.c` (test `test_n_max.py`). |
 | F3 | `lv_act_cle_slv_ivvt` | The speed limiter uses bits 2–7, and the torque reserve uses bits 12–14. The word has the name of one IVVT bit (see C1). | high (the uses) | name the bits as part of C1 |
 
@@ -145,8 +145,8 @@ Confidence levels:
 
 | # | location | finding | confidence | proposal |
 |---|---|---|---|---|
-| Q1 | `asw/driv.c` | Besides the driver request, it has the temperature model of the IVVT solenoid. | high | move to `asw/ivvt/` in a commit that accepts a new layout (as F1) |
-| Q2 | `asw/red.c` | Besides the charge reduction factors, it has the battery voltage DTCs (records `0D63Ah`, `0D648h`). | high | move to a module for the battery voltage, as F1 |
+| Q1 | `asw/driv.c` | Besides the driver request, it has the temperature model of the IVVT solenoid. | high | **Fixed:** new `asw/ivvt/ivvt_tmag.c`. The image changed (new layout); the A2L did not, and the full difftest, `make kwp` and `make ccp` pass. |
+| Q2 | `asw/red.c` | Besides the charge reduction factors, it has the battery voltage DTCs (records `0D63Ah`, `0D648h`). | high | **Fixed:** new `asw/vb.c`. The image changed (new layout); the A2L did not, and the full difftest, `make kwp` and `make ccp` pass. |
 | Q3 | `docs/firmware/architecture.md` | The article did not give the overflow bit of the high ring (`sched_flags` bit 1). | high | **Fixed.** |
 
 ## Idle speed ([idle-speed.md](idle-speed.md))
@@ -184,8 +184,8 @@ Confidence levels:
 
 | # | location | finding | confidence | proposal |
 |---|---|---|---|---|
-| H1 | `asw/tia.c` | The file also has the coolant temperature acquisition (`Acq_TCO_Mes`), its substitute model and DTCs. | high | split into `tco` in a commit that accepts a new layout (as F1) |
-| H2 | `asw/maf/maf_dif.c` | It also has the torque loss of the cooling fan (`Calc_TQ_Loss_ECF`) and `Reset_Eng_State`. | high | as H1 |
+| H1 | `asw/tia.c` | The file also has the coolant temperature acquisition (`Acq_TCO_Mes`), its substitute model and DTCs. | high | **Fixed:** new `asw/tco_mes.c`, next to `tia.c` in the layout (the function is near); test `test_tco_mes.py`. The image changed (new layout); the A2L did not, and the full difftest, `make kwp` and `make ccp` pass. |
+| H2 | `asw/maf/maf_dif.c` | It also has the torque loss of the cooling fan (`Calc_TQ_Loss_ECF`) and `Reset_Eng_State`. | high | **Fixed:** `Calc_TQ_Loss_ECF` in `asw/cfa.c`, `Reset_Eng_State` in `asw/maf/maf_pu.c`. The image changed (new layout); the A2L did not, and the full difftest, `make kwp` and `make ccp` pass. |
 | H3 | `lv_err_pres_mwss` | The thermostat diagnosis (bits 4–9) and the oil stuck check (bit 13) use this word. It has the name of a wheel speed sensor bit (see C1). | high (the uses) | name the bits as part of C1 |
 
 ## Vehicle inputs ([vehicle-inputs.md](vehicle-inputs.md))

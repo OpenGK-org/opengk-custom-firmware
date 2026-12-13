@@ -72,8 +72,8 @@ the warm-restart or cold-start factor, the coolant constant, the battery and alt
 `tipr_rest.c` also sets its injection window (`soi`, `eoi`) and the IVVT fuel correction.
 The prime injection of the start (`msk_cyl_tipr`) is in `sys_cap.a66`.
 
-`Calc_TI_AS` (in `asw/comm/comm_can1.c`) sets the after-start times of each cylinder from the calibration
-(`c_ti_as_0` … `c_ti_as_3`, `c_soi_as`), unless the traction control holds them (finding F1).
+`Calc_TI_AS` (in `asw/ti/ti_cast.c`) sets the after-start times of each cylinder from the calibration
+(`c_ti_as_0` … `c_ti_as_3`, `c_soi_as`), unless the traction control holds them.
 
 ## Wall film (`asw/wf.c`, `asw/ti/ti_vo.c`)
 
@@ -102,6 +102,6 @@ Fuel collects on the intake port walls. The ECU models two films:
 | segment time, angles, dead time | `asw/ti/ti_hom.c` |
 | injector outputs | `asw/sys/sys_ti.a66`, `asw/sys/sys_cap.a66` |
 | start injection | `asw/tipr/tipr_rest.c`, `asw/tipr/tipr_ti.c` |
-| after-start times | `asw/comm/comm_can1.c` (`Calc_TI_AS`) |
+| after-start times | `asw/ti/ti_cast.c` (`Calc_TI_AS`) |
 | wall film | `asw/wf.c`, `asw/ti/ti_vo.c` |
 | cut-off, speed limit | `asw/fuel/fuel_flow.c`, `asw/cyl.c`, `asw/n_max.c` |

@@ -7,7 +7,7 @@ the thermostat diagnosis, the cooling fan, the A/C compressor and the fuel pump.
 > in this article against the code. Some of them are possible meanings only.
 > [findings.md](findings.md) has a list of the open questions.
 
-## Coolant temperature (`Acq_TCO_Mes` in `asw/tia.c`)
+## Coolant temperature (`Acq_TCO_Mes` in `asw/tco_mes.c`)
 
 | item | content |
 |---|---|
@@ -21,7 +21,7 @@ the thermostat diagnosis, the cooling fan, the A/C compressor and the fuel pump.
 The substitute model has a state machine for intermittent faults:
 0 idle, 1 and 2 debouncing, 3 confirmed, 4 waiting at a part-load cut, 5 cooling towards the start temperature.
 
-The intake air temperature (`Acq_TIA_Mes`, same file) has range, gradient and plausibility checks
+The intake air temperature (`Acq_TIA_Mes`, `asw/tia.c`) has range, gradient and plausibility checks
 (against the coolant after a cold soak).
 
 `tco` goes to CAN frame `329h` byte 1 (see [can-bus.md](can-bus.md)).
@@ -64,7 +64,7 @@ The IVVT uses `toil` (see [ivvt.md](ivvt.md)).
 | after-run | through the power latch (`lv_cdn_diag_maf_dif_ch_int` bits 2–4, `pwl_dly_ctr`) |
 | outputs | relays (`state_out_fault` / diag bits 8–10) |
 
-`Calc_TQ_Loss_ECF` (`asw/maf/maf_dif.c`) gives the torque loss of the fan to the torque structure.
+`Calc_TQ_Loss_ECF` (`asw/cfa.c`) gives the torque loss of the fan to the torque structure.
 
 ## A/C compressor
 
@@ -85,7 +85,8 @@ Then it runs only while the engine turns (see `FuelPump_Out_6` in `asw/sched.c`)
 
 | subject | file |
 |---|---|
-| coolant, intake air | `asw/tia.c` |
+| coolant | `asw/tco_mes.c` |
+| intake air | `asw/tia.c` |
 | thermostat | `asw/th/th_thermostat.c`, `asw/tco.c` |
 | oil | `asw/toil/toil_fca.c`, `asw/toil/toil_s62e.c` |
 | fan | `asw/cfa.c` |

@@ -111,3 +111,4 @@ Other functions:
 | diagnosis | `asw/ivvt/ivvt_meas.c`, `asw/ivvt/ivvt_inci.c`, `asw/ivvt/ivvt_ocv.c`, `asw/ivvt/ivvt_short.c` |
 | task groups | `asw/ivvt/ivvt_cam_3.c` |
 | RAM structures | `asw/ivvt/ivvt_ptrs.c`, `asw/ivvt/ivvt_ram.c` |
+| solenoid temperature model | `asw/ivvt/ivvt_tmag.c` |

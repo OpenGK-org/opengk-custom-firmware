@@ -35,7 +35,7 @@ limits:             speed limiter (n_max.c, tqi_n_max), torque limits (driv.c)
 
 | file | content |
 |---|---|
-| `asw/driv.c` | the request factors from the pedal or throttle, the minimum from the air mass, the indicated torque limits. (It also has the IVVT solenoid temperature model.) |
+| `asw/driv.c` | the request factors from the pedal or throttle, the minimum from the air mass, the indicated torque limits. |
 | `asw/tq/tq_req.c` | the clutch torque request and the request factor |
 | `asw/tq/tq_gs.c` | the minimum clutch torque, the driver request, the gear-shift reduction |
 | `asw/tqfr.c` | the torque losses, the start friction torque, the purge reserve. The maps are offset by 8000h. |
