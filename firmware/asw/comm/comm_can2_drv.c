@@ -1,10 +1,10 @@
 /*
  * The CAN2 driver (the stack's lowest layer, comm_can2_il.c). Can2_Drv_Init:
- * the object-to-descriptor map at 0E18AH from the 8 descriptors of 10
- * bytes at 0A2378H (an object's index from its address, +4), the objects
+ * the object-to-descriptor map at 0E18AH from the descriptors of 10
+ * bytes at can2_drv_desc (an object's index from its address, +4), the objects
  * in use in can2_obj_mask, the transmit queues' heads at 0E16CH cleared,
  * the driver stopped. Can2_IL_Init (the interaction layer's, here as in
- * the assembly): the 8 messages' states at 0C512H cleared, the layer
+ * the assembly): the messages' states at 0C512H cleared, the layer
  * stopped.
  *
  * Can2_Drv_Service takes the request's service, or with 0 (from
@@ -63,6 +63,12 @@ unsigned char Can2_Drv_Bus_State(unsigned char *cmd) __asm__("CAN2_DRV_BUS_STATE
 /* the number of descriptors and messages, from where their tables end (data_0xa0500.a66) */
 #define CAN2_N_DESC ((can2_msg_tab__near - can2_drv_desc__near) / 10U)
 #define CAN2_N_MSG  ((can2_obj_data__near - can2_msg_tab__near) / 12U)
+/* the RAM sized by them: one state byte per message from can2_msg_state_0_
+   up to the next variable (8), one object per descriptor (CAN2 has 15). A
+   message added in data_0xa0500.a66 without room for its state stops the
+   build here: move the states to free RAM first (can-bus.md). */
+typedef char can2_states_fit[CAN2_N_MSG <= can2_status_err_cnt__addr - can2_msg_state_0___addr ? 1 : -1];
+typedef char can2_objects_fit[CAN2_N_DESC <= 15U ? 1 : -1];
 #define BITS ((const unsigned *)can2_bit_clr_tab__near)                    /* 0A2358H, page 28H (DPP1) */
 #define IND ((unsigned char *)can2_drv_ind__addr)
 #define STATUS ((unsigned char *)can2_drv_status_ind__addr)
@@ -88,7 +94,7 @@ void Can2_IL_Init(void)
 {
     unsigned char i;
 
-    for (i = 0; i < CAN2_N_MSG; i++)                    /* the states: 8 bytes of RAM from 0C512H */
+    for (i = 0; i < CAN2_N_MSG; i++)                    /* the states, one byte each from 0C512H */
         ((unsigned char *)can2_msg_state_0___addr)[i] = 0;
     ZS_U16(can2_il_state) = 0;
 }

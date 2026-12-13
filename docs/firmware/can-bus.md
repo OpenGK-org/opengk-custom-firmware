@@ -206,7 +206,7 @@ CAN2 has a stack of four layers (from the bottom up):
 
 The layers call each other with a request record (+0 the service, +2 a parameter, +3 the data).
 
-The interaction layer has 8 messages (the table at `0xA23C8`, 12 bytes each):
+The interaction layer has 8 messages (`can2_msg_tab`, 12 bytes each; each entry has a label, `can2_msg_cro` … `can2_msg_diag_resp`):
 
 | message | identifier | direction | notification | use |
 |---|---|---|---|---|
@@ -219,16 +219,30 @@ The interaction layer has 8 messages (the table at `0xA23C8`, 12 bytes each):
 
 ### How to add a CAN2 message
 
-This is a large change, but the code now calculates the number of messages from the tables:
+The code calculates the number of messages from the tables:
 `CAN2_N_DESC` and `CAN2_N_MSG` (`comm_can2_drv.c`) come from where `can2_drv_desc` and `can2_msg_tab` end.
+The tables are written with labels and expressions, so a new entry is a copy of an entry:
+
+```
+can2_desc_dto:                                  ; the descriptor
+        DW      (6A1H SHR 3) OR ((6A1H AND 7) SHL 13), 0, 0EE10H + 0 * 10H
+        DW      POF can2_msg_dto + 4000H, can2_txq_0_ + 0 * 2
+...
+can2_msg_dto:                                   ; the message
+        DB      003H,003H,001H,008H             ; its index, 3 transmit (0 receive), 1, length 8
+        DW      0, 0                            ; the notification (SOF, SEG), here none
+        DW      1, POF can2_desc_dto + 4000H
+```
 
 To add a message, do these steps:
 
-1. Add a descriptor (10 bytes) at the end of `can2_drv_desc` and a message entry (12 bytes) at the end of `can2_msg_tab` (`asw/sys/data_0xa0500.a66`).
-   The descriptor fields are still raw numbers: the arbitration word, the message object (`0EE10h` + 10h × n), the near pointer to the message entry and the transmit queue head (`0E16Ch` + 2 × n).
+1. Add a descriptor at the end of `can2_drv_desc` and a message at the end of `can2_msg_tab` (`asw/sys/data_0xa0500.a66`).
+   Give the descriptor the identifier, a free message object (the controller has 15; this stack uses objects 1–8), and that object's number in the transmit queue head.
+   Give the message the next index.
 2. The tables move the data after them (`can2_obj_data` and the next tables). Change their addresses in `inc/tables.inc`. The build shows each address that is not correct.
-3. Find free RAM for the larger arrays: the message states (8 bytes at `0C512h`) and the object map (`can2_obj_desc_*`).
-4. The controller has 15 message objects. Use a free one.
+3. Find free RAM for the message states: 8 bytes at `0C512h` hold one byte for each message.
+   A ninth message stops the build (`can2_states_fit` in `comm_can2_drv.c`) until you move `can2_msg_state_0_` to free RAM.
+   The object map and the transmit queues have a place for all 15 objects.
 
 For messages to other control units, CAN1 is easier (see above).
 

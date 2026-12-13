@@ -2301,34 +2301,72 @@ can2_bit_clr_tab:
         DB      0FFH,07FH,0FFH,0BFH,0FFH,0DFH,0FFH,0EFH
         DB      0FFH,0F7H,0FFH,0FBH,0FFH,0FDH,0FFH,0FEH,07FH,0FFH,0BFH,0FFH,0DFH,0FFH,0EFH,0FFH
         DB      0F7H,0FFH,0FBH,0FFH,0FDH,0FFH,0FEH,0FFH
-; can2_drv_desc: the CAN2 driver's 8 descriptors, 10 bytes each
+; can2_drv_desc: the CAN2 driver's descriptors, 10 bytes each: the identifier as
+; the object's arbitration register holds it (bits 10-3 of the identifier in the
+; low byte, 2-0 in bits 15-13), 0, the message object (0EE10H + 10H each), the
+; message's entry below (a near pointer through DPP1) and the object's transmit
+; queue head (can2_txq_0_ + 2 each). CAN2_N_DESC in comm_can2_drv.c counts them.
 can2_drv_desc:
-        DB      0D4H,020H,000H,000H,010H,0EEH,0ECH,063H
-        DB      06CH,0E1H,0D4H,000H,000H,000H,020H,0EEH,0C8H,063H,06EH,0E1H,0D4H,040H,000H,000H
-        DB      030H,0EEH,0F8H,063H,070H,0E1H,0D4H,060H,000H,000H,040H,0EEH,004H,064H,072H,0E1H
-        DB      0D4H,080H,000H,000H,050H,0EEH,010H,064H,074H,0E1H,0FDH,000H,000H,000H,060H,0EEH
-        DB      01CH,064H,076H,0E1H,0FCH,000H,000H,000H,070H,0EEH,0D4H,063H,078H,0E1H,0FBH,0E0H
-        DB      000H,000H,080H,0EEH,0E0H,063H,07AH,0E1H
-; can2_msg_tab: the CAN2 interaction layer's 8 messages, 12 bytes each
+can2_desc_dto:
+        DW      (6A1H SHR 3) OR ((6A1H AND 7) SHL 13), 0, 0EE10H + 0 * 10H
+        DW      POF can2_msg_dto + 4000H, can2_txq_0_ + 0 * 2
+can2_desc_cro:
+        DW      (6A0H SHR 3) OR ((6A0H AND 7) SHL 13), 0, 0EE10H + 1 * 10H
+        DW      POF can2_msg_cro + 4000H, can2_txq_0_ + 1 * 2
+can2_desc_daq1:
+        DW      (6A2H SHR 3) OR ((6A2H AND 7) SHL 13), 0, 0EE10H + 2 * 10H
+        DW      POF can2_msg_daq1 + 4000H, can2_txq_0_ + 2 * 2
+can2_desc_daq2:
+        DW      (6A3H SHR 3) OR ((6A3H AND 7) SHL 13), 0, 0EE10H + 3 * 10H
+        DW      POF can2_msg_daq2 + 4000H, can2_txq_0_ + 3 * 2
+can2_desc_daq3:
+        DW      (6A4H SHR 3) OR ((6A4H AND 7) SHL 13), 0, 0EE10H + 4 * 10H
+        DW      POF can2_msg_daq3 + 4000H, can2_txq_0_ + 4 * 2
+can2_desc_diag_resp:
+        DW      (7E8H SHR 3) OR ((7E8H AND 7) SHL 13), 0, 0EE10H + 5 * 10H
+        DW      POF can2_msg_diag_resp + 4000H, can2_txq_0_ + 5 * 2
+can2_desc_diag_phys:
+        DW      (7E0H SHR 3) OR ((7E0H AND 7) SHL 13), 0, 0EE10H + 6 * 10H
+        DW      POF can2_msg_diag_phys + 4000H, can2_txq_0_ + 6 * 2
+can2_desc_diag_func:
+        DW      (7DFH SHR 3) OR ((7DFH AND 7) SHL 13), 0, 0EE10H + 7 * 10H
+        DW      POF can2_msg_diag_func + 4000H, can2_txq_0_ + 7 * 2
+; can2_msg_tab: the CAN2 interaction layer's messages, 12 bytes each: its index,
+; 0 receive or 3 transmit, 1, the length 8, the notification (none: 0), 1, and its
+; descriptor above (a near pointer through DPP1). CAN2_N_MSG counts them.
 can2_msg_tab:
+can2_msg_cro:
         DB      000H,000H,001H,008H
-        DW      SOF Can2_CCP_CRO_Received, SEG Can2_CCP_CRO_Received          ; 0xA23CC
-        DB      001H,000H,082H,063H,001H,000H,001H,008H
-        DW      SOF Can2_Diag_Rx_Phys, SEG Can2_Diag_Rx_Phys          ; 0xA23D8
-        DB      001H,000H,0B4H,063H
+        DW      SOF Can2_CCP_CRO_Received, SEG Can2_CCP_CRO_Received
+        DW      1, POF can2_desc_cro + 4000H
+can2_msg_diag_phys:
+        DB      001H,000H,001H,008H
+        DW      SOF Can2_Diag_Rx_Phys, SEG Can2_Diag_Rx_Phys
+        DW      1, POF can2_desc_diag_phys + 4000H
+can2_msg_diag_func:
         DB      002H,000H,001H,008H
-        DW      SOF Can2_Diag_Rx_Func, SEG Can2_Diag_Rx_Func          ; 0xA23E4
-        DB      001H,000H,0BEH,063H,003H,003H,001H,008H
-        DB      000H,000H,000H,000H,001H,000H,078H,063H,004H,003H,001H,008H
-        DW      SOF Can2_CCP_DAQ_Sent, SEG Can2_CCP_DAQ_Sent          ; 0xA23FC
-        DB      001H,000H,08CH,063H,005H,003H,001H,008H
-        DW      SOF Can2_CCP_DAQ_Sent, SEG Can2_CCP_DAQ_Sent          ; 0xA2408
-        DB      001H,000H,096H,063H
+        DW      SOF Can2_Diag_Rx_Func, SEG Can2_Diag_Rx_Func
+        DW      1, POF can2_desc_diag_func + 4000H
+can2_msg_dto:
+        DB      003H,003H,001H,008H
+        DW      0, 0
+        DW      1, POF can2_desc_dto + 4000H
+can2_msg_daq1:
+        DB      004H,003H,001H,008H
+        DW      SOF Can2_CCP_DAQ_Sent, SEG Can2_CCP_DAQ_Sent
+        DW      1, POF can2_desc_daq1 + 4000H
+can2_msg_daq2:
+        DB      005H,003H,001H,008H
+        DW      SOF Can2_CCP_DAQ_Sent, SEG Can2_CCP_DAQ_Sent
+        DW      1, POF can2_desc_daq2 + 4000H
+can2_msg_daq3:
         DB      006H,003H,001H,008H
-        DW      SOF Can2_CCP_DAQ_Sent, SEG Can2_CCP_DAQ_Sent          ; 0xA2414
-        DB      001H,000H,0A0H,063H,007H,003H,001H,008H
-        DW      SOF Can2_Diag_Tx_Confirm, SEG Can2_Diag_Tx_Confirm          ; 0xA2420
-        DB      001H,000H,0AAH,063H
+        DW      SOF Can2_CCP_DAQ_Sent, SEG Can2_CCP_DAQ_Sent
+        DW      1, POF can2_desc_daq3 + 4000H
+can2_msg_diag_resp:
+        DB      007H,003H,001H,008H
+        DW      SOF Can2_Diag_Tx_Confirm, SEG Can2_Diag_Tx_Confirm
+        DW      1, POF can2_desc_diag_resp + 4000H
 ; can2_obj_data: a CAN2 object's initial 8 data bytes
 can2_obj_data:
         DB      000H,000H,000H,000H,000H,000H,000H,000H
