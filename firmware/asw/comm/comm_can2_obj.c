@@ -49,7 +49,7 @@ void Can2_Drv_Setup_Objects(void)
     C2W(0xEE0A) = 0xFFFF;
     C2W(0xEE0C) = 0xFFFF;
     C2W(0xEE0E) = 0xFFFF;
-    C2W(0xEE02) = 0x0100;                   /* C2PCIR: the pins P4.7 (RXD) and P4.6 (TXD), as CAN1 */
+    C2W(0xEE02) = 0x0100;                   /* C2PCIR, IPC 001b: RXD P4.7, TXD P4.6, as CAN1 (bus sharing) */
     for (i = 0; i < 0x0F; i++, o += 0x10) {
         volatile unsigned *w = (volatile unsigned *)o;
 

@@ -24,7 +24,8 @@ The CCP protocol is in `ccp.md`.
 **The two controllers are on the same bus.**
 The 5WY19 board has one CAN transceiver (PCA82C250, connector pins a7 CAN High and a6 CAN Low).
 Its RXD goes to P4.7 and its TXD comes from P4.6 (through a 74HC08 gate with its other input at 5 V).
-The C167CS can connect both controllers to these two pins, and the firmware writes the same value (`0100h`) to `C1PCIR` and `C2PCIR`.
+The firmware writes the same value (`0100h`) to `C1PCIR` and `C2PCIR`: the field IPC (bits 8–10) is `001b`, RXD on P4.7 and TXD on P4.6.
+The C167CS User's Manual (section 19.7, "Bus Sharing") describes this: when both modules use the same pins, the receive line is shared and the transmit lines are ANDed. Thus, up to 30 message objects operate on one bus.
 Thus, the powertrain messages, CCP and the KWP diagnostics share one bus at 500 kbit/s.
 An identifier must be unique across both controllers, and a frame that one controller sends, the other controller can also receive.
 

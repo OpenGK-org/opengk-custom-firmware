@@ -60,8 +60,8 @@ void SMARTRA_flush_RX_buffers(void)
     _putbit(1, P3, 10);
     _putbit(0, lv_im_p8_p7, 6);
     _putbit(1, P8, 6);
-    S0BG = 0x009B;
-    S0CON = 0x8019;
+    S0BG = 0x009B;                          /* 24 MHz / (32 x 156): 4808 baud */
+    S0CON = 0x8019;                         /* 8-bit async, 2 stop bits, receiver on, running */
     PUTFLAG(1, smartra_rx);
     _bfld(S0RIC, 0xFF, 0xD6);
 }
