@@ -141,3 +141,11 @@ Confidence levels:
 | F2 | `asw/fcut.c` | The file is the engine speed limiter (a PI torque limit), not a fuel cut-off. | high | **Fixed:** `asw/n_max.c` (test `test_n_max.py`). |
 | F3 | `lv_act_cle_slv_ivvt` | The speed limiter uses bits 2–7, and the torque reserve uses bits 12–14. The word has the name of one IVVT bit (see C1). | high (the uses) | name the bits as part of C1 |
 
+## Torque structure ([torque-structure.md](torque-structure.md))
+
+| # | location | finding | confidence | proposal |
+|---|---|---|---|---|
+| Q1 | `asw/driv.c` | Besides the driver request, it has the temperature model of the IVVT solenoid. | high | move to `asw/ivvt/` in a commit that accepts a new layout (as F1) |
+| Q2 | `asw/red.c` | Besides the charge reduction factors, it has the battery voltage DTCs (records `0D63Ah`, `0D648h`). | high | move to a module for the battery voltage, as F1 |
+| Q3 | `docs/firmware/architecture.md` | The article did not give the overflow bit of the high ring (`sched_flags` bit 1). | high | **Fixed.** |
+

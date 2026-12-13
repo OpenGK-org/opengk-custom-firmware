@@ -129,7 +129,7 @@ Between the ticks, each pass of the loop runs **one** item. It uses this sequenc
 After each item, the loop examines the tick again.
 A ring holds 32 task codes.
 If a ring is full, the loop removes the oldest entry.
-It then sets `sched_flags` bit 2 (middle ring) or bit 3 (low ring).
+It then sets `sched_flags` bit 1 (high ring), bit 2 (middle ring) or bit 3 (low ring).
 
 A task is a far `void` function in the **task table** at `0xA2218`. The task code is the index:
 
