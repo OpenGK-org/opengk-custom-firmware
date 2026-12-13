@@ -249,8 +249,10 @@ def generate(outdir):
     targets = [
         (os.path.join(FW, "inc", "zone_syms.inc"), os.path.join(outdir, "zone_syms.h"), gen_zone),
         (os.path.join(FW, "cal", "cal.inc"), os.path.join(outdir, "cal.h"), gen_cal),
-        (os.path.join(FW, "inc", "tables.inc"), os.path.join(outdir, "tables.h"), gen_tables),
     ]
+    tables = os.path.join(FW, "inc", "tables.inc")
+    if os.path.exists(tables):      # not in the trees difftest builds its references from
+        targets.append((tables, os.path.join(outdir, "tables.h"), gen_tables))
     boot = os.path.join(layout.GEN_ASM_INC, "boot_syms.inc")
     if os.path.exists(boot):        # the boot link writes it (tools/build.py)
         targets.append((boot, os.path.join(outdir, "boot_syms.h"), gen_boot))

@@ -201,7 +201,8 @@ if r is not None:
         # each must be where its label is
         import re as _re
         upper = {n.upper(): v for n, v in public.items()}
-        for line in open(os.path.join(FW_DIR, "inc", "tables.inc")):
+        tables_inc = os.path.join(FW_DIR, "inc", "tables.inc")
+        for line in (open(tables_inc) if os.path.exists(tables_inc) else ()):   # older trees: none
             m = _re.match(r"^(\w+)\s+EQU\s+0?([0-9A-Fa-f]+)H", line)
             if m and upper.get(m.group(1).upper()) != int(m.group(2), 16):
                 print("ERROR: inc/tables.inc: %s is 0%sH, its label %s" % (
