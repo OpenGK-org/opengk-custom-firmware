@@ -9,6 +9,12 @@ Confidence levels:
 - **medium**: we found it from how the code uses the item.
 - **low**: a possible problem that we must examine.
 
+## Decisions for the owner
+
+| ID | where | finding | confidence | options |
+|---|---|---|---|---|
+| B7 | `cstart` internal-RAM test (`bsw/bootloader.a66`, [cstart.md](cstart.md#the-r15-overwrite)) | The test region starts at `0F220h`. The register bank is at `CP = 0F206h`, so the test writes over R13–R15. R15 holds the self-test result. Thus, `bl_selftest` bits 0 (watchdog reset), 1 (internal RAM) and 15 (header or stack) are always `0`, and `ecu_diag_sf_word` never shows a watchdog reset. The stock bootloader does the same. Tested in the simulator (`5wy19`). | high | keep it (the bootloader sector stays stock), or start the test at `0F226h` (or keep R15 in a register that the test does not cover); a correction changes the bootloader sector, which is risky to reflash |
+
 ## Set aside by the owner
 
 | ID | where | finding | confidence | options (for later) |

@@ -48,15 +48,11 @@ The signature at `0x9FFF0` is at the end of the calibration area.
 Thus, **the ECU stays in the bootloader if the calibration is erased or has no signature.**
 This is the recovery procedure. If the bootloader has control, KWP operates on CAN and on K-Line.
 
-**The shortcut.** Before the usual checks, `cstart` reads two words with `EXTP #13h` at offset `3FF0h`.
-The linear address is `0x4FFF0`.
-The 512 KB flash is mirrored. Thus, this address is the same byte as `0xCFFF0`.
-`0xCFFF0` is in the movable code of the application.
+**The shortcut.** Before the usual checks, `cstart` reads two words at linear `0x4FFF0`.
+Through the 512 KB flash mirror, this is the same cell as `0xCFFF0`, in the movable code of the application.
 If the two words are `A55Ah C956h`, the code jumps to `0x48004` (≡ `0xC8004`) and does no checks.
-This is possibly a development function.
-At this time, `0xCFFF0` is erased.
-But no part of the build prevents a module with these bytes at that address.
-Refer to [findings](findings.md) A3.
+At this time, `0xCFFF0` is erased. `tools/build.py` fails if a layout puts these bytes there.
+[cstart.md](cstart.md) describes each step of `cstart` and all start-up magic words.
 
 ### The loop of the bootloader
 

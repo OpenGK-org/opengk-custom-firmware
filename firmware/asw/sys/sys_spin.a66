@@ -73,7 +73,10 @@ app_if_ecuid_tab_0:
         DB      0B6H,01BH,00AH,000H
 app_if_ecuid_tab_1:
         DB      0DAH,01BH,00AH,000H
-        DB      0FEH,0FDH,0DEH,0E7H,0FEH,0D7H
+; the ends of the bootloader's RAM tests at reset (docs/firmware/cstart.md): internal RAM,
+; XRAM 0E000H, XRAM 0C000H
+app_if_ramtest_end:
+        DW      0FDFEH, 0E7DEH, 0D7FEH          ; 0xA0454
 app_if_app_main:
         DW      SOF App_Main, SEG App_Main          ; 0xA045A
 app_if_bl_entry:

@@ -385,12 +385,15 @@ L_8030:              ; 0x88030
         ; fail.
         ;   - A shortcut: the words at page 13H:3FF0H (linear 4FFF0H, the flash's 0CFFF0H through the
         ;     512 KB mirror, inside the application's movable code) A55AH C956H -> JMPS 04:8004H
-        ;     (0C8004H), no checks at all (docs/firmware/findings.md A3).
+        ;     (0C8004H), no checks at all (docs/firmware/cstart.md).
         ;   - Watchdog service (srvwdt), calls Compare_start_of_PRG_zone... (0x88bca).
-        ;   - RAM march/pattern tests: inline worker @0x882fe, invoked per region (E000-E7DE, C000-D7FE, ...)
-        ;     via jmpa/jmpr with return addr in r4, returning through `jmpi [r4]`; results OR'd into r15
-        ; flags.
-        ;   - Copies/validates init data, then tail @0x882fa: jmpa 0x8000 ->
+        ;   - RAM tests that also clear the RAM: the word test @0x882fe for F220-FDFE, E000-E7DE,
+        ;     C000-D7FE (ends from the application's words at 0A0454H-0A0458H) and the CS2 RAM; the
+        ;     byte test @0x8823a for CAN1's message objects. Called with the return address in r4,
+        ;     returning through `jmpi [r4]`; a failure ORs the region's bit into r15. The first
+        ;     region covers R13-R15 of the bank at CP 0F206H, so r15's bits 0, 1 and 15 are always
+        ;     lost (docs/firmware/cstart.md).
+        ;   - r15 -> bl_selftest, then tail @0x882fa: jmpa 0x8000 ->
         ; BL_validate_app_launch_or_download.
 cstart_reset_selftest_ramtest:
         MOV CP,#DATA16 0F206H

@@ -3699,9 +3699,11 @@ bl_kline_proto_state         EQU  0E782H
 kwp_req_arg0                 EQU  0E788H
 kwp_req_arg1                 EQU  0E78AH
 kwp_commobj_handle_tx        EQU  0E78FH
-; bl_selftest: the bootloader's start-up checks (bit 0 a watchdog reset, 4 the RAM
-; test, 15 the program zone's or the stack's check), over what its register test
-; leaves; bits 0-4 go to ecu_diag_sf_word, bit 14 denies the CCP's CAL resource
+; bl_selftest: the bootloader's start-up checks (bits 2-4 a failed RAM test of XRAM
+; E000H, XRAM C000H, CAN1's objects; 14 no RAM on CS2). Bits 0 (watchdog reset), 1
+; (internal RAM) and 15 (program zone or stack) are always 0: the internal RAM test
+; overwrites r15 (docs/firmware/cstart.md). Bits 0-4 go to ecu_diag_sf_word, bit 14
+; denies the CCP's CAL resource
 bl_selftest                  EQU  0E79EH
 ; flash_dst_lo..flash_len: the bootloader's flash write (BL_Flash_Write, page 0's
 ; 286H) and erase (BL_Flash_Erase, 282H): the target (linear), the source (near)

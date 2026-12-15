@@ -228,7 +228,7 @@ else:
 
 # The bootloader's cstart reads the two words at 13H:3FF0H (linear 4FFF0H, the flash's
 # 0CFFF0H through the mirror) and, if they are A55AH C956H, jumps to 0C8004H without any
-# check (docs/firmware/findings.md A3). That address is movable application code: no
+# check (docs/firmware/cstart.md). That address is movable application code: no
 # layout may put those four bytes there.
 if img[0x4FFF0:0x4FFF4] == b"\x5a\xa5\x56\xc9":
     print("ERROR: 0xCFFF0 holds A55Ah C956h, the bootloader's reset shortcut to 0xC8004: "

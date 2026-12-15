@@ -3,6 +3,7 @@
 This article describes the bootloader: when it has control, its security levels,
 the programming procedure, the flash protection and the memory services.
 The start-up decision is also in [architecture.md](architecture.md).
+The reset code before it (`cstart`) and the start-up magic words are in [cstart.md](cstart.md).
 The KWP engine of the bootloader is in [kwp-dispatcher.md](kwp-dispatcher.md) and [kwp-transports.md](kwp-transports.md).
 
 > This firmware is reverse-engineered. We examined the names and the descriptions
@@ -200,7 +201,7 @@ Thus, each record can be written correctly only one time after an erase.
 
 | subject | file |
 |---|---|
-| start-up, RAM tests, the loop | `bsw/bootloader.a66` |
+| start-up, RAM tests, the loop ([cstart.md](cstart.md)) | `bsw/bootloader.a66` |
 | validity checks | `bsw/boot_appcheck.c` |
 | SecurityAccess, penalty | `bsw/boot_secacc.c` |
 | 31h routines (erase, check, fuses, MTOS) | `bsw/boot_routines.c`, `bsw/boot_kwp_progb.c` |
