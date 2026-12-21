@@ -27,6 +27,5 @@ The owner does not know these either. We examine them in the code when there is 
 
 | ID | where | finding | confidence | next step |
 |---|---|---|---|---|
-| T5 | transport records, +4 (a word: 6, 6, 1) and +6 | The transport loads +4 into the mailbox timer, which `CommObj_Tp_Dispatch` decreases each 5 ms. Thus, the time-outs are possibly 30 ms (channels 0 and 1) and 5 ms (channel 2). ISO 15765 N_Bs and N_Cr are 1000 ms. We did not examine which time-out these values control. | low | examine `CommObj_Tp_Dispatch` and the timer users; compare with a tester that pauses between frames |
 | P4 | `ccp_cebe`, `ccp_cec0` | Only `CCP_Disconnect` touches them (it clears them). Their meaning is not known. | high | open question |
 | P6 | `CCP_Seed` | It sets `lv_ch` bit 2 each time that it makes a seed. We do not know what bit 2 of this word controls. | low | examine the readers of `lv_ch` bit 2 |

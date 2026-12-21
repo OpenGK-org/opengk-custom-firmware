@@ -223,12 +223,42 @@ Thus, it does not accept a first frame. This is the ISO 15765-4 rule for functio
 The ECU **pads each frame to 8 bytes with `00h`**.
 
 If the ECU receives a first frame, it sends a flow control with **block size 8 and STmin 2 ms**.
-These values come from the channel-1 record (+3 and +2).
+These values come from the channel-1 record (+3 and +2) of the application.
+The bootloader's channel-1 record (page 0 `3E4h`) has `0` and `0`: in the bootloader, the flow control is `30 00 00` (no block limit, no STmin).
 
 If the ECU sends a long response, it uses the flow control of the tester:
 
 - An STmin from `F1h` to `F9h` (100–900 µs) becomes 1 ms.
 - An STmin above `7Fh` (not permitted) becomes 127 ms.
+
+### The time-outs
+
+Each mailbox has a timer word (+0).
+`CommObj_Tp_Dispatch` decreases it each 5 ms (the scheduler's 5 ms step; in the bootloader, each fifth 1 ms step).
+When it reaches 0, the transport stops the message and calls the record's error callback (+18h) with the reason in the mailbox +0Ch.
+Two words of each channel record give the start values, in 5 ms steps:
+
+| record | +4: a frame was given to CAN2, the send confirmation is late | +6: the ECU waits for the tester's next frame |
+|---|---|---|
+| channel 0 (send, `7E8h`) | 6 (30 ms): **N_As** | 16 (80 ms): **N_Bs**, the flow control after a first frame or after a block |
+| channel 1 (receive, `7E0h`) | 6 (30 ms): **N_Ar**, our flow control | 31 (155 ms): **N_Cr**, the next consecutive frame |
+| channel 2 (receive, `7DFh`) | 1 | 1 (single frames only: not used) |
+
+The application (`0A286Eh`) and the bootloader (page 0 `3E4h`) have the same values.
+The first decrease comes 0–5 ms after the load, so a time-out of n steps ends after (n − 1) × 5 to n × 5 ms.
+Thus N_As/N_Ar end after 25–30 ms, N_Bs after 75–80 ms and N_Cr after 150–155 ms.
+These are the time-outs of **ISO 15765-4** (2005, table 6: N_As, N_Ar 25 ms, N_Bs 75 ms, N_Cr 150 ms), each with one step more.
+They are not the 1000 ms defaults of ISO 15765-2.
+A tester that pauses longer than 75 ms before its flow control, or longer than 150 ms between two consecutive frames, loses the message.
+
+Tested in the simulator (board `5wy19`, application, CAN2 at 500 kbit/s):
+
+| test | accepted | lost |
+|---|---|---|
+| `1A 80` (a 115-byte response): the tester's flow control after the first frame | at 75 ms | at 80 ms (no consecutive frames) |
+| a 10-byte request: the consecutive frame after the ECU's flow control | at 150 ms | at 155 ms (no response) |
+
+A flow control "wait" (`31`) reloads the waiting mailbox with the +6 of the receive record (channel 1, 155 ms), not of the send record.
 
 ### The callbacks
 
