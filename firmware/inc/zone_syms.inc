@@ -2880,7 +2880,7 @@ cp_vsmdl_6                   EQU  0CEB2H
 cp_vsmdl_7                   EQU  0CEB6H
 cp_vsmdl_8                   EQU  0CEB8H
 teg_load_idx                 EQU  0CEBCH
-; ccp_cebe: written only: cleared, as is ccp_cec0, by a CCP DISCONNECT that ends the session (comm_cmd01.c)
+; ccp_cebe: written only: cleared, as is ccp_cec0, by a CCP DISCONNECT that ends the session (comm_cmd01.c); no reader (ccp.md)
 ccp_cebe                     EQU  0CEBEH
 ; ccp_cec0: written only: cleared by comm_cmd01.c with ccp_cebe
 ccp_cec0                     EQU  0CEC0H

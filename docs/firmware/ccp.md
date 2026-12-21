@@ -87,6 +87,7 @@ The ECU has three resources:
 `ccp_res_avail` is `43h` (all three) or `02h` (DAQ only).
 
 - **The seed is a constant:** `54454544h` (`CCP_Seed`, `asw/comm/comm_ret.c`).
+  `CCP_Seed` also sets `lv_ch` bit 2 (`0FD20h`) each time. No code reads this bit: the C (as compiled), the assembly modules and the bootloader do not test it, the word reads of `0FD20h` (`comm_lid.c`, `gr.c`, `osc.c`, `vs_seq`, `sys_er`) mask other bits, and the A2L has no measurement for it. Only the power-on RAM clear sets it back to 0. It is a leftover: a mark "a tester asked for a seed" that no function uses.
 - **UNLOCK accepts all keys.** `CCP_Key_Ok_Cal`, `CCP_Key_Ok_Daq` and `CCP_Key_Ok_Pgm` do not examine the key.
 - If CAL is unlocked, `CCP_Unlock` also sets `ADDRSEL2 = 0904h` (see *Calibration pages*).
 
@@ -157,6 +158,7 @@ The DAQ tasks (`asw/comm/comm_daq.c`):
 If no record is free, the ECU sends a DAQ overrun event on `6A1h` (PID `FEh`, the ODT, `"DEAD"`).
 
 `DISCONNECT` with "end of session" stops the running lists and marks them for RESUME (state 3).
+It also clears the words `ccp_cebe` (`0CEBEh`) and `ccp_cec0` (`0CEC0h`). No code reads them: no instruction names the addresses except these two clears, and in the simulator (board `5wy19`: boot, CONNECT, GET_SEED and UNLOCK of the three resources, SET_MTA, a DAQ list set up and started, DISCONNECT) a read watch on both words stopped only in the cstart RAM test. They are leftovers of the original CCP code; the clear has no effect.
 
 ## Calibration pages
 

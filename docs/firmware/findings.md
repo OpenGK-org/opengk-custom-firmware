@@ -25,7 +25,4 @@ Confidence levels:
 
 The owner does not know these either. We examine them in the code when there is time.
 
-| ID | where | finding | confidence | next step |
-|---|---|---|---|---|
-| P4 | `ccp_cebe`, `ccp_cec0` | Only `CCP_Disconnect` touches them (it clears them). Their meaning is not known. | high | open question |
-| P6 | `CCP_Seed` | It sets `lv_ch` bit 2 each time that it makes a seed. We do not know what bit 2 of this word controls. | low | examine the readers of `lv_ch` bit 2 |
+None at the moment (K16, T3, T5, P4 and P6 were answered on 2026-12-21; see the git history).
