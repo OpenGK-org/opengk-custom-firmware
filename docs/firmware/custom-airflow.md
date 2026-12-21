@@ -1,36 +1,54 @@
-# Extended airflow range
+# Extended airflow range (custom)
 
-The firmware extends the airflow capability to a nominal 2048 kg/h for larger
-MAF sensors, including forced induction applications. The MAF linearisation table
-must be calibrated for the sensor fitted; increasing the range alone does not
-provide that sensor's calibration.
+This firmware measures airflow up to 2048 kg/h (the stock firmware: 1024 kg/h).
+Thus you can use a larger MAF sensor, for example on an engine with forced induction.
 
-## MAF Scaling
+The larger range does not calibrate the sensor.
+You must calibrate the MAF linearisation table for the sensor that is installed.
 
-The linearisation table (`id_maf_tab`) stores half the original raw values,
-with matching averaging and pulsation scaling. Odd raw values are rounded down
-when halved.
+## MAF scaling
 
-The A2L uses `0.03125 * X` kg/h and automatically derives the representable maximum
-of 2047.96875 kg/h from the unsigned 16-bit storage type. No maximum override is
-hardcoded in the A2L generator.
+The linearisation table (`id_maf_tab`) contains half of the original raw values.
+When a raw value is odd, the half is rounded down.
 
-Both MAF averaging paths divide by the sample count instead of twice the count.
-The pulsation calculation's denominator is also halved to preserve its physical
-scaling with the smaller table values.
+The unit of one count is 0.03125 kg/h (`cv_kg_per_h_2`, A2L formula `0.03125 * X`).
+The value is an unsigned 16-bit word.
+Thus the largest value is 65535 × 0.03125 = 2047.96875 kg/h.
+The A2L generator calculates this limit from the data type. It does not contain a fixed limit.
 
-## MAF Diagnosis
+Three calculations in `asw/maf/maf_thr.c` change with the table:
 
-The high-flow diagnostic threshold (`C_MAF_MAX_DIAG`) retains its default value
-of 650 kg/h, below the nominal 2048 kg/h measurement range. Its calibration should
-match the intended application. 
+| calculation | stock | this firmware |
+|---|---|---|
+| the average of the samples, path 1 | divided by 2 × the sample count | divided by the sample count |
+| the average of the samples, path 2 | divided by 2 × the sample count | divided by the sample count |
+| the pulsation (`maf_puls`) | divided by `n_eng` × 8 | divided by `n_eng` × 4 |
 
-Keep the default if normal airflow stays
-comfortably below it; otherwise, use validated airflow logs to select a higher
-threshold with headroom for normal peaks (but within the sensor's calibrated range).
-For example, a measured maximum of 1100 kg/h might justify a 1300 kg/h threshold.
+The table values are half as large, so the pulsation divisor is also half as large.
+Thus `maf_puls` has the same physical value as in the stock firmware, and its calibration (`ip_maf_puls_max__n`) stays correct.
 
-Avoid setting it to the representable maximum of 2047.96875 kg/h, which disables
-this high-flow check. 
+## MAF diagnosis
 
-**Note:** This threshold does not clamp airflow or extend fueling and load-map coverage.
+The high-flow diagnosis (`c_maf_max_diag`, `C_MAF_MAX_DIAG`, in `asw/maf/maf_tps.c`) keeps its default value of 650 kg/h.
+This value is less than the measurement range of 2048 kg/h.
+Set it for your engine:
+
+- If the normal airflow is always much less than 650 kg/h, keep the default.
+- If not, log the airflow and find the maximum.
+  Then set a threshold that is higher than the normal peaks, but in the calibrated range of the sensor.
+  Example: for a logged maximum of 1100 kg/h, 1300 kg/h is possibly correct.
+- Do not set the threshold to the largest value (2047.96875 kg/h).
+  At this value, the high-flow check cannot operate.
+
+**Note:** This threshold does not limit the airflow value.
+It also does not make the fuel and load maps larger.
+Examine the axes of those maps for the airflow of your engine.
+
+## Where to find the code
+
+| subject | file |
+|---|---|
+| the averages and the pulsation | `asw/maf/maf_thr.c` |
+| the high-flow diagnosis | `asw/maf/maf_tps.c` |
+| the table and the threshold | `cal/cal.inc` (`id_maf_tab`, `c_maf_max_diag`), `cal/opengk01.dat` |
+| the A2L conversion | `inc/a2l.inc` (`cv_kg_per_h_2`) |

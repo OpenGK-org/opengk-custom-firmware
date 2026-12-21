@@ -1,60 +1,87 @@
-# Estimated boost for logging
+# Estimated boost for logging (custom)
 
-The firmware exposes three additional A2L measurements:
+This firmware calculates an estimate of the manifold pressure and of the boost pressure.
+These values are for logging only. No engine control function uses them.
 
-| Measurement | Unit | Meaning |
+The A2L has three measurements:
+
+| measurement | unit | meaning |
 |---|---|---|
-| `map_est` | hPa absolute | Manifold pressure estimated from measured MAF and the existing air-charge model |
-| `boost_est` | hPa gauge | Positive pressure above ambient, or zero under vacuum |
-| `boost_est_available` | 0 / 1 | Zero when inputs cannot produce an estimate; one when the calculation is available |
+| `map_est` | hPa, absolute | the manifold pressure, calculated from the measured airflow and the air charge model |
+| `boost_est` | hPa, gauge | the pressure above the ambient pressure; 0 when the manifold pressure is less than the ambient pressure |
+| `boost_est_available` | 0 / 1 | 1: the inputs are correct for the calculation; 0: there is no estimate |
 
-For example, 2000 hPa absolute with 1000 hPa ambient produces 1000 hPa
-(1 bar) of estimated positive boost. Log `amp`, `maf_kgh_mes`, `eff_vol_slop`
-and `eff_vol_ofs` alongside these measurements when reviewing the model.
+Example: `map_est` = 2000 hPa and an ambient pressure of 1000 hPa give `boost_est` = 1000 hPa (1 bar).
 
-The signals update with `Calc_AirCharge_Model`. They are separate from `map`,
-`amp`, load, fueling, ignition and pressure adaptation: no engine-control
-calculation consumes the new signals. Resetting the pressure model clears them.
+When you examine the estimate, also log `amp`, `maf_kgh_mes`, `eff_vol_slop` and `eff_vol_ofs`.
+
+`OGK_EstimateBoost` (`custom/boost_estimate.c`) calculates the values each time that `Calc_AirCharge_Model` (`asw/map.c`) runs.
+The values do not change `map`, `amp`, the load, the fuel, the ignition or the pressure adaptation.
+A reset of the pressure model (`asw/ar/ar_amp.c`) sets the three values to 0.
 
 ## Calculation
 
-The existing model calculates cylinder flow from manifold pressure:
+The air charge model calculates the cylinder flow from the manifold pressure:
 
 ```text
 flow_raw = max(0, min(65535, map_raw * slope_raw >> 11) - offset_raw)
 ```
 
-Under steady conditions, measured MAF approximates cylinder flow. The estimate
-inverts that relationship, rounding to the nearest pressure count:
+When the engine operates in a steady condition, the measured airflow is approximately the cylinder flow.
+The estimate uses this formula in the opposite direction, and rounds to the nearest pressure count:
 
 ```text
-map_est_raw = ((maf_kgh_mes_raw + eff_vol_ofs_raw) * 2048
-               + eff_vol_slop_raw / 2) / eff_vol_slop_raw
+map_est_raw   = ((maf_kgh_mes_raw + eff_vol_ofs_raw) * 2048 + eff_vol_slop_raw / 2) / eff_vol_slop_raw
 boost_est_raw = max(map_est_raw - amp_raw, 0)
 ```
 
-Integer division truncates. Both pressure outputs retain the existing
-`5434 / 65535` hPa/count encoding, with a 5434 hPa absolute full scale for
-`map_est`. The intermediate numerator is 32-bit. The six output bytes are
-reserved at 0xD7F0..0xD7F5 in the unused application RAM tail, after the CCP
-state and within the startup RAM initialization range ending at 0xD7FF.
+The divisions truncate. The numerator is a 32-bit value.
+The two pressures use the same unit as `map`: 5434 / 65535 hPa per count.
+Thus the largest `map_est` is 5434 hPa absolute.
 
-The estimate is unavailable when RPM, ambient pressure, slope or measured flow
-is zero; when MAF or intake-temperature diagnostic flags indicate a fault;
-when airflow is saturated; or when the quotient exceeds a pressure word.
-The sum of flow and offset must also be below 65535: a saturated forward
-product cannot be uniquely inverted even if its offset reduces the final flow.
-Unavailable outputs are cleared to zero. Always log the availability signal
-to distinguish unavailable data from a valid zero-boost reading.
+The values are in RAM at `0D7F0h`–`0D7F4h` (`map_est`, `boost_est`, `boost_est_available`).
+This area is the unused end of the application RAM, after the CCP data.
+The start-up RAM initialisation (to `0D7FFh`) clears it.
 
-## Interpretation
+## When there is no estimate
 
-Availability means the inputs passed these checks. It does **not** establish
-pressure accuracy or qualify transient operation. Throttle movement, manifold
-and charge-pipe filling, EGR, compressor heating and recirculation can make MAF
-different from cylinder flow. The existing volumetric-efficiency and
-temperature calibration may not remain accurate under boost. These effects
-are not compensated by this logging feature.
+The function sets the three values to 0 and `boost_est_available` stays 0 if one of these conditions is true:
 
-Validate the model before using its output to make tuning decisions. This
-feature does not add boost control or replace a MAP sensor measurement.
+- the engine speed (`n_eng`) is 0;
+- a MAF or intake air temperature fault flag is set (`lv_maf_err`, `lv_maf_plaus_err`, `lv_err_maf_det`, `lv_err_maf_plaus_det`, `lv_tia_err`, `lv_tia_plaus_err`);
+- the slope (`eff_vol_slop`) or the ambient pressure (`amp`) is 0;
+- the measured airflow is 0 or at its largest value (`FFFFh`);
+- the airflow plus the offset is `FFFFh` or more.
+  The model limits its product to 65535 before it subtracts the offset.
+  Thus a limited product has no unique inverse, also when the offset makes the final flow smaller;
+- the result is too large for a 16-bit word.
+
+Always log `boost_est_available`.
+It shows the difference between "no estimate" and a correct estimate of 0 boost.
+
+## Accuracy
+
+`boost_est_available` = 1 means only that the inputs passed the checks above.
+It does **not** mean that the pressure is accurate, and it does not mean that the estimate is correct during transients.
+
+These effects can make the measured airflow different from the cylinder flow:
+
+- throttle movement;
+- the filling of the manifold and of the charge pipes;
+- exhaust gas recirculation;
+- the heating of the air in the compressor, and recirculation.
+
+Also, the volumetric efficiency and temperature calibration of the stock model is possibly not accurate under boost.
+The calculation does not correct these effects.
+
+Validate the estimate before you use it for tuning decisions.
+This function does not control the boost, and it does not replace a MAP sensor.
+
+## Where to find the code
+
+| subject | file |
+|---|---|
+| the calculation | `custom/boost_estimate.c`, `custom/custom.h` |
+| the call | `asw/map.c` (`Calc_AirCharge_Model`) |
+| the reset | `asw/ar/ar_amp.c` |
+| the RAM and the A2L measurements | `inc/zone_syms.inc` (`map_est`, `boost_est`, `boost_est_available`) |
