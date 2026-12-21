@@ -263,6 +263,74 @@ Differences between K-Line and CAN:
 - Only CAN has 28h and 29h.
 - Only K-Line has 81h–83h (the ISO 14230 communication services).
 
+## 21h ReadDataByLocalId
+
+The request is `21 <local ID>`.
+`KWP_SID21_ResolveLID_Descriptor` (`asw/comm/comm_lid.c`) first calculates the scaled values of the local ID (the `kwp_m_*` and `kwp_lid*_stat*` bytes).
+Then it selects a descriptor: a list of 16-bit addresses, one for each response byte (`kwp_lid_ptr_tab`, `kwp_lid_len_tab`, page 28h).
+`comm_local.c` copies one byte from each address into the response.
+An address of `5C06h` (page 28h, a flash byte that is always `00h`) fills the positions that this firmware does not supply.
+
+| local ID | bytes | content |
+|---|---|---|
+| `01` | 36 | 4 identification bytes, then the switch and state bits (`kwp_lid1_stat0`–`8`) |
+| `02` | 58 | airflow, MAP, load, throttle, engine speed, altitude, battery, temperatures, purge, injection times |
+| `03` | 47 | torque, O2 heaters, idle set point and actuator, engine speed, oil temperature (measured and model), ignition angles, vehicle speed |
+| `04` | 45 | lambda adaptation, gear, exhaust temperature, catalyst diagnosis |
+| `05` | 64 | lambda frequency diagnosis, misfire counters, purge diagnosis state |
+| `08` | 24 | cam position and set point |
+| `80` | 30 | O2 sensor voltages, lambda correction and adaptation, knock retard and knock adaptation per cylinder, lambda delay, cam reference difference and adaptation |
+| `90` | 17 | the VIN |
+| `91` | 161 | conditions, CVVT and ignition values (GDS reads the dwell time and the cam positions here) |
+| `92` | 103 | monitor states, tank pressure |
+| `F0` | — | the local ID that `2Ch` defined |
+| `F1` | 40 | a compact set of live values |
+
+### What the GDS tester reads
+
+The GDS definition of the Beta 2.0 engine ECU (see [the tester's session](#the-testers-session-90h)) names the values that it reads with `21h`.
+The positions count from the response SID (`61h` = 1, the local ID = 2, the first data byte = 3).
+This table gives the GDS name, and the firmware variable at that position in this image:
+
+| LID | position | GDS name | GDS scale | firmware variable |
+|---|---|---|---|---|
+| `01` | 9 | MT/AT, A/C switch (`10h`), A/C status (`08h`) | bits | `kwp_lid1_stat2`: `lv_at`, `lv_im_acin`, `lv_im_accin` |
+| `01` | 10 | A/C compressor (`02h`), fan low (`08h`), fan high (`10h`), ignition (`40h`) | bits | `kwp_lid1_stat3` |
+| `01` | 11 | closed throttle, full throttle, fuel cut, start, fuel pump, main relay, synchronisation (`01h`–`40h`) | bits | `kwp_lid1_stat4`: `lv_ct`, `lv_fl`, `lv_puc`, `lv_st`, … `syn_eng` |
+| `01` | 12 | lambda control B1S1 (`01h`), B1S2 (`04h`) | bits | `kwp_lid1_stat5` |
+| `01` | 13, 15 | knock detection, canister purge | bits | `kwp_lid1_stat6` (`lv_knk`), `kwp_lid1_stat8` (`lv_cp_act`) |
+| `02` | 7 | MAF sensor voltage | 0.00488 V | `maf_bas` |
+| `02` | 9 | air flow | 0.1 kg/h | `kwp_m_maf_kgh` (`maf_kgh_mes` × 10 / 32) |
+| `02` | 25, 27, 28 | throttle voltage, throttle PWM, adapted throttle | 0.000076 V, 0.39 %, 0.0015 % | `tps_mes` (low byte), `tpspwm`, `kwp_m_tps` |
+| `02` | 30, 32 | engine speed, battery | 40 rpm, 0.0681 V | `kwp_m_rpm_b`, `kwp_m_vbat` |
+| `02` | 34, 35, 36 | coolant, coolant model, intake air | 0.75 °C − 48 | `tco`, the high byte of `tco_sub`, `tia` |
+| `02` | 39, 43 | purge duty, relative fuel part of purge | 0.0015 %, 0.047 % | `kwp_m_cppwm`, `kwp_m_purge_flow` |
+| `02` | 45–51 | injection time, cylinders 1–4 | | `kwp_m_ti_cyl1`, `_cyl4`, `_cyl2`, `_cyl3` (all four have the same value) |
+| `03` | 7 | actual torque | 0.0015 % | `tqi_acor_can` (the high byte is the `00h` filler) |
+| `03` | 11, 13 | O2 heater time B1S1, B1S2 | 10 ms | `kwp_m_lshpwm_up`, `kwp_m_lshpwm_down` |
+| `03` | 29, 30 | target idle speed, idle actuator | 10 rpm, 0.0015 % | `kwp_m_n_sp_is`, `isapwm_isa` |
+| `03` | 36 | engine speed | 0.25 rpm | `kwp_m_rpm_w` |
+| `03` | 38 | oil temperature | 0.75 °C − 48 | `kwp_m_toil` |
+| `03` | 39 | **calculated oil temperature** | 0.0234375 °C − 273.15 | `kwp_m_knk_lvl`: (`toil_mdl` high byte × 20 + `1237h`) × 32 / 15. With the GDS scale, this is the oil temperature model in °C − 40 (see [findings.md](findings.md), K18) |
+| `03` | 41–44 | ignition angle, cylinders 1–4 | 0.75 ° | `kwp_m_iga_cyl1`, `_cyl4`, `_cyl2`, `_cyl3` |
+| `03` | 49 | vehicle speed | 1.25 km/h | `kwp_m_vs` |
+| `04` | 11 | long-term fuel trim, idle | 0.047 % | `kwp_m_lam_ad` |
+| `05` | 19–25, 35–41 | misfire counters (emission, damage), cylinders 1–4 | 1 | `mis_b_0_`, `_3_`, `_1_`, `_2_` and `mis_a_0_`, `_3_`, `_1_`, `_2_` |
+| `05` | 51, 53 | misfire sums | 1 | `mis_sum_b`, `mis_sum_a` |
+| `80` | 7, 9, 11 | O2 sensor B1S1, B1S2, short-term fuel trim | 0.00488 V, 0.0015 % | `vls_up`, `vls_down`, `ti_lam` (`lam_bank_1_*`) |
+| `91` | 108 | dwell time | 0.004 ms | `td_bas` |
+| `91` | 144, 145 | cam position, cam set point | 0.375 ° + 60 | `ivvt_in_1_struct_pos_ivvt_cam`, `ivvt_in_struct_sp_ivvt_cam_sp_ivvt` |
+| `92` | 31 | tank pressure | 0.00125 hPa | `dtp_sword` |
+
+GDS also reads `08` position 13 (long-term fuel trim, part load).
+In this firmware, that position is a `00h` filler. The part-load adaptation is in LID `80` (positions 13–14, `ti_ad_fac_mmv`).
+
+**The cylinder order.** The firmware keeps each per-cylinder value in firing order (1-3-4-2):
+index 0 is cylinder 1, index 1 cylinder 3, index 2 cylinder 4, index 3 cylinder 2.
+The descriptors put them in cylinder order. Thus GDS "cylinder 2" is index 3 (`iga_av_3`, `mis_b_3_`).
+The injector tests of `30h` agree: `3Ah` (injector 2) sets bit 3 of `inh_iv_as`, `3Bh` (injector 3) bit 1.
+The names `kwp_m_iga_cyl1`–`4` and `kwp_m_ti_cyl1`–`4` count the index + 1, not the cylinder (K18).
+
 ## 30h InputOutputControlByLocalId
 
 The request is `30 <local ID> <control parameter> [data]`.

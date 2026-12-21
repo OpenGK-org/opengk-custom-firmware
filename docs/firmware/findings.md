@@ -13,6 +13,7 @@ Confidence levels:
 
 | ID | where | finding | confidence | options |
 |---|---|---|---|---|
+| K18 | `kwp_m_knk_lvl`, `kwp_m_iga_cyl1`–`4`, `kwp_m_ti_cyl1`–`4` (`zone_syms.inc`, `comm_lid.c`) | The GDS definition names `21 03` position 39 "calculated oil temperature" (0.0234375 °C − 273.15). The value is (`toil_mdl` high byte × 20 + `1237h`) × 32 / 15, the oil temperature model: it is not a knock level. The `_cyl1`–`4` names count the firing-order index + 1: `kwp_m_iga_cyl4` is cylinder 2 ([kwp-dispatcher.md](kwp-dispatcher.md#what-the-gds-tester-reads)). | high | rename (`kwp_m_toil_mdl`; the cylinder names by cylinder) with `tools/rename_sym.py`; the A2L measurement names change |
 | B7 | `cstart` internal-RAM test (`bsw/bootloader.a66`, [cstart.md](cstart.md#the-r15-overwrite)) | The test region starts at `0F220h`. The register bank is at `CP = 0F206h`, so the test writes over R13–R15. R15 holds the self-test result. Thus, `bl_selftest` bits 0 (watchdog reset), 1 (internal RAM) and 15 (header or stack) are always `0`, and `ecu_diag_sf_word` never shows a watchdog reset. The stock bootloader does the same. Tested in the simulator (`5wy19`). | high | keep it (the bootloader sector stays stock), or start the test at `0F226h` (or keep R15 in a register that the test does not cover); a correction changes the bootloader sector, which is risky to reflash |
 
 ## Set aside by the owner

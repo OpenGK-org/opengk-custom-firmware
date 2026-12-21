@@ -143,7 +143,7 @@ KWP_RLID_0x03_IGNITION_IDLE              EQU  003H   ; heater duties, lambda del
 KWP_RLID_0x04_LAMBDA_CATALYST            EQU  004H   ; the lambda adaptation, exhaust temperature, catalyst diagnosis
 KWP_RLID_0x05_LAMBDA_FREQ_DIAG           EQU  005H
 KWP_RLID_0x08_CVVT                       EQU  008H   ; the cam position and its set point
-KWP_RLID_0x80_CVVT_ADAPT                 EQU  080H   ; the cam's reference difference and adaptation
+KWP_RLID_0x80_CVVT_ADAPT                 EQU  080H   ; O2 voltages, lambda trims, knock retard/adaptation per cylinder, cam reference difference and adaptation
 KWP_RLID_0x90_VIN                        EQU  090H   ; the VIN (page 0 at 3E1DH), while kwp_lid90_idx (its write count) is 3 or less
 KWP_RLID_0x91_CONDITIONS                 EQU  091H   ; the voltage, A/C and engine-state flags
 KWP_RLID_0x92_MONITOR_STATES             EQU  092H   ; the segment adaptation, O2 sensor and CVVT trip states

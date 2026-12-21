@@ -27,6 +27,12 @@ iga_av_n = iga_n − knock retard of the cylinder  (iga_av_0 … iga_av_3)
 limits: iga_min … iga_sp_max_1
 ```
 
+The index n is the position in the firing order (1-3-4-2), not the cylinder number:
+`iga_av_0` is cylinder 1, `iga_av_1` cylinder 3, `iga_av_2` cylinder 4, `iga_av_3` cylinder 2.
+The other per-cylinder arrays (knock, misfire, injection) use the same order.
+The GDS tester's `21h` positions show this ([kwp-dispatcher.md](kwp-dispatcher.md#what-the-gds-tester-reads)).
+
+
 Exceptions:
 
 - **Manual angle:** if `lc_iga_man_act` is set, a calibrated angle replaces the result.
