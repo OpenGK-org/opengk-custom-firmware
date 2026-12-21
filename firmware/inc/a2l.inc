@@ -25,12 +25,14 @@
 ; Checksum (BUILD_CHKSUM, comm_cmd01.c): CRC-16, polynomial 1021H, start FFFFH, MSB first
 ; (comm_ccp_region.c), over at most 80H bytes from MTA0. 9001H is the procedure the
 ; Siemens MS45's and a Continental A2L declare for their CCP's CRC-16; ACTIVE_PAGE as
-; both pages are at 0x90000 and the CRC reads whichever is mapped there.
-; Calibration pages (SELECT_CAL_PAGE).  Both live at 0x90000: the working page
-; is the RAM on chip select CS2, which the firmware maps over the calibration
-; flash with ADDRSEL2 = 0x0904 (0x90000, 64 KB; see exec.a66, bootloader.a66)
-; and copies back to flash.  CS2 is not populated on retail boards.
-;@a2l CCP_PAGE 1 "Working page" 0x90000 0x10000 RAM RAM_INIT_BY_ECU FLASH_BACK
+; the CRC reads whichever page is mapped at 0x90000.
+; Calibration pages (SELECT_CAL_PAGE).  The working page is the RAM on chip
+; select CS2.  Its address in the A2L is 0x50000, where the firmware maps it
+; with ADDRSEL2 = 0x0504 (comm_ccp_5.a66); the firmware also maps it over the
+; calibration flash with ADDRSEL2 = 0x0904 (0x90000, 64 KB; see exec.a66,
+; bootloader.a66) and copies it back to flash.  CS2 is not populated on retail
+; boards.
+;@a2l CCP_PAGE 1 "Working page" 0x50000 0x10000 RAM RAM_INIT_BY_ECU FLASH_BACK
 ;@a2l CCP_PAGE 2 "Reference page" 0x90000 0x10000 FLASH DEFAULT
 ;
 ; DAQ lists (comm_cmd01.c, comm_daq.c, comm_build.c).  The six lists are numbered 1-4, 30
