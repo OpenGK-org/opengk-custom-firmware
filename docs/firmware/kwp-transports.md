@@ -92,7 +92,7 @@ The state machine (`BL_Kline_KwpProtocol_SM`) has one state for each part:
 | 5 | the SID | 21 ms |
 | 6 | the data bytes (`BL_Kline_ProtoState6`, assembly) | 21 ms |
 | 7 | the checksum | 21 ms |
-| 8 | the P2min turnaround | — |
+| 8 | the P2min turnaround: activity on the line delays the response (see [the response](#why-300000-baud-the-ecu-listens-for-a-busy-line)) | — |
 | 9–15 | the echo of each response byte | — |
 
 If a byte comes too late, `KWP_Set_TimingCounter_22` stops the frame.
@@ -120,8 +120,41 @@ The address mode in the response is always physical (`80h`) if the request had a
 The ECU then waits for **P2min** (25 ms) before it sends the first byte.
 During this wait, the UART is set to 300000 baud.
 Just before the first byte, `BL_Prog_DeferredResponse_SM` sets the UART back to the session rate.
-The reason for the 300000-baud wait is not known.
-Possibly it prevents the receiver from reading noise on the line as data.
+
+#### Why 300000 baud: the ECU listens for a busy line
+
+The receiver stays on during the wait, and the 300000-baud setting makes it a fast and sensitive detector of activity on the K-line.
+With a 24 MHz CPU, the nearest rate that ASC0 can make is 250000 baud (`S0BG = 2`): one bit is 4 µs, one frame 40 µs.
+ASC0 starts a frame at a falling edge and accepts the start bit if it is still low at the middle of the bit (the 7th–9th of 16 samples, C167CS manual, ASC0).
+Thus:
+
+| | at the session rate (10417 baud) | at 300000 (250000) baud |
+|---|---|---|
+| shortest low pulse that starts a frame | about 48 µs | about 2 µs |
+| time from the edge to the receive interrupt | about 0.9 ms (a full frame) | about 40 µs |
+
+Each received frame or receive error calls the state machine.
+In state 8, a frame that comes in the last 15 ms of P2min (timer + 15 > `kwp_timing_thr_a`, thus after 10 ms with the default 25 ms) stops the wait:
+the state machine switches the receiver off, restarts the timer and sets `bl_prog_comm_flags` bit 5.
+`BL_Prog_DeferredResponse_SM` then sets 300000 baud again, switches the receiver on again and waits for P2min + 10 ms (bit 4) before the first byte.
+Activity in the first 10 ms is ignored.
+
+Thus the ECU does not start its response while another station transmits:
+for example another ECU that answers a functional request, or a tester that sends again.
+The session rate could not do this as well: it ignores short pulses, and it sees a byte only after the full frame.
+
+Tested in the simulator (board `5wy19`, `1A 80` at 10400 baud, a low pulse of 5–500 µs on RXD0 after the request):
+
+| pulse after the end of the request | first response byte after the end of the request |
+|---|---|
+| none, or at 2, 6 or 10 ms | 28 ms |
+| at 14 or 18 ms | 58 ms |
+| at 22 or 26 ms | 68 ms |
+
+The simulator frames each pulse at the current rate, whatever its length.
+Thus it shows the delay, but not the difference in sensitivity between the two rates
+(an image without the 300000-baud switch gave the same times).
+The sensitivity comes from the C167CS manual.
 
 The ECU sends each byte and waits for its echo.
 If the echo is not the same as the sent byte, or the UART shows an error,

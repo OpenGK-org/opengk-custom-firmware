@@ -109,7 +109,10 @@ static void session_baud(void)
 }
 
 /* 300000 baud while the response waits for P2min: the session's rate is
-   set again (session_baud) before its first byte goes out */
+   set again (session_baud) before its first byte goes out. At that rate a
+   pulse of a few us on the K-line is a frame within 40 us, which in
+   protocol state 8 delays the response: a busy-line check
+   (docs/firmware/kwp-transports.md) */
 static void fast_baud(void)
 {
     unsigned long r;
