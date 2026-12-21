@@ -59,7 +59,7 @@ request: it installs the pinned openc166 from `requirements.txt` and the C166
 clang (`tools/fetch_clang.sh`), runs `make`, builds the seed & key DLLs,
 verifies the checksums, checks for references into movable code (`make reloc`),
 runs the differential tests, validates the A2L with a2ltool, checks its DAQ lists
-and checksum against the firmware (`make ccp`), validates the DBC with cantools and uploads `opengk01-<commit>.bin` /
+and checksum against the firmware (`make ccp`), runs KWP on CAN in the simulator (`make kwpcan`), validates the DBC with cantools and uploads `opengk01-<commit>.bin` /
 `.a2l` / `.dbc`, `opengk01-<commit>_8mbit.bin` / `.hex`,
 `opengk_seedkey.dll` / `opengk_seedkey_x86.dll` plus `SHA256SUMS` as a workflow
 artifact.

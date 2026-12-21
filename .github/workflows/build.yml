@@ -85,6 +85,9 @@ jobs:
       - name: A2L DAQ lists and checksum against the firmware (CCP in the simulator)
         run: python3 tools/ccp_daq.py
 
+      - name: KWP2000 on CAN (ISO 15765 transport, time-outs, session 90h, in the simulator)
+        run: python3 tools/kwp_can.py
+
       - name: Validate DBC (cantools, strict)
         run: |
           pip install cantools==45.3.1
