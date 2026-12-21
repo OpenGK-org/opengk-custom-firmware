@@ -1,6 +1,6 @@
 PYTHON ?= python3
 
-.PHONY: all build check reloc difftest kwp ccp headers tools clang seedkey clean
+.PHONY: all build check reloc difftest kwp kwpcan ccp headers tools clang seedkey clean
 
 all: build
 
@@ -22,6 +22,11 @@ reloc:
 KWP_REF ?= build/out/opengk01.bin
 kwp:
 	$(PYTHON) tools/kwp_session.py --ref $(KWP_REF) --new build/out/opengk01.bin
+
+# KWP2000 on CAN (ISO 15765 transport, timeouts, functional requests, session 90h)
+# in the simulator; KWP_REF=<image> also compares against another build
+kwpcan:
+	$(PYTHON) tools/kwp_can.py --ref $(KWP_REF) --new build/out/opengk01.bin
 
 # the A2L's CCP DAQ lists and checksum against the firmware, in the simulator
 ccp:

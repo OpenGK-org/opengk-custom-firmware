@@ -258,6 +258,8 @@ Tested in the simulator (board `5wy19`, application, CAN2 at 500 kbit/s):
 | `1A 80` (a 115-byte response): the tester's flow control after the first frame | at 75 ms | at 80 ms (no consecutive frames) |
 | a 10-byte request: the consecutive frame after the ECU's flow control | at 150 ms | at 155 ms (no response) |
 
+`make kwpcan` (`tools/kwp_can.py`) repeats these tests, with the frame layout and the functional requests.
+
 A flow control "wait" (`31`) reloads the waiting mailbox with the +6 of the receive record (channel 1, 155 ms), not of the send record.
 
 ### The callbacks

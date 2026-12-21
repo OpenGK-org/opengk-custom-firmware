@@ -41,6 +41,7 @@ make                                     # -> build/out/opengk01.bin + .a2l + .d
 | `make difftest` | `build`, then compare the C functions with the assembly they replaced, in the simulator |
 | `make ccp` | the A2L's CCP DAQ lists and checksum against the firmware in the simulator: each list's size and first PID, the 10 ms lists' CAN IDs and rates, BUILD_CHKSUM against the image's CRC |
 | `make kwp` | a scripted KWP2000 session (bootloader, application, a full flash) in the simulator; `KWP_REF=<image>` compares the answers with another build |
+| `make kwpcan` | KWP2000 on CAN in the simulator: single and multi-frame messages, the flow control (block size, STmin), the ISO 15765-4 time-outs, functional requests, session 90h and its P3 time-out; `KWP_REF=<image>` compares the answers with another build |
 | `make seedkey` | build the CCP seed & key DLLs (needs MinGW-w64) |
 | `make clean` | remove `build/out/` |
 | `python3 tools/build.py -v` | build, printing every assembler warning |
