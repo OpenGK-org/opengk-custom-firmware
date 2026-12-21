@@ -75,6 +75,24 @@ The IVVT uses `toil` (see [ivvt.md](ivvt.md)).
 | A/C request and release | `asw/accin/` | the input, delays (`AcComp_*` timers, see [architecture.md](architecture.md)) |
 | coolant release | `asw/aj/aj_cyl.c` | `lv_act_aj` bit 15 |
 
+### The A/C coding (`lv_conf_acc`)
+
+`Restore_Conf_AC` (`asw/tooth/tooth_ac.c`) reads the coding byte at NVM `640h` after each reset:
+`lv_conf_acc` is set ("fitted") if the byte is not `00h` or if the software is new (`lv_ecu_stat` bit 2).
+The byte becomes `01h` then and is saved again (`NVM_Save_s640`).
+`AcComp_AccIn_Ctl` also sets the coding when an A/C request input comes (`lv_im_acin` or `lv_im_accin`).
+No code writes `00h`, and no code clears `lv_conf_acc`.
+Thus, after a software update, the ECU of a car without A/C keeps the coding "fitted"; only an NVM byte of `00h` written from outside gives "not fitted".
+
+Without an A/C, the request inputs stay inactive, so the compressor is never requested and its torque loss stays 0.
+The coding then has these effects only:
+
+| effect | where | without an A/C |
+|---|---|---|
+| A/C relay pulse at each start: if the ambient temperature is above `c_tam_min_acc_st`, the battery above `c_vb_min_acc_st` and the coolant within `c_hys_tam_acc_st` of the ambient temperature, the relay output is on for `c_t_accout_st_act` (20 × 10 ms = 200 ms, `tmr_accout_st_act`) | `AcComp_StartCond` (`tooth_ac_2.c`), called by the start path in `maf_pu.c` | the output switches with no load |
+| the A/C relay output diagnosis (DTC `P1545`) | `diag_dur.c` | runs; if the output stage reports an open load for a pin with no relay, `P1545` is set (not tested: it depends on the driver hardware) |
+| `30 13` (the relay test) and its state read | `comm_io_ctl.c`, `comm_lid.c` | permitted (else NRC `31h`) |
+
 ## Fuel pump (`asw/sw/sw_pump.c`, `asw/sw/sw_pump_2.c`)
 
 The fuel pump relay is on CC5 / P2.5 (on) and CC12 / P2.12 (off).
