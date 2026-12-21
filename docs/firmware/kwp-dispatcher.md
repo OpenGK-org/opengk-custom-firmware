@@ -226,9 +226,10 @@ Important items:
 - **No tester can use 35h RequestUpload** on CAN.
   The record is in the table, but all its permission bytes are 0.
 - **30h I/O control operates only in session 90h.**
-  This session is not a standard KWP2000 session.
-  On CAN, it is the only session that permits the OBD services and I/O control together.
-  Its purpose is not known (EOL? development?).
+  Session 90h is the session of Hyundai's workshop tester (GDS).
+  ISO 14230-3 gives the values 90h–F9h to the vehicle manufacturer, and 90h is the first of them.
+  On CAN, it is the only session that permits the OBD services and I/O control together, because the tester does all of its work in this one session.
+  See [the tester's session](#the-testers-session-90h) below.
 - **The entries for 23h, 34h and 36h are changes from this project.**
   They point to the gates in the custom boot code at `08F600h`–`08F608h`.
   These gates are the read access check and the optional compressed transfers (see the README).
@@ -280,7 +281,7 @@ The control parameters are the ISO 14230-3 ones:
 The other parameters (`02`, `03`, `05`) and higher values give NRC `12h`.
 
 The output tests (`07`, data `01` on, `00` off; `01` reads the state back).
-They need the ignition on and the engine stopped, and the main relay test must not be in progress:
+They need the ignition on and the engine stopped (the injector tests: at idle), and the main relay test must not be in progress:
 
 | local ID | output | condition |
 |---|---|---|
@@ -299,7 +300,7 @@ They need the ignition on and the engine stopped, and the main relay test must n
 | `24` | CVVT valve | |
 | `31` | ignition coil 1 and 4 | |
 | `32` | ignition coil 2 and 3 | |
-| `39`–`3C` | injector, cylinder 1–4 | |
+| `39`–`3C` | injector, cylinder 1–4: the injection is cut while the test is on | the engine at idle (not stopped); the data must be `FFh`, any other value ends the test |
 
 The coding resets (`08`): `40` clears the TCU coding (`lv_conf_tcu_can`, `lv_at`), `41` clears the TCS coding (`conf_tcs_seen`).
 Then the ECU learns again from the CAN frames that it receives if the car is MT or AT, and if it has TCS.
@@ -346,6 +347,34 @@ In this second call, bit 13 is set, and the handler makes the change.
 It does this if `kwp_timing_counter` gets to P3.
 Each received request sets the counter to zero.
 A `3E 80` request (no response) also sets it to zero.
+
+
+### The tester's session (90h)
+
+The GDS definitions for the Beta 2.0 DOHC engine ECU (the systems `ES10`–`ES1F` of Hyundai's and Kia's vehicle lists) show how the tester uses this firmware on CAN.
+The definition with the same 30h local IDs as this firmware does these steps:
+
+| step | request (`7E0h`) | response (`7E8h`) |
+|---|---|---|
+| connect | `10 90` | `50` |
+| keep the session | `3E 00` | `7E` |
+| fault codes | `18 00 FF 00` | `58` |
+| clear the fault codes | `14 FF 00` | `54` |
+| identification | `1A 8C`, `1A 8D`, `1A 8E` | `5A` |
+| output test on | `30 <local ID> 07 FF` | `70 <local ID>` |
+| output test off | `30 <local ID> 07 00` | `70 <local ID>` |
+| disconnect | `20` | `60` |
+
+Thus the tester stays in session 90h from the connection to the disconnection.
+It never uses session 81h.
+This explains the permission column of 90h: the tester needs the OBD services, the fault memory, `21h` and `30h` in the same session, and session 90h permits all of them.
+The P3 of 5000 (5 s) is the usual P3max; the tester keeps the session with `3E`.
+
+The tester sends `FFh` as the data byte of each output test.
+The output tests accept any value that is not `00h`.
+The injector tests (`39h`–`3Ch`) accept only `FFh` (see the output test table above): they are the cylinder cut-off of a power balance test, at idle.
+
+Other GDS definitions (other engine ECUs) connect in session 81h and change to 90h only for one test: `10 90`, `30 ...`, `10 81`.
 
 ## How to write a handler
 

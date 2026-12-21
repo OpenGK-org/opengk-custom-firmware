@@ -9,7 +9,7 @@ KWP_SESSION_0x81_DEFAULT                 EQU  081H   ; standardSession
 KWP_SESSION_0x82_PERIODIC_TX             EQU  082H   ; ISO's periodicTransmissions; K-Line only here, its use not known
 KWP_SESSION_0x85_FLASH_REPROGRAMMING     EQU  085H   ; ECUProgrammingSession: the bootloader's download services
 KWP_SESSION_0x86_DEVELOPMENT             EQU  086H   ; ECUDevelopmentSession; K-Line only here
-KWP_SESSION_0x90_MFG                     EQU  090H   ; not a standard session; CAN only: OBD and 30h together (finding K16)
+KWP_SESSION_0x90_MFG                     EQU  090H   ; ISO 14230-3 manufacturer range; the GDS tester's session on CAN (OBD and 30h together)
 
 ;@enum kwp_sid
 ; the service identifiers; a positive response is the SID + KWP_RESPONSE_0x40_POSITIVE (40h)
