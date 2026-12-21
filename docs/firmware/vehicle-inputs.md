@@ -59,7 +59,7 @@ The VIN has 17 bytes in page 0 at `3E1Dh` (the boot info area). It is erased (`F
 | `Write_VIN_Block` | `asw/sys/sys_programmed.a66` | the flash write to `3E1Dh` (through the bootloader) |
 | VIN diagnosis | `asw/vin.c` | without a VIN (if the coding asks for it), the ECU reports DTC `44h` |
 
-OBD mode 09 type `02` sends the VIN from the calibration, or from `3E1Dh` if `lv_maf_trim` bit 0 is set (see [obd-services.md](obd-services.md)).
+OBD mode 09 type `02` sends the VIN from the calibration, or from `3E1Dh` if `c_conf_kwp_io_vin` is not 0 (`Set_Conf_KWP_IO_VIN` copies it to `lv_maf_trim` bit 0). The calibration VIN is `c_kwp_io_vin_1`…`_17` (`90207h`–`90217h`). In `opengk01.dat`, the switch and the calibration VIN are all 0 (see [obd-services.md](obd-services.md)).
 
 ## Ambient temperature model (`asw/tam.c`)
 

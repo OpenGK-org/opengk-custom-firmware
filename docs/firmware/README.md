@@ -34,7 +34,8 @@ We do not change the code before we record the problem there.
 | | [can-bus.md](can-bus.md): CAN1 and CAN2, the messages, how to add a message | written |
 | | [ccp.md](ccp.md): commands, security, memory access, DAQ, calibration pages | written |
 | | [obd-services.md](obd-services.md): OBD modes 01–09, the KWP fault memory services | written |
-| body, vehicle | [immobilizer.md](immobilizer.md): SMARTRA authentication, key learning, limp-home code, KWP routines | written |
+| body, vehicle | [immobilizer.md](immobilizer.md): SMARTRA authentication, states and key data, key learning, limp-home code, KWP routines | written |
+| | [virginization.md](virginization.md): make a used ECU virgin: the vehicle data, the reset methods, the immobiliser off | written |
 | | [thermal.md](thermal.md): coolant, thermostat, oil, fan, A/C, fuel pump | written |
 | | [vehicle-inputs.md](vehicle-inputs.md): vehicle speed, gear, wheel speeds, VIN, ambient temperature | written |
 | bootloader | [bootloader.md](bootloader.md): start-up, security, programming, flash protection, memory services | written |

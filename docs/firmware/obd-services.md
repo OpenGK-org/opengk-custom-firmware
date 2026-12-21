@@ -141,7 +141,7 @@ If a monitor is not ready since the clear and has not completed in this drive cy
 | info type | content | source |
 |---|---|---|
 | `00` | supported info types | |
-| `02` | VIN | the calibration, or page 0 at `3E1Dh` (if `lv_maf_trim` bit 0 is set) |
+| `02` | VIN | the calibration, or page 0 at `3E1Dh` (if `c_conf_kwp_io_vin` is not 0, which sets `lv_maf_trim` bit 0) |
 | `04` | calibration ID | `0x9004C` (`ids.txt`, `chassis`) |
 | `06` | calibration verification number | `cvn_cal` |
 | `08` | in-use performance counters (IUMPR) | made in RAM at `0C4D0h` |

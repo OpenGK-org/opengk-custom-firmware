@@ -52,7 +52,10 @@ At ignition off, the main relay keeps the ECU on (power latch, `asw/pwl.c`).
 
 `NVM_Write_Block` takes the next blank block of the current sector.
 If the sector is full, it takes the other sector, and erases it first if necessary.
-After a successful write in a new sector, it erases the old sector.
+The ECU does not erase the old sector after the first write in the new sector.
+It erases the old sector at the next save (the second block of the new sector).
+Thus, after a sector change, both sectors hold valid blocks for one drive cycle.
+The newest block has the highest sequence number.
 All writes go through the flash write of the bootloader (`NVM_Flash_Write`).
 A write failure sets `lv_ecu_stat` bit 3.
 
